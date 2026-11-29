@@ -3,7 +3,7 @@
 // Only visible tiles ask to compose, with bounded concurrency, per-job & HTTP deadlines,
 // queue cancellation on unmount, and an in-memory LRU cache.
 
-export const COMPOSER_BASE = 'https://ids-input-composer.mkpoli.workers.dev/b53713c2da0e-serif-compose-layout-v4-serif-f7+kin'
+export const COMPOSER_BASE = 'https://ids-input-composer.mkpoli.workers.dev/6290a89809fd-serif-compose-layout-v4-serif-f7'
 
 const CACHE_LIMIT = 1000
 const MAX_CONCURRENT = 8
