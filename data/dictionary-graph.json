@@ -1,0 +1,4255 @@
+{
+  "sources": [
+    {
+      "id": "hdic",
+      "title": "HDIC: Integrated Database of Hanzi Dictionaries in Early Japan",
+      "author": "Shōju Ikeda / HDIC Project",
+      "licence": "CC-BY-SA-4.0",
+      "url": "https://github.com/shikeda/HDIC",
+      "note": "Text editions of YYP (原本玉篇), KTB (篆隷万象名義), TSJ (新撰字鏡), and SYP (宋本玉篇), with cross-dictionary SYID alignments."
+    },
+    {
+      "id": "krm",
+      "title": "KRM: Database of the Kanchi-in Manuscript of Ruiju Myōgishō (v1.2.24)",
+      "author": "Shōju Ikeda / HDIC Project",
+      "licence": "CC-BY-SA-4.0",
+      "url": "https://github.com/shikeda/krm",
+      "note": "krm_main.tsv definitions for Kanchi-inbon Ruiju Myōgishō."
+    },
+    {
+      "id": "tshet-uinh",
+      "title": "tshet-uinh-data (切韻音系資料)",
+      "author": "nk2028",
+      "licence": "CC0-1.0",
+      "url": "https://github.com/nk2028/tshet-uinh-data",
+      "note": "廣韻.csv (Zecuntang edition) and 王三.csv (Kanmiu Buque Qieyun, Wang III)."
+    },
+    {
+      "id": "qingque",
+      "title": "青雀古籍 古辞书综合 (qingque-data)",
+      "author": "YingdaZhao",
+      "licence": "CC-BY-SA-4.0",
+      "url": "https://github.com/yingdazhao/qingque-data",
+      "note": "Punctuated transcriptions of 龍龕手鏡 (Song print) and 新修玉篇 (Jin print); note upstream marks both as rough-proofed (粗校)."
+    },
+    {
+      "id": "oiwamoto-2004",
+      "title": "明代海篇類字書知見録 (A Preliminary Bibliography of Hai-pian Type Dictionary Published in Ming Dynasty)",
+      "author": "大岩本幸次 (Kōji Ōiwamoto)",
+      "year": 2004,
+      "url": "https://tohoku.repo.nii.ac.jp/records/2282",
+      "note": "東北大学中国語学文学論集 9 (2004): 101–136. Classifies extant Ming Haipian-type dictionaries into four families: 直音系, 篇海系, 心鏡系, and 字海系."
+    },
+    {
+      "id": "kangxi-fanli",
+      "title": "《康熙字典》凡例",
+      "author": "張玉書・陳廷敬等",
+      "year": 1716,
+      "url": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "note": "Explicitly states compilation from 說文, 玉篇, 廣韻, 集韻, 韻會, 洪武正韻, 字彙, 正字通, and 字彙補."
+    },
+    {
+      "id": "hydzd-fanli",
+      "title": "《漢語大字典》凡例・引用書目",
+      "author": "漢語大字典編輯委員會",
+      "year": 1990,
+      "url": "https://zh.wikipedia.org/wiki/%E6%B1%89%E8%AF%AD%E5%A4%A7%E5%AD%97%E5%85%B8",
+      "note": "Major historical dictionary systematically citing 說文解字, 玉篇, 廣韻, 集韻, 類篇, 龍龕手鑑, 四聲篇海, 字彙, 正字通, 字彙補, and 康熙字典."
+    },
+    {
+      "id": "zhzh-shuoming",
+      "title": "《中華字海》編寫說明",
+      "author": "冷玉龍・韋一心",
+      "year": 1994,
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E5%AD%97%E6%B5%B7",
+      "note": "Compendium (85,568 headwords) compiling character inventories from 說文解字, 玉篇, 廣韻, 集韻, 龍龕手鑑, 篇海, 字彙, 正字通, 康熙字典, and 漢語大字典."
+    }
+  ],
+  "books": [
+    {
+      "id": "cangjiepian",
+      "title": "蒼頡篇",
+      "year": -220,
+      "period": "Qin",
+      "family": "early",
+      "author": "李斯等"
+    },
+    {
+      "id": "erya",
+      "title": "爾雅",
+      "year": -200,
+      "period": "Han",
+      "family": "early"
+    },
+    {
+      "id": "fangyan",
+      "title": "方言",
+      "year": 10,
+      "period": "Han",
+      "family": "early",
+      "author": "揚雄"
+    },
+    {
+      "id": "shuowen",
+      "title": "說文解字",
+      "alt": [
+        "說文"
+      ],
+      "year": 100,
+      "period": "Eastern Han",
+      "family": "early",
+      "author": "許慎"
+    },
+    {
+      "id": "shiming",
+      "title": "釋名",
+      "year": 200,
+      "period": "Eastern Han",
+      "family": "early",
+      "author": "劉熙"
+    },
+    {
+      "id": "shenglei",
+      "title": "聲類",
+      "year": 230,
+      "period": "Wei",
+      "family": "early",
+      "author": "李登"
+    },
+    {
+      "id": "guangya",
+      "title": "廣雅",
+      "alt": [
+        "博雅"
+      ],
+      "year": 232,
+      "period": "Wei",
+      "family": "early",
+      "author": "張揖"
+    },
+    {
+      "id": "picang",
+      "title": "埤蒼",
+      "year": 232,
+      "period": "Wei",
+      "family": "early",
+      "author": "張揖"
+    },
+    {
+      "id": "zilin",
+      "title": "字林",
+      "year": 300,
+      "period": "Jin",
+      "family": "early",
+      "author": "呂忱"
+    },
+    {
+      "id": "zishu",
+      "title": "字書（古字書）",
+      "alt": [
+        "字書"
+      ],
+      "year": 400,
+      "period": "Six Dynasties",
+      "family": "early"
+    },
+    {
+      "id": "yupian-tradition",
+      "title": "玉篇（通稱）",
+      "alt": [
+        "玉篇"
+      ],
+      "year": 543,
+      "period": "Liang–Song",
+      "family": "early",
+      "author": "顧野王等"
+    },
+    {
+      "id": "yyp",
+      "title": "原本玉篇",
+      "alt": [
+        "玉篇殘卷"
+      ],
+      "year": 543,
+      "period": "Liang",
+      "family": "early",
+      "author": "顧野王",
+      "entries": 2087
+    },
+    {
+      "id": "qieyun",
+      "title": "切韻",
+      "year": 601,
+      "period": "Sui",
+      "family": "early",
+      "author": "陸法言"
+    },
+    {
+      "id": "wang3",
+      "title": "刊謬補缺切韻（王三）",
+      "alt": [
+        "王三切韻"
+      ],
+      "year": 706,
+      "period": "Tang",
+      "family": "early",
+      "author": "王仁昫",
+      "entries": 17232
+    },
+    {
+      "id": "ganlu",
+      "title": "干祿字書",
+      "year": 720,
+      "period": "Tang",
+      "family": "early",
+      "author": "顏元孫"
+    },
+    {
+      "id": "tangyun",
+      "title": "唐韻",
+      "year": 751,
+      "period": "Tang",
+      "family": "early",
+      "author": "孫愐"
+    },
+    {
+      "id": "ktb",
+      "title": "篆隷万象名義",
+      "year": 830,
+      "period": "Heian",
+      "family": "japan",
+      "author": "空海",
+      "entries": 18932
+    },
+    {
+      "id": "tsj",
+      "title": "新撰字鏡",
+      "alt": [
+        "天治本新撰字鏡"
+      ],
+      "year": 900,
+      "period": "Heian",
+      "family": "japan",
+      "author": "昌住",
+      "entries": 19980
+    },
+    {
+      "id": "wamyo",
+      "title": "和名類聚抄",
+      "alt": [
+        "倭名類聚抄"
+      ],
+      "year": 934,
+      "period": "Heian",
+      "family": "japan",
+      "author": "源順"
+    },
+    {
+      "id": "longkan",
+      "title": "龍龕手鏡",
+      "alt": [
+        "龍龕手鑑"
+      ],
+      "year": 997,
+      "period": "Liao",
+      "family": "song-liao-jin",
+      "author": "釋行均",
+      "entries": 23703
+    },
+    {
+      "id": "guangyun",
+      "title": "廣韻",
+      "alt": [
+        "大宋重修廣韻"
+      ],
+      "year": 1008,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "陳彭年等",
+      "entries": 25336
+    },
+    {
+      "id": "syp",
+      "title": "大廣益會玉篇（宋本玉篇）",
+      "alt": [
+        "宋本玉篇"
+      ],
+      "year": 1013,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "陳彭年等",
+      "entries": 22809
+    },
+    {
+      "id": "jiyun",
+      "title": "集韻",
+      "year": 1039,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "丁度等"
+    },
+    {
+      "id": "leipian",
+      "title": "類篇",
+      "year": 1066,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "司馬光等"
+    },
+    {
+      "id": "krm",
+      "title": "類聚名義抄（観智院本）",
+      "year": 1100,
+      "period": "Heian",
+      "family": "japan",
+      "entries": 32607
+    },
+    {
+      "id": "xinxiu-yupian",
+      "title": "新修玉篇（金刻本）",
+      "alt": [
+        "新修絫音引證羣籍玉篇"
+      ],
+      "year": 1200,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "entries": 69988
+    },
+    {
+      "id": "wuyin-jixun",
+      "title": "五音集韻",
+      "year": 1212,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "author": "韓道昭"
+    },
+    {
+      "id": "wuyin-pianhai",
+      "title": "五音篇海",
+      "alt": [
+        "四聲篇海"
+      ],
+      "year": 1212,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "author": "韓道昭"
+    },
+    {
+      "id": "yunhui",
+      "title": "古今韻會舉要",
+      "alt": [
+        "韻會"
+      ],
+      "year": 1297,
+      "period": "Yuan",
+      "family": "song-liao-jin",
+      "author": "熊忠"
+    },
+    {
+      "id": "hongwu-zhengyun",
+      "title": "洪武正韻",
+      "year": 1375,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "樂韶鳳・宋濂等"
+    },
+    {
+      "id": "yunlue-yitong",
+      "title": "韻略易通",
+      "year": 1442,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "蘭茂"
+    },
+    {
+      "id": "pianyunguazhu",
+      "title": "篇韻貫珠集",
+      "year": 1513,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "釋真空"
+    },
+    {
+      "id": "hp-xinjiao-zhiyin",
+      "title": "新校經史海篇直音",
+      "alt": [
+        "海篇直音"
+      ],
+      "year": 1544,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin"
+    },
+    {
+      "id": "hp-chongjiao-zhiyin",
+      "title": "重校經史海篇直音",
+      "year": 1575,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin"
+    },
+    {
+      "id": "hp-aotou-xinjing",
+      "title": "鰲頭海篇心鏡",
+      "alt": [
+        "翰林筆削字義韻律鰲頭海篇心鏡",
+        "海篇心鏡"
+      ],
+      "year": 1582,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "蕭良有・余應奎"
+    },
+    {
+      "id": "hp-taigu-daquan",
+      "title": "刻太古遺跡海篇集韻大全",
+      "alt": [
+        "海篇集韻大全"
+      ],
+      "year": 1589,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "鄒德溥・夏從仁"
+    },
+    {
+      "id": "hp-quanbu-zhiyin",
+      "title": "重校全補海篇直音",
+      "year": 1595,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin",
+      "author": "李廷機・蔡彜"
+    },
+    {
+      "id": "hp-yunhai-quanshu",
+      "title": "韻海全書",
+      "alt": [
+        "新鐫玉堂釐正龍頭字林備攷韻海全書"
+      ],
+      "year": 1595,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "李廷機・林一新"
+    },
+    {
+      "id": "hp-daban-xinjing",
+      "title": "大板海篇心鏡",
+      "alt": [
+        "翰林重攷字義韻律大板海篇心鏡"
+      ],
+      "year": 1596,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "劉孔當・彭應起"
+    },
+    {
+      "id": "hp-daban-mingjing",
+      "title": "海篇明鏡",
+      "alt": [
+        "翰林重攷字義韻律大板海篇"
+      ],
+      "year": 1597,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "陳五昌"
+    },
+    {
+      "id": "hp-bianyi-zhengyun",
+      "title": "辨疑正韻海篇",
+      "alt": [
+        "新鐫中書科刪訂字義辨疑正韻海篇"
+      ],
+      "year": 1598,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "李喬嶽・劉日寧"
+    },
+    {
+      "id": "hp-zhengzong",
+      "title": "三台海篇正宗",
+      "alt": [
+        "考古詳訂遵韻海篇正宗",
+        "海篇正宗"
+      ],
+      "year": 1598,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "余象斗・李廷機"
+    },
+    {
+      "id": "hp-wuyin-daquan",
+      "title": "五音類聚四聲切韻直音海篇大全",
+      "year": 1602,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "題韓孝彦重校"
+    },
+    {
+      "id": "hp-yutang-xinjing",
+      "title": "玉堂釐正字義韻律海篇心鏡",
+      "year": 1603,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "朱之蕃序"
+    },
+    {
+      "id": "hp-dacheng",
+      "title": "海篇大成",
+      "alt": [
+        "鼎刻臺閣攷正遵古韻律海篇大成"
+      ],
+      "year": 1604,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "曾六德"
+    },
+    {
+      "id": "hp-xiangjiao-pianhai",
+      "title": "重刊詳校篇海",
+      "alt": [
+        "詳校篇海"
+      ],
+      "year": 1608,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "趙欽湯・李登"
+    },
+    {
+      "id": "hp-siming",
+      "title": "四明海篇",
+      "alt": [
+        "鋟五車字義韻學事類四明海篇"
+      ],
+      "year": 1609,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "吳亮"
+    },
+    {
+      "id": "hp-yujian",
+      "title": "海篇玉鑑",
+      "alt": [
+        "經書切字海篇玉鑑"
+      ],
+      "year": 1610,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "武緯子・王衡"
+    },
+    {
+      "id": "hp-yuheng",
+      "title": "海篇玉衡",
+      "alt": [
+        "增補音切通用海篇心鏡"
+      ],
+      "year": 1615,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "張侗初"
+    },
+    {
+      "id": "hp-zhenghu",
+      "title": "海篇正鵠",
+      "year": 1615,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "唐文獻"
+    },
+    {
+      "id": "zihui",
+      "title": "字彙",
+      "year": 1615,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "梅膺祚"
+    },
+    {
+      "id": "hp-qihu",
+      "title": "海篇棲鵠",
+      "year": 1618,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "凌霄鳳"
+    },
+    {
+      "id": "hp-jinjing",
+      "title": "海篇金鏡",
+      "year": 1620,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing"
+    },
+    {
+      "id": "hp-wuhouqing-zihai",
+      "title": "五侯鯖字海",
+      "alt": [
+        "精刻海若湯先生校訂音釋五侯鯖字海"
+      ],
+      "year": 1620,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zihai",
+      "author": "題湯顯祖"
+    },
+    {
+      "id": "hp-tonghui",
+      "title": "海篇統匯",
+      "year": 1621,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "題湯顯祖"
+    },
+    {
+      "id": "hp-yinyun-zihai",
+      "title": "音韻字海",
+      "year": 1625,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zihai"
+    },
+    {
+      "id": "hp-zihai-mingzhu",
+      "title": "字海明珠",
+      "year": 1625,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "翁正春"
+    },
+    {
+      "id": "zhengzitong",
+      "title": "正字通",
+      "year": 1627,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "張自烈"
+    },
+    {
+      "id": "hp-ziyun-hebi",
+      "title": "訂正字韻合璧",
+      "year": 1628,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "朱孔陽"
+    },
+    {
+      "id": "hp-chaozong",
+      "title": "海篇朝宗",
+      "year": 1630,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "陳仁錫・譚元春"
+    },
+    {
+      "id": "hp-xingjing",
+      "title": "海篇星鏡",
+      "year": 1630,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "葉向高・朱鼎臣"
+    },
+    {
+      "id": "hp-pianhai-leibian",
+      "title": "篇海類編",
+      "year": 1633,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "題宋濂・屠隆"
+    },
+    {
+      "id": "hp-yujian-sun",
+      "title": "增補音切玉鑑海篇",
+      "alt": [
+        "海篇全鏡"
+      ],
+      "year": 1633,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "孫月峰"
+    },
+    {
+      "id": "hp-dingzheng-pianhai",
+      "title": "重刊訂正篇海",
+      "alt": [
+        "訂正篇海"
+      ],
+      "year": 1634,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "張忻"
+    },
+    {
+      "id": "hp-shizhai",
+      "title": "石齋海篇（海篇群玉）",
+      "alt": [
+        "海篇群玉"
+      ],
+      "year": 1639,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周"
+    },
+    {
+      "id": "hp-tongwen-yuhai",
+      "title": "同文玉海",
+      "year": 1640,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周・陳子龍"
+    },
+    {
+      "id": "hp-xizhao",
+      "title": "海篇犀炤",
+      "year": 1644,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周・鄭尚玄"
+    },
+    {
+      "id": "zihuibu",
+      "title": "字彙補",
+      "year": 1666,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "吳任臣"
+    },
+    {
+      "id": "kangxi",
+      "title": "康熙字典",
+      "year": 1716,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "張玉書・陳廷敬等"
+    },
+    {
+      "id": "hydzd",
+      "title": "漢語大字典",
+      "year": 1990,
+      "period": "Modern",
+      "family": "modern",
+      "entries": 54678
+    },
+    {
+      "id": "zhonghua-zihai",
+      "title": "中華字海",
+      "year": 1994,
+      "period": "Modern",
+      "family": "modern",
+      "author": "冷玉龍・韋一心",
+      "entries": 85568
+    }
+  ],
+  "edges": [
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 12706,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "元",
+          "quote": "《韻》曰：大也。始也。又姓。《左傳》衛大夫元咺。又後魏孝文攺拓㧞爲元氏，望在河南郡也。",
+          "loc": "一"
+        },
+        {
+          "char": "丕",
+          "quote": "《韻》曰：大也。亦姓。《左傳》：晉大夫丕鄭。",
+          "loc": "一"
+        },
+        {
+          "char": "上",
+          "quote": "…。如淳曰：太上，猶天子也。《韻》曰：居也。猶天子也。又時兩切。登也。外也。",
+          "loc": "上"
+        },
+        {
+          "char": "旁",
+          "quote": "《韻》曰：《爾雅》云：二逹謂之岐旁，謂岐道旁出也。古作。",
+          "loc": "上"
+        },
+        {
+          "char": "下",
+          "quote": "…也。《爾雅》曰：下，落也。《韻》曰：賤也。去也。後也。降也。又胡駕切。行下也。《易》曰：以貴下賤。是也。",
+          "loc": "上"
+        },
+        {
+          "char": "王",
+          "quote": "…王。蔡邕獨断云：皇子爲王。《韻》曰：大也。君也。《字林》云：三者，天地人。一貫三爲王，天下所法。又姓。出太原、琅邪，周靈王太子晉之後。北海、陳留，齊王和之後。東海出自姬…",
+          "loc": "王"
+        },
+        {
+          "char": "皇",
+          "quote": "《韻》曰：君也。美也。《說文》作皇，大也。又姓。《左傳》：鄭大夫皇頡。",
+          "loc": "王"
+        },
+        {
+          "char": "閏",
+          "quote": "…》云：閏月，詔王居門終。月《韻》曰：閏，餘也。《易》曰：五歳再閏。《史記》曰：黃帝起消息，正閏餘。《漢書音義》曰：以歳之餘爲閏。",
+          "loc": "王"
+        }
+      ],
+      "note": "Includes abbreviated 《韻》 citations of 《廣韻》 in the Jin edition."
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 4482,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "一",
+          "quote": "於悉切。《說文》曰：惟初太始，道立於一，造分天地，化成萬物。《道德經》云：昔之得一者，天得一以清，地得一以寧，神得一以靈，谷得一以盈，萬物得一以生，侯王得一以爲天下正。…",
+          "loc": "一"
+        },
+        {
+          "char": "天",
+          "quote": "他前切。《說文》曰：天，顚也。至高無上，从一从大。《爾雅》曰：春爲蒼天，夏爲昊天，秋爲旻天，冬爲上天。《詩傳》云：尊而君之則稱皇天，元氣廣大則稱昊天，仁覆閔下則稱旻天，…",
+          "loc": "一"
+        },
+        {
+          "char": "元",
+          "quote": "五袁切。《說文》曰：元，始也。《易》曰：元者，善之長也。《春秋傳》曰：狄人歸其元。元，首也。韓《詩》曰：元，長也。《公羊傳》曰：元年春者何？君之始年也。何休云：變一言元…",
+          "loc": "一"
+        },
+        {
+          "char": "吏",
+          "quote": "力置切。《說文》曰：治人者也。《夏書》曰：天吏逸德，烈于猛火。《周禮》，八則，三曰廢置，以馭其吏。《左氏傳》曰：王使委於三吏。杜預曰：三吏，三公也。《禮記》曰：五官之長…",
+          "loc": "一"
+        },
+        {
+          "char": "𢘑",
+          "quote": "植隣切。伏也。男子賤稱。《說文》曰：正氣爲帝，間氣爲臣。《孝經》說曰：臣者，堅也。唐武后作𢘑。",
+          "loc": "一"
+        },
+        {
+          "char": "平",
+          "quote": "《省集韻》又丘䖍切。《說文》辠也。从干二。一，古文愆字。張林說也。",
+          "loc": "一"
+        },
+        {
+          "char": "良",
+          "quote": "又良奬切。蛧蜽，蟲名。《說文》，蛧蜽，山川之精物也。《國語》曰：木石之怪夔蛧蜽。同作魍魎。",
+          "loc": "一"
+        },
+        {
+          "char": "更",
+          "quote": "又古孟切。易也。攺也。《說文》作㪅。",
+          "loc": "一"
+        }
+      ]
+    },
+    {
+      "citing": "ktb",
+      "cited": "yyp",
+      "kind": "aligned",
+      "tier": "corpus",
+      "count": 2189,
+      "sourceId": "hdic",
+      "note": "Cross-dictionary entry alignment (YYID).",
+      "samples": [
+        {
+          "char": "愇",
+          "quote": "于匪反。恨也。",
+          "loc": "3_005_A61 → Y08000001-1"
+        },
+        {
+          "char": "𢞰",
+          "quote": "眉隕反。多病也。",
+          "loc": "3_005_A62 → Y08000001-2"
+        },
+        {
+          "char": "𢙶",
+          "quote": "古顔反。邪，偽也。",
+          "loc": "3_005_B11 → Y08000002-1"
+        },
+        {
+          "char": "愅",
+          "quote": "公翮反。變也，謹也，戒也。",
+          "loc": "3_005_B12 → Y08000003-1"
+        },
+        {
+          "char": "愬",
+          "quote": "所革反。譖也，驚皃也。",
+          "loc": "3_005_B21 → Y08000004-1"
+        },
+        {
+          "char": "惸",
+          "quote": "仇營反。單也，獨也。",
+          "loc": "3_005_B22 → Y08000006-1"
+        },
+        {
+          "char": "𢥒",
+          "quote": "力高反。功也，度也，病也，對也。",
+          "loc": "3_005_B31 → Y08000009-1"
+        },
+        {
+          "char": "憥",
+          "quote": "",
+          "loc": "3_005_B31-Miyazawa → Y08000009-1"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2039,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "東",
+          "quote": "春方也說文曰動也从日在木中亦東風菜廣州記云陸地生莖赤和肉作羹味如酪香似蘭吳都賦云莫則東風扶留又姓舜七友有東不訾又漢複姓十三氏左傳魯鄉東門襄仲後因氏焉齊有大夫東郭偃又有東…",
+          "loc": "東"
+        },
+        {
+          "char": "涷",
+          "quote": "瀧涷沾漬說文曰水出發鳩山入於河又都貢切",
+          "loc": "東"
+        },
+        {
+          "char": "戎",
+          "quote": "戎狄亦助也說文作𢦦兵也又姓漢宣帝戎婕妤生中山哀王竟如融切九",
+          "loc": "東"
+        },
+        {
+          "char": "融",
+          "quote": "和也朗也說文曰炊气上出也又姓世本云古天子祝融之後以戎切四",
+          "loc": "東"
+        },
+        {
+          "char": "夢",
+          "quote": "說文曰不明也又武仲切",
+          "loc": "東"
+        },
+        {
+          "char": "功",
+          "quote": "功績也說文曰以勞定國曰功又漢複姓何氏姓苑云漢營陵令成功恢禹治水告成功後爲氏俗作㓛",
+          "loc": "東"
+        },
+        {
+          "char": "釭",
+          "quote": "車釭說文曰車轂中鐵也又古雙切",
+          "loc": "東"
+        },
+        {
+          "char": "冡",
+          "quote": "說文覆也",
+          "loc": "東"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "yyp",
+      "kind": "aligned",
+      "tier": "corpus",
+      "count": 2020,
+      "sourceId": "hdic",
+      "note": "Surviving Original Yupian entries aligned to Songben Yupian (SYID).",
+      "samples": [
+        {
+          "char": "愇",
+          "quote": "（前闕）与怨慽同，爲忿恨之恨也。",
+          "loc": "Y08000001-1 → a078b062"
+        },
+        {
+          "char": "𢙶",
+          "quote": "古顔反。《說文》：古文姦字也。姦，私也，邪也，爲也，賊在外也。在女部。タメ",
+          "loc": "Y08000002-1 → a081b103"
+        },
+        {
+          "char": "愅",
+          "quote": "公翮反。《字書》：亦諽字。諽，更也，變也。⿰食力也，謹也，戒也。在言部。",
+          "loc": "Y08000003-1 → a077a066"
+        },
+        {
+          "char": "愬",
+          "quote": "所革反。《周易》：愬〻終吉。王弼曰：處多懼之地故曰愬〻也。《公羊傳》：愬而再拝。何休曰：愬，驚皃也。《說文》：亦𧦡字也。野王案：𧦡，告也…",
+          "loc": "Y08000004-1 → a080b085"
+        },
+        {
+          "char": "惸",
+          "quote": "仇營反。《尚書》：無害惸獨。孔安国曰：惸單也，謂無兄弟也，無子曰獨。《周礼》：凡遠近惸獨老幼之欲有復於上者。《鄭玄》：曰：無兄弟曰惸。《…",
+          "loc": "Y08000006-1 → a078b063"
+        },
+        {
+          "char": "憥",
+          "quote": "力高反。《說文》：古文勞（以下欠）",
+          "loc": "Y08000009-1 → a080b046"
+        },
+        {
+          "char": "話",
+          "quote": "胡快反。《尚書》：乃話民之弗率。孔安国曰：話，善言也。《說文》：合會善言也。《廣雅》：話，調也，謂啁調也。《聲類》：□(訛)言也。",
+          "loc": "Y09101001-1 → a083b022"
+        },
+        {
+          "char": "譮",
+          "quote": "《說文》：籀文，話字也。《聲類》：或儈字也。儈，合儈市也。音古會反。在人部。人部（衍歟）。《字書》：古文爲𦧵字，在舌部也。",
+          "loc": "Y09101001-2 → a083b024"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 1339,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "一",
+          "quote": "於逸切。《說文》曰：惟初太始、道立於一、造分天地、化成萬物。《道德經》云：昔之得一者、天得一以清、地得一以寧、神得一以靈、谷得一以盈、萬物得一以生、侯王得一以爲天下正。…",
+          "loc": "a005a101"
+        },
+        {
+          "char": "天",
+          "quote": "他前切。《說文》曰：天顚也、至高無上、从一大。《爾雅》曰：春爲蒼天、夏爲昊天、秋爲旻天、冬爲上天。《詩傳》云：尊而君之則稱皇天、元氣廣大則稱昊天、仁覆閔下則稱旻天、自上…",
+          "loc": "a005b012"
+        },
+        {
+          "char": "元",
+          "quote": "五袁切。《說文》曰：元始也。《易》曰：元者善之長也。《春秋傳》曰：狄人歸其元元首也。《韓詩》曰：元長也。《公羊傳》曰：元年春者何君之始年也。何休云：變一言元元者氣也。《…",
+          "loc": "a005b053"
+        },
+        {
+          "char": "吏",
+          "quote": "力致切。《說文》曰：治人者也。《夏書》曰：天吏逸德烈于猛火。《周禮》：八則、三曰廢置以馭其吏。《左氏傳》曰：王使委於三吏。杜預曰：三吏三公也。《禮記》曰：五官之長、曰伯…",
+          "loc": "a005b072"
+        },
+        {
+          "char": "上",
+          "quote": "市讓切。《說文》云：高也。又居也。《易》曰：本乎天者親上。《虞書》曰：正月上日。孔安國曰：上日朔日也。《老子》曰：太上下知有之。王弼曰：太上大人也。《漢書》云：望於太上…",
+          "loc": "a005b101"
+        },
+        {
+          "char": "帝",
+          "quote": "丁計切。《說文》云：諦也、王天下之號也。《爾雅》曰：君也。《白虎通》曰：德合天者稱帝。《商書》云：惟皇上帝。孔安國曰：上帝天帝也。《周禮》曰：兆五帝於四郊。鄭玄曰：五帝…",
+          "loc": "a006a012"
+        },
+        {
+          "char": "旁",
+          "quote": "步郎切。旁猶側也、邊也、非一方也。《說文》作㫄、溥也。",
+          "loc": "a006a032"
+        },
+        {
+          "char": "下",
+          "quote": "…：化成天下下者對上之稱也。《說文》曰：底也。《詩》云：下武維周。《箋》云：下猶後也。《禮記》曰：揖讓而升下而飲。鄭玄曰：下降也。杜預注《左傳》云：下猶賤也。《爾雅》曰：…",
+          "loc": "a006a044"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 1116,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "𢞰",
+          "quote": "眉隕反。《說文》：古文閔字也。閔，病也。存門部。",
+          "loc": "Y08000001-2"
+        },
+        {
+          "char": "𢙶",
+          "quote": "古顔反。《說文》：古文姦字也。姦，私也，邪也，爲也，賊在外也。在女部。タメ",
+          "loc": "Y08000002-1"
+        },
+        {
+          "char": "愬",
+          "quote": "所革反。《周易》：愬〻終吉。王弼曰：處多懼之地故曰愬〻也。《公羊傳》：愬而再拝。何休曰：愬，驚皃也。《說文》：亦𧦡字也。野王案：𧦡，告也，𧫭也。又音蘇故反。在言部。ナリ",
+          "loc": "Y08000004-1"
+        },
+        {
+          "char": "憥",
+          "quote": "力高反。《說文》：古文勞（以下欠）",
+          "loc": "Y08000009-1"
+        },
+        {
+          "char": "話",
+          "quote": "胡快反。《尚書》：乃話民之弗率。孔安国曰：話，善言也。《說文》：合會善言也。《廣雅》：話，調也，謂啁調也。《聲類》：□(訛)言也。",
+          "loc": "Y09101001-1"
+        },
+        {
+          "char": "譮",
+          "quote": "《說文》：籀文，話字也。《聲類》：或儈字也。儈，合儈市也。音古會反。在人部。人部（衍歟）。《字書》：古文爲𦧵字，在舌部也。",
+          "loc": "Y09101001-2"
+        },
+        {
+          "char": "謙",
+          "quote": "…德。賈逵曰：謙々猶小々也。《說文》：謙，敬也。《倉頡篇》：謙，虛也。",
+          "loc": "Y09101006-1"
+        },
+        {
+          "char": "誐",
+          "quote": "魚何反。《說文》：喜善也。",
+          "loc": "Y09101009-1"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 1012,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "天",
+          "quote": "…顚也。至高無上，从一从大。《爾雅》曰：春爲蒼天，夏爲昊天，秋爲旻天，冬爲上天。《詩傳》云：尊而君之則稱皇天，元氣廣大則稱昊天，仁覆閔下則稱旻天，自上降監則稱上天，據逺視…",
+          "loc": "一"
+        },
+        {
+          "char": "平",
+          "quote": "又北萌切。《爾雅》云：使也。又從也。同作拼。",
+          "loc": "一"
+        },
+        {
+          "char": "𠄵",
+          "quote": "胡登切。常也。乆也。亦州名。春秋時鮮虞國地。漢爲恒山郡。周武帝置恒州，因山以爲名。《爾雅》曰：恒山爲北嶽。同作。恒，古文。",
+          "loc": "一"
+        },
+        {
+          "char": "丣",
+          "quote": "莫飽切。辰名。《爾雅》曰：太歳在卯曰單閼。篆文。",
+          "loc": "一"
+        },
+        {
+          "char": "帝",
+          "quote": "…》云：諦也。王天下之號也。《爾雅》曰：君也。《白虎通》曰：德合天者稱帝。商《書》云：惟皇上帝。孔安國曰：上帝，天帝也。《周禮》曰：兆五帝於四郊。鄭玄曰：五帝，蒼曰靈威仰…",
+          "loc": "上"
+        },
+        {
+          "char": "旁",
+          "quote": "《韻》曰：《爾雅》云：二逹謂之岐旁，謂岐道旁出也。古作。",
+          "loc": "上"
+        },
+        {
+          "char": "下",
+          "quote": "…注《左傳》云：下，猶賤也。《爾雅》曰：下，落也。《韻》曰：賤也。去也。後也。降也。又胡駕切。行下也。《易》曰：以貴下賤。是也。",
+          "loc": "上"
+        },
+        {
+          "char": "皇",
+          "quote": "胡光切。大也。匡也。《爾雅》云君也。《論語》曰：皇皇后帝。注：謂大大天帝也。《儀禮》，賔入門，皇自莊盛也。",
+          "loc": "王"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "guangya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 758,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "珊",
+          "quote": "《韻》又《廣雅》曰：珊瑚，珠也。",
+          "loc": "玉"
+        },
+        {
+          "char": "珸",
+          "quote": "五胡切。《廣雅》云：石次玉者，亦山名，出利金。《尸子》云：琨珸之金。《韻》曰：琨珸，美石也。同作㻍。",
+          "loc": "玉"
+        },
+        {
+          "char": "瑕",
+          "quote": "胡加切。《詩傳》云：瑕，過也。《廣雅》云：瑕，裂穢也。鄭玄曰：瑕，玉之病也。",
+          "loc": "玉"
+        },
+        {
+          "char": "瑊",
+          "quote": "《韻》又職深切。《廣雅》曰：瑊，石次玉也。郭璞曰：瑊，似玉之石。司馬相如《子虚賦》曰：其石則瑊玄礪。",
+          "loc": "玉"
+        },
+        {
+          "char": "瑹",
+          "quote": "傷魚切。《廣雅》云：瑹班，並笏也。又本作荼，並美玉。又他胡切。美玉名。案《禮記注》云：笏也。",
+          "loc": "玉"
+        },
+        {
+          "char": "璺",
+          "quote": "亡運切。《方言》云秦晉器破而未離謂之璺。《廣雅》云裂也。",
+          "loc": "玉"
+        },
+        {
+          "char": "瓐",
+          "quote": "力胡切。《博雅》云：碧玉也。",
+          "loc": "玉"
+        },
+        {
+          "char": "瓏",
+          "quote": "力丁切。《廣雅》曰：玉名。《說文》曰：巫，以玉事神也。与靈同。《大戴禮》，陽氣爲精，隂氣爲靈。靈，祐也。",
+          "loc": "玉"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 503,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "𧓕",
+          "quote": "蛞𧓕科斗蟲也案爾雅曰科斗活東郭璞云蝦蟆子也字俗從䖵",
+          "loc": "東"
+        },
+        {
+          "char": "鮦",
+          "quote": "爾雅云鰹大鮦又直冢直柳二切",
+          "loc": "東"
+        },
+        {
+          "char": "蟲",
+          "quote": "爾雅曰有足曰蟲無足曰豸又姓漢功臣表有曲成侯蟲達直弓切七",
+          "loc": "東"
+        },
+        {
+          "char": "爞",
+          "quote": "爾雅云爞爞炎炎熏也",
+          "loc": "東"
+        },
+        {
+          "char": "楓",
+          "quote": "木名子可爲式爾雅云楓有脂而香孫炎云欇欇生江上有奇生枝高三四尺生毛一名楓子天旱以泥泥之即雨山海經曰黃帝殺蚩尤棄其桎梏變爲楓木脂入地千年化爲虎魄",
+          "loc": "東"
+        },
+        {
+          "char": "蒙",
+          "quote": "覆也奄也爾雅釋草曰蒙王女也莫紅切二十七",
+          "loc": "東"
+        },
+        {
+          "char": "罞",
+          "quote": "爾雅曰麋罟謂之罞",
+          "loc": "東"
+        },
+        {
+          "char": "髳",
+          "quote": "爾雅釋詁曰覭髳茀離也",
+          "loc": "東"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "guangya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 389,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "話",
+          "quote": "胡快反。《尚書》：乃話民之弗率。孔安国曰：話，善言也。《說文》：合會善言也。《廣雅》：話，調也，謂啁調也。《聲類》：□(訛)言也。",
+          "loc": "Y09101001-1"
+        },
+        {
+          "char": "警",
+          "quote": "…衆也。鄭玄曰：警，猶起也。《廣雅》：驚〻不安也。或為儆字，在人部也。チョク",
+          "loc": "Y09101003-2"
+        },
+        {
+          "char": "誧",
+          "quote": "布徒澤古二反。《說文》：誧大也。一曰：人相助也。《廣雅》：誧謀也。誧諫也。",
+          "loc": "Y09101014-1"
+        },
+        {
+          "char": "設",
+          "quote": "…必設以此。賈逵曰：設許也。《廣雅》：設合也。",
+          "loc": "Y09101015-1"
+        },
+        {
+          "char": "護",
+          "quote": "…視也。《蒼頡篇》：護辨也。《廣雅》：護助也，樂名大護。《字書》：爲頀子(字)，在音〻部。",
+          "loc": "Y09101016-1"
+        },
+        {
+          "char": "託",
+          "quote": "他各反。《公羊傳》：託不得已，何休曰：因託以也，《論語》：可以託六尺之孤，野王案《方言》：託寄也，凡寄爲託，《廣雅》：託依也，託累也。或爲佗字在人部。",
+          "loc": "Y09101020-1"
+        },
+        {
+          "char": "謳",
+          "quote": "於侯切。《左氏傳》：謳者乃止，野王案《說文》：謳齊歌也，孟子綿駒處於高唐而齊右善謳是也，《廣雅》：謳喜也，《埤蒼》：或爲嘔字在口部，《字書》：爲慪字在心部。",
+          "loc": "Y09101027-1"
+        },
+        {
+          "char": "𧦝",
+          "quote": "虎都反。《儀礼》：太祝𧦝佐食。鄭玄曰：𧦝，猶命也。《說文》：𧦝，召也。野王案，謂也。《方言》：或呼爲釣格是也。《廣雅》：詩鳴也。今亦爲呼字，在口部。",
+          "loc": "Y09101031-1"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 353,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "愅",
+          "quote": "公翮反。《字書》：亦諽字。諽，更也，變也。⿰食力也，謹也，戒也。在言部。",
+          "loc": "Y08000003-1"
+        },
+        {
+          "char": "惸",
+          "quote": "…《鄭玄》：曰：無兄弟曰惸。《字書》：亦煢字。煢〻，無所依也。在卂部。或為嬛字。（以下欠）",
+          "loc": "Y08000006-1"
+        },
+        {
+          "char": "譮",
+          "quote": "《說文》：籀文，話字也。《聲類》：或儈字也。儈，合儈市也。音古會反。在人部。人部（衍歟）。《字書》：古文爲𦧵字，在舌部也。",
+          "loc": "Y09101001-2"
+        },
+        {
+          "char": "詷",
+          "quote": "徒貢反。《說文》：共同也，一曰譀也。《倉頡篇》：蒼會也，亦詷也。《聲類》：又儈也。《字書》：謥，詷也。",
+          "loc": "Y09101013-1"
+        },
+        {
+          "char": "護",
+          "quote": "…廣雅》：護助也，樂名大護。《字書》：爲頀子(字)，在音〻部。",
+          "loc": "Y09101016-1"
+        },
+        {
+          "char": "謳",
+          "quote": "於侯切。《左氏傳》：謳者乃止，野王案《說文》：謳齊歌也，孟子綿駒處於高唐而齊右善謳是也，《廣雅》：謳喜也，《埤蒼》：或爲嘔字在口部，《字書》：爲慪字在心部。",
+          "loc": "Y09101027-1"
+        },
+        {
+          "char": "訝",
+          "quote": "…聲類》：亦為迓字，在辵部，《字書》：或爲捂字，在手部，車冈名訝爲枒字，在木部也。",
+          "loc": "Y09101033-1"
+        },
+        {
+          "char": "諎",
+          "quote": "壯百反。《考工記》：鍾侈則諎。鄭玄曰：諎〻然大外聲也。《說文》：大聲也。或爲唶字也，在口部。《字書》：或爲咋字，口部之(!)。",
+          "loc": "Y09101049-1"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 281,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "珇",
+          "quote": "作土切。《方言》曰：珇，好也。美也。《說文》云：琮，玉之瑑。",
+          "loc": "玉"
+        },
+        {
+          "char": "璺",
+          "quote": "亡運切。《方言》云秦晉器破而未離謂之璺。《廣雅》云裂也。",
+          "loc": "玉"
+        },
+        {
+          "char": "亘",
+          "quote": "《韻》又古鄧切。通也。遍也。竟也。出《方言》。",
+          "loc": "二"
+        },
+        {
+          "char": "𢿆",
+          "quote": "相恚切。《方言》云：楚人問凶吉。",
+          "loc": "示"
+        },
+        {
+          "char": "坻",
+          "quote": "直尼切。水中可居曰坻。《方言》云：坻，場也。梁宋間蚍蜉犂䑕之場謂之坻。《韻》曰：小渚，俗从𢆰。餘同。",
+          "loc": "土"
+        },
+        {
+          "char": "埌",
+          "quote": "來宕切。《方言》：秦、晉或謂冢曰埌。",
+          "loc": "土"
+        },
+        {
+          "char": "培",
+          "quote": "…也。隨也。重也。又蒲口切。《方言》云：冢或謂之培。《韻》曰：培塿，小阜。或作㟝《韻》又芳杯切。瓦未燒也。又蒲來切。封也。又縛謀切。闕。人名。魯有申培公。",
+          "loc": "土"
+        },
+        {
+          "char": "埰",
+          "quote": "七代切。《方言》曰：冢，或謂之埰。郭璞曰：古者卿大夫有采地，死葬之，因名也。",
+          "loc": "土"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "yupian-tradition",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 277,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "雱",
+          "quote": "《玉篇》古文旁字。",
+          "loc": "上"
+        },
+        {
+          "char": "皇",
+          "quote": "《玉篇》古文同上。",
+          "loc": "王"
+        },
+        {
+          "char": "珵",
+          "quote": "《玉篇》，美玉也。珵，六寸。光，白輝。",
+          "loc": "玉"
+        },
+        {
+          "char": "璠",
+          "quote": "又孚袁切。璠璵，玉名。又《玉篇》，美玉皃。",
+          "loc": "玉"
+        },
+        {
+          "char": "示",
+          "quote": "…者，語也。以事告人曰示也。《玉篇》：時至切。《韻》：又巨支切。地祇神也。同作祇。又市之切。姓也。晉有示眯明。",
+          "loc": "示"
+        },
+        {
+          "char": "禑",
+          "quote": "又音呉。福也。上《省韻》切。下《玉篇》切。",
+          "loc": "示"
+        },
+        {
+          "char": "圭",
+          "quote": "《玉篇》云：應劭曰：圭，自然之形，隂陽之始，瑞玉也。",
+          "loc": "土"
+        },
+        {
+          "char": "均",
+          "quote": "《玉篇》，居迍切。平也。等也。徧也。周礼曰：均其稍食。注云：均，猶調度也。董仲舒曰：五帝之學曰成均。又燕、齊之北，賦歛平曰均。",
+          "loc": "土"
+        }
+      ]
+    },
+    {
+      "citing": "longkan",
+      "cited": "yupian-tradition",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 272,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "鏒",
+          "quote": "《玉篇》七南、色咸二反。𨬒〻，馬串䥫也，又思感反。",
+          "loc": "金"
+        },
+        {
+          "char": "鈹",
+          "quote": "普皮反。說文：大針也。《玉篇》：刀也。",
+          "loc": "金"
+        },
+        {
+          "char": "鈝",
+          "quote": "同《玉篇》，于今反在呪中。",
+          "loc": "金"
+        },
+        {
+          "char": "𬫌",
+          "quote": "二正。《玉篇》：昌氏反。釡也，又甑也。下又音移。方言云：甑也。三。",
+          "loc": "金"
+        },
+        {
+          "char": "䤰",
+          "quote": "《玉篇》乎鈞反。香嚴音熒，治噐也。二。",
+          "loc": "金"
+        },
+        {
+          "char": "𨮒",
+          "quote": "武鄧反。《玉篇》：鐶也。",
+          "loc": "金"
+        },
+        {
+          "char": "銏",
+          "quote": "《玉篇》所諌反。䥫廷也。又應法師音山卓反。𨥨〻也。",
+          "loc": "金"
+        },
+        {
+          "char": "釙",
+          "quote": "疋角反。金〻也。出《玉篇》。",
+          "loc": "金"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 248,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "諈",
+          "quote": "竹恚反。《尓雅》：諈諉，累□。郭璞曰：以事相属累為諈也。",
+          "loc": "Y09101002-1"
+        },
+        {
+          "char": "謐",
+          "quote": "莫橘反。《尓雅》：謐，靜也，昚也。野王案：《韓詩》：賀以謐我〻是。",
+          "loc": "Y09101005-1"
+        },
+        {
+          "char": "訝",
+          "quote": "…以待賓客，鄭玄曰：訝迎也，《爾雅》：亦云，郭璞曰：《公羊傳》：破者訝詖者御是也，《聲類》：亦為迓字，在辵部，《字書》：或爲捂字，在手部，車冈名訝爲枒字，在木部也。",
+          "loc": "Y09101033-1"
+        },
+        {
+          "char": "讎",
+          "quote": "…必讎焉，杜預曰：讎，對也，《爾雅》：匹也，郭璞曰：讎，猶疇也，《漢書》：酒輒讎數倍，《音義》：曰：讎，亦售也，又曰以考星度未能讎也，鄭眾曰：相應曰售，劉向《別錄》：讎，…",
+          "loc": "Y09101039-3"
+        },
+        {
+          "char": "諼",
+          "quote": "許爰反。《公羊傳》：其言救江河爲諼也，何休曰：諼，作也，《毛詩》：終不可諼兮，傳曰：諼，忘也，《爾雅》：有斐君子終不可諼兮，道盛至善民之不能忘也，郭璞曰：言常思念之。",
+          "loc": "Y09101055-1"
+        },
+        {
+          "char": "詒",
+          "quote": "…厥子孫。孔安国曰：詒遺也。《尓雅》：亦云。郭璞曰：謂相歸遺也。《毛詩》：詒尓孫謀。《箋》：云：詒傳也。《韓詩》：縱我不往，子寧不詒音。詒寄也，曾不寄問也。《說文》：一曰…",
+          "loc": "Y09101062-2"
+        },
+        {
+          "char": "誑",
+          "quote": "…是我誑吾兄。杜預曰：誑欺。《尓雅》：侜張誑。郭璞曰：《書》：云無或侜張為眩，〻欺誑人也。《聲類》：或為㤮字。在心部。",
+          "loc": "Y09101065-2"
+        },
+        {
+          "char": "誃",
+          "quote": "舒紙直移二反。《尓雅》：誃離也。《說文》：分離也。周景王作洛陽誃臺。《聲類》：離別也。",
+          "loc": "Y09101079-2"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "shiming",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 199,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "天",
+          "quote": "…，七爲減，八爲沈，九爲成。《釋名》曰：天，豫司兖冀以舌腹言之，天顯也。在上高顯也。青徐以舌頭言之，天坦也。坦高而逺也也。",
+          "loc": "一"
+        },
+        {
+          "char": "珞",
+          "quote": "《韻》又郎擊切。《釋名》曰：小石曰礫。同作礫。",
+          "loc": "玉"
+        },
+        {
+          "char": "琵",
+          "quote": "上房脂切。下蒲巴切。《釋名》：推手爲琵，引手爲琶，取其鼔時以爲之名也。",
+          "loc": "玨"
+        },
+        {
+          "char": "礼",
+          "quote": "盧啓切。《說文》曰：履，也。所以事神致福也。《釋名》曰：《禮》，體也。得其事體也。",
+          "loc": "示"
+        },
+        {
+          "char": "土",
+          "quote": "《韻》曰：《釋名》云：土，吐也。吐万物也。文《字指》㱕無㸃。",
+          "loc": "土"
+        },
+        {
+          "char": "坐",
+          "quote": "疾果、疾臥二切。《公羊傳》曰：食必坐二子於其側，幸曰坐。《說文》作𡋲，字韻，疾果切。《釋名》曰：坐，挫也。骨節挫屈也。",
+          "loc": "土"
+        },
+        {
+          "char": "坃",
+          "quote": "況袁切。《說文》作壎，樂器也。以土爲之，六孔。《釋名》曰：塤，喧也。聲濁喧喧然。丗夲曰：暴辛公作塤。",
+          "loc": "土"
+        },
+        {
+          "char": "塚",
+          "quote": "知壠切。塚，墓也。《韻》曰：天也。《周禮》天官冢宰。《說文》曰：高，積也。《釋名》曰：冢，腫也。象山頂之高腫起。同作冢。",
+          "loc": "土"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 190,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "天",
+          "quote": "…天顚也、至高無上、从一大。《爾雅》曰：春爲蒼天、夏爲昊天、秋爲旻天、冬爲上天。《詩傳》云：尊而君之則稱皇天、元氣廣大則稱昊天、仁覆閔下則稱旻天、自上降監則稱上天、據遠視…",
+          "loc": "a005b012"
+        },
+        {
+          "char": "帝",
+          "quote": "…》云：諦也、王天下之號也。《爾雅》曰：君也。《白虎通》曰：德合天者稱帝。《商書》云：惟皇上帝。孔安國曰：上帝天帝也。《周禮》曰：兆五帝於四郊。鄭玄曰：五帝、蒼曰靈威仰、…",
+          "loc": "a006a012"
+        },
+        {
+          "char": "下",
+          "quote": "…預注《左傳》云：下猶賤也。《爾雅》曰：下落也。又何稼切。行下也。《易》曰：以貴下賤是也。",
+          "loc": "a006a044"
+        },
+        {
+          "char": "神",
+          "quote": "…之精氣曰神、隂之精氣曰靈。《爾雅》云：神重也、治也、愼也。《廣雅》云：神弘也。",
+          "loc": "a006a082"
+        },
+        {
+          "char": "祀",
+          "quote": "徐里切。《周書》：八政三曰祀。《爾雅》云：祭也。又年也。",
+          "loc": "a006b022"
+        },
+        {
+          "char": "祡",
+          "quote": "仕佳切。《說文》云：燒祡樊燎以祭天神。亦作柴。《爾雅》曰：祭天曰燔柴。",
+          "loc": "a006b032"
+        },
+        {
+          "char": "禷",
+          "quote": "力季切。祭也。《爾雅》曰：是禷是禡師祭也。或作𦝭。",
+          "loc": "a006b101"
+        },
+        {
+          "char": "皇",
+          "quote": "胡光切。大也、匡也。《爾雅》云：君也。《論語》曰：皇皇后帝。注謂大夫帝也。《儀禮》：賔入門皇自莊盛也。",
+          "loc": "a008a052"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "picang",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 189,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "謳",
+          "quote": "於侯切。《左氏傳》：謳者乃止，野王案《說文》：謳齊歌也，孟子綿駒處於高唐而齊右善謳是也，《廣雅》：謳喜也，《埤蒼》：或爲嘔字在口部，《字書》：爲慪字在心部。",
+          "loc": "Y09101027-1"
+        },
+        {
+          "char": "詉",
+          "quote": "女加。《埤蒼》：譇詉，言不解也。野王案：《方言》：即謰謱也。爲拏字在手部也。",
+          "loc": "Y09101058-2"
+        },
+        {
+          "char": "謧",
+          "quote": "力支力池二反。《方言》：謧拖，欺慢之語也，楚郢以南，東楊之郊通語也。郭璞曰：亦中国相輕易蚩弄之言也。《說文》：謧忚多言也。《埤蒼》：為㦒字。在心部。",
+          "loc": "Y09101087-1"
+        },
+        {
+          "char": "𧮑",
+          "quote": "徒闔反。《說文》：𧮑嗑也。《埤蒼》：𧮑嗑妄言也。",
+          "loc": "Y09101130-2"
+        },
+        {
+          "char": "讘",
+          "quote": "之涉反。《說文》：讘〻多言也。河東有狐讘縣。《埤蒼》：或爲囁字，在口部也。",
+          "loc": "Y09101135-1"
+        },
+        {
+          "char": "註",
+          "quote": "之喩反。《方言》：南楚或謂嗹嘍曰支註。《廣雅》：註疏，註識。《埤蒼》：註解。今並爲注字，在水部也。",
+          "loc": "Y09101196-1"
+        },
+        {
+          "char": "䛳",
+          "quote": "…曰：相阿為者所以致誣䛳也。《埤蒼》：䛳匿也。《說文》：為㛪。在女部。",
+          "loc": "Y09101197-1"
+        },
+        {
+          "char": "詅",
+          "quote": "旅政反。《廣雅》：詅賣也。《埤蒼》：詅𧗳也。",
+          "loc": "Y09101207-1"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 177,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "天",
+          "quote": "丁公《集韻》又鐵因切。",
+          "loc": "一"
+        },
+        {
+          "char": "壏",
+          "quote": "丁公《集韻》又虎覧切。",
+          "loc": "土"
+        },
+        {
+          "char": "那",
+          "quote": "丁公《集韻》又那含切。",
+          "loc": "邑"
+        },
+        {
+          "char": "郅",
+          "quote": "丁公《集韻》又激質切。",
+          "loc": "邑"
+        },
+        {
+          "char": "䣟",
+          "quote": "丁公《集韻》又他計切。",
+          "loc": "邑"
+        },
+        {
+          "char": "田",
+          "quote": "丁公《集韻》又地因切。",
+          "loc": "田"
+        },
+        {
+          "char": "黇",
+          "quote": "丁公省《集韻》又知廉切。",
+          "loc": "黃"
+        },
+        {
+          "char": "㑥",
+          "quote": "丁公《集韻》又夷益切。从𡱿悞。",
+          "loc": "人"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "shenglei",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 171,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "話",
+          "quote": "胡快反。《尚書》：乃話民之弗率。孔安国曰：話，善言也。《說文》：合會善言也。《廣雅》：話，調也，謂啁調也。《聲類》：□(訛)言也。",
+          "loc": "Y09101001-1"
+        },
+        {
+          "char": "譮",
+          "quote": "《說文》：籀文，話字也。《聲類》：或儈字也。儈，合儈市也。音古會反。在人部。人部（衍歟）。《字書》：古文爲𦧵字，在舌部也。",
+          "loc": "Y09101001-2"
+        },
+        {
+          "char": "詷",
+          "quote": "徒貢反。《說文》：共同也，一曰譀也。《倉頡篇》：蒼會也，亦詷也。《聲類》：又儈也。《字書》：謥，詷也。",
+          "loc": "Y09101013-1"
+        },
+        {
+          "char": "諰",
+          "quote": "思理反。《說文》：思之意也。《倉頡篇》：言且思之。《聲類》：知之也。",
+          "loc": "Y09101014-2"
+        },
+        {
+          "char": "䜋",
+          "quote": "胡退反。《說文》：中正也。《司馬法》：曰：師多則民䜋。〻(䜋)之〻(䜋)止是也。《蒼頡篇》：䜋譯也。《聲類》：相勘也。",
+          "loc": "Y09101019-1"
+        },
+        {
+          "char": "記",
+          "quote": "…礼書也，《說文》：記疏也。《聲類》：古文爲近字在斤部也。",
+          "loc": "Y09101021-1"
+        },
+        {
+          "char": "訝",
+          "quote": "…羊傳》：破者訝詖者御是也，《聲類》：亦為迓字，在辵部，《字書》：或爲捂字，在手部，車冈名訝爲枒字，在木部也。",
+          "loc": "Y09101033-1"
+        },
+        {
+          "char": "諐",
+          "quote": "…籀文字，篆文為愆字在心部，《聲類》：或爲𨔃字在辵部，或爲辛字在辛部也。",
+          "loc": "Y09101044-1"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 164,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "護",
+          "quote": "…瘻，啄木護齲，則護亦治也。《方言》：挾護也。郭璞曰：挾持護之也。《漢書》：以吏事護高祖。野王案：護救視也。《蒼頡篇》：護辨也。《廣雅》：護助也，樂名大護。《字書》：爲頀…",
+          "loc": "Y09101016-1"
+        },
+        {
+          "char": "託",
+          "quote": "他各反。《公羊傳》：託不得已，何休曰：因託以也，《論語》：可以託六尺之孤，野王案《方言》：託寄也，凡寄爲託，《廣雅》：託依也，託累也。或爲佗字在人部。",
+          "loc": "Y09101020-1"
+        },
+        {
+          "char": "𧦝",
+          "quote": "虎都反。《儀礼》：太祝𧦝佐食。鄭玄曰：𧦝，猶命也。《說文》：𧦝，召也。野王案，謂也。《方言》：或呼爲釣格是也。《廣雅》：詩鳴也。今亦爲呼字，在口部。",
+          "loc": "Y09101031-1"
+        },
+        {
+          "char": "譟",
+          "quote": "桑到反。《周礼》：車徒皆譟，鄭玄曰：譟，讙也，《方言》：譟，音也，《說文》：擾也，《廣雅》：鳴也，《聲類》：群呼煩擾耳也。",
+          "loc": "Y09101050-1"
+        },
+        {
+          "char": "詉",
+          "quote": "女加。《埤蒼》：譇詉，言不解也。野王案：《方言》：即謰謱也。爲拏字在手部也。",
+          "loc": "Y09101058-2"
+        },
+        {
+          "char": "謾",
+          "quote": "馬諫馬姦二反。《莊子》：僻陋謾誕。野王案：《說文》：謾欺也。《方言》：秦晉謂慧為謾。郭璞曰：言詑謾也。又曰謾怠懼也，燕代之間曰謾，怠也。",
+          "loc": "Y09101059-2"
+        },
+        {
+          "char": "謰",
+          "quote": "旅剪反。《方言》：謰謱拏也，南楚曰謰謱。郭璞曰：言譇拏也。《字書》：或爲嗹字，在口部也。",
+          "loc": "Y09101061-1"
+        },
+        {
+          "char": "誣",
+          "quote": "…誣。鄭玄曰：於事不信曰誣。《方言》：誣䛳與也。呉越曰誣，荊齊曰䛳，與秦晉言何與也。郭璞曰：相何為者所以致誣䛳也。《說文》：加言也。",
+          "loc": "Y09101069-1"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "zilin",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 151,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "王",
+          "quote": "…王。《韻》曰：大也。君也。《字林》云：三者，天地人。一貫三爲王，天下所法。又姓。出太原、琅邪，周靈王太子晉之後。北海、陳留，齊王和之後。東海出自姬姓。高平、京兆，魏信陵…",
+          "loc": "王"
+        },
+        {
+          "char": "璷",
+          "quote": "力居切。《字林》云：玉名。",
+          "loc": "玉"
+        },
+        {
+          "char": "坾",
+          "quote": "直吕切。《字林》曰：塵也。《韻》曰：積塵。",
+          "loc": "土"
+        },
+        {
+          "char": "郰",
+          "quote": "側尤切。《說文》云：魯下邑，孔子之郷。《論語》作鄹字《韻》又辝纂切。《字林》云：亭名，在新豐。",
+          "loc": "邑"
+        },
+        {
+          "char": "鄹",
+          "quote": "《韻》又辝纂切。《字林》云：亭名，在新豐。",
+          "loc": "邑"
+        },
+        {
+          "char": "㑃",
+          "quote": "於教切。很也。戾也。出《字林》。",
+          "loc": "人"
+        },
+        {
+          "char": "𠇰",
+          "quote": "無販切。萬舞《字林》云：萬，蟲名，古文。",
+          "loc": "人"
+        },
+        {
+          "char": "侈",
+          "quote": "尺氏切。《書》曰：禄弗期侈。侈，泰也。《韻》又大也。奢也。《韻》又施是切。大也。一曰鍾形中央約。又充豉切。《字林》：汏也。",
+          "loc": "人"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "cangjiepian",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 149,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "詡",
+          "quote": "…詡謂慜而有勇，若齊國佐也。《蒼頡篇》：詡和也，恤人者也。《說文》：人語也。",
+          "loc": "Y09101010-1"
+        },
+        {
+          "char": "護",
+          "quote": "…護高祖。野王案：護救視也。《蒼頡篇》：護辨也。《廣雅》：護助也，樂名大護。《字書》：爲頀子(字)，在音〻部。",
+          "loc": "Y09101016-1"
+        },
+        {
+          "char": "䜋",
+          "quote": "胡退反。《說文》：中正也。《司馬法》：曰：師多則民䜋。〻(䜋)之〻(䜋)止是也。《蒼頡篇》：䜋譯也。《聲類》：相勘也。",
+          "loc": "Y09101019-1"
+        },
+        {
+          "char": "詣",
+          "quote": "魚計反。《史記》：乘傳詣洛陽。野王案：詣，到也。《蒼頡篇》：詣，至也。《說文》：候至也。",
+          "loc": "Y09101034-1"
+        },
+        {
+          "char": "譥",
+          "quote": "古弔反。《說文》：痛呼也。《蒼頡篇》：大呼也。野王案：此亦与噭字同，在口部。或爲嘂字，在㗊部。《漢書》：及譤者爲之則苟鉤鈲析辞而已。晉灼曰：此譤字。",
+          "loc": "Y09101046-1"
+        },
+        {
+          "char": "譊",
+          "quote": "狃交反。歸藏求息得酒，言語譊〻。野王案：譊〻猶讙呼也。《莊子》：奚以夫譊〻為乎是也。《說文》：恚呼。《蒼頡篇》：訟聲也。《廣雅》：譊鳴。亦与呶字同，在口部也。",
+          "loc": "Y09101048-1"
+        },
+        {
+          "char": "譇",
+          "quote": "丑加傷加二反。《說文》：譇拏羞窮也。《蒼頡篇》：詐，謣也。",
+          "loc": "Y09101057-1"
+        },
+        {
+          "char": "譺",
+          "quote": "魚記反。《說文》：譺咍也。《蒼頡篇》：譺欺也。《廣雅》：譺調也。野王案：相啁調也。",
+          "loc": "Y09101065-1"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "shiming",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 142,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "弓",
+          "quote": "弓矢釋名曰弓穹也張之穹穹然也其末曰簫又謂之弭以骨爲之滑弭弭也中央田弣弣撫也人所撫持也簫弣之聞曰淵淵宛也言曲宛然也世本曰黃帝臣揮作弓墨子曰羿作弓孫子曰倕作弓又姓魯大夫叔弓…",
+          "loc": "東"
+        },
+        {
+          "char": "箜",
+          "quote": "箜篌樂器釋名云師延所作靡靡之音出桑閒濮上續漢書云靈帝胡服作箜篌也",
+          "loc": "東"
+        },
+        {
+          "char": "聾",
+          "quote": "耳聾左傳云不聽五聲之和曰聾釋名曰聾籠也如在蒙籠之內不可察也",
+          "loc": "東"
+        },
+        {
+          "char": "窻",
+          "quote": "說文作窗通孔也釋名曰窻聰也於內見外之聰明也",
+          "loc": "江"
+        },
+        {
+          "char": "幢",
+          "quote": "旛幢釋名曰幢幢也其皃幢幢然也宅江切六",
+          "loc": "江"
+        },
+        {
+          "char": "碑",
+          "quote": "釋名曰本葬時所設臣子追述君父之功美以書其上",
+          "loc": "支"
+        },
+        {
+          "char": "皮",
+          "quote": "皮膚也釋名曰皮被也被覆體也亦姓出下邳符羈切六",
+          "loc": "支"
+        },
+        {
+          "char": "脾",
+          "quote": "說文曰土藏也釋名曰脾裨也在胃下裨助胃氣主化榖也",
+          "loc": "支"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "zilin",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 118,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "烔",
+          "quote": "熱氣烔烔出字林",
+          "loc": "東"
+        },
+        {
+          "char": "烘",
+          "quote": "字林云燎也又呼紅切",
+          "loc": "東"
+        },
+        {
+          "char": "谾",
+          "quote": "谷空皃出字林",
+          "loc": "東"
+        },
+        {
+          "char": "噥",
+          "quote": "噥嗔語出字林",
+          "loc": "江"
+        },
+        {
+          "char": "狓",
+          "quote": "狓猖皃出新字林",
+          "loc": "支"
+        },
+        {
+          "char": "𦳚",
+          "quote": "𦳚母即知母草出字林",
+          "loc": "支"
+        },
+        {
+          "char": "猗",
+          "quote": "長也倚也施也又犗犬出字林或作犄",
+          "loc": "支"
+        },
+        {
+          "char": "訵",
+          "quote": "陰知也出字林",
+          "loc": "脂"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "qieyun",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 108,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "㽦",
+          "quote": "相倫、《切韻》同。《爾雅》曰：畇畇，田也。謂墾辟也。同作畇。",
+          "loc": "田"
+        },
+        {
+          "char": "偬",
+          "quote": "作弄。《切韻》又作孔切。倥偬。",
+          "loc": "人"
+        },
+        {
+          "char": "姆",
+          "quote": "莫厚切。又莫補切莫候切。下二《切韻》。並女師也。",
+          "loc": "女"
+        },
+        {
+          "char": "𡜁",
+          "quote": "《切韻》又人渚切。",
+          "loc": "女"
+        },
+        {
+          "char": "媋",
+          "quote": "式勻《切韻》昌脣切。女字。",
+          "loc": "女"
+        },
+        {
+          "char": "鼻",
+          "quote": "上同。在都計、去願二切。注又《切韻》多从此。",
+          "loc": "鼻"
+        },
+        {
+          "char": "㗫",
+          "quote": "千結切。小語。又子細《切韻》子例切。同。",
+          "loc": "口"
+        },
+        {
+          "char": "𠽶",
+          "quote": "同上。叉快昌恱二。《切韻》又初芮切。跳齧也。",
+          "loc": "口"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "picang",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 88,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "㻋",
+          "quote": "又紀力切。《埤蒼》云：垂㻷，地名，出美玉。案《左傳》只作棘字。",
+          "loc": "玉"
+        },
+        {
+          "char": "琲",
+          "quote": "並又蒲昧切。《埤蒼》云：珠百枚曰。孫權貢百㻗。㻗，貫也。又云：珠五百枚也。亦作琲下注。",
+          "loc": "玉"
+        },
+        {
+          "char": "琦",
+          "quote": "渠羈切。《埤蒼》云：琦，瑋也。《韻》曰：玉名。",
+          "loc": "玉"
+        },
+        {
+          "char": "瑋",
+          "quote": "于鬼切。又以貴切。《埤蒼》曰：瑰瑋珍琦。或作偉。",
+          "loc": "玉"
+        },
+        {
+          "char": "璟",
+          "quote": "於丙切。玉光彩，出《埤蒼》。",
+          "loc": "玉"
+        },
+        {
+          "char": "㻷",
+          "quote": "紀力切。《埤蒼》云：垂㻷，地名，出美玉。《春秋傳》作棘。",
+          "loc": "玉"
+        },
+        {
+          "char": "瓔",
+          "quote": "於盈切。《埤蒼》云：瓔琅，石似玉也。《韻》曰：瓔珞。",
+          "loc": "玉"
+        },
+        {
+          "char": "坅",
+          "quote": "丘錦切。旣夕禮曰：甸人築坅坎。注云：穿坎之名。一曰坅。《埤蒼》曰：坎也。坑也。",
+          "loc": "土"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "yupian-tradition",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 71,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "㯄",
+          "quote": "玉篇云木盛",
+          "loc": "支"
+        },
+        {
+          "char": "𨰟",
+          "quote": "玉篇云耜屬也",
+          "loc": "支"
+        },
+        {
+          "char": "褵",
+          "quote": "玉篇云衣帶也",
+          "loc": "支"
+        },
+        {
+          "char": "蒒",
+          "quote": "草名出玉篇",
+          "loc": "脂"
+        },
+        {
+          "char": "㠠",
+          "quote": "玉篇云山名",
+          "loc": "魚"
+        },
+        {
+          "char": "䄮",
+          "quote": "里䄮玉篇云再生稻也",
+          "loc": "虞"
+        },
+        {
+          "char": "妋",
+          "quote": "玉篇云貪皃",
+          "loc": "虞"
+        },
+        {
+          "char": "爐",
+          "quote": "火牀出玉篇漢官典職曰尚書郎給女史二人著潔衣服執香爐燒熏",
+          "loc": "模"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 70,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "篢",
+          "quote": "篢笠方言",
+          "loc": "東"
+        },
+        {
+          "char": "𩀰",
+          "quote": "方言云南楚人謂雞",
+          "loc": "鍾"
+        },
+        {
+          "char": "㼻",
+          "quote": "甖也出方言",
+          "loc": "江"
+        },
+        {
+          "char": "鉹",
+          "quote": "方言云涼州呼甑又音侈",
+          "loc": "支"
+        },
+        {
+          "char": "摫",
+          "quote": "裁摫方言曰梁益閒裂帛爲衣曰摫",
+          "loc": "支"
+        },
+        {
+          "char": "鏔",
+          "quote": "戟之無刃者出方言",
+          "loc": "脂"
+        },
+        {
+          "char": "𦓀",
+          "quote": "方言云長也說文云老也左傳云強也禮記音義云至也言至老境也",
+          "loc": "脂"
+        },
+        {
+          "char": "鍏",
+          "quote": "方言云宋魏呼臿也",
+          "loc": "微"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "guangya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 67,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "鶇",
+          "quote": "鶇鵍鳥名美形出廣雅亦作𪂝",
+          "loc": "東"
+        },
+        {
+          "char": "池",
+          "quote": "停水曰池廣雅曰沼也又姓漢有中牟令池瑗出風俗通又有池仲魚城門失火仲魚燒死故諺曰城門失火殃及池魚",
+          "loc": "支"
+        },
+        {
+          "char": "㭰",
+          "quote": "廣雅云石針也",
+          "loc": "支"
+        },
+        {
+          "char": "羠",
+          "quote": "廣雅云犍羊也",
+          "loc": "脂"
+        },
+        {
+          "char": "忾",
+          "quote": "廣雅云喜皃",
+          "loc": "脂"
+        },
+        {
+          "char": "時",
+          "quote": "辰也廣雅曰時伺也又善也中也是也又姓良吏傳有時苗何氏姓苑云今鉅鹿人市之切七",
+          "loc": "之"
+        },
+        {
+          "char": "𪀩",
+          "quote": "廣雅云多",
+          "loc": "之"
+        },
+        {
+          "char": "櫚",
+          "quote": "栟櫚木名有葉無枝博雅曰栟櫚椶也",
+          "loc": "魚"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "picang",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 60,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "謻",
+          "quote": "埤蒼云冰室門名",
+          "loc": "支"
+        },
+        {
+          "char": "艽",
+          "quote": "埤蒼云遠荒又音求",
+          "loc": "脂"
+        },
+        {
+          "char": "䥩",
+          "quote": "埤蒼云懸物鉤",
+          "loc": "微"
+        },
+        {
+          "char": "㡗",
+          "quote": "𢅰㡗赤紙出埤蒼",
+          "loc": "齊"
+        },
+        {
+          "char": "鶆",
+          "quote": "鶆鳩鷹出埤蒼",
+          "loc": "咍"
+        },
+        {
+          "char": "䅘",
+          "quote": "䅘麰之麥一麥二稃周受此瑞麥出埤蒼",
+          "loc": "咍"
+        },
+        {
+          "char": "𧲂",
+          "quote": "獸名似豕黃身白首出埤蒼",
+          "loc": "真"
+        },
+        {
+          "char": "𨬖",
+          "quote": "埤蒼云小鑿",
+          "loc": "臻"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "guangya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 54,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "神",
+          "quote": "…》云：神重也、治也、愼也。《廣雅》云：神弘也。",
+          "loc": "a006a082"
+        },
+        {
+          "char": "祕",
+          "quote": "悲冀切。《說文》云：神也。《廣雅》曰：勞也、蜜也、藏也。",
+          "loc": "a006b011"
+        },
+        {
+          "char": "祱",
+          "quote": "始銳切。《博雅》云：祭也。",
+          "loc": "a007a052"
+        },
+        {
+          "char": "凡",
+          "quote": "扶嚴切。凡計數也。又非一也。《說文》云：最括也。《廣雅》云：輕也、皆也。",
+          "loc": "a008a021"
+        },
+        {
+          "char": "璺",
+          "quote": "亡奮切。《方言》云：秦晉器破而未離謂之璺。《廣雅》云：裂也。",
+          "loc": "a009b023"
+        },
+        {
+          "char": "瑹",
+          "quote": "式餘切。《廣雅》云：瑹珽並笏也。又美玉。",
+          "loc": "a009b042"
+        },
+        {
+          "char": "瑕",
+          "quote": "胡加切。《詩傳》云：瑕過也。《廣雅》云：瑕裂穢也。鄭玄曰：瑕玉之病也。",
+          "loc": "a009b102"
+        },
+        {
+          "char": "瓐",
+          "quote": "力胡切。《博雅》云：碧玉也。",
+          "loc": "a010a091"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 38,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "璺",
+          "quote": "亡奮切。《方言》云：秦晉器破而未離謂之璺。《廣雅》云：裂也。",
+          "loc": "a009b023"
+        },
+        {
+          "char": "珇",
+          "quote": "作土切。《方言》曰：珇好也、美也。《說文》云：琮玉之瑑。",
+          "loc": "a009b082"
+        },
+        {
+          "char": "坻",
+          "quote": "直飢切。水中可居曰坻。《方言》云：坻場也、梁宋之間、蚍蜉犁鼠之場謂之坻。又音底。《埤蒼》云：坂也。俗作坘。",
+          "loc": "a013a094"
+        },
+        {
+          "char": "培",
+          "quote": "薄回切。益也。《禮記》曰：墳墓不培培猶治也。又音部。《方言》云：冢或謂之培。",
+          "loc": "a014a061"
+        },
+        {
+          "char": "堬",
+          "quote": "㡼俱切。《方言》云：秦晉之閒冢或謂之堬。",
+          "loc": "a015a102"
+        },
+        {
+          "char": "埰",
+          "quote": "且載切。《方言》曰：冢或謂之埰。郭璞曰：古者卿大夫有采地死葬之因名也。",
+          "loc": "a015a104"
+        },
+        {
+          "char": "壟",
+          "quote": "力竦切。《方言》曰：冢秦晉之閒或謂之壟。郭璞曰：有界埒似耕壟、因名也。亦作壠。",
+          "loc": "a015b021"
+        },
+        {
+          "char": "塿",
+          "quote": "力狗切。《方言》云自關而東、小冢謂之塿。又培塿、小阜也。",
+          "loc": "a015b022"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "picang",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 36,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "瑋",
+          "quote": "禹鬼以貴二切。《埤蒼》曰：瑰瑋珍琦。或作偉。",
+          "loc": "a009b013"
+        },
+        {
+          "char": "琦",
+          "quote": "渠羇切。《埤蒼》云：琦瑋也。",
+          "loc": "a009b022"
+        },
+        {
+          "char": "瓔",
+          "quote": "於盈切。《埤蒼》云：瓔琅石似玉也。",
+          "loc": "a010b011"
+        },
+        {
+          "char": "㻷",
+          "quote": "居逆切。《埤蒼》云：垂㻷地名、出美玉。《春秋傳》作棘。",
+          "loc": "a011b045"
+        },
+        {
+          "char": "坻",
+          "quote": "直飢切。水中可居曰坻。《方言》云：坻場也、梁宋之間、蚍蜉犁鼠之場謂之坻。又音底。《埤蒼》云：坂也。俗作坘。",
+          "loc": "a013a094"
+        },
+        {
+          "char": "坅",
+          "quote": "丘錦切。《旣夕・禮》曰：甸人築坅坎。《注》云：穿坎之名一曰坅。《埤蒼》曰：坎也、坑也。",
+          "loc": "a014a034"
+        },
+        {
+          "char": "𡎻",
+          "quote": "才山切。《埤蒼》曰：𡎻門聚在睢陽。",
+          "loc": "a015b063"
+        },
+        {
+          "char": "埫",
+          "quote": "丑冢切。《埤蒼》云：埫塎不安也。",
+          "loc": "a016a034"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "cangjiepian",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 33,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "圱",
+          "quote": "且田切。《蒼頡篇》，三里曰圱。",
+          "loc": "土"
+        },
+        {
+          "char": "埂",
+          "quote": "古杏切。《說文》云：秦謂坑爲埂。《蒼頡篇》云：埂，小坑也。",
+          "loc": "土"
+        },
+        {
+          "char": "𡐞",
+          "quote": "并列切。《蒼頡篇》，大阜在馮翊池池陽縣北。",
+          "loc": "土"
+        },
+        {
+          "char": "𢿲",
+          "quote": "又五交切。《蒼頡篇》云：擊也。",
+          "loc": "垚"
+        },
+        {
+          "char": "母",
+          "quote": "《韻》曰：父母，《老子》注云：母，道也。《蒼頡篇》云：其中有兩㸃，象人乳形也。中豎通者，即音無。",
+          "loc": "女"
+        },
+        {
+          "char": "姘",
+          "quote": "《韻》普耕切。齊与女交，罰金四兩曰姘。《蒼頡篇》曰：男女私合曰姘。又普丁切。男女㑹合。",
+          "loc": "女"
+        },
+        {
+          "char": "娭",
+          "quote": "許其切。戲也。又婦人賤稱。《韻》曰：出《蒼頡篇》。",
+          "loc": "女"
+        },
+        {
+          "char": "嬰",
+          "quote": "一盈切。《蒼頡篇》云：男曰兒，女曰嬰。《說文》：頸，飾也。",
+          "loc": "女"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 31,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "橦",
+          "quote": "木名花可爲布出字書又鍾幢二音",
+          "loc": "東"
+        },
+        {
+          "char": "䶱",
+          "quote": "字書云龜名也",
+          "loc": "東"
+        },
+        {
+          "char": "𤮨",
+          "quote": "字書云築土𤮨穀",
+          "loc": "東"
+        },
+        {
+          "char": "刕",
+          "quote": "姓也出蜀刀逵之後避難改爲刕氏也出字書",
+          "loc": "脂"
+        },
+        {
+          "char": "𥛳",
+          "quote": "上同出字書",
+          "loc": "魚"
+        },
+        {
+          "char": "卟",
+          "quote": "字書云問卜也",
+          "loc": "齊"
+        },
+        {
+          "char": "嗺",
+          "quote": "字書云口嗺頹臧回切四",
+          "loc": "灰"
+        },
+        {
+          "char": "論",
+          "quote": "言有理出字書又盧昆切",
+          "loc": "諄"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "shenglei",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 30,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "㒅",
+          "quote": "口礼切。《聲類》云：開衣領也。",
+          "loc": "人"
+        },
+        {
+          "char": "婟",
+          "quote": "胡誤切。婟嫪，戀惜也。出《聲類》。",
+          "loc": "女"
+        },
+        {
+          "char": "嬥",
+          "quote": "又徒聊切。義同。上《韻》曰：《聲類》云：細腰皃。",
+          "loc": "女"
+        },
+        {
+          "char": "𩓬",
+          "quote": "柱懷切。頭胅也。出《聲類》。",
+          "loc": "頁"
+        },
+        {
+          "char": "靦",
+          "quote": "荒内切。面肥皃。《聲類》：頮字謂洗面也。",
+          "loc": "頁"
+        },
+        {
+          "char": "顲",
+          "quote": "力感切。《說文》云：面顑顲皃。《聲類》云：面瘠色。",
+          "loc": "頁"
+        },
+        {
+          "char": "䀢",
+          "quote": "又書之切。䀢的也。見《聲類》。",
+          "loc": "目"
+        },
+        {
+          "char": "眣",
+          "quote": "又徒結切。目出。又陟鎋切。目露皃。出《聲類》。",
+          "loc": "目"
+        }
+      ]
+    },
+    {
+      "citing": "krm",
+      "cited": "wamyo",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 25,
+      "sourceId": "krm",
+      "samples": [
+        {
+          "char": "田",
+          "quote": "音填（L） 和名タ（L） トコロ（HH_） ミツ ノフ カリ（LH） 和テム（LH）",
+          "loc": "F05101"
+        },
+        {
+          "char": "甲",
+          "quote": "古狎反 和名コフ キノエ スクレタリ ナラヘリ（LHHV_） ナレタリ（LH__） ヨロヒ ツメ（HR） マサル カサナル 和カフ（_L）",
+          "loc": "F05112"
+        },
+        {
+          "char": "町",
+          "quote": "他頂反 和名マチ 音鼎 ナハテ ナハ ミナハ",
+          "loc": "F05138"
+        },
+        {
+          "char": "膍",
+          "quote": "毗蚩二音 和名トリノワタ（HHHLL） ワキ（LL） アツシ（HH_）",
+          "loc": "F05705"
+        },
+        {
+          "char": "角",
+          "quote": "音覺（S） 和名ツノ（LL） *クラフ（HHL） スミ（LH） アラソフ（LL__） 倭言ハラ（RH） クタ イマシム イソク ナヽメナリ トサカ（HH_）",
+          "loc": "F06199"
+        },
+        {
+          "char": "貝",
+          "quote": "音拜（R） 和名カヒ（LL） 一云カヒツ物（LLL_）",
+          "loc": "F06325"
+        },
+        {
+          "char": "髮",
+          "quote": "音發 ハチ ホチ 和名カミ（LL）",
+          "loc": "F07006"
+        },
+        {
+          "char": "栴",
+          "quote": "仙壇二音 俗云セムタム（LHHVH） 下和名 和タン（LH） マユミ（HLH） カサル モハラ ホシイマヽ ホトコス",
+          "loc": "F08192"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 24,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "塹",
+          "quote": "七豔切。《左氏傳》注：溝塹也。《字書》云：城隍也。",
+          "loc": "a012b074"
+        },
+        {
+          "char": "塔",
+          "quote": "他盍切。《字書》：塔物聲。《說文》云：西域浮屠也。",
+          "loc": "a016a022"
+        },
+        {
+          "char": "㚀",
+          "quote": "虛奇切。毀也。《字書》：險㚀顛危也。",
+          "loc": "a016a064"
+        },
+        {
+          "char": "𪏓",
+          "quote": "胡觥切。《字書》：藤屬以織也。",
+          "loc": "a019a013"
+        },
+        {
+          "char": "仸",
+          "quote": "乙小切。《字書》云：尪也。",
+          "loc": "a027a103"
+        },
+        {
+          "char": "偛",
+          "quote": "楚洽切。《字書》云：偛㑳小人。一曰偛㤴鬼黠也。",
+          "loc": "a029a022"
+        },
+        {
+          "char": "佔",
+          "quote": "丁兼切。《字書》云：佔侸輕薄也。",
+          "loc": "a029a053"
+        },
+        {
+          "char": "䠽",
+          "quote": "下哀切。《字書》云：躴䠽體長皃。",
+          "loc": "a031b106"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "longkan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 23,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "㽚",
+          "quote": "《龍龕》。又昌欲切。",
+          "loc": "田"
+        },
+        {
+          "char": "姹",
+          "quote": "《龍龕》。又當故、陟嫁二切。",
+          "loc": "女"
+        },
+        {
+          "char": "𤟢",
+          "quote": "徒困切。犬也。《龍龕》通也。",
+          "loc": "盾"
+        },
+        {
+          "char": "𧢆",
+          "quote": "《龍龕》。又丑絳切。",
+          "loc": "見"
+        },
+        {
+          "char": "䰁",
+          "quote": "《龍龕》。又補救切。忽見也。",
+          "loc": "髟"
+        },
+        {
+          "char": "䟞",
+          "quote": "《龍龕》。又布門、初交二切。",
+          "loc": "足"
+        },
+        {
+          "char": "跿",
+          "quote": "同都切。跿𨀴，跣也。《龍龕》音鐸。",
+          "loc": "足"
+        },
+        {
+          "char": "𩨝",
+          "quote": "《龍龕》《韻》又音支。字。",
+          "loc": "骨"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "shenglei",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 21,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "珤",
+          "quote": "補抱切。《聲類》云：古文寶字。",
+          "loc": "a009a083"
+        },
+        {
+          "char": "侶",
+          "quote": "力苢切。《聲類》云：伴侶也。",
+          "loc": "a026a052"
+        },
+        {
+          "char": "仙",
+          "quote": "《聲類》云：今僊字。",
+          "loc": "a027b052"
+        },
+        {
+          "char": "𠐤",
+          "quote": "《聲類》：傀字。",
+          "loc": "a027b091"
+        },
+        {
+          "char": "㒅",
+          "quote": "口礼切。《聲類》云：開衣領也。",
+          "loc": "a028b084"
+        },
+        {
+          "char": "顲",
+          "quote": "來感切。《說文》云：面顑顲皃。《聲類》云：面瘠皃。",
+          "loc": "a038b072"
+        },
+        {
+          "char": "𩔁",
+          "quote": "呼憒切。面肥皃。《聲類》：頮字。謂洗面也。",
+          "loc": "a039a065"
+        },
+        {
+          "char": "𠙵",
+          "quote": "《聲類》：古文口字。",
+          "loc": "a048a082"
+        }
+      ]
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 21,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "塔",
+          "quote": "他盍切。《字書》：塔物聲。《說文》云：西域浮屠也。",
+          "loc": "土"
+        },
+        {
+          "char": "塹",
+          "quote": "七豔切。《左氏傳》注：溝塹也。《字書》：城隍也。又坑也。",
+          "loc": "土"
+        },
+        {
+          "char": "㚀",
+          "quote": "許羈切。毀也。《字書》：險㚀顚危也。",
+          "loc": "土"
+        },
+        {
+          "char": "𪏓",
+          "quote": "胡觥切。《字書》：藤屬，以織也。",
+          "loc": "黃"
+        },
+        {
+          "char": "县",
+          "quote": "《字書》五限切。眼同。",
+          "loc": "目"
+        },
+        {
+          "char": "䎺",
+          "quote": "征例切。入意也。一曰聞也。《字書》亦作䎺。",
+          "loc": "耳"
+        },
+        {
+          "char": "䟓",
+          "quote": "丑庚切。《字書》：跉䟓，行遟皃。",
+          "loc": "足"
+        },
+        {
+          "char": "脹",
+          "quote": "知亮切。《左傳》曰：將食，脹如廁。脹，痛也。《韻》曰：脹，滿。《字書》亦作痮。",
+          "loc": "肉"
+        }
+      ]
+    },
+    {
+      "citing": "yyp",
+      "cited": "shiming",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 19,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "讚",
+          "quote": "…璞曰：讚訟所以解釋物理也。《釋名》：稱人之美曰讃。案：讃訟者所以佐助導引褒揚其德美也。《尚書》：益讃于禹亦是也。今並為贊字。在貝部。《字書》：或為攢字。在手部也。",
+          "loc": "Y09101203-1"
+        },
+        {
+          "char": "譜",
+          "quote": "逋魯反。《史記》：稽諸譜牒，自殷而前，不可得而譜。《廣蒼》：譜屬也。《廣雅》：譜牒也。《釋名》：譜布也，列見其事。",
+          "loc": "Y09101257-2"
+        },
+        {
+          "char": "章",
+          "quote": "…章二表也，章書也，章程也。《釋名》：俗名舅曰章，婦謂夫之兄曰兄章也。《諡法》：溫工克令儀曰章法度明文曰章，敬眘高服曰章。《說文》：以文章為彰字。在彡部。",
+          "loc": "Y09201034-1"
+        },
+        {
+          "char": "餠",
+          "quote": "…]餈也。《廣雅》：餅飤也。《釋名》：胡餅，蒸餅，湯餅，蠋餅，髓餅，金餅，索餅，各隨形而名之也，鄭衆注考工記，闗東謂餅音補管反。",
+          "loc": "Y09203245-1"
+        },
+        {
+          "char": "餹",
+          "quote": "徒當反。《方言》：餌或謂之餹。郭璞曰：江皆東言餹也。《釋名》：兗豫謂餌曰餹䬾也。",
+          "loc": "Y09203329-1"
+        },
+        {
+          "char": "涗",
+          "quote": "…清也。《說文》：財濕水也。《釋名》：白溢䓗（葱）燕（右薤）曰涗",
+          "loc": "Y19300095-1"
+        },
+        {
+          "char": "巘",
+          "quote": "魚優反。《毛詩》：陟彼在巚。《傳》：曰：小山別於大山者也。《尓雅》：重巚隒。郭璞曰：山形如累兩甑也。又曰：昆蹄研甗。《釋名》：甑一孔曰甗，山孤處以之為名也。",
+          "loc": "Y22000094-2"
+        },
+        {
+          "char": "庉",
+          "quote": "徒本反。《說文》：庉樓牆也。《蒼頡篇》：屋下高藏也。《廣雅》：庉舍也。《釋名》：庉屯也，庉聚也。",
+          "loc": "Y22000161-2"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "cangjiepian",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 16,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "蜂",
+          "quote": "蟲名出蒼頡篇又音峯",
+          "loc": "東"
+        },
+        {
+          "char": "娭",
+          "quote": "婦人賤稱出蒼頡篇",
+          "loc": "之"
+        },
+        {
+          "char": "鼂",
+          "quote": "蒼頡篇云蟲名亦姓風俗通云衛大夫史𪓙之後漢有𪓙錯直遙切又陟遙切五",
+          "loc": "宵"
+        },
+        {
+          "char": "𢿣",
+          "quote": "蒼頡篇云擊也",
+          "loc": "肴"
+        },
+        {
+          "char": "姘",
+          "quote": "齊與女交罰金四兩曰姘蒼頡篇曰男女私合曰姘",
+          "loc": "耕"
+        },
+        {
+          "char": "嬰",
+          "quote": "蒼頡篇云女曰嬰男曰兒又姓風俗通云晉大夫季嬰之後於盈切七",
+          "loc": "清"
+        },
+        {
+          "char": "𧗴",
+          "quote": "巷道出蒼頡篇",
+          "loc": "腫"
+        },
+        {
+          "char": "幰",
+          "quote": "蒼頡篇云帛張車上爲幰虛偃切四",
+          "loc": "阮"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "shenglei",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 13,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "䀢",
+          "quote": "䀢的也見聲類",
+          "loc": "之"
+        },
+        {
+          "char": "氍",
+          "quote": "聲類曰氍毹毛席也風俗文云織毛褥謂之氍毹亦作𣰠",
+          "loc": "虞"
+        },
+        {
+          "char": "𥃔",
+          "quote": "聲類云樹種也",
+          "loc": "虞"
+        },
+        {
+          "char": "𩓬",
+          "quote": "頭胅也出聲類",
+          "loc": "皆"
+        },
+        {
+          "char": "榸",
+          "quote": "枯木根出聲類",
+          "loc": "皆"
+        },
+        {
+          "char": "𡱥",
+          "quote": "上同出聲類",
+          "loc": "灰"
+        },
+        {
+          "char": "關",
+          "quote": "說文曰以木橫持門戶也聲類曰關所以閉也又姓風俗通云關令尹喜之後蜀有前將軍關羽河東解人古還切六",
+          "loc": "刪"
+        },
+        {
+          "char": "嬥",
+          "quote": "聲類云細腰皃",
+          "loc": "蕭"
+        }
+      ]
+    },
+    {
+      "citing": "syp",
+      "cited": "cangjiepian",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 13,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "堄",
+          "quote": "魚禮魚計二切。《蒼頡篇》云：城上小垣。《廣雅》曰：女牆也。",
+          "loc": "a012b083"
+        },
+        {
+          "char": "埂",
+          "quote": "古杏切。《說文》云：秦謂坑爲埂。《蒼頡篇》云：埂小坑也。",
+          "loc": "a013b102"
+        },
+        {
+          "char": "𡐞",
+          "quote": "卑哲切。《蒼頡篇》：大阜在左馮翊池陽縣北。",
+          "loc": "a015a084"
+        },
+        {
+          "char": "圱",
+          "quote": "且田切。《蒼頡篇》：三里曰圱。",
+          "loc": "a015b105"
+        },
+        {
+          "char": "嬰",
+          "quote": "一盈切。《蒼頡篇》云：男曰兒、女曰嬰。《說文》云：頸飾也。",
+          "loc": "a033a072"
+        },
+        {
+          "char": "瞵",
+          "quote": "力辰切。《說文》云：目精也。《蒼頡篇》云：視不了也。",
+          "loc": "a042a044"
+        },
+        {
+          "char": "瞶",
+          "quote": "居畏切。《蒼頡篇》云：極視也。",
+          "loc": "a043b033"
+        },
+        {
+          "char": "瞠",
+          "quote": "丑庚丑郎二切。《蒼頡篇》：直視也。",
+          "loc": "a043b074"
+        }
+      ]
+    },
+    {
+      "citing": "wang3",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 11,
+      "sourceId": "tshet-uinh",
+      "samples": [
+        {
+          "char": "趍",
+          "quote": "《說文》：“趍趙，久。”《玉篇》為趨字，失。後人行之，大謬不考。趍，從多音攴聲。趨，從芻聲。",
+          "loc": "119"
+        },
+        {
+          "char": "耏",
+          "quote": "多毛。《說文》為而，今用各別。通俗作髵。",
+          "loc": "181"
+        },
+        {
+          "char": "筋",
+          "quote": "《說文》從竹肉疑竹，“〻〈竹〉，物之多。”",
+          "loc": "439"
+        },
+        {
+          "char": "論",
+          "quote": "盧昆反。說文。力旬。又盧䤜三反。三。",
+          "loc": "469"
+        },
+        {
+          "char": "𣦃",
+          "quote": "昨先反。進。正作歬。《說文》從舟，謂止舟而進。或作前。四。",
+          "loc": "539"
+        },
+        {
+          "char": "𠮯",
+          "quote": "說文。",
+          "loc": "1229"
+        },
+        {
+          "char": "𡚪",
+          "quote": "《說文》：“其義闕。”",
+          "loc": "2452"
+        },
+        {
+          "char": "厭",
+          "quote": "於艶反。《說文》：“广甘肉犬為〻〈厭〉。”三。",
+          "loc": "2938"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 7,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "時",
+          "quote": "二同作，无字書",
+          "loc": "s0809a404a"
+        },
+        {
+          "char": "𪓔",
+          "quote": "奇摎反。《字書》：亦虬字也。虯龍之无角也。在部。",
+          "loc": "s0901b502"
+        },
+        {
+          "char": "邊",
+          "quote": "干禄字書作也。",
+          "loc": "s0922a301b"
+        },
+        {
+          "char": "𭣋",
+          "quote": "无字書，在《西域記》。又後分經。豆□(〻)□(牟)。又近也。",
+          "loc": "s1017a302"
+        },
+        {
+          "char": "𥛇",
+          "quote": "《字書》：亦禱字也。",
+          "loc": "s1106a202"
+        },
+        {
+          "char": "𪒇",
+          "quote": "亡北反。《字書》：聽。",
+          "loc": "s1122a705"
+        },
+        {
+          "char": "並",
+          "quote": "浦鯁反。《毛詩》：〻並驅從兩𤜵子。《戔》云：並併也。《楚辞》：古國有不並。王逸日：並俱也。野王案：《礼記》：不敢並行敢並命是也。《字書》：今竝字也云云。",
+          "loc": "s1126b402"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 6,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "居",
+          "quote": "…。傳居〻德惠不親比之皀也。《說文》：以爲蹲踞之〻踞字。居處之居爲凥，在几部。《礼記》：孔子曰：二伐皷何居。鄭玄曰：居讀如姬姓之姬，齊魯之間助語也。何居恠之也。",
+          "loc": "s0318a101"
+        },
+        {
+          "char": "莫",
+          "quote": "正：芒昨反。入：弗也，无也，莫〻為也，散也，莫府也，大也，家希也也(衍字)。古作漠。借：亡故反。去：菜也。《說文》：景宜也，冥也。今為暮字。",
+          "loc": "s0718b501"
+        },
+        {
+          "char": "菟",
+          "quote": "湯故反。桉。說文無草着草是菟絲字。",
+          "loc": "s0724b801"
+        },
+        {
+          "char": "竝",
+          "quote": "蒲若反。《礼記》：竝坐不橫肱。野王案：《說文》：竝併也。《漢書》：牂椅群(牂柯郡)有周竝縣。音滿俱反。",
+          "loc": "s1126b401"
+        },
+        {
+          "char": "暜",
+          "quote": "他計反。《說文》：暜癈也。俗為替字。替減也，去也，止待也。在夫部。",
+          "loc": "s1126b601"
+        },
+        {
+          "char": "綸",
+          "quote": "…紺綸一采婉轉繆織長丈二尺。《說文》：糺青絲授也。范子計然右平者綸絮之未其無絲云国出布不可以布為綸未也。野王案：此謂摩絲絮為綸也。《尓雅・釋草》：綸以綸東海有云。郭璞曰：…",
+          "loc": "s1137a101"
+        }
+      ]
+    },
+    {
+      "citing": "krm",
+      "cited": "zishu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 4,
+      "sourceId": "krm",
+      "samples": [
+        {
+          "char": "莂",
+          "quote": "䇷𧧸三俗 通諸字書无文 方列反 ワク",
+          "loc": "F24081"
+        },
+        {
+          "char": "𩋀",
+          "quote": "《字書》",
+          "loc": "F28116"
+        },
+        {
+          "char": "𭍲",
+          "quote": "撿諸字書无此字 宜作㩴 今云爴歟",
+          "loc": "F32076"
+        },
+        {
+          "char": "舘",
+          "quote": "《字書》作此",
+          "loc": "F32305"
+        }
+      ]
+    },
+    {
+      "citing": "ktb",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 4,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "𣲓",
+          "quote": "《說文》：〔瀨：力大反。水上沙也。〕沙字。",
+          "loc": "5_091_B11"
+        },
+        {
+          "char": "𠫐",
+          "quote": "牛園反。泉本原。《說文》：揆也，田也，再也，本也，端。",
+          "loc": "5_108_B31"
+        },
+        {
+          "char": "𩇒",
+          "quote": "《說文》：辰(震)。",
+          "loc": "5_112_A61"
+        },
+        {
+          "char": "𩲈",
+          "quote": "《說文》。",
+          "loc": "5_119_A53"
+        }
+      ]
+    },
+    {
+      "citing": "ktb",
+      "cited": "shenglei",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 3,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "傍",
+          "quote": "蒲當反。近也，輔也。〔佀：《聲類》：似字。〕",
+          "loc": "1_054_A62"
+        },
+        {
+          "char": "佀",
+          "quote": "《聲類》：似字。",
+          "loc": "1_054_A621"
+        },
+        {
+          "char": "儚",
+          "quote": "《聲類》惽迷也。同上。",
+          "loc": "1_055_B52"
+        }
+      ]
+    },
+    {
+      "citing": "ktb",
+      "cited": "zilin",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "𣴱",
+          "quote": "同上。亡尒反。〔潯：字林反。旁深也。〕",
+          "loc": "5_090_A52"
+        },
+        {
+          "char": "潯",
+          "quote": "潯：字林反。旁深也。",
+          "loc": "5_090_A53"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "綸",
+          "quote": "…野王案：此謂摩絲絮為綸也。《尓雅・釋草》：綸以綸東海有云。郭璞曰：海中有草象云国以為名也。《太玄經》：鴻綸天元。宋忠曰：綸絡也。《方言》：或謂車紂為曲綸。郭璞曰：也今江…",
+          "loc": "s1137a101"
+        },
+        {
+          "char": "誥",
+          "quote": "…曰：以諸侯相天子會同曰誥。《尓雅》：誥告也。野王案：乃供大語治是也。又曰：誥謹也。郭璞曰：所以約謹戒衆也。《尚書大傳》：何以謂之誥風告也。",
+          "loc": "s1140a301"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "愶",
+          "quote": "虛業反。方言，脅，䦧懼也。",
+          "loc": "s0505b103"
+        },
+        {
+          "char": "綸",
+          "quote": "…鴻綸天元。宋忠曰：綸絡也。《方言》：或謂車紂為曲綸。郭璞曰：也今江東通呼索為綸也。",
+          "loc": "s1137a101"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "ganlu",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "朙",
+          "quote": "亦作。干禄之文。",
+          "loc": "s0109a803"
+        },
+        {
+          "char": "邊",
+          "quote": "干禄字書作也。",
+          "loc": "s0922a301b"
+        }
+      ]
+    },
+    {
+      "citing": "tsj",
+      "cited": "qieyun",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 2,
+      "sourceId": "hdic",
+      "samples": [
+        {
+          "char": "脟",
+          "quote": "力决反。脇肉也，膫也。(已上出自切韻)",
+          "loc": "s0112a603"
+        },
+        {
+          "char": "揣",
+          "quote": "《切韻》：之昌堯反。測度。",
+          "loc": "s1017a402"
+        }
+      ]
+    },
+    {
+      "citing": "guangyun",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Northern Song official redaction of the Qieyun / Tangyun rhyme-book tradition.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "guangyun",
+      "cited": "tangyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Direct Song expansion of Sun Mian's Tangyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-aotou-xinjing",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 113",
+      "note": "Upper-register Yunlü section abridges Hongwu Zhengyun with direct-sound glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-aotou-xinjing",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 112–113",
+      "note": "Main dictionary body follows Haipian Zhiyin with topical radical grouping.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-bianyi-zhengyun",
+      "cited": "hp-yunhai-quanshu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 127",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-chaozong",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 123–124",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-chongjiao-zhiyin",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 105–106",
+      "note": "Main body follows Xinjiao Jingshi Haipian Zhiyin.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-chongjiao-zhiyin",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Opening matter appears compiled directly from Wuyin Pianhai.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-daban-mingjing",
+      "cited": "hp-daban-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 116",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-daban-xinjing",
+      "cited": "hp-aotou-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 115",
+      "note": "Expands Aotou Haipian Xinjing with an added introductory juan.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-daban-xinjing",
+      "cited": "hp-quanbu-zhiyin",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 115",
+      "note": "Added introductory miscellanea largely follow Chongjiao Quanbu Haipian Zhiyin.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-dacheng",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 121–122",
+      "note": "Main body and miscellanea follow Haipian Zhengzong.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-dacheng",
+      "cited": "wuyin-jixun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 121",
+      "note": "Supplements miscellanea from Zhengde Wuyin Jiyun appendices.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-dingzheng-pianhai",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 109",
+      "note": "Nearly identical in content and editorial principles to Xiangjiao Pianhai.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-jinjing",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 131",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-pianhai-leibian",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 110",
+      "note": "Appendix miscellanea appear excerpted from Wuhouqing Zihai.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-pianhai-leibian",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 110",
+      "note": "Dictionary glosses reproduce Xiangjiao Pianhai verbatim while regrouping radicals into 20 semantic categories.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-qihu",
+      "cited": "hp-siming",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 127–128",
+      "note": "Shares miscellanea categories with Siming Haipian in greater detail.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Adds front-matter miscellanea (雑法) based on Haipian Xinjing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "hp-chongjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Collation of the Huizhou edition (Chongjiao Jingshi Haipian Zhiyin).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "pianyunguazhu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Supplements front-matter phonological charts from Zhengde Wuyin Jiyun appendix Pianyun Guanzhuji.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-shizhai",
+      "cited": "hp-taigu-daquan",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 124–125",
+      "note": "Dazang Zhiyin section and preface match Haipian Daquan.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-shizhai",
+      "cited": "hp-yujian",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 124–125",
+      "note": "Haipian Qunyu section shares definitions with Haipian Yujian (abridged).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-siming",
+      "cited": "hp-zhengzong",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 126",
+      "note": "Cites Haipian Zhengzong while correcting errors.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-siming",
+      "cited": "yunlue-yitong",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 126",
+      "note": "Incorporates the Zaomeishi (早梅詩) fanqie method from Yunlüe Yitong.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-taigu-daquan",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 116–117",
+      "note": "Difficult-character glosses and topical structure follow Haipian Xinjing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-tonghui",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 132",
+      "note": "Nearly identical in content to Wuhouqing Zihai (noted in Siku Quanshu Zongmu).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-tongwen-yuhai",
+      "cited": "hp-aotou-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 131–132",
+      "note": "Nearly identical to Ye Rulin edition of Aotou Haipian Xinjing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-wuhouqing-zihai",
+      "cited": "hp-quanbu-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 133",
+      "note": "Dictionary main body matches Quanbu Haipian Zhiyin in 36-initial arrangement.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-wuhouqing-zihai",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 133",
+      "note": "Miscellanea match Haipian Zhengzong item order.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-wuyin-daquan",
+      "cited": "wuyin-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 128–129",
+      "note": "Based on Zhengde/Wanli Wuyin Pianhai, pairing its fanqie with Haipian direct-sound glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108",
+      "note": "Adopts direct-sound (直音) readings from Haipian Zhiyin.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "wuyin-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 107–108",
+      "note": "Retains Wuyin Pianhai 36-initial arrangement while trimming verbose glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "yunhui",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xingjing",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 125–126",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xinjiao-zhiyin",
+      "cited": "wuyin-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 102",
+      "note": "Uses Wuyin Pianhai as base text, converting all fanqie into direct-sound (直音) glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-xizhao",
+      "cited": "hp-qihu",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 128",
+      "note": "Nearly identical to Haipian Qihu with minor omissions.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yinyun-zihai",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 134",
+      "note": "Same woodblocks/content as Wuhouqing Zihai under a later title.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yuheng",
+      "cited": "hp-yujian",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 123",
+      "note": "Abridged from Haipian Yujian, matching its lead-character definitions.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yujian",
+      "cited": "hp-bianyi-zhengyun",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 122",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yujian",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 122–123",
+      "note": "Shares miscellanea and fanqie with Haipian Zhengzong.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yujian-sun",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 131",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yunhai-quanshu",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 117–118",
+      "note": "Phonological hand-charts match Ming Wuyin Pianhai appendix directly.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-yutang-xinjing",
+      "cited": "hp-daban-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 120–121",
+      "note": "Direct tracing/copy of Daban Haipian Xinjing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhenghu",
+      "cited": "hp-daban-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhenghu",
+      "cited": "hp-dacheng",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhenghu",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhengzong",
+      "cited": "hp-daban-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Remaining miscellanea largely borrowed from Daban Haipian Xinjing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhengzong",
+      "cited": "hp-taigu-daquan",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Fanqie spelling characters match Taigu Yiji Haipian Jiyun Daquan.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zhengzong",
+      "cited": "hp-yunhai-quanshu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Phonological tables and stroke-count layout drawn from Yunhai Quanshu.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-zihai-mingzhu",
+      "cited": "hp-yutang-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 130",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hp-ziyun-hebi",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 132–133",
+      "note": "Reorganizes Zihai-lineage entries into topical radical divisions.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "leipian",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "wuyin-pianhai",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "zihui",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hydzd",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jiyun",
+      "cited": "guangyun",
+      "kind": "base",
+      "sourceId": "hydzd-fanli",
+      "note": "Expanded Northern Song rhyme dictionary revising Guangyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "yunhui",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "zhengzitong",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "zihui",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "note": "Adopts the 214-radical system of Zihui and Zhengzitong.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "note": "Sources its 補遺 and 備考 appendices heavily from Zihuibu.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "ktb",
+      "cited": "yyp",
+      "kind": "base",
+      "sourceId": "hdic",
+      "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "leipian",
+      "cited": "jiyun",
+      "kind": "base",
+      "sourceId": "hydzd-fanli",
+      "note": "Radical-ordered companion lexicon compiled from Jiyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "leipian",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "syp",
+      "cited": "yyp",
+      "kind": "base",
+      "sourceId": "hdic",
+      "note": "Song revision expanding and abridging Gu Yewang's Original Yupian.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wang3",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Tang revision and expansion of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-pianhai",
+      "cited": "leipian",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-pianhai",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-pianhai",
+      "cited": "syp",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 102",
+      "note": "Reorganizes Yupian, Leipian, and Longkan Shoujian headwords by 36 initials and stroke counts.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhengzitong",
+      "cited": "zihui",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "note": "Revises and expands Mei Yingzuo's Zihui (214 radicals).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "hp-pianhai-leibian",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "hydzd",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "wuyin-pianhai",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-zihai",
+      "cited": "zihui",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihui",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihui",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihuibu",
+      "cited": "hp-pianhai-leibian",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihuibu",
+      "cited": "zihui",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "note": "Supplementing rare, variant, and archaic characters omitted from Zihui.",
+      "tier": "bibliographic"
+    }
+  ]
+}
