@@ -387,6 +387,8 @@
   "dictionaries.graphLabel": "辞书引证有向图",
   "dictionaries.flow": "早→晚",
   "dictionaries.empty": "没有匹配的辞书。",
+  "dictionaries.loadError": "无法加载辞书关系图。",
+  "dictionaries.retry": "重试",
   "dictionaries.entries": "{count}条",
   "dictionaries.kind.quotes": "引证",
   "dictionaries.kind.base": "底本",

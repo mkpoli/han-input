@@ -65,13 +65,24 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
 
     const ego = filterGraph(graph, { view: 'all', focusId: 'kangxi', focusOnly: true })
     expect(ego.books.some(book => book.id === 'kangxi')).toBe(true)
+    expect(ego.edges.some(edge => edge.citing === 'kangxi' && edge.cited === 'shuowen')).toBe(true)
     expect(ego.edges.every(edge => edge.citing === 'kangxi' || edge.cited === 'kangxi')).toBe(true)
 
     const corpusEgo = filterGraph(graph, { view: 'corpus', focusId: 'guangyun', focusOnly: true })
+    expect(corpusEgo.edges.some(edge => edge.citing === 'guangyun' && edge.cited === 'shuowen')).toBe(true)
     expect(corpusEgo.edges.every(edge => edge.tier === 'corpus' && (edge.citing === 'guangyun' || edge.cited === 'guangyun'))).toBe(true)
+
+    // Focus stays inside the active view: a Haipian-only book does not leak into Corpus view.
+    const excludedFocus = filterGraph(graph, { view: 'corpus', focusId: 'hp-xinjiao-zhiyin', focusOnly: true })
+    expect(excludedFocus.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(false)
 
     const search = filterGraph(graph, { view: 'all', query: '龍龕' })
     expect(search.books.some(book => book.id === 'longkan')).toBe(true)
+    const simpSearch = filterGraph(graph, { view: 'all', query: '龙龛' })
+    expect(simpSearch.books.some(book => book.id === 'longkan')).toBe(true)
+
+    // Bare Japanese reading labels (和名) must not create false KRM -> Wamyō Ruijushō edges.
+    expect(graph.edges.some(edge => edge.citing === 'krm' && edge.cited === 'wamyo' && edge.tier === 'corpus')).toBe(false)
   })
 
   test('edgeKey distinguishes tiers and parallel edges get distinct vertical coordinates', () => {

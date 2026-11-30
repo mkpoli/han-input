@@ -387,6 +387,8 @@
   "dictionaries.graphLabel": "Directed dictionary quotation graph",
   "dictionaries.flow": "Older → Newer",
   "dictionaries.empty": "No matching books.",
+  "dictionaries.loadError": "Could not load the dictionary graph.",
+  "dictionaries.retry": "Retry",
   "dictionaries.entries": "{count} entries",
   "dictionaries.kind.quotes": "quotes",
   "dictionaries.kind.base": "base text",

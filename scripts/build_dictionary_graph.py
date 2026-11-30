@@ -63,13 +63,15 @@ CITED_TITLE_TO_ID: dict[str, str] = {
     "干祿": "ganlu",
     "干禄": "ganlu",
     "干祿字書": "ganlu",
+    "干禄字書": "ganlu",
     "龍龕": "longkan",
     "龙龛": "longkan",
     "龍龕手鏡": "longkan",
     "龍龕手鑑": "longkan",
-    "和名": "wamyo",
-    "倭名": "wamyo",
+    "和名抄": "wamyo",
+    "倭名抄": "wamyo",
     "和名類聚抄": "wamyo",
+    "倭名類聚抄": "wamyo",
 }
 
 UNPUNCT_TERMS = sorted(
@@ -78,6 +80,7 @@ UNPUNCT_TERMS = sorted(
     reverse=True,
 )
 UNPUNCT_RE = re.compile("|".join(re.escape(k) for k in UNPUNCT_TERMS))
+EXPLICIT_UNPUNCT_RE = re.compile(f"({'|'.join(re.escape(k) for k in UNPUNCT_TERMS)})[：:曰云]")
 
 SOURCES = [
     {
@@ -383,6 +386,15 @@ def snippet_around(text: str, needle: str, max_len: int = 84) -> str:
     return prefix + clean[start:end] + suffix
 
 
+def skip_leading_comments(stream):
+    """Yield lines starting from the first non-empty, non-# header line so multiline CSV fields stay intact."""
+    for line in stream:
+        if line.strip() and not line.startswith("#"):
+            yield line
+            yield from stream
+            return
+
+
 def extract_corpus(
     book_id: str,
     source_id: str,
@@ -405,8 +417,12 @@ def extract_corpus(
     align_samples: list[dict] = []
 
     with open(path, encoding="utf-8-sig", newline="") as f:
-        lines = (line for line in f if line.strip() and not line.startswith("#"))
-        reader = csv.DictReader(lines, delimiter=delimiter)
+        reader = csv.DictReader(skip_leading_comments(f), delimiter=delimiter)
+        header = set(reader.fieldnames or [])
+        required = [c for c in (char_col, text_col, loc_col, align_col if align_target else None) if c]
+        missing = [c for c in required if c not in header]
+        if missing:
+            raise ValueError(f"{path}: missing expected column(s): {', '.join(missing)}")
         for row in reader:
             rows += 1
             char = first_cjk_char(row.get(char_col) or "")
@@ -425,7 +441,10 @@ def extract_corpus(
 
             if not txt:
                 continue
-            matches = BOOK_BRACKET_RE.findall(txt) if bracketed else UNPUNCT_RE.findall(txt)
+            if bracketed:
+                matches = BOOK_BRACKET_RE.findall(txt) + EXPLICIT_UNPUNCT_RE.findall(txt)
+            else:
+                matches = UNPUNCT_RE.findall(txt)
             matched_ids: dict[str, str] = {}
             for raw_title in matches:
                 target = CITED_TITLE_TO_ID.get(raw_title.strip())

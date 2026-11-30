@@ -10,11 +10,15 @@
 
   let graph = $state(/** @type {DictionaryGraph | null} */ (null))
   let loadFailed = $state(false)
-  import('../../data/dictionary-graph.json').then(mod => {
-    graph = /** @type {DictionaryGraph} */ (/** @type {unknown} */ (mod.default))
-  }).catch(() => {
-    loadFailed = true
-  })
+  function loadGraph() {
+    loadFailed = false
+    import('../../data/dictionary-graph.json').then(mod => {
+      graph = /** @type {DictionaryGraph} */ (/** @type {unknown} */ (mod.default))
+    }).catch(() => {
+      loadFailed = true
+    })
+  }
+  loadGraph()
 
   let view = $state(/** @type {GraphView} */ ('corpus'))
   let search = $state('')
@@ -33,13 +37,20 @@
     return 'guangyun'
   })
 
+  const viewBookIds = $derived.by(() => {
+    if (!graph) return new Set()
+    return new Set(filterGraph(graph, { view }).books.map(book => book.id))
+  })
+
+  const selectedInView = $derived(Boolean(selectedId && viewBookIds.has(selectedId)))
+
   const filtered = $derived.by(() => {
     if (!graph) return { books: [], edges: [] }
     return filterGraph(graph, {
       view,
       query: search,
-      focusId: selectedId,
-      focusOnly,
+      focusId: selectedInView ? selectedId : null,
+      focusOnly: focusOnly && selectedInView,
     })
   })
 
@@ -115,12 +126,11 @@
   </header>
 
   <div class="toolbar">
-    <div class="views" role="tablist" aria-label={t('dictionaries.views')}>
+    <div class="views" role="group" aria-label={t('dictionaries.views')}>
       {#each VIEWS as item (item)}
         <button
           type="button"
-          role="tab"
-          aria-selected={view === item}
+          aria-pressed={view === item}
           class="tab"
           class:on={view === item}
           onclick={() => pickView(item)}
@@ -136,7 +146,7 @@
         placeholder={t('dictionaries.search')}
         aria-label={t('dictionaries.search')}
       />
-      {#if selectedBook}
+      {#if selectedBook && selectedInView}
         <button
           type="button"
           class="toggle"
@@ -186,7 +196,7 @@
                 marker-end="url(#dg-arrow)"
                 role="button"
                 tabindex="0"
-                aria-label={`${bookById.get(item.edge.citing)?.title ?? item.edge.citing} ← ${bookById.get(item.edge.cited)?.title ?? item.edge.cited}`}
+                aria-label={`${bookById.get(item.edge.citing)?.title ?? item.edge.citing} ← ${bookById.get(item.edge.cited)?.title ?? item.edge.cited} (${t(`dictionaries.kind.${item.edge.kind}`)}, ${t(`dictionaries.tier.${item.edge.tier}`)})`}
                 onclick={() => selectEdge(item.edge)}
                 onkeydown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectEdge(item.edge) } }}
               >
@@ -225,7 +235,12 @@
         </svg>
       </div>
     </section>
-  {:else if loadFailed || graph}
+  {:else if loadFailed}
+    <p class="ui-hint" role="alert">
+      {t('dictionaries.loadError')}
+      <button type="button" class="toggle" onclick={loadGraph}>{t('dictionaries.retry')}</button>
+    </p>
+  {:else if graph}
     <p class="ui-hint">{t('dictionaries.empty')}</p>
   {/if}
 
@@ -245,12 +260,15 @@
             <p class="alt ui-script">{selectedBook.alt.join(' · ')}</p>
           {/if}
         </div>
-        <button
-          type="button"
-          class="toggle"
-          class:on={focusOnly}
-          onclick={() => { focusOnly = !focusOnly }}
-        >{focusOnly ? t('dictionaries.showAll') : t('dictionaries.focus')}</button>
+        {#if selectedInView}
+          <button
+            type="button"
+            class="toggle"
+            class:on={focusOnly}
+            aria-pressed={focusOnly}
+            onclick={() => { focusOnly = !focusOnly }}
+          >{focusOnly ? t('dictionaries.showAll') : t('dictionaries.focus')}</button>
+        {/if}
       </div>
 
       <div class="rel-grid">

@@ -387,6 +387,8 @@
   "dictionaries.graphLabel": "자서 인용 계통 그래프",
   "dictionaries.flow": "옛 책 → 후대",
   "dictionaries.empty": "일치하는 자서가 없습니다.",
+  "dictionaries.loadError": "자서 그래프를 불러오지 못했습니다.",
+  "dictionaries.retry": "다시 시도",
   "dictionaries.entries": "{count}항목",
   "dictionaries.kind.quotes": "인용",
   "dictionaries.kind.base": "저본",

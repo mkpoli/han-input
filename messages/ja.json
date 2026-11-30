@@ -387,6 +387,8 @@
   "dictionaries.graphLabel": "字書引用系統グラフ",
   "dictionaries.flow": "古→新",
   "dictionaries.empty": "該当する字書がありません。",
+  "dictionaries.loadError": "字書グラフを読み込めませんでした。",
+  "dictionaries.retry": "再試行",
   "dictionaries.entries": "{count}条",
   "dictionaries.kind.quotes": "引用",
   "dictionaries.kind.base": "底本",

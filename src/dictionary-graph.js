@@ -23,13 +23,31 @@ export const FAMILIES = /** @type {const} */ (['early', 'japan', 'song-liao-jin'
 /** Stable key identifying one directed edge. @param {GraphEdge} edge */
 export const edgeKey = edge => `${edge.citing}<-${edge.cited}:${edge.kind}:${edge.tier}`
 
+/** Traditional-to-Simplified character fold covering every CJK title/author pair in the dataset. */
+const T2S = {
+  備: '备', 刪: '删', 劉: '刘', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
+  嶽: '岳', 廣: '广', 張: '张', 彙: '汇', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棲: '栖',
+  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄',
+  稱: '称', 筆: '笔', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台',
+  舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 補: '补', 訂: '订', 許: '许', 詳: '详',
+  語: '语', 說: '说', 謬: '谬', 證: '证', 譚: '谭', 貫: '贯', 趙: '赵', 跡: '迹', 車: '车', 遺: '遗',
+  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 鋟: '锓', 錫: '锡', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 閣: '阁',
+  陳: '陈', 陸: '陆', 陽: '阳', 韋: '韦', 韓: '韩', 韻: '韵', 順: '顺', 頡: '颉', 頭: '头', 題: '题',
+  顏: '颜', 類: '类', 顧: '顾', 顯: '显', 馬: '马', 鯖: '鲭', 鰲: '鳌', 鳳: '凤', 鵠: '鹄', 黃: '黄',
+  齋: '斋', 龍: '龙', 龕: '龛',
+}
+
+/** @param {string} text */
+const foldScript = text => [...text.toLowerCase()].map(ch => T2S[/** @type {keyof typeof T2S} */ (ch)] ?? ch).join('')
+
 /** @param {GraphBook} book @param {string} needle */
 function matchesBook(book, needle) {
   if (!needle) return true
-  const q = needle.toLowerCase()
-  if (book.title.toLowerCase().includes(q) || book.id.toLowerCase().includes(q)) return true
-  if (book.author?.toLowerCase().includes(q) || book.period.toLowerCase().includes(q)) return true
-  return (book.alt ?? []).some(name => name.toLowerCase().includes(q))
+  const q = foldScript(needle)
+  if (foldScript(book.title).includes(q) || book.id.toLowerCase().includes(q)) return true
+  if (book.author && foldScript(book.author).includes(q)) return true
+  if (book.period.toLowerCase().includes(q)) return true
+  return (book.alt ?? []).some(name => foldScript(name).includes(q))
 }
 
 /**
@@ -74,7 +92,7 @@ export function filterGraph(graph, options = {}) {
     edges = edges.filter(edge => keepBooks.has(edge.citing) && keepBooks.has(edge.cited))
   }
 
-  if (focusOnly && focusId && byId.has(focusId)) {
+  if (focusOnly && focusId && keepBooks.has(focusId)) {
     const egoEdges = edges.filter(edge => edge.citing === focusId || edge.cited === focusId)
     const egoBooks = new Set([focusId])
     for (const edge of egoEdges) { egoBooks.add(edge.citing); egoBooks.add(edge.cited) }
