@@ -1,0 +1,355 @@
+// Pure filtering, neighborhood extraction, and deterministic chronological DAG layout for the
+// dictionary quotation graph (`data/dictionary-graph.json`).
+
+/**
+ * @typedef {'quotes' | 'base' | 'aligned' | 'derived'} EdgeKind
+ * @typedef {'corpus' | 'bibliographic'} EdgeTier
+ * @typedef {'early' | 'japan' | 'song-liao-jin' | 'haipian' | 'ming-qing' | 'modern'} BookFamily
+ * @typedef {'corpus' | 'haipian' | 'backbone' | 'all'} GraphView
+ *
+ * @typedef {{ id: string, title: string, author?: string, year?: number, licence?: string, url: string, note?: string }} GraphSource
+ * @typedef {{ id: string, title: string, alt?: string[], year?: number, period: string, family: BookFamily, subfamily?: string, author?: string, entries?: number }} GraphBook
+ * @typedef {{ char: string, quote: string, loc?: string }} QuotationSample
+ * @typedef {{ citing: string, cited: string, kind: EdgeKind, tier: EdgeTier, count?: number, sourceId: string, page?: string, note?: string, samples?: QuotationSample[] }} GraphEdge
+ * @typedef {{ sources: GraphSource[], books: GraphBook[], edges: GraphEdge[] }} DictionaryGraph
+ *
+ * @typedef {{ book: GraphBook, x: number, y: number, w: number, h: number, col: number, inCount: number, outCount: number }} LayoutNode
+ * @typedef {{ edge: GraphEdge, key: string, fromX: number, fromY: number, toX: number, toY: number, path: string, strokeWidth: number }} LayoutEdge
+ */
+
+export const VIEWS = /** @type {const} */ (['corpus', 'haipian', 'backbone', 'all'])
+export const FAMILIES = /** @type {const} */ (['early', 'japan', 'song-liao-jin', 'haipian', 'ming-qing', 'modern'])
+
+/** Stable key identifying one directed edge. @param {GraphEdge} edge */
+export const edgeKey = edge => `${edge.citing}<-${edge.cited}:${edge.kind}:${edge.tier}`
+
+/** Traditional-to-Simplified character fold covering every CJK title/author pair in the dataset. */
+const T2S = {
+  備: '备', 刪: '删', 劉: '刘', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
+  嶽: '岳', 廣: '广', 張: '张', 彙: '汇', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棲: '栖',
+  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄',
+  稱: '称', 筆: '笔', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台',
+  舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 補: '补', 訂: '订', 許: '许', 詳: '详',
+  語: '语', 說: '说', 謬: '谬', 證: '证', 譚: '谭', 貫: '贯', 趙: '赵', 跡: '迹', 車: '车', 遺: '遗',
+  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 鋟: '锓', 錫: '锡', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 閣: '阁',
+  陳: '陈', 陸: '陆', 陽: '阳', 韋: '韦', 韓: '韩', 韻: '韵', 順: '顺', 頡: '颉', 頭: '头', 題: '题',
+  顏: '颜', 類: '类', 顧: '顾', 顯: '显', 馬: '马', 鯖: '鲭', 鰲: '鳌', 鳳: '凤', 鵠: '鹄', 黃: '黄',
+  齋: '斋', 龍: '龙', 龕: '龛',
+}
+
+/** @param {string} text */
+const foldScript = text => [...text.toLowerCase()].map(ch => T2S[/** @type {keyof typeof T2S} */ (ch)] ?? ch).join('')
+
+/** @param {GraphBook} book @param {string} needle */
+function matchesBook(book, needle) {
+  if (!needle) return true
+  const q = foldScript(needle)
+  if (foldScript(book.title).includes(q) || book.id.toLowerCase().includes(q)) return true
+  if (book.author && foldScript(book.author).includes(q)) return true
+  if (book.period.toLowerCase().includes(q)) return true
+  return (book.alt ?? []).some(name => foldScript(name).includes(q))
+}
+
+/**
+ * Selects the visible subset of books and edges for a view, search query, tier filter, and optional ego-focus.
+ * @param {DictionaryGraph} graph
+ * @param {{ view?: GraphView, query?: string, focusId?: string | null, focusOnly?: boolean, tier?: 'all' | EdgeTier }} [options]
+ * @returns {{ books: GraphBook[], edges: GraphEdge[] }}
+ */
+export function filterGraph(graph, options = {}) {
+  const view = options.view ?? 'corpus'
+  const tier = options.tier ?? 'all'
+  const needle = (options.query ?? '').trim()
+  const focusId = options.focusId ?? null
+  const focusOnly = Boolean(options.focusOnly && focusId)
+
+  const byId = new Map(graph.books.map(book => [book.id, book]))
+  let edges = tier === 'all' ? graph.edges : graph.edges.filter(edge => edge.tier === tier)
+
+  /** @type {Set<string>} */
+  let keepBooks
+  if (view === 'corpus') {
+    edges = edges.filter(edge => edge.tier === 'corpus')
+    keepBooks = new Set()
+    for (const edge of edges) { keepBooks.add(edge.citing); keepBooks.add(edge.cited) }
+  } else if (view === 'haipian') {
+    const haipianIds = new Set(graph.books.filter(book => book.family === 'haipian').map(book => book.id))
+    edges = edges.filter(edge => haipianIds.has(edge.citing) || haipianIds.has(edge.cited))
+    keepBooks = new Set(haipianIds)
+    for (const edge of edges) { keepBooks.add(edge.citing); keepBooks.add(edge.cited) }
+  } else if (view === 'backbone') {
+    keepBooks = new Set(
+      graph.books
+        .filter(book => book.family !== 'haipian' || book.id === 'hp-pianhai-leibian')
+        .map(book => book.id),
+    )
+    edges = edges.filter(edge => keepBooks.has(edge.citing) && keepBooks.has(edge.cited))
+    const connected = new Set()
+    for (const edge of edges) { connected.add(edge.citing); connected.add(edge.cited) }
+    keepBooks = connected
+  } else {
+    keepBooks = new Set(graph.books.map(book => book.id))
+    edges = edges.filter(edge => keepBooks.has(edge.citing) && keepBooks.has(edge.cited))
+  }
+
+  if (focusOnly && focusId && keepBooks.has(focusId)) {
+    const egoEdges = edges.filter(edge => edge.citing === focusId || edge.cited === focusId)
+    const egoBooks = new Set([focusId])
+    for (const edge of egoEdges) { egoBooks.add(edge.citing); egoBooks.add(edge.cited) }
+    edges = egoEdges
+    keepBooks = egoBooks
+  }
+
+  if (needle) {
+    const direct = new Set([...keepBooks].filter(id => {
+      const book = byId.get(id)
+      return book ? matchesBook(book, needle) : false
+    }))
+    const expanded = new Set(direct)
+    const filteredEdges = edges.filter(edge => {
+      if (direct.has(edge.citing) || direct.has(edge.cited)) {
+        expanded.add(edge.citing)
+        expanded.add(edge.cited)
+        return true
+      }
+      return false
+    })
+    keepBooks = expanded
+    edges = filteredEdges
+  }
+
+  const books = graph.books
+    .filter(book => keepBooks.has(book.id))
+    .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
+
+  return { books, edges }
+}
+
+/**
+ * Direct upstream (works this book quotes/follows) and downstream (later works that quote/follow it).
+ * @param {DictionaryGraph} graph
+ * @param {string} bookId
+ */
+export function bookRelations(graph, bookId) {
+  const byId = new Map(graph.books.map(book => [book.id, book]))
+  /** @param {GraphEdge} a @param {GraphEdge} b */
+  const rankUpstream = (a, b) =>
+    (a.tier === 'corpus' ? 0 : 1) - (b.tier === 'corpus' ? 0 : 1)
+    || (b.count ?? 0) - (a.count ?? 0)
+    || ((byId.get(a.cited)?.year ?? 9999) - (byId.get(b.cited)?.year ?? 9999))
+    || a.cited.localeCompare(b.cited)
+    || a.kind.localeCompare(b.kind)
+
+  const upstream = graph.edges
+    .filter(edge => edge.citing === bookId && byId.has(edge.cited))
+    .sort(rankUpstream)
+    .map(edge => ({ edge, book: /** @type {GraphBook} */ (byId.get(edge.cited)) }))
+
+  const downstream = graph.edges
+    .filter(edge => edge.cited === bookId && byId.has(edge.citing))
+    .sort((a, b) =>
+      (a.tier === 'corpus' ? 0 : 1) - (b.tier === 'corpus' ? 0 : 1)
+      || (b.count ?? 0) - (a.count ?? 0)
+      || ((byId.get(a.citing)?.year ?? 9999) - (byId.get(b.citing)?.year ?? 9999))
+      || a.citing.localeCompare(b.citing)
+      || a.kind.localeCompare(b.kind),
+    )
+    .map(edge => ({ edge, book: /** @type {GraphBook} */ (byId.get(edge.citing)) }))
+
+  return { upstream, downstream }
+}
+
+const NODE_W = 164
+const NODE_H = 44
+const COL_GAP = 64
+const ROW_GAP = 14
+const PAD_X = 24
+const PAD_Y = 24
+const MAX_PULL_SPAN_YEARS = 350
+const MAX_COL_CENTER_OFFSET = 40
+const PARALLEL_EDGE_OFFSET = 6
+
+/**
+ * Assigns chronological left-to-right columns via topological longest-path + barycenter ordering.
+ * Flow runs from older (`cited`) on the left to newer (`citing`) on the right.
+ * @param {GraphBook[]} books
+ * @param {GraphEdge[]} edges
+ * @returns {{ nodes: LayoutNode[], edges: LayoutEdge[], width: number, height: number }}
+ */
+export function layoutGraph(books, edges) {
+  if (!books.length) return { nodes: [], edges: [], width: 0, height: 0 }
+
+  const ids = new Set(books.map(book => book.id))
+  const byId = new Map(books.map(book => [book.id, book]))
+  /** @type {Map<string, Set<string>>} */
+  const parents = new Map(books.map(book => [book.id, new Set()]))
+  /** @type {Map<string, Set<string>>} */
+  const children = new Map(books.map(book => [book.id, new Set()]))
+  /** @type {Map<string, number>} */
+  const inCount = new Map(books.map(book => [book.id, 0]))
+  /** @type {Map<string, number>} */
+  const outCount = new Map(books.map(book => [book.id, 0]))
+
+  for (const edge of edges) {
+    if (!ids.has(edge.cited) || !ids.has(edge.citing) || edge.cited === edge.citing) continue
+    parents.get(edge.citing)?.add(edge.cited)
+    children.get(edge.cited)?.add(edge.citing)
+    inCount.set(edge.citing, (inCount.get(edge.citing) ?? 0) + 1)
+    outCount.set(edge.cited, (outCount.get(edge.cited) ?? 0) + 1)
+  }
+
+  // Kahn's topological sort seeded chronologically so ties remain deterministic.
+  /** @type {Map<string, number>} */
+  const remaining = new Map(books.map(book => [book.id, parents.get(book.id)?.size ?? 0]))
+  const ready = books
+    .filter(book => (remaining.get(book.id) ?? 0) === 0)
+    .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
+    .map(book => book.id)
+
+  /** @type {string[]} */
+  const order = []
+  /** @type {Map<string, number>} */
+  const colOf = new Map()
+  while (ready.length) {
+    const id = /** @type {string} */ (ready.shift())
+    order.push(id)
+    let col = 0
+    for (const parent of parents.get(id) ?? []) col = Math.max(col, (colOf.get(parent) ?? 0) + 1)
+    colOf.set(id, col)
+    const nexts = [...(children.get(id) ?? [])].sort((a, b) => (byId.get(a)?.year ?? 9999) - (byId.get(b)?.year ?? 9999))
+    for (const child of nexts) {
+      const left = (remaining.get(child) ?? 1) - 1
+      remaining.set(child, left)
+      if (left === 0) ready.push(child)
+    }
+  }
+  // Defensive fallback if any cycle ever existed in custom data
+  for (const book of books) {
+    if (!colOf.has(book.id)) {
+      colOf.set(book.id, 0)
+      order.push(book.id)
+    }
+  }
+
+  // Pull late source nodes (no cited parents in this view) closer to their earliest successor
+  // so e.g. 集韻 (1039) sits beside 廣韻 (1008) rather than alongside Han-era lexica in column 0.
+  for (const id of order) {
+    if ((parents.get(id)?.size ?? 0) > 0) continue
+    const kids = [...(children.get(id) ?? [])]
+    if (!kids.length) continue
+    const minChildCol = Math.min(...kids.map(k => colOf.get(k) ?? 0))
+    const bookYear = byId.get(id)?.year
+    const minChildYear = Math.min(...kids.map(k => byId.get(k)?.year ?? 9999))
+    if (minChildCol > 1 && bookYear != null && minChildYear < 9999 && minChildYear - bookYear <= MAX_PULL_SPAN_YEARS) {
+      colOf.set(id, minChildCol - 1)
+    }
+  }
+
+  const maxCol = Math.max(...colOf.values(), 0)
+  /** @type {string[][]} */
+  const columns = Array.from({ length: maxCol + 1 }, () => [])
+  for (const id of order) columns[colOf.get(id) ?? 0].push(id)
+
+  // Initial sort per column: family then year then title.
+  for (const col of columns) {
+    col.sort((a, b) => {
+      const ba = byId.get(a), bb = byId.get(b)
+      return (ba?.year ?? 9999) - (bb?.year ?? 9999) || (ba?.id ?? '').localeCompare(bb?.id ?? '')
+    })
+  }
+
+  // Two-pass barycenter sweep (left-to-right then right-to-left) to minimize edge crossings.
+  /** @type {Map<string, number>} */
+  const rowIndex = new Map()
+  const indexRows = () => {
+    for (const col of columns) col.forEach((id, i) => rowIndex.set(id, i))
+  }
+  indexRows()
+  for (let pass = 0; pass < 2; pass++) {
+    for (let c = 1; c < columns.length; c++) {
+      columns[c].sort((a, b) => {
+        const avg = (/** @type {string} */ id) => {
+          const ps = [...(parents.get(id) ?? [])]
+          return ps.length ? ps.reduce((sum, p) => sum + (rowIndex.get(p) ?? 0), 0) / ps.length : rowIndex.get(id) ?? 0
+        }
+        return avg(a) - avg(b) || ((byId.get(a)?.year ?? 9999) - (byId.get(b)?.year ?? 9999))
+      })
+      indexRows()
+    }
+    for (let c = columns.length - 2; c >= 0; c--) {
+      columns[c].sort((a, b) => {
+        const avg = (/** @type {string} */ id) => {
+          const cs = [...(children.get(id) ?? [])]
+          return cs.length ? cs.reduce((sum, ch) => sum + (rowIndex.get(ch) ?? 0), 0) / cs.length : rowIndex.get(id) ?? 0
+        }
+        return avg(a) - avg(b) || ((byId.get(a)?.year ?? 9999) - (byId.get(b)?.year ?? 9999))
+      })
+      indexRows()
+    }
+  }
+
+  const maxRows = Math.max(...columns.map(col => col.length), 1)
+  const contentHeight = maxRows * NODE_H + (maxRows - 1) * ROW_GAP
+  const width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
+  const height = PAD_Y * 2 + contentHeight
+
+  /** @type {Map<string, LayoutNode>} */
+  const nodeById = new Map()
+  /** @type {LayoutNode[]} */
+  const nodes = []
+  columns.forEach((col, c) => {
+    const colHeight = col.length * NODE_H + (col.length - 1) * ROW_GAP
+    const offsetY = PAD_Y + Math.min((contentHeight - colHeight) / 2, MAX_COL_CENTER_OFFSET)
+    const x = PAD_X + c * (NODE_W + COL_GAP)
+    col.forEach((id, r) => {
+      const y = offsetY + r * (NODE_H + ROW_GAP)
+      const node = {
+        book: /** @type {GraphBook} */ (byId.get(id)),
+        x,
+        y,
+        w: NODE_W,
+        h: NODE_H,
+        col: c,
+        inCount: inCount.get(id) ?? 0,
+        outCount: outCount.get(id) ?? 0,
+      }
+      nodeById.set(id, node)
+      nodes.push(node)
+    })
+  })
+
+  // Offset parallel edges sharing the same (cited, citing) pair so each relation remains distinct.
+  /** @type {Map<string, GraphEdge[]>} */
+  const pairGroups = new Map()
+  for (const edge of edges) {
+    const pairKey = `${edge.cited}->${edge.citing}`
+    const group = pairGroups.get(pairKey) ?? []
+    group.push(edge)
+    pairGroups.set(pairKey, group)
+  }
+
+  /** @type {LayoutEdge[]} */
+  const layoutEdges = []
+  for (const edge of edges) {
+    const from = nodeById.get(edge.cited)
+    const to = nodeById.get(edge.citing)
+    if (!from || !to) continue
+    const group = pairGroups.get(`${edge.cited}->${edge.citing}`) ?? [edge]
+    const slot = group.indexOf(edge) - (group.length - 1) / 2
+    const dy = slot * PARALLEL_EDGE_OFFSET
+    const fromX = from.x + from.w
+    const fromY = from.y + from.h / 2 + dy
+    const toX = to.x
+    const toY = to.y + to.h / 2 + dy
+    const dx = Math.max(36, Math.abs(toX - fromX) * 0.45)
+    const path = fromX <= toX
+      ? `M ${fromX} ${fromY} C ${fromX + dx} ${fromY}, ${toX - dx} ${toY}, ${toX} ${toY}`
+      : `M ${from.x + from.w / 2} ${from.y} C ${from.x + from.w / 2} ${from.y - 40}, ${to.x + to.w / 2} ${to.y - 40}, ${to.x + to.w / 2} ${to.y}`
+    const strokeWidth = edge.count
+      ? Math.min(4.2, 1.3 + Math.log10(edge.count + 1) * 0.72)
+      : edge.kind === 'base' ? 2.2 : 1.4
+    layoutEdges.push({ edge, key: edgeKey(edge), fromX, fromY, toX, toY, path, strokeWidth })
+  }
+
+  return { nodes, edges: layoutEdges, width, height }
+}

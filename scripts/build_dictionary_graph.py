@@ -1,0 +1,591 @@
+#!/usr/bin/env python3
+"""
+Builds data/dictionary-graph.json from open classical dictionary corpora and
+cited bibliographic references (including Oiwamoto 2004 on Ming Haipian lineage).
+
+Usage:
+  python3 scripts/build_dictionary_graph.py \
+    --hdic /path/to/HDIC \
+    --krm /path/to/krm \
+    --tshet-uinh /path/to/tshet-uinh-data \
+    --qingque /path/to/qingque-data/2ca2e417 \
+    --out data/dictionary-graph.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BOOK_BRACKET_RE = re.compile(r"《([^《》]{1,18})》")
+
+# Map raw cited book names found in classical glosses to canonical book IDs.
+# Only include clear, unambiguous lexicographical and classical works so counts stay high-precision.
+CITED_TITLE_TO_ID: dict[str, str] = {
+    "說文": "shuowen",
+    "说文": "shuowen",
+    "說文解字": "shuowen",
+    "爾雅": "erya",
+    "尔雅": "erya",
+    "尓雅": "erya",
+    "方言": "fangyan",
+    "釋名": "shiming",
+    "释名": "shiming",
+    "廣雅": "guangya",
+    "广雅": "guangya",
+    "博雅": "guangya",
+    "蒼頡篇": "cangjiepian",
+    "苍颉篇": "cangjiepian",
+    "三蒼": "sancang",
+    "三仓": "sancang",
+    "埤蒼": "picang",
+    "埤仓": "picang",
+    "聲類": "shenglei",
+    "声类": "shenglei",
+    "字林": "zilin",
+    "字書": "zishu",
+    "字书": "zishu",
+    "玉篇": "yupian-tradition",
+    "切韻": "qieyun",
+    "切韵": "qieyun",
+    "唐韻": "tangyun",
+    "唐韵": "tangyun",
+    "廣韻": "guangyun",
+    "广韵": "guangyun",
+    "韻": "guangyun",
+    "集韻": "jiyun",
+    "集韵": "jiyun",
+    "干祿": "ganlu",
+    "干禄": "ganlu",
+    "干祿字書": "ganlu",
+    "干禄字書": "ganlu",
+    "龍龕": "longkan",
+    "龙龛": "longkan",
+    "龍龕手鏡": "longkan",
+    "龍龕手鑑": "longkan",
+    "和名抄": "wamyo",
+    "倭名抄": "wamyo",
+    "和名類聚抄": "wamyo",
+    "倭名類聚抄": "wamyo",
+}
+
+UNPUNCT_TERMS = sorted(
+    [k for k in CITED_TITLE_TO_ID if len(k) >= 2],
+    key=len,
+    reverse=True,
+)
+UNPUNCT_RE = re.compile("|".join(re.escape(k) for k in UNPUNCT_TERMS))
+EXPLICIT_UNPUNCT_RE = re.compile(f"({'|'.join(re.escape(k) for k in UNPUNCT_TERMS)})[：:曰云]")
+
+SOURCES = [
+    {
+        "id": "hdic",
+        "title": "HDIC: Integrated Database of Hanzi Dictionaries in Early Japan",
+        "author": "Shōju Ikeda / HDIC Project",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://github.com/shikeda/HDIC",
+        "note": "Text editions of YYP (原本玉篇), KTB (篆隷万象名義), TSJ (新撰字鏡), and SYP (宋本玉篇), with cross-dictionary SYID alignments.",
+    },
+    {
+        "id": "krm",
+        "title": "KRM: Database of the Kanchi-in Manuscript of Ruiju Myōgishō (v1.2.24)",
+        "author": "Shōju Ikeda / HDIC Project",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://github.com/shikeda/krm",
+        "note": "krm_main.tsv definitions for Kanchi-inbon Ruiju Myōgishō.",
+    },
+    {
+        "id": "tshet-uinh",
+        "title": "tshet-uinh-data (切韻音系資料)",
+        "author": "nk2028",
+        "licence": "CC0-1.0",
+        "url": "https://github.com/nk2028/tshet-uinh-data",
+        "note": "廣韻.csv (Zecuntang edition) and 王三.csv (Kanmiu Buque Qieyun, Wang III).",
+    },
+    {
+        "id": "qingque",
+        "title": "青雀古籍 古辞书综合 (qingque-data)",
+        "author": "YingdaZhao",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://github.com/yingdazhao/qingque-data",
+        "note": "Punctuated transcriptions of 龍龕手鏡 (Song print) and 新修玉篇 (Jin print); note upstream marks both as rough-proofed (粗校).",
+    },
+    {
+        "id": "oiwamoto-2004",
+        "title": "明代海篇類字書知見録 (A Preliminary Bibliography of Hai-pian Type Dictionary Published in Ming Dynasty)",
+        "author": "大岩本幸次 (Kōji Ōiwamoto)",
+        "year": 2004,
+        "url": "https://tohoku.repo.nii.ac.jp/records/2282",
+        "note": "東北大学中国語学文学論集 9 (2004): 101–136. Classifies extant Ming Haipian-type dictionaries into four families: 直音系, 篇海系, 心鏡系, and 字海系.",
+    },
+    {
+        "id": "kangxi-fanli",
+        "title": "《康熙字典》凡例",
+        "author": "張玉書・陳廷敬等",
+        "year": 1716,
+        "url": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+        "note": "Explicitly states compilation from 說文, 玉篇, 廣韻, 集韻, 韻會, 洪武正韻, 字彙, 正字通, and 字彙補.",
+    },
+    {
+        "id": "hydzd-fanli",
+        "title": "《漢語大字典》凡例・引用書目",
+        "author": "漢語大字典編輯委員會",
+        "year": 1990,
+        "url": "https://zh.wikipedia.org/wiki/%E6%B1%89%E8%AF%AD%E5%A4%A7%E5%AD%97%E5%85%B8",
+        "note": "Major historical dictionary systematically citing 說文解字, 玉篇, 廣韻, 集韻, 類篇, 龍龕手鑑, 四聲篇海, 字彙, 正字通, 字彙補, and 康熙字典.",
+    },
+    {
+        "id": "zhzh-shuoming",
+        "title": "《中華字海》編寫說明",
+        "author": "冷玉龍・韋一心",
+        "year": 1994,
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E5%AD%97%E6%B5%B7",
+        "note": "Compendium (85,568 headwords) compiling character inventories from 說文解字, 玉篇, 廣韻, 集韻, 龍龕手鑑, 篇海, 字彙, 正字通, 康熙字典, and 漢語大字典.",
+    },
+]
+
+BOOKS = [
+    # Early foundations (Qin–Han–Six Dynasties–Sui–Tang)
+    {"id": "cangjiepian", "title": "蒼頡篇", "year": -220, "period": "Qin", "family": "early", "author": "李斯等"},
+    {"id": "erya", "title": "爾雅", "year": -200, "period": "Han", "family": "early"},
+    {"id": "sancang", "title": "三蒼", "year": -100, "period": "Han", "family": "early"},
+    {"id": "fangyan", "title": "方言", "year": 10, "period": "Han", "family": "early", "author": "揚雄"},
+    {"id": "shuowen", "title": "說文解字", "alt": ["說文"], "year": 100, "period": "Eastern Han", "family": "early", "author": "許慎"},
+    {"id": "shiming", "title": "釋名", "year": 200, "period": "Eastern Han", "family": "early", "author": "劉熙"},
+    {"id": "shenglei", "title": "聲類", "year": 230, "period": "Wei", "family": "early", "author": "李登"},
+    {"id": "guangya", "title": "廣雅", "alt": ["博雅"], "year": 232, "period": "Wei", "family": "early", "author": "張揖"},
+    {"id": "picang", "title": "埤蒼", "year": 232, "period": "Wei", "family": "early", "author": "張揖"},
+    {"id": "zilin", "title": "字林", "year": 300, "period": "Jin", "family": "early", "author": "呂忱"},
+    {"id": "zishu", "title": "字書（古字書）", "alt": ["字書"], "year": 400, "period": "Six Dynasties", "family": "early"},
+    {"id": "yyp", "title": "原本玉篇", "alt": ["玉篇殘卷"], "year": 543, "period": "Liang", "family": "early", "author": "顧野王"},
+    {"id": "yupian-tradition", "title": "玉篇（通稱）", "alt": ["玉篇"], "year": 543, "period": "Liang–Song", "family": "early", "author": "顧野王等"},
+    {"id": "qieyun", "title": "切韻", "year": 601, "period": "Sui", "family": "early", "author": "陸法言"},
+    {"id": "wang3", "title": "刊謬補缺切韻（王三）", "alt": ["王三切韻"], "year": 706, "period": "Tang", "family": "early", "author": "王仁昫"},
+    {"id": "ganlu", "title": "干祿字書", "year": 720, "period": "Tang", "family": "early", "author": "顏元孫"},
+    {"id": "tangyun", "title": "唐韻", "year": 751, "period": "Tang", "family": "early", "author": "孫愐"},
+
+    # Heian Japanese lexica
+    {"id": "ktb", "title": "篆隷万象名義", "year": 830, "period": "Heian", "family": "japan", "author": "空海"},
+    {"id": "tsj", "title": "新撰字鏡", "alt": ["天治本新撰字鏡"], "year": 900, "period": "Heian", "family": "japan", "author": "昌住"},
+    {"id": "wamyo", "title": "和名類聚抄", "alt": ["倭名類聚抄"], "year": 934, "period": "Heian", "family": "japan", "author": "源順"},
+    {"id": "krm", "title": "類聚名義抄（観智院本）", "year": 1100, "period": "Heian", "family": "japan"},
+
+    # Liao–Song–Jin lexica & rhyme books
+    {"id": "longkan", "title": "龍龕手鏡", "alt": ["龍龕手鑑"], "year": 997, "period": "Liao", "family": "song-liao-jin", "author": "釋行均"},
+    {"id": "guangyun", "title": "廣韻", "alt": ["大宋重修廣韻"], "year": 1008, "period": "Song", "family": "song-liao-jin", "author": "陳彭年等"},
+    {"id": "syp", "title": "大廣益會玉篇（宋本玉篇）", "alt": ["宋本玉篇"], "year": 1013, "period": "Song", "family": "song-liao-jin", "author": "陳彭年等"},
+    {"id": "jiyun", "title": "集韻", "year": 1039, "period": "Song", "family": "song-liao-jin", "author": "丁度等"},
+    {"id": "leipian", "title": "類篇", "year": 1066, "period": "Song", "family": "song-liao-jin", "author": "司馬光等"},
+    {"id": "xinxiu-yupian", "title": "新修玉篇（金刻本）", "alt": ["新修絫音引證羣籍玉篇"], "year": 1200, "period": "Jin", "family": "song-liao-jin"},
+    {"id": "wuyin-jixun", "title": "五音集韻", "year": 1212, "period": "Jin", "family": "song-liao-jin", "author": "韓道昭"},
+    {"id": "wuyin-pianhai", "title": "五音篇海", "alt": ["四聲篇海"], "year": 1212, "period": "Jin", "family": "song-liao-jin", "author": "韓道昭"},
+    {"id": "yunhui", "title": "古今韻會舉要", "alt": ["韻會"], "year": 1297, "period": "Yuan", "family": "song-liao-jin", "author": "熊忠"},
+
+    # Ming–Qing lexicographical backbone
+    {"id": "hongwu-zhengyun", "title": "洪武正韻", "year": 1375, "period": "Ming", "family": "ming-qing", "author": "樂韶鳳・宋濂等"},
+    {"id": "yunlue-yitong", "title": "韻略易通", "year": 1442, "period": "Ming", "family": "ming-qing", "author": "蘭茂"},
+    {"id": "pianyunguazhu", "title": "篇韻貫珠集", "year": 1513, "period": "Ming", "family": "ming-qing", "author": "釋真空"},
+    {"id": "zihui", "title": "字彙", "year": 1615, "period": "Ming", "family": "ming-qing", "author": "梅膺祚"},
+    {"id": "zhengzitong", "title": "正字通", "year": 1627, "period": "Ming", "family": "ming-qing", "author": "張自烈"},
+    {"id": "zihuibu", "title": "字彙補", "year": 1666, "period": "Qing", "family": "ming-qing", "author": "吳任臣"},
+    {"id": "kangxi", "title": "康熙字典", "year": 1716, "period": "Qing", "family": "ming-qing", "author": "張玉書・陳廷敬等"},
+
+    # Ming Haipian lineage (Oiwamoto 2004: 4 families)
+    # 1. 直音系
+    {"id": "hp-xinjiao-zhiyin", "title": "新校經史海篇直音", "alt": ["海篇直音"], "year": 1544, "period": "Ming", "family": "haipian", "subfamily": "zhiyin"},
+    {"id": "hp-chongjiao-zhiyin", "title": "重校經史海篇直音", "year": 1575, "period": "Ming", "family": "haipian", "subfamily": "zhiyin"},
+    {"id": "hp-quanbu-zhiyin", "title": "重校全補海篇直音", "year": 1595, "period": "Ming", "family": "haipian", "subfamily": "zhiyin", "author": "李廷機・蔡彜"},
+    # 2. 篇海系
+    {"id": "hp-xiangjiao-pianhai", "title": "重刊詳校篇海", "alt": ["詳校篇海"], "year": 1608, "period": "Ming", "family": "haipian", "subfamily": "pianhai", "author": "趙欽湯・李登"},
+    {"id": "hp-dingzheng-pianhai", "title": "重刊訂正篇海", "alt": ["訂正篇海"], "year": 1634, "period": "Ming", "family": "haipian", "subfamily": "pianhai", "author": "張忻"},
+    {"id": "hp-pianhai-leibian", "title": "篇海類編", "year": 1633, "period": "Ming", "family": "haipian", "subfamily": "pianhai", "author": "題宋濂・屠隆"},
+    # 3. 心鏡系
+    {"id": "hp-aotou-xinjing", "title": "鰲頭海篇心鏡", "alt": ["翰林筆削字義韻律鰲頭海篇心鏡", "海篇心鏡"], "year": 1582, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "蕭良有・余應奎"},
+    {"id": "hp-taigu-daquan", "title": "刻太古遺跡海篇集韻大全", "alt": ["海篇集韻大全"], "year": 1589, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "鄒德溥・夏從仁"},
+    {"id": "hp-yunhai-quanshu", "title": "韻海全書", "alt": ["新鐫玉堂釐正龍頭字林備攷韻海全書"], "year": 1595, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "李廷機・林一新"},
+    {"id": "hp-daban-xinjing", "title": "大板海篇心鏡", "alt": ["翰林重攷字義韻律大板海篇心鏡"], "year": 1596, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "劉孔當・彭應起"},
+    {"id": "hp-daban-mingjing", "title": "海篇明鏡", "alt": ["翰林重攷字義韻律大板海篇"], "year": 1597, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "陳五昌"},
+    {"id": "hp-zhengzong", "title": "三台海篇正宗", "alt": ["考古詳訂遵韻海篇正宗", "海篇正宗"], "year": 1598, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "余象斗・李廷機"},
+    {"id": "hp-bianyi-zhengyun", "title": "辨疑正韻海篇", "alt": ["新鐫中書科刪訂字義辨疑正韻海篇"], "year": 1598, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "李喬嶽・劉日寧"},
+    {"id": "hp-wuyin-daquan", "title": "五音類聚四聲切韻直音海篇大全", "year": 1602, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "題韓孝彦重校"},
+    {"id": "hp-yutang-xinjing", "title": "玉堂釐正字義韻律海篇心鏡", "year": 1603, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "朱之蕃序"},
+    {"id": "hp-dacheng", "title": "海篇大成", "alt": ["鼎刻臺閣攷正遵古韻律海篇大成"], "year": 1604, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "曾六德"},
+    {"id": "hp-siming", "title": "四明海篇", "alt": ["鋟五車字義韻學事類四明海篇"], "year": 1609, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "吳亮"},
+    {"id": "hp-yujian", "title": "海篇玉鑑", "alt": ["經書切字海篇玉鑑"], "year": 1610, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "武緯子・王衡"},
+    {"id": "hp-yuheng", "title": "海篇玉衡", "alt": ["增補音切通用海篇心鏡"], "year": 1615, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "張侗初"},
+    {"id": "hp-zhenghu", "title": "海篇正鵠", "year": 1615, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "唐文獻"},
+    {"id": "hp-qihu", "title": "海篇棲鵠", "year": 1618, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "凌霄鳳"},
+    {"id": "hp-tonghui", "title": "海篇統匯", "year": 1621, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "題湯顯祖"},
+    {"id": "hp-ziyun-hebi", "title": "訂正字韻合璧", "year": 1628, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "朱孔陽"},
+    {"id": "hp-chaozong", "title": "海篇朝宗", "year": 1630, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "陳仁錫・譚元春"},
+    {"id": "hp-xingjing", "title": "海篇星鏡", "year": 1630, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "葉向高・朱鼎臣"},
+    {"id": "hp-yujian-sun", "title": "增補音切玉鑑海篇", "alt": ["海篇全鏡"], "year": 1633, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "孫月峰"},
+    {"id": "hp-shizhai", "title": "石齋海篇（海篇群玉）", "alt": ["海篇群玉"], "year": 1639, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "黃道周"},
+    {"id": "hp-xizhao", "title": "海篇犀炤", "year": 1644, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "黃道周・鄭尚玄"},
+    {"id": "hp-jinjing", "title": "海篇金鏡", "year": 1620, "period": "Ming", "family": "haipian", "subfamily": "xinjing"},
+    {"id": "hp-tongwen-yuhai", "title": "同文玉海", "year": 1640, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "黃道周・陳子龍"},
+    {"id": "hp-zihai-mingzhu", "title": "字海明珠", "year": 1625, "period": "Ming", "family": "haipian", "subfamily": "xinjing", "author": "翁正春"},
+    # 4. 字海系
+    {"id": "hp-wuhouqing-zihai", "title": "五侯鯖字海", "alt": ["精刻海若湯先生校訂音釋五侯鯖字海"], "year": 1620, "period": "Ming", "family": "haipian", "subfamily": "zihai", "author": "題湯顯祖"},
+    {"id": "hp-yinyun-zihai", "title": "音韻字海", "year": 1625, "period": "Ming", "family": "haipian", "subfamily": "zihai"},
+
+    # Modern compendia
+    {"id": "hydzd", "title": "漢語大字典", "year": 1990, "period": "Modern", "family": "modern", "entries": 54678},
+    {"id": "zhonghua-zihai", "title": "中華字海", "year": 1994, "period": "Modern", "family": "modern", "author": "冷玉龍・韋一心", "entries": 85568},
+]
+
+BIBLIOGRAPHIC_EDGES = [
+    # Classical backbone
+    {"citing": "ktb", "cited": "yyp", "kind": "base", "sourceId": "hdic", "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian."},
+    {"citing": "syp", "cited": "yyp", "kind": "base", "sourceId": "hdic", "note": "Song revision expanding and abridging Gu Yewang's Original Yupian."},
+    {"citing": "wang3", "cited": "qieyun", "kind": "base", "sourceId": "tshet-uinh", "note": "Tang revision and expansion of Lu Fayan's Qieyun (601)."},
+    {"citing": "guangyun", "cited": "qieyun", "kind": "base", "sourceId": "tshet-uinh", "note": "Northern Song official redaction of the Qieyun / Tangyun rhyme-book tradition."},
+    {"citing": "guangyun", "cited": "tangyun", "kind": "base", "sourceId": "tshet-uinh", "note": "Direct Song expansion of Sun Mian's Tangyun."},
+    {"citing": "jiyun", "cited": "guangyun", "kind": "base", "sourceId": "hydzd-fanli", "note": "Expanded Northern Song rhyme dictionary revising Guangyun."},
+    {"citing": "leipian", "cited": "jiyun", "kind": "base", "sourceId": "hydzd-fanli", "note": "Radical-ordered companion lexicon compiled from Jiyun."},
+    {"citing": "leipian", "cited": "shuowen", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "wuyin-pianhai", "cited": "syp", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 102", "note": "Reorganizes Yupian, Leipian, and Longkan Shoujian headwords by 36 initials and stroke counts."},
+    {"citing": "wuyin-pianhai", "cited": "leipian", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "wuyin-pianhai", "cited": "longkan", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "zihui", "cited": "shuowen", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "zihui", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "zhengzitong", "cited": "zihui", "kind": "base", "sourceId": "kangxi-fanli", "note": "Revises and expands Mei Yingzuo's Zihui (214 radicals)."},
+    {"citing": "zihuibu", "cited": "zihui", "kind": "base", "sourceId": "kangxi-fanli", "note": "Supplementing rare, variant, and archaic characters omitted from Zihui."},
+    {"citing": "zihuibu", "cited": "hp-pianhai-leibian", "kind": "quotes", "sourceId": "kangxi-fanli"},
+
+    # Kangxi Zidian (1716)
+    {"citing": "kangxi", "cited": "shuowen", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "syp", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "guangyun", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "jiyun", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "yunhui", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "zihui", "kind": "base", "sourceId": "kangxi-fanli", "note": "Adopts the 214-radical system of Zihui and Zhengzitong."},
+    {"citing": "kangxi", "cited": "zhengzitong", "kind": "base", "sourceId": "kangxi-fanli"},
+    {"citing": "kangxi", "cited": "zihuibu", "kind": "quotes", "sourceId": "kangxi-fanli", "note": "Sources its 補遺 and 備考 appendices heavily from Zihuibu."},
+
+    # Hanyu Da Zidian (1986–1990)
+    {"citing": "hydzd", "cited": "shuowen", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "syp", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "guangyun", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "jiyun", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "leipian", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "longkan", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "wuyin-pianhai", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "zihui", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "zhengzitong", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "zihuibu", "kind": "quotes", "sourceId": "hydzd-fanli"},
+    {"citing": "hydzd", "cited": "kangxi", "kind": "quotes", "sourceId": "hydzd-fanli"},
+
+    # Zhonghua Zihai (1994)
+    {"citing": "zhonghua-zihai", "cited": "shuowen", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "syp", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "guangyun", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "jiyun", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "longkan", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "wuyin-pianhai", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "hp-pianhai-leibian", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "zihui", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "zhengzitong", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "kangxi", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zhonghua-zihai", "cited": "hydzd", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+
+    # Ming Haipian lineage — strictly attested in Oiwamoto (2004), pp. 102–134
+    # 1. 直音系
+    {"citing": "hp-xinjiao-zhiyin", "cited": "wuyin-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 102", "note": "Uses Wuyin Pianhai as base text, converting all fanqie into direct-sound (直音) glosses."},
+    {"citing": "hp-chongjiao-zhiyin", "cited": "hp-xinjiao-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 105–106", "note": "Main body follows Xinjiao Jingshi Haipian Zhiyin."},
+    {"citing": "hp-chongjiao-zhiyin", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 106", "note": "Opening matter appears compiled directly from Wuyin Pianhai."},
+    {"citing": "hp-quanbu-zhiyin", "cited": "hp-chongjiao-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 106", "note": "Collation of the Huizhou edition (Chongjiao Jingshi Haipian Zhiyin)."},
+    {"citing": "hp-quanbu-zhiyin", "cited": "hp-aotou-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 106", "note": "Adds front-matter miscellanea (雑法) based on Haipian Xinjing."},
+    {"citing": "hp-quanbu-zhiyin", "cited": "pianyunguazhu", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 106", "note": "Supplements front-matter phonological charts from Zhengde Wuyin Jiyun appendix Pianyun Guanzhuji."},
+    {"citing": "hp-quanbu-zhiyin", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 106"},
+    {"citing": "hp-quanbu-zhiyin", "cited": "shuowen", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 106"},
+
+    # 2. 篇海系
+    {"citing": "hp-xiangjiao-pianhai", "cited": "wuyin-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 107–108", "note": "Retains Wuyin Pianhai 36-initial arrangement while trimming verbose glosses."},
+    {"citing": "hp-xiangjiao-pianhai", "cited": "hp-xinjiao-zhiyin", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 108", "note": "Adopts direct-sound (直音) readings from Haipian Zhiyin."},
+    {"citing": "hp-xiangjiao-pianhai", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 108"},
+    {"citing": "hp-xiangjiao-pianhai", "cited": "yunhui", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 108"},
+    {"citing": "hp-xiangjiao-pianhai", "cited": "jiyun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 108"},
+    {"citing": "hp-dingzheng-pianhai", "cited": "hp-xiangjiao-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 109", "note": "Nearly identical in content and editorial principles to Xiangjiao Pianhai."},
+    {"citing": "hp-pianhai-leibian", "cited": "hp-xiangjiao-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 110", "note": "Dictionary glosses reproduce Xiangjiao Pianhai verbatim while regrouping radicals into 20 semantic categories."},
+    {"citing": "hp-pianhai-leibian", "cited": "hp-wuhouqing-zihai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 110", "note": "Appendix miscellanea appear excerpted from Wuhouqing Zihai."},
+
+    # 3. 心鏡系
+    {"citing": "hp-aotou-xinjing", "cited": "hp-xinjiao-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 112–113", "note": "Main dictionary body follows Haipian Zhiyin with topical radical grouping."},
+    {"citing": "hp-aotou-xinjing", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 113", "note": "Upper-register Yunlü section abridges Hongwu Zhengyun with direct-sound glosses."},
+    {"citing": "hp-taigu-daquan", "cited": "hp-aotou-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 116–117", "note": "Difficult-character glosses and topical structure follow Haipian Xinjing."},
+    {"citing": "hp-yunhai-quanshu", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 117–118", "note": "Phonological hand-charts match Ming Wuyin Pianhai appendix directly."},
+    {"citing": "hp-daban-xinjing", "cited": "hp-aotou-xinjing", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 115", "note": "Expands Aotou Haipian Xinjing with an added introductory juan."},
+    {"citing": "hp-daban-xinjing", "cited": "hp-quanbu-zhiyin", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 115", "note": "Added introductory miscellanea largely follow Chongjiao Quanbu Haipian Zhiyin."},
+    {"citing": "hp-daban-mingjing", "cited": "hp-daban-xinjing", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 116"},
+    {"citing": "hp-zhengzong", "cited": "hp-yunhai-quanshu", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 119", "note": "Phonological tables and stroke-count layout drawn from Yunhai Quanshu."},
+    {"citing": "hp-zhengzong", "cited": "hp-daban-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 119", "note": "Remaining miscellanea largely borrowed from Daban Haipian Xinjing."},
+    {"citing": "hp-zhengzong", "cited": "hp-taigu-daquan", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 119", "note": "Fanqie spelling characters match Taigu Yiji Haipian Jiyun Daquan."},
+    {"citing": "hp-bianyi-zhengyun", "cited": "hp-yunhai-quanshu", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 127"},
+    {"citing": "hp-wuyin-daquan", "cited": "wuyin-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 128–129", "note": "Based on Zhengde/Wanli Wuyin Pianhai, pairing its fanqie with Haipian direct-sound glosses."},
+    {"citing": "hp-yutang-xinjing", "cited": "hp-daban-xinjing", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 120–121", "note": "Direct tracing/copy of Daban Haipian Xinjing."},
+    {"citing": "hp-dacheng", "cited": "hp-zhengzong", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 121–122", "note": "Main body and miscellanea follow Haipian Zhengzong."},
+    {"citing": "hp-dacheng", "cited": "wuyin-jixun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 121", "note": "Supplements miscellanea from Zhengde Wuyin Jiyun appendices."},
+    {"citing": "hp-siming", "cited": "hp-zhengzong", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 126", "note": "Cites Haipian Zhengzong while correcting errors."},
+    {"citing": "hp-siming", "cited": "yunlue-yitong", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 126", "note": "Incorporates the Zaomeishi (早梅詩) fanqie method from Yunlüe Yitong."},
+    {"citing": "hp-yujian", "cited": "hp-zhengzong", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 122–123", "note": "Shares miscellanea and fanqie with Haipian Zhengzong."},
+    {"citing": "hp-yujian", "cited": "hp-bianyi-zhengyun", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 122"},
+    {"citing": "hp-yuheng", "cited": "hp-yujian", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 123", "note": "Abridged from Haipian Yujian, matching its lead-character definitions."},
+    {"citing": "hp-zhenghu", "cited": "hp-dacheng", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 129"},
+    {"citing": "hp-zhenghu", "cited": "hp-zhengzong", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 129"},
+    {"citing": "hp-zhenghu", "cited": "hp-daban-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 129"},
+    {"citing": "hp-qihu", "cited": "hp-siming", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 127–128", "note": "Shares miscellanea categories with Siming Haipian in greater detail."},
+    {"citing": "hp-xizhao", "cited": "hp-qihu", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 128", "note": "Nearly identical to Haipian Qihu with minor omissions."},
+    {"citing": "hp-tonghui", "cited": "hp-wuhouqing-zihai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 132", "note": "Nearly identical in content to Wuhouqing Zihai (noted in Siku Quanshu Zongmu)."},
+    {"citing": "hp-ziyun-hebi", "cited": "hp-wuhouqing-zihai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 132–133", "note": "Reorganizes Zihai-lineage entries into topical radical divisions."},
+    {"citing": "hp-chaozong", "cited": "hp-zhengzong", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 123–124"},
+    {"citing": "hp-xingjing", "cited": "hp-zhengzong", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 125–126"},
+    {"citing": "hp-yujian-sun", "cited": "hp-zhengzong", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 131"},
+    {"citing": "hp-shizhai", "cited": "hp-yujian", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 124–125", "note": "Haipian Qunyu section shares definitions with Haipian Yujian (abridged)."},
+    {"citing": "hp-shizhai", "cited": "hp-taigu-daquan", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 124–125", "note": "Dazang Zhiyin section and preface match Haipian Daquan."},
+    {"citing": "hp-jinjing", "cited": "hp-aotou-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 131"},
+    {"citing": "hp-tongwen-yuhai", "cited": "hp-aotou-xinjing", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 131–132", "note": "Nearly identical to Ye Rulin edition of Aotou Haipian Xinjing."},
+    {"citing": "hp-zihai-mingzhu", "cited": "hp-yutang-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 130"},
+
+    # 4. 字海系
+    {"citing": "hp-wuhouqing-zihai", "cited": "hp-quanbu-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 133", "note": "Dictionary main body matches Quanbu Haipian Zhiyin in 36-initial arrangement."},
+    {"citing": "hp-wuhouqing-zihai", "cited": "hp-zhengzong", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 133", "note": "Miscellanea match Haipian Zhengzong item order."},
+    {"citing": "hp-yinyun-zihai", "cited": "hp-wuhouqing-zihai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 134", "note": "Same woodblocks/content as Wuhouqing Zihai under a later title."},
+]
+
+
+def first_cjk_char(raw: str) -> str:
+    for ch in raw.strip():
+        cp = ord(ch)
+        if (
+            0x3400 <= cp <= 0x9FFF
+            or 0xF900 <= cp <= 0xFAFF
+            or 0x20000 <= cp <= 0x323AF
+        ):
+            return ch
+    return ""
+
+
+def snippet_around(text: str, needle: str, max_len: int = 84) -> str:
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= max_len:
+        return clean
+    idx = clean.find(needle)
+    if idx < 0:
+        return clean[: max_len - 1] + "…"
+    start = max(0, idx - 14)
+    end = min(len(clean), start + max_len)
+    prefix = "…" if start > 0 else ""
+    suffix = "…" if end < len(clean) else ""
+    return prefix + clean[start:end] + suffix
+
+
+def skip_leading_comments(stream):
+    """Yield lines starting from the first non-empty, non-# header line so multiline CSV fields stay intact."""
+    for line in stream:
+        if line.strip() and not line.startswith("#"):
+            yield line
+            yield from stream
+            return
+
+
+def extract_corpus(
+    book_id: str,
+    source_id: str,
+    path: Path,
+    delimiter: str,
+    char_col: str,
+    text_col: str,
+    loc_col: str | None,
+    bracketed: bool,
+    align_col: str | None = None,
+    align_target: str | None = None,
+    min_count: int = 2,
+    max_samples: int = 8,
+) -> tuple[int, list[dict]]:
+    counts: Counter[str] = Counter()
+    samples: dict[str, list[dict]] = defaultdict(list)
+    seen_chars: dict[str, set[str]] = defaultdict(set)
+    rows = 0
+    aligned = 0
+    align_samples: list[dict] = []
+
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(skip_leading_comments(f), delimiter=delimiter)
+        header = set(reader.fieldnames or [])
+        required = [c for c in (char_col, text_col, loc_col, align_col if align_target else None) if c]
+        missing = [c for c in required if c not in header]
+        if missing:
+            raise ValueError(f"{path}: missing expected column(s): {', '.join(missing)}")
+        for row in reader:
+            rows += 1
+            char = first_cjk_char(row.get(char_col) or "")
+            txt = (row.get(text_col) or "").strip()
+            loc = (row.get(loc_col) or "").strip() if loc_col else ""
+
+            if align_col and align_target:
+                aval = (row.get(align_col) or "").strip()
+                if aval and aval not in ("△", "—", "-"):
+                    aligned += 1
+                    if char and len(align_samples) < max_samples and not any(s["char"] == char for s in align_samples):
+                        entry = {"char": char, "quote": snippet_around(txt, "", 68)}
+                        if loc:
+                            entry["loc"] = f"{loc} → {aval}"
+                        align_samples.append(entry)
+
+            if not txt:
+                continue
+            if bracketed:
+                matches = BOOK_BRACKET_RE.findall(txt) + EXPLICIT_UNPUNCT_RE.findall(txt)
+            else:
+                matches = UNPUNCT_RE.findall(txt)
+            matched_ids: dict[str, str] = {}
+            for raw_title in matches:
+                target = CITED_TITLE_TO_ID.get(raw_title.strip())
+                if target and target != book_id:
+                    matched_ids.setdefault(target, raw_title.strip())
+            for target, raw_title in matched_ids.items():
+                counts[target] += 1
+                if char and char not in seen_chars[target] and len(samples[target]) < max_samples:
+                    seen_chars[target].add(char)
+                    sample = {"char": char, "quote": snippet_around(txt, raw_title)}
+                    if loc:
+                        sample["loc"] = loc
+                    samples[target].append(sample)
+
+    edges: list[dict] = []
+    for target, count in counts.most_common():
+        if count < min_count:
+            continue
+        edge = {
+            "citing": book_id,
+            "cited": target,
+            "kind": "quotes",
+            "tier": "corpus",
+            "count": count,
+            "sourceId": source_id,
+        }
+        if samples[target]:
+            edge["samples"] = samples[target]
+        edges.append(edge)
+
+    if align_target and aligned > 0:
+        edge = {
+            "citing": book_id,
+            "cited": align_target,
+            "kind": "aligned",
+            "tier": "corpus",
+            "count": aligned,
+            "sourceId": source_id,
+            "note": f"Cross-dictionary entry alignment ({align_col}).",
+        }
+        if align_samples:
+            edge["samples"] = align_samples
+        edges.append(edge)
+
+    return rows, edges
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hdic", type=Path, required=True)
+    parser.add_argument("--krm", type=Path, required=True)
+    parser.add_argument("--tshet-uinh", type=Path, required=True)
+    parser.add_argument("--qingque", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+
+    book_map = {b["id"]: dict(b) for b in BOOKS}
+    corpus_jobs = [
+        ("yyp", "hdic", args.hdic / "YYP.tsv", "\t", "Entry", "YY_def", "YYID", True, "SYID", "syp", 10),
+        ("wang3", "tshet-uinh", args.tshet_uinh / "韻書" / "王三.csv", ",", "字頭", "釋義", "小韻號", False, None, None, 2),
+        ("ktb", "hdic", args.hdic / "KTB.tsv", "\t", "Entry", "TB_def", "TBID", False, "YYID", "yyp", 2),
+        ("tsj", "hdic", args.hdic / "TSJ_definitions.tsv", "\t", "Entry_word", "SJ_def", "TSJ2ID", False, None, None, 2),
+        ("longkan", "qingque", args.qingque / "龙龛手镜.csv", ",", "字头", "注文", "部首", True, None, None, 2),
+        ("guangyun", "tshet-uinh", args.tshet_uinh / "韻書" / "廣韻.csv", ",", "字頭", "釋義", "韻目原貌", False, None, None, 10),
+        ("syp", "hdic", args.hdic / "SYP.tsv", "\t", "Entry", "SY_def", "SYID", True, None, None, 10),
+        ("krm", "krm", args.krm / "krm_main.tsv", "\t", "hanzi_entry", "definition", "entry_id", False, None, None, 2),
+        ("xinxiu-yupian", "qingque", args.qingque / "新修玉篇.csv", ",", "字头", "注文", "部首", True, None, None, 20),
+    ]
+
+    edges: list[dict] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+
+    for book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c in corpus_jobs:
+        rows, found = extract_corpus(book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c)
+        book_map[book_id]["entries"] = rows
+        for edge in found:
+            key = (edge["citing"], edge["cited"], edge["kind"])
+            if key not in seen_keys:
+                seen_keys.add(key)
+                edges.append(edge)
+
+    # Fix direction for YYP -> SYP alignment: SYP (1013) is derived from / aligned to YYP (~543)
+    for edge in edges:
+        if edge["citing"] == "yyp" and edge["cited"] == "syp" and edge["kind"] == "aligned":
+            edge["citing"], edge["cited"] = "syp", "yyp"
+            edge["note"] = "Surviving Original Yupian entries aligned to Songben Yupian (SYID)."
+        elif edge["citing"] == "xinxiu-yupian" and edge["cited"] == "guangyun" and edge["kind"] == "quotes":
+            edge["note"] = "Includes abbreviated 《韻》 citations of 《廣韻》 in the Jin edition."
+
+    for bib in BIBLIOGRAPHIC_EDGES:
+        edge = {**bib, "tier": "bibliographic"}
+        key = (edge["citing"], edge["cited"], edge["kind"])
+        if key in seen_keys:
+            continue
+        # Don't duplicate a bibliographic quotes edge if a corpus-counted quotes edge already exists
+        if edge["kind"] == "quotes" and any(e["citing"] == edge["citing"] and e["cited"] == edge["cited"] and e["tier"] == "corpus" for e in edges):
+            continue
+        seen_keys.add(key)
+        edges.append(edge)
+
+    # Validate every edge endpoint, source, and global acyclicity (DAG)
+    source_ids = {s["id"] for s in SOURCES}
+    adj: dict[str, list[str]] = defaultdict(list)
+    for edge in edges:
+        assert edge["citing"] in book_map, f"Unknown citing book: {edge['citing']}"
+        assert edge["cited"] in book_map, f"Unknown cited book: {edge['cited']}"
+        assert edge["citing"] != edge["cited"], f"Self-loop: {edge['citing']}"
+        assert edge["sourceId"] in source_ids, f"Unknown source: {edge['sourceId']}"
+        adj[edge["cited"]].append(edge["citing"])
+
+    color: dict[str, int] = {}
+    def dfs(u: str) -> None:
+        color[u] = 1
+        for v in adj.get(u, ()):
+            if color.get(v) == 1:
+                raise AssertionError(f"Cycle detected involving {u} -> {v}")
+            if color.get(v, 0) == 0:
+                dfs(v)
+        color[u] = 2
+    for node in list(adj):
+        if color.get(node, 0) == 0:
+            dfs(node)
+
+    # Keep only books that participate in at least one edge
+    used = {e["citing"] for e in edges} | {e["cited"] for e in edges}
+    books_out = [b for b in book_map.values() if b["id"] in used]
+    books_out.sort(key=lambda b: (b.get("year") if b.get("year") is not None else 9999, b["id"]))
+    edges.sort(key=lambda e: (0 if e["tier"] == "corpus" else 1, -(e.get("count") or 0), e["citing"], e["cited"], e["kind"]))
+
+    payload = {
+        "sources": SOURCES,
+        "books": books_out,
+        "edges": edges,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    corpus_edges = sum(1 for e in edges if e["tier"] == "corpus")
+    bib_edges = sum(1 for e in edges if e["tier"] == "bibliographic")
+    total_samples = sum(len(e.get("samples", [])) for e in edges)
+    print(f"Wrote {args.out}: {len(books_out)} books, {len(edges)} edges ({corpus_edges} corpus, {bib_edges} bibliographic), {total_samples} sample quotations")
+
+
+if __name__ == "__main__":
+    main()

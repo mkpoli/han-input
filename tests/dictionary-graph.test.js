@@ -1,0 +1,117 @@
+import { describe, expect, test } from 'bun:test'
+import graphData from '../data/dictionary-graph.json' with { type: 'json' }
+import { bookRelations, edgeKey, filterGraph, layoutGraph } from '../src/dictionary-graph.js'
+
+const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
+
+describe('dictionary-graph dataset integrity', () => {
+  test('every edge references valid books and sources with zero self-loops or cycles', () => {
+    const bookIds = new Set(graph.books.map(book => book.id))
+    const sourceIds = new Set(graph.sources.map(source => source.id))
+    /** @type {Map<string, string[]>} */
+    const adj = new Map()
+    expect(graph.books.length).toBeGreaterThan(50)
+    expect(graph.edges.length).toBeGreaterThan(100)
+
+    for (const edge of graph.edges) {
+      expect(bookIds.has(edge.citing)).toBe(true)
+      expect(bookIds.has(edge.cited)).toBe(true)
+      expect(edge.citing).not.toBe(edge.cited)
+      expect(sourceIds.has(edge.sourceId)).toBe(true)
+      const list = adj.get(edge.cited) ?? []
+      list.push(edge.citing)
+      adj.set(edge.cited, list)
+    }
+
+    /** @type {Map<string, number>} */
+    const state = new Map()
+    const hasCycle = (/** @type {string} */ node) => {
+      state.set(node, 1)
+      for (const next of adj.get(node) ?? []) {
+        if (state.get(next) === 1) return true
+        if (!state.has(next) && hasCycle(next)) return true
+      }
+      state.set(node, 2)
+      return false
+    }
+    for (const id of bookIds) {
+      if (!state.has(id)) expect(hasCycle(id)).toBe(false)
+    }
+  })
+
+  test('includes attested corpus samples and Oiwamoto 2004 Ming Haipian lineage', () => {
+    const corpusEdges = graph.edges.filter(edge => edge.tier === 'corpus')
+    expect(corpusEdges.length).toBeGreaterThan(40)
+    const guangyunShuowen = corpusEdges.find(edge => edge.citing === 'guangyun' && edge.cited === 'shuowen')
+    expect(guangyunShuowen?.count).toBeGreaterThan(1500)
+    expect(guangyunShuowen?.samples?.length).toBeGreaterThan(0)
+
+    const haipianBooks = graph.books.filter(book => book.family === 'haipian')
+    expect(haipianBooks.length).toBeGreaterThanOrEqual(25)
+    const oiwamotoEdges = graph.edges.filter(edge => edge.sourceId === 'oiwamoto-2004')
+    expect(oiwamotoEdges.length).toBeGreaterThanOrEqual(30)
+  })
+})
+
+describe('filterGraph, bookRelations, and layoutGraph', () => {
+  test('filters cleanly by view, focus neighborhood, and search query', () => {
+    const corpus = filterGraph(graph, { view: 'corpus' })
+    expect(corpus.edges.every(edge => edge.tier === 'corpus')).toBe(true)
+    expect(corpus.books.length).toBeGreaterThan(10)
+
+    const haipian = filterGraph(graph, { view: 'haipian' })
+    expect(haipian.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(true)
+    expect(haipian.books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
+
+    const ego = filterGraph(graph, { view: 'all', focusId: 'kangxi', focusOnly: true })
+    expect(ego.books.some(book => book.id === 'kangxi')).toBe(true)
+    expect(ego.edges.some(edge => edge.citing === 'kangxi' && edge.cited === 'shuowen')).toBe(true)
+    expect(ego.edges.every(edge => edge.citing === 'kangxi' || edge.cited === 'kangxi')).toBe(true)
+
+    const corpusEgo = filterGraph(graph, { view: 'corpus', focusId: 'guangyun', focusOnly: true })
+    expect(corpusEgo.edges.some(edge => edge.citing === 'guangyun' && edge.cited === 'shuowen')).toBe(true)
+    expect(corpusEgo.edges.every(edge => edge.tier === 'corpus' && (edge.citing === 'guangyun' || edge.cited === 'guangyun'))).toBe(true)
+
+    // Focus stays inside the active view: a Haipian-only book does not leak into Corpus view.
+    const excludedFocus = filterGraph(graph, { view: 'corpus', focusId: 'hp-xinjiao-zhiyin', focusOnly: true })
+    expect(excludedFocus.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(false)
+
+    const search = filterGraph(graph, { view: 'all', query: '龍龕' })
+    expect(search.books.some(book => book.id === 'longkan')).toBe(true)
+    const simpSearch = filterGraph(graph, { view: 'all', query: '龙龛' })
+    expect(simpSearch.books.some(book => book.id === 'longkan')).toBe(true)
+
+    // Bare Japanese reading labels (和名) must not create false KRM -> Wamyō Ruijushō edges.
+    expect(graph.edges.some(edge => edge.citing === 'krm' && edge.cited === 'wamyo' && edge.tier === 'corpus')).toBe(false)
+  })
+
+  test('edgeKey distinguishes tiers and parallel edges get distinct vertical coordinates', () => {
+    const a = { citing: 'syp', cited: 'yyp', kind: /** @type {const} */ ('quotes'), tier: /** @type {const} */ ('corpus'), sourceId: 'hdic' }
+    const b = { citing: 'syp', cited: 'yyp', kind: /** @type {const} */ ('aligned'), tier: /** @type {const} */ ('corpus'), sourceId: 'hdic' }
+    const c = { citing: 'syp', cited: 'yyp', kind: /** @type {const} */ ('quotes'), tier: /** @type {const} */ ('bibliographic'), sourceId: 'hdic' }
+    expect(edgeKey(a)).not.toBe(edgeKey(c))
+
+    const pairBooks = graph.books.filter(book => book.id === 'syp' || book.id === 'yyp')
+    const laid = layoutGraph(pairBooks, [a, b])
+    expect(laid.edges.length).toBe(2)
+    expect(laid.edges[0].fromY).not.toBe(laid.edges[1].fromY)
+  })
+
+  test('returns upstream and downstream relations and deterministic left-to-right layout', () => {
+    const rel = bookRelations(graph, 'guangyun')
+    expect(rel.upstream.some(item => item.book.id === 'shuowen')).toBe(true)
+    expect(rel.downstream.some(item => item.book.id === 'kangxi')).toBe(true)
+
+    const sub = filterGraph(graph, { view: 'corpus' })
+    const laid = layoutGraph(sub.books, sub.edges)
+    expect(laid.nodes.length).toBe(sub.books.length)
+    expect(laid.edges.length).toBe(sub.edges.length)
+    expect(laid.width).toBeGreaterThan(0)
+    expect(laid.height).toBeGreaterThan(0)
+    const byId = new Map(laid.nodes.map(node => [node.book.id, node]))
+    for (const item of laid.edges) {
+      expect(edgeKey(item.edge)).toBe(item.key)
+      expect(byId.get(item.edge.cited).col).toBeLessThan(byId.get(item.edge.citing).col)
+    }
+  })
+})
