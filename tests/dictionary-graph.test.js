@@ -41,10 +41,24 @@ describe('dictionary-graph dataset integrity', () => {
 
   test('includes attested corpus samples and Oiwamoto 2004 Ming Haipian lineage', () => {
     const corpusEdges = graph.edges.filter(edge => edge.tier === 'corpus')
-    expect(corpusEdges.length).toBeGreaterThan(40)
+    expect(corpusEdges.length).toBeGreaterThan(120)
     const guangyunShuowen = corpusEdges.find(edge => edge.citing === 'guangyun' && edge.cited === 'shuowen')
     expect(guangyunShuowen?.count).toBeGreaterThan(1500)
     expect(guangyunShuowen?.samples?.length).toBeGreaterThan(0)
+
+    const kangxiJiyun = corpusEdges.find(edge => edge.citing === 'kangxi' && edge.cited === 'jiyun')
+    expect(kangxiJiyun?.count).toBeGreaterThan(10000)
+    expect(kangxiJiyun?.samples?.length).toBeGreaterThan(0)
+    expect(kangxiJiyun?.samples?.[0]?.quote).toContain('集韻')
+
+    const yunhuiJiyun = corpusEdges.find(edge => edge.citing === 'yunhui' && edge.cited === 'jiyun')
+    expect(yunhuiJiyun?.count).toBeGreaterThan(2000)
+
+    const kangxiHaipian = corpusEdges.find(edge => edge.citing === 'kangxi' && edge.cited === 'haipian-tradition')
+    expect(kangxiHaipian?.count).toBeGreaterThan(100)
+
+    // Fanqie boundaries (XX切 + 韻會) must not create false Kangxi -> Qieyun citations.
+    expect(corpusEdges.some(edge => edge.citing === 'kangxi' && edge.cited === 'qieyun')).toBe(false)
 
     const haipianBooks = graph.books.filter(book => book.family === 'haipian')
     expect(haipianBooks.length).toBeGreaterThanOrEqual(25)
@@ -72,9 +86,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(corpusEgo.edges.some(edge => edge.citing === 'guangyun' && edge.cited === 'shuowen')).toBe(true)
     expect(corpusEgo.edges.every(edge => edge.tier === 'corpus' && (edge.citing === 'guangyun' || edge.cited === 'guangyun'))).toBe(true)
 
-    // Focus stays inside the active view: a Haipian-only book does not leak into Corpus view.
-    const excludedFocus = filterGraph(graph, { view: 'corpus', focusId: 'hp-xinjiao-zhiyin', focusOnly: true })
-    expect(excludedFocus.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(false)
+    // Focus stays inside the active view: a bibliographic-only book does not leak into Corpus view.
+    const excludedFocus = filterGraph(graph, { view: 'corpus', focusId: 'hydzd', focusOnly: true })
+    expect(excludedFocus.books.some(book => book.id === 'hydzd')).toBe(false)
 
     const search = filterGraph(graph, { view: 'all', query: '龍龕' })
     expect(search.books.some(book => book.id === 'longkan')).toBe(true)
