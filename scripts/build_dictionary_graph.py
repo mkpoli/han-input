@@ -9,6 +9,7 @@ Usage:
     --krm /path/to/krm \
     --tshet-uinh /path/to/tshet-uinh-data \
     --qingque /path/to/qingque-data/2ca2e417 \
+    --kanripo /path/to/kanripo-kr1j \
     --out data/dictionary-graph.json
 """
 
@@ -28,8 +29,10 @@ BOOK_BRACKET_RE = re.compile(r"《([^《》]{1,18})》")
 # Only include clear, unambiguous lexicographical and classical works so counts stay high-precision.
 CITED_TITLE_TO_ID: dict[str, str] = {
     "說文": "shuowen",
+    "説文": "shuowen",
     "说文": "shuowen",
     "說文解字": "shuowen",
+    "説文解字": "shuowen",
     "爾雅": "erya",
     "尔雅": "erya",
     "尓雅": "erya",
@@ -40,10 +43,13 @@ CITED_TITLE_TO_ID: dict[str, str] = {
     "广雅": "guangya",
     "博雅": "guangya",
     "蒼頡篇": "cangjiepian",
+    "倉頡篇": "cangjiepian",
     "苍颉篇": "cangjiepian",
     "三蒼": "sancang",
+    "三倉": "sancang",
     "三仓": "sancang",
     "埤蒼": "picang",
+    "埤倉": "picang",
     "埤仓": "picang",
     "聲類": "shenglei",
     "声类": "shenglei",
@@ -60,8 +66,8 @@ CITED_TITLE_TO_ID: dict[str, str] = {
     "韻": "guangyun",
     "集韻": "jiyun",
     "集韵": "jiyun",
-    "干祿": "ganlu",
-    "干禄": "ganlu",
+    "類篇": "leipian",
+    "类篇": "leipian",
     "干祿字書": "ganlu",
     "干禄字書": "ganlu",
     "龍龕": "longkan",
@@ -72,6 +78,26 @@ CITED_TITLE_TO_ID: dict[str, str] = {
     "倭名抄": "wamyo",
     "和名類聚抄": "wamyo",
     "倭名類聚抄": "wamyo",
+    "五音集韻": "wuyin-jixun",
+    "五音篇海": "wuyin-pianhai",
+    "四聲篇海": "wuyin-pianhai",
+    "篇海": "wuyin-pianhai",
+    "韻會": "yunhui",
+    "韻㑹": "yunhui",
+    "古今韻會": "yunhui",
+    "古今韻㑹": "yunhui",
+    "古今韻會舉要": "yunhui",
+    "洪武正韻": "hongwu-zhengyun",
+    "正韻": "hongwu-zhengyun",
+    "海篇": "haipian-tradition",
+    "篇海類編": "hp-pianhai-leibian",
+    "字彙補": "zihuibu",
+    "字彚補": "zihuibu",
+    "字彙𥙷": "zihuibu",
+    "字彚𥙷": "zihuibu",
+    "字彙": "zihui",
+    "字彚": "zihui",
+    "正字通": "zhengzitong",
 }
 
 UNPUNCT_TERMS = sorted(
@@ -79,8 +105,15 @@ UNPUNCT_TERMS = sorted(
     key=len,
     reverse=True,
 )
-UNPUNCT_RE = re.compile("|".join(re.escape(k) for k in UNPUNCT_TERMS))
-EXPLICIT_UNPUNCT_RE = re.compile(f"({'|'.join(re.escape(k) for k in UNPUNCT_TERMS)})[：:曰云]")
+def _term_pattern(term: str) -> str:
+    esc = re.escape(term)
+    # Exclude fanqie boundaries (XX切 + 韻會/韻補/韻略) and Song/Yuan rhyme tables (切韻圖/切韻指掌圖).
+    if term in ("切韻", "切韵"):
+        return rf"{esc}(?![會㑹会補补𥙷圖图指畧略])"
+    return esc
+
+UNPUNCT_RE = re.compile("|".join(_term_pattern(k) for k in UNPUNCT_TERMS))
+EXPLICIT_UNPUNCT_RE = re.compile(f"({'|'.join(_term_pattern(k) for k in UNPUNCT_TERMS)})[：:曰云]")
 
 SOURCES = [
     {
@@ -114,6 +147,14 @@ SOURCES = [
         "licence": "CC-BY-SA-4.0",
         "url": "https://github.com/yingdazhao/qingque-data",
         "note": "Punctuated transcriptions of 龍龕手鏡 (Song print) and 新修玉篇 (Jin print); note upstream marks both as rough-proofed (粗校).",
+    },
+    {
+        "id": "kanripo",
+        "title": "Kanseki Repository (Kanripo / 漢籍リポジトリ KR1j)",
+        "author": "Christian Wittern / Kanripo",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://github.com/kanripo",
+        "note": "Wenyuange Siku Quanshu plain-text editions of 集韻 (KR1j0057), 類篇 (KR1j0029), 五音集韻 (KR1j0064), 古今韻會舉要 (KR1j0065), 洪武正韻 (KR1j0068), and 御定康熙字典 (KR1j0048).",
     },
     {
         "id": "oiwamoto-2004",
@@ -196,6 +237,7 @@ BOOKS = [
     {"id": "kangxi", "title": "康熙字典", "year": 1716, "period": "Qing", "family": "ming-qing", "author": "張玉書・陳廷敬等"},
 
     # Ming Haipian lineage (Oiwamoto 2004: 4 families)
+    {"id": "haipian-tradition", "title": "海篇（通稱）", "alt": ["海篇", "明代海篇"], "year": 1544, "period": "Ming", "family": "haipian"},
     # 1. 直音系
     {"id": "hp-xinjiao-zhiyin", "title": "新校經史海篇直音", "alt": ["海篇直音"], "year": 1544, "period": "Ming", "family": "haipian", "subfamily": "zhiyin"},
     {"id": "hp-chongjiao-zhiyin", "title": "重校經史海篇直音", "year": 1575, "period": "Ming", "family": "haipian", "subfamily": "zhiyin"},
@@ -296,6 +338,7 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "zhonghua-zihai", "cited": "hydzd", "kind": "quotes", "sourceId": "zhzh-shuoming"},
 
     # Ming Haipian lineage — strictly attested in Oiwamoto (2004), pp. 102–134
+    {"citing": "haipian-tradition", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 102", "note": "Generic reference to Ming Haipian-family dictionaries descending from Wuyin Pianhai."},
     # 1. 直音系
     {"citing": "hp-xinjiao-zhiyin", "cited": "wuyin-pianhai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 102", "note": "Uses Wuyin Pianhai as base text, converting all fanqie into direct-sound (直音) glosses."},
     {"citing": "hp-chongjiao-zhiyin", "cited": "hp-xinjiao-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 105–106", "note": "Main body follows Xinjiao Jingshi Haipian Zhiyin."},
@@ -395,6 +438,31 @@ def skip_leading_comments(stream):
             return
 
 
+def _edges_from_counts(
+    book_id: str,
+    source_id: str,
+    counts: Counter[str],
+    samples: dict[str, list[dict]],
+    min_count: int,
+) -> list[dict]:
+    edges: list[dict] = []
+    for target, count in counts.most_common():
+        if count < min_count:
+            continue
+        edge = {
+            "citing": book_id,
+            "cited": target,
+            "kind": "quotes",
+            "tier": "corpus",
+            "count": count,
+            "sourceId": source_id,
+        }
+        if samples[target]:
+            edge["samples"] = samples[target]
+        edges.append(edge)
+    return edges
+
+
 def extract_corpus(
     book_id: str,
     source_id: str,
@@ -408,6 +476,7 @@ def extract_corpus(
     align_target: str | None = None,
     min_count: int = 2,
     max_samples: int = 8,
+    book_years: dict[str, int | None] | None = None,
 ) -> tuple[int, list[dict]]:
     counts: Counter[str] = Counter()
     samples: dict[str, list[dict]] = defaultdict(list)
@@ -415,6 +484,7 @@ def extract_corpus(
     rows = 0
     aligned = 0
     align_samples: list[dict] = []
+    citing_year = book_years.get(book_id) if book_years else None
 
     with open(path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(skip_leading_comments(f), delimiter=delimiter)
@@ -448,8 +518,13 @@ def extract_corpus(
             matched_ids: dict[str, str] = {}
             for raw_title in matches:
                 target = CITED_TITLE_TO_ID.get(raw_title.strip())
-                if target and target != book_id:
-                    matched_ids.setdefault(target, raw_title.strip())
+                if not target or target == book_id:
+                    continue
+                if book_years and citing_year is not None:
+                    cited_year = book_years.get(target)
+                    if cited_year is not None and cited_year >= citing_year:
+                        continue
+                matched_ids.setdefault(target, raw_title.strip())
             for target, raw_title in matched_ids.items():
                 counts[target] += 1
                 if char and char not in seen_chars[target] and len(samples[target]) < max_samples:
@@ -459,21 +534,7 @@ def extract_corpus(
                         sample["loc"] = loc
                     samples[target].append(sample)
 
-    edges: list[dict] = []
-    for target, count in counts.most_common():
-        if count < min_count:
-            continue
-        edge = {
-            "citing": book_id,
-            "cited": target,
-            "kind": "quotes",
-            "tier": "corpus",
-            "count": count,
-            "sourceId": source_id,
-        }
-        if samples[target]:
-            edge["samples"] = samples[target]
-        edges.append(edge)
+    edges = _edges_from_counts(book_id, source_id, counts, samples, min_count)
 
     if align_target and aligned > 0:
         edge = {
@@ -492,16 +553,178 @@ def extract_corpus(
     return rows, edges
 
 
+CJK_CHAR_CLASS = r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002ebef]"
+KANRIPO_PAREN_RE = re.compile(rf"({CJK_CHAR_CLASS}(?:{CJK_CHAR_CLASS}|&KR\d+;)*)\(([^()]+)\)")
+KANGXI_OPENER = (
+    r"(?:唐韻|廣韻|集韻|韻[會㑹]|正韻|玉篇|說文|説文|字[彙彚]|正字通|五音|篇海|海篇|龍龕|"
+    r"切韻|增韻|韻[補𥙷]|類篇|改併|爾雅|釋名|方言|博雅|廣雅|字林|直音|川篇|釋典|佛書|"
+    r"搜真玉鏡|音|同|與|俗|古文|本作|亦作|或作|註詳)"
+)
+KANGXI_ENTRY_RE = re.compile(
+    rf"(?:(?<![又按引見云曰])({CJK_CHAR_CLASS}|&KR\d+;)(?:古文(?:{CJK_CHAR_CLASS}|&KR\d+;|\s)*)?(?:\(|　)|[)　\n]\()(?={KANGXI_OPENER})"
+)
+KANGXI_NON_HEADWORDS = frozenset("又按註部卷增増補𥙷也非切同云曰見詳作从讀為之於以而其者或亦本俗")
+
+
+def _kanripo_juan(text: str, fallback: str) -> str:
+    for line in text.splitlines()[:15]:
+        if line.startswith("#+PROPERTY: JUAN"):
+            val = line.split("JUAN", 1)[1].strip()
+            if val:
+                return val
+    return fallback
+
+
+def _last_cjk_char(text: str) -> str:
+    cleaned = re.sub(r"&KR\d+;", "", text)
+    for ch in reversed(cleaned):
+        cp = ord(ch)
+        if 0x3400 <= cp <= 0x4DBF or 0x4E00 <= cp <= 0x9FFF or 0x20000 <= cp <= 0x2EBEF:
+            return ch
+    return ""
+
+
+def _record_citation_matches(
+    book_id: str,
+    citing_year: int | None,
+    book_years: dict[str, int | None],
+    char: str,
+    body: str,
+    loc: str,
+    counts: Counter[str],
+    samples: dict[str, list[dict]],
+    seen_chars: dict[str, set[str]],
+    max_samples: int,
+) -> None:
+    matched_ids: dict[str, str] = {}
+    for raw_title in UNPUNCT_RE.findall(body):
+        target = CITED_TITLE_TO_ID.get(raw_title)
+        if not target or target == book_id:
+            continue
+        if citing_year is not None:
+            cited_year = book_years.get(target)
+            if cited_year is not None and cited_year >= citing_year:
+                continue
+        matched_ids.setdefault(target, raw_title)
+    for target, raw_title in matched_ids.items():
+        counts[target] += 1
+        if char and char not in seen_chars[target] and len(samples[target]) < max_samples:
+            seen_chars[target].add(char)
+            sample = {"char": char, "quote": re.sub(r"&KR\d+;", "□", snippet_around(body, raw_title))}
+            if loc:
+                sample["loc"] = loc
+            samples[target].append(sample)
+
+
+def extract_kanripo_paren(
+    book_id: str,
+    repo_dir: Path,
+    repo_id: str,
+    book_years: dict[str, int | None],
+    min_count: int = 5,
+    max_samples: int = 8,
+) -> tuple[int, list[dict]]:
+    """Parse Kanripo Siku Quanshu rhyme/radical lexica formatted as HEADWORD(commentary)."""
+    files = sorted(p for p in repo_dir.glob(f"{repo_id}_*.txt") if not p.name.endswith("_000.txt"))
+    if not files:
+        raise FileNotFoundError(f"{repo_dir}: no {repo_id}_*.txt files found")
+    counts: Counter[str] = Counter()
+    samples: dict[str, list[dict]] = defaultdict(list)
+    seen_chars: dict[str, set[str]] = defaultdict(set)
+    citing_year = book_years.get(book_id)
+    entries = 0
+
+    for path in files:
+        raw = path.read_text(encoding="utf-8")
+        loc = _kanripo_juan(raw, path.stem)
+        lines = []
+        for line in raw.splitlines():
+            if line.startswith("#") or line.startswith("<pb:"):
+                continue
+            cleaned = re.sub(r"<pb:[^>]+>", "", line).replace("¶", "").strip()
+            if cleaned:
+                lines.append(cleaned)
+        joined = "".join(lines).replace(")(", "")
+        for m in KANRIPO_PAREN_RE.finditer(joined):
+            body = m.group(2).strip()
+            if not body:
+                continue
+            # Skip rhyme-index notes ("獨用", "同用") and frontmatter editorial notes ("案...")
+            if (len(body) <= 10 and any(x in body for x in ("獨用", "同用", "通"))) or body.startswith("案"):
+                continue
+            char = _last_cjk_char(m.group(1))
+            entries += 1
+            _record_citation_matches(
+                book_id, citing_year, book_years, char, body, loc, counts, samples, seen_chars, max_samples,
+            )
+
+    return entries, _edges_from_counts(book_id, "kanripo", counts, samples, min_count)
+
+
+def extract_kanripo_kangxi(
+    repo_dir: Path,
+    book_years: dict[str, int | None],
+    min_count: int = 20,
+    max_samples: int = 8,
+) -> tuple[int, list[dict]]:
+    """Parse Kanripo KR1j0048 (御定康熙字典): 卷一–三十六 (002–037), 補遺 (038), 備考 (040)."""
+    indices = list(range(2, 39)) + [40]
+    expected = [repo_dir / f"KR1j0048_{idx:03d}.txt" for idx in indices]
+    missing = [p.name for p in expected if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"{repo_dir}: missing expected Kangxi volume(s): {', '.join(missing[:5])}")
+    files = expected
+    counts: Counter[str] = Counter()
+    samples: dict[str, list[dict]] = defaultdict(list)
+    seen_chars: dict[str, set[str]] = defaultdict(set)
+    citing_year = book_years.get("kangxi")
+    entries = 0
+
+    for path in files:
+        raw = path.read_text(encoding="utf-8")
+        loc = _kanripo_juan(raw, path.stem)
+        lines = []
+        for line in raw.splitlines():
+            if line.startswith("#") or line.startswith("<pb:"):
+                continue
+            cleaned = re.sub(r"<pb:[^>]+>", "", line).replace("¶", "")
+            if cleaned.strip():
+                lines.append(cleaned)
+        text = "\n".join(lines)
+        pos = text.find("欽定四庫全書")
+        if pos != -1:
+            pos2 = text.find("欽定四庫全書", pos + 6)
+            if pos2 != -1:
+                text = text[pos2:]
+        text = re.sub(r"\)\s*\(", "", text)
+        starts = [m for m in KANGXI_ENTRY_RE.finditer(text) if (m.group(1) or "") not in KANGXI_NON_HEADWORDS]
+        for i, m in enumerate(starts):
+            hw = m.group(1) or ""
+            char = hw if (hw and not hw.startswith("&")) else ""
+            seg_end = starts[i + 1].start() if i + 1 < len(starts) else len(text)
+            body = re.sub(r"[\n()　]+", "", text[m.end():seg_end]).strip()
+            if not body:
+                continue
+            entries += 1
+            _record_citation_matches(
+                "kangxi", citing_year, book_years, char, body, loc, counts, samples, seen_chars, max_samples,
+            )
+
+    return entries, _edges_from_counts("kangxi", "kanripo", counts, samples, min_count)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hdic", type=Path, required=True)
     parser.add_argument("--krm", type=Path, required=True)
     parser.add_argument("--tshet-uinh", type=Path, required=True)
     parser.add_argument("--qingque", type=Path, required=True)
+    parser.add_argument("--kanripo", type=Path, default=None, help="Optional directory containing KR1j* repos")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     book_map = {b["id"]: dict(b) for b in BOOKS}
+    book_years = {b["id"]: b.get("year") for b in BOOKS}
     corpus_jobs = [
         ("yyp", "hdic", args.hdic / "YYP.tsv", "\t", "Entry", "YY_def", "YYID", True, "SYID", "syp", 10),
         ("wang3", "tshet-uinh", args.tshet_uinh / "韻書" / "王三.csv", ",", "字頭", "釋義", "小韻號", False, None, None, 2),
@@ -518,7 +741,9 @@ def main() -> None:
     seen_keys: set[tuple[str, str, str]] = set()
 
     for book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c in corpus_jobs:
-        rows, found = extract_corpus(book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c)
+        rows, found = extract_corpus(
+            book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c, book_years=book_years,
+        )
         book_map[book_id]["entries"] = rows
         for edge in found:
             key = (edge["citing"], edge["cited"], edge["kind"])
@@ -526,13 +751,48 @@ def main() -> None:
                 seen_keys.add(key)
                 edges.append(edge)
 
-    # Fix direction for YYP -> SYP alignment: SYP (1013) is derived from / aligned to YYP (~543)
+    if args.kanripo:
+        kanripo_jobs = [
+            ("jiyun", "KR1j0057", 5),
+            ("leipian", "KR1j0029", 5),
+            ("wuyin-jixun", "KR1j0064", 10),
+            ("yunhui", "KR1j0065", 10),
+            ("hongwu-zhengyun", "KR1j0068", 5),
+        ]
+        for book_id, repo_id, min_c in kanripo_jobs:
+            repo_dir = args.kanripo / repo_id
+            if not repo_dir.exists():
+                continue
+            rows, found = extract_kanripo_paren(book_id, repo_dir, repo_id, book_years, min_count=min_c)
+            book_map[book_id]["entries"] = rows
+            for edge in found:
+                key = (edge["citing"], edge["cited"], edge["kind"])
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    edges.append(edge)
+        kangxi_dir = args.kanripo / "KR1j0048"
+        if kangxi_dir.exists():
+            rows, found = extract_kanripo_kangxi(kangxi_dir, book_years, min_count=20)
+            book_map["kangxi"]["entries"] = rows
+            for edge in found:
+                key = (edge["citing"], edge["cited"], edge["kind"])
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    edges.append(edge)
+
+    # Fix direction for YYP -> SYP alignment and annotate nuanced corpus citations
     for edge in edges:
         if edge["citing"] == "yyp" and edge["cited"] == "syp" and edge["kind"] == "aligned":
             edge["citing"], edge["cited"] = "syp", "yyp"
             edge["note"] = "Surviving Original Yupian entries aligned to Songben Yupian (SYID)."
         elif edge["citing"] == "xinxiu-yupian" and edge["cited"] == "guangyun" and edge["kind"] == "quotes":
             edge["note"] = "Includes abbreviated 《韻》 citations of 《廣韻》 in the Jin edition."
+        elif edge["citing"] == "kangxi" and edge["cited"] == "wuyin-pianhai" and edge["kind"] == "quotes":
+            edge["note"] = "Citations marked 《篇海》 or 《五音篇海》 in Kangxi Dictionary."
+        elif edge["citing"] == "kangxi" and edge["cited"] == "haipian-tradition" and edge["kind"] == "quotes":
+            edge["note"] = "Citations marked 《海篇》 in Kangxi Dictionary (generic reference to Ming Haipian editions)."
+        elif edge["citing"] == "kangxi" and edge["cited"] == "tangyun" and edge["kind"] == "quotes":
+            edge["note"] = "Kangxi Dictionary routinely cites 《廣韻》 fanqie under the label 《唐韻》."
 
     for bib in BIBLIOGRAPHIC_EDGES:
         edge = {**bib, "tier": "bibliographic"}
