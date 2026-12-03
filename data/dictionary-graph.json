@@ -30,7 +30,7 @@
       "author": "YingdaZhao",
       "licence": "CC-BY-SA-4.0",
       "url": "https://github.com/yingdazhao/qingque-data",
-      "note": "Punctuated transcriptions of 龍龕手鏡 (Song print) and 新修玉篇 (Jin print); note upstream marks both as rough-proofed (粗校)."
+      "note": "Punctuated transcriptions of 說文解字 (Shi Xiejie edition), 龍龕手鏡 (Song print), and 新修玉篇 (Jin print; upstream marks the latter two as rough-proofed 粗校)."
     },
     {
       "id": "kanripo",
@@ -113,7 +113,8 @@
       "year": 100,
       "period": "Eastern Han",
       "family": "early",
-      "author": "許慎"
+      "author": "許慎",
+      "entries": 11121
     },
     {
       "id": "shiming",
@@ -5890,6 +5891,56 @@
           "char": "琦",
           "quote": "玉名一曰玩也埤倉云琦瑋也前西域傳賜琦珍抱朴子曰片玉可以琦奚必俟盈尺又大貌",
           "loc": "2"
+        }
+      ]
+    },
+    {
+      "citing": "shuowen",
+      "cited": "erya",
+      "kind": "quotes",
+      "tier": "corpus",
+      "count": 28,
+      "sourceId": "qingque",
+      "samples": [
+        {
+          "char": "徥",
+          "quote": "徥徥，行皃。①从彳、是聲。《爾雅》曰：徥，則也。②",
+          "loc": "卷2下・彳部"
+        },
+        {
+          "char": "齝",
+          "quote": "吐而噍也。从齒、台聲。《爾雅》曰：牛曰齝。",
+          "loc": "卷2下・齒部"
+        },
+        {
+          "char": "趿",
+          "quote": "進足有所擷取也。从足、及聲。《爾雅》曰：趿謂之擷。",
+          "loc": "卷2下・足部"
+        },
+        {
+          "char": "餀",
+          "quote": "食臭也。从食、艾聲。《爾雅》曰：餀謂之喙。",
+          "loc": "卷5下・𠊊部"
+        },
+        {
+          "char": "𤰀",
+          "quote": "①華榮也。从舜、生聲。②讀若皇。《爾雅》曰：𤰀，華也。③",
+          "loc": "卷5下・䑞部"
+        },
+        {
+          "char": "栭",
+          "quote": "屋枅上標。从木、而聲。《爾雅》曰：栭謂之㮞。",
+          "loc": "卷6上・木部"
+        },
+        {
+          "char": "樀",
+          "quote": "戶樀也。①从木、啻聲。《爾雅》曰：檐謂之樀。讀若滴。②",
+          "loc": "卷6上・木部"
+        },
+        {
+          "char": "杗",
+          "quote": "棟也。从木、亡聲。《爾雅》曰：杗𢊺謂之梁。",
+          "loc": "卷6上・木部"
         }
       ]
     },

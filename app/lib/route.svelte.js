@@ -4,7 +4,7 @@
 
 import { NAV } from './paths.js'
 import { localeOf } from './seo.js'
-import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll } from './scroll.js'
+import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
 export { NAV }
 
 /** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number }} Route */
@@ -44,6 +44,14 @@ function href(next) {
   return `/${path}${search ? `?${search}` : ''}`
 }
 
+/** @type {Set<() => void>} */
+const popListeners = new Set()
+/** Subscribe to browser Back/Forward navigation after `route` has been updated. @param {() => void} fn */
+export function onPopState(fn) {
+  popListeners.add(fn)
+  return () => { popListeners.delete(fn) }
+}
+
 /** Go to a page; the open character stays open. @param {string} page @param {string} [method] */
 export function go(page, method = '') {
   route.page = page
@@ -61,19 +69,72 @@ export function close() {
   replaceScroll(href(route))
 }
 
-/** @param {string} char */
-export function open(char) {
-  if (route.c === char) return
+/**
+ * Open a character detail in the right-side card. Pushes a history entry by default so Browser Back
+ * returns; pass `{ replace: true }` for hover previews so moving the pointer does not spam history.
+ * Returns `true` if a new history entry was pushed.
+ * @param {string} char
+ * @param {{ replace?: boolean }} [mode]
+ */
+export function open(char, mode = {}) {
+  if (route.c === char) return false
   route.c = char
-  replaceScroll(href(route))
+  if (mode.replace) {
+    replaceScroll(href(route))
+    return false
+  }
+  pushScroll(href(route), false, { __detail: true })
+  return true
 }
 
-/** @param {string} q */
-export function setQuery(q) {
+/** Push a history entry for a non-Unicode detail panel (proposal record or dialect IDS entry). @param {number} panelId */
+export function pushPanel(panelId) {
+  route.c = ''
+  pushScroll(href(route), false, { __detail: true, __panel: panelId })
+}
+
+/** Push a detail-sheet entry for the already-selected character so mobile Browser Back closes the sheet. */
+export function pushDetailSheet() {
+  pushScroll(href(route), false, { __detail: true })
+}
+
+/**
+ * Update the page's query parameter. Typing in search inputs replaces history; opening a detail item
+ * passes `{ push: true }` so Browser Back returns to the previous view.
+ * @param {string} q
+ * @param {{ push?: boolean, reset?: boolean }} [mode]
+ */
+export function setQuery(q, mode = {}) {
+  if (route.q === q && route.p === 1) return
   if (route.q !== q) cancelScroll()
   route.q = q
   route.p = 1
-  replaceScroll(href(route))
+  if (mode.push) pushScroll(href(route), Boolean(mode.reset))
+  else replaceScroll(href(route))
+}
+
+/** Open the per-character quotation trace page on `/dictionaries` in one history entry. @param {string} char */
+export function goDictionaryTrace(char) {
+  if (route.page === 'dictionaries' && route.q === char && route.c === char) return
+  route.page = 'dictionaries'
+  route.method = ''
+  route.q = char
+  route.c = char
+  route.set = ''
+  route.p = 1
+  pushScroll(href(route), true)
+}
+
+/** Go back via browser history if this entry was pushed in-app, otherwise run `fallback`. @param {() => void} fallback */
+export function backOr(fallback) {
+  if (canGoBack()) history.back()
+  else fallback()
+}
+
+/** Go back via browser history if the top entry is an in-app detail card/sheet, otherwise run `fallback`. @param {() => void} fallback */
+export function backDetailOr(fallback) {
+  if (canGoBackDetail()) history.back()
+  else fallback()
 }
 
 /** @param {string} id */
@@ -113,5 +174,6 @@ export const link = (page, at = {}) => href({ page, method: at.method ?? '', c: 
 addEventListener('popstate', () => {
   leaveScroll()
   Object.assign(route, read())
+  for (const fn of popListeners) fn()
   void restoreScroll()
 })

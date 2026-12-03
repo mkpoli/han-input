@@ -1,6 +1,7 @@
 // The static files, each fetched once when first needed. Gzip is undone here, since the hosting
 // serves the .gz files as they are.
 import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
+import { charShardKey } from '../../src/dictionary-trace.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
 
 /** @param {string} path @returns {Promise<string>} empty for a file that does not exist */
@@ -45,6 +46,7 @@ const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
 const readingFile = once(bucket => readGz(`r/${bucket}.gz`))
 const charReadingFile = once(shard => readGz(`y/${shard}.gz`))
+const charDictFile = once(shard => readGz(`q/${shard}.gz`).then(body => (body ? JSON.parse(body) : null)))
 
 /** @typedef {{ method: string, code: string, chars: string[], exact: boolean, literal: boolean }} CodeHit */
 
@@ -233,3 +235,15 @@ export async function readingsOf(char) {
 let rhymes = null
 /** Every small rhyme of the Guangyun. @returns {Promise<RhymeRow[]>} */
 export const loadRhymes = () => (rhymes ??= readGz('rhymes.json.gz').then(body => JSON.parse(body)))
+
+/**
+ * Verbatim entries for one character across all 16 open classical dictionary corpora, if attested.
+ * @param {string} char
+ * @returns {Promise<Record<string, import('../../src/dictionary-trace.js').RawCharEntry[]> | null>}
+ */
+export async function charDictionaryEntries(char) {
+  const key = charShardKey(char)
+  if (!key) return null
+  const shard = await charDictFile(key)
+  return shard?.[char] ?? null
+}

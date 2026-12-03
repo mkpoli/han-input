@@ -2,7 +2,7 @@
   // The frame: a dark rail of pages down the side, the finder in the middle, the card of the open
   // character on the right (a sheet on a phone), and the text being written docked along the bottom.
   import { onMount, tick } from 'svelte'
-  import { NAV, go, route } from './lib/route.svelte.js'
+  import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
   import { pageMetadata } from './lib/title.js'
   import { applySeo, localeOf } from './lib/seo.js'
@@ -122,8 +122,10 @@
   })
 
   function dismissSheet() {
-    if (ui.record && !route.c) closeRecord()
-    else hideSheet()
+    backDetailOr(() => {
+      if (ui.record && !route.c) closeRecord()
+      else { ui.dialect = ''; hideSheet() }
+    })
   }
 
   $effect(() => {

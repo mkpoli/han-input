@@ -34,7 +34,7 @@
   </header>
   <div class="grid">
     {#each RADICALS as radical, i (radical)}
-      <button class="rad ui-script" class:on={chosen === i + 1} type="button" lang="und-Hani" title={String(i + 1)} onclick={() => setQuery(String(i + 1))}>{radical}</button>
+      <button class="rad ui-script" class:on={chosen === i + 1} type="button" lang="und-Hani" title={String(i + 1)} onclick={() => setQuery(String(i + 1), { push: true })}>{radical}</button>
     {/each}
   </div>
   {#each groups as [rest, chars] (rest)}
