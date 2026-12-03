@@ -15,6 +15,7 @@
  *
  * @typedef {{ book: GraphBook, x: number, y: number, w: number, h: number, col: number, inCount: number, outCount: number }} LayoutNode
  * @typedef {{ edge: GraphEdge, key: string, fromX: number, fromY: number, toX: number, toY: number, path: string, strokeWidth: number }} LayoutEdge
+ * @typedef {{ col: number, x: number, w: number, minYear: number | null, maxYear: number | null }} LayoutColumn
  */
 
 export const VIEWS = /** @type {const} */ (['corpus', 'haipian', 'backbone', 'all'])
@@ -162,22 +163,22 @@ export function bookRelations(graph, bookId) {
 const NODE_W = 164
 const NODE_H = 44
 const COL_GAP = 64
-const ROW_GAP = 14
-const PAD_X = 24
-const PAD_Y = 24
-const MAX_PULL_SPAN_YEARS = 350
-const MAX_COL_CENTER_OFFSET = 40
+const ROW_GAP = 12
+const PAD_X = 20
+const PAD_TOP = 38
+const PAD_BOTTOM = 20
+const MAX_COL_CENTER_OFFSET = 14
 const PARALLEL_EDGE_OFFSET = 6
 
 /**
- * Assigns chronological left-to-right columns via topological longest-path + barycenter ordering.
- * Flow runs from older (`cited`) on the left to newer (`citing`) on the right.
+ * Assigns chronological left-to-right columns via topological longest-path + chronological alignment
+ * + barycenter ordering. Flow runs from older (`cited`) on the left to newer (`citing`) on the right.
  * @param {GraphBook[]} books
  * @param {GraphEdge[]} edges
- * @returns {{ nodes: LayoutNode[], edges: LayoutEdge[], width: number, height: number }}
+ * @returns {{ nodes: LayoutNode[], edges: LayoutEdge[], columns: LayoutColumn[], width: number, height: number }}
  */
 export function layoutGraph(books, edges) {
-  if (!books.length) return { nodes: [], edges: [], width: 0, height: 0 }
+  if (!books.length) return { nodes: [], edges: [], columns: [], width: 0, height: 0 }
 
   const ids = new Set(books.map(book => book.id))
   const byId = new Map(books.map(book => [book.id, book]))
@@ -231,26 +232,39 @@ export function layoutGraph(books, edges) {
     }
   }
 
-  // Pull late source nodes (no cited parents in this view) closer to their earliest successor
-  // so e.g. 集韻 (1039) sits beside 廣韻 (1008) rather than alongside Han-era lexica in column 0.
-  for (const id of order) {
-    if ((parents.get(id)?.size ?? 0) > 0) continue
-    const kids = [...(children.get(id) ?? [])]
-    if (!kids.length) continue
-    const minChildCol = Math.min(...kids.map(k => colOf.get(k) ?? 0))
-    const bookYear = byId.get(id)?.year
-    const minChildYear = Math.min(...kids.map(k => byId.get(k)?.year ?? 9999))
-    if (minChildCol > 1 && bookYear != null && minChildYear < 9999 && minChildYear - bookYear <= MAX_PULL_SPAN_YEARS) {
-      colOf.set(id, minChildCol - 1)
+  // Chronologically align columns in reverse topological order while strictly preserving col(cited) < col(citing).
+  // This keeps later works with few upstream edges (e.g. 五音篇海 1212, 洪武正韻 1375, 龍龕手鏡 997) in their true era
+  // instead of pulling them back into Column 0 alongside Han-era lexica.
+  const rawMaxCol = Math.max(...colOf.values(), 0)
+  const years = books.map(b => b.year).filter(/** @param {number | undefined} y @returns {y is number} */ y => typeof y === 'number')
+  if (rawMaxCol >= 2 && years.length >= 2) {
+    const minY = Math.min(...years)
+    const maxY = Math.max(...years)
+    const span = Math.max(1, maxY - minY)
+    for (let i = order.length - 1; i >= 0; i--) {
+      const id = order[i]
+      const bookYear = byId.get(id)?.year
+      if (bookYear === undefined) continue
+      const lower = colOf.get(id) ?? 0
+      const kids = [...(children.get(id) ?? [])]
+      const upper = kids.length ? Math.min(...kids.map(k => (colOf.get(k) ?? rawMaxCol) - 1)) : rawMaxCol
+      if (upper <= lower) continue
+      const target = Math.round(((bookYear - minY) / span) * rawMaxCol)
+      colOf.set(id, Math.max(lower, Math.min(upper, target)))
     }
   }
+
+  // Compact any empty columns left by chronological shifts so there are no blank vertical gaps.
+  const usedCols = [...new Set(colOf.values())].sort((a, b) => a - b)
+  const colRemap = new Map(usedCols.map((c, idx) => [c, idx]))
+  for (const [id, c] of colOf) colOf.set(id, colRemap.get(c) ?? 0)
 
   const maxCol = Math.max(...colOf.values(), 0)
   /** @type {string[][]} */
   const columns = Array.from({ length: maxCol + 1 }, () => [])
   for (const id of order) columns[colOf.get(id) ?? 0].push(id)
 
-  // Initial sort per column: family then year then title.
+  // Initial sort per column: year then id.
   for (const col of columns) {
     col.sort((a, b) => {
       const ba = byId.get(a), bb = byId.get(b)
@@ -291,16 +305,28 @@ export function layoutGraph(books, edges) {
   const maxRows = Math.max(...columns.map(col => col.length), 1)
   const contentHeight = maxRows * NODE_H + (maxRows - 1) * ROW_GAP
   const width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
-  const height = PAD_Y * 2 + contentHeight
+  const height = PAD_TOP + PAD_BOTTOM + contentHeight
 
   /** @type {Map<string, LayoutNode>} */
   const nodeById = new Map()
   /** @type {LayoutNode[]} */
   const nodes = []
+  /** @type {LayoutColumn[]} */
+  const layoutColumns = []
   columns.forEach((col, c) => {
     const colHeight = col.length * NODE_H + (col.length - 1) * ROW_GAP
-    const offsetY = PAD_Y + Math.min((contentHeight - colHeight) / 2, MAX_COL_CENTER_OFFSET)
+    const offsetY = PAD_TOP + Math.min((contentHeight - colHeight) / 2, MAX_COL_CENTER_OFFSET)
     const x = PAD_X + c * (NODE_W + COL_GAP)
+    const colYears = col
+      .map(id => byId.get(id)?.year)
+      .filter(/** @param {number | undefined} y @returns {y is number} */ y => typeof y === 'number')
+    layoutColumns.push({
+      col: c,
+      x,
+      w: NODE_W,
+      minYear: colYears.length ? Math.min(...colYears) : null,
+      maxYear: colYears.length ? Math.max(...colYears) : null,
+    })
     col.forEach((id, r) => {
       const y = offsetY + r * (NODE_H + ROW_GAP)
       const node = {
@@ -351,5 +377,5 @@ export function layoutGraph(books, edges) {
     layoutEdges.push({ edge, key: edgeKey(edge), fromX, fromY, toX, toY, path, strokeWidth })
   }
 
-  return { nodes, edges: layoutEdges, width, height }
+  return { nodes, edges: layoutEdges, columns: layoutColumns, width, height }
 }

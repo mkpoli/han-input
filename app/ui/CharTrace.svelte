@@ -2,6 +2,7 @@
   import { edgeKey, layoutGraph } from '../../src/dictionary-graph.js'
   import { buildCharacterTrace, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, glossSegments, isSingleHanQuery } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
+  import { dragScroll } from '../lib/drag-scroll.js'
   import { t } from '../lib/i18n.svelte.js'
 
   /** @typedef {import('../../src/dictionary-graph.js').DictionaryGraph} DictionaryGraph */
@@ -15,9 +16,16 @@
   let loadFailed = $state(false)
   let showCites = $state(true)
   let showEchoes = $state(true)
+  /** @type {'all' | 'cites' | 'echoes'} */
+  let witnessFilter = $state('all')
   let hoveredId = $state(/** @type {string | null} */ (null))
+  let hoverRow = $state(/** @type {string | null} */ (null))
+  let hoverCol = $state(/** @type {string | null} */ (null))
   let flashedId = $state(/** @type {string | null} */ (null))
   let charInput = $state('')
+  let canvasWidth = $state(0)
+  /** `null` = auto-fit DAG cleanly to container width; number = explicit zoom factor. */
+  let zoom = $state(/** @type {number | null} */ (null))
 
   let loadToken = 0
   function loadEntries(/** @type {string} */ target) {
@@ -25,6 +33,8 @@
     loading = true
     loadFailed = false
     rawByBook = null
+    witnessFilter = 'all'
+    zoom = null
     charDictionaryEntries(target).then(found => {
       if (token !== loadToken) return
       rawByBook = found
@@ -43,7 +53,14 @@
   const bookById = $derived(new Map(graph.books.map(b => [b.id, b])))
   const sourceById = $derived(new Map(graph.sources.map(s => [s.id, s])))
   const trace = $derived(rawByBook ? buildCharacterTrace(char, rawByBook, graph) : null)
-  const layout = $derived(trace ? layoutGraph(trace.books, trace.edges) : { nodes: [], edges: [], width: 0, height: 0 })
+  const layout = $derived(trace ? layoutGraph(trace.books, trace.edges) : { nodes: [], edges: [], columns: [], width: 0, height: 0 })
+
+  const fitScale = $derived.by(() => {
+    if (!canvasWidth || !layout.width) return 1
+    const minAuto = canvasWidth < 520 ? 0.72 : 0.62
+    return Math.min(1, Math.max(minAuto, (canvasWidth - 16) / layout.width))
+  })
+  const activeScale = $derived(zoom === null ? fitScale : zoom)
 
   const neighborIds = $derived.by(() => {
     /** @type {Set<string>} */
@@ -89,10 +106,32 @@
     return map
   })
 
-  /** @param {number | undefined} year */
+  const citeWitnessCount = $derived(
+    (trace?.witnesses ?? []).filter(w => (outgoingByBook.get(w.book.id)?.length ?? 0) > 0 || w.entries.some(e => e.cites.length > 0)).length,
+  )
+
+  const visibleWitnesses = $derived.by(() => {
+    const list = trace?.witnesses ?? []
+    if (witnessFilter === 'cites') {
+      return list.filter(w => (outgoingByBook.get(w.book.id)?.length ?? 0) > 0 || w.entries.some(e => e.cites.length > 0))
+    }
+    if (witnessFilter === 'echoes') {
+      return list.filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0))
+    }
+    return list
+  })
+
+  /** @param {number | undefined | null} year */
   function formatYear(year) {
-    if (year === undefined) return ''
+    if (year === undefined || year === null) return ''
     return year < 0 ? `${Math.abs(year)} BCE` : String(year)
+  }
+
+  /** @param {number | null} minYear @param {number | null} maxYear */
+  function formatRange(minYear, maxYear) {
+    if (minYear === null) return ''
+    if (maxYear === null || minYear === maxYear) return formatYear(minYear)
+    return `${formatYear(minYear)}–${formatYear(maxYear)}`
   }
 
   /** @param {string} title */
@@ -100,16 +139,32 @@
     return title.length > 10 ? `${title.slice(0, 9)}…` : title
   }
 
+  /** Compact title for jump pills and matrix headers. @param {string} title */
+  function compactTitle(title) {
+    return title.replace(/（.*）/, '')
+  }
+
   /** @param {string} bookId */
   function jumpToWitness(bookId) {
-    const el = document.getElementById(`trace-w-${bookId}`)
-    if (!el) {
-      onselectbook(bookId)
-      return
+    if (witnessFilter !== 'all' && !visibleWitnesses.some(w => w.book.id === bookId)) {
+      witnessFilter = 'all'
     }
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    flashedId = bookId
-    setTimeout(() => { if (flashedId === bookId) flashedId = null }, 1500)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`trace-w-${bookId}`)
+      if (!el) {
+        onselectbook(bookId)
+        return
+      }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      flashedId = bookId
+      setTimeout(() => { if (flashedId === bookId) flashedId = null }, 1500)
+    })
+  }
+
+  /** @param {number} delta */
+  function stepZoom(delta) {
+    const next = Math.round((activeScale + delta) * 20) / 20
+    zoom = Math.min(1.5, Math.max(0.45, next))
   }
 
   /** @param {SubmitEvent} event */
@@ -122,38 +177,48 @@
       onselectchar(first)
     }
   }
+
+  /** Block Enter submission while an IME composition is active (including Safari keyCode 229). @param {KeyboardEvent} event */
+  function onCharKeydown(event) {
+    if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) {
+      event.preventDefault()
+    }
+  }
 </script>
 
 <div class="trace-wrap" class:hide-cite={!showCites} class:hide-echo={!showEchoes}>
   <div class="trace-bar">
-    <button type="button" class="back-btn" onclick={onback}>
+    <button type="button" class="ui-button" data-size="sm" onclick={onback}>
       <span aria-hidden="true">←</span> {t('dictionaries.traceBack')}
     </button>
 
     <form class="trace-form" onsubmit={submitChar}>
+      <label class="ui-visually-hidden" for="trace-char-input">{t('dictionaries.tracePlaceholder')}</label>
       <input
+        id="trace-char-input"
         class="ui-input trace-input ui-script"
         type="search"
         data-primary
         bind:value={charInput}
+        onkeydown={onCharKeydown}
         placeholder={t('dictionaries.tracePlaceholder')}
-        aria-label={t('dictionaries.tracePlaceholder')}
         maxlength="4"
       />
-      <button type="submit" class="toggle">{t('dictionaries.traceGo')}</button>
+      <button type="submit" class="ui-button" data-size="sm">{t('dictionaries.traceGo')}</button>
     </form>
 
     <div class="trace-toggles">
       <button
         type="button"
-        class="toggle"
-        class:on={showCites}
+        class="ui-button"
+        data-size="sm"
         aria-pressed={showCites}
         onclick={() => { showCites = !showCites }}
       >{t('dictionaries.traceCites')}</button>
       <button
         type="button"
-        class="toggle echo-btn"
+        class="ui-button echo-btn"
+        data-size="sm"
         class:on={showEchoes}
         aria-pressed={showEchoes}
         onclick={() => { showEchoes = !showEchoes }}
@@ -178,7 +243,7 @@
   {:else if loadFailed}
     <p class="ui-hint" role="alert">
       {t('dictionaries.loadError')}
-      <button type="button" class="toggle" onclick={() => loadEntries(char)}>{t('dictionaries.retry')}</button>
+      <button type="button" class="ui-button" data-size="sm" onclick={() => loadEntries(char)}>{t('dictionaries.retry')}</button>
     </p>
   {:else if !trace || !trace.witnesses.length}
     <p class="ui-hint">{t('dictionaries.traceEmpty', { char })}</p>
@@ -187,12 +252,12 @@
       <div class="hero-glyph ui-script" lang="und-Hani">{trace.char}</div>
       <div class="hero-meta">
         <div class="hero-chips">
-          <span class="ui-mono code">{trace.code}</span>
-          <span class="chip strong">{t('dictionaries.traceAttested', { count: trace.witnesses.length })}</span>
-          <span class="chip">{t('dictionaries.entries', { count: trace.totalEntries.toLocaleString() })}</span>
-          <span class="chip">{t('dictionaries.traceLinks', { count: trace.edges.length })}</span>
+          <h1 class="ui-mono code">{trace.code}</h1>
+          <span class="meta-pill strong">{t('dictionaries.traceAttested', { count: trace.witnesses.length })}</span>
+          <span class="meta-pill">{t('dictionaries.entries', { count: trace.totalEntries.toLocaleString() })}</span>
+          <span class="meta-pill">{t('dictionaries.traceLinks', { count: trace.edges.length })}</span>
           {#if trace.echoBookCount > 0}
-            <span class="chip echo-chip">{t('dictionaries.traceEchoCount', { count: trace.echoBookCount })}</span>
+            <span class="meta-pill echo-chip">{t('dictionaries.traceEchoCount', { count: trace.echoBookCount })}</span>
           {/if}
         </div>
         {#if trace.shuowenCore}
@@ -210,12 +275,31 @@
           <span class="leg"><i class="line aligned"></i>{t('dictionaries.kind.aligned')}</span>
           <span class="leg"><i class="box cited-only"></i>{t('dictionaries.traceCitedOnly')}</span>
           <span class="leg sep">{t('dictionaries.flow')}</span>
+          <div class="zoom-bar" role="group" aria-label={t('dictionaries.zoomFit')}>
+            <button type="button" class="zoom-btn" aria-label={t('dictionaries.zoomOut')} onclick={() => stepZoom(-0.15)}>−</button>
+            <button
+              type="button"
+              class="zoom-btn"
+              class:on={zoom === null}
+              aria-pressed={zoom === null}
+              onclick={() => { zoom = null }}
+            >{t('dictionaries.zoomFit')}</button>
+            <button
+              type="button"
+              class="zoom-btn"
+              class:on={zoom === 1}
+              aria-pressed={zoom === 1}
+              aria-label={t('dictionaries.zoomReset')}
+              onclick={() => { zoom = 1 }}
+            >{Math.round(activeScale * 100)}%</button>
+            <button type="button" class="zoom-btn" aria-label={t('dictionaries.zoomIn')} onclick={() => stepZoom(0.15)}>+</button>
+          </div>
         </div>
-        <div class="canvas-scroll">
+        <div class="canvas-scroll" bind:clientWidth={canvasWidth} use:dragScroll>
           <svg
             class="graph-svg"
-            width={layout.width}
-            height={layout.height}
+            width={Math.round(layout.width * activeScale)}
+            height={Math.round(layout.height * activeScale)}
             viewBox="0 0 {layout.width} {layout.height}"
             role="img"
             aria-label={t('dictionaries.traceDag', { char: trace.char })}
@@ -225,6 +309,16 @@
                 <path d="M 1 2 L 8 5 L 1 8 z" fill="currentColor" />
               </marker>
             </defs>
+            <g class="col-guides" aria-hidden="true">
+              {#each layout.columns as col (col.col)}
+                {#if col.col > 0}
+                  <line class="col-sep" x1={col.x - 32} y1="12" x2={col.x - 32} y2={layout.height - 12} />
+                {/if}
+                {#if col.minYear !== null}
+                  <text class="col-label" x={col.x + col.w / 2} y="22" text-anchor="middle">{formatRange(col.minYear, col.maxYear)}</text>
+                {/if}
+              {/each}
+            </g>
             <g class="edges">
               {#each layout.edges as item (item.key)}
                 {@const hit = hoveredId !== null && (item.edge.citing === hoveredId || item.edge.cited === hoveredId)}
@@ -274,39 +368,71 @@
     {/if}
 
     {#if trace.citingIds.length && trace.citedIds.length}
-      <section class="matrix-shell" aria-label={t('dictionaries.traceMatrix')}>
+      <section class="matrix-shell" aria-labelledby="trace-matrix-title">
         <div class="legend">
-          <strong>{t('dictionaries.traceMatrix')}</strong>
+          <strong id="trace-matrix-title">{t('dictionaries.traceMatrix')}</strong>
           <span class="leg sep">{t('dictionaries.traceMatrixAxis')}</span>
         </div>
-        <div class="matrix-scroll">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div
+          class="matrix-scroll"
+          tabindex="0"
+          role="region"
+          aria-labelledby="trace-matrix-title"
+          onmouseleave={() => { hoverRow = null; hoverCol = null }}
+        >
           <table class="matrix">
             <thead>
               <tr>
-                <th class="row-h">{t('dictionaries.traceMatrixCorner')}</th>
+                <th class="row-h corner" scope="col">{t('dictionaries.traceMatrixCorner')}</th>
                 {#each trace.citedIds as cid (cid)}
-                  <th class="ui-script" title={bookById.get(cid)?.title ?? cid}>{(bookById.get(cid)?.title ?? cid).replace(/（.*）/, '')}</th>
+                  <th
+                    class="col-h ui-script"
+                    class:cross={hoverCol === cid}
+                    scope="col"
+                    title={bookById.get(cid)?.title ?? cid}
+                    onmouseenter={() => { hoverCol = cid; hoverRow = null }}
+                  >
+                    <button type="button" class="hdr-btn ui-script" onclick={() => jumpToWitness(cid)}>
+                      {compactTitle(bookById.get(cid)?.title ?? cid)}
+                    </button>
+                  </th>
                 {/each}
               </tr>
             </thead>
             <tbody>
               {#each trace.citingIds as rid (rid)}
                 {@const rb = bookById.get(rid)}
-                <tr>
-                  <th class="row-h ui-script">
-                    {rb?.title.replace(/（.*）/, '') ?? rid}
-                    {#if rb?.year}<small>{formatYear(rb.year)}</small>{/if}
+                <tr class:row-cross={hoverRow === rid}>
+                  <th
+                    class="row-h ui-script"
+                    class:cross={hoverRow === rid}
+                    scope="row"
+                    onmouseenter={() => { hoverRow = rid; hoverCol = null }}
+                  >
+                    <button type="button" class="hdr-btn ui-script" onclick={() => jumpToWitness(rid)}>
+                      {compactTitle(rb?.title ?? rid)}
+                      {#if rb?.year}<small>{formatYear(rb.year)}</small>{/if}
+                    </button>
                   </th>
                   {#each trace.citedIds as cid (cid)}
                     {@const edge = matrixLookup.get(`${rid}|${cid}`)}
                     {#if edge}
-                      <td class={edge.kind === 'aligned' ? 'hit-align' : 'hit'}>
+                      <td
+                        class={edge.kind === 'aligned' ? 'hit-align' : 'hit'}
+                        class:cross={hoverRow === rid || hoverCol === cid}
+                        onmouseenter={() => { hoverRow = rid; hoverCol = cid }}
+                      >
                         <button type="button" class="cell-btn" onclick={() => jumpToWitness(rid)} title={edge.note ?? ''}>
                           {edge.kind === 'aligned' ? '⇄' : '✓'}
                         </button>
                       </td>
                     {:else}
-                      <td class="empty">·</td>
+                      <td
+                        class="empty"
+                        class:cross={hoverRow === rid || hoverCol === cid}
+                        onmouseenter={() => { hoverRow = rid; hoverCol = cid }}
+                      >·</td>
                     {/if}
                   {/each}
                 </tr>
@@ -317,8 +443,49 @@
       </section>
     {/if}
 
+    <section class="witness-bar" aria-label={t('dictionaries.witnessFilter')}>
+      <div class="ui-chip-row" role="group" aria-label={t('dictionaries.witnessFilter')}>
+        <button
+          type="button"
+          class="ui-chip"
+          aria-pressed={witnessFilter === 'all'}
+          onclick={() => { witnessFilter = 'all' }}
+        >{t('dictionaries.witnessAll', { count: trace.witnesses.length })}</button>
+        {#if citeWitnessCount > 0}
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={witnessFilter === 'cites'}
+            onclick={() => { witnessFilter = 'cites' }}
+          >{t('dictionaries.traceCites')} <span class="ui-count">{citeWitnessCount}</span></button>
+        {/if}
+        {#if trace.echoBookCount > 0}
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={witnessFilter === 'echoes'}
+            onclick={() => { witnessFilter = 'echoes' }}
+          >{t('dictionaries.traceEchoes')} <span class="ui-count">{trace.echoBookCount}</span></button>
+        {/if}
+      </div>
+      <div class="jump-rail" role="navigation" aria-label={t('dictionaries.traceWitnesses')}>
+        {#each visibleWitnesses as w (w.book.id)}
+          {@const hasEcho = w.entries.some(e => e.echoes.length > 0)}
+          <button
+            type="button"
+            class="jump-pill ui-script"
+            class:has-echo={hasEcho}
+            onclick={() => jumpToWitness(w.book.id)}
+          >
+            {#if w.book.year}<span class="jump-yr">{formatYear(w.book.year)}</span>{/if}
+            {compactTitle(w.book.title)}
+          </button>
+        {/each}
+      </div>
+    </section>
+
     <section class="witnesses" aria-label={t('dictionaries.traceWitnesses')}>
-      {#each trace.witnesses as w (w.book.id)}
+      {#each visibleWitnesses as w (w.book.id)}
         {@const outEdges = outgoingByBook.get(w.book.id) ?? []}
         {@const inEdges = incomingByBook.get(w.book.id) ?? []}
         {@const echoCnt = w.entries.reduce((s, e) => s + e.echoes.length, 0)}
@@ -329,9 +496,9 @@
               {#if w.book.year}<span class="w-year">{formatYear(w.book.year)}</span>{/if}
               <button type="button" class="w-title ui-script" onclick={() => onselectbook(w.book.id)}>{w.book.title}</button>
               {#if w.book.author}<span class="w-author">{w.book.author}</span>{/if}
-              <span class="chip">{w.book.period}</span>
+              <span class="meta-pill">{w.book.period}</span>
               {#if echoCnt > 0}
-                <span class="chip echo-chip">{t('dictionaries.traceEchoBadge', { count: echoCnt })}</span>
+                <span class="meta-pill echo-chip">{t('dictionaries.traceEchoBadge', { count: echoCnt })}</span>
               {/if}
             </div>
             {#if src}
@@ -415,91 +582,118 @@
     gap: var(--ui-space-lg);
   }
   .trace-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-sm); }
-  .back-btn { padding: 6px 12px; border-radius: var(--ui-radius-sm); border: 1px solid var(--ui-color-border-strong); background: var(--ui-color-surface); color: var(--ui-color-ink); font-size: var(--ui-text-sm); cursor: pointer; font-weight: 600; }
-  .back-btn:hover { background: var(--ui-color-surface-hover); border-color: var(--p-accent); }
-  .trace-form { display: inline-flex; align-items: center; gap: 6px; }
-  .trace-input { inline-size: 162px; }
-  .trace-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
-  .toggle { padding: 6px 11px; border-radius: var(--ui-radius-sm); border: 1px solid var(--ui-color-border-strong); background: var(--ui-color-surface); color: var(--ui-color-ink); font-size: var(--ui-text-sm); cursor: pointer; }
-  .toggle.on { background: var(--p-accent-soft); border-color: var(--p-accent); color: var(--p-accent-ink); font-weight: 600; }
-  .toggle.echo-btn.on { background: var(--dg-echo-bg); border-color: var(--dg-echo-border); color: var(--dg-echo-ink); }
+  .trace-form { display: inline-flex; align-items: center; gap: var(--ui-space-xs); }
+  .trace-input { inline-size: 162px; min-block-size: var(--ui-control-h-sm); }
+  .trace-toggles { display: flex; flex-wrap: wrap; gap: var(--ui-space-xs); }
+  .echo-btn.on { --_bg: var(--dg-echo-bg); --_bg-hover: var(--dg-echo-bg); --_border: var(--dg-echo-border); --_border-hover: var(--dg-echo-border); --_ink: var(--dg-echo-ink); }
 
-  .featured-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .feat-pill { inline-size: 36px; block-size: 34px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); color: var(--ui-color-ink); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
-  .feat-pill:hover { border-color: var(--p-accent); background: var(--ui-color-surface-hover); }
-  .feat-pill.on { background: var(--p-accent-soft); border-color: var(--dg-base); box-shadow: inset 0 0 0 1px var(--dg-base); }
+  .featured-row { display: flex; flex-wrap: wrap; gap: var(--ui-space-xs); }
+  .feat-pill { inline-size: 34px; block-size: 32px; flex: none; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); color: var(--ui-color-ink); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease); }
+  .feat-pill:hover { border-color: var(--ui-color-accent); background: var(--ui-color-surface-hover); }
+  .feat-pill.on { background: var(--ui-color-accent-soft); border-color: var(--dg-base); box-shadow: inset 0 0 0 1px var(--dg-base); }
+  @media (max-width: 640px) {
+    .featured-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block-end: 2px; }
+    .featured-row::-webkit-scrollbar { display: none; }
+  }
 
-  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
-  @media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ui-space-xl); align-items: center; padding: var(--ui-space-xl); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
   .hero-glyph { inline-size: 76px; block-size: 76px; display: grid; place-items: center; font-size: 48px; line-height: 1; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink); }
-  .hero-meta { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
-  .hero-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .code { font-size: 13px; font-weight: 600; color: var(--ui-color-ink-soft); }
-  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: 12px; color: var(--ui-color-ink-soft); font-variant-numeric: tabular-nums; }
-  .chip.strong { border-color: var(--p-accent); background: var(--p-accent-soft); color: var(--p-accent-ink); font-weight: 600; }
-  .chip.echo-chip { border-color: var(--dg-echo-border); background: var(--dg-echo-bg); color: var(--dg-echo-ink); }
-  .sw-core { margin: 0; font-size: 15px; color: var(--ui-color-ink-soft); line-height: 1.5; }
-  .sw-label { font-family: var(--ui-font-sans, system-ui); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink); margin-inline-end: 8px; }
+  @media (max-width: 640px) {
+    .hero { gap: var(--ui-space-lg); padding: var(--ui-space-lg); align-items: start; }
+    .hero-glyph { inline-size: 56px; block-size: 56px; font-size: 36px; }
+  }
+  .hero-meta { display: flex; flex-direction: column; gap: var(--ui-space-sm); min-inline-size: 0; }
+  .hero-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-xs); }
+  .code { margin: 0; font-size: var(--ui-text-sm); font-weight: var(--ui-weight-semibold); color: var(--ui-color-ink-soft); }
+  .meta-pill { display: inline-block; padding: 1px 8px; border-radius: var(--ui-radius-pill); border: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: var(--ui-text-xs); color: var(--ui-color-ink-soft); font-variant-numeric: tabular-nums; }
+  .meta-pill.strong { border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); font-weight: var(--ui-weight-semibold); }
+  .meta-pill.echo-chip { border-color: var(--dg-echo-border); background: var(--dg-echo-bg); color: var(--dg-echo-ink); }
+  .sw-core { margin: 0; font-size: 15px; color: var(--ui-color-ink-soft); line-height: var(--ui-leading-normal); }
+  .sw-label { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-bold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink); margin-inline-end: var(--ui-space-sm); }
 
   .graph-shell, .matrix-shell { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; }
-  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: 12px; color: var(--ui-color-ink-muted); }
-  .legend strong { color: var(--ui-color-ink); font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: var(--ui-space-sm) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
+  .legend strong { color: var(--ui-color-ink); font-size: var(--ui-text-sm); }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
   .leg.sep { margin-inline-start: auto; }
-  .line { display: inline-block; inline-size: 16px; block-size: 0; border-block-start: 2px solid var(--p-accent); }
+  .line { display: inline-block; inline-size: 16px; block-size: 0; border-block-start: 2px solid var(--ui-color-accent); }
   .line.aligned { border-block-start-style: dotted; border-color: var(--dg-base); }
   .box.cited-only { display: inline-block; inline-size: 12px; block-size: 12px; border: 1.5px dashed var(--dg-echo-border); border-radius: 3px; }
 
-  .canvas-scroll { overflow: auto; max-block-size: 460px; padding: 8px; }
+  .zoom-bar { display: inline-flex; align-items: center; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); overflow: hidden; }
+  .zoom-btn { border: 0; border-inline-end: 1px solid var(--ui-color-border); background: transparent; color: var(--ui-color-ink-soft); min-block-size: 24px; padding: 0 7px; font-size: var(--ui-text-2xs); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .zoom-btn:last-child { border-inline-end: 0; }
+  .zoom-btn:hover { background: var(--ui-color-surface-hover); color: var(--ui-color-ink); }
+  .zoom-btn.on { background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); font-weight: var(--ui-weight-semibold); }
+
+  .canvas-scroll { overflow: auto; max-block-size: 460px; padding: var(--ui-space-sm); cursor: grab; }
+  .canvas-scroll:global([data-dragging='true']) { cursor: grabbing; user-select: none; }
   .graph-svg { display: block; max-width: none; flex-shrink: 0; color: var(--ui-color-ink-muted); }
-  .edge { fill: none; stroke: var(--p-accent); opacity: 0.65; transition: opacity 0.12s; }
+  .col-sep { stroke: var(--ui-color-border); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.75; }
+  .col-label { fill: var(--ui-color-ink-muted); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .edge { fill: none; stroke: var(--ui-color-accent); opacity: 0.65; transition: opacity var(--ui-duration-fast) var(--ui-ease); }
   .edge.kind-aligned { stroke: var(--dg-base); stroke-dasharray: 2 3; opacity: 0.8; }
   .edge.hi { opacity: 1; }
-  .edge.dim { opacity: 0.14; }
+  .edge.dim { opacity: 0.1; }
 
-  .node { cursor: pointer; transition: opacity 0.12s; }
-  .node rect { fill: var(--ui-color-surface); stroke: var(--p-accent); stroke-width: 1.3; }
+  .node { cursor: pointer; transition: opacity var(--ui-duration-fast) var(--ui-ease); }
+  .node rect { fill: var(--ui-color-surface); stroke: var(--ui-color-accent); stroke-width: 1.3; }
   .node.cited-only rect { fill: var(--ui-color-surface-sunken); stroke: var(--dg-echo-border); stroke-dasharray: 4 3; }
   .node.shuowen rect { fill: var(--dg-echo-bg); stroke: var(--dg-echo-border); stroke-width: 1.8; }
-  .node.hi rect { fill: var(--p-accent-soft); stroke: var(--dg-base); stroke-width: 2; }
-  .node.dim { opacity: 0.35; }
+  .node.hi rect { fill: var(--ui-color-accent-soft); stroke: var(--dg-base); stroke-width: 2; }
+  .node.dim { opacity: 0.34; }
   .node-title { fill: var(--ui-color-ink); font-size: 13px; font-weight: 600; }
   .node-meta { fill: var(--ui-color-ink-muted); font-size: 11px; }
 
-  .matrix-scroll { overflow: auto; padding: 10px 14px; }
-  .matrix { border-collapse: collapse; font-size: 12px; width: max-content; min-width: 100%; }
-  .matrix th, .matrix td { border: 1px solid var(--ui-color-border); padding: 4px 8px; text-align: center; white-space: nowrap; }
-  .matrix th { background: var(--ui-color-surface-sunken); font-weight: 600; color: var(--ui-color-ink); }
-  .matrix th.row-h { text-align: start; position: sticky; left: 0; z-index: 1; }
-  .matrix th.row-h small { margin-inline-start: 4px; color: var(--ui-color-ink-muted); font-family: var(--ui-font-sans, system-ui); font-weight: 400; }
+  /* Responsive accessible matrix with sticky column + row headers (separate borders keep sticky edges crisp). */
+  .matrix-scroll { overflow: auto; max-block-size: min(400px, 65vh); padding: var(--ui-space-sm) var(--ui-space-lg); }
+  .matrix { border-collapse: separate; border-spacing: 0; font-size: var(--ui-text-xs); inline-size: max-content; min-inline-size: 100%; }
+  .matrix th, .matrix td { border-inline-end: 1px solid var(--ui-color-border); border-block-end: 1px solid var(--ui-color-border); padding: 4px 8px; text-align: center; white-space: nowrap; }
+  .matrix thead th { border-block-start: 1px solid var(--ui-color-border); position: sticky; inset-block-start: 0; z-index: 1; background: var(--ui-color-surface-sunken); font-weight: var(--ui-weight-semibold); color: var(--ui-color-ink); }
+  .matrix th.row-h { border-inline-start: 1px solid var(--ui-color-border); text-align: start; position: sticky; inset-inline-start: 0; z-index: 1; background: var(--ui-color-surface-sunken); font-weight: var(--ui-weight-semibold); color: var(--ui-color-ink); }
+  .matrix thead th.corner { z-index: 2; }
+  .matrix th.cross { background: var(--ui-color-surface-hover); color: var(--ui-color-accent-ink); }
+  .matrix td { background: var(--ui-color-surface); }
+  .matrix td.cross { background: var(--ui-color-surface-hover); }
+  .matrix th.row-h small { margin-inline-start: 4px; color: var(--ui-color-ink-muted); font-family: var(--ui-font-sans); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .hdr-btn { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+  .hdr-btn:hover { color: var(--ui-color-accent-ink); text-decoration: underline; }
   .matrix td.hit { background: var(--dg-cite-bg); color: var(--dg-cite-ink); }
+  .matrix td.hit.cross { filter: brightness(0.95); }
   .matrix td.hit-align { background: var(--dg-base-soft); color: var(--dg-base); }
   .matrix td.empty { color: var(--ui-color-border-strong); }
   .cell-btn { border: 0; background: transparent; color: inherit; font-weight: 700; cursor: pointer; padding: 0 4px; }
 
-  .witnesses { display: flex; flex-direction: column; gap: 10px; }
-  .w-card { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; scroll-margin-top: 16px; transition: border-color 0.15s, box-shadow 0.15s; }
-  .w-card.flash { border-color: var(--dg-base); box-shadow: 0 0 0 2px var(--dg-base-soft); }
-  .w-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--ui-color-surface-sunken); border-bottom: 1px solid var(--ui-color-border); }
-  .w-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-  .w-year { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 4px; background: var(--p-accent-soft); color: var(--p-accent-ink); }
-  .w-title { border: 0; background: transparent; padding: 0; font-size: 1rem; font-weight: 700; color: var(--ui-color-ink); cursor: pointer; }
-  .w-title:hover { color: var(--p-accent-ink); text-decoration: underline; }
-  .w-author { font-size: 12px; color: var(--ui-color-ink-soft); }
-  .w-src { font-size: 11px; color: var(--ui-color-ink-muted); }
+  .witness-bar { display: flex; flex-direction: column; gap: var(--ui-space-sm); padding: var(--ui-space-md) var(--ui-space-lg); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
+  .jump-rail { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-xs); padding-block-end: 2px; scrollbar-width: thin; }
+  .jump-pill { flex: none; display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 8px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); font-size: var(--ui-text-xs); cursor: pointer; white-space: nowrap; transition: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease); }
+  .jump-pill:hover { border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); }
+  .jump-pill.has-echo { border-color: color-mix(in srgb, var(--dg-echo-border) 60%, var(--ui-color-border)); }
+  .jump-yr { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-variant-numeric: tabular-nums; color: var(--ui-color-ink-muted); }
 
-  .w-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 14px; border-bottom: 1px dashed var(--ui-color-border); font-size: 12px; }
-  .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink-muted); }
+  .witnesses { display: flex; flex-direction: column; gap: var(--ui-space-md); }
+  .w-card { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; scroll-margin-top: 16px; transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+  .w-card.flash { border-color: var(--dg-base); box-shadow: 0 0 0 2px var(--dg-base-soft); }
+  .w-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-sm); padding: var(--ui-space-sm) var(--ui-space-lg); background: var(--ui-color-surface-sunken); border-bottom: 1px solid var(--ui-color-border); }
+  .w-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ui-space-sm); }
+  .w-year { font-size: var(--ui-text-xs); font-weight: 700; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: var(--ui-radius-xs); background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); }
+  .w-title { border: 0; background: transparent; padding: 0; font-size: var(--ui-text-lg); font-weight: var(--ui-weight-semibold); color: var(--ui-color-ink); cursor: pointer; }
+  .w-title:hover { color: var(--ui-color-accent-ink); text-decoration: underline; }
+  .w-author { font-size: var(--ui-text-xs); color: var(--ui-color-ink-soft); }
+  .w-src { font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+
+  .w-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-xs); padding: 7px var(--ui-space-lg); border-bottom: 1px dashed var(--ui-color-border); font-size: var(--ui-text-xs); }
+  .lbl { font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink-muted); }
   .in-lbl { margin-inline-start: 6px; }
-  .link-tag { border: 1px solid var(--dg-cite-border); background: var(--dg-cite-bg); color: var(--dg-cite-ink); border-radius: 4px; padding: 1px 6px; font-size: 12px; cursor: pointer; }
+  .link-tag { border: 1px solid var(--dg-cite-border); background: var(--dg-cite-bg); color: var(--dg-cite-ink); border-radius: var(--ui-radius-xs); padding: 1px 6px; font-size: var(--ui-text-xs); cursor: pointer; }
   .link-tag.in { border-color: var(--ui-color-border-strong); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); }
   .link-tag.align { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); }
 
   .entry-list { display: flex; flex-direction: column; }
-  .entry-row { padding: 10px 14px; border-bottom: 1px solid var(--ui-color-border); display: flex; flex-direction: column; gap: 6px; }
+  .entry-row { padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); display: flex; flex-direction: column; gap: var(--ui-space-xs); }
   .entry-row:last-child { border-bottom: 0; }
-  .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--ui-color-ink-muted); }
-  .loc-pill { padding: 0 6px; border-radius: 4px; border: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); }
+  .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-sm); font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
+  .loc-pill { padding: 0 6px; border-radius: var(--ui-radius-xs); border: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); }
   .gloss { font-size: 15px; line-height: 1.8; color: var(--ui-color-ink); word-break: break-all; }
   .cite-mark { border: 0; border-block-end: 2px solid var(--dg-cite-border); background: var(--dg-cite-bg); color: var(--dg-cite-ink); border-radius: 3px; padding: 0 2px; font-size: inherit; font-weight: 600; cursor: pointer; }
   .echo-mark { background: var(--dg-echo-bg); color: var(--dg-echo-ink); border-block-end: 2px solid var(--dg-echo-border); border-radius: 3px; padding: 0 1px; }
