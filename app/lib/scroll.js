@@ -113,8 +113,13 @@ export function installScroll(element) {
   }
 }
 
-/** Push a distinct history entry. @param {string} url @param {boolean} reset */
-export function pushScroll(url, reset) {
+/**
+ * Push a distinct history entry.
+ * @param {string} url
+ * @param {boolean} reset
+ * @param {Record<string, unknown>} [extra]
+ */
+export function pushScroll(url, reset, extra) {
   restoringHistory = false
   save()
   cancel()
@@ -122,12 +127,19 @@ export function pushScroll(url, reset) {
   const top = reset ? 0 : pane?.scrollTop ?? 0
   positions.set(entry, top)
   const navIdx = (typeof history.state?.__navIdx === 'number' ? history.state.__navIdx : 0) + 1
-  history.pushState({ ...state(entry), __navIdx: navIdx }, '', url)
+  const next = { ...state(entry), __navIdx: navIdx }
+  delete next.__detail
+  delete next.__panel
+  if (extra) Object.assign(next, extra)
+  history.pushState(next, '', url)
   if (reset && pane) pane.scrollTop = 0
 }
 
 /** True when the current history entry was pushed by this app so `history.back()` stays inside it. */
 export const canGoBack = () => typeof history !== 'undefined' && typeof history.state?.__navIdx === 'number' && history.state.__navIdx > 0
+
+/** True when the current history entry was pushed to open a detail card/sheet. */
+export const canGoBackDetail = () => canGoBack() && Boolean(history.state?.__detail)
 
 /** Preserve our entry metadata when changing the URL. @param {string} url */
 export function replaceScroll(url) {

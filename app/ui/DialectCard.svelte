@@ -2,7 +2,7 @@
   // An IDS-only row of the dialect list in place of the character card: it has no character to open.
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { matchRccByIds, rccSearchUrl } from '../lib/rcc.js'
-  import { hideSheet, ui } from '../lib/ui.svelte.js'
+  import { closeDialect, ui } from '../lib/ui.svelte.js'
   import DialectRows from './DialectRows.svelte'
   import RccTiles from './RccTiles.svelte'
 
@@ -24,7 +24,7 @@
   <header class="head">
     <span class="ids ui-glyph-text" lang="und-Hani">{ui.dialect}</span>
     <span class="ui-hint">{t('dialects.unencoded')}</span>
-    <button class="ui-button" data-variant="quiet" data-size="sm" type="button" onclick={() => { ui.dialect = ''; hideSheet() }}>{t('dialects.close')}</button>
+    <button class="ui-button" data-variant="quiet" data-size="sm" type="button" onclick={closeDialect}>{t('dialects.close')}</button>
   </header>
   {#if ui.dialect}
     <section class="rcc">

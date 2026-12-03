@@ -4,7 +4,7 @@
 
 import { NAV } from './paths.js'
 import { localeOf } from './seo.js'
-import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack } from './scroll.js'
+import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
 export { NAV }
 
 /** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number }} Route */
@@ -69,11 +69,33 @@ export function close() {
   replaceScroll(href(route))
 }
 
-/** Open a character detail in the right-side card (pushing a history entry so Browser Back returns). @param {string} char */
-export function open(char) {
-  if (route.c === char) return
+/**
+ * Open a character detail in the right-side card. Pushes a history entry by default so Browser Back
+ * returns; pass `{ replace: true }` for hover previews so moving the pointer does not spam history.
+ * Returns `true` if a new history entry was pushed.
+ * @param {string} char
+ * @param {{ replace?: boolean }} [mode]
+ */
+export function open(char, mode = {}) {
+  if (route.c === char) return false
   route.c = char
-  pushScroll(href(route), false)
+  if (mode.replace) {
+    replaceScroll(href(route))
+    return false
+  }
+  pushScroll(href(route), false, { __detail: true })
+  return true
+}
+
+/** Push a history entry for a non-Unicode detail panel (proposal record or dialect IDS entry). @param {number} panelId */
+export function pushPanel(panelId) {
+  route.c = ''
+  pushScroll(href(route), false, { __detail: true, __panel: panelId })
+}
+
+/** Push a detail-sheet entry for the already-selected character so mobile Browser Back closes the sheet. */
+export function pushDetailSheet() {
+  pushScroll(href(route), false, { __detail: true })
 }
 
 /**
@@ -106,6 +128,12 @@ export function goDictionaryTrace(char) {
 /** Go back via browser history if this entry was pushed in-app, otherwise run `fallback`. @param {() => void} fallback */
 export function backOr(fallback) {
   if (canGoBack()) history.back()
+  else fallback()
+}
+
+/** Go back via browser history if the top entry is an in-app detail card/sheet, otherwise run `fallback`. @param {() => void} fallback */
+export function backDetailOr(fallback) {
+  if (canGoBackDetail()) history.back()
   else fallback()
 }
 

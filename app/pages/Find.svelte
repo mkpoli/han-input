@@ -297,7 +297,7 @@
         const rich = ds.byId.get(item.id)
         if (rich && ui.record?.record.key === `${RCC_CHARSET_ID}:${item.id}`) {
           const next = rccEntryToProposal(rich)
-          showRecord(next.record, next.document)
+          showRecord(next.record, next.document, { replace: true })
         }
       }).catch(() => {})
     }

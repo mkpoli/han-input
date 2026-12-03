@@ -2,8 +2,8 @@
   // Every dialect character on one page: each doculect is a filter, and shapes that more than one
   // doculect uses can be shown alone. Shared shapes come first.
   import { nameOf, t } from '../lib/i18n.svelte.js'
-  import { close, route, setQuery } from '../lib/route.svelte.js'
-  import { choose, put, ui } from '../lib/ui.svelte.js'
+  import { route, setQuery } from '../lib/route.svelte.js'
+  import { choose, put, showDialect, ui } from '../lib/ui.svelte.js'
   import { HUES, loadDialects } from '../lib/dialects.js'
   import { gridNavigation } from '../ui/grid.js'
   import GridRows from '../ui/GridRows.svelte'
@@ -48,10 +48,7 @@
       choose(entry.char)
       return
     }
-    close()
-    ui.record = null
-    ui.dialect = entry.key
-    if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
+    showDialect(entry.key)
   }
 
   /** @param {import('../lib/dialects.js').DialectEntry} entry */
