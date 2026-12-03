@@ -1,5 +1,6 @@
 // The few view states that are not worth an address: the phone's card sheet and the theme.
 import { close, onPopState, open, route } from './route.svelte.js'
+import { isSingleHanQuery } from '../../src/dictionary-trace.js'
 import { isRestoringHistory } from './scroll.js'
 import { insert } from './text.svelte.js'
 import { say, toast } from './clip.svelte.js'
@@ -42,7 +43,12 @@ export function hideSheet() {
 
 // Keep the mobile detail sheet synced when the user navigates with browser Back/Forward.
 onPopState(() => {
-  if (!route.c && !ui.record && !ui.dialect) hideSheet()
+  if (!route.c && !ui.record && !ui.dialect) {
+    hideSheet()
+  } else if (route.c && matchMedia('(max-width: 900px)').matches) {
+    const onTrace = route.page === 'dictionaries' && isSingleHanQuery(route.q)
+    ui.sheet = !onTrace
+  }
 })
 
 export function closeRecord() {

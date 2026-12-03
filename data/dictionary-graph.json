@@ -7645,31 +7645,6 @@
       ]
     },
     {
-      "citing": "shuowen",
-      "cited": "fangyan",
-      "kind": "quotes",
-      "tier": "corpus",
-      "count": 3,
-      "sourceId": "qingque",
-      "samples": [
-        {
-          "char": "氍",
-          "quote": "氍毹、毾㲪，皆氊緂之屬，蓋方言也。从毛、瞿聲。",
-          "loc": "卷8上・毛部"
-        },
-        {
-          "char": "涾",
-          "quote": "涫溢也。今河朔方言謂沸溢爲涾。从水、沓聲。",
-          "loc": "卷11上・水部"
-        },
-        {
-          "char": "捌",
-          "quote": "《方言》云：無齒杷。从手、別聲。",
-          "loc": "卷12上・手部"
-        }
-      ]
-    },
-    {
       "citing": "ktb",
       "cited": "zilin",
       "kind": "quotes",

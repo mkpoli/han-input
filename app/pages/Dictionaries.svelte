@@ -105,11 +105,12 @@
     if (selectedId !== edge.citing && selectedId !== edge.cited) setQuery(edge.citing, { push: true })
   }
 
-  /** @param {string} ch */
+  /** @param {string} ch @returns {boolean} */
   function openCharTrace(ch) {
     const first = [...ch.trim()][0] ?? ''
-    if (!isSingleHanQuery(first)) return
+    if (!isSingleHanQuery(first)) return false
     goDictionaryTrace(first)
+    return true
   }
 
   function leaveTrace() {
@@ -119,8 +120,7 @@
   /** @param {SubmitEvent} event */
   function submitTrace(event) {
     event.preventDefault()
-    if (traceInput.trim()) {
-      openCharTrace(traceInput)
+    if (traceInput.trim() && openCharTrace(traceInput)) {
       traceInput = ''
     }
   }

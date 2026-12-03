@@ -80,7 +80,7 @@ export const CORPUS_SOURCE_BY_BOOK = {
   kangxi: 'kanripo',
 }
 
-const BRACKETED_BOOKS = new Set(['yyp', 'longkan', 'syp', 'xinxiu-yupian'])
+const BRACKETED_BOOKS = new Set(['shuowen', 'yyp', 'longkan', 'syp', 'xinxiu-yupian'])
 
 const UNPUNCT_TERMS = Object.keys(CITED_TITLE_TO_ID)
   .filter(k => [...k].length >= 2)
@@ -94,8 +94,9 @@ const termPat = term => (term === '切韻' || term === '切韵' ? `${escRe(term)
 const BOOK_BRACKET_RE = /《([^《》]{1,18})》/gu
 const UNPUNCT_RE = new RegExp(UNPUNCT_TERMS.map(termPat).join('|'), 'gu')
 const EXPLICIT_UNPUNCT_RE = new RegExp(`(${UNPUNCT_TERMS.map(termPat).join('|')})[：:曰云]`, 'gu')
-const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\u{20000}-\u{2ebef}]/u
-const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\u{20000}-\u{2ebef}]$/u
+const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{323af}]/u
+const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{323af}]$/u
+const ECHO_PUNCT_RE = /[，。、；：「」『』（）\s]/u
 
 /** Featured characters attested across all 16 open classical corpora (100–1716 CE) plus high-interest examples. */
 export const FEATURED_TRACE_CHARS = /** @type {const} */ (['平', '商', '器', '密', '厚', '厲', '厭', '東', '龍', '口', '一'])
@@ -175,16 +176,28 @@ const MAX_ECHO_SCAN_CPS = 1200
 
 /**
  * Detect verbatim phrases (>= 4 CJK characters) shared with Shuowen Jiezi (100 CE) in code-point coordinates.
+ * Normalizes punctuation on both sides while preserving exact offsets in the original text.
  * @param {string} text
  * @param {string} shuowenCore
  * @returns {EchoSpan[]}
  */
 export function findShuowenEchoes(text, shuowenCore) {
   if (!shuowenCore) return []
-  const swCps = [...shuowenCore]
+  const swCps = [...shuowenCore].filter(ch => !ECHO_PUNCT_RE.test(ch))
   if (swCps.length < 4) return []
-  const textCps = [...text].slice(0, MAX_ECHO_SCAN_CPS)
-  const used = new Array(textCps.length).fill(false)
+
+  const origCps = [...text].slice(0, MAX_ECHO_SCAN_CPS)
+  /** @type {string[]} */
+  const normCps = []
+  /** @type {number[]} */
+  const normToOrig = []
+  for (let idx = 0; idx < origCps.length; idx++) {
+    if (!ECHO_PUNCT_RE.test(origCps[idx])) {
+      normCps.push(origCps[idx])
+      normToOrig.push(idx)
+    }
+  }
+  const used = new Array(normCps.length).fill(false)
   /** @type {EchoSpan[]} */
   const echoes = []
   const maxLen = Math.min(18, swCps.length)
@@ -195,14 +208,16 @@ export function findShuowenEchoes(text, shuowenCore) {
       let cjkCount = 0
       for (const ch of subCps) if (CJK_CHAR_RE.test(ch)) cjkCount++
       if (cjkCount < 4) continue
-      for (let p = 0; p <= textCps.length - len; p++) {
+      for (let p = 0; p <= normCps.length - len; p++) {
         let match = true
         for (let k = 0; k < len; k++) {
-          if (used[p + k] || textCps[p + k] !== subCps[k]) { match = false; break }
+          if (used[p + k] || normCps[p + k] !== subCps[k]) { match = false; break }
         }
         if (match) {
           for (let k = 0; k < len; k++) used[p + k] = true
-          echoes.push({ start: p, end: p + len, phrase: subCps.join('') })
+          const origStart = normToOrig[p]
+          const origEnd = normToOrig[p + len - 1] + 1
+          echoes.push({ start: origStart, end: origEnd, phrase: origCps.slice(origStart, origEnd).join('') })
         }
       }
     }

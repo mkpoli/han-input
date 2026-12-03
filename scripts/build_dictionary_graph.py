@@ -604,9 +604,20 @@ def extract_shuowen(
                 if row.get("小徐对校"):
                     parts.append(f"〔小徐對校：{row['小徐对校'].strip()}〕")
                 char_store[char]["shuowen"].append([loc, " ".join(parts)])
-            _record_citation_matches(
-                "shuowen", citing_year, book_years, char, gloss, loc, counts, samples, seen_chars, max_samples,
-            )
+            matched_ids: dict[str, str] = {}
+            for raw_title in BOOK_BRACKET_RE.findall(gloss) + EXPLICIT_UNPUNCT_RE.findall(gloss):
+                target = CITED_TITLE_TO_ID.get(raw_title.strip())
+                if not target or target == "shuowen":
+                    continue
+                cited_year = book_years.get(target)
+                if citing_year is not None and cited_year is not None and cited_year >= citing_year:
+                    continue
+                matched_ids.setdefault(target, raw_title.strip())
+            for target, raw_title in matched_ids.items():
+                counts[target] += 1
+                if char and char not in seen_chars[target] and len(samples[target]) < max_samples:
+                    seen_chars[target].add(char)
+                    samples[target].append({"char": char, "quote": snippet_around(gloss, raw_title), "loc": loc})
 
     return rows, _edges_from_counts("shuowen", "qingque", counts, samples, min_count)
 

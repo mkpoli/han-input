@@ -390,7 +390,7 @@
   "dictionaries.loadError": "자서 그래프를 불러오지 못했습니다.",
   "dictionaries.retry": "다시 시도",
   "dictionaries.traceLink": "인용 추적",
-  "dictionaries.traceBack": "전체 자서",
+  "dictionaries.traceBack": "뒤로",
   "dictionaries.tracePlaceholder": "한자 1자 추적",
   "dictionaries.traceGo": "추적",
   "dictionaries.traceFeatured": "주요 한자",

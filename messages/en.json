@@ -390,7 +390,7 @@
   "dictionaries.loadError": "Could not load the dictionary graph.",
   "dictionaries.retry": "Retry",
   "dictionaries.traceLink": "Quotation trace",
-  "dictionaries.traceBack": "All dictionaries",
+  "dictionaries.traceBack": "Back",
   "dictionaries.tracePlaceholder": "Trace a character",
   "dictionaries.traceGo": "Trace",
   "dictionaries.traceFeatured": "Featured characters",

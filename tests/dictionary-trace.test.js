@@ -6,9 +6,10 @@ const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} *
 const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
 
 describe('dictionary-trace pure analysis', () => {
-  test('isSingleHanQuery recognizes BMP and Plane-2 Han ideographs and charShardKey matches builder sharding', () => {
+  test('isSingleHanQuery recognizes BMP, Compatibility, and Plane-2/3 Han ideographs and charShardKey matches builder sharding', () => {
     expect(isSingleHanQuery('平')).toBe(true)
     expect(isSingleHanQuery('𠀀')).toBe(true)
+    expect(isSingleHanQuery('豈')).toBe(true)
     expect(isSingleHanQuery('kangxi')).toBe(false)
     expect(isSingleHanQuery('平商')).toBe(false)
     expect(isSingleHanQuery('')).toBe(false)
@@ -18,7 +19,7 @@ describe('dictionary-trace pure analysis', () => {
     expect(CORPUS_SOURCE_BY_BOOK.kangxi).toBe('kanripo')
   })
 
-  test('findCitations uses code-point offsets safely across Plane-2 characters and blocks fanqie boundaries', () => {
+  test('findCitations uses code-point offsets safely across Plane-2 characters, blocks fanqie boundaries, and uses bracketed matching for Shuowen', () => {
     const text = '𠀀皮兵反。《說文》：語平舒也。'
     const spans = findCitations('yyp', text, bookYears)
     expect(spans.length).toBe(1)
@@ -30,14 +31,17 @@ describe('dictionary-trace pure analysis', () => {
     expect(kxSpans.some(s => s.target === 'qieyun')).toBe(false)
     expect(kxSpans.some(s => s.target === 'yunhui')).toBe(true)
     expect(kxSpans.some(s => s.target === 'shuowen')).toBe(true)
+
+    expect(findCitations('shuowen', '皆氊緂之屬，蓋方言也。', bookYears).length).toBe(0)
+    expect(findCitations('shuowen', '《方言》云：無齒杷。', bookYears).some(s => s.target === 'fangyan')).toBe(true)
   })
 
-  test('findShuowenEchoes and glossSegments highlight verbatim phrases without overlapping citations', () => {
-    const text = '皮兵反。《說文》：語平舒也。'
+  test('findShuowenEchoes normalizes punctuation on both sides and preserves original code-point offsets', () => {
+    const text = '皮兵反。《說文》：語平、舒也。'
     const cites = findCitations('yyp', text, bookYears)
     const echoes = findShuowenEchoes(text, '語平舒也从亏从八')
     expect(echoes.length).toBe(1)
-    expect(echoes[0].phrase).toBe('語平舒也')
+    expect(echoes[0].phrase).toBe('語平、舒也')
 
     const segs = glossSegments(text, cites, echoes)
     expect(segs.map(s => s.kind)).toEqual(['plain', 'cite', 'plain', 'echo', 'plain'])
