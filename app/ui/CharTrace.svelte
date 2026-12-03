@@ -110,6 +110,10 @@
     (trace?.witnesses ?? []).filter(w => (outgoingByBook.get(w.book.id)?.length ?? 0) > 0 || w.entries.some(e => e.cites.length > 0)).length,
   )
 
+  const echoWitnessCount = $derived(
+    (trace?.witnesses ?? []).filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0)).length,
+  )
+
   const visibleWitnesses = $derived.by(() => {
     const list = trace?.witnesses ?? []
     if (witnessFilter === 'cites') {
@@ -156,6 +160,8 @@
         return
       }
       el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      const titleBtn = el.querySelector('.w-title')
+      if (titleBtn instanceof HTMLElement) titleBtn.focus({ preventScroll: true })
       flashedId = bookId
       setTimeout(() => { if (flashedId === bookId) flashedId = null }, 1500)
     })
@@ -465,7 +471,7 @@
             class="ui-chip"
             aria-pressed={witnessFilter === 'echoes'}
             onclick={() => { witnessFilter = 'echoes' }}
-          >{t('dictionaries.traceEchoes')} <span class="ui-count">{trace.echoBookCount}</span></button>
+          >{t('dictionaries.traceEchoes')} <span class="ui-count">{echoWitnessCount}</span></button>
         {/if}
       </div>
       <div class="jump-rail" role="navigation" aria-label={t('dictionaries.traceWitnesses')}>

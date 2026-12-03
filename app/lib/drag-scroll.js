@@ -4,7 +4,8 @@
  * @param {HTMLElement} node
  */
 export function dragScroll(node) {
-  let down = false
+  /** @type {number | null} */
+  let activePointerId = null
   let dragging = false
   let startX = 0
   let startY = 0
@@ -12,10 +13,19 @@ export function dragScroll(node) {
   let scrollTop = 0
   let suppressClick = false
 
+  function finishDrag() {
+    activePointerId = null
+    if (dragging) {
+      dragging = false
+      delete node.dataset.dragging
+      setTimeout(() => { suppressClick = false }, 0)
+    }
+  }
+
   /** @param {PointerEvent} event */
   function onDown(event) {
     if (event.button !== 0 || event.pointerType === 'touch') return
-    down = true
+    activePointerId = event.pointerId
     dragging = false
     startX = event.clientX
     startY = event.clientY
@@ -25,7 +35,12 @@ export function dragScroll(node) {
 
   /** @param {PointerEvent} event */
   function onMove(event) {
-    if (!down) return
+    if (activePointerId === null || event.pointerId !== activePointerId) return
+    // Cancel if the primary button was released outside the window.
+    if ((event.buttons & 1) === 0) {
+      finishDrag()
+      return
+    }
     const dx = event.clientX - startX
     const dy = event.clientY - startY
     if (!dragging && Math.hypot(dx, dy) > 5) {
@@ -38,14 +53,10 @@ export function dragScroll(node) {
     node.scrollTop = scrollTop - dy
   }
 
-  function onUp() {
-    if (!down) return
-    down = false
-    if (dragging) {
-      dragging = false
-      delete node.dataset.dragging
-      setTimeout(() => { suppressClick = false }, 0)
-    }
+  /** @param {PointerEvent} event */
+  function onUp(event) {
+    if (activePointerId === null || event.pointerId !== activePointerId) return
+    finishDrag()
   }
 
   /** @param {MouseEvent} event */
@@ -60,6 +71,7 @@ export function dragScroll(node) {
   window.addEventListener('pointermove', onMove)
   window.addEventListener('pointerup', onUp)
   window.addEventListener('pointercancel', onUp)
+  window.addEventListener('blur', finishDrag)
   node.addEventListener('click', onClickCapture, true)
 
   return {
@@ -68,6 +80,7 @@ export function dragScroll(node) {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
+      window.removeEventListener('blur', finishDrag)
       node.removeEventListener('click', onClickCapture, true)
     },
   }
