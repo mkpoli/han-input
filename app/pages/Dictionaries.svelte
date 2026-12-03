@@ -1,8 +1,10 @@
 <script>
   import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { FEATURED_TRACE_CHARS, isSingleHanQuery } from '../../src/dictionary-trace.js'
+  import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
+  import CharTrace from '../ui/CharTrace.svelte'
 
   /** @typedef {import('../../src/dictionary-graph.js').DictionaryGraph} DictionaryGraph */
   /** @typedef {import('../../src/dictionary-graph.js').GraphView} GraphView */
@@ -22,9 +24,12 @@
 
   let view = $state(/** @type {GraphView} */ ('corpus'))
   let search = $state('')
+  let traceInput = $state('')
   let focusOnly = $state(false)
   let hoveredId = $state(/** @type {string | null} */ (null))
   let selectedEdgeKey = $state(/** @type {string | null} */ (null))
+
+  const traceChar = $derived(isSingleHanQuery(route.q) ? route.q.trim() : '')
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
@@ -91,13 +96,33 @@
   /** @param {string} id */
   function selectBook(id) {
     selectedEdgeKey = null
-    setQuery(id)
+    setQuery(id, { push: true })
   }
 
   /** @param {GraphEdge} edge */
   function selectEdge(edge) {
     selectedEdgeKey = edgeKey(edge)
-    if (selectedId !== edge.citing && selectedId !== edge.cited) setQuery(edge.citing)
+    if (selectedId !== edge.citing && selectedId !== edge.cited) setQuery(edge.citing, { push: true })
+  }
+
+  /** @param {string} ch */
+  function openCharTrace(ch) {
+    const first = [...ch.trim()][0] ?? ''
+    if (!isSingleHanQuery(first)) return
+    goDictionaryTrace(first)
+  }
+
+  function leaveTrace() {
+    backOr(() => setQuery('', { push: true, reset: true }))
+  }
+
+  /** @param {SubmitEvent} event */
+  function submitTrace(event) {
+    event.preventDefault()
+    if (traceInput.trim()) {
+      openCharTrace(traceInput)
+      traceInput = ''
+    }
   }
 
   /** @param {GraphView} next */
@@ -124,6 +149,37 @@
     <h1 class="ui-page-title">{t('dictionaries.title')}</h1>
     <p class="ui-page-intro">{t('dictionaries.intro')}</p>
   </header>
+
+  {#if traceChar && graph}
+    <CharTrace
+      char={traceChar}
+      {graph}
+      onback={leaveTrace}
+      onselectbook={selectBook}
+      onselectchar={openCharTrace}
+    />
+  {:else}
+  <div class="trace-strip">
+    <form class="trace-inline-form" onsubmit={submitTrace}>
+      <input
+        class="ui-input trace-inline-input ui-script"
+        type="search"
+        bind:value={traceInput}
+        placeholder={t('dictionaries.tracePlaceholder')}
+        aria-label={t('dictionaries.tracePlaceholder')}
+        maxlength="4"
+      />
+      <button type="submit" class="toggle">{t('dictionaries.traceGo')}</button>
+    </form>
+    <div class="trace-pills" role="group" aria-label={t('dictionaries.traceFeatured')}>
+      {#each FEATURED_TRACE_CHARS as sample (sample)}
+        <button type="button" class="trace-pill ui-script" onclick={() => openCharTrace(sample)}>{sample}</button>
+      {/each}
+      {#if route.c && isSingleHanQuery(route.c) && !(/** @type {readonly string[]} */ (FEATURED_TRACE_CHARS)).includes(route.c)}
+        <button type="button" class="trace-pill on ui-script" onclick={() => openCharTrace(route.c)}>{route.c}</button>
+      {/if}
+    </div>
+  </div>
 
   <div class="toolbar">
     <div class="views" role="group" aria-label={t('dictionaries.views')}>
@@ -356,7 +412,12 @@
                 <li>
                   <button type="button" class="char-btn ui-script" title={sample.char} onclick={() => choose(sample.char)}>{sample.char}</button>
                   <span class="quote ui-script">{sample.quote}</span>
-                  {#if sample.loc}<span class="loc">{sample.loc}</span>{/if}
+                  <span class="sample-tail">
+                    {#if sample.loc}<span class="loc">{sample.loc}</span>{/if}
+                    {#if isSingleHanQuery(sample.char)}
+                      <button type="button" class="trace-mini" onclick={() => openCharTrace(sample.char)}>{t('dictionaries.traceGo')}</button>
+                    {/if}
+                  </span>
                 </li>
               {/each}
             </ul>
@@ -381,10 +442,20 @@
       </ul>
     </details>
   {/if}
+  {/if}
 </div>
 
 <style>
   .dict-page { --dg-base: light-dark(#b5362a, #e87a6e); display: flex; flex-direction: column; gap: var(--ui-space-lg); }
+  .trace-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-sm); padding: 8px 12px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
+  .trace-inline-form { display: inline-flex; align-items: center; gap: 6px; }
+  .trace-inline-input { inline-size: 162px; }
+  .trace-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .trace-pill { inline-size: 32px; block-size: 30px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink); font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .trace-pill:hover, .trace-pill.on { border-color: var(--p-accent); background: var(--p-accent-soft); color: var(--p-accent-ink); }
+  .sample-tail { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .trace-mini { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--ui-color-border-strong); background: var(--ui-color-surface); color: var(--p-accent-ink); font-size: 11px; cursor: pointer; }
+  .trace-mini:hover { border-color: var(--p-accent); background: var(--p-accent-soft); }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-md); }
   .views { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: var(--ui-radius-md); background: var(--ui-color-surface-sunken); border: 1px solid var(--ui-color-border); }
   .tab { border: 0; background: transparent; color: var(--ui-color-ink-soft); padding: 6px 12px; border-radius: var(--ui-radius-sm); font-size: var(--ui-text-sm); cursor: pointer; }

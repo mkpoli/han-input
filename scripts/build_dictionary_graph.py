@@ -9,14 +9,17 @@ Usage:
     --krm /path/to/krm \
     --tshet-uinh /path/to/tshet-uinh-data \
     --qingque /path/to/qingque-data/2ca2e417 \
+    --shuowen /path/to/说文解字.csv \
     --kanripo /path/to/kanripo-kr1j \
-    --out data/dictionary-graph.json
+    --out data/dictionary-graph.json \
+    --char-shards app/public/data/q
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import os
 import re
@@ -146,7 +149,7 @@ SOURCES = [
         "author": "YingdaZhao",
         "licence": "CC-BY-SA-4.0",
         "url": "https://github.com/yingdazhao/qingque-data",
-        "note": "Punctuated transcriptions of 龍龕手鏡 (Song print) and 新修玉篇 (Jin print); note upstream marks both as rough-proofed (粗校).",
+        "note": "Punctuated transcriptions of 說文解字 (Shi Xiejie edition), 龍龕手鏡 (Song print), and 新修玉篇 (Jin print; upstream marks the latter two as rough-proofed 粗校).",
     },
     {
         "id": "kanripo",
@@ -477,6 +480,7 @@ def extract_corpus(
     min_count: int = 2,
     max_samples: int = 8,
     book_years: dict[str, int | None] | None = None,
+    char_store: dict[str, dict[str, list[list[str]]]] | None = None,
 ) -> tuple[int, list[dict]]:
     counts: Counter[str] = Counter()
     samples: dict[str, list[dict]] = defaultdict(list)
@@ -499,10 +503,12 @@ def extract_corpus(
             txt = (row.get(text_col) or "").strip()
             loc = (row.get(loc_col) or "").strip() if loc_col else ""
 
+            align_meta = ""
             if align_col and align_target:
                 aval = (row.get(align_col) or "").strip()
                 if aval and aval not in ("△", "—", "-"):
                     aligned += 1
+                    align_meta = f"{align_target}:{align_col} {aval}"
                     if char and len(align_samples) < max_samples and not any(s["char"] == char for s in align_samples):
                         entry = {"char": char, "quote": snippet_around(txt, "", 68)}
                         if loc:
@@ -511,6 +517,15 @@ def extract_corpus(
 
             if not txt:
                 continue
+            if char_store is not None and char:
+                display_txt = txt
+                if book_id in ("guangyun", "wang3") and row.get("反切"):
+                    fq = row["反切"].strip()
+                    if fq and not display_txt.startswith(fq):
+                        suffix = "" if fq.endswith(("反", "切")) else ("切" if book_id == "guangyun" else "反")
+                        display_txt = f"{fq}{suffix}：{display_txt}"
+                rec = [loc, display_txt, align_meta] if align_meta else [loc, display_txt]
+                char_store[char][book_id].append(rec)
             if bracketed:
                 matches = BOOK_BRACKET_RE.findall(txt) + EXPLICIT_UNPUNCT_RE.findall(txt)
             else:
@@ -551,6 +566,49 @@ def extract_corpus(
         edges.append(edge)
 
     return rows, edges
+
+
+def extract_shuowen(
+    path: Path,
+    book_years: dict[str, int | None],
+    min_count: int = 2,
+    max_samples: int = 8,
+    char_store: dict[str, dict[str, list[list[str]]]] | None = None,
+) -> tuple[int, list[dict]]:
+    """Parse qingque-data 说文解字.csv (100 CE) for early citations and per-character root entries."""
+    counts: Counter[str] = Counter()
+    samples: dict[str, list[dict]] = defaultdict(list)
+    seen_chars: dict[str, set[str]] = defaultdict(set)
+    citing_year = book_years.get("shuowen")
+    rows = 0
+
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(skip_leading_comments(f))
+        header = set(reader.fieldnames or [])
+        missing = [c for c in ("字头", "注文") if c not in header]
+        if missing:
+            raise ValueError(f"{path}: missing expected column(s): {', '.join(missing)}")
+        for row in reader:
+            rows += 1
+            char = first_cjk_char(row.get("字头") or "")
+            gloss = (row.get("注文") or "").strip()
+            if not gloss:
+                continue
+            loc = f"卷{row.get('卷序', '')}{row.get('卷类', '')}・{row.get('部首', '')}部"
+            if char_store is not None and char:
+                parts = [gloss]
+                if row.get("大徐反切"):
+                    parts.append(f"〔大徐反切：{row['大徐反切'].strip()}〕")
+                if row.get("大徐按语"):
+                    parts.append(row["大徐按语"].strip())
+                if row.get("小徐对校"):
+                    parts.append(f"〔小徐對校：{row['小徐对校'].strip()}〕")
+                char_store[char]["shuowen"].append([loc, " ".join(parts)])
+            _record_citation_matches(
+                "shuowen", citing_year, book_years, char, gloss, loc, counts, samples, seen_chars, max_samples,
+            )
+
+    return rows, _edges_from_counts("shuowen", "qingque", counts, samples, min_count)
 
 
 CJK_CHAR_CLASS = r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002ebef]"
@@ -623,6 +681,7 @@ def extract_kanripo_paren(
     book_years: dict[str, int | None],
     min_count: int = 5,
     max_samples: int = 8,
+    char_store: dict[str, dict[str, list[list[str]]]] | None = None,
 ) -> tuple[int, list[dict]]:
     """Parse Kanripo Siku Quanshu rhyme/radical lexica formatted as HEADWORD(commentary)."""
     files = sorted(p for p in repo_dir.glob(f"{repo_id}_*.txt") if not p.name.endswith("_000.txt"))
@@ -654,6 +713,8 @@ def extract_kanripo_paren(
                 continue
             char = _last_cjk_char(m.group(1))
             entries += 1
+            if char_store is not None and char:
+                char_store[char][book_id].append([loc, re.sub(r"&KR\d+;", "□", body)])
             _record_citation_matches(
                 book_id, citing_year, book_years, char, body, loc, counts, samples, seen_chars, max_samples,
             )
@@ -666,6 +727,7 @@ def extract_kanripo_kangxi(
     book_years: dict[str, int | None],
     min_count: int = 20,
     max_samples: int = 8,
+    char_store: dict[str, dict[str, list[list[str]]]] | None = None,
 ) -> tuple[int, list[dict]]:
     """Parse Kanripo KR1j0048 (御定康熙字典): 卷一–三十六 (002–037), 補遺 (038), 備考 (040)."""
     indices = list(range(2, 39)) + [40]
@@ -706,11 +768,30 @@ def extract_kanripo_kangxi(
             if not body:
                 continue
             entries += 1
+            if char_store is not None and char:
+                char_store[char]["kangxi"].append([loc, re.sub(r"&KR\d+;", "□", body)])
             _record_citation_matches(
                 "kangxi", citing_year, book_years, char, body, loc, counts, samples, seen_chars, max_samples,
             )
 
     return entries, _edges_from_counts("kangxi", "kanripo", counts, samples, min_count)
+
+
+def write_char_shards(char_store: dict[str, dict[str, list[list[str]]]], out_dir: Path) -> tuple[int, int, int]:
+    """Write gzipped per-character quotation shards grouped by (codepoint >> 7)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.gz"):
+        old.unlink()
+    shards: dict[str, dict[str, dict[str, list[list[str]]]]] = defaultdict(dict)
+    for ch, by_book in char_store.items():
+        shard_key = f"{ord(ch) >> 7:x}"
+        shards[shard_key][ch] = dict(by_book)
+    total_bytes = 0
+    for shard_key, payload in shards.items():
+        blob = gzip.compress(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0)
+        (out_dir / f"{shard_key}.gz").write_bytes(blob)
+        total_bytes += len(blob)
+    return len(char_store), len(shards), total_bytes
 
 
 def main() -> None:
@@ -719,12 +800,17 @@ def main() -> None:
     parser.add_argument("--krm", type=Path, required=True)
     parser.add_argument("--tshet-uinh", type=Path, required=True)
     parser.add_argument("--qingque", type=Path, required=True)
+    parser.add_argument("--shuowen", type=Path, default=None, help="Optional path to qingque-data 说文解字.csv")
     parser.add_argument("--kanripo", type=Path, default=None, help="Optional directory containing KR1j* repos")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--char-shards", type=Path, default=None, help="Optional output dir for gzipped per-char shards")
     args = parser.parse_args()
 
     book_map = {b["id"]: dict(b) for b in BOOKS}
     book_years = {b["id"]: b.get("year") for b in BOOKS}
+    char_store: dict[str, dict[str, list[list[str]]]] | None = (
+        defaultdict(lambda: defaultdict(list)) if args.char_shards else None
+    )
     corpus_jobs = [
         ("yyp", "hdic", args.hdic / "YYP.tsv", "\t", "Entry", "YY_def", "YYID", True, "SYID", "syp", 10),
         ("wang3", "tshet-uinh", args.tshet_uinh / "韻書" / "王三.csv", ",", "字頭", "釋義", "小韻號", False, None, None, 2),
@@ -740,9 +826,19 @@ def main() -> None:
     edges: list[dict] = []
     seen_keys: set[tuple[str, str, str]] = set()
 
+    if args.shuowen and args.shuowen.exists():
+        rows, found = extract_shuowen(args.shuowen, book_years, min_count=2, char_store=char_store)
+        book_map["shuowen"]["entries"] = rows
+        for edge in found:
+            key = (edge["citing"], edge["cited"], edge["kind"])
+            if key not in seen_keys:
+                seen_keys.add(key)
+                edges.append(edge)
+
     for book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c in corpus_jobs:
         rows, found = extract_corpus(
-            book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c, book_years=book_years,
+            book_id, source_id, path, delim, ccol, tcol, lcol, brk, acol, atarget, min_c,
+            book_years=book_years, char_store=char_store,
         )
         book_map[book_id]["entries"] = rows
         for edge in found:
@@ -763,7 +859,9 @@ def main() -> None:
             repo_dir = args.kanripo / repo_id
             if not repo_dir.exists():
                 continue
-            rows, found = extract_kanripo_paren(book_id, repo_dir, repo_id, book_years, min_count=min_c)
+            rows, found = extract_kanripo_paren(
+                book_id, repo_dir, repo_id, book_years, min_count=min_c, char_store=char_store,
+            )
             book_map[book_id]["entries"] = rows
             for edge in found:
                 key = (edge["citing"], edge["cited"], edge["kind"])
@@ -772,7 +870,7 @@ def main() -> None:
                     edges.append(edge)
         kangxi_dir = args.kanripo / "KR1j0048"
         if kangxi_dir.exists():
-            rows, found = extract_kanripo_kangxi(kangxi_dir, book_years, min_count=20)
+            rows, found = extract_kanripo_kangxi(kangxi_dir, book_years, min_count=20, char_store=char_store)
             book_map["kangxi"]["entries"] = rows
             for edge in found:
                 key = (edge["citing"], edge["cited"], edge["kind"])
@@ -845,6 +943,9 @@ def main() -> None:
     bib_edges = sum(1 for e in edges if e["tier"] == "bibliographic")
     total_samples = sum(len(e.get("samples", [])) for e in edges)
     print(f"Wrote {args.out}: {len(books_out)} books, {len(edges)} edges ({corpus_edges} corpus, {bib_edges} bibliographic), {total_samples} sample quotations")
+    if args.char_shards and char_store is not None:
+        n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards)
+        print(f"Wrote {args.char_shards}: {n_chars} characters across {n_shards} gzipped shards ({n_bytes / 1024 / 1024:.2f} MB)")
 
 
 if __name__ == "__main__":

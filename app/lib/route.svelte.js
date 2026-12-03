@@ -4,7 +4,7 @@
 
 import { NAV } from './paths.js'
 import { localeOf } from './seo.js'
-import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll } from './scroll.js'
+import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack } from './scroll.js'
 export { NAV }
 
 /** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number }} Route */
@@ -44,6 +44,14 @@ function href(next) {
   return `/${path}${search ? `?${search}` : ''}`
 }
 
+/** @type {Set<() => void>} */
+const popListeners = new Set()
+/** Subscribe to browser Back/Forward navigation after `route` has been updated. @param {() => void} fn */
+export function onPopState(fn) {
+  popListeners.add(fn)
+  return () => { popListeners.delete(fn) }
+}
+
 /** Go to a page; the open character stays open. @param {string} page @param {string} [method] */
 export function go(page, method = '') {
   route.page = page
@@ -61,19 +69,44 @@ export function close() {
   replaceScroll(href(route))
 }
 
-/** @param {string} char */
+/** Open a character detail in the right-side card (pushing a history entry so Browser Back returns). @param {string} char */
 export function open(char) {
   if (route.c === char) return
   route.c = char
-  replaceScroll(href(route))
+  pushScroll(href(route), false)
 }
 
-/** @param {string} q */
-export function setQuery(q) {
+/**
+ * Update the page's query parameter. Typing in search inputs replaces history; opening a detail item
+ * passes `{ push: true }` so Browser Back returns to the previous view.
+ * @param {string} q
+ * @param {{ push?: boolean, reset?: boolean }} [mode]
+ */
+export function setQuery(q, mode = {}) {
+  if (route.q === q && route.p === 1) return
   if (route.q !== q) cancelScroll()
   route.q = q
   route.p = 1
-  replaceScroll(href(route))
+  if (mode.push) pushScroll(href(route), Boolean(mode.reset))
+  else replaceScroll(href(route))
+}
+
+/** Open the per-character quotation trace page on `/dictionaries` in one history entry. @param {string} char */
+export function goDictionaryTrace(char) {
+  if (route.page === 'dictionaries' && route.q === char && route.c === char) return
+  route.page = 'dictionaries'
+  route.method = ''
+  route.q = char
+  route.c = char
+  route.set = ''
+  route.p = 1
+  pushScroll(href(route), true)
+}
+
+/** Go back via browser history if this entry was pushed in-app, otherwise run `fallback`. @param {() => void} fallback */
+export function backOr(fallback) {
+  if (canGoBack()) history.back()
+  else fallback()
 }
 
 /** @param {string} id */
@@ -113,5 +146,6 @@ export const link = (page, at = {}) => href({ page, method: at.method ?? '', c: 
 addEventListener('popstate', () => {
   leaveScroll()
   Object.assign(route, read())
+  for (const fn of popListeners) fn()
   void restoreScroll()
 })

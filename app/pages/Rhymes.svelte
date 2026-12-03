@@ -34,7 +34,7 @@
   </header>
   <div class="rhymes" role="group" aria-label={t('rhymes.pick')}>
     {#each rhymes as rhyme (rhyme)}
-      <button class="pick ui-script" class:on={rhyme === chosen} type="button" onclick={() => setQuery(rhyme)}>{rhyme}</button>
+      <button class="pick ui-script" class:on={rhyme === chosen} type="button" onclick={() => setQuery(rhyme, { push: true })}>{rhyme}</button>
     {/each}
   </div>
   <p class="ui-hint">{t('rhymes.small', { count: inRhyme.length })}</p>

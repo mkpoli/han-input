@@ -7,7 +7,7 @@
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
-  import { link, route, go, open } from '../lib/route.svelte.js'
+  import { link, route, go, open, goDictionaryTrace } from '../lib/route.svelte.js'
   import { put, hideSheet } from '../lib/ui.svelte.js'
   import { copy } from '../lib/clip.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
@@ -57,6 +57,19 @@
     event.preventDefault()
     ;(/** @type {HTMLElement} */ (event.currentTarget)).closest('dialog')?.querySelector('button')?.focus()
     open(to)
+  }
+  /** @param {MouseEvent} event @param {string} targetChar */
+  async function openTrace(event, targetChar) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    const dialog = /** @type {HTMLElement} */ (event.currentTarget).closest('dialog')
+    if (dialog) hideSheet()
+    goDictionaryTrace(targetChar)
+    if (dialog) {
+      await tick()
+      const main = /** @type {HTMLElement | null} */ (document.querySelector('main'))
+      if (main) { main.tabIndex = -1; main.focus() }
+    }
   }
   /** @param {MouseEvent} event @param {string} page @param {string} method */
   async function visit(event, page, method) {
@@ -255,6 +268,9 @@
     <section class="more">
       <h3 class="ui-label">{t('card.more')}</h3>
       <div class="links">
+        {#if isHan(char)}
+          <a href={link('dictionaries', { q: char, c: char })} onclick={event => openTrace(event, char)}>{t('dictionaries.traceLink')}</a>
+        {/if}
         {#each linksFor(char) as site (site.key)}
           <a href={site.url(char, i18n.locale)} target="_blank" rel="noopener noreferrer" class:first={site.key === 'zitools'}>{site.key === 'rare' ? t('rcc.name') : site.name}</a>
         {/each}

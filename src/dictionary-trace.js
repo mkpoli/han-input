@@ -1,0 +1,360 @@
+// Pure per-character cross-dictionary quotation analysis: inline citation spans,
+// verbatim Shuowen Jiezi (100 CE) phrase echoes, and per-character DAG/matrix assembly.
+
+/**
+ * @typedef {import('./dictionary-graph.js').DictionaryGraph} DictionaryGraph
+ * @typedef {import('./dictionary-graph.js').GraphBook} GraphBook
+ * @typedef {import('./dictionary-graph.js').GraphEdge} GraphEdge
+ *
+ * @typedef {[string, string] | [string, string, string]} RawCharEntry
+ * @typedef {{ start: number, end: number, target: string, raw: string }} CitationSpan
+ * @typedef {{ start: number, end: number, phrase: string }} EchoSpan
+ * @typedef {{ text: string, kind: 'plain' | 'cite' | 'echo', target?: string }} GlossSegment
+ * @typedef {{ loc: string, text: string, alignTarget?: string, alignLabel?: string, cites: CitationSpan[], echoes: EchoSpan[] }} TraceEntry
+ * @typedef {{ book: GraphBook, entries: TraceEntry[] }} TraceWitness
+ * @typedef {{
+ *   char: string,
+ *   code: string,
+ *   books: GraphBook[],
+ *   attestedIds: Set<string>,
+ *   edges: GraphEdge[],
+ *   witnesses: TraceWitness[],
+ *   citingIds: string[],
+ *   citedIds: string[],
+ *   shuowenCore: string,
+ *   echoBookCount: number,
+ *   totalEntries: number,
+ * }} CharacterTrace
+ */
+
+/** @type {Record<string, string>} */
+const CITED_TITLE_TO_ID = {
+  說文: 'shuowen', 説文: 'shuowen', 说文: 'shuowen', 說文解字: 'shuowen', 説文解字: 'shuowen',
+  爾雅: 'erya', 尔雅: 'erya', 尓雅: 'erya',
+  方言: 'fangyan',
+  釋名: 'shiming', 释名: 'shiming',
+  廣雅: 'guangya', 广雅: 'guangya', 博雅: 'guangya',
+  蒼頡篇: 'cangjiepian', 倉頡篇: 'cangjiepian', 苍颉篇: 'cangjiepian',
+  三蒼: 'sancang', 三倉: 'sancang', 三仓: 'sancang',
+  埤蒼: 'picang', 埤倉: 'picang', 埤仓: 'picang',
+  聲類: 'shenglei', 声类: 'shenglei',
+  字林: 'zilin',
+  字書: 'zishu', 字书: 'zishu',
+  玉篇: 'yupian-tradition',
+  切韻: 'qieyun', 切韵: 'qieyun',
+  唐韻: 'tangyun', 唐韵: 'tangyun',
+  廣韻: 'guangyun', 广韵: 'guangyun',
+  韻: 'guangyun',
+  集韻: 'jiyun', 集韵: 'jiyun',
+  類篇: 'leipian', 类篇: 'leipian',
+  干祿字書: 'ganlu', 干禄字書: 'ganlu',
+  龍龕: 'longkan', 龙龛: 'longkan', 龍龕手鏡: 'longkan', 龍龕手鑑: 'longkan',
+  五音集韻: 'wuyin-jixun',
+  五音篇海: 'wuyin-pianhai', 四聲篇海: 'wuyin-pianhai', 篇海: 'wuyin-pianhai',
+  韻會: 'yunhui', 韻㑹: 'yunhui', 古今韻會: 'yunhui', 古今韻㑹: 'yunhui', 古今韻會舉要: 'yunhui',
+  洪武正韻: 'hongwu-zhengyun', 正韻: 'hongwu-zhengyun',
+  海篇: 'haipian-tradition',
+  篇海類編: 'hp-pianhai-leibian',
+  字彙補: 'zihuibu', 字彚補: 'zihuibu', 字彙𥙷: 'zihuibu', 字彚𥙷: 'zihuibu',
+  字彙: 'zihui', 字彚: 'zihui',
+  正字通: 'zhengzitong',
+}
+
+/** Exact corpus source ID for each of the 16 open classical dictionary corpora. @type {Record<string, string>} */
+export const CORPUS_SOURCE_BY_BOOK = {
+  shuowen: 'qingque',
+  yyp: 'hdic',
+  wang3: 'tshet-uinh',
+  ktb: 'hdic',
+  tsj: 'hdic',
+  longkan: 'qingque',
+  guangyun: 'tshet-uinh',
+  syp: 'hdic',
+  krm: 'krm',
+  'xinxiu-yupian': 'qingque',
+  jiyun: 'kanripo',
+  leipian: 'kanripo',
+  'wuyin-jixun': 'kanripo',
+  yunhui: 'kanripo',
+  'hongwu-zhengyun': 'kanripo',
+  kangxi: 'kanripo',
+}
+
+const BRACKETED_BOOKS = new Set(['yyp', 'longkan', 'syp', 'xinxiu-yupian'])
+
+const UNPUNCT_TERMS = Object.keys(CITED_TITLE_TO_ID)
+  .filter(k => [...k].length >= 2)
+  .sort((a, b) => [...b].length - [...a].length)
+
+/** @param {string} term */
+const escRe = term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+/** @param {string} term */
+const termPat = term => (term === '切韻' || term === '切韵' ? `${escRe(term)}(?![會㑹会補补𥙷圖图指畧略])` : escRe(term))
+
+const BOOK_BRACKET_RE = /《([^《》]{1,18})》/gu
+const UNPUNCT_RE = new RegExp(UNPUNCT_TERMS.map(termPat).join('|'), 'gu')
+const EXPLICIT_UNPUNCT_RE = new RegExp(`(${UNPUNCT_TERMS.map(termPat).join('|')})[：:曰云]`, 'gu')
+const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\u{20000}-\u{2ebef}]/u
+const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\u{20000}-\u{2ebef}]$/u
+
+/** Featured characters attested across all 16 open classical corpora (100–1716 CE) plus high-interest examples. */
+export const FEATURED_TRACE_CHARS = /** @type {const} */ (['平', '商', '器', '密', '厚', '厲', '厭', '東', '龍', '口', '一'])
+
+/** True when a route query string names a single CJK ideograph to trace. @param {string} q */
+export const isSingleHanQuery = q => SINGLE_HAN_RE.test((q ?? '').trim())
+
+/** Gzip shard key (`hex(codepoint >> 7)`) shared with `scripts/build_dictionary_graph.py`. @param {string} char */
+export function charShardKey(char) {
+  const cp = char.codePointAt(0)
+  return cp === undefined ? '' : (cp >> 7).toString(16)
+}
+
+/**
+ * Convert UTF-16 code-unit index in `str` to Unicode code-point index so Plane-2+ characters align cleanly.
+ * @param {string} str
+ * @returns {number[]} map from UTF-16 index to code-point index (length = str.length + 1)
+ */
+function buildCodeUnitToCpMap(str) {
+  const map = new Array(str.length + 1).fill(0)
+  let cp = 0
+  for (let i = 0; i < str.length; ) {
+    const code = str.codePointAt(i) ?? 0
+    const step = code > 0xFFFF ? 2 : 1
+    map[i] = cp
+    if (step === 2) map[i + 1] = cp
+    i += step
+    cp += 1
+  }
+  map[str.length] = cp
+  return map
+}
+
+/**
+ * Find explicit cited-dictionary spans in one gloss using code-point coordinates.
+ * @param {string} bookId
+ * @param {string} text
+ * @param {Map<string, number | undefined>} bookYears
+ * @returns {CitationSpan[]}
+ */
+export function findCitations(bookId, text, bookYears) {
+  const citingYear = bookYears.get(bookId)
+  const cu2cp = buildCodeUnitToCpMap(text)
+  /** @type {CitationSpan[]} */
+  const spans = []
+
+  /** @param {string} raw @param {number} cuStart @param {number} cuEnd @param {string} display */
+  const accept = (raw, cuStart, cuEnd, display) => {
+    const target = CITED_TITLE_TO_ID[raw.trim()]
+    if (!target || target === bookId) return
+    const citedYear = bookYears.get(target)
+    if (citingYear !== undefined && citedYear !== undefined && citedYear >= citingYear) return
+    const start = cu2cp[cuStart]
+    const end = cu2cp[cuEnd]
+    if (spans.some(s => !(end <= s.start || start >= s.end))) return
+    spans.push({ start, end, target, raw: display })
+  }
+
+  if (BRACKETED_BOOKS.has(bookId)) {
+    for (const m of text.matchAll(BOOK_BRACKET_RE)) {
+      if (m.index !== undefined) accept(m[1], m.index, m.index + m[0].length, m[0])
+    }
+    for (const m of text.matchAll(EXPLICIT_UNPUNCT_RE)) {
+      if (m.index !== undefined) accept(m[1], m.index, m.index + m[1].length, m[1])
+    }
+  } else {
+    for (const m of text.matchAll(UNPUNCT_RE)) {
+      if (m.index !== undefined) accept(m[0], m.index, m.index + m[0].length, m[0])
+    }
+  }
+
+  spans.sort((a, b) => a.start - b.start)
+  return spans
+}
+
+const MAX_ECHO_SCAN_CPS = 1200
+
+/**
+ * Detect verbatim phrases (>= 4 CJK characters) shared with Shuowen Jiezi (100 CE) in code-point coordinates.
+ * @param {string} text
+ * @param {string} shuowenCore
+ * @returns {EchoSpan[]}
+ */
+export function findShuowenEchoes(text, shuowenCore) {
+  if (!shuowenCore) return []
+  const swCps = [...shuowenCore]
+  if (swCps.length < 4) return []
+  const textCps = [...text].slice(0, MAX_ECHO_SCAN_CPS)
+  const used = new Array(textCps.length).fill(false)
+  /** @type {EchoSpan[]} */
+  const echoes = []
+  const maxLen = Math.min(18, swCps.length)
+
+  for (let len = maxLen; len >= 4; len--) {
+    for (let i = 0; i <= swCps.length - len; i++) {
+      const subCps = swCps.slice(i, i + len)
+      let cjkCount = 0
+      for (const ch of subCps) if (CJK_CHAR_RE.test(ch)) cjkCount++
+      if (cjkCount < 4) continue
+      for (let p = 0; p <= textCps.length - len; p++) {
+        let match = true
+        for (let k = 0; k < len; k++) {
+          if (used[p + k] || textCps[p + k] !== subCps[k]) { match = false; break }
+        }
+        if (match) {
+          for (let k = 0; k < len; k++) used[p + k] = true
+          echoes.push({ start: p, end: p + len, phrase: subCps.join('') })
+        }
+      }
+    }
+  }
+
+  echoes.sort((a, b) => a.start - b.start)
+  return echoes
+}
+
+/**
+ * Partition a gloss into ordered non-overlapping plain / citation / Shuowen-echo segments.
+ * Citations take precedence over overlapping echo spans.
+ * @param {string} text
+ * @param {CitationSpan[]} cites
+ * @param {EchoSpan[]} echoes
+ * @returns {GlossSegment[]}
+ */
+export function glossSegments(text, cites, echoes) {
+  const cps = [...text]
+  /** @type {{ start: number, end: number, kind: 'cite' | 'echo', target?: string }[]} */
+  const marks = cites.map(c => ({ start: c.start, end: c.end, kind: 'cite', target: c.target }))
+  for (const e of echoes) {
+    if (!marks.some(m => !(e.end <= m.start || e.start >= m.end))) {
+      marks.push({ start: e.start, end: e.end, kind: 'echo' })
+    }
+  }
+  marks.sort((a, b) => a.start - b.start)
+
+  /** @type {GlossSegment[]} */
+  const segments = []
+  let pos = 0
+  for (const m of marks) {
+    if (m.start < pos) continue
+    if (m.start > pos) segments.push({ text: cps.slice(pos, m.start).join(''), kind: 'plain' })
+    segments.push({ text: cps.slice(m.start, m.end).join(''), kind: m.kind, target: m.target })
+    pos = m.end
+  }
+  if (pos < cps.length) segments.push({ text: cps.slice(pos).join(''), kind: 'plain' })
+  return segments
+}
+
+/**
+ * Assemble the complete per-character cross-dictionary trace from raw shard entries + graph metadata.
+ * @param {string} char
+ * @param {Record<string, RawCharEntry[]>} rawByBook
+ * @param {DictionaryGraph} graph
+ * @returns {CharacterTrace}
+ */
+export function buildCharacterTrace(char, rawByBook, graph) {
+  const bookById = new Map(graph.books.map(b => [b.id, b]))
+  const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
+
+  const swEntries = rawByBook.shuowen ?? []
+  const swCore = swEntries.length
+    ? (swEntries[0][1] ?? '').split('〔')[0].replace(/[，。、；：「」『』（）\s]/g, '')
+    : ''
+
+  /** @type {Set<string>} */
+  const attestedIds = new Set()
+  /** @type {Set<string>} */
+  const involvedIds = new Set()
+  /** @type {GraphEdge[]} */
+  const edges = []
+  /** @type {Set<string>} */
+  const edgeSeen = new Set()
+  /** @type {TraceWitness[]} */
+  const witnesses = []
+  let totalEntries = 0
+
+  const orderedBooks = [...graph.books].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
+  for (const book of orderedBooks) {
+    const rawList = rawByBook[book.id]
+    if (!rawList?.length) continue
+    attestedIds.add(book.id)
+    involvedIds.add(book.id)
+    /** @type {TraceEntry[]} */
+    const entries = []
+
+    for (const raw of rawList) {
+      const [loc, text, alignRaw] = raw
+      const cites = findCitations(book.id, text, bookYears)
+      const echoes = book.id === 'shuowen' ? [] : findShuowenEchoes(text, swCore)
+      /** @type {TraceEntry} */
+      const entry = { loc, text, cites, echoes }
+
+      if (alignRaw && alignRaw.includes(':')) {
+        const idx = alignRaw.indexOf(':')
+        const alignTarget = alignRaw.slice(0, idx)
+        const alignLabel = alignRaw.slice(idx + 1)
+        if (bookById.has(alignTarget)) {
+          entry.alignTarget = alignTarget
+          entry.alignLabel = alignLabel
+          const yA = bookYears.get(book.id) ?? 9999
+          const yB = bookYears.get(alignTarget) ?? 9999
+          const [cited, citing] = yA < yB ? [book.id, alignTarget] : [alignTarget, book.id]
+          const k = `${citing}<-${cited}:aligned`
+          if (!edgeSeen.has(k)) {
+            edgeSeen.add(k)
+            edges.push({ citing, cited, kind: 'aligned', tier: 'corpus', sourceId: 'hdic', note: alignLabel })
+            involvedIds.add(alignTarget)
+          }
+        }
+      }
+
+      for (const c of cites) {
+        if (!bookById.has(c.target)) continue
+        const k = `${book.id}<-${c.target}:quotes`
+        if (!edgeSeen.has(k)) {
+          edgeSeen.add(k)
+          edges.push({
+            citing: book.id,
+            cited: c.target,
+            kind: 'quotes',
+            tier: 'corpus',
+            sourceId: CORPUS_SOURCE_BY_BOOK[book.id] ?? 'kanripo',
+            note: c.raw,
+          })
+          involvedIds.add(c.target)
+        }
+      }
+
+      entries.push(entry)
+      totalEntries += 1
+    }
+
+    witnesses.push({ book, entries })
+  }
+
+  const books = [...involvedIds]
+    .map(id => bookById.get(id))
+    .filter(/** @returns {b is GraphBook} */ b => Boolean(b))
+    .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
+
+  const citingIds = [...new Set(edges.map(e => e.citing))]
+    .sort((a, b) => (bookYears.get(a) ?? 9999) - (bookYears.get(b) ?? 9999) || a.localeCompare(b))
+  const citedIds = [...new Set(edges.map(e => e.cited))]
+    .sort((a, b) => (bookYears.get(a) ?? 9999) - (bookYears.get(b) ?? 9999) || a.localeCompare(b))
+
+  const echoBookCount = witnesses.filter(w => w.book.id !== 'shuowen' && w.entries.some(e => e.echoes.length > 0)).length
+  const cp = char.codePointAt(0) ?? 0
+
+  return {
+    char,
+    code: `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`,
+    books,
+    attestedIds,
+    edges,
+    witnesses,
+    citingIds,
+    citedIds,
+    shuowenCore: swCore,
+    echoBookCount,
+    totalEntries,
+  }
+}

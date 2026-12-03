@@ -1,5 +1,5 @@
 // The few view states that are not worth an address: the phone's card sheet and the theme.
-import { close, open } from './route.svelte.js'
+import { close, onPopState, open, route } from './route.svelte.js'
 import { isRestoringHistory } from './scroll.js'
 import { insert } from './text.svelte.js'
 import { say, toast } from './clip.svelte.js'
@@ -39,6 +39,11 @@ export function hideSheet() {
   if (ui.sheet && ui.sheetNoticeId === toast.id) toast.message = ''
   ui.sheet = false
 }
+
+// Keep the mobile detail sheet synced when the user navigates with browser Back/Forward.
+onPopState(() => {
+  if (!route.c && !ui.record && !ui.dialect) hideSheet()
+})
 
 export function closeRecord() {
   ui.record = null

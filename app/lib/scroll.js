@@ -121,9 +121,13 @@ export function pushScroll(url, reset) {
   entry = newEntry()
   const top = reset ? 0 : pane?.scrollTop ?? 0
   positions.set(entry, top)
-  history.pushState(state(entry), '', url)
+  const navIdx = (typeof history.state?.__navIdx === 'number' ? history.state.__navIdx : 0) + 1
+  history.pushState({ ...state(entry), __navIdx: navIdx }, '', url)
   if (reset && pane) pane.scrollTop = 0
 }
+
+/** True when the current history entry was pushed by this app so `history.back()` stays inside it. */
+export const canGoBack = () => typeof history !== 'undefined' && typeof history.state?.__navIdx === 'number' && history.state.__navIdx > 0
 
 /** Preserve our entry metadata when changing the URL. @param {string} url */
 export function replaceScroll(url) {
