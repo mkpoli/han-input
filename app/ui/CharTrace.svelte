@@ -295,7 +295,7 @@
               class="zoom-btn"
               class:on={zoom === 1}
               aria-pressed={zoom === 1}
-              aria-label={t('dictionaries.zoomReset')}
+              aria-label={`${Math.round(activeScale * 100)}% — ${t('dictionaries.zoomReset')}`}
               onclick={() => { zoom = 1 }}
             >{Math.round(activeScale * 100)}%</button>
             <button type="button" class="zoom-btn" aria-label={t('dictionaries.zoomIn')} onclick={() => stepZoom(0.15)}>+</button>
