@@ -2,6 +2,7 @@
 // serves the .gz files as they are.
 import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { charShardKey } from '../../src/dictionary-trace.js'
+import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
 
 /** @param {string} path @returns {Promise<string>} empty for a file that does not exist */
@@ -247,3 +248,12 @@ export async function charDictionaryEntries(char) {
   const shard = await charDictFile(key)
   return shard?.[char] ?? null
 }
+
+/** @type {Promise<import('../../src/seal-cuts.js').SealCutIndex | null> | null} */
+let sealCuts = null
+/** Small Seal edition cut index (11,328 characters across Unicode 18.0 and CODH books). @returns {Promise<import('../../src/seal-cuts.js').SealCutIndex | null>} */
+export const loadSealCuts = () => (
+  sealCuts ??= readGz('seal-cuts.json.gz')
+    .then(body => parseSealCutIndex(JSON.parse(body)))
+    .catch(() => null)
+)
