@@ -88,6 +88,21 @@
     }
   })
 
+  $effect(() => {
+    if (!graphPreview || !previewEl) return
+    const idx = graphPreview.cutIdx
+    requestAnimationFrame(() => {
+      const rail = previewEl?.querySelector('.hc-versions')
+      const card = rail?.children[idx]
+      if (!(rail instanceof HTMLElement) || !(card instanceof HTMLElement)) return
+      const left = card.offsetLeft
+      const right = left + card.offsetWidth
+      if (left < rail.scrollLeft || right > rail.scrollLeft + rail.clientWidth) {
+        card.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+      }
+    })
+  })
+
   $effect(() => () => {
     if (previewShowTimer) clearTimeout(previewShowTimer)
     if (previewHideTimer) clearTimeout(previewHideTimer)
@@ -96,7 +111,14 @@
   const bookById = $derived(new Map(graph.books.map(b => [b.id, b])))
   const sourceById = $derived(new Map(graph.sources.map(s => [s.id, s])))
   const trace = $derived(rawByBook ? buildCharacterTrace(char, rawByBook, graph) : null)
-  const layout = $derived(trace ? layoutGraph(trace.books, trace.edges) : { nodes: [], edges: [], columns: [], width: 0, height: 0 })
+  const witnessByBook = $derived(new Map((trace?.witnesses ?? []).map(w => [w.book.id, w])))
+  const layout = $derived(
+    trace
+      ? layoutGraph(trace.books, trace.edges, {
+          nodeHeight: book => ((witnessByBook.get(book.id)?.cuts.length ?? 0) > 1 ? 76 : 44),
+        })
+      : { nodes: [], edges: [], columns: [], width: 0, height: 0 },
+  )
 
   const fitScale = $derived.by(() => {
     if (!canvasWidth || !layout.width) return 1
@@ -157,20 +179,12 @@
     (trace?.witnesses ?? []).filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0)).length,
   )
 
-  const headwordStrip = $derived(
-    (trace?.witnesses ?? [])
-      .filter(w => w.cuts.length > 0)
-      .map(w => ({ witness: w, book: w.book, cut: w.cuts[0], editionCount: w.editionCount })),
+  const scanGroups = $derived(
+    (trace?.witnesses ?? []).filter(w => w.cuts.length > 0),
   )
-
-  const witnessByBook = $derived(new Map((trace?.witnesses ?? []).map(w => [w.book.id, w])))
 
   const activeLightboxCut = $derived(
     lightbox ? (lightbox.witness.cuts[lightbox.index] ?? lightbox.witness.cuts[0] ?? null) : null,
-  )
-
-  const activePreviewCut = $derived(
-    graphPreview ? (graphPreview.witness.cuts[graphPreview.cutIdx] ?? graphPreview.witness.cuts[0] ?? null) : null,
   )
 
   const visibleWitnesses = $derived.by(() => {
@@ -229,13 +243,13 @@
     }, 220)
   }
 
-  /** Compute viewport-safe top/left coordinates tethered beside a graph node. @param {Element} anchor */
-  function placeGraphPreview(anchor) {
+  /** Compute viewport-safe top/left coordinates tethered beside a graph node. @param {Element} anchor @param {boolean} multiVersion */
+  function placeGraphPreview(anchor, multiVersion) {
     const rect = anchor.getBoundingClientRect()
     const vw = window.innerWidth
     const vh = window.innerHeight
-    const cardW = Math.min(352, vw - 24)
-    const cardH = 330
+    const cardW = Math.min(multiVersion ? 680 : 360, vw - 24)
+    const cardH = 340
     const gap = 10
     let left = rect.right + gap
     let top = rect.top - 12
@@ -253,8 +267,8 @@
     return { left: Math.round(left), top: Math.round(top) }
   }
 
-  /** @param {string} bookId @param {Element} anchor @param {boolean} [immediate] */
-  function showNodePreview(bookId, anchor, immediate = false) {
+  /** @param {string} bookId @param {Element} anchor @param {boolean} [immediate] @param {number} [cutIdx] */
+  function showNodePreview(bookId, anchor, immediate = false, cutIdx = 0) {
     const witness = witnessByBook.get(bookId)
     if (!witness || (!witness.cuts.length && !witness.entries.length)) {
       scheduleHidePreview()
@@ -262,11 +276,10 @@
     }
     cancelPreviewTimers()
     const open = () => {
-      const pos = placeGraphPreview(anchor)
-      const sameBook = graphPreview?.witness.book.id === bookId
+      const pos = placeGraphPreview(anchor, witness.cuts.length > 1)
       graphPreview = {
         witness,
-        cutIdx: sameBook ? (graphPreview?.cutIdx ?? 0) : 0,
+        cutIdx,
         left: pos.left,
         top: pos.top,
       }
@@ -281,10 +294,10 @@
     }
   }
 
-  /** @param {string} bookId @param {Element} anchor */
-  function onNodeEnter(bookId, anchor) {
+  /** @param {string} bookId @param {Element} anchor @param {number} [cutIdx] */
+  function onNodeEnter(bookId, anchor, cutIdx = 0) {
     hoveredId = bookId
-    showNodePreview(bookId, anchor, false)
+    showNodePreview(bookId, anchor, false, cutIdx)
   }
 
   /** @param {string} bookId */
@@ -303,6 +316,15 @@
   function onNodeBlur(bookId) {
     if (hoveredId === bookId) hoveredId = null
     scheduleHidePreview()
+  }
+
+  /** @param {string} bookId @param {FocusEvent & { currentTarget: Element }} event */
+  function onNodeChildBlur(bookId, event) {
+    const parentNode = event.currentTarget.closest('.node')
+    const next = /** @type {Node | null} */ (event.relatedTarget)
+    if (!parentNode || !next || !parentNode.contains(next)) {
+      onNodeBlur(bookId)
+    }
   }
 
   /** Seamlessly open the multi-edition scan lightbox for nodes with cuts, or jump to the witness card. @param {string} bookId */
@@ -487,7 +509,7 @@
       </div>
     </section>
 
-    {#if headwordStrip.length}
+    {#if scanGroups.length}
       <section class="cut-strip-shell" aria-label={t('dictionaries.cutStrip')}>
         <div class="legend">
           <strong>{t('dictionaries.cutStrip')}</strong>
@@ -510,64 +532,71 @@
           <a class="leg sep atlas-link" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
         </div>
         <div class="cut-strip" class:entry-mode={stripMode === 'entry'}>
-          {#each headwordStrip as item (item.book.id)}
-            {#if stripMode === 'entry'}
-              <div class="strip-entry-card">
-                <button
-                  type="button"
-                  class="strip-scan-btn"
-                  aria-label={`${item.book.title}${item.cut.edition ? ` (${item.cut.edition})` : ''} — ${t('dictionaries.cutZoom')}`}
-                  onclick={() => openLightbox(item.witness, 0)}
-                >
-                  <span class="strip-hw-mini">
-                    <img src={item.cut.headUrl} alt={`${trace.char} — ${item.book.title}`} loading="lazy" decoding="async" />
-                  </span>
-                  {#if item.cut.contextUrl}
-                    <span class="ctx-frame strip-ctx-frame">
-                      <img src={item.cut.contextUrl} alt={`${trace.char} — ${item.book.title} (${item.cut.edition})`} loading="lazy" decoding="async" />
-                      {#if item.cut.relBox}
-                        <span
-                          class="ctx-box"
-                          aria-hidden="true"
-                          style:left={`${item.cut.relBox[0] * 100}%`}
-                          style:top={`${item.cut.relBox[1] * 100}%`}
-                          style:width={`${item.cut.relBox[2] * 100}%`}
-                          style:height={`${item.cut.relBox[3] * 100}%`}
-                        ></span>
-                      {/if}
-                    </span>
-                  {/if}
-                </button>
-                <button
-                  type="button"
-                  class="strip-book-btn"
-                  title={`${item.book.title}${item.cut.edition ? ` · ${item.cut.edition}` : ''}`}
-                  onclick={() => jumpToWitness(item.book.id)}
-                >
-                  <span class="hw-book ui-script">{compactTitle(item.book.title)}</span>
-                  <span class="strip-book-sub">
-                    {#if item.book.year}<span class="hw-yr">{formatYear(item.book.year)}</span>{/if}
-                    {#if item.editionCount > 1}<span class="ed-count-pill">×{item.editionCount}</span>{/if}
-                  </span>
-                </button>
-              </div>
-            {:else}
+          {#each scanGroups as w (w.book.id)}
+            <div class="strip-book-group" class:multi={w.cuts.length > 1}>
               <button
                 type="button"
-                class="hw-tile"
-                title={`${item.book.title}${item.cut.edition ? ` · ${item.cut.edition}` : ''}`}
-                onclick={() => jumpToWitness(item.book.id)}
+                class="strip-group-head"
+                title={w.book.title}
+                onclick={() => jumpToWitness(w.book.id)}
               >
-                <span class="hw-img-box">
-                  <img src={item.cut.headUrl} alt={`${trace.char} — ${item.book.title}`} loading="lazy" decoding="async" />
-                </span>
-                <span class="hw-book ui-script">{compactTitle(item.book.title)}</span>
+                <span class="hw-book ui-script">{compactTitle(w.book.title)}</span>
                 <span class="strip-book-sub">
-                  {#if item.book.year}<span class="hw-yr">{formatYear(item.book.year)}</span>{/if}
-                  {#if item.editionCount > 1}<span class="ed-count-pill">×{item.editionCount}</span>{/if}
+                  {#if w.book.year}<span class="hw-yr">{formatYear(w.book.year)}</span>{/if}
+                  {#if w.editionCount > 1}<span class="ed-count-pill">{t('dictionaries.cutEditions', { count: w.editionCount })}</span>{/if}
                 </span>
               </button>
-            {/if}
+              <div class="strip-group-cuts">
+                {#each w.cuts as cut, cIdx (`strip:${w.book.id}:${cIdx}`)}
+                  {#if stripMode === 'entry'}
+                    <button
+                      type="button"
+                      class="strip-ver-card"
+                      aria-label={`${w.book.title}${cut.edition ? ` (${cut.edition})` : ''} — ${t('dictionaries.cutZoom')}`}
+                      onclick={() => openLightbox(w, cIdx)}
+                    >
+                      <span class="strip-scan-row">
+                        <span class="strip-hw-mini">
+                          <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title}`} loading="lazy" decoding="async" />
+                        </span>
+                        {#if cut.contextUrl}
+                          <span class="ctx-frame strip-ctx-frame">
+                            <img src={cut.contextUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                            {#if cut.relBox}
+                              <span
+                                class="ctx-box"
+                                aria-hidden="true"
+                                style:left={`${cut.relBox[0] * 100}%`}
+                                style:top={`${cut.relBox[1] * 100}%`}
+                                style:width={`${cut.relBox[2] * 100}%`}
+                                style:height={`${cut.relBox[3] * 100}%`}
+                              ></span>
+                            {/if}
+                          </span>
+                        {/if}
+                      </span>
+                      {#if cut.edition}
+                        <span class="strip-ver-ed ui-script" title={cut.edition}>{compactTitle(cut.edition)}</span>
+                      {/if}
+                    </button>
+                  {:else}
+                    <button
+                      type="button"
+                      class="hw-tile"
+                      title={`${w.book.title}${cut.edition ? ` · ${cut.edition}` : ''}`}
+                      onclick={() => openLightbox(w, cIdx)}
+                    >
+                      <span class="hw-img-box">
+                        <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                      </span>
+                      {#if cut.edition}
+                        <span class="hw-ver ui-script">{compactTitle(cut.edition)}</span>
+                      {/if}
+                    </button>
+                  {/if}
+                {/each}
+              </div>
+            </div>
           {/each}
         </div>
       </section>
@@ -649,51 +678,143 @@
                 {@const witness = witnessByBook.get(node.book.id)}
                 {@const attested = trace.attestedIds.has(node.book.id)}
                 {@const entryCnt = witness?.entries.length ?? 0}
-                {@const hasCut = (witness?.cuts.length ?? 0) > 0}
+                {@const cuts = witness?.cuts ?? []}
+                {@const hasCut = cuts.length > 0}
+                {@const multiCut = cuts.length > 1}
                 {@const edCnt = witness?.editionCount ?? 0}
-                <g
-                  class="node"
-                  class:cited-only={!attested}
-                  class:has-cut={hasCut}
-                  class:shuowen={node.book.id === 'shuowen'}
-                  class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
-                  class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
-                  transform="translate({node.x}, {node.y})"
-                  role="button"
-                  tabindex="0"
-                  aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}${hasCut ? ` · ${t('dictionaries.cutZoom')}` : ''}`}
-                  aria-describedby={witness ? 'graph-node-hovercard' : undefined}
-                  onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget)}
-                  onmouseleave={() => onNodeLeave(node.book.id)}
-                  onfocus={event => onNodeFocus(node.book.id, event.currentTarget)}
-                  onblur={() => onNodeBlur(node.book.id)}
-                  onclick={() => onNodeActivate(node.book.id)}
-                  onkeydown={event => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      onNodeActivate(node.book.id)
-                    } else if (event.key === 'Escape') {
-                      clearGraphPreview()
-                    }
-                  }}
-                >
-                  <rect width={node.w} height={node.h} rx="6" ry="6" />
-                  <text class="node-title ui-script" x="10" y="19">{shortTitle(node.book.title, hasCut ? 7 : 10)}</text>
-                  <text class="node-meta" x="10" y="34">
-                    {formatYear(node.book.year)}{attested ? ` · ${entryCnt}` : ` · ${t('dictionaries.traceCitedTag')}`}{edCnt > 1 ? ` · ×${edCnt}` : ''}
-                  </text>
-                  {#if witness && hasCut}
-                    <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
-                    <image
-                      href={witness.cuts[0].headUrl}
-                      x={node.w - 37}
-                      y="8"
-                      width="29"
-                      height="28"
-                      preserveAspectRatio="xMidYMid meet"
-                    />
-                  {/if}
-                </g>
+                {@const tileW = cuts.length >= 5 ? 27 : 28}
+                {@const tileGap = cuts.length >= 5 ? 3 : 4}
+                {#if witness && multiCut}
+                  <g
+                    class="node has-cut"
+                    class:shuowen={node.book.id === 'shuowen'}
+                    class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
+                    class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
+                    transform="translate({node.x}, {node.y})"
+                    role="group"
+                    aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}`}
+                    onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget, 0)}
+                    onmouseleave={() => onNodeLeave(node.book.id)}
+                  >
+                    <g
+                      class="node-main"
+                      role="button"
+                      tabindex="0"
+                      aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''} · ${t('dictionaries.cutZoom')}`}
+                      aria-describedby="graph-node-hovercard"
+                      onfocus={event => {
+                        const parentNode = event.currentTarget.closest('.node')
+                        if (parentNode) onNodeFocus(node.book.id, parentNode)
+                      }}
+                      onblur={event => onNodeChildBlur(node.book.id, event)}
+                      onclick={() => onNodeActivate(node.book.id)}
+                      onkeydown={event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          onNodeActivate(node.book.id)
+                        } else if (event.key === 'Escape') {
+                          clearGraphPreview()
+                        }
+                      }}
+                    >
+                      <rect width={node.w} height={node.h} rx="6" ry="6" />
+                      <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, 10)}</text>
+                      <text class="node-meta" x="10" y="33">
+                        {formatYear(node.book.year)} · {entryCnt}{edCnt > 1 ? ` · ${t('dictionaries.cutEditions', { count: edCnt })}` : ''}
+                      </text>
+                    </g>
+                    {#each cuts.slice(0, 5) as cut, cIdx (`node-ver:${node.book.id}:${cIdx}`)}
+                      {@const vx = 8 + cIdx * (tileW + tileGap)}
+                      <g
+                        class="node-ver"
+                        class:active={graphPreview?.witness.book.id === node.book.id && graphPreview.cutIdx === cIdx}
+                        role="button"
+                        tabindex="0"
+                        aria-label={`${node.book.title}${cut.edition ? ` · ${cut.edition}` : ''} — ${t('dictionaries.cutZoom')}`}
+                        aria-describedby="graph-node-hovercard"
+                        onmouseenter={event => {
+                          event.stopPropagation()
+                          const parentNode = event.currentTarget.closest('.node')
+                          if (parentNode) onNodeEnter(node.book.id, parentNode, cIdx)
+                        }}
+                        onfocus={event => {
+                          const parentNode = event.currentTarget.closest('.node')
+                          if (parentNode) {
+                            hoveredId = node.book.id
+                            showNodePreview(node.book.id, parentNode, true, cIdx)
+                          }
+                        }}
+                        onblur={event => onNodeChildBlur(node.book.id, event)}
+                        onclick={event => {
+                          event.stopPropagation()
+                          openLightbox(witness, cIdx)
+                        }}
+                        onkeydown={event => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            openLightbox(witness, cIdx)
+                          } else if (event.key === 'Escape') {
+                            clearGraphPreview()
+                          }
+                        }}
+                      >
+                        <rect class="node-thumb-bg" x={vx} y="40" width={tileW} height="28" rx="4" ry="4" />
+                        <image
+                          href={cut.headUrl}
+                          x={vx + 2}
+                          y="42"
+                          width={tileW - 4}
+                          height="24"
+                          preserveAspectRatio="xMidYMid meet"
+                        />
+                      </g>
+                    {/each}
+                  </g>
+                {:else}
+                  <g
+                    class="node"
+                    class:cited-only={!attested}
+                    class:has-cut={hasCut}
+                    class:shuowen={node.book.id === 'shuowen'}
+                    class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
+                    class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
+                    transform="translate({node.x}, {node.y})"
+                    role="button"
+                    tabindex="0"
+                    aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}${hasCut ? ` · ${t('dictionaries.cutZoom')}` : ''}`}
+                    aria-describedby={witness ? 'graph-node-hovercard' : undefined}
+                    onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget, 0)}
+                    onmouseleave={() => onNodeLeave(node.book.id)}
+                    onfocus={event => onNodeFocus(node.book.id, event.currentTarget)}
+                    onblur={() => onNodeBlur(node.book.id)}
+                    onclick={() => onNodeActivate(node.book.id)}
+                    onkeydown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        onNodeActivate(node.book.id)
+                      } else if (event.key === 'Escape') {
+                        clearGraphPreview()
+                      }
+                    }}
+                  >
+                    <rect width={node.w} height={node.h} rx="6" ry="6" />
+                    <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, hasCut ? 7 : 10)}</text>
+                    <text class="node-meta" x="10" y="33">
+                      {formatYear(node.book.year)}{attested ? ` · ${entryCnt}` : ` · ${t('dictionaries.traceCitedTag')}`}
+                    </text>
+                    {#if witness && hasCut}
+                      <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
+                      <image
+                        href={cuts[0].headUrl}
+                        x={node.w - 37}
+                        y="8"
+                        width="29"
+                        height="28"
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    {/if}
+                  </g>
+                {/if}
               {/each}
             </g>
           </svg>
@@ -973,6 +1094,7 @@
   id="graph-node-hovercard"
   class="node-hovercard"
   class:open={Boolean(graphPreview)}
+  class:multi={(graphPreview?.witness.cuts.length ?? 0) > 1}
   role="tooltip"
   bind:this={previewEl}
   {.../** @type {any} */ ({ popover: 'hint' })}
@@ -1004,48 +1126,46 @@
       >{t('dictionaries.cutJumpWitness')} <span aria-hidden="true">↓</span></button>
     </div>
 
-    {#if pw.cuts.length > 1}
-      <div class="hc-editions" role="group" aria-label={t('dictionaries.cutEditions', { count: pw.editionCount || pw.cuts.length })}>
-        {#each pw.cuts as edCut, eIdx (`hc-ed:${eIdx}`)}
+    {#if pw.cuts.length}
+      <div class="hc-versions">
+        {#each pw.cuts as cut, cIdx (`hc-ver:${pw.book.id}:${cIdx}`)}
           <button
             type="button"
-            class="hc-ed-btn ui-script"
-            aria-pressed={graphPreview.cutIdx === eIdx}
-            onclick={() => { if (graphPreview) graphPreview = { ...graphPreview, cutIdx: eIdx } }}
-          >{eIdx + 1}. {compactTitle(edCut.edition || `#${eIdx + 1}`)}</button>
+            class="hc-ver-card"
+            class:active={pw.cuts.length > 1 && graphPreview.cutIdx === cIdx}
+            aria-label={`${pw.book.title}${cut.edition ? ` (${cut.edition})` : ''} — ${t('dictionaries.cutZoom')}`}
+            onmouseenter={() => { if (graphPreview) graphPreview = { ...graphPreview, cutIdx: cIdx } }}
+            onclick={() => openLightbox(pw, cIdx)}
+          >
+            {#if cut.edition}
+              <span class="hc-ver-head">
+                <span class="cut-ed-num">{cIdx + 1}</span>
+                <span class="hc-ver-ed ui-script">{cut.edition}</span>
+              </span>
+            {/if}
+            <span class="hc-scan-row">
+              <span class="hc-hw-box">
+                <img src={cut.headUrl} alt={`${trace.char} — ${pw.book.title}`} />
+              </span>
+              {#if cut.contextUrl}
+                <span class="ctx-frame hc-ctx-frame">
+                  <img src={cut.contextUrl} alt={`${trace.char} — ${pw.book.title} (${cut.edition})`} />
+                  {#if cut.relBox}
+                    <span
+                      class="ctx-box"
+                      aria-hidden="true"
+                      style:left={`${cut.relBox[0] * 100}%`}
+                      style:top={`${cut.relBox[1] * 100}%`}
+                      style:width={`${cut.relBox[2] * 100}%`}
+                      style:height={`${cut.relBox[3] * 100}%`}
+                    ></span>
+                  {/if}
+                </span>
+              {/if}
+            </span>
+          </button>
         {/each}
       </div>
-    {/if}
-
-    {#if activePreviewCut}
-      <button
-        type="button"
-        class="hc-scan-btn"
-        aria-label={`${pw.book.title}${activePreviewCut.edition ? ` (${activePreviewCut.edition})` : ''} — ${t('dictionaries.cutZoom')}`}
-        onclick={() => openLightbox(pw, graphPreview?.cutIdx ?? 0)}
-      >
-        <span class="hc-hw-box">
-          <img src={activePreviewCut.headUrl} alt={`${trace.char} — ${pw.book.title}`} />
-        </span>
-        {#if activePreviewCut.contextUrl}
-          <span class="ctx-frame hc-ctx-frame">
-            <img src={activePreviewCut.contextUrl} alt={`${trace.char} — ${pw.book.title} (${activePreviewCut.edition})`} />
-            {#if activePreviewCut.relBox}
-              <span
-                class="ctx-box"
-                aria-hidden="true"
-                style:left={`${activePreviewCut.relBox[0] * 100}%`}
-                style:top={`${activePreviewCut.relBox[1] * 100}%`}
-                style:width={`${activePreviewCut.relBox[2] * 100}%`}
-                style:height={`${activePreviewCut.relBox[3] * 100}%`}
-              ></span>
-            {/if}
-          </span>
-        {/if}
-      </button>
-      {#if activePreviewCut.edition}
-        <p class="hc-ed-label ui-script">{activePreviewCut.edition}</p>
-      {/if}
     {/if}
 
     {#if pw.entries.length}
@@ -1203,22 +1323,27 @@
   .sw-label { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-bold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink); margin-inline-end: var(--ui-space-sm); }
 
   .cut-strip-shell, .graph-shell, .matrix-shell { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; }
-  .cut-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-sm); padding: var(--ui-space-md) var(--ui-space-lg); scrollbar-width: thin; }
-  .strip-entry-card { flex: none; display: flex; flex-direction: column; gap: 6px; padding: var(--ui-space-xs); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); transition: border-color var(--ui-duration-fast) var(--ui-ease); }
-  .strip-entry-card:hover { border-color: var(--dg-base); }
-  .strip-scan-btn { border: 0; background: transparent; padding: 0; display: flex; align-items: flex-start; gap: 6px; cursor: zoom-in; }
-  .strip-hw-mini { inline-size: 46px; block-size: 46px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
+  .cut-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); scrollbar-width: thin; }
+  .strip-book-group { flex: none; display: flex; flex-direction: column; gap: 6px; padding: var(--ui-space-xs); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); }
+  .strip-book-group.multi { border-color: color-mix(in srgb, var(--dg-base) 32%, var(--ui-color-border)); }
+  .strip-group-head { border: 0; border-bottom: 1px solid var(--ui-color-border); background: transparent; padding: 0 2px 5px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: var(--ui-color-ink); cursor: pointer; text-align: start; }
+  .strip-group-head:hover .hw-book { color: var(--ui-color-accent-ink); text-decoration: underline; }
+  .strip-group-cuts { display: flex; flex-wrap: nowrap; gap: 6px; align-items: stretch; }
+  .strip-ver-card { flex: none; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-xs); background: var(--ui-color-surface); padding: 5px; display: flex; flex-direction: column; gap: 4px; cursor: zoom-in; text-align: start; transition: border-color var(--ui-duration-fast) var(--ui-ease); }
+  .strip-ver-card:hover { border-color: var(--dg-base); }
+  .strip-scan-row { display: flex; align-items: flex-start; gap: 5px; }
+  .strip-hw-mini { inline-size: 42px; block-size: 42px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
   .strip-hw-mini img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
-  .strip-ctx-frame img { display: block; max-block-size: 146px; max-inline-size: 170px; inline-size: auto; block-size: auto; }
-  .strip-book-btn { border: 0; border-top: 1px solid var(--ui-color-border); background: transparent; padding: 4px 2px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ui-color-ink); cursor: pointer; text-align: start; }
-  .strip-book-btn:hover .hw-book { color: var(--ui-color-accent-ink); text-decoration: underline; }
+  .strip-ctx-frame img { display: block; max-block-size: 138px; max-inline-size: 158px; inline-size: auto; block-size: auto; }
+  .strip-ver-ed { font-size: 11px; color: var(--ui-color-ink-soft); max-inline-size: 196px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .strip-book-sub { display: inline-flex; align-items: center; gap: 4px; flex: none; }
   .ed-count-pill { padding: 0 5px; border-radius: var(--ui-radius-pill); background: var(--dg-base-soft); color: var(--dg-base); font-size: 10px; font-weight: var(--ui-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.5; }
-  .hw-tile { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--ui-space-xs); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink); cursor: pointer; min-inline-size: 74px; transition: border-color var(--ui-duration-fast) var(--ui-ease), background-color var(--ui-duration-fast) var(--ui-ease); }
+  .hw-tile { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-xs); background: var(--ui-color-surface); color: var(--ui-color-ink); cursor: zoom-in; min-inline-size: 66px; transition: border-color var(--ui-duration-fast) var(--ui-ease), background-color var(--ui-duration-fast) var(--ui-ease); }
   .hw-tile:hover { border-color: var(--dg-base); background: var(--ui-color-surface-hover); }
-  .hw-img-box { inline-size: 54px; block-size: 54px; display: grid; place-items: center; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
+  .hw-img-box { inline-size: 52px; block-size: 52px; display: grid; place-items: center; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
   .hw-img-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
-  .hw-book { font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-medium); color: var(--ui-color-ink); max-inline-size: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hw-book { font-size: var(--ui-text-xs); font-weight: var(--ui-weight-semibold); color: var(--ui-color-ink); max-inline-size: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hw-ver { font-size: 10px; color: var(--ui-color-ink-soft); max-inline-size: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hw-yr { font-size: 10px; color: var(--ui-color-ink-muted); font-variant-numeric: tabular-nums; }
 
   .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: var(--ui-space-sm) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
@@ -1248,10 +1373,11 @@
   .node { cursor: pointer; transition: opacity var(--ui-duration-fast) var(--ui-ease); }
   .node rect { fill: var(--ui-color-surface); stroke: var(--ui-color-accent); stroke-width: 1.3; }
   .node rect.node-thumb-bg { fill: var(--dg-paper); stroke: color-mix(in srgb, var(--ui-color-border-strong) 70%, transparent); stroke-width: 1; }
+  .node-ver { cursor: zoom-in; }
+  .node-ver:hover rect.node-thumb-bg, .node-ver.active rect.node-thumb-bg { stroke: var(--dg-base); stroke-width: 1.8; }
   .node.cited-only rect { fill: var(--ui-color-surface-sunken); stroke: var(--dg-echo-border); stroke-dasharray: 4 3; }
   .node.shuowen rect { fill: var(--dg-echo-bg); stroke: var(--dg-echo-border); stroke-width: 1.8; }
   .node.hi rect:not(.node-thumb-bg) { fill: var(--ui-color-accent-soft); stroke: var(--dg-base); stroke-width: 2; }
-  .node.hi rect.node-thumb-bg { stroke: var(--dg-base); }
   .node.dim { opacity: 0.34; }
   .node-title { fill: var(--ui-color-ink); font-size: 13px; font-weight: 600; }
   .node-meta { fill: var(--ui-color-ink-muted); font-size: 11px; }
@@ -1265,7 +1391,7 @@
     inset: auto;
     margin: 0;
     padding: var(--ui-space-sm) var(--ui-space-md);
-    inline-size: min(352px, calc(100vw - 24px));
+    inline-size: min(360px, calc(100vw - 24px));
     border: 1px solid var(--ui-color-border-strong);
     border-radius: var(--ui-radius-md);
     background: var(--ui-color-surface);
@@ -1274,6 +1400,9 @@
     z-index: 40;
     opacity: 0;
     transform: translateY(4px) scale(0.98);
+  }
+  .node-hovercard.multi {
+    inline-size: min(680px, calc(100vw - 24px));
   }
   .node-hovercard:is(:popover-open, .open) {
     display: flex;
@@ -1302,16 +1431,15 @@
   .hc-title { font-size: var(--ui-text-sm); color: var(--ui-color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hc-meta { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); font-variant-numeric: tabular-nums; }
   .hc-jump { flex: none; }
-  .hc-editions { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding-block-end: 2px; scrollbar-width: thin; }
-  .hc-ed-btn { flex: none; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-xs); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); padding: 2px 6px; font-size: 11px; cursor: pointer; white-space: nowrap; }
-  .hc-ed-btn:hover { border-color: var(--ui-color-accent); color: var(--ui-color-ink); }
-  .hc-ed-btn[aria-pressed='true'] { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); font-weight: var(--ui-weight-semibold); }
-  .hc-scan-btn { border: 0; background: transparent; padding: 0; display: flex; align-items: flex-start; gap: var(--ui-space-sm); cursor: zoom-in; text-align: start; }
-  .hc-hw-box { inline-size: 56px; block-size: 56px; flex: none; display: grid; place-items: center; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
+  .hc-versions { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-sm); padding-block: 2px; scrollbar-width: thin; }
+  .hc-ver-card { flex: none; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); padding: 6px; display: flex; flex-direction: column; gap: 5px; cursor: zoom-in; text-align: start; transition: border-color var(--ui-duration-fast) var(--ui-ease); }
+  .hc-ver-card:hover, .hc-ver-card.active { border-color: var(--dg-base); background: var(--ui-color-surface); }
+  .hc-ver-head { display: flex; align-items: center; gap: 5px; max-inline-size: 270px; }
+  .hc-ver-ed { font-size: 11px; font-weight: var(--ui-weight-medium); color: var(--ui-color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-scan-row { display: flex; align-items: flex-start; gap: 6px; }
+  .hc-hw-box { inline-size: 50px; block-size: 50px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
   .hc-hw-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
-  .hc-ctx-frame img { display: block; max-block-size: 196px; max-inline-size: 248px; inline-size: auto; block-size: auto; }
-  .hc-scan-btn:hover .hc-hw-box, .hc-scan-btn:hover .hc-ctx-frame { border-color: var(--dg-base); }
-  .hc-ed-label { margin: 0; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-ctx-frame img { display: block; max-block-size: 184px; max-inline-size: 224px; inline-size: auto; block-size: auto; }
   .hc-gloss { margin: 0; padding-block-start: 4px; border-top: 1px dashed var(--ui-color-border); font-size: 13px; line-height: 1.55; color: var(--ui-color-ink-soft); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* Responsive accessible matrix with sticky column + row headers (separate borders keep sticky edges crisp). */
@@ -1360,7 +1488,10 @@
   .link-tag.align { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); }
 
   /* Glyph Atlas headword + entry/gloss scan cuts inside each witness card */
-  .w-cuts { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: color-mix(in srgb, var(--ui-color-surface-sunken) 45%, var(--ui-color-surface)); scrollbar-width: thin; }
+  .w-cuts { display: flex; flex-wrap: wrap; overflow-x: auto; scrollbar-width: thin; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: color-mix(in srgb, var(--ui-color-surface-sunken) 45%, var(--ui-color-surface)); }
+  @media (max-width: 640px) {
+    .w-cuts { flex-wrap: nowrap; }
+  }
   .w-cuts:last-child { border-bottom: 0; }
   .cut-item { flex: none; display: flex; flex-direction: column; gap: var(--ui-space-xs); padding: var(--ui-space-sm); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); }
   .cut-caption { display: flex; align-items: center; gap: 6px; padding-block-end: 6px; border-bottom: 1px solid var(--ui-color-border); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-medium); color: var(--ui-color-ink); max-inline-size: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -175,9 +175,10 @@ const PARALLEL_EDGE_OFFSET = 6
  * + barycenter ordering. Flow runs from older (`cited`) on the left to newer (`citing`) on the right.
  * @param {GraphBook[]} books
  * @param {GraphEdge[]} edges
+ * @param {{ nodeHeight?: (book: GraphBook) => number }} [options]
  * @returns {{ nodes: LayoutNode[], edges: LayoutEdge[], columns: LayoutColumn[], width: number, height: number }}
  */
-export function layoutGraph(books, edges) {
+export function layoutGraph(books, edges, options = {}) {
   if (!books.length) return { nodes: [], edges: [], columns: [], width: 0, height: 0 }
 
   const ids = new Set(books.map(book => book.id))
@@ -302,8 +303,16 @@ export function layoutGraph(books, edges) {
     }
   }
 
-  const maxRows = Math.max(...columns.map(col => col.length), 1)
-  const contentHeight = maxRows * NODE_H + (maxRows - 1) * ROW_GAP
+  /** @param {string} id */
+  const heightOf = id => {
+    const book = byId.get(id)
+    const h = book && options.nodeHeight ? options.nodeHeight(book) : NODE_H
+    return Number.isFinite(h) && h > 0 ? h : NODE_H
+  }
+  const colHeights = columns.map(col =>
+    col.reduce((sum, id, idx) => sum + heightOf(id) + (idx > 0 ? ROW_GAP : 0), 0),
+  )
+  const contentHeight = Math.max(...colHeights, NODE_H)
   const width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
   const height = PAD_TOP + PAD_BOTTOM + contentHeight
 
@@ -314,7 +323,7 @@ export function layoutGraph(books, edges) {
   /** @type {LayoutColumn[]} */
   const layoutColumns = []
   columns.forEach((col, c) => {
-    const colHeight = col.length * NODE_H + (col.length - 1) * ROW_GAP
+    const colHeight = colHeights[c]
     const offsetY = PAD_TOP + Math.min((contentHeight - colHeight) / 2, MAX_COL_CENTER_OFFSET)
     const x = PAD_X + c * (NODE_W + COL_GAP)
     const colYears = col
@@ -327,14 +336,17 @@ export function layoutGraph(books, edges) {
       minYear: colYears.length ? Math.min(...colYears) : null,
       maxYear: colYears.length ? Math.max(...colYears) : null,
     })
-    col.forEach((id, r) => {
-      const y = offsetY + r * (NODE_H + ROW_GAP)
+    let cursorY = offsetY
+    col.forEach(id => {
+      const h = heightOf(id)
+      const y = cursorY
+      cursorY += h + ROW_GAP
       const node = {
         book: /** @type {GraphBook} */ (byId.get(id)),
         x,
         y,
         w: NODE_W,
-        h: NODE_H,
+        h,
         col: c,
         inCount: inCount.get(id) ?? 0,
         outCount: outCount.get(id) ?? 0,
