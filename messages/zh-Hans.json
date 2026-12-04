@@ -423,6 +423,7 @@
   "dictionaries.cutHeadword": "字头",
   "dictionaries.cutEntry": "字头与释义",
   "dictionaries.cutGloss": "释文",
+  "dictionaries.cutJumpWitness": "跳至书证",
   "dictionaries.cutZoom": "查看大图",
   "dictionaries.cutBox": "标出字头",
   "dictionaries.cutOpenAtlas": "Glyph Atlas",

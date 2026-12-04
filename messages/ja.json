@@ -423,6 +423,7 @@
   "dictionaries.cutHeadword": "字頭",
   "dictionaries.cutEntry": "字頭・釈義",
   "dictionaries.cutGloss": "翻刻釈義",
+  "dictionaries.cutJumpWitness": "証例へ移動",
   "dictionaries.cutZoom": "画像を拡大",
   "dictionaries.cutBox": "字頭枠を表示",
   "dictionaries.cutOpenAtlas": "Glyph Atlas",

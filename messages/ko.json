@@ -423,6 +423,7 @@
   "dictionaries.cutHeadword": "자두",
   "dictionaries.cutEntry": "자두·풀이",
   "dictionaries.cutGloss": "판독 풀이",
+  "dictionaries.cutJumpWitness": "증례로 이동",
   "dictionaries.cutZoom": "이미지 확대",
   "dictionaries.cutBox": "자두 표시",
   "dictionaries.cutOpenAtlas": "Glyph Atlas",

@@ -423,6 +423,7 @@
   "dictionaries.cutHeadword": "Headword",
   "dictionaries.cutEntry": "Entry & gloss",
   "dictionaries.cutGloss": "Transcribed gloss",
+  "dictionaries.cutJumpWitness": "Jump to witness",
   "dictionaries.cutZoom": "Enlarge scan",
   "dictionaries.cutBox": "Highlight headword",
   "dictionaries.cutOpenAtlas": "Glyph Atlas",
