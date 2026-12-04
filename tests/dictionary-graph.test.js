@@ -122,10 +122,13 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(laid.edges.length).toBe(sub.edges.length)
     expect(laid.width).toBeGreaterThan(0)
     expect(laid.height).toBeGreaterThan(0)
+    expect(laid.columns.length).toBeGreaterThan(2)
     const byId = new Map(laid.nodes.map(node => [node.book.id, node]))
     for (const item of laid.edges) {
       expect(edgeKey(item.edge)).toBe(item.key)
       expect(byId.get(item.edge.cited).col).toBeLessThan(byId.get(item.edge.citing).col)
     }
+    // Chronological alignment keeps Song-Jin lexica (五音篇海 1212) to the right of Han lexica (說文解字 100).
+    expect(byId.get('wuyin-pianhai').col).toBeGreaterThan(byId.get('shuowen').col)
   })
 })
