@@ -8,8 +8,9 @@
 // 300 MB and comes from files that are not in the repository, which is why this runs where the
 // cache is and not in CI.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
@@ -38,8 +39,24 @@ export function optionsOf(args) {
 }
 
 /**
- * What is wrong with a built site, or null: the page, the methods and varieties the data builds
- * made, and the mark of the commit it was built from.
+ * Copies prebuilt dictionary trace and Glyph Atlas scan shards (`*.gz`) from the cache into
+ * `app/public/data/q`, or returns an error string when the cache is missing them.
+ * @param {string} cacheDir @param {string} dataDir
+ */
+export function copyDictionaryShards(cacheDir, dataDir) {
+  const src = join(cacheDir, 'dictionary-q')
+  if (!existsSync(src)) return `dictionary shards are missing from cache: ${src}`
+  const files = readdirSync(src).filter(name => name.endsWith('.gz'))
+  if (!files.length) return `dictionary shards directory has no .gz files: ${src}`
+  const dest = join(dataDir, 'q')
+  mkdirSync(dest, { recursive: true })
+  for (const name of files) cpSync(join(src, name), join(dest, name))
+  return null
+}
+
+/**
+ * What is wrong with a built site, or null: the page, the methods, varieties, and dictionary
+ * quotation shards the data builds made, and the mark of the commit it was built from.
  * @param {string} dist @param {string} commit
  */
 export function distProblem(dist, commit) {
@@ -49,6 +66,8 @@ export function distProblem(dist, commit) {
     const list = JSON.parse(readFileSync(join(dist, file), 'utf8'))
     if (!Array.isArray(list) || !list.length) return `dist/${file} lists nothing`
   }
+  const qDir = join(dist, 'data', 'q')
+  if (!existsSync(qDir) || !readdirSync(qDir).some(name => name.endsWith('.gz'))) return 'dist/data/q has no dictionary shards'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
   if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
   return null
@@ -84,6 +103,8 @@ if (import.meta.main) {
   mkdirSync(DATA, { recursive: true })
   run('bun', ['scripts/build.mjs'])
   run('bun', ['scripts/build_readings.mjs'])
+  const shardProblem = copyDictionaryShards(CACHE, DATA)
+  if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
   writeFileSync(join(DATA, 'build.json'), JSON.stringify({ commit: head }))
   run('bun', ['run', 'build'])
   const broken = distProblem(join(ROOT, 'dist'), head)
