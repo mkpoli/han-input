@@ -237,9 +237,9 @@ let rhymes = null
 export const loadRhymes = () => (rhymes ??= readGz('rhymes.json.gz').then(body => JSON.parse(body)))
 
 /**
- * Verbatim entries for one character across all 16 open classical dictionary corpora, if attested.
+ * Verbatim entries and Glyph Atlas cut-image metadata for one character across classical corpora, if attested.
  * @param {string} char
- * @returns {Promise<Record<string, import('../../src/dictionary-trace.js').RawCharEntry[]> | null>}
+ * @returns {Promise<import('../../src/dictionary-trace.js').RawCharPayload | null>}
  */
 export async function charDictionaryEntries(char) {
   const key = charShardKey(char)

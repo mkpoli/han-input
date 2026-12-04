@@ -7,11 +7,15 @@
  * @typedef {import('./dictionary-graph.js').GraphEdge} GraphEdge
  *
  * @typedef {[string, string] | [string, string, string]} RawCharEntry
+ * @typedef {[number, number, number, number]} RelBox
+ * @typedef {[string, string, string] | [string, string, string, RelBox]} RawGlyphCut
+ * @typedef {Record<string, RawCharEntry[] | Record<string, RawGlyphCut[]>>} RawCharPayload
+ * @typedef {{ headUrl: string, contextUrl: string, editionCode: string, edition: string, relBox: RelBox | null }} GlyphCut
  * @typedef {{ start: number, end: number, target: string, raw: string }} CitationSpan
  * @typedef {{ start: number, end: number, phrase: string }} EchoSpan
  * @typedef {{ text: string, kind: 'plain' | 'cite' | 'echo', target?: string }} GlossSegment
  * @typedef {{ loc: string, text: string, alignTarget?: string, alignLabel?: string, cites: CitationSpan[], echoes: EchoSpan[] }} TraceEntry
- * @typedef {{ book: GraphBook, entries: TraceEntry[] }} TraceWitness
+ * @typedef {{ book: GraphBook, entries: TraceEntry[], cuts: GlyphCut[], editionCount: number }} TraceWitness
  * @typedef {{
  *   char: string,
  *   code: string,
@@ -23,9 +27,103 @@
  *   citedIds: string[],
  *   shuowenCore: string,
  *   echoBookCount: number,
+ *   cutBookCount: number,
+ *   totalCuts: number,
  *   totalEntries: number,
  * }} CharacterTrace
  */
+
+export const GLYPH_ATLAS_ORIGIN = 'https://glyphatlas.org'
+export const GLYPH_ATLAS_MEDIA_BASE = `${GLYPH_ATLAS_ORIGIN}/atlas/media/`
+
+/** Human-readable edition labels for compact Glyph Atlas edition codes stored in per-char shards. @type {Record<string, string>} */
+export const GLYPH_ATLAS_EDITIONS = {
+  'wang3-gugong': '唐寫本（故宮博物院）',
+  'ganlu-ndl': '刻本（國立國會圖書館）',
+  'lk-song': '宋刻本（中國國圖）',
+  'lk-koten': '續古逸叢書影宋本（NDL）',
+  'lk-goryeo': '高麗本（國立國會圖書館）',
+  'gy-song': '宋刊本（國立國會圖書館）',
+  'gy-jusong': '宋乾道五年鉅宋刻本（上圖）',
+  'gy-naj': '宋乾道五年刻本（內閣文庫）',
+  'gy-ioc': '澤存堂本（東大東文研）',
+  'gy-photo': '澤存堂本（韻典網）',
+  'yp-yuan': '元延祐二年圓沙書院刊本',
+  'yp-ming': '明宣德六年清江書堂刊本',
+  'jy-song': '宋刻本（中國國圖）',
+  'jy-tyg': '清影宋抄本（天一閣）',
+  'jy-qing': '清康熙揚州使院刊本（臺北國圖）',
+  'jy-wul': '清康熙揚州使院刊本（早大）',
+  'lp-zhsy': '汲古閣影宋抄本（中國國圖）',
+  'lp-qing': '清康熙揚州詩局刊本（天津圖）',
+  'lp-gx': '清光緒川東官舍刻本（國圖）',
+  'yp-jin': '金刻本（中國國圖）',
+  'wyjy-jin': '金崇慶元年荊珍刻本（1212）',
+  'wyjy-yuan': '元前至元琴臺張仁刊本',
+  'wyjy-ming': '明成化金臺大隆福寺刊本',
+  'yh-zhsy': '元刻本（中國國圖）',
+  'yh-ncl': '明覆元刊本（臺北國圖）',
+  'hongwu-c': '明刻影印本',
+  'zihui-hyl': '明萬曆刊本（哈佛燕京）',
+  'zihui-naj': '明刊清印本（內閣文庫）',
+  'zihui-edo': '天明七年和刻本（內閣文庫）',
+  'zzt-nlc': '清畏堂康熙刻本（中國國圖）',
+  'zzt-hyl': '清畏堂康熙刻本（哈佛燕京）',
+  'zzt-naj': '清白鹿書院刊本（內閣文庫）',
+  'zihuibu-hyl': '清康熙五年刊本（哈佛燕京）',
+  'kx-wul': '清道光五雲堂重刊本（早大）',
+  'kx-nlk': '清刻四十冊本（韓國國圖）',
+  'kx-nlk2': '清刻附篆文本（韓國國圖）',
+}
+
+const MEDIA_SHA_RE = /^[0-9a-f]{64}$/
+
+/** @param {string} sha */
+export function glyphAtlasMediaUrl(sha) {
+  return MEDIA_SHA_RE.test(sha) ? `${GLYPH_ATLAS_MEDIA_BASE}${sha}.webp` : ''
+}
+
+/** @param {string} char */
+export function glyphAtlasCharUrl(char) {
+  const cp = char.codePointAt(0)
+  return cp === undefined ? GLYPH_ATLAS_ORIGIN : `${GLYPH_ATLAS_ORIGIN}/character/U+${cp.toString(16).toUpperCase().padStart(4, '0')}`
+}
+
+/**
+ * Parse raw `_ga` cut tuples for one book into normalized `GlyphCut` descriptors.
+ * @param {RawGlyphCut[] | undefined} list
+ * @returns {GlyphCut[]}
+ */
+export function parseRawCuts(list) {
+  if (!Array.isArray(list)) return []
+  /** @type {GlyphCut[]} */
+  const out = []
+  for (const item of list) {
+    if (!Array.isArray(item) || item.length < 3) continue
+    const [headSha, ctxSha, edCode, rawBox] = item
+    const headUrl = typeof headSha === 'string' ? glyphAtlasMediaUrl(headSha) : ''
+    if (!headUrl) continue
+    const contextUrl = typeof ctxSha === 'string' ? glyphAtlasMediaUrl(ctxSha) : ''
+    /** @type {RelBox | null} */
+    let relBox = null
+    if (contextUrl && Array.isArray(rawBox) && rawBox.length === 4 && rawBox.every(n => typeof n === 'number' && Number.isFinite(n))) {
+      const rx = Math.round(Math.max(0, Math.min(1, rawBox[0])) * 10000) / 10000
+      const ry = Math.round(Math.max(0, Math.min(1, rawBox[1])) * 10000) / 10000
+      const rw = Math.round(Math.max(0, Math.min(1 - rx, rawBox[2])) * 10000) / 10000
+      const rh = Math.round(Math.max(0, Math.min(1 - ry, rawBox[3])) * 10000) / 10000
+      if (rw > 0 && rh > 0) relBox = [rx, ry, rw, rh]
+    }
+    const code = typeof edCode === 'string' ? edCode : ''
+    out.push({
+      headUrl,
+      contextUrl,
+      editionCode: code,
+      edition: GLYPH_ATLAS_EDITIONS[code] ?? code,
+      relBox,
+    })
+  }
+  return out
+}
 
 /** @type {Record<string, string>} */
 const CITED_TITLE_TO_ID = {
@@ -262,7 +360,7 @@ export function glossSegments(text, cites, echoes) {
 /**
  * Assemble the complete per-character cross-dictionary trace from raw shard entries + graph metadata.
  * @param {string} char
- * @param {Record<string, RawCharEntry[]>} rawByBook
+ * @param {RawCharPayload} rawByBook
  * @param {DictionaryGraph} graph
  * @returns {CharacterTrace}
  */
@@ -270,7 +368,9 @@ export function buildCharacterTrace(char, rawByBook, graph) {
   const bookById = new Map(graph.books.map(b => [b.id, b]))
   const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
 
-  const swEntries = rawByBook.shuowen ?? []
+  const rawGa = rawByBook._ga && !Array.isArray(rawByBook._ga) ? rawByBook._ga : null
+  const swRaw = rawByBook.shuowen
+  const swEntries = Array.isArray(swRaw) ? swRaw : []
   const swCore = swEntries.length
     ? (swEntries[0][1] ?? '').split('〔')[0].replace(/[，。、；：「」『』（）\s]/g, '')
     : ''
@@ -286,13 +386,16 @@ export function buildCharacterTrace(char, rawByBook, graph) {
   /** @type {TraceWitness[]} */
   const witnesses = []
   let totalEntries = 0
+  let totalCuts = 0
 
   const orderedBooks = [...graph.books].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
   for (const book of orderedBooks) {
-    const rawList = rawByBook[book.id]
-    if (!rawList?.length) continue
+    const maybeList = rawByBook[book.id]
+    const rawList = Array.isArray(maybeList) ? maybeList : []
+    const cuts = parseRawCuts(rawGa?.[book.id])
+    if (!rawList.length && !cuts.length) continue
     attestedIds.add(book.id)
-    involvedIds.add(book.id)
+    if (rawList.length) involvedIds.add(book.id)
     /** @type {TraceEntry[]} */
     const entries = []
 
@@ -343,7 +446,9 @@ export function buildCharacterTrace(char, rawByBook, graph) {
       totalEntries += 1
     }
 
-    witnesses.push({ book, entries })
+    totalCuts += cuts.length
+    const editionCount = new Set(cuts.map(c => c.editionCode).filter(Boolean)).size
+    witnesses.push({ book, entries, cuts, editionCount })
   }
 
   const books = [...involvedIds]
@@ -357,6 +462,7 @@ export function buildCharacterTrace(char, rawByBook, graph) {
     .sort((a, b) => (bookYears.get(a) ?? 9999) - (bookYears.get(b) ?? 9999) || a.localeCompare(b))
 
   const echoBookCount = witnesses.filter(w => w.book.id !== 'shuowen' && w.entries.some(e => e.echoes.length > 0)).length
+  const cutBookCount = witnesses.filter(w => w.cuts.length > 0).length
   const cp = char.codePointAt(0) ?? 0
 
   return {
@@ -370,6 +476,8 @@ export function buildCharacterTrace(char, rawByBook, graph) {
     citedIds,
     shuowenCore: swCore,
     echoBookCount,
+    cutBookCount,
+    totalCuts,
     totalEntries,
   }
 }

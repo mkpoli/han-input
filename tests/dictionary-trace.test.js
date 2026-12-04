@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import graphData from '../data/dictionary-graph.json' with { type: 'json' }
-import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, findCitations, findShuowenEchoes, glossSegments, isSingleHanQuery } from '../src/dictionary-trace.js'
+import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, findCitations, findShuowenEchoes, glossSegments, glyphAtlasCharUrl, glyphAtlasMediaUrl, isSingleHanQuery, parseRawCuts } from '../src/dictionary-trace.js'
 
 const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
 const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
@@ -63,5 +63,46 @@ describe('dictionary-trace pure analysis', () => {
     expect(trace.edges.some(e => e.citing === 'kangxi' && e.cited === 'yunhui' && e.kind === 'quotes')).toBe(true)
     expect(trace.citedIds).toContain('shuowen')
     expect(trace.citingIds).toContain('kangxi')
+    expect(trace.cutBookCount).toBe(0)
+  })
+
+  test('parses Glyph Atlas _ga cut tuples, clamps relBox, and includes scan-only books chronologically', () => {
+    const headA = '9'.repeat(64)
+    const ctxA = 'a'.repeat(64)
+    const headB = 'b'.repeat(64)
+    const ctxB = 'c'.repeat(64)
+
+    expect(glyphAtlasCharUrl('平')).toBe('https://glyphatlas.org/character/U+5E73')
+    expect(glyphAtlasMediaUrl(headA)).toBe(`https://glyphatlas.org/atlas/media/${headA}.webp`)
+    expect(glyphAtlasMediaUrl('not-a-hash')).toBe('')
+
+    const parsed = parseRawCuts([
+      [headA, ctxA, 'wang3-gugong', [0.5, 0.4, 0.2, 0.1]],
+      ['bad', ctxA, 'wang3-gugong'],
+      [headB, ctxB, 'zihui-hyl', [-0.2, 0.9, 1.5, 0.5]],
+    ])
+    expect(parsed.length).toBe(2)
+    expect(parsed[0].edition).toBe('唐寫本（故宮博物院）')
+    expect(parsed[0].relBox).toEqual([0.5, 0.4, 0.2, 0.1])
+    expect(parsed[1].relBox).toEqual([0, 0.9, 1, 0.1])
+
+    const trace = buildCharacterTrace('平', {
+      shuowen: [['卷5上・亏部', '語平舒也。']],
+      _ga: {
+        wang3: [[headA, ctxA, 'wang3-gugong', [0.5, 0.4, 0.2, 0.1]]],
+        zihui: [
+          [headB, ctxB, 'zihui-hyl', [0.4, 0.3, 0.15, 0.12]],
+          [headA, ctxA, 'zihui-edo', [0.3, 0.2, 0.14, 0.14]],
+        ],
+      },
+    }, graph)
+
+    expect(trace.cutBookCount).toBe(2)
+    expect(trace.totalCuts).toBe(3)
+    expect(trace.witnesses.map(w => w.book.id)).toEqual(['shuowen', 'wang3', 'zihui'])
+    expect(trace.witnesses[2].entries.length).toBe(0)
+    expect(trace.witnesses[2].editionCount).toBe(2)
+    expect(trace.witnesses[2].cuts[0].headUrl).toBe(`https://glyphatlas.org/atlas/media/${headB}.webp`)
+    expect(trace.witnesses[2].cuts[0].contextUrl).toBe(`https://glyphatlas.org/atlas/media/${ctxB}.webp`)
   })
 })

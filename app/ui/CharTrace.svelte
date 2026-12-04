@@ -1,22 +1,28 @@
 <script>
   import { edgeKey, layoutGraph } from '../../src/dictionary-graph.js'
-  import { buildCharacterTrace, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, glossSegments, isSingleHanQuery } from '../../src/dictionary-trace.js'
+  import { buildCharacterTrace, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, glossSegments, glyphAtlasCharUrl, isSingleHanQuery } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { dragScroll } from '../lib/drag-scroll.js'
   import { t } from '../lib/i18n.svelte.js'
 
   /** @typedef {import('../../src/dictionary-graph.js').DictionaryGraph} DictionaryGraph */
-  /** @typedef {import('../../src/dictionary-trace.js').RawCharEntry} RawCharEntry */
+  /** @typedef {import('../../src/dictionary-graph.js').GraphBook} GraphBook */
+  /** @typedef {import('../../src/dictionary-trace.js').RawCharPayload} RawCharPayload */
+  /** @typedef {import('../../src/dictionary-trace.js').TraceWitness} TraceWitness */
+  /** @typedef {import('../../src/dictionary-trace.js').GlyphCut} GlyphCut */
 
   /** @type {{ char: string, graph: DictionaryGraph, onback: () => void, onselectbook: (id: string) => void, onselectchar: (ch: string) => void }} */
   let { char, graph, onback, onselectbook, onselectchar } = $props()
 
-  let rawByBook = $state(/** @type {Record<string, RawCharEntry[]> | null} */ (null))
+  let rawByBook = $state(/** @type {RawCharPayload | null} */ (null))
   let loading = $state(true)
   let loadFailed = $state(false)
   let showCites = $state(true)
   let showEchoes = $state(true)
-  /** @type {'all' | 'cites' | 'echoes'} */
+  let showCutBox = $state(true)
+  /** @type {'entry' | 'head'} */
+  let stripMode = $state('entry')
+  /** @type {'all' | 'cites' | 'echoes' | 'cuts'} */
   let witnessFilter = $state('all')
   let hoveredId = $state(/** @type {string | null} */ (null))
   let hoverRow = $state(/** @type {string | null} */ (null))
@@ -27,6 +33,10 @@
   /** `null` = auto-fit DAG cleanly to container width; number = explicit zoom factor. */
   let zoom = $state(/** @type {number | null} */ (null))
 
+  let lightbox = $state(/** @type {{ witness: TraceWitness, index: number } | null} */ (null))
+  /** @type {HTMLDialogElement | undefined} */
+  let lightboxEl = $state()
+
   let loadToken = 0
   function loadEntries(/** @type {string} */ target) {
     const token = ++loadToken
@@ -35,6 +45,7 @@
     rawByBook = null
     witnessFilter = 'all'
     zoom = null
+    lightbox = null
     charDictionaryEntries(target).then(found => {
       if (token !== loadToken) return
       rawByBook = found
@@ -48,6 +59,13 @@
 
   $effect(() => {
     loadEntries(char)
+  })
+
+  $effect(() => {
+    const dialog = lightboxEl
+    if (!dialog) return
+    if (lightbox && !dialog.open) dialog.showModal()
+    else if (!lightbox && dialog.open) dialog.close()
   })
 
   const bookById = $derived(new Map(graph.books.map(b => [b.id, b])))
@@ -114,6 +132,16 @@
     (trace?.witnesses ?? []).filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0)).length,
   )
 
+  const headwordStrip = $derived(
+    (trace?.witnesses ?? [])
+      .filter(w => w.cuts.length > 0)
+      .map(w => ({ witness: w, book: w.book, cut: w.cuts[0], editionCount: w.editionCount })),
+  )
+
+  const activeLightboxCut = $derived(
+    lightbox ? (lightbox.witness.cuts[lightbox.index] ?? lightbox.witness.cuts[0] ?? null) : null,
+  )
+
   const visibleWitnesses = $derived.by(() => {
     const list = trace?.witnesses ?? []
     if (witnessFilter === 'cites') {
@@ -121,6 +149,9 @@
     }
     if (witnessFilter === 'echoes') {
       return list.filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0))
+    }
+    if (witnessFilter === 'cuts') {
+      return list.filter(w => w.cuts.length > 0)
     }
     return list
   })
@@ -165,6 +196,25 @@
       flashedId = bookId
       setTimeout(() => { if (flashedId === bookId) flashedId = null }, 1500)
     })
+  }
+
+  /** @param {TraceWitness} witness @param {number} [index] */
+  function openLightbox(witness, index = 0) {
+    lightbox = { witness, index }
+  }
+
+  function closeLightbox() {
+    lightbox = null
+  }
+
+  /** Fallback light-dismiss for browsers without native `<dialog closedby="any">` support (Safari). @param {MouseEvent} event */
+  function onLightboxClick(event) {
+    const dialog = lightboxEl
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype || event.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height
+      && rect.left <= event.clientX && event.clientX <= rect.left + rect.width
+    if (!inside) dialog.close()
   }
 
   /** @param {number} delta */
@@ -259,11 +309,19 @@
       <div class="hero-meta">
         <div class="hero-chips">
           <h1 class="ui-mono code">{trace.code}</h1>
-          <span class="meta-pill strong">{t('dictionaries.traceAttested', { count: trace.witnesses.length })}</span>
-          <span class="meta-pill">{t('dictionaries.entries', { count: trace.totalEntries.toLocaleString() })}</span>
-          <span class="meta-pill">{t('dictionaries.traceLinks', { count: trace.edges.length })}</span>
+          {#if trace.totalEntries > 0}
+            <span class="meta-pill strong">{t('dictionaries.traceAttested', { count: trace.witnesses.filter(w => w.entries.length > 0).length })}</span>
+            <span class="meta-pill">{t('dictionaries.entries', { count: trace.totalEntries.toLocaleString() })}</span>
+          {/if}
+          {#if trace.edges.length > 0}
+            <span class="meta-pill">{t('dictionaries.traceLinks', { count: trace.edges.length })}</span>
+          {/if}
           {#if trace.echoBookCount > 0}
             <span class="meta-pill echo-chip">{t('dictionaries.traceEchoCount', { count: trace.echoBookCount })}</span>
+          {/if}
+          {#if trace.cutBookCount > 0}
+            <span class="meta-pill cut-chip">{t('dictionaries.cutCount', { count: trace.cutBookCount })}</span>
+            <a class="atlas-link" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
           {/if}
         </div>
         {#if trace.shuowenCore}
@@ -273,6 +331,92 @@
         {/if}
       </div>
     </section>
+
+    {#if headwordStrip.length}
+      <section class="cut-strip-shell" aria-label={t('dictionaries.cutStrip')}>
+        <div class="legend">
+          <strong>{t('dictionaries.cutStrip')}</strong>
+          <div class="zoom-bar" role="group" aria-label={t('dictionaries.cutStripMode')}>
+            <button
+              type="button"
+              class="zoom-btn"
+              class:on={stripMode === 'entry'}
+              aria-pressed={stripMode === 'entry'}
+              onclick={() => { stripMode = 'entry' }}
+            >{t('dictionaries.cutEntry')}</button>
+            <button
+              type="button"
+              class="zoom-btn"
+              class:on={stripMode === 'head'}
+              aria-pressed={stripMode === 'head'}
+              onclick={() => { stripMode = 'head' }}
+            >{t('dictionaries.cutHeadword')}</button>
+          </div>
+          <a class="leg sep atlas-link" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="cut-strip" class:entry-mode={stripMode === 'entry'}>
+          {#each headwordStrip as item (item.book.id)}
+            {#if stripMode === 'entry'}
+              <div class="strip-entry-card">
+                <button
+                  type="button"
+                  class="strip-scan-btn"
+                  aria-label={`${item.book.title}${item.cut.edition ? ` (${item.cut.edition})` : ''} — ${t('dictionaries.cutZoom')}`}
+                  onclick={() => openLightbox(item.witness, 0)}
+                >
+                  <span class="strip-hw-mini">
+                    <img src={item.cut.headUrl} alt={`${trace.char} — ${item.book.title}`} loading="lazy" decoding="async" />
+                  </span>
+                  {#if item.cut.contextUrl}
+                    <span class="ctx-frame strip-ctx-frame">
+                      <img src={item.cut.contextUrl} alt={`${trace.char} — ${item.book.title} (${item.cut.edition})`} loading="lazy" decoding="async" />
+                      {#if item.cut.relBox}
+                        <span
+                          class="ctx-box"
+                          aria-hidden="true"
+                          style:left={`${item.cut.relBox[0] * 100}%`}
+                          style:top={`${item.cut.relBox[1] * 100}%`}
+                          style:width={`${item.cut.relBox[2] * 100}%`}
+                          style:height={`${item.cut.relBox[3] * 100}%`}
+                        ></span>
+                      {/if}
+                    </span>
+                  {/if}
+                </button>
+                <button
+                  type="button"
+                  class="strip-book-btn"
+                  title={`${item.book.title}${item.cut.edition ? ` · ${item.cut.edition}` : ''}`}
+                  onclick={() => jumpToWitness(item.book.id)}
+                >
+                  <span class="hw-book ui-script">{compactTitle(item.book.title)}</span>
+                  <span class="strip-book-sub">
+                    {#if item.book.year}<span class="hw-yr">{formatYear(item.book.year)}</span>{/if}
+                    {#if item.editionCount > 1}<span class="ed-count-pill">×{item.editionCount}</span>{/if}
+                  </span>
+                </button>
+              </div>
+            {:else}
+              <button
+                type="button"
+                class="hw-tile"
+                title={`${item.book.title}${item.cut.edition ? ` · ${item.cut.edition}` : ''}`}
+                onclick={() => jumpToWitness(item.book.id)}
+              >
+                <span class="hw-img-box">
+                  <img src={item.cut.headUrl} alt={`${trace.char} — ${item.book.title}`} loading="lazy" decoding="async" />
+                </span>
+                <span class="hw-book ui-script">{compactTitle(item.book.title)}</span>
+                <span class="strip-book-sub">
+                  {#if item.book.year}<span class="hw-yr">{formatYear(item.book.year)}</span>{/if}
+                  {#if item.editionCount > 1}<span class="ed-count-pill">×{item.editionCount}</span>{/if}
+                </span>
+              </button>
+            {/if}
+          {/each}
+        </div>
+      </section>
+    {/if}
 
     {#if layout.nodes.length}
       <section class="graph-shell" aria-label={t('dictionaries.traceDag', { char: trace.char })}>
@@ -457,6 +601,14 @@
           aria-pressed={witnessFilter === 'all'}
           onclick={() => { witnessFilter = 'all' }}
         >{t('dictionaries.witnessAll', { count: trace.witnesses.length })}</button>
+        {#if trace.cutBookCount > 0}
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={witnessFilter === 'cuts'}
+            onclick={() => { witnessFilter = 'cuts' }}
+          >{t('dictionaries.cutFilter')} <span class="ui-count">{trace.cutBookCount}</span></button>
+        {/if}
         {#if citeWitnessCount > 0}
           <button
             type="button"
@@ -481,6 +633,7 @@
             type="button"
             class="jump-pill ui-script"
             class:has-echo={hasEcho}
+            class:has-cut={w.cuts.length > 0}
             onclick={() => jumpToWitness(w.book.id)}
           >
             {#if w.book.year}<span class="jump-yr">{formatYear(w.book.year)}</span>{/if}
@@ -503,12 +656,17 @@
               <button type="button" class="w-title ui-script" onclick={() => onselectbook(w.book.id)}>{w.book.title}</button>
               {#if w.book.author}<span class="w-author">{w.book.author}</span>{/if}
               <span class="meta-pill">{w.book.period}</span>
+              {#if w.editionCount > 1}
+                <span class="meta-pill cut-chip">{t('dictionaries.cutEditions', { count: w.editionCount })}</span>
+              {/if}
               {#if echoCnt > 0}
                 <span class="meta-pill echo-chip">{t('dictionaries.traceEchoBadge', { count: echoCnt })}</span>
               {/if}
             </div>
             {#if src}
               <span class="w-src">{src.author ?? src.title}{src.licence ? ` (${src.licence})` : ''}</span>
+            {:else if w.cuts.length > 0}
+              <a class="w-src atlas-link" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
             {/if}
           </header>
 
@@ -538,40 +696,187 @@
             </div>
           {/if}
 
-          <div class="entry-list">
-            {#each w.entries as entry, idx (`${w.book.id}:${idx}`)}
-              <div class="entry-row">
-                {#if entry.loc || entry.alignLabel || entry.cites.length}
-                  <div class="entry-meta">
-                    {#if entry.loc}<span class="loc-pill ui-script">{entry.loc}</span>{/if}
-                    {#if entry.alignLabel}<span class="loc-pill">{entry.alignLabel}</span>{/if}
-                    {#if entry.cites.length}<span>{t('dictionaries.traceCiteCount', { count: entry.cites.length })}</span>{/if}
-                  </div>
-                {/if}
-                <div class="gloss ui-script" lang="und-Hani">
-                  {#each glossSegments(entry.text, entry.cites, entry.echoes) as seg, sIdx (`${idx}:${sIdx}`)}
-                    {#if seg.kind === 'cite' && seg.target}
+          {#if w.cuts.length}
+            <div class="w-cuts" aria-label={t('dictionaries.cutFilter')}>
+              {#each w.cuts as cut, cIdx (`${w.book.id}:cut:${cIdx}`)}
+                <div class="cut-item">
+                  {#if cut.edition}
+                    <div class="cut-caption">
+                      <span class="cut-ed-num">{cIdx + 1}</span>
+                      <span class="ui-script">{cut.edition}</span>
+                    </div>
+                  {/if}
+                  <div class="cut-pair">
+                    <button
+                      type="button"
+                      class="cut-head-btn"
+                      aria-label={`${t('dictionaries.cutHeadword')}: ${trace.char} (${w.book.title}${cut.edition ? ` · ${cut.edition}` : ''}) — ${t('dictionaries.cutZoom')}`}
+                      onclick={() => openLightbox(w, cIdx)}
+                    >
+                      <span class="cut-tag">{t('dictionaries.cutHeadword')}</span>
+                      <span class="cut-head-box">
+                        <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title}`} loading="lazy" decoding="async" />
+                      </span>
+                    </button>
+
+                    {#if cut.contextUrl}
                       <button
                         type="button"
-                        class="cite-mark ui-script"
-                        title={bookById.get(seg.target)?.title ?? seg.target}
-                        onclick={() => jumpToWitness(/** @type {string} */ (seg.target))}
-                      >{seg.text}</button>
-                    {:else if seg.kind === 'echo'}
-                      <mark class="echo-mark" title={t('dictionaries.traceEchoTitle')}>{seg.text}</mark>
-                    {:else}
-                      {seg.text}
+                        class="cut-ctx-btn"
+                        aria-label={`${t('dictionaries.cutEntry')}: ${trace.char} (${w.book.title}${cut.edition ? ` · ${cut.edition}` : ''}) — ${t('dictionaries.cutZoom')}`}
+                        onclick={() => openLightbox(w, cIdx)}
+                      >
+                        <span class="cut-tag">{t('dictionaries.cutEntry')}</span>
+                        <span class="ctx-frame">
+                          <img src={cut.contextUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                          {#if cut.relBox}
+                            <span
+                              class="ctx-box"
+                              aria-hidden="true"
+                              style:left={`${cut.relBox[0] * 100}%`}
+                              style:top={`${cut.relBox[1] * 100}%`}
+                              style:width={`${cut.relBox[2] * 100}%`}
+                              style:height={`${cut.relBox[3] * 100}%`}
+                            ></span>
+                          {/if}
+                        </span>
+                      </button>
                     {/if}
-                  {/each}
+                  </div>
                 </div>
-              </div>
-            {/each}
-          </div>
+              {/each}
+            </div>
+          {/if}
+
+          {#if w.entries.length}
+            <div class="entry-list">
+              {#each w.entries as entry, idx (`${w.book.id}:${idx}`)}
+                <div class="entry-row">
+                  {#if entry.loc || entry.alignLabel || entry.cites.length}
+                    <div class="entry-meta">
+                      {#if entry.loc}<span class="loc-pill ui-script">{entry.loc}</span>{/if}
+                      {#if entry.alignLabel}<span class="loc-pill">{entry.alignLabel}</span>{/if}
+                      {#if entry.cites.length}<span>{t('dictionaries.traceCiteCount', { count: entry.cites.length })}</span>{/if}
+                    </div>
+                  {/if}
+                  <div class="gloss ui-script" lang="und-Hani">
+                    {#each glossSegments(entry.text, entry.cites, entry.echoes) as seg, sIdx (`${idx}:${sIdx}`)}
+                      {#if seg.kind === 'cite' && seg.target}
+                        <button
+                          type="button"
+                          class="cite-mark ui-script"
+                          title={bookById.get(seg.target)?.title ?? seg.target}
+                          onclick={() => jumpToWitness(/** @type {string} */ (seg.target))}
+                        >{seg.text}</button>
+                      {:else if seg.kind === 'echo'}
+                        <mark class="echo-mark" title={t('dictionaries.traceEchoTitle')}>{seg.text}</mark>
+                      {:else}
+                        {seg.text}
+                      {/if}
+                    {/each}
+                  </div>
+                </div>
+              {/each}
+            </div>
+          {/if}
         </article>
       {/each}
     </section>
   {/if}
 </div>
+
+<dialog
+  class="cut-dialog"
+  bind:this={lightboxEl}
+  {.../** @type {any} */ ({ closedby: 'any' })}
+  aria-labelledby="cut-dialog-title"
+  onclose={closeLightbox}
+  onclick={onLightboxClick}
+>
+  {#if lightbox && activeLightboxCut && trace}
+    {@const activeBook = lightbox.witness.book}
+    <div class="cut-dialog-inner">
+      <header class="cut-dialog-head">
+        <div class="cut-dialog-meta">
+          <h2 id="cut-dialog-title" class="ui-script">
+            {trace.char} · {activeBook.title}{#if activeBook.year}{' '}({formatYear(activeBook.year)}){/if}
+          </h2>
+          {#if activeLightboxCut.edition}<p class="cut-dialog-ed ui-script">{activeLightboxCut.edition}</p>{/if}
+        </div>
+        <div class="cut-dialog-actions">
+          {#if activeLightboxCut.contextUrl && activeLightboxCut.relBox}
+            <button
+              type="button"
+              class="ui-button"
+              data-size="sm"
+              aria-pressed={showCutBox}
+              onclick={() => { showCutBox = !showCutBox }}
+            >{t('dictionaries.cutBox')}</button>
+          {/if}
+          <a class="ui-button" data-size="sm" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">
+            {t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="ui-button dlg-close" data-size="sm" onclick={() => lightboxEl?.close()}>
+            {t('dictionaries.cutClose')}
+          </button>
+        </div>
+      </header>
+
+      {#if lightbox.witness.cuts.length > 1}
+        <div class="lb-editions" role="group" aria-label={t('dictionaries.cutEditions', { count: lightbox.witness.editionCount || lightbox.witness.cuts.length })}>
+          {#each lightbox.witness.cuts as edCut, eIdx (`lb-ed:${eIdx}`)}
+            <button
+              type="button"
+              class="ui-chip ui-script"
+              aria-pressed={lightbox.index === eIdx}
+              onclick={() => { if (lightbox) lightbox = { witness: lightbox.witness, index: eIdx } }}
+            >{edCut.edition || `#${eIdx + 1}`}</button>
+          {/each}
+        </div>
+      {/if}
+
+      <div class="cut-dialog-body" class:has-side={Boolean(activeLightboxCut.contextUrl)}>
+        {#if activeLightboxCut.contextUrl}
+          <figure class="lb-ctx">
+            <figcaption class="cut-tag">{t('dictionaries.cutEntry')}</figcaption>
+            <div class="ctx-frame lb-ctx-frame">
+              <img src={activeLightboxCut.contextUrl} alt={`${trace.char} — ${activeBook.title} (${activeLightboxCut.edition})`} />
+              {#if showCutBox && activeLightboxCut.relBox}
+                <span
+                  class="ctx-box"
+                  aria-hidden="true"
+                  style:left={`${activeLightboxCut.relBox[0] * 100}%`}
+                  style:top={`${activeLightboxCut.relBox[1] * 100}%`}
+                  style:width={`${activeLightboxCut.relBox[2] * 100}%`}
+                  style:height={`${activeLightboxCut.relBox[3] * 100}%`}
+                ></span>
+              {/if}
+            </div>
+          </figure>
+        {/if}
+        <div class="lb-side">
+          <figure class="lb-head">
+            <figcaption class="cut-tag">{t('dictionaries.cutHeadword')}</figcaption>
+            <div class="lb-head-box">
+              <img src={activeLightboxCut.headUrl} alt={`${trace.char} — ${activeBook.title}`} />
+            </div>
+          </figure>
+          {#if lightbox.witness.entries.length}
+            <aside class="lb-gloss" aria-label={t('dictionaries.cutGloss')}>
+              <div class="cut-tag">{t('dictionaries.cutGloss')}</div>
+              {#each lightbox.witness.entries as entry, eIdx (`lb-gloss:${eIdx}`)}
+                <div class="lb-gloss-item">
+                  {#if entry.loc}<span class="loc-pill ui-script">{entry.loc}</span>{/if}
+                  <p class="gloss ui-script" lang="und-Hani">{entry.text}</p>
+                </div>
+              {/each}
+            </aside>
+          {/if}
+        </div>
+      </div>
+    </div>
+  {/if}
+</dialog>
 
 <style>
   .trace-wrap {
@@ -583,6 +888,7 @@
     --dg-cite-bg: light-dark(#dbeafe, #1a3454);
     --dg-cite-border: light-dark(#2563eb, #60a5fa);
     --dg-cite-ink: light-dark(#1e3a8a, #bfdbfe);
+    --dg-paper: #f6f2e8;
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-lg);
@@ -614,10 +920,31 @@
   .meta-pill { display: inline-block; padding: 1px 8px; border-radius: var(--ui-radius-pill); border: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: var(--ui-text-xs); color: var(--ui-color-ink-soft); font-variant-numeric: tabular-nums; }
   .meta-pill.strong { border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); font-weight: var(--ui-weight-semibold); }
   .meta-pill.echo-chip { border-color: var(--dg-echo-border); background: var(--dg-echo-bg); color: var(--dg-echo-ink); }
+  .meta-pill.cut-chip { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); font-weight: var(--ui-weight-medium); }
+  .atlas-link { font-size: var(--ui-text-xs); color: var(--ui-color-accent-ink); text-decoration: none; white-space: nowrap; }
+  .atlas-link:hover { text-decoration: underline; }
   .sw-core { margin: 0; font-size: 15px; color: var(--ui-color-ink-soft); line-height: var(--ui-leading-normal); }
   .sw-label { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-bold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink); margin-inline-end: var(--ui-space-sm); }
 
-  .graph-shell, .matrix-shell { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; }
+  .cut-strip-shell, .graph-shell, .matrix-shell { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; }
+  .cut-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-sm); padding: var(--ui-space-md) var(--ui-space-lg); scrollbar-width: thin; }
+  .strip-entry-card { flex: none; display: flex; flex-direction: column; gap: 6px; padding: var(--ui-space-xs); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); transition: border-color var(--ui-duration-fast) var(--ui-ease); }
+  .strip-entry-card:hover { border-color: var(--dg-base); }
+  .strip-scan-btn { border: 0; background: transparent; padding: 0; display: flex; align-items: flex-start; gap: 6px; cursor: zoom-in; }
+  .strip-hw-mini { inline-size: 46px; block-size: 46px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
+  .strip-hw-mini img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
+  .strip-ctx-frame img { display: block; max-block-size: 146px; max-inline-size: 170px; inline-size: auto; block-size: auto; }
+  .strip-book-btn { border: 0; border-top: 1px solid var(--ui-color-border); background: transparent; padding: 4px 2px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ui-color-ink); cursor: pointer; text-align: start; }
+  .strip-book-btn:hover .hw-book { color: var(--ui-color-accent-ink); text-decoration: underline; }
+  .strip-book-sub { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+  .ed-count-pill { padding: 0 5px; border-radius: var(--ui-radius-pill); background: var(--dg-base-soft); color: var(--dg-base); font-size: 10px; font-weight: var(--ui-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.5; }
+  .hw-tile { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--ui-space-xs); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink); cursor: pointer; min-inline-size: 74px; transition: border-color var(--ui-duration-fast) var(--ui-ease), background-color var(--ui-duration-fast) var(--ui-ease); }
+  .hw-tile:hover { border-color: var(--dg-base); background: var(--ui-color-surface-hover); }
+  .hw-img-box { inline-size: 54px; block-size: 54px; display: grid; place-items: center; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
+  .hw-img-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
+  .hw-book { font-size: var(--ui-text-2xs); font-weight: var(--ui-weight-medium); color: var(--ui-color-ink); max-inline-size: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hw-yr { font-size: 10px; color: var(--ui-color-ink-muted); font-variant-numeric: tabular-nums; }
+
   .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: var(--ui-space-sm) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
   .legend strong { color: var(--ui-color-ink); font-size: var(--ui-text-sm); }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
@@ -675,6 +1002,7 @@
   .jump-pill { flex: none; display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 8px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); font-size: var(--ui-text-xs); cursor: pointer; white-space: nowrap; transition: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease); }
   .jump-pill:hover { border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); }
   .jump-pill.has-echo { border-color: color-mix(in srgb, var(--dg-echo-border) 60%, var(--ui-color-border)); }
+  .jump-pill.has-cut::after { content: ''; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--dg-base); align-self: center; }
   .jump-yr { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-variant-numeric: tabular-nums; color: var(--ui-color-ink-muted); }
 
   .witnesses { display: flex; flex-direction: column; gap: var(--ui-space-md); }
@@ -695,6 +1023,22 @@
   .link-tag.in { border-color: var(--ui-color-border-strong); background: var(--ui-color-surface-sunken); color: var(--ui-color-ink-soft); }
   .link-tag.align { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); }
 
+  /* Glyph Atlas headword + entry/gloss scan cuts inside each witness card */
+  .w-cuts { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: color-mix(in srgb, var(--ui-color-surface-sunken) 45%, var(--ui-color-surface)); scrollbar-width: thin; }
+  .w-cuts:last-child { border-bottom: 0; }
+  .cut-item { flex: none; display: flex; flex-direction: column; gap: var(--ui-space-xs); padding: var(--ui-space-sm); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); }
+  .cut-caption { display: flex; align-items: center; gap: 6px; padding-block-end: 6px; border-bottom: 1px solid var(--ui-color-border); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-medium); color: var(--ui-color-ink); max-inline-size: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cut-ed-num { inline-size: 18px; block-size: 18px; flex: none; display: grid; place-items: center; border-radius: var(--ui-radius-pill); background: var(--dg-base-soft); color: var(--dg-base); font-family: var(--ui-font-sans); font-size: 10px; font-weight: var(--ui-weight-bold); font-variant-numeric: tabular-nums; }
+  .cut-pair { display: flex; align-items: flex-start; gap: var(--ui-space-sm); }
+  .cut-head-btn, .cut-ctx-btn { border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; cursor: zoom-in; text-align: start; }
+  .cut-tag { font-size: 10px; font-weight: var(--ui-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ui-color-ink-muted); }
+  .cut-head-box { inline-size: 72px; block-size: 72px; display: grid; place-items: center; padding: 4px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
+  .cut-head-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
+  .ctx-frame { position: relative; display: inline-block; line-height: 0; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
+  .cut-ctx-btn .ctx-frame img { display: block; max-block-size: 250px; max-inline-size: 320px; inline-size: auto; block-size: auto; }
+  .ctx-box { position: absolute; border: 2px solid #c92a2a; background: rgb(201 42 42 / 0.14); border-radius: 2px; pointer-events: none; box-sizing: border-box; }
+  .cut-head-btn:hover .cut-head-box, .cut-ctx-btn:hover .ctx-frame { border-color: var(--dg-base); }
+
   .entry-list { display: flex; flex-direction: column; }
   .entry-row { padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); display: flex; flex-direction: column; gap: var(--ui-space-xs); }
   .entry-row:last-child { border-bottom: 0; }
@@ -705,4 +1049,29 @@
   .echo-mark { background: var(--dg-echo-bg); color: var(--dg-echo-ink); border-block-end: 2px solid var(--dg-echo-border); border-radius: 3px; padding: 0 1px; }
   .hide-cite .cite-mark { background: transparent; color: inherit; border-block-end: 0; font-weight: inherit; padding: 0; }
   .hide-echo .echo-mark { background: transparent; color: inherit; border-block-end: 0; padding: 0; }
+
+  /* Full-resolution scan lightbox dialog */
+  .cut-dialog { padding: 0; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-lg); background: var(--ui-color-surface); color: var(--ui-color-ink); box-shadow: var(--ui-shadow-2); max-inline-size: min(1040px, calc(100vw - 32px)); max-block-size: calc(100dvh - 32px); overflow: hidden; }
+  .cut-dialog::backdrop { background: var(--ui-color-overlay); backdrop-filter: blur(2px); }
+  .cut-dialog-inner { display: flex; flex-direction: column; max-block-size: calc(100dvh - 34px); }
+  .cut-dialog-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-sm); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface-sunken); }
+  .cut-dialog-meta { min-inline-size: 0; }
+  .cut-dialog-meta h2 { margin: 0; font-size: var(--ui-text-lg); color: var(--ui-color-ink); }
+  .cut-dialog-ed { margin: 2px 0 0; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
+  .cut-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-xs); }
+  .lb-editions { display: flex; flex-wrap: wrap; gap: var(--ui-space-xs); padding: var(--ui-space-sm) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: var(--ui-color-surface); }
+  .cut-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ui-space-xl); padding: var(--ui-space-lg); overflow: auto; }
+  .cut-dialog-body.has-side { grid-template-columns: auto minmax(260px, 340px); }
+  @media (max-width: 760px) {
+    .cut-dialog-body.has-side { grid-template-columns: minmax(0, 1fr); }
+  }
+  .lb-side { display: flex; flex-direction: column; gap: var(--ui-space-md); min-inline-size: 0; }
+  .lb-head, .lb-ctx { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-xs); }
+  .lb-head-box { inline-size: 120px; block-size: 120px; display: grid; place-items: center; padding: 6px; border-radius: var(--ui-radius-sm); background: #f6f2e8; border: 1px solid var(--ui-color-border-strong); }
+  .lb-head-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
+  .lb-ctx-frame img { display: block; max-inline-size: min(560px, calc(100vw - 88px)); max-block-size: calc(100dvh - 220px); inline-size: auto; block-size: auto; }
+  .lb-gloss { max-block-size: calc(100dvh - 380px); overflow: auto; display: flex; flex-direction: column; gap: var(--ui-space-sm); padding: var(--ui-space-md); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface-sunken); }
+  .lb-gloss-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-block-end: var(--ui-space-sm); border-bottom: 1px dashed var(--ui-color-border); }
+  .lb-gloss-item:last-child { padding-block-end: 0; border-bottom: 0; }
+  .lb-gloss-item .gloss { margin: 0; font-size: 14px; line-height: 1.75; }
 </style>
