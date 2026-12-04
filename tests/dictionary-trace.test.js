@@ -79,12 +79,12 @@ describe('dictionary-trace pure analysis', () => {
     const parsed = parseRawCuts([
       [headA, ctxA, 'wang3-gugong', [0.5, 0.4, 0.2, 0.1]],
       ['bad', ctxA, 'wang3-gugong'],
-      [headB, ctxB, 'zihui-hyl', [-0.2, 0.9, 1.5, 0.5]],
+      [headB, ctxB, 'zihui-hyl', [-0.2, 0.9, 0.5, 0.5]],
     ])
     expect(parsed.length).toBe(2)
     expect(parsed[0].edition).toBe('唐寫本（故宮博物院）')
     expect(parsed[0].relBox).toEqual([0.5, 0.4, 0.2, 0.1])
-    expect(parsed[1].relBox).toEqual([0, 0.9, 1, 0.1])
+    expect(parsed[1].relBox).toEqual([0, 0.9, 0.3, 0.1])
 
     const trace = buildCharacterTrace('平', {
       shuowen: [['卷5上・亏部', '語平舒也。']],

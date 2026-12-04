@@ -207,14 +207,28 @@
     lightbox = null
   }
 
+  let lightboxDownOutside = false
+
+  /** @param {HTMLDialogElement} dialog @param {number} x @param {number} y */
+  function isOutsideDialog(dialog, x, y) {
+    const rect = dialog.getBoundingClientRect()
+    return y < rect.top || y > rect.top + rect.height || x < rect.left || x > rect.left + rect.width
+  }
+
+  /** Track pointer-down origin so dragging a selection out of the dialog never light-dismisses it. @param {PointerEvent} event */
+  function onLightboxPointerDown(event) {
+    const dialog = lightboxEl
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return
+    lightboxDownOutside = event.target === dialog && isOutsideDialog(dialog, event.clientX, event.clientY)
+  }
+
   /** Fallback light-dismiss for browsers without native `<dialog closedby="any">` support (Safari). @param {MouseEvent} event */
   function onLightboxClick(event) {
     const dialog = lightboxEl
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype || event.target !== dialog) return
-    const rect = dialog.getBoundingClientRect()
-    const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height
-      && rect.left <= event.clientX && event.clientX <= rect.left + rect.width
-    if (!inside) dialog.close()
+    const startedOutside = lightboxDownOutside
+    lightboxDownOutside = false
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype || !startedOutside || event.target !== dialog) return
+    if (isOutsideDialog(dialog, event.clientX, event.clientY)) dialog.close()
   }
 
   /** @param {number} delta */
@@ -791,6 +805,7 @@
   {.../** @type {any} */ ({ closedby: 'any' })}
   aria-labelledby="cut-dialog-title"
   onclose={closeLightbox}
+  onpointerdown={onLightboxPointerDown}
   onclick={onLightboxClick}
 >
   {#if lightbox && activeLightboxCut && trace}

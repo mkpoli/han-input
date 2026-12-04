@@ -107,11 +107,18 @@ export function parseRawCuts(list) {
     /** @type {RelBox | null} */
     let relBox = null
     if (contextUrl && Array.isArray(rawBox) && rawBox.length === 4 && rawBox.every(n => typeof n === 'number' && Number.isFinite(n))) {
-      const rx = Math.round(Math.max(0, Math.min(1, rawBox[0])) * 10000) / 10000
-      const ry = Math.round(Math.max(0, Math.min(1, rawBox[1])) * 10000) / 10000
-      const rw = Math.round(Math.max(0, Math.min(1 - rx, rawBox[2])) * 10000) / 10000
-      const rh = Math.round(Math.max(0, Math.min(1 - ry, rawBox[3])) * 10000) / 10000
-      if (rw > 0 && rh > 0) relBox = [rx, ry, rw, rh]
+      const [bx, by, bw, bh] = rawBox
+      if (bw > 0 && bh > 0) {
+        const x1 = Math.max(0, Math.min(1, bx))
+        const y1 = Math.max(0, Math.min(1, by))
+        const x2 = Math.max(0, Math.min(1, bx + bw))
+        const y2 = Math.max(0, Math.min(1, by + bh))
+        const rx = Math.round(x1 * 10000) / 10000
+        const ry = Math.round(y1 * 10000) / 10000
+        const rw = Math.round((x2 - x1) * 10000) / 10000
+        const rh = Math.round((y2 - y1) * 10000) / 10000
+        if (rw > 0 && rh > 0) relBox = [rx, ry, rw, rh]
+      }
     }
     const code = typeof edCode === 'string' ? edCode : ''
     out.push({

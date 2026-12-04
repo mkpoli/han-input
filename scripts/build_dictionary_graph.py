@@ -22,6 +22,7 @@ import argparse
 import csv
 import gzip
 import json
+import math
 import os
 import re
 import sqlite3
@@ -890,63 +891,93 @@ def extract_glyph_atlas_cuts(
             book_id, ed_code, prio = mapped
             by_pack[obj].append((off, sz, ch, book_id, ed_code, prio))
 
+        bundle_root = bundle_dir.resolve()
         for obj, items in by_pack.items():
-            pack_path = bundle_dir / obj
-            if not pack_path.is_file():
+            if not isinstance(obj, str) or not obj or os.path.isabs(obj):
                 continue
+            pack_path = (bundle_root / obj).resolve()
+            if not pack_path.is_relative_to(bundle_root) or not pack_path.is_file():
+                continue
+            file_size = pack_path.stat().st_size
             items.sort(key=lambda t: t[0])
             with open(pack_path, "rb") as f:
                 for off, sz, ch, book_id, ed_code, prio in items:
+                    if not isinstance(off, int) or not isinstance(sz, int) or off < 0 or sz <= 0 or off + sz > file_size:
+                        continue
                     f.seek(off)
                     try:
                         rec = json.loads(f.read(sz))
                     except Exception:
                         continue
-                    m_head = MEDIA_SHA_RE.match(rec.get("image") or "")
+                    if not isinstance(rec, dict):
+                        continue
+                    m_head = MEDIA_SHA_RE.match(rec.get("image") or "") if isinstance(rec.get("image"), str) else None
                     if not m_head:
                         continue
                     head_sha = m_head.group(1)
-                    m_ctx = MEDIA_SHA_RE.match(rec.get("context_image") or "")
+                    raw_ctx = rec.get("context_image")
+                    m_ctx = MEDIA_SHA_RE.match(raw_ctx) if isinstance(raw_ctx, str) else None
                     ctx_sha = m_ctx.group(1) if m_ctx else ""
                     rel_box = None
                     cbox = rec.get("crop_box")
                     xbox = rec.get("context_box")
                     if ctx_sha and isinstance(cbox, dict) and isinstance(xbox, dict):
-                        xw = float(xbox.get("w") or 0)
-                        xh = float(xbox.get("h") or 0)
-                        if xw > 0 and xh > 0:
-                            rx = max(0.0, min(1.0, (float(cbox.get("x", 0)) - float(xbox.get("x", 0))) / xw))
-                            ry = max(0.0, min(1.0, (float(cbox.get("y", 0)) - float(xbox.get("y", 0))) / xh))
-                            rw = max(0.0, min(1.0 - rx, float(cbox.get("w", 0)) / xw))
-                            rh = max(0.0, min(1.0 - ry, float(cbox.get("h", 0)) / xh))
-                            rel_box = [round(rx, 3), round(ry, 3), round(rw, 3), round(rh, 3)]
+                        try:
+                            cx = float(cbox.get("x", 0))
+                            cy = float(cbox.get("y", 0))
+                            cw = float(cbox.get("w", 0))
+                            ch_h = float(cbox.get("h", 0))
+                            xx = float(xbox.get("x", 0))
+                            xy = float(xbox.get("y", 0))
+                            xw = float(xbox.get("w") or 0)
+                            xh = float(xbox.get("h") or 0)
+                        except (TypeError, ValueError):
+                            xw = xh = 0.0
+                        if (
+                            xw > 0 and xh > 0 and cw > 0 and ch_h > 0
+                            and all(math.isfinite(v) for v in (cx, cy, cw, ch_h, xx, xy, xw, xh))
+                        ):
+                            ix1 = max(cx, xx)
+                            iy1 = max(cy, xy)
+                            ix2 = min(cx + cw, xx + xw)
+                            iy2 = min(cy + ch_h, xy + xh)
+                            if ix2 > ix1 and iy2 > iy1:
+                                rx = round((ix1 - xx) / xw, 3)
+                                ry = round((iy1 - xy) / xh, 3)
+                                rw = round((ix2 - ix1) / xw, 3)
+                                rh = round((iy2 - iy1) / xh, 3)
+                                if rw > 0 and rh > 0:
+                                    rel_box = [rx, ry, rw, rh]
                     entry = [head_sha, ctx_sha, ed_code, rel_box] if rel_box else [head_sha, ctx_sha, ed_code]
                     # Prefer entries with full context/gloss scan + locator box first per edition.
                     ctx_rank = 0 if (ctx_sha and rel_box) else (1 if ctx_sha else 2)
                     raw_by_char[ch][book_id].append((prio, ctx_rank, ed_code, entry))
 
     cut_store: dict[str, dict[str, list[list]]] = defaultdict(dict)
-    for ch, by_book in raw_by_char.items():
-        for book_id, items in by_book.items():
+    for ch in sorted(raw_by_char):
+        by_book = raw_by_char[ch]
+        for book_id in sorted(by_book):
+            items = by_book[book_id]
             # Always keep one cut per distinct edition (oldest/canonical first, preferring gloss context scans).
-            items.sort(key=lambda t: (t[0], t[1], t[2]))
+            items.sort(key=lambda t: (t[0], t[1], t[2], t[3][0], t[3][1]))
             chosen: list[list] = []
-            seen_heads: set[str] = set()
             seen_editions: set[str] = set()
+            seen_in_edition: set[tuple[str, str, str]] = set()
             for _, _, ed_code, entry in items:
-                if ed_code in seen_editions or entry[0] in seen_heads:
+                if ed_code in seen_editions:
                     continue
                 seen_editions.add(ed_code)
-                seen_heads.add(entry[0])
+                seen_in_edition.add((ed_code, entry[0], entry[1]))
                 chosen.append(entry)
             # If only one edition exists for this book, allow up to max_single_edition distinct readings/occurrences.
             if len(seen_editions) == 1:
-                for _, _, _, entry in items:
+                for _, _, ed_code, entry in items:
                     if len(chosen) >= max_single_edition:
                         break
-                    if entry[0] in seen_heads:
+                    sig = (ed_code, entry[0], entry[1])
+                    if sig in seen_in_edition:
                         continue
-                    seen_heads.add(entry[0])
+                    seen_in_edition.add(sig)
                     chosen.append(entry)
             if chosen:
                 cut_store[ch][book_id] = chosen
@@ -960,21 +991,22 @@ def write_char_shards(
     out_dir: Path,
     cut_store: dict[str, dict[str, list[list]]] | None = None,
 ) -> tuple[int, int, int]:
-    """Write gzipped per-character quotation shards grouped by (codepoint >> 7)."""
+    """Write deterministic gzipped per-character quotation shards grouped by (codepoint >> 7)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.gz"):
         old.unlink()
     shards: dict[str, dict[str, dict]] = defaultdict(dict)
-    all_chars = set(char_store.keys()) | (set(cut_store.keys()) if cut_store else set())
+    all_chars = sorted(set(char_store.keys()) | (set(cut_store.keys()) if cut_store else set()))
     for ch in all_chars:
         shard_key = f"{ord(ch) >> 7:x}"
-        entry: dict = dict(char_store[ch]) if ch in char_store else {}
+        entry: dict = {k: char_store[ch][k] for k in sorted(char_store[ch])} if ch in char_store else {}
         if cut_store and ch in cut_store:
-            entry["_ga"] = cut_store[ch]
+            entry["_ga"] = {k: cut_store[ch][k] for k in sorted(cut_store[ch])}
         if entry:
             shards[shard_key][ch] = entry
     total_bytes = 0
-    for shard_key, payload in shards.items():
+    for shard_key in sorted(shards):
+        payload = shards[shard_key]
         blob = gzip.compress(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0)
         (out_dir / f"{shard_key}.gz").write_bytes(blob)
         total_bytes += len(blob)
