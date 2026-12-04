@@ -88,6 +88,21 @@
     }
   })
 
+  $effect(() => {
+    if (!graphPreview || !previewEl) return
+    const idx = graphPreview.cutIdx
+    requestAnimationFrame(() => {
+      const rail = previewEl?.querySelector('.hc-versions')
+      const card = rail?.children[idx]
+      if (!(rail instanceof HTMLElement) || !(card instanceof HTMLElement)) return
+      const left = card.offsetLeft
+      const right = left + card.offsetWidth
+      if (left < rail.scrollLeft || right > rail.scrollLeft + rail.clientWidth) {
+        card.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+      }
+    })
+  })
+
   $effect(() => () => {
     if (previewShowTimer) clearTimeout(previewShowTimer)
     if (previewHideTimer) clearTimeout(previewHideTimer)
@@ -301,6 +316,15 @@
   function onNodeBlur(bookId) {
     if (hoveredId === bookId) hoveredId = null
     scheduleHidePreview()
+  }
+
+  /** @param {string} bookId @param {FocusEvent & { currentTarget: Element }} event */
+  function onNodeChildBlur(bookId, event) {
+    const parentNode = event.currentTarget.closest('.node')
+    const next = /** @type {Node | null} */ (event.relatedTarget)
+    if (!parentNode || !next || !parentNode.contains(next)) {
+      onNodeBlur(bookId)
+    }
   }
 
   /** Seamlessly open the multi-edition scan lightbox for nodes with cuts, or jump to the witness card. @param {string} bookId */
@@ -660,38 +684,45 @@
                 {@const edCnt = witness?.editionCount ?? 0}
                 {@const tileW = cuts.length >= 5 ? 27 : 28}
                 {@const tileGap = cuts.length >= 5 ? 3 : 4}
-                <g
-                  class="node"
-                  class:cited-only={!attested}
-                  class:has-cut={hasCut}
-                  class:shuowen={node.book.id === 'shuowen'}
-                  class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
-                  class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
-                  transform="translate({node.x}, {node.y})"
-                  role="button"
-                  tabindex="0"
-                  aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}${hasCut ? ` · ${t('dictionaries.cutZoom')}` : ''}`}
-                  aria-describedby={witness ? 'graph-node-hovercard' : undefined}
-                  onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget, 0)}
-                  onmouseleave={() => onNodeLeave(node.book.id)}
-                  onfocus={event => onNodeFocus(node.book.id, event.currentTarget)}
-                  onblur={() => onNodeBlur(node.book.id)}
-                  onclick={() => onNodeActivate(node.book.id)}
-                  onkeydown={event => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      onNodeActivate(node.book.id)
-                    } else if (event.key === 'Escape') {
-                      clearGraphPreview()
-                    }
-                  }}
-                >
-                  <rect width={node.w} height={node.h} rx="6" ry="6" />
-                  <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, hasCut && !multiCut ? 7 : 10)}</text>
-                  <text class="node-meta" x="10" y="33">
-                    {formatYear(node.book.year)}{attested ? ` · ${entryCnt}` : ` · ${t('dictionaries.traceCitedTag')}`}{edCnt > 1 ? ` · ${t('dictionaries.cutEditions', { count: edCnt })}` : ''}
-                  </text>
-                  {#if witness && multiCut}
+                {#if witness && multiCut}
+                  <g
+                    class="node has-cut"
+                    class:shuowen={node.book.id === 'shuowen'}
+                    class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
+                    class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
+                    transform="translate({node.x}, {node.y})"
+                    role="group"
+                    aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}`}
+                    onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget, 0)}
+                    onmouseleave={() => onNodeLeave(node.book.id)}
+                  >
+                    <g
+                      class="node-main"
+                      role="button"
+                      tabindex="0"
+                      aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''} · ${t('dictionaries.cutZoom')}`}
+                      aria-describedby="graph-node-hovercard"
+                      onfocus={event => {
+                        const parentNode = event.currentTarget.closest('.node')
+                        if (parentNode) onNodeFocus(node.book.id, parentNode)
+                      }}
+                      onblur={event => onNodeChildBlur(node.book.id, event)}
+                      onclick={() => onNodeActivate(node.book.id)}
+                      onkeydown={event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          onNodeActivate(node.book.id)
+                        } else if (event.key === 'Escape') {
+                          clearGraphPreview()
+                        }
+                      }}
+                    >
+                      <rect width={node.w} height={node.h} rx="6" ry="6" />
+                      <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, 10)}</text>
+                      <text class="node-meta" x="10" y="33">
+                        {formatYear(node.book.year)} · {entryCnt}{edCnt > 1 ? ` · ${t('dictionaries.cutEditions', { count: edCnt })}` : ''}
+                      </text>
+                    </g>
                     {#each cuts.slice(0, 5) as cut, cIdx (`node-ver:${node.book.id}:${cIdx}`)}
                       {@const vx = 8 + cIdx * (tileW + tileGap)}
                       <g
@@ -700,16 +731,20 @@
                         role="button"
                         tabindex="0"
                         aria-label={`${node.book.title}${cut.edition ? ` · ${cut.edition}` : ''} — ${t('dictionaries.cutZoom')}`}
+                        aria-describedby="graph-node-hovercard"
                         onmouseenter={event => {
                           event.stopPropagation()
                           const parentNode = event.currentTarget.closest('.node')
                           if (parentNode) onNodeEnter(node.book.id, parentNode, cIdx)
                         }}
                         onfocus={event => {
-                          event.stopPropagation()
                           const parentNode = event.currentTarget.closest('.node')
-                          if (parentNode) showNodePreview(node.book.id, parentNode, true, cIdx)
+                          if (parentNode) {
+                            hoveredId = node.book.id
+                            showNodePreview(node.book.id, parentNode, true, cIdx)
+                          }
                         }}
+                        onblur={event => onNodeChildBlur(node.book.id, event)}
                         onclick={event => {
                           event.stopPropagation()
                           openLightbox(witness, cIdx)
@@ -717,7 +752,6 @@
                         onkeydown={event => {
                           if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault()
-                            event.stopPropagation()
                             openLightbox(witness, cIdx)
                           } else if (event.key === 'Escape') {
                             clearGraphPreview()
@@ -735,18 +769,52 @@
                         />
                       </g>
                     {/each}
-                  {:else if witness && hasCut}
-                    <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
-                    <image
-                      href={cuts[0].headUrl}
-                      x={node.w - 37}
-                      y="8"
-                      width="29"
-                      height="28"
-                      preserveAspectRatio="xMidYMid meet"
-                    />
-                  {/if}
-                </g>
+                  </g>
+                {:else}
+                  <g
+                    class="node"
+                    class:cited-only={!attested}
+                    class:has-cut={hasCut}
+                    class:shuowen={node.book.id === 'shuowen'}
+                    class:hi={hoveredId === node.book.id || graphPreview?.witness.book.id === node.book.id}
+                    class:dim={hoveredId !== null && !neighborIds.has(node.book.id)}
+                    transform="translate({node.x}, {node.y})"
+                    role="button"
+                    tabindex="0"
+                    aria-label={`${node.book.title}${node.book.year ? ` (${formatYear(node.book.year)})` : ''}${hasCut ? ` · ${t('dictionaries.cutZoom')}` : ''}`}
+                    aria-describedby={witness ? 'graph-node-hovercard' : undefined}
+                    onmouseenter={event => onNodeEnter(node.book.id, event.currentTarget, 0)}
+                    onmouseleave={() => onNodeLeave(node.book.id)}
+                    onfocus={event => onNodeFocus(node.book.id, event.currentTarget)}
+                    onblur={() => onNodeBlur(node.book.id)}
+                    onclick={() => onNodeActivate(node.book.id)}
+                    onkeydown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        onNodeActivate(node.book.id)
+                      } else if (event.key === 'Escape') {
+                        clearGraphPreview()
+                      }
+                    }}
+                  >
+                    <rect width={node.w} height={node.h} rx="6" ry="6" />
+                    <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, hasCut ? 7 : 10)}</text>
+                    <text class="node-meta" x="10" y="33">
+                      {formatYear(node.book.year)}{attested ? ` · ${entryCnt}` : ` · ${t('dictionaries.traceCitedTag')}`}
+                    </text>
+                    {#if witness && hasCut}
+                      <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
+                      <image
+                        href={cuts[0].headUrl}
+                        x={node.w - 37}
+                        y="8"
+                        width="29"
+                        height="28"
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    {/if}
+                  </g>
+                {/if}
               {/each}
             </g>
           </svg>
@@ -1420,9 +1488,9 @@
   .link-tag.align { border-color: var(--dg-base); background: var(--dg-base-soft); color: var(--dg-base); }
 
   /* Glyph Atlas headword + entry/gloss scan cuts inside each witness card */
-  .w-cuts { display: flex; flex-wrap: wrap; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: color-mix(in srgb, var(--ui-color-surface-sunken) 45%, var(--ui-color-surface)); }
+  .w-cuts { display: flex; flex-wrap: wrap; overflow-x: auto; scrollbar-width: thin; gap: var(--ui-space-md); padding: var(--ui-space-md) var(--ui-space-lg); border-bottom: 1px solid var(--ui-color-border); background: color-mix(in srgb, var(--ui-color-surface-sunken) 45%, var(--ui-color-surface)); }
   @media (max-width: 640px) {
-    .w-cuts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+    .w-cuts { flex-wrap: nowrap; }
   }
   .w-cuts:last-child { border-bottom: 0; }
   .cut-item { flex: none; display: flex; flex-direction: column; gap: var(--ui-space-xs); padding: var(--ui-space-sm); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); }
