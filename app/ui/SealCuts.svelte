@@ -2,6 +2,7 @@
   // Edition cuts for one Small Seal character (U+3D000–U+3FC3F), sliced from its 7-column WebP sheet.
   import { loadSealCuts } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
+  import { link, route } from '../lib/route.svelte.js'
   import { cutsForRecord, isSmallSeal, smallSealHex } from '../../src/seal-cuts.js'
 
   /** @type {{ char: string }} */
@@ -53,10 +54,15 @@
 
 {#if cuts.length}
   <section class="seal-cuts" aria-label={t('seal.cutsTitle')}>
-    <h3 class="ui-label">
-      {t('seal.cutsTitle')}
-      <span class="ui-count">{cuts.length}</span>
-    </h3>
+    <div class="cuts-head">
+      <h3 class="ui-label">
+        {t('seal.cutsTitle')}
+        <span class="ui-count">{cuts.length}</span>
+      </h3>
+      {#if route.page !== 'seal' && hex}
+        <a class="table-link" href={link('seal', { q: `U+${hex}`, c: char })}>{t('seal.openTable')}</a>
+      {/if}
+    </div>
     <div class="cut-grid">
       {#each cuts as cut, i (cut.edition.id)}
         <button
@@ -117,6 +123,9 @@
 
 <style>
   .seal-cuts { display: grid; gap: var(--ui-space-xs); }
+  .cuts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .table-link { font-size: var(--ui-text-2xs); color: var(--ui-color-accent); text-decoration: none; }
+  .table-link:hover { text-decoration: underline; }
   .cut-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
