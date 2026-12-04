@@ -11,6 +11,7 @@ Usage:
     --qingque /path/to/qingque-data/2ca2e417 \
     --shuowen /path/to/说文解字.csv \
     --kanripo /path/to/kanripo-kr1j \
+    --glyph-atlas-packs /path/to/glyph-atlas-work \
     --out data/dictionary-graph.json \
     --char-shards app/public/data/q
 """
@@ -21,8 +22,10 @@ import argparse
 import csv
 import gzip
 import json
+import math
 import os
 import re
+import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -788,21 +791,226 @@ def extract_kanripo_kangxi(
     return entries, _edges_from_counts("kangxi", "kanripo", counts, samples, min_count)
 
 
-def write_char_shards(char_store: dict[str, dict[str, list[list[str]]]], out_dir: Path) -> tuple[int, int, int]:
-    """Write gzipped per-character quotation shards grouped by (codepoint >> 7)."""
+# Verified published Glyph Atlas dictionary edition prefixes -> (book_id, short edition code, priority).
+# Lower priority number is ordered earlier (generally oldest/canonical witness first per book).
+GLYPH_ATLAS_EDITION_MAP: dict[str, tuple[str, str, int]] = {
+    "qieyun-wangsan-gugong": ("wang3", "wang3-gugong", 0),
+    "ganlu-zishu-ndl": ("ganlu", "ganlu-ndl", 0),
+    "longkan-song": ("longkan", "lk-song", 0),
+    "longkan-koten": ("longkan", "lk-koten", 1),
+    "longkan-goryeo": ("longkan", "lk-goryeo", 2),
+    "guangyun-song": ("guangyun", "gy-song", 0),
+    "guangyun-jusong": ("guangyun", "gy-jusong", 1),
+    "guangyun-naj": ("guangyun", "gy-naj", 2),
+    "guangyun-ioc": ("guangyun", "gy-ioc", 3),
+    "guangyun-photographs": ("guangyun", "gy-photo", 4),
+    "yupian-yuan": ("syp", "yp-yuan", 0),
+    "yupian-ming": ("syp", "yp-ming", 1),
+    "jiyun-song": ("jiyun", "jy-song", 0),
+    "jiyun-tianyige": ("jiyun", "jy-tyg", 1),
+    "jiyun-qing": ("jiyun", "jy-qing", 2),
+    "jiyun-wul": ("jiyun", "jy-wul", 3),
+    "leipian-zhsy": ("leipian", "lp-zhsy", 0),
+    "leipian-qing": ("leipian", "lp-qing", 1),
+    "leipian-guangxu": ("leipian", "lp-gx", 2),
+    "yupian-jin": ("xinxiu-yupian", "yp-jin", 0),
+    "wuyin-jiyun-jin": ("wuyin-jixun", "wyjy-jin", 0),
+    "wuyin-jiyun-yuan": ("wuyin-jixun", "wyjy-yuan", 1),
+    "wuyin-jiyun-ming": ("wuyin-jixun", "wyjy-ming", 2),
+    "yunhui-zhsy": ("yunhui", "yh-zhsy", 0),
+    "yunhui-ncl": ("yunhui", "yh-ncl", 1),
+    "hongwu-zhengyun-commons": ("hongwu-zhengyun", "hongwu-c", 0),
+    "zihui-hyl": ("zihui", "zihui-hyl", 0),
+    "zihui-naj": ("zihui", "zihui-naj", 1),
+    "zihui-edo": ("zihui", "zihui-edo", 2),
+    "zhengzitong-nlc": ("zhengzitong", "zzt-nlc", 0),
+    "zhengzitong-hyl": ("zhengzitong", "zzt-hyl", 1),
+    "zhengzitong-naj": ("zhengzitong", "zzt-naj", 2),
+    "zihuibu-hyl": ("zihuibu", "zihuibu-hyl", 0),
+    "kangxi-zidian-wul": ("kangxi", "kx-wul", 0),
+    "kangxi-zidian-nlk": ("kangxi", "kx-nlk", 1),
+    "kangxi-zidian-nlk2": ("kangxi", "kx-nlk2", 2),
+}
+
+MEDIA_SHA_RE = re.compile(r"^/atlas/media/([0-9a-f]{64})\.webp$")
+
+
+def extract_glyph_atlas_cuts(
+    packs_roots: list[Path],
+    max_single_edition: int = 2,
+) -> tuple[dict[str, dict[str, list[list]]], int]:
+    """Read published Glyph Atlas pack SQLites and collect headword + context scan hashes per (char, book)."""
+    raw_by_char: dict[str, dict[str, list[tuple[int, int, str, list]]]] = defaultdict(lambda: defaultdict(list))
+    db_candidates: list[Path] = []
+    for root in packs_roots:
+        if not root.exists():
+            continue
+        db_candidates.extend(root.glob("corpus.sqlite"))
+        db_candidates.extend(root.glob("*/corpus.sqlite"))
+        db_candidates.extend(root.glob("site-batches/*/corpus.sqlite"))
+    seen_real: set[str] = set()
+    db_paths: list[Path] = []
+    for p in sorted(db_candidates):
+        rp = os.path.realpath(p)
+        if rp in seen_real:
+            continue
+        seen_real.add(rp)
+        db_paths.append(p)
+    total_extracted = 0
+
+    for db_path in db_paths:
+        bundle_dir = db_path.parent
+        if not (bundle_dir / "packs").is_dir():
+            continue
+        try:
+            con = sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)
+        except sqlite3.Error:
+            continue
+        try:
+            tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "corpus_units" not in tables:
+                continue
+            rows = con.execute(
+                "SELECT character, document, object, offset, size FROM corpus_units "
+                "WHERE character IS NOT NULL AND document IS NOT NULL AND object IS NOT NULL"
+            ).fetchall()
+        except sqlite3.Error:
+            continue
+        finally:
+            con.close()
+
+        # Group reads by pack file so each pack is opened once and read sequentially.
+        by_pack: dict[str, list[tuple[int, int, str, str, str, int]]] = defaultdict(list)
+        for ch, doc, obj, off, sz in rows:
+            if not ch or len(ch) != 1:
+                continue
+            pref = doc.split(":", 1)[0]
+            mapped = GLYPH_ATLAS_EDITION_MAP.get(pref)
+            if not mapped:
+                continue
+            book_id, ed_code, prio = mapped
+            by_pack[obj].append((off, sz, ch, book_id, ed_code, prio))
+
+        bundle_root = bundle_dir.resolve()
+        for obj, items in by_pack.items():
+            if not isinstance(obj, str) or not obj or os.path.isabs(obj):
+                continue
+            pack_path = (bundle_root / obj).resolve()
+            if not pack_path.is_relative_to(bundle_root) or not pack_path.is_file():
+                continue
+            file_size = pack_path.stat().st_size
+            items.sort(key=lambda t: t[0])
+            with open(pack_path, "rb") as f:
+                for off, sz, ch, book_id, ed_code, prio in items:
+                    if not isinstance(off, int) or not isinstance(sz, int) or off < 0 or sz <= 0 or off + sz > file_size:
+                        continue
+                    f.seek(off)
+                    try:
+                        rec = json.loads(f.read(sz))
+                    except Exception:
+                        continue
+                    if not isinstance(rec, dict):
+                        continue
+                    m_head = MEDIA_SHA_RE.match(rec.get("image") or "") if isinstance(rec.get("image"), str) else None
+                    if not m_head:
+                        continue
+                    head_sha = m_head.group(1)
+                    raw_ctx = rec.get("context_image")
+                    m_ctx = MEDIA_SHA_RE.match(raw_ctx) if isinstance(raw_ctx, str) else None
+                    ctx_sha = m_ctx.group(1) if m_ctx else ""
+                    rel_box = None
+                    cbox = rec.get("crop_box")
+                    xbox = rec.get("context_box")
+                    if ctx_sha and isinstance(cbox, dict) and isinstance(xbox, dict):
+                        try:
+                            cx = float(cbox.get("x", 0))
+                            cy = float(cbox.get("y", 0))
+                            cw = float(cbox.get("w", 0))
+                            ch_h = float(cbox.get("h", 0))
+                            xx = float(xbox.get("x", 0))
+                            xy = float(xbox.get("y", 0))
+                            xw = float(xbox.get("w") or 0)
+                            xh = float(xbox.get("h") or 0)
+                        except (TypeError, ValueError):
+                            xw = xh = 0.0
+                        if (
+                            xw > 0 and xh > 0 and cw > 0 and ch_h > 0
+                            and all(math.isfinite(v) for v in (cx, cy, cw, ch_h, xx, xy, xw, xh))
+                        ):
+                            ix1 = max(cx, xx)
+                            iy1 = max(cy, xy)
+                            ix2 = min(cx + cw, xx + xw)
+                            iy2 = min(cy + ch_h, xy + xh)
+                            if ix2 > ix1 and iy2 > iy1:
+                                rx = round((ix1 - xx) / xw, 3)
+                                ry = round((iy1 - xy) / xh, 3)
+                                rw = round((ix2 - ix1) / xw, 3)
+                                rh = round((iy2 - iy1) / xh, 3)
+                                if rw > 0 and rh > 0:
+                                    rel_box = [rx, ry, rw, rh]
+                    entry = [head_sha, ctx_sha, ed_code, rel_box] if rel_box else [head_sha, ctx_sha, ed_code]
+                    # Prefer entries with full context/gloss scan + locator box first per edition.
+                    ctx_rank = 0 if (ctx_sha and rel_box) else (1 if ctx_sha else 2)
+                    raw_by_char[ch][book_id].append((prio, ctx_rank, ed_code, entry))
+
+    cut_store: dict[str, dict[str, list[list]]] = defaultdict(dict)
+    for ch in sorted(raw_by_char):
+        by_book = raw_by_char[ch]
+        for book_id in sorted(by_book):
+            items = by_book[book_id]
+            # Always keep one cut per distinct edition (oldest/canonical first, preferring gloss context scans).
+            items.sort(key=lambda t: (t[0], t[1], t[2], t[3][0], t[3][1]))
+            chosen: list[list] = []
+            seen_editions: set[str] = set()
+            seen_in_edition: set[tuple[str, str, str]] = set()
+            for _, _, ed_code, entry in items:
+                if ed_code in seen_editions:
+                    continue
+                seen_editions.add(ed_code)
+                seen_in_edition.add((ed_code, entry[0], entry[1]))
+                chosen.append(entry)
+            # If only one edition exists for this book, allow up to max_single_edition distinct readings/occurrences.
+            if len(seen_editions) == 1:
+                for _, _, ed_code, entry in items:
+                    if len(chosen) >= max_single_edition:
+                        break
+                    sig = (ed_code, entry[0], entry[1])
+                    if sig in seen_in_edition:
+                        continue
+                    seen_in_edition.add(sig)
+                    chosen.append(entry)
+            if chosen:
+                cut_store[ch][book_id] = chosen
+                total_extracted += len(chosen)
+
+    return cut_store, total_extracted
+
+
+def write_char_shards(
+    char_store: dict[str, dict[str, list[list[str]]]],
+    out_dir: Path,
+    cut_store: dict[str, dict[str, list[list]]] | None = None,
+) -> tuple[int, int, int]:
+    """Write deterministic gzipped per-character quotation shards grouped by (codepoint >> 7)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.gz"):
         old.unlink()
-    shards: dict[str, dict[str, dict[str, list[list[str]]]]] = defaultdict(dict)
-    for ch, by_book in char_store.items():
+    shards: dict[str, dict[str, dict]] = defaultdict(dict)
+    all_chars = sorted(set(char_store.keys()) | (set(cut_store.keys()) if cut_store else set()))
+    for ch in all_chars:
         shard_key = f"{ord(ch) >> 7:x}"
-        shards[shard_key][ch] = dict(by_book)
+        entry: dict = {k: char_store[ch][k] for k in sorted(char_store[ch])} if ch in char_store else {}
+        if cut_store and ch in cut_store:
+            entry["_ga"] = {k: cut_store[ch][k] for k in sorted(cut_store[ch])}
+        if entry:
+            shards[shard_key][ch] = entry
     total_bytes = 0
-    for shard_key, payload in shards.items():
+    for shard_key in sorted(shards):
+        payload = shards[shard_key]
         blob = gzip.compress(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0)
         (out_dir / f"{shard_key}.gz").write_bytes(blob)
         total_bytes += len(blob)
-    return len(char_store), len(shards), total_bytes
+    return len(all_chars), len(shards), total_bytes
 
 
 def main() -> None:
@@ -813,6 +1021,7 @@ def main() -> None:
     parser.add_argument("--qingque", type=Path, required=True)
     parser.add_argument("--shuowen", type=Path, default=None, help="Optional path to qingque-data 说文解字.csv")
     parser.add_argument("--kanripo", type=Path, default=None, help="Optional directory containing KR1j* repos")
+    parser.add_argument("--glyph-atlas-packs", type=Path, action="append", default=[], help="Optional directory containing Glyph Atlas pack bundles (repeatable)")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--char-shards", type=Path, default=None, help="Optional output dir for gzipped per-char shards")
     args = parser.parse_args()
@@ -955,7 +1164,11 @@ def main() -> None:
     total_samples = sum(len(e.get("samples", [])) for e in edges)
     print(f"Wrote {args.out}: {len(books_out)} books, {len(edges)} edges ({corpus_edges} corpus, {bib_edges} bibliographic), {total_samples} sample quotations")
     if args.char_shards and char_store is not None:
-        n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards)
+        cut_store = None
+        if args.glyph_atlas_packs:
+            cut_store, n_cuts = extract_glyph_atlas_cuts(args.glyph_atlas_packs)
+            print(f"Indexed {n_cuts} Glyph Atlas scan cuts across {len(cut_store)} characters")
+        n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards, cut_store=cut_store)
         print(f"Wrote {args.char_shards}: {n_chars} characters across {n_shards} gzipped shards ({n_bytes / 1024 / 1024:.2f} MB)")
 
 
