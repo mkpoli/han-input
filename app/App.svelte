@@ -20,6 +20,7 @@
   import Readings from './pages/Readings.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
+  import SealTable from './pages/SealTable.svelte'
   import Radicals from './pages/Radicals.svelte'
   import Dialects from './pages/Dialects.svelte'
   import Hun from './pages/Hun.svelte'
@@ -185,6 +186,7 @@
     {:else if route.page === 'readings'}<Readings />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
+    {:else if route.page === 'seal'}<SealTable />
     {:else if route.page === 'radicals'}<Radicals />
     {:else if route.page === 'dialects'}<Dialects />
     {:else if route.page === 'hun'}<Hun />
