@@ -130,5 +130,21 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     }
     // Chronological alignment keeps Song-Jin lexica (五音篇海 1212) to the right of Han lexica (說文解字 100).
     expect(byId.get('wuyin-pianhai').col).toBeGreaterThan(byId.get('shuowen').col)
+
+    // Variable per-node heights keep stacked nodes non-overlapping within every column.
+    const taller = layoutGraph(sub.books, sub.edges, { nodeHeight: book => (book.id === 'guangyun' ? 76 : 44) })
+    const tallerByCol = new Map()
+    for (const node of taller.nodes) {
+      const list = tallerByCol.get(node.col) ?? []
+      list.push(node)
+      tallerByCol.set(node.col, list)
+    }
+    for (const list of tallerByCol.values()) {
+      list.sort((a, b) => a.y - b.y)
+      for (let i = 1; i < list.length; i++) {
+        expect(list[i].y).toBeGreaterThanOrEqual(list[i - 1].y + list[i - 1].h)
+      }
+    }
+    expect(taller.nodes.find(n => n.book.id === 'guangyun')?.h).toBe(76)
   })
 })
