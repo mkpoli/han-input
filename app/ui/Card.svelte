@@ -16,6 +16,8 @@
   import RccTiles from './RccTiles.svelte'
   import { isHan } from '../../src/fold.js'
   import { hasLxgwSeal } from '../lib/lxgw-seal.js'
+  import { isSmallSeal } from '../../src/seal-cuts.js'
+  import SealCuts from './SealCuts.svelte'
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
   import DialectRows from './DialectRows.svelte'
@@ -198,6 +200,7 @@
 
     {#if route.page === 'dialects'}<DialectRows entryKey={char} />{/if}
     {#if route.page === 'hun'}<HunRows {char} />{/if}
+    {#if isSmallSeal(char)}<SealCuts {char} />{/if}
 
     {#if slotReadings.length}
       <section class="family">
