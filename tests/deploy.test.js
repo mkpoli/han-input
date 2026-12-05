@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { deployProblem, distProblem, optionsOf } from '../scripts/deploy.mjs'
+import { copyDictionaryShards, deployProblem, distProblem, optionsOf } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -33,6 +33,10 @@ test('refuses a built site without its page, its data or the mark of its commit'
     // The readings are built by their own script; a site without them is not whole.
     expect(distProblem(dist, main)).toBe('dist/data/varieties.json is missing')
     writeFileSync(join(dist, 'data', 'varieties.json'), '[{"id":0}]')
+    expect(distProblem(dist, main)).toBe('dist/data/q has no dictionary shards')
+    mkdirSync(join(dist, 'data', 'q'))
+    expect(distProblem(dist, main)).toBe('dist/data/q has no dictionary shards')
+    writeFileSync(join(dist, 'data', 'q', 'a7.gz'), '')
     expect(distProblem(dist, main)).toBe('dist/data/build.json is missing')
     // A mark left by a build of another commit is not this one's.
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
@@ -40,4 +44,20 @@ test('refuses a built site without its page, its data or the mark of its commit'
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main }))
     expect(distProblem(dist, main)).toBe(null)
   } finally { rmSync(dist, { recursive: true, force: true }) }
+})
+
+test('copies only .gz dictionary shards from cache and rejects an empty or missing cache', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-shards-'))
+  const cache = join(root, 'cache')
+  const data = join(root, 'data')
+  try {
+    expect(copyDictionaryShards(cache, data)).toContain('dictionary shards are missing from cache')
+    mkdirSync(join(cache, 'dictionary-q'), { recursive: true })
+    expect(copyDictionaryShards(cache, data)).toContain('has no .gz files')
+    writeFileSync(join(cache, 'dictionary-q', 'a7.gz'), 'shard')
+    writeFileSync(join(cache, 'dictionary-q', 'README.txt'), 'ignored')
+    expect(copyDictionaryShards(cache, data)).toBe(null)
+    expect(existsSync(join(data, 'q', 'a7.gz'))).toBe(true)
+    expect(existsSync(join(data, 'q', 'README.txt'))).toBe(false)
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
