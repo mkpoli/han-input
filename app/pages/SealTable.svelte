@@ -424,13 +424,10 @@
     min-width: calc(var(--seal-cell) + 8px);
     border-bottom: 1px solid var(--ui-color-border);
     border-right: 1px solid var(--ui-color-border);
-    background: #fff;
+    background: var(--ui-color-surface);
     text-align: center;
     vertical-align: middle;
     position: relative;
-  }
-  tbody td.font-cell {
-    background: var(--ui-color-surface);
   }
   .glyph-font {
     width: var(--seal-cell);
@@ -447,6 +444,17 @@
     height: var(--seal-cell);
     margin: 0 auto;
     background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .glyph-box {
+      filter: invert(1) brightness(0.92);
+      mix-blend-mode: screen;
+    }
+  }
+  :global(:root[data-theme='dark']) .glyph-box {
+    filter: invert(1) brightness(0.92);
+    mix-blend-mode: screen;
   }
   tbody td.empty {
     background: var(--ui-color-surface);
@@ -462,13 +470,10 @@
   }
   .vol-tag {
     position: absolute;
-    right: 3px;
+    right: 4px;
     bottom: 2px;
     font-size: 0.58rem;
-    color: #555;
-    background: rgba(255, 255, 255, 0.86);
-    padding: 0 3px;
-    border-radius: 3px;
+    color: var(--ui-color-ink-muted);
     pointer-events: none;
   }
   .sentinel {
