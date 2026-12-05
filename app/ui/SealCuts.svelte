@@ -141,9 +141,20 @@
     display: block;
     width: var(--cut-cell);
     height: var(--cut-cell);
-    background-color: #fff;
     background-repeat: no-repeat;
-    border-radius: var(--ui-radius-sm, 4px);
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .cut-glyph,
+    :global(:root:not([data-theme='light'])) .dlg-glyph {
+      filter: invert(1) brightness(0.92);
+      mix-blend-mode: screen;
+    }
+  }
+  :global(:root[data-theme='dark']) .cut-glyph,
+  :global(:root[data-theme='dark']) .dlg-glyph {
+    filter: invert(1) brightness(0.92);
+    mix-blend-mode: screen;
   }
   .cut-name {
     font-size: var(--ui-text-2xs);
@@ -192,10 +203,8 @@
     --dlg-cell: 200px;
     width: var(--dlg-cell);
     height: var(--dlg-cell);
-    background-color: #fff;
     background-repeat: no-repeat;
-    border: 1px solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
+    mix-blend-mode: multiply;
   }
   .dlg-foot {
     padding: 8px 14px;
