@@ -204,8 +204,12 @@ const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ee
 const CODEPOINT_RE = /^(?:u\+)?([0-9a-f]{4,5})$/i
 const ECHO_PUNCT_RE = /[，。、；：「」『』（）\s]/u
 
-/** Featured characters attested across all 16 open classical corpora (100–1716 CE) plus high-interest examples. */
-export const FEATURED_TRACE_CHARS = /** @type {const} */ (['平', '商', '器', '密', '厚', '厲', '厭', '東', '龍', '口', '一'])
+/** Featured characters with verified multi-edition Glyph Atlas scans and deep classical corpus coverage (100–1716 CE). */
+export const FEATURED_TRACE_CHARS = /** @type {const} */ ([
+  '平', '商', '器', '密', '厚', '厲', '厭',
+  '扁', '湛', '陶', '萬', '書',
+  '東', '江', '企', '龍', '口', '一',
+])
 
 /** True when a route query string names a single CJK ideograph to trace. @param {string} q */
 export const isSingleHanQuery = q => SINGLE_HAN_RE.test((q ?? '').trim())

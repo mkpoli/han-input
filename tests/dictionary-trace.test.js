@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import graphData from '../data/dictionary-graph.json' with { type: 'json' }
-import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, findCitations, findShuowenEchoes, glossSegments, glyphAtlasCharUrl, glyphAtlasMediaUrl, isSingleHanQuery, parseRawCuts, parseTraceInput } from '../src/dictionary-trace.js'
+import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, findCitations, findShuowenEchoes, glossSegments, glyphAtlasCharUrl, glyphAtlasMediaUrl, isSingleHanQuery, parseRawCuts, parseTraceInput } from '../src/dictionary-trace.js'
 
 const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
 const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
@@ -25,6 +25,11 @@ describe('dictionary-trace pure analysis', () => {
     expect(charShardKey('𠀀')).toBe('400')
     expect(CORPUS_SOURCE_BY_BOOK.yyp).toBe('hdic')
     expect(CORPUS_SOURCE_BY_BOOK.kangxi).toBe('kanripo')
+    expect(FEATURED_TRACE_CHARS.length).toBeGreaterThanOrEqual(18)
+    expect(new Set(FEATURED_TRACE_CHARS).size).toBe(FEATURED_TRACE_CHARS.length)
+    expect(FEATURED_TRACE_CHARS.every(ch => isSingleHanQuery(ch))).toBe(true)
+    expect(FEATURED_TRACE_CHARS).toContain('萬')
+    expect(FEATURED_TRACE_CHARS).toContain('扁')
   })
 
   test('findCitations uses code-point offsets safely across Plane-2 characters, blocks fanqie boundaries, and uses bracketed matching for Shuowen', () => {
