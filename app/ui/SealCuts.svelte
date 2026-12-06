@@ -1,5 +1,5 @@
 <script>
-  // Edition cuts for one Small Seal character (U+3D000–U+3FC3F), sliced from its 7-column WebP sheet.
+  // Edition cuts for one Small Seal character (U+3D000–U+3FC3F), sliced from its 9-column WebP sheet.
   import { loadSealCuts } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
   import { link, route } from '../lib/route.svelte.js'
@@ -26,7 +26,7 @@
   const record = $derived(hex && index ? index.byCp.get(hex) ?? null : null)
   const cuts = $derived(cutsForRecord(record))
   const activeCut = $derived(activeIdx >= 0 && activeIdx < cuts.length ? cuts[activeIdx] : null)
-  const colCount = $derived(index?.cols ?? 7)
+  const colCount = $derived(index?.cols ?? 9)
 
   /** @param {number} idx */
   function openZoom(idx) {
@@ -114,7 +114,11 @@
       </div>
       <footer class="dlg-foot">
         <span class="dlg-source">
-          {activeCut.edition.group === 'unicode18' ? t('seal.sourceUnicode18') : t('seal.sourceCodh')}
+          {activeCut.edition.group === 'unicode18'
+            ? t('seal.sourceUnicode18')
+            : activeCut.edition.group === 'waseda'
+              ? t('seal.sourceWasedaTang')
+              : t('seal.sourceCodh')}
         </span>
       </footer>
     {/if}

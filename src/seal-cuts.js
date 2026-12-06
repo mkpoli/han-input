@@ -2,13 +2,13 @@
 
 /**
  * @typedef {{
- *   id: 'thx' | 'ccz' | 'qjz' | 'dyc' | 'te00039' | 'shinsen' | 'renju',
+ *   id: 'thx' | 'ccz' | 'qjz' | 'dyc' | 'te00039' | 'shinsen' | 'renju' | 'tang' | 'hanjian',
  *   col: number,
  *   bit: number,
  *   code: string,
  *   labelKey: string,
  *   subKey: string,
- *   group: 'unicode18' | 'codh',
+ *   group: 'unicode18' | 'codh' | 'waseda',
  * }} SealEdition
  *
  * @typedef {{
@@ -52,7 +52,7 @@
 export const SMALL_SEAL_START = 0x3d000
 export const SMALL_SEAL_END = 0x3fc3f
 
-/** Ordered 7 historical/reference print columns in each WebP sheet. @type {readonly SealEdition[]} */
+/** Ordered 9 historical/reference print columns in each WebP sheet. @type {readonly SealEdition[]} */
 export const SEAL_CUT_EDITIONS = Object.freeze([
   { id: 'thx', col: 0, bit: 0, code: 'THX', labelKey: 'seal.ed.thx', subKey: 'seal.ed.thxSub', group: 'unicode18' },
   { id: 'ccz', col: 1, bit: 1, code: 'CCZ', labelKey: 'seal.ed.ccz', subKey: 'seal.ed.cczSub', group: 'unicode18' },
@@ -61,6 +61,8 @@ export const SEAL_CUT_EDITIONS = Object.freeze([
   { id: 'te00039', col: 4, bit: 4, code: 'TE00039', labelKey: 'seal.ed.te00039', subKey: 'seal.ed.te00039Sub', group: 'codh' },
   { id: 'shinsen', col: 5, bit: 5, code: 'TE00026–24', labelKey: 'seal.ed.shinsen', subKey: 'seal.ed.shinsenSub', group: 'codh' },
   { id: 'renju', col: 6, bit: 6, code: 'TE00003', labelKey: 'seal.ed.renju', subKey: 'seal.ed.renjuSub', group: 'codh' },
+  { id: 'tang', col: 7, bit: 7, code: '唐木部', labelKey: 'seal.ed.tang', subKey: 'seal.ed.tangSub', group: 'waseda' },
+  { id: 'hanjian', col: 8, bit: 8, code: 'TE00005', labelKey: 'seal.ed.hanjian', subKey: 'seal.ed.hanjianSub', group: 'codh' },
 ])
 
 /** Whether a string is a single Unicode 18.0 Small Seal character (U+3D000–U+3FC3F). @param {string} char */
@@ -200,6 +202,8 @@ export function filterSealRows(index, { query = '', radicalIdx = -1, coverage = 
     if (coverage === 'te00039' && (rec.bits & (1 << 4)) === 0) continue
     if (coverage === 'shinsen' && (rec.bits & (1 << 5)) === 0) continue
     if (coverage === 'renju' && (rec.bits & (1 << 6)) === 0) continue
+    if (coverage === 'tang' && (rec.bits & (1 << 7)) === 0) continue
+    if (coverage === 'hanjian' && (rec.bits & (1 << 8)) === 0) continue
     if (coverage === 'all7' && (rec.bits & 0b1111111) !== 0b1111111) continue
     if (!qRaw) {
       exact.push(rec)

@@ -130,6 +130,8 @@
         <option value="te00039">{t('seal.cov.te00039')}</option>
         <option value="shinsen">{t('seal.cov.shinsen')}</option>
         <option value="renju">{t('seal.cov.renju')}</option>
+        <option value="tang">{t('seal.cov.tang')}</option>
+        <option value="hanjian">{t('seal.cov.hanjian')}</option>
         <option value="all7">{t('seal.cov.all7')}</option>
       </select>
       <div class="size-group" role="group" aria-label={t('seal.cellSize')}>
