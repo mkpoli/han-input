@@ -18,6 +18,8 @@ describe('dictionary-trace pure analysis', () => {
     expect(parseTraceInput('U+6771')).toBe('東')
     expect(parseTraceInput('u+20000')).toBe('𠀀')
     expect(parseTraceInput('323b0')).toBe('\u{323B0}')
+    expect(parseTraceInput('U+2FFFE')).toBe('')
+    expect(parseTraceInput('2FFFF')).toBe('')
     expect(parseTraceInput('kangxi')).toBe('')
     expect(charShardKey('平')).toBe('bc')
     expect(charShardKey('𠀀')).toBe('400')

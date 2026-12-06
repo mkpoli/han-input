@@ -199,8 +199,8 @@ const termPat = term => (term === '切韻' || term === '切韵' ? `${escRe(term)
 const BOOK_BRACKET_RE = /《([^《》]{1,18})》/gu
 const UNPUNCT_RE = new RegExp(UNPUNCT_TERMS.map(termPat).join('|'), 'gu')
 const EXPLICIT_UNPUNCT_RE = new RegExp(`(${UNPUNCT_TERMS.map(termPat).join('|')})[：:曰云]`, 'gu')
-const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{3347f}]/u
-const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{3347f}]$/u
+const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ee5f}\u{2f800}-\u{2fa1f}\u{30000}-\u{3347f}]/u
+const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ee5f}\u{2f800}-\u{2fa1f}\u{30000}-\u{3347f}]$/u
 const CODEPOINT_RE = /^(?:u\+)?([0-9a-f]{4,5})$/i
 const ECHO_PUNCT_RE = /[，。、；：「」『』（）\s]/u
 
