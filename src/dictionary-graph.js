@@ -313,11 +313,13 @@ export function layoutGraph(books, edges, options = {}) {
     col.reduce((sum, id, idx) => sum + heightOf(id) + (idx > 0 ? ROW_GAP : 0), 0),
   )
   const contentHeight = Math.max(...colHeights, NODE_H)
-  const width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
+  let width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
   const height = PAD_TOP + PAD_BOTTOM + contentHeight
 
   /** @type {Map<string, LayoutNode>} */
   const nodeById = new Map()
+  /** @type {Map<string, number>} */
+  const nodeRow = new Map()
   /** @type {LayoutNode[]} */
   const nodes = []
   /** @type {LayoutColumn[]} */
@@ -337,7 +339,7 @@ export function layoutGraph(books, edges, options = {}) {
       maxYear: colYears.length ? Math.max(...colYears) : null,
     })
     let cursorY = offsetY
-    col.forEach(id => {
+    col.forEach((id, r) => {
       const h = heightOf(id)
       const y = cursorY
       cursorY += h + ROW_GAP
@@ -352,6 +354,7 @@ export function layoutGraph(books, edges, options = {}) {
         outCount: outCount.get(id) ?? 0,
       }
       nodeById.set(id, node)
+      nodeRow.set(id, r)
       nodes.push(node)
     })
   })
@@ -375,14 +378,40 @@ export function layoutGraph(books, edges, options = {}) {
     const group = pairGroups.get(`${edge.cited}->${edge.citing}`) ?? [edge]
     const slot = group.indexOf(edge) - (group.length - 1) / 2
     const dy = slot * PARALLEL_EDGE_OFFSET
-    const fromX = from.x + from.w
-    const fromY = from.y + from.h / 2 + dy
-    const toX = to.x
-    const toY = to.y + to.h / 2 + dy
-    const dx = Math.max(36, Math.abs(toX - fromX) * 0.45)
-    const path = fromX <= toX
-      ? `M ${fromX} ${fromY} C ${fromX + dx} ${fromY}, ${toX - dx} ${toY}, ${toX} ${toY}`
-      : `M ${from.x + from.w / 2} ${from.y} C ${from.x + from.w / 2} ${from.y - 40}, ${to.x + to.w / 2} ${to.y - 40}, ${to.x + to.w / 2} ${to.y}`
+    let fromX = from.x + from.w
+    let fromY = from.y + from.h / 2 + dy
+    let toX = to.x
+    let toY = to.y + to.h / 2 + dy
+    /** @type {string} */
+    let path
+    if (from.col === to.col) {
+      const fromRow = nodeRow.get(edge.cited) ?? 0
+      const toRow = nodeRow.get(edge.citing) ?? 0
+      const rowDiff = toRow - fromRow
+      if (Math.abs(rowDiff) === 1) {
+        const dxSlot = slot * PARALLEL_EDGE_OFFSET
+        fromX = from.x + from.w / 2 + dxSlot
+        toX = to.x + to.w / 2 + dxSlot
+        fromY = rowDiff > 0 ? from.y + from.h : from.y
+        toY = rowDiff > 0 ? to.y : to.y + to.h
+        path = `M ${fromX} ${fromY} L ${toX} ${toY}`
+      } else {
+        fromX = from.x + from.w
+        toX = to.x + to.w
+        const bow = Math.min(COL_GAP * 0.78, 22 + Math.max(0, Math.abs(rowDiff) - 1) * 7 + Math.abs(slot) * 6)
+        path = `M ${fromX} ${fromY} C ${fromX + bow} ${fromY}, ${toX + bow} ${toY}, ${toX} ${toY}`
+        width = Math.max(width, fromX + bow + 14)
+      }
+    } else if (from.col < to.col) {
+      const dx = Math.max(36, Math.abs(toX - fromX) * 0.45)
+      path = `M ${fromX} ${fromY} C ${fromX + dx} ${fromY}, ${toX - dx} ${toY}, ${toX} ${toY}`
+    } else {
+      fromX = from.x + from.w / 2
+      fromY = from.y
+      toX = to.x + to.w / 2
+      toY = to.y
+      path = `M ${fromX} ${fromY} C ${fromX} ${fromY - 40}, ${toX} ${toY - 40}, ${toX} ${toY}`
+    }
     const strokeWidth = edge.count
       ? Math.min(4.2, 1.3 + Math.log10(edge.count + 1) * 0.72)
       : edge.kind === 'base' ? 2.2 : 1.4

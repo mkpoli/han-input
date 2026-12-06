@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import graphData from '../data/dictionary-graph.json' with { type: 'json' }
-import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, findCitations, findShuowenEchoes, glossSegments, glyphAtlasCharUrl, glyphAtlasMediaUrl, isSingleHanQuery, parseRawCuts } from '../src/dictionary-trace.js'
+import { buildCharacterTrace, charShardKey, CORPUS_SOURCE_BY_BOOK, findCitations, findShuowenEchoes, glossSegments, glyphAtlasCharUrl, glyphAtlasMediaUrl, isSingleHanQuery, parseRawCuts, parseTraceInput } from '../src/dictionary-trace.js'
 
 const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
 const bookYears = new Map(graph.books.map(b => [b.id, b.year]))
@@ -10,9 +10,17 @@ describe('dictionary-trace pure analysis', () => {
     expect(isSingleHanQuery('平')).toBe(true)
     expect(isSingleHanQuery('𠀀')).toBe(true)
     expect(isSingleHanQuery('豈')).toBe(true)
+    expect(isSingleHanQuery('\u{323B0}')).toBe(true)
     expect(isSingleHanQuery('kangxi')).toBe(false)
     expect(isSingleHanQuery('平商')).toBe(false)
     expect(isSingleHanQuery('')).toBe(false)
+    expect(parseTraceInput('東')).toBe('東')
+    expect(parseTraceInput('U+6771')).toBe('東')
+    expect(parseTraceInput('u+20000')).toBe('𠀀')
+    expect(parseTraceInput('323b0')).toBe('\u{323B0}')
+    expect(parseTraceInput('U+2FFFE')).toBe('')
+    expect(parseTraceInput('2FFFF')).toBe('')
+    expect(parseTraceInput('kangxi')).toBe('')
     expect(charShardKey('平')).toBe('bc')
     expect(charShardKey('𠀀')).toBe('400')
     expect(CORPUS_SOURCE_BY_BOOK.yyp).toBe('hdic')
@@ -104,5 +112,31 @@ describe('dictionary-trace pure analysis', () => {
     expect(trace.witnesses[2].editionCount).toBe(2)
     expect(trace.witnesses[2].cuts[0].headUrl).toBe(`https://glyphatlas.org/atlas/media/${headB}.webp`)
     expect(trace.witnesses[2].cuts[0].contextUrl).toBe(`https://glyphatlas.org/atlas/media/${ctxB}.webp`)
+  })
+
+  test('connects attested and scan-only witnesses with editorial lineage without polluting citation matrix', () => {
+    const head = '9'.repeat(64)
+    const ctx = 'a'.repeat(64)
+    const trace = buildCharacterTrace('東', {
+      guangyun: [['東', '德紅切：春方也說文曰動也']],
+      jiyun: [['卷一', '都籠切許慎説文動也']],
+      leipian: [['卷十七', '得紅切文一']],
+      kangxi: [['卷十四', '唐韻正韻徳紅切集韻都籠切說文動也']],
+      _ga: {
+        zihui: [[head, ctx, 'zihui-hyl', [0.4, 0.3, 0.15, 0.12]]],
+        zhengzitong: [[head, ctx, 'zzt-nlc', [0.4, 0.3, 0.15, 0.12]]],
+      },
+    }, graph)
+
+    expect(trace.edges.some(e => e.cited === 'guangyun' && e.citing === 'jiyun' && e.kind === 'base' && e.tier === 'bibliographic')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'jiyun' && e.citing === 'leipian' && e.kind === 'base')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'zihui' && e.citing === 'zhengzitong' && e.kind === 'base')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'zhengzitong' && e.citing === 'kangxi' && e.kind === 'base')).toBe(true)
+    // Scan-only books joined by lineage appear in the DAG nodes.
+    expect(trace.books.some(b => b.id === 'zihui')).toBe(true)
+    expect(trace.books.some(b => b.id === 'zhengzitong')).toBe(true)
+    // Citation matrix stays strictly scoped to character-attested corpus citations.
+    expect(trace.citingIds).not.toContain('leipian')
+    expect(trace.citedIds).not.toContain('zihui')
   })
 })

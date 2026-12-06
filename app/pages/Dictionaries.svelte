@@ -1,6 +1,6 @@
 <script>
   import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
-  import { FEATURED_TRACE_CHARS, isSingleHanQuery } from '../../src/dictionary-trace.js'
+  import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
   import { dragScroll } from '../lib/drag-scroll.js'
@@ -127,9 +127,9 @@
 
   /** @param {string} ch @returns {boolean} */
   function openCharTrace(ch) {
-    const first = [...ch.trim()][0] ?? ''
-    if (!isSingleHanQuery(first)) return false
-    goDictionaryTrace(first)
+    const picked = parseTraceInput(ch)
+    if (!picked) return false
+    goDictionaryTrace(picked)
     return true
   }
 
@@ -218,7 +218,7 @@
         bind:value={traceInput}
         onkeydown={onTraceKeydown}
         placeholder={t('dictionaries.tracePlaceholder')}
-        maxlength="4"
+        maxlength="12"
       />
       <button type="submit" class="ui-button" data-size="sm">{t('dictionaries.traceGo')}</button>
     </form>
