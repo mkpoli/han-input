@@ -1476,7 +1476,7 @@
   .strip-scan-row { display: flex; align-items: flex-start; gap: 5px; }
   .strip-hw-mini { inline-size: 42px; block-size: 42px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
   .strip-hw-mini img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
-  .strip-ctx-frame { min-inline-size: 96px; min-block-size: 138px; }
+  .strip-ctx-frame:has(img:global([data-load-state]:not([data-load-state='loaded']))) { min-inline-size: 96px; min-block-size: 138px; }
   .strip-ctx-frame img { display: block; max-block-size: 138px; max-inline-size: 158px; inline-size: auto; block-size: auto; }
   img:global([data-load-state='pending']), img:global([data-load-state='loading']), img:global([data-load-state='error']) { opacity: 0; }
   img:global([data-load-state='loaded']) { opacity: 1; transition: opacity 0.16s ease-out; }
@@ -1648,7 +1648,7 @@
   .cut-head-box { inline-size: 72px; block-size: 72px; display: grid; place-items: center; padding: 4px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
   .cut-head-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
   .ctx-frame { position: relative; display: inline-block; line-height: 0; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
-  .cut-ctx-btn .ctx-frame { min-inline-size: 140px; min-block-size: 180px; }
+  .cut-ctx-btn .ctx-frame:has(img:global([data-load-state]:not([data-load-state='loaded']))) { min-inline-size: 140px; min-block-size: 180px; }
   .cut-ctx-btn .ctx-frame img { display: block; max-block-size: 250px; max-inline-size: 320px; inline-size: auto; block-size: auto; }
   .ctx-box { position: absolute; border: 2px solid #c92a2a; background: rgb(201 42 42 / 0.14); border-radius: 2px; pointer-events: none; box-sizing: border-box; }
   .cut-head-btn:hover .cut-head-box, .cut-ctx-btn:hover .ctx-frame { border-color: var(--dg-base); }
