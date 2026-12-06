@@ -39,16 +39,30 @@
     puaRows = []
     slotReadings = []
     if (!shown) return
-    loadPua().then(async pua => {
+    const run = () => {
       if (!active) return
-      puaRows = pua.of(shown)
-      // A private-use character means something in each scheme that has the slot.
-      if (isPuaChar(shown)) {
-        const codes = await loadPuaCodes()
-        if (active) slotReadings = puaReadingsOf(pua, codes, shown)
-      }
-    }).catch(() => {})
-    return () => { active = false }
+      loadPua().then(async pua => {
+        if (!active) return
+        puaRows = pua.of(shown)
+        // A private-use character means something in each scheme that has the slot.
+        if (isPuaChar(shown)) {
+          const codes = await loadPuaCodes()
+          if (active) slotReadings = puaReadingsOf(pua, codes, shown)
+        }
+      }).catch(() => {})
+    }
+    if (isPuaChar(shown)) {
+      run()
+      return () => { active = false }
+    }
+    // Defer the 8 PUA mapping chunks for standard Unicode characters so they do not contend with
+    // the active page's critical data fetches on initial load.
+    if (typeof requestIdleCallback === 'function') {
+      const idleId = requestIdleCallback(run, { timeout: 1200 })
+      return () => { active = false; cancelIdleCallback(idleId) }
+    }
+    const timerId = setTimeout(run, 150)
+    return () => { active = false; clearTimeout(timerId) }
   })
   /** @param {string} code */
   const puaText = code => String.fromCodePoint(parseInt(code.slice(2), 16))
@@ -104,20 +118,34 @@
   /** @type {import('../lib/rcc.js').RccMatch[]} */
   let rccMatches = $state([])
   let filter = $state('')
+  /** Paths of dialect-reading `<details>` branches expanded by the reader; closed branches stay unmounted. */
+  let openBranches = $state(/** @type {Set<string>} */ (new Set()))
+
+  /** @param {string} path @param {boolean} isOpen */
+  function setBranchOpen(path, isOpen) {
+    if (needle !== '') return
+    if (isOpen === openBranches.has(path)) return
+    const next = new Set(openBranches)
+    if (isOpen) next.add(path)
+    else next.delete(path)
+    openBranches = next
+  }
 
   loadMethods().then(list => { methods = list })
   // The card is empty on most page loads, and the variety list is a megabyte; it waits for a
   // character to open.
-  fetch('/data/ids-components.json').then(response => response.ok ? response.json() : { numbers: {}, entities: {} })
+  fetch('/data/ids-components.json', /** @type {RequestInit} */ ({ priority: 'low' }))
+    .then(response => response.ok ? response.json() : { numbers: {}, entities: {} })
     .then(doc => { components = doc }).catch(() => {})
   $effect(() => {
     const at = char
+    openBranches = new Set()
     if (!at) return
-    loadVarieties().then(list => { if (at === char) varieties = list })
+    loadVarieties('low').then(list => { if (at === char) varieties = list })
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })
-    loadVariants().then(found => { if (at === char) variants = characterVariants(at, found) }).catch(() => {})
+    loadVariants('low').then(found => { if (at === char) variants = characterVariants(at, found) }).catch(() => {})
   })
   $effect(() => {
     const at = char
@@ -285,21 +313,28 @@
         <h3 class="ui-label">{t('card.readings', { count: readings.length })}</h3>
         <input class="ui-input" type="search" bind:value={filter} placeholder={t('card.readingsFilter')} aria-label={t('card.readingsFilter')}>
         {#snippet branch(/** @type {import('../lib/classification.js').ReadingNode} */ node)}
-          <details class="branch" open={needle !== ''}>
+          {@const expanded = needle !== '' || openBranches.has(node.path)}
+          <details
+            class="branch"
+            open={expanded}
+            ontoggle={event => setBranchOpen(node.path, /** @type {HTMLDetailsElement} */ (event.currentTarget).open)}
+          >
             <summary><span>{node.name}</span> <span class="ui-count">{node.count}</span></summary>
-            {#if node.rows.length}
-              <dl class="rows">
-                {#each node.rows as row (row.n)}
-                  <div class="row">
-                    <dt><a href={link('v', { method: String(row.n), c: char })} onclick={event => visit(event, 'v', String(row.n))}>{row.name}</a></dt>
-                    <dd class="ui-mono">{row.forms.join(' · ')}</dd>
-                  </div>
-                {/each}
-              </dl>
+            {#if expanded}
+              {#if node.rows.length}
+                <dl class="rows">
+                  {#each node.rows as row (row.n)}
+                    <div class="row">
+                      <dt><a href={link('v', { method: String(row.n), c: char })} onclick={event => visit(event, 'v', String(row.n))}>{row.name}</a></dt>
+                      <dd class="ui-mono">{row.forms.join(' · ')}</dd>
+                    </div>
+                  {/each}
+                </dl>
+              {/if}
+              {#each node.children as child (child.path)}
+                {@render branch(child)}
+              {/each}
             {/if}
-            {#each node.children as child (child.path)}
-              {@render branch(child)}
-            {/each}
           </details>
         {/snippet}
         {#each tree as node (node.path)}

@@ -40,10 +40,86 @@
   let graphPreview = $state(/** @type {{ witness: TraceWitness, cutIdx: number, left: number, top: number } | null} */ (null))
   /** @type {HTMLDivElement | undefined} */
   let previewEl = $state()
+  /** @type {HTMLElement | undefined} */
+  let graphEl = $state()
+  let graphVisible = $state(false)
   /** @type {ReturnType<typeof setTimeout> | null} */
   let previewShowTimer = null
   /** @type {ReturnType<typeof setTimeout> | null} */
   let previewHideTimer = null
+
+  /**
+   * Defer assigning `img.src` until the element enters its scroll container (or viewport) so
+   * off-screen horizontal strip cards and below-the-fold witness cuts do not fire dozens of
+   * competing woodblock-scan requests on initial render.
+   * @param {HTMLImageElement} img
+   * @param {{ src: string, rootSelector?: string, rootMargin?: string, eager?: boolean }} opts
+   */
+  function deferImg(img, opts) {
+    /** @type {IntersectionObserver | null} */
+    let observer = null
+    let current = opts
+
+    const disconnect = () => {
+      if (observer) { observer.disconnect(); observer = null }
+    }
+
+    const load = (/** @type {string} */ url) => {
+      if (!url) {
+        img.removeAttribute('src')
+        img.dataset.loadState = 'empty'
+        return
+      }
+      if (img.getAttribute('src') === url && img.complete && img.naturalWidth > 0) {
+        img.dataset.loadState = 'loaded'
+        return
+      }
+      img.dataset.loadState = 'loading'
+      img.src = url
+    }
+
+    const onLoad = () => { img.dataset.loadState = 'loaded' }
+    const onError = () => { img.dataset.loadState = 'error' }
+    img.addEventListener('load', onLoad)
+    img.addEventListener('error', onError)
+
+    const setup = (/** @type {{ src: string, rootSelector?: string, rootMargin?: string, eager?: boolean }} */ next) => {
+      disconnect()
+      current = next
+      if (!next.src) {
+        img.removeAttribute('src')
+        img.dataset.loadState = 'empty'
+        return
+      }
+      if (next.eager || typeof IntersectionObserver === 'undefined') {
+        load(next.src)
+        return
+      }
+      img.removeAttribute('src')
+      img.dataset.loadState = 'pending'
+      const root = next.rootSelector ? img.closest(next.rootSelector) : null
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          disconnect()
+          load(current.src)
+        }
+      }, { root, rootMargin: next.rootMargin ?? '240px' })
+      observer.observe(img)
+    }
+
+    setup(opts)
+    return {
+      update(/** @type {{ src: string, rootSelector?: string, rootMargin?: string, eager?: boolean }} */ next) {
+        if (next.src === current.src && next.rootSelector === current.rootSelector && next.eager === current.eager) return
+        setup(next)
+      },
+      destroy() {
+        disconnect()
+        img.removeEventListener('load', onLoad)
+        img.removeEventListener('error', onError)
+      },
+    }
+  }
 
   let loadToken = 0
   function loadEntries(/** @type {string} */ target) {
@@ -54,6 +130,7 @@
     witnessFilter = 'all'
     zoom = null
     lightbox = null
+    graphVisible = false
     clearGraphPreview()
     charDictionaryEntries(target).then(found => {
       if (token !== loadToken) return
@@ -65,6 +142,23 @@
       loading = false
     })
   }
+
+  $effect(() => {
+    const el = graphEl
+    if (!el || graphVisible) return
+    if (typeof IntersectionObserver === 'undefined') {
+      graphVisible = true
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        graphVisible = true
+        observer.disconnect()
+      }
+    }, { rootMargin: '140px 0px' })
+    observer.observe(el)
+    return () => observer.disconnect()
+  })
 
   $effect(() => {
     loadEntries(char)
@@ -179,9 +273,15 @@
     (trace?.witnesses ?? []).filter(w => w.book.id === 'shuowen' || w.entries.some(e => e.echoes.length > 0)).length,
   )
 
-  const scanGroups = $derived(
-    (trace?.witnesses ?? []).filter(w => w.cuts.length > 0),
-  )
+  const scanGroups = $derived.by(() => {
+    const groups = (trace?.witnesses ?? []).filter(w => w.cuts.length > 0)
+    let offset = 0
+    return groups.map(witness => {
+      const start = offset
+      offset += witness.cuts.length
+      return { witness, start }
+    })
+  })
 
   const activeLightboxCut = $derived(
     lightbox ? (lightbox.witness.cuts[lightbox.index] ?? lightbox.witness.cuts[0] ?? null) : null,
@@ -532,7 +632,8 @@
           <a class="leg sep atlas-link" href={glyphAtlasCharUrl(trace.char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
         </div>
         <div class="cut-strip" class:entry-mode={stripMode === 'entry'}>
-          {#each scanGroups as w (w.book.id)}
+          {#each scanGroups as group (group.witness.book.id)}
+            {@const w = group.witness}
             <div class="strip-book-group" class:multi={w.cuts.length > 1}>
               <button
                 type="button"
@@ -548,7 +649,9 @@
               </button>
               <div class="strip-group-cuts">
                 {#each w.cuts as cut, cIdx (`strip:${w.book.id}:${cIdx}`)}
+                  {@const flatIdx = group.start + cIdx}
                   {#if stripMode === 'entry'}
+                    {@const eagerEntry = flatIdx < 3}
                     <button
                       type="button"
                       class="strip-ver-card"
@@ -557,11 +660,25 @@
                     >
                       <span class="strip-scan-row">
                         <span class="strip-hw-mini">
-                          <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title}`} loading="lazy" decoding="async" />
+                          <img
+                            use:deferImg={{ src: cut.headUrl, rootSelector: '.cut-strip', rootMargin: '0px 240px', eager: eagerEntry }}
+                            alt={`${trace.char} — ${w.book.title}`}
+                            width="38"
+                            height="38"
+                            loading={eagerEntry ? undefined : 'lazy'}
+                            fetchpriority={eagerEntry ? undefined : 'low'}
+                            decoding="async"
+                          />
                         </span>
                         {#if cut.contextUrl}
                           <span class="ctx-frame strip-ctx-frame">
-                            <img src={cut.contextUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                            <img
+                              use:deferImg={{ src: cut.contextUrl, rootSelector: '.cut-strip', rootMargin: '0px 240px', eager: eagerEntry }}
+                              alt={`${trace.char} — ${w.book.title} (${cut.edition})`}
+                              loading={eagerEntry ? undefined : 'lazy'}
+                              fetchpriority={flatIdx === 0 ? 'high' : eagerEntry ? undefined : 'low'}
+                              decoding="async"
+                            />
                             {#if cut.relBox}
                               <span
                                 class="ctx-box"
@@ -580,6 +697,7 @@
                       {/if}
                     </button>
                   {:else}
+                    {@const eagerHead = flatIdx < 8}
                     <button
                       type="button"
                       class="hw-tile"
@@ -587,7 +705,15 @@
                       onclick={() => openLightbox(w, cIdx)}
                     >
                       <span class="hw-img-box">
-                        <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                        <img
+                          use:deferImg={{ src: cut.headUrl, rootSelector: '.cut-strip', rootMargin: '0px 240px', eager: eagerHead }}
+                          alt={`${trace.char} — ${w.book.title} (${cut.edition})`}
+                          width="46"
+                          height="46"
+                          loading={eagerHead ? undefined : 'lazy'}
+                          fetchpriority={eagerHead ? undefined : 'low'}
+                          decoding="async"
+                        />
                       </span>
                       {#if cut.edition}
                         <span class="hw-ver ui-script">{compactTitle(cut.edition)}</span>
@@ -603,7 +729,7 @@
     {/if}
 
     {#if layout.nodes.length}
-      <section class="graph-shell" aria-label={t('dictionaries.traceDag', { char: trace.char })}>
+      <section class="graph-shell" bind:this={graphEl} aria-label={t('dictionaries.traceDag', { char: trace.char })}>
         <div class="legend">
           <span class="leg"><i class="line quotes"></i>{t('dictionaries.kind.quotes')}</span>
           <span class="leg"><i class="line aligned"></i>{t('dictionaries.kind.aligned')}</span>
@@ -759,14 +885,16 @@
                         }}
                       >
                         <rect class="node-thumb-bg" x={vx} y="40" width={tileW} height="28" rx="4" ry="4" />
-                        <image
-                          href={cut.headUrl}
-                          x={vx + 2}
-                          y="42"
-                          width={tileW - 4}
-                          height="24"
-                          preserveAspectRatio="xMidYMid meet"
-                        />
+                        {#if graphVisible}
+                          <image
+                            href={cut.headUrl}
+                            x={vx + 2}
+                            y="42"
+                            width={tileW - 4}
+                            height="24"
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        {/if}
                       </g>
                     {/each}
                   </g>
@@ -804,14 +932,16 @@
                     </text>
                     {#if witness && hasCut}
                       <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
-                      <image
-                        href={cuts[0].headUrl}
-                        x={node.w - 37}
-                        y="8"
-                        width="29"
-                        height="28"
-                        preserveAspectRatio="xMidYMid meet"
-                      />
+                      {#if graphVisible}
+                        <image
+                          href={cuts[0].headUrl}
+                          x={node.w - 37}
+                          y="8"
+                          width="29"
+                          height="28"
+                          preserveAspectRatio="xMidYMid meet"
+                        />
+                      {/if}
                     {/if}
                   </g>
                 {/if}
@@ -1020,7 +1150,14 @@
                     >
                       <span class="cut-tag">{t('dictionaries.cutHeadword')}</span>
                       <span class="cut-head-box">
-                        <img src={cut.headUrl} alt={`${trace.char} — ${w.book.title}`} loading="lazy" decoding="async" />
+                        <img
+                          use:deferImg={{ src: cut.headUrl, rootMargin: '260px 0px' }}
+                          alt={`${trace.char} — ${w.book.title}`}
+                          width="64"
+                          height="64"
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </span>
                     </button>
 
@@ -1033,7 +1170,12 @@
                       >
                         <span class="cut-tag">{t('dictionaries.cutEntry')}</span>
                         <span class="ctx-frame">
-                          <img src={cut.contextUrl} alt={`${trace.char} — ${w.book.title} (${cut.edition})`} loading="lazy" decoding="async" />
+                          <img
+                            use:deferImg={{ src: cut.contextUrl, rootMargin: '260px 0px' }}
+                            alt={`${trace.char} — ${w.book.title} (${cut.edition})`}
+                            loading="lazy"
+                            decoding="async"
+                          />
                           {#if cut.relBox}
                             <span
                               class="ctx-box"
@@ -1334,7 +1476,11 @@
   .strip-scan-row { display: flex; align-items: flex-start; gap: 5px; }
   .strip-hw-mini { inline-size: 42px; block-size: 42px; flex: none; display: grid; place-items: center; padding: 2px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid color-mix(in srgb, var(--ui-color-border-strong) 55%, transparent); overflow: hidden; }
   .strip-hw-mini img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
+  .strip-ctx-frame { min-inline-size: 96px; min-block-size: 138px; }
   .strip-ctx-frame img { display: block; max-block-size: 138px; max-inline-size: 158px; inline-size: auto; block-size: auto; }
+  img:global([data-load-state='pending']), img:global([data-load-state='loading']), img:global([data-load-state='error']) { opacity: 0; }
+  img:global([data-load-state='loaded']) { opacity: 1; transition: opacity 0.16s ease-out; }
+  .ctx-frame:has(img:global([data-load-state]:not([data-load-state='loaded']))) .ctx-box { opacity: 0; }
   .strip-ver-ed { font-size: 11px; color: var(--ui-color-ink-soft); max-inline-size: 196px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .strip-book-sub { display: inline-flex; align-items: center; gap: 4px; flex: none; }
   .ed-count-pill { padding: 0 5px; border-radius: var(--ui-radius-pill); background: var(--dg-base-soft); color: var(--dg-base); font-size: 10px; font-weight: var(--ui-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.5; }
@@ -1470,7 +1616,7 @@
   .jump-yr { font-family: var(--ui-font-sans); font-size: var(--ui-text-2xs); font-variant-numeric: tabular-nums; color: var(--ui-color-ink-muted); }
 
   .witnesses { display: flex; flex-direction: column; gap: var(--ui-space-md); }
-  .w-card { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; scroll-margin-top: 16px; transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+  .w-card { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; scroll-margin-top: 16px; content-visibility: auto; contain-intrinsic-size: auto none auto 16rem; transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
   .w-card.flash { border-color: var(--dg-base); box-shadow: 0 0 0 2px var(--dg-base-soft); }
   .w-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-sm); padding: var(--ui-space-sm) var(--ui-space-lg); background: var(--ui-color-surface-sunken); border-bottom: 1px solid var(--ui-color-border); }
   .w-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ui-space-sm); }
@@ -1502,6 +1648,7 @@
   .cut-head-box { inline-size: 72px; block-size: 72px; display: grid; place-items: center; padding: 4px; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
   .cut-head-box img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; display: block; }
   .ctx-frame { position: relative; display: inline-block; line-height: 0; border-radius: var(--ui-radius-xs); background: var(--dg-paper); border: 1px solid var(--ui-color-border-strong); overflow: hidden; }
+  .cut-ctx-btn .ctx-frame { min-inline-size: 140px; min-block-size: 180px; }
   .cut-ctx-btn .ctx-frame img { display: block; max-block-size: 250px; max-inline-size: 320px; inline-size: auto; block-size: auto; }
   .ctx-box { position: absolute; border: 2px solid #c92a2a; background: rgb(201 42 42 / 0.14); border-radius: 2px; pointer-events: none; box-sizing: border-box; }
   .cut-head-btn:hover .cut-head-box, .cut-ctx-btn:hover .ctx-frame { border-color: var(--dg-base); }

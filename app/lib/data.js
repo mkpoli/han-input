@@ -5,9 +5,13 @@ import { charShardKey } from '../../src/dictionary-trace.js'
 import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
 
-/** @param {string} path @returns {Promise<string>} empty for a file that does not exist */
-async function readGz(path) {
-  const response = await fetch(`/data/${path}`)
+/** @typedef {'high' | 'low'} FetchPriority */
+
+/** @param {string} path @param {FetchPriority} [priority] @returns {Promise<string>} empty for a file that does not exist */
+async function readGz(path, priority) {
+  /** @type {RequestInit & { priority?: FetchPriority }} */
+  const init = priority ? { priority } : {}
+  const response = await fetch(`/data/${path}`, init)
   // A missing file is answered with the app's own page, so that is what a miss looks like.
   if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) return ''
   if (!response.ok) throw new Error(`Search data unavailable: ${path}`)
@@ -47,7 +51,7 @@ const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
 const readingFile = once(bucket => readGz(`r/${bucket}.gz`))
 const charReadingFile = once(shard => readGz(`y/${shard}.gz`))
-const charDictFile = once(shard => readGz(`q/${shard}.gz`).then(body => (body ? JSON.parse(body) : null)))
+const charDictFile = once(shard => readGz(`q/${shard}.gz`, 'high').then(body => (body ? JSON.parse(body) : null)))
 
 /** @typedef {{ method: string, code: string, chars: string[], exact: boolean, literal: boolean }} CodeHit */
 
@@ -155,8 +159,8 @@ export async function findRun(run) {
 /** @typedef {import('../../src/variants.js').Variants} Variants */
 /** @type {Promise<Variants> | null} */
 let variants = null
-/** Spellings of a part, and the characters Unicode calls the same. @returns {Promise<Variants>} */
-export const loadVariants = () => (variants ??= readGz('variants.json.gz').then(body => body
+/** Spellings of a part, and the characters Unicode calls the same. @param {FetchPriority} [priority] @returns {Promise<Variants>} */
+export const loadVariants = priority => (variants ??= readGz('variants.json.gz', priority).then(body => body
   ? JSON.parse(body)
   : { sources: [], component: {}, character: {} }).catch(error => { variants = null; throw error }))
 
@@ -198,8 +202,8 @@ async function loadTable(path) {
  */
 /** @type {Promise<Variety[]> | null} */
 let varieties = null
-/** Every variety in 漢字音典. @returns {Promise<Variety[]>} */
-export const loadVarieties = () => (varieties ??= fetch('/data/varieties.json').then(response => response.json()))
+/** Every variety in 漢字音典. @param {FetchPriority} [priority] @returns {Promise<Variety[]>} */
+export const loadVarieties = priority => (varieties ??= fetch('/data/varieties.json', /** @type {RequestInit} */ (priority ? { priority } : {})).then(response => response.json()))
 
 /** @typedef {{ n: number, form: string, chars: string[] }} ReadingHit */
 
