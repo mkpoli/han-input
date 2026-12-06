@@ -64,6 +64,13 @@ describe('dictionary-graph dataset integrity', () => {
     expect(haipianBooks.length).toBeGreaterThanOrEqual(25)
     const oiwamotoEdges = graph.edges.filter(edge => edge.sourceId === 'oiwamoto-2004')
     expect(oiwamotoEdges.length).toBeGreaterThanOrEqual(30)
+
+    // 《字彙·凡例》一 (1615): 字宗《正韻》，而增以《說文》，參以《韻會》
+    expect(graph.sources.some(source => source.id === 'zihui-fanli')).toBe(true)
+    const zihuiEdges = graph.edges.filter(edge => edge.citing === 'zihui')
+    expect(zihuiEdges.some(edge => edge.cited === 'hongwu-zhengyun' && edge.kind === 'base' && edge.sourceId === 'zihui-fanli')).toBe(true)
+    expect(zihuiEdges.some(edge => edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
+    expect(zihuiEdges.some(edge => edge.cited === 'yunhui' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
   })
 })
 
