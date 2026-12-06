@@ -118,9 +118,12 @@ describe('dictionary-trace pure analysis', () => {
     const head = '9'.repeat(64)
     const ctx = 'a'.repeat(64)
     const trace = buildCharacterTrace('東', {
+      shuowen: [['卷六上・木部', '動也。從木。官溥說：從日在木中。']],
       guangyun: [['東', '德紅切：春方也說文曰動也']],
       jiyun: [['卷一', '都籠切許慎説文動也']],
       leipian: [['卷十七', '得紅切文一']],
+      yunhui: [['卷一', '德紅切說文動也']],
+      'hongwu-zhengyun': [['卷一', '都籠切說文動也']],
       kangxi: [['卷十四', '唐韻正韻徳紅切集韻都籠切說文動也']],
       _ga: {
         zihui: [[head, ctx, 'zihui-hyl', [0.4, 0.3, 0.15, 0.12]]],
@@ -130,6 +133,9 @@ describe('dictionary-trace pure analysis', () => {
 
     expect(trace.edges.some(e => e.cited === 'guangyun' && e.citing === 'jiyun' && e.kind === 'base' && e.tier === 'bibliographic')).toBe(true)
     expect(trace.edges.some(e => e.cited === 'jiyun' && e.citing === 'leipian' && e.kind === 'base')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'hongwu-zhengyun' && e.citing === 'zihui' && e.kind === 'base' && e.sourceId === 'zihui-fanli')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'shuowen' && e.citing === 'zihui' && e.kind === 'derived' && e.sourceId === 'zihui-fanli')).toBe(true)
+    expect(trace.edges.some(e => e.cited === 'yunhui' && e.citing === 'zihui' && e.kind === 'derived' && e.sourceId === 'zihui-fanli')).toBe(true)
     expect(trace.edges.some(e => e.cited === 'zihui' && e.citing === 'zhengzitong' && e.kind === 'base')).toBe(true)
     expect(trace.edges.some(e => e.cited === 'zhengzitong' && e.citing === 'kangxi' && e.kind === 'base')).toBe(true)
     // Scan-only books joined by lineage appear in the DAG nodes.

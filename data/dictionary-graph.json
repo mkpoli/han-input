@@ -49,6 +49,14 @@
       "note": "東北大学中国語学文学論集 9 (2004): 101–136. Classifies extant Ming Haipian-type dictionaries into four families: 直音系, 篇海系, 心鏡系, and 字海系."
     },
     {
+      "id": "zihui-fanli",
+      "title": "《字彙》凡例",
+      "author": "梅膺祚",
+      "year": 1615,
+      "url": "https://zh.wikisource.org/wiki/%E5%AD%97%E5%BD%99",
+      "note": "凡例一：「字宗《正韻》，已得其概，而增以《說文》，參以《韻會》，皆本經史通俗用者。若《篇海》所輯怪僻之字，悉芟不錄。」"
+    },
+    {
       "id": "kangxi-fanli",
       "title": "《康熙字典》凡例",
       "author": "張玉書・陳廷敬等",
@@ -8489,15 +8497,25 @@
     {
       "citing": "zihui",
       "cited": "hongwu-zhengyun",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
+      "kind": "base",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「字宗《正韻》，已得其概。」Adopts Hongwu Zhengyun as its primary headword base.",
       "tier": "bibliographic"
     },
     {
       "citing": "zihui",
       "cited": "shuowen",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
+      "kind": "derived",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「而增以《說文》。」Supplements headwords and definitions from Shuowen Jiezi.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihui",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「參以《韻會》。」Cross-references Gujin Yunhui Juyao for headwords and readings.",
       "tier": "bibliographic"
     },
     {
