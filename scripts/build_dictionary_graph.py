@@ -378,7 +378,7 @@ BIBLIOGRAPHIC_EDGES = [
 
     # 3. 心鏡系
     {"citing": "hp-aotou-xinjing", "cited": "hp-xinjiao-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "pp. 112–113", "note": "Main dictionary body follows Haipian Zhiyin with topical radical grouping."},
-    {"citing": "hp-aotou-xinjing", "cited": "hongwu-zhengyun", "kind": "quotes", "sourceId": "oiwamoto-2004", "page": "p. 113", "note": "Upper-register Yunlü section abridges Hongwu Zhengyun with direct-sound glosses."},
+    {"citing": "hp-aotou-xinjing", "cited": "hongwu-zhengyun", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 113", "note": "上層《韻律》節錄《洪武正韻》（76韻）義訓改附直音，與下層《海篇直音》正文分層並列。Upper-register Yunlü section abridges Hongwu Zhengyun (76 rhymes) with direct-sound glosses, independent of the lower-register Haipian Zhiyin body."},
     {"citing": "hp-taigu-daquan", "cited": "hp-aotou-xinjing", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 116–117", "note": "Difficult-character glosses and topical structure follow Haipian Xinjing."},
     {"citing": "hp-yunhai-quanshu", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "pp. 117–118", "note": "Phonological hand-charts match Ming Wuyin Pianhai appendix directly."},
     {"citing": "hp-daban-xinjing", "cited": "hp-aotou-xinjing", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 115", "note": "Expands Aotou Haipian Xinjing with an added introductory juan."},

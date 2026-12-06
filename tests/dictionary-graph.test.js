@@ -71,6 +71,9 @@ describe('dictionary-graph dataset integrity', () => {
     expect(zihuiEdges.some(edge => edge.cited === 'hongwu-zhengyun' && edge.kind === 'base' && edge.sourceId === 'zihui-fanli')).toBe(true)
     expect(zihuiEdges.some(edge => edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
     expect(zihuiEdges.some(edge => edge.cited === 'yunhui' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
+
+    // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
+    expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
   })
 })
 
