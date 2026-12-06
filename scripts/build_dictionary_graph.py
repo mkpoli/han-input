@@ -27,6 +27,7 @@ import math
 import os
 import re
 import sqlite3
+import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -847,6 +848,19 @@ MEDIA_SHA_RE = re.compile(r"^/atlas/media/([0-9a-f]{64})\.webp$")
 
 HUMAN_REVIEW_STATES = frozenset({"human", "approved", "verified"})
 REJECTED_UNIT_LABELS = frozenset({"backfilled headword candidate", "unaligned headword candidate"})
+# Editions whose upper page margin carries a separate header register (e.g. Small Seal headwords in kangxi-zidian-nlk2).
+TOP_MARGIN_MIN_Y_RATIO: dict[str, float] = {
+    "kangxi-zidian-nlk2": 0.20,
+}
+
+PAGE_NUM_RE = re.compile(r":(\d+)$")
+SEQ_PATTERNS = (
+    (re.compile(r"^kx-(\d+)-(\d+)$"), lambda m: ("kx", (int(m.group(1)), int(m.group(2))))),
+    (re.compile(r"^v(\d+)-(\d+)$"), lambda m: (f"v{m.group(1)}", int(m.group(2)))),
+    (re.compile(r"^w(\d+)([ab])(\d+)$"), lambda m: ("w", (int(m.group(1)), 0 if m.group(2) == "a" else 1, int(m.group(3))))),
+    (re.compile(r"^([a-z])(\d+)([ab])(\d+)$"), lambda m: (m.group(1), (int(m.group(2)), 0 if m.group(3) == "a" else 1, int(m.group(4))))),
+    (re.compile(r"^(\d+)-(\d+)$"), lambda m: ("n", (int(m.group(1)), int(m.group(2))))),
+)
 
 DEFAULT_MIN_SIMILARITY = 0.50
 DEFAULT_MIN_POSTERIOR = 0.50
@@ -864,6 +878,8 @@ class UnitQuality:
     label: str
     active: bool
     human_verified: bool
+    page_jump: bool = False
+    header_register: bool = False
 
 
 @dataclass(frozen=True)
@@ -872,6 +888,62 @@ class ClassifierScore:
     top_class: str
     top_prob: float
     top_in_family: bool
+    family_in_classifier: bool = True
+
+
+def detect_page_jumps(
+    rows: list[tuple[str, str | None, bool]],
+    window_radius: int = 15,
+    min_volume_units: int = 20,
+) -> set[str]:
+    """Flag active units whose matched page number jumps far outside their local sequential neighborhood."""
+    by_vol: dict[str, list[tuple[object, int, str]]] = defaultdict(list)
+    for uid, pid, active in rows:
+        if not active or not uid or not pid:
+            continue
+        m_pg = PAGE_NUM_RE.search(str(pid))
+        if not m_pg:
+            continue
+        parts = str(uid).split(":")
+        if len(parts) < 2:
+            continue
+        eid = parts[1]
+        for pat, fn in SEQ_PATTERNS:
+            mm = pat.match(eid)
+            if mm:
+                vk, ek = fn(mm)
+                by_vol[vk].append((ek, int(m_pg.group(1)), uid))
+                break
+
+    flagged: set[str] = set()
+    for items in by_vol.values():
+        if len(items) < min_volume_units:
+            continue
+        items.sort(key=lambda t: t[0])
+        pgs = [t[1] for t in items]
+        sorted_pgs = sorted(pgs)
+        n = len(pgs)
+        # Use 5th-95th percentile span so isolated appendix outliers cannot inflate their own threshold.
+        robust_span = sorted_pgs[int(0.95 * (n - 1))] - sorted_pgs[int(0.05 * (n - 1))]
+        thresh = max(15, min(120, int(robust_span * 0.08)))
+        for i, (_, pg, uid) in enumerate(items):
+            left = pgs[max(0, i - window_radius):i]
+            right = pgs[i + 1:min(n, i + window_radius + 1)]
+            if left and right:
+                lo_ref = min(statistics.median(left), statistics.median(right))
+                hi_ref = max(statistics.median(left), statistics.median(right))
+                if pg < lo_ref - thresh or pg > hi_ref + thresh:
+                    flagged.add(uid)
+            elif right:
+                # Sequence start: compare against earliest right-hand neighbors so monotonic starts aren't flagged.
+                ref = min(right[:min(3, len(right))])
+                if abs(pg - ref) > thresh:
+                    flagged.add(uid)
+            elif left:
+                ref = max(left[-min(3, len(left)):])
+                if abs(pg - ref) > thresh:
+                    flagged.add(uid)
+    return flagged
 
 
 def _coerce_finite_float(value: object) -> float | None:
@@ -887,7 +959,7 @@ def _coerce_finite_float(value: object) -> float | None:
 def load_glyph_atlas_unit_quality(
     work_dir: Path,
 ) -> tuple[dict[tuple[str, str], UnitQuality], set[str], set[str]]:
-    """Load per-unit alignment scores and active/review flags from work/<edition>/units.parquet."""
+    """Load per-unit alignment scores, page-order monotonicity, header masks, and review flags from units.parquet."""
     import pyarrow.parquet as pq
 
     quality_by_unit: dict[tuple[str, str], UnitQuality] = {}
@@ -900,16 +972,36 @@ def load_glyph_atlas_unit_quality(
             continue
         editions_with_parquet.add(ed_prefix)
         schema_names = set(pq.read_schema(pq_path).names)
-        wanted = [c for c in ("id", "active", "review", "meta") if c in schema_names]
+        min_y_ratio = TOP_MARGIN_MIN_Y_RATIO.get(ed_prefix)
+        page_heights: dict[str, float] = {}
+        if min_y_ratio is not None:
+            pages_path = work_dir / ed_prefix / "pages.parquet"
+            if pages_path.is_file():
+                pschema = set(pq.read_schema(pages_path).names)
+                if "id" in pschema and "height" in pschema:
+                    pt = pq.read_table(pages_path, columns=["id", "height"])
+                    for pid, ph in zip(pt["id"].to_pylist(), pt["height"].to_pylist()):
+                        h_val = _coerce_finite_float(ph)
+                        if pid and h_val and h_val > 0:
+                            page_heights[pid] = h_val
+
+        wanted = [c for c in ("id", "page_id", "active", "review", "meta", "box") if c in schema_names]
         if "id" not in wanted:
             continue
         table = pq.read_table(pq_path, columns=wanted)
         ids = table["id"].to_pylist()
+        page_ids = table["page_id"].to_pylist() if "page_id" in wanted else [None] * len(ids)
         actives = table["active"].to_pylist() if "active" in wanted else [True] * len(ids)
         reviews = table["review"].to_pylist() if "review" in wanted else [None] * len(ids)
         metas = table["meta"].to_pylist() if "meta" in wanted else [None] * len(ids)
+        boxes = table["box"].to_pylist() if ("box" in wanted and min_y_ratio is not None) else [None] * len(ids)
+
+        jump_uids = detect_page_jumps(
+            [(uid, pid, True if active is None else bool(active)) for uid, pid, active in zip(ids, page_ids, actives)]
+        )
+
         has_sim = False
-        for uid, active, review, raw_meta in zip(ids, actives, reviews, metas):
+        for uid, pid, active, review, raw_meta, box in zip(ids, page_ids, actives, reviews, metas, boxes):
             if not uid:
                 continue
             meta: dict = {}
@@ -929,12 +1021,19 @@ def load_glyph_atlas_unit_quality(
             label = meta.get("label") if isinstance(meta.get("label"), str) else ""
             is_active = True if active is None else bool(active)
             is_human = isinstance(review, str) and review.strip().lower() in HUMAN_REVIEW_STATES
+            in_header = False
+            if min_y_ratio is not None and isinstance(box, dict) and pid in page_heights:
+                by = _coerce_finite_float(box.get("y"))
+                if by is not None and by / page_heights[pid] < min_y_ratio:
+                    in_header = True
             quality_by_unit[(ed_prefix, uid)] = UnitQuality(
                 similarity=sim,
                 posterior=post,
                 label=label,
                 active=is_active,
                 human_verified=is_human,
+                page_jump=(uid in jump_uids),
+                header_register=in_header,
             )
         if has_sim:
             editions_with_similarity.add(ed_prefix)
@@ -962,10 +1061,14 @@ def should_keep_cut(
     if quality is not None:
         if not quality.active or quality.label in REJECTED_UNIT_LABELS:
             return False, "inactive_or_backfill"
+        if quality.header_register:
+            return False, "header_register"
+        if quality.page_jump:
+            return False, "page_jump"
 
     # Unit absent from a similarity-scored edition's active units.parquet (pruned/stale pack row).
     if edition_has_similarity and quality is None:
-        if clf_score is not None:
+        if clf_score is not None and clf_score.family_in_classifier:
             if clf_score.family_prob >= min_classifier_prob:
                 return True, "classifier_rescued_pruned"
             return False, "classifier_rejected_pruned"
@@ -977,7 +1080,7 @@ def should_keep_cut(
     if sim is not None:
         effective_ceiling = max(classifier_sim_ceiling, min_similarity)
         if sim < effective_ceiling:
-            if clf_score is not None:
+            if clf_score is not None and clf_score.family_in_classifier:
                 if clf_score.family_prob >= min_classifier_prob:
                     return True, "classifier_rescued_low_sim"
                 return False, "classifier_rejected_low_sim"
@@ -991,6 +1094,7 @@ def should_keep_cut(
             return False, "low_posterior"
         if (
             clf_score is not None
+            and clf_score.family_in_classifier
             and clf_score.family_prob < contradiction_max_prob
             and not clf_score.top_in_family
             and clf_score.top_class != "other"
@@ -1002,6 +1106,7 @@ def should_keep_cut(
     # No template similarity score (e.g. OCR-aligned editions or quality metadata unavailable).
     if (
         clf_score is not None
+        and clf_score.family_in_classifier
         and clf_score.family_prob < contradiction_max_prob
         and not clf_score.top_in_family
         and clf_score.top_class != "other"
@@ -1024,7 +1129,7 @@ def cut_candidate_sort_key(
     """Rank candidates within a book: canonical edition first, then highest visual/alignment confidence."""
     is_human = human_verified or (quality is not None and quality.human_verified)
     sim_val = quality.similarity if (quality is not None and quality.similarity is not None) else -1.0
-    clf_val = clf_score.family_prob if clf_score is not None else -1.0
+    clf_val = clf_score.family_prob if (clf_score is not None and clf_score.family_in_classifier) else -1.0
     post_val = quality.posterior if (quality is not None and quality.posterior is not None) else -1.0
     return (
         prio,
@@ -1194,15 +1299,18 @@ def _score_crops_with_onnx(
             top_p = float(row[ti])
             for fam in sha_to_expected_families[sha]:
                 fam_prob = 0.0
+                in_clf = False
                 for cp in fam:
                     ci = class_to_idx.get(cp)
                     if ci is not None:
+                        in_clf = True
                         fam_prob += float(row[ci])
                 scores[(sha, fam)] = ClassifierScore(
                     family_prob=fam_prob,
                     top_class=top_cls,
                     top_prob=top_p,
                     top_in_family=(top_cls in fam),
+                    family_in_classifier=in_clf,
                 )
         batch_shas.clear()
         batch_tensors.clear()
@@ -1408,9 +1516,15 @@ def extract_glyph_atlas_cuts(
                         (ch, book_id, ed_prefix, ed_code, prio, ctx_rank, human_verified, quality, expected_family, entry)
                     )
 
-                    # Request classifier verification only for non-human, active cuts whose variant family intersects classifier classes.
+                    # Request classifier verification only for active, non-human, structurally valid cuts
+                    # whose expected variant family intersects the classifier's trained classes.
                     if classifier_class_set and not (human_verified or (quality is not None and quality.human_verified)):
-                        if quality is not None and (not quality.active or quality.label in REJECTED_UNIT_LABELS):
+                        if quality is not None and (
+                            not quality.active
+                            or quality.page_jump
+                            or quality.header_register
+                            or quality.label in REJECTED_UNIT_LABELS
+                        ):
                             continue
                         sim = quality.similarity if quality is not None else None
                         effective_contradiction_ceiling = max(classifier_contradiction_ceiling, min_similarity)
