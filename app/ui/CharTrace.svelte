@@ -1,6 +1,6 @@
 <script>
   import { edgeKey, layoutGraph } from '../../src/dictionary-graph.js'
-  import { buildCharacterTrace, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, glossSegments, glyphAtlasCharUrl, isSingleHanQuery } from '../../src/dictionary-trace.js'
+  import { buildCharacterTrace, CORPUS_SOURCE_BY_BOOK, FEATURED_TRACE_CHARS, glossSegments, glyphAtlasCharUrl, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { dragScroll } from '../lib/drag-scroll.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -233,11 +233,24 @@
     return set
   })
 
+  const directEdgeCount = $derived(
+    (trace?.edges ?? []).filter(edge => edge.tier === 'corpus').length,
+  )
+  const hasLineageEdges = $derived(
+    (trace?.edges ?? []).some(edge => edge.tier === 'bibliographic'),
+  )
+  const charCode = $derived.by(() => {
+    const cp = char.codePointAt(0)
+    return cp === undefined ? '' : `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`
+  })
+
   const matrixLookup = $derived.by(() => {
     /** @type {Map<string, import('../../src/dictionary-graph.js').GraphEdge>} */
     const map = new Map()
     if (!trace) return map
-    for (const edge of trace.edges) map.set(`${edge.citing}|${edge.cited}`, edge)
+    for (const edge of trace.edges) {
+      if (edge.tier === 'corpus') map.set(`${edge.citing}|${edge.cited}`, edge)
+    }
     return map
   })
 
@@ -246,6 +259,7 @@
     const map = new Map()
     if (!trace) return map
     for (const edge of trace.edges) {
+      if (edge.tier !== 'corpus') continue
       const list = map.get(edge.cited) ?? []
       list.push(edge)
       map.set(edge.cited, list)
@@ -258,6 +272,7 @@
     const map = new Map()
     if (!trace) return map
     for (const edge of trace.edges) {
+      if (edge.tier !== 'corpus') continue
       const list = map.get(edge.citing) ?? []
       list.push(edge)
       map.set(edge.citing, list)
@@ -503,11 +518,10 @@
   /** @param {SubmitEvent} event */
   function submitChar(event) {
     event.preventDefault()
-    const trimmed = charInput.trim()
-    const first = [...trimmed][0] ?? ''
-    if (isSingleHanQuery(first)) {
+    const picked = parseTraceInput(charInput)
+    if (picked) {
       charInput = ''
-      onselectchar(first)
+      onselectchar(picked)
     }
   }
 
@@ -535,7 +549,7 @@
         bind:value={charInput}
         onkeydown={onCharKeydown}
         placeholder={t('dictionaries.tracePlaceholder')}
-        maxlength="4"
+        maxlength="12"
       />
       <button type="submit" class="ui-button" data-size="sm">{t('dictionaries.traceGo')}</button>
     </form>
@@ -579,7 +593,16 @@
       <button type="button" class="ui-button" data-size="sm" onclick={() => loadEntries(char)}>{t('dictionaries.retry')}</button>
     </p>
   {:else if !trace || !trace.witnesses.length}
-    <p class="ui-hint">{t('dictionaries.traceEmpty', { char })}</p>
+    <section class="hero" aria-label={char}>
+      <div class="hero-glyph ui-script" lang="und-Hani">{char}</div>
+      <div class="hero-meta">
+        <div class="hero-chips">
+          <h1 class="ui-mono code">{charCode}</h1>
+          <a class="atlas-link" href={glyphAtlasCharUrl(char)} target="_blank" rel="noopener noreferrer">{t('dictionaries.cutOpenAtlas')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="ui-hint">{t('dictionaries.traceEmpty', { char })}</p>
+      </div>
+    </section>
   {:else}
     <section class="hero" aria-label={char}>
       <div class="hero-glyph ui-script" lang="und-Hani">{trace.char}</div>
@@ -590,8 +613,8 @@
             <span class="meta-pill strong">{t('dictionaries.traceAttested', { count: trace.witnesses.filter(w => w.entries.length > 0).length })}</span>
             <span class="meta-pill">{t('dictionaries.entries', { count: trace.totalEntries.toLocaleString() })}</span>
           {/if}
-          {#if trace.edges.length > 0}
-            <span class="meta-pill">{t('dictionaries.traceLinks', { count: trace.edges.length })}</span>
+          {#if directEdgeCount > 0}
+            <span class="meta-pill">{t('dictionaries.traceLinks', { count: directEdgeCount })}</span>
           {/if}
           {#if trace.echoBookCount > 0}
             <span class="meta-pill echo-chip">{t('dictionaries.traceEchoCount', { count: trace.echoBookCount })}</span>
@@ -733,6 +756,9 @@
         <div class="legend">
           <span class="leg"><i class="line quotes"></i>{t('dictionaries.kind.quotes')}</span>
           <span class="leg"><i class="line aligned"></i>{t('dictionaries.kind.aligned')}</span>
+          {#if hasLineageEdges}
+            <span class="leg"><i class="line base"></i>{t('dictionaries.kind.base')}</span>
+          {/if}
           <span class="leg"><i class="box cited-only"></i>{t('dictionaries.traceCitedOnly')}</span>
           <span class="leg sep">{t('dictionaries.flow')}</span>
           <div class="zoom-bar" role="group" aria-label={t('dictionaries.zoomFit')}>
@@ -795,7 +821,7 @@
                   stroke-width={hit ? 2.6 : 1.7}
                   marker-end="url(#ct-arrow)"
                 >
-                  <title>{bookById.get(item.edge.citing)?.title ?? item.edge.citing} ← {bookById.get(item.edge.cited)?.title ?? item.edge.cited}</title>
+                  <title>{bookById.get(item.edge.citing)?.title ?? item.edge.citing} ← {bookById.get(item.edge.cited)?.title ?? item.edge.cited} ({t(`dictionaries.kind.${item.edge.kind}`)})</title>
                 </path>
               {/each}
             </g>
@@ -846,7 +872,7 @@
                       <rect width={node.w} height={node.h} rx="6" ry="6" />
                       <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, 10)}</text>
                       <text class="node-meta" x="10" y="33">
-                        {formatYear(node.book.year)} · {entryCnt}{edCnt > 1 ? ` · ${t('dictionaries.cutEditions', { count: edCnt })}` : ''}
+                        {formatYear(node.book.year)}{entryCnt > 0 ? ` · ${entryCnt}` : ''}{edCnt > 1 ? ` · ${t('dictionaries.cutEditions', { count: edCnt })}` : ''}
                       </text>
                     </g>
                     {#each cuts.slice(0, 5) as cut, cIdx (`node-ver:${node.book.id}:${cIdx}`)}
@@ -928,7 +954,7 @@
                     <rect width={node.w} height={node.h} rx="6" ry="6" />
                     <text class="node-title ui-script" x="10" y="18">{shortTitle(node.book.title, hasCut ? 7 : 10)}</text>
                     <text class="node-meta" x="10" y="33">
-                      {formatYear(node.book.year)}{attested ? ` · ${entryCnt}` : ` · ${t('dictionaries.traceCitedTag')}`}
+                      {formatYear(node.book.year)}{entryCnt > 0 ? ` · ${entryCnt}` : attested ? '' : ` · ${t('dictionaries.traceCitedTag')}`}
                     </text>
                     {#if witness && hasCut}
                       <rect class="node-thumb-bg" x={node.w - 39} y="6" width="33" height="32" rx="4" ry="4" />
@@ -1498,6 +1524,7 @@
   .leg.sep { margin-inline-start: auto; }
   .line { display: inline-block; inline-size: 16px; block-size: 0; border-block-start: 2px solid var(--ui-color-accent); }
   .line.aligned { border-block-start-style: dotted; border-color: var(--dg-base); }
+  .line.base { border-block-start-style: dashed; border-color: var(--dg-base); }
   .box.cited-only { display: inline-block; inline-size: 12px; block-size: 12px; border: 1.5px dashed var(--dg-echo-border); border-radius: 3px; }
 
   .zoom-bar { display: inline-flex; align-items: center; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); overflow: hidden; }
@@ -1513,6 +1540,8 @@
   .col-label { fill: var(--ui-color-ink-muted); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .edge { fill: none; stroke: var(--ui-color-accent); opacity: 0.65; transition: opacity var(--ui-duration-fast) var(--ui-ease); }
   .edge.kind-aligned { stroke: var(--dg-base); stroke-dasharray: 2 3; opacity: 0.8; }
+  .edge.kind-base { stroke: var(--dg-base); stroke-dasharray: 5 3; opacity: 0.72; }
+  .edge.kind-derived { stroke: var(--ui-color-ink-muted); stroke-dasharray: 3 3; opacity: 0.6; }
   .edge.hi { opacity: 1; }
   .edge.dim { opacity: 0.1; }
 

@@ -199,8 +199,9 @@ const termPat = term => (term === '切韻' || term === '切韵' ? `${escRe(term)
 const BOOK_BRACKET_RE = /《([^《》]{1,18})》/gu
 const UNPUNCT_RE = new RegExp(UNPUNCT_TERMS.map(termPat).join('|'), 'gu')
 const EXPLICIT_UNPUNCT_RE = new RegExp(`(${UNPUNCT_TERMS.map(termPat).join('|')})[：:曰云]`, 'gu')
-const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{323af}]/u
-const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{323af}]$/u
+const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{3347f}]/u
+const SINGLE_HAN_RE = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{3347f}]$/u
+const CODEPOINT_RE = /^(?:u\+)?([0-9a-f]{4,5})$/i
 const ECHO_PUNCT_RE = /[，。、；：「」『』（）\s]/u
 
 /** Featured characters attested across all 16 open classical corpora (100–1716 CE) plus high-interest examples. */
@@ -208,6 +209,26 @@ export const FEATURED_TRACE_CHARS = /** @type {const} */ (['平', '商', '器', 
 
 /** True when a route query string names a single CJK ideograph to trace. @param {string} q */
 export const isSingleHanQuery = q => SINGLE_HAN_RE.test((q ?? '').trim())
+
+/**
+ * Parse a user trace input containing either a Han character or a Unicode code point (`U+6771`, `20000`).
+ * @param {string} input
+ * @returns {string} single Han character, or empty string if invalid
+ */
+export function parseTraceInput(input) {
+  const trimmed = (input ?? '').trim()
+  if (!trimmed) return ''
+  const cpMatch = trimmed.match(CODEPOINT_RE)
+  if (cpMatch) {
+    const code = Number.parseInt(cpMatch[1], 16)
+    if (code <= 0x10FFFF) {
+      const ch = String.fromCodePoint(code)
+      if (SINGLE_HAN_RE.test(ch)) return ch
+    }
+  }
+  const first = [...trimmed][0] ?? ''
+  return SINGLE_HAN_RE.test(first) ? first : ''
+}
 
 /** Gzip shard key (`hex(codepoint >> 7)`) shared with `scripts/build_dictionary_graph.py`. @param {string} char */
 export function charShardKey(char) {
@@ -458,14 +479,42 @@ export function buildCharacterTrace(char, rawByBook, graph) {
     witnesses.push({ book, entries, cuts, editionCount })
   }
 
+  // Connect attested books (including scan-only witnesses) with attested book-level editorial
+  // lineage (`base` / `derived`) from the master graph, without duplicating direct corpus edges.
+  const pairSeen = new Set(edges.map(e => `${e.citing}<-${e.cited}`))
+  const candidateIds = new Set([...involvedIds, ...attestedIds])
+  for (const ge of graph.edges) {
+    if (ge.kind !== 'base' && ge.kind !== 'derived') continue
+    if (!candidateIds.has(ge.cited) || !candidateIds.has(ge.citing)) continue
+    const pairKey = `${ge.citing}<-${ge.cited}`
+    if (pairSeen.has(pairKey)) continue
+    const k = `${pairKey}:${ge.kind}`
+    if (edgeSeen.has(k)) continue
+    edgeSeen.add(k)
+    pairSeen.add(pairKey)
+    edges.push({
+      citing: ge.citing,
+      cited: ge.cited,
+      kind: ge.kind,
+      tier: 'bibliographic',
+      sourceId: ge.sourceId,
+      note: ge.note,
+    })
+    involvedIds.add(ge.cited)
+    involvedIds.add(ge.citing)
+  }
+
   const books = [...involvedIds]
     .map(id => bookById.get(id))
     .filter(/** @returns {b is GraphBook} */ b => Boolean(b))
     .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.id.localeCompare(b.id))
 
-  const citingIds = [...new Set(edges.map(e => e.citing))]
+  // Citation matrix tracks character-attested corpus edges (`quotes` / `aligned`), keeping
+  // bibliographic editorial lineage separate from character-level quotation claims.
+  const corpusEdges = edges.filter(e => e.tier === 'corpus')
+  const citingIds = [...new Set(corpusEdges.map(e => e.citing))]
     .sort((a, b) => (bookYears.get(a) ?? 9999) - (bookYears.get(b) ?? 9999) || a.localeCompare(b))
-  const citedIds = [...new Set(edges.map(e => e.cited))]
+  const citedIds = [...new Set(corpusEdges.map(e => e.cited))]
     .sort((a, b) => (bookYears.get(a) ?? 9999) - (bookYears.get(b) ?? 9999) || a.localeCompare(b))
 
   const echoBookCount = witnesses.filter(w => w.book.id !== 'shuowen' && w.entries.some(e => e.echoes.length > 0)).length

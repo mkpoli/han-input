@@ -111,6 +111,35 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(laid.edges[0].fromY).not.toBe(laid.edges[1].fromY)
   })
 
+  test('routes same-column edges cleanly via vertical connectors and right-gutter arcs', () => {
+    /** @type {import('../src/dictionary-graph.js').GraphBook[]} */
+    const cycleBooks = [
+      { id: 'a', title: 'Book A', year: 1000, period: 'Song', family: 'song-liao-jin' },
+      { id: 'b', title: 'Book B', year: 1001, period: 'Song', family: 'song-liao-jin' },
+      { id: 'c', title: 'Book C', year: 1002, period: 'Song', family: 'song-liao-jin' },
+    ]
+    // Mutual cycle forces all three nodes into column 0, exercising both adjacent (a->b) and non-adjacent (a->c) same-column routing.
+    /** @type {import('../src/dictionary-graph.js').GraphEdge[]} */
+    const cycleEdges = [
+      { cited: 'a', citing: 'b', kind: 'aligned', tier: 'corpus', sourceId: 'hdic' },
+      { cited: 'b', citing: 'c', kind: 'aligned', tier: 'corpus', sourceId: 'hdic' },
+      { cited: 'c', citing: 'a', kind: 'aligned', tier: 'corpus', sourceId: 'hdic' },
+    ]
+    const laid = layoutGraph(cycleBooks, cycleEdges)
+    expect(laid.nodes.every(n => n.col === 0)).toBe(true)
+    const ab = laid.edges.find(e => e.edge.cited === 'a' && e.edge.citing === 'b')
+    const ca = laid.edges.find(e => e.edge.cited === 'c' && e.edge.citing === 'a')
+    expect(ab).toBeDefined()
+    expect(ca).toBeDefined()
+    // Adjacent same-column edge connects bottom-center to top-center vertically.
+    expect(ab?.path).toMatch(/^M \S+ \S+ L \S+ \S+$/)
+    expect(ab?.fromX).toBe(ab?.toX)
+    // Non-adjacent same-column edge routes via right-gutter cubic arc and expands canvas width.
+    expect(ca?.path).toMatch(/^M \S+ \S+ C /)
+    expect(ca?.fromX).toBe(ca?.toX)
+    expect(laid.width).toBeGreaterThan(204)
+  })
+
   test('returns upstream and downstream relations and deterministic left-to-right layout', () => {
     const rel = bookRelations(graph, 'guangyun')
     expect(rel.upstream.some(item => item.book.id === 'shuowen')).toBe(true)
