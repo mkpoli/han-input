@@ -8,7 +8,7 @@
 // database unpacked from 漢字音典's APK and the privately supplied frequency table. The data is about
 // 300 MB and comes from files that are not in the repository, which is why this runs where the
 // cache is and not in CI.
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -175,6 +175,25 @@ function run(command, args) {
   const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
+
+/** @param {Array<[string, string[]]>} commands */
+async function runParallel(commands) {
+  const results = await Promise.all(commands.map(([command, args]) => new Promise(resolve => {
+    console.log(`\n$ ${command} ${args.join(' ')}`)
+    const child = spawn(command, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] })
+    let out = ''
+    child.stdout.on('data', chunk => { out += chunk })
+    child.stderr.on('data', chunk => { out += chunk })
+    child.on('close', code => resolve({ command, args, code: code ?? 1, out }))
+  })))
+  for (const res of results) {
+    if (res.code !== 0) {
+      if (res.out) process.stderr.write(res.out)
+      console.error(`\ndeploy stopped: ${res.command} ${res.args.join(' ')} failed`)
+      process.exit(res.code)
+    }
+  }
+}
 const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trimEnd()
 
 if (import.meta.main) {
@@ -190,10 +209,12 @@ if (import.meta.main) {
   if (problem) console.log(`not uploadable as it stands: ${problem}`)
 
   run('bun', ['install', '--frozen-lockfile'])
-  // The slowest test runs close to bun's five seconds on a busy machine; a deploy waits for it.
-  run('bun', ['run', 'test', '--timeout', '60000'])
-  run('bun', ['run', 'check'])
-  run('bun', ['run', 'i18n'])
+  // Run unit tests, type/Svelte checks, and i18n checks concurrently.
+  await runParallel([
+    ['bun', ['run', 'test', '--timeout', '60000']],
+    ['bun', ['run', 'check']],
+    ['bun', ['run', 'i18n']],
+  ])
 
   // Build static data once per input digest and keep it out of app/public/data during `vite build`
   // so Vite does not copy ~330 MB of static shards on every build; hardlink directly into dist/data.
