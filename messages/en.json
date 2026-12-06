@@ -493,5 +493,6 @@
   "seal.colChar": "Character",
   "seal.loading": "Loading Small Seal table…",
   "seal.unavailable": "Small Seal cut data is not built in this environment.",
-  "seal.empty": "No matching Small Seal characters."
+  "seal.empty": "No matching Small Seal characters.",
+  "seal.variantHit": "Variant"
 }

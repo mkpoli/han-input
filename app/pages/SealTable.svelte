@@ -9,6 +9,7 @@
     SEAL_CUT_EDITIONS,
     filterSealRows,
     sealSheetUrl,
+    variantPeersOf,
   } from '../../src/seal-cuts.js'
 
   const CHUNK = 60
@@ -56,6 +57,7 @@
   const filtered = $derived(
     index ? filterSealRows(index, { query, radicalIdx, coverage }) : [],
   )
+  const queryPeers = $derived(index && query.trim() ? variantPeersOf(index, query) : new Set())
 
   const visibleRows = $derived(filtered.slice(0, rendered))
   const colCount = $derived(index?.cols ?? SEAL_CUT_EDITIONS.length)
@@ -194,7 +196,12 @@
             >
               <th scope="row">
                 <span class="row-cp ui-mono">U+{rec.cp}</span>
-                <span class="row-han" lang="zh-Hant">{rec.han || '—'}</span>
+                <span class="row-han" lang="zh-Hant">
+                  {rec.han || '—'}
+                  {#if query.trim() && queryPeers.has(rec.han) && !rec.han.includes(query.trim())}
+                    <span class="var-badge">{t('seal.variantHit')}</span>
+                  {/if}
+                </span>
                 {#if rad}
                   <span class="row-rad">{rad.num}. {rad.han}</span>
                 {/if}
@@ -404,10 +411,21 @@
     color: var(--ui-color-ink-muted);
   }
   .row-han {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.2;
+  }
+  .var-badge {
+    font-size: 0.62rem;
+    font-weight: 500;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--ui-color-border);
+    color: var(--ui-color-ink-muted);
+    background: var(--ui-color-canvas);
   }
   .row-rad {
     display: block;
