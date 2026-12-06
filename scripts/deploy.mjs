@@ -1,14 +1,12 @@
 // Deploys the site: a clean build of merged main, uploaded with wrangler.
-//   bun run deploy                 build the site (reusing cached data when inputs match), then upload
+//   bun run deploy                 build the site (syncing R2 data only when inputs change), then upload
 //   bun run deploy --dry-run       build, and let wrangler check the upload without making it
-//   bun run deploy --rebuild-data  force rebuilding app/public/data even when the cache digest matches
-// The built site carries the commit it was built from at /data/build.json.
-// An upload is refused unless the checkout is origin/main with nothing uncommitted. The data build
-// reads the cache (cache/, or the directory HAN_INPUT_CACHE names): the pinned downloads, the
-// database unpacked from 漢字音典's APK and the privately supplied frequency table. The data is about
-// 300 MB and comes from files that are not in the repository, which is why this runs where the
-// cache is and not in CI.
-import { execFileSync, spawnSync } from 'node:child_process'
+//   bun run deploy --rebuild-data  force rebuilding data even when the cache digest matches
+//   bun run deploy --sync-data     force syncing cached data to R2 even when the synced digest matches
+// The built site carries the commit it was built from at /data/build.json (served from ASSETS).
+// Static `/data/*` shards (~26,000 files, ~330 MB) live in the `han-input-data` R2 bucket and are
+// synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets.
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -17,8 +15,9 @@ import { CACHE } from './lib.mjs'
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
 const WRANGLER = 'wrangler@4.156.0'
+const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
-const IGNORED_CACHE_DIRS = new Set(['.built-data', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
 
 /**
  * Why this checkout may not be uploaded, or null when it is merged main as it stands.
@@ -34,13 +33,19 @@ export function deployProblem({ head, main, dirty }) {
  * What the command was asked to do. An argument it does not know is refused, so a mistyped
  * `--dry-run` does not upload.
  * @param {string[]} args
- * @returns {{ dry: boolean, rebuildData?: boolean } | { unknown: string }}
+ * @returns {{ dry: boolean, rebuildData?: boolean, syncData?: boolean } | { unknown: string }}
  */
 export function optionsOf(args) {
-  const unknown = args.find(arg => arg !== '--dry-run' && arg !== '--rebuild-data')
+  const unknown = args.find(arg => arg !== '--dry-run' && arg !== '--rebuild-data' && arg !== '--sync-data')
   if (unknown !== undefined) return { unknown }
   const dry = args.includes('--dry-run')
-  return args.includes('--rebuild-data') ? { dry, rebuildData: true } : { dry }
+  const rebuildData = args.includes('--rebuild-data')
+  const syncData = args.includes('--sync-data')
+  return {
+    dry,
+    ...(rebuildData ? { rebuildData: true } : {}),
+    ...(syncData ? { syncData: true } : {}),
+  }
 }
 
 /**
@@ -102,6 +107,23 @@ export function dataInputDigest(root, cacheDir) {
 }
 
 /**
+ * Combined digest for the R2 data bucket: `buildDigest` plus `dictionary-q` and `seal-cuts` metadata,
+ * so updating prebuilt shards triggers an R2 sync without invalidating the `build.mjs` cache.
+ * @param {string} buildDigest @param {string} cacheDir
+ */
+export function r2DataDigest(buildDigest, cacheDir) {
+  const hash = createHash('sha256')
+  hash.update(`build:${buildDigest}\0`)
+  for (const sub of ['dictionary-q', 'seal-cuts']) {
+    for (const file of walkFiles(join(cacheDir, sub))) {
+      const info = statSync(file)
+      hash.update(`${relative(cacheDir, file)}\0${info.size}\0${Math.trunc(info.mtimeMs)}\0`)
+    }
+  }
+  return hash.digest('hex').slice(0, 24)
+}
+
+/**
  * Copies prebuilt dictionary trace and Glyph Atlas scan shards (`*.gz`) from the cache into
  * `app/public/data/q`, or returns an error string when the cache is missing them.
  * @param {string} cacheDir @param {string} dataDir
@@ -148,22 +170,30 @@ export function copySealCuts(cacheDir, dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page, the methods, varieties, dictionary
- * quotation shards, and Small Seal cuts the data builds made, and the mark of the commit it was built from.
+ * What is wrong with a staged `/data` directory for R2, or null when methods, varieties,
+ * dictionary shards, and Small Seal cuts are all present.
+ * @param {string} dataDir
+ */
+export function dataProblem(dataDir) {
+  for (const file of ['methods.json', 'varieties.json']) {
+    if (!existsSync(join(dataDir, file))) return `data/${file} is missing`
+    const list = JSON.parse(readFileSync(join(dataDir, file), 'utf8'))
+    if (!Array.isArray(list) || !list.length) return `data/${file} lists nothing`
+  }
+  const qDir = join(dataDir, 'q')
+  if (!existsSync(qDir) || !readdirSync(qDir).some(name => name.endsWith('.gz'))) return 'data/q has no dictionary shards'
+  if (!existsSync(join(dataDir, 'seal-cuts.json.gz'))) return 'data/seal-cuts.json.gz is missing'
+  const sealDir = join(dataDir, 'seal-sheets')
+  if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'data/seal-sheets has no sheets'
+  return null
+}
+
+/**
+ * What is wrong with a built site, or null: the page and the commit mark it was built from.
  * @param {string} dist @param {string} commit
  */
 export function distProblem(dist, commit) {
   if (!existsSync(join(dist, 'index.html'))) return 'dist/index.html is missing'
-  for (const file of ['data/methods.json', 'data/varieties.json']) {
-    if (!existsSync(join(dist, file))) return `dist/${file} is missing`
-    const list = JSON.parse(readFileSync(join(dist, file), 'utf8'))
-    if (!Array.isArray(list) || !list.length) return `dist/${file} lists nothing`
-  }
-  const qDir = join(dist, 'data', 'q')
-  if (!existsSync(qDir) || !readdirSync(qDir).some(name => name.endsWith('.gz'))) return 'dist/data/q has no dictionary shards'
-  if (!existsSync(join(dist, 'data', 'seal-cuts.json.gz'))) return 'dist/data/seal-cuts.json.gz is missing'
-  const sealDir = join(dist, 'data', 'seal-sheets')
-  if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'dist/data/seal-sheets has no sheets'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
   if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
   return null
@@ -175,13 +205,33 @@ function run(command, args) {
   const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
+
+/** @param {Array<[string, string[]]>} commands */
+async function runParallel(commands) {
+  const results = await Promise.all(commands.map(([command, args]) => new Promise(resolve => {
+    console.log(`\n$ ${command} ${args.join(' ')}`)
+    const child = spawn(command, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] })
+    let out = ''
+    child.stdout.on('data', chunk => { out += chunk })
+    child.stderr.on('data', chunk => { out += chunk })
+    child.on('close', code => resolve({ command, args, code: code ?? 1, out }))
+  })))
+  for (const res of results) {
+    if (res.code !== 0) {
+      if (res.out) process.stderr.write(res.out)
+      console.error(`\ndeploy stopped: ${res.command} ${res.args.join(' ')} failed`)
+      process.exit(res.code)
+    }
+  }
+}
 const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trimEnd()
 
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
-  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run and --rebuild-data are the only ones`); process.exit(2) }
+  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, and --sync-data are the only ones`); process.exit(2) }
   const dry = options.dry
   const rebuildData = Boolean(options.rebuildData)
+  const syncData = Boolean(options.syncData)
   run('git', ['fetch', '--quiet', 'origin', 'main'])
   const head = git('rev-parse', 'HEAD'), main = git('rev-parse', 'origin/main')
   const problem = deployProblem({ head, main, dirty: git('status', '--porcelain', '--untracked-files=all').split('\n').filter(Boolean) })
@@ -190,16 +240,20 @@ if (import.meta.main) {
   if (problem) console.log(`not uploadable as it stands: ${problem}`)
 
   run('bun', ['install', '--frozen-lockfile'])
-  // The slowest test runs close to bun's five seconds on a busy machine; a deploy waits for it.
-  run('bun', ['run', 'test', '--timeout', '60000'])
-  run('bun', ['run', 'check'])
-  run('bun', ['run', 'i18n'])
+  // Run unit tests, type/Svelte checks, and i18n checks concurrently.
+  await runParallel([
+    ['bun', ['run', 'test', '--timeout', '60000']],
+    ['bun', ['run', 'check']],
+    ['bun', ['run', 'i18n']],
+  ])
 
-  // Build static data once per input digest and keep it out of app/public/data during `vite build`
-  // so Vite does not copy ~330 MB of static shards on every build; hardlink directly into dist/data.
+  // Build static data once per input digest and sync to R2 only when inputs change.
   const digest = dataInputDigest(ROOT, CACHE)
+  const r2Digest = r2DataDigest(digest, CACHE)
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
+  const syncedFile = join(CACHE, '.r2-synced-digest')
+  const lastSynced = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim() : ''
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -216,14 +270,30 @@ if (import.meta.main) {
     console.log(`\nreusing cached data build ${digest}`)
   }
 
+  if (syncData || rebuildData || lastSynced !== r2Digest) {
+    const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
+    rmSync(r2Stage, { recursive: true, force: true })
+    linkOrCopyTree(cachedData, r2Stage)
+    const shardProblem = copyDictionaryShards(CACHE, r2Stage)
+    if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
+    const sealProblem = copySealCuts(CACHE, r2Stage)
+    if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
+    const stageProblem = dataProblem(r2Stage)
+    if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
+    if (dry) {
+      console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest})`)
+    } else {
+      run('rclone', ['sync', r2Stage, R2_REMOTE, '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+      writeFileSync(syncedFile, `${r2Digest}\n`)
+    }
+    rmSync(r2Stage, { recursive: true, force: true })
+  } else {
+    console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
+  }
+
   run('bun', ['run', 'build'])
   const distData = join(ROOT, 'dist', 'data')
-  rmSync(distData, { recursive: true, force: true })
-  linkOrCopyTree(cachedData, distData)
-  const shardProblem = copyDictionaryShards(CACHE, distData)
-  if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
-  const sealProblem = copySealCuts(CACHE, distData)
-  if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
+  mkdirSync(distData, { recursive: true })
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }

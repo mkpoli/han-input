@@ -125,4 +125,53 @@ describe('worker', () => {
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('<link rel="canonical" href="https://han.mkpo.li/methods">')
   })
+  test('serves /data/* shards from R2 when DATA is bound and keeps /data/build.json on ASSETS', async () => {
+    const objects = new Map([
+      ['methods.json', { body: '[{"id":"cangjie5"}]', size: 19, httpEtag: '"m1"' }],
+      ['q/a7.gz', { body: 'gz-bytes', size: 8, httpEtag: '"q1"' }],
+    ])
+    const r2Env = {
+      ASSETS: {
+        /** @param {Request} request */
+        async fetch(request) {
+          if (new URL(request.url).pathname === '/data/build.json') {
+            return new Response('{"commit":"abc"}', { status: 200, headers: { 'content-type': 'application/json' } })
+          }
+          return env.ASSETS.fetch(request)
+        },
+      },
+      DATA: {
+        /** @param {string} key */
+        async get(key) { return objects.get(key) ?? null },
+        /** @param {string} key */
+        async head(key) {
+          const obj = objects.get(key)
+          return obj ? { size: obj.size, httpEtag: obj.httpEtag } : null
+        },
+      },
+    }
+    const methods = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json'), r2Env)
+    expect(methods.status).toBe(200)
+    expect(methods.headers.get('content-type')).toBe('application/json; charset=utf-8')
+    expect(methods.headers.get('etag')).toBe('"m1"')
+    expect(await methods.text()).toBe('[{"id":"cangjie5"}]')
+
+    const notModified = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '"old", "m1"' } }), r2Env)
+    expect(notModified.status).toBe(304)
+
+    const wildcard = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '*' } }), r2Env)
+    expect(wildcard.status).toBe(304)
+
+    const head = await worker.fetch(new Request('https://han.mkpo.li/data/q/a7.gz', { method: 'HEAD' }), r2Env)
+    expect(head.status).toBe(200)
+    expect(head.headers.get('content-type')).toBe('application/gzip')
+    expect(await head.text()).toBe('')
+
+    const missing = await worker.fetch(new Request('https://han.mkpo.li/data/nope.gz'), r2Env)
+    expect(missing.status).toBe(404)
+
+    const build = await worker.fetch(new Request('https://han.mkpo.li/data/build.json'), r2Env)
+    expect(build.status).toBe(200)
+    expect(await build.text()).toBe('{"commit":"abc"}')
+  })
 })
