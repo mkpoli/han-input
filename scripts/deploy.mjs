@@ -1,6 +1,7 @@
 // Deploys the site: a clean build of merged main, uploaded with wrangler.
-//   bun run deploy              build the data and the site, then upload
-//   bun run deploy --dry-run    build, and let wrangler check the upload without making it
+//   bun run deploy                 build the site (reusing cached data when inputs match), then upload
+//   bun run deploy --dry-run       build, and let wrangler check the upload without making it
+//   bun run deploy --rebuild-data  force rebuilding app/public/data even when the cache digest matches
 // The built site carries the commit it was built from at /data/build.json.
 // An upload is refused unless the checkout is origin/main with nothing uncommitted. The data build
 // reads the cache (cache/, or the directory HAN_INPUT_CACHE names): the pinned downloads, the
@@ -8,14 +9,16 @@
 // 300 MB and comes from files that are not in the repository, which is why this runs where the
 // cache is and not in CI.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { createHash } from 'node:crypto'
+import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
 const WRANGLER = 'wrangler@4.156.0'
 const DATA = join(ROOT, 'app', 'public', 'data')
+const IGNORED_CACHE_DIRS = new Set(['.built-data', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
 
 /**
  * Why this checkout may not be uploaded, or null when it is merged main as it stands.
@@ -31,11 +34,71 @@ export function deployProblem({ head, main, dirty }) {
  * What the command was asked to do. An argument it does not know is refused, so a mistyped
  * `--dry-run` does not upload.
  * @param {string[]} args
- * @returns {{ dry: boolean } | { unknown: string }}
+ * @returns {{ dry: boolean, rebuildData?: boolean } | { unknown: string }}
  */
 export function optionsOf(args) {
-  const unknown = args.find(arg => arg !== '--dry-run')
-  return unknown === undefined ? { dry: args.includes('--dry-run') } : { unknown }
+  const unknown = args.find(arg => arg !== '--dry-run' && arg !== '--rebuild-data')
+  if (unknown !== undefined) return { unknown }
+  const dry = args.includes('--dry-run')
+  return args.includes('--rebuild-data') ? { dry, rebuildData: true } : { dry }
+}
+
+/**
+ * Recursively hardlinks files from `src` into `dest`, falling back to `cpSync` across filesystems.
+ * @param {string} src @param {string} dest
+ */
+export function linkOrCopyTree(src, dest) {
+  mkdirSync(dest, { recursive: true })
+  for (const entry of readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === '.complete') continue
+    const from = join(src, entry.name)
+    const to = join(dest, entry.name)
+    if (entry.isDirectory()) {
+      linkOrCopyTree(from, to)
+    } else {
+      rmSync(to, { force: true })
+      try { linkSync(from, to) } catch { cpSync(from, to) }
+    }
+  }
+}
+
+/** @param {string} dir @param {Set<string>} [skip] @returns {string[]} */
+function walkFiles(dir, skip = new Set()) {
+  if (!existsSync(dir)) return []
+  /** @type {string[]} */
+  const out = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...walkFiles(full))
+    else if (entry.isFile()) out.push(full)
+  }
+  return out.sort()
+}
+
+/**
+ * Content digest of every repository file and cache input that feeds `build.mjs` and `build_readings.mjs`.
+ * @param {string} root @param {string} cacheDir
+ */
+export function dataInputDigest(root, cacheDir) {
+  const hash = createHash('sha256')
+  const repoFiles = [
+    ...['scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js']
+      .map(rel => join(root, rel))
+      .filter(existsSync),
+    ...walkFiles(join(root, 'scripts', 'sources')),
+    ...walkFiles(join(root, 'data')),
+  ].sort()
+  for (const file of repoFiles) {
+    hash.update(`repo:${relative(root, file)}\0`)
+    hash.update(readFileSync(file))
+    hash.update('\0')
+  }
+  for (const file of walkFiles(cacheDir, IGNORED_CACHE_DIRS)) {
+    const info = statSync(file)
+    hash.update(`cache:${relative(cacheDir, file)}\0${info.size}\0${Math.trunc(info.mtimeMs)}\0`)
+  }
+  return hash.digest('hex').slice(0, 24)
 }
 
 /**
@@ -50,7 +113,11 @@ export function copyDictionaryShards(cacheDir, dataDir) {
   if (!files.length) return `dictionary shards directory has no .gz files: ${src}`
   const dest = join(dataDir, 'q')
   mkdirSync(dest, { recursive: true })
-  for (const name of files) cpSync(join(src, name), join(dest, name))
+  for (const name of files) {
+    const from = join(src, name), to = join(dest, name)
+    rmSync(to, { force: true })
+    try { linkSync(from, to) } catch { cpSync(from, to) }
+  }
   return null
 }
 
@@ -67,10 +134,16 @@ export function copySealCuts(cacheDir, dataDir) {
   if (!existsSync(sheetsSrc)) return `Small Seal sheets are missing from cache: ${sheetsSrc}`
   const sheets = readdirSync(sheetsSrc).filter(name => name.endsWith('.webp'))
   if (!sheets.length) return `Small Seal sheets directory has no .webp files: ${sheetsSrc}`
-  cpSync(indexSrc, join(dataDir, 'seal-cuts.json.gz'))
+  const indexDest = join(dataDir, 'seal-cuts.json.gz')
+  rmSync(indexDest, { force: true })
+  try { linkSync(indexSrc, indexDest) } catch { cpSync(indexSrc, indexDest) }
   const sheetsDest = join(dataDir, 'seal-sheets')
   mkdirSync(sheetsDest, { recursive: true })
-  for (const name of sheets) cpSync(join(sheetsSrc, name), join(sheetsDest, name))
+  for (const name of sheets) {
+    const from = join(sheetsSrc, name), to = join(sheetsDest, name)
+    rmSync(to, { force: true })
+    try { linkSync(from, to) } catch { cpSync(from, to) }
+  }
   return null
 }
 
@@ -106,8 +179,9 @@ const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd
 
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
-  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run is the only one`); process.exit(2) }
+  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run and --rebuild-data are the only ones`); process.exit(2) }
   const dry = options.dry
+  const rebuildData = Boolean(options.rebuildData)
   run('git', ['fetch', '--quiet', 'origin', 'main'])
   const head = git('rev-parse', 'HEAD'), main = git('rev-parse', 'origin/main')
   const problem = deployProblem({ head, main, dirty: git('status', '--porcelain', '--untracked-files=all').split('\n').filter(Boolean) })
@@ -120,18 +194,37 @@ if (import.meta.main) {
   run('bun', ['run', 'test', '--timeout', '60000'])
   run('bun', ['run', 'check'])
   run('bun', ['run', 'i18n'])
-  // The data directory is not tracked, so what an earlier build left there would be uploaded unseen:
-  // it is emptied, and holds only what these two builds write and the mark of this commit.
+
+  // Build static data once per input digest and keep it out of app/public/data during `vite build`
+  // so Vite does not copy ~330 MB of static shards on every build; hardlink directly into dist/data.
+  const digest = dataInputDigest(ROOT, CACHE)
+  const cachedData = join(CACHE, '.built-data', digest)
+  const cachedReady = join(cachedData, '.complete')
   rmSync(DATA, { recursive: true, force: true })
-  mkdirSync(DATA, { recursive: true })
-  run('bun', ['scripts/build.mjs'])
-  run('bun', ['scripts/build_readings.mjs'])
-  const shardProblem = copyDictionaryShards(CACHE, DATA)
-  if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
-  const sealProblem = copySealCuts(CACHE, DATA)
-  if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
-  writeFileSync(join(DATA, 'build.json'), JSON.stringify({ commit: head }))
+  if (rebuildData || !existsSync(cachedReady)) {
+    mkdirSync(DATA, { recursive: true })
+    run('bun', ['scripts/build.mjs'])
+    run('bun', ['scripts/build_readings.mjs'])
+    const staging = `${cachedData}.tmp-${process.pid}`
+    rmSync(staging, { recursive: true, force: true })
+    linkOrCopyTree(DATA, staging)
+    writeFileSync(join(staging, '.complete'), `${digest}\n`)
+    rmSync(cachedData, { recursive: true, force: true })
+    renameSync(staging, cachedData)
+    rmSync(DATA, { recursive: true, force: true })
+  } else {
+    console.log(`\nreusing cached data build ${digest}`)
+  }
+
   run('bun', ['run', 'build'])
+  const distData = join(ROOT, 'dist', 'data')
+  rmSync(distData, { recursive: true, force: true })
+  linkOrCopyTree(cachedData, distData)
+  const shardProblem = copyDictionaryShards(CACHE, distData)
+  if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
+  const sealProblem = copySealCuts(CACHE, distData)
+  if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
+  writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
   run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])

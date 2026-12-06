@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { copyDictionaryShards, copySealCuts, deployProblem, distProblem, optionsOf } from '../scripts/deploy.mjs'
+import { copyDictionaryShards, copySealCuts, dataInputDigest, deployProblem, distProblem, linkOrCopyTree, optionsOf } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -12,9 +12,11 @@ test('uploads only merged main as it stands', () => {
   expect(deployProblem({ head: main, main, dirty: [' M src/strokes.js', '?? notes.txt'] })).toBe('the checkout has uncommitted changes:  M src/strokes.js, ?? notes.txt')
 })
 
-test('takes --dry-run and refuses anything else', () => {
+test('takes --dry-run and --rebuild-data and refuses anything else', () => {
   expect(optionsOf([])).toEqual({ dry: false })
   expect(optionsOf(['--dry-run'])).toEqual({ dry: true })
+  expect(optionsOf(['--rebuild-data'])).toEqual({ dry: false, rebuildData: true })
+  expect(optionsOf(['--dry-run', '--rebuild-data'])).toEqual({ dry: true, rebuildData: true })
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
   expect(optionsOf(['--dry-run', '--force'])).toEqual({ unknown: '--force' })
@@ -85,5 +87,44 @@ test('copies Small Seal cut index and .webp sheets from cache and rejects missin
     expect(existsSync(join(data, 'seal-cuts.json.gz'))).toBe(true)
     expect(existsSync(join(data, 'seal-sheets', 'sheet-000.webp'))).toBe(true)
     expect(existsSync(join(data, 'seal-sheets', 'README.txt'))).toBe(false)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('dataInputDigest changes when data inputs change and ignores font/built caches', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-digest-'))
+  const repo = join(root, 'repo')
+  const cache = join(root, 'cache')
+  try {
+    mkdirSync(join(repo, 'scripts', 'sources'), { recursive: true })
+    mkdirSync(join(repo, 'data'), { recursive: true })
+    mkdirSync(join(cache, 'sealie'), { recursive: true })
+    mkdirSync(join(cache, '.built-data', 'old'), { recursive: true })
+    writeFileSync(join(repo, 'scripts', 'build.mjs'), 'v1')
+    writeFileSync(join(repo, 'data', 'variants.json'), '{}')
+    writeFileSync(join(cache, 'Unihan.zip'), 'abc')
+    const base = dataInputDigest(repo, cache)
+    // Font and built-data caches do not affect build.mjs / build_readings.mjs outputs.
+    writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
+    writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
+    expect(dataInputDigest(repo, cache)).toBe(base)
+    // Editing a build script or cache input invalidates the digest.
+    writeFileSync(join(repo, 'scripts', 'build.mjs'), 'v2')
+    expect(dataInputDigest(repo, cache)).not.toBe(base)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('linkOrCopyTree links nested files and skips .complete markers', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-link-'))
+  const src = join(root, 'src')
+  const dest = join(root, 'dest')
+  try {
+    mkdirSync(join(src, 's'), { recursive: true })
+    writeFileSync(join(src, '.complete'), 'ok')
+    writeFileSync(join(src, 'methods.json'), '[1]')
+    writeFileSync(join(src, 's', 'a.tsv.gz'), 'gz')
+    linkOrCopyTree(src, dest)
+    expect(existsSync(join(dest, '.complete'))).toBe(false)
+    expect(existsSync(join(dest, 'methods.json'))).toBe(true)
+    expect(existsSync(join(dest, 's', 'a.tsv.gz'))).toBe(true)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
