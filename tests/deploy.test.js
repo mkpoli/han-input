@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { copyDictionaryShards, deployProblem, distProblem, optionsOf } from '../scripts/deploy.mjs'
+import { copyDictionaryShards, copySealCuts, deployProblem, distProblem, optionsOf } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -37,6 +37,11 @@ test('refuses a built site without its page, its data or the mark of its commit'
     mkdirSync(join(dist, 'data', 'q'))
     expect(distProblem(dist, main)).toBe('dist/data/q has no dictionary shards')
     writeFileSync(join(dist, 'data', 'q', 'a7.gz'), '')
+    expect(distProblem(dist, main)).toBe('dist/data/seal-cuts.json.gz is missing')
+    writeFileSync(join(dist, 'data', 'seal-cuts.json.gz'), '')
+    expect(distProblem(dist, main)).toBe('dist/data/seal-sheets has no sheets')
+    mkdirSync(join(dist, 'data', 'seal-sheets'))
+    writeFileSync(join(dist, 'data', 'seal-sheets', 'sheet-000.webp'), '')
     expect(distProblem(dist, main)).toBe('dist/data/build.json is missing')
     // A mark left by a build of another commit is not this one's.
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
@@ -59,5 +64,26 @@ test('copies only .gz dictionary shards from cache and rejects an empty or missi
     expect(copyDictionaryShards(cache, data)).toBe(null)
     expect(existsSync(join(data, 'q', 'a7.gz'))).toBe(true)
     expect(existsSync(join(data, 'q', 'README.txt'))).toBe(false)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('copies Small Seal cut index and .webp sheets from cache and rejects missing or empty cache', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-seal-'))
+  const cache = join(root, 'cache')
+  const data = join(root, 'data')
+  try {
+    expect(copySealCuts(cache, data)).toContain('Small Seal cut index is missing')
+    mkdirSync(join(cache, 'seal-cuts'), { recursive: true })
+    writeFileSync(join(cache, 'seal-cuts', 'seal-cuts.json.gz'), 'idx')
+    expect(copySealCuts(cache, data)).toContain('Small Seal sheets are missing')
+    mkdirSync(join(cache, 'seal-cuts', 'seal-sheets'), { recursive: true })
+    expect(copySealCuts(cache, data)).toContain('has no .webp files')
+    writeFileSync(join(cache, 'seal-cuts', 'seal-sheets', 'sheet-000.webp'), 'img')
+    writeFileSync(join(cache, 'seal-cuts', 'seal-sheets', 'README.txt'), 'ignored')
+    mkdirSync(data, { recursive: true })
+    expect(copySealCuts(cache, data)).toBe(null)
+    expect(existsSync(join(data, 'seal-cuts.json.gz'))).toBe(true)
+    expect(existsSync(join(data, 'seal-sheets', 'sheet-000.webp'))).toBe(true)
+    expect(existsSync(join(data, 'seal-sheets', 'README.txt'))).toBe(false)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

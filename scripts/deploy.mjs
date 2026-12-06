@@ -55,8 +55,28 @@ export function copyDictionaryShards(cacheDir, dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page, the methods, varieties, and dictionary
- * quotation shards the data builds made, and the mark of the commit it was built from.
+ * Copies prebuilt Small Seal cut index (`seal-cuts.json.gz`) and sprite sheets (`seal-sheets/*.webp`)
+ * from the cache into `app/public/data`, or returns an error string when missing.
+ * @param {string} cacheDir @param {string} dataDir
+ */
+export function copySealCuts(cacheDir, dataDir) {
+  const src = join(cacheDir, 'seal-cuts')
+  const indexSrc = join(src, 'seal-cuts.json.gz')
+  const sheetsSrc = join(src, 'seal-sheets')
+  if (!existsSync(indexSrc)) return `Small Seal cut index is missing from cache: ${indexSrc}`
+  if (!existsSync(sheetsSrc)) return `Small Seal sheets are missing from cache: ${sheetsSrc}`
+  const sheets = readdirSync(sheetsSrc).filter(name => name.endsWith('.webp'))
+  if (!sheets.length) return `Small Seal sheets directory has no .webp files: ${sheetsSrc}`
+  cpSync(indexSrc, join(dataDir, 'seal-cuts.json.gz'))
+  const sheetsDest = join(dataDir, 'seal-sheets')
+  mkdirSync(sheetsDest, { recursive: true })
+  for (const name of sheets) cpSync(join(sheetsSrc, name), join(sheetsDest, name))
+  return null
+}
+
+/**
+ * What is wrong with a built site, or null: the page, the methods, varieties, dictionary
+ * quotation shards, and Small Seal cuts the data builds made, and the mark of the commit it was built from.
  * @param {string} dist @param {string} commit
  */
 export function distProblem(dist, commit) {
@@ -68,6 +88,9 @@ export function distProblem(dist, commit) {
   }
   const qDir = join(dist, 'data', 'q')
   if (!existsSync(qDir) || !readdirSync(qDir).some(name => name.endsWith('.gz'))) return 'dist/data/q has no dictionary shards'
+  if (!existsSync(join(dist, 'data', 'seal-cuts.json.gz'))) return 'dist/data/seal-cuts.json.gz is missing'
+  const sealDir = join(dist, 'data', 'seal-sheets')
+  if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'dist/data/seal-sheets has no sheets'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
   if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
   return null
@@ -105,6 +128,8 @@ if (import.meta.main) {
   run('bun', ['scripts/build_readings.mjs'])
   const shardProblem = copyDictionaryShards(CACHE, DATA)
   if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
+  const sealProblem = copySealCuts(CACHE, DATA)
+  if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
   writeFileSync(join(DATA, 'build.json'), JSON.stringify({ commit: head }))
   run('bun', ['run', 'build'])
   const broken = distProblem(join(ROOT, 'dist'), head)

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+Build Small Seal edition cut sprite sheets and compact metadata index for Han Input.
+
+Generates 7-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
+  0: THX      (Unicode 18.0 code chart — 藤花榭本)
+  1: CCZ      (Unicode 18.0 code chart — 陳昌治本)
+  2: QJZ      (Unicode 18.0 code chart — 祁雋藻本)
+  3: DYC      (Unicode 18.0 code chart — 段玉裁本)
+  4: TE00039  (CODH 篆書字体データセット — 說文解字 陳昌治本)
+  5: Shinsen  (CODH 篆書字体データセット — 新撰篆書字典 TE00026/25/24)
+  6: Renju    (CODH 篆書字体データセット — 聯珠篆文 TE00003)
+
+Sealie and LXGW Seal are rendered directly as webfonts in the app, so sheets hold
+only the 7 historical/reference print witnesses.
+
+Usage:
+  uv run --with numpy --with opencv-python-headless --with pillow \
+    python3 scripts/build_seal_cuts.py \
+      --spec /mnt/l/AtlasData/sealie-parts/spec160.pkl \
+      --refs /mnt/l/AtlasData/sealie-parts/refs.pkl \
+      --meta /mnt/l/AtlasData/sealie-parts/meta.pkl \
+      --out app/public/data
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import multiprocessing
+import os
+import pickle
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+CELL = 160
+ROWS_PER_SHEET = 20
+COLS = 7
+
+# Globals populated in parent process before fork
+SP: dict = {}
+REFS: dict = {}
+SHEETS_DIR = ""
+
+
+def render_mask(mask_bool: np.ndarray) -> np.ndarray | None:
+    ys, xs = np.where(mask_bool)
+    if ys.size == 0:
+        return None
+    crop = mask_bool[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    scale = (CELL - 16) / max(crop.shape)
+    w = max(2, int(round(crop.shape[1] * scale)))
+    h = max(2, int(round(crop.shape[0] * scale)))
+    interp = cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC
+    img = cv2.resize(255 - crop.astype(np.uint8) * 255, (w, h), interpolation=interp)
+    out = np.full((CELL, CELL), 255, dtype=np.uint8)
+    y0 = (CELL - h) // 2
+    x0 = (CELL - w) // 2
+    out[y0:y0 + h, x0:x0 + w] = img
+    return out
+
+
+def unpack_spec(entry) -> np.ndarray:
+    sh, bits = entry
+    return np.unpackbits(bits)[:sh[0] * sh[1]].reshape(sh).astype(bool)
+
+
+def render_sheet(args: tuple[int, list[str]]) -> tuple[int, int]:
+    sheet_idx, cps = args
+    canvas = np.full((CELL * len(cps), CELL * COLS), 255, dtype=np.uint8)
+    for row_i, cp in enumerate(cps):
+        y = row_i * CELL
+        for ed_i in range(4):
+            entry = SP.get((cp, ed_i))
+            if entry is not None:
+                m = render_mask(unpack_spec(entry))
+                if m is not None:
+                    x = ed_i * CELL
+                    canvas[y:y + CELL, x:x + CELL] = m
+        r39 = REFS.get((cp, "TE00039"))
+        if r39:
+            m = render_mask(r39[0])
+            if m is not None:
+                canvas[y:y + CELL, 4 * CELL:5 * CELL] = m
+        for bk in ("TE00026", "TE00025", "TE00024"):
+            rb = REFS.get((cp, bk))
+            if rb:
+                m = render_mask(rb[0])
+                if m is not None:
+                    canvas[y:y + CELL, 5 * CELL:6 * CELL] = m
+                    break
+        r03 = REFS.get((cp, "TE00003"))
+        if r03:
+            m = render_mask(r03[0])
+            if m is not None:
+                canvas[y:y + CELL, 6 * CELL:7 * CELL] = m
+
+    out_path = os.path.join(SHEETS_DIR, f"sheet-{sheet_idx:03d}.webp")
+    Image.fromarray(canvas, mode="L").save(out_path, format="WEBP", quality=80, method=4)
+    return sheet_idx, os.path.getsize(out_path)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build Small Seal edition cut sheets and index.")
+    ap.add_argument("--spec", default="/mnt/l/AtlasData/sealie-parts/spec160.pkl")
+    ap.add_argument("--refs", default="/mnt/l/AtlasData/sealie-parts/refs.pkl")
+    ap.add_argument("--meta", default="/mnt/l/AtlasData/sealie-parts/meta.pkl")
+    ap.add_argument("--out", default="app/public/data")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+
+    t0 = time.time()
+    out_dir = Path(args.out)
+    sheets_path = out_dir / "seal-sheets"
+    sheets_path.mkdir(parents=True, exist_ok=True)
+
+    global SHEETS_DIR
+    SHEETS_DIR = str(sheets_path)
+
+    print("Loading Small Seal specimen and CODH reference pickles...", flush=True)
+    with open(args.spec, "rb") as f:
+        SP.update(pickle.load(f))
+    with open(args.refs, "rb") as f:
+        REFS.update(pickle.load(f))
+    with open(args.meta, "rb") as f:
+        mc, rad = pickle.load(f)
+
+    all_cps = sorted(
+        {c for c, _ in SP} | {c for c, _ in REFS} | set(mc.keys())
+    )
+    all_cps = [c for c in all_cps if 0x3D000 <= int(c, 16) <= 0x3FC3F]
+    print(f"Total Small Seal code points: {len(all_cps)}", flush=True)
+
+    rad_order = sorted(set(rad.values()), key=lambda x: (int(x.split(".")[0]), x))
+    rad_list = []
+    rad_to_idx: dict[str, int] = {}
+    for idx, rkey in enumerate(rad_order):
+        num, rcp = rkey.split(".", 1)
+        rad_to_idx[rkey] = idx
+        rad_list.append([int(num), rcp, mc.get(rcp, "")])
+
+    rows = []
+    batches = []
+    for s_idx, start in enumerate(range(0, len(all_cps), ROWS_PER_SHEET)):
+        chunk = all_cps[start:start + ROWS_PER_SHEET]
+        batches.append((s_idx, chunk))
+        for r_i, cp in enumerate(chunk):
+            bits = 0
+            for ed_i in range(4):
+                if (cp, ed_i) in SP:
+                    bits |= 1 << ed_i
+            if (cp, "TE00039") in REFS:
+                bits |= 1 << 4
+            svol = ""
+            for bk, lbl in (("TE00026", "TE00026 巻1"), ("TE00025", "TE00025 巻2"), ("TE00024", "TE00024 巻3")):
+                if (cp, bk) in REFS:
+                    bits |= 1 << 5
+                    svol = lbl
+                    break
+            if (cp, "TE00003") in REFS:
+                bits |= 1 << 6
+            ridx = rad_to_idx.get(rad.get(cp, ""), -1)
+            rows.append([cp, mc.get(cp, ""), ridx, bits, svol, s_idx, r_i])
+
+    if args.limit > 0:
+        batches = batches[:args.limit]
+
+    payload = {
+        "cell": CELL,
+        "rowsPerSheet": ROWS_PER_SHEET,
+        "cols": COLS,
+        "total": len(all_cps),
+        "sheets": len(range(0, len(all_cps), ROWS_PER_SHEET)),
+        "radicals": rad_list,
+        "rows": rows,
+    }
+    gz_path = out_dir / "seal-cuts.json.gz"
+    raw_bytes = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    with gzip.open(gz_path, "wb", compresslevel=9) as f:
+        f.write(raw_bytes)
+    print(f"Wrote {gz_path} ({gz_path.stat().st_size // 1024} KB gzipped)", flush=True)
+
+    t1 = time.time()
+    total_bytes = 0
+    done = 0
+    with ProcessPoolExecutor(
+        max_workers=args.workers,
+        mp_context=multiprocessing.get_context("fork"),
+    ) as ex:
+        for _, sz in ex.map(render_sheet, batches, chunksize=4):
+            total_bytes += sz
+            done += 1
+            if done % 100 == 0 or done == len(batches):
+                elapsed = time.time() - t1
+                rate = done / max(elapsed, 0.01)
+                eta = (len(batches) - done) / max(rate, 0.01)
+                print(
+                    f"  sheets {done}/{len(batches)} ({total_bytes / 1048576:.1f} MB, {rate:.1f}/s, ETA {eta:.0f}s)",
+                    flush=True,
+                )
+
+    print(f"Done in {time.time() - t0:.1f}s, total {total_bytes / 1048576:.1f} MB", flush=True)
+
+
+if __name__ == "__main__":
+    main()
