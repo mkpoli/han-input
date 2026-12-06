@@ -21,12 +21,14 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import io
 import json
 import math
 import os
 import re
 import sqlite3
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 BOOK_BRACKET_RE = re.compile(r"《([^《》]{1,18})》")
@@ -834,13 +836,401 @@ GLYPH_ATLAS_EDITION_MAP: dict[str, tuple[str, str, int]] = {
 
 MEDIA_SHA_RE = re.compile(r"^/atlas/media/([0-9a-f]{64})\.webp$")
 
+HUMAN_REVIEW_STATES = frozenset({"human", "approved", "verified"})
+REJECTED_UNIT_LABELS = frozenset({"backfilled headword candidate", "unaligned headword candidate"})
+
+DEFAULT_MIN_SIMILARITY = 0.50
+DEFAULT_MIN_POSTERIOR = 0.50
+DEFAULT_CLASSIFIER_SIM_CEILING = 0.50
+DEFAULT_CLASSIFIER_CONTRADICTION_CEILING = 0.72
+DEFAULT_MIN_CLASSIFIER_PROB = 0.05
+DEFAULT_CONTRADICTION_MAX_PROB = 0.01
+DEFAULT_CONTRADICTION_MIN_TOP_PROB = 0.95
+
+
+@dataclass(frozen=True)
+class UnitQuality:
+    similarity: float | None
+    posterior: float | None
+    label: str
+    active: bool
+    human_verified: bool
+
+
+@dataclass(frozen=True)
+class ClassifierScore:
+    family_prob: float
+    top_class: str
+    top_prob: float
+    top_in_family: bool
+
+
+def _coerce_finite_float(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return None
+    return num if math.isfinite(num) else None
+
+
+def load_glyph_atlas_unit_quality(
+    work_dir: Path,
+) -> tuple[dict[tuple[str, str], UnitQuality], set[str], set[str]]:
+    """Load per-unit alignment scores and active/review flags from work/<edition>/units.parquet."""
+    import pyarrow.parquet as pq
+
+    quality_by_unit: dict[tuple[str, str], UnitQuality] = {}
+    editions_with_parquet: set[str] = set()
+    editions_with_similarity: set[str] = set()
+
+    for ed_prefix in sorted(GLYPH_ATLAS_EDITION_MAP):
+        pq_path = work_dir / ed_prefix / "units.parquet"
+        if not pq_path.is_file():
+            continue
+        editions_with_parquet.add(ed_prefix)
+        schema_names = set(pq.read_schema(pq_path).names)
+        wanted = [c for c in ("id", "active", "review", "meta") if c in schema_names]
+        if "id" not in wanted:
+            continue
+        table = pq.read_table(pq_path, columns=wanted)
+        ids = table["id"].to_pylist()
+        actives = table["active"].to_pylist() if "active" in wanted else [True] * len(ids)
+        reviews = table["review"].to_pylist() if "review" in wanted else [None] * len(ids)
+        metas = table["meta"].to_pylist() if "meta" in wanted else [None] * len(ids)
+        has_sim = False
+        for uid, active, review, raw_meta in zip(ids, actives, reviews, metas):
+            if not uid:
+                continue
+            meta: dict = {}
+            if isinstance(raw_meta, str) and raw_meta:
+                try:
+                    parsed = json.loads(raw_meta)
+                    if isinstance(parsed, dict):
+                        meta = parsed
+                except Exception:
+                    meta = {}
+            elif isinstance(raw_meta, dict):
+                meta = raw_meta
+            sim = _coerce_finite_float(meta.get("similarity"))
+            post = _coerce_finite_float(meta.get("posterior"))
+            if sim is not None:
+                has_sim = True
+            label = meta.get("label") if isinstance(meta.get("label"), str) else ""
+            is_active = True if active is None else bool(active)
+            is_human = isinstance(review, str) and review.strip().lower() in HUMAN_REVIEW_STATES
+            quality_by_unit[(ed_prefix, uid)] = UnitQuality(
+                similarity=sim,
+                posterior=post,
+                label=label,
+                active=is_active,
+                human_verified=is_human,
+            )
+        if has_sim:
+            editions_with_similarity.add(ed_prefix)
+
+    return quality_by_unit, editions_with_parquet, editions_with_similarity
+
+
+def should_keep_cut(
+    *,
+    human_verified: bool,
+    quality: UnitQuality | None,
+    edition_has_similarity: bool,
+    clf_score: ClassifierScore | None,
+    min_similarity: float = DEFAULT_MIN_SIMILARITY,
+    min_posterior: float = DEFAULT_MIN_POSTERIOR,
+    classifier_sim_ceiling: float = DEFAULT_CLASSIFIER_SIM_CEILING,
+    min_classifier_prob: float = DEFAULT_MIN_CLASSIFIER_PROB,
+    contradiction_max_prob: float = DEFAULT_CONTRADICTION_MAX_PROB,
+    contradiction_min_top_prob: float = DEFAULT_CONTRADICTION_MIN_TOP_PROB,
+) -> tuple[bool, str]:
+    """Decide whether a Glyph Atlas headword cut should be indexed into per-character shards."""
+    if human_verified or (quality is not None and quality.human_verified):
+        return True, "human_verified"
+
+    if quality is not None:
+        if not quality.active or quality.label in REJECTED_UNIT_LABELS:
+            return False, "inactive_or_backfill"
+
+    # Unit absent from a similarity-scored edition's active units.parquet (pruned/stale pack row).
+    if edition_has_similarity and quality is None:
+        if clf_score is not None:
+            if clf_score.family_prob >= min_classifier_prob:
+                return True, "classifier_rescued_pruned"
+            return False, "classifier_rejected_pruned"
+        return False, "pruned_unscored"
+
+    sim = quality.similarity if quality is not None else None
+    post = quality.posterior if quality is not None else None
+
+    if sim is not None:
+        if sim < classifier_sim_ceiling:
+            if clf_score is not None:
+                if clf_score.family_prob >= min_classifier_prob:
+                    return True, "classifier_rescued_low_sim"
+                return False, "classifier_rejected_low_sim"
+            if sim < min_similarity:
+                return False, "low_similarity"
+            if post is not None and post < min_posterior:
+                return False, "low_posterior"
+            return True, "threshold_similarity"
+
+        if post is not None and post < min_posterior:
+            return False, "low_posterior"
+        if (
+            clf_score is not None
+            and clf_score.family_prob < contradiction_max_prob
+            and not clf_score.top_in_family
+            and clf_score.top_class != "other"
+            and clf_score.top_prob >= contradiction_min_top_prob
+        ):
+            return False, "classifier_contradicted"
+        return True, "high_similarity"
+
+    # No template similarity score (e.g. OCR-aligned editions or quality metadata unavailable).
+    if (
+        clf_score is not None
+        and clf_score.family_prob < contradiction_max_prob
+        and not clf_score.top_in_family
+        and clf_score.top_class != "other"
+        and clf_score.top_prob >= contradiction_min_top_prob
+    ):
+        return False, "classifier_contradicted"
+    return True, "kept_unscored"
+
+
+def cut_candidate_sort_key(
+    *,
+    prio: int,
+    human_verified: bool,
+    quality: UnitQuality | None,
+    clf_score: ClassifierScore | None,
+    ctx_rank: int,
+    ed_code: str,
+    entry: list,
+) -> tuple:
+    """Rank candidates within a book: canonical edition first, then highest visual/alignment confidence."""
+    is_human = human_verified or (quality is not None and quality.human_verified)
+    sim_val = quality.similarity if (quality is not None and quality.similarity is not None) else -1.0
+    clf_val = clf_score.family_prob if clf_score is not None else -1.0
+    post_val = quality.posterior if (quality is not None and quality.posterior is not None) else -1.0
+    return (
+        prio,
+        0 if is_human else 1,
+        -sim_val,
+        -clf_val,
+        -post_val,
+        ctx_rank,
+        ed_code,
+        entry[0],
+        entry[1],
+    )
+
+
+def _load_classifier_classes(model_path: Path) -> list[str]:
+    for cand in (model_path.parent / "classes.json", model_path.parent.parent / "classes.json"):
+        if cand.is_file():
+            raw = json.loads(cand.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("classes"), list):
+                return list(raw["classes"])
+            if isinstance(raw, list):
+                return list(raw)
+    raise FileNotFoundError(f"classes.json not found beside or above {model_path}")
+
+
+def _score_crops_with_onnx(
+    model_path: Path,
+    classes: list[str],
+    db_paths: list[Path],
+    needed_shas: set[str],
+    sha_to_expected_families: dict[str, list[frozenset[str]]],
+    batch_size: int = 128,
+) -> dict[tuple[str, frozenset[str]], ClassifierScore]:
+    """Run batched ONNX glyph classification on local pack WebP crops (CUDA when available)."""
+    if not needed_shas:
+        return {}
+
+    import numpy as np
+    import onnxruntime as ort
+    from PIL import Image
+
+    class_to_idx = {c: i for i, c in enumerate(classes)}
+
+    # Locate local media pack offsets for only the unique SHAs that need visual verification.
+    media_locs: dict[str, tuple[Path, str, int, int]] = {}
+    remaining = set(needed_shas)
+    for db_path in db_paths:
+        if not remaining:
+            break
+        bundle_root = db_path.parent.resolve()
+        try:
+            con = sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)
+        except sqlite3.Error:
+            continue
+        try:
+            tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "media" not in tables:
+                continue
+            for key, obj, off, sz in con.execute("SELECT key, object, offset, size FROM media"):
+                if not isinstance(key, str):
+                    continue
+                sha = key
+                if key.startswith("/atlas/media/") and key.endswith(".webp"):
+                    sha = key[len("/atlas/media/"):-len(".webp")]
+                if sha in remaining and isinstance(obj, str) and obj and not os.path.isabs(obj):
+                    media_locs[sha] = (bundle_root, obj, int(off), int(sz))
+                    remaining.remove(sha)
+                    if not remaining:
+                        break
+        except sqlite3.Error:
+            continue
+        finally:
+            con.close()
+
+    if not media_locs:
+        return {}
+
+    available = set(ort.get_available_providers())
+    providers = ["CUDAExecutionProvider", "CPUExecutionProvider"] if "CUDAExecutionProvider" in available else ["CPUExecutionProvider"]
+    preload = getattr(ort, "preload_dlls", None)
+    if preload is not None and "CUDAExecutionProvider" in providers:
+        try:
+            preload()
+        except (ImportError, OSError, RuntimeError):
+            pass
+    sess_opts = ort.SessionOptions()
+    sess_opts.log_severity_level = 3
+    sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    session = ort.InferenceSession(str(model_path), sess_options=sess_opts, providers=providers)
+    inp = session.get_inputs()[0]
+    inp_name = inp.name
+    size = int(inp.shape[-1]) if len(inp.shape) >= 4 and isinstance(inp.shape[-1], int) and inp.shape[-1] > 0 else 96
+    out_names = [o.name for o in session.get_outputs()]
+    if "probs" in out_names:
+        out_name = "probs"
+        is_logits = False
+    elif "logits" in out_names:
+        out_name = "logits"
+        is_logits = True
+    else:
+        out_name = out_names[0]
+        is_logits = True
+
+    mean = np.float32(0.449)
+    std = np.float32(0.226)
+    pad = 255
+
+    def _preprocess_webp(raw: bytes) -> np.ndarray | None:
+        try:
+            im = Image.open(io.BytesIO(raw))
+            im.load()
+        except Exception:
+            return None
+        if im.width < 1 or im.height < 1:
+            return None
+        if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
+            ground = Image.new("RGBA", im.size, (pad, pad, pad, 255))
+            ground.alpha_composite(im.convert("RGBA"))
+            im = ground
+        grey = im.convert("L")
+        side = max(grey.size)
+        canvas = Image.new("L", (side, side), pad)
+        canvas.paste(grey, ((side - grey.width) // 2, (side - grey.height) // 2))
+        resized = canvas.resize((size, size), Image.Resampling.BILINEAR)
+        arr = np.asarray(resized, dtype=np.float32) / np.float32(255.0)
+        arr = (arr - mean) / std
+        return np.repeat(arr[None], 3, axis=0)
+
+    # Group media reads by pack file and read sequentially to avoid random seeks.
+    by_pack: dict[tuple[Path, str], list[tuple[int, int, str]]] = defaultdict(list)
+    for sha, (bundle_root, obj, off, sz) in media_locs.items():
+        by_pack[(bundle_root, obj)].append((off, sz, sha))
+
+    scores: dict[tuple[str, frozenset[str]], ClassifierScore] = {}
+    batch_shas: list[str] = []
+    batch_tensors: list[np.ndarray] = []
+
+    def _flush() -> None:
+        if not batch_shas:
+            return
+        x = np.ascontiguousarray(np.stack(batch_tensors, axis=0), dtype=np.float32)
+        raw_out = session.run([out_name], {inp_name: x})[0]
+        if is_logits:
+            shifted = raw_out - np.max(raw_out, axis=1, keepdims=True)
+            exp = np.exp(shifted)
+            probs = exp / np.sum(exp, axis=1, keepdims=True)
+        else:
+            probs = raw_out
+        top_indices = np.argmax(probs, axis=1)
+        for row_idx, sha in enumerate(batch_shas):
+            row = probs[row_idx]
+            ti = int(top_indices[row_idx])
+            top_cls = classes[ti] if ti < len(classes) else "other"
+            top_p = float(row[ti])
+            for fam in sha_to_expected_families[sha]:
+                fam_prob = 0.0
+                for cp in fam:
+                    ci = class_to_idx.get(cp)
+                    if ci is not None:
+                        fam_prob += float(row[ci])
+                scores[(sha, fam)] = ClassifierScore(
+                    family_prob=fam_prob,
+                    top_class=top_cls,
+                    top_prob=top_p,
+                    top_in_family=(top_cls in fam),
+                )
+        batch_shas.clear()
+        batch_tensors.clear()
+
+    for (bundle_root, obj), items in sorted(by_pack.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
+        pack_path = (bundle_root / obj).resolve()
+        if not pack_path.is_relative_to(bundle_root) or not pack_path.is_file():
+            continue
+        file_size = pack_path.stat().st_size
+        items.sort(key=lambda t: t[0])
+        with open(pack_path, "rb") as f:
+            for off, sz, sha in items:
+                if off < 0 or sz <= 0 or off + sz > file_size:
+                    continue
+                f.seek(off)
+                tensor = _preprocess_webp(f.read(sz))
+                if tensor is None:
+                    continue
+                batch_shas.append(sha)
+                batch_tensors.append(tensor)
+                if len(batch_shas) >= batch_size:
+                    _flush()
+    _flush()
+    return scores
+
 
 def extract_glyph_atlas_cuts(
     packs_roots: list[Path],
     max_single_edition: int = 2,
+    work_dir: Path | None = None,
+    classifier_onnx: Path | None = None,
+    min_similarity: float = DEFAULT_MIN_SIMILARITY,
+    min_posterior: float = DEFAULT_MIN_POSTERIOR,
+    classifier_sim_ceiling: float = DEFAULT_CLASSIFIER_SIM_CEILING,
+    classifier_contradiction_ceiling: float = DEFAULT_CLASSIFIER_CONTRADICTION_CEILING,
+    min_classifier_prob: float = DEFAULT_MIN_CLASSIFIER_PROB,
+    contradiction_max_prob: float = DEFAULT_CONTRADICTION_MAX_PROB,
+    contradiction_min_top_prob: float = DEFAULT_CONTRADICTION_MIN_TOP_PROB,
 ) -> tuple[dict[str, dict[str, list[list]]], int]:
-    """Read published Glyph Atlas pack SQLites and collect headword + context scan hashes per (char, book)."""
-    raw_by_char: dict[str, dict[str, list[tuple[int, int, str, list]]]] = defaultdict(lambda: defaultdict(list))
+    """Read published Glyph Atlas pack SQLites and collect filtered headword + context scan hashes per (char, book)."""
+    quality_by_unit: dict[tuple[str, str], UnitQuality] = {}
+    editions_with_similarity: set[str] = set()
+    if work_dir is not None and work_dir.exists():
+        quality_by_unit, _, editions_with_similarity = load_glyph_atlas_unit_quality(work_dir)
+
+    classifier_classes: list[str] = []
+    classifier_class_set: set[str] = set()
+    if classifier_onnx is not None and classifier_onnx.is_file():
+        classifier_classes = _load_classifier_classes(classifier_onnx)
+        classifier_class_set = set(classifier_classes)
+
     db_candidates: list[Path] = []
     for root in packs_roots:
         if not root.exists():
@@ -856,7 +1246,12 @@ def extract_glyph_atlas_cuts(
             continue
         seen_real.add(rp)
         db_paths.append(p)
-    total_extracted = 0
+
+    # First pass: read candidate records and attach unit quality + expected variant family.
+    # Each candidate tuple: (ch, book_id, ed_prefix, ed_code, prio, ctx_rank, human_verified, quality, expected_family, entry)
+    candidates: list[tuple[str, str, str, str, int, int, bool, UnitQuality | None, frozenset[str], list]] = []
+    needed_shas: set[str] = set()
+    sha_to_families_set: dict[str, set[frozenset[str]]] = defaultdict(set)
 
     for db_path in db_paths:
         bundle_dir = db_path.parent
@@ -870,8 +1265,20 @@ def extract_glyph_atlas_cuts(
             tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if "corpus_units" not in tables:
                 continue
+            cols = {r[1] for r in con.execute("PRAGMA table_info(corpus_units)")}
+            has_id = "id" in cols
+            has_family = "family" in cols
+            select_cols = [
+                "id" if has_id else "NULL",
+                "character",
+                "family" if has_family else "NULL",
+                "document",
+                "object",
+                "offset",
+                "size",
+            ]
             rows = con.execute(
-                "SELECT character, document, object, offset, size FROM corpus_units "
+                f"SELECT {', '.join(select_cols)} FROM corpus_units "
                 "WHERE character IS NOT NULL AND document IS NOT NULL AND object IS NOT NULL"
             ).fetchall()
         except sqlite3.Error:
@@ -880,8 +1287,8 @@ def extract_glyph_atlas_cuts(
             con.close()
 
         # Group reads by pack file so each pack is opened once and read sequentially.
-        by_pack: dict[str, list[tuple[int, int, str, str, str, int]]] = defaultdict(list)
-        for ch, doc, obj, off, sz in rows:
+        by_pack: dict[str, list[tuple[int, int, str | None, str, str | None, str, str, str, int]]] = defaultdict(list)
+        for uid, ch, fam_cp, doc, obj, off, sz in rows:
             if not ch or len(ch) != 1:
                 continue
             pref = doc.split(":", 1)[0]
@@ -889,7 +1296,7 @@ def extract_glyph_atlas_cuts(
             if not mapped:
                 continue
             book_id, ed_code, prio = mapped
-            by_pack[obj].append((off, sz, ch, book_id, ed_code, prio))
+            by_pack[obj].append((off, sz, uid, ch, fam_cp, pref, book_id, ed_code, prio))
 
         bundle_root = bundle_dir.resolve()
         for obj, items in by_pack.items():
@@ -901,7 +1308,7 @@ def extract_glyph_atlas_cuts(
             file_size = pack_path.stat().st_size
             items.sort(key=lambda t: t[0])
             with open(pack_path, "rb") as f:
-                for off, sz, ch, book_id, ed_code, prio in items:
+                for off, sz, uid, ch, fam_cp, ed_prefix, book_id, ed_code, prio in items:
                     if not isinstance(off, int) or not isinstance(sz, int) or off < 0 or sz <= 0 or off + sz > file_size:
                         continue
                     f.seek(off)
@@ -949,21 +1356,93 @@ def extract_glyph_atlas_cuts(
                                 if rw > 0 and rh > 0:
                                     rel_box = [rx, ry, rw, rh]
                     entry = [head_sha, ctx_sha, ed_code, rel_box] if rel_box else [head_sha, ctx_sha, ed_code]
-                    # Prefer entries with full context/gloss scan + locator box first per edition.
                     ctx_rank = 0 if (ctx_sha and rel_box) else (1 if ctx_sha else 2)
-                    raw_by_char[ch][book_id].append((prio, ctx_rank, ed_code, entry))
 
+                    rec_uid = rec.get("unit_id") or rec.get("id") or uid
+                    quality = quality_by_unit.get((ed_prefix, rec_uid)) if isinstance(rec_uid, str) else None
+                    rec_review = rec.get("review")
+                    human_verified = bool(rec.get("confirmed_by_human")) or (
+                        isinstance(rec_review, str) and rec_review.strip().lower() in HUMAN_REVIEW_STATES
+                    )
+
+                    fam_cps: set[str] = {f"U+{ord(ch):04X}"}
+                    if isinstance(fam_cp, str) and fam_cp:
+                        fam_cps.add(fam_cp)
+                    raw_members = rec.get("family_members")
+                    if isinstance(raw_members, list):
+                        for member in raw_members:
+                            if isinstance(member, dict):
+                                mcp = member.get("code_point")
+                                if isinstance(mcp, str) and mcp:
+                                    fam_cps.add(mcp)
+                    expected_family = frozenset(fam_cps)
+
+                    candidates.append(
+                        (ch, book_id, ed_prefix, ed_code, prio, ctx_rank, human_verified, quality, expected_family, entry)
+                    )
+
+                    # Request classifier verification only for non-human, active cuts whose variant family intersects classifier classes.
+                    if classifier_class_set and not (human_verified or (quality is not None and quality.human_verified)):
+                        if quality is not None and (not quality.active or quality.label in REJECTED_UNIT_LABELS):
+                            continue
+                        sim = quality.similarity if quality is not None else None
+                        if (sim is None or sim < classifier_contradiction_ceiling) and (expected_family & classifier_class_set):
+                            needed_shas.add(head_sha)
+                            sha_to_families_set[head_sha].add(expected_family)
+
+    clf_scores: dict[tuple[str, frozenset[str]], ClassifierScore] = {}
+    if classifier_onnx is not None and classifier_onnx.is_file() and needed_shas:
+        sha_to_families = {sha: list(fams) for sha, fams in sha_to_families_set.items()}
+        clf_scores = _score_crops_with_onnx(
+            classifier_onnx,
+            classifier_classes,
+            db_paths,
+            needed_shas,
+            sha_to_families,
+        )
+
+    raw_by_char: dict[str, dict[str, list[tuple[tuple, str, list]]]] = defaultdict(lambda: defaultdict(list))
+    reason_counts: Counter[str] = Counter()
+    for ch, book_id, ed_prefix, ed_code, prio, ctx_rank, human_verified, quality, expected_family, entry in candidates:
+        clf_score = clf_scores.get((entry[0], expected_family))
+        keep, reason = should_keep_cut(
+            human_verified=human_verified,
+            quality=quality,
+            edition_has_similarity=(ed_prefix in editions_with_similarity),
+            clf_score=clf_score,
+            min_similarity=min_similarity,
+            min_posterior=min_posterior,
+            classifier_sim_ceiling=classifier_sim_ceiling,
+            min_classifier_prob=min_classifier_prob,
+            contradiction_max_prob=contradiction_max_prob,
+            contradiction_min_top_prob=contradiction_min_top_prob,
+        )
+        reason_counts[f"{'keep' if keep else 'drop'}:{reason}"] += 1
+        if not keep:
+            continue
+        sort_key = cut_candidate_sort_key(
+            prio=prio,
+            human_verified=human_verified,
+            quality=quality,
+            clf_score=clf_score,
+            ctx_rank=ctx_rank,
+            ed_code=ed_code,
+            entry=entry,
+        )
+        raw_by_char[ch][book_id].append((sort_key, ed_code, entry))
+
+    total_extracted = 0
     cut_store: dict[str, dict[str, list[list]]] = defaultdict(dict)
     for ch in sorted(raw_by_char):
         by_book = raw_by_char[ch]
         for book_id in sorted(by_book):
             items = by_book[book_id]
-            # Always keep one cut per distinct edition (oldest/canonical first, preferring gloss context scans).
-            items.sort(key=lambda t: (t[0], t[1], t[2], t[3][0], t[3][1]))
+            # Always keep one cut per distinct edition (canonical edition first, highest alignment/classifier score first).
+            items.sort(key=lambda t: t[0])
             chosen: list[list] = []
             seen_editions: set[str] = set()
             seen_in_edition: set[tuple[str, str, str]] = set()
-            for _, _, ed_code, entry in items:
+            for _, ed_code, entry in items:
                 if ed_code in seen_editions:
                     continue
                 seen_editions.add(ed_code)
@@ -971,7 +1450,7 @@ def extract_glyph_atlas_cuts(
                 chosen.append(entry)
             # If only one edition exists for this book, allow up to max_single_edition distinct readings/occurrences.
             if len(seen_editions) == 1:
-                for _, _, ed_code, entry in items:
+                for _, ed_code, entry in items:
                     if len(chosen) >= max_single_edition:
                         break
                     sig = (ed_code, entry[0], entry[1])
@@ -983,7 +1462,29 @@ def extract_glyph_atlas_cuts(
                 cut_store[ch][book_id] = chosen
                 total_extracted += len(chosen)
 
+    if work_dir is not None or classifier_onnx is not None:
+        kept_total = sum(v for k, v in reason_counts.items() if k.startswith("keep:"))
+        dropped_total = sum(v for k, v in reason_counts.items() if k.startswith("drop:"))
+        breakdown = ", ".join(f"{k}={v}" for k, v in sorted(reason_counts.items()))
+        print(f"Cut quality filter: kept {kept_total}, dropped {dropped_total} ({breakdown})")
+
     return cut_store, total_extracted
+
+
+def load_char_store_from_shards(shards_dir: Path) -> dict[str, dict[str, list[list[str]]]]:
+    """Load existing non-_ga textual quotation entries from gzipped dictionary-q shards."""
+    char_store: dict[str, dict[str, list[list[str]]]] = {}
+    for shard_path in sorted(shards_dir.glob("*.gz")):
+        payload = json.loads(gzip.decompress(shard_path.read_bytes()).decode("utf-8"))
+        if not isinstance(payload, dict):
+            continue
+        for ch, entry in payload.items():
+            if not isinstance(entry, dict):
+                continue
+            text_books = {k: v for k, v in entry.items() if k != "_ga"}
+            if text_books:
+                char_store[ch] = text_books
+    return char_store
 
 
 def write_char_shards(
@@ -1015,16 +1516,46 @@ def write_char_shards(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--hdic", type=Path, required=True)
-    parser.add_argument("--krm", type=Path, required=True)
-    parser.add_argument("--tshet-uinh", type=Path, required=True)
-    parser.add_argument("--qingque", type=Path, required=True)
+    parser.add_argument("--hdic", type=Path, default=None)
+    parser.add_argument("--krm", type=Path, default=None)
+    parser.add_argument("--tshet-uinh", type=Path, default=None)
+    parser.add_argument("--qingque", type=Path, default=None)
     parser.add_argument("--shuowen", type=Path, default=None, help="Optional path to qingque-data 说文解字.csv")
     parser.add_argument("--kanripo", type=Path, default=None, help="Optional directory containing KR1j* repos")
     parser.add_argument("--glyph-atlas-packs", type=Path, action="append", default=[], help="Optional directory containing Glyph Atlas pack bundles (repeatable)")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--glyph-atlas-work", type=Path, default=None, help="Optional Glyph Atlas work/ directory containing <edition>/units.parquet for cut quality filtering")
+    parser.add_argument("--glyph-atlas-classifier", type=Path, default=None, help="Optional Glyph Atlas ONNX classifier path for visual cut verification")
+    parser.add_argument("--min-similarity", type=float, default=DEFAULT_MIN_SIMILARITY)
+    parser.add_argument("--min-posterior", type=float, default=DEFAULT_MIN_POSTERIOR)
+    parser.add_argument("--min-classifier-prob", type=float, default=DEFAULT_MIN_CLASSIFIER_PROB)
+    parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--char-shards", type=Path, default=None, help="Optional output dir for gzipped per-char shards")
+    parser.add_argument("--refresh-cuts-only", action="store_true", help="Preserve existing textual quotations from --source-shards and rebuild only _ga cuts into --char-shards")
+    parser.add_argument("--source-shards", type=Path, default=None, help="Existing dictionary-q shard dir when using --refresh-cuts-only")
     args = parser.parse_args()
+
+    if args.refresh_cuts_only:
+        if not args.source_shards or not args.char_shards:
+            parser.error("--refresh-cuts-only requires --source-shards and --char-shards")
+        if not args.glyph_atlas_packs:
+            parser.error("--refresh-cuts-only requires at least one --glyph-atlas-packs directory")
+        char_store = load_char_store_from_shards(args.source_shards)
+        cut_store, n_cuts = extract_glyph_atlas_cuts(
+            args.glyph_atlas_packs,
+            work_dir=args.glyph_atlas_work,
+            classifier_onnx=args.glyph_atlas_classifier,
+            min_similarity=args.min_similarity,
+            min_posterior=args.min_posterior,
+            min_classifier_prob=args.min_classifier_prob,
+        )
+        print(f"Indexed {n_cuts} Glyph Atlas scan cuts across {len(cut_store)} characters")
+        n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards, cut_store=cut_store)
+        print(f"Wrote {args.char_shards}: {n_chars} characters across {n_shards} gzipped shards ({n_bytes / 1024 / 1024:.2f} MB)")
+        return
+
+    for flag, val in (("--hdic", args.hdic), ("--krm", args.krm), ("--tshet-uinh", args.tshet_uinh), ("--qingque", args.qingque), ("--out", args.out)):
+        if val is None:
+            parser.error(f"{flag} is required unless --refresh-cuts-only is set")
 
     book_map = {b["id"]: dict(b) for b in BOOKS}
     book_years = {b["id"]: b.get("year") for b in BOOKS}
@@ -1166,7 +1697,14 @@ def main() -> None:
     if args.char_shards and char_store is not None:
         cut_store = None
         if args.glyph_atlas_packs:
-            cut_store, n_cuts = extract_glyph_atlas_cuts(args.glyph_atlas_packs)
+            cut_store, n_cuts = extract_glyph_atlas_cuts(
+                args.glyph_atlas_packs,
+                work_dir=args.glyph_atlas_work,
+                classifier_onnx=args.glyph_atlas_classifier,
+                min_similarity=args.min_similarity,
+                min_posterior=args.min_posterior,
+                min_classifier_prob=args.min_classifier_prob,
+            )
             print(f"Indexed {n_cuts} Glyph Atlas scan cuts across {len(cut_store)} characters")
         n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards, cut_store=cut_store)
         print(f"Wrote {args.char_shards}: {n_chars} characters across {n_shards} gzipped shards ({n_bytes / 1024 / 1024:.2f} MB)")

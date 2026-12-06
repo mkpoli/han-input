@@ -1,0 +1,169 @@
+import gzip
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build_dictionary_graph as bdg
+
+
+class TestGlyphAtlasCutFilter(unittest.TestCase):
+    def test_human_verified_always_kept(self) -> None:
+        q = bdg.UnitQuality(similarity=0.05, posterior=0.10, label="backfilled headword candidate", active=False, human_verified=False)
+        clf = bdg.ClassifierScore(family_prob=0.0, top_class="U+9999", top_prob=0.99, top_in_family=False)
+        keep, reason = bdg.should_keep_cut(human_verified=True, quality=q, edition_has_similarity=True, clf_score=clf)
+        self.assertTrue(keep)
+        self.assertEqual(reason, "human_verified")
+
+        q_human = bdg.UnitQuality(similarity=0.10, posterior=0.20, label="table headword", active=True, human_verified=True)
+        keep2, reason2 = bdg.should_keep_cut(human_verified=False, quality=q_human, edition_has_similarity=True, clf_score=clf)
+        self.assertTrue(keep2)
+        self.assertEqual(reason2, "human_verified")
+
+    def test_inactive_and_backfill_rejected(self) -> None:
+        q_inactive = bdg.UnitQuality(similarity=0.90, posterior=0.98, label="table headword", active=False, human_verified=False)
+        keep, reason = bdg.should_keep_cut(human_verified=False, quality=q_inactive, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep)
+        self.assertEqual(reason, "inactive_or_backfill")
+
+        q_backfill = bdg.UnitQuality(similarity=0.90, posterior=0.98, label="backfilled headword candidate", active=True, human_verified=False)
+        keep2, reason2 = bdg.should_keep_cut(human_verified=False, quality=q_backfill, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep2)
+        self.assertEqual(reason2, "inactive_or_backfill")
+
+    def test_low_sim_classifier_rescues_jiang_and_rejects_contaminations(self) -> None:
+        # Clean 江 (leipian-zhsy): low template similarity 0.34, high classifier P(江)=0.99
+        q_jiang = bdg.UnitQuality(similarity=0.340, posterior=0.956, label="table headword", active=True, human_verified=False)
+        clf_jiang = bdg.ClassifierScore(family_prob=0.990, top_class="U+6C5F", top_prob=0.990, top_in_family=True)
+        keep, reason = bdg.should_keep_cut(human_verified=False, quality=q_jiang, edition_has_similarity=True, clf_score=clf_jiang)
+        self.assertTrue(keep)
+        self.assertEqual(reason, "classifier_rescued_low_sim")
+
+        # Contaminated 江=滹 (wuyin-jiyun-yuan): sim=0.319, P(江)=0.0005
+        q_hu = bdg.UnitQuality(similarity=0.319, posterior=0.80, label="table headword", active=True, human_verified=False)
+        clf_hu = bdg.ClassifierScore(family_prob=0.0005, top_class="U+6EF9", top_prob=0.82, top_in_family=False)
+        keep_hu, reason_hu = bdg.should_keep_cut(human_verified=False, quality=q_hu, edition_has_similarity=True, clf_score=clf_hu)
+        self.assertFalse(keep_hu)
+        self.assertEqual(reason_hu, "classifier_rejected_low_sim")
+
+        # Contaminated 東=鯟 (jiyun-qing, sim=0.385, P=0.0015) and 東=菄 (jiyun-wul, sim=0.425, P=0.0144)
+        for sim, prob in [(0.385, 0.0015), (0.425, 0.0144)]:
+            q = bdg.UnitQuality(similarity=sim, posterior=0.70, label="table headword", active=True, human_verified=False)
+            clf = bdg.ClassifierScore(family_prob=prob, top_class="other", top_prob=0.40, top_in_family=False)
+            keep_d, reason_d = bdg.should_keep_cut(human_verified=False, quality=q, edition_has_similarity=True, clf_score=clf)
+            self.assertFalse(keep_d)
+            self.assertEqual(reason_d, "classifier_rejected_low_sim")
+
+    def test_non_classifier_character_uses_similarity_and_posterior_gates(self) -> None:
+        q_low_sim = bdg.UnitQuality(similarity=0.49, posterior=0.90, label="table headword", active=True, human_verified=False)
+        keep, reason = bdg.should_keep_cut(human_verified=False, quality=q_low_sim, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep)
+        self.assertEqual(reason, "low_similarity")
+
+        q_low_post = bdg.UnitQuality(similarity=0.55, posterior=0.42, label="table headword", active=True, human_verified=False)
+        keep2, reason2 = bdg.should_keep_cut(human_verified=False, quality=q_low_post, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep2)
+        self.assertEqual(reason2, "low_posterior")
+
+        q_good = bdg.UnitQuality(similarity=0.51, posterior=0.80, label="table headword", active=True, human_verified=False)
+        keep3, reason3 = bdg.should_keep_cut(human_verified=False, quality=q_good, edition_has_similarity=True, clf_score=None)
+        self.assertTrue(keep3)
+        self.assertEqual(reason3, "high_similarity")
+
+    def test_variant_family_prevents_false_contradiction_and_catches_real_swap(self) -> None:
+        # 龍 classified as shinjitai 竜 (same family -> top_in_family=True, family_prob=0.987)
+        q_long = bdg.UnitQuality(similarity=0.68, posterior=0.95, label="table headword", active=True, human_verified=False)
+        clf_long = bdg.ClassifierScore(family_prob=0.987, top_class="U+7ADC", top_prob=0.987, top_in_family=True)
+        keep, reason = bdg.should_keep_cut(human_verified=False, quality=q_long, edition_has_similarity=True, clf_score=clf_long)
+        self.assertTrue(keep)
+        self.assertEqual(reason, "high_similarity")
+
+        # Crisp lookalike swap at sim=0.56 where classifier is 96% sure it is a different character
+        q_swap = bdg.UnitQuality(similarity=0.56, posterior=0.90, label="table headword", active=True, human_verified=False)
+        clf_swap = bdg.ClassifierScore(family_prob=0.001, top_class="U+675F", top_prob=0.96, top_in_family=False)
+        keep2, reason2 = bdg.should_keep_cut(human_verified=False, quality=q_swap, edition_has_similarity=True, clf_score=clf_swap)
+        self.assertFalse(keep2)
+        self.assertEqual(reason2, "classifier_contradicted")
+
+        # Abstention ('other') must NOT trigger contradiction rejection
+        clf_other = bdg.ClassifierScore(family_prob=0.001, top_class="other", top_prob=0.98, top_in_family=False)
+        keep3, reason3 = bdg.should_keep_cut(human_verified=False, quality=q_swap, edition_has_similarity=True, clf_score=clf_other)
+        self.assertTrue(keep3)
+        self.assertEqual(reason3, "high_similarity")
+
+    def test_pruned_unit_in_similarity_edition(self) -> None:
+        clf_ok = bdg.ClassifierScore(family_prob=0.96, top_class="U+529F", top_prob=0.96, top_in_family=True)
+        keep, reason = bdg.should_keep_cut(human_verified=False, quality=None, edition_has_similarity=True, clf_score=clf_ok)
+        self.assertTrue(keep)
+        self.assertEqual(reason, "classifier_rescued_pruned")
+
+        clf_bad = bdg.ClassifierScore(family_prob=0.001, top_class="U+7A0B", top_prob=0.65, top_in_family=False)
+        keep2, reason2 = bdg.should_keep_cut(human_verified=False, quality=None, edition_has_similarity=True, clf_score=clf_bad)
+        self.assertFalse(keep2)
+        self.assertEqual(reason2, "classifier_rejected_pruned")
+
+        keep3, reason3 = bdg.should_keep_cut(human_verified=False, quality=None, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep3)
+        self.assertEqual(reason3, "pruned_unscored")
+
+    def test_candidate_ranking_prefers_quality_over_sha256(self) -> None:
+        # Alphabetically earlier SHA ("0000...") with low similarity must lose to later SHA ("ffff...") with high similarity
+        k_low = bdg.cut_candidate_sort_key(
+            prio=0,
+            human_verified=False,
+            quality=bdg.UnitQuality(similarity=0.221, posterior=0.86, label="", active=True, human_verified=False),
+            clf_score=bdg.ClassifierScore(family_prob=0.20, top_class="U+6771", top_prob=0.20, top_in_family=True),
+            ctx_rank=0,
+            ed_code="lp-zhsy",
+            entry=["0000" * 16, "", "lp-zhsy"],
+        )
+        k_high = bdg.cut_candidate_sort_key(
+            prio=0,
+            human_verified=False,
+            quality=bdg.UnitQuality(similarity=0.840, posterior=0.96, label="", active=True, human_verified=False),
+            clf_score=None,
+            ctx_rank=0,
+            ed_code="lp-zhsy",
+            entry=["ffff" * 16, "", "lp-zhsy"],
+        )
+        k_human = bdg.cut_candidate_sort_key(
+            prio=0,
+            human_verified=True,
+            quality=bdg.UnitQuality(similarity=0.500, posterior=0.70, label="", active=True, human_verified=True),
+            clf_score=None,
+            ctx_rank=1,
+            ed_code="lp-zhsy",
+            entry=["eeee" * 16, "", "lp-zhsy"],
+        )
+        self.assertLess(k_human, k_high)
+        self.assertLess(k_high, k_low)
+
+    def test_shard_refresh_preserves_text_quotations_verbatim(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src_dir = Path(tmp) / "src"
+            dst_dir = Path(tmp) / "dst"
+            original_text = {
+                "東": {"shuowen": [["木部", "動也。從木。"]], "guangyun": [["東韻", "德紅切"]]},
+                "江": {"shuowen": [["水部", "水。出蜀湔氐徼外崏山，入海。"]]},
+            }
+            old_cuts = {"東": {"jiyun": [["oldsha", "", "jy-qing"]]}}
+            bdg.write_char_shards(original_text, src_dir, cut_store=old_cuts)
+
+            loaded = bdg.load_char_store_from_shards(src_dir)
+            self.assertEqual(loaded, original_text)
+
+            new_cuts = {"江": {"leipian": [["newsha", "ctxsha", "lp-zhsy"]]}}
+            bdg.write_char_shards(loaded, dst_dir, cut_store=new_cuts)
+
+            east_shard = json.loads(gzip.decompress((dst_dir / f"{ord('東') >> 7:x}.gz").read_bytes()))
+            jiang_shard = json.loads(gzip.decompress((dst_dir / f"{ord('江') >> 7:x}.gz").read_bytes()))
+            self.assertEqual(east_shard["東"], original_text["東"])
+            self.assertNotIn("_ga", east_shard["東"])
+            self.assertEqual(jiang_shard["江"]["shuowen"], original_text["江"]["shuowen"])
+            self.assertEqual(jiang_shard["江"]["_ga"], new_cuts["江"])
+
+
+if __name__ == "__main__":
+    unittest.main()
