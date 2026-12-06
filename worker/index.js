@@ -78,6 +78,20 @@ function contentTypeOf(key) {
 }
 
 /**
+ * Match HTTP If-None-Match against a response ETag (supports `*`, weak prefixes, and quoted lists).
+ * @param {string | null} header @param {string | null | undefined} etag
+ */
+function matchesIfNoneMatch(header, etag) {
+  if (!header || !etag) return false
+  const trimmed = header.trim()
+  if (trimmed === '*') return true
+  const norm = (/** @type {string} */ tag) => tag.trim().replace(/^W\//, '')
+  const target = norm(etag)
+  const tags = trimmed.match(/(?:W\/)?"(?:\\.|[^"\\])*"/g) ?? []
+  return tags.some(tag => norm(tag) === target)
+}
+
+/**
  * Serve static `/data/*` shards from R2 (`env.DATA`) with Cloudflare edge caching.
  * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
  * @param {Request} request
@@ -95,9 +109,8 @@ async function serveR2Data(request, env, ctx, url) {
   if (cache && cacheKey) {
     const cached = await cache.match(cacheKey)
     if (cached) {
-      const inm = request.headers.get('if-none-match')
       const etag = cached.headers.get('etag')
-      if (inm && etag && inm === etag) return new Response(null, { status: 304, headers: { etag } })
+      if (matchesIfNoneMatch(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers: { etag: etag ?? '' } })
       return cached
     }
   }
@@ -110,8 +123,7 @@ async function serveR2Data(request, env, ctx, url) {
   })
   if (object.httpEtag) headers.set('etag', object.httpEtag)
   if (typeof object.size === 'number') headers.set('content-length', String(object.size))
-  const inm = request.headers.get('if-none-match')
-  if (inm && object.httpEtag && inm === object.httpEtag) return new Response(null, { status: 304, headers })
+  if (matchesIfNoneMatch(request.headers.get('if-none-match'), object.httpEtag)) return new Response(null, { status: 304, headers })
   const response = new Response(request.method === 'HEAD' ? null : object.body, { status: 200, headers })
   if (cache && cacheKey) {
     const put = cache.put(cacheKey, response.clone())

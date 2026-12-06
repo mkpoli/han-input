@@ -17,7 +17,7 @@ const SITE = 'https://han.mkpo.li'
 const WRANGLER = 'wrangler@4.156.0'
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
-const IGNORED_CACHE_DIRS = new Set(['.built-data', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
 
 /**
  * Why this checkout may not be uploaded, or null when it is merged main as it stands.

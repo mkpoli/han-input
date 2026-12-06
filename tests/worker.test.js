@@ -156,8 +156,11 @@ describe('worker', () => {
     expect(methods.headers.get('etag')).toBe('"m1"')
     expect(await methods.text()).toBe('[{"id":"cangjie5"}]')
 
-    const notModified = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '"m1"' } }), r2Env)
+    const notModified = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '"old", "m1"' } }), r2Env)
     expect(notModified.status).toBe(304)
+
+    const wildcard = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '*' } }), r2Env)
+    expect(wildcard.status).toBe(304)
 
     const head = await worker.fetch(new Request('https://han.mkpo.li/data/q/a7.gz', { method: 'HEAD' }), r2Env)
     expect(head.status).toBe(200)
