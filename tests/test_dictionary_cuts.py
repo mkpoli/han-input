@@ -111,6 +111,47 @@ class TestGlyphAtlasCutFilter(unittest.TestCase):
             self.assertTrue(sentinel.is_file())
             self.assertEqual(sentinel.read_bytes(), b"keep-me")
 
+    def test_detect_page_jumps_flags_appendix_outliers_and_preserves_monotonic_order(self) -> None:
+        rows = [(f"kxzd-wul:kx-{100 + i:04d}-01:0", f"kangxi-zidian-wul:{200 + i * 2}", True) for i in range(40)]
+        # Inject one out-of-order jump onto appendix page 3562 (like 利 -> 木部 ⿰木刂)
+        rows[20] = ("kxzd-wul:kx-0120-01:0", "kangxi-zidian-wul:3562", True)
+        # Inactive jump should be ignored
+        rows.append(("kxzd-wul:kx-0121-01:0", "kangxi-zidian-wul:3599", False))
+        jumps = bdg.detect_page_jumps(rows)
+        self.assertIn("kxzd-wul:kx-0120-01:0", jumps)
+        self.assertNotIn("kxzd-wul:kx-0121-01:0", jumps)
+        self.assertEqual(len(jumps), 1)
+
+    def test_structural_guards_and_non_classifier_contradiction(self) -> None:
+        # Page jump rejected unless human-verified
+        q_jump = bdg.UnitQuality(similarity=0.637, posterior=0.637, label="table headword", active=True, human_verified=False, page_jump=True)
+        keep_j, reason_j = bdg.should_keep_cut(human_verified=False, quality=q_jump, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep_j)
+        self.assertEqual(reason_j, "page_jump")
+        keep_jh, reason_jh = bdg.should_keep_cut(human_verified=True, quality=q_jump, edition_has_similarity=True, clf_score=None)
+        self.assertTrue(keep_jh)
+        self.assertEqual(reason_jh, "human_verified")
+
+        # Top-register Small Seal header rejected
+        q_hdr = bdg.UnitQuality(similarity=0.671, posterior=0.671, label="table headword", active=True, human_verified=False, header_register=True)
+        keep_h, reason_h = bdg.should_keep_cut(human_verified=False, quality=q_hdr, edition_has_similarity=True, clf_score=None)
+        self.assertFalse(keep_h)
+        self.assertEqual(reason_h, "header_register")
+
+        # Untrained rare char (family_in_classifier=False) must NOT be falsely rejected by closed-world classifier
+        # hallucinating a phonetic/component neighbor (e.g. 磉->桑, 椐->居).
+        q_rare = bdg.UnitQuality(similarity=0.626, posterior=0.80, label="table headword", active=True, human_verified=False)
+        clf_neighbor = bdg.ClassifierScore(family_prob=0.0, top_class="U+6851", top_prob=0.97, top_in_family=False, family_in_classifier=False)
+        keep_r, reason_r = bdg.should_keep_cut(human_verified=False, quality=q_rare, edition_has_similarity=True, clf_score=clf_neighbor)
+        self.assertTrue(keep_r)
+        self.assertEqual(reason_r, "high_similarity")
+
+        # Untrained rare char below min_similarity is NOT rescued by clf_score
+        q_low_rare = bdg.UnitQuality(similarity=0.45, posterior=0.80, label="table headword", active=True, human_verified=False)
+        keep_lr, reason_lr = bdg.should_keep_cut(human_verified=False, quality=q_low_rare, edition_has_similarity=True, clf_score=clf_neighbor)
+        self.assertFalse(keep_lr)
+        self.assertEqual(reason_lr, "low_similarity")
+
     def test_variant_family_prevents_false_contradiction_and_catches_real_swap(self) -> None:
         # 龍 classified as shinjitai 竜 (same family -> top_in_family=True, family_prob=0.987)
         q_long = bdg.UnitQuality(similarity=0.68, posterior=0.95, label="table headword", active=True, human_verified=False)
