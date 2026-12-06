@@ -32,6 +32,7 @@ const SAMPLE_RAW = {
     ['3D119', '中', 1, 0b101111111, 'TE00026 巻1', 14, 1],
     ['3D11B', '𠁩', 1, 0b001111111, '', 14, 3],
     ['3EB5C', '豕', 2, 0b111111111, 'TE00024 巻3', 350, 4],
+    ['', '桓', -1, 0b100000000, '', 567, 0],
   ],
 }
 
@@ -50,8 +51,12 @@ describe('Small Seal cuts helpers', () => {
     expect(sealSheetUrl(0)).toBe('/data/seal-sheets/sheet-000.webp')
     expect(sealSheetUrl(350)).toBe('/data/seal-sheets/sheet-350.webp')
     const idx = parseSealCutIndex(SAMPLE_RAW)
-    expect(idx.rows).toHaveLength(5)
+    expect(idx.rows).toHaveLength(6)
     expect(idx.byCp.get('3EB5C')?.char).toBe(String.fromCodePoint(0x3eb5c))
+    expect(idx.byCp.has('')).toBe(false)
+    expect(idx.rows[5].unencoded).toBe(true)
+    expect(idx.rows[5].han).toBe('桓')
+    expect(idx.rows[5].hanCp).toBe('6853')
     expect(idx.radicals[2]).toEqual({ num: 362, cp: '3EB5C', han: '豕' })
   })
 
@@ -75,7 +80,9 @@ describe('Small Seal cuts helpers', () => {
     expect(filterSealRows(idx, { coverage: 'all7' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
     expect(filterSealRows(idx, { coverage: 'renju' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
     expect(filterSealRows(idx, { coverage: 'tang' }).map(r => r.cp)).toEqual(['3D000', '3EB5C'])
-    expect(filterSealRows(idx, { coverage: 'hanjian' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3EB5C'])
+    expect(filterSealRows(idx, { coverage: 'hanjian' }).map(r => r.cp || r.han)).toEqual(['3D000', '3D119', '3EB5C', '桓'])
+    expect(filterSealRows(idx, { coverage: 'unencoded' }).map(r => r.han)).toEqual(['桓'])
+    expect(filterSealRows(idx, { query: 'U+6853' }).map(r => r.han)).toEqual(['桓'])
   })
 
   test('expands 異體字/simplified/Shuowen variants with exact matches ranked first', () => {

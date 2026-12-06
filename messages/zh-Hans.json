@@ -494,6 +494,7 @@
   "seal.cov.renju": "有联珠篆文（TE00003）",
   "seal.cov.tang": "有唐写本木部",
   "seal.cov.hanjian": "有汗简（TE00005）",
+  "seal.cov.unencoded": "仅未编码篆形",
   "seal.cov.all7": "全部7书版本皆有",
   "seal.cellSize": "格宽",
   "seal.columnsLabel": "显示栏位",
@@ -501,5 +502,6 @@
   "seal.loading": "正在载入小篆总表…",
   "seal.unavailable": "此环境尚未构建小篆切图数据。",
   "seal.empty": "没有符合条件的小篆字符。",
-  "seal.variantHit": "异体"
+  "seal.variantHit": "异体",
+  "seal.unencoded": "未编码"
 }

@@ -494,6 +494,7 @@
   "seal.cov.renju": "聯珠篆文あり（TE00003）",
   "seal.cov.tang": "唐写本木部あり",
   "seal.cov.hanjian": "汗簡あり（TE00005）",
+  "seal.cov.unencoded": "未符号化のみ",
   "seal.cov.all7": "全7版本あり",
   "seal.cellSize": "セル幅",
   "seal.columnsLabel": "表示列",
@@ -501,5 +502,6 @@
   "seal.loading": "小篆総表を読み込み中…",
   "seal.unavailable": "この環境には小篆切出データがありません。",
   "seal.empty": "一致する小篆はありません。",
-  "seal.variantHit": "異体"
+  "seal.variantHit": "異体",
+  "seal.unencoded": "未符号化"
 }

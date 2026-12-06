@@ -132,6 +132,7 @@
         <option value="renju">{t('seal.cov.renju')}</option>
         <option value="tang">{t('seal.cov.tang')}</option>
         <option value="hanjian">{t('seal.cov.hanjian')}</option>
+        <option value="unencoded">{t('seal.cov.unencoded')}</option>
         <option value="all7">{t('seal.cov.all7')}</option>
       </select>
       <div class="size-group" role="group" aria-label={t('seal.cellSize')}>
@@ -189,28 +190,42 @@
           </tr>
         </thead>
         <tbody>
-          {#each visibleRows as rec (rec.cp)}
+          {#each visibleRows as rec (rec.cp || `u-${rec.han}`)}
             {@const url = sealSheetUrl(rec.sheetIdx)}
             {@const rad = rec.radicalIdx >= 0 ? index.radicals[rec.radicalIdx] : null}
+            {@const targetChar = rec.char || rec.han}
             <tr
-              class:selected={route.c === rec.char}
-              onclick={() => open(rec.char)}
+              class:selected={Boolean(targetChar) && route.c === targetChar}
+              class:unencoded-row={rec.unencoded}
+              onclick={() => { if (targetChar) open(targetChar) }}
             >
               <th scope="row">
-                <span class="row-cp ui-mono">U+{rec.cp}</span>
-                <span class="row-han" lang="zh-Hant">
-                  {rec.han || '—'}
-                  {#if query.trim() && queryPeers.has(rec.han) && !rec.han.includes(query.trim())}
-                    <span class="var-badge">{t('seal.variantHit')}</span>
+                {#if rec.unencoded}
+                  <span class="row-han row-han-primary" lang="zh-Hant">
+                    {rec.han || '—'}
+                    {#if query.trim() && queryPeers.has(rec.han) && !rec.han.includes(query.trim())}
+                      <span class="var-badge">{t('seal.variantHit')}</span>
+                    {/if}
+                  </span>
+                  <span class="row-cp ui-mono unencoded-tag">{t('seal.unencoded')}{#if rec.hanCp} · U+{rec.hanCp}{/if}</span>
+                {:else}
+                  <span class="row-cp ui-mono">U+{rec.cp}</span>
+                  <span class="row-han" lang="zh-Hant">
+                    {rec.han || '—'}
+                    {#if query.trim() && queryPeers.has(rec.han) && !rec.han.includes(query.trim())}
+                      <span class="var-badge">{t('seal.variantHit')}</span>
+                    {/if}
+                  </span>
+                  {#if rad}
+                    <span class="row-rad">{rad.num}. {rad.han}</span>
                   {/if}
-                </span>
-                {#if rad}
-                  <span class="row-rad">{rad.num}. {rad.han}</span>
                 {/if}
               </th>
               {#if !hiddenCols.sealie}
-                <td class="font-cell">
-                  <div class="glyph-font ui-script" lang="und-Hani">{rec.char}</div>
+                <td class="font-cell" class:empty={!rec.char}>
+                  {#if rec.char}
+                    <div class="glyph-font ui-script" lang="und-Hani">{rec.char}</div>
+                  {/if}
                 </td>
               {/if}
               {#each SEAL_CUT_EDITIONS as ed (ed.id)}

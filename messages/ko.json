@@ -494,6 +494,7 @@
   "seal.cov.renju": "연주전문 있음 (TE00003)",
   "seal.cov.tang": "당사본 목부 있음",
   "seal.cov.hanjian": "한간 있음 (TE00005)",
+  "seal.cov.unencoded": "미부호화만",
   "seal.cov.all7": "7개 판본 모두 있음",
   "seal.cellSize": "칸 크기",
   "seal.columnsLabel": "표시 열",
@@ -501,5 +502,6 @@
   "seal.loading": "소전 총표를 불러오는 중…",
   "seal.unavailable": "이 환경에는 소전 자형 데이터가 없습니다.",
   "seal.empty": "일치하는 소전 글자가 없습니다.",
-  "seal.variantHit": "이체"
+  "seal.variantHit": "이체",
+  "seal.unencoded": "미부호화"
 }
