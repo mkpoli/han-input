@@ -122,6 +122,16 @@ class TestGlyphAtlasCutFilter(unittest.TestCase):
         self.assertNotIn("kxzd-wul:kx-0121-01:0", jumps)
         self.assertEqual(len(jumps), 1)
 
+        # Strictly increasing sparse sequence must never flag valid endpoints.
+        sparse = [(f"x:kx-{i:04d}-01:0", f"ed:{i * 5}", True) for i in range(40)]
+        self.assertEqual(bdg.detect_page_jumps(sparse), set())
+
+        # An extreme outlier (p. 3562) must not inflate the threshold and hide a smaller outlier (p. 250).
+        flat = [(f"x:kx-{i:04d}-01:0", "ed:200", True) for i in range(40)]
+        flat[20] = (flat[20][0], "ed:250", True)
+        flat[30] = (flat[30][0], "ed:3562", True)
+        self.assertEqual(bdg.detect_page_jumps(flat), {"x:kx-0020-01:0", "x:kx-0030-01:0"})
+
     def test_structural_guards_and_non_classifier_contradiction(self) -> None:
         # Page jump rejected unless human-verified
         q_jump = bdg.UnitQuality(similarity=0.637, posterior=0.637, label="table headword", active=True, human_verified=False, page_jump=True)

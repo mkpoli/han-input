@@ -921,15 +921,28 @@ def detect_page_jumps(
             continue
         items.sort(key=lambda t: t[0])
         pgs = [t[1] for t in items]
-        span = max(pgs) - min(pgs)
-        thresh = max(15, min(120, int(span * 0.08)))
+        sorted_pgs = sorted(pgs)
         n = len(pgs)
+        # Use 5th-95th percentile span so isolated appendix outliers cannot inflate their own threshold.
+        robust_span = sorted_pgs[int(0.95 * (n - 1))] - sorted_pgs[int(0.05 * (n - 1))]
+        thresh = max(15, min(120, int(robust_span * 0.08)))
         for i, (_, pg, uid) in enumerate(items):
-            lo = max(0, i - window_radius)
-            hi = min(n, i + window_radius + 1)
-            med = statistics.median(pgs[lo:hi])
-            if abs(pg - med) > thresh:
-                flagged.add(uid)
+            left = pgs[max(0, i - window_radius):i]
+            right = pgs[i + 1:min(n, i + window_radius + 1)]
+            if left and right:
+                lo_ref = min(statistics.median(left), statistics.median(right))
+                hi_ref = max(statistics.median(left), statistics.median(right))
+                if pg < lo_ref - thresh or pg > hi_ref + thresh:
+                    flagged.add(uid)
+            elif right:
+                # Sequence start: compare against earliest right-hand neighbors so monotonic starts aren't flagged.
+                ref = min(right[:min(3, len(right))])
+                if abs(pg - ref) > thresh:
+                    flagged.add(uid)
+            elif left:
+                ref = max(left[-min(3, len(left)):])
+                if abs(pg - ref) > thresh:
+                    flagged.add(uid)
     return flagged
 
 
