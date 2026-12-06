@@ -68,13 +68,67 @@ async function responseFor(request, index, page, path, lang, status) {
   return new Response(request.method === 'HEAD' ? null : withSeo(html, page, path, lang), { status, headers })
 }
 
+/** @param {string} key */
+function contentTypeOf(key) {
+  if (key.endsWith('.json')) return 'application/json; charset=utf-8'
+  if (key.endsWith('.gz')) return 'application/gzip'
+  if (key.endsWith('.webp')) return 'image/webp'
+  if (key.endsWith('.tsv')) return 'text/tab-separated-values; charset=utf-8'
+  return 'application/octet-stream'
+}
+
+/**
+ * Serve static `/data/*` shards from R2 (`env.DATA`) with Cloudflare edge caching.
+ * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
+ * @param {Request} request
+ * @param {{ DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+ * @param {{ waitUntil?: (promise: Promise<unknown>) => void } | undefined} ctx
+ * @param {URL} url
+ */
+async function serveR2Data(request, env, ctx, url) {
+  const key = decodeURIComponent(url.pathname.slice('/data/'.length))
+  if (!key || key.includes('..') || key.startsWith('/')) {
+    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
+  }
+  const cache = typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
+  const cacheKey = request.method === 'GET' ? new Request(url.origin + url.pathname, { method: 'GET' }) : null
+  if (cache && cacheKey) {
+    const cached = await cache.match(cacheKey)
+    if (cached) {
+      const inm = request.headers.get('if-none-match')
+      const etag = cached.headers.get('etag')
+      if (inm && etag && inm === etag) return new Response(null, { status: 304, headers: { etag } })
+      return cached
+    }
+  }
+  const bucket = /** @type {{ get: (key: string) => Promise<any>, head: (key: string) => Promise<any> }} */ (env.DATA)
+  const object = request.method === 'HEAD' ? await bucket.head(key) : await bucket.get(key)
+  if (!object) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
+  const headers = new Headers({
+    'content-type': object.httpMetadata?.contentType ?? contentTypeOf(key),
+    'cache-control': 'public, max-age=3600, stale-while-revalidate=86400',
+  })
+  if (object.httpEtag) headers.set('etag', object.httpEtag)
+  if (typeof object.size === 'number') headers.set('content-length', String(object.size))
+  const inm = request.headers.get('if-none-match')
+  if (inm && object.httpEtag && inm === object.httpEtag) return new Response(null, { status: 304, headers })
+  const response = new Response(request.method === 'HEAD' ? null : object.body, { status: 200, headers })
+  if (cache && cacheKey) {
+    const put = cache.put(cacheKey, response.clone())
+    if (ctx?.waitUntil) ctx.waitUntil(put)
+    else await put
+  }
+  return response
+}
+
 export default {
   /**
    * @param {Request} request
-   * @param {{ ASSETS: { fetch: (request: Request) => Promise<Response> } }} env
+   * @param {{ ASSETS: { fetch: (request: Request) => Promise<Response> }, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+   * @param {{ waitUntil?: (promise: Promise<unknown>) => void }} [ctx]
    * @returns {Promise<Response>}
    */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const reads = request.method === 'GET' || request.method === 'HEAD'
     const url = new URL(request.url)
     const lang = url.searchParams.get('lang')
@@ -82,6 +136,9 @@ export default {
       const index = await env.ASSETS.fetch(indexAt(url, request))
       if (!index.ok) return index
       return responseFor(request, index, '', '/', lang, index.status)
+    }
+    if (reads && env.DATA && url.pathname.startsWith('/data/') && url.pathname !== '/data/build.json') {
+      return serveR2Data(request, env, ctx, url)
     }
     const response = await env.ASSETS.fetch(request)
     if (response.status !== 404 || !reads) return response

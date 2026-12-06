@@ -9,6 +9,12 @@
     "run_worker_first": ["/"],
     "not_found_handling": "none"
   },
+  "r2_buckets": [
+    {
+      "binding": "DATA",
+      "bucket_name": "han-input-data"
+    }
+  ],
   "routes": [{ "pattern": "han.mkpo.li", "custom_domain": true }],
   "workers_dev": false,
   "observability": { "enabled": true }
