@@ -34,7 +34,7 @@ rmSync(SPOOL, { recursive: true, force: true })
 for (const dir of ['s', 'c', 'x', 'm', 'p', 'i', 'g']) mkdirSync(join(OUT, dir), { recursive: true })
 for (const dir of ['c', 'x', 'm']) mkdirSync(join(SPOOL, dir), { recursive: true })
 
-const gz = (/** @type {string} */ text) => gzipSync(text, { level: 9 })
+const gz = (/** @type {string} */ text) => gzipSync(text, { level: 6 })
 
 /** Rows wait in memory and go to disk in lumps, since the corpus is many million rows. */
 class Spool {

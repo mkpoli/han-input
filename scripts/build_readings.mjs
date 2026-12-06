@@ -70,7 +70,7 @@ raw.flush()
 console.log('second pass')
 const byChar = new Spool('y', 3_000_000)
 const byReading = new Spool('r', 3_000_000)
-const gz = (/** @type {string} */ text) => gzipSync(text, { level: 9 })
+const gz = (/** @type {string} */ text) => gzipSync(text, { level: 6 })
 for (const file of readdirSync(join(SPOOL, 'raw'))) {
   const n = Number(file)
   /** @type {Map<string, Set<string>>} */
