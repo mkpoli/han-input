@@ -1,6 +1,7 @@
 <script>
   import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery } from '../../src/dictionary-trace.js'
+  import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
   import { dragScroll } from '../lib/drag-scroll.js'
   import { choose } from '../lib/ui.svelte.js'
@@ -34,6 +35,12 @@
   let zoom = $state(/** @type {number | null} */ (null))
 
   const traceChar = $derived(isSingleHanQuery(route.q) ? route.q.trim() : '')
+
+  // Start fetching the character's gzip shard in parallel with the dictionary graph chunk so the
+  // two requests never form a serial waterfall on initial load.
+  $effect(() => {
+    if (traceChar) void charDictionaryEntries(traceChar).catch(() => {})
+  })
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
@@ -177,6 +184,12 @@
     return title.length > 10 ? `${title.slice(0, 9)}…` : title
   }
 </script>
+
+<svelte:head>
+  {#if traceChar}
+    <link rel="preconnect" href="https://glyphatlas.org" />
+  {/if}
+</svelte:head>
 
 <div class="ui-page dict-page" data-width="wide">
   {#if !(traceChar && graph)}

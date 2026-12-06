@@ -142,7 +142,7 @@ async function fetchMatches(cacheKey, url, options = {}) {
   signal?.addEventListener('abort', abort, { once: true })
   const timer = timeoutMs > 0 ? setTimeout(abort, timeoutMs) : null
   try {
-    const response = await fetcher(url, { signal: controller.signal })
+    const response = await fetcher(url, /** @type {RequestInit} */ ({ signal: controller.signal, priority: 'low' }))
     if (!response.ok) return []
     const matches = normalizeMatches(await response.json())
     if (useCache) remember(cacheKey, matches)
