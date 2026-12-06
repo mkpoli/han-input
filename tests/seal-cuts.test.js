@@ -13,7 +13,7 @@ import {
 const SAMPLE_RAW = {
   cell: 160,
   rowsPerSheet: 20,
-  cols: 7,
+  cols: 9,
   total: 5,
   sheets: 1,
   radicals: [
@@ -27,11 +27,11 @@ const SAMPLE_RAW = {
     '吏': '叓',
   },
   rows: [
-    ['3D000', '一', 0, 0b1111111, 'TE00026 巻1', 0, 0],
-    ['3D001', '弌', 0, 0b0101111, 'TE00026 巻1', 0, 1],
-    ['3D119', '中', 1, 0b1111111, 'TE00026 巻1', 14, 1],
-    ['3D11B', '𠁩', 1, 0b1111111, '', 14, 3],
-    ['3EB5C', '豕', 2, 0b1111111, 'TE00024 巻3', 350, 4],
+    ['3D000', '一', 0, 0b111111111, 'TE00026 巻1', 0, 0],
+    ['3D001', '弌', 0, 0b000101111, 'TE00026 巻1', 0, 1],
+    ['3D119', '中', 1, 0b101111111, 'TE00026 巻1', 14, 1],
+    ['3D11B', '𠁩', 1, 0b001111111, '', 14, 3],
+    ['3EB5C', '豕', 2, 0b111111111, 'TE00024 巻3', 350, 4],
   ],
 }
 
@@ -74,6 +74,8 @@ describe('Small Seal cuts helpers', () => {
     expect(filterSealRows(idx, { radicalIdx: 0 }).map(r => r.cp)).toEqual(['3D000', '3D001'])
     expect(filterSealRows(idx, { coverage: 'all7' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
     expect(filterSealRows(idx, { coverage: 'renju' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
+    expect(filterSealRows(idx, { coverage: 'tang' }).map(r => r.cp)).toEqual(['3D000', '3EB5C'])
+    expect(filterSealRows(idx, { coverage: 'hanjian' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3EB5C'])
   })
 
   test('expands 異體字/simplified/Shuowen variants with exact matches ranked first', () => {

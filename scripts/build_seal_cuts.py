@@ -2,7 +2,7 @@
 """
 Build Small Seal edition cut sprite sheets and compact metadata index for Han Input.
 
-Generates 7-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
+Generates 9-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
   0: THX      (Unicode 18.0 code chart — 藤花榭本)
   1: CCZ      (Unicode 18.0 code chart — 陳昌治本)
   2: QJZ      (Unicode 18.0 code chart — 祁雋藻本)
@@ -10,9 +10,11 @@ Generates 7-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
   4: TE00039  (CODH 篆書字体データセット — 說文解字 陳昌治本)
   5: Shinsen  (CODH 篆書字体データセット — 新撰篆書字典 TE00026/25/24)
   6: Renju    (CODH 篆書字体データセット — 聯珠篆文 TE00003)
+  7: Tang     (Waseda ho04_00621_0002 — 唐寫本說文解字木部箋異)
+  8: Hanjian  (CODH 篆書字体データセット — 汗簡 TE00005)
 
 Sealie and LXGW Seal are rendered directly as webfonts in the app, so sheets hold
-only the 7 historical/reference print witnesses.
+only the 9 historical/reference print witnesses.
 
 Usage:
   uv run --with numpy --with opencv-python-headless --with pillow \
@@ -56,11 +58,13 @@ from PIL import Image
 
 CELL = 160
 ROWS_PER_SHEET = 20
-COLS = 7
+COLS = 9
 
 # Globals populated in parent process before fork
 SP: dict = {}
 REFS: dict = {}
+TANG: dict = {}
+HANJIAN: dict = {}
 SHEETS_DIR = ""
 
 
@@ -115,6 +119,16 @@ def render_sheet(args: tuple[int, list[str]]) -> tuple[int, int]:
             m = render_mask(r03[0])
             if m is not None:
                 canvas[y:y + CELL, 6 * CELL:7 * CELL] = m
+        rtang = TANG.get(cp)
+        if rtang is not None:
+            m = render_mask(rtang)
+            if m is not None:
+                canvas[y:y + CELL, 7 * CELL:8 * CELL] = m
+        rhj = HANJIAN.get(cp)
+        if rhj is not None:
+            m = render_mask(rhj)
+            if m is not None:
+                canvas[y:y + CELL, 8 * CELL:9 * CELL] = m
 
     out_path = os.path.join(SHEETS_DIR, f"sheet-{sheet_idx:03d}.webp")
     Image.fromarray(canvas, mode="L").save(out_path, format="WEBP", quality=80, method=4)
@@ -148,6 +162,8 @@ def main() -> None:
     ap.add_argument("--spec", default="/mnt/l/AtlasData/sealie-parts/spec160.pkl")
     ap.add_argument("--refs", default="/mnt/l/AtlasData/sealie-parts/refs.pkl")
     ap.add_argument("--meta", default="/mnt/l/AtlasData/sealie-parts/meta.pkl")
+    ap.add_argument("--tang", default="/mnt/l/AtlasData/sealie-parts/tang_waseda.pkl")
+    ap.add_argument("--hanjian", default="/mnt/l/AtlasData/sealie-parts/te00005_hanjian.pkl")
     ap.add_argument(
         "--variants",
         default=os.path.expanduser("~/projects/Philology/glyph-atlas/data/vocab/kanji-variants.tsv"),
@@ -174,6 +190,14 @@ def main() -> None:
         REFS.update(pickle.load(f))
     with open(args.meta, "rb") as f:
         mc, rad = pickle.load(f)
+    if args.tang and os.path.exists(args.tang):
+        with open(args.tang, "rb") as f:
+            TANG.update(pickle.load(f))
+        print(f"Loaded Tang Shuowen wood-radical cuts: {len(TANG)}", flush=True)
+    if args.hanjian and os.path.exists(args.hanjian):
+        with open(args.hanjian, "rb") as f:
+            HANJIAN.update(pickle.load(f))
+        print(f"Loaded CODH TE00005 Hanjian cuts: {len(HANJIAN)}", flush=True)
 
     all_cps = sorted(
         {c for c, _ in SP} | {c for c, _ in REFS} | set(mc.keys())
@@ -209,6 +233,10 @@ def main() -> None:
                     break
             if (cp, "TE00003") in REFS:
                 bits |= 1 << 6
+            if cp in TANG:
+                bits |= 1 << 7
+            if cp in HANJIAN:
+                bits |= 1 << 8
             ridx = rad_to_idx.get(rad.get(cp, ""), -1)
             rows.append([cp, mc.get(cp, ""), ridx, bits, svol, s_idx, r_i])
 
