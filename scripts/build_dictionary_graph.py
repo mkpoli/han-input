@@ -966,7 +966,8 @@ def should_keep_cut(
     post = quality.posterior if quality is not None else None
 
     if sim is not None:
-        if sim < classifier_sim_ceiling:
+        effective_ceiling = max(classifier_sim_ceiling, min_similarity)
+        if sim < effective_ceiling:
             if clf_score is not None:
                 if clf_score.family_prob >= min_classifier_prob:
                     return True, "classifier_rescued_low_sim"
@@ -1073,17 +1074,30 @@ def _score_crops_with_onnx(
             tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if "media" not in tables:
                 continue
+            pack_sizes: dict[str, int | None] = {}
             for key, obj, off, sz in con.execute("SELECT key, object, offset, size FROM media"):
                 if not isinstance(key, str):
                     continue
                 sha = key
                 if key.startswith("/atlas/media/") and key.endswith(".webp"):
                     sha = key[len("/atlas/media/"):-len(".webp")]
-                if sha in remaining and isinstance(obj, str) and obj and not os.path.isabs(obj):
-                    media_locs[sha] = (bundle_root, obj, int(off), int(sz))
-                    remaining.remove(sha)
-                    if not remaining:
-                        break
+                if sha not in remaining or not isinstance(obj, str) or not obj or os.path.isabs(obj):
+                    continue
+                if obj not in pack_sizes:
+                    pack_path = (bundle_root / obj).resolve()
+                    pack_sizes[obj] = (
+                        pack_path.stat().st_size
+                        if pack_path.is_relative_to(bundle_root) and pack_path.is_file()
+                        else None
+                    )
+                psize = pack_sizes[obj]
+                ioff, isz = int(off), int(sz)
+                if psize is None or ioff < 0 or isz <= 0 or ioff + isz > psize:
+                    continue
+                media_locs[sha] = (bundle_root, obj, ioff, isz)
+                remaining.remove(sha)
+                if not remaining:
+                    break
         except sqlite3.Error:
             continue
         finally:
@@ -1222,12 +1236,16 @@ def extract_glyph_atlas_cuts(
     """Read published Glyph Atlas pack SQLites and collect filtered headword + context scan hashes per (char, book)."""
     quality_by_unit: dict[tuple[str, str], UnitQuality] = {}
     editions_with_similarity: set[str] = set()
-    if work_dir is not None and work_dir.exists():
+    if work_dir is not None:
+        if not work_dir.is_dir():
+            raise FileNotFoundError(f"Glyph Atlas work directory not found: {work_dir}")
         quality_by_unit, _, editions_with_similarity = load_glyph_atlas_unit_quality(work_dir)
 
     classifier_classes: list[str] = []
     classifier_class_set: set[str] = set()
-    if classifier_onnx is not None and classifier_onnx.is_file():
+    if classifier_onnx is not None:
+        if not classifier_onnx.is_file():
+            raise FileNotFoundError(f"Glyph Atlas ONNX classifier not found: {classifier_onnx}")
         classifier_classes = _load_classifier_classes(classifier_onnx)
         classifier_class_set = set(classifier_classes)
 
@@ -1386,7 +1404,8 @@ def extract_glyph_atlas_cuts(
                         if quality is not None and (not quality.active or quality.label in REJECTED_UNIT_LABELS):
                             continue
                         sim = quality.similarity if quality is not None else None
-                        if (sim is None or sim < classifier_contradiction_ceiling) and (expected_family & classifier_class_set):
+                        effective_contradiction_ceiling = max(classifier_contradiction_ceiling, min_similarity)
+                        if (sim is None or sim < effective_contradiction_ceiling) and (expected_family & classifier_class_set):
                             needed_shas.add(head_sha)
                             sha_to_families_set[head_sha].add(expected_family)
 
@@ -1537,9 +1556,16 @@ def main() -> None:
     if args.refresh_cuts_only:
         if not args.source_shards or not args.char_shards:
             parser.error("--refresh-cuts-only requires --source-shards and --char-shards")
+        if not args.source_shards.is_dir() or not any(args.source_shards.glob("*.gz")):
+            parser.error(f"--source-shards must be an existing directory containing *.gz shards: {args.source_shards}")
         if not args.glyph_atlas_packs:
             parser.error("--refresh-cuts-only requires at least one --glyph-atlas-packs directory")
+        missing_packs = [str(p) for p in args.glyph_atlas_packs if not p.is_dir()]
+        if missing_packs:
+            parser.error(f"--glyph-atlas-packs directory not found: {', '.join(missing_packs)}")
         char_store = load_char_store_from_shards(args.source_shards)
+        if not char_store:
+            parser.error(f"--source-shards contained no textual dictionary entries: {args.source_shards}")
         cut_store, n_cuts = extract_glyph_atlas_cuts(
             args.glyph_atlas_packs,
             work_dir=args.glyph_atlas_work,
@@ -1548,6 +1574,8 @@ def main() -> None:
             min_posterior=args.min_posterior,
             min_classifier_prob=args.min_classifier_prob,
         )
+        if n_cuts == 0:
+            parser.error("extract_glyph_atlas_cuts returned 0 cuts; refusing to overwrite --char-shards")
         print(f"Indexed {n_cuts} Glyph Atlas scan cuts across {len(cut_store)} characters")
         n_chars, n_shards, n_bytes = write_char_shards(char_store, args.char_shards, cut_store=cut_store)
         print(f"Wrote {args.char_shards}: {n_chars} characters across {n_shards} gzipped shards ({n_bytes / 1024 / 1024:.2f} MB)")

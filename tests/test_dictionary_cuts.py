@@ -72,6 +72,45 @@ class TestGlyphAtlasCutFilter(unittest.TestCase):
         self.assertTrue(keep3)
         self.assertEqual(reason3, "high_similarity")
 
+        # Raising min_similarity above classifier_sim_ceiling (0.50) must still be enforced.
+        q_mid = bdg.UnitQuality(similarity=0.60, posterior=0.90, label="table headword", active=True, human_verified=False)
+        keep4, reason4 = bdg.should_keep_cut(
+            human_verified=False, quality=q_mid, edition_has_similarity=True, clf_score=None, min_similarity=0.80
+        )
+        self.assertFalse(keep4)
+        self.assertEqual(reason4, "low_similarity")
+
+    def test_explicit_missing_quality_paths_raise_instead_of_failing_open(self) -> None:
+        with self.assertRaises(FileNotFoundError):
+            bdg.extract_glyph_atlas_cuts([], work_dir=Path("/nonexistent/glyph-atlas/work"))
+        with self.assertRaises(FileNotFoundError):
+            bdg.extract_glyph_atlas_cuts([], classifier_onnx=Path("/nonexistent/classifier.onnx"))
+
+    def test_refresh_cuts_only_refuses_missing_inputs_without_erasing_output(self) -> None:
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "out"
+            out_dir.mkdir()
+            sentinel = out_dir / "a7.gz"
+            sentinel.write_bytes(b"keep-me")
+            argv = [
+                "build_dictionary_graph.py",
+                "--refresh-cuts-only",
+                "--source-shards",
+                str(Path(tmp) / "missing-src"),
+                "--char-shards",
+                str(out_dir),
+                "--glyph-atlas-packs",
+                str(Path(tmp) / "missing-packs"),
+            ]
+            with patch.object(sys, "argv", argv):
+                with self.assertRaises(SystemExit) as ctx:
+                    bdg.main()
+            self.assertNotEqual(ctx.exception.code, 0)
+            self.assertTrue(sentinel.is_file())
+            self.assertEqual(sentinel.read_bytes(), b"keep-me")
+
     def test_variant_family_prevents_false_contradiction_and_catches_real_swap(self) -> None:
         # 龍 classified as shinjitai 竜 (same family -> top_in_family=True, family_prob=0.987)
         q_long = bdg.UnitQuality(similarity=0.68, posterior=0.95, label="table headword", active=True, human_verified=False)
