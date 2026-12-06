@@ -493,5 +493,6 @@
   "seal.colChar": "符号・楷書",
   "seal.loading": "小篆総表を読み込み中…",
   "seal.unavailable": "この環境には小篆切出データがありません。",
-  "seal.empty": "一致する小篆はありません。"
+  "seal.empty": "一致する小篆はありません。",
+  "seal.variantHit": "異体"
 }

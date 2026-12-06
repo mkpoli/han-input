@@ -493,5 +493,6 @@
   "seal.colChar": "字碼·楷書",
   "seal.loading": "正在載入小篆總表…",
   "seal.unavailable": "此環境尚未建置小篆切圖資料。",
-  "seal.empty": "沒有符合條件的小篆字元。"
+  "seal.empty": "沒有符合條件的小篆字元。",
+  "seal.variantHit": "異體"
 }

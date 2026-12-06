@@ -493,5 +493,6 @@
   "seal.colChar": "부호 · 해서",
   "seal.loading": "소전 총표를 불러오는 중…",
   "seal.unavailable": "이 환경에는 소전 자형 데이터가 없습니다.",
-  "seal.empty": "일치하는 소전 글자가 없습니다."
+  "seal.empty": "일치하는 소전 글자가 없습니다.",
+  "seal.variantHit": "이체"
 }

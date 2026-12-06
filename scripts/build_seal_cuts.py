@@ -26,6 +26,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
+import csv
 import gzip
 import json
 import multiprocessing
@@ -34,6 +36,19 @@ import pickle
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+VARIANT_RELATIONS = frozenset({
+    "equivalent",
+    "overlap",
+    "variant",
+    "z",
+    "simplified",
+    "shinjitai",
+    "regional",
+    "shuowen",
+    "compatibility",
+    "semantic",
+})
 
 import cv2
 import numpy as np
@@ -106,14 +121,42 @@ def render_sheet(args: tuple[int, list[str]]) -> tuple[int, int]:
     return sheet_idx, os.path.getsize(out_path)
 
 
+def load_variant_map(path: str, target_chars: set[str]) -> dict[str, str]:
+    """Build query-char -> equivalent Small Seal modern-Han string from kanji-variants.tsv."""
+    if not path or not os.path.exists(path):
+        return {}
+    adj: dict[str, set[str]] = collections.defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        lines = (line for line in f if not line.startswith("#"))
+        for row in csv.DictReader(lines, delimiter="\t"):
+            if row.get("relation") not in VARIANT_RELATIONS:
+                continue
+            a, b = row.get("a", ""), row.get("b", "")
+            if a and b and a != b:
+                adj[a].add(b)
+                adj[b].add(a)
+    out: dict[str, str] = {}
+    for ch, peers in adj.items():
+        hits = sorted(p for p in peers if p in target_chars and p != ch)
+        if hits:
+            out[ch] = "".join(hits)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build Small Seal edition cut sheets and index.")
     ap.add_argument("--spec", default="/mnt/l/AtlasData/sealie-parts/spec160.pkl")
     ap.add_argument("--refs", default="/mnt/l/AtlasData/sealie-parts/refs.pkl")
     ap.add_argument("--meta", default="/mnt/l/AtlasData/sealie-parts/meta.pkl")
+    ap.add_argument(
+        "--variants",
+        default=os.path.expanduser("~/projects/Philology/glyph-atlas/data/vocab/kanji-variants.tsv"),
+        help="Path to Glyph Atlas kanji-variants.tsv for 異體字/繁簡/隸定 search expansion.",
+    )
     ap.add_argument("--out", default="app/public/data")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--index-only", action="store_true", help="Only write seal-cuts.json.gz without re-rendering WebP sheets.")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -172,6 +215,10 @@ def main() -> None:
     if args.limit > 0:
         batches = batches[:args.limit]
 
+    target_hans = {mc.get(cp, "") for cp in all_cps if mc.get(cp, "")}
+    variants = load_variant_map(args.variants, target_hans)
+    print(f"Loaded variant search map for {len(variants)} characters", flush=True)
+
     payload = {
         "cell": CELL,
         "rowsPerSheet": ROWS_PER_SHEET,
@@ -179,6 +226,7 @@ def main() -> None:
         "total": len(all_cps),
         "sheets": len(range(0, len(all_cps), ROWS_PER_SHEET)),
         "radicals": rad_list,
+        "variants": variants,
         "rows": rows,
     }
     gz_path = out_dir / "seal-cuts.json.gz"
@@ -186,6 +234,10 @@ def main() -> None:
     with gzip.open(gz_path, "wb", compresslevel=9) as f:
         f.write(raw_bytes)
     print(f"Wrote {gz_path} ({gz_path.stat().st_size // 1024} KB gzipped)", flush=True)
+
+    if args.index_only:
+        print(f"Done (index-only) in {time.time() - t0:.1f}s", flush=True)
+        return
 
     t1 = time.time()
     total_bytes = 0

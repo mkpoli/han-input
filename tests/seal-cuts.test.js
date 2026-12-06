@@ -7,22 +7,31 @@ import {
   parseSealCutIndex,
   sealSheetUrl,
   smallSealHex,
+  variantPeersOf,
 } from '../src/seal-cuts.js'
 
 const SAMPLE_RAW = {
   cell: 160,
   rowsPerSheet: 20,
   cols: 7,
-  total: 3,
+  total: 5,
   sheets: 1,
   radicals: [
     [1, '3D000', '一'],
+    [10, '3D118', '丨'],
     [362, '3EB5C', '豕'],
   ],
+  variants: {
+    '中': '𠁩',
+    '说': '說',
+    '吏': '叓',
+  },
   rows: [
     ['3D000', '一', 0, 0b1111111, 'TE00026 巻1', 0, 0],
     ['3D001', '弌', 0, 0b0101111, 'TE00026 巻1', 0, 1],
-    ['3EB5C', '豕', 1, 0b1111111, 'TE00024 巻3', 350, 4],
+    ['3D119', '中', 1, 0b1111111, 'TE00026 巻1', 14, 1],
+    ['3D11B', '𠁩', 1, 0b1111111, '', 14, 3],
+    ['3EB5C', '豕', 2, 0b1111111, 'TE00024 巻3', 350, 4],
   ],
 }
 
@@ -41,9 +50,9 @@ describe('Small Seal cuts helpers', () => {
     expect(sealSheetUrl(0)).toBe('/data/seal-sheets/sheet-000.webp')
     expect(sealSheetUrl(350)).toBe('/data/seal-sheets/sheet-350.webp')
     const idx = parseSealCutIndex(SAMPLE_RAW)
-    expect(idx.rows).toHaveLength(3)
+    expect(idx.rows).toHaveLength(5)
     expect(idx.byCp.get('3EB5C')?.char).toBe(String.fromCodePoint(0x3eb5c))
-    expect(idx.radicals[1]).toEqual({ num: 362, cp: '3EB5C', han: '豕' })
+    expect(idx.radicals[2]).toEqual({ num: 362, cp: '3EB5C', han: '豕' })
   })
 
   test('extracts only attested edition cuts with volume metadata', () => {
@@ -63,7 +72,13 @@ describe('Small Seal cuts helpers', () => {
     expect(filterSealRows(idx, { query: String.fromCodePoint(0x3eb5c) }).map(r => r.cp)).toEqual(['3EB5C'])
     expect(filterSealRows(idx, { query: '弌' }).map(r => r.cp)).toEqual(['3D001'])
     expect(filterSealRows(idx, { radicalIdx: 0 }).map(r => r.cp)).toEqual(['3D000', '3D001'])
-    expect(filterSealRows(idx, { coverage: 'all7' }).map(r => r.cp)).toEqual(['3D000', '3EB5C'])
-    expect(filterSealRows(idx, { coverage: 'renju' }).map(r => r.cp)).toEqual(['3D000', '3EB5C'])
+    expect(filterSealRows(idx, { coverage: 'all7' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
+    expect(filterSealRows(idx, { coverage: 'renju' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
+  })
+
+  test('expands 異體字/simplified/Shuowen variants with exact matches ranked first', () => {
+    const idx = parseSealCutIndex(SAMPLE_RAW)
+    expect([...variantPeersOf(idx, '中')]).toEqual(['𠁩'])
+    expect(filterSealRows(idx, { query: '中' }).map(r => r.cp)).toEqual(['3D119', '3D11B'])
   })
 })

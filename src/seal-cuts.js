@@ -43,6 +43,7 @@
  *   total: number,
  *   sheets: number,
  *   radicals: SealRadical[],
+ *   variants: Record<string, string>,
  *   rows: SealCutRecord[],
  *   byCp: Map<string, SealCutRecord>,
  * }} SealCutIndex
@@ -92,6 +93,7 @@ export function sealSheetUrl(sheetIdx) {
  *   total: number,
  *   sheets: number,
  *   radicals: [number, string, string][],
+ *   variants?: Record<string, string>,
  *   rows: [string, string, number, number, string, number, number][],
  * }} raw
  * @returns {SealCutIndex}
@@ -99,6 +101,8 @@ export function sealSheetUrl(sheetIdx) {
 export function parseSealCutIndex(raw) {
   /** @type {SealRadical[]} */
   const radicals = (raw.radicals ?? []).map(([num, cp, han]) => ({ num, cp, han }))
+  /** @type {Record<string, string>} */
+  const variants = raw.variants && typeof raw.variants === 'object' ? raw.variants : {}
   /** @type {SealCutRecord[]} */
   const rows = []
   /** @type {Map<string, SealCutRecord>} */
@@ -125,6 +129,7 @@ export function parseSealCutIndex(raw) {
     total: raw.total ?? rows.length,
     sheets: raw.sheets ?? Math.ceil(rows.length / (raw.rowsPerSheet ?? 20)),
     radicals,
+    variants,
     rows,
     byCp,
   }
@@ -154,7 +159,27 @@ export function cutsForRecord(record) {
 }
 
 /**
- * Filter Small Seal records by search query, Shuowen radical index, and edition coverage preset.
+ * Expand all characters in a query to their variant/simplified/Shuowen-liding peers present in the index.
+ * @param {SealCutIndex} index
+ * @param {string} query
+ * @returns {Set<string>}
+ */
+export function variantPeersOf(index, query) {
+  /** @type {Set<string>} */
+  const peers = new Set()
+  const qRaw = query.trim()
+  if (!qRaw || !index.variants) return peers
+  for (const ch of qRaw) {
+    const mapped = index.variants[ch]
+    if (!mapped) continue
+    for (const peer of mapped) peers.add(peer)
+  }
+  return peers
+}
+
+/**
+ * Filter Small Seal records by search query (with 異體字/繁簡/隸定 expansion),
+ * Shuowen radical index, and edition coverage preset. Exact matches come before variant matches.
  * @param {SealCutIndex} index
  * @param {{ query?: string, radicalIdx?: number, coverage?: string }} [opts]
  * @returns {SealCutRecord[]}
@@ -163,19 +188,35 @@ export function filterSealRows(index, { query = '', radicalIdx = -1, coverage = 
   const qRaw = query.trim()
   const qHex = qRaw.toUpperCase().replace(/^U\+/, '')
   const qSealHex = isSmallSeal(qRaw) ? smallSealHex(qRaw) : ''
-  return index.rows.filter(rec => {
-    if (radicalIdx >= 0 && rec.radicalIdx !== radicalIdx) return false
-    if (coverage === 'all4' && (rec.bits & 0b0001111) !== 0b0001111) return false
-    if (coverage === 'miss4' && (rec.bits & 0b0001111) === 0b0001111) return false
-    if (coverage === 'te00039' && (rec.bits & (1 << 4)) === 0) return false
-    if (coverage === 'shinsen' && (rec.bits & (1 << 5)) === 0) return false
-    if (coverage === 'renju' && (rec.bits & (1 << 6)) === 0) return false
-    if (coverage === 'all7' && (rec.bits & 0b1111111) !== 0b1111111) return false
-    if (qRaw) {
-      if (qSealHex && rec.cp === qSealHex) return true
-      const radHan = rec.radicalIdx >= 0 ? (index.radicals[rec.radicalIdx]?.han ?? '') : ''
-      if (!rec.cp.includes(qHex) && !rec.han.includes(qRaw) && !radHan.includes(qRaw)) return false
+  const peers = qRaw ? variantPeersOf(index, qRaw) : new Set()
+  /** @type {SealCutRecord[]} */
+  const exact = []
+  /** @type {SealCutRecord[]} */
+  const viaVariant = []
+  for (const rec of index.rows) {
+    if (radicalIdx >= 0 && rec.radicalIdx !== radicalIdx) continue
+    if (coverage === 'all4' && (rec.bits & 0b0001111) !== 0b0001111) continue
+    if (coverage === 'miss4' && (rec.bits & 0b0001111) === 0b0001111) continue
+    if (coverage === 'te00039' && (rec.bits & (1 << 4)) === 0) continue
+    if (coverage === 'shinsen' && (rec.bits & (1 << 5)) === 0) continue
+    if (coverage === 'renju' && (rec.bits & (1 << 6)) === 0) continue
+    if (coverage === 'all7' && (rec.bits & 0b1111111) !== 0b1111111) continue
+    if (!qRaw) {
+      exact.push(rec)
+      continue
     }
-    return true
-  })
+    if (qSealHex && rec.cp === qSealHex) {
+      exact.push(rec)
+      continue
+    }
+    const radHan = rec.radicalIdx >= 0 ? (index.radicals[rec.radicalIdx]?.han ?? '') : ''
+    if (rec.cp.includes(qHex) || rec.han.includes(qRaw) || radHan.includes(qRaw)) {
+      exact.push(rec)
+      continue
+    }
+    if (peers.size && (peers.has(rec.han) || (radHan && peers.has(radHan)))) {
+      viaVariant.push(rec)
+    }
+  }
+  return viaVariant.length ? [...exact, ...viaVariant] : exact
 }
