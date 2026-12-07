@@ -21,6 +21,8 @@
  *   cp: string,
  *   char: string,
  *   han: string,
+ *   hanCp: string,
+ *   unencoded: boolean,
  *   radicalIdx: number,
  *   bits: number,
  *   shinsenVol: string,
@@ -110,11 +112,15 @@ export function parseSealCutIndex(raw) {
   /** @type {Map<string, SealCutRecord>} */
   const byCp = new Map()
   for (const [cp, han, radicalIdx, bits, shinsenVol, sheetIdx, rowInSheet] of raw.rows ?? []) {
-    const code = Number.parseInt(cp, 16)
+    const unencoded = !cp
+    const code = cp ? Number.parseInt(cp, 16) : Number.NaN
+    const hanCode = han ? han.codePointAt(0) : undefined
     const rec = {
       cp,
       char: Number.isFinite(code) ? String.fromCodePoint(code) : '',
       han,
+      hanCp: hanCode !== undefined ? hanCode.toString(16).toUpperCase().padStart(4, '0') : '',
+      unencoded,
       radicalIdx,
       bits,
       shinsenVol,
@@ -122,7 +128,7 @@ export function parseSealCutIndex(raw) {
       rowInSheet,
     }
     rows.push(rec)
-    byCp.set(cp, rec)
+    if (cp) byCp.set(cp, rec)
   }
   return {
     cell: raw.cell ?? 160,
@@ -204,6 +210,7 @@ export function filterSealRows(index, { query = '', radicalIdx = -1, coverage = 
     if (coverage === 'renju' && (rec.bits & (1 << 6)) === 0) continue
     if (coverage === 'tang' && (rec.bits & (1 << 7)) === 0) continue
     if (coverage === 'hanjian' && (rec.bits & (1 << 8)) === 0) continue
+    if (coverage === 'unencoded' && !rec.unencoded) continue
     if (coverage === 'all7' && (rec.bits & 0b1111111) !== 0b1111111) continue
     if (!qRaw) {
       exact.push(rec)
@@ -214,7 +221,12 @@ export function filterSealRows(index, { query = '', radicalIdx = -1, coverage = 
       continue
     }
     const radHan = rec.radicalIdx >= 0 ? (index.radicals[rec.radicalIdx]?.han ?? '') : ''
-    if (rec.cp.includes(qHex) || rec.han.includes(qRaw) || radHan.includes(qRaw)) {
+    if (
+      (rec.cp && rec.cp.includes(qHex)) ||
+      (rec.unencoded && rec.hanCp && rec.hanCp.includes(qHex)) ||
+      rec.han.includes(qRaw) ||
+      radHan.includes(qRaw)
+    ) {
       exact.push(rec)
       continue
     }

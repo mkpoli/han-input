@@ -494,6 +494,7 @@
   "seal.cov.renju": "Has Renju Tenbun (TE00003)",
   "seal.cov.tang": "Has Tang MS Shuowen Wood Radical",
   "seal.cov.hanjian": "Has Hanjian (TE00005)",
+  "seal.cov.unencoded": "Unencoded only",
   "seal.cov.all7": "All 7 editions present",
   "seal.cellSize": "Cell size",
   "seal.columnsLabel": "Visible columns",
@@ -501,5 +502,6 @@
   "seal.loading": "Loading Small Seal table…",
   "seal.unavailable": "Small Seal cut data is not built in this environment.",
   "seal.empty": "No matching Small Seal characters.",
-  "seal.variantHit": "Variant"
+  "seal.variantHit": "Variant",
+  "seal.unencoded": "Unencoded"
 }

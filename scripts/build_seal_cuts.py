@@ -65,6 +65,7 @@ SP: dict = {}
 REFS: dict = {}
 TANG: dict = {}
 HANJIAN: dict = {}
+UNENCODED: dict = {}
 SHEETS_DIR = ""
 
 
@@ -90,11 +91,20 @@ def unpack_spec(entry) -> np.ndarray:
     return np.unpackbits(bits)[:sh[0] * sh[1]].reshape(sh).astype(bool)
 
 
-def render_sheet(args: tuple[int, list[str]]) -> tuple[int, int]:
-    sheet_idx, cps = args
-    canvas = np.full((CELL * len(cps), CELL * COLS), 255, dtype=np.uint8)
-    for row_i, cp in enumerate(cps):
+def render_sheet(args: tuple[int, list[str], bool]) -> tuple[int, int]:
+    sheet_idx, items, is_unencoded = args
+    canvas = np.full((CELL * len(items), CELL * COLS), 255, dtype=np.uint8)
+    for row_i, key in enumerate(items):
         y = row_i * CELL
+        if is_unencoded:
+            cols_map = UNENCODED.get(key, {})
+            for col_i, (packed, _) in cols_map.items():
+                mask = np.unpackbits(packed)[:CELL * CELL].reshape(CELL, CELL).astype(bool)
+                m = render_mask(mask)
+                if m is not None:
+                    canvas[y:y + CELL, col_i * CELL:(col_i + 1) * CELL] = m
+            continue
+        cp = key
         for ed_i in range(4):
             entry = SP.get((cp, ed_i))
             if entry is not None:
@@ -164,6 +174,8 @@ def main() -> None:
     ap.add_argument("--meta", default="/mnt/l/AtlasData/sealie-parts/meta.pkl")
     ap.add_argument("--tang", default="/mnt/l/AtlasData/sealie-parts/tang_waseda.pkl")
     ap.add_argument("--hanjian", default="/mnt/l/AtlasData/sealie-parts/te00005_hanjian.pkl")
+    ap.add_argument("--unencoded", default="/mnt/l/AtlasData/sealie-parts/unencoded_seal.pkl")
+    ap.add_argument("--sheets-from", type=int, default=0, help="Only render WebP sheets with index >= N.")
     ap.add_argument(
         "--variants",
         default=os.path.expanduser("~/projects/Philology/glyph-atlas/data/vocab/kanji-variants.tsv"),
@@ -198,6 +210,10 @@ def main() -> None:
         with open(args.hanjian, "rb") as f:
             HANJIAN.update(pickle.load(f))
         print(f"Loaded CODH TE00005 Hanjian cuts: {len(HANJIAN)}", flush=True)
+    if args.unencoded and os.path.exists(args.unencoded):
+        with open(args.unencoded, "rb") as f:
+            UNENCODED.update(pickle.load(f))
+        print(f"Loaded unencoded CODH seal rows: {len(UNENCODED)}", flush=True)
 
     all_cps = sorted(
         {c for c, _ in SP} | {c for c, _ in REFS} | set(mc.keys())
@@ -217,7 +233,7 @@ def main() -> None:
     batches = []
     for s_idx, start in enumerate(range(0, len(all_cps), ROWS_PER_SHEET)):
         chunk = all_cps[start:start + ROWS_PER_SHEET]
-        batches.append((s_idx, chunk))
+        batches.append((s_idx, chunk, False))
         for r_i, cp in enumerate(chunk):
             bits = 0
             for ed_i in range(4):
@@ -240,10 +256,30 @@ def main() -> None:
             ridx = rad_to_idx.get(rad.get(cp, ""), -1)
             rows.append([cp, mc.get(cp, ""), ridx, bits, svol, s_idx, r_i])
 
+    # Append unencoded CODH seal rows at the end of the table, keyed by modern Hanzi
+    unenc_hans = sorted(UNENCODED.keys(), key=ord)
+    base_sheet = len(batches)
+    for u_i, start in enumerate(range(0, len(unenc_hans), ROWS_PER_SHEET)):
+        s_idx = base_sheet + u_i
+        chunk = unenc_hans[start:start + ROWS_PER_SHEET]
+        batches.append((s_idx, chunk, True))
+        for r_i, han in enumerate(chunk):
+            cols_map = UNENCODED[han]
+            bits = 0
+            svol = ""
+            for col_i, (_, vol) in cols_map.items():
+                bits |= 1 << col_i
+                if col_i == 5 and vol:
+                    svol = vol
+            rows.append(["", han, -1, bits, svol, s_idx, r_i])
+
+    total_sheets = len(batches)
+    if args.sheets_from > 0:
+        batches = [b for b in batches if b[0] >= args.sheets_from]
     if args.limit > 0:
         batches = batches[:args.limit]
 
-    target_hans = {mc.get(cp, "") for cp in all_cps if mc.get(cp, "")}
+    target_hans = {mc.get(cp, "") for cp in all_cps if mc.get(cp, "")} | set(unenc_hans)
     variants = load_variant_map(args.variants, target_hans)
     print(f"Loaded variant search map for {len(variants)} characters", flush=True)
 
@@ -251,8 +287,8 @@ def main() -> None:
         "cell": CELL,
         "rowsPerSheet": ROWS_PER_SHEET,
         "cols": COLS,
-        "total": len(all_cps),
-        "sheets": len(range(0, len(all_cps), ROWS_PER_SHEET)),
+        "total": len(rows),
+        "sheets": total_sheets,
         "radicals": rad_list,
         "variants": variants,
         "rows": rows,
