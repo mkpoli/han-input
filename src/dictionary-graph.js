@@ -27,12 +27,12 @@ export const edgeKey = edge => `${edge.citing}<-${edge.cited}:${edge.kind}:${edg
 /** Traditional-to-Simplified character fold covering every CJK title/author pair in the dataset. */
 const T2S = {
   備: '备', 刪: '删', 劉: '刘', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
-  嶽: '岳', 廣: '广', 張: '张', 彙: '汇', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棲: '栖',
+  嶽: '岳', 廣: '广', 張: '张', 彙: '汇', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棟: '栋', 棲: '栖',
   樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄',
   稱: '称', 筆: '笔', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台',
   舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 補: '补', 訂: '订', 許: '许', 詳: '详',
   語: '语', 說: '说', 謬: '谬', 證: '证', 譚: '谭', 貫: '贯', 趙: '赵', 跡: '迹', 車: '车', 遺: '遗',
-  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 鋟: '锓', 錫: '锡', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 閣: '阁',
+  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 鋟: '锓', 錫: '锡', 鍵: '键', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 閣: '阁',
   陳: '陈', 陸: '陆', 陽: '阳', 韋: '韦', 韓: '韩', 韻: '韵', 順: '顺', 頡: '颉', 頭: '头', 題: '题',
   顏: '颜', 類: '类', 顧: '顾', 顯: '显', 馬: '马', 鯖: '鲭', 鰲: '鳌', 鳳: '凤', 鵠: '鹄', 黃: '黄',
   齋: '斋', 龍: '龙', 龕: '龛',
@@ -81,7 +81,7 @@ export function filterGraph(graph, options = {}) {
   } else if (view === 'backbone') {
     keepBooks = new Set(
       graph.books
-        .filter(book => book.family !== 'haipian' || book.id === 'hp-pianhai-leibian')
+        .filter(book => book.family !== 'haipian' || book.id === 'hp-pianhai-leibian' || book.id === 'hp-xiangjiao-pianhai')
         .map(book => book.id),
     )
     edges = edges.filter(edge => keepBooks.has(edge.citing) && keepBooks.has(edge.cited))
