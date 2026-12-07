@@ -57,6 +57,30 @@
       "note": "凡例一：「字宗《正韻》，已得其概，而增以《說文》，參以《韻會》，皆本經史通俗用者。若《篇海》所輯怪僻之字，悉芟不錄。」"
     },
     {
+      "id": "wu-zheng-2016",
+      "title": "再論《字彙》音切的來源",
+      "author": "吳萍・鄭賢章",
+      "year": 2016,
+      "url": "https://openalex.org/W2472035072",
+      "note": "中南大學學報（社會科學版）22(1) (2016): 254–258. Demonstrates that Zihui's fanqie and direct-sound readings derive primarily from Hongwu Zhengyun, with non-Zhengyun characters supplied chiefly from Chongkan Xiangjiao Pianhai (plus Xuancheng dialect readings); textual influence is likewise corroborated in 周艷紅 (2016)."
+    },
+    {
+      "id": "hongwu-huibian-xu",
+      "title": "《洪武正韻彙編》序・凡例・目錄",
+      "author": "何湛之・周家棟",
+      "year": 1602,
+      "url": "https://commons.wikimedia.org/wiki/File:Harvard_drs_15865144_%E6%B4%AA%E6%AD%A6%E6%AD%A3%E9%9F%BB%E5%BD%99%E7%B7%A8_v.1.pdf",
+      "note": "明萬曆三十年（1602）刊本（哈佛燕京圖書館藏）。何湛之序云：「有《玉鍵》因形分韻，猝索稱便已，又有《彙編》分部釋文……」周家棟《凡例》云：「是編部本《玉鍵》，而直以其數匯之。」全書240部（含末尾雜部），分部及部內收字皆依筆畫數排列。"
+    },
+    {
+      "id": "oi-2024",
+      "title": "字彙の部首引き・検字法の“以前”と“周囲” (Before and Around Zihui's Radical/Character Indexing Methods)",
+      "author": "大居司 (Tsukasa Oi)",
+      "year": 2024,
+      "url": "https://a4lg.com/downloads/archives/2025/0805/jsccc-jzml2024-paper-a5-for-web-20250805.pdf",
+      "note": "日本漢字學會報 6 (2024): 1–17. Reviews Hongwu Zhengyun Yujian (1574 preface; non-stroke-ordered radical table beginning with 水部) and Hongwu Zhengyun Huibian (1602; 240 radicals including 雜部, ordered by stroke count), and notes that Huibian's dual stroke-count ordering precedes Zihui (1615) without proving direct transmission."
+    },
+    {
       "id": "kangxi-fanli",
       "title": "《康熙字典》凡例",
       "author": "張玉書・陳廷敬等",
@@ -410,6 +434,18 @@
       "subfamily": "zhiyin"
     },
     {
+      "id": "hongwu-yujian",
+      "title": "洪武正韻玉鍵",
+      "alt": [
+        "正韻玉鍵",
+        "玉鍵"
+      ],
+      "year": 1574,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "張士佩"
+    },
+    {
       "id": "hp-chongjiao-zhiyin",
       "title": "重校經史海篇直音",
       "year": 1575,
@@ -511,6 +547,17 @@
       "family": "haipian",
       "subfamily": "xinjing",
       "author": "余象斗・李廷機"
+    },
+    {
+      "id": "hongwu-huibian",
+      "title": "洪武正韻彙編",
+      "alt": [
+        "正韻彙編"
+      ],
+      "year": 1602,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "周家棟"
     },
     {
       "id": "hp-wuyin-daquan",
@@ -7778,6 +7825,31 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "hongwu-huibian",
+      "cited": "hongwu-yujian",
+      "kind": "derived",
+      "sourceId": "hongwu-huibian-xu",
+      "note": "周家棟《凡例》明言「是編部本《玉鍵》，而直以其數匯之」，借鑒其簡化部首理念並改為部首（全240部，含末尾雜部）與部內收字雙向依筆畫排列。Explicitly cites Yujian as the inspiration for reducing radical counts while reordering both radicals (240 including a trailing miscellaneous section) and entries by stroke count (Oi 2024, p. 3).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hongwu-huibian",
+      "cited": "hongwu-zhengyun",
+      "kind": "base",
+      "sourceId": "hongwu-huibian-xu",
+      "note": "以《洪武正韻》收字與音義為底本，改按部首與筆畫重編四卷。Reorganizes Hongwu Zhengyun's headwords, readings, and glosses into a four-juan radical-and-stroke dictionary.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hongwu-yujian",
+      "cited": "hongwu-zhengyun",
+      "kind": "base",
+      "sourceId": "oi-2024",
+      "page": "p. 3",
+      "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "hp-aotou-xinjing",
       "cited": "hongwu-zhengyun",
       "kind": "derived",
@@ -8500,6 +8572,15 @@
       "kind": "base",
       "sourceId": "zihui-fanli",
       "note": "凡例一：「字宗《正韻》，已得其概。」Adopts Hongwu Zhengyun as its primary headword base.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zihui",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "derived",
+      "sourceId": "wu-zheng-2016",
+      "page": "pp. 254–258",
+      "note": "《字彙》非《洪武正韻》收字之音切主要取資《重刊詳校篇海》（吳萍・鄭賢章 2016），正文釋義亦見其影響（周艷紅 2016）。Supplies the bulk of Zihui's fanqie and direct-sound readings for characters absent from Hongwu Zhengyun (Wu & Zheng 2016), with textual influence also documented in Zhou (2016).",
       "tier": "bibliographic"
     },
     {

@@ -72,6 +72,21 @@ describe('dictionary-graph dataset integrity', () => {
     expect(zihuiEdges.some(edge => edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
     expect(zihuiEdges.some(edge => edge.cited === 'yunhui' && edge.kind === 'derived' && edge.sourceId === 'zihui-fanli')).toBe(true)
 
+    // Wu & Zheng (2016): non-Zhengyun readings in Zihui draw chiefly from Chongkan Xiangjiao Pianhai (1608).
+    expect(graph.sources.some(source => source.id === 'wu-zheng-2016')).toBe(true)
+    expect(zihuiEdges.some(edge => edge.cited === 'hp-xiangjiao-pianhai' && edge.kind === 'derived' && edge.sourceId === 'wu-zheng-2016')).toBe(true)
+
+    // Ming radical reorganization branch: Hongwu Zhengyun (1375) -> Yujian (1574) -> Huibian (1602).
+    // Direct transmission from Huibian to Zihui is not attested, so no derived edge links them.
+    expect(graph.sources.some(source => source.id === 'hongwu-huibian-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'oi-2024')).toBe(true)
+    expect(graph.books.some(book => book.id === 'hongwu-yujian' && book.year === 1574)).toBe(true)
+    expect(graph.books.some(book => book.id === 'hongwu-huibian' && book.year === 1602)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hongwu-yujian' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'base' && edge.sourceId === 'oi-2024')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hongwu-huibian' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'base' && edge.sourceId === 'hongwu-huibian-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hongwu-huibian' && edge.cited === 'hongwu-yujian' && edge.kind === 'derived' && edge.sourceId === 'hongwu-huibian-xu')).toBe(true)
+    expect(zihuiEdges.some(edge => edge.cited === 'hongwu-huibian')).toBe(false)
+
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
   })
@@ -104,6 +119,16 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(search.books.some(book => book.id === 'longkan')).toBe(true)
     const simpSearch = filterGraph(graph, { view: 'all', query: '龙龛' })
     expect(simpSearch.books.some(book => book.id === 'longkan')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '洪武正韵玉键' }).books.some(book => book.id === 'hongwu-yujian')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '周家栋' }).books.some(book => book.id === 'hongwu-huibian')).toBe(true)
+
+    // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
+    const backbone = filterGraph(graph, { view: 'backbone' })
+    expect(backbone.books.some(book => book.id === 'hp-xiangjiao-pianhai')).toBe(true)
+    expect(backbone.books.some(book => book.id === 'hongwu-yujian')).toBe(true)
+    expect(backbone.books.some(book => book.id === 'hongwu-huibian')).toBe(true)
+    expect(backbone.edges.some(edge => edge.citing === 'zihui' && edge.cited === 'hp-xiangjiao-pianhai')).toBe(true)
+    expect(backbone.edges.some(edge => edge.citing === 'hongwu-huibian' && edge.cited === 'hongwu-yujian')).toBe(true)
 
     // Bare Japanese reading labels (和名) must not create false KRM -> Wamyō Ruijushō edges.
     expect(graph.edges.some(edge => edge.citing === 'krm' && edge.cited === 'wamyo' && edge.tier === 'corpus')).toBe(false)
