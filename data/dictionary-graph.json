@@ -41,6 +41,30 @@
       "note": "Wenyuange Siku Quanshu plain-text editions of 集韻 (KR1j0057), 類篇 (KR1j0029), 五音集韻 (KR1j0064), 古今韻會舉要 (KR1j0065), 洪武正韻 (KR1j0068), and 御定康熙字典 (KR1j0048)."
     },
     {
+      "id": "wuyin-pianhai-xu",
+      "title": "《改併五音類聚四聲篇》泰和八年序・明頭號條",
+      "author": "韓道昇",
+      "year": 1208,
+      "url": "https://commons.wikimedia.org/wiki/File:NCL-01091_%E6%94%B9%E4%BD%B5%E4%BA%94%E9%9F%B3%E9%A1%9E%E8%81%9A%E5%9B%9B%E8%81%B2%E7%AF%87.pdf",
+      "note": "金泰和八年（1208）韓道昇《重編改併五音篇序》及《五音改併增添明頭號條》（臺北國家圖書館藏明成化重刊本）。述梁顧野王《玉篇》、唐孫強增字、金甲辰（1124）洨陽王公與秘詳等排廣為《篇海》、明昌丙辰（1196）韓孝彥改《玉篇》歸於五音、泰和戊辰（1208）韓道昭改併成四百四十四部，並標列《玉篇》《集韻》《類篇》《龍龕》等來源。"
+    },
+    {
+      "id": "liang-2004",
+      "title": "從《類玉篇海》到《四聲篇海》——我國字典編纂史上的一個轉折點",
+      "author": "梁春勝",
+      "year": 2004,
+      "url": "https://openalex.org/W2262738803",
+      "note": "中國典籍與文化 2004(2): 21–26. Traces the Jin-dynasty lineage from Wang Tai and Mi Xiang's Zengguang Leiyu Pianhai (revised Dading 4 / 1164) to Xing Zhun's Xinxiu Yupian (Dading 28 / 1188), Han Xiaoyan's Wuyin Pian (1196), and Han Daozhao's Wuyin Pianhai (1208)."
+    },
+    {
+      "id": "wei-2011",
+      "title": "《新修絫音引證羣籍玉篇》之《玉篇》藍本考",
+      "author": "魏現軍",
+      "year": 2011,
+      "url": "https://openalex.org/W1029968707",
+      "note": "暨南學報（哲學社會科學版）33(3) (2011): 160–166. Demonstrates that the 22,872-character Yupian base transmitted through Wang Tai's Leiyu Pianhai into Xing Zhun's Xinxiu Yupian (1188) is Tang Sun Qiang's Shangyuan 1 (674) expanded Yupian rather than the Song Daguang Yihui Yupian."
+    },
+    {
       "id": "oiwamoto-2004",
       "title": "明代海篇類字書知見録 (A Preliminary Bibliography of Hai-pian Type Dictionary Published in Ming Dynasty)",
       "author": "大岩本幸次 (Kōji Ōiwamoto)",
@@ -233,6 +257,18 @@
       "author": "陸法言"
     },
     {
+      "id": "sunqiang-yupian",
+      "title": "孫強增字本玉篇",
+      "alt": [
+        "上元本玉篇",
+        "孫強玉篇"
+      ],
+      "year": 674,
+      "period": "Tang",
+      "family": "early",
+      "author": "孫強"
+    },
+    {
       "id": "wang3",
       "title": "刊謬補缺切韻（王三）",
       "alt": [
@@ -344,15 +380,52 @@
       "entries": 32607
     },
     {
+      "id": "leiyu-pianhai",
+      "title": "增廣類玉篇海",
+      "alt": [
+        "類玉篇海",
+        "大定甲申重修類玉篇海"
+      ],
+      "year": 1164,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "author": "王太・秘詳等"
+    },
+    {
       "id": "xinxiu-yupian",
       "title": "新修玉篇（金刻本）",
       "alt": [
         "新修絫音引證羣籍玉篇"
       ],
-      "year": 1200,
+      "year": 1188,
       "period": "Jin",
       "family": "song-liao-jin",
+      "author": "邢準",
       "entries": 69988
+    },
+    {
+      "id": "han-wuyin-pian",
+      "title": "五音篇",
+      "alt": [
+        "重編改併五音篇",
+        "改併五音篇"
+      ],
+      "year": 1196,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "author": "韓孝彥"
+    },
+    {
+      "id": "wuyin-pianhai",
+      "title": "五音篇海",
+      "alt": [
+        "四聲篇海",
+        "改併五音類聚四聲篇"
+      ],
+      "year": 1208,
+      "period": "Jin",
+      "family": "song-liao-jin",
+      "author": "韓道昭"
     },
     {
       "id": "wuyin-jixun",
@@ -362,17 +435,6 @@
       "family": "song-liao-jin",
       "author": "韓道昭",
       "entries": 36188
-    },
-    {
-      "id": "wuyin-pianhai",
-      "title": "五音篇海",
-      "alt": [
-        "四聲篇海"
-      ],
-      "year": 1212,
-      "period": "Jin",
-      "family": "song-liao-jin",
-      "author": "韓道昭"
     },
     {
       "id": "yunhui",
@@ -7825,6 +7887,15 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "han-wuyin-pian",
+      "cited": "leiyu-pianhai",
+      "kind": "base",
+      "sourceId": "liang-2004",
+      "page": "pp. 21–26",
+      "note": "金明昌丙辰（1196）韓孝彥承《玉篇》《類玉篇海》舊法，改以五音三十六字母統攝部首為《五音篇》（梁春勝 2004；韓道昇 1208 序）。Reorganizes the Yupian / Leiyu Pianhai radicals under the 36 initials (five-sound order) in Mingchang 7 (1196).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "hongwu-huibian",
       "cited": "hongwu-yujian",
       "kind": "derived",
@@ -8443,11 +8514,29 @@
       "tier": "bibliographic"
     },
     {
-      "citing": "syp",
+      "citing": "leiyu-pianhai",
+      "cited": "sunqiang-yupian",
+      "kind": "base",
+      "sourceId": "wei-2011",
+      "page": "pp. 160–166",
+      "note": "金初王太、秘詳等（甲辰歲 1124 初排，大定甲申 1164 重修）排廣唐孫強本《玉篇》並按筆畫分段為《增廣類玉篇海》（魏現軍 2011；韓道昇 1208 序）。Reorganizes Tang Sun Qiang's Yupian (22,872 entries) by stroke-count divisions into Leiyu Pianhai (initial compilation 1124, Dading 4 revision 1164).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "sunqiang-yupian",
       "cited": "yyp",
       "kind": "base",
-      "sourceId": "hdic",
-      "note": "Song revision expanding and abridging Gu Yewang's Original Yupian.",
+      "sourceId": "wuyin-pianhai-xu",
+      "note": "唐上元元年（674）孫強增字減注本，承梁大同九年（543）顧野王《原本玉篇》。Tang Shangyuan 1 (674) expanded and abridged redaction of Gu Yewang's Original Yupian (543).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "syp",
+      "cited": "sunqiang-yupian",
+      "kind": "base",
+      "sourceId": "wei-2011",
+      "page": "pp. 160–166",
+      "note": "北宋大中祥符六年（1013）陳彭年等據唐孫強增字本重修為《大廣益會玉篇》（魏現軍 2011）。Northern Song official revision (1013) expanding Tang Sun Qiang's Shangyuan 1 (674) Yupian (Wei 2011).",
       "tier": "bibliographic"
     },
     {
@@ -8456,6 +8545,22 @@
       "kind": "base",
       "sourceId": "tshet-uinh",
       "note": "Tang revision and expansion of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-pianhai",
+      "cited": "han-wuyin-pian",
+      "kind": "base",
+      "sourceId": "wuyin-pianhai-xu",
+      "note": "金泰和八年（1208）韓道昭承其父韓孝彥《五音篇》舊本，併部為四百四十四部並增補一萬二千三百四十五言成《改併五音類聚四聲篇》（韓道昇 1208 序）。Expands Han Xiaoyan's Wuyin Pian (1196), consolidating radicals to 444 and adding 12,345 characters in Taihe 8 (1208).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-pianhai",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "wuyin-pianhai-xu",
+      "note": "《五音改併增添明頭號條》明列「● 集韻」為主要增補來源之一。Explicitly marked as a source symbol (●) in Wuyin Pianhai's front-matter key.",
       "tier": "bibliographic"
     },
     {
@@ -8475,10 +8580,19 @@
     {
       "citing": "wuyin-pianhai",
       "cited": "syp",
-      "kind": "base",
+      "kind": "derived",
       "sourceId": "oiwamoto-2004",
       "page": "p. 102",
-      "note": "Reorganizes Yupian, Leipian, and Longkan Shoujian headwords by 36 initials and stroke counts.",
+      "note": "Reorganizes Yupian, Jiyun, Leipian, and Longkan Shoujian headwords by 36 initials and stroke counts.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "xinxiu-yupian",
+      "cited": "leiyu-pianhai",
+      "kind": "base",
+      "sourceId": "liang-2004",
+      "page": "pp. 21–26",
+      "note": "金大定二十八年（1188）邢準據王太・秘詳等《大定甲申重修增廣類玉篇海》增修成書，卷端仍存大定甲申序（梁春勝 2004；魏現軍 2011）。Jin Dading 28 (1188) revision expanding Leiyu Pianhai and preserving its 1164 preface and Sun Qiang Yupian base.",
       "tier": "bibliographic"
     },
     {
