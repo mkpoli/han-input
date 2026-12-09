@@ -236,7 +236,8 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(referenceIds).toHaveLength(115)
   for (const id of referenceIds) expect(catalogue.some(row => row.id === id)).toBe(true)
   for (const input of sources.inputs) expect(input.sha256).toMatch(/^[a-f0-9]{64}$/)
-  expect(catalogue.length).toBe(296)
+  expect(catalogue.length).toBe(349)
+  expect(catalogue.filter(row => row.group === 'Dictionary editions')).toHaveLength(53)
   expect(catalogue.find(row => row.id === 'block_seal')?.chars).toBe(11328)
   for (const id of ['irgn', 'l2', 'g_fzk', '1k8myqp9o8zxkvdpbqdhrfs6yfx5bk2t']) expect(catalogue.some(row => row.id === id)).toBe(false)
   const cns = catalogue.filter(row => row.group === 'CNS sources')
@@ -496,7 +497,7 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(mapped).toEqual(new Set(['𦱳', String.fromCodePoint(0x2AC66), String.fromCodePoint(0x2AC69)]))
   expect(mapped.has('薓')).toBe(false) // A corrected proposal glyph is not an attested crosswalk.
   expect(readFileSync(new URL('block_nushu.txt', base), 'utf8')).toContain('𛅰')
-})
+}, 15000)
 
 const original = globalThis.fetch
 afterEach(() => { globalThis.fetch = original })

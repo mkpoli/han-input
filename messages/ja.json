@@ -110,6 +110,7 @@
   "charset.cnsSources": "全字庫の収録元",
   "charset.cnsIntro": "CNSに字を収録した際の出典による分類です。",
   "charset.dialectChars": "方言字",
+  "charset.dictionaryEditions": "字書版本",
   "charset.loading": "読み込み中…",
   "charset.error": "検索データを読み込めませんでした。",
   "charset.retry": "再試行",
