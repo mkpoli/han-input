@@ -87,6 +87,25 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'hongwu-huibian' && edge.cited === 'hongwu-yujian' && edge.kind === 'derived' && edge.sourceId === 'hongwu-huibian-xu')).toBe(true)
     expect(zihuiEdges.some(edge => edge.cited === 'hongwu-huibian')).toBe(false)
 
+    // Tang–Jin Yupian -> Leiyu Pianhai -> Xinxiu Yupian / Wuyin Pian -> Wuyin Pianhai lineage.
+    expect(graph.sources.some(source => source.id === 'syp-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'wuyin-pianhai-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'liang-2004')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'wei-2011')).toBe(true)
+    expect(graph.books.some(book => book.id === 'sunqiang-yupian' && book.year === 674)).toBe(true)
+    expect(graph.books.some(book => book.id === 'leiyu-pianhai' && book.year === 1164 && book.author === '王太・祕祥等')).toBe(true)
+    expect(graph.books.some(book => book.id === 'xinxiu-yupian' && book.year === 1188 && book.author === '邢準')).toBe(true)
+    expect(graph.books.some(book => book.id === 'han-wuyin-pian' && book.year === 1196)).toBe(true)
+    expect(graph.books.some(book => book.id === 'wuyin-pianhai' && book.year === 1208)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'sunqiang-yupian' && edge.cited === 'yyp' && edge.kind === 'base' && edge.sourceId === 'syp-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'syp' && edge.cited === 'sunqiang-yupian' && edge.kind === 'base' && edge.sourceId === 'syp-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'leiyu-pianhai' && edge.cited === 'sunqiang-yupian' && edge.kind === 'base' && edge.sourceId === 'wei-2011')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'xinxiu-yupian' && edge.cited === 'leiyu-pianhai' && edge.kind === 'base' && edge.sourceId === 'liang-2004')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'han-wuyin-pian' && edge.cited === 'leiyu-pianhai' && edge.kind === 'base' && edge.sourceId === 'liang-2004')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'han-wuyin-pian' && edge.kind === 'base' && edge.sourceId === 'wuyin-pianhai-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'syp')).toBe(false)
+    expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'jiyun')).toBe(false)
+
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
   })
@@ -121,6 +140,11 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(simpSearch.books.some(book => book.id === 'longkan')).toBe(true)
     expect(filterGraph(graph, { view: 'all', query: '洪武正韵玉键' }).books.some(book => book.id === 'hongwu-yujian')).toBe(true)
     expect(filterGraph(graph, { view: 'all', query: '周家栋' }).books.some(book => book.id === 'hongwu-huibian')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '孙强' }).books.some(book => book.id === 'sunqiang-yupian')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '秘祥' }).books.some(book => book.id === 'leiyu-pianhai')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '邢准' }).books.some(book => book.id === 'xinxiu-yupian')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '韩孝彦' }).books.some(book => book.id === 'han-wuyin-pian')).toBe(true)
+    expect(filterGraph(graph, { view: 'all', query: '重编改并五音篇' }).books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
 
     // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
     const backbone = filterGraph(graph, { view: 'backbone' })
@@ -192,7 +216,7 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
       expect(edgeKey(item.edge)).toBe(item.key)
       expect(byId.get(item.edge.cited).col).toBeLessThan(byId.get(item.edge.citing).col)
     }
-    // Chronological alignment keeps Song-Jin lexica (五音篇海 1212) to the right of Han lexica (說文解字 100).
+    // Chronological alignment keeps Song-Jin lexica (五音篇海 1208) to the right of Han lexica (說文解字 100).
     expect(byId.get('wuyin-pianhai').col).toBeGreaterThan(byId.get('shuowen').col)
 
     // Variable per-node heights keep stacked nodes non-overlapping within every column.

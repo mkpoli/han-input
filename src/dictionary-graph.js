@@ -26,9 +26,9 @@ export const edgeKey = edge => `${edge.citing}<-${edge.cited}:${edge.kind}:${edg
 
 /** Traditional-to-Simplified character fold covering every CJK title/author pair in the dataset. */
 const T2S = {
-  備: '备', 刪: '删', 劉: '刘', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
-  嶽: '岳', 廣: '广', 張: '张', 彙: '汇', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棟: '栋', 棲: '栖',
-  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄',
+  併: '并', 備: '备', 刪: '删', 劉: '刘', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
+  嶽: '岳', 廣: '广', 張: '张', 強: '强', 彙: '汇', 彥: '彦', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棟: '栋', 棲: '栖',
+  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 準: '准', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄', 祕: '秘',
   稱: '称', 筆: '笔', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台',
   舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 補: '补', 訂: '订', 許: '许', 詳: '详',
   語: '语', 說: '说', 謬: '谬', 證: '证', 譚: '谭', 貫: '贯', 趙: '赵', 跡: '迹', 車: '车', 遺: '遗',
@@ -234,7 +234,7 @@ export function layoutGraph(books, edges, options = {}) {
   }
 
   // Chronologically align columns in reverse topological order while strictly preserving col(cited) < col(citing).
-  // This keeps later works with few upstream edges (e.g. 五音篇海 1212, 洪武正韻 1375, 龍龕手鏡 997) in their true era
+  // This keeps later works with few upstream edges (e.g. 五音篇海 1208, 洪武正韻 1375, 龍龕手鏡 997) in their true era
   // instead of pulling them back into Column 0 alongside Han-era lexica.
   const rawMaxCol = Math.max(...colOf.values(), 0)
   const years = books.map(b => b.year).filter(/** @param {number | undefined} y @returns {y is number} */ y => typeof y === 'number')
