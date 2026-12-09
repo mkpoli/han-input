@@ -166,12 +166,52 @@ SOURCES = [
         "note": "Wenyuange Siku Quanshu plain-text editions of 集韻 (KR1j0057), 類篇 (KR1j0029), 五音集韻 (KR1j0064), 古今韻會舉要 (KR1j0065), 洪武正韻 (KR1j0068), and 御定康熙字典 (KR1j0048).",
     },
     {
+        "id": "guangya-biao",
+        "title": "《廣雅》表",
+        "author": "張揖",
+        "year": 232,
+        "url": "https://zh.wikisource.org/wiki/%E5%BB%A3%E9%9B%85_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E8%A1%A8",
+        "note": "魏太和中（227–232）博士張揖進《廣雅》表（文淵閣《欽定四庫全書》本）：「竊以所識擇撢羣藝，文同義異，音轉失讀，八方殊語，庶物易名，不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」",
+    },
+    {
+        "id": "weishu-jiangshi",
+        "title": "《魏書》〈江式傳〉（論書表）",
+        "author": "魏收（載江式 514 表）",
+        "year": 554,
+        "url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B791",
+        "note": "北齊魏收撰（554），載北魏延昌三年（514）江式論書表：「晉世義陽王典祠令任城呂忱表上《字林》六卷，尋其況趣，附託許慎《說文》……忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」",
+    },
+    {
+        "id": "qieyun-xu",
+        "title": "《切韻》序",
+        "author": "陸法言",
+        "year": 601,
+        "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E9%9A%8B%E6%96%87/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83",
+        "note": "隋仁壽元年（601）陸法言序（據《全隋文》卷二十七載宋本《廣韻》）：「呂靜《韻集》、夏侯該《韻略》……各有乖互……遂取諸家音韻，古今字書，以前所記者，定之為《切韻》五卷。」",
+    },
+    {
+        "id": "suishu-jingjizhi",
+        "title": "《隋書》〈經籍志一〉（小學）",
+        "author": "魏徵・長孫無忌等",
+        "year": 656,
+        "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B732",
+        "note": "唐顯慶元年（656）成書，《經籍志》小學類載：「《三蒼》三卷，郭璞注。秦相李斯作《蒼頡篇》，漢揚雄作《訓纂篇》，後漢郎中賈魴作《滂喜篇》，故曰《三蒼》。」",
+    },
+    {
         "id": "tangyun-xu",
         "title": "《唐韻》序",
         "author": "孫愐",
         "year": 751,
         "url": "https://zh.wikisource.org/wiki/%E5%94%90%E9%9F%BB%E5%BA%8F",
         "note": "唐天寶十載（751）孫愐序（據《全唐文》卷三百六十五）：「惟陸生《切韻》，盛行於世……敢補遺闕，兼習諸書，具為訓解……添彼數家，勒成一書，名曰《唐韻》。」",
+    },
+    {
+        "id": "fengshi-wenjianji",
+        "title": "《封氏聞見記》卷二〈文字〉",
+        "author": "封演",
+        "year": 800,
+        "url": "https://zh.wikisource.org/wiki/%E5%B0%81%E6%B0%8F%E8%81%9E%E8%A6%8B%E8%A8%98/%E5%8D%B7%E4%BA%8C",
+        "note": "唐貞元年間（約800）封演撰：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」",
     },
     {
         "id": "syp-xu",
@@ -204,6 +244,14 @@ SOURCES = [
         "year": 2011,
         "url": "https://openalex.org/W1029968707",
         "note": "暨南學報（哲學社會科學版）33(3) (2011): 160–166. Demonstrates that the 22,872-character Yupian base transmitted through Wang Tai's Leiyu Pianhai into Xing Zhun's Xinxiu Yupian (1188) is Tang Sun Qiang's Shangyuan 1 (674) expanded Yupian rather than the Song Daguang Yihui Yupian.",
+    },
+    {
+        "id": "siku-guangya",
+        "title": "《欽定四庫全書》〈廣雅〉提要",
+        "author": "紀昀等",
+        "year": 1781,
+        "url": "https://zh.wikisource.org/wiki/%E5%BB%A3%E9%9B%85_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E6%8F%90%E8%A6%81",
+        "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「其書因《爾雅》舊目，博采諸儒箋註及《三蒼》《說文》諸書以增廣之，於雄《方言》亦備載無遺。」",
     },
     {
         "id": "siku-yugong-zhinan",
@@ -315,14 +363,15 @@ BOOKS = [
     # Early foundations (Qin–Han–Six Dynasties–Sui–Tang)
     {"id": "cangjiepian", "title": "蒼頡篇", "year": -220, "period": "Qin", "family": "early", "author": "李斯等"},
     {"id": "erya", "title": "爾雅", "year": -200, "period": "Han", "family": "early"},
-    {"id": "sancang", "title": "三蒼", "year": -100, "period": "Han", "family": "early"},
     {"id": "fangyan", "title": "方言", "year": 10, "period": "Han", "family": "early", "author": "揚雄"},
+    {"id": "sancang", "title": "三蒼", "year": 100, "period": "Han", "family": "early"},
     {"id": "shuowen", "title": "說文解字", "alt": ["說文"], "year": 100, "period": "Eastern Han", "family": "early", "author": "許慎"},
     {"id": "shiming", "title": "釋名", "year": 200, "period": "Eastern Han", "family": "early", "author": "劉熙"},
     {"id": "shenglei", "title": "聲類", "year": 230, "period": "Wei", "family": "early", "author": "李登"},
     {"id": "guangya", "title": "廣雅", "alt": ["博雅"], "year": 232, "period": "Wei", "family": "early", "author": "張揖"},
     {"id": "picang", "title": "埤蒼", "year": 232, "period": "Wei", "family": "early", "author": "張揖"},
     {"id": "zilin", "title": "字林", "year": 300, "period": "Jin", "family": "early", "author": "呂忱"},
+    {"id": "yunji", "title": "韻集", "year": 300, "period": "Jin", "family": "early", "author": "呂靜"},
     {"id": "zishu", "title": "字書（古字書）", "alt": ["字書"], "year": 400, "period": "Six Dynasties", "family": "early"},
     {"id": "yyp", "title": "原本玉篇", "alt": ["玉篇殘卷"], "year": 543, "period": "Liang", "family": "early", "author": "顧野王"},
     {"id": "yupian-tradition", "title": "玉篇（通稱）", "alt": ["玉篇"], "year": 543, "period": "Liang–Song", "family": "early", "author": "顧野王等"},
@@ -410,6 +459,16 @@ BOOKS = [
 ]
 
 BIBLIOGRAPHIC_EDGES = [
+    # Early foundations (Han–Wei–Jin–Sui)
+    {"citing": "sancang", "cited": "cangjiepian", "kind": "base", "sourceId": "suishu-jingjizhi", "note": "《隋書·經籍志》：「《三蒼》三卷，郭璞注。秦相李斯作《蒼頡篇》，漢揚雄作《訓纂篇》，後漢郎中賈魴作《滂喜篇》，故曰《三蒼》。」Combines Qin Li Si's Cangjiepian with Yang Xiong's Xunzuanpian and Eastern Han Jia Fang's Pangxipian into the three-scroll Sancang (Suishu Jingjizhi)."},
+    {"citing": "guangya", "cited": "erya", "kind": "base", "sourceId": "guangya-biao", "note": "魏太和中（227–232）博士張揖《廣雅》表：「不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文。」Expands Erya's topical glossary framework with 18,150 entries omitted from Erya (Zhang Yi's memorial)."},
+    {"citing": "guangya", "cited": "sancang", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Sancang to expand Erya."},
+    {"citing": "guangya", "cited": "shuowen", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Shuowen Jiezi to expand Erya."},
+    {"citing": "guangya", "cited": "fangyan", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「於雄《方言》亦備載無遺。」Incorporates dialect vocabulary systematically from Yang Xiong's Fangyan."},
+    {"citing": "zilin", "cited": "shuowen", "kind": "base", "sourceId": "fengshi-wenjianji", "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji; also Weishu Jiang Shi biography)."},
+    {"citing": "yunji", "cited": "shenglei", "kind": "base", "sourceId": "weishu-jiangshi", "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Models its five-scroll rhyme organization (five musical notes) on Li Deng's Shenglei (Weishu, Jiang Shi's 514 memorial)."},
+    {"citing": "qieyun", "cited": "yunji", "kind": "derived", "sourceId": "qieyun-xu", "note": "隋仁壽元年（601）陸法言《切韻》序：「呂靜《韻集》、夏侯該《韻略》……各有乖互……遂取諸家音韻，古今字書，以前所記者，定之為《切韻》五卷。」Synthesizes Lü Jing's Yunji alongside five other Six Dynasties rhyme books into Qieyun (601 preface)."},
+
     # Classical backbone
     {"citing": "ktb", "cited": "yyp", "kind": "base", "sourceId": "hdic", "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian."},
     {"citing": "sunqiang-yupian", "cited": "yyp", "kind": "base", "sourceId": "syp-xu", "note": "唐上元元年歲次甲戌（674）孫強增字減注本，承梁大同九年（543）顧野王《原本玉篇》。Tang Shangyuan 1 (674) expanded and abridged redaction of Gu Yewang's Original Yupian (543)."},
