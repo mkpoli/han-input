@@ -106,6 +106,24 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'syp')).toBe(false)
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'jiyun')).toBe(false)
 
+    // Early Han–Wei–Jin–Sui foundations (Sancang, Guangya, Zilin, Yunji -> Qieyun).
+    expect(graph.sources.some(source => source.id === 'guangya-biao')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-guangya')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'weishu-jiangshi')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'qieyun-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'suishu-jingjizhi')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'fengshi-wenjianji')).toBe(true)
+    expect(graph.books.some(book => book.id === 'sancang' && book.year === 100)).toBe(true)
+    expect(graph.books.some(book => book.id === 'yunji' && book.year === 300 && book.author === '呂靜')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'sancang' && edge.cited === 'cangjiepian' && edge.kind === 'base' && edge.sourceId === 'suishu-jingjizhi')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'erya' && edge.kind === 'base' && edge.sourceId === 'guangya-biao')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'sancang' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'fangyan' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'zilin' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'fengshi-wenjianji')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'yunji' && edge.cited === 'shenglei' && edge.kind === 'base' && edge.sourceId === 'weishu-jiangshi')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qieyun' && edge.cited === 'yunji' && edge.kind === 'derived' && edge.sourceId === 'qieyun-xu')).toBe(true)
+
     // Tang–Song–Jin–Yuan–Ming rhyme-book backbone (Tangyun, Libu Yunlue, Zengyun, Wuyin Jiyun, Yunhui, Hongwu Zhengyun, Pianyun Guanzhuji).
     expect(graph.sources.some(source => source.id === 'tangyun-xu')).toBe(true)
     expect(graph.sources.some(source => source.id === 'siku-yugong-zhinan')).toBe(true)
@@ -175,6 +193,10 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '增韵' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '毛晃' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '丁度' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'jiyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '韵集' }).books.map(book => book.id)).toEqual(['yunji'])
+    expect(filterGraph(noEdges, { view: 'all', query: '吕静' }).books.map(book => book.id)).toEqual(['yunji'])
+    expect(filterGraph(noEdges, { view: 'all', query: '广雅' }).books.map(book => book.id)).toEqual(['guangya'])
+    expect(filterGraph(noEdges, { view: 'all', query: '三苍' }).books.map(book => book.id)).toEqual(['sancang'])
 
     // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
     const backbone = filterGraph(graph, { view: 'backbone' })
