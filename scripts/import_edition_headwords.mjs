@@ -15,6 +15,7 @@ import {
 } from './sources/charsets-editions.mjs'
 
 const args = process.argv.slice(2)
+/** @param {string} name */
 function flag(name) {
   const i = args.indexOf(name)
   return i >= 0 ? args[i + 1] : null
@@ -35,7 +36,9 @@ if (compareIdx >= 0) {
     console.error('--compare requires two edition IDs')
     process.exit(1)
   }
+  /** @type {{ editions: Array<{ id: string, file: string, sha256: string }> }} */
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  /** @param {string} id */
   const find = id => manifest.editions.find(e => e.id === id)
   const metaA = find(edA)
   const metaB = find(edB)
@@ -52,8 +55,9 @@ if (compareIdx >= 0) {
 
 const outDir = resolve(flag('--out') ?? join(import.meta.dirname, '../app/public/charsets'))
 const indexPath = join(outDir, 'index.json')
+/** @type {Array<{ group?: string }>} */
 const existing = existsSync(indexPath)
-  ? JSON.parse(readFileSync(indexPath, 'utf8')).filter(entry => entry.group !== EDITION_GROUP)
+  ? JSON.parse(readFileSync(indexPath, 'utf8')).filter(/** @param {{ group?: string }} entry */ entry => entry.group !== EDITION_GROUP)
   : []
 
 const hans = OpenCC.Converter({ from: 'tw', to: 'cn' })
