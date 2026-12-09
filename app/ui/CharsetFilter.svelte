@@ -9,8 +9,9 @@
   import CoverageDot from './CoverageDot.svelte'
 
   const CNS_GROUP = 'CNS sources'
+  const EDITION_GROUP = 'Dictionary editions'
   /** @type {Record<string, string>} */
-  const GROUP_KEYS = { [CNS_GROUP]: 'charset.cnsSources', 'Dialect characters': 'charset.dialectChars', [RCC_CHARSET_GROUP]: 'rcc.name' }
+  const GROUP_KEYS = { [CNS_GROUP]: 'charset.cnsSources', 'Dialect characters': 'charset.dialectChars', [EDITION_GROUP]: 'charset.dictionaryEditions', [RCC_CHARSET_GROUP]: 'rcc.name' }
   const groupName = (/** @type {string} */ group) => GROUP_KEYS[group] ? t(GROUP_KEYS[group]) : group
 
   /** @type {{ charsets: import('../lib/charsets.js').Charset[], selected: string, onchange: (id: string) => void, failed?: boolean, onretry: () => void, rccOverlapCount?: number, rccFilterCount?: number, rccOnly?: boolean, onRccOnlyChange?: (next: boolean) => void }} */
@@ -23,7 +24,7 @@
   let groupList = $state(null)
   let search = $state('')
   let expanded = $state(false)
-  let compare = $state('')
+  let compare = $state(typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('compare') ?? '') : '')
   let compareRetry = $state(0)
   let compareBusy = $state(false)
   let compareFailed = $state(false)
@@ -58,6 +59,17 @@
 
   $effect(() => {
     if (compare && compare === selected) compare = ''
+  })
+
+  $effect(() => {
+    if (typeof window === 'undefined') return
+    const url = new URL(window.location.href)
+    const current = url.searchParams.get('compare') ?? ''
+    const next = selected && compare && compare !== selected ? compare : ''
+    if (current === next) return
+    if (next) url.searchParams.set('compare', next)
+    else url.searchParams.delete('compare')
+    window.history.replaceState(window.history.state, '', url)
   })
 
   // The block shares describe the selected set itself, so they need its members, not its counts.
