@@ -106,6 +106,30 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'syp')).toBe(false)
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'jiyun')).toBe(false)
 
+    // Tang–Song–Jin–Yuan–Ming rhyme-book backbone (Tangyun, Libu Yunlue, Zengyun, Wuyin Jiyun, Yunhui, Hongwu Zhengyun, Pianyun Guanzhuji).
+    expect(graph.sources.some(source => source.id === 'tangyun-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-yugong-zhinan')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-wuyin-jixun')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-zengyun')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-yunhui')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-hongwu-zhengyun')).toBe(true)
+    expect(graph.books.some(book => book.id === 'libu-yunlue' && book.year === 1037)).toBe(true)
+    expect(graph.books.some(book => book.id === 'zengyun' && book.year === 1162)).toBe(true)
+    expect(graph.books.some(book => book.id === 'pianyunguazhu' && book.year === 1498)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'tangyun' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'tangyun-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'libu-yunlue' && edge.cited === 'guangyun' && edge.kind === 'derived' && edge.sourceId === 'siku-wuyin-jixun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'zengyun' && edge.cited === 'libu-yunlue' && edge.kind === 'base' && edge.sourceId === 'siku-zengyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'zengyun' && edge.cited === 'guangyun' && edge.kind === 'derived' && edge.sourceId === 'siku-zengyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'zengyun' && edge.cited === 'jiyun' && edge.kind === 'derived' && edge.sourceId === 'siku-zengyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wuyin-jixun' && edge.cited === 'guangyun' && edge.kind === 'base' && edge.sourceId === 'siku-wuyin-jixun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wuyin-jixun' && edge.cited === 'jiyun' && edge.kind === 'derived' && edge.sourceId === 'siku-wuyin-jixun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'yunhui' && edge.cited === 'libu-yunlue' && edge.kind === 'base' && edge.sourceId === 'siku-yunhui')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'yunhui' && edge.cited === 'zengyun' && edge.kind === 'derived' && edge.sourceId === 'siku-yunhui')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'yunhui' && edge.cited === 'wuyin-jixun' && edge.kind === 'derived' && edge.sourceId === 'siku-yunhui')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hongwu-zhengyun' && edge.cited === 'zengyun' && edge.kind === 'base' && edge.sourceId === 'siku-hongwu-zhengyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-pianhai' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-jixun' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
+
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
   })
@@ -145,6 +169,12 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(graph, { view: 'all', query: '邢准' }).books.some(book => book.id === 'xinxiu-yupian')).toBe(true)
     expect(filterGraph(graph, { view: 'all', query: '韩孝彦' }).books.some(book => book.id === 'han-wuyin-pian')).toBe(true)
     expect(filterGraph(graph, { view: 'all', query: '重编改并五音篇' }).books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
+    const noEdges = { ...graph, edges: [] }
+    expect(filterGraph(noEdges, { view: 'all', query: '礼部韵略' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'zengyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '增修互注礼部韵略' }).books.map(book => book.id)).toEqual(['zengyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '增韵' }).books.map(book => book.id)).toEqual(['zengyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '毛晃' }).books.map(book => book.id)).toEqual(['zengyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '丁度' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'jiyun'])
 
     // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
     const backbone = filterGraph(graph, { view: 'backbone' })
