@@ -41,6 +41,14 @@
       "note": "Wenyuange Siku Quanshu plain-text editions of 集韻 (KR1j0057), 類篇 (KR1j0029), 五音集韻 (KR1j0064), 古今韻會舉要 (KR1j0065), 洪武正韻 (KR1j0068), and 御定康熙字典 (KR1j0048)."
     },
     {
+      "id": "tangyun-xu",
+      "title": "《唐韻》序",
+      "author": "孫愐",
+      "year": 751,
+      "url": "https://zh.wikisource.org/wiki/%E5%94%90%E9%9F%BB%E5%BA%8F",
+      "note": "唐天寶十載（751）孫愐序：「惟陸生《切韻》，盛行於世……敢補遺闕，兼習諸書，具為訓解……添彼數家，勒成一書，名曰《唐韻》。」"
+    },
+    {
       "id": "syp-xu",
       "title": "《大廣益會玉篇》卷首題記・大中祥符六年牒",
       "author": "陳彭年・吳銳・丘雍等",
@@ -71,6 +79,38 @@
       "year": 2011,
       "url": "https://openalex.org/W1029968707",
       "note": "暨南學報（哲學社會科學版）33(3) (2011): 160–166. Demonstrates that the 22,872-character Yupian base transmitted through Wang Tai's Leiyu Pianhai into Xing Zhun's Xinxiu Yupian (1188) is Tang Sun Qiang's Shangyuan 1 (674) expanded Yupian rather than the Song Daguang Yihui Yupian."
+    },
+    {
+      "id": "siku-wuyin-jixun",
+      "title": "《欽定四庫全書》〈五音集韻〉提要",
+      "author": "紀昀等",
+      "year": 1780,
+      "url": "https://zh.wikisource.org/wiki/%E4%BA%94%E9%9F%B3%E9%9B%86%E9%9F%BB_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E6%8F%90%E8%A6%81",
+      "note": "文淵閣《欽定四庫全書》乾隆四十五年（1780）提要：「所收之字大抵以《廣韻》為藍本，而增入之字則以《集韻》為藍本……改二百六韻為百六十」；並述北宋景祐四年（1037）頒行《禮部韻略》因賈昌朝請改併韻窄十三處。"
+    },
+    {
+      "id": "siku-zengyun",
+      "title": "《欽定四庫全書》〈增修互註禮部韻略〉提要",
+      "author": "紀昀等",
+      "year": 1779,
+      "url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E4%BF%AE%E4%BA%92%E8%A8%BB%E7%A6%AE%E9%83%A8%E9%9F%BB%E7%95%A5_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E6%8F%90%E8%A6%81",
+      "note": "文淵閣《欽定四庫全書》乾隆四十四年（1779）提要：「因丁度《禮部韻略》收字太狹……毛晃增注，其子居正校勘重增，諸家所稱《增韻》即此書也……每字疊收重文用《集韻》之例，每字別出重音用《廣韻》之例。」"
+    },
+    {
+      "id": "siku-yunhui",
+      "title": "《欽定四庫全書》〈古今韻會舉要〉提要",
+      "author": "紀昀等",
+      "year": 1781,
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%A4%E4%BB%8A%E9%9F%BB%E6%9C%83%E8%88%89%E8%A6%81_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E6%8F%90%E8%A6%81",
+      "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「此書以《禮部韻略》為主，而佐以毛晃、劉淵所增併……忠此書字紐遵韓氏法〔《五音集韻》〕，部分從劉氏例，兼二家所變而用之。」"
+    },
+    {
+      "id": "siku-hongwu-zhengyun",
+      "title": "《欽定四庫全書》〈洪武正韻〉提要",
+      "author": "紀昀等",
+      "year": 1781,
+      "url": "https://zh.wikisource.org/wiki/%E6%B4%AA%E6%AD%A6%E6%AD%A3%E9%9F%BB_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E6%8F%90%E8%A6%81",
+      "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「書成於洪武八年（1375）……併為七十有六，其注釋一以毛晃《增韻》為藁本，而稍以他書損益之。」"
     },
     {
       "id": "oiwamoto-2004",
@@ -362,6 +402,14 @@
       "entries": 22810
     },
     {
+      "id": "libu-yunlue",
+      "title": "禮部韻略",
+      "year": 1037,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "丁度等"
+    },
+    {
       "id": "jiyun",
       "title": "集韻",
       "year": 1039,
@@ -386,6 +434,18 @@
       "period": "Heian",
       "family": "japan",
       "entries": 32607
+    },
+    {
+      "id": "zengyun",
+      "title": "增修互註禮部韻略",
+      "alt": [
+        "增韻",
+        "毛晃增韻"
+      ],
+      "year": 1162,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "毛晃・毛居正"
     },
     {
       "id": "leiyu-pianhai",
@@ -473,7 +533,7 @@
     {
       "id": "pianyunguazhu",
       "title": "篇韻貫珠集",
-      "year": 1513,
+      "year": 1498,
       "period": "Ming",
       "family": "ming-qing",
       "author": "釋真空"
@@ -7926,6 +7986,14 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "hongwu-zhengyun",
+      "cited": "zengyun",
+      "kind": "base",
+      "sourceId": "siku-hongwu-zhengyun",
+      "note": "《四庫提要》云「其注釋一以毛晃《增韻》為藁本，而稍以他書損益之」。Takes Mao Huang's Zengyun as its primary headword and gloss draft while merging rhymes into 76 groups.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "hp-aotou-xinjing",
       "cited": "hongwu-zhengyun",
       "kind": "derived",
@@ -8528,6 +8596,32 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "libu-yunlue",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-wuyin-jixun",
+      "note": "北宋景祐四年（1037）丁度等奉敕刪定科舉官韻《禮部韻略》，據《廣韻》改併韻窄十三處。Northern Song Jingyou 4 (1037) official examination rhyme book abridged from Guangyun with 13 narrow-rhyme mergers.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "pianyunguazhu",
+      "cited": "wuyin-jixun",
+      "kind": "derived",
+      "sourceId": "oi-2024",
+      "page": "p. 2",
+      "note": "與《五音集韻》配套流傳之檢韻歌訣與門法附錄（大居司 2024）。Companion phonological guide and lookup verse compiled alongside Wuyin Jiyun (Oi 2024, p. 2).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "pianyunguazhu",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oi-2024",
+      "page": "p. 2",
+      "note": "明弘治十一年（1498）釋真空所編《五音篇海》《五音集韻》檢索附錄，〈檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Companion retrieval guide to Wuyin Pianhai (1498 preface), indexing its 444 radicals in rough stroke order (Oi 2024, p. 2).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "sunqiang-yupian",
       "cited": "yyp",
       "kind": "base",
@@ -8544,11 +8638,35 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "tangyun",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tangyun-xu",
+      "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "wang3",
       "cited": "qieyun",
       "kind": "base",
       "sourceId": "tshet-uinh",
       "note": "Tang revision and expansion of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-jixun",
+      "cited": "guangyun",
+      "kind": "base",
+      "sourceId": "siku-wuyin-jixun",
+      "note": "《四庫提要》云「所收之字大抵以《廣韻》為藍本」，改二百六韻為一百六十韻並以三十六母四等排比。Uses Guangyun as its primary headword base, consolidating 206 rhymes to 160 and reordering entries by 36 initials and four divisions.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wuyin-jixun",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "siku-wuyin-jixun",
+      "note": "《四庫提要》云「增入之字則以《集韻》為藍本」（五萬三千五百二十五言與《集韻》幾相合）。Draws its 27,330 added headwords directly from Jiyun.",
       "tier": "bibliographic"
     },
     {
@@ -8580,6 +8698,54 @@
       "sourceId": "liang-2004",
       "page": "pp. 21–26",
       "note": "金大定二十八年（1188）邢準據王太・祕祥等《大定甲申重修增廣類玉篇海》增修成書，卷端仍存大定甲申序（梁春勝 2004；魏現軍 2011）。Jin Dading 28 (1188) revision expanding Leiyu Pianhai and preserving its 1164 preface and Sun Qiang Yupian base.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunhui",
+      "cited": "libu-yunlue",
+      "kind": "base",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「此書以《禮部韻略》為主」。Takes Libu Yunlue (as consolidated into 107 Pingshui rhymes) as its structural base.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunhui",
+      "cited": "wuyin-jixun",
+      "kind": "derived",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「字紐遵韓氏法」，沿用《五音集韻》七音四等三十六母排字體例。Adopts Han Daozhao's 36-initial and four-division ordering of homophone groups from Wuyin Jiyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunhui",
+      "cited": "zengyun",
+      "kind": "derived",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「佐以毛晃、劉淵所增併」。Incorporates Mao Huang's Zengyun expansions and annotations.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zengyun",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-zengyun",
+      "note": "《四庫提要》指「每字別出重音用《廣韻》之例」。Follows Guangyun's convention for separating multiple readings per character.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zengyun",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "siku-zengyun",
+      "note": "《四庫提要》指「每字疊收重文用《集韻》之例」。Follows Jiyun's convention for grouping graphic variants under headwords.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zengyun",
+      "cited": "libu-yunlue",
+      "kind": "base",
+      "sourceId": "siku-zengyun",
+      "note": "南宋紹興三十二年（1162）毛晃增注丁度《禮部韻略》並由其子毛居正校勘重增，世稱《增韻》。Southern Song expansion of Ding Du's Libu Yunlue by Mao Huang (1162) and Mao Juzheng.",
       "tier": "bibliographic"
     },
     {
