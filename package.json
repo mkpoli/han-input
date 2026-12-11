@@ -17,7 +17,7 @@
     "postinstall": "node scripts/prepare-composer.mjs"
   },
   "dependencies": {
-    "han-compose": "github:mkpoli/han-compose#b15ac37ea879c1c9a4c9abda99b9a01418964304"
+    "han-compose": "github:mkpoli/han-compose#ca02efad4cbee89cbb7adaa1a9d4f0d5dabd03e6"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "6.2.4",
