@@ -13,6 +13,7 @@
   import { glyphIds, sourceOf } from '../lib/glyph-ids.js'
   import { isIdsSequence, matchRccByCode, matchRccByIdsList, rccEntryUrl, rccSearchUrl } from '../lib/rcc.js'
   import { findCharsetsForRccEntry, rccMediaUrl } from '../lib/rcc-data.js'
+  import { plannedBlockOf } from '../lib/blocks.js'
 
   const held = $derived(ui.record)
   const record = $derived(held?.record ?? null)
@@ -147,8 +148,9 @@
         <h3 class="ui-label">{t('rcc.charsets')} <span class="ui-count">{includedCharsets.length}</span></h3>
         <div class="links">
           {#each includedCharsets as item (item.id)}
+            {@const planned = plannedBlockOf(item.id)}
             <a href={link('', { set: item.id })} title={nameOf(item.names)} onclick={event => openCharset(event, item.id)}>
-              {item.label}{#if item.code}{' '}<span class="ui-mono ui-hint">{item.code}</span>{/if}
+              {item.label}{#if planned}{' '}<span class="ui-hint" title={t(planned.hint)}>{t(planned.key)}</span>{/if}{#if item.code}{' '}<span class="ui-mono ui-hint">{item.code}</span>{/if}
             </a>
           {/each}
         </div>

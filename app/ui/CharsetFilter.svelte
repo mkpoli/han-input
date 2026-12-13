@@ -1,10 +1,10 @@
 <script>
   import { tick } from 'svelte'
   import { loadAges, versionRows } from '../lib/ages.js'
-  import { blockOccupancy, blockRows, planeRows } from '../lib/blocks.js'
+  import { blockOccupancy, blockRows, plannedBlockOf, planeRows } from '../lib/blocks.js'
   import { listedCount, loadCharset, loadRecords, sharedCharacters } from '../lib/charsets.js'
   import { RCC_CHARSET_GROUP, RCC_CHARSET_ID } from '../lib/rcc-data.js'
-  import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
+  import { i18n, inEveryLocale, nameOf, t } from '../lib/i18n.svelte.js'
   import CoverageChart from './CoverageChart.svelte'
   import CoverageDot from './CoverageDot.svelte'
 
@@ -13,6 +13,16 @@
   /** @type {Record<string, string>} */
   const GROUP_KEYS = { [CNS_GROUP]: 'charset.cnsSources', 'Dialect characters': 'charset.dialectChars', [EDITION_GROUP]: 'charset.dictionaryEditions', [RCC_CHARSET_GROUP]: 'rcc.name' }
   const groupName = (/** @type {string} */ group) => GROUP_KEYS[group] ? t(GROUP_KEYS[group]) : group
+  /** The planned extension's names, so a search for the block finds the working set headed for it. @param {string} id */
+  const plannedTerms = id => {
+    const planned = plannedBlockOf(id)
+    return planned ? [planned.label, planned.label.replace('.', ' '), planned.name, ...inEveryLocale(planned.key)] : []
+  }
+  /** @param {import('../lib/charsets.js').Charset} set */
+  const optionLabel = set => {
+    const planned = plannedBlockOf(set.id)
+    return planned ? `${set.label} · ${t(planned.key)}` : set.label
+  }
 
   /** @type {{ charsets: import('../lib/charsets.js').Charset[], selected: string, onchange: (id: string) => void, failed?: boolean, onretry: () => void, rccOverlapCount?: number, rccFilterCount?: number, rccOnly?: boolean, onRccOnlyChange?: (next: boolean) => void }} */
   let { charsets, selected, onchange, failed = false, onretry, rccOverlapCount = 0, rccFilterCount = 0, rccOnly = false, onRccOnlyChange } = $props()
@@ -38,13 +48,14 @@
   /** @type {import('../lib/blocks.js').PlaneRow[]} */
   let planes = $state([])
   const chosen = $derived(charsets.find(set => set.id === selected))
+  const chosenPlanned = $derived(chosen ? plannedBlockOf(chosen.id) : null)
   const recordsFile = $derived(chosen ? chosen.records?.file ?? chosen.source.records : '')
   const needle = $derived(search.trim().toLowerCase())
   const percentFormat = $derived(new Intl.NumberFormat(i18n.locale, { maximumFractionDigits: 1 }))
   const groups = $derived([...new Set(charsets.map(set => set.group))].map(group => ({
     name: group,
     sets: charsets.filter(set => set.group === group && (!needle
-      || [set.id, set.group, groupName(set.group), set.label, ...Object.values(set.names), set.source.name]
+      || [set.id, set.group, groupName(set.group), set.label, ...Object.values(set.names), set.source.name, ...plannedTerms(set.id)]
         .some(value => value?.toLowerCase().includes(needle)))),
   })).filter(group => group.sets.length))
   const compareGroups = $derived([...new Set(charsets.map(set => set.group))].map(group => ({
@@ -54,7 +65,8 @@
   const compared = $derived.by(() => {
     if (!comparison || compareBusy) return null
     const { id, shared, total, mapped, otherTotal, glyphs, mappedGlyphs } = comparison
-    return { name: charsets.find(set => set.id === id)?.label ?? id, shared, total, mapped, otherTotal, glyphs, mappedGlyphs }
+    const set = charsets.find(set => set.id === id)
+    return { name: set ? optionLabel(set) : id, shared, total, mapped, otherTotal, glyphs, mappedGlyphs }
   })
 
   $effect(() => {
@@ -169,7 +181,7 @@
 <div class="charset-filter">
   <details bind:open={expanded}>
     <summary class="ui-button" bind:this={trigger} title={chosen ? nameOf(chosen.names) : undefined}>
-      <span>{t('charset.label')}: {chosen ? chosen.label : selected || t('charset.all')}</span>
+      <span>{t('charset.label')}: {chosen ? optionLabel(chosen) : selected || t('charset.all')}</span>
       <span class="summary-end"><span class="ui-count">{charsets.length}</span><span aria-hidden="true">{expanded ? '▴' : '▾'}</span></span>
     </summary>
     <div class="catalogue">
@@ -183,8 +195,9 @@
             <div class="sets">
               {#each group.sets as set (set.id)}
                 {@const coverage = coverageOf(set)}
+                {@const planned = plannedBlockOf(set.id)}
                 <button class="ui-button set" data-size="sm" data-charset={set.id} type="button" title={coverage ? `${nameOf(set.names)} · ${coverage}` : nameOf(set.names)} aria-pressed={selected === set.id} onclick={() => choose(set.id)}>
-                  <span>{set.label}</span>
+                  <span>{set.label}{#if planned}{' '}<span class="planned" title={t(planned.hint)}>{t(planned.key)}</span>{/if}</span>
                   <span class="set-end">
                     {#if coverage}<CoverageDot encoded={set.encoded ?? set.chars} unencoded={set.unencoded ?? 0} />{/if}
                     <span class="ui-count">{set.live && !listedCount(set) ? t('charset.live') : listedCount(set).toLocaleString()}</span>
@@ -219,7 +232,7 @@
         <span class="rcc-overlap-badge">{t('rcc.inRcc', { count: rccOverlapCount.toLocaleString(i18n.locale) })}</span>
       {/if}
     </div>
-    <p class="set-name">{nameOf(chosen.names)}</p>
+    <p class="set-name">{nameOf(chosen.names)}{#if chosenPlanned}{' '}<span class="planned" title={t(chosenPlanned.hint)}>{t(chosenPlanned.key)}</span>{/if}</p>
     {#if chosen.chars > 0}
       <div class="compare">
         <label class="ui-label" for="charset-compare">{t('charset.compare')}</label>
@@ -228,7 +241,7 @@
             <option value="">{t('charset.compareNone')}</option>
             {#each compareGroups as group (group.name)}
               <optgroup label={groupName(group.name)}>
-                {#each group.sets as set (set.id)}<option value={set.id}>{set.label}</option>{/each}
+                {#each group.sets as set (set.id)}<option value={set.id}>{optionLabel(set)}</option>{/each}
               </optgroup>
             {/each}
           </select>
@@ -274,4 +287,5 @@
   .rcc-overlap{cursor:pointer}
   .rcc-overlap[aria-pressed='true']{background:var(--ui-color-accent);color:var(--ui-color-on-accent)}
   .set-name{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .planned{display:inline-block;padding:0 var(--ui-space-2xs);border:1px dashed var(--ui-color-border);border-radius:var(--ui-radius-sm);font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft);white-space:nowrap}
 </style>
