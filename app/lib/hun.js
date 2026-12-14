@@ -21,7 +21,7 @@ export function loadHun() {
 /**
  * @typedef {{ id: string, char: string, dialect: string, reading: string, source: string,
  *   reference?: string, url?: string, original?: string, loan?: string, position?: string,
- *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean }} Reading
+ *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean, proposal?: { name: string, url: string } }} Reading
  * @typedef {Reading & { draft?: boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
  * @typedef {{ char: string, rows: DisplayRow[] }} Headword
  */
@@ -60,18 +60,20 @@ export function indexHun(data, drafts) {
   return { readings, other }
 }
 
-/** @param {DisplayRow[]} rows @param {string} query @param {string} dialect @param {boolean} draftsOnly @returns {Headword[]} */
-export function searchHun(rows, query, dialect, draftsOnly) {
+/** @param {DisplayRow[]} rows @param {string} query @param {string} dialect @param {boolean} draftsOnly @param {boolean} [withOtherForms] @returns {Headword[]} */
+export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = false) {
   const needle = query.trim().normalize().toLowerCase()
   const plain = /^[a-z]+$/.test(needle)
+  const otherForms = withOtherForms ? new Set(rows.filter(row => row.dictionary?.benzi.length).map(row => row.char)) : null
   /** @type {Map<string, Headword>} */
   const entries = new Map()
   for (const row of rows) {
+    if (otherForms && !otherForms.has(row.char)) continue
     if ((draftsOnly && !row.draft) || (dialect && dialect !== row.dialect)) continue
     const dict = row.dictionary
     // A plain Latin query can omit tones. Accented queries stay exact.
     const readingMatch = plain && fold(row.reading).includes(needle)
-    if (needle && !readingMatch && ![...fields.map(key => row[key]), dict?.char, dict?.gloss, dict?.reading, ...(dict?.benzi ?? []), row.dictionaryName]
+    if (needle && !readingMatch && ![...fields.map(key => row[key]), dict?.char, dict?.gloss, dict?.reading, ...(dict?.benzi ?? []), row.dictionaryName, row.proposal?.name]
       .some(s => s?.normalize().toLowerCase().includes(needle))) continue
     let entry = entries.get(row.char)
     if (!entry) entries.set(row.char, entry = { char: row.char, rows: [] })

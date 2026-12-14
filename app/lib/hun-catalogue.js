@@ -17,6 +17,10 @@ export const catalogue = [
   {
     id: 'tw-1845', reference: '1845', char: '田', dialect: '臺灣台語', reading: 'tshân',
     original: '塍', source: principles, url: rules, proposed: true,
+    proposal: {
+      name: 'NGWU YOH · 2026-12-06',
+      url: 'https://matrix.to/#/!p6_lnZVhtbE6MQBaiOiuhmjRffza6M-b0s6khTG5Qog/$kStVpQYZ_TO_JD6MHSoheUK8Mm7-PGGKwA4_OKkDrK4',
+    },
     example: '莆田 Pô͘-chhân、大田 Tōa-chhân', exampleUrl: 'https://ji.taioan.org/chhoe/?tab=gisu&x=tshan5',
   },
   {

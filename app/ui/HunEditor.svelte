@@ -32,7 +32,7 @@
 
 <dialog bind:this={dialog} aria-labelledby="hun-heading" onclose={() => { hun.editor = null }}>
   <form onsubmit={submit}>
-    <h2 id="hun-heading">{row.id ? t('hun.edit') : t('hun.add')} · {t('hun.title')}</h2>
+    <h2 id="hun-heading">{!row.id ? t('hun.add') : row.source ? t('hun.edit') : t('hun.review')} · {t('hun.title')}</h2>
     {#each fields as field}
       {@const required = ['char', 'dialect', 'reading', 'source'].includes(field)}
       <label class:wide={['source','gloss','example'].includes(field)}>

@@ -15,7 +15,14 @@
   let dialect = $state('')
   let draftsOnly = $state(false)
   let withOtherForms = $state(false)
-  let limit = $state(PAGE)
+  let readingLimit = $state(PAGE)
+  let referenceLimit = $state(PAGE)
+
+  function resetLimits() {
+    readingLimit = PAGE
+    referenceLimit = PAGE
+  }
+
   let grid = $state(/** @type {HTMLDivElement | null} */ (null))
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
 
@@ -28,20 +35,15 @@
   const index = $derived(hunIndex())
   const dialects = $derived([...new Set([...index.readings, ...index.other].map(row => row.dialect))])
   const selected = $derived(dialects.includes(dialect) ? dialect : '')
-  /** @param {import('../lib/hun.js').DisplayRow[]} rows */
-  function results(rows) {
-    const filtered = withOtherForms ? rows.filter(row => row.dictionary?.benzi.length) : rows
-    return searchHun(filtered, route.q, selected, draftsOnly)
-  }
-  const entries = $derived(results(index.readings))
-  const other = $derived(results(index.other))
+  const entries = $derived(searchHun(index.readings, route.q, selected, draftsOnly, withOtherForms))
+  const other = $derived(searchHun(index.other, route.q, selected, draftsOnly, withOtherForms))
   const source = $derived(hun.data?.source)
 
   /** @param {string} char */
   function saved(char) {
     dialect = ''
     withOtherForms = false
-    limit = PAGE
+    resetLimits()
     if (!entries.some(entry => entry.char === char)) setQuery(char)
     if (ui.sheet) open(char, { replace: true })
     else choose(char)
@@ -61,21 +63,21 @@
     <p class="ui-hint">{t('hun.failed')} <button type="button" class="ui-button" data-size="sm" onclick={startHun}>{t('hun.retry')}</button></p>
   {:else if source}
     <div class="controls">
-      <input class="ui-input search" data-primary type="search" value={route.q} oninput={event => { setQuery(event.currentTarget.value); limit = PAGE }} placeholder={t('hun.search')} aria-label={t('hun.search')} autocomplete="off" />
-      <select class="ui-select" aria-label={t('hun.dialect')} value={selected} onchange={event => { dialect = event.currentTarget.value; limit = PAGE }}>
+      <input class="ui-input search" data-primary type="search" value={route.q} oninput={event => { setQuery(event.currentTarget.value); resetLimits() }} placeholder={t('hun.search')} aria-label={t('hun.search')} autocomplete="off" />
+      <select class="ui-select" aria-label={t('hun.dialect')} value={selected} onchange={event => { dialect = event.currentTarget.value; resetLimits() }}>
         <option value="">{t('hun.all')}</option>
         {#each dialects as name}<option>{name}</option>{/each}
       </select>
-      <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={() => { limit = PAGE }} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
+      <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={resetLimits} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
       {#if hun.drafts.length || draftsOnly}
-        <button type="button" class="ui-button" aria-pressed={draftsOnly} onclick={() => { draftsOnly = !draftsOnly; limit = PAGE }}>{t('hun.drafts')} · {hun.drafts.length}</button>
+        <button type="button" class="ui-button" aria-pressed={draftsOnly} onclick={() => { draftsOnly = !draftsOnly; resetLimits() }}>{t('hun.drafts')} · {hun.drafts.length}</button>
       {/if}
     </div>
     {#if entries.length}
       <section class="ui-section">
         <h2 class="ui-label">{t('hun.count', { chars: entries.length, readings: entries.reduce((count, entry) => count + entry.rows.length, 0) })}</h2>
         <div class="ui-tiles" style:--ui-tile-size="160px" role="grid" aria-label={t('hun.title')} bind:this={grid} use:gridNavigation>
-          <GridRows {grid} items={entries.slice(0, limit)}>
+          <GridRows {grid} items={entries.slice(0, readingLimit)}>
             {#snippet children(/** @type {import('../lib/hun.js').Headword} */ entry, index)}
               <button type="button" class="ui-tile headword" tabindex={index === 0 ? 0 : -1} aria-current={route.c === entry.char ? 'true' : undefined}
                 onclick={() => choose(entry.char)} ondblclick={() => put(entry.char)}>
@@ -91,7 +93,7 @@
             {/snippet}
           </GridRows>
         </div>
-        {#if entries.length > limit}<button type="button" class="ui-button" onclick={() => { limit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, entries.length - limit) })}</button>{/if}
+        {#if entries.length > readingLimit}<button type="button" class="ui-button" onclick={() => { readingLimit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, entries.length - readingLimit) })}</button>{/if}
       </section>
     {:else if !other.length}
       <p class="ui-hint">{t('hun.none')}</p>
@@ -103,7 +105,7 @@
           <span class="ui-hint"><a href={source.site} target="_blank" rel="noopener noreferrer">{source.name}</a> · <a href={source.licenceUrl} target="_blank" rel="noopener noreferrer">{source.licence}</a></span>
         </div>
         <div class="ui-tiles" style:--ui-tile-size="76px" role="grid" aria-label={t('hun.unclassified')} bind:this={references} use:gridNavigation>
-          <GridRows grid={references} items={other.slice(0, limit)}>
+          <GridRows grid={references} items={other.slice(0, referenceLimit)}>
             {#snippet children(/** @type {import('../lib/hun.js').Headword} */ entry, index)}
               <button type="button" class="ui-tile" tabindex={index === 0 ? 0 : -1} aria-current={route.c === entry.char ? 'true' : undefined}
                 title={entry.rows.map(row => row.reading).join(' / ')}
@@ -114,7 +116,7 @@
             {/snippet}
           </GridRows>
         </div>
-        {#if other.length > limit}<button type="button" class="ui-button" onclick={() => { limit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, other.length - limit) })}</button>{/if}
+        {#if other.length > referenceLimit}<button type="button" class="ui-button" onclick={() => { referenceLimit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, other.length - referenceLimit) })}</button>{/if}
       </section>
     {/if}
   {/if}

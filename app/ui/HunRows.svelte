@@ -47,7 +47,10 @@
           {/if}
           {#if !row.unclassified}
             <dt>{t('hun.sourceLabel')}</dt>
-            <dd>{#if row.url}<a href={row.url} target="_blank" rel="noopener noreferrer">{row.source}</a>{:else}{row.source}{/if}</dd>
+            <dd>
+              {#if row.url}<a href={row.url} target="_blank" rel="noopener noreferrer">{row.source}</a>{:else}{row.source}{/if}
+              {#if row.proposal} · <a href={row.proposal.url} target="_blank" rel="noopener noreferrer">{row.proposal.name}</a>{/if}
+            </dd>
           {/if}
         </dl>
         {#if dict}

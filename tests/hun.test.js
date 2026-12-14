@@ -54,6 +54,8 @@ test('indexes by 訓用字 and distinguishes proposal, dictionary forms and poss
   expect(find('塍')[0].rows[0]).toMatchObject({ char: '田', original: '塍', dictionary: { benzi: ['塍', '堘'] } })
   expect(find('人').find(entry => entry.char === '人').rows).toHaveLength(3)
   expect(find('人', '潮州話')[0].rows.map(row => row.reading)).toEqual(['nang5', 'nang7'])
+  expect(searchHun(readings, 'nang5', '', false, true)[0].char).toBe('人')
+  expect(searchHun(readings, '', '', false, true)[0].rows).toHaveLength(3)
   expect(find('lang')[0].char).toBe('人')
   expect(find('LA\u0302NG')[0].char).toBe('人')
 })
