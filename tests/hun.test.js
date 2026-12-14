@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { hunRows } from '../scripts/sources/hun.mjs'
-import { groupHun } from '../app/lib/hun.js'
+import { indexHun, searchHun, draftOf, validDraft, proposalUrl, parseDrafts } from '../app/lib/hun.js'
 
 const doc = JSON.parse(readFileSync(new URL('../app/public/hun/readings.json', import.meta.url), 'utf8'))
 
@@ -28,9 +28,66 @@ test('the committed list holds every 替 headword in the pinned dictionary', () 
   expect(doc.rows.every(row => [...row.char].length === 1 && row.reading)).toBe(true)
 })
 
-test('groups rows by character in dictionary order and keeps every reading', () => {
-  const hun = groupHun(doc)
-  expect(hun.entries.length).toBe(914)
-  expect(hun.entries[0].char).toBe('一')
-  expect(hun.byChar.get('奶').rows.map(row => row.reading)).toEqual(['ling/ni', 'nai', 'ne'])
+const { readings, other } = indexHun(doc, [])
+const find = (query, dialect = '', draftsOnly = false) => searchHun(readings, query, dialect, draftsOnly)
+
+test('accounts for all 999 records without treating 替 as proof of semantic use', () => {
+  const ids = [...readings, ...other].flatMap(row => row.dictionary ? [row.dictionary.id] : [])
+  expect(ids.sort()).toEqual(doc.rows.map(row => row.id).sort())
+  expect(other.every(row => row.unclassified && !row.original)).toBe(true)
+  expect(find('刣')).toEqual([])
+  const milk = searchHun(other, '奶', '', false).find(entry => entry.char === '奶')
+  expect(milk.rows.map(row => row.reading)).toEqual(['ling/ni', 'nai', 'ne'])
+})
+
+test('indexes by 訓用字 and distinguishes proposal, dictionary forms and possible originals', () => {
+  for (const query of ['𪜶', '怹', '第三人稱']) {
+    const hit = find(query).find(entry => entry.char === '怹')
+    expect(hit.rows[0]).toMatchObject({ reading: 'in', proposed: true, dictionary: { char: '𪜶' } })
+    expect(hit.rows[0].original).toBeUndefined()
+  }
+  expect(find('濁水溪')[0].rows[0].exampleUrl).toEndWith('/21447/')
+  expect(find('塍')[0].rows[0]).toMatchObject({ char: '田', original: '塍', dictionary: { benzi: ['塍', '堘'] } })
+  expect(find('人').find(entry => entry.char === '人').rows).toHaveLength(3)
+  expect(find('人', '潮州話')[0].rows.map(row => row.reading)).toEqual(['nang5', 'nang7'])
+  expect(find('lang')[0].char).toBe('人')
+  expect(find('LA\u0302NG')[0].char).toBe('人')
+})
+
+test('drafts can add a dialect, refile a reading, and restore the source on discard', () => {
+  const source = other.find(row => row.char === '一')
+  const draft = draftOf({ ...source, char: '𪜶', position: 'test-position', loan: 'test-loan' })
+  const addition = { ...draft, id: 'local', dialect: 'test-dialect', reference: undefined }
+  const edited = indexHun(doc, [draft, addition])
+  expect(edited.other.some(row => row.id === source.id)).toBe(false)
+  const results = searchHun(edited.readings, 'test-position', '', true)
+  expect(results).toHaveLength(1)
+  expect(results[0].rows).toHaveLength(2)
+  expect(results[0].rows[0].dictionary.char).toBe('一')
+  expect(JSON.parse(new URL(proposalUrl(results[0].rows[0])).searchParams.get('body'))).toEqual(draft)
+  expect(indexHun(doc, []).other).toContainEqual(source)
+  expect(validDraft(draft)).toBe(true)
+  for (const invalid of [{ char: '一二' }, { char: 'a' }, { dialect: '' }, { source: ' ' }, { reading: '' }, { loan: 1 }]) {
+    expect(validDraft({ ...draft, ...invalid })).toBe(false)
+  }
+})
+
+test('finds cited place names and ranks the requested headword first', () => {
+  for (const name of ['莆田', '大田']) expect(find(name)[0].char).toBe('田')
+  expect(searchHun(other, '大', '', false)[0].char).toBe('大')
+  expect(find('潮州母语')[0].rows).toHaveLength(2)
+})
+
+test('preserves unchanged citations and recovers intact drafts from damaged storage', () => {
+  const row = find('濁水溪')[0].rows[0]
+  const draft = draftOf({ ...row, gloss: row.dictionary.gloss })
+  const changed = draftOf({ ...draft, source: 'changed', example: 'changed' })
+  expect(changed.url).toBeUndefined()
+  expect(changed.exampleUrl).toBeUndefined()
+  const raw = JSON.stringify([null, { ...draft, url: 'javascript:invalid' }, draft])
+  expect(parseDrafts(raw)).toEqual({ drafts: [draft], damaged: true })
+  expect(parseDrafts('{')).toEqual({ drafts: [], damaged: true })
+  const body = JSON.parse(new URL(proposalUrl(draft)).searchParams.get('body'))
+  expect(body.url).toBe(row.url)
+  expect(body.exampleUrl).toBe(row.exampleUrl)
 })

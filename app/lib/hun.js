@@ -1,29 +1,9 @@
-// The Hokkien 訓用字 rows from the Ministry of Education dictionary, grouped by the character they
-// write. A row keeps the reading the dictionary gives, the other characters it records for the word
-// and the first gloss, so the page can show what one character stands for.
+import { fold, isHan } from '../../src/fold.js'
+import { catalogue } from './hun-catalogue.js'
 
 /** @typedef {{ char: string, reading: string, benzi: string[], gloss: string, id: string, url: string }} HunRow */
 /** @typedef {{ name: string, site: string, url: string, version: string, sha256: string, licence: string, licenceUrl: string, retrieved: string, note: string }} HunSource */
-/** @typedef {{ char: string, rows: HunRow[] }} HunEntry */
-/** @typedef {{ source: HunSource, rows: HunRow[], entries: HunEntry[], byChar: Map<string, HunEntry> }} Hun */
-
-/** Group the rows by character, in the order the dictionary lists them. @param {{ source: HunSource, rows: HunRow[] }} doc @returns {Hun} */
-export function groupHun(doc) {
-  if (!doc || !doc.source || !Array.isArray(doc.rows)) throw new Error('Invalid hun readings')
-  /** @type {Map<string, HunEntry>} */
-  const byChar = new Map()
-  for (const row of doc.rows) {
-    if (typeof row.char !== 'string' || !row.char || typeof row.reading !== 'string' || !row.reading) continue
-    let entry = byChar.get(row.char)
-    if (!entry) byChar.set(row.char, entry = { char: row.char, rows: [] })
-    entry.rows.push({
-      ...row,
-      benzi: Array.isArray(row.benzi) ? row.benzi.filter(char => typeof char === 'string' && char) : [],
-      gloss: typeof row.gloss === 'string' ? row.gloss : '',
-    })
-  }
-  return { source: doc.source, rows: doc.rows, entries: [...byChar.values()], byChar }
-}
+/** @typedef {{ source: HunSource, rows: HunRow[] }} Hun */
 
 /** @type {Promise<Hun> | null} */
 let pending = null
@@ -32,5 +12,116 @@ export function loadHun() {
   return pending ??= fetch('/hun/readings.json').then(response => {
     if (!response.ok) throw new Error('Hun readings unavailable')
     return response.json()
-  }).then(groupHun).catch(error => { pending = null; throw error })
+  }).then(doc => {
+    if (!doc?.source || !Array.isArray(doc.rows)) throw new Error('Invalid hun readings')
+    return doc
+  }).catch(error => { pending = null; throw error })
+}
+
+/**
+ * @typedef {{ id: string, char: string, dialect: string, reading: string, source: string,
+ *   reference?: string, url?: string, original?: string, loan?: string, position?: string,
+ *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean }} Reading
+ * @typedef {Reading & { draft?: boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
+ * @typedef {{ char: string, rows: DisplayRow[] }} Headword
+ */
+
+export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'position', 'original', 'loan', 'gloss', 'example', 'source'])
+
+/** @param {unknown} value @returns {value is Reading} */
+export function validDraft(value) {
+  if (!value || typeof value !== 'object') return false
+  const row = /** @type {Reading} */ (value)
+  return [row.id, row.char, row.dialect, row.reading, row.source].every(s => typeof s === 'string' && s.trim())
+    && isHan(row.char) && fields.every(k => row[k] === undefined || typeof row[k] === 'string')
+    && (row.reference === undefined || typeof row.reference === 'string')
+}
+
+/** Maintain a separate index for the remaining dictionary material.
+ * @param {Hun} data @param {Reading[]} drafts
+ */
+export function indexHun(data, drafts) {
+  const references = new Map(data.rows.map(row => [row.id, row]))
+  const edits = new Set(drafts.map(row => row.id))
+  const assigned = new Set()
+  /** @type {DisplayRow[]} */
+  const readings = []
+  for (const row of [...drafts, ...catalogue.filter(item => !edits.has(item.id))]) {
+    const draft = edits.has(row.id)
+    const dictionary = row.reference ? references.get(row.reference) : undefined
+    if (dictionary) assigned.add(dictionary.id)
+    readings.push({ ...row, draft, dictionary, dictionaryName: dictionary && data.source.name })
+  }
+  /** @type {DisplayRow[]} */
+  const other = data.rows.filter(row => !assigned.has(row.id)).map(dictionary => ({
+    id: 'moe-' + dictionary.id, char: dictionary.char, reading: dictionary.reading,
+    dialect: '臺灣台語', source: data.source.name, reference: dictionary.id, dictionary, unclassified: true,
+  }))
+  return { readings, other }
+}
+
+/** @param {DisplayRow[]} rows @param {string} query @param {string} dialect @param {boolean} draftsOnly @returns {Headword[]} */
+export function searchHun(rows, query, dialect, draftsOnly) {
+  const needle = query.trim().normalize().toLowerCase()
+  const plain = /^[a-z]+$/.test(needle)
+  /** @type {Map<string, Headword>} */
+  const entries = new Map()
+  for (const row of rows) {
+    if ((draftsOnly && !row.draft) || (dialect && dialect !== row.dialect)) continue
+    const dict = row.dictionary
+    // A plain Latin query can omit tones. Accented queries stay exact.
+    const readingMatch = plain && fold(row.reading).includes(needle)
+    if (needle && !readingMatch && ![...fields.map(key => row[key]), dict?.char, dict?.gloss, dict?.reading, ...(dict?.benzi ?? []), row.dictionaryName]
+      .some(s => s?.normalize().toLowerCase().includes(needle))) continue
+    let entry = entries.get(row.char)
+    if (!entry) entries.set(row.char, entry = { char: row.char, rows: [] })
+    entry.rows.push(row)
+  }
+  const exact = entries.get(query.trim())
+  if (!exact) return [...entries.values()]
+  entries.delete(exact.char)
+  return [exact, ...entries.values()]
+}
+
+/** Copy only editable fields and stable identifiers. A draft cannot inherit the
+ * published classification or attach a source link to a changed quotation.
+ * @param {DisplayRow} row @returns {Reading}
+ */
+export function draftOf(row) {
+  /** @type {Reading} */
+  const draft = { id: row.id, char: '', reading: '', dialect: '', source: '', reference: row.reference }
+  for (const key of fields) {
+    const value = row[key]?.trim()
+    if (value) draft[key] = value
+  }
+  // Derive links from published text, never from browser storage.
+  const published = catalogue.find(item => item.id === row.id)
+  return {
+    ...draft,
+    url: published?.source === draft.source ? published.url : undefined,
+    exampleUrl: published && published.example === draft.example ? published.exampleUrl : undefined,
+  }
+}
+
+/** @param {Reading} row */
+export function proposalUrl(row) {
+  const url = new URL('https://github.com/mkpoli/han-input/issues/new')
+  url.searchParams.set('title', '訓讀 · ' + row.char + ' · ' + row.dialect)
+  url.searchParams.set('body', JSON.stringify(draftOf(row), null, 2).split('\n').map(line => '    ' + line).join('\n'))
+  return url.href
+}
+
+/** @param {string} raw */
+export function parseDrafts(raw) {
+  /** @type {unknown} */
+  let rows
+  try { rows = JSON.parse(raw) } catch { rows = null }
+  /** @type {Map<string, Reading>} */
+  const byId = new Map()
+  if (Array.isArray(rows)) {
+    for (const row of rows) {
+      if (validDraft(row) && !byId.has(row.id)) byId.set(row.id, draftOf(row))
+    }
+  }
+  return { drafts: [...byId.values()], damaged: !Array.isArray(rows) || byId.size !== rows.length }
 }
