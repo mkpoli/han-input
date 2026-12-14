@@ -2,7 +2,7 @@
   // What a character is called: its code in every method, then the sites that say more. Definitions
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import { codesOf, descriptionsOf, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
@@ -142,7 +142,7 @@
     openBranches = new Set()
     if (!at) return
     loadVarieties('low').then(list => { if (at === char) varieties = list })
-    if (route.page === 'hun') codes = new Map()
+    if (untrack(() => route.page === 'hun')) codes = new Map()
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })

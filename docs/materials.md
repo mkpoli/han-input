@@ -62,7 +62,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 
 **訓讀**
 
-The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip/hanji-iongji-guantsik/) distinguishes 訓用字 from other uses of 替, including sound loans. It calls 人 *lâng* a 訓用字 and suggests 農 or 儂 as its 本字. Its example 田 *tshân* gives 塍 as the original.
+The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip/hanji-iongji-guantsik/) distinguishes 訓用字 from other uses of 替, including sound loans. It calls 人 *lâng* a 訓用字 and suggests 農 or 儂 as its 本字. For 田 *tshân* it gives 塍 as the original and calls 田 a substitute. The more specific classification as 訓用 remains a proposal.
 
 | Reading | Evidence and limits |
 | --- | --- |

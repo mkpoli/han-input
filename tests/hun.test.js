@@ -34,6 +34,10 @@ const find = (query, dialect = '', draftsOnly = false) => searchHun(readings, qu
 test('accounts for all 999 records without treating 替 as proof of semantic use', () => {
   const ids = [...readings, ...other].flatMap(row => row.dictionary ? [row.dictionary.id] : [])
   expect(ids.sort()).toEqual(doc.rows.map(row => row.id).sort())
+  for (const row of readings.filter(row => row.reference)) {
+    expect(row.dictionary.reading).toBe(row.reading)
+    expect([row.dictionary.char, ...row.dictionary.benzi]).toContain(row.char)
+  }
   expect(other.every(row => row.unclassified && !row.original)).toBe(true)
   expect(find('刣')).toEqual([])
   const milk = searchHun(other, '奶', '', false).find(entry => entry.char === '奶')
