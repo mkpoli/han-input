@@ -45,8 +45,13 @@
     const action = event.submitter?.getAttribute('value')
     if (!action) return
     if (action === 'local') {
-      if (direct && stored && !sameDraft(draft, stored) && !confirm(t('hun.confirm'))) return
-      if ((!direct && changed) || !updateDraft(draft, false, direct ? stored ?? null : expected)) return
+      if (!direct && changed) return
+      const previous = direct ? stored ?? null : expected
+      if (direct && previous && !sameDraft(draft, previous) && !confirm(t('hun.replaceDraft'))) return
+      if (!updateDraft(draft, false, previous)) {
+        if (direct && !hun.storageError) error = t('wiki.draftChanged')
+        return
+      }
       dialog.close()
       saved(draft.char, true)
       return
@@ -63,7 +68,7 @@
         return
       }
       dialog.close()
-      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent') + (kept ? ' · ' + t('hun.draft') : ''))
+      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent') + (kept || (direct && stored && action === 'publish') ? ' · ' + t('hun.draft') : ''))
       if (action === 'publish') saved(draft.char, false)
     } catch (e) { error = wikiError(e) }
     finally { busy = false }

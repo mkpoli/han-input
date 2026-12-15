@@ -55,6 +55,7 @@ export function indexHun(data, drafts, shared = []) {
   }
   const readings = [...published.values()].map(row => display(row, false))
   const local = drafts.map(row => display(attributedReading(row), true))
+  /** @type {DisplayRow[]} */
   const other = data.rows.filter(row => !assigned.has(row.id)).map(dictionary => ({
     id: 'moe-' + dictionary.id, char: dictionary.char, reading: dictionary.reading,
     dialect: '臺灣台語', source: data.source.name, reference: dictionary.id, dictionary, unclassified: true,

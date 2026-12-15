@@ -4,7 +4,7 @@ import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequ
 import { currentHeads, mergeHistory, dialectKey } from '../src/wiki.js'
 import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
-import { indexHun, parseDrafts, sameDraft } from '../app/lib/hun.js'
+import { indexHun, parseDrafts, readingForEdit, sameDraft } from '../app/lib/hun.js'
 import { NAV } from '../app/lib/paths.js'
 import rows from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import hun from '../app/public/hun/readings.json' with { type: 'json' }
@@ -168,6 +168,13 @@ test('a delayed live revision cannot duplicate a paged history row', () => {
   const rows = Array.from({length:64}, (_,i) => ({ rev:64-i, id, data }))
   const first = mergeHistory(rows.slice(0,32), [rows[32]])
   expect(mergeHistory(first, rows.slice(32))).toEqual(rows)
+})
+
+test('editing a saved reading without a revision preserves its draft identity', () => {
+  const stored = indexHun(hun,[]).readings[0]
+  const editor = readingForEdit(stored.char, {...stored, draft:true}, 9)
+  expect(editor.base).toBe(0)
+  expect(sameDraft(stored, {...editor, gloss:''})).toBe(true)
 })
 
 test('draft cleanup requires the same saved fields and revision across tabs', () => {

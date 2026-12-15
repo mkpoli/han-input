@@ -216,6 +216,7 @@
   "hun.draft": "Local draft",
   "hun.drafts": "My drafts",
   "hun.remove": "Discard draft",
+  "hun.replaceDraft": "Replace the existing draft on this device with these changes?",
   "hun.confirm": "Discard this local draft?",
   "hun.share": "Propose on GitHub",
   "hun.cancel": "Cancel",

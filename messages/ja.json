@@ -216,6 +216,7 @@
   "hun.draft": "ローカル下書き",
   "hun.drafts": "下書き一覧",
   "hun.remove": "下書きを破棄",
+  "hun.replaceDraft": "この端末にある下書きをこの変更内容で上書きしますか？",
   "hun.confirm": "このローカル下書きを破棄しますか？",
   "hun.share": "GitHubで提案",
   "hun.cancel": "キャンセル",

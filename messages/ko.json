@@ -216,6 +216,7 @@
   "hun.draft": "로컬 초안",
   "hun.drafts": "내 초안",
   "hun.remove": "초안 삭제",
+  "hun.replaceDraft": "이 기기에 저장된 기존 초안을 이 변경 사항으로 바꾸시겠습니까?",
   "hun.confirm": "이 로컬 초안을 삭제할까요?",
   "hun.share": "GitHub에 제안",
   "hun.cancel": "취소",

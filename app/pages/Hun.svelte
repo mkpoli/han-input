@@ -59,15 +59,17 @@
 
   /** @param {boolean} draftsOnly */
   function selectView(draftsOnly) {
+    if (hun.draftsOnly === draftsOnly) return
     hun.draftsOnly = draftsOnly
-    dialect = ''
-    withOtherForms = false
     resetLimits()
   }
 
   /** @param {string} char @param {boolean} draft */
   function saved(char, draft) {
-    selectView(draft)
+    hun.draftsOnly = draft
+    dialect = ''
+    withOtherForms = false
+    resetLimits()
     if (!entries.some(entry => entry.char === char)) setQuery(char)
     if (ui.sheet) open(char, { replace: true })
     else choose(char)
