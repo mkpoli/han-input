@@ -118,6 +118,8 @@
   "charset.coverage": "出典文字の Unicode 収録",
   "charset.encoded": "収録済み",
   "charset.unencodedShort": "未収録",
+  "charset.extKPlanned": "拡張K（予定）",
+  "charset.extKPlannedHint": "編集上の仮称：IRGはWS2024のブロックを未定（TBD）としており、Kは拡張名として次に未使用のアルファベットです。",
   "charset.coverageLabel": "{percent}% 未収録：収録済み {encoded} 字、未収録 {unencoded} 字。",
   "charset.coveragePositions": "設計符号位置",
   "charset.unassigned": "未割当の符号位置",

@@ -118,6 +118,8 @@
   "charset.coverage": "来源字符编码覆盖",
   "charset.encoded": "已编码",
   "charset.unencodedShort": "未编码",
+  "charset.extKPlanned": "扩K（预定）",
+  "charset.extKPlannedHint": "编者暂称：IRG将WS2024的区块标为待定（TBD），K是下一个尚未使用的扩展字母。",
   "charset.coverageLabel": "{percent}% 未编码：{encoded} 个已编码，{unencoded} 个未编码。",
   "charset.coveragePositions": "设计码位",
   "charset.unassigned": "未分配码位",

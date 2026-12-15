@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'bun:test'
 import { versionRows } from '../app/lib/ages.js'
-import { blockOccupancy, blockRows, planeRows } from '../app/lib/blocks.js'
+import { BLOCKS, PLANNED_BLOCKS, blockOccupancy, blockRows, plannedBlockOf, planeRows } from '../app/lib/blocks.js'
 
 const char = (/** @type {number} */ point) => String.fromCodePoint(point)
 
@@ -20,6 +20,22 @@ describe('block shares', () => {
   })
   test('returns nothing for an empty set', () => {
     expect(blockRows(new Set())).toEqual([])
+  })
+})
+
+describe('planned extensions', () => {
+  test('WS2024 is headed for Ext.K, which has no code points yet', () => {
+    expect(plannedBlockOf('ws2024')).toMatchObject({ id: 'ext_k', label: 'Ext.K', key: 'charset.extKPlanned' })
+    expect(BLOCKS.some(block => block.id === 'ext_k')).toBe(false)
+  })
+  test('other sets carry no planned extension', () => {
+    for (const id of ['ws2021', 'unicode_ext_j', 'rcc', '']) expect(plannedBlockOf(id)).toBeNull()
+  })
+  test('every planned label is in each interface language', () => {
+    for (const locale of ['en', 'ja', 'ko', 'zh-Hans', 'zh-Hant']) {
+      const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'))
+      for (const block of PLANNED_BLOCKS) for (const key of [block.key, block.hint]) expect(messages[key]).toBeTruthy()
+    }
   })
 })
 

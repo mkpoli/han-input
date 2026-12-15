@@ -118,6 +118,8 @@
   "charset.coverage": "Source Unicode coverage",
   "charset.encoded": "In Unicode",
   "charset.unencodedShort": "Unencoded",
+  "charset.extKPlanned": "Ext. K (planned)",
+  "charset.extKPlannedHint": "Editorial label: the IRG lists the block for WS2024 as TBD, and K is the next unused extension letter.",
   "charset.coverageLabel": "{percent}% unencoded: {encoded} in Unicode, {unencoded} unencoded.",
   "charset.coveragePositions": "Designed positions",
   "charset.unassigned": "Unassigned positions",
