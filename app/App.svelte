@@ -59,7 +59,7 @@
       const scroll = savedScroll ?? card.scrollTop
       if (next) {
         const active = document.activeElement
-        if (active instanceof HTMLElement && card.contains(active)) {
+        if (!notesInCard && active instanceof HTMLElement && card.contains(active)) {
           resumeFocus = active
           const main = document.querySelector('main')
           if (main) { main.tabIndex = -1; main.focus() }
