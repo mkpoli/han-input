@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
@@ -194,12 +195,16 @@
 <div class="ui-page dict-page" data-width="wide">
   {#if !(traceChar && graph)}
     <header class="ui-page-head">
-      <h1 class="ui-page-title">{t('dictionaries.title')}</h1>
+      <div class="wiki-heading">
+        <h1 class="ui-page-title">{t('dictionaries.title')}</h1>
+        <Wiki />
+      </div>
       <p class="ui-page-intro">{t('dictionaries.intro')}</p>
     </header>
   {/if}
 
   {#if traceChar && graph}
+    <Wiki />
     <CharTrace
       char={traceChar}
       {graph}

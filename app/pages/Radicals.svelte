@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // The 214 Kangxi radicals, then a radical's characters by the strokes beyond it.
   import { loadChars } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -29,7 +30,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('radicals.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('radicals.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('radicals.intro')}</p>
   </header>
   <div class="grid">

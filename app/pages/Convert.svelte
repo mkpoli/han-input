@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   import { PUA_SCHEME_IDS, loadPua, loadPuaCodes, codePoint, codePoints } from '../../src/pua.js'
   import { copy } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -138,7 +139,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('convert.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('convert.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('convert.intro')}</p>
   </header>
 

@@ -22,9 +22,21 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
 - **Rhyme tables**: the Guangyun by rhyme, initial, grade and tone.
 - **Radicals**: the 214 Kangxi radicals by residual strokes.
 - **Dialects**: every character in the [dialect-character sets](docs/character-sets.md#dialect-characters) on one grid, filtered by variety. Shapes that several varieties use can be shown alone; on this page the card adds the source's rows, with their readings by place and gloss.
-- **[Hun readings](docs/materials.md)** group dialect readings under the character used for its meaning. The Ministry dictionary’s remaining 替 entries appear separately. Readers can save local drafts and propose a correction through GitHub.
+- **[Hun readings](docs/materials.md)** group dialect readings under the character used for its meaning. The Ministry dictionary’s remaining 替 entries appear separately. Readers can save a private draft, publish a reading or suggest a correction.
 - **PUA conversion**: convert private-use text from one of seven schemes (MOE fonts, HKSCS, Hanyang, CNS, GB 18030, CBETA, the 中华书局宋 font) to Unicode and browse the mappings. Find reads a private-use character, its code point, a CB code or a CNS code in every scheme that has the slot, so a slot two schemes share shows both. Each character's card lists its own PUA codes and those of its Unihan variants.
 - **Composition**: convert the 構字式 of Taiwan's 漢字構形資料庫 (Big5 8DF1–8DFD) and arithmetic composition to IDS. The thirteen symbols and the arithmetic signs are palettes; the Korean History Database and CBETA assign those signs differently.
+
+## Community contributions
+
+Each page, character set and card has posts, suggestions and revision history. Character cards share their posts across pages. A first contribution assigns the browser an anonymous cookie. The history shows a pseudonym, the time and the contents of each revision.
+
+On **Dialects** or any dialect set, use **Submit character** for a character or IDS. Each set has its own discussion. The history beside **Submit character** covers dialect entries across all sets.
+
+Dialect uses and Hun readings require a source. Publishing updates open views immediately. A suggestion stays separate until a reader accepts it. Anyone can edit, review, remove or restore contributions. Removal of a correction reveals the imported entry again. Corrections to other tables appear as community posts alongside the imported data.
+
+**Save on this device** keeps a Hun draft in the current browser. **Copy draft link** includes a snapshot in the link, so anyone with the link can read it and open a copy in the editor. **Publish draft** makes the reading public after confirmation.
+
+A conflict shows the latest revision alongside the open editor. Review both versions and adjust the fields before applying your changes and submitting. Enter in a text field leaves the choice of action open.
 
 ## Development
 
@@ -41,6 +53,19 @@ bun run verify          # unit tests, type check, messages
 `cache/mcpdict/x`. `bun scripts/build_wiktionary.mjs <dir>` builds the meaning index from Wiktionary dumps
 before `build:data` reads it. `bun scripts/import_hun_readings.mjs` rebuilds `app/public/hun/readings.json` from the pinned dictionary download. The generated `app/public/data/` is about 300 MB and is not committed.
 Results are ordered with a privately supplied classical frequency table, `cache/frequency/综合频率表(由高到低).csv`; `build:data` stops if it is missing.
+
+### Local wiki
+
+The Vite server alone serves the interface. To exercise persistence and live updates after preparing the data, run the built site with local Worker bindings.
+
+```sh
+bun run build
+bunx wrangler@4.156.0 dev --local --infer-origin-from-routes=false --port 5356
+```
+
+Open the same page in two browser profiles. Publishing in one should update the other. Local revisions live under `.wrangler/`. The Worker uses one SQLite Durable Object per topic with [hibernating WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/) and [rate limits](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) for reads and writes.
+
+Operators can set two optional JSON Worker variables. `WIKI_LOCKED` lists read-only topics, for example `["page:/dialects"]`. `WIKI_HIDDEN` maps topics to contribution IDs from the history response, for example `{"page:/hun":["hun-local-123"]}`. A hidden contribution stays in storage. The public API withholds its contents and prevents further edits or restoration.
 
 ## Deploying
 

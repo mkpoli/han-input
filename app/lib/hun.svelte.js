@@ -1,4 +1,5 @@
-import { draftOf, indexHun, loadHun, parseDrafts } from './hun.js'
+import { pageRoom } from './wiki.svelte.js'
+import { draftOf, indexHun, loadHun, parseDrafts, sameDraft } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
 
@@ -18,10 +19,12 @@ export const hun = $state({
   failed: false,
   drafts: /** @type {import('./hun.js').Reading[]} */ ([]),
   storageError: false,
+  shared: false,
   editor: /** @type {import('./hun.js').Reading | null} */ (null),
 })
 
-const index = $derived(hun.data ? indexHun(hun.data, hun.drafts) : { readings: [], other: [] })
+const shared = $derived(pageRoom().active.flatMap(row => row.data.kind === 'hun' ? [row.data] : []))
+const index = $derived(hun.data ? indexHun(hun.data, hun.drafts, shared) : { readings: [], other: [] })
 export const hunIndex = () => index
 
 export function refreshDrafts() {
@@ -37,10 +40,17 @@ export async function startHun() {
   try { hun.data = await loadHun() } catch { hun.failed = true }
 }
 
-/** @param {import('./hun.js').Reading} row @param {boolean} [discard] */
-export function updateDraft(row, discard = false) {
+/** @param {import('./hun.js').Reading} row @param {boolean} [discard]
+ * @param {import('./hun.js').Reading | null} expected */
+export function updateDraft(row, discard = false, expected = row) {
   try {
-    const next = readDrafts().filter(item => item.id !== row.id)
+    const drafts = readDrafts()
+    if (!sameDraft(drafts.find(item => item.id === row.id), expected ?? undefined)) {
+      hun.drafts = drafts
+      hun.storageError = false
+      return false
+    }
+    const next = drafts.filter(item => item.id !== row.id)
     if (!discard) next.unshift(draftOf(row))
     localStorage.setItem(KEY, JSON.stringify(next))
     hun.drafts = next
@@ -56,5 +66,7 @@ export function updateDraft(row, discard = false) {
 export function editHun(char, row) {
   const editor = row ? draftOf(row) : { id: '', char, dialect: '', reading: '', source: '' }
   if (row?.unclassified) editor.source = ''
+  editor.base = row?.draft ? row.base ?? 0 : pageRoom().current('hun-' + editor.id)?.rev ?? 0
+  hun.shared = false
   hun.editor = editor
 }

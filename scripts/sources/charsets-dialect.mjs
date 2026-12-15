@@ -2,6 +2,7 @@
 // source's dialect-specific tier: the 全國漢語方言用字總表 strict list (嚴式方言字) for the Chinese
 // varieties, and the kokuji and gukja lists for Japanese and Korean. Its broad tier (寬式), which
 // lends ordinary characters a dialect sense, stays out. A row described only by an IDS is a record.
+import { createHash } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { membersText } from '../charset-members.mjs'
@@ -93,6 +94,20 @@ export const DIALECT_SOURCES = {
   },
 }
 
+/** Source rows lack persistent IDs. Bind corrections to the exact sense so
+ * inserting or reordering homographs cannot redirect an existing edit.
+ * @param {import('../../app/lib/dialects.js').DialectRow[]} rows */
+export function identifyRows(rows) {
+  const seen = new Set()
+  return rows.map(row => {
+    const content = [row.char, row.ids, [...row.sets].sort(), row.def, row.readings, row.note]
+    const id = 'row-' + createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 32)
+    if (seen.has(id)) throw new Error('Duplicate dialect sense ' + id)
+    seen.add(id)
+    return { ...row, id }
+  })
+}
+
 /** Every source row once, with the sets it belongs to, for the dialect page.
  * @param {Record<DialectSet['source'], Row[]>} rows */
 function pageRows(rows) {
@@ -146,6 +161,6 @@ export function writeDialectSets(catalogue, inputs, out, hans) {
     catalogue.push(entry)
     added.push(entry)
   }
-  writeFileSync(join(out, 'dialect_rows.json'), JSON.stringify(pageRows(rows)) + '\n')
+  writeFileSync(join(out, 'dialect_rows.json'), JSON.stringify(identifyRows(pageRows(rows))) + '\n')
   return added
 }
