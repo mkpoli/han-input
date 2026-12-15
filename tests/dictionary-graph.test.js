@@ -130,6 +130,14 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-pianhai' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-jixun' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
 
+    // Muromachi–Edo Japanese Wagokuhen (倭玉篇 / 新刊倭玉篇) descending from Song Daguang Yihui Yupian.
+    expect(graph.sources.some(source => source.id === 'nakada-kita-1966')).toBe(true)
+    expect(graph.books.some(book => book.id === 'wagokuhen' && book.year === 1489 && book.family === 'japan')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'syp' && edge.kind === 'base' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'tsj' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'krm' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'longkan' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
   })
@@ -175,6 +183,8 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '增韵' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '毛晃' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '丁度' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'jiyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '新刊倭玉篇' }).books.map(book => book.id)).toEqual(['wagokuhen'])
+    expect(filterGraph(noEdges, { view: 'all', query: '和玉篇' }).books.map(book => book.id)).toEqual(['wagokuhen'])
 
     // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
     const backbone = filterGraph(graph, { view: 'backbone' })

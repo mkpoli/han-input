@@ -246,6 +246,14 @@ SOURCES = [
         "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「書成於洪武八年〔1375〕……併為七十有六，其注釋一以毛晃《增韻》為藁本，而稍以他書損益之。」",
     },
     {
+        "id": "nakada-kita-1966",
+        "title": "倭玉篇 研究並びに索引",
+        "author": "中田祝夫・北恭昭",
+        "year": 1966,
+        "url": "https://ja.wikipedia.org/wiki/%E5%80%AD%E7%8E%89%E7%AF%87",
+        "note": "風間書房 (1966). Traces the Muromachi–Edo Wagokuhen (倭玉篇 / 和玉篇 / 新刊倭玉篇) radical-dictionary tradition (earliest dated MS Chōkyō 3 / 1489; Keichō 1605/1610/1613 and Kan'ei woodblock prints), grounded chiefly on Song Daguang Yihui Yupian with kun-readings and headwords drawn from Shinsen Jikyō, Ruiju Myōgishō, and Longkan Shoujing.",
+    },
+    {
         "id": "oiwamoto-2004",
         "title": "明代海篇類字書知見録 (A Preliminary Bibliography of Hai-pian Type Dictionary Published in Ming Dynasty)",
         "author": "大岩本幸次 (Kōji Ōiwamoto)",
@@ -337,6 +345,7 @@ BOOKS = [
     {"id": "tsj", "title": "新撰字鏡", "alt": ["天治本新撰字鏡"], "year": 900, "period": "Heian", "family": "japan", "author": "昌住"},
     {"id": "wamyo", "title": "和名類聚抄", "alt": ["倭名類聚抄"], "year": 934, "period": "Heian", "family": "japan", "author": "源順"},
     {"id": "krm", "title": "類聚名義抄（観智院本）", "year": 1100, "period": "Heian", "family": "japan"},
+    {"id": "wagokuhen", "title": "倭玉篇", "alt": ["和玉篇", "新刊倭玉篇"], "year": 1489, "period": "Muromachi–Edo", "family": "japan"},
 
     # Liao–Song–Jin lexica & rhyme books
     {"id": "longkan", "title": "龍龕手鏡", "alt": ["龍龕手鑑"], "year": 997, "period": "Liao", "family": "song-liao-jin", "author": "釋行均"},
@@ -414,6 +423,10 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "ktb", "cited": "yyp", "kind": "base", "sourceId": "hdic", "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian."},
     {"citing": "sunqiang-yupian", "cited": "yyp", "kind": "base", "sourceId": "syp-xu", "note": "唐上元元年歲次甲戌（674）孫強增字減注本，承梁大同九年（543）顧野王《原本玉篇》。Tang Shangyuan 1 (674) expanded and abridged redaction of Gu Yewang's Original Yupian (543)."},
     {"citing": "syp", "cited": "sunqiang-yupian", "kind": "base", "sourceId": "syp-xu", "note": "北宋大中祥符六年（1013）陳彭年等奉敕據唐孫強增字本重修為《大廣益會玉篇》。Northern Song official revision (1013) expanding Tang Sun Qiang's Shangyuan 1 (674) Yupian."},
+    {"citing": "wagokuhen", "cited": "syp", "kind": "base", "sourceId": "nakada-kita-1966", "note": "室町至江戶時代漢和部首字書總稱（長享三年1489寫本至慶長・寬永《新刊倭玉篇》整版本），收字與部首體系主要依託宋《大廣益會玉篇》並附片假名音訓。Muromachi–Edo Japanese radical-dictionary tradition (1489 Chōkyō MS through Keichō and Kan'ei woodblock editions such as Shinkan Wagokuhen), basing its headwords and radical structure chiefly on Song Daguang Yihui Yupian with katakana on/kun readings."},
+    {"citing": "wagokuhen", "cited": "tsj", "kind": "derived", "sourceId": "nakada-kita-1966", "note": "和訓與收字亦受平安古辭書《新撰字鏡》影響（中田祝夫・北恭昭 1966）。Incorporates Japanese kun-readings and headwords from Heian Shinsen Jikyō."},
+    {"citing": "wagokuhen", "cited": "krm", "kind": "derived", "sourceId": "nakada-kita-1966", "note": "和訓與收字承襲平安古辭書《類聚名義抄》（中田祝夫・北恭昭 1966）。Draws Japanese kun-readings and headwords from Heian Ruiju Myōgishō."},
+    {"citing": "wagokuhen", "cited": "longkan", "kind": "derived", "sourceId": "nakada-kita-1966", "note": "俗字異體與字音亦參取遼代《龍龕手鏡》（中田祝夫・北恭昭 1966）。Draws variant forms and readings from Liao Longkan Shoujing."},
     {"citing": "wang3", "cited": "qieyun", "kind": "base", "sourceId": "tshet-uinh", "note": "Tang revision and expansion of Lu Fayan's Qieyun (601)."},
     {"citing": "tangyun", "cited": "qieyun", "kind": "base", "sourceId": "tangyun-xu", "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601)."},
     {"citing": "guangyun", "cited": "qieyun", "kind": "base", "sourceId": "tshet-uinh", "note": "Northern Song official redaction of the Qieyun / Tangyun rhyme-book tradition."},
