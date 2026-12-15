@@ -20,6 +20,9 @@
   import Readings from './pages/Readings.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
+  import Traditions from './pages/Traditions.svelte'
+  import TraditionNotes from './ui/TraditionNotes.svelte'
+  import { traditionView } from './lib/traditions.js'
   import SealTable from './pages/SealTable.svelte'
   import Radicals from './pages/Radicals.svelte'
   import Dialects from './pages/Dialects.svelte'
@@ -139,6 +142,7 @@
     }, localeOf(new URLSearchParams(location.search).get('lang')))
   })
   const OWNER = /** @type {Record<string, string>} */ ({ m: 'methods', v: 'readings' })
+  const notesInCard = $derived(route.page === 'traditions' && traditionView(route.q).view === 'proposals' && !mobile && !route.c && !ui.record)
   const current = $derived(OWNER[route.page] ?? route.page)
 
   /** @param {MouseEvent} event @param {string} page */
@@ -186,6 +190,7 @@
     {:else if route.page === 'readings'}<Readings />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
+    {:else if route.page === 'traditions'}<Traditions {notesInCard} />
     {:else if route.page === 'seal'}<SealTable />
     {:else if route.page === 'radicals'}<Radicals />
     {:else if route.page === 'dialects'}<Dialects />
@@ -203,7 +208,7 @@
         <div class="sheet-status ui-hint ui-glyph-text" class:show={ui.sheet && !!toast.message} bind:clientHeight={sheetStatusHeight} role="status" aria-live="polite">{#if ui.sheet}{#key toast.id}{toast.message}{/key}{/if}</div>
       </div>
     {/if}
-    {#if route.page === 'dialects' && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
+    {#if notesInCard}<TraditionNotes />{:else if route.page === 'dialects' && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
   </aside>
   <dialog class="sheet" bind:this={sheet} aria-label={t('card.label')} oncancel={event => { event.preventDefault(); dismissSheet() }}></dialog>
 
@@ -235,6 +240,7 @@
   .sheet::backdrop{overflow:hidden;overscroll-behavior:contain}
   .dock{grid-column:2 / span 2;grid-row:2;min-inline-size:0}
   .toast{position:fixed;left:50%;bottom:calc(var(--dock-h) + var(--ui-space-lg));transform:translateX(-50%);z-index:var(--ui-z-toast);pointer-events:none}
+  @media (min-width:901px){.pages{min-block-size:0;overflow-y:auto}}
   @media (max-width:1200px){.shell{--card-w:360px;--rail-w:88px}}
   @media (max-width:900px){
     .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dock-h) auto}

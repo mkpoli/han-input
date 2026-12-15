@@ -1,0 +1,90 @@
+<script>
+  import { i18n, t } from '../lib/i18n.svelte.js'
+  import { route, setQuery } from '../lib/route.svelte.js'
+  import { proposals, links, traditionView } from '../lib/traditions.js'
+  import TraditionNetwork from '../ui/TraditionNetwork.svelte'
+  import TraditionNotes from '../ui/TraditionNotes.svelte'
+  import SharedRecords from '../ui/SharedRecords.svelte'
+
+  /** @type {{notesInCard:boolean}} */
+  let { notesInCard } = $props()
+  const state = $derived(traditionView(route.q))
+  const nodes = proposals.map(([key, x, y, label]) => ({ key, x, y, label, query: 'proposals:' + key }))
+  const edges = $derived(links.map(([a,b]) => ({ a, b, active: state.focus === a || state.focus === b })))
+
+  // David Holm (2020), numerical lists on p. 200. The prose discrepancy is given below the chart.
+  const samples = /** @type {const} */ ([
+    ['Cao Bằng · Nùng', 'ritual', 73.8, 41.5],
+    ['Cao Bằng · Tày', 'ritual', 71.9, 36.4],
+    ['napo', 'ritual', 70.8, 54.0],
+    ['tianbao', 'songs', 48.6, 30.6],
+    ['Lạng Sơn · Tày', 'wedding', 34.9, 37.5],
+    ['Cao Bằng · Tày', 'wedding', 29.6, 23.3],
+  ])
+  const percent = $derived(new Intl.NumberFormat(i18n.locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }))
+</script>
+
+<div class="ui-page" data-width="wide">
+  <header class="ui-page-head">
+    <h1 class="ui-page-title">{t('traditions.title')}</h1>
+  </header>
+  <div class="ui-chip-row" role="group" aria-label={t('nav.traditions')}>
+    {#each ['proposals', 'shared', 'manuscripts'] as key}
+      <button type="button" class="ui-chip" aria-pressed={state.view === key}
+        onclick={() => setQuery(key === 'proposals' ? '' : key, { push: true })}>
+        {t(`traditions.${key === 'shared' ? 'overlap' : key}`)}
+      </button>
+    {/each}
+  </div>
+  {#if state.view === 'proposals'}
+    <section class="ui-section">
+      <h2 class="ui-label"><span class="dash"></span>{t('traditions.hypothesis')}</h2>
+      <TraditionNetwork {nodes} {edges} focus={state.focus} proposed />
+    </section>
+    {#if !notesInCard}<TraditionNotes />{/if}
+  {:else if state.view === 'shared'}
+    <SharedRecords />
+  {:else}
+    <section class="ui-section">
+      <div class="ui-section-head">
+        <h2 class="ui-label">{t('traditions.agreement')}</h2>
+        <span class="ui-count">{t('traditions.words')}</span>
+      </div>
+      <div class="ui-chip-row">
+        <span class="ui-hint">{t('traditions.reference')}</span>
+        {#each ['jingxi', 'bama'] as key}
+          <button class="ui-chip" type="button" aria-pressed={state.focus === key}
+            onclick={() => setQuery('manuscripts:' + key, { push: true })}>{t(`traditions.${key}`)}</button>
+        {/each}
+      </div>
+      {#each samples as [place, genre, first, second]}
+        {@const value = state.focus === 'bama' ? second : first}
+        <div class="sample">
+          <span>{place === 'napo' || place === 'tianbao' ? t(`traditions.${place}`) : place}<br/><span class="ui-count">{t(`traditions.${genre}`)}</span></span>
+          <span class="bar"><span style:width="{value}%"></span></span>
+          <strong>{percent.format(value / 100)}</strong>
+        </div>
+      {/each}
+      <a class="source" href="https://doi.org/10.1177/2513850220940044">David Holm (2020) · The Tày and Zhuang vernacular scripts: Preliminary comparisons · 197–200</a>
+      <details class="ui-hint">
+        <summary>{t('traditions.method')}</summary>
+        <p>{t('traditions.compare')}</p>
+        <p>{t('traditions.discrepancy')}</p>
+      </details>
+    </section>
+  {/if}
+  <footer class="ui-toolbar">
+    <a href="/traditions/occurrences.csv" download>{t('traditions.occurrences')}</a>
+    <a href="/traditions/links.csv" download>{t('traditions.links')}</a>
+  </footer>
+</div>
+
+<style>
+  .dash { display: inline-block; width: 22px; margin-inline-end: 8px; border-top: 2px dashed var(--ui-color-accent); vertical-align: middle }
+  .sample { display: grid; align-items: center; grid-template-columns: min(38%, 180px) 1fr 4.7em; gap: var(--ui-space-sm); font-size: var(--ui-text-sm) }
+  .sample strong { text-align: right; font-variant-numeric: tabular-nums }
+  .bar { background: var(--ui-color-surface-sunken); border-radius: var(--ui-radius-sm); overflow: hidden }
+  .bar span { display: block; height: 12px; background: var(--ui-color-accent) }
+  footer, .source { font-size: var(--ui-text-xs) }
+  footer { border-top: 1px solid var(--ui-color-border); padding-top: var(--ui-space-md) }
+</style>
