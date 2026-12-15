@@ -1,3 +1,4 @@
+import { links } from './tradition-examples.js'
 import { rccEntryUrl } from './rcc.js'
 
 // The selected links in the 13 December sketch by NGWU YOH and 渚
@@ -7,17 +8,13 @@ export const proposals = /** @type {const} */ ([
   ['signs', 17, 50, '象形符號'], ['sawndip', 50, 50, '方塊僮字'], ['maonan', 83, 50, '方塊毛南字'],
   ['latin', 33, 85, 'A–Z'], ['digits', 67, 85, '0–9'],
 ])
-export const links = [
-  ['han', 'nom'], ['han', 'sawndip'], ['nom', 'sawndip'], ['yue', 'sawndip'],
-  ['signs', 'sawndip'], ['sawndip', 'maonan'], ['latin', 'sawndip'], ['digits', 'sawndip'],
-]
-
 /** @param {string} query */
 export function traditionView(query) {
   const [page, key] = query.split(':')
   if (page === 'manuscripts') return { view: page, focus: key === 'bama' ? key : 'jingxi' }
   if (page === 'shared' || page === 'combined') return { view: 'shared', focus: key || '', combined: page === 'combined' }
-  const proposal = page === 'proposals' && proposals.some(([id]) => id === key)
+  if (!page || page === 'proposals' && !key) return { view: 'proposals', focus: '' }
+  const proposal = page === 'proposals' && (proposals.some(([id]) => id === key) || links.some(link => link.key === key))
   return { view: 'proposals', focus: proposal ? key : 'sawndip' }
 }
 
@@ -77,4 +74,31 @@ export function sharedCsv(graph, locale) {
   ])
   return [['record', 'ids', 'tags', 'groups', 'url', 'publisher', 'license'], ...rows]
     .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
+}
+
+/** @param {import('./tradition-examples.js').Example} example @param {string} source @param {string} locale */
+export function exampleSource(example, source, locale) {
+  if (example.record) return rccEntryUrl(example.record, locale)
+  if ([...example.form].length > 1) return 'https://ids.mkpo.li/' + encodeURIComponent(example.form)
+  return source
+}
+
+/** @param {string} locale @param {typeof links} comparisons */
+export function exampleCsv(locale, comparisons = links) {
+  const rows = comparisons.flatMap(link => link.examples.map(example => [
+    link.a, link.b, link.kind, example.form, example.reading ?? '', example.cantonese ?? '', example.image ?? '',
+    link.citation, link.url, exampleSource(example, link.url, locale),
+  ]))
+  return [['tradition_a', 'tradition_b', 'comparison', 'form_or_ids', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'example'], ...rows]
+    .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
+}
+
+/** @param {string} contents @param {string} filename */
+export function downloadCsv(contents, filename) {
+  const url = URL.createObjectURL(new Blob([contents], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

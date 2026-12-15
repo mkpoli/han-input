@@ -1,9 +1,10 @@
 <script>
-  import { setQuery } from '../lib/route.svelte.js'
+  import TraditionGlyph from './TraditionGlyph.svelte'
+  import { link, setQuery } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
 
   /** @typedef {{key:string, x:number, y:number, label:string, query:string, endpoint?:boolean}} Point */
-  /** @type {{nodes: Point[], edges:{a:string,b:string,active:boolean,query?:string,count?:number}[], focus:string, proposed?:boolean}} */
+  /** @type {{nodes: Point[], edges:{a:string,b:string,active:boolean,query?:string,count?:number,example?:import('../lib/tradition-examples.js').Example}[], focus:string, proposed?:boolean}} */
   let { nodes, edges, focus, proposed = false } = $props()
   const points = $derived(Object.fromEntries(nodes.map(node => [node.key, node])))
   /** @param {string} query */
@@ -15,6 +16,15 @@
     {#each edges as edge}
       {@const a = points[edge.a]}
       {@const b = points[edge.b]}
+      {#if proposed && edge.query}
+        <a aria-label={t(`traditions.${a.key}`) + ' · ' + t(`traditions.${b.key}`)}
+          href={link('traditions', {q:edge.query})} tabindex="-1" onclick={event => {
+          event.preventDefault()
+          select(edge.query ?? '')
+        }}>
+          <line class="hit" x1={a.x} y1={a.y} x2={b.x} y2={b.y} vector-effect="non-scaling-stroke" />
+        </a>
+      {/if}
       <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class:active={edge.active}
         vector-effect="non-scaling-stroke" stroke-width={Math.min(4, (edge.active ? 2 : 1) + Math.sqrt(edge.count ?? 1) / 2)} />
     {/each}
@@ -24,9 +34,11 @@
       {@const a = points[edge.a]}
       {@const b = points[edge.b]}
       {@const fraction = a.x + b.x === 100 && a.y + b.y === 100 ? 0.35 : 0.5}
-      <button class="count" type="button" class:active={edge.active} onclick={() => select(edge.query ?? '')}
-        aria-label={t(`traditions.${a.key}`) + ' · ' + t(`traditions.${b.key}`) + ' · ' + edge.count}
-        style:left="{a.x + (b.x - a.x) * fraction}%" style:top="{a.y + (b.y - a.y) * fraction}%">{edge.count}</button>
+      <button class="count" class:marker={proposed} type="button" class:active={edge.active} onclick={() => select(edge.query ?? '')}
+        aria-label={t(`traditions.${a.key}`) + ' · ' + t(`traditions.${b.key}`) + (edge.count ? ' · ' + edge.count : '')}
+        style:left="{a.x + (b.x - a.x) * fraction}%" style:top="{a.y + (b.y - a.y) * fraction}%">
+        {#if edge.example}<TraditionGlyph example={edge.example} />{:else}{edge.count}{/if}
+      </button>
     {/if}
   {/each}
   {#each nodes as node (node.key)}
@@ -50,8 +62,12 @@
   .node { display: grid; align-content: center; width: min(29%, 152px); min-height: 62px; padding: 6px 2px; gap: 3px; line-height: 1.25; border-radius: var(--ui-radius-sm) }
   .node span { color: var(--ui-color-ink-soft); font-size: var(--ui-text-xs) }
   button[aria-pressed=true], .endpoint, button:hover, .active.count { color: var(--ui-color-accent-ink); border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); box-shadow: inset 0 0 0 1px var(--ui-color-accent) }
+  .proposed line.hit { pointer-events:stroke; stroke:transparent; stroke-width:18px; stroke-dasharray:none; cursor:pointer }
+  .marker { display:grid; place-items:center; padding:0; inline-size:34px; block-size:34px; font-size:21px; border-radius:50% }
+  .proposed .node { width:min(25%,140px) }
   @container (max-width: 535px) {
-    .count { display: none }
+    .count:not(.marker) { display: none }
+    .marker { inline-size:26px; block-size:26px; font-size:16px; min-inline-size:0 }
     .node { font-size: var(--ui-text-xs); width: 28%; overflow-wrap: anywhere }
     .node span { font-size: 11px }
   }

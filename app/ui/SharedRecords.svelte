@@ -3,7 +3,7 @@
   import { loadRccDataset, RCC_EXPORT_URL } from '../lib/rcc-data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { showRecord, ui } from '../lib/ui.svelte.js'
-  import { compareTraditions, sharedCsv, traditionView } from '../lib/traditions.js'
+  import { compareTraditions, downloadCsv, sharedCsv, traditionView } from '../lib/traditions.js'
   import RccTiles from './RccTiles.svelte'
   import TraditionNetwork from './TraditionNetwork.svelte'
 
@@ -47,12 +47,7 @@
   }
 
   function download() {
-    const url = URL.createObjectURL(new Blob([sharedCsv({ ...graph, shared: selected }, i18n.locale)], { type: 'text/csv;charset=utf-8' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'shared-records.csv'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadCsv(sharedCsv({ ...graph, shared: selected }, i18n.locale), 'shared-records.csv')
   }
 </script>
 

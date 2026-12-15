@@ -1,7 +1,9 @@
 <script>
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
-  import { proposals, links, traditionView } from '../lib/traditions.js'
+  import { links, linksFor } from '../lib/tradition-examples.js'
+  import TraditionExamples from '../ui/TraditionExamples.svelte'
+  import { proposals, traditionView } from '../lib/traditions.js'
   import TraditionNetwork from '../ui/TraditionNetwork.svelte'
   import TraditionNotes from '../ui/TraditionNotes.svelte'
   import SharedRecords from '../ui/SharedRecords.svelte'
@@ -9,8 +11,16 @@
   /** @type {{notesInCard:boolean}} */
   let { notesInCard } = $props()
   const state = $derived(traditionView(route.q))
-  const nodes = proposals.map(([key, x, y, label]) => ({ key, x, y, label, query: 'proposals:' + key }))
-  const edges = $derived(links.map(([a,b]) => ({ a, b, active: state.focus === a || state.focus === b })))
+  const related = $derived(linksFor(state.focus))
+  const selected = $derived(related.length === 1 ? related[0] : undefined)
+  const nodes = $derived(proposals.map(([key, x, y, label]) => ({
+    key, x, y, label, query: 'proposals:' + key,
+    endpoint: selected?.a === key || selected?.b === key,
+  })))
+  const edges = $derived(links.map(row => ({
+    a:row.a, b:row.b, active:related.includes(row), query:'proposals:' + row.key,
+    example:row.examples[0],
+  })))
 
   // David Holm (2020), numerical lists on p. 200. The prose discrepancy is given below the chart.
   const samples = /** @type {const} */ ([
@@ -41,6 +51,7 @@
       <h2 class="ui-label"><span class="dash"></span>{t('traditions.hypothesis')}</h2>
       <TraditionNetwork {nodes} {edges} focus={state.focus} proposed />
     </section>
+    <TraditionExamples />
     {#if !notesInCard}<TraditionNotes />{/if}
   {:else if state.view === 'shared'}
     <SharedRecords />
