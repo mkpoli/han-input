@@ -168,9 +168,15 @@ export const loadVariants = priority => (variants ??= readGz('variants.json.gz',
 const hanVariantStore = createVariantStore(async block => {
   try {
     const response = await fetch(`/data/variants/${block}.tsv`)
-    if (response.status === 404 || !response.ok) return null
+    if (response.status === 404 || !response.ok) {
+      await response.body?.cancel().catch(() => {})
+      return null
+    }
     const contentType = (response.headers.get('content-type') ?? '').toLowerCase()
-    if (contentType.includes('text/html')) return null
+    if (contentType.includes('text/html')) {
+      await response.body?.cancel().catch(() => {})
+      return null
+    }
     return await response.text()
   } catch {
     return null
