@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // Old descriptions of how a character is written: Taiwan's 漢字構形資料庫 symbols and the
   // arithmetic signs used by the Korean History Database and CBETA. Each converts to IDS.
   import { tick } from 'svelte'
@@ -107,7 +108,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('composition.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('composition.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('composition.intro')}</p>
   </header>
 

@@ -1,8 +1,10 @@
 <script>
+  import Wiki from './Wiki.svelte'
+  import { cardRoom } from '../lib/wiki.svelte.js'
   // What a character is called: its code in every method, then the sites that say more. Definitions
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
-  import { tick, untrack } from 'svelte'
+  import { tick } from 'svelte'
   import { codesOf, descriptionsOf, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
@@ -20,10 +22,12 @@
   import SealCuts from './SealCuts.svelte'
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
+  import { HUES } from '../lib/dialects.js'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
   import { characterVariants } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
+  const room = $derived(cardRoom())
 
   const char = $derived(route.c)
   const lxgwSeal = $derived(char ? hasLxgwSeal(char) : false)
@@ -140,9 +144,12 @@
   $effect(() => {
     const at = char
     openBranches = new Set()
+    codes = new Map()
+    writings = []
+    variants = []
+    readings = []
     if (!at) return
     loadVarieties('low').then(list => { if (at === char) varieties = list })
-    if (untrack(() => route.page === 'hun')) codes = new Map()
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })
@@ -181,6 +188,19 @@
     family,
     rows: methods.filter(method => method.family === family && codes.has(method.id)).map(method => ({ method, codes: codes.get(method.id) ?? [] })),
   })).filter(group => group.rows.length))
+  const wikiFields = $derived.by(() => {
+    /** @type {[string,string][]} */
+    const fields = []
+    if (gloss) fields.push([t('hun.gloss'),gloss])
+    for (const row of writings) fields.push([t('card.writing'), row.notation])
+    for (const row of variants) fields.push([t('variant.relation.' + row.relation), row.char])
+    for (const group of families) {
+      for (const row of group.rows) fields.push([nameOf(row.method.names), row.codes.join(' · ')])
+    }
+    const names = new Map(varieties.map(v => [v.n, v.name]))
+    for (const row of readings) fields.push([names.get(row.n) || String(row.n), row.forms.join(' · ')])
+    return fields
+  })
 </script>
 
 {#snippet draw(/** @type {import('../lib/notation.js').Piece[]} */ list)}
@@ -226,8 +246,9 @@
         </div>
       </div>
     </header>
+    {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
-    {#if route.page === 'dialects'}<DialectRows entryKey={char} />{/if}
+    {#if route.page === 'dialects' || Object.hasOwn(HUES,route.set)}<DialectRows entryKey={char} />{/if}
     {#if route.page === 'hun'}
       <HunRows {char} positions={codes.get('guangyun-place') ?? []} />
       {#key char}

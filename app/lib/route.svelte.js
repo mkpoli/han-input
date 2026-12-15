@@ -19,9 +19,9 @@ function read() {
   const c = params.get('c') ?? ''
   const q = params.get('q') ?? ''
   const p = Number.parseInt(params.get('p') ?? '', 10)
-  const parts = c.split('-')
-  const char = parts.every(part => /^[0-9a-f]{4,6}$/i.test(part) && parseInt(part, 16) <= 0x10FFFF)
-    ? parts.map(part => String.fromCodePoint(parseInt(part, 16))).join('') : ''
+  const points = c.split('-').map(part => /^[0-9a-f]{4,6}$/i.test(part) ? parseInt(part, 16) : NaN)
+  const char = points.every(cp => cp <= 0x10FFFF && (cp < 0xD800 || cp > 0xDFFF))
+    ? points.map(cp => String.fromCodePoint(cp)).join('') : ''
   const inner = pagePath.match(/^([mv])\/([\w-]+)$/)
   const known = NAV.some(entry => entry.path === pagePath)
   const page = inner ? inner[1] : known ? pagePath : pagePath ? 'notfound' : ''

@@ -1,9 +1,11 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   import { onMount } from 'svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
+  import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
-  import { searchHun } from '../lib/hun.js'
+  import { searchHun, sharedDraft } from '../lib/hun.js'
   import { editHun, hun, hunIndex, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
@@ -26,10 +28,27 @@
   let grid = $state(/** @type {HTMLDivElement | null} */ (null))
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
 
+  let pendingLink = $state('')
+  function readLink() {
+    if (!location.hash.startsWith('#draft=')) return
+    pendingLink = location.hash
+    history.replaceState(history.state, '', location.pathname + location.search)
+  }
+
+  $effect(() => {
+    if (!pendingLink || !hun.data || hun.editor) return
+    const draft = sharedDraft(pendingLink, hun.data)
+    pendingLink = ''
+    if (!draft) { say(t('hun.invalidLink')); return }
+    hun.shared = true
+    hun.editor = draft
+  })
+
   onMount(() => {
+    readLink()
     if (route.c && canGoBackDetail() && matchMedia('(max-width: 900px)').matches) ui.sheet = true
     void startHun()
-    return () => { hun.editor = null }
+    return () => { hun.editor = null; hun.shared = false }
   })
 
   const index = $derived(hunIndex())
@@ -41,6 +60,7 @@
 
   /** @param {string} char */
   function saved(char) {
+    draftsOnly = false
     dialect = ''
     withOtherForms = false
     resetLimits()
@@ -50,11 +70,12 @@
   }
 </script>
 
-<svelte:window onstorage={refreshDrafts} />
+<svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
     <div class="controls">
       <h1 class="ui-page-title">{t('hun.title')}</h1>
+      <Wiki />
       <button type="button" class="ui-button" disabled={!source} data-variant="primary" onclick={() => editHun(isHan(route.q.trim()) ? route.q.trim() : '')}>＋ {t('hun.add')}</button>
     </div>
   </header>
@@ -87,7 +108,9 @@
                     <span><b class="ui-mono">{row.reading}</b> {row.dialect}</span>
                   {/each}
                   {#if entry.rows.some(row => row.draft)}<small>{t('hun.draft')}</small>
-                  {:else if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
+                  {:else if entry.rows.some(row => row.community)}<small>{t('wiki.community')}</small>
+                  {/if}
+                  {#if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
                 </span>
               </button>
             {/snippet}

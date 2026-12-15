@@ -1,5 +1,6 @@
 // The few view states that are not worth an address: the phone's card sheet and the theme.
 import { backDetailOr, onPopState, open, pushDetailSheet, pushPanel, route } from './route.svelte.js'
+import { dialectHues } from '../../src/wiki.js'
 import { isSingleHanQuery } from '../../src/dictionary-trace.js'
 import { isRestoringHistory } from './scroll.js'
 import { insert } from './text.svelte.js'
@@ -104,7 +105,7 @@ onPopState(() => {
     if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
     return
   }
-  if (panel?.kind === 'dialect' && route.page === 'dialects') {
+  if (panel?.kind === 'dialect' && (route.page === 'dialects' || Object.hasOwn(dialectHues, route.set))) {
     ui.record = null
     ui.dialect = panel.key
     if (matchMedia('(max-width: 900px)').matches) ui.sheet = true

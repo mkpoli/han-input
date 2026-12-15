@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // One method as an input method: type its code, take a numbered candidate into the text.
   import { loadMethods, loadScheme, loadVarieties, loadVariety } from '../lib/data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
@@ -96,7 +97,10 @@
   {#if method}
     <header class="ui-page-head">
       <p class="ui-label">{method.family}</p>
-      <h1 class="ui-page-title">{method.title}</h1>
+      <div class="wiki-heading">
+        <h1 class="ui-page-title">{method.title}</h1>
+        <Wiki />
+      </div>
       <p class="ui-page-intro">{method.intro}</p>
     </header>
     <input class="ui-input box" data-primary lang="und-Hani" use:autofocus bind:value={code} oninput={() => setQuery(code)} onkeydown={keys}

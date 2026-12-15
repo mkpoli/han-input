@@ -1,12 +1,52 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
-  import { proposalUrl } from '../lib/hun.js'
+  import RevisionBody from './RevisionBody.svelte'
+  import { copy, say } from '../lib/clip.svelte.js'
+  import { pageRoom, wikiError } from '../lib/wiki.svelte.js'
+  import { draftLink, draftOf, proposalUrl, sameDraft } from '../lib/hun.js'
   import { editHun, hun, hunIndex, startHun, updateDraft } from '../lib/hun.svelte.js'
   import { choose, ui } from '../lib/ui.svelte.js'
 
   /** @type {{ char: string, positions: string[] }} */
   let { char, positions } = $props()
   const index = $derived(hunIndex())
+  let publishing = $state('')
+  let error = $state('')
+  $effect(() => { void char; error = '' })
+
+  /** @param {import('../lib/hun.js').Reading} row */
+  function share(row) {
+    const link = hun.data && draftLink(row, location.origin, hun.data)
+    if (link) void copy(link, t('hun.sharedDraft'))
+    else error = t('wiki.invalid')
+  }
+
+  /** @param {import('../lib/hun.js').Reading} row */
+  async function publish(row) {
+    if (publishing) return
+    const room = pageRoom()
+    const draft = draftOf(row)
+    const id = 'hun-' + draft.id
+    const base = draft.base ?? 0
+    const latest = room.current(id)
+    if (latest && latest.rev !== base) {
+      editHun(char, { ...draft, draft:true })
+      return
+    }
+    if (!confirm(t('hun.publishConfirm'))) return
+    publishing = row.id
+    error = ''
+    try {
+      await room.write({ id, base, action:'publish', data:{ ...draft, kind:'hun' } })
+      const removed = updateDraft(draft, true)
+      say(t('wiki.saved') + (removed ? '' : ' · ' + t('hun.draft')))
+    } catch (e) {
+      if (char !== draft.char || pageRoom() !== room) return
+      if (e instanceof Error && e.message === 'wiki.conflict' && !hun.editor && hun.drafts.some(item => sameDraft(item, draft))) {
+        editHun(draft.char, { ...draft, draft:true })
+      } else error = wikiError(e)
+    } finally { publishing = '' }
+  }
   const rows = $derived([...index.readings, ...index.other].filter(row => row.char === char))
   const related = $derived(index.readings.filter(row => row.char !== char && row.dictionary?.char === char))
 </script>
@@ -19,6 +59,7 @@
       <h3 class="ui-label">{t('hun.title')}</h3>
       <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char)}>＋ {t('hun.add')}</button>
     </div>
+    {#if error}<p role="alert">{error}</p>{/if}
     {#if ui.sheet && hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
     {#if positions.length}
       <div class="ui-hint"><a href="https://github.com/nk2028/tshet-uinh-data" target="_blank" rel="noopener noreferrer">{t('hun.historical')}</a> · {t('hun.position')} {positions.join('、')}</div>
@@ -33,9 +74,11 @@
           <b class="ui-mono">{row.reading}</b>
           <span>{row.dialect}</span>
           {#if row.draft}<span class="tag">{t('hun.draft')}</span>
+          {:else if row.community}<span class="tag">{t('wiki.community')}</span>
           {:else if row.unclassified}<span class="tag">{t('hun.unclassified')}</span>
-          {:else if row.proposed}<span class="tag">{t('hun.proposed')}</span>{/if}
-          <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char, row)}>{row.unclassified ? t('hun.review') : t('hun.edit')}</button>
+          {/if}
+          {#if row.proposed}<span class="tag">{t('hun.proposed')}</span>{/if}
+          <button type="button" class="ui-button" data-size="sm" disabled={publishing === row.id} onclick={() => editHun(char, row)}>{row.unclassified ? t('hun.review') : t('hun.edit')}</button>
         </div>
         {#if row.gloss}<p>{row.gloss}</p>{/if}
         <dl>
@@ -62,9 +105,18 @@
           </div>
         {/if}
         {#if row.draft}
+          {@const current = pageRoom().current('hun-' + row.id)}
+          {#if current && current.action !== 'remove'}
+            <details><summary>{t('wiki.latest')} · #{current.rev}</summary><RevisionBody data={current.data} /></details>
+          {/if}
+          <div class="head">
+            <button type="button" class="ui-button" data-variant="primary" data-size="sm" disabled={!!publishing} onclick={() => publish(row)}>{t('hun.publishDraft')}</button>
+            <button type="button" class="ui-button" data-size="sm" title={t('hun.linkHelp')}
+              onclick={() => share(row)}>{t('hun.copyDraft')}</button>
+          </div>
           <div class="head">
             <a href={proposalUrl(row)} target="_blank" rel="noopener noreferrer">{t('hun.share')} ↗</a>
-            <button type="button" class="ui-button" data-size="sm" onclick={() => { if (confirm(t('hun.confirm'))) updateDraft(row, true) }}>{t('hun.remove')}</button>
+            <button type="button" class="ui-button" data-size="sm" disabled={publishing === row.id} onclick={() => { if (confirm(t('hun.confirm'))) updateDraft(row, true) }}>{t('hun.remove')}</button>
           </div>
         {/if}
       </div>
@@ -80,7 +132,8 @@
   .family,.row{display:grid;gap:var(--ui-space-sm);overflow-wrap:anywhere}
   .row{border-block-start:1px solid var(--ui-color-border);padding-block-start:var(--ui-space-md);font-size:var(--ui-text-sm)}
   .head,.dictionary{display:flex;flex-wrap:wrap;gap:4px var(--ui-space-sm);align-items:center}
-  .head button{margin-inline-start:auto;white-space:normal}
+  .head button{white-space:normal}
+  .head button:only-of-type{margin-inline-start:auto}
   b{font-size:var(--ui-text-lg)}
   .tag{color:var(--ui-color-accent);font-size:var(--ui-text-xs)}
   dl{display:grid;grid-template-columns:fit-content(42%) 1fr;gap:4px var(--ui-space-sm);margin:0}

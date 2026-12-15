@@ -4,6 +4,7 @@
   import { onMount, tick } from 'svelte'
   import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
+  import { pageRoom, cardRoom, inDialectSet } from './lib/wiki.svelte.js'
   import { pageMetadata } from './lib/title.js'
   import { applySeo, localeOf } from './lib/seo.js'
   import { ui, applyTheme, closeRecord, hideSheet } from './lib/ui.svelte.js'
@@ -33,6 +34,8 @@
   import NotFound from './pages/NotFound.svelte'
   import Composition from './pages/Composition.svelte'
 
+  $effect(() => route.page === 'notfound' ? undefined : pageRoom().connect())
+  $effect(() => cardRoom()?.connect())
   applyTheme()
   let settings = $state(false)
   let mobile = $state(matchMedia('(max-width: 900px)').matches)
@@ -149,6 +152,7 @@
   function nav(event, page) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     event.preventDefault()
+    ui.dialect = ''
     go(page)
   }
 
@@ -208,7 +212,7 @@
         <div class="sheet-status ui-hint ui-glyph-text" class:show={ui.sheet && !!toast.message} bind:clientHeight={sheetStatusHeight} role="status" aria-live="polite">{#if ui.sheet}{#key toast.id}{toast.message}{/key}{/if}</div>
       </div>
     {/if}
-    {#if notesInCard}<TraditionNotes />{:else if route.page === 'dialects' && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
+    {#if notesInCard}<TraditionNotes />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
   </aside>
   <dialog class="sheet" bind:this={sheet} aria-label={t('card.label')} oncancel={event => { event.preventDefault(); dismissSheet() }}></dialog>
 
