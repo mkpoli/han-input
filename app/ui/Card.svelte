@@ -2,7 +2,7 @@
   // What a character is called: its code in every method, then the sites that say more. Definitions
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import { codesOf, descriptionsOf, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
@@ -142,6 +142,7 @@
     openBranches = new Set()
     if (!at) return
     loadVarieties('low').then(list => { if (at === char) varieties = list })
+    if (untrack(() => route.page === 'hun')) codes = new Map()
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })
@@ -218,7 +219,7 @@
       {/if}
       <div class="facts">
         <button class="cp ui-mono" type="button" title={t('card.copyCodePoint')} onclick={() => copy(cp)}>{cp}</button>
-        {#if gloss}<p class="gloss">{gloss}</p>{/if}
+        {#if gloss && route.page !== 'hun'}<p class="gloss">{gloss}</p>{/if}
         <div class="acts">
           <button class="ui-button" data-variant="primary" data-size="sm" type="button" onclick={() => put(char)}>{t('card.add')}</button>
           <button class="ui-button" data-size="sm" type="button" onclick={() => copy(char)}>{t('common.copy')}</button>
@@ -227,7 +228,24 @@
     </header>
 
     {#if route.page === 'dialects'}<DialectRows entryKey={char} />{/if}
-    {#if route.page === 'hun'}<HunRows {char} />{/if}
+    {#if route.page === 'hun'}
+      <HunRows {char} positions={codes.get('guangyun-place') ?? []} />
+      {#key char}
+        <details class="supplement">
+          <summary class="ui-label">{t('card.more')}</summary>
+          <div>
+            {#if gloss}<p class="gloss">{gloss}</p>{/if}
+            {@render supplement()}
+          </div>
+        </details>
+      {/key}
+    {:else}
+      {@render supplement()}
+    {/if}
+  </article>
+{/if}
+
+{#snippet supplement()}
     {#if isSmallSeal(char)}<SealCuts {char} />{/if}
 
     {#if slotReadings.length}
@@ -297,7 +315,7 @@
     {/if}
 
     <section class="more">
-      <h3 class="ui-label">{t('card.more')}</h3>
+      {#if route.page !== 'hun'}<h3 class="ui-label">{t('card.more')}</h3>{/if}
       <div class="links">
         {#if isHan(char)}
           <a href={link('dictionaries', { q: char, c: char })} onclick={event => openTrace(event, char)}>{t('dictionaries.traceLink')}</a>
@@ -365,10 +383,11 @@
         </dl>
       </section>
     {/each}
-  </article>
-{/if}
+{/snippet}
 
 <style>
+  .supplement summary{cursor:pointer}
+  .supplement>div{display:grid;gap:var(--ui-space-xl);margin-block-start:var(--ui-space-md)}
   .blank{display:grid;gap:var(--ui-space-sm);padding:var(--ui-space-4xl) var(--ui-space-2xl);text-align:center;color:var(--ui-color-ink-soft)}
   .blank-glyph{font-size:72px;line-height:1;color:var(--ui-color-border-strong)}
   .record{display:grid;gap:var(--ui-space-xl);padding:var(--ui-space-xl)}
