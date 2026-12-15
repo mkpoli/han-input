@@ -53,6 +53,11 @@ export function t(key, params) {
   return text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole)
 }
 
+/** A key's text in every interface language, for searches that should find a name in any of them. @param {string} key */
+export function inEveryLocale(key) {
+  return [...new Set(LOCALES.map(({ key: locale }) => CATALOGUES[locale]?.[key] ?? CATALOGUES.en[key] ?? key))]
+}
+
 /**
  * A method's name in the reader's language: its own names are mostly Chinese, so a language with no
  * name of its own reads the traditional form.

@@ -118,6 +118,8 @@
   "charset.coverage": "원본 문자 Unicode 수록",
   "charset.encoded": "수록됨",
   "charset.unencodedShort": "미수록",
+  "charset.extKPlanned": "확장 K(예정)",
+  "charset.extKPlannedHint": "편집상 명칭: IRG는 WS2024의 블록을 미정(TBD)으로 표시하고 있으며, 확장명에 사용할 다음 미사용 알파벳은 K입니다.",
   "charset.coverageLabel": "{percent}% 미수록: 수록 {encoded}자, 미수록 {unencoded}자.",
   "charset.coveragePositions": "설계 코드 위치",
   "charset.unassigned": "미할당 코드 위치",
