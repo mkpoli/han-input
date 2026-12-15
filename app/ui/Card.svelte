@@ -3,7 +3,7 @@
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
   import { tick, untrack } from 'svelte'
-  import { codesOf, descriptionsOf, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
+  import { codesOf, descriptionsOf, loadHanVariants, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
@@ -22,7 +22,7 @@
   import PuaReadings from './PuaReadings.svelte'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
-  import { characterVariants } from '../../src/variants.js'
+  import { characterVariants, mergeHanVariants } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
 
   const char = $derived(route.c)
@@ -146,7 +146,9 @@
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })
-    loadVariants('low').then(found => { if (at === char) variants = characterVariants(at, found) }).catch(() => {})
+    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), loadHanVariants(at)]).then(([found, hanLinks]) => {
+      if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+    }).catch(() => {})
   })
   $effect(() => {
     const at = char
