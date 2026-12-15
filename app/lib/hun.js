@@ -20,9 +20,9 @@ export function loadHun() {
 
 /**
  * @typedef {{ id: string, char: string, dialect: string, reading: string, source: string,
- *   reference?: string, url?: string, original?: string, loan?: string, position?: string,
+ *   base?: number, reference?: string, url?: string, original?: string, loan?: string, position?: string,
  *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean, proposal?: { name: string, url: string } }} Reading
- * @typedef {Reading & { draft?: boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
+ * @typedef {Reading & { draft?: boolean, community?:boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
  * @typedef {{ char: string, rows: DisplayRow[] }} Headword
  */
 
@@ -34,23 +34,27 @@ export function validDraft(value) {
   const row = /** @type {Reading} */ (value)
   return [row.id, row.char, row.dialect, row.reading, row.source].every(s => typeof s === 'string' && s.trim())
     && isHan(row.char) && fields.every(k => row[k] === undefined || typeof row[k] === 'string')
+    && (row.base === undefined || (Number.isSafeInteger(row.base) && row.base >= 0))
     && (row.reference === undefined || typeof row.reference === 'string')
 }
 
 /** Maintain a separate index for the remaining dictionary material.
- * @param {Hun} data @param {Reading[]} drafts
+ * @param {Hun} data @param {Reading[]} drafts @param {Reading[]} [shared]
  */
-export function indexHun(data, drafts) {
+export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const edits = new Set(drafts.map(row => row.id))
   const assigned = new Set()
   /** @type {DisplayRow[]} */
   const readings = []
-  for (const row of [...drafts, ...catalogue.filter(item => !edits.has(item.id))]) {
+  const published = new Map(catalogue.map(row => [row.id, row]))
+  const community = new Set(shared.map(row => row.id))
+  for (const row of shared) published.set(row.id, draftOf(row))
+  for (const row of [...drafts, ...[...published.values()].filter(item => !edits.has(item.id))]) {
     const draft = edits.has(row.id)
     const dictionary = row.reference ? references.get(row.reference) : undefined
     if (dictionary) assigned.add(dictionary.id)
-    readings.push({ ...row, draft, dictionary, dictionaryName: dictionary && data.source.name })
+    readings.push({ ...row, draft, community: !draft && community.has(row.id), dictionary, dictionaryName: dictionary && data.source.name })
   }
   /** @type {DisplayRow[]} */
   const other = data.rows.filter(row => !assigned.has(row.id)).map(dictionary => ({
@@ -94,6 +98,7 @@ export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = fal
 export function draftOf(row) {
   /** @type {Reading} */
   const draft = { id: row.id, char: '', reading: '', dialect: '', source: '', reference: row.reference }
+  if (row.base !== undefined) draft.base = row.base
   for (const key of fields) {
     const value = row[key]?.trim()
     if (value) draft[key] = value

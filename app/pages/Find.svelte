@@ -1,9 +1,13 @@
 <script>
+  import { dialect, dialectView, startDialects } from '../lib/dialects.svelte.js'
+  import { HUES } from '../lib/dialects.js'
+  import DialectEditor from '../ui/DialectEditor.svelte'
+  import Wiki from '../ui/Wiki.svelte'
   // Find: one box for whatever the reader has. A clue is tried as a code in every method at once and
   // as a word of meaning. Several clues, split by spaces, leave the characters that fit them all.
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setPage, pageHref } from '../lib/route.svelte.js'
-  import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, browseCharset, compareCodes, isPrivateUse } from '../lib/charsets.js'
+  import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
   import { answer, groupHits, intersect, readQuery, tallyReadings } from '../lib/search.js'
   import { loadMethods } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -30,6 +34,13 @@
   const GRID_LIMIT = 240
 
   const query = $derived(route.q)
+  const inDialect = $derived(Object.hasOwn(HUES,route.set))
+  const uses = $derived(inDialect ? dialectView() : null)
+  $effect(() => {
+    if (!inDialect) return
+    void startDialects()
+    return () => { dialect.editor = null }
+  })
   /** @type {import('../lib/search.js').Answer[]} */
   let answers = $state([])
   /** @type {string[]} */
@@ -125,6 +136,7 @@
 
   $effect(() => {
     const clues = readQuery(query)
+    const live = uses?.entries.filter(entry => entry.sets.includes(route.set))
     const selected = route.set
     retry
     let active = true
@@ -154,7 +166,7 @@
           }
           if (!entry) throw new Error('Unknown character set')
         }
-        const membership = selected ? await loadCharset(selected) : null
+        const membership = live ? new Set(live.map(row => row.char).filter(Boolean)) : selected ? await loadCharset(selected) : null
         if (!active) return
         if (!clues.length) {
           if (selected === RCC_CHARSET_ID) {
@@ -167,7 +179,7 @@
             busy = false
             return
           }
-          const chars = selected ? await browseCharset(selected) : []
+          const chars = membership ? [...membership] : []
           if (!active) return
           const setCodes = selected && entry?.codes ? await loadCharsetCodes(selected) : new Map()
           if (!active) return
@@ -181,7 +193,11 @@
           browsed = chars
           if (wanted !== requested) setPage(wanted, { replace: true })
           busy = false
-          if (selected && entry?.records) {
+          if (live) {
+            const ids = live.filter(row => !row.char)
+            if (ids.length) records = { title:entry?.label ?? '', complete:true, scope:'', documents:[],
+              records:ids.map(row => ({kind:'ids', document:'ids', source:row.key, key:selected + ':' + row.key})) }
+          } else if (selected && entry?.records) {
             loadRecords(selected).then(data => { if (active) records = data }).catch(() => {})
           }
           return
@@ -374,9 +390,15 @@
   {/if}
 {/snippet}
 
+{#if uses && dialect.editor}
+  <DialectEditor draft={dialect.editor} sets={uses.sets} saved={key => setQuery(key)} />
+{/if}
 <div class="ui-page">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('find.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('find.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('find.intro')}</p>
   </header>
 

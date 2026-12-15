@@ -1,0 +1,207 @@
+import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
+import { catalogue } from '../app/lib/hun-catalogue.js'
+import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
+import { isAppPath } from '../app/lib/paths.js'
+import { identifyRows, dialectKey } from '../src/wiki.js'
+import { isHan } from '../src/fold.js'
+
+/** @typedef {import('../src/wiki.js').Revision} Revision */
+/** @typedef {import('../src/wiki.js').Content} Content */
+/** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
+/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[], WIKI_HIDDEN?:Record<string,string[]>}} Bindings */
+
+const originals = new Map(identifyRows(imported).map(row => [row.id, row.char || row.ids]))
+const varieties = new Set(imported.flatMap(row => row.sets))
+const references = new Map([...catalogue.map(row => [row.id, row.reference]),
+  ...dictionary.rows.map(row => ['moe-' + row.id, row.id])].map(([id, ref]) => [id, ref]))
+const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
+const headers = { 'cache-control': 'no-store' }
+const invalid = () => new Response(null, { status: 400 })
+const conflict = () => new Response(null, { status: 409 })
+
+/** @param {string} topic */
+export function validTopic(topic) {
+  if (topic.length > 180) return false
+  if (topic.startsWith('page:')) return /^page:\/(?:[\w-]+(?:\/[\w-]+)?)?$/.test(topic) && isAppPath(topic.slice(5))
+  if (topic.startsWith('char:')) {
+    const key = topic.slice(5)
+    return /^[^\p{Cc}\p{Cs}\s]{1,8}$/u.test(key) || dialectKey(key)
+  }
+  return /^set:[\w-]{1,100}$/.test(topic) || /^proposal:[\w-]+[:/][^\p{Cc}\p{Cs}]{1,150}$/u.test(topic)
+}
+
+/** @param {Request} request @param {Bindings} env */
+export async function wikiRequest(request, env) {
+  const url = new URL(request.url)
+  const topic = url.searchParams.get('topic') ?? ''
+  if (!validTopic(topic)) return invalid()
+  const write = request.method === 'POST'
+  const socket = request.headers.get('upgrade')?.toLowerCase() === 'websocket'
+  if (request.method !== 'GET' && !write || (write && socket)) return invalid()
+  if ((write || socket) && request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
+  const { success } = await (write ? env.WRITES : env.READS).limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })
+  if (!success) return new Response(null, { status: 429 })
+  const room = env.WIKI.getByName(topic)
+  if (!write) return room.fetch(request)
+  if (env.WIKI_LOCKED?.includes(topic)) return new Response(null, { status: 403 })
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json' || !request.body) return invalid()
+  const size = Number(request.headers.get('content-length'))
+  const limit = 16384
+  if (size > limit || request.headers.has('content-encoding')) return new Response(null, { status: 413 })
+  const reader = request.body.getReader()
+  const bytes = new Uint8Array(limit)
+  let offset = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (offset + value.length > limit) {
+      await reader.cancel()
+      return new Response(null, { status: 413 })
+    }
+    bytes.set(value, offset)
+    offset += value.length
+  }
+  const secure = url.protocol === 'https:'
+  const name = secure ? '__Host-han' : 'han'
+  const cookie = request.headers.get('cookie')?.split(/;\s*/).find(c => c.startsWith(name + '='))?.slice(name.length + 1)
+  const token = cookie && uuid.test(cookie) ? cookie : crypto.randomUUID()
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))
+  const actor = Array.from(new Uint8Array(hash, 0, 6), n => n.toString(16).padStart(2, '0')).join('')
+  const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor }, body: bytes.subarray(0, offset) })
+  if (!response.ok || token === cookie) return response
+  const result = new Response(response.body, response)
+  result.headers.append('set-cookie', name + '=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
+  return result
+}
+
+/** @param {unknown} value @param {number} max @param {boolean} [optional] @returns {value is string} */
+const text = (value, max, optional = false) => typeof value === 'string' && value.length <= max && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(value) && (optional || !!value.trim())
+
+/** Only store public editable fields. @param {string} topic @param {string} id @param {Content} data @returns {Content | null} */
+export function content(topic, id, data) {
+  if (!data || !text(data.source, 500, data.kind === 'post')) return null
+  const source = data.source.trim()
+  if (data.kind === 'dialect' && topic === 'page:/dialects' && (originals.has(id) || (id.startsWith('new-') && uuid.test(id.slice(4))))) {
+    const { key, sets, readings, def, note } = data
+    const original = originals.get(id)
+    if (!text(key, 120) || (key !== original && !dialectKey(key)) || !Array.isArray(sets) || !sets.length || sets.length > varieties.size
+      || sets.some(s => typeof s !== 'string' || !varieties.has(s)) || new Set(sets).size !== sets.length
+      || !text(def, 1000, true) || !text(note, 500, true) || !Array.isArray(readings) || readings.length > 30
+      || (!original && !def.trim() && !readings.length && !note.trim()) || readings.some(r => !Array.isArray(r) || r.length !== 2 || !text(r[0], 80, true) || !text(r[1], 120))) return null
+    return { kind: 'dialect', key, sets, readings:readings.map(([place,form]) => [place.trim(),form.trim()]), def:def.trim(), note:note.trim(), source }
+  }
+  if (data.kind === 'hun' && topic === 'page:/hun' && /^hun-[\w-]{1,100}$/.test(id)) {
+    const { char, reading, dialect, position, original, loan, gloss, example } = data
+    const reference = references.get(id.slice(4))
+    if (source.length > 300 || !text(char, 2) || !isHan(char) || !text(reading, 300) || !text(dialect, 300)
+      || [position, original, loan, gloss, example].some(v => v !== undefined && !text(v, 300, true))
+      || (data.reference !== undefined && data.reference !== reference)) return null
+    return { kind: 'hun', id: id.slice(4), char, reading, dialect, position, original, loan, gloss, example, reference, source }
+  }
+  if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
+    if (data.original !== undefined && !text(data.original, 3000, true)) return null
+    return { kind: 'post', field: data.field.trim(), text: data.text.trim(), source, original:data.original }
+  }
+  return null
+}
+
+export const schema = `
+  CREATE TABLE IF NOT EXISTS revisions (
+    rev INTEGER PRIMARY KEY, id TEXT NOT NULL, base INTEGER NOT NULL, action TEXT NOT NULL,
+    actor TEXT NOT NULL, time INTEGER NOT NULL, data TEXT NOT NULL, suggestion INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS heads (slot TEXT PRIMARY KEY, rev INTEGER UNIQUE NOT NULL);
+`
+
+/** @param {Record<string,any>} row @returns {Revision} */
+function decode(row) {
+  return /** @type {Revision} */ ({ ...row, data: JSON.parse(row.data) })
+}
+
+export const currentQuery = 'SELECT r.* FROM heads h CROSS JOIN revisions r ON r.rev=h.rev WHERE h.rev > ? ORDER BY h.rev LIMIT 64'
+export const historyQuery = 'SELECT * FROM revisions WHERE rev < ? ORDER BY rev DESC LIMIT 32'
+
+/** Each page, set or card owns its history and subscribers. */
+export class Wiki {
+  /** @param {State} ctx @param {Pick<Bindings,'WIKI_HIDDEN'>} [env] */
+  constructor(ctx, env = {}) {
+    this.ctx = ctx
+    this.sql = ctx.storage.sql
+    this.hidden = new Set(env.WIKI_HIDDEN?.[ctx.id?.name ?? ''] ?? [])
+    this.ready = !!this.sql.exec("SELECT 1 FROM sqlite_master WHERE type='table' AND name='heads'").toArray().length
+  }
+
+  /** @param {string} slot */
+  head(slot) {
+    const row = this.sql.exec('SELECT * FROM revisions WHERE rev = (SELECT rev FROM heads WHERE slot = ?)', slot).toArray()[0]
+    return row && decode(row)
+  }
+
+  /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change */
+  change(topic, actor, change) {
+    const { id, base, action, target, data } = change
+    if (!text(id, 110) || !/^(post|new|row|hun)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (this.hidden.has(id)) return new Response(null, { status: 403 })
+    const prior = this.head(id)
+    const review = action === 'accept' || action === 'dismiss'
+    const pending = review && Number.isSafeInteger(target) ? this.head('?' + target) : null
+    if (review && (!pending || pending.id !== id || pending.base !== base)) return conflict()
+    if (action !== 'dismiss' && (prior?.rev ?? 0) !== base) return conflict()
+    let value
+    if (action === 'publish' || action === 'suggest') value = data && content(topic, id, data)
+    else if (action === 'remove' && prior && prior.action !== 'remove') value = prior.data
+    else if (pending) value = pending.data
+    else if (action === 'restore' && Number.isSafeInteger(target)) {
+      const old = this.sql.exec('SELECT * FROM revisions WHERE rev=?', target).toArray()[0]
+      if (old && old.id === id && ['publish','accept','restore'].includes(String(old.action))) value = decode(old).data
+    }
+    if (!value) return invalid()
+    const row = this.sql.exec('INSERT INTO revisions (id,base,action,actor,time,data,suggestion) VALUES (?,?,?,?,?,?,?) RETURNING *',
+      id, base, action, actor, Date.now(), JSON.stringify(value), pending?.rev ?? 0).one()
+    if (pending) this.sql.exec('DELETE FROM heads WHERE slot=?', '?' + pending.rev)
+    if (action !== 'dismiss') this.sql.exec('INSERT OR REPLACE INTO heads VALUES (?,?)', action === 'suggest' ? '?' + row.rev : id, row.rev)
+    return Response.json(decode(row), { headers })
+  }
+
+  /** @param {Request} request */
+  async fetch(request) {
+    const params = new URL(request.url).searchParams
+    if (request.headers.get('upgrade')?.toLowerCase() === 'websocket') {
+      const Pair = /** @type {typeof globalThis & {WebSocketPair: typeof import('@cloudflare/workers-types').WebSocketPair}} */ (globalThis).WebSocketPair
+      const [client, server] = Object.values(new Pair())
+      this.ctx.acceptWebSocket(server)
+      return new Response(null, /** @type {ResponseInit} */ ({ status: 101, webSocket: client }))
+    }
+    if (request.method === 'GET') {
+      const history = params.has('before')
+      const cursor = Number(params.get(history ? 'before' : 'after') ?? 0)
+      if (!Number.isSafeInteger(cursor) || cursor < 0) return invalid()
+      if (!this.ready) return Response.json([], { headers })
+      const rows = this.sql.exec(history ? historyQuery : currentQuery, cursor).toArray().map(row => {
+        if (this.hidden.has(String(row.id))) return { rev: row.rev, action: 'hidden' }
+        return decode(row)
+      })
+      return Response.json(rows, { headers })
+    }
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') return invalid()
+    if (!this.ready) {
+      this.sql.exec(schema)
+      this.ready = true
+    }
+    const result = this.ctx.storage.transactionSync(() => this.change(params.get('topic') ?? '', request.headers.get('x-actor') ?? '', body))
+    if (result.ok) {
+      const message = await result.clone().text()
+      for (const socket of this.ctx.getWebSockets()) {
+        try { socket.send(message) } catch { /* A disconnected reader will reload on reconnect. */ }
+      }
+    }
+    return result
+  }
+
+  /** @param {import('@cloudflare/workers-types').WebSocket} socket */
+  webSocketMessage(socket) { socket.close(1008, 'Read only') }
+
+  /** @param {import('@cloudflare/workers-types').WebSocket} socket */
+  webSocketClose(socket) { socket.close() }
+}

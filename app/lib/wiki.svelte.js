@@ -1,0 +1,169 @@
+import { route } from './route.svelte.js'
+import { currentHeads, dialectHues } from '../../src/wiki.js'
+import { t } from './i18n.svelte.js'
+import { ui } from './ui.svelte.js'
+
+/** @typedef {import('../../src/wiki.js').Revision} Revision */
+/** @typedef {import('../../src/wiki.js').Change} Change */
+
+/** @param {unknown} error */
+export function wikiError(error) {
+  switch (error instanceof Error ? error.message : error) {
+    case 'wiki.invalid': return t('wiki.invalid')
+    case 'wiki.conflict': return t('wiki.conflict')
+    case 'wiki.limited': return t('wiki.limited')
+    case 'wiki.choose': return t('wiki.choose')
+    default: return t('wiki.failed')
+  }
+}
+
+export class Room {
+  /** @type {Revision[] | null} */
+  buffer = null
+  historyOpen = false
+  historyRequest = 0
+  /** @type {Set<number>} */
+  reviewed = new Set()
+  /** @type {Revision[]} */
+  heads = $state.raw([])
+  /** @type {Revision[]} */
+  history = $state.raw([])
+  active = $derived(this.heads.filter(row => row.action !== 'remove' && row.action !== 'suggest'))
+  pending = $derived(this.heads.filter(row => row.action === 'suggest'))
+  posts = $derived(this.active.filter(row => row.data.kind === 'post'))
+  live = $state(false)
+  failed = $state(false)
+  more = $state(true)
+  loading = $state(false)
+  error = $state('')
+  /** @param {string} topic */
+  constructor(topic) {
+    this.topic = topic
+    this.url = '/api/wiki?topic=' + encodeURIComponent(topic)
+  }
+  /** @param {string} id */
+  current(id) { return this.heads.find(row => row.id === id && row.action !== 'suggest') }
+
+  /** @param {Revision} row */
+  apply(row) {
+    if (this.historyOpen && !this.history.some(old => old.rev === row.rev)) {
+      this.history = [row, ...this.history].sort((a, b) => b.rev - a.rev)
+    }
+    if (row.suggestion) this.reviewed.add(row.suggestion)
+    if (this.reviewed.has(row.rev)) return
+    this.buffer?.push(row)
+    this.heads = currentHeads([...this.heads, row])
+  }
+
+  /** @param {string} suffix @param {AbortSignal} [signal] @returns {Promise<Revision[]>} */
+  async read(suffix, signal) {
+    const response = await fetch(this.url + suffix, { signal })
+    if (!response.ok) throw new Error('wiki.failed')
+    return response.json()
+  }
+
+  /** @param {boolean} [reset] */
+  async older(reset = false) {
+    this.historyOpen = true
+    if (this.loading && !reset) return
+    const request = ++this.historyRequest
+    this.loading = true
+    this.error = ''
+    try {
+      const before = reset ? Number.MAX_SAFE_INTEGER : this.history.at(-1)?.rev ?? Number.MAX_SAFE_INTEGER
+      const rows = await this.read('&before=' + before)
+      if (request !== this.historyRequest) return
+      this.more = rows.length === 32
+      const latest = reset ? this.history.filter(row => row.rev > (rows[0]?.rev ?? 0)) : this.history
+      this.history = [...latest, ...rows]
+    } catch { if (request === this.historyRequest) this.error = 'wiki.failed' }
+    finally { if (request === this.historyRequest) this.loading = false }
+  }
+
+  /** @param {Change} change */
+  async write(change) {
+    const result = await fetch(this.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) })
+    if (!result.ok) throw new Error(result.status === 409 ? 'wiki.conflict' : result.status === 429 ? 'wiki.limited' : result.status === 400 ? 'wiki.invalid' : 'wiki.failed')
+    const row = await result.json()
+    this.apply(row)
+  }
+
+  connect() {
+    let stopped = false
+    let delay = 1000
+    /** @type {WebSocket | undefined} */
+    let socket
+    /** @type {ReturnType<typeof setTimeout>} */
+    let timer
+    const controller = new AbortController()
+    const start = () => {
+      if (stopped) return
+      const url = new URL(this.url, location.href)
+      url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+      socket = new WebSocket(url)
+      /** @type {Revision[]} */
+      const queued = []
+      this.buffer = queued
+      let started = false
+      const peer = socket
+      peer.onmessage = event => {
+        if (!stopped && socket === peer) this.apply(JSON.parse(event.data))
+      }
+      // Subscribe before reading the snapshot so a write during paging cannot be missed.
+      const sync = async () => {
+        if (started || stopped || socket !== peer) return
+        started = true
+        try {
+          /** @type {Revision[]} */
+          const rows = []
+          for (;;) {
+            const batch = await this.read('&after=' + (rows.at(-1)?.rev ?? 0), controller.signal)
+            if (stopped || socket !== peer) return
+            rows.push(...batch)
+            if (batch.length < 64) break
+          }
+          if (stopped || socket !== peer) return
+          this.heads = currentHeads([...rows.filter(row => row.action !== 'hidden'), ...queued])
+          this.buffer = null
+          this.failed = false
+          this.live = peer.readyState === WebSocket.OPEN
+          if (this.live) delay = 1000
+          if (this.historyOpen) void this.older(true)
+        } catch {
+          if (!stopped && socket === peer) { this.failed = true; peer.close() }
+        }
+      }
+      peer.onopen = sync
+      peer.onclose = () => {
+        this.live = false
+        if (stopped) return
+        if (!started) void sync()
+        timer = setTimeout(start, delay + Math.random() * 500)
+        delay = Math.min(30000, delay * 2)
+      }
+    }
+    timer = setTimeout(start, 160)
+    return () => {
+      stopped = true
+      clearTimeout(timer)
+      this.buffer = null
+      controller.abort()
+      socket?.close()
+    }
+  }
+}
+
+const pageTopic = $derived(Object.hasOwn(dialectHues, route.set) ? 'page:/dialects' : route.set ? 'set:' + route.set : 'page:/' + route.page + (route.method ? '/' + route.method : ''))
+const page = $derived(new Room(pageTopic))
+const cardTopic = $derived.by(() => {
+  if (route.c) return 'char:' + route.c
+  if (route.page === 'dialects' && ui.dialect) return 'char:' + ui.dialect
+  const held = ui.record
+  if (!held) return null
+  const row = held.record
+  if (row.rcc) return 'proposal:rcc/' + row.rcc.code
+  return 'proposal:' + (row.key || [held.document.id, row.source || row.serial || row.ids || row.sequence || row.composition].join('/'))
+})
+const card = $derived(cardTopic ? new Room(cardTopic) : null)
+export const pageRoom = () => page
+export const cardRoom = () => card

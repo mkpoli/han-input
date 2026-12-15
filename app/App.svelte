@@ -4,6 +4,7 @@
   import { onMount, tick } from 'svelte'
   import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
+  import { pageRoom, cardRoom } from './lib/wiki.svelte.js'
   import { pageMetadata } from './lib/title.js'
   import { applySeo, localeOf } from './lib/seo.js'
   import { ui, applyTheme, closeRecord, hideSheet } from './lib/ui.svelte.js'
@@ -30,6 +31,8 @@
   import NotFound from './pages/NotFound.svelte'
   import Composition from './pages/Composition.svelte'
 
+  $effect(() => route.page === 'notfound' ? undefined : pageRoom().connect())
+  $effect(() => cardRoom()?.connect())
   applyTheme()
   let settings = $state(false)
   let mobile = $state(matchMedia('(max-width: 900px)').matches)

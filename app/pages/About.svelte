@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // What the site is for, and where every table came from.
   import { loadMethods, loadVariants } from '../lib/data.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
@@ -26,7 +27,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('about.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('about.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('about.intro')}</p>
   </header>
   <section class="ui-section">

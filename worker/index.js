@@ -1,3 +1,6 @@
+import { wikiRequest } from './wiki.js'
+export { Wiki } from './wiki.js'
+
 // Serves the built app, answers known app paths with index.html, and lets everything else keep
 // its 404 so a mistyped address does not look like the home page. A page's own head and hreflang
 // alternates are written before it is sent, so a crawler that runs no script reads each language.
@@ -136,13 +139,14 @@ async function serveR2Data(request, env, ctx, url) {
 export default {
   /**
    * @param {Request} request
-   * @param {{ ASSETS: { fetch: (request: Request) => Promise<Response> }, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+   * @param {import("./wiki.js").Bindings & { ASSETS: { fetch: (request: Request) => Promise<Response> }, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
    * @param {{ waitUntil?: (promise: Promise<unknown>) => void }} [ctx]
    * @returns {Promise<Response>}
    */
   async fetch(request, env, ctx) {
     const reads = request.method === 'GET' || request.method === 'HEAD'
     const url = new URL(request.url)
+    if (url.pathname === '/api/wiki') return wikiRequest(request, env)
     const lang = url.searchParams.get('lang')
     if (reads && url.pathname === '/') {
       const index = await env.ASSETS.fetch(indexAt(url, request))

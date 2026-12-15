@@ -33,6 +33,7 @@
           <b class="ui-mono">{row.reading}</b>
           <span>{row.dialect}</span>
           {#if row.draft}<span class="tag">{t('hun.draft')}</span>
+          {:else if row.community}<span class="tag">{t('wiki.community')}</span>
           {:else if row.unclassified}<span class="tag">{t('hun.unclassified')}</span>
           {:else if row.proposed}<span class="tag">{t('hun.proposed')}</span>{/if}
           <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char, row)}>{row.unclassified ? t('hun.review') : t('hun.edit')}</button>

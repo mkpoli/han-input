@@ -1,3 +1,4 @@
+import { pageRoom } from './wiki.svelte.js'
 import { draftOf, indexHun, loadHun, parseDrafts } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
@@ -21,7 +22,8 @@ export const hun = $state({
   editor: /** @type {import('./hun.js').Reading | null} */ (null),
 })
 
-const index = $derived(hun.data ? indexHun(hun.data, hun.drafts) : { readings: [], other: [] })
+const shared = $derived(pageRoom().active.flatMap(row => row.data.kind === 'hun' ? [row.data] : []))
+const index = $derived(hun.data ? indexHun(hun.data, hun.drafts, shared) : { readings: [], other: [] })
 export const hunIndex = () => index
 
 export function refreshDrafts() {
@@ -56,5 +58,6 @@ export function updateDraft(row, discard = false) {
 export function editHun(char, row) {
   const editor = row ? draftOf(row) : { id: '', char, dialect: '', reading: '', source: '' }
   if (row?.unclassified) editor.source = ''
+  editor.base = row?.draft ? row.base ?? 0 : pageRoom().current('hun-' + editor.id)?.rev ?? 0
   hun.editor = editor
 }
