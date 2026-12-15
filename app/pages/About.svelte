@@ -69,7 +69,7 @@
         <table class="table">
           <thead><tr><th>{t('method.source')}</th><th>{t('method.licence')}</th></tr></thead>
           <tbody>
-            {#each variantSources as entry (entry.url)}
+            {#each variantSources as entry (entry.name)}
               <tr>
                 <td>{#if entry.url}<a href={entry.url} target="_blank" rel="noopener noreferrer">{entry.name}</a>{:else}{entry.name}{/if}</td>
                 <td class="ui-hint">{entry.licence}</td>
