@@ -64,7 +64,9 @@ export function indexHun(data, drafts) {
 export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = false) {
   const needle = query.trim().normalize().toLowerCase()
   const plain = /^[a-z]+$/.test(needle)
-  const otherForms = withOtherForms ? new Set(rows.filter(row => row.dictionary?.benzi.length).map(row => row.char)) : null
+  const otherForms = withOtherForms ? new Set(rows
+    .filter(row => row.dictionary?.benzi.length || row.original?.trim() || row.loan?.trim())
+    .map(row => row.char)) : null
   /** @type {Map<string, Headword>} */
   const entries = new Map()
   for (const row of rows) {

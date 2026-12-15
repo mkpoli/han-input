@@ -38,7 +38,10 @@ test('accounts for all 999 records without treating 替 as proof of semantic use
     expect(row.dictionary.reading).toBe(row.reading)
     expect([row.dictionary.char, ...row.dictionary.benzi]).toContain(row.char)
   }
-  expect(other.every(row => row.unclassified && !row.original)).toBe(true)
+  expect(other.every(row => row.unclassified && row.char === row.dictionary.char && !row.original)).toBe(true)
+  expect(readings.filter(row => row.reference).map(row => [row.reference, row.char, !!row.proposed])).toEqual([
+    ['46', '人', false], ['1845', '田', true], ['11740', '濁', true], ['13567', '怹', true],
+  ])
   expect(find('刣')).toEqual([])
   const milk = searchHun(other, '奶', '', false).find(entry => entry.char === '奶')
   expect(milk.rows.map(row => row.reading)).toEqual(['ling/ni', 'nai', 'ne'])
@@ -96,4 +99,13 @@ test('preserves unchanged citations and recovers intact drafts from damaged stor
   const body = JSON.parse(new URL(proposalUrl(draft)).searchParams.get('body'))
   expect(body.url).toBe(row.url)
   expect(body.exampleUrl).toBe(row.exampleUrl)
+})
+
+test('the alternate form filter includes drafts without a dictionary reference', () => {
+  const row = { id: 'local', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: doc.source.name }
+  for (const forms of [{ original: '蜀' }, { loan: '蜀' }, { original: '  ' }]) {
+    const { readings } = indexHun(doc, [{ ...row, ...forms }])
+    const matches = searchHun(readings, '一', '', true, true)
+    expect(matches.map(entry => entry.char)).toEqual(forms.original === '  ' ? [] : ['一'])
+  }
 })

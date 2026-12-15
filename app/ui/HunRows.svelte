@@ -2,7 +2,7 @@
   import { t } from '../lib/i18n.svelte.js'
   import { proposalUrl } from '../lib/hun.js'
   import { editHun, hun, hunIndex, startHun, updateDraft } from '../lib/hun.svelte.js'
-  import { choose } from '../lib/ui.svelte.js'
+  import { choose, ui } from '../lib/ui.svelte.js'
 
   /** @type {{ char: string, positions: string[] }} */
   let { char, positions } = $props()
@@ -19,6 +19,7 @@
       <h3 class="ui-label">{t('hun.title')}</h3>
       <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char)}>＋ {t('hun.add')}</button>
     </div>
+    {#if ui.sheet && hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
     {#if positions.length}
       <div class="ui-hint"><a href="https://github.com/nk2028/tshet-uinh-data" target="_blank" rel="noopener noreferrer">{t('hun.historical')}</a> · {t('hun.position')} {positions.join('、')}</div>
     {/if}
