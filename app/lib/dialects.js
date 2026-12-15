@@ -2,7 +2,7 @@
 // and the source rows behind each use. The sets come from the catalogue; the rows from the same build.
 import { loadCharsets } from './charsets.js'
 
-import { dialectHues, identifyRows } from '../../src/wiki.js'
+import { dialectHues } from '../../src/wiki.js'
 import { isHan } from '../../src/fold.js'
 
 export const DIALECT_GROUP = 'Dialect characters'
@@ -51,13 +51,13 @@ let pending = null
 export function loadDialects() {
   return pending ??= Promise.all([
     loadCharsets(),
-    fetch('/charsets/dialect_rows.json').then(response => {
+    fetch('/charsets/dialect_rows.json', { cache:'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Dialect rows unavailable')
       return response.json()
     }),
   ]).then(([catalogue, rows]) => {
-    if (!Array.isArray(rows)) throw new Error('Invalid dialect rows')
-    return groupDialects(catalogue.filter(set => set.group === DIALECT_GROUP), identifyRows(rows))
+    if (!Array.isArray(rows) || rows.some(row => !row.id)) throw new Error('Invalid dialect rows')
+    return groupDialects(catalogue.filter(set => set.group === DIALECT_GROUP), rows)
   }).catch(error => { pending = null; throw error })
 }
 
@@ -67,8 +67,7 @@ export function withUsages(data, revisions) {
   const edits = revisions.filter(row => row.data.kind === 'dialect' && row.action !== 'suggest' && row.action !== 'remove')
   if (!edits.length) return data
   const source = data.entries.flatMap(entry => entry.rows)
-  const keyed = source.every(row => row.id) ? source : identifyRows(source)
-  const rows = new Map(keyed.map(row => [row.id, row]))
+  const rows = new Map(source.map(row => [row.id, row]))
   for (const {id, data:usage} of edits) {
     if (usage.kind !== 'dialect') continue
     if (id.startsWith('row-') && !rows.has(id)) continue

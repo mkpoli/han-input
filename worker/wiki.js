@@ -2,7 +2,7 @@ import imported from '../app/public/charsets/dialect_rows.json' with { type: 'js
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
-import { identifyRows, dialectKey } from '../src/wiki.js'
+import { dialectKey } from '../src/wiki.js'
 import { isHan } from '../src/fold.js'
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
@@ -10,7 +10,7 @@ import { isHan } from '../src/fold.js'
 /** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
 /** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[], WIKI_HIDDEN?:Record<string,string[]>}} Bindings */
 
-const originals = new Map(identifyRows(imported).map(row => [row.id, row.char || row.ids]))
+const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
 const varieties = new Set(imported.flatMap(row => row.sets))
 const references = new Map([...catalogue.map(row => [row.id, row.reference]),
   ...dictionary.rows.map(row => ['moe-' + row.id, row.id])].map(([id, ref]) => [id, ref]))

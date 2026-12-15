@@ -30,23 +30,6 @@ export function dialectKey(key) {
   return slots === 0
 }
 
-/** Source files have no row IDs. Key a sense by glyph and varieties, then by
- * occurrence among that glyph's senses in those varieties. Changes to a gloss,
- * reading or citation leave the identity intact.
- * @template {{char:string,ids?:string,sets:string[]}} T
- * @param {T[]} rows */
-export function identifyRows(rows) {
-  const seen = new Map()
-  return rows.map(row => {
-    const key = [...(row.char || row.ids || '')].map(part => part.codePointAt(0)?.toString(16)).join('-')
-    const group = row.sets.map(id => id.slice('dialect_'.length)).sort().join('-')
-    const base = 'row-' + key + '-' + group
-    const occurrence = (seen.get(base) ?? 0) + 1
-    seen.set(base, occurrence)
-    return { ...row, id: base + '-' + occurrence }
-  })
-}
-
 /** A head can move to a later snapshot page while it is being read. Reconcile by
  * record and revision, independent of HTTP and socket delivery order.
  * @param {Revision[]} rows */

@@ -1,7 +1,8 @@
 import { Database } from 'bun:sqlite'
 import { expect, test } from 'bun:test'
 import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequest } from '../worker/wiki.js'
-import { currentHeads, identifyRows, dialectKey } from '../src/wiki.js'
+import { currentHeads, dialectKey } from '../src/wiki.js'
+import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
 import { indexHun, parseDrafts } from '../app/lib/hun.js'
 import { NAV } from '../app/lib/paths.js'
@@ -102,13 +103,14 @@ test('write checks enforce same origin, size, rate limits and server attribution
 })
 
 test('dialect edits preserve the source and regroup characters, readings and IDS', () => {
-  expect(new Set(identifyRows(rows).map(row => row.id)).size).toBe(rows.length)
+  expect(identifyRows(rows)).toEqual(rows)
+  expect(identifyRows(rows.toReversed())).toEqual(rows.toReversed())
   const row = identifyRows(rows)[0]
   const id = row.id
   const base = groupDialects([], [row])
   const pair = identifyRows([row, {...row, def:'revised'}])
   expect(pair[0].id).not.toBe(pair[1].id)
-  expect(identifyRows([pair[1]])[0].id).toBe(row.id)
+  expect(identifyRows([pair[1]])[0].id).toBe(pair[1].id)
   const usage = {kind:'dialect', key:'⿱十八', sets:['dialect_wu'], readings:[['金華','tɛ˥']], def:'', note:'', source:'fixture'}
   expect(content(topic,id,usage)).toEqual(usage)
   for (const key of ['⿰口','⿱十八木','abc','字字']) expect(dialectKey(key)).toBe(false)
