@@ -1,7 +1,8 @@
 <script>
+  import RevisionConflict from './RevisionConflict.svelte'
   import { onMount } from 'svelte'
   import { t, nameOf } from '../lib/i18n.svelte.js'
-  import { pageRoom, wikiError } from '../lib/wiki.svelte.js'
+  import { dialectRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { dialect } from '../lib/dialects.svelte.js'
   import { dialectKey } from '../../src/wiki.js'
   import { say } from '../lib/clip.svelte.js'
@@ -13,13 +14,15 @@
   let busy = $state(false)
   /** @type {HTMLDialogElement} */
   let dialog
-  const room = pageRoom()
+  const room = dialectRoom()
+  const latest = $derived(room.current(draft.id))
+  const conflict = $derived(latest && latest.rev !== draft.base ? latest : null)
   onMount(() => dialog.showModal())
 
   /** @param {SubmitEvent} event */
   async function submit(event) {
     event.preventDefault()
-    if (busy) return
+    if (busy || conflict) return
     const action = event.submitter?.getAttribute('value') ?? 'suggest'
     const key = data.key.trim()
     const readings = data.readings.filter(([place,form]) => place.trim() || form.trim())
@@ -32,7 +35,7 @@
     error = ''
     try {
       await room.write({ id:draft.id, base:draft.base, action, data:{ ...data, key, readings } })
-      if (!dialog.open) return
+      if (!dialog?.open) return
       dialog.close()
       say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent'))
       if (action === 'publish') saved(key)
@@ -47,12 +50,12 @@
     <button type="button" class="ui-button" data-variant="quiet" aria-label={t('wiki.close')} onclick={() => dialog.close()}>✕</button>
   </header>
   <form onsubmit={submit}>
-    <label>{t('wiki.character')} *<input class="ui-input" required bind:value={data.key} maxlength="120" /></label>
+    <label>{t('wiki.character')} *<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" required bind:value={data.key} maxlength="120" /></label>
     <fieldset>
       <legend>{t('dialects.doculects')} *</legend>
       <div class="ui-chip-row">
         {#each sets as set (set.id)}
-          <button type="button" class="ui-chip" aria-pressed={data.sets.includes(set.id)} title={nameOf(set.names)}
+          <button type="button" class="ui-chip" disabled={busy} aria-pressed={data.sets.includes(set.id)} title={nameOf(set.names)}
             onclick={() => data.sets = data.sets.includes(set.id) ? data.sets.filter(id => id !== set.id) : [...data.sets,set.id]}>{set.label}</button>
         {/each}
       </div>
@@ -60,20 +63,22 @@
     <div class="readings">
       {#each data.readings as pair,i}
         <div class="pair">
-          <input class="ui-input" aria-label={t('wiki.place')} placeholder={t('wiki.place')} maxlength="80" bind:value={pair[0]} />
-          <input class="ui-input" aria-label={t('hun.reading')} placeholder={t('hun.reading')} maxlength="120" bind:value={pair[1]} />
-          <button type="button" class="ui-button" data-variant="quiet" aria-label={t('wiki.remove')} onclick={() => data.readings.splice(i,1)}>−</button>
+          <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" aria-label={t('wiki.place')} placeholder={t('wiki.place')} maxlength="80" bind:value={pair[0]} />
+          <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" aria-label={t('hun.reading')} placeholder={t('hun.reading')} maxlength="120" bind:value={pair[1]} />
+          <button type="button" class="ui-button" data-variant="quiet" disabled={busy} aria-label={t('wiki.remove')} onclick={() => data.readings.splice(i,1)}>−</button>
         </div>
       {/each}
-      <button type="button" class="ui-button" data-size="sm" disabled={data.readings.length >= 30} onclick={() => data.readings.push(['',''])}>＋ {t('wiki.addReading')}</button>
+      <button type="button" class="ui-button" data-size="sm" disabled={busy || data.readings.length >= 30} onclick={() => data.readings.push(['',''])}>＋ {t('wiki.addReading')}</button>
     </div>
-    <label>{t('hun.gloss')}<textarea class="ui-textarea" rows="2" maxlength="1000" bind:value={data.def}></textarea></label>
-    <label>{t('wiki.note')}<input class="ui-input" maxlength="500" bind:value={data.note} /></label>
-    <label>{t('hun.sourceLabel')} *<input class="ui-input" required maxlength="500" bind:value={data.source} /></label>
-    {#if error}<p role="alert">{error}</p>{/if}
+    <label>{t('hun.gloss')}<textarea readonly={busy} class="ui-textarea" rows="2" maxlength="1000" bind:value={data.def}></textarea></label>
+    <label>{t('wiki.note')}<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="500" bind:value={data.note} /></label>
+    <label>{t('hun.sourceLabel')} *<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" required maxlength="500" bind:value={data.source} /></label>
+    {#if conflict}
+      <RevisionConflict latest={conflict} apply={() => { if (latest) draft.base = latest.rev; error = '' }} />
+    {:else if error}<p role="alert">{error}</p>{/if}
     <footer>
-      <button class="ui-button" type="submit" value="suggest" disabled={busy}>{t('wiki.suggest')}</button>
-      <button class="ui-button" data-variant="primary" type="submit" value="publish" disabled={busy}>{t('wiki.publish')}</button>
+      <button class="ui-button" type="submit" value="suggest" disabled={busy || !!conflict}>{t('wiki.suggest')}</button>
+      <button class="ui-button" data-variant="primary" type="submit" value="publish" disabled={busy || !!conflict}>{t('wiki.publish')}</button>
     </footer>
   </form>
 </dialog>

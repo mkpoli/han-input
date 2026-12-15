@@ -1,5 +1,5 @@
 import { route } from './route.svelte.js'
-import { currentHeads, dialectHues } from '../../src/wiki.js'
+import { currentHeads, mergeHistory, dialectHues } from '../../src/wiki.js'
 import { t } from './i18n.svelte.js'
 import { ui } from './ui.svelte.js'
 
@@ -11,10 +11,17 @@ export function wikiError(error) {
   switch (error instanceof Error ? error.message : error) {
     case 'wiki.invalid': return t('wiki.invalid')
     case 'wiki.conflict': return t('wiki.conflict')
+    case 'wiki.locked': return t('wiki.locked')
     case 'wiki.limited': return t('wiki.limited')
     case 'wiki.choose': return t('wiki.choose')
     default: return t('wiki.failed')
   }
+}
+
+/** A keyboard user chooses a submit button explicitly in multi-action forms.
+ * @param {KeyboardEvent} event */
+export function explicitSubmit(event) {
+  if (event.key === 'Enter' && !event.isComposing && event.target instanceof HTMLInputElement) event.preventDefault()
 }
 
 export class Room {
@@ -22,6 +29,9 @@ export class Room {
   buffer = null
   historyOpen = false
   historyRequest = 0
+  snapshotRev = 0
+  before = Number.MAX_SAFE_INTEGER
+  ready = $state(false)
   /** @type {Set<number>} */
   reviewed = new Set()
   /** @type {Revision[]} */
@@ -46,20 +56,21 @@ export class Room {
 
   /** @param {Revision} row */
   apply(row) {
-    if (this.historyOpen && !this.history.some(old => old.rev === row.rev)) {
-      this.history = [row, ...this.history].sort((a, b) => b.rev - a.rev)
+    if (this.historyOpen && (this.before === Number.MAX_SAFE_INTEGER || row.rev >= this.before) && !this.history.some(old => old.rev === row.rev)) {
+      this.history = mergeHistory(this.history, [row])
     }
+    if (row.rev <= this.snapshotRev) return
     if (row.suggestion) this.reviewed.add(row.suggestion)
     if (this.reviewed.has(row.rev)) return
     this.buffer?.push(row)
     this.heads = currentHeads([...this.heads, row])
   }
 
-  /** @param {string} suffix @param {AbortSignal} [signal] @returns {Promise<Revision[]>} */
+  /** @param {string} suffix @param {AbortSignal} [signal] @returns {Promise<{ rows: Revision[], revision:number }>} */
   async read(suffix, signal) {
     const response = await fetch(this.url + suffix, { signal })
     if (!response.ok) throw new Error('wiki.failed')
-    return response.json()
+    return { rows:await response.json(), revision:Number(response.headers.get('x-wiki-revision')) }
   }
 
   /** @param {boolean} [reset] */
@@ -70,12 +81,13 @@ export class Room {
     this.loading = true
     this.error = ''
     try {
-      const before = reset ? Number.MAX_SAFE_INTEGER : this.history.at(-1)?.rev ?? Number.MAX_SAFE_INTEGER
-      const rows = await this.read('&before=' + before)
+      const before = reset ? Number.MAX_SAFE_INTEGER : this.before
+      const { rows } = await this.read('&before=' + before)
       if (request !== this.historyRequest) return
       this.more = rows.length === 32
-      const latest = reset ? this.history.filter(row => row.rev > (rows[0]?.rev ?? 0)) : this.history
-      this.history = [...latest, ...rows]
+      this.before = rows.at(-1)?.rev ?? before
+      const latest = before === Number.MAX_SAFE_INTEGER ? this.history.filter(row => row.rev > (rows[0]?.rev ?? 0)) : this.history
+      this.history = mergeHistory(latest, rows)
     } catch { if (request === this.historyRequest) this.error = 'wiki.failed' }
     finally { if (request === this.historyRequest) this.loading = false }
   }
@@ -83,7 +95,12 @@ export class Room {
   /** @param {Change} change */
   async write(change) {
     const result = await fetch(this.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) })
-    if (!result.ok) throw new Error(result.status === 409 ? 'wiki.conflict' : result.status === 429 ? 'wiki.limited' : result.status === 400 ? 'wiki.invalid' : 'wiki.failed')
+    if (result.status === 409) {
+      const current = await result.json().catch(() => null)
+      if (Number.isSafeInteger(current?.rev) && current.id === change.id) this.apply(current)
+      throw new Error('wiki.conflict')
+    }
+    if (!result.ok) throw new Error(result.status === 403 ? 'wiki.locked' : result.status === 429 ? 'wiki.limited' : result.status === 400 ? 'wiki.invalid' : 'wiki.failed')
     const row = await result.json()
     this.apply(row)
   }
@@ -116,16 +133,24 @@ export class Room {
         try {
           /** @type {Revision[]} */
           const rows = []
+          let revision = 0
           for (;;) {
-            const batch = await this.read('&after=' + (rows.at(-1)?.rev ?? 0), controller.signal)
+            const { rows:batch, revision:at } = await this.read('&after=' + (rows.at(-1)?.rev ?? 0), controller.signal)
             if (stopped || socket !== peer) return
+            if (!rows.length) revision = at
             rows.push(...batch)
             if (batch.length < 64) break
           }
           if (stopped || socket !== peer) return
-          this.heads = currentHeads([...rows.filter(row => row.action !== 'hidden'), ...queued])
+          // A reviewed suggestion can be absent from every current head.
+          // The first page covers all commits through its revision, including dismissals.
+          this.snapshotRev = revision
+          this.reviewed.clear()
+          for (const row of queued) if (row.suggestion && row.rev > revision) this.reviewed.add(row.suggestion)
+          this.heads = currentHeads([...rows.filter(row => row.action !== 'hidden'), ...queued.filter(row => row.rev > revision)])
           this.buffer = null
           this.failed = false
+          this.ready = true
           this.live = peer.readyState === WebSocket.OPEN
           if (this.live) delay = 1000
           if (this.historyOpen) void this.older(true)
@@ -153,11 +178,16 @@ export class Room {
   }
 }
 
-const pageTopic = $derived(Object.hasOwn(dialectHues, route.set) ? 'page:/dialects' : route.set ? 'set:' + route.set : 'page:/' + route.page + (route.method ? '/' + route.method : ''))
+const pageTopic = $derived(route.set ? 'set:' + route.set : 'page:/' + route.page + (route.method ? '/' + route.method : ''))
 const page = $derived(new Room(pageTopic))
+const dialectSelected = $derived(Object.hasOwn(dialectHues, route.set))
+export const inDialectSet = () => dialectSelected
+const sharedDialects = $derived(inDialectSet() ? new Room('page:/dialects') : null)
+export const dialectRoom = () => sharedDialects ?? page
+
 const cardTopic = $derived.by(() => {
   if (route.c) return 'char:' + route.c
-  if (route.page === 'dialects' && ui.dialect) return 'char:' + ui.dialect
+  if ((route.page === 'dialects' || inDialectSet()) && ui.dialect) return 'char:' + ui.dialect
   const held = ui.record
   if (!held) return null
   const row = held.record

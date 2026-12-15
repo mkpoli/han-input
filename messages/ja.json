@@ -546,7 +546,7 @@
   "wiki.more": "以前の変更",
   "wiki.failed": "ウィキに接続できませんでした。もう一度お試しください。",
   "wiki.invalid": "字・読み・必須項目を確認してください。",
-  "wiki.conflict": "新しい版があります。編集画面を開き直して確認してください。",
+  "wiki.conflict": "新しい版があります。確認してからもう一度送信してください。",
   "wiki.limited": "変更が集中しています。1分ほど待ってからもう一度お試しください。",
   "wiki.character": "字またはIDS",
   "wiki.place": "地点",
@@ -564,5 +564,9 @@
   "wiki.choose": "言語・方言を1つ以上選んでください",
   "wiki.page": "ページ",
   "wiki.saved": "公開しました",
-  "wiki.sent": "提案を送信しました"
+  "wiki.sent": "提案を送信しました",
+  "wiki.locked": "ここでは編集できません。",
+  "wiki.latest": "最新版",
+  "wiki.rebase": "自分の変更をこの版に適用",
+  "wiki.draftChanged": "この下書きは別のタブで変更されました。こちらの内容はそのまま開いています。"
 }

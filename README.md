@@ -30,7 +30,11 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
 
 Each page, character set and card has posts, suggestions and revision history. Character cards share their posts across pages. A first contribution assigns the browser an anonymous cookie. The history shows a pseudonym, the time and the contents of each revision.
 
-On **Dialects**, use **Submit character** for a character or IDS. Dialect uses and Hun readings require a source. Publishing updates open views immediately. A suggestion stays separate until a reader accepts it. Anyone can edit, review, remove or restore contributions. Removal of a correction reveals the imported entry again. Corrections to other tables appear as community posts alongside the imported data.
+On **Dialects** or any dialect set, use **Submit character** for a character or IDS. Each set has its own discussion. The history beside **Submit character** covers dialect entries across all sets.
+
+Dialect uses and Hun readings require a source. Publishing updates open views immediately. A suggestion stays separate until a reader accepts it. Anyone can edit, review, remove or restore contributions. Removal of a correction reveals the imported entry again. Corrections to other tables appear as community posts alongside the imported data.
+
+A conflict shows the latest revision alongside the open editor. Review both versions and adjust the fields before applying your changes and submitting. Enter in a text field leaves the choice of action open.
 
 ## Development
 

@@ -2,14 +2,16 @@ import imported from '../app/public/charsets/dialect_rows.json' with { type: 'js
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
+import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey } from '../src/wiki.js'
 import { isHan } from '../src/fold.js'
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
 /** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
-/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[], WIKI_HIDDEN?:Record<string,string[]>}} Bindings */
+/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string}} Bindings */
 
+const setIds = new Set([...sets.map(set => set.id), 'rcc'])
 const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
 const varieties = new Set(imported.flatMap(row => row.sets))
 const references = new Map([...catalogue.map(row => [row.id, row.reference]),
@@ -27,7 +29,24 @@ export function validTopic(topic) {
     const key = topic.slice(5)
     return /^[^\p{Cc}\p{Cs}\s]{1,8}$/u.test(key) || dialectKey(key)
   }
-  return /^set:[\w-]{1,100}$/.test(topic) || /^proposal:[\w-]+[:/][^\p{Cc}\p{Cs}]{1,150}$/u.test(topic)
+  return (topic.startsWith('set:') && setIds.has(topic.slice(4))) || /^proposal:[\w-]+[:/][^\p{Cc}\p{Cs}]{1,150}$/u.test(topic)
+}
+
+/** Accept JSON bindings and JSON supplied as text. Invalid moderation
+ * configuration must stop the request before restricted content is read.
+ * @param {unknown} input @returns {string[]} */
+function list(input) {
+  if (input === undefined) return []
+  if (!Array.isArray(input) || input.some(item => typeof item !== 'string')) throw new Error('Invalid wiki moderation list')
+  return input
+}
+
+/** @param {Bindings['WIKI_HIDDEN']} input @param {string} topic */
+function hiddenIds(input, topic) {
+  if (input === undefined) return []
+  const hidden = typeof input === 'string' ? JSON.parse(input) : input
+  if (!hidden || typeof hidden !== 'object' || Array.isArray(hidden)) throw new Error('Invalid WIKI_HIDDEN')
+  return list(hidden[topic])
 }
 
 /** @param {Request} request @param {Bindings} env */
@@ -43,7 +62,8 @@ export async function wikiRequest(request, env) {
   if (!success) return new Response(null, { status: 429 })
   const room = env.WIKI.getByName(topic)
   if (!write) return room.fetch(request)
-  if (env.WIKI_LOCKED?.includes(topic)) return new Response(null, { status: 403 })
+  const locked = env.WIKI_LOCKED
+  if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return new Response(null, { status: 403 })
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json' || !request.body) return invalid()
   const size = Number(request.headers.get('content-length'))
   const limit = 16384
@@ -96,7 +116,8 @@ export function content(topic, id, data) {
     if (source.length > 300 || !text(char, 2) || !isHan(char) || !text(reading, 300) || !text(dialect, 300)
       || [position, original, loan, gloss, example].some(v => v !== undefined && !text(v, 300, true))
       || (data.reference !== undefined && data.reference !== reference)) return null
-    return { kind: 'hun', id: id.slice(4), char, reading, dialect, position, original, loan, gloss, example, reference, source }
+    return { kind: 'hun', id: id.slice(4), char, reading:reading.trim(), dialect:dialect.trim(), position:position?.trim(),
+      original:original?.trim(), loan:loan?.trim(), gloss:gloss?.trim(), example:example?.trim(), reference, source }
   }
   if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
     if (data.original !== undefined && !text(data.original, 3000, true)) return null
@@ -127,7 +148,7 @@ export class Wiki {
   constructor(ctx, env = {}) {
     this.ctx = ctx
     this.sql = ctx.storage.sql
-    this.hidden = new Set(env.WIKI_HIDDEN?.[ctx.id?.name ?? ''] ?? [])
+    this.hidden = new Set(hiddenIds(env.WIKI_HIDDEN, ctx.id?.name ?? ''))
     this.ready = !!this.sql.exec("SELECT 1 FROM sqlite_master WHERE type='table' AND name='heads'").toArray().length
   }
 
@@ -146,7 +167,9 @@ export class Wiki {
     const review = action === 'accept' || action === 'dismiss'
     const pending = review && Number.isSafeInteger(target) ? this.head('?' + target) : null
     if (review && (!pending || pending.id !== id || pending.base !== base)) return conflict()
-    if (action !== 'dismiss' && (prior?.rev ?? 0) !== base) return conflict()
+    if (action !== 'dismiss' && (prior?.rev ?? 0) !== base) {
+      return prior ? Response.json(prior, { status: 409, headers }) : conflict()
+    }
     let value
     if (action === 'publish' || action === 'suggest') value = data && content(topic, id, data)
     else if (action === 'remove' && prior && prior.action !== 'remove') value = prior.data
@@ -181,6 +204,10 @@ export class Wiki {
         if (this.hidden.has(String(row.id))) return { rev: row.rev, action: 'hidden' }
         return decode(row)
       })
+      if (!history && cursor === 0) {
+        const { rev } = this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one()
+        return Response.json(rows, { headers: { ...headers, 'x-wiki-revision': String(rev) } })
+      }
       return Response.json(rows, { headers })
     }
     const body = await request.json().catch(() => null)

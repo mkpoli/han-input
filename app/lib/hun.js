@@ -49,8 +49,8 @@ export function indexHun(data, drafts, shared = []) {
   const readings = []
   const published = new Map(catalogue.map(row => [row.id, row]))
   const community = new Set(shared.map(row => row.id))
-  for (const row of shared) published.set(row.id, draftOf(row))
-  for (const row of [...drafts, ...[...published.values()].filter(item => !edits.has(item.id))]) {
+  for (const row of shared) published.set(row.id, attributedReading(row))
+  for (const row of [...drafts.map(attributedReading), ...[...published.values()].filter(item => !edits.has(item.id))]) {
     const draft = edits.has(row.id)
     const dictionary = row.reference ? references.get(row.reference) : undefined
     if (dictionary) assigned.add(dictionary.id)
@@ -110,6 +110,28 @@ export function draftOf(row) {
     url: published?.source === draft.source ? published.url : undefined,
     exampleUrl: published && published.example === draft.example ? published.exampleUrl : undefined,
   }
+}
+
+/** Retain a proposal only while the proposed reading and character analysis
+ * still match. All external links come from the catalogue.
+ * @param {Reading} row @returns {Reading} */
+export function attributedReading(row) {
+  const original = catalogue.find(item => item.id === row.id)
+  const next = draftOf(row)
+  if (original?.proposed && original.char === next.char && original.dialect === next.dialect
+    && original.reading === next.reading && original.original === next.original && original.loan === next.loan) {
+    next.proposed = true
+    next.proposal = original.proposal
+  }
+  return next
+}
+
+/** Compare the persisted fields, ignoring computed labels and links.
+ * @param {Reading | undefined} a @param {Reading | undefined} b */
+export function sameDraft(a, b) {
+  if (!a || !b) return a === b
+  return a.id === b.id && a.reference === b.reference && (a.base ?? 0) === (b.base ?? 0)
+    && fields.every(field => (a[field] ?? '') === (b[field] ?? ''))
 }
 
 /** @param {Reading} row */

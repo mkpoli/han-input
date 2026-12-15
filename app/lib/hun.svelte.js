@@ -1,5 +1,5 @@
 import { pageRoom } from './wiki.svelte.js'
-import { draftOf, indexHun, loadHun, parseDrafts } from './hun.js'
+import { draftOf, indexHun, loadHun, parseDrafts, sameDraft } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
 
@@ -39,10 +39,17 @@ export async function startHun() {
   try { hun.data = await loadHun() } catch { hun.failed = true }
 }
 
-/** @param {import('./hun.js').Reading} row @param {boolean} [discard] */
-export function updateDraft(row, discard = false) {
+/** @param {import('./hun.js').Reading} row @param {boolean} [discard]
+ * @param {import('./hun.js').Reading | null} expected */
+export function updateDraft(row, discard = false, expected = row) {
   try {
-    const next = readDrafts().filter(item => item.id !== row.id)
+    const drafts = readDrafts()
+    if (!sameDraft(drafts.find(item => item.id === row.id), expected ?? undefined)) {
+      hun.drafts = drafts
+      hun.storageError = false
+      return false
+    }
+    const next = drafts.filter(item => item.id !== row.id)
     if (!discard) next.unshift(draftOf(row))
     localStorage.setItem(KEY, JSON.stringify(next))
     hun.drafts = next

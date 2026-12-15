@@ -1,10 +1,10 @@
 import { Database } from 'bun:sqlite'
 import { expect, test } from 'bun:test'
 import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequest } from '../worker/wiki.js'
-import { currentHeads, dialectKey } from '../src/wiki.js'
+import { currentHeads, mergeHistory, dialectKey } from '../src/wiki.js'
 import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
-import { indexHun, parseDrafts } from '../app/lib/hun.js'
+import { indexHun, parseDrafts, sameDraft } from '../app/lib/hun.js'
 import { NAV } from '../app/lib/paths.js'
 import rows from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import hun from '../app/public/hun/readings.json' with { type: 'json' }
@@ -14,7 +14,7 @@ const data = { kind: 'post', field: 'Test', text: 'First', source: '' }
 const topic = 'page:/dialects'
 const url = 'https://example.org/api/wiki?topic=' + topic
 
-function setup() {
+function setup(env = {}) {
   const db = new Database(':memory:')
   const messages = []
   const sql = {
@@ -25,9 +25,10 @@ function setup() {
     },
   }
   const room = new Wiki({
+    id: { name:topic },
     storage: { sql, transactionSync: fn => db.transaction(fn)() },
     getWebSockets: () => [{ send: msg => messages.push(JSON.parse(msg)) }],
-  })
+  }, env)
   const read = (cursor = '') => room.fetch(new Request(url + cursor)).then(r => r.json())
   const write = (action, base, options = {}) => room.fetch(new Request(url, {
     method: 'POST', body: JSON.stringify({ id, base, action, ...options }), headers: { 'x-actor': 'visitor' },
@@ -38,7 +39,7 @@ function setup() {
 test('every page has an isolated wiki topic, including method details, sets and cards', () => {
   for (const {path} of NAV) expect(validTopic('page:/' + path)).toBe(true)
   for (const key of ['page:/m/cangjie5','page:/v/16','char:𰻞','char:⿱十八','proposal:ws2024/1','set:dialect_min']) expect(validTopic(key)).toBe(true)
-  for (const key of ['page:/missing','page:/../../','char:','set:\0','x','char:' + '字'.repeat(200)]) expect(validTopic(key)).toBe(false)
+  for (const key of ['set:missing','page:/missing','page:/../../','char:','set:\0','x','char:' + '字'.repeat(200)]) expect(validTopic(key)).toBe(false)
 })
 
 test('published revisions survive concurrent edits, review, removal and restoration', async () => {
@@ -50,7 +51,9 @@ test('published revisions survive concurrent edits, review, removal and restorat
   expect((await write('accept',1,{target:2,id:'wrong'})).status).toBe(400)
   expect((await write('remove',2,{id:'?2'})).status).toBe(400)
   expect((await write('accept',1,{target:2})).status).toBe(200)
-  expect((await write('publish',1,{data})).status).toBe(409)
+  const conflict = await write('publish',1,{data})
+  expect(conflict.status).toBe(409)
+  expect(await conflict.json()).toMatchObject({rev:3,data:next})
   expect((await write('dismiss',1,{target:2})).status).toBe(409)
   expect(await read()).toMatchObject([{rev:3, actor:'visitor', data:next, suggestion:2}])
   await write('remove',3)
@@ -63,13 +66,14 @@ test('published revisions survive concurrent edits, review, removal and restorat
 })
 
 test('stale suggestions cannot replace a newer publication and can still be dismissed', async () => {
-  const { write, read } = setup()
+  const { write, read, room } = setup()
   await write('suggest',0,{data})
   await write('publish',0,{data})
   expect((await write('accept',0,{target:1})).status).toBe(409)
   await write('dismiss',0,{target:1})
   expect(await read()).toHaveLength(1)
   expect((await read())[0].rev).toBe(2)
+  expect((await room.fetch(new Request(url + '&after=0'))).headers.get('x-wiki-revision')).toBe('3')
 })
 
 test('history and current snapshots use bounded indexed cursors', async () => {
@@ -98,6 +102,10 @@ test('write checks enforce same origin, size, rate limits and server attribution
   const published = await send()
   expect(published.headers.get('set-cookie')).toContain('HttpOnly')
   expect((await published.json()).actor).toMatch(/^[a-f0-9]{12}$/)
+  env.WIKI_LOCKED = JSON.stringify([topic + '/other'])
+  expect((await send()).status).toBe(409)
+  env.WIKI_LOCKED = [topic]
+  expect((await send()).status).toBe(403)
   env.WRITES.limit = async()=>({success:false})
   expect((await send()).status).toBe(429)
 })
@@ -154,4 +162,36 @@ test('hidden posts cannot be read through revisions or restored', async () => {
   room.hidden.add(id)
   for (const query of ['', '&before=100']) expect(await read(query)).toEqual([{rev:1,action:'hidden'}])
   expect((await write('restore',1,{target:1})).status).toBe(403)
+})
+
+test('a delayed live revision cannot duplicate a paged history row', () => {
+  const rows = Array.from({length:64}, (_,i) => ({ rev:64-i, id, data }))
+  const first = mergeHistory(rows.slice(0,32), [rows[32]])
+  expect(mergeHistory(first, rows.slice(32))).toEqual(rows)
+})
+
+test('draft cleanup requires the same saved fields and revision across tabs', () => {
+  const draft = {...indexHun(hun,[]).readings[0], base:1}
+  expect(sameDraft(draft, {...draft, community:true})).toBe(true)
+  expect(sameDraft(draft, {...draft, base:2})).toBe(false)
+  expect(sameDraft(draft, {...draft, gloss:'changed'})).toBe(false)
+  expect(sameDraft(draft, undefined)).toBe(false)
+})
+
+test('an edited gloss retains the catalogue proposal without accepting arbitrary citations', () => {
+  const original = indexHun(hun,[]).readings.find(row => row.proposal)
+  const edit = {...original, gloss:'changed', proposal:{url:'invalid'}}
+  const shared = row => indexHun(hun,[],[row]).readings.find(item => item.id === row.id)
+  expect(indexHun(hun,[edit]).readings[0]).toMatchObject({draft:true, proposed:true, proposal:original.proposal})
+  expect(shared(edit)).toMatchObject({community:true, proposed:true, proposal:original.proposal})
+  expect(shared({...edit, reading:'different'}).proposal).toBeUndefined()
+})
+
+test('JSON and text moderation bindings hide the same entries', async () => {
+  const hidden = { [topic]:[id] }
+  for (const value of [hidden, JSON.stringify(hidden)]) {
+    const { write } = setup({WIKI_HIDDEN:value})
+    expect((await write('publish',0,{data})).status).toBe(403)
+  }
+  expect(() => setup({WIKI_HIDDEN:'invalid'})).toThrow()
 })

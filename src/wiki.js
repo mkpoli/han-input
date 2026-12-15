@@ -30,6 +30,12 @@ export function dialectKey(key) {
   return slots === 0
 }
 
+/** @param {Revision[]} existing @param {Revision[]} incoming */
+export function mergeHistory(existing, incoming) {
+  const rows = new Map([...existing, ...incoming].map(row => [row.rev, row]))
+  return [...rows.values()].sort((a, b) => b.rev - a.rev)
+}
+
 /** A head can move to a later snapshot page while it is being read. Reconcile by
  * record and revision, independent of HTTP and socket delivery order.
  * @param {Revision[]} rows */

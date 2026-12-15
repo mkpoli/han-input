@@ -1,5 +1,7 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
+  import RevisionBody from './RevisionBody.svelte'
+  import { pageRoom } from '../lib/wiki.svelte.js'
   import { proposalUrl } from '../lib/hun.js'
   import { editHun, hun, hunIndex, startHun, updateDraft } from '../lib/hun.svelte.js'
   import { choose, ui } from '../lib/ui.svelte.js'
@@ -35,7 +37,8 @@
           {#if row.draft}<span class="tag">{t('hun.draft')}</span>
           {:else if row.community}<span class="tag">{t('wiki.community')}</span>
           {:else if row.unclassified}<span class="tag">{t('hun.unclassified')}</span>
-          {:else if row.proposed}<span class="tag">{t('hun.proposed')}</span>{/if}
+          {/if}
+          {#if row.proposed}<span class="tag">{t('hun.proposed')}</span>{/if}
           <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char, row)}>{row.unclassified ? t('hun.review') : t('hun.edit')}</button>
         </div>
         {#if row.gloss}<p>{row.gloss}</p>{/if}
@@ -63,6 +66,10 @@
           </div>
         {/if}
         {#if row.draft}
+          {@const current = pageRoom().current('hun-' + row.id)}
+          {#if current && current.action !== 'remove'}
+            <details><summary>{t('wiki.latest')} · #{current.rev}</summary><RevisionBody data={current.data} /></details>
+          {/if}
           <div class="head">
             <a href={proposalUrl(row)} target="_blank" rel="noopener noreferrer">{t('hun.share')} ↗</a>
             <button type="button" class="ui-button" data-size="sm" onclick={() => { if (confirm(t('hun.confirm'))) updateDraft(row, true) }}>{t('hun.remove')}</button>

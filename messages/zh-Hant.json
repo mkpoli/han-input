@@ -546,7 +546,7 @@
   "wiki.more": "更早的修改",
   "wiki.failed": "無法連線至維基，請重試。",
   "wiki.invalid": "請檢查漢字、讀音及必填欄位。",
-  "wiki.conflict": "已有更新版本，請重新開啟編輯器查看。",
+  "wiki.conflict": "已有更新的版本。請檢視後重新提交。",
   "wiki.limited": "修改過於頻繁，請稍後再試。",
   "wiki.character": "漢字或表意文字描述序列（IDS）",
   "wiki.place": "地點",
@@ -564,5 +564,9 @@
   "wiki.choose": "請至少選擇一種語言變體",
   "wiki.page": "頁面",
   "wiki.saved": "已發布",
-  "wiki.sent": "建議已提交"
+  "wiki.sent": "建議已提交",
+  "wiki.locked": "此處已停用編輯。",
+  "wiki.latest": "最新版本",
+  "wiki.rebase": "將我的修改套用至此版本",
+  "wiki.draftChanged": "此草稿已在其他分頁中修改。你編輯的版本仍在目前分頁中開啟。"
 }

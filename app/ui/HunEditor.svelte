@@ -1,9 +1,11 @@
 <script>
-  import { pageRoom, wikiError } from '../lib/wiki.svelte.js'
+  import RevisionBody from './RevisionBody.svelte'
+  import RevisionConflict from './RevisionConflict.svelte'
+  import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
-  import { onMount } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { fields, validDraft } from '../lib/hun.js'
+  import { fields, validDraft, sameDraft } from '../lib/hun.js'
   import { hun, updateDraft } from '../lib/hun.svelte.js'
   let busy = $state(false)
   let error = $state('')
@@ -13,17 +15,24 @@
   /** @type {HTMLDialogElement} */
   let dialog
   let invalid = $state(false)
+  let published = $state(false)
   const labels = $derived({
     char: t('hun.head'), reading: t('hun.reading'), dialect: t('hun.dialect'),
     position: t('hun.position'), original: t('hun.original'), loan: t('hun.loan'),
     gloss: t('hun.gloss'), example: t('hun.example'), source: t('hun.sourceLabel'),
   })
   const room = pageRoom()
+  const stored = $derived(hun.drafts.find(item => item.id === row.id))
+  let expected = $state.raw(untrack(() => stored ?? null))
+  const changed = $derived(!sameDraft(stored, expected ?? undefined))
+  const latest = $derived(room.current('hun-' + row.id))
+  const conflict = $derived(latest && latest.rev !== (row.base ?? 0) ? latest : null)
   onMount(() => dialog.showModal())
 
   /** @param {SubmitEvent} event */
   async function submit(event) {
     event.preventDefault()
+    if (published) return
     const form = new FormData(/** @type {HTMLFormElement} */ (event.currentTarget))
     const draft = { ...row, id: row.id || 'local-' + crypto.getRandomValues(new Uint32Array(4)).join('-') }
     for (const key of fields) draft[key] = String(form.get(key) ?? '').trim()
@@ -31,19 +40,24 @@
     if (invalid || busy) return
     const action = event.submitter?.getAttribute('value') || 'local'
     if (action === 'local') {
-      if (!updateDraft(draft)) return
+      if (changed || !updateDraft(draft, false, expected)) return
       dialog.close()
       saved(draft.char)
       return
     }
+    if (conflict) return
     busy = true
     error = ''
     try {
       await room.write({id:'hun-' + draft.id, base:draft.base ?? 0, action, data:{...draft,kind:'hun'}})
-      if (action === 'publish' && hun.drafts.some(item => item.id === draft.id)) updateDraft(draft,true)
-      if (!dialog.open) return
+      const kept = action === 'publish' && expected && !updateDraft(draft, true, expected)
+      if (!dialog?.open) return
+      if (kept && hun.storageError) {
+        published = true
+        return
+      }
       dialog.close()
-      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent'))
+      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent') + (kept ? ' · ' + t('hun.draft') : ''))
       if (action === 'publish') saved(draft.char)
     } catch (e) { error = wikiError(e) }
     finally { busy = false }
@@ -57,16 +71,33 @@
       {@const required = ['char', 'dialect', 'reading', 'source'].includes(field)}
       <label class:wide={['source','gloss','example'].includes(field)}>
         <span>{labels[field]}{required ? ' *' : ''}</span>
-        <input class="ui-input" name={field} {required} value={row[field] ?? ''} maxlength="300" />
+        <input onkeydown={explicitSubmit} readonly={busy || published} class="ui-input" name={field} {required} value={row[field] ?? ''} maxlength="300" />
       </label>
     {/each}
     {#if invalid || hun.storageError}<p class="wide" role="alert">{invalid ? t('hun.invalid') : t('hun.storage')}</p>{/if}
-    {#if error}<p class="wide" role="alert">{error}</p>{/if}
+    {#if changed && !busy && !published}
+      <div class="wide">
+        <p role="alert">{t('wiki.draftChanged')}</p>
+        {#if stored}<RevisionBody data={{...stored,kind:'hun'}} />{/if}
+        <button type="button" class="ui-button" onclick={() => { expected = stored ?? null }}>{t('wiki.rebase')}</button>
+      </div>
+    {/if}
+    {#if published}
+      <div class="wide" role="status">{t('wiki.saved')}</div>
+    {:else if conflict}
+      <RevisionConflict latest={conflict} apply={() => { if (latest) row.base = latest.rev; error = '' }} />
+    {:else if error}<p class="wide" role="alert">{error}</p>{/if}
     <footer>
       <button class="ui-button" type="button" onclick={() => dialog.close()}>{t('hun.cancel')}</button>
-      <button class="ui-button" type="submit" disabled={busy} value="local">{t('hun.save')}</button>
-      <button class="ui-button" type="submit" disabled={busy} value="suggest">{t('wiki.suggest')}</button>
-      <button class="ui-button" data-variant="primary" type="submit" disabled={busy} value="publish">{t('wiki.publish')}</button>
+      {#if published}
+        <button type="button" class="ui-button" disabled={changed} onclick={() => {
+          if (expected && updateDraft(expected, true, expected)) dialog.close()
+        }}>{t('hun.remove')}</button>
+      {:else}
+        <button class="ui-button" type="submit" disabled={busy || changed} value="local">{t('hun.save')}</button>
+        <button class="ui-button" type="submit" disabled={busy || !!conflict} value="suggest">{t('wiki.suggest')}</button>
+        <button class="ui-button" data-variant="primary" type="submit" disabled={busy || !!conflict} value="publish">{t('wiki.publish')}</button>
+      {/if}
     </footer>
   </form>
 </dialog>

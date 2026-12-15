@@ -91,7 +91,8 @@
                   {/each}
                   {#if entry.rows.some(row => row.draft)}<small>{t('hun.draft')}</small>
                   {:else if entry.rows.some(row => row.community)}<small>{t('wiki.community')}</small>
-                  {:else if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
+                  {/if}
+                  {#if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
                 </span>
               </button>
             {/snippet}

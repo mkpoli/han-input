@@ -546,7 +546,7 @@
   "wiki.more": "이전 변경 내역",
   "wiki.failed": "위키에 연결할 수 없습니다. 다시 시도해 주세요.",
   "wiki.invalid": "한자, 독음, 필수 항목을 확인해 주세요.",
-  "wiki.conflict": "더 최신 버전이 있습니다. 편집기를 다시 열어 확인해 주세요.",
+  "wiki.conflict": "더 최신 버전이 있습니다. 확인한 후 다시 제출해 주세요.",
   "wiki.limited": "변경 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
   "wiki.character": "한자 또는 IDS",
   "wiki.place": "장소",
@@ -564,5 +564,9 @@
   "wiki.choose": "언어 변이형을 하나 이상 선택해 주세요",
   "wiki.page": "페이지",
   "wiki.saved": "게시됨",
-  "wiki.sent": "제안이 제출되었습니다"
+  "wiki.sent": "제안이 제출되었습니다",
+  "wiki.locked": "여기서는 편집할 수 없습니다.",
+  "wiki.latest": "최신 버전",
+  "wiki.rebase": "이 버전에 내 변경 사항 적용",
+  "wiki.draftChanged": "다른 탭에서 이 초안이 변경되었습니다. 현재 탭에는 내가 편집하던 버전이 그대로 열려 있습니다."
 }

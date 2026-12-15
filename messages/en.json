@@ -546,7 +546,7 @@
   "wiki.more": "Older changes",
   "wiki.failed": "Couldn’t reach the wiki. Try again.",
   "wiki.invalid": "Check the character, readings and required fields.",
-  "wiki.conflict": "A newer revision exists. Reopen the editor to review it.",
+  "wiki.conflict": "A newer revision exists. Review it before submitting again.",
   "wiki.limited": "Too many changes. Try again in a minute.",
   "wiki.character": "Character or IDS",
   "wiki.place": "Place",
@@ -564,5 +564,9 @@
   "wiki.choose": "Select at least one variety",
   "wiki.page": "Page",
   "wiki.saved": "Published",
-  "wiki.sent": "Suggestion submitted"
+  "wiki.sent": "Suggestion submitted",
+  "wiki.locked": "Editing is disabled here.",
+  "wiki.latest": "Latest revision",
+  "wiki.rebase": "Apply my changes to this revision",
+  "wiki.draftChanged": "This draft changed in another tab. Your version is still open."
 }
