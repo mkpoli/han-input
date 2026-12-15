@@ -2,10 +2,19 @@
 // and the JavaScript package in js/. Build the package's data and put the workspace in the package's
 // place, so `han-compose` resolves as it does from npm.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
 const modules = join(process.cwd(), 'node_modules')
+
+const variantBlocks = join(modules, 'han-variants', 'data', 'blocks')
+const publicVariants = join(process.cwd(), 'app', 'public', 'data', 'variants')
+if (existsSync(variantBlocks)) {
+  mkdirSync(join(process.cwd(), 'app', 'public', 'data'), { recursive: true })
+  rmSync(publicVariants, { recursive: true, force: true })
+  cpSync(variantBlocks, publicVariants, { recursive: true })
+}
+
 const root = join(modules, 'han-compose')
 const manifest = join(root, 'package.json')
 if (!existsSync(manifest)) process.exit(0)

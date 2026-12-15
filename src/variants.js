@@ -30,5 +30,51 @@ export function spellings(parts, variants, cap = 32) {
 /** @param {string} char @param {Variants} variants @returns {CharacterVariant[]} */
 export const characterVariants = (char, variants) => variants.character[char] ?? []
 
+const HAN_RELATION_MAP = {
+  compatibility: 'compatibility',
+  simplified: 'simplified',
+  shinjitai: 'shinjitai',
+  semantic: 'semantic',
+  'specialized-semantic': 'semantic',
+  overlap: 'semantic',
+  'small-seal': 'seal',
+  shuowen: 'seal',
+}
+
+const KNOWN_HAN_SOURCES = new Set([
+  'rcc',
+  'unihan',
+  'unicode-ucd',
+  'cjkvi-variants',
+  'yitizi',
+  'opencc',
+  'wikidata',
+  'mj-shrink-map',
+  'hng-basic-data',
+])
+
+/**
+ * Merge sharded `han-variants` links into `han-input`'s CharacterVariant rows,
+ * preserving existing IWDS/Unicode entries first and deduplicating by character.
+ * @param {CharacterVariant[]} base
+ * @param {readonly import('han-variants').VariantLink[]} links
+ * @returns {CharacterVariant[]}
+ */
+export function mergeHanVariants(base, links) {
+  const out = [...base]
+  const seen = new Set(base.map(row => row.char))
+  for (const link of links) {
+    if (link.kind !== 'char' || !link.written || seen.has(link.target)) continue
+    seen.add(link.target)
+    const primaryRel = link.relations[0]?.relation ?? 'variant'
+    const relation = HAN_RELATION_MAP[/** @type {keyof typeof HAN_RELATION_MAP} */ (primaryRel)] ?? 'allograph'
+    const primarySource = link.sources.includes('rcc')
+      ? 'rcc'
+      : link.sources.find(s => KNOWN_HAN_SOURCES.has(s)) ?? 'han-variants'
+    out.push({ char: link.target, relation, source: primarySource })
+  }
+  return out
+}
+
 /** Parts that resemble this one without being it. @param {string} part @param {Variants} variants @returns {ComponentVariant[]} */
 export const fuzzyComponents = (part, variants) => variants.fuzzy?.[part] ?? []
