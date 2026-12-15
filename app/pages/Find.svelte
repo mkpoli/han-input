@@ -27,6 +27,9 @@
   import ProposalRecords from '../ui/ProposalRecords.svelte'
   import PuaReadings from '../ui/PuaReadings.svelte'
   import RecordTiles from '../ui/RecordTiles.svelte'
+  import { roleCandidates } from '../lib/rcc-find.js'
+  import { splitRoleQuery, roleSearch } from '../lib/rcc-roles.js'
+  import RccSeries from '../ui/RccSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
 
@@ -35,6 +38,10 @@
   const GRID_LIMIT = 240
 
   const query = $derived(route.q)
+  const roleClues = $derived(splitRoleQuery(query))
+  const roleExamples = $derived([roleSearch('phonetic','也',i18n.locale), roleSearch('semantic','魚',i18n.locale), roleSearch('symbol','𠃑',i18n.locale)])
+  let roleEntries = $state.raw(/** @type {import('../lib/rcc-data.js').RccEntry[]} */ ([]))
+  let evidence = $state(/** @type {import('../lib/rcc-roles.js').Evidence} */ ('all'))
   const inDialect = $derived(inDialectSet())
   const uses = $derived(inDialect ? dialectView() : null)
   $effect(() => {
@@ -146,7 +153,8 @@
   })
 
   $effect(() => {
-    const clues = readQuery(query)
+    const components = roleClues
+    const clues = components ? [] : readQuery(query)
     const live = members?.split('\n').filter(Boolean)
     const selected = route.set
     retry
@@ -176,6 +184,15 @@
             entry = catalogue.find(set => set.id === selected) ?? null
           }
           if (!entry) throw new Error('Unknown character set')
+        }
+        if (components) {
+          const ds = await loadRccDataset()
+          if (!active) return
+          const matches = await roleCandidates(ds, entry, live, components.rest)
+          if (!active) return
+          rccDataset = ds
+          roleEntries = matches
+          return
         }
         const membership = live ? new Set(live.filter(key => isHan(key))) : selected ? await loadCharset(selected) : null
         if (!active) return
@@ -433,6 +450,8 @@
     </div>
   {:else if busy}
     <p class="ui-hint" role="status">{t('charset.loading')}</p>
+  {:else if roleClues && rccDataset}
+    <RccSeries entries={roleEntries} clues={roleClues.clues} bind:evidence onselect={openRccTile} />
   {:else if !query.trim() && route.set}
     {#if (browsed.length || !records) && (!rccOnly || arranged.length || !records || !rccOverlap.byRecordKey.size)}
       <section class="ui-section" bind:this={browseTop}>
@@ -462,12 +481,20 @@
         <Pager page={page + 1} {pages} disabled={turning} href={pageHref} onchange={next => turnTo(next - 1)} />
       </section>
     {/if}
+    {#if route.set === RCC_CHARSET_ID}
+      <div class="examples">
+        <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(roleSearch('phonetic','',i18n.locale), {push:true})}>{t('roles.series')}</button>
+        {#each roleExamples as example}
+          <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example, {push:true})}>{example}</button>
+        {/each}
+      </div>
+    {/if}
     {#if records && (!rccOnly || rccOverlap.byRecordKey.size || !arranged.length)}<ProposalRecords {records} onDialect={inDialect ? showDialect : undefined} label={chosen ? nameOf(chosen.names) : route.set} rccByRecord={rccOverlap.byRecordKey} {rccOnly} onRccOnlyChange={setRccOnly} />{/if}
   {:else if !query.trim()}
     <section class="ui-section">
       <h2 class="ui-label">{t('find.try')}</h2>
       <div class="examples">
-        {#each EXAMPLES as example (example)}
+        {#each [...roleExamples, ...EXAMPLES] as example (example)}
           <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example)}>{example}</button>
         {/each}
       </div>
