@@ -9,7 +9,7 @@
 
   /** @type {{ char: string, positions: string[] }} */
   let { char, positions } = $props()
-  const index = $derived(hunIndex())
+  const index = $derived(hunIndex(char))
   let publishing = $state('')
   let error = $state('')
   $effect(() => { void char; error = '' })
@@ -39,6 +39,7 @@
     try {
       await room.write({ id, base, action:'publish', data:{ ...draft, kind:'hun' } })
       const removed = updateDraft(draft, true)
+      if (removed && pageRoom() === room && char === draft.char) hun.draftsOnly = false
       say(t('wiki.saved') + (removed ? '' : ' · ' + t('hun.draft')))
     } catch (e) {
       if (char !== draft.char || pageRoom() !== room) return

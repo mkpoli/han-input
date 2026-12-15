@@ -139,7 +139,7 @@ test('shared Hun readings cannot inject links or overwrite a local draft', () =>
   expect(row.url).toBeUndefined()
   const shared = indexHun(hun,[],[row]).readings.find(r=>r.id===original.id)
   expect(shared).toMatchObject({community:true,draft:false,source:'fixture',dictionary:original.dictionary})
-  expect(indexHun(hun,[original],[row]).readings[0]).toMatchObject({draft:true,source:original.source})
+  expect(indexHun(hun,[original],[row]).drafts[0]).toMatchObject({draft:true,source:original.source})
 })
 
 test('snapshot replay discards superseded revisions and resolved suggestions across pages', () => {
@@ -182,7 +182,7 @@ test('an edited gloss retains the catalogue proposal without accepting arbitrary
   const original = indexHun(hun,[]).readings.find(row => row.proposal)
   const edit = {...original, gloss:'changed', proposal:{url:'invalid'}}
   const shared = row => indexHun(hun,[],[row]).readings.find(item => item.id === row.id)
-  expect(indexHun(hun,[edit]).readings[0]).toMatchObject({draft:true, proposed:true, proposal:original.proposal})
+  expect(indexHun(hun,[edit]).drafts[0]).toMatchObject({draft:true, proposed:true, proposal:original.proposal})
   expect(shared(edit)).toMatchObject({community:true, proposed:true, proposal:original.proposal})
   expect(shared({...edit, reading:'different'}).proposal).toBeUndefined()
 })

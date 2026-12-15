@@ -43,29 +43,44 @@ export function validDraft(value) {
  */
 export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
-  const edits = new Set(drafts.map(row => row.id))
   const assigned = new Set()
-  /** @type {DisplayRow[]} */
-  const readings = []
   const published = new Map(catalogue.map(row => [row.id, row]))
   const community = new Set(shared.map(row => row.id))
   for (const row of shared) published.set(row.id, attributedReading(row))
-  for (const row of [...drafts.map(attributedReading), ...[...published.values()].filter(item => !edits.has(item.id))]) {
-    const draft = edits.has(row.id)
+  /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
+  function display(row, draft) {
     const dictionary = row.reference ? references.get(row.reference) : undefined
-    if (dictionary) assigned.add(dictionary.id)
-    readings.push({ ...row, draft, community: !draft && community.has(row.id), dictionary, dictionaryName: dictionary && data.source.name })
+    if (dictionary && !draft) assigned.add(dictionary.id)
+    return { ...row, draft, community: !draft && community.has(row.id), dictionary, dictionaryName: dictionary && data.source.name }
   }
-  /** @type {DisplayRow[]} */
+  const readings = [...published.values()].map(row => display(row, false))
+  const local = drafts.map(row => display(attributedReading(row), true))
   const other = data.rows.filter(row => !assigned.has(row.id)).map(dictionary => ({
     id: 'moe-' + dictionary.id, char: dictionary.char, reading: dictionary.reading,
     dialect: '臺灣台語', source: data.source.name, reference: dictionary.id, dictionary, unclassified: true,
   }))
-  return { readings, other }
+  return { readings, other, drafts: local }
 }
 
-/** @param {DisplayRow[]} rows @param {string} query @param {string} dialect @param {boolean} draftsOnly @param {boolean} [withOtherForms] @returns {Headword[]} */
-export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = false) {
+/** A card can stay open when switching views or discarding a draft.
+ * @param {ReturnType<typeof indexHun>} index @param {boolean} draftsOnly @param {string} [char] */
+export function visibleHun(index, draftsOnly, char) {
+  if (draftsOnly && (!char || index.drafts.some(row => row.char === char))) {
+    return { readings: index.drafts, other: [] }
+  }
+  return { readings: index.readings, other: index.other }
+}
+
+/** @param {string} char @param {DisplayRow | undefined} row @param {number} revision
+ * @returns {DisplayRow} */
+export function readingForEdit(char, row, revision) {
+  const editor = row ? draftOf(row) : { id: '', char, dialect: '', reading: '', source: '' }
+  if (row?.unclassified) editor.source = ''
+  return { ...editor, draft: row?.draft, base: row?.draft ? row.base ?? 0 : revision }
+}
+
+/** @param {DisplayRow[]} rows @param {string} query @param {string} dialect @param {boolean} [withOtherForms] @returns {Headword[]} */
+export function searchHun(rows, query, dialect, withOtherForms = false) {
   const needle = query.trim().normalize().toLowerCase()
   const plain = /^[a-z]+$/.test(needle)
   const otherForms = withOtherForms ? new Set(rows
@@ -75,7 +90,7 @@ export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = fal
   const entries = new Map()
   for (const row of rows) {
     if (otherForms && !otherForms.has(row.char)) continue
-    if ((draftsOnly && !row.draft) || (dialect && dialect !== row.dialect)) continue
+    if (dialect && dialect !== row.dialect) continue
     const dict = row.dictionary
     // A plain Latin query can omit tones. Accented queries stay exact.
     const readingMatch = plain && fold(row.reading).includes(needle)
