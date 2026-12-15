@@ -23,10 +23,11 @@
   })
   const room = pageRoom()
   const stored = $derived(hun.drafts.find(item => item.id === row.id))
-  let expected = $state.raw(untrack(() => stored ?? null))
+  let expected = $state.raw(untrack(() => hun.shared ? null : stored ?? null))
   const changed = $derived(!sameDraft(stored, expected ?? undefined))
   const latest = $derived(room.current('hun-' + row.id))
-  const conflict = $derived(latest && latest.rev !== (row.base ?? 0) ? latest : null)
+  let reviewed = $state(false)
+  const conflict = $derived(latest && (latest.rev !== (row.base ?? 0) || (hun.shared && !reviewed)) ? latest : null)
   onMount(() => dialog.showModal())
 
   /** @param {SubmitEvent} event */
@@ -64,9 +65,9 @@
   }
 </script>
 
-<dialog bind:this={dialog} aria-labelledby="hun-heading" onclose={() => { hun.editor = null }}>
+<dialog bind:this={dialog} aria-labelledby="hun-heading" onclose={() => { hun.editor = null; hun.shared = false }}>
   <form onsubmit={submit}>
-    <h2 id="hun-heading">{!row.id ? t('hun.add') : row.source ? t('hun.edit') : t('hun.review')} · {t('hun.title')}</h2>
+    <h2 id="hun-heading">{hun.shared ? t('hun.sharedDraft') : !row.id ? t('hun.add') : row.source ? t('hun.edit') : t('hun.review')} · {t('hun.title')}</h2>
     {#each fields as field}
       {@const required = ['char', 'dialect', 'reading', 'source'].includes(field)}
       <label class:wide={['source','gloss','example'].includes(field)}>
@@ -85,7 +86,7 @@
     {#if published}
       <div class="wide" role="status">{t('wiki.saved')}</div>
     {:else if conflict}
-      <RevisionConflict latest={conflict} apply={() => { if (latest) row.base = latest.rev; error = '' }} />
+      <RevisionConflict latest={conflict} apply={() => { if (latest) row.base = latest.rev; reviewed = true; error = '' }} />
     {:else if error}<p class="wide" role="alert">{error}</p>{/if}
     <footer>
       <button class="ui-button" type="button" onclick={() => dialog.close()}>{t('hun.cancel')}</button>

@@ -134,6 +134,34 @@ export function sameDraft(a, b) {
     && fields.every(field => (a[field] ?? '') === (b[field] ?? ''))
 }
 
+/** A draft travels in the fragment, which the browser omits from HTTP
+ * requests. Only the editable fields and revision identity travel with it.
+ * @param {Reading} row @param {string} origin */
+export function draftLink(row, origin) {
+  const url = new URL('/hun', origin)
+  const { id, base } = row
+  const data = { id, base, ...Object.fromEntries(fields.map(key => [key, row[key]])) }
+  const bytes = new TextEncoder().encode(JSON.stringify(data))
+  url.hash = 'draft=' + btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
+  return url.href
+}
+
+/** @param {string} hash @param {Hun} data @returns {Reading | null} */
+export function sharedDraft(hash, data) {
+  if (hash.length > 24576 || !/^#draft=[\w-]+$/.test(hash)) return null
+  try {
+    const encoded = hash.slice(7).replaceAll('-', '+').replaceAll('_', '/')
+    const bytes = Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0))
+    const row = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes))
+    if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
+      || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u001f\u007f]/.test(row[key] ?? ''))) return null
+    const original = catalogue.find(item => item.id === row.id)
+    const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
+    if (!original && !dictionary && !row.id.startsWith('local-')) return null
+    return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
+  } catch { return null }
+}
+
 /** @param {Reading} row */
 export function proposalUrl(row) {
   const url = new URL('https://github.com/mkpoli/han-input/issues/new')

@@ -568,5 +568,11 @@
   "wiki.locked": "此处已禁用编辑。",
   "wiki.latest": "最新版本",
   "wiki.rebase": "将我的修改应用到此版本",
-  "wiki.draftChanged": "此草稿已在其他标签页中修改。你编辑的版本仍在当前标签页中打开。"
+  "wiki.draftChanged": "此草稿已在其他标签页中修改。你编辑的版本仍在当前标签页中打开。",
+  "hun.publishDraft": "发布草稿",
+  "hun.publishConfirm": "要公开这个读音，让所有人都能看到吗？",
+  "hun.copyDraft": "复制草稿链接",
+  "hun.sharedDraft": "共享草稿",
+  "hun.invalidLink": "此草稿链接无效。",
+  "hun.linkHelp": "任何拥有链接的人都可以查看这份草稿副本。"
 }

@@ -34,6 +34,8 @@ On **Dialects** or any dialect set, use **Submit character** for a character or 
 
 Dialect uses and Hun readings require a source. Publishing updates open views immediately. A suggestion stays separate until a reader accepts it. Anyone can edit, review, remove or restore contributions. Removal of a correction reveals the imported entry again. Corrections to other tables appear as community posts alongside the imported data.
 
+**Save on this device** keeps a Hun draft in the current browser. **Copy draft link** includes a snapshot in the link, so anyone with the link can read it and open a copy in the editor. **Publish draft** makes the reading public after confirmation.
+
 A conflict shows the latest revision alongside the open editor. Review both versions and adjust the fields before applying your changes and submitting. Enter in a text field leaves the choice of action open.
 
 ## Development

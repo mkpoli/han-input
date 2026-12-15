@@ -4,7 +4,7 @@
   import { t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
-  import { searchHun } from '../lib/hun.js'
+  import { searchHun, sharedDraft } from '../lib/hun.js'
   import { editHun, hun, hunIndex, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
@@ -27,12 +27,24 @@
   let grid = $state(/** @type {HTMLDivElement | null} */ (null))
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
 
+  let invalidLink = $state(false)
+  function readLink() {
+    if (!hun.data || !location.hash.startsWith('#draft=') || hun.editor) return
+    const draft = sharedDraft(location.hash, hun.data)
+    history.replaceState(history.state, '', location.pathname + location.search)
+    invalidLink = !draft
+    if (!draft) return
+    hun.shared = true
+    hun.editor = draft
+  }
+
   onMount(() => {
     if (route.c && canGoBackDetail() && matchMedia('(max-width: 900px)').matches) ui.sheet = true
     void startHun()
-    return () => { hun.editor = null }
+    return () => { hun.editor = null; hun.shared = false }
   })
 
+  $effect(() => { if (hun.data) readLink() })
   const index = $derived(hunIndex())
   const dialects = $derived([...new Set([...index.readings, ...index.other].map(row => row.dialect))])
   const selected = $derived(dialects.includes(dialect) ? dialect : '')
@@ -52,7 +64,7 @@
   }
 </script>
 
-<svelte:window onstorage={refreshDrafts} />
+<svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
     <div class="controls">
@@ -61,6 +73,7 @@
       <button type="button" class="ui-button" disabled={!source} data-variant="primary" onclick={() => editHun(isHan(route.q.trim()) ? route.q.trim() : '')}>＋ {t('hun.add')}</button>
     </div>
   </header>
+  {#if invalidLink}<p role="alert">{t('hun.invalidLink')}</p>{/if}
   {#if hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
   {#if hun.failed}
     <p class="ui-hint">{t('hun.failed')} <button type="button" class="ui-button" data-size="sm" onclick={startHun}>{t('hun.retry')}</button></p>

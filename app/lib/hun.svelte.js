@@ -19,6 +19,7 @@ export const hun = $state({
   failed: false,
   drafts: /** @type {import('./hun.js').Reading[]} */ ([]),
   storageError: false,
+  shared: false,
   editor: /** @type {import('./hun.js').Reading | null} */ (null),
 })
 
@@ -66,5 +67,6 @@ export function editHun(char, row) {
   const editor = row ? draftOf(row) : { id: '', char, dialect: '', reading: '', source: '' }
   if (row?.unclassified) editor.source = ''
   editor.base = row?.draft ? row.base ?? 0 : pageRoom().current('hun-' + editor.id)?.rev ?? 0
+  hun.shared = false
   hun.editor = editor
 }

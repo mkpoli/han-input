@@ -568,5 +568,11 @@
   "wiki.locked": "Editing is disabled here.",
   "wiki.latest": "Latest revision",
   "wiki.rebase": "Apply my changes to this revision",
-  "wiki.draftChanged": "This draft changed in another tab. Your version is still open."
+  "wiki.draftChanged": "This draft changed in another tab. Your version is still open.",
+  "hun.publishDraft": "Publish draft",
+  "hun.publishConfirm": "Publish this reading for everyone to see?",
+  "hun.copyDraft": "Copy draft link",
+  "hun.sharedDraft": "Shared draft",
+  "hun.invalidLink": "This draft link is invalid.",
+  "hun.linkHelp": "Anyone with the link can read this copy of the draft."
 }

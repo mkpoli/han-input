@@ -568,5 +568,11 @@
   "wiki.locked": "ここでは編集できません。",
   "wiki.latest": "最新版",
   "wiki.rebase": "自分の変更をこの版に適用",
-  "wiki.draftChanged": "この下書きは別のタブで変更されました。こちらの内容はそのまま開いています。"
+  "wiki.draftChanged": "この下書きは別のタブで変更されました。こちらの内容はそのまま開いています。",
+  "hun.publishDraft": "下書きを公開",
+  "hun.publishConfirm": "この読みを全員に公開しますか？",
+  "hun.copyDraft": "下書きのリンクをコピー",
+  "hun.sharedDraft": "共有された下書き",
+  "hun.invalidLink": "この下書きのリンクは無効です。",
+  "hun.linkHelp": "リンクを知っている人は誰でも、この下書きのコピーを閲覧できます。"
 }
