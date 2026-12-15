@@ -14,8 +14,8 @@
   /** @type {HTMLDivElement | null} */
   let grid = $state(null)
 
-  /** @type {{ records: import('../lib/charsets.js').ProposalRecords, label: string, rccByRecord?: Map<string, import('../lib/rcc-data.js').RccEntry[]>, rccOnly?: boolean, onRccOnlyChange?: (next: boolean) => void }} */
-  let { records, label, rccByRecord, rccOnly = false, onRccOnlyChange } = $props()
+  /** @type {{ onDialect?: (key:string) => void, records: import('../lib/charsets.js').ProposalRecords, label: string, rccByRecord?: Map<string, import('../lib/rcc-data.js').RccEntry[]>, rccOnly?: boolean, onRccOnlyChange?: (next: boolean) => void }} */
+  let { records, label, onDialect, rccByRecord, rccOnly = false, onRccOnlyChange } = $props()
   const documents = $derived(new Map(records.documents.map(doc => /** @type {[string, import('../lib/charsets.js').ProposalDocument]} */ ([doc.id, doc]))))
   const PER_PAGE = 240
   let page = $state(0)
@@ -77,7 +77,9 @@
       {#each shown as record, i (record.document + ':' + code(record) + ':' + i)}
         {@const rccHits = record.key ? rccByRecord?.get(record.key) : undefined}
         <li class="ui-script" title={[code(record), rccHits?.map(hit => hit.code).join(' ')].filter(Boolean).join(' · ')}>
-          <span>{code(record)}</span>
+          {#if onDialect && record.source}
+            <button class="ui-button" data-variant="quiet" type="button" onclick={() => onDialect?.(record.source ?? '')}>{code(record)}</button>
+          {:else}<span>{code(record)}</span>{/if}
           {#if rccHits?.length}<span class="ids-rcc ui-mono">{rccHits[0].code}</span>{/if}
         </li>
       {/each}

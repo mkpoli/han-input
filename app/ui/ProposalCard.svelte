@@ -1,4 +1,6 @@
 <script>
+  import Wiki from './Wiki.svelte'
+  import { cardRoom } from '../lib/wiki.svelte.js'
   // One printed proposal record: the glyph as the document shows it, the source or serial code it is
   // named by, and where the document states it. Many of these characters were never encoded.
   import { ui, choose, hideSheet } from '../lib/ui.svelte.js'
@@ -14,6 +16,7 @@
   import { isIdsSequence, matchRccByCode, matchRccByIdsList, rccEntryUrl, rccSearchUrl } from '../lib/rcc.js'
   import { findCharsetsForRccEntry, rccMediaUrl } from '../lib/rcc-data.js'
   import { plannedBlockOf } from '../lib/blocks.js'
+  const room = $derived(cardRoom())
 
   const held = $derived(ui.record)
   const record = $derived(held?.record ?? null)
@@ -22,6 +25,21 @@
   const code = $derived(record ? record.source ?? record.serial ?? '' : '')
   /** @param {string | undefined} scalar */
   const charOf = scalar => scalar ? String.fromCodePoint(parseInt(scalar.slice(2), 16)) : ''
+  const wikiFields = $derived.by(() => {
+    /** @type {[string,string][]} */
+    const fields = []
+    if (!record) return fields
+    for (const [key, value] of Object.entries({
+      'proposal.composition':record.composition, 'proposal.unifiedWith':record.unifiedWith,
+      'proposal.common':record.common, 'proposal.similar':record.similarUnicode,
+      'proposal.radical':record.workbook?.radical || rccEntry?.radical,
+      'proposal.strokes':record.workbook?.strokes || rccEntry?.strokes,
+      'proposal.zhuyin':record.workbook?.zhuyin?.join(' · '), 'proposal.idsMachine':record.workbook?.idsMachine,
+      'card.writing':record.workbook?.ids || rccEntry?.ids, 'hun.gloss':rccEntry?.meanings.join(' · '),
+      'hun.sourceLabel':document?.title,
+    })) if (value) fields.push([t(key), String(value)])
+    return fields
+  })
   const mapped = $derived(charOf(record?.mappedUnicode))
   const similar = $derived(charOf(record?.similarUnicode))
   // CBETA writes its formulas in the general arithmetic notation; one that does not parse shows alone.
@@ -110,6 +128,7 @@
         {/if}
       </div>
     </header>
+    {#if room}<Wiki {room} fields={wikiFields} title={code || record.ids || record.key || document.id} />{/if}
     {#if rccEntry?.coverKey && (rccEntry.ids || rccEntry.mappedChar)}
       <figure class="rcc-photo">
         <img src={rccMediaUrl(rccEntry.coverKey)} alt={t('rcc.entryLabel', { code: rccEntry.code })} loading="lazy" decoding="async" />

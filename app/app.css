@@ -16,3 +16,29 @@
 }
 
 html, body { overflow: hidden; block-size: 100%; scrollbar-gutter: auto; }
+
+.wiki-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  flex-wrap: wrap;
+}
+
+.wiki-dialog {
+  margin: auto;
+  padding: var(--ui-space-xl);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-ink);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  inline-size: min(36rem, 94vw);
+  max-block-size: 90dvh;
+  overflow: auto;
+  font-size: var(--ui-text-sm);
+}
+
+.wiki-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.wiki-dialog header { margin-block-end: var(--ui-space-lg); }
+.wiki-dialog h2 { margin: 0; font-size: var(--ui-text-lg); }
+.wiki-dialog :is(input, textarea, select) { min-inline-size: 0; max-inline-size: 100%; }

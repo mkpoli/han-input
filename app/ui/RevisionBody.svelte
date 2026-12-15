@@ -1,0 +1,34 @@
+<script>
+  import { t } from '../lib/i18n.svelte.js'
+  import { attributedReading } from '../lib/hun.js'
+  import { dialectView } from '../lib/dialects.svelte.js'
+
+  /** @type {{ data:import('../../src/wiki.js').Content }} */
+  let { data } = $props()
+  const sets = $derived(data.kind === 'dialect' ? dialectView()?.sets : null)
+</script>
+
+<div class="revision">
+  {#if data.kind === 'post'}
+    <b>{data.field}</b>
+    {#if data.original}<div class="ui-hint">{t('wiki.original')} · {data.original}</div>{/if}
+    <p>{data.text}</p>
+  {:else if data.kind === 'dialect'}
+    <b>{data.key} · {data.sets.map(id => sets?.find(set => set.id === id)?.label ?? id).join('、')}</b>
+    <p>{[...data.readings.map(pair => pair.join(' ')), data.def, data.note].filter(Boolean).join('\n')}</p>
+  {:else}
+    <b>{data.char} · {data.dialect} · {data.reading}</b>
+    {@const reading = attributedReading(data)}
+    {#if reading.proposed}<span class="ui-hint">{t('hun.proposed')}</span>{/if}
+    {#if reading.proposal}<a href={reading.proposal.url} target="_blank" rel="noopener noreferrer">{reading.proposal.name}</a>{/if}
+    {#each [[t('hun.position'),data.position],[t('hun.original'),data.original],[t('hun.loan'),data.loan],[t('hun.gloss'),data.gloss],[t('hun.example'),data.example]] as [label,value]}
+      {#if value}<p>{label} · {value}</p>{/if}
+    {/each}
+  {/if}
+  {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · {data.source}</div>{/if}
+</div>
+
+<style>
+  .revision{overflow-wrap:anywhere}
+  p{margin:0;white-space:pre-wrap}
+</style>

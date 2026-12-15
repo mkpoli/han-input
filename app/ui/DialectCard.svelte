@@ -1,10 +1,13 @@
 <script>
+  import Wiki from './Wiki.svelte'
+  import { cardRoom } from '../lib/wiki.svelte.js'
   // An IDS-only row of the dialect list in place of the character card: it has no character to open.
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { matchRccByIds, rccSearchUrl } from '../lib/rcc.js'
   import { closeDialect, ui } from '../lib/ui.svelte.js'
   import DialectRows from './DialectRows.svelte'
   import RccTiles from './RccTiles.svelte'
+  const room = $derived(cardRoom())
 
   /** @type {import('../lib/rcc.js').RccMatch[]} */
   let rccMatches = $state([])
@@ -26,6 +29,7 @@
     <span class="ui-hint">{t('dialects.unencoded')}</span>
     <button class="ui-button" data-variant="quiet" data-size="sm" type="button" onclick={closeDialect}>{t('dialects.close')}</button>
   </header>
+  {#if room}<Wiki {room} title={ui.dialect} />{/if}
   {#if ui.dialect}
     <section class="rcc">
       <h3 class="ui-label">{t('rcc.name')}{#if rccMatches.length}{' '}<span class="ui-count">{rccMatches.length}</span>{/if}</h3>

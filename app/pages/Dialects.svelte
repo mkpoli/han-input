@@ -1,17 +1,22 @@
 <script>
+  import { onMount, onDestroy } from 'svelte'
+  import DialectEditor from '../ui/DialectEditor.svelte'
+  import { dialectKey } from '../../src/wiki.js'
+  import { isHan } from '../../src/fold.js'
+  import { dialect, dialectView, editUsage, startDialects } from '../lib/dialects.svelte.js'
+  import Wiki from '../ui/Wiki.svelte'
   // Every dialect character on one page: each doculect is a filter, and shapes that more than one
   // doculect uses can be shown alone. Shared shapes come first.
   import { nameOf, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { choose, put, showDialect, ui } from '../lib/ui.svelte.js'
-  import { HUES, loadDialects } from '../lib/dialects.js'
+  import { HUES } from '../lib/dialects.js'
   import { gridNavigation } from '../ui/grid.js'
   import GridRows from '../ui/GridRows.svelte'
 
   const PAGE = 480
-  let data = $state(/** @type {import('../lib/dialects.js').Dialects | null} */ (null))
-  let failed = $state(false)
-  let retry = $state(0)
+  const data = $derived(dialectView())
+  onMount(() => { void startDialects() })
   /** @type {string[]} */
   let on = $state([])
   let shared = $state(false)
@@ -19,13 +24,16 @@
   /** @type {HTMLDivElement | null} */
   let grid = $state(null)
 
-  $effect(() => {
-    void retry
-    let active = true
-    failed = false
-    loadDialects().then(loaded => { if (active) data = loaded }).catch(() => { if (active) failed = true })
-    return () => { active = false }
-  })
+  onDestroy(() => { dialect.editor = null })
+  /** @param {string} key */
+  function saved(key) {
+    on = []
+    shared = false
+    limit = PAGE
+    setQuery(key)
+    if (isHan(key)) choose(key)
+    else showDialect(key)
+  }
 
   const needle = $derived(route.q.trim())
   const counts = $derived(new Map((data?.sets ?? []).map(set => [set.id, data?.entries.filter(entry => entry.sets.includes(set.id)).length ?? 0])))
@@ -57,12 +65,18 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('dialects.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('dialects.title')}</h1>
+      <div class="buttons">
+        <Wiki />
+        <button class="ui-button" data-variant="primary" type="button" disabled={!data} onclick={() => editUsage(dialectKey(needle) ? needle : '', on)}>＋ {t('wiki.submit')}</button>
+      </div>
+    </div>
     <p class="ui-page-intro">{t('dialects.intro')}</p>
   </header>
 
-  {#if failed}
-    <p class="ui-hint">{t('dialects.failed')} <button class="ui-button" data-size="sm" type="button" onclick={() => { retry++ }}>{t('dialects.retry')}</button></p>
+  {#if dialect.failed}
+    <p class="ui-hint">{t('dialects.failed')} <button class="ui-button" data-size="sm" type="button" onclick={startDialects}>{t('dialects.retry')}</button></p>
   {:else if data}
     <div class="controls">
       <input class="ui-input search" data-primary type="search" value={route.q} oninput={event => { setQuery(event.currentTarget.value); limit = PAGE }} placeholder={t('dialects.search')} aria-label={t('dialects.search')} autocomplete="off" />
@@ -100,7 +114,10 @@
   {/if}
 </div>
 
+{#if dialect.editor && data}<DialectEditor draft={dialect.editor} sets={data.sets} {saved} />{/if}
+
 <style>
+  .buttons{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ui-space-sm)}
   .controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm) var(--ui-space-xl)}
   .search{flex:1 1 260px;min-inline-size:0}
   .ui-chip-row{margin-block:var(--ui-space-lg) var(--ui-space-xl)}

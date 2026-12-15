@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // Every way in, by kind, with how much of Han each one reaches and where it came from.
   import { loadMethods } from '../lib/data.js'
   import { FAMILIES } from '../lib/families.js'
@@ -21,7 +22,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('methods.title')} <span class="ui-count">{methods.length}</span></h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('methods.title')} <span class="ui-count">{methods.length}</span></h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('methods.intro')}</p>
   </header>
   <input class="ui-input" type="search" bind:value={filter} placeholder={t('methods.filter')} aria-label={t('methods.filter')}>

@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // The Guangyun as a table: one rhyme at a time, initials across, grade and tone down.
   import { loadRhymes } from '../lib/data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
@@ -29,7 +30,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('rhymes.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('rhymes.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('rhymes.intro')}</p>
   </header>
   <div class="rhymes" role="group" aria-label={t('rhymes.pick')}>

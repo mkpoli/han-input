@@ -20,9 +20,9 @@ export function loadHun() {
 
 /**
  * @typedef {{ id: string, char: string, dialect: string, reading: string, source: string,
- *   reference?: string, url?: string, original?: string, loan?: string, position?: string,
+ *   base?: number, reference?: string, url?: string, original?: string, loan?: string, position?: string,
  *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean, proposal?: { name: string, url: string } }} Reading
- * @typedef {Reading & { draft?: boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
+ * @typedef {Reading & { draft?: boolean, community?:boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
  * @typedef {{ char: string, rows: DisplayRow[] }} Headword
  */
 
@@ -34,23 +34,27 @@ export function validDraft(value) {
   const row = /** @type {Reading} */ (value)
   return [row.id, row.char, row.dialect, row.reading, row.source].every(s => typeof s === 'string' && s.trim())
     && isHan(row.char) && fields.every(k => row[k] === undefined || typeof row[k] === 'string')
+    && (row.base === undefined || (Number.isSafeInteger(row.base) && row.base >= 0))
     && (row.reference === undefined || typeof row.reference === 'string')
 }
 
 /** Maintain a separate index for the remaining dictionary material.
- * @param {Hun} data @param {Reading[]} drafts
+ * @param {Hun} data @param {Reading[]} drafts @param {Reading[]} [shared]
  */
-export function indexHun(data, drafts) {
+export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const edits = new Set(drafts.map(row => row.id))
   const assigned = new Set()
   /** @type {DisplayRow[]} */
   const readings = []
-  for (const row of [...drafts, ...catalogue.filter(item => !edits.has(item.id))]) {
+  const published = new Map(catalogue.map(row => [row.id, row]))
+  const community = new Set(shared.map(row => row.id))
+  for (const row of shared) published.set(row.id, attributedReading(row))
+  for (const row of [...drafts.map(attributedReading), ...[...published.values()].filter(item => !edits.has(item.id))]) {
     const draft = edits.has(row.id)
     const dictionary = row.reference ? references.get(row.reference) : undefined
     if (dictionary) assigned.add(dictionary.id)
-    readings.push({ ...row, draft, dictionary, dictionaryName: dictionary && data.source.name })
+    readings.push({ ...row, draft, community: !draft && community.has(row.id), dictionary, dictionaryName: dictionary && data.source.name })
   }
   /** @type {DisplayRow[]} */
   const other = data.rows.filter(row => !assigned.has(row.id)).map(dictionary => ({
@@ -94,6 +98,7 @@ export function searchHun(rows, query, dialect, draftsOnly, withOtherForms = fal
 export function draftOf(row) {
   /** @type {Reading} */
   const draft = { id: row.id, char: '', reading: '', dialect: '', source: '', reference: row.reference }
+  if (row.base !== undefined) draft.base = row.base
   for (const key of fields) {
     const value = row[key]?.trim()
     if (value) draft[key] = value
@@ -105,6 +110,63 @@ export function draftOf(row) {
     url: published?.source === draft.source ? published.url : undefined,
     exampleUrl: published && published.example === draft.example ? published.exampleUrl : undefined,
   }
+}
+
+/** Retain a proposal only while the proposed reading and character analysis
+ * still match. All external links come from the catalogue.
+ * @param {Reading} row @returns {Reading} */
+export function attributedReading(row) {
+  const original = catalogue.find(item => item.id === row.id)
+  const next = draftOf(row)
+  if (original?.proposed && original.char === next.char && original.dialect === next.dialect
+    && original.reading === next.reading && original.original === next.original && original.loan === next.loan) {
+    next.proposed = true
+    next.proposal = original.proposal
+  }
+  return next
+}
+
+/** Compare the persisted fields, ignoring computed labels and links.
+ * @param {Reading | undefined} a @param {Reading | undefined} b */
+export function sameDraft(a, b) {
+  if (!a || !b) return a === b
+  return a.id === b.id && a.reference === b.reference && (a.base ?? 0) === (b.base ?? 0)
+    && fields.every(field => (a[field] ?? '') === (b[field] ?? ''))
+}
+
+/** A draft travels in the fragment, which the browser omits from HTTP
+ * requests. Only the editable fields and revision identity travel with it.
+ * @param {Reading} row @param {string} origin @param {Hun} data */
+export function draftLink(row, origin, data) {
+  const draft = portableDraft(row, data)
+  if (!draft) return null
+  const url = new URL('/hun', origin)
+  const { id, base } = draft
+  const payload = { id, base, ...Object.fromEntries(fields.map(key => [key, draft[key]])) }
+  const bytes = new TextEncoder().encode(JSON.stringify(payload))
+  url.hash = 'draft=' + btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
+  return url.href
+}
+
+/** @param {string} hash @param {Hun} data @returns {Reading | null} */
+export function sharedDraft(hash, data) {
+  if (hash.length > 24576 || !/^#draft=[\w-]+$/.test(hash)) return null
+  try {
+    const encoded = hash.slice(7).replaceAll('-', '+').replaceAll('_', '/')
+    const bytes = Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0))
+    const row = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes))
+    return portableDraft(row, data)
+  } catch { return null }
+}
+
+/** @param {unknown} row @param {Hun} data */
+function portableDraft(row, data) {
+  if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
+    || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
+  const original = catalogue.find(item => item.id === row.id)
+  const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
+  if (!original && !dictionary && !row.id.startsWith('local-')) return null
+  return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
 }
 
 /** @param {Reading} row */
