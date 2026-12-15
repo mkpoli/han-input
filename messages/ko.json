@@ -574,5 +574,13 @@
   "hun.copyDraft": "초안 링크 복사",
   "hun.sharedDraft": "공유된 초안",
   "hun.invalidLink": "유효하지 않은 초안 링크입니다.",
-  "hun.linkHelp": "링크가 있는 사람은 누구나 이 초안 사본을 읽을 수 있습니다."
+  "hun.linkHelp": "링크가 있는 사람은 누구나 이 초안 사본을 읽을 수 있습니다.",
+  "hun.exportDrafts": "초안 내보내기",
+  "hun.importDrafts": "초안 가져오기",
+  "hun.exported": "내보냄: {count}개",
+  "hun.imported": "가져옴: {count}개",
+  "hun.importSkipped": "건너뜀: {count}개",
+  "hun.importNone": "가져올 새 초안이 없습니다.",
+  "hun.importInvalid": "유효하지 않은 초안 파일입니다.",
+  "hun.importReplace": "내용이 다른 기존 로컬 초안 {count}개를 덮어쓸까요?"
 }

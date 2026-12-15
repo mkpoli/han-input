@@ -169,6 +169,111 @@ function portableDraft(row, data) {
   return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
 }
 
+export const DRAFT_EXPORT_FORMAT = 'han-input:hun-drafts:v1'
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024
+export const MAX_IMPORT_DRAFTS = 2000
+
+/** Serialize portable local drafts into a versioned JSON backup.
+ * @param {Reading[]} drafts @param {Hun} data @param {string} [exportedAt]
+ */
+export function exportDrafts(drafts, data, exportedAt = new Date().toISOString()) {
+  /** @type {Map<string, Reading>} */
+  const byId = new Map()
+  for (const row of drafts) {
+    const draft = portableDraft(row, data)
+    if (draft && !byId.has(draft.id)) byId.set(draft.id, draft)
+  }
+  if (!byId.size) return null
+  const list = [...byId.values()].map(draft => {
+    /** @type {Record<string, unknown>} */
+    const entry = { id: draft.id }
+    if (draft.base !== undefined) entry.base = draft.base
+    for (const key of fields) {
+      if (draft[key] !== undefined) entry[key] = draft[key]
+    }
+    return entry
+  })
+  const payload = { format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: list }
+  let json = JSON.stringify(payload, null, 2) + '\n'
+  if (new TextEncoder().encode(json).length > MAX_IMPORT_BYTES) {
+    json = JSON.stringify(payload)
+  }
+  return { count: list.length, json }
+}
+
+/** Parse and sanitize drafts from an exported JSON file or raw localStorage array.
+ * @param {string} raw @param {Hun} data
+ */
+export function parseImportedDrafts(raw, data) {
+  if (typeof raw !== 'string' || new TextEncoder().encode(raw).length > MAX_IMPORT_BYTES) {
+    return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 }
+  }
+  /** @type {unknown} */
+  let parsed
+  try { parsed = JSON.parse(raw) } catch { return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 } }
+  /** @type {unknown[] | null} */
+  let rows = null
+  if (Array.isArray(parsed)) {
+    rows = parsed
+  } else if (parsed && typeof parsed === 'object'
+    && /** @type {{ format?: unknown, drafts?: unknown }} */ (parsed).format === DRAFT_EXPORT_FORMAT
+    && Array.isArray(/** @type {{ drafts?: unknown }} */ (parsed).drafts)) {
+    rows = /** @type {{ drafts: unknown[] }} */ (parsed).drafts
+  }
+  if (!rows || rows.length > MAX_IMPORT_DRAFTS) {
+    return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 }
+  }
+  /** @type {Map<string, Reading>} */
+  const byId = new Map()
+  for (const row of rows) {
+    const draft = portableDraft(row, data)
+    if (draft && !byId.has(draft.id)) byId.set(draft.id, draft)
+  }
+  return { ok: true, drafts: [...byId.values()], skipped: rows.length - byId.size }
+}
+
+/** Merge imported drafts into existing local drafts.
+ * When `overwrite` is a Map of id -> confirmed local draft, only conflicts
+ * whose current local value still matches the confirmed snapshot are replaced.
+ * @param {Reading[]} existing @param {Reading[]} incoming
+ * @param {boolean | ReadonlyMap<string, Reading>} [overwrite]
+ */
+export function mergeDrafts(existing, incoming, overwrite = false) {
+  const existingById = new Map(existing.map(row => [row.id, row]))
+  /** @type {Reading[]} */
+  const addedRows = []
+  /** @type {Reading[]} */
+  const conflicting = []
+  /** @type {Map<string, Reading>} */
+  const replacements = new Map()
+  let added = 0
+  let replaced = 0
+  let unchanged = 0
+  let conflicts = 0
+  for (const row of incoming) {
+    const current = existingById.get(row.id)
+    if (!current) {
+      addedRows.push(draftOf(row))
+      added++
+    } else if (sameDraft(current, row)) {
+      unchanged++
+    } else {
+      conflicts++
+      conflicting.push(current)
+      const allowed = overwrite === true || (overwrite instanceof Map && sameDraft(current, overwrite.get(row.id)))
+      if (allowed) {
+        replacements.set(row.id, draftOf(row))
+        replaced++
+      }
+    }
+  }
+  const drafts = [
+    ...addedRows,
+    ...existing.map(row => replacements.get(row.id) ?? row),
+  ]
+  return { drafts, added, replaced, unchanged, conflicts, conflicting }
+}
+
 /** @param {Reading} row */
 export function proposalUrl(row) {
   const url = new URL('https://github.com/mkpoli/han-input/issues/new')

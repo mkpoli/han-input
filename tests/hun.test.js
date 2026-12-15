@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { hunRows } from '../scripts/sources/hun.mjs'
-import { indexHun, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft } from '../app/lib/hun.js'
+import { indexHun, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
 
 const doc = JSON.parse(readFileSync(new URL('../app/public/hun/readings.json', import.meta.url), 'utf8'))
 
@@ -132,4 +132,84 @@ test('a draft link cannot supply arbitrary citations, malformed fields or an ove
   }
   expect(sharedDraft('#draft=bad!', doc)).toBeNull()
   expect(sharedDraft('#draft=' + 'a'.repeat(24576), doc)).toBeNull()
+})
+
+test('exportDrafts and parseImportedDrafts round-trip portable drafts and strip untrusted links', () => {
+  const catalogRow = draftOf({ ...readings[0], base: 4, gloss: '測試釋義' })
+  const localRow = draftOf({
+    id: 'local-101',
+    char: '一',
+    reading: 'tsi̍t',
+    dialect: '臺灣台語',
+    source: '筆記',
+    gloss: '數詞',
+  })
+  const exported = exportDrafts([
+    { ...catalogRow, url: 'https://untrusted.invalid', exampleUrl: 'https://untrusted.invalid' },
+    localRow,
+    localRow,
+  ], doc, '2026-12-15T00:00:00.000Z')
+  expect(exported).not.toBeNull()
+  expect(exported.count).toBe(2)
+  const envelope = JSON.parse(exported.json)
+  expect(envelope.format).toBe(DRAFT_EXPORT_FORMAT)
+  expect(envelope.exportedAt).toBe('2026-12-15T00:00:00.000Z')
+  expect(envelope.drafts).toHaveLength(2)
+  expect(envelope.drafts[0].url).toBeUndefined()
+
+  const parsed = parseImportedDrafts(exported.json, doc)
+  expect(parsed).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
+
+  // Also accepts a raw localStorage array dump.
+  const rawArray = parseImportedDrafts(JSON.stringify([catalogRow, localRow]), doc)
+  expect(rawArray).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
+})
+
+test('parseImportedDrafts rejects malformed, oversized or unknown-format files and skips invalid entries', () => {
+  const validLocal = draftOf({ id: 'local-202', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記' })
+  expect(parseImportedDrafts('{', doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+  expect(parseImportedDrafts(JSON.stringify({ format: 'wrong', drafts: [validLocal] }), doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+  expect(parseImportedDrafts('[' + ' '.repeat(MAX_IMPORT_BYTES) + ']', doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+
+  const tooMany = Array.from({ length: MAX_IMPORT_DRAFTS + 1 }, (_, i) => ({ ...validLocal, id: `local-${i}` }))
+  expect(parseImportedDrafts(JSON.stringify({ format: DRAFT_EXPORT_FORMAT, drafts: tooMany }), doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+
+  const mixed = JSON.stringify({
+    format: DRAFT_EXPORT_FORMAT,
+    drafts: [
+      validLocal,
+      validLocal,
+      { ...validLocal, id: 'unknown-id' },
+      { ...validLocal, id: 'local-bad-char', char: 'ab' },
+      { ...validLocal, id: 'local-ctrl', gloss: 'a\u0007b' },
+      { ...validLocal, id: 'local-long', gloss: 'x'.repeat(301) },
+      { ...validLocal, id: 'local-neg-base', base: -1 },
+    ],
+  })
+  const parsed = parseImportedDrafts(mixed, doc)
+  expect(parsed).toEqual({ ok: true, drafts: [validLocal], skipped: 6 })
+  expect(exportDrafts([{ ...validLocal, id: 'unknown-id' }], doc)).toBeNull()
+})
+
+test('mergeDrafts adds new drafts, skips identical ones, and handles conflicts safely', () => {
+  const a1 = draftOf({ id: 'local-a', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記', gloss: 'v1' })
+  const a2 = draftOf({ id: 'local-a', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記', gloss: 'v2' })
+  const a3 = draftOf({ id: 'local-a', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記', gloss: 'v3-other-tab' })
+  const b = draftOf({ id: 'local-b', char: '二', reading: 'nn̄g', dialect: '臺灣台語', source: '筆記' })
+  const b2 = draftOf({ id: 'local-b', char: '二', reading: 'nn̄g', dialect: '臺灣台語', source: '筆記', gloss: 'v2' })
+  const c = draftOf({ id: 'local-c', char: '三', reading: 'sann', dialect: '臺灣台語', source: '筆記' })
+
+  const keepLocal = mergeDrafts([a1, b], [a2, b, c], false)
+  expect(keepLocal).toEqual({ drafts: [c, a1, b], added: 1, replaced: 0, unchanged: 1, conflicts: 1, conflicting: [a1] })
+
+  const replaceLocal = mergeDrafts([a1, b], [a2, b, c], true)
+  expect(replaceLocal).toEqual({ drafts: [c, a2, b], added: 1, replaced: 1, unchanged: 1, conflicts: 1, conflicting: [a1] })
+
+  // Confirmed snapshot map only replaces drafts that still match what the user confirmed.
+  const confirmed = new Map([[a1.id, a1]])
+  const staleCrossTab = mergeDrafts([a3, b], [a2, b2, c], confirmed)
+  expect(staleCrossTab).toEqual({ drafts: [c, a3, b], added: 1, replaced: 0, unchanged: 0, conflicts: 2, conflicting: [a3, b] })
+
+  const matchingSnapshot = mergeDrafts([a1, b], [a2, b2, c], confirmed)
+  expect(matchingSnapshot).toEqual({ drafts: [c, a2, b], added: 1, replaced: 1, unchanged: 0, conflicts: 2, conflicting: [a1, b] })
 })

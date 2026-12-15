@@ -574,5 +574,13 @@
   "hun.copyDraft": "下書きのリンクをコピー",
   "hun.sharedDraft": "共有された下書き",
   "hun.invalidLink": "この下書きのリンクは無効です。",
-  "hun.linkHelp": "リンクを知っている人は誰でも、この下書きのコピーを閲覧できます。"
+  "hun.linkHelp": "リンクを知っている人は誰でも、この下書きのコピーを閲覧できます。",
+  "hun.exportDrafts": "下書きをエクスポート",
+  "hun.importDrafts": "下書きをインポート",
+  "hun.exported": "エクスポート：{count}件",
+  "hun.imported": "インポート：{count}件",
+  "hun.importSkipped": "スキップ：{count}件",
+  "hun.importNone": "インポートする新しい下書きはありません。",
+  "hun.importInvalid": "この下書きファイルは無効です。",
+  "hun.importReplace": "内容が異なる既存のローカル下書き（{count}件）を置き換えますか？"
 }

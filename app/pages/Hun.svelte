@@ -5,8 +5,8 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
-  import { searchHun, sharedDraft } from '../lib/hun.js'
-  import { editHun, hun, hunIndex, refreshDrafts, startHun } from '../lib/hun.svelte.js'
+  import { exportDrafts, MAX_IMPORT_BYTES, mergeDrafts, parseImportedDrafts, searchHun, sharedDraft } from '../lib/hun.js'
+  import { editHun, hun, hunIndex, importDrafts, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
   import { gridNavigation } from '../ui/grid.js'
@@ -27,6 +27,7 @@
 
   let grid = $state(/** @type {HTMLDivElement | null} */ (null))
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
+  let importInput = $state(/** @type {HTMLInputElement | null} */ (null))
 
   let pendingLink = $state('')
   function readLink() {
@@ -68,6 +69,50 @@
     if (ui.sheet) open(char, { replace: true })
     else choose(char)
   }
+
+  function exportAllDrafts() {
+    if (!hun.data || !hun.drafts.length) return
+    const exported = exportDrafts(hun.drafts, hun.data)
+    if (!exported) { say(t('wiki.invalid')); return }
+    const url = URL.createObjectURL(new Blob([exported.json], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'han-input-drafts.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    say(t('hun.exported', { count: exported.count }))
+  }
+
+  /** @param {Event} event */
+  async function handleImportFile(event) {
+    const input = /** @type {HTMLInputElement} */ (event.currentTarget)
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file || !hun.data) return
+    if (file.size > MAX_IMPORT_BYTES) { say(t('hun.importInvalid')); return }
+    let raw = ''
+    try { raw = await file.text() } catch { say(t('hun.importInvalid')); return }
+    const parsed = parseImportedDrafts(raw, hun.data)
+    if (!parsed.ok || !parsed.drafts.length) { say(t('hun.importInvalid')); return }
+    refreshDrafts()
+    const preview = mergeDrafts(hun.drafts, parsed.drafts, false)
+    const replace = preview.conflicts > 0 && confirm(t('hun.importReplace', { count: preview.conflicts }))
+      ? new Map(preview.conflicting.map(row => [row.id, row]))
+      : false
+    const result = importDrafts(parsed.drafts, replace)
+    if (!result.ok) return
+    const importedCount = result.added + result.replaced
+    if (importedCount > 0) {
+      if (route.q) setQuery('')
+      draftsOnly = true
+      dialect = ''
+      withOtherForms = false
+      resetLimits()
+      say(t('hun.imported', { count: importedCount }) + (parsed.skipped ? ' · ' + t('hun.importSkipped', { count: parsed.skipped }) : ''))
+    } else {
+      say(t('hun.importNone') + (parsed.skipped ? ' · ' + t('hun.importSkipped', { count: parsed.skipped }) : ''))
+    }
+  }
 </script>
 
 <svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
@@ -90,9 +135,16 @@
         {#each dialects as name}<option>{name}</option>{/each}
       </select>
       <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={resetLimits} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
-      {#if hun.drafts.length || draftsOnly}
-        <button type="button" class="ui-button" aria-pressed={draftsOnly} onclick={() => { draftsOnly = !draftsOnly; resetLimits() }}>{t('hun.drafts')} · {hun.drafts.length}</button>
-      {/if}
+      <div class="draft-actions">
+        {#if hun.drafts.length || draftsOnly}
+          <button type="button" class="ui-button" aria-pressed={draftsOnly} onclick={() => { draftsOnly = !draftsOnly; resetLimits() }}>{t('hun.drafts')} · {hun.drafts.length}</button>
+        {/if}
+        {#if hun.drafts.length}
+          <button type="button" class="ui-button" onclick={exportAllDrafts}>{t('hun.exportDrafts')}</button>
+        {/if}
+        <button type="button" class="ui-button" onclick={() => importInput?.click()}>{t('hun.importDrafts')}</button>
+        <input bind:this={importInput} hidden type="file" accept="application/json,.json" onchange={handleImportFile} />
+      </div>
     </div>
     {#if entries.length}
       <section class="ui-section">
@@ -148,6 +200,7 @@
 
 <style>
   .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .draft-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm)}
   .search{flex:1 1 220px}
   select{inline-size:auto;max-inline-size:100%}
   .headword{display:flex;aspect-ratio:auto;padding:var(--ui-space-md);gap:var(--ui-space-md);text-align:start}

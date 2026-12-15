@@ -574,5 +574,13 @@
   "hun.copyDraft": "Copy draft link",
   "hun.sharedDraft": "Shared draft",
   "hun.invalidLink": "This draft link is invalid.",
-  "hun.linkHelp": "Anyone with the link can read this copy of the draft."
+  "hun.linkHelp": "Anyone with the link can read this copy of the draft.",
+  "hun.exportDrafts": "Export drafts",
+  "hun.importDrafts": "Import drafts",
+  "hun.exported": "Exported: {count}",
+  "hun.imported": "Imported: {count}",
+  "hun.importSkipped": "Skipped: {count}",
+  "hun.importNone": "No new drafts to import.",
+  "hun.importInvalid": "This draft file is invalid.",
+  "hun.importReplace": "Replace existing local drafts that differ ({count})?"
 }

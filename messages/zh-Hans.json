@@ -574,5 +574,13 @@
   "hun.copyDraft": "复制草稿链接",
   "hun.sharedDraft": "共享草稿",
   "hun.invalidLink": "此草稿链接无效。",
-  "hun.linkHelp": "任何拥有链接的人都可以查看这份草稿副本。"
+  "hun.linkHelp": "任何拥有链接的人都可以查看这份草稿副本。",
+  "hun.exportDrafts": "导出草稿",
+  "hun.importDrafts": "导入草稿",
+  "hun.exported": "已导出：{count}条",
+  "hun.imported": "已导入：{count}条",
+  "hun.importSkipped": "已跳过：{count}条",
+  "hun.importNone": "没有可导入的新草稿。",
+  "hun.importInvalid": "此草稿文件无效。",
+  "hun.importReplace": "是否覆盖{count}条内容不同的现有本地草稿？"
 }
