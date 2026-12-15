@@ -74,12 +74,15 @@
     if (!hun.data || !hun.drafts.length) return
     const exported = exportDrafts(hun.drafts, hun.data)
     if (!exported) { say(t('wiki.invalid')); return }
-    const url = URL.createObjectURL(new Blob([exported.json], { type: 'application/json' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'han-input-drafts.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    const multi = exported.files.length > 1
+    exported.files.forEach((file, index) => {
+      const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = multi ? `han-input-drafts-${index + 1}.json` : 'han-input-drafts.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    })
     say(t('hun.exported', { count: exported.count }))
   }
 

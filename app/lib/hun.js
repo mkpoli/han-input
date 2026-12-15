@@ -173,10 +173,25 @@ export const DRAFT_EXPORT_FORMAT = 'han-input:hun-drafts:v1'
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024
 export const MAX_IMPORT_DRAFTS = 2000
 
-/** Serialize portable local drafts into a versioned JSON backup.
+const utf8 = new TextEncoder()
+
+/** @param {Record<string, unknown>[]} entries @param {string} exportedAt @param {number} maxBytes */
+function serializeDraftBatch(entries, exportedAt, maxBytes) {
+  const payload = { format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: entries }
+  let json = JSON.stringify(payload, null, 2) + '\n'
+  if (utf8.encode(json).length <= maxBytes) return json
+  json = JSON.stringify(payload)
+  return utf8.encode(json).length <= maxBytes ? json : null
+}
+
+/** Serialize portable local drafts into one or more importable JSON backups.
  * @param {Reading[]} drafts @param {Hun} data @param {string} [exportedAt]
+ * @param {{ maxDrafts?: number, maxBytes?: number }} [limits]
  */
-export function exportDrafts(drafts, data, exportedAt = new Date().toISOString()) {
+export function exportDrafts(drafts, data, exportedAt = new Date().toISOString(), limits = {}) {
+  const maxDrafts = limits.maxDrafts ?? MAX_IMPORT_DRAFTS
+  const maxBytes = limits.maxBytes ?? MAX_IMPORT_BYTES
+  if (maxDrafts < 1 || maxBytes < 1) return null
   /** @type {Map<string, Reading>} */
   const byId = new Map()
   for (const row of drafts) {
@@ -193,19 +208,47 @@ export function exportDrafts(drafts, data, exportedAt = new Date().toISOString()
     }
     return entry
   })
-  const payload = { format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: list }
-  let json = JSON.stringify(payload, null, 2) + '\n'
-  if (new TextEncoder().encode(json).length > MAX_IMPORT_BYTES) {
-    json = JSON.stringify(payload)
+  const envelopeBytes = utf8.encode(JSON.stringify({ format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: [] })).length
+  /** @type {{ count: number, json: string }[]} */
+  const files = []
+  for (let start = 0; start < list.length; start += maxDrafts) {
+    const chunk = list.slice(start, start + maxDrafts)
+    const direct = serializeDraftBatch(chunk, exportedAt, maxBytes)
+    if (direct !== null) {
+      files.push({ count: chunk.length, json: direct })
+      continue
+    }
+    /** @type {Record<string, unknown>[]} */
+    let batch = []
+    let bytes = envelopeBytes
+    for (const entry of chunk) {
+      const entryBytes = utf8.encode(JSON.stringify(entry)).length
+      if (envelopeBytes + entryBytes > maxBytes) return null
+      const added = batch.length ? entryBytes + 1 : entryBytes
+      if (batch.length && bytes + added > maxBytes) {
+        const json = serializeDraftBatch(batch, exportedAt, maxBytes)
+        if (json === null) return null
+        files.push({ count: batch.length, json })
+        batch = []
+        bytes = envelopeBytes
+      }
+      batch.push(entry)
+      bytes += batch.length === 1 ? entryBytes : entryBytes + 1
+    }
+    if (batch.length) {
+      const json = serializeDraftBatch(batch, exportedAt, maxBytes)
+      if (json === null) return null
+      files.push({ count: batch.length, json })
+    }
   }
-  return { count: list.length, json }
+  return { count: list.length, files }
 }
 
 /** Parse and sanitize drafts from an exported JSON file or raw localStorage array.
  * @param {string} raw @param {Hun} data
  */
 export function parseImportedDrafts(raw, data) {
-  if (typeof raw !== 'string' || new TextEncoder().encode(raw).length > MAX_IMPORT_BYTES) {
+  if (typeof raw !== 'string' || utf8.encode(raw).length > MAX_IMPORT_BYTES) {
     return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 }
   }
   /** @type {unknown} */

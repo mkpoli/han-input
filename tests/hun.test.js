@@ -151,18 +151,53 @@ test('exportDrafts and parseImportedDrafts round-trip portable drafts and strip 
   ], doc, '2026-12-15T00:00:00.000Z')
   expect(exported).not.toBeNull()
   expect(exported.count).toBe(2)
-  const envelope = JSON.parse(exported.json)
+  expect(exported.files).toHaveLength(1)
+  const envelope = JSON.parse(exported.files[0].json)
   expect(envelope.format).toBe(DRAFT_EXPORT_FORMAT)
   expect(envelope.exportedAt).toBe('2026-12-15T00:00:00.000Z')
   expect(envelope.drafts).toHaveLength(2)
   expect(envelope.drafts[0].url).toBeUndefined()
 
-  const parsed = parseImportedDrafts(exported.json, doc)
+  const parsed = parseImportedDrafts(exported.files[0].json, doc)
   expect(parsed).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
 
   // Also accepts a raw localStorage array dump.
   const rawArray = parseImportedDrafts(JSON.stringify([catalogRow, localRow]), doc)
   expect(rawArray).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
+})
+
+test('exportDrafts splits oversized exports into importable batches by count and byte size', () => {
+  const base = draftOf({ id: 'local-0', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記' })
+  const rows = Array.from({ length: MAX_IMPORT_DRAFTS + 1 }, (_, i) => ({ ...base, id: `local-${i}` }))
+  const byCount = exportDrafts(rows, doc, '2026-12-15T00:00:00.000Z')
+  expect(byCount).not.toBeNull()
+  expect(byCount.count).toBe(MAX_IMPORT_DRAFTS + 1)
+  expect(byCount.files.map(file => file.count)).toEqual([MAX_IMPORT_DRAFTS, 1])
+  const roundTripped = byCount.files.flatMap(file => {
+    expect(new TextEncoder().encode(file.json).length).toBeLessThanOrEqual(MAX_IMPORT_BYTES)
+    const parsed = parseImportedDrafts(file.json, doc)
+    expect(parsed.ok).toBe(true)
+    expect(parsed.skipped).toBe(0)
+    return parsed.drafts
+  })
+  expect(roundTripped).toHaveLength(MAX_IMPORT_DRAFTS + 1)
+  expect(roundTripped.map(row => row.id)).toEqual(rows.map(row => row.id))
+
+  const smallRows = Array.from({ length: 5 }, (_, i) => ({ ...base, id: `local-b-${i}`, gloss: '釋義'.repeat(40) }))
+  const maxBytes = 700
+  const bySize = exportDrafts(smallRows, doc, '2026-12-15T00:00:00.000Z', { maxBytes })
+  expect(bySize).not.toBeNull()
+  expect(bySize.count).toBe(smallRows.length)
+  expect(bySize.files.length).toBeGreaterThan(1)
+  const restored = bySize.files.flatMap(file => {
+    expect(new TextEncoder().encode(file.json).length).toBeLessThanOrEqual(maxBytes)
+    const parsed = parseImportedDrafts(file.json, doc)
+    expect(parsed.ok).toBe(true)
+    expect(parsed.skipped).toBe(0)
+    return parsed.drafts
+  })
+  expect(restored.map(row => row.id)).toEqual(smallRows.map(row => row.id))
+  expect(exportDrafts([smallRows[0]], doc, '2026-12-15T00:00:00.000Z', { maxBytes: 100 })).toBeNull()
 })
 
 test('parseImportedDrafts rejects malformed, oversized or unknown-format files and skips invalid entries', () => {
