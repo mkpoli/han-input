@@ -2,7 +2,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { loadRccDataset, RCC_EXPORT_URL } from '../lib/rcc-data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
-  import { showRecord } from '../lib/ui.svelte.js'
+  import { showRecord, ui } from '../lib/ui.svelte.js'
   import { compareTraditions, sharedCsv, traditionView } from '../lib/traditions.js'
   import RccTiles from './RccTiles.svelte'
   import TraditionNetwork from './TraditionNetwork.svelte'
@@ -40,7 +40,10 @@
   function pick(item) {
     const data = dataset?.records
     const record = data?.records.find(row => row.rcc?.id === item.id)
-    if (data && record) showRecord(record, data.documents[0])
+    if (!data || !record) return
+    // Reopening the same card after a resize should take only one Back action.
+    const replace = !!history.state?.__panel && ui.record?.record.key === record.key
+    showRecord(record, data.documents[0], { replace })
   }
 
   function download() {
