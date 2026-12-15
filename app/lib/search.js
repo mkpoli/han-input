@@ -3,8 +3,8 @@
 import { hanIn, inScope, isHan, isRareKana } from '../../src/fold.js'
 import { isPuaChar, loadPua, loadPuaCodes, puaSlot, readingsOf, slotsOfCode } from '../../src/pua.js'
 import { convertArithmetic, isArithmetic } from '../../src/arithmetic.js'
-import { findCodes, findMeaning, findPart, findReadings, findRun, loadChars, loadVariants } from './data.js'
-import { fuzzyComponents, characterVariants, spellings } from '../../src/variants.js'
+import { findCodes, findMeaning, findPart, findReadings, findRun, loadChars, loadHanVariants, loadVariants } from './data.js'
+import { fuzzyComponents, characterVariants, mergeHanVariants, spellings } from '../../src/variants.js'
 import { parseRccCode } from './rcc.js'
 
 /**
@@ -97,9 +97,9 @@ async function lookUp(clue) {
   if (clue.kind === 'part') {
     // A character also names what is filed under it, as 安 does あ and 一 does its Nüshu. Sources
     // spell a part in more than one way, so the other spellings count here too.
-    const [parts, hits, variants] = await Promise.all([findPart(clue.text), findCodes(clue.text), loadVariants()])
+    const [parts, hits, variants, hanLinks] = await Promise.all([findPart(clue.text), findCodes(clue.text), loadVariants(), loadHanVariants(clue.text)])
     out.parts = parts
-    out.variants = characterVariants(clue.text, variants)
+    out.variants = mergeHanVariants(characterVariants(clue.text, variants), hanLinks)
     const groups = await partGroups(clue.text, parts, variants)
     out.partVariants = groups.parts
     out.similarParts = groups.similar
@@ -122,7 +122,7 @@ async function lookUp(clue) {
       const groups = await partGroups(clue.text, out.parts, variants)
       out.partVariants = groups.parts
       out.similarParts = groups.similar
-      out.variants = characterVariants(clue.text, variants)
+      out.variants = mergeHanVariants(characterVariants(clue.text, variants), await loadHanVariants(clue.text))
     } else if (chars.length <= 3 && chars.every(isHan)) {
       // Two or three parts in a row are also a way of writing a character; the run is shown beside
       // any code of the same spelling, since a method may use Han characters as its codes.
