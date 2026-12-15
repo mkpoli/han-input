@@ -23,11 +23,13 @@
   })
   const room = pageRoom()
   const stored = $derived(hun.drafts.find(item => item.id === row.id))
-  let expected = $state.raw(untrack(() => hun.shared ? null : stored ?? null))
+  let expected = $state.raw(untrack(() => hun.shared && !sameDraft(stored, row) ? null : stored ?? null))
   const changed = $derived(!sameDraft(stored, expected ?? undefined))
   const latest = $derived(room.current('hun-' + row.id))
+  // Imported links carry content, never permission to overwrite a published revision.
   let reviewed = $state(false)
-  const conflict = $derived(latest && (latest.rev !== (row.base ?? 0) || (hun.shared && !reviewed)) ? latest : null)
+  const base = $derived(hun.shared && !reviewed ? 0 : row.base ?? 0)
+  const conflict = $derived(latest && latest.rev !== base ? latest : null)
   onMount(() => dialog.showModal())
 
   /** @param {SubmitEvent} event */
@@ -35,7 +37,7 @@
     event.preventDefault()
     if (published) return
     const form = new FormData(/** @type {HTMLFormElement} */ (event.currentTarget))
-    const draft = { ...row, id: row.id || 'local-' + crypto.getRandomValues(new Uint32Array(4)).join('-') }
+    const draft = { ...row, base, id: row.id || 'local-' + crypto.getRandomValues(new Uint32Array(4)).join('-') }
     for (const key of fields) draft[key] = String(form.get(key) ?? '').trim()
     invalid = !validDraft(draft)
     if (invalid || busy) return
@@ -78,7 +80,7 @@
     {#if invalid || hun.storageError}<p class="wide" role="alert">{invalid ? t('hun.invalid') : t('hun.storage')}</p>{/if}
     {#if changed && !busy && !published}
       <div class="wide">
-        <p role="alert">{t('wiki.draftChanged')}</p>
+        <p role="alert">{t(hun.shared ? 'hun.draft' : 'wiki.draftChanged')}</p>
         {#if stored}<RevisionBody data={{...stored,kind:'hun'}} />{/if}
         <button type="button" class="ui-button" onclick={() => { expected = stored ?? null }}>{t('wiki.rebase')}</button>
       </div>

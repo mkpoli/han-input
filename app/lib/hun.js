@@ -136,12 +136,14 @@ export function sameDraft(a, b) {
 
 /** A draft travels in the fragment, which the browser omits from HTTP
  * requests. Only the editable fields and revision identity travel with it.
- * @param {Reading} row @param {string} origin */
-export function draftLink(row, origin) {
+ * @param {Reading} row @param {string} origin @param {Hun} data */
+export function draftLink(row, origin, data) {
+  const draft = portableDraft(row, data)
+  if (!draft) return null
   const url = new URL('/hun', origin)
-  const { id, base } = row
-  const data = { id, base, ...Object.fromEntries(fields.map(key => [key, row[key]])) }
-  const bytes = new TextEncoder().encode(JSON.stringify(data))
+  const { id, base } = draft
+  const payload = { id, base, ...Object.fromEntries(fields.map(key => [key, draft[key]])) }
+  const bytes = new TextEncoder().encode(JSON.stringify(payload))
   url.hash = 'draft=' + btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
   return url.href
 }
@@ -153,13 +155,18 @@ export function sharedDraft(hash, data) {
     const encoded = hash.slice(7).replaceAll('-', '+').replaceAll('_', '/')
     const bytes = Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0))
     const row = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes))
-    if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
-      || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u001f\u007f]/.test(row[key] ?? ''))) return null
-    const original = catalogue.find(item => item.id === row.id)
-    const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
-    if (!original && !dictionary && !row.id.startsWith('local-')) return null
-    return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
+    return portableDraft(row, data)
   } catch { return null }
+}
+
+/** @param {unknown} row @param {Hun} data */
+function portableDraft(row, data) {
+  if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
+    || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
+  const original = catalogue.find(item => item.id === row.id)
+  const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
+  if (!original && !dictionary && !row.id.startsWith('local-')) return null
+  return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
 }
 
 /** @param {Reading} row */

@@ -112,13 +112,13 @@ test('the alternate form filter includes drafts without a dictionary reference',
 
 test('a draft link carries only one editable copy in its fragment', () => {
   const row = draftOf({...readings[0], base:9, gloss:'𪜶 & + # % ?'})
-  const url = new URL(draftLink({...row, url:'https://example.org/untrusted'}, 'https://test.invalid'))
+  const url = new URL(draftLink({...row, url:'https://example.org/untrusted'}, 'https://test.invalid', doc))
   expect(url.pathname).toBe('/hun')
   expect(url.search).toBe('')
   expect(url.hash).toMatch(/^#draft=[\w-]+$/)
   expect(sharedDraft(url.hash, doc)).toEqual(row)
   const local = {...row, id:'local-123', reference:undefined, url:undefined}
-  expect(sharedDraft(new URL(draftLink(local,url.origin)).hash, doc)).toEqual(local)
+  expect(sharedDraft(new URL(draftLink(local,url.origin,doc)).hash, doc)).toEqual(local)
 })
 
 test('a draft link cannot supply arbitrary citations, malformed fields or an oversized payload', () => {
@@ -128,6 +128,7 @@ test('a draft link cannot supply arbitrary citations, malformed fields or an ove
   expect(sharedDraft(link(row), doc)?.url).toBeUndefined()
   for (const patch of [{base:-1},{source:''},{id:'unknown'},{char:'xx'},{reading:'x'.repeat(301)}]) {
     expect(sharedDraft(link({...row,...patch}), doc)).toBeNull()
+    expect(draftLink({...row,...patch}, 'https://test.invalid',doc)).toBeNull()
   }
   expect(sharedDraft('#draft=bad!', doc)).toBeNull()
   expect(sharedDraft('#draft=' + 'a'.repeat(24576), doc)).toBeNull()
