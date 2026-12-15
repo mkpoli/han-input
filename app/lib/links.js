@@ -19,6 +19,7 @@ export const LINKS = [
   { key: 'yindian', name: '音典 Yindian', kind: 'sound', deep: true, url: c => `https://nk2028.shn.hk/yindian/?q=${e(c)}` },
   { key: 'ytenx', name: '韻典網 ytenx', kind: 'sound', deep: true, url: c => `https://ytenx.org/zim?dzih=${e(c)}` },
   { key: 'qieyun', name: '切韻音系查詢 nk2028', kind: 'sound', deep: true, url: c => `https://nk2028.shn.hk/qieyun/#/?q=${e(c)}` },
+  { key: 'qieyun-shohon', name: '切韻諸本輯覽', kind: 'sound', deep: false, url: () => 'https://suzukish.sakura.ne.jp/search/qieyun/index.php' },
   { key: 'webyuntu', name: 'Web韻圖', kind: 'sound', deep: false, url: () => 'https://suzukish.sakura.ne.jp/search/inkyo/index.php' },
   { key: 'kaom', name: '古音小鏡 kaom', kind: 'sound', deep: false, url: () => 'http://www.kaom.net/' },
   { key: 'glyphatlas', seal: true, name: 'Glyph Atlas', kind: 'shape', deep: true, url: c => `https://glyphatlas.org/character/U+${hex(c)}` },
