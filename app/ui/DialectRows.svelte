@@ -1,4 +1,5 @@
 <script>
+  import Citation from './Citation.svelte'
   import { dialect, dialectView, editUsage, startDialects } from '../lib/dialects.svelte.js'
   // The dialect list's rows for one character or IDS: the doculects each row names, its readings by
   // place and its gloss, as the source prints them.
@@ -33,7 +34,7 @@
           {/if}
           {#if row.def}<p class="def">{row.def}</p>{/if}
           {#if row.note}<p class="ui-hint">{row.note}</p>{/if}
-          {#if row.source}<p class="ui-hint">{t('hun.sourceLabel')} · {row.source}</p>{/if}
+          {#if row.source}<p class="ui-hint">{t('hun.sourceLabel')} · <Citation source={row.source} /></p>{/if}
           {#if row.original}
             <details class="ui-hint">
               <summary>{t('wiki.original')}</summary>

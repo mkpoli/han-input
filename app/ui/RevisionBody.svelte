@@ -1,4 +1,5 @@
 <script>
+  import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { attributedReading } from '../lib/hun.js'
   import { dialectView } from '../lib/dialects.svelte.js'
@@ -25,7 +26,7 @@
       {#if value}<p>{label} · {value}</p>{/if}
     {/each}
   {/if}
-  {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · {data.source}</div>{/if}
+  {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · <Citation source={data.source} /></div>{/if}
 </div>
 
 <style>
