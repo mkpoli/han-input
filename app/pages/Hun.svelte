@@ -15,7 +15,6 @@
 
   const PAGE = 120
   let dialect = $state('')
-  let draftsOnly = $state(false)
   let withOtherForms = $state(false)
   let readingLimit = $state(PAGE)
   let referenceLimit = $state(PAGE)
@@ -48,19 +47,26 @@
     readLink()
     if (route.c && canGoBackDetail() && matchMedia('(max-width: 900px)').matches) ui.sheet = true
     void startHun()
-    return () => { hun.editor = null; hun.shared = false }
+    return () => { hun.editor = null; hun.shared = false; hun.draftsOnly = false }
   })
 
   const index = $derived(hunIndex())
   const dialects = $derived([...new Set([...index.readings, ...index.other].map(row => row.dialect))])
   const selected = $derived(dialects.includes(dialect) ? dialect : '')
-  const entries = $derived(searchHun(index.readings, route.q, selected, draftsOnly, withOtherForms))
-  const other = $derived(searchHun(index.other, route.q, selected, draftsOnly, withOtherForms))
+  const entries = $derived(searchHun(index.readings, route.q, selected, withOtherForms))
+  const other = $derived(searchHun(index.other, route.q, selected, withOtherForms))
   const source = $derived(hun.data?.source)
 
-  /** @param {string} char */
-  function saved(char) {
-    draftsOnly = false
+  /** @param {boolean} draftsOnly */
+  function selectView(draftsOnly) {
+    if (hun.draftsOnly === draftsOnly) return
+    hun.draftsOnly = draftsOnly
+    resetLimits()
+  }
+
+  /** @param {string} char @param {boolean} draft */
+  function saved(char, draft) {
+    hun.draftsOnly = draft
     dialect = ''
     withOtherForms = false
     resetLimits()
@@ -90,8 +96,11 @@
         {#each dialects as name}<option>{name}</option>{/each}
       </select>
       <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={resetLimits} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
-      {#if hun.drafts.length || draftsOnly}
-        <button type="button" class="ui-button" aria-pressed={draftsOnly} onclick={() => { draftsOnly = !draftsOnly; resetLimits() }}>{t('hun.drafts')} · {hun.drafts.length}</button>
+      {#if hun.drafts.length || hun.draftsOnly}
+        <div class="versions">
+          <button type="button" class="ui-button" aria-pressed={!hun.draftsOnly} onclick={() => selectView(false)}>{t('wiki.latest')}</button>
+          <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
+        </div>
       {/if}
     </div>
     {#if entries.length}
@@ -148,6 +157,8 @@
 
 <style>
   .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .versions{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
+  .versions [aria-pressed="true"]{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .search{flex:1 1 220px}
   select{inline-size:auto;max-inline-size:100%}
   .headword{display:flex;aspect-ratio:auto;padding:var(--ui-space-md);gap:var(--ui-space-md);text-align:start}

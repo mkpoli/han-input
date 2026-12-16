@@ -1,5 +1,5 @@
 import { pageRoom } from './wiki.svelte.js'
-import { draftOf, indexHun, loadHun, parseDrafts, sameDraft } from './hun.js'
+import { draftOf, indexHun, loadHun, parseDrafts, readingForEdit, sameDraft, visibleHun } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
 
@@ -20,17 +20,25 @@ export const hun = $state({
   drafts: /** @type {import('./hun.js').Reading[]} */ ([]),
   storageError: false,
   shared: false,
-  editor: /** @type {import('./hun.js').Reading | null} */ (null),
+  draftsOnly: false,
+  editor: /** @type {import('./hun.js').DisplayRow | null} */ (null),
 })
 
 const shared = $derived(pageRoom().active.flatMap(row => row.data.kind === 'hun' ? [row.data] : []))
-const index = $derived(hun.data ? indexHun(hun.data, hun.drafts, shared) : { readings: [], other: [] })
-export const hunIndex = () => index
+const index = $derived(hun.data ? indexHun(hun.data, hun.drafts, shared) : { readings: [], other: [], drafts: [] })
+/** @param {string} [char] */
+export const hunIndex = (char) => visibleHun(index, hun.draftsOnly, char)
+
+/** @param {import('./hun.js').Reading[]} drafts */
+function setDrafts(drafts) {
+  hun.drafts = drafts
+  if (!drafts.length) hun.draftsOnly = false
+  hun.storageError = false
+}
 
 export function refreshDrafts() {
   try {
-    hun.drafts = readDrafts()
-    hun.storageError = false
+    setDrafts(readDrafts())
   } catch { hun.storageError = true }
 }
 
@@ -46,15 +54,13 @@ export function updateDraft(row, discard = false, expected = row) {
   try {
     const drafts = readDrafts()
     if (!sameDraft(drafts.find(item => item.id === row.id), expected ?? undefined)) {
-      hun.drafts = drafts
-      hun.storageError = false
+      setDrafts(drafts)
       return false
     }
     const next = drafts.filter(item => item.id !== row.id)
     if (!discard) next.unshift(draftOf(row))
     localStorage.setItem(KEY, JSON.stringify(next))
-    hun.drafts = next
-    hun.storageError = false
+    setDrafts(next)
     return true
   } catch {
     hun.storageError = true
@@ -64,9 +70,7 @@ export function updateDraft(row, discard = false, expected = row) {
 
 /** @param {string} char @param {import('./hun.js').DisplayRow} [row] */
 export function editHun(char, row) {
-  const editor = row ? draftOf(row) : { id: '', char, dialect: '', reading: '', source: '' }
-  if (row?.unclassified) editor.source = ''
-  editor.base = row?.draft ? row.base ?? 0 : pageRoom().current('hun-' + editor.id)?.rev ?? 0
+  const revision = row && pageRoom().current('hun-' + row.id)?.rev
   hun.shared = false
-  hun.editor = editor
+  hun.editor = readingForEdit(char, row, revision ?? 0)
 }

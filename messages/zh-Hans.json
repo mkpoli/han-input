@@ -216,6 +216,7 @@
   "hun.draft": "本地草稿",
   "hun.drafts": "我的草稿",
   "hun.remove": "舍弃草稿",
+  "hun.replaceDraft": "要用这些更改替换此设备上的现有草稿吗？",
   "hun.confirm": "要舍弃这份本地草稿吗？",
   "hun.share": "在GitHub提出建议",
   "hun.cancel": "取消",
