@@ -197,6 +197,13 @@ if (existsSync(hanVariantBlocks)) {
   rmSync(dest, { recursive: true, force: true })
   cpSync(hanVariantBlocks, dest, { recursive: true })
 }
+const hanVariantDataDir = join(import.meta.dirname, '..', 'node_modules', 'han-variants', 'data')
+if (existsSync(join(hanVariantDataDir, 'components.tsv')) && existsSync(join(hanVariantDataDir, 'layouts.tsv'))) {
+  const metaDest = join(OUT, 'variants-meta')
+  mkdirSync(metaDest, { recursive: true })
+  writeFileSync(join(metaDest, 'components.tsv.gz'), gz(readFileSync(join(hanVariantDataDir, 'components.tsv'), 'utf8')))
+  writeFileSync(join(metaDest, 'layouts.tsv.gz'), gz(readFileSync(join(hanVariantDataDir, 'layouts.tsv'), 'utf8')))
+}
 
 // Modern kana come among the commonest characters, and hentaigana, Nüshu and Small Seal after every block of Han.
 const derivedRows = [...derived].map(char => [char, (/[\u3040-\u30FF]/.test(char) ? 5 : 70) * 1e7, 0, ''])

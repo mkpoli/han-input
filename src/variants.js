@@ -1,5 +1,6 @@
 // Spellings that name the same part. IWDS groups the forms a source may write for one component;
 // the search tries each of them so a character is not lost to the spelling a source happened to use.
+import { deriveIdsVariants } from 'han-variants/derive'
 
 /** @typedef {{ component: string, group: string }} ComponentVariant */
 /** @typedef {{ char: string, relation: string, source: string, group?: string }} CharacterVariant */
@@ -87,3 +88,30 @@ export function mergeHanVariants(base, links) {
 
 /** Parts that resemble this one without being it. @param {string} part @param {Variants} variants @returns {ComponentVariant[]} */
 export const fuzzyComponents = (part, variants) => variants.fuzzy?.[part] ?? []
+
+/**
+ * Derive 1-step structural 異寫字 variants from a character's attested IDS writings.
+ * Excludes attested writings and any attested IDS variant targets (`excludeIds`) to preserve source fidelity.
+ * @param {readonly string[]} notations
+ * @param {import('han-variants/derive').ComponentIndex} componentIndex
+ * @param {readonly import('han-variants/components').LayoutAlternation[]} layouts
+ * @param {number} [limit]
+ * @param {readonly string[]} [excludeIds]
+ * @returns {import('han-variants/derive').DerivedVariant[]}
+ */
+export function deriveFromWritings(notations, componentIndex, layouts, limit = 12, excludeIds = []) {
+  const attested = new Set(notations.map(n => n.trim()).filter(Boolean))
+  const excluded = new Set([...attested, ...excludeIds.map(n => n.trim()).filter(Boolean)])
+  /** @type {Map<string, import('han-variants/derive').DerivedVariant>} */
+  const best = new Map()
+  for (const ids of [...attested].slice(0, 3)) {
+    for (const candidate of deriveIdsVariants(ids, componentIndex, layouts, limit + excluded.size)) {
+      if (excluded.has(candidate.ids)) continue
+      const prev = best.get(candidate.ids)
+      if (!prev || candidate.count > prev.count) best.set(candidate.ids, candidate)
+    }
+  }
+  return [...best.values()]
+    .sort((a, b) => b.count - a.count || a.ids.localeCompare(b.ids))
+    .slice(0, limit)
+}

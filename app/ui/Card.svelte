@@ -5,7 +5,7 @@
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
   import { tick } from 'svelte'
-  import { codesOf, descriptionsOf, loadHanVariants, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
+  import { codesOf, deriveStructuralVariants, descriptionsOf, loadHanVariants, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
@@ -119,6 +119,8 @@
   let writings = $state([])
   /** @type {import('../../src/variants.js').CharacterVariant[]} */
   let variants = $state([])
+  /** @type {import('han-variants/derive').DerivedVariant[]} */
+  let derivedVariants = $state([])
   /** @type {import('../lib/notation.js').Components} */
   let components = $state({ numbers: {}, entities: {} })
   /** @type {import('../lib/rcc.js').RccMatch[]} */
@@ -149,14 +151,26 @@
     codes = new Map()
     writings = []
     variants = []
+    derivedVariants = []
     readings = []
     if (!at) return
     loadVarieties('low').then(list => { if (at === char) varieties = list })
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
-    descriptionsOf(at).then(found => { if (at === char) writings = found })
-    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), loadHanVariants(at)]).then(([found, hanLinks]) => {
+    const writingsReq = descriptionsOf(at).then(found => {
+      if (at === char) writings = found
+      return found
+    }).catch(() => [])
+    const hanLinksReq = loadHanVariants(at)
+    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), hanLinksReq]).then(([found, hanLinks]) => {
       if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+    }).catch(() => {})
+    Promise.all([writingsReq, hanLinksReq]).then(([found, hanLinks]) => {
+      if (at !== char || !found.length) return
+      const attestedIds = hanLinks.filter(link => link.kind === 'ids').map(link => link.target)
+      return deriveStructuralVariants(found.map(row => row.notation), 12, attestedIds).then(derived => {
+        if (at === char) derivedVariants = derived
+      })
     }).catch(() => {})
   })
   $effect(() => {
@@ -331,6 +345,19 @@
             </div>
           {/each}
         </dl>
+        {#if derivedVariants.length}
+          <details class="derived-writing">
+            <summary class="ui-label">{t('card.derivedVariants')} <span class="ui-count">{derivedVariants.length}</span></summary>
+            <dl class="writing">
+              {#each derivedVariants as row (row.ids)}
+                <div class="row">
+                  <dt class="seq" lang="und-Hani">{@render draw(pieces(row.ids, components))}</dt>
+                  <dd><span class="tag derived-rule" title={`${row.from} → ${row.to} (${row.count})`}>{row.from}→{row.to}</span></dd>
+                </div>
+              {/each}
+            </dl>
+          </details>
+        {/if}
       </section>
     {/if}
 
@@ -449,6 +476,13 @@
   .writing .seq{font-size:18px;line-height:1.3;overflow-wrap:anywhere;font-family:var(--ui-font-script)}
   .writing .mark{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-color:var(--ui-color-accent);color:var(--ui-color-accent);cursor:help}
   .writing .pua{font-family:'IDS Numbered','Han Ext',serif}
+  .derived-writing{margin-top:var(--ui-space-xs)}
+  .derived-writing summary{cursor:pointer;list-style:none}
+  .derived-writing summary::-webkit-details-marker{display:none}
+  .derived-writing summary::before{content:'▸ ';font-size:11px;color:var(--ui-color-ink-soft)}
+  .derived-writing[open] summary::before{content:'▾ '}
+  .derived-writing .writing{margin-top:var(--ui-space-xs)}
+  .derived-rule{border-style:dashed}
   .regions{margin-inline-end:4px;padding:0 4px;border-radius:2px;font-size:10px;letter-spacing:.08em;color:var(--ui-color-ink-soft);background:var(--ui-color-canvas);cursor:help}
   .code{color:inherit;text-decoration:none}
   .code:hover{text-decoration:underline}
