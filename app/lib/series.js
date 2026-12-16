@@ -1,13 +1,11 @@
-import { tables as inferenceTables, languages as inferenceLanguages, readingLanguages } from '../../src/role-source.js'
+import { tables, languages, readingLanguages } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
 const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
 export const traditions = /** @type {const} */ ([...defaultTraditions,'bouyei'])
-// Bouyei readings supply comparison evidence only.
-export const tables = {...inferenceTables, bouyei:['bouyei']}
-const languages = {...inferenceLanguages, bouyei:'pcc'}
+export { tables }
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */

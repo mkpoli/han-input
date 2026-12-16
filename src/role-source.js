@@ -11,10 +11,12 @@ export const ROLE_SOURCE = {
 export const tables = {
   zhuang: ['sawndip', 'sawndip-wiktionary'],
   nom: ['nom-standard', 'nom-wiktionary'],
+  bouyei: ['bouyei'],
 }
-export const languages = { zhuang:'za', nom:'vi' }
+export const languages = { zhuang:'za', nom:'vi', bouyei:'pcc' }
 
 export const readingLanguages = new Map([
   ...tables.zhuang.map(id => /** @type {const} */ ([id, languages.zhuang])),
   ...tables.nom.map(id => /** @type {const} */ ([id, languages.nom])),
+  ...tables.bouyei.map(id => /** @type {const} */ ([id, languages.bouyei])),
 ])

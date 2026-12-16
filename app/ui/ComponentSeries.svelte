@@ -1,6 +1,6 @@
 <script>
   import { readingLanguages } from '../../src/role-source.js'
-  import { componentLabel, traditionLabel } from '../lib/role-labels.js'
+  import { componentLabel, evidenceLabel, traditionLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -82,7 +82,7 @@
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
               <span class="details">
                 <span class="ui-mono">{entry.code}</span>
-                <span class="ui-hint">{t(language === 'za' ? 'roles.fromZhuang' : language === 'vi' ? 'roles.fromNom' : member.inferred ? 'roles.inferred' : 'roles.listed')}</span>
+                <span class="ui-hint">{evidenceLabel(language, member.inferred)}</span>
                 {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
               </span>
             </button>

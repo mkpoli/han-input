@@ -166,6 +166,33 @@ describe('Unicode component roles', () => {
     expect(unicodeCandidates([row.slice(0,7)],[])[0].composition.match).toBeUndefined()
   })
 
+  test('Bouyei evidence preserves tone and distinguishes matches from other readings', () => {
+    const ids = new Map([['𪫦',[{text:'⿰忄左'}]]])
+    const fields = new Map([['kRSUnicode',new Map([['𪫦','61.5'],['忄','61.0']])]])
+    const infer = () => componentPairs(fields,ids,new Map()).get('𪫦')
+    indexRoleReadings(fields,'bouyei',new Map([['𪫦',['sog']],['左',['soc','souc']]]))
+    expect(infer()).toBeUndefined()
+    indexRoleReadings(fields,'bouyei',new Map([['𪫦',['soc','sog','souc']],['左',['soc','souc']]]))
+    const pair = infer()
+    expect(pair).toMatchObject({semantic:'忄',phonetic:'左',evidence:'bouyei'})
+    const row = roleRow(fields,pair)
+    expect(row.slice(5)).toEqual(['pcc','soc sog souc','soc souc'])
+    const [entry] = unicodeCandidates([row],[])
+    expect(entry.composition.parts.every(p => p.inferred)).toBe(true)
+    expect(entry.composition.match).toBe('soc souc')
+  })
+
+  test('Sawndip takes priority over an exact Bouyei match regardless of load order', () => {
+    const fields = new Map([['kRSUnicode',new Map([['𱪦','86.3'],['火','86.0']])]])
+    const ids = new Map([['𱪦',[{text:'⿰火千'}]]])
+    const infer = () => componentPairs(fields,ids,new Map()).get('𱪦')
+    indexRoleReadings(fields,'bouyei',new Map([['𱪦',['xianl']],['千',['xianl']]]))
+    expect(infer().evidence).toBe('bouyei')
+    indexRoleReadings(fields,'sawndip',new Map([['𱪦',['cied','cieg','cien']],['千',['cien']]]))
+    expect(infer().evidence).toBe('sawndip')
+    expect(roleRow(fields,infer()).at(-1)).toBe('cien')
+  })
+
   test('local readings neither override established roles nor break ties in conflicting descriptions', () => {
     const data = fields('kMandarin','qīng','qīng')
     const entries = new Map([['清',[{text:'⿰氵青'},{text:'⿰氵靑'}]]])

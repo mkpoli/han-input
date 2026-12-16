@@ -88,7 +88,7 @@ describe('phonetic series across writing traditions', () => {
     expect(groups.count).toBe(1)
   })
 
-  test('excludes only the role assignments based on the four comparison tables', () => {
+  test('excludes only the role assignments based on comparison tables', () => {
     const filters = seriesFilters('zhuang nom shared-chars inferred no-table-inference 聲旁:北 形旁:扌')
     expect(filters.excludeTableInferences).toBe(true)
     expect(seriesFilters(seriesQuery(filters))).toEqual(filters)
@@ -180,6 +180,22 @@ describe('Bouyei in phonetic series', () => {
     const filters = seriesFilters(query)
     return roleGroups(seriesEntries(source,filters,indexes),clues,filters.evidence,{...filters,byCharacter:true})
   }
+
+  test('excludes Bouyei inferences while retaining readings for independent analyses', () => {
+    const [candidate] = unicodeCandidates([['𪫦','忄','左','bouyei','⿰忄左','pcc','soc sog souc','soc souc']],[])
+    const indexes = {...readings,bouyei:new Map([...readings.bouyei,['𪫦',new Set(['soc','sog','souc'])]])}
+    const source = [...entries,candidate]
+    expect(compare('bouyei inferred',source,indexes).count).toBe(1)
+    expect(compare('bouyei listed',source,indexes).count).toBe(2)
+    expect(compare('bouyei no-table-inference',source,indexes)).toEqual(compare('bouyei'))
+    expect(compare('all no-table-inference',source,indexes)).toEqual(compare('all'))
+
+    const record = {...candidate,id:17,tags:['bouyei'],readings:[],composition:{...candidate.composition,evidence:undefined}}
+    const filtered = compare('bouyei no-table-inference',[candidate,record],indexes)
+    const member = filtered.series[0].buckets[0].members.get('𪫦')
+    expect(member.entry.id).toBe(17)
+    expect([...member.values]).toEqual(['soc','sog','souc'])
+  })
 
   test('keeps the original pair by default and round-trips every Bouyei selection', () => {
     expect(seriesFilters('').traditions).toEqual(['zhuang','nom'])

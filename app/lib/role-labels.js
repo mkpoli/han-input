@@ -30,3 +30,13 @@ export function traditionLabel(key) {
     case 'bouyei': return t('series.bouyei')
   }
 }
+
+/** @param {string | undefined} language @param {boolean} inferred */
+export function evidenceLabel(language, inferred) {
+  switch (language) {
+    case 'za': return t('roles.fromZhuang')
+    case 'vi': return t('roles.fromNom')
+    case 'pcc': return t('roles.fromBouyei')
+    default: return inferred ? t('roles.inferred') : t('roles.listed')
+  }
+}

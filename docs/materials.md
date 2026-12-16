@@ -198,13 +198,13 @@ Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Uniha
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone.
 
-When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
+When no candidate qualifies from these sources, the index checks the [Sawndip, Chữ Nôm and Bouyei reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
 below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
 and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
 The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
 cannot establish a pair on its own. An exact local match can qualify independently.
-Cards show the matching readings from the first supporting table, checking Sawndip before Chữ Nôm
-and each primary table before its Wiktionary supplement.
+Cards show the matching readings from the first supporting table, checking Sawndip, Chữ Nôm and Bouyei
+in that order, with each primary table before its Wiktionary supplement.
 A shared reading can reflect meaning or coincidence, so the result is marked as inferred.
 In the series view, a reading used to infer a role also appears in the comparison. It offers no independent
 confirmation of that role. Conflicting candidates from the primary sources remain unresolved.
@@ -228,7 +228,13 @@ and unencoded forms by catalogue record, preserving the readings of each traditi
 | Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16) | 布依字, 布依方塊字, bouyei |
 
 The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
-The index strips trailing dot-number suffixes from the source codes. Bouyei readings supply comparisons only.
+The index strips trailing dot-number suffixes from the source codes.
+
+In the [Bouyei series for 左](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E5%B7%A6&c=2AAE6),
+字統網 lists *soc*, *sog* and *souc* for 𪫦. Only *soc* and *souc* match 左.
+The assignment of 忄 as semantic and 左 as phonetic is inferred from those matches, the description ⿰忄左 and radical 61.
+The historical formation remains uncertain.
+
 The table also lists descriptions such as ⿰大声 under `heems.0` (NGWU YOH, personal communication, 2026-12-16, checked against 字統網).
 A description alone supplies no phonetic assignment, so these rows fall outside the encoded reading index.
 Catalogue readings labelled `pcc` or `布依語` appear together under Bouyei.
@@ -240,7 +246,7 @@ to Unicode. If a tagged record has no reading for the selected tradition, its ma
 Component assignments have separate evidence and can be inferred.
 
 The [comparison without table-based inferences](https://han.mkpo.li/series?q=zhuang+nom+shared-chars+no-table-inference)
-excludes assignments derived from the Sawndip and Chữ Nôm reading tables before matching characters or phonetic groups.
+excludes assignments derived from the Sawndip, Chữ Nôm and Bouyei reading tables before matching characters or phonetic groups.
 The same exclusion applies to the analysis linking two phonetic components.
 The tables still supply readings and tradition membership. Analyses from other sources remain eligible, including
 separate catalogue records for the same character.
