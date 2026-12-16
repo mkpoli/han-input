@@ -121,6 +121,62 @@ describe('Unicode component roles', () => {
     expect(componentPairs(new Map([['kMandarin',new Map([['清','qīng'],['青','qīng']])]]),ids,new Map()).size).toBe(0)
   })
 
+  test('resolves alternate radical spellings with an attested positional form in either source order', () => {
+    for (const [char,first,second,rs,key,reading,sound] of [
+      ['釔','⿰釒乙','⿰金乙','167.1','kMandarin','yǐ','yǐ'],
+      ['笂','⿱𥫗丸','⿱竹丸','118.3','kMandarin','wán','wán'],
+      ['訉','⿰訁凡','⿰言凡','149.3','kMandarin','fàn','fán'],
+      ['祃','⿰礻马','⿰示马','113.3','kMandarin','mà','mǎ'],
+      ['犠','⿰牜義','⿰牛義','93.13','kCantonese','ji6','ji6'],
+      ['糽','⿰糹丁','⿰糸丁','120.2','kHanyuPinyin','53361.040:zhěng,zhēng','10002.050:dīng,zhēng'],
+      ['飣','⿰飠丁','⿰𩙿丁','184.2','kMandarin','dìng','dīng'],
+      ['𫗒','⿰飠安','⿰食安','184.6','cns-zhuyin','ㄢ','ㄢ'],
+    ]) {
+      const [,semantic,phonetic] = [...first]
+      const radical = rs.split('.')[0]+'.0'
+      const fields = new Map([
+        ['kRSUnicode', new Map([[char,rs],[semantic,radical],[[...second][1],radical]])],
+        [key, new Map([[char,reading],[phonetic,sound]])],
+      ])
+      const resolve = (...texts) => componentPairs(fields,new Map([[char,texts.map(text=>({text}))]]),new Map()).get(char)
+      for (const rows of [[first,second],[second,first]]) {
+        expect(resolve(...rows)).toEqual({char,semantic,phonetic,ids:first,evidence:key})
+      }
+      expect(resolve(second)?.ids).toBe(second)
+      const pair = resolve(first,second)
+      const row = [char,pair.semantic,pair.phonetic,pair.evidence,pair.ids]
+      const clues = roleQuery('聲旁:'+phonetic)
+      const matches = unicodeCandidates([row],clues)
+      expect(roleGroups(matches,clues,'inferred').count).toBe(1)
+      expect(roleGroups(matches,clues,'listed').count).toBe(0)
+      expect(unicodeCandidates([row],roleQuery('形旁:'+[...second][1]))).toHaveLength(0)
+    }
+  })
+
+  test('requires the same position, operator and phonetic when combining different radical spellings', () => {
+    const fields = new Map([
+      ['kRSUnicode', new Map([['釔','167.1'],['釒','167.0'],['金','167.0'],['钅',"167'.0"]])],
+      ['kMandarin', new Map([['釔','yǐ'],['乙','yǐ'],['以','yǐ']])],
+    ])
+    const resolve = (...texts) => componentPairs(fields,new Map([['釔',texts.map(text=>({text}))]]),new Map()).get('釔')
+    for (const other of ['⿰乙金','⿱金乙','⿰钅乙','⿰金以']) {
+      expect(resolve('⿰釒乙',other)).toBeUndefined()
+      expect(resolve('⿰釒乙','⿰金乙',other)).toBeUndefined()
+    }
+    expect(resolve('⿱釒乙','⿱金乙')).toBeUndefined()
+    // Two layouts that already agree on both roles need no spelling resolution.
+    expect(resolve('⿰金乙','⿱金乙')).toMatchObject({semantic:'金',phonetic:'乙'})
+    fields.delete('kMandarin')
+    expect(resolve('⿰釒乙','⿰金乙')).toBeUndefined()
+
+    const food = new Map([
+      ['kRSUnicode',new Map([['飣','184.2'],['食','184.0'],['𩙿','184.0']])],
+      ['kMandarin',new Map([['飣','dìng'],['丁','dīng']])],
+    ])
+    const alternatives = new Map([['飣',[{text:'⿰食丁'},{text:'⿰𩙿丁'}]]])
+    expect(componentPairs(food,alternatives,new Map()).has('飣')).toBe(false)
+  })
+
   test('ambiguous pairs and unsupported descriptions stay unresolved', () => {
     const sources = fields('kMandarin','qīng','qīng')
     sources.get('kMandarin').set('靑','qīng')
