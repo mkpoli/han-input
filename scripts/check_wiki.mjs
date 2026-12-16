@@ -36,8 +36,14 @@ try {
   const a = await context.newPage()
   const b = await context.newPage()
   context.setDefaultTimeout(8000)
+  const hunPage = 'https://test.invalid/hun?c=4EBA'
+  await a.goto(hunPage)
+  await edit(a)
+  await save(a)
+  await b.goto(hunPage)
+  await b.getByRole('button', {name:/My drafts/}).click()
   for (const page of [a,b]) {
-    await page.goto('https://test.invalid/hun?c=4EBA')
+    await page.getByRole('button', {name:'Publish draft'}).waitFor()
     await edit(page)
     await editor(page).getByLabel('Meaning', {exact:true}).fill(page === a ? 'First draft' : 'Second draft')
   }
@@ -58,6 +64,7 @@ try {
   await save(b)
   release()
   await editor(a).waitFor({state:'hidden'})
+  await a.getByRole('button', {name:/My drafts/}).click()
   await a.locator('aside').getByText('Newer draft', {exact:true}).waitFor()
   assert.match(await a.evaluate(() => localStorage.getItem('han-input:hun:v1') ?? ''), /Newer draft/)
 

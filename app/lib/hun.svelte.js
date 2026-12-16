@@ -1,5 +1,5 @@
 import { pageRoom } from './wiki.svelte.js'
-import { draftOf, indexHun, loadHun, parseDrafts, readingForEdit, sameDraft, visibleHun } from './hun.js'
+import { draftOf, indexHun, loadHun, mergeDrafts, parseDrafts, readingForEdit, sameDraft, visibleHun } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
 
@@ -65,6 +65,23 @@ export function updateDraft(row, discard = false, expected = row) {
   } catch {
     hun.storageError = true
     return false
+  }
+}
+
+/** @param {import('./hun.js').Reading[]} incoming
+ * @param {boolean | ReadonlyMap<string, import('./hun.js').Reading>} [overwrite] */
+export function importDrafts(incoming, overwrite = false) {
+  try {
+    const current = readDrafts()
+    const merged = mergeDrafts(current, incoming, overwrite)
+    if (merged.added || merged.replaced) {
+      localStorage.setItem(KEY, JSON.stringify(merged.drafts))
+    }
+    setDrafts(merged.drafts)
+    return { ok: true, ...merged }
+  } catch {
+    hun.storageError = true
+    return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
   }
 }
 

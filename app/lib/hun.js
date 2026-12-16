@@ -28,6 +28,10 @@ export function loadHun() {
 
 export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan', 'original', 'position', 'gloss', 'example', 'source'])
 
+const catalogueById = new Map(catalogue.map(row => [row.id, row]))
+/** @type {WeakMap<Hun, Set<string>>} */
+const dictionaryIds = new WeakMap()
+
 /** Only explicit, single-character 本字 candidates can supply a historical position.
  * @param {Pick<Reading, 'original' | 'position'>} row */
 export function positionCharacters(row) {
@@ -57,7 +61,7 @@ export function validDraft(value) {
 export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const assigned = new Set()
-  const published = new Map(catalogue.map(row => [row.id, row]))
+  const published = new Map(catalogueById)
   const community = new Map(shared.map(row => [row.id, row]))
   for (const row of shared) published.set(row.id, attributedReading(row))
   /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
@@ -134,7 +138,7 @@ export function draftOf(row) {
     if (value) draft[key] = value
   }
   // Derive links from published text, never from browser storage.
-  const published = catalogue.find(item => item.id === row.id)
+  const published = catalogueById.get(row.id)
   return {
     ...draft,
     url: published?.source === draft.source ? published.url : undefined,
@@ -146,7 +150,7 @@ export function draftOf(row) {
  * still match. All external links come from the catalogue.
  * @param {Reading} row @returns {Reading} */
 export function attributedReading(row) {
-  const original = catalogue.find(item => item.id === row.id)
+  const original = catalogueById.get(row.id)
   const next = draftOf(row)
   if (original?.proposed && original.char === next.char && original.dialect === next.dialect
     && original.reading === next.reading && original.original === next.original && original.loan === next.loan) {
@@ -193,10 +197,192 @@ export function sharedDraft(hash, data) {
 function portableDraft(row, data) {
   if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
     || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
-  const original = catalogue.find(item => item.id === row.id)
-  const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
-  if (!original && !dictionary && !row.id.startsWith('local-')) return null
-  return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
+  const original = catalogueById.get(row.id)
+  let reference = original?.reference
+  if (!original && !row.id.startsWith('local-')) {
+    if (!row.id.startsWith('moe-')) return null
+    let ids = dictionaryIds.get(data)
+    if (!ids) {
+      ids = new Set(data.rows.map(item => item.id))
+      dictionaryIds.set(data, ids)
+    }
+    reference = row.id.slice(4)
+    if (!ids.has(reference)) return null
+  }
+  return draftOf({ ...row, reference })
+}
+
+export const DRAFT_EXPORT_FORMAT = 'han-input:hun-drafts:v1'
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024
+export const MAX_IMPORT_DRAFTS = 2000
+const maxParts = 32
+const maxTotalBytes = 16 * 1024 * 1024
+
+const utf8 = new TextEncoder()
+
+/** Serialize portable local drafts into one or more importable JSON backups.
+ * @param {Reading[]} drafts @param {Hun} data @param {string} [exportedAt]
+ * @param {{ maxDrafts?: number, maxBytes?: number }} [limits]
+ */
+export function exportDrafts(drafts, data, exportedAt = new Date().toISOString(), limits = {}) {
+  const maxDrafts = limits.maxDrafts ?? MAX_IMPORT_DRAFTS
+  const maxBytes = limits.maxBytes ?? MAX_IMPORT_BYTES
+  if (maxDrafts < 1 || maxBytes < 1) return null
+  /** @type {Map<string, Reading>} */
+  const byId = new Map()
+  for (const row of drafts) {
+    const draft = portableDraft(row, data)
+    if (draft && !byId.has(draft.id)) byId.set(draft.id, draft)
+  }
+  if (!byId.size) return null
+  const list = [...byId.values()].map(draft => {
+    /** @type {Record<string, unknown>} */
+    const entry = { id: draft.id }
+    if (draft.base !== undefined) entry.base = draft.base
+    for (const key of fields) {
+      if (draft[key] !== undefined) entry[key] = draft[key]
+    }
+    return entry
+  })
+  // Reserve enough digits for the part numbers even with one row per file.
+  const header = { format: DRAFT_EXPORT_FORMAT, exportedAt }
+  const overhead = utf8.encode(JSON.stringify({ ...header, part: list.length, parts: list.length, drafts: [] })).length
+  /** @type {Record<string, unknown>[][]} */
+  const batches = []
+  /** @type {Record<string, unknown>[]} */
+  let batch = []
+  let bytes = overhead
+  for (const entry of list) {
+    const size = utf8.encode(JSON.stringify(entry)).length
+    if (overhead + size > maxBytes) return null
+    if (batch.length >= maxDrafts || (batch.length && bytes + 1 + size > maxBytes)) {
+      batches.push(batch)
+      batch = []
+      bytes = overhead
+    }
+    bytes += size + (batch.length ? 1 : 0)
+    batch.push(entry)
+  }
+  batches.push(batch)
+  const files = batches.map((drafts, index) => ({
+    count: drafts.length,
+    json: JSON.stringify({ ...header, part: index + 1, parts: batches.length, drafts }),
+  }))
+  return { count: list.length, skipped: drafts.length - list.length, files }
+}
+
+/** @param {string} raw @param {Hun} data */
+export function parseImportedDrafts(raw, data) {
+  if (typeof raw !== 'string' || utf8.encode(raw).length > MAX_IMPORT_BYTES) return null
+  let parsed
+  try { parsed = JSON.parse(raw) } catch { return null }
+  const backup = parsed?.format === DRAFT_EXPORT_FORMAT
+  const rows = backup ? parsed.drafts : parsed
+  if (!Array.isArray(rows) || rows.length > MAX_IMPORT_DRAFTS) return null
+  /** @type {number} */
+  const part = backup ? parsed.part ?? 1 : 1
+  /** @type {number} */
+  const parts = backup ? parsed.parts ?? 1 : 1
+  /** @type {string} */
+  const exportedAt = backup ? parsed.exportedAt ?? '' : ''
+  if (!Number.isSafeInteger(part) || part < 1 || !Number.isSafeInteger(parts) || parts < part || parts > 100000 ||
+      typeof exportedAt !== 'string' || exportedAt.length > 64 || (parts > 1 && !exportedAt)) return null
+  /** @type {Map<string, Reading>} */
+  const byId = new Map()
+  for (const row of rows) {
+    const draft = portableDraft(row, data)
+    if (!draft) continue
+    const other = byId.get(draft.id)
+    if (other && !sameDraft(other, draft)) return null
+    byId.set(draft.id, draft)
+  }
+  return { part, parts, exportedAt, drafts: [...byId.values()], skipped: rows.length - byId.size }
+}
+
+/** Validate every selected file before asking to replace any local draft.
+ * File pickers may return the parts in a different order from the export.
+ * @param {File[]} files @param {Hun} data */
+export async function readDraftFiles(files, data) {
+  if (files.length > maxParts || files.reduce((sum, file) => sum + file.size, 0) > maxTotalBytes) return 'limit'
+  if (!files.length || files.some(file => file.size > MAX_IMPORT_BYTES)) return null
+  const parts = []
+  for (const file of files) {
+    const part = parseImportedDrafts(await file.text(), data)
+    if (!part || (!part.drafts.length && !part.skipped)) return null
+    parts.push(part)
+  }
+  // Keep each export together even when several backups are selected.
+  parts.sort((a, b) => a.exportedAt.localeCompare(b.exportedAt) || a.part - b.part)
+  /** @type {Map<string, Reading>} */
+  const drafts = new Map()
+  let skipped = 0
+  let total = 0
+  let count = 0
+  /** @type {typeof parts[number] | undefined} */
+  let previous
+  for (const part of parts) {
+    const prior = previous
+    const sameExport = prior && part.parts > 1 && part.exportedAt === prior.exportedAt
+    if (sameExport && prior.parts !== part.parts) return null
+    if (sameExport && prior.part === part.part) {
+      if (prior.drafts.length !== part.drafts.length ||
+          part.drafts.some((draft, i) => !sameDraft(draft, prior.drafts[i]))) return 'conflict'
+    } else {
+      if (!sameExport) total += part.parts
+      count++
+    }
+    previous = part
+    skipped += part.skipped
+    for (const draft of part.drafts) {
+      const other = drafts.get(draft.id)
+      if (!other) drafts.set(draft.id, draft)
+      else if (sameDraft(other, draft)) skipped++
+      else return 'conflict'
+    }
+  }
+  return { drafts: [...drafts.values()], skipped, count, total }
+}
+
+/** Merge imported drafts into existing local drafts.
+ * When `overwrite` is a Map of id -> confirmed local draft, only conflicts
+ * whose current local value still matches the confirmed snapshot are replaced.
+ * @param {Reading[]} existing @param {Reading[]} incoming
+ * @param {boolean | ReadonlyMap<string, Reading>} [overwrite]
+ */
+export function mergeDrafts(existing, incoming, overwrite = false) {
+  const existingById = new Map(existing.map(row => [row.id, row]))
+  /** @type {Reading[]} */
+  const addedRows = []
+  /** @type {Reading[]} */
+  const conflicting = []
+  /** @type {Map<string, Reading>} */
+  const replacements = new Map()
+  let added = 0
+  let replaced = 0
+  let unchanged = 0
+  let conflicts = 0
+  for (const row of incoming) {
+    const current = existingById.get(row.id)
+    if (!current) {
+      addedRows.push(draftOf(row))
+      added++
+    } else if (sameDraft(current, row)) {
+      unchanged++
+    } else {
+      conflicts++
+      conflicting.push(current)
+      const allowed = overwrite === true || (overwrite instanceof Map && sameDraft(current, overwrite.get(row.id)))
+      if (allowed) {
+        replacements.set(row.id, draftOf(row))
+        replaced++
+      }
+    }
+  }
+  const drafts = [
+    ...existing.map(row => replacements.get(row.id) ?? row),
+    ...addedRows,
+  ]
+  return { drafts, added, replaced, unchanged, conflicts, conflicting }
 }
 
 /** @param {Reading} row */

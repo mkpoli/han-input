@@ -5,8 +5,8 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
-  import { searchHun, sharedDraft } from '../lib/hun.js'
-  import { editHun, hun, hunIndex, refreshDrafts, startHun } from '../lib/hun.svelte.js'
+  import { exportDrafts, mergeDrafts, readDraftFiles, searchHun, sharedDraft } from '../lib/hun.js'
+  import { editHun, hun, hunIndex, importDrafts, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
   import { gridNavigation } from '../ui/grid.js'
@@ -26,7 +26,9 @@
 
   let grid = $state(/** @type {HTMLDivElement | null} */ (null))
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
+  let importInput = $state(/** @type {HTMLInputElement | null} */ (null))
 
+  let importing = $state(false)
   let pendingLink = $state('')
   function readLink() {
     if (!location.hash.startsWith('#draft=')) return
@@ -74,6 +76,68 @@
     if (ui.sheet) open(char, { replace: true })
     else choose(char)
   }
+
+  /** @typedef {NonNullable<ReturnType<typeof exportDrafts>>} Backup */
+  let backup = $state.raw(/** @type {{ drafts: typeof hun.drafts, result: Backup } | null} */ (null))
+  const parts = $derived(backup?.drafts === hun.drafts ? backup.result : null)
+
+  /** @param {number} count */
+  const skippedLabel = count => count ? ' · ' + t('hun.importSkipped', { count }) : ''
+
+  /** @param {Backup} result @param {number} index */
+  function downloadPart(result, index) {
+    const file = result.files[index]
+    const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = result.files.length > 1 ? `han-input-drafts-${index + 1}.json` : 'han-input-drafts.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+    say(t('hun.exported', { count: file.count }) + skippedLabel(result.skipped))
+  }
+
+  function exportAllDrafts() {
+    if (!hun.data || !hun.drafts.length) return
+    const result = exportDrafts(hun.drafts, hun.data)
+    if (!result) { say(t('hun.importSkipped', { count: hun.drafts.length })); return }
+    if (result.files.length === 1) downloadPart(result, 0)
+    else backup = { drafts: hun.drafts, result }
+  }
+
+  /** @param {Event} event */
+  async function handleImportFile(event) {
+    const input = /** @type {HTMLInputElement} */ (event.currentTarget)
+    const files = Array.from(input.files ?? [])
+    input.value = ''
+    if (!files.length || !hun.data || importing) return
+    importing = true
+    const parsed = await readDraftFiles(files, hun.data).catch(() => null)
+    importing = false
+    if (!input.isConnected) return
+    if (parsed === 'limit') { say(t('hun.importLimit')); return }
+    if (parsed === 'conflict') { say(t('hun.importConflict')); return }
+    if (!parsed) { say(t('hun.importInvalid')); return }
+    if (!parsed.drafts.length) { say(t('hun.importSkipped', { count: parsed.skipped })); return }
+    refreshDrafts()
+    const preview = mergeDrafts(hun.drafts, parsed.drafts, false)
+    if (preview.conflicts && !confirm(t('hun.importReplace', { count: preview.conflicts }))) return
+    const replace = new Map(preview.conflicting.map(row => [row.id, row]))
+    const result = importDrafts(parsed.drafts, replace)
+    if (!result.ok) { say(t('hun.storage')); return }
+    const importedCount = result.added + result.replaced
+    const skipped = parsed.skipped + result.conflicts - result.replaced
+    const partial = parsed.count < parsed.total
+      ? ' · ' + t('hun.importPartial', { count: parsed.count, total: parsed.total }) : ''
+    if (importedCount > 0) {
+      if (route.q) setQuery('')
+      hun.draftsOnly = true
+      dialect = ''
+      withOtherForms = false
+      resetLimits()
+    }
+    const summary = importedCount ? t('hun.imported', { count: importedCount }) : t('hun.importNone')
+    say(summary + skippedLabel(skipped) + partial)
+  }
 </script>
 
 <svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
@@ -96,12 +160,23 @@
         {#each dialects as name}<option>{name}</option>{/each}
       </select>
       <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={resetLimits} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
-      {#if hun.drafts.length || hun.draftsOnly}
-        <div class="versions">
-          <button type="button" class="ui-button" aria-pressed={!hun.draftsOnly} onclick={() => selectView(false)}>{t('wiki.latest')}</button>
-          <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
-        </div>
-      {/if}
+      <div class="draft-actions">
+        {#if hun.drafts.length || hun.draftsOnly}
+          <div class="versions">
+            <button type="button" class="ui-button" aria-pressed={!hun.draftsOnly} onclick={() => selectView(false)}>{t('wiki.latest')}</button>
+            <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
+          </div>
+        {/if}
+        {#if parts}
+          {#each parts.files as _, i}
+            <button type="button" class="ui-button" onclick={() => parts && downloadPart(parts, i)}>{t('hun.exportDrafts')} · {i + 1}/{parts.files.length}</button>
+          {/each}
+        {:else if hun.drafts.length}
+          <button type="button" class="ui-button" onclick={exportAllDrafts}>{t('hun.exportDrafts')}</button>
+        {/if}
+        <button type="button" class="ui-button" disabled={importing} onclick={() => importInput?.click()}>{t('hun.importDrafts')}</button>
+        <input bind:this={importInput} hidden type="file" multiple accept="application/json,.json" onchange={handleImportFile} />
+      </div>
     </div>
     {#if entries.length}
       <section class="ui-section">
@@ -159,6 +234,7 @@
 
 <style>
   .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .draft-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm)}
   .versions{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
   .versions [aria-pressed="true"]{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .search{flex:1 1 220px}
