@@ -394,6 +394,7 @@
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "Unicode",
   "variant.source.rcc": "珍字集览（RCC）",
+  "variant.source.moedict-variants": "台湾教育部《异体字字典》",
   "variant.source.glyphwiki": "GlyphWiki",
   "variant.source.cbeta": "CBETA缺字",
   "variant.source.tongyong-guifan": "通用规范汉字表",
