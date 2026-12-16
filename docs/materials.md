@@ -187,8 +187,18 @@ so `形旁:釒` finds this pair and `形旁:金` excludes it.
 
 Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (Unicode, Inc., 2026)
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
-Mandarin and Cantonese comparisons ignore tone. Coincidental matches are possible, and ambiguous pairs
-or descriptions without enough evidence remain unassigned.
+Mandarin and Cantonese comparisons ignore tone.
+
+When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-and-chữ-nôm)
+below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
+and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
+The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
+cannot establish a pair on its own. An exact local match can qualify independently.
+Cards show the matching readings from the first supporting table, checking Sawndip before Chữ Nôm
+and each primary table before its Wiktionary supplement.
+A shared reading can reflect meaning or coincidence, so the result is marked as inferred.
+In the series view, a reading used to infer a role also appears in the comparison. It offers no independent
+confirmation of that role. Conflicting candidates from the primary sources remain unresolved.
 
 ### Comparing Zhuang and Chữ Nôm
 

@@ -429,6 +429,8 @@
   "roles.semantic": "形旁",
   "roles.symbol": "符号",
   "roles.inferred": "推定",
+  "roles.fromZhuang": "依壮字读音推定",
+  "roles.fromNom": "依喃字读音推定",
   "roles.listed": "明示",
   "roles.all": "全部",
   "roles.layer": "读音层次",

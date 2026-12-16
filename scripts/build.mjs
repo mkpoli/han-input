@@ -1,5 +1,5 @@
 // Builds app/public/data from the pinned sources in cache/.
-//   roles.tsv.gz     character, semantic part, phonetic part, evidence, IDS, language, readings
+//   roles.tsv.gz     character, semantic part, phonetic part, evidence, IDS, language, readings, optional local matches
 //   s/<id>.tsv.gz    one method: code, tab, its characters
 //   c/<bucket>.gz    every code of every method, by its first two folded characters
 //   x/<plane>.gz     every code of every character, by code point: character, method, then one code per column
@@ -22,7 +22,7 @@ import { charBucket, codeBucket, fold, inScope, isHan, partBucket, pinyinDigits,
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
 import { IDS_SOURCES, components, partsOf, readDescriptions, runsOf } from './sources/ids.mjs'
-import { roleRows } from './sources/roles.mjs'
+import { indexRoleReadings, roleRows } from './sources/roles.mjs'
 import { allMethods } from './sources/index.mjs'
 import { meaningWords } from './sources/meaning.mjs'
 import { rhymeTable } from './sources/qieyun.mjs'
@@ -109,6 +109,7 @@ for (const method of methods) {
       list.push(code)
     }
   }
+  indexRoleReadings(fields, method.id, perChar)
   for (const [char, list] of perChar) chars.add(charBucket(char), `${char}\t${method.id}\t${list.join('\t')}`)
   manifest.push({
     id: method.id, family: method.family, names: { ...method.names, hans: method.names.hans ?? (method.names.zh ? toHans(method.names.zh) : undefined) }, keys: method.keys, about: method.about,
@@ -129,8 +130,8 @@ const rank = new Map(ranked.map(([char,n]) => [char,n]))
 const pairs = await roleRows(fields, descriptions)
 pairs.sort(([a],[b]) => (rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity))
 console.log('component roles', pairs.length)
-for (const [char, semantic, phonetic, source, ids] of pairs) {
-  chars.add(charBucket(char), [char, ':roles', semantic, phonetic, source, ids].join('\t'))
+for (const [char, semantic, phonetic, source, ids,,, match] of pairs) {
+  chars.add(charBucket(char), [char, ':roles', semantic, phonetic, source, ids, ...(match ? [match] : [])].join('\t'))
 }
 writeFileSync(join(OUT, 'roles.tsv.gz'), gz(pairs.map(row => row.join('\t')).join('\n')))
 chars.flush()
