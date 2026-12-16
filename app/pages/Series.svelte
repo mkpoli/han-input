@@ -111,7 +111,7 @@
       <span class="ui-label">{t('nav.traditions')}</span>
       <div class="ui-chip-row">
         <button type="button" class="ui-chip" aria-pressed={!filters.traditions.length}
-          onclick={() => update({traditions:[]})}>{t('roles.all')}</button>
+          onclick={() => update({traditions:[]})}>{t('find.showAllChars')}</button>
         {#each traditions as key}
           {@const active = filters.traditions.includes(key)}
           <button type="button" class="ui-chip" aria-pressed={active}
