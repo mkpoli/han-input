@@ -358,11 +358,19 @@ SOURCES = [
     },
     {
         "id": "qingshigao-481",
-        "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・朱駿聲）",
+        "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・桂馥・朱駿聲）",
         "author": "趙爾巽・繆荃孫等",
         "year": 1928,
         "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481",
-        "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。",
+        "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、桂馥「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。",
+    },
+    {
+        "id": "qingshigao-482",
+        "title": "《清史稿》卷四百八十二〈儒林三〉（王筠）",
+        "author": "趙爾巽・繆荃孫等",
+        "year": 1928,
+        "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7482",
+        "note": "載王筠評桂馥、段玉裁《說文》二家得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。",
     },
     {
         "id": "siku-zongmu-42",
@@ -609,8 +617,10 @@ BOOKS = [
     {"id": "zihuibu", "title": "字彙補", "year": 1666, "period": "Qing", "family": "ming-qing", "author": "吳任臣"},
     {"id": "kangxi", "title": "康熙字典", "year": 1716, "period": "Qing", "family": "ming-qing", "author": "張玉書・陳廷敬等"},
     {"id": "guangya-shuzheng", "title": "廣雅疏證", "year": 1796, "period": "Qing", "family": "ming-qing", "author": "王念孫"},
+    {"id": "shuowen-yizheng", "title": "說文解字義證", "alt": ["說文義證"], "year": 1805, "period": "Qing", "family": "ming-qing", "author": "桂馥"},
     {"id": "shuowen-duanzhu", "title": "說文解字注", "alt": ["段注說文", "說文段注"], "year": 1815, "period": "Qing", "family": "ming-qing", "author": "段玉裁"},
     {"id": "shuowen-tongxun-dingsheng", "title": "說文通訓定聲", "year": 1833, "period": "Qing", "family": "ming-qing", "author": "朱駿聲"},
+    {"id": "shuowen-judou", "title": "說文句讀", "alt": ["說文解字句讀"], "year": 1850, "period": "Qing", "family": "ming-qing", "author": "王筠"},
 
     # Ming Haipian lineage (Oiwamoto 2004: 4 families)
     {"id": "haipian-tradition", "title": "海篇（通稱）", "alt": ["海篇", "明代海篇"], "year": 1544, "period": "Ming", "family": "haipian"},
@@ -749,6 +759,10 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "guangya-shuzheng", "cited": "shuowen", "kind": "derived", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Shuowen Jiezi (Qingshigao 481)."},
     {"citing": "shuowen-duanzhu", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載段玉裁「積數十年精力，專說《說文》，著《說文解字注》三十卷」（嘉慶二十年 1815 刊成），以形統音義並辨本義與假借。Duan Yucai's 30-juan philological commentary on Shuowen Jiezi (printed 1815), uniting graphic structure, Old Chinese phonology, and primary vs. loan senses (Qingshigao 481)."},
     {"citing": "shuowen-tongxun-dingsheng", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481)."},
+    {"citing": "shuowen-yizheng", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載桂馥四十年間「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」（嘉慶十年 1805 卒前定稿，咸豐二年 1852 刊行），專臚古籍以佐許說。Gui Fu's 50-juan evidentiary commentary on Shuowen Jiezi (completed by 1805, printed 1852), amassing classical parallels to corroborate Xu Shen's glosses (Qingshigao 481)."},
+    {"citing": "shuowen-judou", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-482", "note": "《清史稿》卷四百八十二載王筠著《說文句讀》三十卷（道光三十年 1850 刊成），折衷諸家以疏解許說。Wang Yun's 30-juan synthesis commentary on Shuowen Jiezi (1850; Qingshigao 482)."},
+    {"citing": "shuowen-judou", "cited": "shuowen-duanzhu", "kind": "derived", "sourceId": "qingshigao-482", "note": "《清史稿》卷四百八十二載王筠評桂、段得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。Synthesizes and critiques Duan Yucai's Shuowen Jiezi Zhu (Qingshigao 482)."},
+    {"citing": "shuowen-judou", "cited": "shuowen-yizheng", "kind": "derived", "sourceId": "qingshigao-482", "note": "《清史稿》卷四百八十二載王筠「採桂、段諸家之說，著《說文句讀》三十卷」，取資桂馥《說文義證》博證古籍之長。Draws on Gui Fu's Shuowen Jiezi Yizheng alongside Duan Yucai's commentary (Qingshigao 482)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》之附錄；其〈第三・檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Compiled as an appendix to Wuyin Pianhai and Wuyin Jiyun (1498 preface); chapter 3 (檢篇海捷法) indexes Wuyin Pianhai's 444 radicals in rough stroke order in verse (Oi 2024, p. 3)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-jixun", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》配套之附錄（大居司 2024）。Compiled as a companion appendix to Wuyin Pianhai and Wuyin Jiyun (Oi 2024, p. 3)."},
     {"citing": "hongwu-yujian", "cited": "hongwu-zhengyun", "kind": "base", "sourceId": "oi-2024", "page": "p. 3", "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部)."},
