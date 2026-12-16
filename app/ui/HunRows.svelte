@@ -1,4 +1,5 @@
 <script>
+  import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import HunPositions from './HunPositions.svelte'
   import RevisionBody from './RevisionBody.svelte'
@@ -94,7 +95,7 @@
           {#if !row.unclassified}
             <dt>{t('hun.sourceLabel')}</dt>
             <dd>
-              {#if row.url}<a href={row.url} target="_blank" rel="noopener noreferrer">{row.source}</a>{:else}{row.source}{/if}
+              {#if row.url}<a href={row.url} target="_blank" rel="noopener noreferrer">{row.source}</a>{:else}<Citation source={row.source} />{/if}
               {#if row.proposal} · <a href={row.proposal.url} target="_blank" rel="noopener noreferrer">{row.proposal.name}</a>{/if}
             </dd>
           {/if}
