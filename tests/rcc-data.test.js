@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { compareCodes } from '../app/lib/charsets.js'
-import { clearComposeCache, composeGlyph } from '../app/lib/compose.js'
+import { clearComposeCache, composeGlyph, glyphSequence } from '../app/lib/compose.js'
 import {
   RCC_CHARSET_ID,
   RCC_EXPORT_URL,
@@ -253,4 +253,17 @@ describe('RCC dataset parsing and charset mapping', () => {
       clearComposeCache()
     }
   })
+})
+
+test('mapped glyphs respect explicit Tian forms and otherwise use their Unicode mapping', () => {
+  const long = '天\u{E0100}'
+  for (const form of ['天', long, '&GW-u5929-g;']) {
+    expect(glyphSequence(null, form)).toBe(form)
+    expect(glyphSequence(form, '天')).toBe(form)
+    expect(glyphSequence('⿱ ' + form + ' 口', '吞')).toBe('⿱' + form + '口')
+  }
+  expect(glyphSequence('天', long)).toBe(long)
+  expect(glyphSequence('⿱一大', '天')).toBe('天')
+  expect(glyphSequence('⿰木木', '林')).toBe('')
+  expect(glyphSequence('⿰木木', '')).toBe('⿰木木')
 })
