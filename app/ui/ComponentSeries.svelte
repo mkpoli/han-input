@@ -1,16 +1,16 @@
 <script>
-  import { componentLabel } from '../lib/rcc-labels.js'
+  import { componentLabel } from '../lib/role-labels.js'
   import { t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { route, setQuery } from '../lib/route.svelte.js'
-  import { roleGroups, focusPart } from '../lib/rcc-roles.js'
+  import { roleGroups, focusPart } from '../lib/roles.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
 
-  /** @typedef {import('../lib/rcc-data.js').RccEntry} Entry */
-  /** @typedef {import('../lib/rcc-roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/rcc-roles.js').RoleClue[], onselect:(item: Entry) => void}} */
+  /** @typedef {import('../lib/roles.js').Entry} Entry */
+  /** @typedef {import('../lib/roles.js').Evidence} Evidence */
+  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void}} */
   let { entries, clues, evidence = $bindable(), onselect } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
@@ -59,8 +59,8 @@
               {t('roles.unread')}
             {:else}
               <span>{t('roles.language')} · {bucket.language || t('roles.unknown')}</span>
-              <span>{t('roles.layer')} · {bucket.layer || t('roles.unknown')}</span>
-              <span>{t('roles.rhyme')} · {bucket.rhyme || t('roles.unknown')}</span>
+              {#if bucket.layer}<span>{t('roles.layer')} · {bucket.layer}</span>{/if}
+              {#if bucket.rhyme}<span>{t('roles.rhyme')} · {bucket.rhyme}</span>{/if}
             {/if}
           </div>
         {/if}
@@ -68,8 +68,8 @@
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
-              aria-current={ui.record?.record.rcc?.id === entry.id ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
-              <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={entry.coverKey} size="sm" /></span>
+              aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
+              <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
               <span class="details">
                 <span class="ui-mono">{entry.code}</span>
                 <span class="ui-hint">{t(member.inferred ? 'roles.inferred' : 'roles.listed')}</span>

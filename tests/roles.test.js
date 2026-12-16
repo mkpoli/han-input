@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { roleCandidates } from '../app/lib/rcc-find.js'
+import { componentPairs } from '../scripts/sources/roles.mjs'
+import { roleCandidates } from '../app/lib/role-find.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
-import { parseComposition, roleGroups, splitRoleQuery, roleSearch, focusPart } from '../app/lib/rcc-roles.js'
+import { unicodeCandidates, unicodeComposition, parseComposition, roleGroups, splitRoleQuery, roleSearch, focusPart } from '../app/lib/roles.js'
 
 /** @param {string} q */
 const roleQuery = q => splitRoleQuery(q)?.clues ?? null
@@ -90,4 +91,64 @@ test('secondary constraints preserve the certainty of the selected phonetic comp
   const clues = roleQuery('形旁:A 聲旁:B') ?? []
   expect(roleGroups(mixed.entries,clues,'listed').count).toBe(1)
   expect(roleGroups(mixed.entries,clues,'inferred').count).toBe(0)
+})
+
+describe('Unicode component roles', () => {
+  const listed = ['清','氵','青','makemeahanzi','⿰氵青','cmn','qīng']
+  const inferred = ['龦','火','常','kCantonese','⿰火常','yue','soeng4']
+  const ids = new Map([['清',[{text:'⿰氵青'}]]])
+  const radical = new Map([['清','85.8'],['氵','85.0']])
+  const fields = (key, first, second) => new Map([['kRSUnicode',radical],[key,new Map([['清',first],['青',second]])]])
+  const pair = (key, first, second) => componentPairs(fields(key,first,second),ids,new Map()).get('清')
+
+  test('published pairs take priority, other published formation types block inference', () => {
+    const analyses = new Map([['問',{type:'pictophonetic',semantic:'口',phonetic:'門'}],['清',{type:'ideographic'}]])
+    const pairs = componentPairs(fields('kMandarin','qīng','qīng'),ids,analyses)
+    expect(pairs.get('問')).toMatchObject({evidence:'makemeahanzi',semantic:'口',phonetic:'門'})
+    expect(pairs.has('清')).toBe(false)
+    expect(unicodeComposition(['口','門','makemeahanzi','⿵門口']).parts.map(p => p.role)).toEqual(['phonetic','semantic'])
+    expect(unicodeComposition([])).toBeUndefined()
+  })
+
+  test('requires a radical and independent sound evidence, including CNS and dictionary readings', () => {
+    for (const [key,a,b] of [['kMandarin','qíng','qīng'],['kHanyuPinyin','10001.010:qíng','10001.020:qīng'],['cns-zhuyin','ㄑㄧㄥˊ','ㄑㄧㄥ'],['kCantonese','cing1','cing2']]) {
+      expect(pair(key,a,b)).toMatchObject({semantic:'氵', phonetic:'青', evidence:key})
+    }
+    expect(pair('kMandarin','ê','e')).toBeUndefined()
+    expect(pair('kMandarin','lǜ','lù')).toBeUndefined()
+    expect(pair('kPhonetic','23','23')).toBeUndefined()
+    expect(componentPairs(new Map([['kRSUnicode',radical]]),ids,new Map()).size).toBe(0)
+    expect(componentPairs(new Map([['kMandarin',new Map([['清','qīng'],['青','qīng']])]]),ids,new Map()).size).toBe(0)
+  })
+
+  test('ambiguous pairs and unsupported descriptions stay unresolved', () => {
+    const sources = fields('kMandarin','qīng','qīng')
+    sources.get('kMandarin').set('靑','qīng')
+    for (const rows of [['⿰氵青','⿰氵靑'],['⿰氵⿱青青'],['⿲氵青青'],['⿰氵氵']]) {
+      expect(componentPairs(sources,new Map([['清',rows.map(text=>({text}))]]),new Map()).size).toBe(0)
+    }
+  })
+
+  test('preserves non-Mandarin readings, scalar codes and the distinction between listed and inferred', () => {
+    const clues = roleQuery('聲旁:')
+    const items = unicodeCandidates([listed,inferred,['𠝜','刂','青','kPhonetic','⿰青刂','',''],[]],clues)
+    expect(items.map(e=>e.code)).toEqual(['U+6E05','U+9FA6','U+2075C'])
+    expect(items[1].readings).toEqual([{value:'soeng4',doculect:'yue'}])
+    expect(roleGroups(items,clues,'listed').count).toBe(1)
+    expect(roleGroups(items,clues,'inferred').count).toBe(2)
+    expect(unicodeCandidates([listed],roleQuery('符號:青'))).toEqual([])
+    expect(unicodeCandidates([listed],roleQuery('形旁:青'))).toEqual([])
+  })
+
+  test('scopes local results to the chosen set and merges mapped catalogue occurrences', async () => {
+    const clues=roleQuery('聲旁:青')
+    const local=unicodeCandidates([listed],clues)
+    expect(await roleCandidates(null,{id:'example'},['清'],[],local)).toEqual(local)
+    expect(await roleCandidates(null,{id:'example'},['晴'],[],local)).toEqual([])
+    expect(await roleCandidates(null,{id:'rcc'},undefined,[],local)).toEqual([])
+    const extra={...entries[0],id:99,mappedChar:'清',composition:local[0].composition,readings:local[0].readings}
+    const result=roleGroups([...local,extra],clues,'all')
+    expect(result.count).toBe(1)
+    expect(result.series[0].buckets[0].members.size).toBe(1)
+  })
 })

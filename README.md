@@ -14,6 +14,8 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
   word of meaning. Spaces separate clues: `氵 12畫`, `river ジ`, `cangjie5:jnd`. A part is also tried under
   the spellings on record for it, so `口匕` brings characters sources write `口七`; the seal shape also
   covers `⼙` (Kangxi radical) and `𰆊` (Idu -n mark), and offers `卪` as a look-alike.
+  Search `聲旁:青` for a phonetic series or `形旁:氵 聲旁:青` for both roles. These filters match the
+  written component exactly. See the [sources and inference rules](docs/materials.md#component-roles).
   A [character-set filter](docs/character-sets.md) narrows the results or browses a set on its own. A browsed set
   prints each character's code in that set under it, orders by that code or by character, and can show only
   encoded or only unencoded members.

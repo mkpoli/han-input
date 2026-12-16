@@ -15,6 +15,8 @@
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { FAMILIES } from '../lib/families.js'
   import SourceCode from './SourceCode.svelte'
+  import ComponentRoles from './ComponentRoles.svelte'
+  import { unicodeComposition } from '../lib/roles.js'
   import RccTiles from './RccTiles.svelte'
   import { isHan } from '../../src/fold.js'
   import { hasLxgwSeal } from '../lib/lxgw-seal.js'
@@ -185,6 +187,7 @@
     }
   }
 
+  const composition = $derived(unicodeComposition(codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
   const families = $derived(FAMILIES.map(family => ({
     family,
@@ -248,6 +251,7 @@
         </div>
       </div>
     </header>
+    {#if composition}<ComponentRoles {composition} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
     {#if route.page === 'dialects' || Object.hasOwn(HUES,route.set)}<DialectRows entryKey={char} />{/if}
