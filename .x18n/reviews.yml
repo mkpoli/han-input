@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://x18n.dev/schema/reviews.json
+x18n: 1
+sources:
+  core:roles.fromBouyei:
+    ko: 82977ce287e2b
+    zh-Hans: 82977ce287e2b
+    zh-Hant: 82977ce287e2b

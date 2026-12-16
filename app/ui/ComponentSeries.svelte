@@ -1,6 +1,5 @@
 <script>
-  import { readingLanguages } from '../../src/role-source.js'
-  import { componentLabel, traditionLabel } from '../lib/role-labels.js'
+  import { componentLabel, evidenceLabel, traditionLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -76,13 +75,12 @@
         <div class="members">
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
-            {@const language = readingLanguages.get(entry.composition?.evidence ?? '')}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
               aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
               <span class="details">
                 <span class="ui-mono">{entry.code}</span>
-                <span class="ui-hint">{t(language === 'za' ? 'roles.fromZhuang' : language === 'vi' ? 'roles.fromNom' : member.inferred ? 'roles.inferred' : 'roles.listed')}</span>
+                <span class="ui-hint">{evidenceLabel(entry.composition?.evidence, member.inferred)}</span>
                 {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
               </span>
             </button>
