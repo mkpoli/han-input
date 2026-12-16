@@ -7,7 +7,7 @@ import { localeOf } from './seo.js'
 import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
 export { NAV }
 
-/** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number }} Route */
+/** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number, tables: string[] }} Route */
 
 const hex = (/** @type {string} */ char) => [...char].map(part => (part.codePointAt(0) ?? 0).toString(16).toUpperCase()).join('-')
 
@@ -25,7 +25,8 @@ function read() {
   const inner = pagePath.match(/^([mv])\/([\w-]+)$/)
   const known = NAV.some(entry => entry.path === pagePath)
   const page = inner ? inner[1] : known ? pagePath : pagePath ? 'notfound' : ''
-  return { page, method: inner?.[2] ?? '', q, c: char, set: page === '' ? params.get('set') ?? '' : '', p: p > 1 ? p : 1 }
+  const tables = page === 'traditions' ? params.getAll('table') : []
+  return { page, tables, method: inner?.[2] ?? '', q, c: char, set: page === '' ? params.get('set') ?? '' : '', p: p > 1 ? p : 1 }
 }
 
 export const route = $state(read())
@@ -36,6 +37,9 @@ function href(next) {
   const lang = typeof location !== 'undefined' ? localeOf(new URLSearchParams(location.search).get('lang')) : null
   if (lang && lang !== 'en') params.set('lang', lang)
   if (next.q) params.set('q', next.q)
+  if (next.page === 'traditions') {
+    for (const table of next.tables) params.append('table', table)
+  }
   if (next.c) params.set('c', hex(next.c))
   if (next.page === '' && next.set) params.set('set', next.set)
   if ((next.page === 'series' || (next.page === '' && next.set && !next.q)) && next.p > 1) params.set('p', String(next.p))
@@ -55,6 +59,7 @@ export function onPopState(fn) {
 /** Go to a page; the open character stays open. @param {string} page @param {string} [method] */
 export function go(page, method = '') {
   route.page = page
+  route.tables = []
   route.method = method
   route.q = ''
   route.set = ''
@@ -102,10 +107,11 @@ export function pushDetailSheet() {
  * Update the page's query parameter. Typing in search inputs replaces history; opening a detail item
  * passes `{ push: true }` so Browser Back returns to the previous view.
  * @param {string} q
- * @param {{ push?: boolean, reset?: boolean }} [mode]
+ * @param {{ push?: boolean, reset?: boolean, tables?: string[] }} [mode]
  */
 export function setQuery(q, mode = {}) {
-  if (route.q === q && route.p === 1) return
+  if (route.q === q && route.p === 1 && !mode.tables) return
+  route.tables = mode.tables ?? []
   if (route.q !== q) cancelScroll()
   route.q = q
   route.p = 1
@@ -168,8 +174,8 @@ export function setPage(p, mode = {}) {
 /** A link to one page of the current browsed set, for the pager's own anchors. @param {number} p */
 export const pageHref = p => href({ ...route, p })
 
-/** A link into the site. @param {string} page @param {{ method?: string, c?: string, q?: string, set?: string, p?: number }} [at] */
-export const link = (page, at = {}) => href({ page, method: at.method ?? '', c: at.c ?? '', q: at.q ?? '', set: at.set ?? '', p: at.p ?? 1 })
+/** A link into the site. @param {string} page @param {{ method?: string, c?: string, q?: string, set?: string, p?: number, tables?: string[] }} [at] */
+export const link = (page, at = {}) => href({ page, tables: at.tables ?? [], method: at.method ?? '', c: at.c ?? '', q: at.q ?? '', set: at.set ?? '', p: at.p ?? 1 })
 
 addEventListener('popstate', () => {
   leaveScroll()
