@@ -650,6 +650,8 @@
   "traditions.allCategories": "모든 분류",
   "traditions.category": "분류",
   "traditions.list": "전체 목록",
+  "traditions.inventorySearch": "글자 또는 독음",
+  "traditions.noCharacters": "일치하는 글자가 없습니다",
   "traditions.listSearch": "전통, 글자, 독음 또는 뜻",
   "traditions.noMatch": "일치하는 예가 없습니다",
   "traditions.proposals": "연결망",

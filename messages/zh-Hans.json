@@ -650,6 +650,8 @@
   "traditions.allCategories": "所有分类",
   "traditions.category": "分类",
   "traditions.list": "完整列表",
+  "traditions.inventorySearch": "字或读音",
+  "traditions.noCharacters": "找不到符合条件的字",
   "traditions.listSearch": "传统、字形、读音或字义",
   "traditions.noMatch": "找不到符合条件的例子",
   "traditions.proposals": "关系网络",
