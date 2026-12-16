@@ -1,3 +1,4 @@
+import { catalogueForms, korean, northern, notation, vernaculars } from './tradition-branches.js'
 import { selectedLink } from './tradition-examples.js'
 
 // Keep the network key for navigation. A different source in the tree
@@ -32,6 +33,7 @@ export const readings = [
   reading('han-hanja', 'koreanReading'),
   reading('han-kanji', 'japaneseReading'),
   reading('han-yue', 'cantoneseReading'),
+  { ...reading('han-nom', 'vietnameseReading'), key:'han-vietnamese', b:'vietnamese', kind:'hanReadings', network:'han-nom' },
 ]
 
 // These are individual character formations within Han. They have no
@@ -58,7 +60,8 @@ export const coinages = [
 /** @param {string} key */
 export function networkFocus(key) {
   if (key === 'manyogana') return 'kanji'
-  return coinages.find(row => row.key === key)?.network ?? key
+  const row = [...readings, ...coinages, ...branches].find(row => row.key === key || row.b === key)
+  return row && 'network' in row ? row.network : key
 }
 
 export const hiragana = comparison('kanji-hiragana', 'manyogana', kana, 'manyogana')
@@ -86,7 +89,8 @@ export const nushu = comparison('han-nushu', 'hanInfluence', {
   citation: 'Unicode Consortium (2026) · Unicode 18.0 §18.8',
   url: unicode,
 })
-export const lineage = [...readings, ...coinages, hiragana, variants, katakana, gugyeol, ...extensions, nushu]
+export const branches = [...korean, ...vernaculars, ...catalogueForms, ...northern, ...notation]
+export const lineage = [...readings, ...coinages, hiragana, variants, katakana, gugyeol, ...extensions, ...branches, nushu]
 
 /** @param {string} focus */
 export function supportsLineage(focus) {
@@ -104,5 +108,6 @@ export function treeLabel(key) {
   if (key === 'hanja') return 'koreanTitle'
   if (key === 'kanji') return 'japaneseTitle'
   if (key === 'yue') return 'cantoneseTitle'
+  if (key === 'vietnamese') return 'vietnameseTitle'
   return key
 }

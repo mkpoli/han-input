@@ -16,6 +16,10 @@ export async function selectTradition(focus, view = traditionView(route.q).view)
   await tick()
   const evidence = document.getElementById('tradition-evidence')
   const card = evidence?.closest('.card')
-  if (card) card.scrollTo({ top: 0 })
-  else if (focus) evidence?.scrollIntoView({ block: 'start' })
+  if (card) {
+    card.scrollTo({ top: 0 })
+    if (focus && view === 'genealogy') {
+      document.querySelector('.lineage [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' })
+    }
+  } else if (focus) evidence?.scrollIntoView({ block: 'start' })
 }

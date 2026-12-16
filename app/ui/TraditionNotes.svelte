@@ -4,7 +4,7 @@
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
   import { traditionView } from '../lib/traditions.js'
-  import { coinages, lineage, networkFocus, treeLabel } from '../lib/tradition-lineage.js'
+  import { branches, coinages, lineage, networkFocus, treeLabel } from '../lib/tradition-lineage.js'
   import { formSources, selectedLink } from '../lib/tradition-examples.js'
 
   /** @type {{ inCard?:boolean }} */
@@ -15,6 +15,7 @@
   const entry = $derived(tree ? lineage.find(row => row.key === focus) : undefined)
   const link = $derived(tree ? entry : selectedLink(focus))
   const source = $derived(formSources.get(focus))
+  const branchesHere = $derived(tree ? [] : branches.filter(row => row.network === focus))
   const coinage = $derived(coinages.find(row => row.network === focus || row.network === link?.b))
   /** @param {string} key */
   const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
@@ -37,6 +38,14 @@
     </div>
   {/if}
   {#if focus}<TraditionExamples compact={inCard} />{/if}
+  {#if branchesHere.length}
+    <h3 class="ui-label">{t('traditions.genealogy')}</h3>
+    <div class="ui-chip-row">
+      {#each branchesHere as branch}
+        <button type="button" class="ui-chip" onclick={() => selectTradition(branch.key, 'genealogy')}>{name(branch.b)}</button>
+      {/each}
+    </div>
+  {/if}
   {#if link}
     {#if link.examples.some(example => example.record === 0x05cf)}
       <p>R+05CF · {t('traditions.threeWay')}</p>
@@ -46,7 +55,7 @@
     {#if source}
       <a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation} ↗</a>
     {/if}
-    {#if entry}
+    {#if entry && entry.reference.url !== link.url}
       <a href={entry.reference.url} target="_blank" rel="noopener noreferrer">{entry.reference.citation} ↗</a>
     {/if}
     {#if link.supplement}

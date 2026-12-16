@@ -92,17 +92,19 @@ export function exampleSource(example, source, locale) {
   return source
 }
 
-/** @param {string} locale @param {Array<(typeof links)[number] & {reference?:{citation:string,url:string},relation?:string}>} comparisons */
-export function exampleCsv(locale, comparisons = links) {
+/** @param {string} locale @param {Array<(typeof links)[number] & {reference?:{citation:string,url:string},relation?:string}>} comparisons
+ * @param {(key:string) => string} [gloss] */
+export function exampleCsv(locale, comparisons = links, gloss = key => key) {
   const rows = comparisons.flatMap(link => link.examples.map(example => [
     link.a, link.b, link.kind, example.paired ?? (['sameForm','hanReadings'].includes(link.kind) ? example.form : ''), example.form,
     example.reading ?? '', example.cantonese ?? '', example.image ?? '',
     link.citation, example.record || link.url.startsWith(unihan) ? exampleSource(example, link.url, locale) : link.url,
     link.supplement ?? '', exampleSource(example, link.url, locale),
-    link.reference?.citation ?? '', link.reference?.url ?? '', link.relation ?? '',
+    link.reference?.url !== link.url ? link.reference?.citation ?? '' : '', link.reference?.url !== link.url ? link.reference?.url ?? '' : '', link.relation ?? '',
     example.components?.join(' + ') ?? '', formSources.get(link.key)?.form === example.form ? formSources.get(link.key)?.url ?? '' : '',
+    example.gloss ? gloss(example.gloss) : '',
   ]))
-  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example', 'branch_citation', 'branch_source', 'relationship', 'components', 'explanation_source'], ...rows]
+  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example', 'branch_citation', 'branch_source', 'relationship', 'components', 'explanation_source', 'gloss_or_context'], ...rows]
     .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 

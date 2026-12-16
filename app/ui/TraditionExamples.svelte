@@ -7,7 +7,7 @@
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
   import { downloadCsv, exampleCsv, exampleSource, traditionView } from '../lib/traditions.js'
-  import { linksFor } from '../lib/tradition-examples.js'
+  import { linksFor, unihan } from '../lib/tradition-examples.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
   /** @type {{compact?:boolean}} */
@@ -24,6 +24,12 @@
   function exampleKind(item) {
     if (item.kind !== 'sourceForm') return item.kind
     return item.b === 'hiragana' ? 'cursive' : item.b === 'katakana' ? 'partial' : 'variantKana'
+  }
+
+  // Scripts outside the character index open their evidence directly.
+  /** @param {string} form */
+  function inIndex(form) {
+    return [...form].length === 1 && !/[\u3100-\u312f\u3190-\u31bf\u{17000}-\u{191ff}]/u.test(form)
   }
 
   /** @param {MouseEvent} event @param {string} char */
@@ -44,7 +50,7 @@
     {#if focus}
       <button class="ui-chip" type="button" onclick={() => selectTradition('')}>{t('dictionaries.showAll')}</button>
     {/if}
-    <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
+    <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons, name), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
   </div>
   {#if row}
     <div class="ui-section-head">
@@ -54,7 +60,7 @@
       {/if}
     </div>
     {#if row.note}<p class="example-note">{name(row.note)}</p>{/if}
-    <div class="tiles">
+    <div class="tiles" class:sequence={row.examples.every(e => !e.reading && !e.gloss && !e.record)}>
       {#each row.examples as example}
         {@const label = example.form || example.reading}
         {@const url = exampleSource(example, row.url, i18n.locale)}
@@ -73,7 +79,7 @@
             <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, paired)}>{paired}</button>
             <span class="relation" aria-hidden="true">{row.directed ? '→' : '·'}</span>
           {/if}
-          {#if [...example.form].length === 1}
+          {#if inIndex(example.form)}
             <button type="button" class="ui-tile" aria-label={label} onclick={event => inspect(event, example.form)}>
               <TraditionGlyph {example} />
             </button>
@@ -82,18 +88,18 @@
               <TraditionGlyph {example} />
             </a>
           {/if}
-          {#if !example.paired || example.reading}
+          {#if example.reading || example.gloss || example.record || [...example.form].length > 1}
             <div class="text">
               {#if example.cantonese}
                 <span>{name('yue')} <strong>{example.cantonese}</strong></span>
                 <span>{name('zhuang')} <strong>{example.reading}</strong> · {name(example.gloss ?? '')}</span>
               {:else if example.reading}
                 <strong>{example.reading}</strong>
-              {:else}
+              {:else if [...example.form].length > 1}
                 <strong class="ui-script">{example.form}</strong>
               {/if}
               {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
-              {#if row.kind === 'hanReadings'}
+              {#if row.url.startsWith(unihan)}
                 <a href={url} target="_blank" rel="noopener noreferrer">Unihan ↗</a>
               {:else if example.record}
                 <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
@@ -135,7 +141,9 @@
   .choice small { display:block; color:var(--ui-color-ink-soft); font-size:var(--ui-text-xs) }
   .tiles { display:flex; align-items:center; flex-wrap:wrap; gap:var(--ui-space-md) }
   .item { font-size:40px; min-inline-size:148px }
+  .sequence .item { min-inline-size:0 }
   .relation { color:var(--ui-color-ink-soft); font-size: var(--ui-text-lg) }
   .text { display:grid; gap:2px }
+  a.ui-tile { text-decoration:none }
   .ui-tile { display:grid; place-items:center; inline-size:64px; block-size:64px; font-size:inherit }
 </style>

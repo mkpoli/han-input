@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
-import { coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
+import { branches, coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
 import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -124,11 +124,11 @@ test('the default genealogy keeps unverified connections in the network', () => 
   expect(traditionView('genealogy:latin-sawndip')).toEqual(traditionView(''))
   expect(traditionView('proposals')).toEqual({ view:'proposals', focus:'' })
   expect(traditionView('proposals:latin-sawndip').focus).toBe('latin-sawndip')
-  expect(lineageFor('')).toHaveLength(12)
+  expect(lineageFor('')).toHaveLength(32)
   expect(lineageFor('kanji')).toHaveLength(1)
   expect(lineageFor('manyogana').map(row => row.b)).toEqual(['hiragana', 'hentaigana', 'katakana'])
   expect(lineageFor('hiragana')[0].a).toBe('manyogana')
-  expect(lineageFor('han')).toHaveLength(9)
+  expect(lineageFor('han')).toHaveLength(28)
   const csv = exampleCsv('en', lineageFor('han-hanja'))
   expect(csv).toContain('Unicode 18.0 §18.1')
   expect(csv).toContain('kHangul')
@@ -136,8 +136,8 @@ test('the default genealogy keeps unverified connections in the network', () => 
 })
 
 test('regional readings share one Han character and no descent arrow', () => {
-  expect(readings.map(row => row.sample.form)).toEqual(['山', '山', '山'])
-  expect(readings.map(row => row.sample.reading)).toEqual(['산', 'サン セン やま', 'saan1'])
+  expect(readings.map(row => row.sample.form)).toEqual(['山', '山', '山', '山'])
+  expect(readings.map(row => row.sample.reading)).toEqual(['산', 'サン セン やま', 'saan1', 'sơn'])
   for (const row of readings) {
     expect(row.kind).toBe('hanReadings')
     expect(treeLabel(row.b)).toBe(row.language.replace('Reading', 'Title'))
@@ -152,7 +152,8 @@ test('each genealogy selection keeps its network comparison and relationship sou
     expect(row.reference.url).toStartWith('https://')
     expect(traditionView('genealogy:' + row.key).focus).toBe(row.key)
     expect(lineageFor(row.key)).toEqual([row])
-    if (row.key !== row.b) expect(selectedLink(row.key)?.b).toBe(row.b)
+    if ('network' in row) expect(linksFor(networkFocus(row.key)).length).toBeGreaterThan(0)
+    else expect(selectedLink(row.key)?.b).toBe(row.b)
     expect(exampleCsv('en', [row])).toContain(row.relation)
   }
   expect(lineageFor('kanji-hiragana')[0].relation).toBe('manyogana')
@@ -215,4 +216,46 @@ test('each explanatory citation applies only to the form it discusses', () => {
       expect(cited[0]).toContain('"' + form + '"')
     }
   }
+})
+
+test('every branch has a unique selection, local glyph and translated evidence', () => {
+  const messages = ['en','zh-Hant','zh-Hans','ja','ko'].map(id =>
+    JSON.parse(readFileSync(new URL('../messages/' + id + '.json', import.meta.url), 'utf8')))
+  expect(new Set(lineage.map(row => row.key)).size).toBe(lineage.length)
+  for (const row of branches) {
+    expect(row.url).toStartWith('https://')
+    expect(row.examples.length).toBeGreaterThan(0)
+    for (const example of row.examples) {
+      if (example.record) expect(paths[example.form]).toMatch(/^M/)
+      else expect([...example.form]).toHaveLength(1)
+      for (const catalogue of messages) {
+        for (const key of [row.b, row.kind, row.note, example.gloss].filter(Boolean)) {
+          expect(catalogue['traditions.' + key]).toBeTruthy()
+        }
+      }
+    }
+  }
+})
+
+test('the tree distinguishes sound, shared character forms and visual analogies', () => {
+  expect(lineageFor('tay')[0].examples[0]).toEqual({form:'刀', reading:'đao', gloss:'star'})
+  expect(lineageFor('khitanLarge')[0].examples[0].form).toBe('囯')
+  expect(lineageFor('khitanSmall')[0].kind).toBe('lookalike')
+  expect(lineageFor('tangut')[0].kind).toBe('graphicModel')
+  expect(branches.filter(row => row.directed).map(row => row.b)).toEqual(['bopomofo'])
+  expect(lineageFor('bopomofo').map(row => row.b)).toEqual(['bopomofo','bopomofoExt'])
+  expect(lineageFor('bopomofoExt')[0].a).toBe('bopomofo')
+})
+
+test('the download retains the context of each reading and specific catalogue links', () => {
+  const rows = exampleCsv('en', lineageFor('kimmun'), key => 'label-' + key).trim().split('\r\n')
+  expect(rows).toHaveLength(4)
+  expect(rows[1]).toContain('"山","kim"')
+  expect(rows[1]).toContain('label-vernacular')
+  expect(rows[2]).toContain('label-literary')
+  expect(rows[3]).toContain('label-ritualReading')
+  const yao = exampleCsv('en', lineageFor('yao')).trim().split('\r\n')
+  expect(yao[1]).toContain('/entry/635')
+  expect(yao[2]).toContain('/entry/672')
+  expect(yao[2]).not.toContain('/entry/635')
 })
