@@ -89,7 +89,7 @@ function getRuntime() {
       const runtime = {
         source: remote,
         compose: (source, ids, options) => mod.compose(
-          usesTian(ids) && onlyBundled(ids, false, false, 'serif', true) ? local : source, ids, options),
+          usesTian(ids) && onlyBundled(ids, false, false, options?.fontStyle, true) ? local : source, ids, options),
       }
       return runtime
     }).catch(err => {

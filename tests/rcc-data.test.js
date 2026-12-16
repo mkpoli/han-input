@@ -280,8 +280,9 @@ test('nested 天 uses the bundled Serif layout without downloading a second layo
     for (const first of ['天', '天\u{E0100}', '&GW-u5929-g;']) {
       for (const second of ['天', '天\u{E0100}']) {
         const ids = '⿱天⿰' + first + second
-        const plain = ids.replace('&GW-u5929-g;', '天')
+        const plain = ids.replaceAll('&GW-u5929-g;', '天')
         const reference = await compose(sourceFor(plain, options), plain, options)
+        expect(reference.d).toBeTruthy()
         expect((await composeGlyph(ids))?.d).toBe(reference.d)
       }
     }
