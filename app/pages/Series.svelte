@@ -111,7 +111,7 @@
       <span class="ui-label">{t('nav.traditions')}</span>
       <div class="ui-chip-row">
         <button type="button" class="ui-chip" aria-pressed={!filters.traditions.length}
-          onclick={() => update({traditions:[]})}>{t('find.showAllChars')}</button>
+          onclick={() => filters.traditions.length && update({traditions:[]})}>{t('find.showAllChars')}</button>
         {#each traditions as key}
           {@const active = filters.traditions.includes(key)}
           <button type="button" class="ui-chip" aria-pressed={active}
@@ -137,7 +137,7 @@
       <span class="ui-label">{t('series.encoding')}</span>
       <div class="ui-chip-row">
         {#each encodings as key}
-          <button type="button" class="ui-chip" aria-pressed={filters.encoding === key} onclick={() => update({encoding:key})}>
+          <button type="button" class="ui-chip" aria-pressed={filters.encoding === key} onclick={() => key !== filters.encoding && update({encoding:key})}>
             {key === 'all' ? t('roles.all') : key === 'encoded' ? t('find.showEncoded') : t('find.showUnencoded')}
           </button>
         {/each}
