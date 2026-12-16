@@ -1,5 +1,5 @@
 import { tick } from 'svelte'
-import { close, route, setQuery } from './route.svelte.js'
+import { close, link, route, setQuery } from './route.svelte.js'
 import { ui } from './ui.svelte.js'
 import { listQuery } from './tradition-list.js'
 import { traditionView } from './traditions.js'
@@ -13,9 +13,22 @@ export async function selectTradition(focus, view = traditionView(route.q).view)
 }
 
 /** @param {string} category @param {string} [focus] */
-export async function browseCategory(category, focus = '') {
-  const filter = traditionView(route.q).filter ?? ''
-  await navigate(listQuery(focus, filter, category), focus, 'list', true)
+function categoryQuery(category, focus = '') {
+  return listQuery(focus, traditionView(route.q).filter ?? '', category)
+}
+
+/** @param {string} category @param {string} [focus] */
+export function categoryHref(category, focus = '') {
+  return link('traditions', { q: categoryQuery(category, focus) })
+}
+
+/** @param {string} category @param {string} [focus] @param {MouseEvent} [event] */
+export async function browseCategory(category, focus = '', event) {
+  if (event) {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+  }
+  await navigate(categoryQuery(category, focus), focus, 'list', true)
 }
 
 /** @param {string} query @param {string} focus @param {string} view */

@@ -3,7 +3,7 @@
   import { northern } from '../lib/tradition-branches.js'
   import { proposals } from '../lib/traditions.js'
   import { child, coinages, columns, hiragana, readings, supportsLineage } from '../lib/tradition-lineage.js'
-  import { browseCategory, selectTradition } from '../lib/tradition-navigation.js'
+  import { browseCategory, categoryHref, selectTradition } from '../lib/tradition-navigation.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
   /** @type {{focus:string}} */
@@ -13,7 +13,7 @@
 
 {#snippet heading(/** @type {string} */ key)}
   <h2 class="ui-label">
-    <button type="button" onclick={() => browseCategory(key)}>{t('traditions.' + key)} <span aria-hidden="true">→</span></button>
+    <a href={categoryHref(key)} onclick={event => browseCategory(key, '', event)}>{t('traditions.' + key)} <span aria-hidden="true">→</span></a>
   </h2>
 {/snippet}
 
@@ -106,11 +106,11 @@
 <style>
   .lineage { container-type:inline-size; border:1px solid var(--ui-color-border); border-radius:var(--ui-radius-md); background:var(--ui-color-surface-sunken) }
   .tree { --gap:clamp(10px, 2.3cqi, 24px); --wire:var(--ui-color-ink-muted); padding:var(--ui-space-lg) }
-  :where(.tree) button { cursor:pointer; scroll-margin-block:80px; font-size:var(--ui-text-sm); color:var(--ui-color-ink); border:1px solid transparent; border-radius:var(--ui-radius-sm) }
+  :where(.tree) :is(button, a) { cursor:pointer; scroll-margin-block:80px; font-size:var(--ui-text-sm); color:var(--ui-color-ink); border:1px solid transparent; border-radius:var(--ui-radius-sm) }
   .han { display:grid; grid-template-columns:20% 1fr 1fr; gap:10px; padding:6px; border:1px solid var(--ui-color-accent); border-radius:var(--ui-radius-md); background:var(--ui-color-surface); box-shadow:var(--ui-shadow-1) }
   .root { display:grid; width:100%; align-content:center; justify-items:center; gap:3px; padding:12px 2px; color:var(--ui-color-accent-ink); background:var(--ui-color-accent-soft) }
   .root strong { font-size:clamp(28px, 4.3cqi, 40px); line-height:1.25 }
-  h2 button { display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; padding:3px 5px; background:transparent; text-align:start; font:inherit; color:var(--ui-color-accent-ink) }
+  h2 a { display:flex; text-decoration:none; text-transform:none; letter-spacing:normal; align-items:center; justify-content:space-between; gap:6px; width:100%; padding:3px 5px; background:transparent; text-align:start; font:inherit; color:var(--ui-color-accent-ink) }
   h2 span { font-size:var(--ui-text-md) }
   .han h2 { margin:1px 0 2px }
   .coinage { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:start; padding:6px; background:transparent }
@@ -144,7 +144,7 @@
   small { display:block; color:var(--ui-color-ink-soft); font-size:var(--ui-text-xs); font-weight:normal }
   .forms { display:flex; align-items:center; gap:6px; font-size:clamp(21px,3.6cqi,30px) }
   .mark { color:var(--ui-color-ink-soft); font-size:var(--ui-text-md) }
-  .tree button[aria-pressed=true], .tree button:hover { color:var(--ui-color-accent-ink); border-color:var(--ui-color-accent); background:var(--ui-color-accent-soft); box-shadow:inset 0 0 0 1px var(--ui-color-accent) }
+  .tree button[aria-pressed=true], .tree :is(button, a):hover { color:var(--ui-color-accent-ink); border-color:var(--ui-color-accent); background:var(--ui-color-accent-soft); box-shadow:inset 0 0 0 1px var(--ui-color-accent) }
   @container (width < 580px) {
     .columns, .han { display:block }
     .tree { padding:10px; --gap:14px }

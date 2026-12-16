@@ -1,7 +1,7 @@
 <script>
   import TraditionExamples from './TraditionExamples.svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { browseCategory, selectTradition } from '../lib/tradition-navigation.js'
+  import { browseCategory, categoryHref, selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
   import { catalogue } from '../lib/tradition-list.js'
   import { directory } from '../lib/tradition-list.svelte.js'
@@ -42,7 +42,7 @@
           {/each}
         {/if}
         {#if category}
-          <button type="button" class="ui-chip" onclick={() => browseCategory(category, focus)}>{t('traditions.' + category)} →</button>
+          <a class="ui-chip" href={categoryHref(category, focus)} onclick={event => browseCategory(category, focus, event)}>{t('traditions.' + category)} →</a>
         {/if}
         {#if coinage}
           <button type="button" class="ui-chip" onclick={() => selectTradition(coinage.key, 'genealogy')}>{name(coinage.key)} · {coinage.examples[0].form}</button>
@@ -94,6 +94,7 @@
 
 <style>
   .notes { color: var(--ui-color-ink-soft); font-size: var(--ui-text-sm); line-height: var(--ui-leading-loose) }
+  a.ui-chip { text-decoration:none }
   :global(.card) .notes { padding: var(--ui-space-2xl) }
   h2 { font: var(--ui-weight-semibold) var(--ui-text-2xl) var(--ui-font-serif); color: var(--ui-color-ink) }
 </style>
