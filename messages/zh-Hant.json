@@ -693,5 +693,11 @@
   "traditions.readingNote": "Unihan列出同一漢字的這些讀音。",
   "traditions.kanaPairNote": "這些變體假名對應旁列的現代平假名。",
   "traditions.threeWay": "同一條目將此字形列於喃字、苗文及布依文之下。",
-  "traditions.sketch": "原始提案"
+  "traditions.sketch": "原始提案",
+  "traditions.genealogy": "譜系圖",
+  "traditions.hanScript": "漢字",
+  "traditions.otherLinks": "其他比較",
+  "traditions.branchSource": "書寫傳統",
+  "traditions.genealogyNote": "各分支呈現漢字的使用與改造脈絡，僅憑共用字形無法確立傳承關係。",
+  "traditions.forms": "字形示例"
 }

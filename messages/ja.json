@@ -693,5 +693,11 @@
   "traditions.readingNote": "Unihanでは、同じ漢字にこれらの読みが記載されています。",
   "traditions.kanaPairNote": "これらの変体仮名は、併記された現代のひらがなに対応しています。",
   "traditions.threeWay": "1つの項目で、この字形がチュノム・ミャオ・ブイのそれぞれに記載されています。",
-  "traditions.sketch": "原案"
+  "traditions.sketch": "原案",
+  "traditions.genealogy": "系統図",
+  "traditions.hanScript": "漢字",
+  "traditions.otherLinks": "その他の比較",
+  "traditions.branchSource": "書記伝統",
+  "traditions.genealogyNote": "各分岐は漢字の使用と応用をたどっています。共通する文字があるだけでは系統関係は立証できません。",
+  "traditions.forms": "字例"
 }

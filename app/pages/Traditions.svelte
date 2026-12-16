@@ -2,6 +2,9 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { links, linksFor, selectedLink } from '../lib/tradition-examples.js'
+  import { selectTradition } from '../lib/tradition-navigation.js'
+  import { supportsLineage } from '../lib/tradition-lineage.js'
+  import TraditionTree from '../ui/TraditionTree.svelte'
   import TraditionExamples from '../ui/TraditionExamples.svelte'
   import { proposals, traditionView } from '../lib/traditions.js'
   import TraditionNetwork from '../ui/TraditionNetwork.svelte'
@@ -22,6 +25,15 @@
     example:row.examples[0], derived:row.kind === 'sourceForm', hypothetical:row.proposed,
   })))
 
+  /** @param {string} view */
+  function switchView(view) {
+    if (view === 'genealogy' || view === 'proposals') {
+      const focus = ['genealogy', 'proposals'].includes(state.view) && state.view !== view ? state.focus : ''
+      const supported = view === 'proposals' || supportsLineage(focus)
+      selectTradition(supported ? focus : '', view)
+    } else setQuery(view, { push:true, reset:true })
+  }
+
   // David Holm (2020), numerical lists on p. 200. The prose discrepancy is given below the chart.
   const samples = /** @type {const} */ ([
     ['Cao Bằng · Nùng', 'ritual', 73.8, 41.5],
@@ -39,22 +51,26 @@
     <h1 class="ui-page-title">{t('traditions.title')}</h1>
   </header>
   <div class="ui-chip-row" role="group" aria-label={t('nav.traditions')}>
-    {#each ['proposals', 'shared', 'manuscripts'] as key}
+    {#each ['genealogy', 'proposals', 'shared', 'manuscripts'] as key}
       <button type="button" class="ui-chip" aria-pressed={state.view === key}
-        onclick={() => setQuery(key === 'proposals' ? '' : key, { push: true })}>
+        onclick={() => switchView(key)}>
         {t(`traditions.${key === 'shared' ? 'overlap' : key}`)}
       </button>
     {/each}
   </div>
-  {#if state.view === 'proposals'}
-    <section class="ui-section">
-      <div class="ui-section-head legend">
-        <span><i></i>{t('traditions.sourceForm')}</span>
-        <span><i class="dot"></i>{t('traditions.correspondence')}</span>
-        <span><i class="dash"></i>{t('traditions.hypothesis')}</span>
-      </div>
-      <TraditionNetwork {nodes} {edges} focus={state.focus} proposed />
-    </section>
+  {#if state.view === 'genealogy' || state.view === 'proposals'}
+    {#if state.view === 'genealogy'}
+      <TraditionTree focus={state.focus} />
+    {:else}
+      <section class="ui-section">
+        <div class="ui-section-head legend">
+          <span><i></i>{t('traditions.sourceForm')}</span>
+          <span><i class="dot"></i>{t('traditions.correspondence')}</span>
+          <span><i class="dash"></i>{t('traditions.hypothesis')}</span>
+        </div>
+        <TraditionNetwork {nodes} {edges} focus={state.focus} proposed />
+      </section>
+    {/if}
     {#if !notesInCard}
       <TraditionExamples />
       <TraditionNotes />

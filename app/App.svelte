@@ -145,7 +145,7 @@
     }, localeOf(new URLSearchParams(location.search).get('lang')))
   })
   const OWNER = /** @type {Record<string, string>} */ ({ m: 'methods', v: 'readings' })
-  const notesInCard = $derived(route.page === 'traditions' && traditionView(route.q).view === 'proposals' && !mobile && !route.c && !ui.record)
+  const notesInCard = $derived(route.page === 'traditions' && ['genealogy', 'proposals'].includes(traditionView(route.q).view) && !mobile && !route.c && !ui.record)
   const current = $derived(OWNER[route.page] ?? route.page)
 
   /** @param {MouseEvent} event @param {string} page */

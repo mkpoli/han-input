@@ -693,5 +693,11 @@
   "traditions.readingNote": "Unihan에 같은 한자의 독음으로 수록되어 있습니다.",
   "traditions.kanaPairNote": "이 변체가나는 나란히 표시된 현대 히라가나에 대응합니다.",
   "traditions.threeWay": "한 항목에 이 글자꼴이 쯔놈·먀오 문자·부이 문자로 함께 수록되어 있습니다.",
-  "traditions.sketch": "최초 제안"
+  "traditions.sketch": "최초 제안",
+  "traditions.genealogy": "계통도",
+  "traditions.hanScript": "한자",
+  "traditions.otherLinks": "기타 비교",
+  "traditions.branchSource": "표기 전통",
+  "traditions.genealogyNote": "각 분기는 한자의 사용과 변용을 따라갑니다. 같은 글자를 쓴다는 사실만으로 계통 관계를 확정할 수는 없습니다.",
+  "traditions.forms": "글자 예시"
 }

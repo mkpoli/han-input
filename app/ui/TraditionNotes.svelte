@@ -4,18 +4,22 @@
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
   import { traditionView } from '../lib/traditions.js'
+  import { lineage } from '../lib/tradition-lineage.js'
   import { selectedLink } from '../lib/tradition-examples.js'
 
   /** @type {{ inCard?:boolean }} */
   let { inCard = false } = $props()
-  const focus = $derived(traditionView(route.q).focus)
+  const state = $derived(traditionView(route.q))
+  const focus = $derived(state.focus)
+  const tree = $derived(state.view === 'genealogy')
+  const source = $derived(tree ? lineage.find(row => row.key === focus)?.reference : undefined)
   const link = $derived(selectedLink(focus))
   /** @param {string} key */
-  const name = key => t(`traditions.${key}`)
+  const name = key => t(`traditions.${tree && key === 'han' ? 'hanScript' : key}`)
 </script>
 
 <section class="ui-section notes">
-  <h2>{link ? name(link.a) + ' · ' + name(link.b) : name(focus || 'proposals')}</h2>
+  <h2>{link ? name(link.a) + (tree ? ' → ' : ' · ') + name(link.b) : name(focus || state.view)}</h2>
   {#if link}
     <div class="ui-chip-row">
       {#each [link.a, link.b] as key}
@@ -24,7 +28,11 @@
     </div>
   {/if}
   {#if inCard && focus}<TraditionExamples compact />{/if}
-  <h3 class="ui-label">{t('traditions.evidence')}</h3>
+  {#if source}
+    <h3 class="ui-label">{t('traditions.branchSource')}</h3>
+    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation} ↗</a>
+  {/if}
+  <h3 class="ui-label">{t(source ? 'traditions.forms' : 'traditions.evidence')}</h3>
   {#if link}
     <p>{link.note ? name(link.note) : t('traditions.noDirection')}</p>
     {#if link.a === 'latin'}<p>{t('traditions.letterNote')}</p>{/if}
@@ -32,10 +40,10 @@
       <p>R+05CF · {t('traditions.threeWay')}</p>
     {/if}
   {:else}
-    <p>{t('traditions.proposalNote')}</p>
+    <p>{t(tree ? 'traditions.genealogyNote' : 'traditions.proposalNote')}</p>
   {/if}
   {#if link}
-    <h3 class="ui-label">{t('traditions.source')}</h3>
+    {#if !source}<h3 class="ui-label">{t('traditions.source')}</h3>{/if}
     <a href={link.url} target="_blank" rel="noopener noreferrer">{link.citation} ↗</a>
     {#if link.supplement}
       <a href={link.supplement} target="_blank" rel="noopener noreferrer">Unicode 18.0 · NushuSources.txt ↗</a>

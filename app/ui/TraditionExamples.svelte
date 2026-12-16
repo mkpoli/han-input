@@ -1,4 +1,6 @@
 <script>
+  import { tick } from 'svelte'
+  import { lineageFor } from '../lib/tradition-lineage.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
@@ -10,11 +12,24 @@
 
   /** @type {{compact?:boolean}} */
   let { compact = false } = $props()
-  const focus = $derived(traditionView(route.q).focus)
-  const comparisons = $derived(linksFor(focus))
+  const state = $derived(traditionView(route.q))
+  const focus = $derived(state.focus)
+  const tree = $derived(state.view === 'genealogy')
+  const comparisons = $derived(tree ? lineageFor(focus) : linksFor(focus))
   const row = $derived(selectedLink(focus))
   /** @param {string} key */
-  const name = key => t(`traditions.${key}`)
+  const name = key => t(`traditions.${tree && key === 'han' ? 'hanScript' : key}`)
+
+  /** @param {MouseEvent} event @param {string} char */
+  async function inspect(event, char) {
+    const card = event.currentTarget instanceof HTMLElement ? event.currentTarget.closest('aside') : null
+    choose(char)
+    if (card && event.detail === 0) {
+      await tick()
+      card.scrollTop = 0
+      card.querySelector('button')?.focus({ preventScroll:true })
+    }
+  }
 </script>
 
 <section class="ui-section examples" class:compact id="tradition-examples">
@@ -40,11 +55,11 @@
         {@const paired = example.paired}
         <div class="item">
           {#if paired}
-            <button type="button" class="ui-tile ui-script" onclick={() => choose(paired)}>{paired}</button>
+            <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, paired)}>{paired}</button>
             <span class="relation" aria-hidden="true">{row.kind === 'sourceForm' ? '→' : '·'}</span>
           {/if}
           {#if [...example.form].length === 1}
-            <button type="button" class="ui-tile" aria-label={label} onclick={() => choose(example.form)}>
+            <button type="button" class="ui-tile" aria-label={label} onclick={event => inspect(event, example.form)}>
               <TraditionGlyph {example} />
             </button>
           {:else}

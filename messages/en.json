@@ -693,5 +693,11 @@
   "traditions.readingNote": "Unihan lists these readings for the same Han characters.",
   "traditions.kanaPairNote": "These variant kana correspond to the modern hiragana shown alongside them.",
   "traditions.threeWay": "One entry lists this form under Chữ Nôm, Miao and Bouyei.",
-  "traditions.sketch": "Original proposal"
+  "traditions.sketch": "Original proposal",
+  "traditions.genealogy": "Genealogy",
+  "traditions.hanScript": "Han script",
+  "traditions.otherLinks": "Other comparisons",
+  "traditions.branchSource": "Writing tradition",
+  "traditions.genealogyNote": "Branches trace the use and adaptation of Han writing. A shared character alone cannot establish descent.",
+  "traditions.forms": "Character examples"
 }

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
+import { lineage, lineageFor } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
 import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -116,4 +117,31 @@ test('node selection stays distinct from pair selection and citations resolve pe
   const csv = exampleCsv('en', linksFor('han-kanji'))
   expect(csv.split('\r\n').find(row => row.includes('山'))).toContain('codepoint=5C71')
   expect(csv.split('\r\n').find(row => row.includes('人'))).toContain('codepoint=4EBA')
+})
+
+test('the default genealogy keeps unverified connections in the network', () => {
+  expect(traditionView('')).toEqual({ view:'genealogy', focus:'' })
+  expect(traditionView('genealogy:latin-sawndip')).toEqual(traditionView(''))
+  expect(traditionView('proposals')).toEqual({ view:'proposals', focus:'' })
+  expect(traditionView('proposals:latin-sawndip').focus).toBe('latin-sawndip')
+  expect(lineageFor('')).toHaveLength(9)
+  expect(lineageFor('kanji')).toHaveLength(4)
+  expect(lineageFor('han')).toHaveLength(6)
+  const csv = exampleCsv('en', lineageFor('han-hanja'))
+  expect(csv).toContain('Zev Handel (2019)')
+  expect(csv).toContain('kHangul')
+  expect(csv).not.toContain('Don Snow')
+})
+
+test('each tree branch has a single path from Han and its own evidence', () => {
+  const seen = new Set(['han'])
+  for (const row of lineage) {
+    expect(seen.has(row.a)).toBe(true)
+    expect(seen.has(row.b)).toBe(false)
+    seen.add(row.b)
+    expect(row.proposed).toBe(false)
+    if (row.kind !== 'sourceForm') expect(row.reference?.url).toStartWith('https://')
+    expect(traditionView('genealogy:' + row.key).focus).toBe(row.key)
+    expect(lineageFor(row.key)).toEqual([row])
+  }
 })

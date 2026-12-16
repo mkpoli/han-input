@@ -1,3 +1,4 @@
+import { supportsLineage } from './tradition-lineage.js'
 import { links, unihan } from './tradition-examples.js'
 import { rccEntryUrl } from './rcc.js'
 
@@ -16,8 +17,12 @@ export function traditionView(query) {
   const [page, key] = query.split(':')
   if (page === 'manuscripts') return { view: page, focus: key === 'bama' ? key : 'jingxi' }
   if (page === 'shared' || page === 'combined') return { view: 'shared', focus: key || '', combined: page === 'combined' }
-  if (!page || page === 'proposals' && !key) return { view: 'proposals', focus: '' }
-  const proposal = page === 'proposals' && (proposals.some(([id]) => id === key) || links.some(link => link.key === key))
+  if (!page || page === 'genealogy') {
+    return { view: 'genealogy', focus: supportsLineage(key) ? key : '' }
+  }
+  if (page === 'proposals' && !key) return { view: 'proposals', focus: '' }
+  if (page !== 'proposals') return { view: 'genealogy', focus: '' }
+  const proposal = (proposals.some(([id]) => id === key) || links.some(link => link.key === key))
   return { view: 'proposals', focus: proposal ? key : 'sawndip' }
 }
 
@@ -87,15 +92,16 @@ export function exampleSource(example, source, locale) {
   return source
 }
 
-/** @param {string} locale @param {typeof links} comparisons */
+/** @param {string} locale @param {Array<(typeof links)[number] & {reference?:{citation:string,url:string}}>} comparisons */
 export function exampleCsv(locale, comparisons = links) {
   const rows = comparisons.flatMap(link => link.examples.map(example => [
     link.a, link.b, link.kind, example.paired ?? (link.kind === 'sameForm' ? example.form : ''), example.form,
     example.reading ?? '', example.cantonese ?? '', example.image ?? '',
     link.citation, example.record || link.url.startsWith(unihan) ? exampleSource(example, link.url, locale) : link.url,
     link.supplement ?? '', exampleSource(example, link.url, locale),
+    link.reference?.citation ?? '', link.reference?.url ?? '',
   ]))
-  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example'], ...rows]
+  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example', 'branch_citation', 'branch_source'], ...rows]
     .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
