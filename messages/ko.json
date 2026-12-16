@@ -591,6 +591,8 @@
   "seal.variantHit": "이체",
   "seal.unencoded": "미부호화",
   "wiki.community": "커뮤니티",
+  "wiki.public": "전체 공개",
+  "wiki.publicContribution": "커뮤니티 제보 · 전체 공개",
   "wiki.submit": "한자 제출",
   "wiki.post": "새 글",
   "wiki.edit": "편집",

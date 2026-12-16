@@ -12,7 +12,7 @@ export const HUES = dialectHues
 const MIN = 'dialect_min'
 const MIN_PARTS = ['dialect_min_dong', 'dialect_min_nan']
 
-/** @typedef {{ char: string, ids?: string, sets: string[], def?: string, readings?: [string, string][], note?: string, source?:string, id?:string, original?: DialectRow }} DialectRow */
+/** @typedef {{ char: string, ids?: string, sets: string[], def?: string, readings?: [string, string][], note?: string, source?:string, community?:boolean, id?:string, original?: DialectRow }} DialectRow */
 /** @typedef {{ key: string, char: string, sets: string[], doculects: number, rows: DialectRow[] }} DialectEntry */
 /** @typedef {{ sets: import('./charsets.js').Charset[], entries: DialectEntry[], byKey: Map<string, DialectEntry> }} Dialects */
 
@@ -74,7 +74,7 @@ export function withUsages(data, revisions) {
     const {key, sets, readings, def, note, source} = usage
     const char = isHan(key) ? key : ''
     const original = rows.get(id)
-    rows.set(id, {id, char, ids:char ? (original?.char === char ? original.ids : undefined) : key, sets, readings, def, note, source, original})
+    rows.set(id, {id, char, ids:char ? (original?.char === char ? original.ids : undefined) : key, sets, readings, def, note, source, community:true, original})
   }
   return groupDialects(data.sets, [...rows.values()])
 }
