@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import graphData from '../data/dictionary-graph.json' with { type: 'json' }
-import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook } from '../src/dictionary-graph.js'
+import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, scrollTargetForNode } from '../src/dictionary-graph.js'
 
 const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
 
@@ -433,5 +433,25 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
       }
     }
     expect(taller.nodes.find(n => n.book.id === 'guangyun')?.h).toBe(76)
+  })
+
+  test('scrollTargetForNode centers selected nodes and clamps within scroll bounds', () => {
+    // Centers a node located far to the right inside a scaled scrollable viewport.
+    expect(scrollTargetForNode(
+      { x: 2000, y: 300, w: 180, h: 48 },
+      { scale: 0.62, viewportWidth: 1000, viewportHeight: 480, contentWidth: 2200, contentHeight: 900, paddingX: 12, paddingY: 12 },
+    )).toEqual({ left: 808, top: 0 })
+
+    // Clamps to 0 when the node is near the top-left origin.
+    expect(scrollTargetForNode(
+      { x: 12, y: 40, w: 180, h: 48 },
+      { scale: 1, viewportWidth: 1000, viewportHeight: 480, contentWidth: 2200, contentHeight: 900, paddingX: 12, paddingY: 12 },
+    )).toEqual({ left: 0, top: 0 })
+
+    // Clamps to max scroll bounds when the node is at the bottom-right corner.
+    expect(scrollTargetForNode(
+      { x: 2800, y: 1200, w: 180, h: 48 },
+      { scale: 1, viewportWidth: 1000, viewportHeight: 480, contentWidth: 3000, contentHeight: 1300, paddingX: 12, paddingY: 12 },
+    )).toEqual({ left: 2000, top: 820 })
   })
 })

@@ -442,3 +442,20 @@ export function layoutGraph(books, edges, options = {}) {
 
   return { nodes, edges: layoutEdges, columns: layoutColumns, width, height }
 }
+
+/**
+ * Computes clamped scroll offsets that center a laid-out node inside the graph scroll viewport.
+ * @param {{ x: number, y: number, w: number, h: number }} node
+ * @param {{ scale: number, viewportWidth: number, viewportHeight: number, contentWidth: number, contentHeight: number, paddingX?: number, paddingY?: number }} metrics
+ * @returns {{ left: number, top: number }}
+ */
+export function scrollTargetForNode(node, { scale, viewportWidth, viewportHeight, contentWidth, contentHeight, paddingX = 0, paddingY = 0 }) {
+  const centerX = paddingX + (node.x + node.w / 2) * scale
+  const centerY = paddingY + (node.y + node.h / 2) * scale
+  const maxLeft = Math.max(0, contentWidth - viewportWidth)
+  const maxTop = Math.max(0, contentHeight - viewportHeight)
+  return {
+    left: Math.round(Math.min(maxLeft, Math.max(0, centerX - viewportWidth / 2))),
+    top: Math.round(Math.min(maxTop, Math.max(0, centerY - viewportHeight / 2))),
+  }
+}
