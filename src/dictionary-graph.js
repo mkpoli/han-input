@@ -4,8 +4,8 @@
 /**
  * @typedef {'quotes' | 'base' | 'aligned' | 'derived'} EdgeKind
  * @typedef {'corpus' | 'bibliographic'} EdgeTier
- * @typedef {'early' | 'japan' | 'song-liao-jin' | 'haipian' | 'ming-qing' | 'modern'} BookFamily
- * @typedef {'corpus' | 'haipian' | 'backbone' | 'all'} GraphView
+ * @typedef {'early' | 'japan' | 'song-liao-jin' | 'haipian' | 'ming-qing' | 'modern' | 'sawndip'} BookFamily
+ * @typedef {'corpus' | 'haipian' | 'sawndip' | 'backbone' | 'all'} GraphView
  *
  * @typedef {{ id: string, title: string, author?: string, year?: number, licence?: string, url: string, note?: string }} GraphSource
  * @typedef {{ id: string, title: string, alt?: string[], year?: number, period: string, family: BookFamily, subfamily?: string, author?: string, entries?: number }} GraphBook
@@ -18,23 +18,23 @@
  * @typedef {{ col: number, x: number, w: number, minYear: number | null, maxYear: number | null }} LayoutColumn
  */
 
-export const VIEWS = /** @type {const} */ (['corpus', 'haipian', 'backbone', 'all'])
-export const FAMILIES = /** @type {const} */ (['early', 'japan', 'song-liao-jin', 'haipian', 'ming-qing', 'modern'])
+export const VIEWS = /** @type {const} */ (['corpus', 'haipian', 'sawndip', 'backbone', 'all'])
+export const FAMILIES = /** @type {const} */ (['early', 'japan', 'song-liao-jin', 'haipian', 'ming-qing', 'modern', 'sawndip'])
 
 /** Stable key identifying one directed edge. @param {GraphEdge} edge */
 export const edgeKey = edge => `${edge.citing}<-${edge.cited}:${edge.kind}:${edge.tier}`
 
 /** Traditional-to-Simplified character fold covering every CJK title/author pair in the dataset. */
 const T2S = {
-  併: '并', 倉: '仓', 備: '备', 刪: '删', 劉: '刘', 務: '务', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 孫: '孙', 學: '学', 寧: '宁',
-  嶽: '岳', 廣: '广', 張: '张', 強: '强', 彙: '汇', 彥: '彦', 從: '从', 應: '应', 揚: '扬', 書: '书', 會: '会', 棟: '栋', 棲: '栖',
-  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 準: '准', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄', 祕: '秘', 禮: '礼',
-  稱: '称', 筆: '笔', 箋: '笺', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台',
-  舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 補: '补', 訂: '订', 許: '许', 註: '注', 訥: '讷', 詳: '详',
-  語: '语', 說: '说', 謬: '谬', 證: '证', 譚: '谭', 貫: '贯', 趙: '赵', 跡: '迹', 車: '车', 遺: '遗',
-  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 鋟: '锓', 錫: '锡', 鍵: '键', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 長: '长', 閣: '阁',
+  併: '并', 倉: '仓', 備: '备', 儂: '侬', 刪: '删', 劉: '刘', 務: '务', 匯: '汇', 吳: '吴', 呂: '吕', 喬: '乔', 壯: '壮', 塊: '块', 孫: '孙', 學: '学', 寧: '宁',
+  嶽: '岳', 廣: '广', 慶: '庆', 張: '张', 強: '强', 彙: '汇', 彥: '彦', 從: '从', 佈: '布', 應: '应', 揚: '扬', 數: '数', 書: '书', 會: '会', 棟: '栋', 棲: '栖', 構: '构',
+  樂: '乐', 機: '机', 欽: '钦', 殘: '残', 湯: '汤', 準: '准', 漢: '汉', 爾: '尔', 獻: '献', 當: '当', 祿: '禄', 祕: '秘', 禮: '礼', 穩: '稳',
+  稱: '称', 筆: '笔', 箋: '笺', 統: '统', 經: '经', 編: '编', 緯: '纬', 羣: '群', 義: '义', 聲: '声', 臺: '台', 蘇: '苏',
+  舉: '举', 華: '华', 葉: '叶', 蒼: '苍', 蕭: '萧', 蘭: '兰', 衛: '卫', 補: '补', 訂: '订', 許: '许', 註: '注', 詞: '词', 訥: '讷', 詳: '详',
+  語: '语', 說: '说', 讀: '读', 謬: '谬', 證: '证', 譯: '译', 譚: '谭', 貫: '贯', 賀: '贺', 趙: '赵', 跡: '迹', 車: '车', 選: '选', 遺: '遗',
+  鄒: '邹', 鄭: '郑', 釋: '释', 釐: '厘', 錄: '录', 鋟: '锓', 錫: '锡', 鍵: '键', 鏡: '镜', 鐫: '镌', 鑑: '鉴', 長: '长', 開: '开', 閣: '阁',
   陳: '陈', 陸: '陆', 陽: '阳', 靜: '静', 韋: '韦', 韓: '韩', 韻: '韵', 順: '顺', 頡: '颉', 頭: '头', 題: '题',
-  顏: '颜', 類: '类', 顧: '顾', 顯: '显', 馬: '马', 鯖: '鲭', 鰲: '鳌', 鳳: '凤', 鵠: '鹄', 黃: '黄',
+  顏: '颜', 類: '类', 顧: '顾', 顯: '显', 馬: '马', 碼: '码', 鯖: '鲭', 鰲: '鳌', 鳳: '凤', 鵠: '鹄', 黃: '黄', 麽: '么',
   齊: '齐', 齋: '斋', 龍: '龙', 龕: '龛',
 }
 
@@ -78,10 +78,15 @@ export function filterGraph(graph, options = {}) {
     edges = edges.filter(edge => haipianIds.has(edge.citing) || haipianIds.has(edge.cited))
     keepBooks = new Set(haipianIds)
     for (const edge of edges) { keepBooks.add(edge.citing); keepBooks.add(edge.cited) }
+  } else if (view === 'sawndip') {
+    const sawndipIds = new Set(graph.books.filter(book => book.family === 'sawndip').map(book => book.id))
+    edges = edges.filter(edge => sawndipIds.has(edge.citing) || sawndipIds.has(edge.cited))
+    keepBooks = new Set(sawndipIds)
+    for (const edge of edges) { keepBooks.add(edge.citing); keepBooks.add(edge.cited) }
   } else if (view === 'backbone') {
     keepBooks = new Set(
       graph.books
-        .filter(book => book.family !== 'haipian' || book.id === 'hp-pianhai-leibian' || book.id === 'hp-xiangjiao-pianhai')
+        .filter(book => book.family !== 'sawndip' && (book.family !== 'haipian' || book.id === 'hp-pianhai-leibian' || book.id === 'hp-xiangjiao-pianhai'))
         .map(book => book.id),
     )
     edges = edges.filter(edge => keepBooks.has(edge.citing) && keepBooks.has(edge.cited))

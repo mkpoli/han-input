@@ -181,6 +181,25 @@ describe('dictionary-graph dataset integrity', () => {
 
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
+
+    // Sawndip (Old Zhuang) lexicographical lineage.
+    expect(graph.sources.some(source => source.id === 'wei-1953')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-1989-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-2012-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'holm-2013-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'tay-nom-2003-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-2024-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'unihan-tr38')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'sawndip-tables')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-1989' && book.year === 1989 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-2012' && book.year === 2012 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'holm-2013' && book.year === 2013 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-dazidian-2024' && book.year === 2024 && book.family === 'sawndip')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'gz-2012' && edge.cited === 'gz-1989' && edge.kind === 'base' && edge.sourceId === 'gz-2012-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'unihan-gz' && edge.cited === 'gz-1989' && edge.kind === 'base' && edge.sourceId === 'unihan-tr38')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'gz-dazidian-2024' && edge.cited === 'gz-1989' && edge.kind === 'derived' && edge.sourceId === 'gz-2024-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'holm-2013' && edge.cited === 'tay-nom-2003' && edge.kind === 'quotes' && edge.sourceId === 'holm-2013-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'sawndip-tables-2026' && edge.cited === 'gz-dazidian-2024' && edge.kind === 'derived' && edge.sourceId === 'sawndip-tables')).toBe(true)
   })
 })
 
@@ -193,6 +212,13 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     const haipian = filterGraph(graph, { view: 'haipian' })
     expect(haipian.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(true)
     expect(haipian.books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
+
+    const sawndip = filterGraph(graph, { view: 'sawndip' })
+    expect(sawndip.books.length).toBe(10)
+    expect(sawndip.books.every(book => book.family === 'sawndip')).toBe(true)
+    expect(sawndip.books.some(book => book.id === 'gz-1989')).toBe(true)
+    expect(sawndip.books.some(book => book.id === 'gz-dazidian-2024')).toBe(true)
+    expect(sawndip.edges.some(edge => edge.citing === 'unihan-gz' && edge.cited === 'gz-1989')).toBe(true)
 
     const ego = filterGraph(graph, { view: 'all', focusId: 'kangxi', focusOnly: true })
     expect(ego.books.some(book => book.id === 'kangxi')).toBe(true)
@@ -234,9 +260,16 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '长孙讷言' }).books.map(book => book.id)).toEqual(['qie2'])
     expect(filterGraph(noEdges, { view: 'all', query: 'S.2071' }).books.map(book => book.id)).toEqual(['qie3'])
     expect(filterGraph(noEdges, { view: 'all', query: '裴务齐' }).books.map(book => book.id)).toEqual(['wang2'])
+    expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
+    expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
+    expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])
+    expect(filterGraph(noEdges, { view: 'all', query: '贺大卫' }).books.map(book => book.id)).toEqual(['holm-2013'])
+    expect(filterGraph(noEdges, { view: 'all', query: '岱族喃字词典' }).books.map(book => book.id)).toEqual(['tay-nom-2003'])
 
-    // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
+    // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch,
+    // and keeps the Sawndip branch in its dedicated view and All.
     const backbone = filterGraph(graph, { view: 'backbone' })
+    expect(backbone.books.some(book => book.family === 'sawndip')).toBe(false)
     expect(backbone.books.some(book => book.id === 'hp-xiangjiao-pianhai')).toBe(true)
     expect(backbone.books.some(book => book.id === 'hongwu-yujian')).toBe(true)
     expect(backbone.books.some(book => book.id === 'hongwu-huibian')).toBe(true)

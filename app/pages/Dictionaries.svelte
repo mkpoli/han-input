@@ -50,6 +50,7 @@
     if (!graph) return null
     if (route.q && bookById.has(route.q)) return route.q
     if (view === 'haipian') return 'hp-xinjiao-zhiyin'
+    if (view === 'sawndip') return 'gz-1989'
     if (view === 'backbone') return 'kangxi'
     return 'guangyun'
   })
@@ -182,7 +183,16 @@
 
   /** @param {string} title */
   function shortTitle(title) {
-    return title.length > 10 ? `${title.slice(0, 9)}…` : title
+    let width = 0
+    let out = ''
+    for (const ch of title) {
+      const cp = ch.codePointAt(0) ?? 0
+      const w = cp <= 0x1eff ? 0.55 : 1
+      if (width + w > 10.5) return `${out.trimEnd()}…`
+      width += w
+      out += ch
+    }
+    return title
   }
 </script>
 
@@ -582,6 +592,7 @@
   .node.fam-early rect { stroke: var(--ui-color-accent); }
   .node.fam-haipian rect { stroke: var(--dg-base); }
   .node.fam-modern rect { fill: var(--ui-color-accent-soft); stroke: var(--ui-color-accent); }
+  .node.fam-sawndip rect { stroke: var(--ui-color-accent); }
   .node:hover rect { fill: var(--ui-color-surface-hover); }
   .node.selected rect { fill: var(--ui-color-accent-soft); stroke: var(--dg-base); stroke-width: 2; }
   .node.dim { opacity: 0.36; }
