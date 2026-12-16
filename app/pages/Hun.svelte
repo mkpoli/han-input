@@ -76,20 +76,31 @@
     else choose(char)
   }
 
+  /** @typedef {NonNullable<ReturnType<typeof exportDrafts>>} Backup */
+  let backup = $state.raw(/** @type {{ drafts: typeof hun.drafts, result: Backup } | null} */ (null))
+  const parts = $derived(backup?.drafts === hun.drafts ? backup.result : null)
+
+  /** @param {number} count */
+  const skippedLabel = count => count ? ' · ' + t('hun.importSkipped', { count }) : ''
+
+  /** @param {Backup} result @param {number} index */
+  function downloadPart(result, index) {
+    const file = result.files[index]
+    const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = result.files.length > 1 ? `han-input-drafts-${index + 1}.json` : 'han-input-drafts.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+    say(t('hun.exported', { count: file.count }) + skippedLabel(result.skipped))
+  }
+
   function exportAllDrafts() {
     if (!hun.data || !hun.drafts.length) return
-    const exported = exportDrafts(hun.drafts, hun.data)
-    if (!exported) { say(t('wiki.invalid')); return }
-    const multi = exported.files.length > 1
-    exported.files.forEach((file, index) => {
-      const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
-      const link = document.createElement('a')
-      link.href = url
-      link.download = multi ? `han-input-drafts-${index + 1}.json` : 'han-input-drafts.json'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
-    })
-    say(t('hun.exported', { count: exported.count }))
+    const result = exportDrafts(hun.drafts, hun.data)
+    if (!result) { say(t('hun.importSkipped', { count: hun.drafts.length })); return }
+    if (result.files.length === 1) downloadPart(result, 0)
+    else backup = { drafts: hun.drafts, result }
   }
 
   /** @param {Event} event */
@@ -105,21 +116,21 @@
     if (!parsed.ok || !parsed.drafts.length) { say(t('hun.importInvalid')); return }
     refreshDrafts()
     const preview = mergeDrafts(hun.drafts, parsed.drafts, false)
-    const replace = preview.conflicts > 0 && confirm(t('hun.importReplace', { count: preview.conflicts }))
-      ? new Map(preview.conflicting.map(row => [row.id, row]))
-      : false
+    if (preview.conflicts && !confirm(t('hun.importReplace', { count: preview.conflicts }))) return
+    const replace = new Map(preview.conflicting.map(row => [row.id, row]))
     const result = importDrafts(parsed.drafts, replace)
     if (!result.ok) return
     const importedCount = result.added + result.replaced
+    const skipped = parsed.skipped + result.conflicts - result.replaced
     if (importedCount > 0) {
       if (route.q) setQuery('')
       hun.draftsOnly = true
       dialect = ''
       withOtherForms = false
       resetLimits()
-      say(t('hun.imported', { count: importedCount }) + (parsed.skipped ? ' · ' + t('hun.importSkipped', { count: parsed.skipped }) : ''))
+      say(t('hun.imported', { count: importedCount }) + skippedLabel(skipped))
     } else {
-      say(t('hun.importNone') + (parsed.skipped ? ' · ' + t('hun.importSkipped', { count: parsed.skipped }) : ''))
+      say(t('hun.importNone') + skippedLabel(skipped))
     }
   }
 </script>
@@ -151,7 +162,11 @@
             <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
           </div>
         {/if}
-        {#if hun.drafts.length}
+        {#if parts}
+          {#each parts.files as _, i}
+            <button type="button" class="ui-button" onclick={() => parts && downloadPart(parts, i)}>{t('hun.exportDrafts')} · {i + 1}/{parts.files.length}</button>
+          {/each}
+        {:else if hun.drafts.length}
           <button type="button" class="ui-button" onclick={exportAllDrafts}>{t('hun.exportDrafts')}</button>
         {/if}
         <button type="button" class="ui-button" onclick={() => importInput?.click()}>{t('hun.importDrafts')}</button>

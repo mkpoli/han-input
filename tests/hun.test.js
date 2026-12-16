@@ -146,18 +146,22 @@ test('exportDrafts and parseImportedDrafts round-trip portable drafts and strip 
     gloss: '數詞',
   })
   const exported = exportDrafts([
-    { ...catalogRow, url: 'https://untrusted.invalid', exampleUrl: 'https://untrusted.invalid' },
+    { ...catalogRow, pdf: 10, url: 'https://untrusted.invalid', exampleUrl: 'https://untrusted.invalid' },
     localRow,
     localRow,
   ], doc, '2026-12-15T00:00:00.000Z')
   expect(exported).not.toBeNull()
   expect(exported.count).toBe(2)
+  expect(exported.skipped).toBe(1)
   expect(exported.files).toHaveLength(1)
   const envelope = JSON.parse(exported.files[0].json)
   expect(envelope.format).toBe(DRAFT_EXPORT_FORMAT)
   expect(envelope.exportedAt).toBe('2026-12-15T00:00:00.000Z')
   expect(envelope.drafts).toHaveLength(2)
   expect(envelope.drafts[0].url).toBeUndefined()
+  expect(envelope.drafts[0].pdf).toBeUndefined()
+  envelope.drafts[0].pdf = 10
+  expect(parseImportedDrafts(JSON.stringify(envelope), doc).drafts[0].pdf).toBeUndefined()
 
   const parsed = parseImportedDrafts(exported.files[0].json, doc)
   expect(parsed).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })

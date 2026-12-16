@@ -28,6 +28,10 @@ export function loadHun() {
 
 export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan', 'original', 'position', 'gloss', 'example', 'source'])
 
+const catalogueById = new Map(catalogue.map(row => [row.id, row]))
+/** @type {WeakMap<Hun, Set<string>>} */
+const dictionaryIds = new WeakMap()
+
 /** Only explicit, single-character 本字 candidates can supply a historical position.
  * @param {Pick<Reading, 'original' | 'position'>} row */
 export function positionCharacters(row) {
@@ -57,7 +61,7 @@ export function validDraft(value) {
 export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const assigned = new Set()
-  const published = new Map(catalogue.map(row => [row.id, row]))
+  const published = new Map(catalogueById)
   const community = new Map(shared.map(row => [row.id, row]))
   for (const row of shared) published.set(row.id, attributedReading(row))
   /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
@@ -134,7 +138,7 @@ export function draftOf(row) {
     if (value) draft[key] = value
   }
   // Derive links from published text, never from browser storage.
-  const published = catalogue.find(item => item.id === row.id)
+  const published = catalogueById.get(row.id)
   return {
     ...draft,
     url: published?.source === draft.source ? published.url : undefined,
@@ -146,7 +150,7 @@ export function draftOf(row) {
  * still match. All external links come from the catalogue.
  * @param {Reading} row @returns {Reading} */
 export function attributedReading(row) {
-  const original = catalogue.find(item => item.id === row.id)
+  const original = catalogueById.get(row.id)
   const next = draftOf(row)
   if (original?.proposed && original.char === next.char && original.dialect === next.dialect
     && original.reading === next.reading && original.original === next.original && original.loan === next.loan) {
@@ -193,10 +197,19 @@ export function sharedDraft(hash, data) {
 function portableDraft(row, data) {
   if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
     || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
-  const original = catalogue.find(item => item.id === row.id)
-  const dictionary = row.id.startsWith('moe-') && data.rows.find(item => 'moe-' + item.id === row.id)
-  if (!original && !dictionary && !row.id.startsWith('local-')) return null
-  return draftOf({ ...row, reference: original?.reference ?? (dictionary ? dictionary.id : undefined) })
+  const original = catalogueById.get(row.id)
+  let reference = original?.reference
+  if (!original && !row.id.startsWith('local-')) {
+    if (!row.id.startsWith('moe-')) return null
+    let ids = dictionaryIds.get(data)
+    if (!ids) {
+      ids = new Set(data.rows.map(item => item.id))
+      dictionaryIds.set(data, ids)
+    }
+    reference = row.id.slice(4)
+    if (!ids.has(reference)) return null
+  }
+  return draftOf({ ...row, reference })
 }
 
 export const DRAFT_EXPORT_FORMAT = 'han-input:hun-drafts:v1'
@@ -271,7 +284,7 @@ export function exportDrafts(drafts, data, exportedAt = new Date().toISOString()
       files.push({ count: batch.length, json })
     }
   }
-  return { count: list.length, files }
+  return { count: list.length, skipped: drafts.length - list.length, files }
 }
 
 /** Parse and sanitize drafts from an exported JSON file or raw localStorage array.
