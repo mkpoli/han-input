@@ -1,0 +1,92 @@
+// The two traditions use reading tables with literal readings. Telex input
+// codes and general Sino-Vietnamese readings cannot identify a Nôm reading.
+import { loadSeriesTable } from './data.js'
+import { roleSearch, splitRoleQuery } from './roles.js'
+import { traditionTags } from './traditions.js'
+
+export const traditions = /** @type {const} */ (['zhuang','nom'])
+export const tables = {
+  zhuang: ['sawndip', 'sawndip-wiktionary'],
+  nom: ['nom-standard', 'nom-wiktionary'],
+}
+const languages = { zhuang:'za', nom:'vi' }
+
+/** @typedef {typeof traditions[number]} Tradition */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
+/** @typedef {Map<string,Set<string>>} Readings */
+
+/** @param {string} query @returns {Filters} */
+export function seriesFilters(query) {
+  const flags = new Set(query.split(/\s+/u))
+  const selected = query.trim() ? traditions.filter(key => flags.has(key)) : [...traditions]
+  const clues = splitRoleQuery(query)?.clues ?? []
+  return {
+    traditions:selected,
+    phonetic:clues.find(c => c.role === 'phonetic')?.part ?? '',
+    semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
+    encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
+    evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
+    comparison:selected.length !== 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
+  }
+}
+
+/** @param {Filters} filters */
+export function seriesQuery(filters) {
+  const {traditions,comparison,encoding,evidence,phonetic,semantic} = filters
+  return [...traditions, !traditions.length && 'all', traditions.length === 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
+    evidence !== 'all' && evidence, phonetic && roleSearch('phonetic',phonetic,'en'),
+    semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
+}
+
+/** @param {Pick<import('./data.js').SchemeRow,'code'|'chars'>[]} rows */
+export function indexReadings(rows) {
+  /** @type {Readings} */
+  const index = new Map()
+  for (const {code,chars} of rows) {
+    for (const char of chars) {
+      let readings = index.get(char)
+      if (!readings) index.set(char, readings = new Set())
+      readings.add(code)
+    }
+  }
+  return index
+}
+
+/** @param {Tradition} key */
+export async function traditionReadings(key, load = loadSeriesTable) {
+  const lists = await Promise.allSettled(tables[key].map(id => load(id)))
+  const missing = tables[key].filter((_,i) => lists[i].status === 'rejected')
+  return { missing, index:indexReadings(lists.flatMap(list => list.status === 'fulfilled' ? list.value : [])) }
+}
+
+/** A catalogue tag identifies a tradition even if no reading is recorded.
+ * Keep the original record for the card and isolate readings for each view.
+ * @param {import('./roles.js').Entry[]} entries
+ * @param {Filters} filters
+ * @param {Partial<Record<Tradition,Readings>>} readings
+ * @returns {import('./roles.js').Entry[]} */
+export function seriesEntries(entries, filters, readings) {
+  if (!filters.traditions.length && filters.encoding === 'all') return entries
+  const result = []
+  for (const entry of entries) {
+    if (filters.encoding !== 'all' && !!entry.mappedChar !== (filters.encoding === 'encoded')) continue
+    if (!filters.traditions.length) {
+      result.push(entry)
+      continue
+    }
+    for (const tradition of filters.traditions) {
+      const doculect = languages[tradition]
+      const values = readings[tradition]?.get(entry.mappedChar)
+      if ('tags' in entry) {
+        if (!traditionTags[tradition].some(tag => entry.tags.includes(tag))) continue
+        const recorded = entry.readings.filter(r => r.doculect === doculect)
+        if (recorded.length || !values) {
+          result.push({...entry, tradition, readings:recorded})
+          continue
+        }
+      }
+      if (values) result.push({...entry, tradition, readings:[...values].map(value => ({value,doculect}))})
+    }
+  }
+  return result
+}

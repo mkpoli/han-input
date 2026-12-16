@@ -28,13 +28,13 @@ export function traditionView(query) {
 
 // Compare only explicit tags. An inferred tag would count the same
 // evidence twice when one tradition is grouped under another.
-const tags = {
+export const traditionTags = {
   zhuang: ['古壯字', 'sawndip'], nom: ['nom'], bouyei: ['布依字', '布依方塊字', 'bouyei'],
   maonan: ['毛南土俗字', '古毛南字'], miao: ['miao'], yao: ['yao'],
 }
-const groups = Object.entries(tags)
+const groups = Object.entries(traditionTags)
 /** @type {[string, string[]][]} */
-const combinedGroups = [['sawndip', [...tags.zhuang, ...tags.bouyei]], ...groups.filter(([id]) => id !== 'zhuang' && id !== 'bouyei')]
+const combinedGroups = [['sawndip', [...traditionTags.zhuang, ...traditionTags.bouyei]], ...groups.filter(([id]) => id !== 'zhuang' && id !== 'bouyei')]
 
 /** @typedef {import('./rcc-data.js').RccEntry} Entry */
 /** @param {Entry[]} entries @param {boolean} combined */

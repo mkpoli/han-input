@@ -189,3 +189,23 @@ Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Uniha
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone. Coincidental matches are possible, and ambiguous pairs
 or descriptions without enough evidence remain unassigned.
+
+### Comparing Zhuang and Chữ Nôm
+
+The [combined view](https://han.mkpo.li/series?q=zhuang+nom) takes the union of the two traditions.
+A character counts once even when both traditions list it. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+shared) requires at least one
+matching member from each tradition under the same phonetic after the other filters apply.
+The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+shared-chars) requires the same character
+under that phonetic in both traditions. It matches encoded characters by Unicode value and unencoded forms by
+catalogue record, preserving the readings of each tradition.
+
+| Tradition | Encoded reading tables | Catalogue tags |
+| --- | --- | --- |
+| Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
+| Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16), Wiktionary (vi) | nom |
+
+[English Wiktionary contributors via Wiktextract](https://kaikki.org/dictionary/rawdata.html) supply the supplementary forms.
+The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) (Glyph Atlas, live catalogue) supplies explicit tags and readings, including unencoded records.
+A Unicode entry qualifies through its reading table. A catalogue record requires an explicit tag, even when it maps
+to Unicode. If a tagged record has no reading for the selected tradition, its mapped character can supply a table reading.
+Component assignments have separate evidence and can be inferred.

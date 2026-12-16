@@ -9,8 +9,9 @@ import { cleanIds } from './rcc.js'
 /** @typedef {{ ids: string, formation: string, parts: Component[], evidence?: string }} Composition */
 /** @typedef {{ role: Role, part: string }} RoleClue */
 /** @typedef {{ id:string, mappedChar:string, code:string, ids:string, composition:Composition, readings:import('./rcc-data.js').RccReading[] }} UnicodeEntry */
-/** @typedef {import('./rcc-data.js').RccEntry | UnicodeEntry} Entry */
+/** @typedef {(import('./rcc-data.js').RccEntry | UnicodeEntry) & {tradition?:'zhuang'|'nom'}} Entry */
 /** @typedef {'all' | 'listed' | 'inferred'} Evidence */
+/** @typedef {'all' | 'shared' | 'shared-chars'} Comparison */
 
 const roles = /** @type {const} */ (['phonetic', 'semantic', 'symbol'])
 /** @type {Map<string, Role>} */
@@ -84,21 +85,38 @@ export function focusPart(query, role, part) {
 }
 
 /** @typedef {{entry: Entry, inferred: boolean, values: Set<string>}} Member */
-/** @typedef {{hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
+/** @typedef {{tradition?:string, hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
 /** @typedef {{part:string, ids:Set<number|string>, buckets:Map<string,Bucket>}} Series */
+
+/** Intersect one phonetic group after evidence and role filtering. Preserve
+ * every reading bucket for the surviving characters in each tradition.
+ * @param {Series} group @returns {Series | undefined} */
+function sharedCharacters(group) {
+  const rows = [...group.buckets.values()]
+  /** @param {string} tradition */
+  const idsFor = tradition => rows.filter(b => b.tradition === tradition).flatMap(b => [...b.members.keys()])
+  const zhuang = new Set(idsFor('zhuang'))
+  const ids = new Set(idsFor('nom').filter(id => zhuang.has(id)))
+  if (!ids.size) return
+  const buckets = new Map()
+  for (const [key,bucket] of group.buckets) {
+    const members = new Map([...bucket.members].filter(([id]) => ids.has(id)))
+    if (members.size) buckets.set(key, {...bucket,members})
+  }
+  return {part:group.part,ids,buckets}
+}
 
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, byCharacter?:boolean}} [options]
  */
-export function roleGroups(entries, clues, evidence) {
+export function roleGroups(entries, clues, evidence, {comparison = 'all', byCharacter = false} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
-  const ids = new Set()
-  // Multiple catalogue records retain their identity. In a mixed search a
-  // mapped Unicode character has one tile per component and reading bucket.
-  const mapped = new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
+  // Find keeps separate catalogue records unless the same character is
+  // already in the Unicode results. The series page always counts characters.
+  const mapped = byCharacter ? null : new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
   for (const entry of entries) {
     const parts = entry.composition?.parts
     if (!parts || !clues.length) continue
@@ -107,8 +125,7 @@ export function roleGroups(entries, clues, evidence) {
     for (const part of new Set(matches[0].map(p => p.part))) {
       const inferred = matches[0].every(p => p.part !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
-      const keyId = mapped.has(entry.mappedChar) ? entry.mappedChar : entry.id
-      ids.add(keyId)
+      const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
       if (!group) {
         group = { part, ids:new Set(), buckets:new Map() }
@@ -120,10 +137,10 @@ export function roleGroups(entries, clues, evidence) {
         const language = reading?.doculect ?? ''
         const layer = reading?.layer ?? ''
         const rhyme = reading?.rhyme ?? ''
-        const key = JSON.stringify([!!reading, language, layer, rhyme])
+        const key = JSON.stringify([entry.tradition, !!reading, language, layer, rhyme])
         let bucket = group.buckets.get(key)
         if (!bucket) {
-          bucket = { hasReading:!!reading, language, layer, rhyme, members:new Map() }
+          bucket = { tradition:entry.tradition, hasReading:!!reading, language, layer, rhyme, members:new Map() }
           group.buckets.set(key, bucket)
         }
         let member = bucket.members.get(keyId)
@@ -139,11 +156,24 @@ export function roleGroups(entries, clues, evidence) {
       }
     }
   }
+  const selected = []
+  for (const group of groups.values()) {
+    if (comparison === 'shared-chars') {
+      const narrowed = sharedCharacters(group)
+      if (narrowed) selected.push(narrowed)
+    } else {
+      if (comparison === 'shared') {
+        const labels = new Set([...group.buckets.values()].map(bucket => bucket.tradition))
+        if (!labels.has('nom') || !labels.has('zhuang')) continue
+      }
+      selected.push(group)
+    }
+  }
   return {
-    count:ids.size,
-    series:[...groups.values()].sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
+    count:new Set(selected.flatMap(group => [...group.ids])).size,
+    series:selected.sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
       part:g.part, count:g.ids.size,
-      buckets:[...g.buckets.values()].sort((a,b) => Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
+      buckets:[...g.buckets.values()].sort((a,b) => Number(b.tradition === 'zhuang') - Number(a.tradition === 'zhuang') || Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
     })),
   }
 }
