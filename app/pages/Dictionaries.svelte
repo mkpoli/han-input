@@ -1,6 +1,6 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
-  import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, VIEWS } from '../../src/dictionary-graph.js'
+  import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, scrollTargetForNode, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
@@ -31,6 +31,7 @@
   let focusOnly = $state(false)
   let hoveredId = $state(/** @type {string | null} */ (null))
   let selectedEdgeKey = $state(/** @type {string | null} */ (null))
+  let canvasScrollEl = $state(/** @type {HTMLDivElement | null} */ (null))
   let canvasWidth = $state(0)
   /** `null` means auto-fit to container width; a number is an explicit zoom factor. */
   let zoom = $state(/** @type {number | null} */ (null))
@@ -97,6 +98,40 @@
     return Math.min(1, Math.max(minAuto, (canvasWidth - 16) / layout.width))
   })
   const activeScale = $derived(zoom === null ? fitScale : zoom)
+
+  let lastScrolledTarget = ''
+  $effect(() => {
+    const el = canvasScrollEl
+    if (!el || !canvasWidth || !selectedId) {
+      if (!el) lastScrolledTarget = ''
+      return
+    }
+    const node = layout.nodes.find(item => item.book.id === selectedId)
+    if (!node) return
+    const targetKey = `${view}:${selectedId}:${focusOnly}`
+    if (targetKey === lastScrolledTarget) return
+    const isInitial = !lastScrolledTarget
+    lastScrolledTarget = targetKey
+    const scale = activeScale
+    const raf = requestAnimationFrame(() => {
+      if (!el.isConnected) return
+      const styles = getComputedStyle(el)
+      const paddingX = parseFloat(styles.paddingLeft) || 0
+      const paddingY = parseFloat(styles.paddingTop) || 0
+      const { left, top } = scrollTargetForNode(node, {
+        scale,
+        viewportWidth: el.clientWidth,
+        viewportHeight: el.clientHeight,
+        contentWidth: el.scrollWidth,
+        contentHeight: el.scrollHeight,
+        paddingX,
+        paddingY,
+      })
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      el.scrollTo({ left, top, behavior: isInitial || reduced ? 'instant' : 'smooth' })
+    })
+    return () => cancelAnimationFrame(raf)
+  })
 
   const selectedBook = $derived(selectedId ? bookById.get(selectedId) ?? null : null)
   const relations = $derived(graph && selectedId ? bookRelations(graph, selectedId) : { upstream: [], downstream: [] })
@@ -327,7 +362,7 @@
           <button type="button" class="zoom-btn" aria-label={t('dictionaries.zoomIn')} onclick={() => stepZoom(0.15)}>+</button>
         </div>
       </div>
-      <div class="canvas-scroll" bind:clientWidth={canvasWidth} use:dragScroll>
+      <div class="canvas-scroll" bind:this={canvasScrollEl} bind:clientWidth={canvasWidth} use:dragScroll>
         <svg
           class="graph-svg"
           width={Math.round(layout.width * activeScale)}
