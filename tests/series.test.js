@@ -153,6 +153,7 @@ describe('Bouyei in phonetic series', () => {
     for (const query of ['bouyei','nom bouyei shared','zhuang bouyei shared-chars','zhuang nom bouyei shared-chars']) {
       expect(seriesQuery(seriesFilters(query))).toBe(query)
     }
+    expect(seriesQuery({...seriesFilters('bouyei'),traditions:['bouyei','nom']})).toBe('nom bouyei')
     expect(seriesQuery(seriesFilters('bouyei shared'))).toBe('bouyei')
     expect(compare('bouyei').count).toBe(2)
     expect(compare('nom bouyei shared-chars').count).toBe(1)
@@ -182,11 +183,25 @@ describe('Bouyei in phonetic series', () => {
     expect(compare('zhuang nom bouyei shared-chars unencoded',[shared]).count).toBe(1)
   })
 
-  test('loads only the Bouyei table and reports a missing source', async () => {
-    const seen = []
-    const result = await traditionReadings('bouyei',async id => { seen.push(id); throw new Error('offline') })
-    expect(seen).toEqual(['bouyei'])
-    expect(result.missing).toEqual(['bouyei'])
-    expect(result.index.size).toBe(0)
+  test('retries a failed Bouyei table and decodes all readings from the compressed rows', async () => {
+    const fetch = globalThis.fetch
+    const paths = []
+    try {
+      globalThis.fetch = async path => {
+        paths.push(path)
+        if (paths.length === 1) return new Response('',{status:503})
+        return new Response(Bun.gzipSync('anl\t垠\nanz\t垠\nhanx\t垠\nhans\t很𭦂\n'))
+      }
+      const failed = await traditionReadings('bouyei')
+      expect(failed.missing).toEqual(['bouyei'])
+      expect(failed.index.size).toBe(0)
+      const result = await traditionReadings('bouyei')
+      expect(paths).toEqual(['/data/s/bouyei.tsv.gz','/data/s/bouyei.tsv.gz'])
+      expect(result.missing).toEqual([])
+      expect([...result.index.get('垠')]).toEqual(['anl','anz','hanx'])
+      expect([...result.index.get('𭦂')]).toEqual(['hans'])
+    } finally {
+      globalThis.fetch = fetch
+    }
   })
 })
