@@ -176,5 +176,7 @@ test('historical positions follow the original of each reading independently', (
 
 test('original lookup skips annotations, deduplicates alternatives and limits fan-out', () => {
   expect(positionCharacters({ original: '擔、斛 / 擔，𪜶；未知' })).toEqual(['擔', '斛', '𪜶'])
+  expect(positionCharacters({ original: '擔？·斛（一說）・下?' })).toEqual(['擔', '斛', '下'])
+  expect(positionCharacters({ original: '未知（擔）' })).toEqual([])
   expect(positionCharacters({ original: '一、二、三、四、五、六、七、八、九' })).toHaveLength(8)
 })

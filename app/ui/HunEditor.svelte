@@ -22,7 +22,7 @@
     position: t('hun.position'), original: t('hun.original'), loan: t('hun.loan'),
     gloss: t('hun.gloss'), example: t('hun.example'), source: t('hun.sourceLabel'),
   })
-  const preview = $state(untrack(() => ({ original: row.original, position: row.position })))
+  const preview = $state(untrack(() => ({ original: row.original })))
   const room = pageRoom()
   const stored = $derived(hun.drafts.find(item => item.id === row.id))
   const direct = $derived(!row.draft && !hun.shared)
@@ -85,11 +85,9 @@
       <label class:wide={['source','gloss','example'].includes(field)}>
         <span>{labels[field]}{required ? ' *' : ''}</span>
         <input onkeydown={explicitSubmit} readonly={busy || published} class="ui-input" name={field} {required} value={row[field] ?? ''} maxlength="300"
-          oninput={event => {
-            if (field === 'original' || field === 'position') preview[field] = event.currentTarget.value
-          }} />
+          oninput={event => { if (field === 'original') preview.original = event.currentTarget.value }} />
       </label>
-      {#if field === 'loan'}
+      {#if field === 'position'}
         <div class="wide positions" aria-live="polite"><HunPositions row={preview} /></div>
       {/if}
     {/each}
@@ -127,7 +125,7 @@
   form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-md);font-size:var(--ui-text-sm)}
   h2,footer,.wide{grid-column:1/-1}
   h2{margin:0;font-size:var(--ui-text-lg)}
-  .positions:empty{display:none}
+  .positions:empty{margin-block-end:calc(-1 * var(--ui-space-md))}
   label{display:grid;align-content:end;gap:4px}
   footer{display:flex;flex-wrap:wrap;justify-content:end;gap:var(--ui-space-sm)}
 </style>
