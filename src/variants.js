@@ -91,20 +91,22 @@ export const fuzzyComponents = (part, variants) => variants.fuzzy?.[part] ?? []
 
 /**
  * Derive 1-step structural 異寫字 variants from a character's attested IDS writings.
- * Kept strictly separate from attested `CharacterVariant` rows to preserve source fidelity.
+ * Excludes attested writings and any attested IDS variant targets (`excludeIds`) to preserve source fidelity.
  * @param {readonly string[]} notations
  * @param {import('han-variants/derive').ComponentIndex} componentIndex
  * @param {readonly import('han-variants/components').LayoutAlternation[]} layouts
  * @param {number} [limit]
+ * @param {readonly string[]} [excludeIds]
  * @returns {import('han-variants/derive').DerivedVariant[]}
  */
-export function deriveFromWritings(notations, componentIndex, layouts, limit = 12) {
+export function deriveFromWritings(notations, componentIndex, layouts, limit = 12, excludeIds = []) {
   const attested = new Set(notations.map(n => n.trim()).filter(Boolean))
+  const excluded = new Set([...attested, ...excludeIds.map(n => n.trim()).filter(Boolean)])
   /** @type {Map<string, import('han-variants/derive').DerivedVariant>} */
   const best = new Map()
   for (const ids of [...attested].slice(0, 3)) {
-    for (const candidate of deriveIdsVariants(ids, componentIndex, layouts, limit + attested.size)) {
-      if (attested.has(candidate.ids)) continue
+    for (const candidate of deriveIdsVariants(ids, componentIndex, layouts, limit + excluded.size)) {
+      if (excluded.has(candidate.ids)) continue
       const prev = best.get(candidate.ids)
       if (!prev || candidate.count > prev.count) best.set(candidate.ids, candidate)
     }

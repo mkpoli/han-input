@@ -203,21 +203,30 @@ let deriveRules = null
 export const loadDeriveRules = () => (deriveRules ??= Promise.all([
   readGz('variants-meta/components.tsv.gz', 'low'),
   readGz('variants-meta/layouts.tsv.gz', 'low'),
-]).then(([comp, lay]) => comp
-  ? { componentIndex: buildComponentIndex(parseComponentVariants(comp), 3), layouts: lay ? parseLayoutVariants(lay) : [] }
-  : null).catch(() => { deriveRules = null; return null }))
+]).then(([comp, lay]) => {
+  if (!comp || !lay) {
+    deriveRules = null
+    return null
+  }
+  return {
+    componentIndex: buildComponentIndex(parseComponentVariants(comp), 3),
+    layouts: parseLayoutVariants(lay).filter(r => r.count >= 3),
+  }
+}).catch(() => { deriveRules = null; return null }))
 
 /**
- * Generates 1-step structural 異寫字 variants for a character's attested IDS writings.
+ * Generates 1-step structural 異寫字 variants for a character's attested IDS writings,
+ * excluding any attested IDS variant targets (`excludeIds`).
  * @param {readonly string[]} notations
  * @param {number} [limit]
+ * @param {readonly string[]} [excludeIds]
  * @returns {Promise<import('han-variants/derive').DerivedVariant[]>}
  */
-export async function deriveStructuralVariants(notations, limit = 12) {
+export async function deriveStructuralVariants(notations, limit = 12, excludeIds = []) {
   if (!notations.length) return []
   const rules = await loadDeriveRules()
   if (!rules) return []
-  return deriveFromWritings(notations, rules.componentIndex, rules.layouts, limit)
+  return deriveFromWritings(notations, rules.componentIndex, rules.layouts, limit, excludeIds)
 }
 
 /** @typedef {{ rank: number, strokes: number, radical: string }} CharRow */

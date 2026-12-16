@@ -32,12 +32,24 @@ describe('han-variants integration in han-input', () => {
     expect(new Set(chars).size).toBe(chars.length)
   })
 
-  test('derives 1-step structural 異寫字 from attested IDS writings without duplicating attested inputs', () => {
+  test('derives 1-step structural 異寫字 from attested IDS writings without duplicating attested inputs or IDS variants', async () => {
     const derived = deriveFromWritings(['⿰亻木'], componentIndex, layouts, 8)
     expect(derived.length).toBeGreaterThan(0)
     expect(derived.length).toBeLessThanOrEqual(8)
     expect(derived.every(row => row.ids !== '⿰亻木' && row.count >= 3)).toBe(true)
     const idsList = derived.map(row => row.ids)
     expect(new Set(idsList).size).toBe(idsList.length)
+
+    // Excludes RCC-attested IDS targets (㒕 -> ⿰亻雝) from derived forms
+    const attestedIds = (await store.lookup('㒕', { writtenOnly: true })).links
+      .filter(l => l.kind === 'ids')
+      .map(l => l.target)
+    expect(attestedIds).toContain('⿰亻雝')
+    const derivedYong = deriveFromWritings(['⿰亻雍'], componentIndex, layouts, 12, attestedIds)
+    expect(derivedYong.some(row => row.ids === '⿰亻雝')).toBe(false)
+
+    // Strict layout anchor position: 仙 (⿰亻山) must not derive ⿱亻山 from ⿰山⬚ -> ⿱山⬚
+    const derivedXian = deriveFromWritings(['⿰亻山'], componentIndex, layouts, 12)
+    expect(derivedXian.some(row => row.ids === '⿱亻山')).toBe(false)
   })
 })

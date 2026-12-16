@@ -157,17 +157,20 @@
     loadVarieties('low').then(list => { if (at === char) varieties = list })
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
-    descriptionsOf(at).then(found => {
-      if (at !== char) return
-      writings = found
-      if (found.length) {
-        deriveStructuralVariants(found.map(row => row.notation)).then(derived => {
-          if (at === char) derivedVariants = derived
-        }).catch(() => {})
-      }
-    })
-    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), loadHanVariants(at)]).then(([found, hanLinks]) => {
+    const writingsReq = descriptionsOf(at).then(found => {
+      if (at === char) writings = found
+      return found
+    }).catch(() => [])
+    const hanLinksReq = loadHanVariants(at)
+    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), hanLinksReq]).then(([found, hanLinks]) => {
       if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+    }).catch(() => {})
+    Promise.all([writingsReq, hanLinksReq]).then(([found, hanLinks]) => {
+      if (at !== char || !found.length) return
+      const attestedIds = hanLinks.filter(link => link.kind === 'ids').map(link => link.target)
+      return deriveStructuralVariants(found.map(row => row.notation), 12, attestedIds).then(derived => {
+        if (at === char) derivedVariants = derived
+      })
     }).catch(() => {})
   })
   $effect(() => {
