@@ -8,6 +8,7 @@
   import { traditionLabel } from '../lib/role-labels.js'
   import { unicodeCandidates } from '../lib/roles.js'
   import { seriesEntries, seriesFilters, seriesQuery, tables, traditions, traditionReadings } from '../lib/series.js'
+  import SeriesLinks from '../ui/SeriesLinks.svelte'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
 
   /** @typedef {import('../lib/series.js').Filters} Filters */
@@ -39,6 +40,8 @@
   // Keep in-flight table loads alive while a component filter changes.
   const selection = $derived(filters.traditions.join(' '))
   const useUnicode = $derived(filters.encoding !== 'unencoded')
+  // Even an unencoded member can have an encoded phonetic component.
+  const needRoles = $derived(useUnicode || !!filters.phonetic)
   $effect(() => {
     void retry
     if (untrack(() => catalogue)) return
@@ -51,7 +54,7 @@
   })
   $effect(() => {
     void retry
-    if (!useUnicode || untrack(() => unicode)) return
+    if (!needRoles || untrack(() => unicode)) return
     let active = true
     unicodeFailed = false
     loadRoleRows().then(rows => {
@@ -77,11 +80,12 @@
   })
   const relevantFailures = $derived([
     ...(catalogueFailed ? [t('rcc.name')] : []),
-    ...(useUnicode && unicodeFailed ? ['Unicode'] : []),
+    ...(needRoles && unicodeFailed ? ['Unicode'] : []),
     ...(useUnicode ? filters.traditions.flatMap(key => missing[key] ?? []).map(methodName) : []),
   ])
+  const rolesLoading = $derived(needRoles && !unicode && !unicodeFailed)
   const loading = $derived((!catalogue && !catalogueFailed) ||
-    useUnicode && ((!unicode && !unicodeFailed) || filters.traditions.some(key => !readings[key])))
+    useUnicode && (rolesLoading || filters.traditions.some(key => !readings[key])))
   const source = $derived([...(unicode ?? []), ...(catalogue?.entries.filter(e => e.composition?.parts.some(part => part.role === 'phonetic')) ?? [])])
   const entries = $derived(seriesEntries(source, filters, readings))
 
@@ -152,8 +156,12 @@
         </label>
       {/each}
     </div>
+    {#if filters.phonetic && !loading && !rolesLoading}
+      <SeriesLinks {source} {entries} {filters} />
+    {/if}
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
+      <p>{t('series.links')}</p>
       <p>{t('series.basis')}{#if filters.comparison === 'shared-chars'} {t('traditions.noDirection')}{/if}</p>
       <div class="ui-chip-row">
         {#each traditions as key}
@@ -170,7 +178,7 @@
       <button type="button" class="ui-button" data-size="sm" onclick={() => retry++}>{t('charset.retry')}</button>
     </div>
   {/if}
-  {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
+  {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
     <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
