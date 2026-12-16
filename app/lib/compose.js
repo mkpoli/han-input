@@ -3,6 +3,24 @@
 // Only visible tiles ask to compose, with bounded concurrency, per-job & HTTP deadlines,
 // queue cancellation on unmount, and an in-memory LRU cache.
 
+import { tianFamily } from 'han-compose/variants'
+
+const tianForms = tianFamily.forms.flatMap(form => [form.text, ...(form.aliases ?? [])])
+
+/**
+ * The sequence to draw for a compendium entry, or an empty string to show its mapped character.
+ * Explicit component spellings take precedence over a host's default glyph.
+ * @param {string | null} ids
+ * @param {string} mappedChar
+ */
+export function glyphSequence(ids, mappedChar) {
+  const sequence = (ids ?? '').normalize('NFC').replace(/\s+/gu, '')
+  if (!mappedChar) return sequence
+  if (tianForms.includes(mappedChar) && mappedChar !== tianFamily.reference) return mappedChar
+  if (tianForms.some(form => sequence.includes(form))) return sequence
+  return mappedChar === tianFamily.reference ? mappedChar : ''
+}
+
 export const COMPOSER_BASE = 'https://ids-input-composer.mkpoli.workers.dev/6290a89809fd-serif-compose-layout-v4-serif-f7'
 
 const CACHE_LIMIT = 1000
