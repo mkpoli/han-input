@@ -1,4 +1,5 @@
 <script>
+  import { readingLanguages } from '../../src/role-source.js'
   import { componentLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
@@ -74,12 +75,13 @@
         <div class="members">
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
+            {@const language = readingLanguages.get(entry.composition?.evidence ?? '')}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
               aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
               <span class="details">
                 <span class="ui-mono">{entry.code}</span>
-                <span class="ui-hint">{t(member.inferred ? 'roles.inferred' : 'roles.listed')}</span>
+                <span class="ui-hint">{t(language === 'za' ? 'roles.fromZhuang' : language === 'vi' ? 'roles.fromNom' : member.inferred ? 'roles.inferred' : 'roles.listed')}</span>
                 {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
               </span>
             </button>
@@ -108,6 +110,7 @@
   .member{display:flex;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
+  .details .ui-hint{text-wrap:balance}
   .tentative{border-style:dashed}
   .tentative .ui-hint{color:var(--ui-color-accent-ink)}
 </style>

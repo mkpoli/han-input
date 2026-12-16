@@ -1,15 +1,10 @@
-// The two traditions use reading tables with literal readings. Telex input
-// codes and general Sino-Vietnamese readings cannot identify a Nôm reading.
+import { tables, languages } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
 export const traditions = /** @type {const} */ (['zhuang','nom'])
-export const tables = {
-  zhuang: ['sawndip', 'sawndip-wiktionary'],
-  nom: ['nom-standard', 'nom-wiktionary'],
-}
-const languages = { zhuang:'za', nom:'vi' }
+export { tables }
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */

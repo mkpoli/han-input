@@ -5,3 +5,16 @@ export const ROLE_SOURCE = {
   licence: 'LGPL-3.0-or-later', attribution: 'skishore and contributors · Unihan, CJKlib',
   version: '2026-03-08',
 }
+
+// Literal readings only. Telex input codes and general Sino-Vietnamese
+// readings cannot identify a Nôm reading.
+export const tables = {
+  zhuang: ['sawndip', 'sawndip-wiktionary'],
+  nom: ['nom-standard', 'nom-wiktionary'],
+}
+export const languages = { zhuang:'za', nom:'vi' }
+
+export const readingLanguages = new Map([
+  ...tables.zhuang.map(id => /** @type {const} */ ([id, languages.zhuang])),
+  ...tables.nom.map(id => /** @type {const} */ ([id, languages.nom])),
+])

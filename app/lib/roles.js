@@ -6,7 +6,7 @@ import { cleanIds } from './rcc.js'
 // A part may itself be an IDS. A missing role carries no implication about its neighbours.
 /** @typedef {'phonetic' | 'semantic' | 'symbol'} Role */
 /** @typedef {{ part: string, role: Role | null, label: string, note: string, inferred: boolean }} Component */
-/** @typedef {{ ids: string, formation: string, parts: Component[], evidence?: string }} Composition */
+/** @typedef {{ ids: string, formation: string, parts: Component[], evidence?: string, match?: string }} Composition */
 /** @typedef {{ role: Role, part: string }} RoleClue */
 /** @typedef {{ id:string, mappedChar:string, code:string, ids:string, composition:Composition, readings:import('./rcc-data.js').RccReading[] }} UnicodeEntry */
 /** @typedef {(import('./rcc-data.js').RccEntry | UnicodeEntry) & {tradition?:'zhuang'|'nom'}} Entry */
@@ -180,13 +180,13 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', byChar
 
 /** Decode the same row in a character shard and in the reverse index.
  * @param {string[]} row @returns {Composition | undefined} */
-export function unicodeComposition([semantic, phonetic, evidence, ids]) {
+export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
   if (!semantic || !phonetic || !evidence) return
   const inferred = evidence !== ROLE_SOURCE.id
   const meaning = { part:semantic, role:/** @type {const} */ ('semantic'), label:'semantic', note:'', inferred }
   const sound = { part:phonetic, role:/** @type {const} */ ('phonetic'), label:'phonetic', note:'', inferred }
   const parts = ids && ids.endsWith(phonetic+semantic) ? [sound,meaning] : [meaning,sound]
-  return {ids, evidence, formation:inferred ? '疑似形聲' : 'phonoSemantic', parts}
+  return {ids, evidence, match, formation:inferred ? '疑似形聲' : 'phonoSemantic', parts}
 }
 
 /** @param {string[][]} rows @param {RoleClue[]} clues @returns {UnicodeEntry[]} */
@@ -195,7 +195,7 @@ export function unicodeCandidates(rows, clues) {
   for (const row of rows) {
     if (clues.some(c => c.role === 'symbol' || c.part && c.part !== row[c.role === 'semantic' ? 1 : 2])) continue
     if (!row[0] || !isHan(row[0])) continue
-    const char = row[0], composition = unicodeComposition(row.slice(1))
+    const char = row[0], composition = unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue
     const code = 'U+' + char.codePointAt(0)?.toString(16).toUpperCase().padStart(4,'0')
     const readings = (row[6] ?? '').split(/\s+/).filter(Boolean).map(value => ({value, doculect:row[5]}))
