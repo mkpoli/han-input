@@ -428,6 +428,8 @@
   "roles.semantic": "의부",
   "roles.symbol": "기호",
   "roles.inferred": "추정",
+  "roles.fromZhuang": "장자 독음으로 추정",
+  "roles.fromNom": "쯔놈 독음으로 추정",
   "roles.listed": "명시",
   "roles.all": "전체",
   "roles.layer": "독음 층위",

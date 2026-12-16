@@ -428,6 +428,8 @@
   "roles.semantic": "Semantic component",
   "roles.symbol": "Symbol",
   "roles.inferred": "Inferred",
+  "roles.fromZhuang": "Inferred from Sawndip",
+  "roles.fromNom": "Inferred from Chữ Nôm",
   "roles.listed": "Explicit",
   "roles.all": "All",
   "roles.layer": "Reading layer",
