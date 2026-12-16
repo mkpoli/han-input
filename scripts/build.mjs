@@ -1,4 +1,5 @@
 // Builds app/public/data from the pinned sources in cache/.
+//   roles.tsv.gz     character, semantic part, phonetic part, evidence, IDS, language, readings
 //   s/<id>.tsv.gz    one method: code, tab, its characters
 //   c/<bucket>.gz    every code of every method, by its first two folded characters
 //   x/<plane>.gz     every code of every character, by code point: character, method, then one code per column
@@ -14,13 +15,14 @@
 //                    and hentaigana and Nushu 70. The position is 1 for the commonest character of the
 //                    classical-text frequency table and 99999 for one it lacks.
 //   methods.json     what the above were made from
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { charBucket, codeBucket, fold, inScope, isHan, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
 import { IDS_SOURCES, components, partsOf, readDescriptions, runsOf } from './sources/ids.mjs'
+import { roleRows } from './sources/roles.mjs'
 import { allMethods } from './sources/index.mjs'
 import { meaningWords } from './sources/meaning.mjs'
 import { rhymeTable } from './sources/qieyun.mjs'
@@ -82,6 +84,14 @@ for (const method of methods) {
     set.add(char)
   }
   if (!table.size) { console.warn(`  left out ${method.id}: no rows`); continue }
+  // The role comparison needs the inverse of the CNS pronunciation table.
+  if (method.id === 'cns-zhuyin') {
+    const zhuyin = new Map()
+    for (const [code, chars] of table) {
+      for (const char of chars) zhuyin.set(char, [zhuyin.get(char),code].filter(Boolean).join(' '))
+    }
+    fields.set(method.id, zhuyin)
+  }
   const lines = [...table].map(([code, set]) => [code, [...set].join('')])
   lines.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   writeFileSync(join(OUT, 's', `${method.id}.tsv.gz`), gz(lines.map(line => line.join('\t')).join('\n')))
@@ -111,6 +121,18 @@ for (const bucket of readdirSync(join(SPOOL, 'c'))) writeFileSync(join(OUT, 'c',
 
 
 for (const [char, gloss] of fields.get('kDefinition') ?? []) chars.add(charBucket(char), `${char}\t:gloss\t${gloss}`)
+// Cards get the roles with their existing character shard. Only a role
+// search needs the full table, including the display reading.
+const descriptions = await readDescriptions()
+const ranked = rankChars(fields, positions)
+const rank = new Map(ranked.map(([char,n]) => [char,n]))
+const pairs = await roleRows(fields, descriptions)
+pairs.sort(([a],[b]) => (rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity))
+console.log('component roles', pairs.length)
+for (const [char, semantic, phonetic, source, ids] of pairs) {
+  chars.add(charBucket(char), [char, ':roles', semantic, phonetic, source, ids].join('\t'))
+}
+writeFileSync(join(OUT, 'roles.tsv.gz'), gz(pairs.map(row => row.join('\t')).join('\n')))
 chars.flush()
 for (const bucket of readdirSync(join(SPOOL, 'x'))) writeFileSync(join(OUT, 'x', `${bucket}.gz`), gz(readFileSync(join(SPOOL, 'x', bucket), 'utf8').trimEnd()))
 
@@ -126,7 +148,6 @@ for (const [word, list] of words) {
 for (const [bucket, rows] of wordFiles) writeFileSync(join(OUT, 'm', `${bucket}.gz`), gz(rows.join('\n')))
 
 console.log('writing')
-const descriptions = await readDescriptions()
 /** @type {Map<string, string[]>} */
 const writingFiles = new Map()
 for (const [char, rows] of descriptions) {
@@ -170,10 +191,16 @@ for (const [run, chars] of shapes) {
 }
 for (const [bucket, rows] of shapeFiles) writeFileSync(join(OUT, 'g', `${bucket}.gz`), gz(rows.join('\n')))
 writeFileSync(join(OUT, 'variants.json.gz'), gz(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8')))
+const hanVariantBlocks = join(import.meta.dirname, '..', 'node_modules', 'han-variants', 'data', 'blocks')
+if (existsSync(hanVariantBlocks)) {
+  const dest = join(OUT, 'variants')
+  rmSync(dest, { recursive: true, force: true })
+  cpSync(hanVariantBlocks, dest, { recursive: true })
+}
 
 // Modern kana come among the commonest characters, and hentaigana, Nüshu and Small Seal after every block of Han.
 const derivedRows = [...derived].map(char => [char, (/[\u3040-\u30FF]/.test(char) ? 5 : 70) * 1e7, 0, ''])
-writeFileSync(join(OUT, 'chars.tsv.gz'), gz([...rankChars(fields, positions), ...derivedRows].map(row => row.join('\t')).join('\n')))
+writeFileSync(join(OUT, 'chars.tsv.gz'), gz([...ranked, ...derivedRows].map(row => row.join('\t')).join('\n')))
 writeFileSync(join(OUT, 'rhymes.json.gz'), gz(JSON.stringify(rhymeTable())))
 // Two tables of one method keep the same name, so where they come from tells them apart.
 const uses = new Map()

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { hunRows } from '../scripts/sources/hun.mjs'
-import { indexHun, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
+import { indexHun, visibleHun, readingForEdit, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
 
 const doc = JSON.parse(readFileSync(new URL('../app/public/hun/readings.json', import.meta.url), 'utf8'))
 
@@ -29,7 +29,7 @@ test('the committed list holds every 替 headword in the pinned dictionary', () 
 })
 
 const { readings, other } = indexHun(doc, [])
-const find = (query, dialect = '', draftsOnly = false) => searchHun(readings, query, dialect, draftsOnly)
+const find = (query, dialect = '') => searchHun(readings, query, dialect)
 
 test('accounts for all 999 records without treating 替 as proof of semantic use', () => {
   const ids = [...readings, ...other].flatMap(row => row.dictionary ? [row.dictionary.id] : [])
@@ -43,7 +43,7 @@ test('accounts for all 999 records without treating 替 as proof of semantic use
     ['46', '人', false], ['1845', '田', true], ['11740', '濁', true], ['13567', '怹', true],
   ])
   expect(find('刣')).toEqual([])
-  const milk = searchHun(other, '奶', '', false).find(entry => entry.char === '奶')
+  const milk = searchHun(other, '奶', '').find(entry => entry.char === '奶')
   expect(milk.rows.map(row => row.reading)).toEqual(['ling/ni', 'nai', 'ne'])
 })
 
@@ -57,19 +57,20 @@ test('indexes by 訓用字 and distinguishes proposal, dictionary forms and poss
   expect(find('塍')[0].rows[0]).toMatchObject({ char: '田', original: '塍', dictionary: { benzi: ['塍', '堘'] } })
   expect(find('人').find(entry => entry.char === '人').rows).toHaveLength(3)
   expect(find('人', '潮州話')[0].rows.map(row => row.reading)).toEqual(['nang5', 'nang7'])
-  expect(searchHun(readings, 'nang5', '', false, true)[0].char).toBe('人')
-  expect(searchHun(readings, '', '', false, true)[0].rows).toHaveLength(3)
+  expect(searchHun(readings, 'nang5', '', true)[0].char).toBe('人')
+  expect(searchHun(readings, '', '', true)[0].rows).toHaveLength(3)
   expect(find('lang')[0].char).toBe('人')
   expect(find('LA\u0302NG')[0].char).toBe('人')
 })
 
-test('drafts can add a dialect, refile a reading, and restore the source on discard', () => {
+test('drafts can refile a reading privately without hiding the dictionary entry', () => {
   const source = other.find(row => row.char === '一')
   const draft = draftOf({ ...source, char: '𪜶', position: 'test-position', loan: 'test-loan' })
   const addition = { ...draft, id: 'local', dialect: 'test-dialect', reference: undefined }
   const edited = indexHun(doc, [draft, addition])
-  expect(edited.other.some(row => row.id === source.id)).toBe(false)
-  const results = searchHun(edited.readings, 'test-position', '', true)
+  expect(edited.other).toContainEqual(source)
+  expect(edited.readings).toEqual(readings)
+  const results = searchHun(edited.drafts, 'test-position', '')
   expect(results).toHaveLength(1)
   expect(results[0].rows).toHaveLength(2)
   expect(results[0].rows[0].dictionary.char).toBe('一')
@@ -83,7 +84,7 @@ test('drafts can add a dialect, refile a reading, and restore the source on disc
 
 test('finds cited place names and ranks the requested headword first', () => {
   for (const name of ['莆田', '大田']) expect(find(name)[0].char).toBe('田')
-  expect(searchHun(other, '大', '', false)[0].char).toBe('大')
+  expect(searchHun(other, '大', '')[0].char).toBe('大')
   expect(find('潮州母语')[0].rows).toHaveLength(2)
 })
 
@@ -104,8 +105,8 @@ test('preserves unchanged citations and recovers intact drafts from damaged stor
 test('the alternate form filter includes drafts without a dictionary reference', () => {
   const row = { id: 'local', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: doc.source.name }
   for (const forms of [{ original: '蜀' }, { loan: '蜀' }, { original: '  ' }]) {
-    const { readings } = indexHun(doc, [{ ...row, ...forms }])
-    const matches = searchHun(readings, '一', '', true, true)
+    const { drafts } = indexHun(doc, [{ ...row, ...forms }])
+    const matches = searchHun(drafts, '一', '', true)
     expect(matches.map(entry => entry.char)).toEqual(forms.original === '  ' ? [] : ['一'])
   }
 })
@@ -247,4 +248,32 @@ test('mergeDrafts adds new drafts, skips identical ones, and handles conflicts s
 
   const matchingSnapshot = mergeDrafts([a1, b], [a2, b2, c], confirmed)
   expect(matchingSnapshot).toEqual({ drafts: [c, a2, b], added: 1, replaced: 1, unchanged: 0, conflicts: 2, conflicting: [a1, b] })
+})
+
+test('editing a reading opens the current public copy even with a draft for that ID', () => {
+  const row = readings.find(item => item.char === '田')
+  const privateCopy = draftOf({ ...row, example: '', base: 3 })
+  const published = draftOf({ ...row, gloss: row.dictionary.gloss })
+  const index = indexHun(doc, [privateCopy], [published])
+  expect(index.readings.filter(item => item.id === row.id)).toMatchObject([
+    { draft: false, community: true, example: row.example, gloss: row.dictionary.gloss },
+  ])
+  const current = visibleHun(index, false, '田').readings.find(item => item.id === row.id)
+  expect(readingForEdit('田', current, 8)).toMatchObject({ draft: false, base: 8, example: row.example })
+  const [draft] = visibleHun(index, true, '田').readings
+  expect(readingForEdit('田', draft, 8)).toMatchObject({ draft: true, base: 3 })
+  expect(index.drafts.map(draftOf)).toEqual([privateCopy])
+  expect(searchHun(index.drafts, '莆田', '')).toEqual([])
+  expect(searchHun(index.readings, '莆田', '')[0].char).toBe('田')
+})
+
+test('the drafts grid stays private while a card without a draft shows public readings', () => {
+  const row = readings.find(item => item.char === '田')
+  const index = indexHun(doc, [draftOf(row)])
+  const grid = visibleHun(index, true)
+  expect(grid.readings.map(item => item.char)).toEqual(['田'])
+  expect(grid.other).toEqual([])
+  const card = visibleHun(index, true, '人')
+  expect(card.readings.filter(item => item.char === '人')).toHaveLength(3)
+  expect(card.other).toEqual(other)
 })
