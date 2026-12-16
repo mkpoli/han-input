@@ -7,7 +7,7 @@
   // Find: one box for whatever the reader has. A clue is tried as a code in every method at once and
   // as a word of meaning. Several clues, split by spaces, leave the characters that fit them all.
   import { tick, untrack } from 'svelte'
-  import { route, setQuery, setCharset, setPage, pageHref } from '../lib/route.svelte.js'
+  import { route, setQuery, setCharset, setPage, pageHref, link, go } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
   import { answer, groupHits, intersect, readQuery, tallyReadings } from '../lib/search.js'
   import { loadMethods, loadRoleRows } from '../lib/data.js'
@@ -36,6 +36,16 @@
   const EXAMPLES = ['ユタヘヘミ', 'jnd', 'luong', '端一東平', '30407', 'tsɿ', '氵 12畫', '口匕', 'river ジ', 'chữ', 'a-1', 'a672', 'U+5B57', '氵+青', '日*月']
   // A browsed set and the common-results grid turn 240 characters at a time; other grids use 96.
   const GRID_LIMIT = 240
+
+  /** @param {MouseEvent} event */
+  function openSeries(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    ui.record = null
+    ui.dialect = ''
+    route.c = ''
+    go('series')
+  }
 
   const query = $derived(route.q)
   const roleClues = $derived(splitRoleQuery(query))
@@ -514,7 +524,7 @@
     <section class="ui-section">
       <h2 class="ui-label">{t('find.try')}</h2>
       <div class="examples">
-        <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(roleSearch('phonetic','',i18n.locale), {push:true})}>{t('roles.series')}</button>
+        <a href={link('series')} onclick={openSeries} class="ui-button" data-size="sm">{t('roles.series')}</a>
         {#each [...roleExamples, ...EXAMPLES] as example (example)}
           <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example)}>{example}</button>
         {/each}

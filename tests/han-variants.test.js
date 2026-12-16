@@ -2,10 +2,15 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createFileStore } from 'han-variants/node'
-import { characterVariants, mergeHanVariants } from '../src/variants.js'
+import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
+import { buildComponentIndex } from 'han-variants/derive'
+import { characterVariants, deriveFromWritings, mergeHanVariants } from '../src/variants.js'
 
 const store = createFileStore()
 const legacy = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8'))
+const dataDir = join(import.meta.dirname, '..', 'node_modules', 'han-variants', 'data')
+const componentIndex = buildComponentIndex(parseComponentVariants(readFileSync(join(dataDir, 'components.tsv'), 'utf8')), 3)
+const layouts = parseLayoutVariants(readFileSync(join(dataDir, 'layouts.tsv'), 'utf8'))
 
 describe('han-variants integration in han-input', () => {
   test('enriches 叔 from 0 legacy variants to full attributed 異體字 including 𠦑', async () => {
@@ -25,5 +30,26 @@ describe('han-variants integration in han-input', () => {
     expect(after.some(row => row.source === 'rcc')).toBe(true)
     const chars = after.map(row => row.char)
     expect(new Set(chars).size).toBe(chars.length)
+  })
+
+  test('derives 1-step structural 異寫字 from attested IDS writings without duplicating attested inputs or IDS variants', async () => {
+    const derived = deriveFromWritings(['⿰亻木'], componentIndex, layouts, 8)
+    expect(derived.length).toBeGreaterThan(0)
+    expect(derived.length).toBeLessThanOrEqual(8)
+    expect(derived.every(row => row.ids !== '⿰亻木' && row.count >= 3)).toBe(true)
+    const idsList = derived.map(row => row.ids)
+    expect(new Set(idsList).size).toBe(idsList.length)
+
+    // Excludes RCC-attested IDS targets (㒕 -> ⿰亻雝) from derived forms
+    const attestedIds = (await store.lookup('㒕', { writtenOnly: true })).links
+      .filter(l => l.kind === 'ids')
+      .map(l => l.target)
+    expect(attestedIds).toContain('⿰亻雝')
+    const derivedYong = deriveFromWritings(['⿰亻雍'], componentIndex, layouts, 12, attestedIds)
+    expect(derivedYong.some(row => row.ids === '⿰亻雝')).toBe(false)
+
+    // Strict layout anchor position: 仙 (⿰亻山) must not derive ⿱亻山 from ⿰山⬚ -> ⿱山⬚
+    const derivedXian = deriveFromWritings(['⿰亻山'], componentIndex, layouts, 12)
+    expect(derivedXian.some(row => row.ids === '⿱亻山')).toBe(false)
   })
 })

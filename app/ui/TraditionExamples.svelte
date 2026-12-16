@@ -1,43 +1,72 @@
 <script>
+  import { tick } from 'svelte'
+  import { lineageFor, treeLabel } from '../lib/tradition-lineage.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { setQuery } from '../lib/route.svelte.js'
+  import { selectTradition } from '../lib/tradition-navigation.js'
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
-  import { downloadCsv, exampleCsv, exampleSource, traditionView } from '../lib/traditions.js'
-  import { linksFor } from '../lib/tradition-examples.js'
+  import { downloadCsv, exampleCsv, exampleSource, inIndex } from '../lib/traditions.js'
+  import { linksFor, unihan } from '../lib/tradition-examples.js'
+  import { exampleKind } from '../lib/tradition-list.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
-  const focus = $derived(traditionView(route.q).focus)
-  const comparisons = $derived(linksFor(focus))
-  const single = $derived(comparisons.length === 1)
+  /** @type {{compact:boolean, focus:string, tree:boolean, list:boolean}} */
+  let { compact, focus, tree, list } = $props()
+  const comparisons = $derived(tree ? lineageFor(focus) : linksFor(focus))
+  const row = $derived(comparisons.find(item => item.key === focus))
   /** @param {string} key */
-  const name = key => t(`traditions.${key}`)
+  const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
+
+  /** @param {MouseEvent} event @param {string} char */
+  async function inspect(event, char) {
+    const card = event.currentTarget instanceof HTMLElement ? event.currentTarget.closest('aside') : null
+    choose(char)
+    if (card && event.detail === 0) {
+      await tick()
+      card.scrollTop = 0
+      card.querySelector('button')?.focus({ preventScroll:true })
+    }
+  }
 </script>
 
-<section class="ui-section examples">
+<section class="ui-section examples" class:compact>
   <div class="ui-section-head">
-    <h2 class="ui-label">{t('traditions.examples')}</h2>
-    {#if focus}
-      <button class="ui-chip" type="button" onclick={() => setQuery('', {push:true})}>{t('dictionaries.showAll')}</button>
+    <svelte:element this={compact ? 'h3' : 'h2'} class="ui-label">{t('traditions.examples')}</svelte:element>
+    {#if focus && !list}
+      <button class="ui-chip" type="button" onclick={() => selectTradition('')}>{t('dictionaries.showAll')}</button>
     {/if}
-    <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
+    <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons, name), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
   </div>
-  {#if single}
-    {@const row = comparisons[0]}
+  {#if row}
     <div class="ui-section-head">
-      <strong>{name(row.a)} · {name(row.b)}</strong>
-      <span class="ui-count">{name(row.kind)}</span>
-      {#if row.key === 'nom-sawndip'}
-        <button type="button" class="ui-chip" onclick={() => setQuery('shared:zhuang-nom', {push:true,reset:true})}>{t('traditions.overlap')} →</button>
+      <span class="ui-count">{name(exampleKind(row))}</span>
+      {#if row.shared}
+        <button type="button" class="ui-chip" onclick={() => setQuery('shared:' + row.shared, {push:true,reset:true})}>{t('traditions.overlap')} →</button>
       {/if}
     </div>
-    <div class="tiles">
+    {#if row.note}<p class="example-note">{name(row.note)}</p>{/if}
+    <div class="tiles" class:sequence={row.examples.every(e => !e.reading && !e.gloss && !e.record)}>
       {#each row.examples as example}
         {@const label = example.form || example.reading}
         {@const url = exampleSource(example, row.url, i18n.locale)}
-        <div class="item">
-          {#if [...example.form].length === 1}
-            <button type="button" class="ui-tile" aria-label={label} onclick={() => choose(example.form)}>
+        {@const paired = example.paired}
+        <div class="item" class:composed={example.components}>
+          {#if example.components}
+            <div class="components">
+              {#each example.components as part, index}
+                {#if index}<span class="relation">+</span>{/if}
+                <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, part)}>{part}</button>
+              {/each}
+              <span class="relation">=</span>
+            </div>
+          {/if}
+          {#if paired}
+            <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, paired)}>{paired}</button>
+            <span class="relation" aria-hidden="true">{row.directed ? '→' : '·'}</span>
+          {/if}
+          {#if inIndex(example.form)}
+            <button type="button" class="ui-tile" aria-label={label} onclick={event => inspect(event, example.form)}>
               <TraditionGlyph {example} />
             </button>
           {:else}
@@ -45,29 +74,33 @@
               <TraditionGlyph {example} />
             </a>
           {/if}
-          <div class="text">
-            {#if example.cantonese}
-              <span>{name('yue')} <strong>{example.cantonese}</strong></span>
-              <span>{name('zhuang')} <strong>{example.reading}</strong> · {name(example.gloss ?? '')}</span>
-            {:else if example.reading}
-              <strong>{example.reading}</strong>
-            {:else}
-              <strong class="ui-script">{example.form}</strong>
-            {/if}
-            {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
-            {#if example.record}
-              <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
-            {/if}
-          </div>
+          {#if example.reading || example.gloss || example.record || [...example.form].length > 1}
+            <div class="text">
+              {#if example.cantonese}
+                <span>{name('yue')} <strong>{example.cantonese}</strong></span>
+                <span>{name('zhuang')} <strong>{example.reading}</strong> · {name(example.gloss ?? '')}</span>
+              {:else if example.reading}
+                <strong>{example.reading}</strong>
+              {:else if [...example.form].length > 1}
+                <strong class="ui-script">{example.form}</strong>
+              {/if}
+              {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
+              {#if row.url.startsWith(unihan)}
+                <a href={url} target="_blank" rel="noopener noreferrer">Unihan ↗</a>
+              {:else if example.record}
+                <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
+              {/if}
+            </div>
+          {/if}
         </div>
       {/each}
     </div>
   {:else}
     <div class="choices">
       {#each comparisons as row}
-        <button class="choice" type="button" onclick={() => setQuery('proposals:' + row.key, { push:true })}>
+        <button class="choice" type="button" onclick={() => selectTradition(row.key)}>
           <TraditionGlyph example={row.examples[0]} />
-          <span>{focus ? name(row.a === focus ? row.b : row.a) : name(row.a) + ' · ' + name(row.b)}<small>{name(row.kind)}</small></span>
+          <span>{focus ? name(row.a === focus ? row.b : row.a) : tree ? name(row.b) : name(row.a) + ' · ' + name(row.b)}<small>{name(exampleKind(row))}</small></span>
         </button>
       {/each}
     </div>
@@ -75,6 +108,16 @@
 </section>
 
 <style>
+  .example-note { color:var(--ui-color-ink-soft); line-height:var(--ui-leading-loose); font-size:var(--ui-text-sm); margin:0 }
+  .components { display:flex; align-items:center; gap:5px }
+  .item.composed { flex-wrap:wrap; width:100%; gap:6px }
+  .components .ui-tile { inline-size:38px; block-size:42px; font-size:24px }
+  .composed .text { font-size:var(--ui-text-sm) }
+  .ui-section-head { flex-wrap:wrap }
+  .compact .item { min-inline-size:0; font-size:32px }
+  .compact .ui-tile { inline-size:52px; block-size:52px }
+  .compact .tiles { gap: var(--ui-space-sm) }
+  .compact .choice { line-height:1.35 }
   .ui-button { margin-inline-start:auto }
   .choices { display:grid; gap:var(--ui-space-xs); grid-template-columns:repeat(auto-fit,minmax(min(144px,100%),1fr)) }
   .choice, .item { display:flex; align-items:center; gap:var(--ui-space-sm); font-size:32px }
@@ -84,6 +127,9 @@
   .choice small { display:block; color:var(--ui-color-ink-soft); font-size:var(--ui-text-xs) }
   .tiles { display:flex; align-items:center; flex-wrap:wrap; gap:var(--ui-space-md) }
   .item { font-size:40px; min-inline-size:148px }
+  .sequence .item { min-inline-size:0 }
+  .relation { color:var(--ui-color-ink-soft); font-size: var(--ui-text-lg) }
   .text { display:grid; gap:2px }
+  a.ui-tile { text-decoration:none }
   .ui-tile { display:grid; place-items:center; inline-size:64px; block-size:64px; font-size:inherit }
 </style>

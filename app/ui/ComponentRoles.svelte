@@ -1,16 +1,17 @@
 <script>
-  import { ROLE_SOURCE } from '../../src/role-source.js'
+  import { ROLE_SOURCE, readingLanguages } from '../../src/role-source.js'
   import { componentLabel } from '../lib/role-labels.js'
-  import { i18n, t } from '../lib/i18n.svelte.js'
+  import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { hideSheet } from '../lib/ui.svelte.js'
   import { link, route, setQuery } from '../lib/route.svelte.js'
+  import { seriesFilters, seriesQuery } from '../lib/series.js'
   import { roleSearch } from '../lib/roles.js'
 
-  /** @type {{composition: import('../lib/roles.js').Composition}} */
-  let { composition } = $props()
-  /** @param {MouseEvent} event @param {string} q */
-  function follow(event, q) {
-    if (route.page || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  /** @type {{composition: import('../lib/roles.js').Composition, methods?:import('../lib/data.js').Method[], onmethod?:(event:MouseEvent, id:string)=>void}} */
+  let { composition, methods = [], onmethod } = $props()
+  /** @param {MouseEvent} event @param {string} q @param {boolean} series */
+  function follow(event, q, series) {
+    if ((route.page && !series) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     hideSheet()
     setQuery(q, {push:true, reset:true})
@@ -23,8 +24,9 @@
     <div class="parts">
       {#each composition.parts as p}
         {#if p.role}
-          {@const q = roleSearch(p.role, p.part, i18n.locale)}
-          <a href={link('', {q, set:route.page ? '' : route.set})} onclick={event => follow(event,q)} class:tentative={p.inferred}>
+          {@const series = route.page === 'series' && p.role !== 'symbol'}
+          {@const q = series ? seriesQuery({...seriesFilters(route.q), [p.role]:p.part}) : roleSearch(p.role, p.part, i18n.locale)}
+          <a href={link(series ? 'series' : '', {q, set:route.page ? '' : route.set})} onclick={event => follow(event,q,series)} class:tentative={p.inferred}>
             <b lang="und-Hani">{p.part}</b>
             <span>{componentLabel(p.role)}{#if p.inferred} · {t('roles.inferred')}{/if}</span>
           </a>
@@ -43,6 +45,11 @@
         <a href="https://www.unicode.org/reports/tr38/#kRSUnicode" target="_blank" rel="noreferrer">kRSUnicode</a> ·
         {#if composition.evidence === 'cns-zhuyin'}
           <a href="https://www.cns11643.gov.tw/" target="_blank" rel="noreferrer">CNS11643</a>
+        {:else if readingLanguages.has(composition.evidence)}
+          {@const id = composition.evidence}
+          {@const source = methods.find(m => m.id === id)}
+          <a href={link('m',{method:id,c:route.c})} onclick={event => onmethod?.(event,id)}>{source ? nameOf(source.names) : id}</a>
+          {#if composition.match} · <span lang={readingLanguages.get(id)}>{composition.match}</span>{/if}
         {:else}
           <a href={'https://www.unicode.org/reports/tr38/#'+composition.evidence} target="_blank" rel="noreferrer">{composition.evidence}</a>
         {/if}

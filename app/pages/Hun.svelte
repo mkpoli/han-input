@@ -169,12 +169,14 @@
                 <span class="ui-script glyph" lang="und-Hani">{entry.char}</span>
                 <span class="readings">
                   {#each entry.rows as row}
-                    <span><b class="ui-mono">{row.reading}</b> {row.dialect}</span>
+                    <span>
+                      <b class="ui-mono">{row.reading}</b> {row.dialect}
+                      {#if row.draft}<small>{t('hun.draft')}</small>
+                      {:else if row.community}<small title={t('wiki.publicContribution')}>{t('wiki.public')}</small>
+                      {/if}
+                      {#if row.proposed}<small>{t('hun.proposed')}</small>{/if}
+                    </span>
                   {/each}
-                  {#if entry.rows.some(row => row.draft)}<small>{t('hun.draft')}</small>
-                  {:else if entry.rows.some(row => row.community)}<small>{t('wiki.community')}</small>
-                  {/if}
-                  {#if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
                 </span>
               </button>
             {/snippet}
@@ -221,5 +223,5 @@
   .glyph{font-size:2.25rem;line-height:1.2}
   .readings{display:grid;gap:3px;color:var(--ui-color-ink-soft);font-size:var(--ui-text-xs);overflow-wrap:anywhere}
   .readings b{color:var(--ui-color-ink);font-size:var(--ui-text-sm);font-weight:var(--ui-weight-medium)}
-  small{color:var(--ui-color-accent);font-size:var(--ui-text-xs)}
+  small{display:block;color:var(--ui-color-accent);font-size:var(--ui-text-xs)}
 </style>

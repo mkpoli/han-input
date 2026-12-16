@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { componentPairs } from '../scripts/sources/roles.mjs'
+import { componentPairs, indexRoleReadings, roleRow } from '../scripts/sources/roles.mjs'
 import { roleCandidates } from '../app/lib/role-find.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 import { unicodeCandidates, unicodeComposition, parseComposition, roleGroups, splitRoleQuery, roleSearch, focusPart } from '../app/lib/roles.js'
@@ -119,6 +119,147 @@ describe('Unicode component roles', () => {
     expect(pair('kPhonetic','23','23')).toBeUndefined()
     expect(componentPairs(new Map([['kRSUnicode',radical]]),ids,new Map()).size).toBe(0)
     expect(componentPairs(new Map([['kMandarin',new Map([['清','qīng'],['青','qīng']])]]),ids,new Map()).size).toBe(0)
+  })
+
+  const localIds = new Map([['𢫣',[{text:'⿰扌北'}]]])
+  const localFields = () => new Map([['kRSUnicode',new Map([['𢫣','64.5'],['扌','64.0']])]])
+  for (const [id,whole,part,expected] of [
+    ['nom-standard-telex',['bawcs'],['bawcs'],false],
+    ['nom-wiktionary',['băc','bắc nam'],['bắc'],false],
+    ['sawndip-wiktionary',['-boux','dax-'],['-boux','dax-'],false],
+    ['nom-wiktionary',['bắc'.normalize('NFD')],['bắc'],true],
+    ['sawndip',['baek'],['baek'],true],
+  ]) {
+    test('local table matching for '+id+' '+whole.join(', '), () => {
+      const data = localFields()
+      indexRoleReadings(data,id,new Map([['𢫣',whole],['北',part]]))
+      const result = componentPairs(data,localIds,new Map()).get('𢫣')
+      if (expected) expect(result).toMatchObject({semantic:'扌',phonetic:'北',evidence:id})
+      else expect(result).toBeUndefined()
+    })
+  }
+
+  test('requires one table, a radical and no contradictory published analysis', () => {
+    const data = localFields()
+    indexRoleReadings(data,'nom-standard',new Map([['𢫣',['bắc']]]))
+    indexRoleReadings(data,'nom-wiktionary',new Map([['北',['bắc']]]))
+    expect(componentPairs(data,localIds,new Map()).size).toBe(0)
+    indexRoleReadings(data,'sawndip',new Map([['𢫣',['baek']],['北',['baek']]]))
+    expect(componentPairs(data,localIds,new Map([['𢫣',{type:'ideographic'}]])).size).toBe(0)
+    data.delete('kRSUnicode')
+    expect(componentPairs(data,localIds,new Map()).size).toBe(0)
+  })
+
+  test('serializes the exact match separately from the complete list of readings', () => {
+    const data = new Map([['kRSUnicode',new Map([['𤴭','104.2'],['疒','104.0']])],
+      ['kPhonetic',new Map([['𤴭','1'],['八','1']])]])
+    const ids = new Map([['𤴭',[{text:'⿸疒八'}]]])
+    expect(componentPairs(data,ids,new Map()).size).toBe(0)
+    indexRoleReadings(data,'sawndip',new Map([['𤴭',['bamz','mbad','mbat']],['八',['mbat']]]))
+    const row = roleRow(data,componentPairs(data,ids,new Map()).get('𤴭'))
+    expect(row).toEqual(['𤴭','疒','八','sawndip','⿸疒八','za','bamz mbad mbat','mbat'])
+    const entry = unicodeCandidates([row],[])[0]
+    expect(entry.composition.match).toBe('mbat')
+    expect(entry.composition.parts.every(p=>p.inferred)).toBe(true)
+    expect(entry.readings.map(r=>r.value)).toEqual(['bamz','mbad','mbat'])
+    expect(unicodeComposition([...row.slice(1,5),row[7]])).toEqual(entry.composition)
+    expect(unicodeCandidates([row.slice(0,7)],[])[0].composition.match).toBeUndefined()
+  })
+
+  test('Bouyei evidence preserves tone and distinguishes matches from other readings', () => {
+    const ids = new Map([['𪫦',[{text:'⿰忄左'}]]])
+    const fields = new Map([['kRSUnicode',new Map([['𪫦','61.5'],['忄','61.0']])]])
+    const infer = () => componentPairs(fields,ids,new Map()).get('𪫦')
+    indexRoleReadings(fields,'bouyei',new Map([['𪫦',['sog']],['左',['soc','souc']]]))
+    expect(infer()).toBeUndefined()
+    indexRoleReadings(fields,'bouyei',new Map([['𪫦',['soc','sog','souc']],['左',['soc','souc']]]))
+    const pair = infer()
+    expect(pair).toMatchObject({semantic:'忄',phonetic:'左',evidence:'bouyei'})
+    const row = roleRow(fields,pair)
+    expect(row.slice(5)).toEqual(['pcc','soc sog souc','soc souc'])
+    const [entry] = unicodeCandidates([row],[])
+    expect(entry.composition.parts.every(p => p.inferred)).toBe(true)
+    expect(entry.composition.match).toBe('soc souc')
+  })
+
+  test('Sawndip takes priority over an exact Bouyei match regardless of load order', () => {
+    const fields = new Map([['kRSUnicode',new Map([['𱪦','86.3'],['火','86.0']])]])
+    const ids = new Map([['𱪦',[{text:'⿰火千'}]]])
+    const infer = () => componentPairs(fields,ids,new Map()).get('𱪦')
+    indexRoleReadings(fields,'bouyei',new Map([['𱪦',['xianl']],['千',['xianl']]]))
+    expect(infer().evidence).toBe('bouyei')
+    indexRoleReadings(fields,'sawndip',new Map([['𱪦',['cied','cieg','cien']],['千',['cien']]]))
+    expect(infer().evidence).toBe('sawndip')
+    expect(roleRow(fields,infer()).at(-1)).toBe('cien')
+  })
+
+  test('local readings neither override established roles nor break ties in conflicting descriptions', () => {
+    const data = fields('kMandarin','qīng','qīng')
+    const entries = new Map([['清',[{text:'⿰氵青'},{text:'⿰氵靑'}]]])
+    const resolve = () => componentPairs(data,entries,new Map()).get('清')
+    indexRoleReadings(data,'nom-wiktionary',new Map([['清',['thanh']],['靑',['thanh']]]))
+    expect(resolve()).toMatchObject({evidence:'kMandarin',phonetic:'青'})
+    data.get('kMandarin').set('靑','qīng')
+    expect(resolve()).toBeUndefined()
+    data.delete('kMandarin')
+    indexRoleReadings(data,'nom-wiktionary',new Map([['清',['thanh']],['青',['thanh']],['靑',['thanh']]]))
+    expect(resolve()).toBeUndefined()
+  })
+
+  test('resolves alternate radical spellings with an attested positional form in either source order', () => {
+    for (const [char,first,second,rs,key,reading,sound] of [
+      ['釔','⿰釒乙','⿰金乙','167.1','kMandarin','yǐ','yǐ'],
+      ['笂','⿱𥫗丸','⿱竹丸','118.3','kMandarin','wán','wán'],
+      ['訉','⿰訁凡','⿰言凡','149.3','kMandarin','fàn','fán'],
+      ['祃','⿰礻马','⿰示马','113.3','kMandarin','mà','mǎ'],
+      ['犠','⿰牜義','⿰牛義','93.13','kCantonese','ji6','ji6'],
+      ['糽','⿰糹丁','⿰糸丁','120.2','kHanyuPinyin','53361.040:zhěng,zhēng','10002.050:dīng,zhēng'],
+      ['飣','⿰飠丁','⿰𩙿丁','184.2','kMandarin','dìng','dīng'],
+      ['𫗒','⿰飠安','⿰食安','184.6','cns-zhuyin','ㄢ','ㄢ'],
+    ]) {
+      const [,semantic,phonetic] = [...first]
+      const radical = rs.split('.')[0]+'.0'
+      const fields = new Map([
+        ['kRSUnicode', new Map([[char,rs],[semantic,radical],[[...second][1],radical]])],
+        [key, new Map([[char,reading],[phonetic,sound]])],
+      ])
+      const resolve = (...texts) => componentPairs(fields,new Map([[char,texts.map(text=>({text}))]]),new Map()).get(char)
+      for (const rows of [[first,second],[second,first]]) {
+        expect(resolve(...rows)).toEqual({char,semantic,phonetic,ids:first,evidence:key})
+      }
+      expect(resolve(second)?.ids).toBe(second)
+      const pair = resolve(first,second)
+      const row = [char,pair.semantic,pair.phonetic,pair.evidence,pair.ids]
+      const clues = roleQuery('聲旁:'+phonetic)
+      const matches = unicodeCandidates([row],clues)
+      expect(roleGroups(matches,clues,'inferred').count).toBe(1)
+      expect(roleGroups(matches,clues,'listed').count).toBe(0)
+      expect(unicodeCandidates([row],roleQuery('形旁:'+[...second][1]))).toHaveLength(0)
+    }
+  })
+
+  test('requires the same position, operator and phonetic when combining different radical spellings', () => {
+    const fields = new Map([
+      ['kRSUnicode', new Map([['釔','167.1'],['釒','167.0'],['金','167.0'],['钅',"167'.0"]])],
+      ['kMandarin', new Map([['釔','yǐ'],['乙','yǐ'],['以','yǐ']])],
+    ])
+    const resolve = (...texts) => componentPairs(fields,new Map([['釔',texts.map(text=>({text}))]]),new Map()).get('釔')
+    for (const other of ['⿰乙金','⿱金乙','⿰钅乙','⿰金以']) {
+      expect(resolve('⿰釒乙',other)).toBeUndefined()
+      expect(resolve('⿰釒乙','⿰金乙',other)).toBeUndefined()
+    }
+    expect(resolve('⿱釒乙','⿱金乙')).toBeUndefined()
+    // Two layouts that already agree on both roles need no spelling resolution.
+    expect(resolve('⿰金乙','⿱金乙')).toMatchObject({semantic:'金',phonetic:'乙'})
+    fields.delete('kMandarin')
+    expect(resolve('⿰釒乙','⿰金乙')).toBeUndefined()
+
+    const food = new Map([
+      ['kRSUnicode',new Map([['飣','184.2'],['食','184.0'],['𩙿','184.0']])],
+      ['kMandarin',new Map([['飣','dìng'],['丁','dīng']])],
+    ])
+    const alternatives = new Map([['飣',[{text:'⿰食丁'},{text:'⿰𩙿丁'}]]])
+    expect(componentPairs(food,alternatives,new Map()).has('飣')).toBe(false)
   })
 
   test('ambiguous pairs and unsupported descriptions stay unresolved', () => {

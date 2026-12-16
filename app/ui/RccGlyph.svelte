@@ -1,8 +1,7 @@
 <script>
-  // Renders an RCC character as a glyph: its Unicode character when encoded, otherwise a serif SVG
-  // composed live from its IDS via han-compose, falling back to its attestation photo or IDS text.
+  // Explicit component choices and unmapped characters use a composed Serif drawing.
   import { onMount } from 'svelte'
-  import { composeGlyph } from '../lib/compose.js'
+  import { composeGlyph, glyphSequence } from '../lib/compose.js'
   import { rccMediaUrl } from '../lib/rcc-data.js'
 
   /** @type {{ ids?: string | null, mappedChar?: string, coverKey?: string | null, size?: 'sm' | 'tile' | 'card' }} */
@@ -15,8 +14,10 @@
   let composed = $state.raw(/** @type {{ of: string, drawn: import('../lib/compose.js').ComposedGlyph | null } | null} */ (null))
   let coverFailed = $state(false)
 
-  const clean = $derived(ids ? ids.normalize('NFC').replace(/\s+/gu, '') : '')
+  const clean = $derived(glyphSequence(ids, mappedChar))
   const drawn = $derived(composed?.of === clean ? composed.drawn : null)
+  // If a drawing cannot load, identify the requested form without substituting a platform glyph.
+  const identifier = $derived(clean.startsWith('&') ? clean : [...clean].map(char => `U+${char.codePointAt(0)?.toString(16).toUpperCase()}`).join(' '))
   const coverUrl = $derived(rccMediaUrl(coverKey))
 
   $effect(() => {
@@ -41,7 +42,7 @@
 
   $effect(() => {
     const seq = clean
-    if (mappedChar || !visible || !seq) return
+    if (!visible || !seq) return
     if (composed?.of === seq) return
     let active = true
     const controller = new AbortController()
@@ -52,11 +53,11 @@
   })
 </script>
 
-<span class="rcc-glyph" data-size={size} bind:this={host}>
-  {#if mappedChar}
+<span class="rcc-glyph" data-size={size} bind:this={host} role={mappedChar && clean ? 'img' : undefined} aria-label={mappedChar && clean ? mappedChar : undefined}>
+  {#if mappedChar && !clean}
     <span class="mapped ui-script" lang="und-Hani">{mappedChar}</span>
   {:else if drawn}
-    <svg class="composed" viewBox="0 0 1000 1000" aria-hidden="true">
+    <svg class="composed" class:mapped={!!mappedChar} viewBox="0 0 1000 1000" aria-hidden="true">
       {#if drawn.cut}
         <defs>
           <mask id={`rcc-cut-${uid}`}>
@@ -71,6 +72,8 @@
     </svg>
   {:else if coverUrl && !coverFailed}
     <img class="cover" src={coverUrl} alt="" loading="lazy" decoding="async" onerror={() => { coverFailed = true }} />
+  {:else if mappedChar}
+    <span class="ids-fallback">{clean.startsWith('天') || clean.startsWith('&') ? identifier : clean}</span>
   {:else if ids}
     <span class="ids-fallback ui-script" lang="und-Hani">{ids}</span>
   {/if}
@@ -83,6 +86,7 @@
   .rcc-glyph[data-size='card'] .mapped{font-size:80px}
   .composed{display:block;inline-size:84%;block-size:84%;max-inline-size:100%;max-block-size:100%}
   .rcc-glyph[data-size='card'] .composed{inline-size:90%;block-size:90%}
+  .rcc-glyph[data-size] .composed.mapped{inline-size:1em;block-size:1em}
   .cover{display:block;inline-size:100%;block-size:100%;max-inline-size:100%;max-block-size:100%;object-fit:contain;border-radius:3px}
   .ids-fallback{font-family:var(--ui-font-script);font-size:var(--ui-text-xs);line-height:1.2;text-align:center;overflow-wrap:anywhere;padding:2px;color:var(--ui-color-ink-soft)}
   .rcc-glyph[data-size='card'] .ids-fallback{font-size:var(--ui-text-lg)}

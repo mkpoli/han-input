@@ -88,7 +88,7 @@ function walkFiles(dir, skip = new Set()) {
 export function dataInputDigest(root, cacheDir) {
   const hash = createHash('sha256')
   const repoFiles = [
-    ...['scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js', 'src/role-source.js']
+    ...['package.json', 'scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js', 'src/role-source.js']
       .map(rel => join(root, rel))
       .filter(existsSync),
     ...walkFiles(join(root, 'scripts', 'sources')),

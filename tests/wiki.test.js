@@ -1,3 +1,5 @@
+import { downloadQuery, usageQuery, uploadLimit } from '../worker/evidence.js'
+import { pdfLimit } from '../src/wiki.js'
 import { Database } from 'bun:sqlite'
 import { expect, test } from 'bun:test'
 import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequest } from '../worker/wiki.js'
@@ -14,18 +16,18 @@ const data = { kind: 'post', field: 'Test', text: 'First', source: '' }
 const topic = 'page:/dialects'
 const url = 'https://example.org/api/wiki?topic=' + topic
 
-function setup(env = {}) {
+function setup(env = {}, roomTopic = topic) {
   const db = new Database(':memory:')
   const messages = []
   const sql = {
     exec(query, ...params) {
       if (query === schema) return db.exec(query)
-      const result = db.query(query).all(...params)
+      const result = db.query(query).all(...params.map(p => p instanceof ArrayBuffer ? new Uint8Array(p) : p))
       return { toArray: () => result, one: () => result[0] }
     },
   }
   const room = new Wiki({
-    id: { name:topic },
+    id: { name:roomTopic },
     storage: { sql, transactionSync: fn => db.transaction(fn)() },
     getWebSockets: () => [{ send: msg => messages.push(JSON.parse(msg)) }],
   }, env)
@@ -127,7 +129,7 @@ test('dialect edits preserve the source and regroup characters, readings and IDS
   }
   expect(content('page:/hun',id,usage)).toBeNull()
   const changed = withUsages(base,[{id,data:usage,action:'publish'}])
-  expect(changed.entries).toMatchObject([{key:usage.key,char:'',doculects:1,rows:[{original:row}]}])
+  expect(changed.entries).toMatchObject([{key:usage.key,char:'',doculects:1,rows:[{community:true,original:row}]}])
   expect(withUsages(base,[{id,data:usage,action:'suggest'}])).toBe(base)
   expect(withUsages(base,[{id,data:usage,action:'remove'}])).toBe(base)
 })
@@ -201,4 +203,138 @@ test('JSON and text moderation bindings hide the same entries', async () => {
     expect((await write('publish',0,{data})).status).toBe(403)
   }
   expect(() => setup({WIKI_HIDDEN:'invalid'})).toThrow()
+})
+
+const pdfTopic = 'page:/hun'
+const pdfUrl = 'https://example.org/api/wiki?topic=' + pdfTopic
+const sample = '%PDF-1.7\n%fixture\n%%EOF\n'
+const hunChange = {action:'publish', base:0, id:'hun-local-test', data:{
+  kind:'hun', char:'石', dialect:'日語', reading:'こく', original:'斛', source:'test',
+}}
+
+function attachments(config = {}) {
+  const {db,room,messages} = setup(config,pdfTopic)
+  const limit = {limit:async()=>({success:true})}
+  const env = { WIKI:{getByName:()=>({fetch:(url,init)=>room.fetch(new Request(url,init))})},
+    READS:limit, WRITES:limit, PDF_WRITES:limit, PDF_READS:limit, ...config }
+  const send = (change = hunChange, bytes = sample, options = {}) => {
+    const form = new FormData()
+    form.set('change', JSON.stringify(change))
+    form.set('pdf', new Blob([bytes],{type:options.type ?? 'application/pdf'}), options.filename ?? 'private.pdf')
+    if (!options.noConsent) form.set('public','yes')
+    return wikiRequest(new Request(options.url ?? pdfUrl, {method:'POST',body:form,
+      headers:{origin:'https://example.org',...options.headers}}),env)
+  }
+  const edit = patch => wikiRequest(new Request(pdfUrl,{method:'POST',body:JSON.stringify({...hunChange,...patch}),
+    headers:{origin:'https://example.org','content-type':'application/json'}}),env)
+  const get = id => wikiRequest(new Request(pdfUrl + '&pdf=' + id),env)
+  return {db,room,messages,send,edit,get,env}
+}
+
+test('a Hun PDF is attached atomically, never broadcast, and hidden with its contribution', async () => {
+  const {room,db,messages,send,get,edit} = attachments()
+  expect((await get(1)).status).toBe(404)
+  const result = await send()
+  expect(result.status).toBe(200)
+  const revision = await result.json()
+  expect(revision.data.pdf).toBe(1)
+  expect(indexHun(hun,[],[revision.data]).readings.find(row=>row.id==='local-test').pdf).toBe(1)
+  expect(messages).toEqual([revision])
+  expect(JSON.stringify(messages)).not.toMatch(/private\.pdf|%PDF/)
+  const file = await get(1)
+  expect(file.headers.get('content-disposition')).toBe('attachment; filename="evidence-1.pdf"')
+  expect(file.headers.get('content-type')).toBe('application/octet-stream')
+  expect(file.headers.get('cache-control')).toBe('no-store')
+  expect(file.headers.get('x-content-type-options')).toBe('nosniff')
+  expect(await file.text()).toBe(sample)
+  expect((await send()).status).toBe(409)
+  expect((await get(2)).status).toBe(404)
+  const other = await edit({id:'hun-local-other',data:{...hunChange.data,pdf:1}})
+  expect((await other.json()).data.pdf).toBeUndefined()
+  room.hidden.add(hunChange.id)
+  expect((await get(1)).status).toBe(404)
+  expect((await send({...hunChange,base:1})).status).toBe(403)
+  expect(db.query('SELECT count(*) AS n FROM evidence').get().n).toBe(1)
+  expect(db.query('EXPLAIN QUERY PLAN '+downloadQuery).all(1)[0].detail).toContain('INTEGER PRIMARY KEY')
+  const plan = db.query('EXPLAIN QUERY PLAN '+usageQuery).all().map(row=>row.detail).join(' ')
+  expect(plan).not.toMatch(/TEMP B-TREE|SCAN /)
+})
+
+test('text edits preserve evidence and review and restore select the exact file', async () => {
+  const {send,get,edit} = attachments()
+  await send()
+  expect((await (await edit({base:1})).json()).data.pdf).toBe(1)
+  const second = sample.replace('fixture','second')
+  const suggestion = await send({...hunChange,base:2,action:'suggest'},second)
+  expect((await suggestion.json()).data.pdf).toBe(2)
+  expect((await (await edit({action:'accept',target:3,base:2})).json()).data.pdf).toBe(2)
+  expect((await (await edit({base:4,removePdf:true})).json()).data.pdf).toBeUndefined()
+  expect((await (await edit({action:'restore',base:5,target:1})).json()).data.pdf).toBe(1)
+  expect(await (await get(2)).text()).toBe(second)
+  expect((await (await get(1)).text())).toBe(sample)
+})
+
+test('a failed revision rolls back its PDF and exhausted storage leaves the head intact', async () => {
+  const {send,get,db,messages} = attachments()
+  await send()
+  db.exec("CREATE TRIGGER fail_insert BEFORE INSERT ON revisions BEGIN SELECT RAISE(ABORT,'rollback'); END")
+  await expect(send({...hunChange,base:1})).rejects.toThrow('rollback')
+  expect((await get(2)).status).toBe(404)
+  db.exec('DROP TRIGGER fail_insert; UPDATE evidence SET total=134217728')
+  expect((await send({...hunChange,base:1})).status).toBe(507)
+  expect(messages).toHaveLength(1)
+})
+
+test('uploads enforce consent, origin, limits, valid Hun changes and PDF framing', async () => {
+  const {send,get,env} = attachments()
+  for (const bytes of ['hello','%PDF-1.7\n','test\n%%EOF','%PDF-1.7\n%%EOF extra']) {
+    expect((await send(hunChange,bytes)).status).toBe(422)
+  }
+  expect((await send(hunChange,sample,{type:'text/html',filename:'private.html'})).status).toBe(422)
+  for (const options of [{noConsent:true},{url},{url:pdfUrl+'&pdf=1'}]) {
+    expect((await send(hunChange,sample,options)).status).toBe(400)
+  }
+  for (const change of [{...hunChange,action:'remove'}, {...hunChange,data}, {...hunChange,data:{...hunChange.data,source:''}}]) {
+    expect((await send(change)).status).toBe(400)
+  }
+  expect((await send(hunChange,new Uint8Array(pdfLimit+1))).status).toBe(413)
+  expect((await send(hunChange,sample,{headers:{'content-length':String(uploadLimit+1)}})).status).toBe(413)
+  expect((await send(hunChange,sample,{headers:{origin:'https://elsewhere.org'}})).status).toBe(403)
+  env.PDF_WRITES = {limit:async()=>({success:false})}
+  expect((await send()).status).toBe(429)
+  expect((await get(1)).status).toBe(404)
+})
+
+test('file moderation reclaims space and removes only the matching links, even on restore', async () => {
+  const {room,db,send,get,edit} = attachments()
+  await send()
+  await send({...hunChange,base:1,action:'suggest'})
+  const restart = targets => new Wiki(room.ctx, {WIKI_PURGE_PDFS:targets})
+  restart({1:'hun-wrong'})
+  expect((await get(1)).status).toBe(200)
+  restart({2:hunChange.id})
+  restart(JSON.stringify({2:hunChange.id}))
+  expect((await get(2)).status).toBe(404)
+  expect(db.query(usageQuery).get().total).toBe(sample.length)
+  expect((await get(1)).status).toBe(200)
+  const history = await (await room.fetch(new Request(pdfUrl+'&before=3'))).json()
+  expect(history[0].data.pdf).toBeUndefined()
+  expect(history[1].data.pdf).toBe(1)
+  expect((await (await edit({action:'accept',target:2,base:1})).json()).data.pdf).toBeUndefined()
+  restart({1:hunChange.id})
+  expect((await (await edit({action:'restore',target:1,base:3})).json()).data.pdf).toBeUndefined()
+  expect((await (await send({...hunChange,base:4})).json()).data.pdf).toBe(3)
+  expect(db.query(usageQuery).get().total).toBe(sample.length)
+})
+
+test('daily storage and download limits leave text edits available', async () => {
+  const {send,get,env,db,edit} = attachments()
+  expect((await send(hunChange,sample+'\0')).status).toBe(200)
+  db.exec('UPDATE evidence SET daily=16777216')
+  expect((await send({...hunChange,base:1})).status).toBe(507)
+  expect((await edit({base:1})).status).toBe(200)
+  db.exec('UPDATE evidence SET day=day-1')
+  expect((await send({...hunChange,base:2})).status).toBe(200)
+  env.PDF_READS = {limit:async()=>({success:false})}
+  expect((await get(1)).status).toBe(429)
 })

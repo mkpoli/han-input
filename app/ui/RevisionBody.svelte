@@ -1,4 +1,6 @@
 <script>
+  import Evidence from './Evidence.svelte'
+  import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { attributedReading } from '../lib/hun.js'
   import { dialectView } from '../lib/dialects.svelte.js'
@@ -21,11 +23,12 @@
     {@const reading = attributedReading(data)}
     {#if reading.proposed}<span class="ui-hint">{t('hun.proposed')}</span>{/if}
     {#if reading.proposal}<a href={reading.proposal.url} target="_blank" rel="noopener noreferrer">{reading.proposal.name}</a>{/if}
-    {#each [[t('hun.position'),data.position],[t('hun.original'),data.original],[t('hun.loan'),data.loan],[t('hun.gloss'),data.gloss],[t('hun.example'),data.example]] as [label,value]}
+    {#each [[t('hun.original'),data.original],[t('hun.position'),data.position],[t('hun.loan'),data.loan],[t('hun.gloss'),data.gloss],[t('hun.example'),data.example]] as [label,value]}
       {#if value}<p>{label} · {value}</p>{/if}
     {/each}
   {/if}
-  {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · {data.source}</div>{/if}
+  {#if data.kind === 'hun' && data.pdf}<Evidence id={data.pdf} />{/if}
+  {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · <Citation source={data.source} /></div>{/if}
 </div>
 
 <style>

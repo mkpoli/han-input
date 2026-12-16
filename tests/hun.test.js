@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { hunRows } from '../scripts/sources/hun.mjs'
-import { indexHun, visibleHun, readingForEdit, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
+import { positionCharacters, indexHun, visibleHun, readingForEdit, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
 
 const doc = JSON.parse(readFileSync(new URL('../app/public/hun/readings.json', import.meta.url), 'utf8'))
 
@@ -276,4 +276,22 @@ test('the drafts grid stays private while a card without a draft shows public re
   const card = visibleHun(index, true, '人')
   expect(card.readings.filter(item => item.char === '人')).toHaveLength(3)
   expect(card.other).toEqual(other)
+})
+
+test('historical positions follow the original of each reading independently', () => {
+  const stone = { char: '石', original: '擔' }
+  expect(positionCharacters(stone)).toEqual(['擔'])
+  expect(positionCharacters({ ...stone, original: '斛' })).toEqual(['斛'])
+  expect(positionCharacters({ ...stone, position: 'manual' })).toEqual([])
+  expect(positionCharacters({ ...stone, original: '' })).toEqual([])
+  expect(positionCharacters(readings.find(row => row.id === 'tw-46'))).toEqual(['農', '儂'])
+  expect(positionCharacters(readings.find(row => row.id === 'chao-nang5'))).toEqual(['侬'])
+  expect(positionCharacters(other.find(row => row.dictionary.benzi.length))).toEqual([])
+})
+
+test('original lookup skips annotations, deduplicates alternatives and limits fan-out', () => {
+  expect(positionCharacters({ original: '擔、斛 / 擔，𪜶；未知' })).toEqual(['擔', '斛', '𪜶'])
+  expect(positionCharacters({ original: '擔？·斛（一說）・下?' })).toEqual(['擔', '斛', '下'])
+  expect(positionCharacters({ original: '未知（擔）' })).toEqual([])
+  expect(positionCharacters({ original: '一、二、三、四、五、六、七、八、九' })).toHaveLength(8)
 })

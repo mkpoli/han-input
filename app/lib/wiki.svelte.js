@@ -9,6 +9,8 @@ import { ui } from './ui.svelte.js'
 /** @param {unknown} error */
 export function wikiError(error) {
   switch (error instanceof Error ? error.message : error) {
+    case 'hun.pdfFull': return t('hun.pdfFull')
+    case 'hun.pdfInvalid': return t('hun.pdfInvalid')
     case 'wiki.invalid': return t('wiki.invalid')
     case 'wiki.conflict': return t('wiki.conflict')
     case 'wiki.locked': return t('wiki.locked')
@@ -92,9 +94,18 @@ export class Room {
     finally { if (request === this.historyRequest) this.loading = false }
   }
 
-  /** @param {Change} change */
-  async write(change) {
-    const result = await fetch(this.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) })
+  /** @param {Change} change @param {File} [pdf] */
+  async write(change, pdf) {
+    const json = JSON.stringify(change)
+    const form = pdf ? new FormData() : null
+    if (form && pdf) {
+      form.set('change', json)
+      form.set('public', 'yes')
+      form.set('pdf', pdf.type ? pdf : pdf.slice(0, pdf.size, 'application/pdf'), 'evidence.pdf')
+    }
+    const result = await fetch(this.url, { method:'POST', body:form ?? json, headers:form ? {} : {'Content-Type':'application/json'} })
+    if (pdf && result.status === 507) throw new Error('hun.pdfFull')
+    if (pdf && [413,422].includes(result.status)) throw new Error('hun.pdfInvalid')
     if (result.status === 409) {
       const current = await result.json().catch(() => null)
       if (Number.isSafeInteger(current?.rev) && current.id === change.id) this.apply(current)

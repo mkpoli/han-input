@@ -1,6 +1,6 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
-  import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
+  import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, scrollTargetForNode, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
@@ -31,6 +31,7 @@
   let focusOnly = $state(false)
   let hoveredId = $state(/** @type {string | null} */ (null))
   let selectedEdgeKey = $state(/** @type {string | null} */ (null))
+  let canvasScrollEl = $state(/** @type {HTMLDivElement | null} */ (null))
   let canvasWidth = $state(0)
   /** `null` means auto-fit to container width; a number is an explicit zoom factor. */
   let zoom = $state(/** @type {number | null} */ (null))
@@ -45,11 +46,29 @@
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
+  const queryBookId = $derived(route.q?.trim() ?? '')
+
+  let lastSyncedBook = ''
+  $effect(() => {
+    if (!graph) return
+    if (!queryBookId || !bookById.has(queryBookId)) {
+      lastSyncedBook = ''
+      return
+    }
+    if (queryBookId === lastSyncedBook) return
+    lastSyncedBook = queryBookId
+    const nextView = preferredViewForBook(graph, queryBookId, view)
+    if (nextView !== view) {
+      view = nextView
+      zoom = null
+    }
+  })
 
   const selectedId = $derived.by(() => {
     if (!graph) return null
-    if (route.q && bookById.has(route.q)) return route.q
+    if (queryBookId && bookById.has(queryBookId)) return queryBookId
     if (view === 'haipian') return 'hp-xinjiao-zhiyin'
+    if (view === 'sawndip') return 'gz-1989'
     if (view === 'backbone') return 'kangxi'
     return 'guangyun'
   })
@@ -79,6 +98,40 @@
     return Math.min(1, Math.max(minAuto, (canvasWidth - 16) / layout.width))
   })
   const activeScale = $derived(zoom === null ? fitScale : zoom)
+
+  let lastScrolledTarget = ''
+  $effect(() => {
+    const el = canvasScrollEl
+    if (!el || !canvasWidth || !selectedId) {
+      if (!el) lastScrolledTarget = ''
+      return
+    }
+    const node = layout.nodes.find(item => item.book.id === selectedId)
+    if (!node) return
+    const targetKey = `${view}:${selectedId}:${focusOnly}`
+    if (targetKey === lastScrolledTarget) return
+    const isInitial = !lastScrolledTarget
+    lastScrolledTarget = targetKey
+    const scale = activeScale
+    const raf = requestAnimationFrame(() => {
+      if (!el.isConnected) return
+      const styles = getComputedStyle(el)
+      const paddingX = parseFloat(styles.paddingLeft) || 0
+      const paddingY = parseFloat(styles.paddingTop) || 0
+      const { left, top } = scrollTargetForNode(node, {
+        scale,
+        viewportWidth: el.clientWidth,
+        viewportHeight: el.clientHeight,
+        contentWidth: el.scrollWidth,
+        contentHeight: el.scrollHeight,
+        paddingX,
+        paddingY,
+      })
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      el.scrollTo({ left, top, behavior: isInitial || reduced ? 'instant' : 'smooth' })
+    })
+    return () => cancelAnimationFrame(raf)
+  })
 
   const selectedBook = $derived(selectedId ? bookById.get(selectedId) ?? null : null)
   const relations = $derived(graph && selectedId ? bookRelations(graph, selectedId) : { upstream: [], downstream: [] })
@@ -182,7 +235,16 @@
 
   /** @param {string} title */
   function shortTitle(title) {
-    return title.length > 10 ? `${title.slice(0, 9)}…` : title
+    let width = 0
+    let out = ''
+    for (const ch of title) {
+      const cp = ch.codePointAt(0) ?? 0
+      const w = cp <= 0x1eff ? 0.55 : 1
+      if (width + w > 10.5) return `${out.trimEnd()}…`
+      width += w
+      out += ch
+    }
+    return title
   }
 </script>
 
@@ -300,7 +362,7 @@
           <button type="button" class="zoom-btn" aria-label={t('dictionaries.zoomIn')} onclick={() => stepZoom(0.15)}>+</button>
         </div>
       </div>
-      <div class="canvas-scroll" bind:clientWidth={canvasWidth} use:dragScroll>
+      <div class="canvas-scroll" bind:this={canvasScrollEl} bind:clientWidth={canvasWidth} use:dragScroll>
         <svg
           class="graph-svg"
           width={Math.round(layout.width * activeScale)}
@@ -582,6 +644,7 @@
   .node.fam-early rect { stroke: var(--ui-color-accent); }
   .node.fam-haipian rect { stroke: var(--dg-base); }
   .node.fam-modern rect { fill: var(--ui-color-accent-soft); stroke: var(--ui-color-accent); }
+  .node.fam-sawndip rect { stroke: var(--ui-color-accent); }
   .node:hover rect { fill: var(--ui-color-surface-hover); }
   .node.selected rect { fill: var(--ui-color-accent-soft); stroke: var(--dg-base); stroke-width: 2; }
   .node.dim { opacity: 0.36; }

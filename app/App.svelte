@@ -19,6 +19,7 @@
   import Methods from './pages/Methods.svelte'
   import Method from './pages/Method.svelte'
   import Readings from './pages/Readings.svelte'
+  import Series from './pages/Series.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
   import Traditions from './pages/Traditions.svelte'
@@ -145,7 +146,7 @@
     }, localeOf(new URLSearchParams(location.search).get('lang')))
   })
   const OWNER = /** @type {Record<string, string>} */ ({ m: 'methods', v: 'readings' })
-  const notesInCard = $derived(route.page === 'traditions' && traditionView(route.q).view === 'proposals' && !mobile && !route.c && !ui.record)
+  const notesInCard = $derived(route.page === 'traditions' && ['genealogy', 'proposals', 'list'].includes(traditionView(route.q).view) && !mobile && !route.c && !ui.record)
   const current = $derived(OWNER[route.page] ?? route.page)
 
   /** @param {MouseEvent} event @param {string} page */
@@ -192,6 +193,7 @@
     {:else if route.page === 'methods'}<Methods />
     {:else if route.page === 'm' || route.page === 'v'}{#key route.page + route.method}<Method />{/key}
     {:else if route.page === 'readings'}<Readings />
+    {:else if route.page === 'series'}<Series />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
     {:else if route.page === 'traditions'}<Traditions {notesInCard} />
@@ -212,7 +214,7 @@
         <div class="sheet-status ui-hint ui-glyph-text" class:show={ui.sheet && !!toast.message} bind:clientHeight={sheetStatusHeight} role="status" aria-live="polite">{#if ui.sheet}{#key toast.id}{toast.message}{/key}{/if}</div>
       </div>
     {/if}
-    {#if notesInCard}<TraditionNotes />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
+    {#if notesInCard}<TraditionNotes inCard />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
   </aside>
   <dialog class="sheet" bind:this={sheet} aria-label={t('card.label')} oncancel={event => { event.preventDefault(); dismissSheet() }}></dialog>
 

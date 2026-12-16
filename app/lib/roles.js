@@ -6,11 +6,13 @@ import { cleanIds } from './rcc.js'
 // A part may itself be an IDS. A missing role carries no implication about its neighbours.
 /** @typedef {'phonetic' | 'semantic' | 'symbol'} Role */
 /** @typedef {{ part: string, role: Role | null, label: string, note: string, inferred: boolean }} Component */
-/** @typedef {{ ids: string, formation: string, parts: Component[], evidence?: string }} Composition */
+/** @typedef {{ ids: string, formation: string, parts: Component[], evidence?: string, match?: string }} Composition */
 /** @typedef {{ role: Role, part: string }} RoleClue */
 /** @typedef {{ id:string, mappedChar:string, code:string, ids:string, composition:Composition, readings:import('./rcc-data.js').RccReading[] }} UnicodeEntry */
-/** @typedef {import('./rcc-data.js').RccEntry | UnicodeEntry} Entry */
+/** @typedef {import('./series.js').Tradition} Tradition */
+/** @typedef {(import('./rcc-data.js').RccEntry | UnicodeEntry) & {tradition?:Tradition}} Entry */
 /** @typedef {'all' | 'listed' | 'inferred'} Evidence */
+/** @typedef {'all' | 'shared' | 'shared-chars'} Comparison */
 
 const roles = /** @type {const} */ (['phonetic', 'semantic', 'symbol'])
 /** @type {Map<string, Role>} */
@@ -84,21 +86,41 @@ export function focusPart(query, role, part) {
 }
 
 /** @typedef {{entry: Entry, inferred: boolean, values: Set<string>}} Member */
-/** @typedef {{hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
+/** @typedef {{tradition?:Tradition, hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
 /** @typedef {{part:string, ids:Set<number|string>, buckets:Map<string,Bucket>}} Series */
+
+/** Intersect one phonetic group after evidence and role filtering. Preserve
+ * every reading bucket for the surviving characters in each tradition.
+ * @param {Series} group @param {Tradition[]} traditions @returns {Series | undefined} */
+function sharedCharacters(group, traditions) {
+  const rows = [...group.buckets.values()]
+  const ids = new Set(group.ids)
+  for (const tradition of traditions) {
+    const matches = rows.filter(b => b.tradition === tradition)
+    for (const id of ids) {
+      if (!matches.some(b => b.members.has(id))) ids.delete(id)
+    }
+    if (!ids.size) return
+  }
+  const buckets = new Map()
+  for (const [key,bucket] of group.buckets) {
+    const members = new Map([...bucket.members].filter(([id]) => ids.has(id)))
+    if (members.size) buckets.set(key, {...bucket,members})
+  }
+  return {part:group.part,ids,buckets}
+}
 
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, traditions?:Tradition[], byCharacter?:boolean}} [options]
  */
-export function roleGroups(entries, clues, evidence) {
+export function roleGroups(entries, clues, evidence, {comparison = 'all', traditions = [], byCharacter = false} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
-  const ids = new Set()
-  // Multiple catalogue records retain their identity. In a mixed search a
-  // mapped Unicode character has one tile per component and reading bucket.
-  const mapped = new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
+  // Find keeps separate catalogue records unless the same character is
+  // already in the Unicode results. The series page always counts characters.
+  const mapped = byCharacter ? null : new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
   for (const entry of entries) {
     const parts = entry.composition?.parts
     if (!parts || !clues.length) continue
@@ -107,8 +129,7 @@ export function roleGroups(entries, clues, evidence) {
     for (const part of new Set(matches[0].map(p => p.part))) {
       const inferred = matches[0].every(p => p.part !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
-      const keyId = mapped.has(entry.mappedChar) ? entry.mappedChar : entry.id
-      ids.add(keyId)
+      const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
       if (!group) {
         group = { part, ids:new Set(), buckets:new Map() }
@@ -120,10 +141,10 @@ export function roleGroups(entries, clues, evidence) {
         const language = reading?.doculect ?? ''
         const layer = reading?.layer ?? ''
         const rhyme = reading?.rhyme ?? ''
-        const key = JSON.stringify([!!reading, language, layer, rhyme])
+        const key = JSON.stringify([entry.tradition, !!reading, language, layer, rhyme])
         let bucket = group.buckets.get(key)
         if (!bucket) {
-          bucket = { hasReading:!!reading, language, layer, rhyme, members:new Map() }
+          bucket = { tradition:entry.tradition, hasReading:!!reading, language, layer, rhyme, members:new Map() }
           group.buckets.set(key, bucket)
         }
         let member = bucket.members.get(keyId)
@@ -139,24 +160,39 @@ export function roleGroups(entries, clues, evidence) {
       }
     }
   }
+  const selected = []
+  for (const group of groups.values()) {
+    if (comparison === 'shared-chars') {
+      const narrowed = sharedCharacters(group, traditions)
+      if (narrowed) selected.push(narrowed)
+    } else {
+      if (comparison === 'shared') {
+        const labels = new Set([...group.buckets.values()].map(bucket => bucket.tradition))
+        if (!traditions.every(key => labels.has(key))) continue
+      }
+      selected.push(group)
+    }
+  }
+  /** @param {Bucket} bucket */
+  const order = bucket => bucket.tradition ? traditions.indexOf(bucket.tradition) : -1
   return {
-    count:ids.size,
-    series:[...groups.values()].sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
+    count:new Set(selected.flatMap(group => [...group.ids])).size,
+    series:selected.sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
       part:g.part, count:g.ids.size,
-      buckets:[...g.buckets.values()].sort((a,b) => Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
+      buckets:[...g.buckets.values()].sort((a,b) => order(a) - order(b) || Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
     })),
   }
 }
 
 /** Decode the same row in a character shard and in the reverse index.
  * @param {string[]} row @returns {Composition | undefined} */
-export function unicodeComposition([semantic, phonetic, evidence, ids]) {
+export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
   if (!semantic || !phonetic || !evidence) return
   const inferred = evidence !== ROLE_SOURCE.id
   const meaning = { part:semantic, role:/** @type {const} */ ('semantic'), label:'semantic', note:'', inferred }
   const sound = { part:phonetic, role:/** @type {const} */ ('phonetic'), label:'phonetic', note:'', inferred }
   const parts = ids && ids.endsWith(phonetic+semantic) ? [sound,meaning] : [meaning,sound]
-  return {ids, evidence, formation:inferred ? '疑似形聲' : 'phonoSemantic', parts}
+  return {ids, evidence, match, formation:inferred ? '疑似形聲' : 'phonoSemantic', parts}
 }
 
 /** @param {string[][]} rows @param {RoleClue[]} clues @returns {UnicodeEntry[]} */
@@ -165,7 +201,7 @@ export function unicodeCandidates(rows, clues) {
   for (const row of rows) {
     if (clues.some(c => c.role === 'symbol' || c.part && c.part !== row[c.role === 'semantic' ? 1 : 2])) continue
     if (!row[0] || !isHan(row[0])) continue
-    const char = row[0], composition = unicodeComposition(row.slice(1))
+    const char = row[0], composition = unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue
     const code = 'U+' + char.codePointAt(0)?.toString(16).toUpperCase().padStart(4,'0')
     const readings = (row[6] ?? '').split(/\s+/).filter(Boolean).map(value => ({value, doculect:row[5]}))

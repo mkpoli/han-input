@@ -38,7 +38,7 @@ function href(next) {
   if (next.q) params.set('q', next.q)
   if (next.c) params.set('c', hex(next.c))
   if (next.page === '' && next.set) params.set('set', next.set)
-  if (next.page === '' && next.set && !next.q && next.p > 1) params.set('p', String(next.p))
+  if ((next.page === 'series' || (next.page === '' && next.set && !next.q)) && next.p > 1) params.set('p', String(next.p))
   const search = params.toString()
   const path = next.method ? `${next.page}/${next.method}` : next.page
   return `/${path}${search ? `?${search}` : ''}`
@@ -159,7 +159,7 @@ export function goCharset(id) {
 /** Show one page of a browsed set in the address, so a reload, a shared link or Back finds it.
  * @param {number} p @param {{ replace?: boolean }} [mode] */
 export function setPage(p, mode = {}) {
-  if (route.page !== '' || !route.set || !Number.isInteger(p) || p < 1 || route.p === p) return
+  if ((route.page !== 'series' && (route.page !== '' || !route.set)) || !Number.isInteger(p) || p < 1 || route.p === p) return
   route.p = p
   if (mode.replace) replaceScroll(href(route))
   else pushScroll(href(route), false)

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fetchOnce, sha256 } from '../lib.mjs'
 import { isHan } from '../../src/fold.js'
 
-import { revision, ROLE_SOURCE } from '../../src/role-source.js'
+import { revision, ROLE_SOURCE, readingLanguages } from '../../src/role-source.js'
 
 /** @typedef {{type:string, semantic?:string, phonetic?:string}} Analysis */
 /** @typedef {Map<string,Map<string,string>>} Fields */
@@ -38,9 +38,25 @@ function readings(key, raw) {
   })
 }
 
-/** @param {Fields} fields @param {string} char @param {string} part */
-function sharedSound(fields, char, part) {
-  for (const key of ['kMandarin','kHanyuPinyin','cns-zhuyin','kCantonese','kVietnamese','kJapaneseOn','kKorean','kZhuang','kPhonetic']) {
+// Preserve complete readings from one table. Reject affixes, phrases and
+// input codes before serializing the readings as space-separated values.
+/** @param {Fields} fields @param {string} method @param {Map<string,string[]>} perChar */
+export function indexRoleReadings(fields, method, perChar) {
+  if (!readingLanguages.has(method)) return
+  const index = new Map()
+  for (const [char, codes] of perChar) {
+    const words = codes.map(code => code.normalize('NFC')).filter(word => /^\p{L}+$/u.test(word))
+    if (words.length) index.set(char, words.join(' '))
+  }
+  fields.set(method, index)
+}
+
+const primary = ['kMandarin','kHanyuPinyin','cns-zhuyin','kCantonese','kVietnamese','kJapaneseOn','kKorean','kZhuang','kPhonetic']
+const local = [...readingLanguages.keys()]
+
+/** @param {Fields} fields @param {string} char @param {string} part @param {string[]} keys */
+function sharedSound(fields, char, part, keys) {
+  for (const key of keys) {
     const source = fields.get(key)
     const target = source?.get(char), component = source?.get(part)
     if (!target || !component) continue
@@ -48,6 +64,25 @@ function sharedSound(fields, char, part) {
     if (readings(key,target).some(v => v && values.includes(v))) return key
   }
   return ''
+}
+
+// Alternate spellings in the BabelStone and CHISE descriptions. The first
+// prefix is the positional form. Only select it when a source actually uses it.
+const positionalForms = [
+  ['⿰釒','⿰金'], ['⿰訁','⿰言'], ['⿰糹','⿰糸'], ['⿰礻','⿰示'],
+  ['⿰牜','⿰牛'], ['⿰飠','⿰𩙿','⿰食'], ['⿱𥫗','⿱竹'],
+]
+
+/** @param {Pair[]} candidates */
+function resolvePair(candidates) {
+  const last = candidates.at(-1)
+  if (!last || candidates.length === 1) return last
+  if (!candidates.every(row => row.phonetic === last.phonetic)) return
+  if (candidates.every(row => row.semantic === last.semantic)) return last
+  for (const forms of positionalForms) {
+    const preferred = candidates.find(row => row.ids === forms[0] + last.phonetic)
+    if (preferred && candidates.every(row => forms.some(prefix => row.ids === prefix + last.phonetic))) return preferred
+  }
 }
 
 /** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions @param {Map<string,Analysis>} analyses */
@@ -72,8 +107,10 @@ export function componentPairs(fields, descriptions, analyses) {
     // The first six Kangxi headings can be just a single stroke.
     if (radicals(radical).every(n => Number(n) <= 6)) continue
     const own = radicals(radical)
-    /** @type {Map<string,Pair>} */
-    const candidates = new Map()
+    /** @type {Pair[]} */
+    const candidates = []
+    /** @type {Pair[]} */
+    const fallback = []
     for (const {text:ids} of rows) {
       const [op,a,b,...extra] = [...ids]
       if (extra.length || !'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿼⿽'.includes(op) || !a || !b || a === b || a === char || b === char || !isHan(a) || !isHan(b)) continue
@@ -81,11 +118,19 @@ export function componentPairs(fields, descriptions, analyses) {
         if (analysis?.semantic && analysis.semantic !== semantic || analysis?.phonetic && analysis.phonetic !== phonetic) continue
         const forms = rs?.get(semantic)?.split(/\s+/).filter(v => v.endsWith('.0')) ?? []
         if (!forms.some(v => own.includes(radicals(v)[0]))) continue
-        const evidence = sharedSound(fields,char,phonetic)
-        if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) candidates.set(semantic+phonetic, {char,semantic,phonetic,evidence,ids})
+        const evidence = sharedSound(fields,char,phonetic,primary)
+        if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) {
+          candidates.push({char,semantic,phonetic,evidence,ids})
+        } else {
+          const match = sharedSound(fields,char,phonetic,local)
+          if (match) fallback.push({char,semantic,phonetic,evidence:match,ids})
+        }
       }
     }
-    if (candidates.size === 1) pairs.set(char, [...candidates.values()][0])
+    // Local readings can fill gaps. A conflict among primary candidates
+    // must remain unresolved even if one has a matching local reading.
+    const pair = resolvePair(candidates.length ? candidates : fallback)
+    if (pair) pairs.set(char, pair)
   }
   return pairs
 }
@@ -93,15 +138,24 @@ export function componentPairs(fields, descriptions, analyses) {
 // Keep the original reading and its language. Normalized syllables only serve
 // as comparisons. A Casey class number is never a reading.
 /** @type {Record<string,string>} */
-const languages = { kMandarin:'cmn', kHanyuPinyin:'cmn', 'cns-zhuyin':'cmn-Bopo', kCantonese:'yue', kVietnamese:'vi', kJapaneseOn:'ja', kKorean:'ko', kZhuang:'za' }
+const primaryLanguages = { kMandarin:'cmn', kHanyuPinyin:'cmn', 'cns-zhuyin':'cmn-Bopo', kCantonese:'yue', kVietnamese:'vi', kJapaneseOn:'ja', kKorean:'ko', kZhuang:'za' }
+
+/** @param {Fields} fields @param {Pair} pair */
+export function roleRow(fields, {char,semantic,phonetic,evidence,ids}) {
+  const language = readingLanguages.get(evidence)
+  const source = language || primaryLanguages[evidence] ? evidence : Object.keys(primaryLanguages).find(key => fields.get(key)?.has(char))
+  const raw = source ? fields.get(source)?.get(char) ?? '' : ''
+  const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
+  const row = [char,semantic,phonetic,evidence,ids,language ?? (source ? primaryLanguages[source] : ''),value]
+  if (language) {
+    const component = new Set(fields.get(evidence)?.get(phonetic)?.split(' '))
+    row.push(value.split(' ').filter(code => component.has(code)).join(' '))
+  }
+  return row
+}
 
 /** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions */
 export async function roleRows(fields, descriptions) {
   const pairs = componentPairs(fields, descriptions, await dictionaryRoles())
-  return [...pairs.values()].map(({char,semantic,phonetic,evidence,ids}) => {
-    const source = languages[evidence] ? evidence : Object.keys(languages).find(key => fields.get(key)?.has(char))
-    const raw = source ? fields.get(source)?.get(char) ?? '' : ''
-    const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
-    return [char,semantic,phonetic,evidence,ids,source ? languages[source] : '',value]
-  })
+  return [...pairs.values()].map(pair => roleRow(fields, pair))
 }
