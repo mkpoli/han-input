@@ -1,6 +1,6 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
-  import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
+  import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
@@ -45,6 +45,23 @@
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
+
+  let lastSyncedBook = ''
+  $effect(() => {
+    if (!graph) return
+    const q = route.q?.trim() ?? ''
+    if (!q || !bookById.has(q)) {
+      lastSyncedBook = ''
+      return
+    }
+    if (q === lastSyncedBook) return
+    lastSyncedBook = q
+    const nextView = preferredViewForBook(graph, q, view)
+    if (nextView !== view) {
+      view = nextView
+      zoom = null
+    }
+  })
 
   const selectedId = $derived.by(() => {
     if (!graph) return null

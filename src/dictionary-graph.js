@@ -127,6 +127,23 @@ export function filterGraph(graph, options = {}) {
 }
 
 /**
+ * Picks the narrowest view containing `bookId`, keeping `currentView` when it already includes the book.
+ * @param {DictionaryGraph} graph
+ * @param {string} bookId
+ * @param {GraphView} [currentView]
+ * @returns {GraphView}
+ */
+export function preferredViewForBook(graph, bookId, currentView = 'corpus') {
+  if (!bookId) return currentView
+  if (filterGraph(graph, { view: currentView }).books.some(book => book.id === bookId)) return currentView
+  for (const candidate of /** @type {const} */ (['backbone', 'haipian', 'all'])) {
+    if (candidate === currentView) continue
+    if (filterGraph(graph, { view: candidate }).books.some(book => book.id === bookId)) return candidate
+  }
+  return currentView
+}
+
+/**
  * Direct upstream (works this book quotes/follows) and downstream (later works that quote/follow it).
  * @param {DictionaryGraph} graph
  * @param {string} bookId

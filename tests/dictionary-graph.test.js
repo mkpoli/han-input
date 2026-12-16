@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import graphData from '../data/dictionary-graph.json' with { type: 'json' }
-import { bookRelations, edgeKey, filterGraph, layoutGraph } from '../src/dictionary-graph.js'
+import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook } from '../src/dictionary-graph.js'
 
 const graph = /** @type {import('../src/dictionary-graph.js').DictionaryGraph} */ (graphData)
 
@@ -245,6 +245,15 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
 
     // Bare Japanese reading labels (和名) must not create false KRM -> Wamyō Ruijushō edges.
     expect(graph.edges.some(edge => edge.citing === 'krm' && edge.cited === 'wamyo' && edge.tier === 'corpus')).toBe(false)
+
+    // Deep-linked books outside the current view switch to the narrowest view that contains them.
+    expect(preferredViewForBook(graph, 'guangyun', 'corpus')).toBe('corpus')
+    expect(preferredViewForBook(graph, 'wagokuhen', 'corpus')).toBe('backbone')
+    expect(preferredViewForBook(graph, 'zengyun', 'corpus')).toBe('backbone')
+    expect(preferredViewForBook(graph, 'qie2', 'corpus')).toBe('backbone')
+    expect(preferredViewForBook(graph, 'hp-xinjiao-zhiyin', 'corpus')).toBe('haipian')
+    expect(preferredViewForBook(graph, 'wagokuhen', 'all')).toBe('all')
+    expect(preferredViewForBook(graph, 'unknown-book', 'corpus')).toBe('corpus')
   })
 
   test('edgeKey distinguishes tiers and parallel edges get distinct vertical coordinates', () => {
