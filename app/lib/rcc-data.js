@@ -2,7 +2,7 @@
 // Powers RCC as a first-class character set in Han Input, renders live RCC entries, and computes
 // automatic bidirectional membership between RCC and Han Input's other character sets.
 import { convertArithmetic } from '../../src/arithmetic.js'
-import { parseComposition } from './rcc-roles.js'
+import { parseComposition } from './roles.js'
 import { BLOCKS } from './blocks.js'
 import { codesOf } from './data.js'
 import { loadDialects } from './dialects.js'
@@ -35,7 +35,7 @@ const UNICODE_VALUE = /^U\+([0-9A-F]{4,6})(?:\b|\s|\(|$)/i
  *   encodings: RccEncoding[],
  *   mappedUnicode?: string,
  *   mappedChar: string,
- *   composition?: import('./rcc-roles.js').Composition,
+ *   composition?: import('./roles.js').Composition,
  *   readings: RccReading[],
  *   meanings: string[],
  *   tags: string[],
@@ -253,7 +253,7 @@ export function parseRccExport(doc) {
     const encodings = []
     /** @type {RccReading[]} */
     const readings = []
-    /** @type {import('./rcc-roles.js').Composition[]} */
+    /** @type {import('./roles.js').Composition[]} */
     const compositions = []
     /** @type {string[]} */
     const meanings = []

@@ -41,6 +41,8 @@ test('refuses a staged data directory without methods, varieties, dictionary sha
     expect(dataProblem(data)).toBe('data/seal-sheets has no sheets')
     mkdirSync(join(data, 'seal-sheets'))
     writeFileSync(join(data, 'seal-sheets', 'sheet-000.webp'), '')
+    expect(dataProblem(data)).toBe('data/roles.tsv.gz is missing')
+    writeFileSync(join(data, 'roles.tsv.gz'), 'pairs')
     expect(dataProblem(data)).toBe(null)
   } finally { rmSync(data, { recursive: true, force: true }) }
 })

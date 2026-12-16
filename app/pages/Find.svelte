@@ -10,13 +10,13 @@
   import { route, setQuery, setCharset, setPage, pageHref } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
   import { answer, groupHits, intersect, readQuery, tallyReadings } from '../lib/search.js'
-  import { loadMethods } from '../lib/data.js'
+  import { loadMethods, loadRoleRows } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
   import { autofocus, showRecord, choose, showDialect, ui } from '../lib/ui.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
-  import { formatRccCode, isIdsSequence, matchRccByIdsList, rccSearchUrl } from '../lib/rcc.js'
+  import { parseRccCode, formatRccCode, isIdsSequence, matchRccByIdsList, rccSearchUrl } from '../lib/rcc.js'
   import { RCC_CHARSET_ID, getCachedRccDataset, loadRccDataset, mapCharsetRccOverlap, rccEntryToProposal, withRccCharset } from '../lib/rcc-data.js'
   import { loadGlyphIdsTable } from '../lib/glyph-ids.js'
   import Tiles from '../ui/Tiles.svelte'
@@ -27,9 +27,9 @@
   import ProposalRecords from '../ui/ProposalRecords.svelte'
   import PuaReadings from '../ui/PuaReadings.svelte'
   import RecordTiles from '../ui/RecordTiles.svelte'
-  import { roleCandidates } from '../lib/rcc-find.js'
-  import { splitRoleQuery, roleSearch } from '../lib/rcc-roles.js'
-  import RccSeries from '../ui/RccSeries.svelte'
+  import { roleCandidates } from '../lib/role-find.js'
+  import { splitRoleQuery, roleSearch, unicodeCandidates } from '../lib/roles.js'
+  import ComponentSeries from '../ui/ComponentSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
 
@@ -40,8 +40,8 @@
   const query = $derived(route.q)
   const roleClues = $derived(splitRoleQuery(query))
   const roleExamples = $derived([roleSearch('phonetic','也',i18n.locale), roleSearch('semantic','魚',i18n.locale), roleSearch('symbol','𠃑',i18n.locale)])
-  let roleEntries = $state.raw(/** @type {import('../lib/rcc-data.js').RccEntry[]} */ ([]))
-  let evidence = $state(/** @type {import('../lib/rcc-roles.js').Evidence} */ ('all'))
+  let roleEntries = $state.raw(/** @type {import('../lib/roles.js').Entry[]} */ ([]))
+  let evidence = $state(/** @type {import('../lib/roles.js').Evidence} */ ('all'))
   const inDialect = $derived(inDialectSet())
   const uses = $derived(inDialect ? dialectView() : null)
   $effect(() => {
@@ -84,6 +84,7 @@
   const chosen = $derived(allCharsets.find(set => set.id === route.set))
   let busy = $state(false)
   let failed = $state(false)
+  let incomplete = $state('')
   let catalogueFailed = $state(false)
   let retry = $state(0)
   /** @type {Map<string, import('../lib/data.js').Method>} */
@@ -166,6 +167,7 @@
     codes = new Map()
     records = null
     failed = false
+    incomplete = ''
     busy = true
     ;(async () => {
       try {
@@ -186,12 +188,24 @@
           if (!entry) throw new Error('Unknown character set')
         }
         if (components) {
-          const ds = await loadRccDataset()
+          const catalogueOnly = selected === RCC_CHARSET_ID || components.clues.some(c => c.role === 'symbol') || components.rest.some(term => parseRccCode(term) !== null)
+          const pending = loadRccDataset().catch(() => null)
+          const rows = catalogueOnly ? [] : await loadRoleRows().catch(() => null)
           if (!active) return
-          const matches = await roleCandidates(ds, entry, live, components.rest)
+          const local = rows?.length ? await roleCandidates(null, entry, live, components.rest, unicodeCandidates(rows, components.clues)) : []
           if (!active) return
-          rccDataset = ds
-          roleEntries = matches
+          if (local.length) {
+            roleEntries = local
+            busy = false
+          }
+          const ds = await pending
+          if (!active) return
+          if (!ds && (catalogueOnly || !rows)) throw new Error('Component data unavailable')
+          const remote = ds ? await roleCandidates(ds, entry, live, components.rest) : []
+          if (!active) return
+          if (ds) rccDataset = ds
+          incomplete = !ds ? 'rcc' : !rows ? 'unicode' : ''
+          roleEntries = [...local, ...remote]
           return
         }
         const membership = live ? new Set(live.filter(key => isHan(key))) : selected ? await loadCharset(selected) : null
@@ -450,8 +464,14 @@
     </div>
   {:else if busy}
     <p class="ui-hint" role="status">{t('charset.loading')}</p>
-  {:else if roleClues && rccDataset}
-    <RccSeries entries={roleEntries} clues={roleClues.clues} bind:evidence onselect={openRccTile} />
+  {:else if roleClues}
+    {#if incomplete}
+      <div role="status" class="ui-hint">
+        {incomplete === 'rcc' ? t('rcc.name') : 'Unicode'} · {t('charset.error')}
+        <button class="ui-button" data-size="sm" type="button" onclick={() => retry++}>{t('charset.retry')}</button>
+      </div>
+    {/if}
+    <ComponentSeries entries={roleEntries} clues={roleClues.clues} bind:evidence onselect={item => 'allIds' in item ? openRccTile(item) : choose(item.mappedChar)} />
   {:else if !query.trim() && route.set}
     {#if (browsed.length || !records) && (!rccOnly || arranged.length || !records || !rccOverlap.byRecordKey.size)}
       <section class="ui-section" bind:this={browseTop}>
@@ -481,10 +501,10 @@
         <Pager page={page + 1} {pages} disabled={turning} href={pageHref} onchange={next => turnTo(next - 1)} />
       </section>
     {/if}
-    {#if route.set === RCC_CHARSET_ID}
+    {#if chosen}
       <div class="examples">
         <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(roleSearch('phonetic','',i18n.locale), {push:true})}>{t('roles.series')}</button>
-        {#each roleExamples as example}
+        {#each (route.set === RCC_CHARSET_ID ? roleExamples : roleExamples.slice(0,2)) as example}
           <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example, {push:true})}>{example}</button>
         {/each}
       </div>
@@ -494,6 +514,7 @@
     <section class="ui-section">
       <h2 class="ui-label">{t('find.try')}</h2>
       <div class="examples">
+        <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(roleSearch('phonetic','',i18n.locale), {push:true})}>{t('roles.series')}</button>
         {#each [...roleExamples, ...EXAMPLES] as example (example)}
           <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example)}>{example}</button>
         {/each}

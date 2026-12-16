@@ -290,3 +290,11 @@ export const loadSealCuts = () => (
     .then(body => parseSealCutIndex(JSON.parse(body)))
     .catch(() => null)
 )
+
+// A compact row per analysed character, read only for component searches.
+const roleFile = once(async path => {
+  const body = await readGz(path)
+  if (!body) throw new Error('Component index unavailable')
+  return body.trimEnd().split('\n').map(line => line.split('\t'))
+})
+export const loadRoleRows = () => roleFile('roles.tsv.gz')
