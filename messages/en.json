@@ -650,6 +650,8 @@
   "traditions.allCategories": "All categories",
   "traditions.category": "Category",
   "traditions.list": "Full list",
+  "traditions.inventorySearch": "Character or reading",
+  "traditions.noCharacters": "No matching characters",
   "traditions.listSearch": "Tradition, character, reading or meaning",
   "traditions.noMatch": "No matching examples",
   "traditions.proposals": "Network",

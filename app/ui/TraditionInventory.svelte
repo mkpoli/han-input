@@ -4,6 +4,7 @@
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { link } from '../lib/route.svelte.js'
   import { inventories } from '../lib/tradition-list.js'
+  import { indexReadings } from '../lib/tradition-readings.js'
   import PaginatedTiles from './PaginatedTiles.svelte'
 
   /** @type {{id:string, onexpand:()=>void}} */
@@ -11,12 +12,13 @@
   const inventory = $derived(inventories.get(id))
   let open = $state(false)
   let retry = $state(0)
+  let filter = $state('')
 
   /** @param {string} method */
-  async function characters(method) {
+  async function loadIndex(method) {
     const rows = await loadScheme(method)
     if (!rows.length) throw new Error(method)
-    return [...new Set(rows.flatMap(row => row.chars))]
+    return indexReadings(rows)
   }
 </script>
 
@@ -52,12 +54,28 @@
           {/await}
         </summary>
         {#if open}
-          <a href={link('m', {method})}>{t('method.source')} →</a>
+          <div class="lookup">
+            <input class="ui-input" type="search" bind:value={filter} placeholder={t('traditions.inventorySearch')}
+              aria-label={t('traditions.' + id) + ' · ' + t('traditions.inventorySearch')} spellcheck="false" autocomplete="off" />
+            <a href={link('m', {method})}>{t('method.source')} →</a>
+          </div>
           {#key retry}
-            {#await characters(method)}
+            {#await loadIndex(method)}
               <span role="status">{t('charset.loading')}</span>
-            {:then chars}
-              <PaginatedTiles {chars} label={t('traditions.' + id)} />
+            {:then search}
+              {@const matches = search(filter)}
+              <div aria-live="polite" class="ui-count">
+                {#if !matches.chars.length}
+                  {t('traditions.noCharacters')}
+                {:else if matches.chars.length === 1}
+                  {matches.chars[0]} · {matches.notes.get(matches.chars[0]) || t('roles.unread')}
+                {:else if filter.trim()}
+                  {t('find.characters')} · {matches.chars.length.toLocaleString(i18n.locale)}
+                {/if}
+              </div>
+              {#if matches.chars.length}
+                <PaginatedTiles chars={matches.chars} notes={matches.notes} size={68} label={t('traditions.' + id)} />
+              {/if}
             {:catch}
               <span role="alert">{t('charset.error')}</span>
               <button class="ui-button" type="button" onclick={() => retry++}>{t('charset.retry')}</button>
@@ -71,6 +89,9 @@
 
 <style>
   .inventory { position:relative; width:100%; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:var(--ui-text-xs); color:var(--ui-color-accent-ink) }
+  .lookup { display:flex; align-items:center; gap:var(--ui-space-md); margin-top:var(--ui-space-xs) }
+  .lookup input { min-width:0; flex:1 }
+  .ui-count { margin-block:var(--ui-space-sm); overflow-wrap:anywhere }
   details { width:100%; min-width:0 }
   summary { cursor:pointer; padding-block:4px }
   summary:hover { text-decoration:underline }
