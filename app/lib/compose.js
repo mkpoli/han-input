@@ -6,6 +6,8 @@
 import { tianFamily } from 'han-compose/variants'
 
 const tianForms = tianFamily.forms.flatMap(form => [form.text, ...(form.aliases ?? [])])
+/** @param {string} sequence */
+const usesTian = sequence => tianForms.some(form => sequence.includes(form))
 
 /**
  * The sequence to draw for a compendium entry, or an empty string to show its mapped character.
@@ -17,7 +19,7 @@ export function glyphSequence(ids, mappedChar) {
   const sequence = (ids ?? '').normalize('NFC').replace(/\s+/gu, '')
   if (!mappedChar) return sequence
   if (tianForms.includes(mappedChar) && mappedChar !== tianFamily.reference) return mappedChar
-  if (tianForms.some(form => sequence.includes(form))) return sequence
+  if (usesTian(sequence)) return sequence
   return mappedChar === tianFamily.reference ? mappedChar : ''
 }
 
@@ -76,12 +78,21 @@ function boundedFetch(input, init = {}) {
 function getRuntime() {
   if (!runtimePromise) {
     const myEpoch = epoch
-    runtimePromise = import('han-compose/loader').then(mod => ({
-      compose: mod.compose,
-      // Production builds do not bundle the 27 MB unicode/outlines fallback shards; return {}
-      // so missing non-Han components degrade cleanly to cover photo / IDS without 404 requests.
-      source: mod.fromUrl(COMPOSER_BASE, { fetch: boundedFetch, load: async () => ({}) }),
-    })).catch(err => {
+    runtimePromise = Promise.all([
+      import('han-compose/loader'), import('han-compose/local'), import('han-compose/bundled'),
+    ]).then(([mod, { onlyBundled }, { bundledSource }]) => {
+      // A remote layout would resize nested groups even when all outlines are local.
+      const local = bundledSource({ load: async () => ({ records: {} }), matches: () => false })
+      // The site has no Unicode fallback shards. Let unsupported components use their cover or IDS.
+      const remote = mod.fromUrl(COMPOSER_BASE, { fetch: boundedFetch, load: async () => ({}) })
+      /** @type {ComposerRuntime} */
+      const runtime = {
+        source: remote,
+        compose: (source, ids, options) => mod.compose(
+          usesTian(ids) && onlyBundled(ids, false, false, options?.fontStyle, true) ? local : source, ids, options),
+      }
+      return runtime
+    }).catch(err => {
       if (myEpoch === epoch) runtimePromise = null
       throw err
     })
