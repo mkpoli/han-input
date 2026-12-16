@@ -264,6 +264,14 @@
       "note": "《四部叢刊》本卷首載宋寶元二年（1039）中書門下牒：「翰林學士丁度等劄子奏：昨刊修《集韻》，曾奏取賈昌朝所撰《羣經音辨》七卷，參酌修入」；賈昌朝序明言「惟唐陸德明《經典釋文》備載諸家音訓……既《釋文》具載，今悉取焉；凡字之首音雖顯而經傳不載者，則依《說文》」。"
     },
     {
+      "id": "riben-fangshuzhi-4",
+      "title": "《日本訪書志》卷四〈韻鏡〉",
+      "author": "楊守敬",
+      "year": 1901,
+      "url": "https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E8%A8%AA%E6%9B%B8%E5%BF%97/%E5%8D%B7%E5%9B%9B",
+      "note": "考宋紹興辛巳（1161）張麟之序刊《指微韻鏡》（慶元丁巳 1197、嘉泰三年 1203 重刊，經日本享祿・永祿刻本傳世並入《古逸叢書》），指其「蓋即鄭夾漈《七音序略》所云《七音韻鑒》者也」，以四十三轉圖表統攝《廣韻》四聲四等音系。"
+    },
+    {
       "id": "nakada-kita-1966",
       "title": "倭玉篇 研究並びに索引",
       "author": "中田祝夫・北恭昭",
@@ -808,6 +816,29 @@
       "period": "Song",
       "family": "song-liao-jin",
       "author": "張有"
+    },
+    {
+      "id": "qiyinlue",
+      "title": "七音略",
+      "alt": [
+        "通志七音略"
+      ],
+      "year": 1161,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "鄭樵"
+    },
+    {
+      "id": "yunjing",
+      "title": "韻鏡",
+      "alt": [
+        "指微韻鏡",
+        "七音韻鑑"
+      ],
+      "year": 1161,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "張麟之刊"
     },
     {
       "id": "zengyun",
@@ -9522,6 +9553,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "qiyinlue",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "riben-fangshuzhi-4",
+      "note": "南宋紹興三十一年（1161）鄭樵《通志・七音略》以四十三圖表系統歸納《廣韻》四聲四等音系。Zheng Qiao's 43-table phonological compendium in Tongzhi (1161) organizing the Guangyun syllable system.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "qiyinlue",
+      "cited": "yunjing",
+      "kind": "aligned",
+      "sourceId": "riben-fangshuzhi-4",
+      "note": "楊守敬《日本訪書志》卷四指《韻鏡》「蓋即鄭夾漈《七音序略》所云《七音韻鑒》者也」，二書同源於宋代四十三轉等韻圖體系。Parallel 43-table rime-table witness sharing the same Song Qiyin Yunjian archetype as Yunjing (Riben Fangshuzhi 4).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "qunjing-yinbian",
       "cited": "jingdian-shiwen",
       "kind": "base",
@@ -9798,6 +9845,14 @@
       "kind": "derived",
       "sourceId": "weishu-jiangshi",
       "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunjing",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "riben-fangshuzhi-4",
+      "note": "南宋紹興辛巳（1161）張麟之序刊《指微韻鏡》（後傳日本享祿・永祿刻本並入《古逸叢書》），以四十三轉四聲四等表統攝《廣韻》音系（楊守敬《日本訪書志》卷四）。Tabularizes the Guangyun Middle Chinese syllable inventory into 43 rime tables (first prefaced by Zhang Linzhi in 1161; Riben Fangshuzhi 4).",
       "tier": "bibliographic"
     },
     {
