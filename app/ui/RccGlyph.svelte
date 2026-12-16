@@ -16,6 +16,8 @@
 
   const clean = $derived(glyphSequence(ids, mappedChar))
   const drawn = $derived(composed?.of === clean ? composed.drawn : null)
+  // If a drawing cannot load, identify the requested form without substituting a platform glyph.
+  const identifier = $derived(clean.startsWith('&') ? clean : [...clean].map(char => `U+${char.codePointAt(0)?.toString(16).toUpperCase()}`).join(' '))
   const coverUrl = $derived(rccMediaUrl(coverKey))
 
   $effect(() => {
@@ -51,7 +53,7 @@
   })
 </script>
 
-<span class="rcc-glyph" data-size={size} bind:this={host}>
+<span class="rcc-glyph" data-size={size} bind:this={host} role={mappedChar && clean ? 'img' : undefined} aria-label={mappedChar && clean ? mappedChar : undefined}>
   {#if mappedChar && !clean}
     <span class="mapped ui-script" lang="und-Hani">{mappedChar}</span>
   {:else if drawn}
@@ -70,6 +72,8 @@
     </svg>
   {:else if coverUrl && !coverFailed}
     <img class="cover" src={coverUrl} alt="" loading="lazy" decoding="async" onerror={() => { coverFailed = true }} />
+  {:else if mappedChar}
+    <span class="ids-fallback">{clean.startsWith('天') || clean.startsWith('&') ? identifier : clean}</span>
   {:else if ids}
     <span class="ids-fallback ui-script" lang="und-Hani">{ids}</span>
   {/if}
