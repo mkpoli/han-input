@@ -22,7 +22,7 @@ export function loadHun() {
  * @typedef {{ id: string, char: string, dialect: string, reading: string, source: string,
  *   base?: number, reference?: string, url?: string, original?: string, loan?: string, position?: string,
  *   example?: string, exampleUrl?: string, gloss?: string, proposed?: boolean, proposal?: { name: string, url: string } }} Reading
- * @typedef {Reading & { draft?: boolean, community?:boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
+ * @typedef {Reading & { draft?: boolean, pdf?:number, community?:boolean, dictionary?: HunRow, dictionaryName?: string, unclassified?: boolean }} DisplayRow
  * @typedef {{ char: string, rows: DisplayRow[] }} Headword
  */
 
@@ -52,19 +52,20 @@ export function validDraft(value) {
 }
 
 /** Maintain a separate index for the remaining dictionary material.
- * @param {Hun} data @param {Reading[]} drafts @param {Reading[]} [shared]
+ * @param {Hun} data @param {Reading[]} drafts @param {DisplayRow[]} [shared]
  */
 export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const assigned = new Set()
   const published = new Map(catalogue.map(row => [row.id, row]))
-  const community = new Set(shared.map(row => row.id))
+  const community = new Map(shared.map(row => [row.id, row]))
   for (const row of shared) published.set(row.id, attributedReading(row))
   /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
   function display(row, draft) {
     const dictionary = row.reference ? references.get(row.reference) : undefined
     if (dictionary && !draft) assigned.add(dictionary.id)
-    return { ...row, draft, community: !draft && community.has(row.id), dictionary, dictionaryName: dictionary && data.source.name }
+    const publicRow = draft ? undefined : community.get(row.id)
+    return { ...row, draft, community: !!publicRow, pdf: publicRow?.pdf, dictionary, dictionaryName: dictionary && data.source.name }
   }
   const readings = [...published.values()].map(row => display(row, false))
   const local = drafts.map(row => display(attributedReading(row), true))

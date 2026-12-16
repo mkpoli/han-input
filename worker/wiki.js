@@ -1,3 +1,4 @@
+import { downloadPdf, filterPdfs, jsonLimit, purgePdfs, readUpload, storePdf, uploadLimit } from './evidence.js'
 import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
@@ -9,7 +10,7 @@ import { isHan } from '../src/fold.js'
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
 /** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
-/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string}} Bindings */
+/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, WIKI_PURGE_PDFS?:Record<string,string> | string, PDF_READS: import('@cloudflare/workers-types').RateLimit, PDF_WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string}} Bindings */
 
 const setIds = new Set([...sets.map(set => set.id), 'rcc'])
 const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
@@ -60,13 +61,23 @@ export async function wikiRequest(request, env) {
   if ((write || socket) && request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
   const { success } = await (write ? env.WRITES : env.READS).limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })
   if (!success) return new Response(null, { status: 429 })
+  if (url.searchParams.has('pdf') && (topic !== 'page:/hun' || write || socket)) return invalid()
+  if (url.searchParams.has('pdf') && !(await env.PDF_READS.limit({key:request.headers.get('cf-connecting-ip') ?? 'local'})).success) {
+    return new Response(null, { status:429 })
+  }
   const room = env.WIKI.getByName(topic)
   if (!write) return room.fetch(request)
   const locked = env.WIKI_LOCKED
   if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return new Response(null, { status: 403 })
-  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json' || !request.body) return invalid()
+  const type = request.headers.get('content-type') ?? ''
+  const mime = type.split(';')[0].trim().toLowerCase()
+  const upload = topic === 'page:/hun' && mime === 'multipart/form-data'
+  if ((!upload && mime !== 'application/json') || !request.body) return invalid()
+  if (upload && !(await env.PDF_WRITES.limit({key:request.headers.get('cf-connecting-ip') ?? 'local'})).success) {
+    return new Response(null, { status:429 })
+  }
   const size = Number(request.headers.get('content-length'))
-  const limit = 16384
+  const limit = upload ? uploadLimit : jsonLimit
   if (size > limit || request.headers.has('content-encoding')) return new Response(null, { status: 413 })
   const reader = request.body.getReader()
   const bytes = new Uint8Array(limit)
@@ -87,7 +98,7 @@ export async function wikiRequest(request, env) {
   const token = cookie && uuid.test(cookie) ? cookie : crypto.randomUUID()
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))
   const actor = Array.from(new Uint8Array(hash, 0, 6), n => n.toString(16).padStart(2, '0')).join('')
-  const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor }, body: bytes.subarray(0, offset) })
+  const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor, 'content-type': type }, body: bytes.subarray(0, offset) })
   if (!response.ok || token === cookie) return response
   const result = new Response(response.body, response)
   result.headers.append('set-cookie', name + '=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
@@ -144,22 +155,28 @@ export const historyQuery = 'SELECT * FROM revisions WHERE rev < ? ORDER BY rev 
 
 /** Each page, set or card owns its history and subscribers. */
 export class Wiki {
-  /** @param {State} ctx @param {Pick<Bindings,'WIKI_HIDDEN'>} [env] */
+  /** @param {State} ctx @param {Pick<Bindings,'WIKI_HIDDEN'|'WIKI_PURGE_PDFS'>} [env] */
   constructor(ctx, env = {}) {
     this.ctx = ctx
     this.sql = ctx.storage.sql
     this.hidden = new Set(hiddenIds(env.WIKI_HIDDEN, ctx.id?.name ?? ''))
+    if (ctx.id?.name === 'page:/hun' && env.WIKI_PURGE_PDFS !== undefined) {
+      ctx.storage.transactionSync(() => purgePdfs(this.sql, env.WIKI_PURGE_PDFS))
+    }
     this.ready = !!this.sql.exec("SELECT 1 FROM sqlite_master WHERE type='table' AND name='heads'").toArray().length
   }
 
   /** @param {string} slot */
   head(slot) {
     const row = this.sql.exec('SELECT * FROM revisions WHERE rev = (SELECT rev FROM heads WHERE slot = ?)', slot).toArray()[0]
-    return row && decode(row)
+    if (!row) return
+    const revision = decode(row)
+    filterPdfs(this.sql, [revision])
+    return revision
   }
 
-  /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change */
-  change(topic, actor, change) {
+  /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
+  change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
     if (!text(id, 110) || !/^(post|new|row|hun)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
@@ -179,11 +196,24 @@ export class Wiki {
       if (old && old.id === id && ['publish','accept','restore'].includes(String(old.action))) value = decode(old).data
     }
     if (!value) return invalid()
+    if (action === 'publish' || action === 'suggest') {
+      if (value.kind === 'hun') {
+        if (pdf) {
+          const file = storePdf(this.sql, id, pdf)
+          if (file instanceof Response) return file
+          value.pdf = file
+        } else if (change.removePdf !== true && prior?.action !== 'remove' && prior?.data.kind === 'hun' && prior.data.pdf) {
+          value.pdf = prior.data.pdf
+        }
+      } else if (pdf) return invalid()
+    }
     const row = this.sql.exec('INSERT INTO revisions (id,base,action,actor,time,data,suggestion) VALUES (?,?,?,?,?,?,?) RETURNING *',
       id, base, action, actor, Date.now(), JSON.stringify(value), pending?.rev ?? 0).one()
     if (pending) this.sql.exec('DELETE FROM heads WHERE slot=?', '?' + pending.rev)
     if (action !== 'dismiss') this.sql.exec('INSERT OR REPLACE INTO heads VALUES (?,?)', action === 'suggest' ? '?' + row.rev : id, row.rev)
-    return Response.json(decode(row), { headers })
+    const revision = decode(row)
+    filterPdfs(this.sql, [revision])
+    return Response.json(revision, { headers })
   }
 
   /** @param {Request} request */
@@ -196,6 +226,7 @@ export class Wiki {
       return new Response(null, /** @type {ResponseInit} */ ({ status: 101, webSocket: client }))
     }
     if (request.method === 'GET') {
+      if (params.has('pdf')) return downloadPdf(this.sql, this.hidden, Number(params.get('pdf')))
       const history = params.has('before')
       const cursor = Number(params.get(history ? 'before' : 'after') ?? 0)
       if (!Number.isSafeInteger(cursor) || cursor < 0) return invalid()
@@ -204,19 +235,23 @@ export class Wiki {
         if (this.hidden.has(String(row.id))) return { rev: row.rev, action: 'hidden' }
         return decode(row)
       })
+      filterPdfs(this.sql, rows.filter(row => 'data' in row))
       if (!history && cursor === 0) {
         const { rev } = this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one()
         return Response.json(rows, { headers: { ...headers, 'x-wiki-revision': String(rev) } })
       }
       return Response.json(rows, { headers })
     }
-    const body = await request.json().catch(() => null)
+    const upload = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'multipart/form-data'
+      ? await readUpload(request) : null
+    if (upload instanceof Response) return upload
+    const body = upload ? upload.change : await request.json().catch(() => null)
     if (!body || typeof body !== 'object') return invalid()
     if (!this.ready) {
       this.sql.exec(schema)
       this.ready = true
     }
-    const result = this.ctx.storage.transactionSync(() => this.change(params.get('topic') ?? '', request.headers.get('x-actor') ?? '', body))
+    const result = this.ctx.storage.transactionSync(() => this.change(params.get('topic') ?? '', request.headers.get('x-actor') ?? '', body, upload?.pdf))
     if (result.ok) {
       const message = await result.clone().text()
       for (const socket of this.ctx.getWebSockets()) {

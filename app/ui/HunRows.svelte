@@ -1,4 +1,5 @@
 <script>
+  import Evidence from './Evidence.svelte'
   import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import HunPositions from './HunPositions.svelte'
@@ -99,6 +100,7 @@
               {#if row.proposal} · <a href={row.proposal.url} target="_blank" rel="noopener noreferrer">{row.proposal.name}</a>{/if}
             </dd>
           {/if}
+          {#if row.pdf}<dt>{t('hun.pdf')}</dt><dd><Evidence id={row.pdf} /></dd>{/if}
         </dl>
         {#if dict}
           <div class="dictionary">

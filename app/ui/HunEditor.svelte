@@ -1,4 +1,6 @@
 <script>
+  import { pdfLimit } from '../../src/wiki.js'
+  import Evidence from './Evidence.svelte'
   import HunPositions from './HunPositions.svelte'
   import RevisionBody from './RevisionBody.svelte'
   import RevisionConflict from './RevisionConflict.svelte'
@@ -32,6 +34,13 @@
   // Imported links carry content, never permission to overwrite a published revision.
   let reviewed = $state(false)
   const base = $derived(hun.shared && !reviewed ? 0 : row.base ?? 0)
+  const existing = $derived(latest?.action !== 'remove' && latest?.data.kind === 'hun' ? latest.data.pdf : undefined)
+  let file = $state.raw(/** @type {File | undefined} */ (undefined))
+  let consent = $state(false)
+  let detach = $state(false)
+  const invalidPdf = $derived(file && (!file.size || file.size > pdfLimit || (file.type ? file.type !== 'application/pdf' : !/\.pdf$/i.test(file.name))))
+  /** @type {HTMLInputElement} */
+  let picker
   const conflict = $derived(latest && latest.rev !== base ? latest : null)
   onMount(() => dialog.showModal())
 
@@ -45,9 +54,9 @@
     invalid = !validDraft(draft)
     if (invalid || busy) return
     const action = event.submitter?.getAttribute('value')
-    if (!action) return
+    if (!action || (file && (invalidPdf || !consent))) return
     if (action === 'local') {
-      if (!direct && changed) return
+      if (file || detach || (!direct && changed)) return
       const previous = direct ? stored ?? null : expected
       if (direct && previous && !sameDraft(draft, previous) && !confirm(t('hun.replaceDraft'))) return
       if (!updateDraft(draft, false, previous)) {
@@ -62,7 +71,7 @@
     busy = true
     error = ''
     try {
-      await room.write({id:'hun-' + draft.id, base:draft.base ?? 0, action, data:{...draft,kind:'hun'}})
+      await room.write({id:'hun-' + draft.id, base:draft.base ?? 0, action, removePdf:detach, data:{...draft,kind:'hun'}}, file)
       const kept = action === 'publish' && expected && !updateDraft(draft, true, expected)
       if (!dialog?.open) return
       if (kept && hun.storageError) {
@@ -91,6 +100,30 @@
         <div class="wide positions" aria-live="polite"><HunPositions row={preview} /></div>
       {/if}
     {/each}
+    <div class="wide evidence">
+      {#if existing}
+        <Evidence id={existing} />
+        {#if !file}
+          <label class="option"><input type="checkbox" bind:checked={detach} disabled={busy || published || !!conflict} />{t('hun.pdfRemove')}</label>
+        {/if}
+      {/if}
+      <input hidden type="file" accept="application/pdf,.pdf" bind:this={picker} disabled={busy || published}
+        onchange={() => { file = picker.files?.[0]; consent = false; detach = false; error = '' }} />
+      {#if file}
+        <span>{file.name}</span>
+        <button class="ui-button" data-size="sm" type="button" disabled={busy || published}
+          onclick={() => { picker.value = ''; file = undefined; consent = false; error = '' }}>{t('hun.pdfRemove')}</button>
+        {#if invalidPdf}
+          <p role="alert">{t('hun.pdfInvalid')}</p>
+        {:else}
+          <label class="option"><input type="checkbox" required bind:checked={consent} disabled={busy || published} />{t('hun.pdfConsent')}</label>
+        {/if}
+      {:else}
+        <button class="ui-button" data-size="sm" type="button" disabled={busy || published || detach}
+          onclick={() => picker.click()}>＋ {t('hun.pdf')}</button>
+        <span class="ui-hint">≤ {pdfLimit / 1024 / 1024} MiB</span>
+      {/if}
+    </div>
     {#if invalid || hun.storageError}<p class="wide" role="alert">{invalid ? t('hun.invalid') : t('hun.storage')}</p>{/if}
     {#if !direct && changed && !busy && !published}
       <div class="wide">
@@ -102,7 +135,7 @@
     {#if published}
       <div class="wide" role="status">{t('wiki.saved')}</div>
     {:else if conflict}
-      <RevisionConflict latest={conflict} apply={() => { if (latest) row.base = latest.rev; reviewed = true; error = '' }} />
+      <RevisionConflict latest={conflict} apply={() => { if (latest) row.base = latest.rev; reviewed = true; detach = false; error = '' }} />
     {:else if error}<p class="wide" role="alert">{error}</p>{/if}
     <footer>
       <button class="ui-button" type="button" onclick={() => dialog.close()}>{t('hun.cancel')}</button>
@@ -111,9 +144,9 @@
           if (expected && updateDraft(expected, true, expected)) dialog.close()
         }}>{t('hun.remove')}</button>
       {:else}
-        <button class="ui-button" type="submit" disabled={busy || (!direct && changed)} value="local">{t('hun.save')}</button>
-        <button class="ui-button" type="submit" disabled={busy || !!conflict} value="suggest">{t('wiki.suggest')}</button>
-        <button class="ui-button" data-variant="primary" type="submit" disabled={busy || !!conflict} value="publish">{t('wiki.publish')}</button>
+        <button class="ui-button" type="submit" disabled={busy || !!file || detach || (!direct && changed)} title={file ? t('hun.pdfLocal') : undefined} value="local">{t('hun.save')}</button>
+        <button class="ui-button" type="submit" disabled={busy || !!conflict || !!invalidPdf || (!!file && !consent)} value="suggest">{t('wiki.suggest')}</button>
+        <button class="ui-button" data-variant="primary" type="submit" disabled={busy || !!conflict || !!invalidPdf || (!!file && !consent)} value="publish">{t('wiki.publish')}</button>
       {/if}
     </footer>
   </form>
@@ -127,5 +160,9 @@
   h2{margin:0;font-size:var(--ui-text-lg)}
   .positions:empty{margin-block-end:calc(-1 * var(--ui-space-md))}
   label{display:grid;align-content:end;gap:4px}
+  .evidence,.option{display:flex;align-items:center;gap:var(--ui-space-sm)}
+  .evidence{flex-wrap:wrap;overflow-wrap:anywhere}
+  .evidence p{margin:0}
+  .option input{margin:0}
   footer{display:flex;flex-wrap:wrap;justify-content:end;gap:var(--ui-space-sm)}
 </style>
