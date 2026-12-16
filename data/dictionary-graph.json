@@ -216,6 +216,22 @@
       "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「書成於洪武八年〔1375〕……併為七十有六，其注釋一以毛晃《增韻》為藁本，而稍以他書損益之。」"
     },
     {
+      "id": "yunlue-yitong-xu",
+      "title": "《韻略易通》自序・凡例",
+      "author": "蘭茂",
+      "year": 1442,
+      "url": "https://zh.wikisource.org/wiki/%E9%9F%BB%E7%95%A7%E6%98%93%E9%80%9A",
+      "note": "明正統七年（1442）蘭茂（蘭廷秀）自序及凡例：述《玉篇》《廣韻》簡帙浩繁，「此篇只以應用便俗字樣收入……以《早梅詩》一首，凡二十字為字母，標題于上」，分二十聲母、二十韻部。"
+    },
+    {
+      "id": "lu-zhiwei-1947",
+      "title": "記畢拱辰《韻略匯通》",
+      "author": "陸志韋",
+      "year": 1947,
+      "url": "https://zh.wikipedia.org/wiki/%E9%9F%BB%E7%95%A5%E5%8C%AF%E9%80%9A",
+      "note": "《燕京學報》第33期（1947），後收入《陸志韋近代漢語音韻論集》（商務印書館）。考明崇禎十五年（1642）畢拱辰《韻略匯通》以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部。"
+    },
+    {
       "id": "nakada-kita-1966",
       "title": "倭玉篇 研究並びに索引",
       "author": "中田祝夫・北恭昭",
@@ -816,6 +832,9 @@
     {
       "id": "yunlue-yitong",
       "title": "韻略易通",
+      "alt": [
+        "韻畧易通"
+      ],
       "year": 1442,
       "period": "Ming",
       "family": "ming-qing",
@@ -1226,6 +1245,18 @@
       "family": "haipian",
       "subfamily": "xinjing",
       "author": "黃道周・陳子龍"
+    },
+    {
+      "id": "yunlue-huitong",
+      "title": "韻略匯通",
+      "alt": [
+        "韻略彙通",
+        "韻畧匯通"
+      ],
+      "year": 1642,
+      "period": "Ming",
+      "family": "ming-qing",
+      "author": "畢拱辰"
     },
     {
       "id": "hp-xizhao",
@@ -9506,6 +9537,30 @@
       "kind": "derived",
       "sourceId": "weishu-jiangshi",
       "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunlue-huitong",
+      "cited": "yunlue-yitong",
+      "kind": "base",
+      "sourceId": "lu-zhiwei-1947",
+      "note": "明崇禎十五年（1642）畢拱辰以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部（陸志韋 1947《燕京學報》第33期）。Revises Lan Mao's Yunlue Yitong in Chongzhen 15 (1642), retaining the 20 Zaomeishi initials while merging 20 rhymes into 16 (Lu Zhiwei 1947).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunlue-yitong",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "yunlue-yitong-xu",
+      "note": "凡例明言「《廣韻》即字之聲而尋其文……數十萬言難於周覽」，簡併為二十韻部以切近明代官話音系。Condenses Guangyun's phonological inventory into 20 rhymes tailored to Ming Mandarin (1442 editorial notes).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "yunlue-yitong",
+      "cited": "yupian-tradition",
+      "kind": "derived",
+      "sourceId": "yunlue-yitong-xu",
+      "note": "正統七年（1442）蘭茂自序與凡例以《玉篇》《廣韻》簡帙浩繁為由，去繁就簡並以《早梅詩》二十字母重編《韻略易通》。Abridges and reorganizes headwords from the Yupian tradition under the 20 Zaomeishi initials (1442 preface and editorial notes).",
       "tier": "bibliographic"
     },
     {

@@ -341,6 +341,22 @@ SOURCES = [
         "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「書成於洪武八年〔1375〕……併為七十有六，其注釋一以毛晃《增韻》為藁本，而稍以他書損益之。」",
     },
     {
+        "id": "yunlue-yitong-xu",
+        "title": "《韻略易通》自序・凡例",
+        "author": "蘭茂",
+        "year": 1442,
+        "url": "https://zh.wikisource.org/wiki/%E9%9F%BB%E7%95%A7%E6%98%93%E9%80%9A",
+        "note": "明正統七年（1442）蘭茂（蘭廷秀）自序及凡例：述《玉篇》《廣韻》簡帙浩繁，「此篇只以應用便俗字樣收入……以《早梅詩》一首，凡二十字為字母，標題于上」，分二十聲母、二十韻部。",
+    },
+    {
+        "id": "lu-zhiwei-1947",
+        "title": "記畢拱辰《韻略匯通》",
+        "author": "陸志韋",
+        "year": 1947,
+        "url": "https://zh.wikipedia.org/wiki/%E9%9F%BB%E7%95%A5%E5%8C%AF%E9%80%9A",
+        "note": "《燕京學報》第33期（1947），後收入《陸志韋近代漢語音韻論集》（商務印書館）。考明崇禎十五年（1642）畢拱辰《韻略匯通》以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部。",
+    },
+    {
         "id": "nakada-kita-1966",
         "title": "倭玉篇 研究並びに索引",
         "author": "中田祝夫・北恭昭",
@@ -534,12 +550,13 @@ BOOKS = [
 
     # Ming–Qing lexicographical backbone
     {"id": "hongwu-zhengyun", "title": "洪武正韻", "year": 1375, "period": "Ming", "family": "ming-qing", "author": "樂韶鳳・宋濂等"},
-    {"id": "yunlue-yitong", "title": "韻略易通", "year": 1442, "period": "Ming", "family": "ming-qing", "author": "蘭茂"},
+    {"id": "yunlue-yitong", "title": "韻略易通", "alt": ["韻畧易通"], "year": 1442, "period": "Ming", "family": "ming-qing", "author": "蘭茂"},
     {"id": "pianyunguazhu", "title": "篇韻貫珠集", "year": 1498, "period": "Ming", "family": "ming-qing", "author": "釋真空"},
     {"id": "hongwu-yujian", "title": "洪武正韻玉鍵", "alt": ["正韻玉鍵", "玉鍵"], "year": 1574, "period": "Ming", "family": "ming-qing", "author": "張士佩"},
     {"id": "hongwu-huibian", "title": "洪武正韻彙編", "alt": ["正韻彙編"], "year": 1602, "period": "Ming", "family": "ming-qing", "author": "周家棟"},
     {"id": "zihui", "title": "字彙", "year": 1615, "period": "Ming", "family": "ming-qing", "author": "梅膺祚"},
     {"id": "zhengzitong", "title": "正字通", "year": 1627, "period": "Ming", "family": "ming-qing", "author": "張自烈"},
+    {"id": "yunlue-huitong", "title": "韻略匯通", "alt": ["韻略彙通", "韻畧匯通"], "year": 1642, "period": "Ming", "family": "ming-qing", "author": "畢拱辰"},
     {"id": "zihuibu", "title": "字彙補", "year": 1666, "period": "Qing", "family": "ming-qing", "author": "吳任臣"},
     {"id": "kangxi", "title": "康熙字典", "year": 1716, "period": "Qing", "family": "ming-qing", "author": "張玉書・陳廷敬等"},
 
@@ -657,6 +674,9 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "yunhui", "cited": "zengyun", "kind": "derived", "sourceId": "siku-yunhui", "note": "《四庫提要》云「佐以毛晃、劉淵所增併」。Incorporates Mao Huang's Zengyun expansions and annotations."},
     {"citing": "yunhui", "cited": "wuyin-jixun", "kind": "derived", "sourceId": "siku-yunhui", "note": "《四庫提要》云「字紐遵韓氏法」，沿用《五音集韻》七音四等三十六母排字體例。Adopts Han Daozhao's 36-initial and four-division ordering of homophone groups from Wuyin Jiyun."},
     {"citing": "hongwu-zhengyun", "cited": "zengyun", "kind": "base", "sourceId": "siku-hongwu-zhengyun", "note": "《四庫提要》云「其注釋一以毛晃《增韻》為藁本，而稍以他書損益之」。Takes Mao Huang's Zengyun as its primary gloss draft while consolidating rhymes into 76 groups."},
+    {"citing": "yunlue-yitong", "cited": "yupian-tradition", "kind": "derived", "sourceId": "yunlue-yitong-xu", "note": "正統七年（1442）蘭茂自序與凡例以《玉篇》《廣韻》簡帙浩繁為由，去繁就簡並以《早梅詩》二十字母重編《韻略易通》。Abridges and reorganizes headwords from the Yupian tradition under the 20 Zaomeishi initials (1442 preface and editorial notes)."},
+    {"citing": "yunlue-yitong", "cited": "guangyun", "kind": "derived", "sourceId": "yunlue-yitong-xu", "note": "凡例明言「《廣韻》即字之聲而尋其文……數十萬言難於周覽」，簡併為二十韻部以切近明代官話音系。Condenses Guangyun's phonological inventory into 20 rhymes tailored to Ming Mandarin (1442 editorial notes)."},
+    {"citing": "yunlue-huitong", "cited": "yunlue-yitong", "kind": "base", "sourceId": "lu-zhiwei-1947", "note": "明崇禎十五年（1642）畢拱辰以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部（陸志韋 1947《燕京學報》第33期）。Revises Lan Mao's Yunlue Yitong in Chongzhen 15 (1642), retaining the 20 Zaomeishi initials while merging 20 rhymes into 16 (Lu Zhiwei 1947)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》之附錄；其〈第三・檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Compiled as an appendix to Wuyin Pianhai and Wuyin Jiyun (1498 preface); chapter 3 (檢篇海捷法) indexes Wuyin Pianhai's 444 radicals in rough stroke order in verse (Oi 2024, p. 3)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-jixun", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》配套之附錄（大居司 2024）。Compiled as a companion appendix to Wuyin Pianhai and Wuyin Jiyun (Oi 2024, p. 3)."},
     {"citing": "hongwu-yujian", "cited": "hongwu-zhengyun", "kind": "base", "sourceId": "oi-2024", "page": "p. 3", "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部)."},
