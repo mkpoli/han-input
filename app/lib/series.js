@@ -12,7 +12,7 @@ export const tables = {
 const languages = { zhuang:'za', nom:'vi' }
 
 /** @typedef {typeof traditions[number]} Tradition */
-/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, shared:boolean}} Filters */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
 /** @typedef {Map<string,Set<string>>} Readings */
 
 /** @param {string} query @returns {Filters} */
@@ -26,14 +26,14 @@ export function seriesFilters(query) {
     semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
-    shared:selected.length === 2 && flags.has('shared'),
+    comparison:selected.length !== 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
   }
 }
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {traditions,shared,encoding,evidence,phonetic,semantic} = filters
-  return [...traditions, !traditions.length && 'all', shared && traditions.length === 2 && 'shared', encoding !== 'all' && encoding,
+  const {traditions,comparison,encoding,evidence,phonetic,semantic} = filters
+  return [...traditions, !traditions.length && 'all', traditions.length === 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
     evidence !== 'all' && evidence, phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
 }

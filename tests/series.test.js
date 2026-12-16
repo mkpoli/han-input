@@ -16,14 +16,16 @@ const readings = {
 const clues = [{role:'phonetic',part:''}]
 const run = (query, entries = rows) => {
   const filters = seriesFilters(query)
-  return roleGroups(seriesEntries(entries,filters,readings),clues,filters.evidence,{shared:filters.shared, byCharacter:true})
+  const parts = [{role:'phonetic',part:filters.phonetic}]
+  if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
+  return roleGroups(seriesEntries(entries,filters,readings),parts,filters.evidence,{comparison:filters.comparison, byCharacter:true})
 }
 
 describe('phonetic series across writing traditions', () => {
   test('round-trips filters in any interface language and scopes shared-only to the pair', () => {
     const filters = seriesFilters('nom zhuang shared encoded inferred 聲旁:乙 形旁:釒')
     expect(seriesFilters(seriesQuery(filters))).toEqual(filters)
-    expect(seriesFilters('zhuang shared').shared).toBe(false)
+    expect(seriesFilters('zhuang shared').comparison).toBe('all')
     expect(seriesFilters('声符:乙 意符:釒')).toMatchObject({phonetic:'乙',semantic:'釒'})
   })
 
@@ -39,6 +41,51 @@ describe('phonetic series across writing traditions', () => {
     expect(groups.series[0].buckets.map(b=>[b.tradition,...b.members.get('海').values])).toEqual([['zhuang','hai'],['nom','hải']])
     expect(rows[0].readings[0].value).toBe('hǎi')
     expect(run('zhuang nom unencoded').count).toBe(0)
+  })
+
+  test('intersects characters under the same phonetic and keeps both sets of readings', () => {
+    const query = 'zhuang nom shared-chars'
+    expect(seriesQuery(seriesFilters(query))).toBe(query)
+    expect(seriesFilters('nom shared-chars').comparison).toBe('all')
+    expect(seriesQuery(seriesFilters(query+' shared'))).toBe(query)
+    expect(run(query+' 聲旁:每 形旁:氵').count).toBe(1)
+    expect(run(query+' 聲旁:每 形旁:木').count).toBe(0)
+    expect(run('zhuang nom shared').count).toBe(2)
+    const result = run(query)
+    expect(result.count).toBe(1)
+    expect(result.series).toHaveLength(1)
+    expect(result.series[0].count).toBe(1)
+    expect(result.series[0].buckets.map(b=>[b.tradition,...b.members.keys(),...b.members.get('海').values]))
+      .toEqual([['zhuang','海','hai'],['nom','海','hải']])
+  })
+
+  test('matches encoded characters by value and unencoded forms by catalogue record', () => {
+    const query = 'zhuang nom shared-chars'
+    const record = {...rows[0],id:12,tags:['nom','sawndip'],mappedChar:'',readings:[]}
+    expect(run(query+' unencoded',[record]).count).toBe(1)
+    const nom = {...record,tags:['nom']}
+    const zhuang = {...record,id:13,tags:['sawndip']}
+    expect(run(query,[nom,zhuang]).count).toBe(0)
+    const mapped = [nom,zhuang].map(row=>({...row,mappedChar:'海'}))
+    expect(run(query,mapped).count).toBe(1)
+    expect(run(query,[mapped[0],{...mapped[1],composition:rows[3].composition}]).count).toBe(0)
+  })
+
+  test('retains reading layers and excludes matches lost to the evidence filter', () => {
+    const query = 'zhuang nom shared-chars'
+    const base = {...rows[0],id:11,tags:['nom'],readings:[{doculect:'vi',value:'hải',layer:'a'},{doculect:'vi',value:'hái',rhyme:'b'}]}
+    const other = {...base,id:12,tags:['sawndip'],readings:[],composition:{...base.composition,
+      parts:base.composition.parts.map(part=>({...part,inferred:true}))}}
+    const matches = [base,other,rows[2]]
+    const group = run(query,matches).series[0]
+    expect(group.buckets.map(b=>[b.tradition,b.layer,b.rhyme,...b.members.get('海').values]))
+      .toEqual([['zhuang','','','hai'],['nom','','b','hái'],['nom','a','','hải']])
+    expect(run(query+' listed',matches).count).toBe(0)
+    expect(run(query+' inferred',matches).count).toBe(0)
+    const second = {...base,id:14,tags:['nom','sawndip'],composition:rows[3].composition}
+    const groups = run(query,[...matches,second])
+    expect(groups.series).toHaveLength(2)
+    expect(groups.count).toBe(1)
   })
 
   test('retains the primary table when a supplement is absent', async () => {

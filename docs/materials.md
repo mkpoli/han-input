@@ -193,8 +193,11 @@ or descriptions without enough evidence remain unassigned.
 ### Comparing Zhuang and Chữ Nôm
 
 The [combined view](https://han.mkpo.li/series?q=zhuang+nom) takes the union of the two traditions.
-A character counts once even when both traditions list it. The shared-component filter requires at least one
+A character counts once even when both traditions list it. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+shared) requires at least one
 matching member from each tradition under the same phonetic after the other filters apply.
+The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+shared-chars) requires the same character
+under that phonetic in both traditions. It matches encoded characters by Unicode value and unencoded forms by
+catalogue record, preserving the readings of each tradition.
 
 | Tradition | Encoded reading tables | Catalogue tags |
 | --- | --- | --- |
