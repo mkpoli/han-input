@@ -43,6 +43,8 @@ const HAN_RELATION_MAP = {
 
 const KNOWN_HAN_SOURCES = new Set([
   'rcc',
+  'moedict-variants',
+  'iwds',
   'glyphwiki',
   'cbeta',
   'tongyong-guifan',
