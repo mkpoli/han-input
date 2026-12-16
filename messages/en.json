@@ -591,6 +591,8 @@
   "seal.variantHit": "Variant",
   "seal.unencoded": "Unencoded",
   "wiki.community": "Community",
+  "wiki.public": "Public",
+  "wiki.publicContribution": "Community contribution · Public",
   "wiki.submit": "Submit character",
   "wiki.post": "New post",
   "wiki.edit": "Edit",
