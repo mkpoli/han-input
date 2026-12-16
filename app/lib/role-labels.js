@@ -1,3 +1,4 @@
+import { readingLanguages } from '../../src/role-source.js'
 import { t } from './i18n.svelte.js'
 
 /** Translate catalogue codes, preserving free-form labels from the record.
@@ -31,12 +32,13 @@ export function traditionLabel(key) {
   }
 }
 
-/** @param {string | undefined} language @param {boolean} inferred */
-export function evidenceLabel(language, inferred) {
-  switch (language) {
+/** @param {string | undefined} evidence @param {boolean} inferred */
+export function evidenceLabel(evidence, inferred) {
+  if (!inferred) return t('roles.listed')
+  switch (readingLanguages.get(evidence ?? '')) {
     case 'za': return t('roles.fromZhuang')
     case 'vi': return t('roles.fromNom')
     case 'pcc': return t('roles.fromBouyei')
-    default: return inferred ? t('roles.inferred') : t('roles.listed')
+    default: return t('roles.inferred')
   }
 }

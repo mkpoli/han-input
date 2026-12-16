@@ -15,8 +15,8 @@ export const tables = {
 }
 export const languages = { zhuang:'za', nom:'vi', bouyei:'pcc' }
 
-export const readingLanguages = new Map([
-  ...tables.zhuang.map(id => /** @type {const} */ ([id, languages.zhuang])),
-  ...tables.nom.map(id => /** @type {const} */ ([id, languages.nom])),
-  ...tables.bouyei.map(id => /** @type {const} */ ([id, languages.bouyei])),
-])
+// This order also determines which table is cited when several match.
+export const traditions = /** @type {const} */ (['zhuang','nom','bouyei'])
+export const readingLanguages = new Map(traditions.flatMap(key =>
+  tables[key].map(id => /** @type {const} */ ([id, languages[key]]))
+))

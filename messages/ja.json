@@ -437,7 +437,7 @@
   "roles.inferred": "推定",
   "roles.fromZhuang": "壮字から推定",
   "roles.fromNom": "チュノムから推定",
-  "roles.fromBouyei": "ブイ語の読みから推定",
+  "roles.fromBouyei": "ブイ語から推定",
   "roles.listed": "明示",
   "roles.all": "すべて",
   "roles.layer": "字音層",
