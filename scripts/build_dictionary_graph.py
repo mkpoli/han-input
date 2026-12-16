@@ -357,6 +357,14 @@ SOURCES = [
         "note": "《燕京學報》第33期（1947），後收入《陸志韋近代漢語音韻論集》（商務印書館）。考明崇禎十五年（1642）畢拱辰《韻略匯通》以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部。",
     },
     {
+        "id": "qingshigao-481",
+        "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・朱駿聲）",
+        "author": "趙爾巽・繆荃孫等",
+        "year": 1928,
+        "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481",
+        "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。",
+    },
+    {
         "id": "nakada-kita-1966",
         "title": "倭玉篇 研究並びに索引",
         "author": "中田祝夫・北恭昭",
@@ -559,6 +567,9 @@ BOOKS = [
     {"id": "yunlue-huitong", "title": "韻略匯通", "alt": ["韻略彙通", "韻畧匯通"], "year": 1642, "period": "Ming", "family": "ming-qing", "author": "畢拱辰"},
     {"id": "zihuibu", "title": "字彙補", "year": 1666, "period": "Qing", "family": "ming-qing", "author": "吳任臣"},
     {"id": "kangxi", "title": "康熙字典", "year": 1716, "period": "Qing", "family": "ming-qing", "author": "張玉書・陳廷敬等"},
+    {"id": "guangya-shuzheng", "title": "廣雅疏證", "year": 1796, "period": "Qing", "family": "ming-qing", "author": "王念孫"},
+    {"id": "shuowen-duanzhu", "title": "說文解字注", "alt": ["段注說文", "說文段注"], "year": 1815, "period": "Qing", "family": "ming-qing", "author": "段玉裁"},
+    {"id": "shuowen-tongxun-dingsheng", "title": "說文通訓定聲", "year": 1833, "period": "Qing", "family": "ming-qing", "author": "朱駿聲"},
 
     # Ming Haipian lineage (Oiwamoto 2004: 4 families)
     {"id": "haipian-tradition", "title": "海篇（通稱）", "alt": ["海篇", "明代海篇"], "year": 1544, "period": "Ming", "family": "haipian"},
@@ -677,6 +688,11 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "yunlue-yitong", "cited": "yupian-tradition", "kind": "derived", "sourceId": "yunlue-yitong-xu", "note": "正統七年（1442）蘭茂自序與凡例以《玉篇》《廣韻》簡帙浩繁為由，去繁就簡並以《早梅詩》二十字母重編《韻略易通》。Abridges and reorganizes headwords from the Yupian tradition under the 20 Zaomeishi initials (1442 preface and editorial notes)."},
     {"citing": "yunlue-yitong", "cited": "guangyun", "kind": "derived", "sourceId": "yunlue-yitong-xu", "note": "凡例明言「《廣韻》即字之聲而尋其文……數十萬言難於周覽」，簡併為二十韻部以切近明代官話音系。Condenses Guangyun's phonological inventory into 20 rhymes tailored to Ming Mandarin (1442 editorial notes)."},
     {"citing": "yunlue-huitong", "cited": "yunlue-yitong", "kind": "base", "sourceId": "lu-zhiwei-1947", "note": "明崇禎十五年（1642）畢拱辰以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部（陸志韋 1947《燕京學報》第33期）。Revises Lan Mao's Yunlue Yitong in Chongzhen 15 (1642), retaining the 20 Zaomeishi initials while merging 20 rhymes into 16 (Lu Zhiwei 1947)."},
+    {"citing": "guangya-shuzheng", "cited": "guangya", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載王念孫「撰《廣雅疏證》……就古音以求古義……蓋藉張揖之書以納諸說」，嘉慶元年（1796）成書。Philological commentary on Zhang Yi's Guangya using Old Chinese phonology to trace etymological families (Qingshigao 481)."},
+    {"citing": "guangya-shuzheng", "cited": "erya", "kind": "derived", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Erya (Qingshigao 481)."},
+    {"citing": "guangya-shuzheng", "cited": "shuowen", "kind": "derived", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Shuowen Jiezi (Qingshigao 481)."},
+    {"citing": "shuowen-duanzhu", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載段玉裁「積數十年精力，專說《說文》，著《說文解字注》三十卷」（嘉慶二十年 1815 刊成），以形統音義並辨本義與假借。Duan Yucai's 30-juan philological commentary on Shuowen Jiezi (printed 1815), uniting graphic structure, Old Chinese phonology, and primary vs. loan senses (Qingshigao 481)."},
+    {"citing": "shuowen-tongxun-dingsheng", "cited": "shuowen", "kind": "base", "sourceId": "qingshigao-481", "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》之附錄；其〈第三・檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Compiled as an appendix to Wuyin Pianhai and Wuyin Jiyun (1498 preface); chapter 3 (檢篇海捷法) indexes Wuyin Pianhai's 444 radicals in rough stroke order in verse (Oi 2024, p. 3)."},
     {"citing": "pianyunguazhu", "cited": "wuyin-jixun", "kind": "derived", "sourceId": "oi-2024", "page": "p. 3", "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》配套之附錄（大居司 2024）。Compiled as a companion appendix to Wuyin Pianhai and Wuyin Jiyun (Oi 2024, p. 3)."},
     {"citing": "hongwu-yujian", "cited": "hongwu-zhengyun", "kind": "base", "sourceId": "oi-2024", "page": "p. 3", "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部)."},
