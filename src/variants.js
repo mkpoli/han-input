@@ -43,6 +43,13 @@ const HAN_RELATION_MAP = {
 
 const KNOWN_HAN_SOURCES = new Set([
   'rcc',
+  'glyphwiki',
+  'cbeta',
+  'tongyong-guifan',
+  'nyukanseiji',
+  'joyokanjihyo',
+  'doon',
+  'mj-kanji',
   'unihan',
   'unicode-ucd',
   'cjkvi-variants',
