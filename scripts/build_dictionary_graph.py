@@ -372,6 +372,71 @@ SOURCES = [
         "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E5%AD%97%E6%B5%B7",
         "note": "Compendium (85,568 headwords) compiling character inventories from 說文解字, 玉篇, 廣韻, 集韻, 龍龕手鑑, 篇海, 字彙, 正字通, 康熙字典, and 漢語大字典.",
     },
+    {
+        "id": "wei-1953",
+        "title": "廣西壯族的方塊文字",
+        "author": "韋慶穩",
+        "year": 1953,
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%9D%97%E5%A3%AE%E5%AD%97",
+        "note": "《中國語文》1953年第1期。現代學界系統分析方塊壯字（古壯字）造字規律（借音、借義、形聲、會意等）之奠基論文。",
+    },
+    {
+        "id": "gz-1989-pub",
+        "title": "《古壯字字典（初稿）》(Sawndip Sawdenj)",
+        "author": "廣西壯族自治區少數民族古籍整理出版規劃領導小組辦公室（蘇永勤・蔡培康等）",
+        "year": 1989,
+        "url": "https://www.unicode.org/reports/tr38/#kIRG_GSource",
+        "note": "廣西民族出版社（1989，ISBN 7-5363-0614-8）。首部大型古壯字綜合字典，收流行古壯字約10,700形（立條常用字4,918個），按拼音壯文字母排序並附IPA、漢譯與例句；Unicode UAX #38 即以此版為 GZ 典據。",
+    },
+    {
+        "id": "gz-2012-pub",
+        "title": "《古壯字字典》",
+        "author": "廣西壯族自治區少數民族古籍整理出版規劃領導小組辦公室（陸瑛・覃承勤・黃英振等）",
+        "year": 2012,
+        "url": "https://ndlsearch.ndl.go.jp/search?cs=bib&keyword=%E5%8F%A4%E5%A3%AE%E5%AD%97%E5%AD%97%E5%85%B8",
+        "note": "廣西民族出版社（2012年11月，ISBN 978-7-5363-6389-2）。基於1989年《古壯字字典（初稿）》修訂再版。",
+    },
+    {
+        "id": "holm-2013-pub",
+        "title": "Mapping the Old Zhuang Character Script: A Vernacular Writing System from Southern China",
+        "author": "David Holm（賀大衛）",
+        "year": 2013,
+        "url": "https://brill.com/display/title/21478",
+        "note": "Brill (2013, Handbook of Oriental Studies, Section 4 China, Vol. 28). Surveys 45 traditional manuscript sites across Guangxi, Guizhou, southeastern Yunnan, and northern Vietnam with 133 distribution maps, cross-referencing Sawndip Sawdenj (1989), Buluotuo Mo scriptures, and northern Vietnamese Tày Nôm.",
+    },
+    {
+        "id": "tay-nom-2003-pub",
+        "title": "Từ điển chữ Nôm Tày",
+        "author": "Hoàng Triều Ân (ed.), Dương Nhật Thanh, Hoàng Tuấn Nam",
+        "year": 2003,
+        "url": "https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en",
+        "note": "Nhà Xuất Bản Khoa học Xã hội, Hà Nội (2003), for Viện Nghiên cứu Hán Nôm; 2,774 headwords documenting northern Vietnamese Tày Nôm, closely related to southern Guangxi Sawndip.",
+    },
+    {
+        "id": "gz-2024-pub",
+        "title": "《古壯字大字典》",
+        "author": "蒙元耀・韋如柱（廣西壯族自治區少數民族古籍保護研究中心）",
+        "year": 2024,
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%9D%97%E5%A3%AE%E5%AD%97",
+        "note": "廣西民族出版社（2023年4月版權頁／2024年1月發行，ISBN 978-7-5363-7630-4，643頁）。以單字立目收錄16,500餘條，全配拼音壯文、IPA、詞性與帶文獻出處例句，並附部首與音節檢字表。",
+    },
+    {
+        "id": "unihan-tr38",
+        "title": "UAX #38: Unicode Han Database (Unihan) — kIRG_GSource",
+        "author": "Unicode Consortium",
+        "year": 2025,
+        "url": "https://www.unicode.org/reports/tr38/#kIRG_GSource",
+        "note": "Defines GZ- (1989 《古壯字字典》, ISBN 7-5363-0614-8), GLGYJ- (2008 《壯族嘹歌研究》), GPGLG- (2004–2006 《平果嘹歌》), and GZA-1/2/3/4/6/7 (1993–2015 Zhuang folksong, proverb, and myth corpora) entering CJK Unified Ideographs Extensions.",
+    },
+    {
+        "id": "sawndip-tables",
+        "title": "DracoLoong/sawndip-tables",
+        "author": "DracoLoong",
+        "year": 2026,
+        "licence": "GPL-3.0",
+        "url": "https://github.com/DracoLoong/sawndip-tables",
+        "note": "Open Unicode Sawndip-to-Zhuang reading table (15,911 entries), explicitly compiled from 《古壯字字典（初稿）》(1989), 《古壯字大字典》(2024), and David Holm's Mapping the Old Zhuang Character Script (2013), migrating legacy PUA codes to assigned Unicode code points.",
+    },
 ]
 
 BOOKS = [
@@ -476,6 +541,18 @@ BOOKS = [
     # Modern compendia
     {"id": "hydzd", "title": "漢語大字典", "year": 1990, "period": "Modern", "family": "modern", "entries": 54678},
     {"id": "zhonghua-zihai", "title": "中華字海", "year": 1994, "period": "Modern", "family": "modern", "author": "冷玉龍・韋一心", "entries": 85568},
+
+    # Sawndip (Old Zhuang) lexicographical lineage
+    {"id": "wei-fangkuai-1953", "title": "廣西壯族的方塊文字", "year": 1953, "period": "Modern", "family": "sawndip", "author": "韋慶穩"},
+    {"id": "gz-1989", "title": "古壯字字典（初稿）", "alt": ["古壯字字典", "Sawndip Sawdenj"], "year": 1989, "period": "Modern", "family": "sawndip", "author": "蘇永勤・蔡培康等", "entries": 10700},
+    {"id": "gz-wenxian-1992", "title": "古壯字文獻選注", "year": 1992, "period": "Modern", "family": "sawndip", "author": "張元生・梁庭望・韋星朗"},
+    {"id": "tay-nom-2003", "title": "Từ điển chữ Nôm Tày", "alt": ["岱族喃字詞典", "岱儂喃字字典"], "year": 2003, "period": "Modern", "family": "sawndip", "author": "Hoàng Triều Ân 等", "entries": 2774},
+    {"id": "buluotuo-2004", "title": "壯族麽經布洛陀譯注", "alt": ["壯族麽經布洛陀影印譯注", "布洛陀影印譯注"], "year": 2004, "period": "Modern", "family": "sawndip", "author": "廣西少數民族古籍整理機構"},
+    {"id": "gz-2012", "title": "古壯字字典（2012）", "alt": ["古壯字字典", "古壯字字典（2012修訂版）"], "year": 2012, "period": "Modern", "family": "sawndip", "author": "陸瑛・覃承勤・黃英振等"},
+    {"id": "holm-2013", "title": "Mapping the Old Zhuang Character Script", "alt": ["古壯字地理分佈研究"], "year": 2013, "period": "Modern", "family": "sawndip", "author": "David Holm（賀大衛）"},
+    {"id": "unihan-gz", "title": "Unihan GZ / GZA", "alt": ["Unihan kIRG_GSource GZ", "IRG GZ", "Unihan GZ / GZA 壯字編碼源"], "year": 2017, "period": "Modern", "family": "sawndip", "author": "ISO/IEC JTC1/SC2/WG2 IRG"},
+    {"id": "gz-dazidian-2024", "title": "古壯字大字典", "year": 2024, "period": "Modern", "family": "sawndip", "author": "蒙元耀・韋如柱", "entries": 16500},
+    {"id": "sawndip-tables-2026", "title": "Sawndip-table", "alt": ["sawndip-tables", "開源古壯字讀音表"], "year": 2026, "period": "Modern", "family": "sawndip", "author": "DracoLoong", "entries": 15911},
 ]
 
 BIBLIOGRAPHIC_EDGES = [
@@ -637,6 +714,22 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "hp-wuhouqing-zihai", "cited": "hp-quanbu-zhiyin", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 133", "note": "Dictionary main body matches Quanbu Haipian Zhiyin in 36-initial arrangement."},
     {"citing": "hp-wuhouqing-zihai", "cited": "hp-zhengzong", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 133", "note": "Miscellanea match Haipian Zhengzong item order."},
     {"citing": "hp-yinyun-zihai", "cited": "hp-wuhouqing-zihai", "kind": "base", "sourceId": "oiwamoto-2004", "page": "p. 134", "note": "Same woodblocks/content as Wuhouqing Zihai under a later title."},
+
+    # Sawndip (Old Zhuang) lexicographical lineage
+    {"citing": "gz-1989", "cited": "wei-fangkuai-1953", "kind": "derived", "sourceId": "wei-1953", "note": "承襲韋慶穩（1953）對古壯字六書式構字分類與語言學分析框架。Builds on Wei Qingwen's 1953 structural classification of Sawndip character formation."},
+    {"citing": "gz-2012", "cited": "gz-1989", "kind": "base", "sourceId": "gz-2012-pub", "note": "在1989年《古壯字字典（初稿）》基礎上修訂規範再版（ISBN 978-7-5363-6389-2）。Revised formal edition of the 1989 draft Sawndip Sawdenj."},
+    {"citing": "holm-2013", "cited": "gz-1989", "kind": "quotes", "sourceId": "holm-2013-pub", "note": "將45處田野手抄本調查字形與1989年《古壯字字典（初稿）》逐項互校。Cross-references 45 fieldwork manuscript sites against Sawndip Sawdenj (1989)."},
+    {"citing": "holm-2013", "cited": "tay-nom-2003", "kind": "quotes", "sourceId": "holm-2013-pub", "note": "跨國界對照越南北部岱儂喃字辭書《Từ điển chữ Nôm Tày》（2003）與桂西南古壯字異體。Compares northern Vietnamese Tày Nôm entries with southern Guangxi Sawndip forms."},
+    {"citing": "holm-2013", "cited": "buluotuo-2004", "kind": "quotes", "sourceId": "holm-2013-pub", "note": "引用壯族麽經《布洛陀》手抄本與影印譯注語料進行方言地理比對。Draws on Buluotuo Mo scripture manuscripts and facsimile editions in regional variant mapping."},
+    {"citing": "unihan-gz", "cited": "gz-1989", "kind": "base", "sourceId": "unihan-tr38", "note": "Unicode UAX #38 明確將 kIRG_GSource 的 GZ- 前綴指向1989年版《古壯字字典》（ISBN 7-5363-0614-8），自 CJK 擴展 F 起陸續收編。UAX #38 defines the kIRG_GSource GZ- prefix directly from the 1989 Ancient Zhuang Character Dictionary (ISBN 7-5363-0614-8), encoded across CJK Extensions F–J."},
+    {"citing": "gz-dazidian-2024", "cited": "gz-1989", "kind": "derived", "sourceId": "gz-2024-pub", "note": "從1989年初稿約10,700形（4,918字頭）大幅擴充至16,500餘單字字目。Expands the 1989 draft inventory (~10,700 forms / 4,918 headwords) to 16,500+ single-character entries."},
+    {"citing": "gz-dazidian-2024", "cited": "gz-2012", "kind": "derived", "sourceId": "gz-2024-pub", "note": "承接2012年修訂版《古壯字字典》，同屬廣西少數民族古籍整理體系。Continues and supersedes the 2012 revised edition under the Guangxi minority classics program."},
+    {"citing": "gz-dazidian-2024", "cited": "gz-wenxian-1992", "kind": "quotes", "sourceId": "gz-2024-pub", "note": "條目釋義附帶具名古壯字文獻與經書例句出處。Cites annotated Sawndip literary and ritual texts for attested examples."},
+    {"citing": "gz-dazidian-2024", "cited": "buluotuo-2004", "kind": "quotes", "sourceId": "gz-2024-pub", "note": "吸收歷年搶救整理之麽經《布洛陀》與民間古籍影印譯注語料。Incorporates attested headwords and examples from Buluotuo Mo scripture facsimile editions."},
+    {"citing": "sawndip-tables-2026", "cited": "gz-1989", "kind": "derived", "sourceId": "sawndip-tables", "note": "DracoLoong 明確註明收字與讀音取自《古壯字字典（初稿）》（1989）。Explicitly compiled from Gu Zhuangzi Zidian (Draft, 1989)."},
+    {"citing": "sawndip-tables-2026", "cited": "holm-2013", "kind": "derived", "sourceId": "sawndip-tables", "note": "DracoLoong 明確註明吸收 David Holm《Mapping the Old Zhuang Character Script》（2013）之田野字形與讀音。Explicitly incorporates forms and readings from Holm (2013)."},
+    {"citing": "sawndip-tables-2026", "cited": "gz-dazidian-2024", "kind": "derived", "sourceId": "sawndip-tables", "note": "DracoLoong 明確註明整合2024年《古壯字大字典》字目與讀音。Explicitly integrates entries and readings from Gu Zhuangzi Dazidian (2024)."},
+    {"citing": "sawndip-tables-2026", "cited": "unihan-gz", "kind": "aligned", "sourceId": "sawndip-tables", "note": "將早期 PUA 碼位遷移至 Unicode 正式編碼字位（含 GZ- 擴展區），剔除未編碼字目。Aligns legacy PUA entries to assigned Unicode code points including GZ- extension blocks."},
 ]
 
 
