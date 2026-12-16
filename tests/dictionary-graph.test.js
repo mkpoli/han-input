@@ -136,6 +136,15 @@ describe('dictionary-graph dataset integrity', () => {
       }
     }
 
+    // Tang orthographic standard lineage (Wujing Wenzi 776 -> Jiujing Ziyang 837).
+    expect(graph.sources.some(source => source.id === 'wujing-wenzi-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'tang-huiyao-77')).toBe(true)
+    expect(graph.books.some(book => book.id === 'wujing-wenzi' && book.year === 776 && book.author === '張參')).toBe(true)
+    expect(graph.books.some(book => book.id === 'jiujing-ziyang' && book.year === 837 && book.author === '唐玄度')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wujing-wenzi' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'wujing-wenzi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wujing-wenzi' && edge.cited === 'zilin' && edge.kind === 'derived' && edge.sourceId === 'wujing-wenzi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'jiujing-ziyang' && edge.cited === 'wujing-wenzi' && edge.kind === 'base' && edge.sourceId === 'tang-huiyao-77')).toBe(true)
+
     // Qieyun manuscript witnesses aligned in Suzuki's 切韻諸本輯覽 (S.2055 切二, S.2071 切三, P.2011 王一, 王二).
     expect(graph.sources.some(source => source.id === 'suzukish-qieyun')).toBe(true)
     expect(graph.books.some(book => book.id === 'qie2' && book.year === 677)).toBe(true)
@@ -260,6 +269,8 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '长孙讷言' }).books.map(book => book.id)).toEqual(['qie2'])
     expect(filterGraph(noEdges, { view: 'all', query: 'S.2071' }).books.map(book => book.id)).toEqual(['qie3'])
     expect(filterGraph(noEdges, { view: 'all', query: '裴务齐' }).books.map(book => book.id)).toEqual(['wang2'])
+    expect(filterGraph(noEdges, { view: 'all', query: '张参' }).books.map(book => book.id)).toEqual(['wujing-wenzi'])
+    expect(filterGraph(noEdges, { view: 'all', query: '九经字样' }).books.map(book => book.id)).toEqual(['jiujing-ziyang'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])

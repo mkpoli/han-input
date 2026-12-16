@@ -213,6 +213,22 @@ SOURCES = [
         "note": "唐天寶十載（751）孫愐序（據《全唐文》卷三百六十五）：「惟陸生《切韻》，盛行於世……敢補遺闕，兼習諸書，具為訓解……添彼數家，勒成一書，名曰《唐韻》。」",
     },
     {
+        "id": "wujing-wenzi-xu",
+        "title": "《五經文字》序例",
+        "author": "張參",
+        "year": 776,
+        "url": "https://zh.wikisource.org/wiki/%E4%BA%94%E7%B6%93%E6%96%87%E5%AD%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E4%BA%94%E7%B6%93%E6%96%87%E5%AD%97%E5%BA%8F%E4%BE%8B",
+        "note": "唐大歷十一年（776）國子司業張參序例（文淵閣《欽定四庫全書》本）：述《說文》《石經》《字林》之學與陸氏《釋文》，「乃命孝廉生顏傳經收集疑文互體，受法師儒以為定例，凡一百六十部三千二百三十五字，分為三卷」。",
+    },
+    {
+        "id": "tang-huiyao-77",
+        "title": "《唐會要》卷七十七（論經義・新加九經字樣）",
+        "author": "王溥",
+        "year": 961,
+        "url": "https://zh.wikisource.org/wiki/%E5%94%90%E6%9C%83%E8%A6%81/%E5%8D%B7077",
+        "note": "宋建隆二年（961）王溥撰，載唐開成二年（837）八月敕覆定石經字體翰林待詔唐玄度（避諱作元度）狀：「令所詳覆，多依司業張參《五經字》為准……纂錄為《新加九經字樣》一卷。」",
+    },
+    {
         "id": "fengshi-wenjianji",
         "title": "《封氏聞見記》卷二〈文字〉",
         "author": "封演",
@@ -464,6 +480,8 @@ BOOKS = [
     {"id": "wang3", "title": "刊謬補缺切韻（王三）", "alt": ["王三切韻"], "year": 706, "period": "Tang", "family": "early", "author": "王仁昫"},
     {"id": "ganlu", "title": "干祿字書", "year": 720, "period": "Tang", "family": "early", "author": "顏元孫"},
     {"id": "tangyun", "title": "唐韻", "year": 751, "period": "Tang", "family": "early", "author": "孫愐"},
+    {"id": "wujing-wenzi", "title": "五經文字", "year": 776, "period": "Tang", "family": "early", "author": "張參"},
+    {"id": "jiujing-ziyang", "title": "九經字樣", "alt": ["新加九經字樣"], "year": 837, "period": "Tang", "family": "early", "author": "唐玄度"},
 
     # Heian Japanese lexica
     {"id": "ktb", "title": "篆隷万象名義", "year": 830, "period": "Heian", "family": "japan", "author": "空海"},
@@ -563,6 +581,9 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "guangya", "cited": "shuowen", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Shuowen Jiezi to expand Erya."},
     {"citing": "guangya", "cited": "fangyan", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「於雄《方言》亦備載無遺。」Incorporates dialect vocabulary systematically from Yang Xiong's Fangyan."},
     {"citing": "zilin", "cited": "shuowen", "kind": "base", "sourceId": "fengshi-wenjianji", "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji)."},
+    {"citing": "wujing-wenzi", "cited": "shuowen", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "唐大歷十一年（776）張參《五經文字》序例述國子監書學立《說文》《石經》《字林》之學，參訂五經字體為一百六十部、三千二百三十五字。Draws on Shuowen Jiezi in standardizing 3,235 Five Classics orthographic forms across 160 radicals (776 preface)."},
+    {"citing": "wujing-wenzi", "cited": "zilin", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "張參《五經文字》序例並舉呂忱《字林》「集《說文》之所漏略」與國子監書學體系。Cites Lü Chen's Zilin alongside Shuowen Jiezi as part of the Directorate of Education orthographic standard (776 preface)."},
+    {"citing": "jiujing-ziyang", "cited": "wujing-wenzi", "kind": "base", "sourceId": "tang-huiyao-77", "note": "《唐會要》卷七十七載開成二年（837）唐玄度狀：「令所詳覆，多依司業張參《五經字》為准」，補錄《五經文字》未載之九經疑闕字體為《新加九經字樣》一卷。Supplements Zhang Shen's Wujing Wenzi for the Kaicheng Stone Classics (837 memorial in Tang Huiyao 77)."},
     {"citing": "yunji", "cited": "shenglei", "kind": "derived", "sourceId": "weishu-jiangshi", "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial)."},
     {"citing": "qieyun", "cited": "yunji", "kind": "derived", "sourceId": "qieyun-xu", "note": "隋仁壽元年（601）陸法言《切韻》序首舉呂靜《韻集》等六家韻書「各有乖互」，遂博採「諸家音韻，古今字書」定為《切韻》五卷。Names Lü Jing's Yunji first among six earlier rhyme books whose discrepancies the 601 preface sets out to resolve when compiling Qieyun."},
 
