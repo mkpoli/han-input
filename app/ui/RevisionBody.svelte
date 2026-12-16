@@ -1,4 +1,5 @@
 <script>
+  import Evidence from './Evidence.svelte'
   import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { attributedReading } from '../lib/hun.js'
@@ -26,6 +27,7 @@
       {#if value}<p>{label} · {value}</p>{/if}
     {/each}
   {/if}
+  {#if data.kind === 'hun' && data.pdf}<Evidence id={data.pdf} />{/if}
   {#if data.source}<div class="ui-hint">{t('hun.sourceLabel')} · <Citation source={data.source} /></div>{/if}
 </div>
 

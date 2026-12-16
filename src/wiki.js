@@ -1,12 +1,14 @@
 import { isHan } from './fold.js'
 
+export const pdfLimit = 2 * 1024 * 1024
+
 /**
  * @typedef {{kind:'post', field:string, text:string, source:string, original?:string}} Post
  * @typedef {{kind:'dialect', key:string, sets:string[], readings:[string,string][], def:string, note:string, source:string}} Usage
- * @typedef {{kind:'hun'} & import('../app/lib/hun.js').Reading} Hun
+ * @typedef {{kind:'hun', pdf?:number} & import('../app/lib/hun.js').Reading} Hun
  * @typedef {Post | Usage | Hun} Content
  * @typedef {{id:string, rev:number, base:number, action:string, actor:string, time:number, data:Content, suggestion:number}} Revision
- * @typedef {{id:string, base:number, action:string, data?:Content, target?:number}} Change
+ * @typedef {{id:string, base:number, action:string, data?:Content, target?:number, removePdf?:boolean}} Change
  */
 
 export const dialectHues = /** @type {Record<string, number>} */ ({

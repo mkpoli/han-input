@@ -69,6 +69,16 @@ Open the same page in two browser profiles. Publishing in one should update the 
 
 Operators can set two optional JSON Worker variables. `WIKI_LOCKED` lists read-only topics, for example `["page:/dialects"]`. `WIKI_HIDDEN` maps topics to contribution IDs from the history response, for example `{"page:/hun":["hun-local-123"]}`. A hidden contribution stays in storage. The public API withholds its contents and prevents further edits or restoration.
 
+### 訓讀 evidence
+
+Contributors can attach one PDF up to 2 MiB when publishing or suggesting a reading. The file, including its embedded metadata, stays public in revision history after replacement or removal. `WIKI_HIDDEN` blocks downloads for every revision of a hidden contribution.
+
+The Worker checks the media type, PDF header and end marker, then serves the original bytes as a download. Treat files as untrusted. Each IP can attempt three uploads and twelve downloads per minute at an edge location.
+
+Uploads share a 16 MiB daily allowance (UTC) and 128 MiB of storage across the topic’s history. For permanent removal of an individual file, operators can set `WIKI_PURGE_PDFS` to a JSON object mapping up to 32 file IDs to their exact contribution IDs, such as `{"4":"hun-local-123"}`. On room startup, matching files lose their contents and download links, and the storage becomes available again. Clear the setting after verifying removal.
+
+Each file and revision share a [SQLite transaction](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/). The file cap leaves room for the other columns within the [row size limit](https://developers.cloudflare.com/durable-objects/platform/limits/). Text edits still work when file storage fills up.
+
 ## Deploying
 
 ```sh
