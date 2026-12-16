@@ -6,9 +6,21 @@ import { traditionView } from './traditions.js'
 
 /** @param {string} focus @param {string} [view] */
 export async function selectTradition(focus, view = traditionView(route.q).view) {
-  const active = document.activeElement
-  const query = view === 'list' ? listQuery(focus, focus ? traditionView(route.q).filter ?? '' : '')
+  const state = traditionView(route.q)
+  const query = view === 'list' ? listQuery(focus, focus ? state.filter ?? '' : '', focus ? state.category : '')
     : focus ? view + ':' + focus : view === 'genealogy' ? '' : view
+  await navigate(query, focus, view)
+}
+
+/** @param {string} category @param {string} [focus] */
+export async function browseCategory(category, focus = '') {
+  const filter = traditionView(route.q).filter ?? ''
+  await navigate(listQuery(focus, filter, category), focus, 'list', true)
+}
+
+/** @param {string} query @param {string} focus @param {string} view */
+async function navigate(query, focus, view, browsing = false) {
+  const active = document.activeElement
   // A new selection takes the desktop card back from the character inspector.
   ui.record = null
   if (route.q === query) close()
@@ -20,7 +32,13 @@ export async function selectTradition(focus, view = traditionView(route.q).view)
   const evidence = document.getElementById('tradition-evidence')
   // Replaced example chips lose keyboard focus. Leave persistent graph buttons alone.
   if (active && !active.isConnected && document.activeElement === document.body) {
-    evidence?.querySelector('h2')?.focus({ preventScroll:true })
+    const target = browsing ? document.getElementById('tradition-category') : evidence?.querySelector('h2')
+    target?.focus({ preventScroll:true })
+  }
+  if (browsing && focus) {
+    const selected = document.querySelector('.list .entry.selected')
+    selected?.scrollIntoView({ block:'nearest' })
+    selected?.querySelector('button')?.focus({ preventScroll:true })
   }
   const card = evidence?.closest('.card')
   if (card) {

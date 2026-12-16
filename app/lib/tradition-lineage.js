@@ -111,3 +111,32 @@ export function treeLabel(key) {
   if (key === 'vietnamese') return 'vietnameseTitle'
   return key
 }
+
+/** @type {Array<Array<{title:string, rows:Array<typeof hiragana>, paired?:boolean}>>} */
+export const columns = [
+  [
+    { title:'manyogana', rows:[hiragana, katakana] },
+    { title:'koreanWriting', rows:[...korean, gugyeol] },
+    { title:'notation', rows:notation.filter(row => row.a === 'han') },
+    { title:'hanInfluence', rows:[nushu] },
+  ],
+  [
+    { title:'southern', rows:[...extensions, ...vernaculars], paired:true },
+    { title:'squareForms', rows:catalogueForms, paired:true },
+    { title:'northern', rows:northern },
+  ],
+]
+export const child = new Map([[hiragana.b, variants]])
+for (const row of notation) if (row.a !== 'han') child.set(row.a, row)
+
+// The same branches drive the diagram and its category links, including nested forms.
+export const categories = [
+  { title:'regional', rows:readings },
+  { title:'formation', rows:coinages },
+  ...columns.flat().map(({title, rows}) => ({
+    title, rows:rows.flatMap(row => {
+      const nested = child.get(row.b)
+      return nested ? [row, nested] : [row]
+    }),
+  })),
+]

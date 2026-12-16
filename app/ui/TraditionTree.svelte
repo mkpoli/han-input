@@ -1,31 +1,21 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
-  import { catalogueForms, korean, northern, notation, vernaculars } from '../lib/tradition-branches.js'
+  import { northern } from '../lib/tradition-branches.js'
   import { proposals } from '../lib/traditions.js'
-  import { coinages, extensions, gugyeol, hiragana, katakana, nushu, readings, supportsLineage, variants } from '../lib/tradition-lineage.js'
-  import { selectTradition } from '../lib/tradition-navigation.js'
+  import { child, coinages, columns, hiragana, readings, supportsLineage } from '../lib/tradition-lineage.js'
+  import { browseCategory, selectTradition } from '../lib/tradition-navigation.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
   /** @type {{focus:string}} */
   let { focus } = $props()
-  /** @type {Array<Array<{title:string, rows:Array<typeof hiragana>, paired?:boolean}>>} */
-  const columns = [
-    [
-      { title:'manyogana', rows:[hiragana, katakana] },
-      { title:'koreanWriting', rows:[...korean, gugyeol] },
-      { title:'notation', rows:notation.filter(row => row.a === 'han') },
-      { title:'hanInfluence', rows:[nushu] },
-    ],
-    [
-      { title:'southern', rows:[...extensions, ...vernaculars], paired:true },
-      { title:'squareForms', rows:catalogueForms, paired:true },
-      { title:'northern', rows:northern },
-    ],
-  ]
-  const child = new Map([[hiragana.b, variants]])
-  for (const row of notation) if (row.a !== 'han') child.set(row.a, row)
   const others = proposals.filter(([id]) => !supportsLineage(id))
 </script>
+
+{#snippet heading(/** @type {string} */ key)}
+  <h2 class="ui-label">
+    <button type="button" onclick={() => browseCategory(key)}>{t('traditions.' + key)} <span aria-hidden="true">→</span></button>
+  </h2>
+{/snippet}
 
 {#snippet branch(/** @type {typeof hiragana} */ row)}
   {@const local = proposals.find(([id]) => id === row.b)?.[3]}
@@ -55,7 +45,7 @@
         {#if t('traditions.hanScript') !== '漢字'}<span>{t('traditions.hanScript')}</span>{/if}
       </button>
       <div>
-        <h2 class="ui-label">{t('traditions.regional')}</h2>
+        {@render heading('regional')}
         {#each readings as row}
           <button type="button" class="reading" aria-pressed={focus === row.key || focus === row.b}
             onclick={() => selectTradition(row.key)}>
@@ -65,7 +55,7 @@
         {/each}
       </div>
       <div>
-        <h2 class="ui-label">{t('traditions.formation')}</h2>
+        {@render heading('formation')}
         {#each coinages as row}
           {@const example = row.examples[0]}
           <button type="button" class="coinage" aria-pressed={focus === row.key}
@@ -82,7 +72,7 @@
           {#each groups as group}
             <li>
               <section class="group">
-                <h2>{t('traditions.' + group.title)}</h2>
+                {@render heading(group.title)}
                 <div class="rows" class:paired={group.paired}>
                   {#each group.rows as row}
                     {@const nested = child.get(row.b)}
@@ -120,7 +110,9 @@
   .han { display:grid; grid-template-columns:20% 1fr 1fr; gap:10px; padding:6px; border:1px solid var(--ui-color-accent); border-radius:var(--ui-radius-md); background:var(--ui-color-surface); box-shadow:var(--ui-shadow-1) }
   .root { display:grid; width:100%; align-content:center; justify-items:center; gap:3px; padding:12px 2px; color:var(--ui-color-accent-ink); background:var(--ui-color-accent-soft) }
   .root strong { font-size:clamp(28px, 4.3cqi, 40px); line-height:1.25 }
-  .han h2 { margin:5px 7px 4px }
+  h2 button { display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; padding:3px 5px; background:transparent; text-align:start; font:inherit; color:var(--ui-color-accent-ink) }
+  h2 span { font-size:var(--ui-text-md) }
+  .han h2 { margin:1px 0 2px }
   .coinage { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:start; padding:6px; background:transparent }
   .coinage small { margin-top:4px; font-size:var(--ui-text-md); color:var(--ui-color-ink-soft) }
   .reading { display:flex; align-items:center; justify-content:space-between; width:100%; padding:5px 6px; gap:4px; background:transparent; flex-wrap:wrap }
@@ -139,7 +131,7 @@
     ul:first-child li::after { left:100% }
   }
   .group { padding:8px; border:1px solid var(--ui-color-border-strong); border-radius:var(--ui-radius-md); background:var(--ui-color-surface) }
-  .group h2 { margin:0 4px 8px; color:var(--ui-color-ink-soft); font-size:var(--ui-text-sm); font-weight:var(--ui-weight-semibold) }
+  .group h2 { margin:0 0 4px; color:var(--ui-color-ink-soft); font-size:var(--ui-text-sm); font-weight:var(--ui-weight-semibold) }
   .rows { display:grid; gap:5px }
   .paired { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .paired .branch:last-child:nth-child(odd) { grid-column:1/-1 }
@@ -157,7 +149,7 @@
     .columns, .han { display:block }
     .tree { padding:10px; --gap:14px }
     .root { display:flex; align-items:center; justify-content:center; gap:10px; padding:6px 12px }
-    .han h2 { margin:8px 6px 2px }
+    .han h2 { margin:6px 0 2px }
     .reading { padding-block:5px }
     ul:first-child li:last-child::after { bottom:0 }
     .group { padding:7px }

@@ -1,8 +1,9 @@
 <script>
   import TraditionExamples from './TraditionExamples.svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { selectTradition } from '../lib/tradition-navigation.js'
+  import { browseCategory, selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
+  import { catalogue } from '../lib/tradition-list.js'
   import { directory } from '../lib/tradition-list.svelte.js'
   import { traditionView } from '../lib/traditions.js'
   import { branches, coinages, lineage, networkFocus, treeLabel } from '../lib/tradition-lineage.js'
@@ -16,6 +17,7 @@
   const tree = $derived((list ? directory.selected?.view : state.view) === 'genealogy')
   const entry = $derived(tree ? lineage.find(row => row.key === focus) : undefined)
   const link = $derived(tree ? entry : selectedLink(focus))
+  const category = $derived(catalogue.find(item => item.row.key === focus)?.category)
   const source = $derived(formSources.get(focus))
   const branchesHere = $derived(tree ? [] : branches.filter(row => row.network === focus))
   const coinage = $derived(coinages.find(row => row.network === focus || row.network === link?.b))
@@ -38,6 +40,9 @@
           {#each (tree ? [link.a] : [link.a, link.b]) as key}
             <button type="button" class="ui-chip" onclick={() => selectTradition(key)}>{name(key)}</button>
           {/each}
+        {/if}
+        {#if category}
+          <button type="button" class="ui-chip" onclick={() => browseCategory(category, focus)}>{t('traditions.' + category)} →</button>
         {/if}
         {#if coinage}
           <button type="button" class="ui-chip" onclick={() => selectTradition(coinage.key, 'genealogy')}>{name(coinage.key)} · {coinage.examples[0].form}</button>
