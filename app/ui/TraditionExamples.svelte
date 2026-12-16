@@ -6,7 +6,7 @@
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
-  import { downloadCsv, exampleCsv, exampleSource } from '../lib/traditions.js'
+  import { downloadCsv, exampleCsv, exampleSource, inIndex } from '../lib/traditions.js'
   import { linksFor, unihan } from '../lib/tradition-examples.js'
   import { exampleKind } from '../lib/tradition-list.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
@@ -17,12 +17,6 @@
   const row = $derived(comparisons.find(item => item.key === focus))
   /** @param {string} key */
   const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
-
-  // Scripts outside the character index open their evidence directly.
-  /** @param {string} form */
-  function inIndex(form) {
-    return [...form].length === 1 && !/[\u3100-\u312f\u3190-\u31bf\u{17000}-\u{191ff}]/u.test(form)
-  }
 
   /** @param {MouseEvent} event @param {string} char */
   async function inspect(event, char) {

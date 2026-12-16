@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
-import { catalogue, indexTraditions, listQuery } from '../app/lib/tradition-list.js'
+import { catalogue, categoryKeys, indexTraditions, inventories, listQuery } from '../app/lib/tradition-list.js'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
-import { branches, coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
+import { branches, categories, coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
-import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
+import { compareTraditions, exampleCsv, inIndex, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 
 const { entries } = parseRccExport({
@@ -289,4 +289,41 @@ test('list filtering includes readings, hidden components, catalogue IDs and gra
   expect(search('no-such-reading')).toEqual([])
   expect(traditionView(listQuery('han-kimmun','text:山'))).toEqual({view:'list', focus:'han-kimmun', filter:'text:山'})
   expect(listQuery('', '')).toBe('list')
+})
+
+test('category navigation covers every comparison once, including nested forms', () => {
+  const search = indexTraditions(key => [key])
+  const keys = categoryKeys.flatMap(group => search('', group).map(item => item.row.key))
+  expect(keys.sort()).toEqual(catalogue.map(item => item.row.key).sort())
+  for (const {title, rows} of categories) {
+    expect(search('', title).map(item => item.row.key).sort()).toEqual(rows.map(row => row.key).sort())
+  }
+  expect(search('𛀂', 'manyogana').map(item => item.row.b)).toEqual(['hentaigana'])
+  expect(search('ㆠ', 'notation').map(item => item.row.b)).toEqual(['bopomofoExt'])
+  expect(search('山', 'formation').map(item => item.row.b)).toEqual(['kokuji'])
+  expect(search('山', 'regional')).toHaveLength(4)
+  expect(search('山', 'notation')).toHaveLength(0)
+  expect(search('', 'proposals')).toHaveLength(14)
+})
+
+test('category, selection and filter round-trip independently', () => {
+  for (const item of catalogue) {
+    const key = item.row.key
+    expect(traditionView(listQuery(key, 'R+:山', item.category))).toEqual({
+      view:'list', category:item.category, focus:key, filter:'R+:山',
+    })
+  }
+  expect(listQuery('', '', 'southern')).toBe('category:southern')
+  expect(traditionView('category:southern::đao')).toEqual({view:'list', category:'southern', focus:'', filter:'đao'})
+  expect(traditionView('category:constructor').category).toBe('')
+})
+
+test('inventory links point to real source sets and use the same character targets as the examples', () => {
+  const sets = JSON.parse(readFileSync(new URL('../app/public/charsets/index.json', import.meta.url), 'utf8'))
+  for (const [id, inventory] of inventories) {
+    expect(lineage.some(row => row.b === id)).toBe(true)
+    for (const set of inventory.sets ?? []) expect(sets.some(source => source.id === set)).toBe(true)
+  }
+  for (const char of ['峠','山','𛀂','𡗶']) expect(inIndex(char)).toBe(true)
+  for (const glyph of ['','ㆠ','㆒','𘱪','𙁉','⿰𰀠老']) expect(inIndex(glyph)).toBe(false)
 })

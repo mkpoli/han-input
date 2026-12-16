@@ -647,6 +647,8 @@
   "nav.traditions": "書記伝統",
   "traditions.title": "漢字系の書記伝統",
   "traditions.overlap": "共通記録",
+  "traditions.allCategories": "すべての分類",
+  "traditions.category": "分類",
   "traditions.list": "全件一覧",
   "traditions.listSearch": "書記伝統・字・読み・意味",
   "traditions.noMatch": "該当する実例はありません",

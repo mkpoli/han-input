@@ -1,3 +1,4 @@
+import { categoryKeys } from './tradition-list.js'
 import { supportsLineage } from './tradition-lineage.js'
 import { formSources, links, unihan } from './tradition-examples.js'
 import { rccEntryUrl } from './rcc.js'
@@ -15,6 +16,10 @@ export const proposals = /** @type {const} */ ([
 /** @param {string} query */
 export function traditionView(query) {
   const [page, key] = query.split(':')
+  if (page === 'category') {
+    const [, , focus = '', ...terms] = query.split(':')
+    return { view:'list', category:categoryKeys.includes(key) ? key : '', focus, filter:terms.join(':') }
+  }
   if (page === 'list') return { view:page, focus:key ?? '', filter:query.split(':').slice(2).join(':') }
   if (page === 'manuscripts') return { view: page, focus: key === 'bama' ? key : 'jingxi' }
   if (page === 'shared' || page === 'combined') return { view: 'shared', focus: key || '', combined: page === 'combined' }
@@ -117,4 +122,10 @@ export function downloadCsv(contents, filename) {
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+// Scripts outside the character index open their evidence directly.
+/** @param {string} form */
+export function inIndex(form) {
+  return [...form].length === 1 && !/[\u3100-\u312f\u3190-\u31bf\u{17000}-\u{191ff}]/u.test(form)
 }

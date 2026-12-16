@@ -647,6 +647,8 @@
   "nav.traditions": "書寫傳統",
   "traditions.title": "漢字系書寫傳統",
   "traditions.overlap": "共有記錄",
+  "traditions.allCategories": "所有分類",
+  "traditions.category": "分類",
   "traditions.list": "完整列表",
   "traditions.listSearch": "傳統、字形、讀音或字義",
   "traditions.noMatch": "找不到符合條件的例子",
