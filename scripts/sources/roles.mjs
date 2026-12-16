@@ -50,6 +50,25 @@ function sharedSound(fields, char, part) {
   return ''
 }
 
+// Alternate spellings in the BabelStone and CHISE descriptions. The first
+// prefix is the positional form. Only select it when a source actually uses it.
+const positionalForms = [
+  ['⿰釒','⿰金'], ['⿰訁','⿰言'], ['⿰糹','⿰糸'], ['⿰礻','⿰示'],
+  ['⿰牜','⿰牛'], ['⿰飠','⿰𩙿','⿰食'], ['⿱𥫗','⿱竹'],
+]
+
+/** @param {Pair[]} candidates */
+function resolvePair(candidates) {
+  const last = candidates.at(-1)
+  if (!last || candidates.length === 1) return last
+  if (!candidates.every(row => row.phonetic === last.phonetic)) return
+  if (candidates.every(row => row.semantic === last.semantic)) return last
+  for (const forms of positionalForms) {
+    const preferred = candidates.find(row => row.ids === forms[0] + last.phonetic)
+    if (preferred && candidates.every(row => forms.some(prefix => row.ids === prefix + last.phonetic))) return preferred
+  }
+}
+
 /** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions @param {Map<string,Analysis>} analyses */
 export function componentPairs(fields, descriptions, analyses) {
   const rs = fields.get('kRSUnicode')
@@ -72,8 +91,8 @@ export function componentPairs(fields, descriptions, analyses) {
     // The first six Kangxi headings can be just a single stroke.
     if (radicals(radical).every(n => Number(n) <= 6)) continue
     const own = radicals(radical)
-    /** @type {Map<string,Pair>} */
-    const candidates = new Map()
+    /** @type {Pair[]} */
+    const candidates = []
     for (const {text:ids} of rows) {
       const [op,a,b,...extra] = [...ids]
       if (extra.length || !'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿼⿽'.includes(op) || !a || !b || a === b || a === char || b === char || !isHan(a) || !isHan(b)) continue
@@ -82,10 +101,11 @@ export function componentPairs(fields, descriptions, analyses) {
         const forms = rs?.get(semantic)?.split(/\s+/).filter(v => v.endsWith('.0')) ?? []
         if (!forms.some(v => own.includes(radicals(v)[0]))) continue
         const evidence = sharedSound(fields,char,phonetic)
-        if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) candidates.set(semantic+phonetic, {char,semantic,phonetic,evidence,ids})
+        if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) candidates.push({char,semantic,phonetic,evidence,ids})
       }
     }
-    if (candidates.size === 1) pairs.set(char, [...candidates.values()][0])
+    const pair = resolvePair(candidates)
+    if (pair) pairs.set(char, pair)
   }
   return pairs
 }
