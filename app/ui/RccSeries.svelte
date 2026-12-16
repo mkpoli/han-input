@@ -1,0 +1,104 @@
+<script>
+  import { componentLabel } from '../lib/rcc-labels.js'
+  import { t } from '../lib/i18n.svelte.js'
+  import { ui } from '../lib/ui.svelte.js'
+  import { loadGlyphs } from '../lib/fonts.js'
+  import { route, setQuery } from '../lib/route.svelte.js'
+  import { roleGroups, focusPart } from '../lib/rcc-roles.js'
+  import RccGlyph from './RccGlyph.svelte'
+  import Pager from './Pager.svelte'
+
+  /** @typedef {import('../lib/rcc-data.js').RccEntry} Entry */
+  /** @typedef {import('../lib/rcc-roles.js').Evidence} Evidence */
+  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/rcc-roles.js').RoleClue[], onselect:(item: Entry) => void}} */
+  let { entries, clues, evidence = $bindable(), onselect } = $props()
+  const role = $derived(clues[0].role)
+  const options = /** @type {const} */ (['all','listed','inferred'])
+  const result = $derived(roleGroups(entries, clues, evidence))
+  const size = 12
+  const chunk = 48
+  let limit = $state(chunk)
+  let page = $state(1)
+  const pages = $derived(Math.ceil(result.series.length / size))
+  const visible = $derived(result.series.slice((page-1)*size, page*size))
+  $effect(() => { void clues; page = 1 })
+  $effect(() => { void page; void evidence; void clues; limit = chunk })
+  $effect(() => {
+    const glyphs = visible.flatMap(group => group.buckets.flatMap(bucket =>
+      [...bucket.members.values()].slice(0,limit).map(m => m.entry.mappedChar)))
+    void loadGlyphs(glyphs)
+  })
+  let top = $state(/** @type {HTMLElement | null} */ (null))
+</script>
+
+<section class="ui-section" bind:this={top}>
+  <div class="toolbar">
+    <h2 class="ui-label">{role === 'phonetic' ? t('roles.series') : componentLabel(role)} <span class="ui-count">{result.count}</span></h2>
+    <div class="filters">
+      {#each options as option}
+        <button type="button" class="ui-button" data-size="sm" aria-pressed={evidence === option}
+          onclick={() => { evidence = option; page = 1 }}>{option === 'all' ? t('roles.all') : option === 'listed' ? t('roles.listed') : t('roles.inferred')}</button>
+      {/each}
+    </div>
+  </div>
+  {#each visible as group (group.part)}
+    <div class="series">
+      <h3>
+        {#if !clues[0].part}
+          <button type="button" class="ui-button" onclick={() => setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
+        {:else}
+          <b lang="und-Hani">{group.part}</b>
+        {/if}
+        <span class="ui-hint">{componentLabel(role)}</span>
+        <span class="ui-count">{group.count}</span>
+      </h3>
+      {#each group.buckets as bucket}
+        {#if role === 'phonetic'}
+          <div class="metadata ui-hint">
+            {#if !bucket.hasReading}
+              {t('roles.unread')}
+            {:else}
+              <span>{t('roles.language')} · {bucket.language || t('roles.unknown')}</span>
+              <span>{t('roles.layer')} · {bucket.layer || t('roles.unknown')}</span>
+              <span>{t('roles.rhyme')} · {bucket.rhyme || t('roles.unknown')}</span>
+            {/if}
+          </div>
+        {/if}
+        <div class="members">
+          {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
+            {@const entry = member.entry}
+            <button type="button" class="ui-tile member" class:tentative={member.inferred}
+              aria-current={ui.record?.record.rcc?.id === entry.id ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
+              <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={entry.coverKey} size="sm" /></span>
+              <span class="details">
+                <span class="ui-mono">{entry.code}</span>
+                <span class="ui-hint">{t(member.inferred ? 'roles.inferred' : 'roles.listed')}</span>
+                {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
+              </span>
+            </button>
+          {/each}
+        </div>
+        {#if bucket.members.size > limit}
+          <button type="button" class="ui-button" onclick={() => limit += chunk}>＋ {Math.min(chunk, bucket.members.size - limit)}</button>
+        {/if}
+      {/each}
+    </div>
+  {:else}
+    <p class="ui-hint">{t('find.none')}</p>
+  {/each}
+  {#if pages > 1}<Pager {page} {pages} onchange={n => { page = n; top?.scrollIntoView({block:'start'}) }} />{/if}
+</section>
+<style>
+  .toolbar,.filters,h3,.metadata{display:flex;align-items:center;gap:var(--ui-space-xs);flex-wrap:wrap}
+  .toolbar{justify-content:space-between}
+  .series{border-block-start:1px solid var(--ui-color-border);padding-block:var(--ui-space-sm);overflow-wrap:anywhere}
+  h3{margin:0}
+  b{font:1.6rem var(--ui-font-script)}
+  .metadata{column-gap:var(--ui-space-md);margin-block:var(--ui-space-xs)}
+  .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));gap:var(--ui-space-xs);margin-top:var(--ui-space-sm)}
+  .member{display:flex;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .glyph{flex:none;inline-size:44px;block-size:44px}
+  .details{display:grid;min-width:0;overflow-wrap:anywhere}
+  .tentative{border-style:dashed}
+  .tentative .ui-hint{color:var(--ui-color-accent-ink)}
+</style>

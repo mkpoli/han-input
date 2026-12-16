@@ -25,6 +25,13 @@
       "note": "廣韻.csv (Zecuntang edition) and 王三.csv (Kanmiu Buque Qieyun, Wang III)."
     },
     {
+      "id": "suzukish-qieyun",
+      "title": "切韻諸本輯覽 (Comprehensive Parallel Presentation of Various Qieyun Fragments and Editions)",
+      "author": "鈴木慎吾 (Shingo Suzuki)",
+      "url": "https://suzukish.sakura.ne.jp/search/qieyun/index.php",
+      "note": "Parallel edition database aligning surviving Dunhuang and transmitted Qieyun witnesses (including S.2683 切一, S.2055 切二, S.2071 切三, P.2011 王一, 故宮藏王二, 故宮藏王三, 蔣斧舊藏唐韻殘卷, and 澤存堂本廣韻) by xiaoyun."
+    },
+    {
       "id": "qingque",
       "title": "青雀古籍 古辞书综合 (qingque-data)",
       "author": "YingdaZhao",
@@ -331,6 +338,54 @@
       "period": "Tang",
       "family": "early",
       "author": "孫強"
+    },
+    {
+      "id": "qie2",
+      "title": "切韻殘卷（切二・S.2055）",
+      "alt": [
+        "切二",
+        "S.2055",
+        "長孫訥言箋注切韻"
+      ],
+      "year": 677,
+      "period": "Tang",
+      "family": "early",
+      "author": "長孫訥言箋注"
+    },
+    {
+      "id": "qie3",
+      "title": "切韻殘卷（切三・S.2071）",
+      "alt": [
+        "切三",
+        "S.2071"
+      ],
+      "year": 677,
+      "period": "Tang",
+      "family": "early"
+    },
+    {
+      "id": "wang1",
+      "title": "刊謬補缺切韻（王一・P.2011）",
+      "alt": [
+        "王一",
+        "P.2011"
+      ],
+      "year": 706,
+      "period": "Tang",
+      "family": "early",
+      "author": "王仁昫"
+    },
+    {
+      "id": "wang2",
+      "title": "刊謬補缺切韻（王二）",
+      "alt": [
+        "王二",
+        "裴務齊正字本切韻"
+      ],
+      "year": 706,
+      "period": "Tang",
+      "family": "early",
+      "author": "王仁昫"
     },
     {
       "id": "wang3",
@@ -8649,6 +8704,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "qie2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2055（切二），存1,034字，載唐儀鳳二年（677）長孫訥言箋注序及陸法言《切韻》殘卷（切韻諸本輯覽）。Dunhuang manuscript S.2055 (Qie II, British Library; 1,034 entries in Suzuki's parallel edition), transmitting Lu Fayan's Qieyun with Changsun Nayan's 677 preface and glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "qie3",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2071（切三），存8,077字，為敦煌所出最完整之《切韻》箋注系寫本之一（切韻諸本輯覽）。Dunhuang manuscript S.2071 (Qie III, British Library; 8,077 entries in Suzuki's parallel edition), the most extensive surviving Dunhuang witness of the Qieyun recension.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "sunqiang-yupian",
       "cited": "yyp",
       "kind": "base",
@@ -8702,6 +8773,22 @@
       "kind": "derived",
       "sourceId": "nakada-kita-1966",
       "note": "和訓與收字亦受平安古辭書《新撰字鏡》影響（中田祝夫・北恭昭 1966）。Incorporates Japanese kun-readings and headwords from Heian Shinsen Jikyō.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wang1",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "法國國家圖書館藏敦煌寫本P.2011（王一），為王仁昫《刊謬補缺切韻》敦煌殘卷（切韻諸本輯覽）。Dunhuang manuscript P.2011 (Wang I, BnF Paris), a fragmentary witness of Wang Renxu's Kanmiu Buque Qieyun revising Lu Fayan's Qieyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wang2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "北京故宮博物院藏《刊謬補缺切韻》殘卷（王二；學界亦多歸為裴務齊正字本系，切韻諸本輯覽並列對照）。Palace Museum manuscript Wang II, a Tang Qieyun revision traditionally grouped with Wang Renxu's Kanmiu Buque Qieyun (often linked to Pei Wuqi's Zhengziben recension).",
       "tier": "bibliographic"
     },
     {
