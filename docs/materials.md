@@ -21,7 +21,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [Unihan 18.0.0](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip), SHA-256 `4c93ea9c…d43e` | readings, shape codes, dictionary positions, encodings, variant relations, the one-line gloss, ordering | Unicode License v3 |
 | [漢字音典 MCPDict](https://github.com/osfans/MCPDict) release 20261104, APK SHA-256 `1b562a6e…ccb0`, with [音典](https://nk2028.shn.hk/yindian/) by nk2028 | 3,314 varieties' readings: historical, dialect, foreign, opera | Repository MIT. Its README asks to be told of copyright concerns and states no terms for the tables; each variety's own source is shown on its page |
 | [Từ điển chữ Nôm Tày](https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en), Hoàng Triều Ân (ed.), Dương Nhật Thanh and Hoàng Tuấn Nam, Nhà Xuất Bản Khoa học Xã hội, 2003, digitized by the Vietnamese Nôm Preservation Foundation; retrieved 2026-11-17 | 2,774 headwords with their Quốc Ngữ readings, definitions and example lines | © 2001–2026 VNPF. Non-commercial public use with attribution and a link; commercial use needs the Foundation's permission |
-| [教育部《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw/), [KipSutianData.json](https://chhoetaigi.github.io/KipSutianDataMirror/public/20261019-0109/bunji/KipSutianData.json) 20261019-0109, SHA-256 `2d4aa6db…6af3`, via ChhoeTaigi KipSutianDataMirror | 999 替 headwords: each 訓用 character, its reading, 異用字 and first gloss | CC BY-ND 3.0 TW; the rows are shown as the dictionary prints them |
+| [教育部《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw/), [KipSutianData.json](https://chhoetaigi.github.io/KipSutianDataMirror/public/20261019-0109/bunji/KipSutianData.json) 20261019-0109, SHA-256 `2d4aa6db…6af3`, via ChhoeTaigi KipSutianDataMirror | 999 entries marked 替 across 914 headwords, with readings, 異用字 and first glosses | CC BY-ND 3.0 TW; the rows are shown as the dictionary prints them |
 | [TshetUinh.js](https://github.com/nk2028/tshet-uinh-js) 0.15.4 and [tshet-uinh-examples](https://github.com/nk2028/tshet-uinh-examples) 20260629.0.1 by nk2028, over [tshet-uinh-data](https://github.com/nk2028/tshet-uinh-data) | Guangyun positions and fanqie, and romanizations and reconstructions computed from them | MIT; data CC0-1.0 |
 | [葦手入力](https://ashide.otodo.net/) version 5, 中山春明, 2021-12-10 | kana shape codes | None stated for version 5; the [2018 repository](https://github.com/haruakira/Ashide) is GPL-3.0 |
 | [cin-tables](https://github.com/chinese-opendesktop/cin-tables) | 106 `.cin` tables | Per file; the header line is shown on each method's page. Repository CC0-1.0 |
@@ -60,7 +60,18 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | BabelStone Han PUA 1.472, Andrew West | glyphs for the numbered components IDS.TXT leaves without a fragment, cut to `app/public/fonts/IDSNumbered.woff2` | Arphic Public License, `LICENSE-BabelStoneHanPUA.txt` |
 | [han-compose](https://github.com/mkpoli/han-compose), MIT; outlines from Noto Sans CJK JP and Plangothic (SIL OFL 1.1), with KanjiVG-assisted cuts (CC BY-SA 3.0) | draws an IDS as sans-serif outlines; the three composed CNS rows in `app/public/fonts/cns-composed.woff2` | MIT code; the drawn glyphs carry the fonts' OFL and, for KanjiVG cuts, CC BY-SA 3.0 |
 
-The 訓讀 page takes the dictionary's 替 headwords. Its 編輯體例 calls a 替代字 a character that is not the 本字 and lends its shape or sound to the word; the 用字原則 divides these into 訓用字, borrowed for meaning, and 俗字 such as 借音字. The page keeps the reading and first gloss of each entry and lists the entry's 異用字 beside them, so the list is the dictionary's 替代字 selection and includes some 借音 alongside the 訓用.
+**訓讀**
+
+The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip/hanji-iongji-guantsik/) distinguishes 訓用字 from other uses of 替, including sound loans. It calls 人 *lâng* a 訓用字 and suggests 農 or 儂 as its 本字. For 田 *tshân* it gives 塍 as the original and calls 田 a substitute. The more specific classification as 訓用 remains a proposal.
+
+| Reading | Evidence and limits |
+| --- | --- |
+| 人 *nang5*, *nang7* | [潮州母语, 人](https://www.mogher.com/%E4%BA%BA) marks both readings 訓 and gives 侬 as the original. The examples retain the online dictionary’s ～ for the headword. |
+| 田 *tshân* | [NGWU YOH, 2026-12-06](https://matrix.to/#/!p6_lnZVhtbE6MQBaiOiuhmjRffza6M-b0s6khTG5Qog/$kStVpQYZ_TO_JD6MHSoheUK8Mm7-PGGKwA4_OKkDrK4) proposed the place names 莆田 and 大田. [台字田, chhân](https://ji.taioan.org/chhoe/?tab=gisu&x=tshan5) records both in Pe̍h-ōe-jī and notes variation. The historical analysis remains uncertain. |
+| 濁 *lô* | [Education Ministry, 濁水溪](https://sutian.moe.edu.tw/zh-hant/su/21447/) records the pronunciation. [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed its inclusion. |
+| 怹 *in* | [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed 怹 as the headword. The [Ministry entry](https://sutian.moe.edu.tw/zh-hant/su/13567/) lists 怹 as an alternative spelling of 𪜶. |
+
+Online entries consulted 2026-12-15. The Guangyun position belongs to the written headword. A separate position for a dialect reading requires its own evidence.
 
 The 構字式 converter (`src/legacy.js`) reads the thirteen symbols and writes IDS; a shape marker yields
 its parts joined by `·`, since the writing order it records does not give their arrangement. The font

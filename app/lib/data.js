@@ -1,6 +1,7 @@
 // The static files, each fetched once when first needed. Gzip is undone here, since the hosting
 // serves the .gz files as they are.
 import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
+import { createVariantStore } from 'han-variants'
 import { charShardKey } from '../../src/dictionary-trace.js'
 import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
@@ -163,6 +164,34 @@ let variants = null
 export const loadVariants = priority => (variants ??= readGz('variants.json.gz', priority).then(body => body
   ? JSON.parse(body)
   : { sources: [], component: {}, character: {} }).catch(error => { variants = null; throw error }))
+
+const hanVariantStore = createVariantStore(async block => {
+  try {
+    const response = await fetch(`/data/variants/${block}.tsv`)
+    if (response.status === 404 || !response.ok) {
+      await response.body?.cancel().catch(() => {})
+      return null
+    }
+    const contentType = (response.headers.get('content-type') ?? '').toLowerCase()
+    if (contentType.includes('text/html')) {
+      await response.body?.cancel().catch(() => {})
+      return null
+    }
+    return await response.text()
+  } catch {
+    return null
+  }
+})
+
+/** Attributed 異體字 links from `han-variants` (Unihan, CJKVI, yitizi, OpenCC, Wikidata, MJ, HNG, RCC). @param {string} char */
+export async function loadHanVariants(char) {
+  if ([...char].length !== 1) return []
+  try {
+    return (await hanVariantStore.lookup(char, { writtenOnly: true })).links
+  } catch {
+    return []
+  }
+}
 
 /** @typedef {{ rank: number, strokes: number, radical: string }} CharRow */
 /** @type {Promise<Map<string, CharRow>> | null} */

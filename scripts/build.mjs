@@ -14,7 +14,7 @@
 //                    and hentaigana and Nushu 70. The position is 1 for the commonest character of the
 //                    classical-text frequency table and 99999 for one it lacks.
 //   methods.json     what the above were made from
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { charBucket, codeBucket, fold, inScope, isHan, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
@@ -170,6 +170,12 @@ for (const [run, chars] of shapes) {
 }
 for (const [bucket, rows] of shapeFiles) writeFileSync(join(OUT, 'g', `${bucket}.gz`), gz(rows.join('\n')))
 writeFileSync(join(OUT, 'variants.json.gz'), gz(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8')))
+const hanVariantBlocks = join(import.meta.dirname, '..', 'node_modules', 'han-variants', 'data', 'blocks')
+if (existsSync(hanVariantBlocks)) {
+  const dest = join(OUT, 'variants')
+  rmSync(dest, { recursive: true, force: true })
+  cpSync(hanVariantBlocks, dest, { recursive: true })
+}
 
 // Modern kana come among the commonest characters, and hentaigana, Nüshu and Small Seal after every block of Han.
 const derivedRows = [...derived].map(char => [char, (/[\u3040-\u30FF]/.test(char) ? 5 : 70) * 1e7, 0, ''])

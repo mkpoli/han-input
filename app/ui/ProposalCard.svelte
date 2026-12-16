@@ -1,4 +1,6 @@
 <script>
+  import Wiki from './Wiki.svelte'
+  import { cardRoom } from '../lib/wiki.svelte.js'
   // One printed proposal record: the glyph as the document shows it, the source or serial code it is
   // named by, and where the document states it. Many of these characters were never encoded.
   import { ui, choose, hideSheet } from '../lib/ui.svelte.js'
@@ -7,12 +9,15 @@
   import { loadCharsets } from '../lib/charsets.js'
   import SourceCode from './SourceCode.svelte'
   import RecordGlyph from './RecordGlyph.svelte'
+  import RccRoles from './RccRoles.svelte'
   import RccGlyph from './RccGlyph.svelte'
   import RccTiles from './RccTiles.svelte'
   import { convertArithmetic } from '../../src/arithmetic.js'
   import { glyphIds, sourceOf } from '../lib/glyph-ids.js'
   import { isIdsSequence, matchRccByCode, matchRccByIdsList, rccEntryUrl, rccSearchUrl } from '../lib/rcc.js'
   import { findCharsetsForRccEntry, rccMediaUrl } from '../lib/rcc-data.js'
+  import { plannedBlockOf } from '../lib/blocks.js'
+  const room = $derived(cardRoom())
 
   const held = $derived(ui.record)
   const record = $derived(held?.record ?? null)
@@ -21,6 +26,21 @@
   const code = $derived(record ? record.source ?? record.serial ?? '' : '')
   /** @param {string | undefined} scalar */
   const charOf = scalar => scalar ? String.fromCodePoint(parseInt(scalar.slice(2), 16)) : ''
+  const wikiFields = $derived.by(() => {
+    /** @type {[string,string][]} */
+    const fields = []
+    if (!record) return fields
+    for (const [key, value] of Object.entries({
+      'proposal.composition':record.composition, 'proposal.unifiedWith':record.unifiedWith,
+      'proposal.common':record.common, 'proposal.similar':record.similarUnicode,
+      'proposal.radical':record.workbook?.radical || rccEntry?.radical,
+      'proposal.strokes':record.workbook?.strokes || rccEntry?.strokes,
+      'proposal.zhuyin':record.workbook?.zhuyin?.join(' · '), 'proposal.idsMachine':record.workbook?.idsMachine,
+      'card.writing':record.workbook?.ids || rccEntry?.ids, 'hun.gloss':rccEntry?.meanings.join(' · '),
+      'hun.sourceLabel':document?.title,
+    })) if (value) fields.push([t(key), String(value)])
+    return fields
+  })
   const mapped = $derived(charOf(record?.mappedUnicode))
   const similar = $derived(charOf(record?.similarUnicode))
   // CBETA writes its formulas in the general arithmetic notation; one that does not parse shows alone.
@@ -109,6 +129,7 @@
         {/if}
       </div>
     </header>
+    {#if room}<Wiki {room} fields={wikiFields} title={code || record.ids || record.key || document.id} />{/if}
     {#if rccEntry?.coverKey && (rccEntry.ids || rccEntry.mappedChar)}
       <figure class="rcc-photo">
         <img src={rccMediaUrl(rccEntry.coverKey)} alt={t('rcc.entryLabel', { code: rccEntry.code })} loading="lazy" decoding="async" />
@@ -130,6 +151,7 @@
     {#if rccEntry?.ids}
       <p class="related"><span class="ui-hint">IDS</span> <span class="formula" lang="und-Hani">{rccEntry.allIds.join(' · ')}</span></p>
     {/if}
+    {#if rccEntry?.composition}<RccRoles composition={rccEntry.composition} />{/if}
     {#if rccEntry && (rccEntry.radical || rccEntry.strokes !== null)}
       <dl class="notes">
         {#if rccEntry.radical}<div><dt class="ui-hint">{t('proposal.radical')}</dt><dd lang="und-Hani">{rccEntry.radical}</dd></div>{/if}
@@ -147,8 +169,9 @@
         <h3 class="ui-label">{t('rcc.charsets')} <span class="ui-count">{includedCharsets.length}</span></h3>
         <div class="links">
           {#each includedCharsets as item (item.id)}
+            {@const planned = plannedBlockOf(item.id)}
             <a href={link('', { set: item.id })} title={nameOf(item.names)} onclick={event => openCharset(event, item.id)}>
-              {item.label}{#if item.code}{' '}<span class="ui-mono ui-hint">{item.code}</span>{/if}
+              {item.label}{#if planned}{' '}<span class="ui-hint" title={t(planned.hint)}>{t(planned.key)}</span>{/if}{#if item.code}{' '}<span class="ui-mono ui-hint">{item.code}</span>{/if}
             </a>
           {/each}
         </div>

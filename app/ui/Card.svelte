@@ -1,9 +1,11 @@
 <script>
+  import Wiki from './Wiki.svelte'
+  import { cardRoom } from '../lib/wiki.svelte.js'
   // What a character is called: its code in every method, then the sites that say more. Definitions
   // live with those sites, so the card carries one line of gloss and no entry. On the dialect page it
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
   import { tick } from 'svelte'
-  import { codesOf, descriptionsOf, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
+  import { codesOf, descriptionsOf, loadHanVariants, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
@@ -20,10 +22,12 @@
   import SealCuts from './SealCuts.svelte'
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
+  import { HUES } from '../lib/dialects.js'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
-  import { characterVariants } from '../../src/variants.js'
+  import { characterVariants, mergeHanVariants } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
+  const room = $derived(cardRoom())
 
   const char = $derived(route.c)
   const lxgwSeal = $derived(char ? hasLxgwSeal(char) : false)
@@ -140,12 +144,18 @@
   $effect(() => {
     const at = char
     openBranches = new Set()
+    codes = new Map()
+    writings = []
+    variants = []
+    readings = []
     if (!at) return
     loadVarieties('low').then(list => { if (at === char) varieties = list })
     codesOf(at).then(found => { if (at === char) codes = found })
     readingsOf(at).then(found => { if (at === char) readings = found })
     descriptionsOf(at).then(found => { if (at === char) writings = found })
-    loadVariants('low').then(found => { if (at === char) variants = characterVariants(at, found) }).catch(() => {})
+    Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), loadHanVariants(at)]).then(([found, hanLinks]) => {
+      if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+    }).catch(() => {})
   })
   $effect(() => {
     const at = char
@@ -180,6 +190,19 @@
     family,
     rows: methods.filter(method => method.family === family && codes.has(method.id)).map(method => ({ method, codes: codes.get(method.id) ?? [] })),
   })).filter(group => group.rows.length))
+  const wikiFields = $derived.by(() => {
+    /** @type {[string,string][]} */
+    const fields = []
+    if (gloss) fields.push([t('hun.gloss'),gloss])
+    for (const row of writings) fields.push([t('card.writing'), row.notation])
+    for (const row of variants) fields.push([t('variant.relation.' + row.relation), row.char])
+    for (const group of families) {
+      for (const row of group.rows) fields.push([nameOf(row.method.names), row.codes.join(' · ')])
+    }
+    const names = new Map(varieties.map(v => [v.n, v.name]))
+    for (const row of readings) fields.push([names.get(row.n) || String(row.n), row.forms.join(' · ')])
+    return fields
+  })
 </script>
 
 {#snippet draw(/** @type {import('../lib/notation.js').Piece[]} */ list)}
@@ -218,16 +241,34 @@
       {/if}
       <div class="facts">
         <button class="cp ui-mono" type="button" title={t('card.copyCodePoint')} onclick={() => copy(cp)}>{cp}</button>
-        {#if gloss}<p class="gloss">{gloss}</p>{/if}
+        {#if gloss && route.page !== 'hun'}<p class="gloss">{gloss}</p>{/if}
         <div class="acts">
           <button class="ui-button" data-variant="primary" data-size="sm" type="button" onclick={() => put(char)}>{t('card.add')}</button>
           <button class="ui-button" data-size="sm" type="button" onclick={() => copy(char)}>{t('common.copy')}</button>
         </div>
       </div>
     </header>
+    {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
-    {#if route.page === 'dialects'}<DialectRows entryKey={char} />{/if}
-    {#if route.page === 'hun'}<HunRows {char} />{/if}
+    {#if route.page === 'dialects' || Object.hasOwn(HUES,route.set)}<DialectRows entryKey={char} />{/if}
+    {#if route.page === 'hun'}
+      <HunRows {char} positions={codes.get('guangyun-place') ?? []} />
+      {#key char}
+        <details class="supplement">
+          <summary class="ui-label">{t('card.more')}</summary>
+          <div>
+            {#if gloss}<p class="gloss">{gloss}</p>{/if}
+            {@render supplement()}
+          </div>
+        </details>
+      {/key}
+    {:else}
+      {@render supplement()}
+    {/if}
+  </article>
+{/if}
+
+{#snippet supplement()}
     {#if isSmallSeal(char)}<SealCuts {char} />{/if}
 
     {#if slotReadings.length}
@@ -297,7 +338,7 @@
     {/if}
 
     <section class="more">
-      <h3 class="ui-label">{t('card.more')}</h3>
+      {#if route.page !== 'hun'}<h3 class="ui-label">{t('card.more')}</h3>{/if}
       <div class="links">
         {#if isHan(char)}
           <a href={link('dictionaries', { q: char, c: char })} onclick={event => openTrace(event, char)}>{t('dictionaries.traceLink')}</a>
@@ -365,10 +406,11 @@
         </dl>
       </section>
     {/each}
-  </article>
-{/if}
+{/snippet}
 
 <style>
+  .supplement summary{cursor:pointer}
+  .supplement>div{display:grid;gap:var(--ui-space-xl);margin-block-start:var(--ui-space-md)}
   .blank{display:grid;gap:var(--ui-space-sm);padding:var(--ui-space-4xl) var(--ui-space-2xl);text-align:center;color:var(--ui-color-ink-soft)}
   .blank-glyph{font-size:72px;line-height:1;color:var(--ui-color-border-strong)}
   .record{display:grid;gap:var(--ui-space-xl);padding:var(--ui-space-xl)}

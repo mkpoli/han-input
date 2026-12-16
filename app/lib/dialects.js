@@ -2,20 +2,17 @@
 // and the source rows behind each use. The sets come from the catalogue; the rows from the same build.
 import { loadCharsets } from './charsets.js'
 
-export const DIALECT_GROUP = 'Dialect characters'
+import { dialectHues } from '../../src/wiki.js'
+import { isHan } from '../../src/fold.js'
 
-/** One hue per doculect, used for its chip, its dot and its tag. */
-export const HUES = /** @type {Record<string, number>} */ ({
-  dialect_guan: 250, dialect_jin: 55, dialect_wu: 150, dialect_hui: 95, dialect_gan: 30, dialect_xiang: 0,
-  dialect_hakka: 120, dialect_yue: 20, dialect_min: 200, dialect_min_dong: 225, dialect_min_nan: 180,
-  dialect_ping: 75, dialect_kokuji: 330, dialect_gukja: 290,
-})
+export const DIALECT_GROUP = 'Dialect characters'
+export const HUES = dialectHues
 
 /** 閩語 holds every Min row; a row it shares with 閩東語 or 閩南語 is one doculect's, not two. */
 const MIN = 'dialect_min'
 const MIN_PARTS = ['dialect_min_dong', 'dialect_min_nan']
 
-/** @typedef {{ char: string, ids?: string, sets: string[], def?: string, readings?: [string, string][], note?: string }} DialectRow */
+/** @typedef {{ char: string, ids?: string, sets: string[], def?: string, readings?: [string, string][], note?: string, source?:string, id?:string, original?: DialectRow }} DialectRow */
 /** @typedef {{ key: string, char: string, sets: string[], doculects: number, rows: DialectRow[] }} DialectEntry */
 /** @typedef {{ sets: import('./charsets.js').Charset[], entries: DialectEntry[], byKey: Map<string, DialectEntry> }} Dialects */
 
@@ -54,13 +51,30 @@ let pending = null
 export function loadDialects() {
   return pending ??= Promise.all([
     loadCharsets(),
-    fetch('/charsets/dialect_rows.json').then(response => {
+    fetch('/charsets/dialect_rows.json', { cache:'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Dialect rows unavailable')
       return response.json()
     }),
   ]).then(([catalogue, rows]) => {
-    if (!Array.isArray(rows)) throw new Error('Invalid dialect rows')
+    if (!Array.isArray(rows) || rows.some(row => !row.id)) throw new Error('Invalid dialect rows')
     return groupDialects(catalogue.filter(set => set.group === DIALECT_GROUP), rows)
   }).catch(error => { pending = null; throw error })
 }
 
+
+/** @param {Dialects} data @param {import('../../src/wiki.js').Revision[]} revisions */
+export function withUsages(data, revisions) {
+  const edits = revisions.filter(row => row.data.kind === 'dialect' && row.action !== 'suggest' && row.action !== 'remove')
+  if (!edits.length) return data
+  const source = data.entries.flatMap(entry => entry.rows)
+  const rows = new Map(source.map(row => [row.id, row]))
+  for (const {id, data:usage} of edits) {
+    if (usage.kind !== 'dialect') continue
+    if (id.startsWith('row-') && !rows.has(id)) continue
+    const {key, sets, readings, def, note, source} = usage
+    const char = isHan(key) ? key : ''
+    const original = rows.get(id)
+    rows.set(id, {id, char, ids:char ? (original?.char === char ? original.ids : undefined) : key, sets, readings, def, note, source, original})
+  }
+  return groupDialects(data.sets, [...rows.values()])
+}

@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // Every variety in 漢字音典, grouped by the atlas's classification.
   import { loadVarieties } from '../lib/data.js'
   import { varietyTree } from '../lib/classification.js'
@@ -15,7 +16,10 @@
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('readings.title')} <span class="ui-count">{varieties.length.toLocaleString()}</span></h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('readings.title')} <span class="ui-count">{varieties.length.toLocaleString()}</span></h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('readings.intro')}</p>
   </header>
   <input class="ui-input" type="search" data-primary bind:value={filter} placeholder={t('readings.filter')} aria-label={t('readings.filter')}>

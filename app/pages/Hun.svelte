@@ -1,89 +1,169 @@
 <script>
-  // Every character the Ministry of Education dictionary marks 替, one tile each, with the first
-  // reading under it. The card lists every reading of the character and the characters recorded
-  // beside each one.
+  import Wiki from '../ui/Wiki.svelte'
+  import { onMount } from 'svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
-  import { choose, put } from '../lib/ui.svelte.js'
-  import { loadHun } from '../lib/hun.js'
+  import { open, route, setQuery } from '../lib/route.svelte.js'
+  import { say } from '../lib/clip.svelte.js'
+  import { choose, put, ui } from '../lib/ui.svelte.js'
+  import { searchHun, sharedDraft } from '../lib/hun.js'
+  import { editHun, hun, hunIndex, refreshDrafts, startHun } from '../lib/hun.svelte.js'
+  import { canGoBackDetail } from '../lib/scroll.js'
+  import { isHan } from '../../src/fold.js'
   import { gridNavigation } from '../ui/grid.js'
   import GridRows from '../ui/GridRows.svelte'
+  import HunEditor from '../ui/HunEditor.svelte'
 
-  const PAGE = 480
-  let data = $state(/** @type {import('../lib/hun.js').Hun | null} */ (null))
-  let failed = $state(false)
-  let retry = $state(0)
-  let withBenzi = $state(false)
-  let limit = $state(PAGE)
-  /** @type {HTMLDivElement | null} */
-  let grid = $state(null)
+  const PAGE = 120
+  let dialect = $state('')
+  let withOtherForms = $state(false)
+  let readingLimit = $state(PAGE)
+  let referenceLimit = $state(PAGE)
+
+  function resetLimits() {
+    readingLimit = PAGE
+    referenceLimit = PAGE
+  }
+
+  let grid = $state(/** @type {HTMLDivElement | null} */ (null))
+  let references = $state(/** @type {HTMLDivElement | null} */ (null))
+
+  let pendingLink = $state('')
+  function readLink() {
+    if (!location.hash.startsWith('#draft=')) return
+    pendingLink = location.hash
+    history.replaceState(history.state, '', location.pathname + location.search)
+  }
 
   $effect(() => {
-    void retry
-    let active = true
-    failed = false
-    loadHun().then(loaded => { if (active) data = loaded }).catch(() => { if (active) failed = true })
-    return () => { active = false }
+    if (!pendingLink || !hun.data || hun.editor) return
+    const draft = sharedDraft(pendingLink, hun.data)
+    pendingLink = ''
+    if (!draft) { say(t('hun.invalidLink')); return }
+    hun.shared = true
+    hun.editor = draft
   })
 
-  const needle = $derived(route.q.trim().toLowerCase())
-  const list = $derived((data?.entries ?? []).filter(entry =>
-    (!withBenzi || entry.rows.some(row => row.benzi.length))
-    && (!needle || entry.char.includes(needle) || entry.rows.some(row =>
-      row.reading.toLowerCase().includes(needle) || row.gloss.toLowerCase().includes(needle) || row.benzi.some(char => char.includes(needle)))),
-  ))
-  const shown = $derived(list.slice(0, limit))
-  const readings = $derived(list.reduce((count, entry) => count + entry.rows.length, 0))
+  onMount(() => {
+    readLink()
+    if (route.c && canGoBackDetail() && matchMedia('(max-width: 900px)').matches) ui.sheet = true
+    void startHun()
+    return () => { hun.editor = null; hun.shared = false; hun.draftsOnly = false }
+  })
 
-  /** @param {import('../lib/hun.js').HunEntry} entry */
-  const pick = entry => choose(entry.char)
-  /** @param {import('../lib/hun.js').HunEntry} entry */
-  const current = entry => route.c === entry.char
+  const index = $derived(hunIndex())
+  const dialects = $derived([...new Set([...index.readings, ...index.other].map(row => row.dialect))])
+  const selected = $derived(dialects.includes(dialect) ? dialect : '')
+  const entries = $derived(searchHun(index.readings, route.q, selected, withOtherForms))
+  const other = $derived(searchHun(index.other, route.q, selected, withOtherForms))
+  const source = $derived(hun.data?.source)
+
+  /** @param {boolean} draftsOnly */
+  function selectView(draftsOnly) {
+    if (hun.draftsOnly === draftsOnly) return
+    hun.draftsOnly = draftsOnly
+    resetLimits()
+  }
+
+  /** @param {string} char @param {boolean} draft */
+  function saved(char, draft) {
+    hun.draftsOnly = draft
+    dialect = ''
+    withOtherForms = false
+    resetLimits()
+    if (!entries.some(entry => entry.char === char)) setQuery(char)
+    if (ui.sheet) open(char, { replace: true })
+    else choose(char)
+  }
 </script>
 
+<svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('hun.title')}</h1>
-    <p class="ui-page-intro">{t('hun.intro')}</p>
-    {#if data}
-      <p class="ui-hint source">{t('hun.sourceLabel')} <a href={data.source.site} target="_blank" rel="noopener noreferrer">{data.source.name}</a> · <a href={data.source.licenceUrl} target="_blank" rel="noopener noreferrer">{data.source.licence}</a></p>
-    {/if}
-  </header>
-
-  {#if failed}
-    <p class="ui-hint">{t('hun.failed')} <button class="ui-button" data-size="sm" type="button" onclick={() => { retry++ }}>{t('hun.retry')}</button></p>
-  {:else if data}
     <div class="controls">
-      <input class="ui-input search" data-primary type="search" value={route.q} oninput={event => { setQuery(event.currentTarget.value); limit = PAGE }} placeholder={t('hun.search')} aria-label={t('hun.search')} autocomplete="off" />
-      <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withBenzi} onchange={() => { limit = PAGE }} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
+      <h1 class="ui-page-title">{t('hun.title')}</h1>
+      <Wiki />
+      <button type="button" class="ui-button" disabled={!source} data-variant="primary" onclick={() => editHun(isHan(route.q.trim()) ? route.q.trim() : '')}>＋ {t('hun.add')}</button>
     </div>
-
-    <section class="ui-section">
-      <h2 class="ui-label">{t('hun.count', { chars: list.length, readings })}</h2>
-      {#if list.length}
-        <div class="ui-tiles" style:--ui-tile-size="76px" role="grid" aria-label={t('hun.title')} bind:this={grid} use:gridNavigation>
-          <GridRows {grid} items={shown}>
-            {#snippet children(/** @type {import('../lib/hun.js').HunEntry} */ entry, index)}
-              <button class="ui-tile" type="button" tabindex={index === 0 ? 0 : -1} aria-current={current(entry) ? 'true' : undefined}
-                title={`${entry.char} · ${entry.rows.map(row => row.reading).join(' / ')}`}
-                onclick={() => pick(entry)} ondblclick={() => put(entry.char)}>
+  </header>
+  {#if hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
+  {#if hun.failed}
+    <p class="ui-hint">{t('hun.failed')} <button type="button" class="ui-button" data-size="sm" onclick={startHun}>{t('hun.retry')}</button></p>
+  {:else if source}
+    <div class="controls">
+      <input class="ui-input search" data-primary type="search" value={route.q} oninput={event => { setQuery(event.currentTarget.value); resetLimits() }} placeholder={t('hun.search')} aria-label={t('hun.search')} autocomplete="off" />
+      <select class="ui-select" aria-label={t('hun.dialect')} value={selected} onchange={event => { dialect = event.currentTarget.value; resetLimits() }}>
+        <option value="">{t('hun.all')}</option>
+        {#each dialects as name}<option>{name}</option>{/each}
+      </select>
+      <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={withOtherForms} onchange={resetLimits} /><span class="ui-check-text">{t('hun.withBenzi')}</span></label>
+      {#if hun.drafts.length || hun.draftsOnly}
+        <div class="versions">
+          <button type="button" class="ui-button" aria-pressed={!hun.draftsOnly} onclick={() => selectView(false)}>{t('wiki.latest')}</button>
+          <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
+        </div>
+      {/if}
+    </div>
+    {#if entries.length}
+      <section class="ui-section">
+        <h2 class="ui-label">{t('hun.count', { chars: entries.length, readings: entries.reduce((count, entry) => count + entry.rows.length, 0) })}</h2>
+        <div class="ui-tiles" style:--ui-tile-size="160px" role="grid" aria-label={t('hun.title')} bind:this={grid} use:gridNavigation>
+          <GridRows {grid} items={entries.slice(0, readingLimit)}>
+            {#snippet children(/** @type {import('../lib/hun.js').Headword} */ entry, index)}
+              <button type="button" class="ui-tile headword" tabindex={index === 0 ? 0 : -1} aria-current={route.c === entry.char ? 'true' : undefined}
+                onclick={() => choose(entry.char)} ondblclick={() => put(entry.char)}>
+                <span class="ui-script glyph" lang="und-Hani">{entry.char}</span>
+                <span class="readings">
+                  {#each entry.rows as row}
+                    <span><b class="ui-mono">{row.reading}</b> {row.dialect}</span>
+                  {/each}
+                  {#if entry.rows.some(row => row.draft)}<small>{t('hun.draft')}</small>
+                  {:else if entry.rows.some(row => row.community)}<small>{t('wiki.community')}</small>
+                  {/if}
+                  {#if entry.rows.some(row => row.proposed)}<small>{t('hun.proposed')}</small>{/if}
+                </span>
+              </button>
+            {/snippet}
+          </GridRows>
+        </div>
+        {#if entries.length > readingLimit}<button type="button" class="ui-button" onclick={() => { readingLimit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, entries.length - readingLimit) })}</button>{/if}
+      </section>
+    {:else if !other.length}
+      <p class="ui-hint">{t('hun.none')}</p>
+    {/if}
+    {#if other.length}
+      <section class="ui-section">
+        <div class="ui-section-head">
+          <h2 class="ui-label">{t('hun.unclassified')} · {other.length}</h2>
+          <span class="ui-hint"><a href={source.site} target="_blank" rel="noopener noreferrer">{source.name}</a> · <a href={source.licenceUrl} target="_blank" rel="noopener noreferrer">{source.licence}</a></span>
+        </div>
+        <div class="ui-tiles" style:--ui-tile-size="76px" role="grid" aria-label={t('hun.unclassified')} bind:this={references} use:gridNavigation>
+          <GridRows grid={references} items={other.slice(0, referenceLimit)}>
+            {#snippet children(/** @type {import('../lib/hun.js').Headword} */ entry, index)}
+              <button type="button" class="ui-tile" tabindex={index === 0 ? 0 : -1} aria-current={route.c === entry.char ? 'true' : undefined}
+                title={entry.rows.map(row => row.reading).join(' / ')}
+                onclick={() => choose(entry.char)} ondblclick={() => put(entry.char)}>
                 <span class="ui-tile-glyph ui-script" lang="und-Hani">{entry.char}</span>
                 <span class="ui-tile-note ui-mono">{entry.rows[0].reading}</span>
               </button>
             {/snippet}
           </GridRows>
         </div>
-        {#if list.length > limit}<button class="ui-button more" type="button" onclick={() => { limit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, list.length - limit) })}</button>{/if}
-      {:else}
-        <p class="ui-hint">{t('hun.none')}</p>
-      {/if}
-    </section>
+        {#if other.length > referenceLimit}<button type="button" class="ui-button" onclick={() => { referenceLimit += PAGE }}>{t('hun.more', { count: Math.min(PAGE, other.length - referenceLimit) })}</button>{/if}
+      </section>
+    {/if}
   {/if}
 </div>
+{#if hun.editor}<HunEditor row={hun.editor} {saved} />{/if}
 
 <style>
-  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm) var(--ui-space-xl);margin-block-end:var(--ui-space-xl)}
-  .search{flex:1 1 260px;min-inline-size:0}
-  .source{margin-block-start:var(--ui-space-sm)}
-  .more{margin-block-start:var(--ui-space-md)}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .versions{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
+  .versions [aria-pressed="true"]{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
+  .search{flex:1 1 220px}
+  select{inline-size:auto;max-inline-size:100%}
+  .headword{display:flex;aspect-ratio:auto;padding:var(--ui-space-md);gap:var(--ui-space-md);text-align:start}
+  .glyph{font-size:2.25rem;line-height:1.2}
+  .readings{display:grid;gap:3px;color:var(--ui-color-ink-soft);font-size:var(--ui-text-xs);overflow-wrap:anywhere}
+  .readings b{color:var(--ui-color-ink);font-size:var(--ui-text-sm);font-weight:var(--ui-weight-medium)}
+  small{color:var(--ui-color-accent);font-size:var(--ui-text-xs)}
 </style>

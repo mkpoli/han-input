@@ -7394,5 +7394,1514 @@
       "note": "From Korean Wikipedia’s 국자의 음역자와 구결자."
     },
     "columns": 10
+  },
+  {
+    "id": "ed_dainam_quac_am_tu_vi",
+    "group": "Dictionary editions",
+    "workId": "dainam",
+    "editionId": "dainam-quac-am-tu-vi",
+    "family": "vn-dict",
+    "label": "大南國音字彙（西貢鉛印本（1895–1896））",
+    "names": {
+      "en": "大南國音字彙 (西貢鉛印本（1895–1896）)",
+      "zh": "大南國音字彙（西貢鉛印本（1895–1896））",
+      "hans": "大南国音字汇（西贡铅印本（1895–1896））",
+      "ja": "大南國音字彙（西貢鉛印本（1895–1896））",
+      "ko": "大南國音字彙（西貢鉛印本（1895–1896））"
+    },
+    "chars": 4143,
+    "total": 6506,
+    "encoded": 4143,
+    "unencoded": 0,
+    "codes": "/charsets/ed_dainam_quac_am_tu_vi.codes.tsv",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=dainam",
+      "licence": "PD",
+      "sha256": "81fc6a2960e4626773bf2bb63d67e1a9311fd62df20a5814a83131ff3bfc1d8c"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_ganlu_zishu_ndl",
+    "group": "Dictionary editions",
+    "workId": "ganlu-zishu",
+    "editionId": "ganlu-zishu-ndl",
+    "family": "orthography",
+    "label": "干祿字書（刻本（日本國會））",
+    "names": {
+      "en": "干祿字書 (刻本（日本國會）)",
+      "zh": "干祿字書（刻本（日本國會））",
+      "hans": "干禄字书（刻本（日本国会））",
+      "ja": "干祿字書（刻本（日本國會））",
+      "ko": "干祿字書（刻本（日本國會））"
+    },
+    "chars": 462,
+    "total": 493,
+    "encoded": 462,
+    "unencoded": 0,
+    "codes": "/charsets/ed_ganlu_zishu_ndl.codes.tsv",
+    "source": {
+      "name": "国立国会図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=ganlu-zishu",
+      "licence": "PD",
+      "sha256": "c6fecff24d0d08bf6c5731b544dbc8aeae5ba89ae69fe6d6133ab7b32b7883d2"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_chongxiu",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-chongxiu",
+    "family": "rhyme",
+    "label": "廣韻（大宋重修廣韻（四庫全書本））",
+    "names": {
+      "en": "廣韻 (大宋重修廣韻（四庫全書本）)",
+      "zh": "廣韻（大宋重修廣韻（四庫全書本））",
+      "hans": "广韵（大宋重修广韵（四库全书本））",
+      "ja": "廣韻（大宋重修廣韻（四庫全書本））",
+      "ko": "廣韻（大宋重修廣韻（四庫全書本））"
+    },
+    "chars": 17685,
+    "total": 22390,
+    "encoded": 17685,
+    "unencoded": 1,
+    "codes": "/charsets/ed_guangyun_chongxiu.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_guangyun_chongxiu.ids.json",
+      "count": 1,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "Wikimedia Commons 影印本",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PD",
+      "sha256": "7259f48bd19facd8050143d9acfb3cb44fde25e5e9d8d4a25530a985239a327b"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_ioc",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-ioc",
+    "family": "rhyme",
+    "label": "廣韻（張氏澤存堂本（東大倉石文庫））",
+    "names": {
+      "en": "廣韻 (張氏澤存堂本（東大倉石文庫）)",
+      "zh": "廣韻（張氏澤存堂本（東大倉石文庫））",
+      "hans": "广韵（张氏泽存堂本（东大仓石文库））",
+      "ja": "廣韻（張氏澤存堂本（東大倉石文庫））",
+      "ko": "廣韻（張氏澤存堂本（東大倉石文庫））"
+    },
+    "chars": 2344,
+    "total": 2526,
+    "encoded": 2344,
+    "unencoded": 0,
+    "codes": "/charsets/ed_guangyun_ioc.codes.tsv",
+    "source": {
+      "name": "東京大學東洋文化研究所",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PD",
+      "sha256": "b29b63b7de32de57d3c07c7364a9908c4b6a61bd3a5ad62445464955d7861ce3"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_jusong",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-jusong",
+    "family": "rhyme",
+    "label": "廣韻（鉅宋廣韻 宋乾道五年刻本（上圖・卷四配元刻））",
+    "names": {
+      "en": "廣韻 (鉅宋廣韻 宋乾道五年刻本（上圖・卷四配元刻）)",
+      "zh": "廣韻（鉅宋廣韻 宋乾道五年刻本（上圖・卷四配元刻））",
+      "hans": "广韵（巨宋广韵 宋乾道五年刻本（上图・卷四配元刻））",
+      "ja": "廣韻（鉅宋廣韻 宋乾道五年刻本（上圖・卷四配元刻））",
+      "ko": "廣韻（鉅宋廣韻 宋乾道五年刻本（上圖・卷四配元刻））"
+    },
+    "chars": 11923,
+    "total": 13987,
+    "encoded": 11923,
+    "unencoded": 0,
+    "codes": "/charsets/ed_guangyun_jusong.codes.tsv",
+    "source": {
+      "name": "上海圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PD",
+      "sha256": "dc008a279589abd943037bde6b85e4aa5c299dc3fb6d9fb2105ee50bc6635201"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_naj",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-naj",
+    "family": "rhyme",
+    "label": "廣韻（鉅宋廣韻 宋乾道五年刻本（內閣文庫））",
+    "names": {
+      "en": "廣韻 (鉅宋廣韻 宋乾道五年刻本（內閣文庫）)",
+      "zh": "廣韻（鉅宋廣韻 宋乾道五年刻本（內閣文庫））",
+      "hans": "广韵（巨宋广韵 宋乾道五年刻本（内阁文库））",
+      "ja": "廣韻（鉅宋廣韻 宋乾道五年刻本（內閣文庫））",
+      "ko": "廣韻（鉅宋廣韻 宋乾道五年刻本（內閣文庫））"
+    },
+    "chars": 13820,
+    "total": 16789,
+    "encoded": 13820,
+    "unencoded": 0,
+    "codes": "/charsets/ed_guangyun_naj.codes.tsv",
+    "source": {
+      "name": "国立公文書館（内閣文庫）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PD",
+      "sha256": "c5316e6c832ecbb95a00e2abaef93123c6890e4f01014897cb1a371c9eab0b27"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_photographs",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-photographs",
+    "family": "rhyme",
+    "label": "廣韻（張氏澤存堂本（早大・韻典網））",
+    "names": {
+      "en": "廣韻 (張氏澤存堂本（早大・韻典網）)",
+      "zh": "廣韻（張氏澤存堂本（早大・韻典網））",
+      "hans": "广韵（张氏泽存堂本（早大・韵典网））",
+      "ja": "廣韻（張氏澤存堂本（早大・韻典網））",
+      "ko": "廣韻（張氏澤存堂本（早大・韻典網））"
+    },
+    "chars": 6511,
+    "total": 7289,
+    "encoded": 6511,
+    "unencoded": 0,
+    "codes": "/charsets/ed_guangyun_photographs.codes.tsv",
+    "source": {
+      "name": "早稲田大学図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "unknown",
+      "sha256": "5ebc0137726617320e17807886f55ee0c0ef30f4609660bd0549888f5f4d352f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_siku",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-siku",
+    "family": "rhyme",
+    "label": "廣韻（原本廣韻（四庫全書本））",
+    "names": {
+      "en": "廣韻 (原本廣韻（四庫全書本）)",
+      "zh": "廣韻（原本廣韻（四庫全書本））",
+      "hans": "广韵（原本广韵（四库全书本））",
+      "ja": "廣韻（原本廣韻（四庫全書本））",
+      "ko": "廣韻（原本廣韻（四庫全書本））"
+    },
+    "chars": 15454,
+    "total": 18911,
+    "encoded": 15454,
+    "unencoded": 1,
+    "codes": "/charsets/ed_guangyun_siku.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_guangyun_siku.ids.json",
+      "count": 1,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "四庫全書本",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PD",
+      "sha256": "7995bb4957972efe7833da7af9bfb1756e09775083949cf24c047267ce0b0428"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guangyun_song",
+    "group": "Dictionary editions",
+    "workId": "guangyun",
+    "editionId": "guangyun-song",
+    "family": "rhyme",
+    "label": "廣韻（大宋重修廣韻 宋刊本（日本國會））",
+    "names": {
+      "en": "廣韻 (大宋重修廣韻 宋刊本（日本國會）)",
+      "zh": "廣韻（大宋重修廣韻 宋刊本（日本國會））",
+      "hans": "广韵（大宋重修广韵 宋刊本（日本国会））",
+      "ja": "廣韻（大宋重修廣韻 宋刊本（日本國會））",
+      "ko": "廣韻（大宋重修廣韻 宋刊本（日本國會））"
+    },
+    "chars": 3552,
+    "total": 3798,
+    "encoded": 3552,
+    "unencoded": 1,
+    "codes": "/charsets/ed_guangyun_song.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_guangyun_song.ids.json",
+      "count": 1,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "国立国会図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guangyun",
+      "licence": "PDM-1.0",
+      "sha256": "22e446fee6887add189ef330439684d240d04e59deb709d114c9d852eeb9d0b5"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_guwen_sishengyun_wul",
+    "group": "Dictionary editions",
+    "workId": "guwen-sishengyun",
+    "editionId": "guwen-sishengyun-wul",
+    "family": "orthography",
+    "label": "古文四聲韻（刻本（早大））",
+    "names": {
+      "en": "古文四聲韻 (刻本（早大）)",
+      "zh": "古文四聲韻（刻本（早大））",
+      "hans": "古文四声韵（刻本（早大））",
+      "ja": "古文四聲韻（刻本（早大））",
+      "ko": "古文四聲韻（刻本（早大））"
+    },
+    "chars": 155,
+    "total": 203,
+    "encoded": 155,
+    "unencoded": 0,
+    "codes": "/charsets/ed_guwen_sishengyun_wul.codes.tsv",
+    "source": {
+      "name": "早稲田大学図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=guwen-sishengyun",
+      "licence": "PD",
+      "sha256": "b853fb93a82371cbc532484008f812bfa9182621f1c6900b3cc08a9b7be54568"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_hdic_krm",
+    "group": "Dictionary editions",
+    "workId": "ruiju-myogisho",
+    "editionId": "hdic-krm",
+    "family": "jp-dict",
+    "label": "類聚名義抄（觀智院本（HDIC））",
+    "names": {
+      "en": "類聚名義抄 (觀智院本（HDIC）)",
+      "zh": "類聚名義抄（觀智院本（HDIC））",
+      "hans": "类聚名义抄（观智院本（HDIC））",
+      "ja": "類聚名義抄（觀智院本（HDIC））",
+      "ko": "類聚名義抄（觀智院本（HDIC））"
+    },
+    "chars": 9048,
+    "total": 15688,
+    "encoded": 9048,
+    "unencoded": 3029,
+    "codes": "/charsets/ed_hdic_krm.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_hdic_krm.ids.json",
+      "count": 3029,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "平安時代漢字字書総合データベース編纂委員会（HDIC project）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=ruiju-myogisho",
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "8d118437bc09e8083d461fc31f31d416bc15ccdba4a94bdf99a8e4be91c2196f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_hdic_ktb",
+    "group": "Dictionary editions",
+    "workId": "tenrei-bansho-myogi",
+    "editionId": "hdic-ktb",
+    "family": "jp-dict",
+    "label": "篆隷萬象名義（高山寺本（HDIC））",
+    "names": {
+      "en": "篆隷萬象名義 (高山寺本（HDIC）)",
+      "zh": "篆隷萬象名義（高山寺本（HDIC））",
+      "hans": "篆隷万象名义（高山寺本（HDIC））",
+      "ja": "篆隷萬象名義（高山寺本（HDIC））",
+      "ko": "篆隷萬象名義（高山寺本（HDIC））"
+    },
+    "chars": 7295,
+    "total": 7893,
+    "encoded": 7295,
+    "unencoded": 9,
+    "codes": "/charsets/ed_hdic_ktb.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_hdic_ktb.ids.json",
+      "count": 9,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "平安時代漢字字書総合データベース編纂委員会（HDIC project）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=tenrei-bansho-myogi",
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "f06b3f66377476923d00174d76ad6a8592b5b4433d3658a9b2697ec3c6528129"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_hdic_tsj",
+    "group": "Dictionary editions",
+    "workId": "shinsen-jikyo",
+    "editionId": "hdic-tsj",
+    "family": "jp-dict",
+    "label": "新撰字鏡（天治本（HDIC））",
+    "names": {
+      "en": "新撰字鏡 (天治本（HDIC）)",
+      "zh": "新撰字鏡（天治本（HDIC））",
+      "hans": "新撰字镜（天治本（HDIC））",
+      "ja": "新撰字鏡（天治本（HDIC））",
+      "ko": "新撰字鏡（天治本（HDIC））"
+    },
+    "chars": 4905,
+    "total": 5766,
+    "encoded": 4905,
+    "unencoded": 356,
+    "codes": "/charsets/ed_hdic_tsj.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_hdic_tsj.ids.json",
+      "count": 356,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "平安時代漢字字書総合データベース編纂委員会（HDIC project）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=shinsen-jikyo",
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "d8d23a5a2ef8515635309ed5dec7f4ca19fe68c9deb812f8e68993681168c750"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_hongwu_zhengyun_commons",
+    "group": "Dictionary editions",
+    "workId": "hongwu-zhengyun",
+    "editionId": "hongwu-zhengyun-commons",
+    "family": "rhyme",
+    "label": "洪武正韻（四庫全書本）",
+    "names": {
+      "en": "洪武正韻 (四庫全書本)",
+      "zh": "洪武正韻（四庫全書本）",
+      "hans": "洪武正韵（四库全书本）",
+      "ja": "洪武正韻（四庫全書本）",
+      "ko": "洪武正韻（四庫全書本）"
+    },
+    "chars": 8681,
+    "total": 11359,
+    "encoded": 8681,
+    "unencoded": 0,
+    "codes": "/charsets/ed_hongwu_zhengyun_commons.codes.tsv",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=hongwu-zhengyun",
+      "licence": "PD",
+      "sha256": "b0f984b3bb55ca30eb38723c11dea6c1e93a7fbe478ccf411218d05c68c9f6c4"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_jiyun_qing",
+    "group": "Dictionary editions",
+    "workId": "jiyun",
+    "editionId": "jiyun-qing",
+    "family": "rhyme",
+    "label": "集韻（清康熙揚州使院刊本（國圖臺北））",
+    "names": {
+      "en": "集韻 (清康熙揚州使院刊本（國圖臺北）)",
+      "zh": "集韻（清康熙揚州使院刊本（國圖臺北））",
+      "hans": "集韵（清康熙扬州使院刊本（国图台北））",
+      "ja": "集韻（清康熙揚州使院刊本（國圖臺北））",
+      "ko": "集韻（清康熙揚州使院刊本（國圖臺北））"
+    },
+    "chars": 10684,
+    "total": 16210,
+    "encoded": 10684,
+    "unencoded": 0,
+    "codes": "/charsets/ed_jiyun_qing.codes.tsv",
+    "source": {
+      "name": "國家圖書館（臺灣）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=jiyun",
+      "licence": "PD",
+      "sha256": "727e0e795a3a83a3a71159e99be34048ba9ed9fb647e139e5bbad482dfab4a2f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_jiyun_song",
+    "group": "Dictionary editions",
+    "workId": "jiyun",
+    "editionId": "jiyun-song",
+    "family": "rhyme",
+    "label": "集韻（宋刻本（國圖・再造善本））",
+    "names": {
+      "en": "集韻 (宋刻本（國圖・再造善本）)",
+      "zh": "集韻（宋刻本（國圖・再造善本））",
+      "hans": "集韵（宋刻本（国图・再造善本））",
+      "ja": "集韻（宋刻本（國圖・再造善本））",
+      "ko": "集韻（宋刻本（國圖・再造善本））"
+    },
+    "chars": 17590,
+    "total": 32994,
+    "encoded": 17590,
+    "unencoded": 0,
+    "codes": "/charsets/ed_jiyun_song.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=jiyun",
+      "licence": "PD",
+      "sha256": "cbf428ee0a90a97d4379d70430f292bb3ac889146cae6b4026fbfaf8a55b97c7"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_jiyun_tianyige",
+    "group": "Dictionary editions",
+    "workId": "jiyun",
+    "editionId": "jiyun-tianyige",
+    "family": "rhyme",
+    "label": "集韻（清影宋抄本（天一閣））",
+    "names": {
+      "en": "集韻 (清影宋抄本（天一閣）)",
+      "zh": "集韻（清影宋抄本（天一閣））",
+      "hans": "集韵（清影宋抄本（天一阁））",
+      "ja": "集韻（清影宋抄本（天一閣））",
+      "ko": "集韻（清影宋抄本（天一閣））"
+    },
+    "chars": 14576,
+    "total": 24082,
+    "encoded": 14576,
+    "unencoded": 0,
+    "codes": "/charsets/ed_jiyun_tianyige.codes.tsv",
+    "source": {
+      "name": "天一閣博物院",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=jiyun",
+      "licence": "PD",
+      "sha256": "56406ac2a2670f166a1aed49dcb5995c6243b29d1bc2cb995f4f0f12bcb9f96e"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_jiyun_wul",
+    "group": "Dictionary editions",
+    "workId": "jiyun",
+    "editionId": "jiyun-wul",
+    "family": "rhyme",
+    "label": "集韻（清康熙揚州使院刊本（早大））",
+    "names": {
+      "en": "集韻 (清康熙揚州使院刊本（早大）)",
+      "zh": "集韻（清康熙揚州使院刊本（早大））",
+      "hans": "集韵（清康熙扬州使院刊本（早大））",
+      "ja": "集韻（清康熙揚州使院刊本（早大））",
+      "ko": "集韻（清康熙揚州使院刊本（早大））"
+    },
+    "chars": 16432,
+    "total": 29424,
+    "encoded": 16432,
+    "unencoded": 0,
+    "codes": "/charsets/ed_jiyun_wul.codes.tsv",
+    "source": {
+      "name": "早稲田大学図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=jiyun",
+      "licence": "PD",
+      "sha256": "9c4734325c61883838ceaf5cf37fe14603bad37b8c2520854a188f3600dafc30"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_kangxi_zidian_nlk",
+    "group": "Dictionary editions",
+    "workId": "kangxi",
+    "editionId": "kangxi-zidian-nlk",
+    "family": "radical",
+    "label": "康熙字典（清刻本四十冊（韓國國立中央圖））",
+    "names": {
+      "en": "康熙字典 (清刻本四十冊（韓國國立中央圖）)",
+      "zh": "康熙字典（清刻本四十冊（韓國國立中央圖））",
+      "hans": "康熙字典（清刻本四十册（韩国国立中央图））",
+      "ja": "康熙字典（清刻本四十冊（韓國國立中央圖））",
+      "ko": "康熙字典（清刻本四十冊（韓國國立中央圖））"
+    },
+    "chars": 16083,
+    "total": 16084,
+    "encoded": 16083,
+    "unencoded": 0,
+    "codes": "/charsets/ed_kangxi_zidian_nlk.codes.tsv",
+    "source": {
+      "name": "국립중앙도서관",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=kangxi",
+      "licence": "PD",
+      "sha256": "40f00e95895e6fa1bae8ca07c305484c4ab728b1788eff222c35a01d33e4ab5d"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_kangxi_zidian_nlk2",
+    "group": "Dictionary editions",
+    "workId": "kangxi",
+    "editionId": "kangxi-zidian-nlk2",
+    "family": "radical",
+    "label": "康熙字典（清刻本附篆文三十九冊（韓國國立中央圖））",
+    "names": {
+      "en": "康熙字典 (清刻本附篆文三十九冊（韓國國立中央圖）)",
+      "zh": "康熙字典（清刻本附篆文三十九冊（韓國國立中央圖））",
+      "hans": "康熙字典（清刻本附篆文三十九册（韩国国立中央图））",
+      "ja": "康熙字典（清刻本附篆文三十九冊（韓國國立中央圖））",
+      "ko": "康熙字典（清刻本附篆文三十九冊（韓國國立中央圖））"
+    },
+    "chars": 5061,
+    "total": 5061,
+    "encoded": 5061,
+    "unencoded": 0,
+    "codes": "/charsets/ed_kangxi_zidian_nlk2.codes.tsv",
+    "source": {
+      "name": "국립중앙도서관",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=kangxi",
+      "licence": "PD",
+      "sha256": "444e727c05cb9d0448a2eea6e81aad8ea0bb99a5353456b9b43b31f67e9f8b25"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_kangxi_zidian_wul",
+    "group": "Dictionary editions",
+    "workId": "kangxi",
+    "editionId": "kangxi-zidian-wul",
+    "family": "radical",
+    "label": "康熙字典（清道光七年五雲堂重刊本（早大））",
+    "names": {
+      "en": "康熙字典 (清道光七年五雲堂重刊本（早大）)",
+      "zh": "康熙字典（清道光七年五雲堂重刊本（早大））",
+      "hans": "康熙字典（清道光七年五云堂重刊本（早大））",
+      "ja": "康熙字典（清道光七年五雲堂重刊本（早大））",
+      "ko": "康熙字典（清道光七年五雲堂重刊本（早大））"
+    },
+    "chars": 11149,
+    "total": 11150,
+    "encoded": 11149,
+    "unencoded": 0,
+    "codes": "/charsets/ed_kangxi_zidian_wul.codes.tsv",
+    "source": {
+      "name": "早稲田大学図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=kangxi",
+      "licence": "PD",
+      "sha256": "ca474e228962c1b88e7e2a0622323db32c1c5158c8b7f98b74430cde8ad4302c"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_leipian_guangxu",
+    "group": "Dictionary editions",
+    "workId": "leipian",
+    "editionId": "leipian-guangxu",
+    "family": "radical",
+    "label": "類篇（清光緒姚覲元川東官舍刻本（國圖））",
+    "names": {
+      "en": "類篇 (清光緒姚覲元川東官舍刻本（國圖）)",
+      "zh": "類篇（清光緒姚覲元川東官舍刻本（國圖））",
+      "hans": "类篇（清光绪姚觐元川东官舍刻本（国图））",
+      "ja": "類篇（清光緒姚覲元川東官舍刻本（國圖））",
+      "ko": "類篇（清光緒姚覲元川東官舍刻本（國圖））"
+    },
+    "chars": 9723,
+    "total": 11343,
+    "encoded": 9723,
+    "unencoded": 0,
+    "codes": "/charsets/ed_leipian_guangxu.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=leipian",
+      "licence": "PD",
+      "sha256": "0e972e1aef0e4061a5721f993a4c9a889ffe0526f346bfd26724f5416866744f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_leipian_naj",
+    "group": "Dictionary editions",
+    "workId": "leipian",
+    "editionId": "leipian-naj",
+    "family": "radical",
+    "label": "類篇（清康熙揚州詩局刻本（內閣文庫））",
+    "names": {
+      "en": "類篇 (清康熙揚州詩局刻本（內閣文庫）)",
+      "zh": "類篇（清康熙揚州詩局刻本（內閣文庫））",
+      "hans": "类篇（清康熙扬州诗局刻本（内阁文库））",
+      "ja": "類篇（清康熙揚州詩局刻本（內閣文庫））",
+      "ko": "類篇（清康熙揚州詩局刻本（內閣文庫））"
+    },
+    "chars": 11613,
+    "total": 13095,
+    "encoded": 11613,
+    "unencoded": 0,
+    "codes": "/charsets/ed_leipian_naj.codes.tsv",
+    "source": {
+      "name": "国立公文書館（内閣文庫）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=leipian",
+      "licence": "PD",
+      "sha256": "c4afc3c676128b6193f0acd863f25bf9368ada2dea2ca4fa7187d750c241a8b4"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_leipian_qing",
+    "group": "Dictionary editions",
+    "workId": "leipian",
+    "editionId": "leipian-qing",
+    "family": "radical",
+    "label": "類篇（清康熙揚州詩局刻本（天津圖））",
+    "names": {
+      "en": "類篇 (清康熙揚州詩局刻本（天津圖）)",
+      "zh": "類篇（清康熙揚州詩局刻本（天津圖））",
+      "hans": "类篇（清康熙扬州诗局刻本（天津图））",
+      "ja": "類篇（清康熙揚州詩局刻本（天津圖））",
+      "ko": "類篇（清康熙揚州詩局刻本（天津圖））"
+    },
+    "chars": 6482,
+    "total": 7258,
+    "encoded": 6482,
+    "unencoded": 0,
+    "codes": "/charsets/ed_leipian_qing.codes.tsv",
+    "source": {
+      "name": "天津圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=leipian",
+      "licence": "PD",
+      "sha256": "33c7b9dc0e287fdc7bc07f2102f96ae2c5658c1fb713deb12aa97aaaf18d6063"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_leipian_shanghai",
+    "group": "Dictionary editions",
+    "workId": "leipian",
+    "editionId": "leipian-shanghai",
+    "family": "radical",
+    "label": "類篇（上海圖書館藏本（十五卷））",
+    "names": {
+      "en": "類篇 (上海圖書館藏本（十五卷）)",
+      "zh": "類篇（上海圖書館藏本（十五卷））",
+      "hans": "类篇（上海图书馆藏本（十五卷））",
+      "ja": "類篇（上海圖書館藏本（十五卷））",
+      "ko": "類篇（上海圖書館藏本（十五卷））"
+    },
+    "chars": 11380,
+    "total": 14468,
+    "encoded": 11380,
+    "unencoded": 0,
+    "codes": "/charsets/ed_leipian_shanghai.codes.tsv",
+    "source": {
+      "name": "上海圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=leipian",
+      "licence": "PD",
+      "sha256": "3f3177bc770b574c2f60b452593b5b7031ddb023b221f13c88ad2f1bdf8476e7"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_leipian_zhsy",
+    "group": "Dictionary editions",
+    "workId": "leipian",
+    "editionId": "leipian-zhsy",
+    "family": "radical",
+    "label": "類篇（清初毛氏汲古閣影宋抄本（國圖））",
+    "names": {
+      "en": "類篇 (清初毛氏汲古閣影宋抄本（國圖）)",
+      "zh": "類篇（清初毛氏汲古閣影宋抄本（國圖））",
+      "hans": "类篇（清初毛氏汲古阁影宋抄本（国图））",
+      "ja": "類篇（清初毛氏汲古閣影宋抄本（國圖））",
+      "ko": "類篇（清初毛氏汲古閣影宋抄本（國圖））"
+    },
+    "chars": 11305,
+    "total": 13123,
+    "encoded": 11305,
+    "unencoded": 0,
+    "codes": "/charsets/ed_leipian_zhsy.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=leipian",
+      "licence": "PD",
+      "sha256": "537e094554c17415bb7946c13990edfa4c92f3af6c5e872bc003cde10dfabc42"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_longkan_goryeo",
+    "group": "Dictionary editions",
+    "workId": "longkan",
+    "editionId": "longkan-goryeo",
+    "family": "radical",
+    "label": "龍龕手鏡（高麗本（日本國會））",
+    "names": {
+      "en": "龍龕手鏡 (高麗本（日本國會）)",
+      "zh": "龍龕手鏡（高麗本（日本國會））",
+      "hans": "龙龛手镜（高丽本（日本国会））",
+      "ja": "龍龕手鏡（高麗本（日本國會））",
+      "ko": "龍龕手鏡（高麗本（日本國會））"
+    },
+    "chars": 7030,
+    "total": 8987,
+    "encoded": 7030,
+    "unencoded": 0,
+    "codes": "/charsets/ed_longkan_goryeo.codes.tsv",
+    "source": {
+      "name": "国立国会図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=longkan",
+      "licence": "PDM-1.0",
+      "sha256": "1f8d48af9e1f891377f4e62779a8d7f5411dcf132d2b5dc02a62ae7d0aa532aa"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_longkan_koten",
+    "group": "Dictionary editions",
+    "workId": "longkan",
+    "editionId": "longkan-koten",
+    "family": "radical",
+    "label": "龍龕手鏡（續古逸叢書影宋本（日本國會））",
+    "names": {
+      "en": "龍龕手鏡 (續古逸叢書影宋本（日本國會）)",
+      "zh": "龍龕手鏡（續古逸叢書影宋本（日本國會））",
+      "hans": "龙龛手镜（续古逸丛书影宋本（日本国会））",
+      "ja": "龍龕手鏡（續古逸叢書影宋本（日本國會））",
+      "ko": "龍龕手鏡（續古逸叢書影宋本（日本國會））"
+    },
+    "chars": 13064,
+    "total": 17375,
+    "encoded": 13064,
+    "unencoded": 2,
+    "codes": "/charsets/ed_longkan_koten.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_longkan_koten.ids.json",
+      "count": 2,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "国立国会図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=longkan",
+      "licence": "PDM-1.0",
+      "sha256": "14aa835ff954aab5bd9b6a2a8cd51765dae85c36114342e257b3030dc329f58c"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_longkan_nlk",
+    "group": "Dictionary editions",
+    "workId": "longkan",
+    "editionId": "longkan-nlk",
+    "family": "radical",
+    "label": "龍龕手鏡（朝鮮刻本（韓國國立中央圖））",
+    "names": {
+      "en": "龍龕手鏡 (朝鮮刻本（韓國國立中央圖）)",
+      "zh": "龍龕手鏡（朝鮮刻本（韓國國立中央圖））",
+      "hans": "龙龛手镜（朝鲜刻本（韩国国立中央图））",
+      "ja": "龍龕手鏡（朝鮮刻本（韓國國立中央圖））",
+      "ko": "龍龕手鏡（朝鮮刻本（韓國國立中央圖））"
+    },
+    "chars": 9631,
+    "total": 11406,
+    "encoded": 9631,
+    "unencoded": 38,
+    "codes": "/charsets/ed_longkan_nlk.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_longkan_nlk.ids.json",
+      "count": 38,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "국립중앙도서관",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=longkan",
+      "licence": "PD",
+      "sha256": "b5bab3348a8f98e66f45c58c22cf5bf9aeeaac29510e960ec2ddd6058886901e"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_longkan_shanghai",
+    "group": "Dictionary editions",
+    "workId": "longkan",
+    "editionId": "longkan-shanghai",
+    "family": "radical",
+    "label": "龍龕手鏡（彩繪舊抄本（上海圖））",
+    "names": {
+      "en": "龍龕手鏡 (彩繪舊抄本（上海圖）)",
+      "zh": "龍龕手鏡（彩繪舊抄本（上海圖））",
+      "hans": "龙龛手镜（彩绘旧抄本（上海图））",
+      "ja": "龍龕手鏡（彩繪舊抄本（上海圖））",
+      "ko": "龍龕手鏡（彩繪舊抄本（上海圖））"
+    },
+    "chars": 10301,
+    "total": 12120,
+    "encoded": 10301,
+    "unencoded": 46,
+    "codes": "/charsets/ed_longkan_shanghai.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_longkan_shanghai.ids.json",
+      "count": 46,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "上海圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=longkan",
+      "licence": "PD",
+      "sha256": "05d2fefe7557a169a31a50292352e3b9383cab5cc71d0ffdf0f0f9264281e1b9"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_longkan_song",
+    "group": "Dictionary editions",
+    "workId": "longkan",
+    "editionId": "longkan-song",
+    "family": "radical",
+    "label": "龍龕手鏡（宋刻本（國圖・再造善本））",
+    "names": {
+      "en": "龍龕手鏡 (宋刻本（國圖・再造善本）)",
+      "zh": "龍龕手鏡（宋刻本（國圖・再造善本））",
+      "hans": "龙龛手镜（宋刻本（国图・再造善本））",
+      "ja": "龍龕手鏡（宋刻本（國圖・再造善本））",
+      "ko": "龍龕手鏡（宋刻本（國圖・再造善本））"
+    },
+    "chars": 8105,
+    "total": 9854,
+    "encoded": 8105,
+    "unencoded": 0,
+    "codes": "/charsets/ed_longkan_song.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=longkan",
+      "licence": "PD",
+      "sha256": "1775d1b24e8ff09e75f1748bc5beba034d52ad0f4be9e16bff7e10914812d31b"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_peixi_nlc",
+    "group": "Dictionary editions",
+    "workId": "peixi",
+    "editionId": "peixi-nlc",
+    "family": "orthography",
+    "label": "佩觿（刻本（國圖））",
+    "names": {
+      "en": "佩觿 (刻本（國圖）)",
+      "zh": "佩觿（刻本（國圖））",
+      "hans": "佩觿（刻本（国图））",
+      "ja": "佩觿（刻本（國圖））",
+      "ko": "佩觿（刻本（國圖））"
+    },
+    "chars": 897,
+    "total": 1013,
+    "encoded": 897,
+    "unencoded": 0,
+    "codes": "/charsets/ed_peixi_nlc.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=peixi",
+      "licence": "PD",
+      "sha256": "753c34d425b95ecff5ba6fd4545b5c8f870f2cd0cd2256cdf12bca210c36245c"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_qieyun_wangsan_gugong",
+    "group": "Dictionary editions",
+    "workId": "qieyun",
+    "editionId": "qieyun-wangsan-gugong",
+    "family": "rhyme",
+    "label": "刊謬補缺切韻（故宮唐寫本（宋濂跋・王三））",
+    "names": {
+      "en": "刊謬補缺切韻 (故宮唐寫本（宋濂跋・王三）)",
+      "zh": "刊謬補缺切韻（故宮唐寫本（宋濂跋・王三））",
+      "hans": "刊谬补缺切韵（故宫唐写本（宋濂跋・王三））",
+      "ja": "刊謬補缺切韻（故宮唐寫本（宋濂跋・王三））",
+      "ko": "刊謬補缺切韻（故宮唐寫本（宋濂跋・王三））"
+    },
+    "chars": 11012,
+    "total": 12856,
+    "encoded": 11012,
+    "unencoded": 229,
+    "codes": "/charsets/ed_qieyun_wangsan_gugong.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_qieyun_wangsan_gugong.ids.json",
+      "count": 229,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "故宮博物院",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=qieyun",
+      "licence": "PD",
+      "sha256": "79300cab5c759cd49c603b13f7cc2eab7db25043cbf36901acf0b5b4d61ec215"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_wujing_wenzi_wul",
+    "group": "Dictionary editions",
+    "workId": "wujing-wenzi",
+    "editionId": "wujing-wenzi-wul",
+    "family": "orthography",
+    "label": "五經文字（刻本（早大））",
+    "names": {
+      "en": "五經文字 (刻本（早大）)",
+      "zh": "五經文字（刻本（早大））",
+      "hans": "五经文字（刻本（早大））",
+      "ja": "五經文字（刻本（早大））",
+      "ko": "五經文字（刻本（早大））"
+    },
+    "chars": 1446,
+    "total": 1530,
+    "encoded": 1446,
+    "unencoded": 0,
+    "codes": "/charsets/ed_wujing_wenzi_wul.codes.tsv",
+    "source": {
+      "name": "早稲田大学図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=wujing-wenzi",
+      "licence": "PD",
+      "sha256": "34cf9575190356076daadd3c0be3c888c8f5af34ddb3d0bfdfbe83bb5cb8ea54"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_wuyin_jiyun_jin",
+    "group": "Dictionary editions",
+    "workId": "wuyin-jiyun",
+    "editionId": "wuyin-jiyun-jin",
+    "family": "rhyme",
+    "label": "改併五音集韻（金崇慶元年荊珍刻本（國圖））",
+    "names": {
+      "en": "改併五音集韻 (金崇慶元年荊珍刻本（國圖）)",
+      "zh": "改併五音集韻（金崇慶元年荊珍刻本（國圖））",
+      "hans": "改并五音集韵（金崇庆元年荆珍刻本（国图））",
+      "ja": "改併五音集韻（金崇慶元年荊珍刻本（國圖））",
+      "ko": "改併五音集韻（金崇慶元年荊珍刻本（國圖））"
+    },
+    "chars": 12941,
+    "total": 23150,
+    "encoded": 12941,
+    "unencoded": 0,
+    "codes": "/charsets/ed_wuyin_jiyun_jin.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=wuyin-jiyun",
+      "licence": "PD",
+      "sha256": "63c798654b8eab19daf2eec3b12cc26ae24165054d74b33dc98f5b7d00434261"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_wuyin_jiyun_ming",
+    "group": "Dictionary editions",
+    "workId": "wuyin-jiyun",
+    "editionId": "wuyin-jiyun-ming",
+    "family": "rhyme",
+    "label": "改併五音集韻（明成化大隆福寺刊本（國圖臺北））",
+    "names": {
+      "en": "改併五音集韻 (明成化大隆福寺刊本（國圖臺北）)",
+      "zh": "改併五音集韻（明成化大隆福寺刊本（國圖臺北））",
+      "hans": "改并五音集韵（明成化大隆福寺刊本（国图台北））",
+      "ja": "改併五音集韻（明成化大隆福寺刊本（國圖臺北））",
+      "ko": "改併五音集韻（明成化大隆福寺刊本（國圖臺北））"
+    },
+    "chars": 3230,
+    "total": 3921,
+    "encoded": 3230,
+    "unencoded": 0,
+    "codes": "/charsets/ed_wuyin_jiyun_ming.codes.tsv",
+    "source": {
+      "name": "國家圖書館（臺灣）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=wuyin-jiyun",
+      "licence": "PD",
+      "sha256": "62784ccad338502bc67eab74ecc6d7fe0b7305ecc626dd2b0b0c1d4ab9b0af91"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_wuyin_jiyun_yuan",
+    "group": "Dictionary editions",
+    "workId": "wuyin-jiyun",
+    "editionId": "wuyin-jiyun-yuan",
+    "family": "rhyme",
+    "label": "改併五音集韻（元前至元廿六年琴臺張仁刊本（國圖臺北））",
+    "names": {
+      "en": "改併五音集韻 (元前至元廿六年琴臺張仁刊本（國圖臺北）)",
+      "zh": "改併五音集韻（元前至元廿六年琴臺張仁刊本（國圖臺北））",
+      "hans": "改并五音集韵（元前至元廿六年琴台张仁刊本（国图台北））",
+      "ja": "改併五音集韻（元前至元廿六年琴臺張仁刊本（國圖臺北））",
+      "ko": "改併五音集韻（元前至元廿六年琴臺張仁刊本（國圖臺北））"
+    },
+    "chars": 6774,
+    "total": 9891,
+    "encoded": 6774,
+    "unencoded": 0,
+    "codes": "/charsets/ed_wuyin_jiyun_yuan.codes.tsv",
+    "source": {
+      "name": "國家圖書館（臺灣）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=wuyin-jiyun",
+      "licence": "PD",
+      "sha256": "8d5891bf3aad99c18a66186e9cc10421b2ea0a8b582b6f5f7e6aef7fc57b652f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yunhui_ncl",
+    "group": "Dictionary editions",
+    "workId": "yunhui",
+    "editionId": "yunhui-ncl",
+    "family": "rhyme",
+    "label": "古今韻會舉要（明覆元刊本（國圖臺北））",
+    "names": {
+      "en": "古今韻會舉要 (明覆元刊本（國圖臺北）)",
+      "zh": "古今韻會舉要（明覆元刊本（國圖臺北））",
+      "hans": "古今韵会举要（明复元刊本（国图台北））",
+      "ja": "古今韻會舉要（明覆元刊本（國圖臺北））",
+      "ko": "古今韻會舉要（明覆元刊本（國圖臺北））"
+    },
+    "chars": 2313,
+    "total": 2519,
+    "encoded": 2313,
+    "unencoded": 0,
+    "codes": "/charsets/ed_yunhui_ncl.codes.tsv",
+    "source": {
+      "name": "國家圖書館（臺北）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yunhui",
+      "licence": "PD",
+      "sha256": "4d50a25b2d31582fc8612143b047545e740a4073f48364d3f181a6e2c4507d70"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yunhui_zhsy",
+    "group": "Dictionary editions",
+    "workId": "yunhui",
+    "editionId": "yunhui-zhsy",
+    "family": "rhyme",
+    "label": "古今韻會舉要（元刻本（國圖・再造善本））",
+    "names": {
+      "en": "古今韻會舉要 (元刻本（國圖・再造善本）)",
+      "zh": "古今韻會舉要（元刻本（國圖・再造善本））",
+      "hans": "古今韵会举要（元刻本（国图・再造善本））",
+      "ja": "古今韻會舉要（元刻本（國圖・再造善本））",
+      "ko": "古今韻會舉要（元刻本（國圖・再造善本））"
+    },
+    "chars": 3638,
+    "total": 4177,
+    "encoded": 3638,
+    "unencoded": 0,
+    "codes": "/charsets/ed_yunhui_zhsy.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yunhui",
+      "licence": "PD",
+      "sha256": "0f25337ec238bbedc11993c769dbcff6bfb5ec8fd88f47a0ed418d3064be20ed"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_jin",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-jin",
+    "family": "radical",
+    "label": "大廣益會玉篇（金刻新修絫音引證群籍玉篇（國圖））",
+    "names": {
+      "en": "大廣益會玉篇 (金刻新修絫音引證群籍玉篇（國圖）)",
+      "zh": "大廣益會玉篇（金刻新修絫音引證群籍玉篇（國圖））",
+      "hans": "大广益会玉篇（金刻新修絫音引证群籍玉篇（国图））",
+      "ja": "大廣益會玉篇（金刻新修絫音引證群籍玉篇（國圖））",
+      "ko": "大廣益會玉篇（金刻新修絫音引證群籍玉篇（國圖））"
+    },
+    "chars": 13783,
+    "total": 14856,
+    "encoded": 13783,
+    "unencoded": 0,
+    "codes": "/charsets/ed_yupian_jin.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PD",
+      "sha256": "cddf42f1411ce3b3a1d6b39f6a1eba48d0e8a9f2fe5921f6bc901c48f5c3d611"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_ming",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-ming",
+    "family": "radical",
+    "label": "大廣益會玉篇（明宣德清江書堂刊本（日本國會））",
+    "names": {
+      "en": "大廣益會玉篇 (明宣德清江書堂刊本（日本國會）)",
+      "zh": "大廣益會玉篇（明宣德清江書堂刊本（日本國會））",
+      "hans": "大广益会玉篇（明宣德清江书堂刊本（日本国会））",
+      "ja": "大廣益會玉篇（明宣德清江書堂刊本（日本國會））",
+      "ko": "大廣益會玉篇（明宣德清江書堂刊本（日本國會））"
+    },
+    "chars": 6026,
+    "total": 6044,
+    "encoded": 6026,
+    "unencoded": 0,
+    "codes": "/charsets/ed_yupian_ming.codes.tsv",
+    "source": {
+      "name": "国立国会図書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PDM-1.0",
+      "sha256": "9371cbe3c1166fe0ba4295b90cca49d882d858ebf2bf6264650c42091861e9d0"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_shoryobu",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-shoryobu",
+    "family": "radical",
+    "label": "大廣益會玉篇（宋刊元補本（宮內廳書陵部））",
+    "names": {
+      "en": "大廣益會玉篇 (宋刊元補本（宮內廳書陵部）)",
+      "zh": "大廣益會玉篇（宋刊元補本（宮內廳書陵部））",
+      "hans": "大广益会玉篇（宋刊元补本（宫内厅书陵部））",
+      "ja": "大廣益會玉篇（宋刊元補本（宮內廳書陵部））",
+      "ko": "大廣益會玉篇（宋刊元補本（宮內廳書陵部））"
+    },
+    "chars": 12828,
+    "total": 12919,
+    "encoded": 12828,
+    "unencoded": 7,
+    "codes": "/charsets/ed_yupian_shoryobu.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_yupian_shoryobu.ids.json",
+      "count": 7,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "宮内庁書陵部",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PD",
+      "sha256": "3a7ba1a169f533a488f3aad0859f43678201f699980687bc5de43e1283c45290"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_songben",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-songben",
+    "family": "radical",
+    "label": "大廣益會玉篇（四庫薈要本（摛藻堂寫本））",
+    "names": {
+      "en": "大廣益會玉篇 (四庫薈要本（摛藻堂寫本）)",
+      "zh": "大廣益會玉篇（四庫薈要本（摛藻堂寫本））",
+      "hans": "大广益会玉篇（四库荟要本（摛藻堂写本））",
+      "ja": "大廣益會玉篇（四庫薈要本（摛藻堂寫本））",
+      "ko": "大廣益會玉篇（四庫薈要本（摛藻堂寫本））"
+    },
+    "chars": 17791,
+    "total": 17951,
+    "encoded": 17791,
+    "unencoded": 10,
+    "codes": "/charsets/ed_yupian_songben.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_yupian_songben.ids.json",
+      "count": 10,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "欽定四庫全書薈要本",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PD",
+      "sha256": "1eac79ffd2637a04adc60721f160e61df42ad76cb8c0d44666d7398c6dab0ea1"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_yuan",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-yuan",
+    "family": "radical",
+    "label": "大廣益會玉篇（元延祐圓沙書院刻本（國圖））",
+    "names": {
+      "en": "大廣益會玉篇 (元延祐圓沙書院刻本（國圖）)",
+      "zh": "大廣益會玉篇（元延祐圓沙書院刻本（國圖））",
+      "hans": "大广益会玉篇（元延祐圆沙书院刻本（国图））",
+      "ja": "大廣益會玉篇（元延祐圓沙書院刻本（國圖））",
+      "ko": "大廣益會玉篇（元延祐圓沙書院刻本（國圖））"
+    },
+    "chars": 5952,
+    "total": 6015,
+    "encoded": 5952,
+    "unencoded": 0,
+    "codes": "/charsets/ed_yupian_yuan.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PD",
+      "sha256": "b4d714f6a31b97ee334130695f7467540cc1cd3ee8a95468bfa229dadcd2fabb"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_yupian_zecuntang",
+    "group": "Dictionary editions",
+    "workId": "yupian",
+    "editionId": "yupian-zecuntang",
+    "family": "radical",
+    "label": "大廣益會玉篇（清康熙張氏澤存堂刊本（東文研））",
+    "names": {
+      "en": "大廣益會玉篇 (清康熙張氏澤存堂刊本（東文研）)",
+      "zh": "大廣益會玉篇（清康熙張氏澤存堂刊本（東文研））",
+      "hans": "大广益会玉篇（清康熙张氏泽存堂刊本（东文研））",
+      "ja": "大廣益會玉篇（清康熙張氏澤存堂刊本（東文研））",
+      "ko": "大廣益會玉篇（清康熙張氏澤存堂刊本（東文研））"
+    },
+    "chars": 15663,
+    "total": 15800,
+    "encoded": 15663,
+    "unencoded": 13,
+    "codes": "/charsets/ed_yupian_zecuntang.codes.tsv",
+    "records": {
+      "file": "/charsets/ed_yupian_zecuntang.ids.json",
+      "count": 13,
+      "glyphs": 0
+    },
+    "recordsNote": false,
+    "source": {
+      "name": "東京大學東洋文化研究所",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=yupian",
+      "licence": "PD",
+      "sha256": "dad0040f363d68b7bc89e85cb64f3b903e14618460c5f4a9e1b7572384bc73dc"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zhengzitong_hyl",
+    "group": "Dictionary editions",
+    "workId": "zhengzitong",
+    "editionId": "zhengzitong-hyl",
+    "family": "radical",
+    "label": "正字通（清畏堂康熙廿四年序刊本（哈佛燕京））",
+    "names": {
+      "en": "正字通 (清畏堂康熙廿四年序刊本（哈佛燕京）)",
+      "zh": "正字通（清畏堂康熙廿四年序刊本（哈佛燕京））",
+      "hans": "正字通（清畏堂康熙廿四年序刊本（哈佛燕京））",
+      "ja": "正字通（清畏堂康熙廿四年序刊本（哈佛燕京））",
+      "ko": "正字通（清畏堂康熙廿四年序刊本（哈佛燕京））"
+    },
+    "chars": 13885,
+    "total": 13885,
+    "encoded": 13885,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zhengzitong_hyl.codes.tsv",
+    "source": {
+      "name": "哈佛燕京圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zhengzitong",
+      "licence": "PD",
+      "sha256": "b5316a91690544c4fd3b44522c8156607e79e623bb0914b3478d3aef77610c20"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zhengzitong_naj",
+    "group": "Dictionary editions",
+    "workId": "zhengzitong",
+    "editionId": "zhengzitong-naj",
+    "family": "radical",
+    "label": "正字通（清白鹿書院刊本（內閣文庫））",
+    "names": {
+      "en": "正字通 (清白鹿書院刊本（內閣文庫）)",
+      "zh": "正字通（清白鹿書院刊本（內閣文庫））",
+      "hans": "正字通（清白鹿书院刊本（内阁文库））",
+      "ja": "正字通（清白鹿書院刊本（內閣文庫））",
+      "ko": "正字通（清白鹿書院刊本（內閣文庫））"
+    },
+    "chars": 11817,
+    "total": 11819,
+    "encoded": 11817,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zhengzitong_naj.codes.tsv",
+    "source": {
+      "name": "国立公文書館（内閣文庫）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zhengzitong",
+      "licence": "PD",
+      "sha256": "18b41c88740dabcdd62efb4111db6f9153c7a0dde9f807e7c3d3c7fd77affa16"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zhengzitong_nlc",
+    "group": "Dictionary editions",
+    "workId": "zhengzitong",
+    "editionId": "zhengzitong-nlc",
+    "family": "radical",
+    "label": "正字通（清畏堂康熙刻本（國圖））",
+    "names": {
+      "en": "正字通 (清畏堂康熙刻本（國圖）)",
+      "zh": "正字通（清畏堂康熙刻本（國圖））",
+      "hans": "正字通（清畏堂康熙刻本（国图））",
+      "ja": "正字通（清畏堂康熙刻本（國圖））",
+      "ko": "正字通（清畏堂康熙刻本（國圖））"
+    },
+    "chars": 9953,
+    "total": 9954,
+    "encoded": 9953,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zhengzitong_nlc.codes.tsv",
+    "source": {
+      "name": "中國國家圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zhengzitong",
+      "licence": "PD",
+      "sha256": "b5e07db83f8372cc3033d1562ceaa7cb42a9d89fe5bad39c008e8a370f47cca1"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zhongyuan_yinyun_njlib",
+    "group": "Dictionary editions",
+    "workId": "zhongyuan-yinyun",
+    "editionId": "zhongyuan-yinyun-njlib",
+    "family": "rhyme",
+    "label": "中原音韻（明王文璧增註刻本（南京圖））",
+    "names": {
+      "en": "中原音韻 (明王文璧增註刻本（南京圖）)",
+      "zh": "中原音韻（明王文璧增註刻本（南京圖））",
+      "hans": "中原音韵（明王文璧增注刻本（南京图））",
+      "ja": "中原音韻（明王文璧增註刻本（南京圖））",
+      "ko": "中原音韻（明王文璧增註刻本（南京圖））"
+    },
+    "chars": 3344,
+    "total": 3528,
+    "encoded": 3344,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zhongyuan_yinyun_njlib.codes.tsv",
+    "source": {
+      "name": "南京圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zhongyuan-yinyun",
+      "licence": "PD",
+      "sha256": "c540fad81c66ac1b47d80e00eac6a31ac0960b18af6a93db0f9bfbd92ae5fc5f"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zihui_edo",
+    "group": "Dictionary editions",
+    "workId": "zihui",
+    "editionId": "zihui-edo",
+    "family": "radical",
+    "label": "字彙（天明七年和刻本（內閣文庫））",
+    "names": {
+      "en": "字彙 (天明七年和刻本（內閣文庫）)",
+      "zh": "字彙（天明七年和刻本（內閣文庫））",
+      "hans": "字汇（天明七年和刻本（内阁文库））",
+      "ja": "字彙（天明七年和刻本（內閣文庫））",
+      "ko": "字彙（天明七年和刻本（內閣文庫））"
+    },
+    "chars": 13702,
+    "total": 13705,
+    "encoded": 13702,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zihui_edo.codes.tsv",
+    "source": {
+      "name": "国立公文書館（内閣文庫）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zihui",
+      "licence": "PD",
+      "sha256": "71c333c7ea5d1c384b668479058115519e3de0076ed809076583c105e1eef497"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zihui_hyl",
+    "group": "Dictionary editions",
+    "workId": "zihui",
+    "editionId": "zihui-hyl",
+    "family": "radical",
+    "label": "字彙（明萬曆四十三年刊本（哈佛燕京））",
+    "names": {
+      "en": "字彙 (明萬曆四十三年刊本（哈佛燕京）)",
+      "zh": "字彙（明萬曆四十三年刊本（哈佛燕京））",
+      "hans": "字汇（明万历四十三年刊本（哈佛燕京））",
+      "ja": "字彙（明萬曆四十三年刊本（哈佛燕京））",
+      "ko": "字彙（明萬曆四十三年刊本（哈佛燕京））"
+    },
+    "chars": 17475,
+    "total": 17475,
+    "encoded": 17475,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zihui_hyl.codes.tsv",
+    "source": {
+      "name": "Harvard-Yenching Library",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zihui",
+      "licence": "PD",
+      "sha256": "74d315fc5219ff9f03ec536febe16a49f7f77483e419bef6735345cf3dee98ba"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zihui_naj",
+    "group": "Dictionary editions",
+    "workId": "zihui",
+    "editionId": "zihui-naj",
+    "family": "radical",
+    "label": "字彙（明刊清印本（內閣文庫））",
+    "names": {
+      "en": "字彙 (明刊清印本（內閣文庫）)",
+      "zh": "字彙（明刊清印本（內閣文庫））",
+      "hans": "字汇（明刊清印本（内阁文库））",
+      "ja": "字彙（明刊清印本（內閣文庫））",
+      "ko": "字彙（明刊清印本（內閣文庫））"
+    },
+    "chars": 13308,
+    "total": 13308,
+    "encoded": 13308,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zihui_naj.codes.tsv",
+    "source": {
+      "name": "国立公文書館（内閣文庫）",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zihui",
+      "licence": "PD",
+      "sha256": "b311449dad65c3176b855fc484a16288c1e718665041a33b4d2082026731c090"
+    },
+    "columns": 16
+  },
+  {
+    "id": "ed_zihuibu_hyl",
+    "group": "Dictionary editions",
+    "workId": "zihuibu",
+    "editionId": "zihuibu-hyl",
+    "family": "radical",
+    "label": "字彙補（清康熙五年刊本（哈佛燕京））",
+    "names": {
+      "en": "字彙補 (清康熙五年刊本（哈佛燕京）)",
+      "zh": "字彙補（清康熙五年刊本（哈佛燕京））",
+      "hans": "字汇补（清康熙五年刊本（哈佛燕京））",
+      "ja": "字彙補（清康熙五年刊本（哈佛燕京））",
+      "ko": "字彙補（清康熙五年刊本（哈佛燕京））"
+    },
+    "chars": 3719,
+    "total": 3719,
+    "encoded": 3719,
+    "unencoded": 0,
+    "codes": "/charsets/ed_zihuibu_hyl.codes.tsv",
+    "source": {
+      "name": "北京大學圖書館",
+      "url": "https://glyphatlas.org/zh-Hant/stemma?work=zihuibu",
+      "licence": "PD",
+      "sha256": "8bb168bbf5afb5ed56b45a2510a12c56ae4a9f864c5995c76aba9b2ff891436c"
+    },
+    "columns": 16
   }
 ]

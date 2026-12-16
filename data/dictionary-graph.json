@@ -25,6 +25,13 @@
       "note": "廣韻.csv (Zecuntang edition) and 王三.csv (Kanmiu Buque Qieyun, Wang III)."
     },
     {
+      "id": "suzukish-qieyun",
+      "title": "切韻諸本輯覽 (Comprehensive Parallel Presentation of Various Qieyun Fragments and Editions)",
+      "author": "鈴木慎吾 (Shingo Suzuki)",
+      "url": "https://suzukish.sakura.ne.jp/search/qieyun/index.php",
+      "note": "Parallel edition database aligning surviving Dunhuang and transmitted Qieyun witnesses (including S.2683 切一, S.2055 切二, S.2071 切三, P.2011 王一, 故宮藏王二, 故宮藏王三, 蔣斧舊藏唐韻殘卷, and 澤存堂本廣韻) by xiaoyun."
+    },
+    {
       "id": "qingque",
       "title": "青雀古籍 古辞书综合 (qingque-data)",
       "author": "YingdaZhao",
@@ -46,12 +53,12 @@
       "author": "張揖",
       "year": 232,
       "url": "https://zh.wikisource.org/wiki/%E5%BB%A3%E9%9B%85_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E8%A1%A8",
-      "note": "魏太和中（227–232）博士張揖進《廣雅》表（文淵閣《欽定四庫全書》本）：「竊以所識擇撢羣藝，文同義異，音轉失讀，八方殊語，庶物易名，不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」"
+      "note": "魏博士張揖進《廣雅》表（文淵閣《欽定四庫全書》本）：「竊以所識擇撢羣藝，文同義異，音轉失讀，八方殊語，庶物易名，不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」"
     },
     {
       "id": "weishu-jiangshi",
       "title": "《魏書》〈江式傳〉（論書表）",
-      "author": "魏收（載江式 514 表）",
+      "author": "魏收（載江式514表）",
       "year": 554,
       "url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B791",
       "note": "北齊魏收撰（554），載北魏延昌三年（514）江式論書表：「晉世義陽王典祠令任城呂忱表上《字林》六卷，尋其況趣，附託許慎《說文》……忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」"
@@ -62,7 +69,7 @@
       "author": "陸法言",
       "year": 601,
       "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E9%9A%8B%E6%96%87/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83",
-      "note": "隋仁壽元年（601）陸法言序（據《全隋文》卷二十七載宋本《廣韻》）：「呂靜《韻集》、夏侯該《韻略》……各有乖互……遂取諸家音韻，古今字書，以前所記者，定之為《切韻》五卷。」"
+      "note": "隋仁壽元年（601）陸法言序（據《全隋文》卷二十七，出宋本《廣韻》）：「呂靜《韻集》、夏侯該《韻略》……各有乖互……遂取諸家音韻，古今字書，以前所記者，定之為《切韻》五卷。」"
     },
     {
       "id": "suishu-jingjizhi",
@@ -169,6 +176,14 @@
       "note": "文淵閣《欽定四庫全書》乾隆四十六年（1781）提要：「書成於洪武八年〔1375〕……併為七十有六，其注釋一以毛晃《增韻》為藁本，而稍以他書損益之。」"
     },
     {
+      "id": "nakada-kita-1966",
+      "title": "倭玉篇 研究並びに索引",
+      "author": "中田祝夫・北恭昭",
+      "year": 1966,
+      "url": "https://ja.wikipedia.org/wiki/%E5%80%AD%E7%8E%89%E7%AF%87",
+      "note": "風間書房 (1966). Traces the Muromachi–Edo Wagokuhen (倭玉篇 / 和玉篇 / 新刊倭玉篇) radical-dictionary tradition (earliest dated MS Chōkyō 3 / 1489; Keichō 1605/1610/1613 and Kan'ei woodblock prints), grounded chiefly on Song Daguang Yihui Yupian with kun-readings and headwords drawn from Shinsen Jikyō, Ruiju Myōgishō, and Longkan Shoujing."
+    },
+    {
       "id": "oiwamoto-2004",
       "title": "明代海篇類字書知見録 (A Preliminary Bibliography of Hai-pian Type Dictionary Published in Ming Dynasty)",
       "author": "大岩本幸次 (Kōji Ōiwamoto)",
@@ -260,8 +275,11 @@
     {
       "id": "sancang",
       "title": "三蒼",
+      "alt": [
+        "三倉"
+      ],
       "year": 100,
-      "period": "Han",
+      "period": "Eastern Han",
       "family": "early"
     },
     {
@@ -379,6 +397,54 @@
       "period": "Tang",
       "family": "early",
       "author": "孫強"
+    },
+    {
+      "id": "qie2",
+      "title": "切韻殘卷（切二・S.2055）",
+      "alt": [
+        "切二",
+        "S.2055",
+        "長孫訥言箋注切韻"
+      ],
+      "year": 677,
+      "period": "Tang",
+      "family": "early",
+      "author": "長孫訥言箋注"
+    },
+    {
+      "id": "qie3",
+      "title": "切韻殘卷（切三・S.2071）",
+      "alt": [
+        "切三",
+        "S.2071"
+      ],
+      "year": 677,
+      "period": "Tang",
+      "family": "early"
+    },
+    {
+      "id": "wang1",
+      "title": "刊謬補缺切韻（王一・P.2011）",
+      "alt": [
+        "王一",
+        "P.2011"
+      ],
+      "year": 706,
+      "period": "Tang",
+      "family": "early",
+      "author": "王仁昫"
+    },
+    {
+      "id": "wang2",
+      "title": "刊謬補缺切韻（王二）",
+      "alt": [
+        "王二",
+        "裴務齊正字本切韻"
+      ],
+      "year": 706,
+      "period": "Tang",
+      "family": "early",
+      "author": "王仁昫"
     },
     {
       "id": "wang3",
@@ -593,6 +659,17 @@
       "period": "Ming",
       "family": "ming-qing",
       "author": "蘭茂"
+    },
+    {
+      "id": "wagokuhen",
+      "title": "倭玉篇",
+      "alt": [
+        "和玉篇",
+        "新刊倭玉篇"
+      ],
+      "year": 1489,
+      "period": "Muromachi–Edo",
+      "family": "japan"
     },
     {
       "id": "pianyunguazhu",
@@ -7993,9 +8070,9 @@
     {
       "citing": "guangya",
       "cited": "erya",
-      "kind": "base",
+      "kind": "derived",
       "sourceId": "guangya-biao",
-      "note": "魏太和中（227–232）博士張揖《廣雅》表：「不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文。」Expands Erya's topical glossary framework with 18,150 entries omitted from Erya (Zhang Yi's memorial).",
+      "note": "魏博士張揖《廣雅》表：「不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」Compiles lexical material absent from Erya across three parts totaling 18,150 characters (Zhang Yi's memorial; Siku Tiyao notes it follows Erya's topical headings).",
       "tier": "bibliographic"
     },
     {
@@ -8718,11 +8795,27 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "qie2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2055（切二），存1,034字，載唐儀鳳二年（677）長孫訥言箋注序及陸法言《切韻》殘卷（切韻諸本輯覽）。Dunhuang manuscript S.2055 (Qie II, British Library; 1,034 entries in Suzuki's parallel edition), transmitting Lu Fayan's Qieyun with Changsun Nayan's 677 preface and glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "qie3",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2071（切三），存8,077字，為敦煌所出最完整之《切韻》箋注系寫本之一（切韻諸本輯覽）。Dunhuang manuscript S.2071 (Qie III, British Library; 8,077 entries in Suzuki's parallel edition), the most extensive surviving Dunhuang witness of the Qieyun recension.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "qieyun",
       "cited": "yunji",
       "kind": "derived",
       "sourceId": "qieyun-xu",
-      "note": "隋仁壽元年（601）陸法言《切韻》序：「呂靜《韻集》、夏侯該《韻略》……各有乖互……遂取諸家音韻，古今字書，以前所記者，定之為《切韻》五卷。」Synthesizes Lü Jing's Yunji alongside five other Six Dynasties rhyme books into Qieyun (601 preface).",
+      "note": "隋仁壽元年（601）陸法言《切韻》序首舉呂靜《韻集》等六家韻書「各有乖互」，遂博採「諸家音韻，古今字書」定為《切韻》五卷。Names Lü Jing's Yunji first among six earlier rhyme books whose discrepancies the 601 preface sets out to resolve when compiling Qieyun.",
       "tier": "bibliographic"
     },
     {
@@ -8755,6 +8848,54 @@
       "kind": "base",
       "sourceId": "tangyun-xu",
       "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wagokuhen",
+      "cited": "krm",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "和訓與收字承襲平安古辭書《類聚名義抄》（中田祝夫・北恭昭 1966）。Draws Japanese kun-readings and headwords from Heian Ruiju Myōgishō.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wagokuhen",
+      "cited": "longkan",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "俗字異體與字音亦參取遼代《龍龕手鏡》（中田祝夫・北恭昭 1966）。Draws variant forms and readings from Liao Longkan Shoujing.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wagokuhen",
+      "cited": "syp",
+      "kind": "base",
+      "sourceId": "nakada-kita-1966",
+      "note": "室町至江戶時代漢和部首字書總稱（長享三年1489寫本至慶長・寬永《新刊倭玉篇》整版本），收字與部首體系主要依託宋《大廣益會玉篇》並附片假名音訓。Muromachi–Edo Japanese radical-dictionary tradition (1489 Chōkyō MS through Keichō and Kan'ei woodblock editions such as Shinkan Wagokuhen), basing its headwords and radical structure chiefly on Song Daguang Yihui Yupian with katakana on/kun readings.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wagokuhen",
+      "cited": "tsj",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "和訓與收字亦受平安古辭書《新撰字鏡》影響（中田祝夫・北恭昭 1966）。Incorporates Japanese kun-readings and headwords from Heian Shinsen Jikyō.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wang1",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "法國國家圖書館藏敦煌寫本P.2011（王一），為王仁昫《刊謬補缺切韻》敦煌殘卷（切韻諸本輯覽）。Dunhuang manuscript P.2011 (Wang I, BnF Paris), a fragmentary witness of Wang Renxu's Kanmiu Buque Qieyun revising Lu Fayan's Qieyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "wang2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "北京故宮博物院藏《刊謬補缺切韻》殘卷（王二；學界亦多歸為裴務齊正字本系，切韻諸本輯覽並列對照）。Palace Museum manuscript Wang II, a Tang Qieyun revision traditionally grouped with Wang Renxu's Kanmiu Buque Qieyun (often linked to Pei Wuqi's Zhengziben recension).",
       "tier": "bibliographic"
     },
     {
@@ -8839,9 +8980,9 @@
     {
       "citing": "yunji",
       "cited": "shenglei",
-      "kind": "base",
+      "kind": "derived",
       "sourceId": "weishu-jiangshi",
-      "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Models its five-scroll rhyme organization (five musical notes) on Li Deng's Shenglei (Weishu, Jiang Shi's 514 memorial).",
+      "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial).",
       "tier": "bibliographic"
     },
     {
@@ -9006,7 +9147,7 @@
       "cited": "shuowen",
       "kind": "base",
       "sourceId": "fengshi-wenjianji",
-      "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji; also Weishu Jiang Shi biography).",
+      "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji).",
       "tier": "bibliographic"
     }
   ]

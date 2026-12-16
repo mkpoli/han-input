@@ -1,4 +1,5 @@
 <script>
+  import Wiki from '../ui/Wiki.svelte'
   // Full Small Seal comparison table: all 11,328 Unicode 18.0 characters across Sealie,
   // the four Shuowen editions (THX, CCZ, QJZ, DYC), and aligned CODH Tensho books.
   import { onMount } from 'svelte'
@@ -92,6 +93,7 @@
   <header class="page-head">
     <div class="title-row">
       <h1>{t('seal.title')}</h1>
+      <Wiki />
       {#if index}
         <span class="ui-count count-pill">{filtered.length.toLocaleString()} / {index.total.toLocaleString()}</span>
       {/if}

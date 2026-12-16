@@ -1,15 +1,20 @@
 <script>
+  import { dialect, dialectView, startDialects, editUsage } from '../lib/dialects.svelte.js'
+  import { dialectRoom, inDialectSet } from '../lib/wiki.svelte.js'
+  import { dialectKey } from '../../src/wiki.js'
+  import DialectEditor from '../ui/DialectEditor.svelte'
+  import Wiki from '../ui/Wiki.svelte'
   // Find: one box for whatever the reader has. A clue is tried as a code in every method at once and
   // as a word of meaning. Several clues, split by spaces, leave the characters that fit them all.
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setPage, pageHref } from '../lib/route.svelte.js'
-  import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, browseCharset, compareCodes, isPrivateUse } from '../lib/charsets.js'
+  import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
   import { answer, groupHits, intersect, readQuery, tallyReadings } from '../lib/search.js'
   import { loadMethods } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
-  import { autofocus, showRecord, ui } from '../lib/ui.svelte.js'
+  import { autofocus, showRecord, choose, showDialect, ui } from '../lib/ui.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { formatRccCode, isIdsSequence, matchRccByIdsList, rccSearchUrl } from '../lib/rcc.js'
   import { RCC_CHARSET_ID, getCachedRccDataset, loadRccDataset, mapCharsetRccOverlap, rccEntryToProposal, withRccCharset } from '../lib/rcc-data.js'
@@ -22,6 +27,9 @@
   import ProposalRecords from '../ui/ProposalRecords.svelte'
   import PuaReadings from '../ui/PuaReadings.svelte'
   import RecordTiles from '../ui/RecordTiles.svelte'
+  import { roleCandidates } from '../lib/rcc-find.js'
+  import { splitRoleQuery, roleSearch } from '../lib/rcc-roles.js'
+  import RccSeries from '../ui/RccSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
 
@@ -30,6 +38,27 @@
   const GRID_LIMIT = 240
 
   const query = $derived(route.q)
+  const roleClues = $derived(splitRoleQuery(query))
+  const roleExamples = $derived([roleSearch('phonetic','也',i18n.locale), roleSearch('semantic','魚',i18n.locale), roleSearch('symbol','𠃑',i18n.locale)])
+  let roleEntries = $state.raw(/** @type {import('../lib/rcc-data.js').RccEntry[]} */ ([]))
+  let evidence = $state(/** @type {import('../lib/rcc-roles.js').Evidence} */ ('all'))
+  const inDialect = $derived(inDialectSet())
+  const uses = $derived(inDialect ? dialectView() : null)
+  $effect(() => {
+    if (!inDialect) return
+    void startDialects()
+    const disconnect = dialectRoom().connect()
+    return () => { disconnect(); dialect.editor = null }
+  })
+  // A new definition or a post leaves membership unchanged. Only restart
+  // the search when a character or IDS enters or leaves this set.
+  const members = $derived(uses?.entries.filter(entry => entry.sets.includes(route.set)).map(entry => entry.key).join('\n'))
+  /** @param {string} key */
+  function savedUsage(key) {
+    if (isHan(key)) choose(key)
+    else showDialect(key)
+  }
+
   /** @type {import('../lib/search.js').Answer[]} */
   let answers = $state([])
   /** @type {string[]} */
@@ -124,7 +153,9 @@
   })
 
   $effect(() => {
-    const clues = readQuery(query)
+    const components = roleClues
+    const clues = components ? [] : readQuery(query)
+    const live = members?.split('\n').filter(Boolean)
     const selected = route.set
     retry
     let active = true
@@ -154,7 +185,16 @@
           }
           if (!entry) throw new Error('Unknown character set')
         }
-        const membership = selected ? await loadCharset(selected) : null
+        if (components) {
+          const ds = await loadRccDataset()
+          if (!active) return
+          const matches = await roleCandidates(ds, entry, live, components.rest)
+          if (!active) return
+          rccDataset = ds
+          roleEntries = matches
+          return
+        }
+        const membership = live ? new Set(live.filter(key => isHan(key))) : selected ? await loadCharset(selected) : null
         if (!active) return
         if (!clues.length) {
           if (selected === RCC_CHARSET_ID) {
@@ -167,7 +207,7 @@
             busy = false
             return
           }
-          const chars = selected ? await browseCharset(selected) : []
+          const chars = membership ? [...membership] : []
           if (!active) return
           const setCodes = selected && entry?.codes ? await loadCharsetCodes(selected) : new Map()
           if (!active) return
@@ -181,7 +221,11 @@
           browsed = chars
           if (wanted !== requested) setPage(wanted, { replace: true })
           busy = false
-          if (selected && entry?.records) {
+          if (live) {
+            const ids = live.filter(key => !isHan(key))
+            if (ids.length) records = { title:entry?.label ?? '', complete:true, scope:'', documents:[],
+              records:ids.map(key => ({kind:'ids', document:'ids', source:key, key:selected + ':' + key})) }
+          } else if (selected && entry?.records) {
             loadRecords(selected).then(data => { if (active) records = data }).catch(() => {})
           }
           return
@@ -374,15 +418,29 @@
   {/if}
 {/snippet}
 
+{#if uses && dialect.editor}
+  <DialectEditor draft={dialect.editor} sets={uses.sets} saved={savedUsage} />
+{/if}
 <div class="ui-page">
   <header class="ui-page-head">
-    <h1 class="ui-page-title">{t('find.title')}</h1>
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('find.title')}</h1>
+      <Wiki />
+    </div>
     <p class="ui-page-intro">{t('find.intro')}</p>
   </header>
 
   <input class="ui-input box" data-primary type="search" lang="und-Hani" use:autofocus value={query} aria-label={t('find.label')}
     placeholder={t('find.placeholder')} spellcheck="false" autocomplete="off" autocapitalize="off" oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => setQuery(event.currentTarget.value)}>
-  <CharsetFilter charsets={allCharsets} selected={route.set} onchange={setCharset} failed={catalogueFailed && !route.set} onretry={() => retry++}
+  {#if inDialect}
+    <section class="wiki-heading" aria-label={t('dialects.title')}>
+      <h2 class="ui-label">{t('dialects.title')}</h2>
+      <Wiki room={dialectRoom()} title={t('dialects.title')} revisionsOnly />
+      <button class="ui-button" data-variant="primary" type="button" disabled={!uses}
+        onclick={() => editUsage(dialectKey(query.trim()) ? query.trim() : '', [route.set])}>＋ {t('wiki.submit')}</button>
+    </section>
+  {/if}
+  <CharsetFilter charsets={allCharsets} selected={route.set} onchange={id => { ui.dialect = ''; setCharset(id) }} failed={catalogueFailed && !route.set} onretry={() => retry++}
     rccOverlapCount={rccOverlap.count} rccFilterCount={rccOverlap.matchedCount} {rccOnly} onRccOnlyChange={setRccOnly} />
 
   {#if failed}
@@ -392,6 +450,8 @@
     </div>
   {:else if busy}
     <p class="ui-hint" role="status">{t('charset.loading')}</p>
+  {:else if roleClues && rccDataset}
+    <RccSeries entries={roleEntries} clues={roleClues.clues} bind:evidence onselect={openRccTile} />
   {:else if !query.trim() && route.set}
     {#if (browsed.length || !records) && (!rccOnly || arranged.length || !records || !rccOverlap.byRecordKey.size)}
       <section class="ui-section" bind:this={browseTop}>
@@ -421,12 +481,20 @@
         <Pager page={page + 1} {pages} disabled={turning} href={pageHref} onchange={next => turnTo(next - 1)} />
       </section>
     {/if}
-    {#if records && (!rccOnly || rccOverlap.byRecordKey.size || !arranged.length)}<ProposalRecords {records} label={chosen ? nameOf(chosen.names) : route.set} rccByRecord={rccOverlap.byRecordKey} {rccOnly} onRccOnlyChange={setRccOnly} />{/if}
+    {#if route.set === RCC_CHARSET_ID}
+      <div class="examples">
+        <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(roleSearch('phonetic','',i18n.locale), {push:true})}>{t('roles.series')}</button>
+        {#each roleExamples as example}
+          <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example, {push:true})}>{example}</button>
+        {/each}
+      </div>
+    {/if}
+    {#if records && (!rccOnly || rccOverlap.byRecordKey.size || !arranged.length)}<ProposalRecords {records} onDialect={inDialect ? showDialect : undefined} label={chosen ? nameOf(chosen.names) : route.set} rccByRecord={rccOverlap.byRecordKey} {rccOnly} onRccOnlyChange={setRccOnly} />{/if}
   {:else if !query.trim()}
     <section class="ui-section">
       <h2 class="ui-label">{t('find.try')}</h2>
       <div class="examples">
-        {#each EXAMPLES as example (example)}
+        {#each [...roleExamples, ...EXAMPLES] as example (example)}
           <button class="ui-button" data-size="sm" type="button" onclick={() => setQuery(example)}>{example}</button>
         {/each}
       </div>

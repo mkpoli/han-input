@@ -192,7 +192,8 @@ export function writeEditionSets(catalogue, manifestPath, outDir, hans = s => s)
       ...(codeLines.length ? { codes: `/charsets/${id}.codes.tsv` } : {}),
       ...(records ? { records, recordsNote: false } : {}),
       source: {
-        name: ed.holder || 'Edition headwords export',
+        name: ed.holder || 'Glyph Atlas',
+        url: ed.url || `https://glyphatlas.org/zh-Hant/stemma?work=${encodeURIComponent(ed.work_id)}`,
         licence: ed.licence || '',
         sha256: ed.sha256,
       },

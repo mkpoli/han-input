@@ -29,6 +29,22 @@ export const CJK_BLOCKS = [
   { id: 'ext_j', label: 'Ext.J', start: 0x323B0, end: 0x3347F },
 ]
 
+/** @typedef {{id: string, label: string, name: string, workingSet: string, key: string, hint: string}} PlannedBlock */
+
+/** Extensions an IRG working set is headed for before the block has code points. The IRG lists
+ * WS2024's block as TBD (https://www.unicode.org/irg/, working-set table) and the TIP roadmap
+ * leaves 33480..3CFFF unassigned after Ext.J (https://www.unicode.org/roadmaps/tip/); Ext.K is
+ * the next unused extension letter, so the label is editorial until the block is named.
+ * @type {PlannedBlock[]} */
+export const PLANNED_BLOCKS = [
+  { id: 'ext_k', label: 'Ext.K', name: 'CJK Unified Ideographs Extension K', workingSet: 'ws2024', key: 'charset.extKPlanned', hint: 'charset.extKPlannedHint' },
+]
+
+/** The planned extension a character set's working set is headed for, if any. @param {string} setId */
+export function plannedBlockOf(setId) {
+  return PLANNED_BLOCKS.find(block => block.workingSet === setId) ?? null
+}
+
 /** Blocks outside the ideograph ranges, kept out of the occupancy table. */
 const NON_IDEOGRAPH_BLOCKS = [
   { id: 'latin', label: 'Basic Latin', start: 0x0000, end: 0x007F },
