@@ -106,6 +106,17 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'syp')).toBe(false)
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'jiyun')).toBe(false)
 
+    // Qieyun manuscript witnesses aligned in Suzuki's 切韻諸本輯覽 (S.2055 切二, S.2071 切三, P.2011 王一, 王二).
+    expect(graph.sources.some(source => source.id === 'suzukish-qieyun')).toBe(true)
+    expect(graph.books.some(book => book.id === 'qie2' && book.year === 677)).toBe(true)
+    expect(graph.books.some(book => book.id === 'qie3' && book.year === 677)).toBe(true)
+    expect(graph.books.some(book => book.id === 'wang1' && book.year === 706)).toBe(true)
+    expect(graph.books.some(book => book.id === 'wang2' && book.year === 706)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qie2' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qie3' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wang1' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wang2' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+
     // Tang–Song–Jin–Yuan–Ming rhyme-book backbone (Tangyun, Libu Yunlue, Zengyun, Wuyin Jiyun, Yunhui, Hongwu Zhengyun, Pianyun Guanzhuji).
     expect(graph.sources.some(source => source.id === 'tangyun-xu')).toBe(true)
     expect(graph.sources.some(source => source.id === 'siku-yugong-zhinan')).toBe(true)
@@ -175,6 +186,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '增韵' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '毛晃' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '丁度' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'jiyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '长孙讷言' }).books.map(book => book.id)).toEqual(['qie2'])
+    expect(filterGraph(noEdges, { view: 'all', query: 'S.2071' }).books.map(book => book.id)).toEqual(['qie3'])
+    expect(filterGraph(noEdges, { view: 'all', query: '裴务齐' }).books.map(book => book.id)).toEqual(['wang2'])
 
     // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
     const backbone = filterGraph(graph, { view: 'backbone' })
