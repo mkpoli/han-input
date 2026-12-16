@@ -127,7 +127,7 @@ test('dialect edits preserve the source and regroup characters, readings and IDS
   }
   expect(content('page:/hun',id,usage)).toBeNull()
   const changed = withUsages(base,[{id,data:usage,action:'publish'}])
-  expect(changed.entries).toMatchObject([{key:usage.key,char:'',doculects:1,rows:[{original:row}]}])
+  expect(changed.entries).toMatchObject([{key:usage.key,char:'',doculects:1,rows:[{community:true,original:row}]}])
   expect(withUsages(base,[{id,data:usage,action:'suggest'}])).toBe(base)
   expect(withUsages(base,[{id,data:usage,action:'remove'}])).toBe(base)
 })

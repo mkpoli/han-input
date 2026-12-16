@@ -232,6 +232,14 @@
       "note": "《燕京學報》第33期（1947），後收入《陸志韋近代漢語音韻論集》（商務印書館）。考明崇禎十五年（1642）畢拱辰《韻略匯通》以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部。"
     },
     {
+      "id": "qingshigao-481",
+      "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・朱駿聲）",
+      "author": "趙爾巽・繆荃孫等",
+      "year": 1928,
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481",
+      "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。"
+    },
+    {
       "id": "nakada-kita-1966",
       "title": "倭玉篇 研究並びに索引",
       "author": "中田祝夫・北恭昭",
@@ -1283,6 +1291,34 @@
       "family": "ming-qing",
       "author": "張玉書・陳廷敬等",
       "entries": 29446
+    },
+    {
+      "id": "guangya-shuzheng",
+      "title": "廣雅疏證",
+      "year": 1796,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "王念孫"
+    },
+    {
+      "id": "shuowen-duanzhu",
+      "title": "說文解字注",
+      "alt": [
+        "段注說文",
+        "說文段注"
+      ],
+      "year": 1815,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "段玉裁"
+    },
+    {
+      "id": "shuowen-tongxun-dingsheng",
+      "title": "說文通訓定聲",
+      "year": 1833,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "朱駿聲"
     },
     {
       "id": "wei-fangkuai-1953",
@@ -8404,6 +8440,30 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "guangya-shuzheng",
+      "cited": "erya",
+      "kind": "derived",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Erya (Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "guangya-shuzheng",
+      "cited": "guangya",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載王念孫「撰《廣雅疏證》……就古音以求古義……蓋藉張揖之書以納諸說」，嘉慶元年（1796）成書。Philological commentary on Zhang Yi's Guangya using Old Chinese phonology to trace etymological families (Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "guangya-shuzheng",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Shuowen Jiezi (Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "guangyun",
       "cited": "qieyun",
       "kind": "base",
@@ -9346,6 +9406,22 @@
       "kind": "aligned",
       "sourceId": "sawndip-tables",
       "note": "將早期 PUA 碼位遷移至 Unicode 正式編碼字位（含 GZ- 擴展區），剔除未編碼字目。Aligns legacy PUA entries to assigned Unicode code points including GZ- extension blocks.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-duanzhu",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載段玉裁「積數十年精力，專說《說文》，著《說文解字注》三十卷」（嘉慶二十年 1815 刊成），以形統音義並辨本義與假借。Duan Yucai's 30-juan philological commentary on Shuowen Jiezi (printed 1815), uniting graphic structure, Old Chinese phonology, and primary vs. loan senses (Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-tongxun-dingsheng",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481).",
       "tier": "bibliographic"
     },
     {

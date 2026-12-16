@@ -270,7 +270,7 @@
 
     {#if route.page === 'dialects' || Object.hasOwn(HUES,route.set)}<DialectRows entryKey={char} />{/if}
     {#if route.page === 'hun'}
-      <HunRows {char} positions={codes.get('guangyun-place') ?? []} />
+      <HunRows {char} />
       {#key char}
         <details class="supplement">
           <summary class="ui-label">{t('card.more')}</summary>

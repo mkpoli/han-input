@@ -25,7 +25,7 @@
               {@const set = sets.get(id)}
               {#if set}<span class="tag" style:--hue={HUES[id]} title={nameOf(set.names)}>{set.label}</span>{/if}
             {/each}
-            {#if row.source}<span class="ui-hint">{t('wiki.community')}</span>{/if}
+            {#if row.community}<span class="ui-hint">{t('wiki.publicContribution')}</span>{/if}
             <button type="button" class="ui-button" data-size="sm" onclick={() => editUsage(entryKey,row.sets,row)}>{t('wiki.edit')}</button>
           </span>
           {#if row.readings?.length}

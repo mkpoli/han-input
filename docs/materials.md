@@ -6,8 +6,8 @@ own source and terms are also in the site, on its Sources page and on each metho
 ## Scope
 
 The site finds characters of sinographic writing systems: Han and its Small Seal forms, the extended
-sinographies that reuse and extend it such as Chữ Nôm and Sawndip, and the kana and Nüshu derived from it. Siniform scripts (Tangut,
-Khitan, Jurchen) stay out. A standard's table can be browsed in full where it lists characters outside
+sinographies that reuse and extend it such as Chữ Nôm and Sawndip, and the kana and Nüshu derived from it. The genealogy compares Tangut,
+Khitan and Jurchen with Han. These examples open the cited sources and stay outside the search index. A standard's table can be browsed in full where it lists characters outside
 this scope, as GB/T 12052 does for Hangul and symbols; a search still covers only the scripts above.
 The terms follow Zev Handel's "sinographic" and "siniform", Marc Miyake's
 "extended sinography" (2017, *Encyclopedia of Chinese Language and Linguistics*) and 吉池孝一 (2006,
@@ -52,6 +52,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [Jaemin Chung, GB 12052-89 to Unicode](https://github.com/harjitmoe/ecma35lib/blob/3ac8f4561c388b3744e0a2b221773eb602c09702/ecma35/data/multibyte/mbmaps/Other/gb12052-uni.txt), 2014-12-20, in [ecma35lib](https://github.com/harjitmoe/ecma35lib) | each of the 5,979 positions with its kuten code and Unicode scalar or two- to three-jamo sequence; the site's GK set follows it, keeps 23 repeated glyphs once, and leaves the two positions 字統 describes as IDS to its records. The transcription assigns 壭 (U+58ED) and 噕 (U+5655) to 72-33 and 72-67; 字統 reads the printed forms as ⿱土𰆊 and ⿱爲𰆊, so the site records the disagreement rather than choosing between them. Its agreement with the standard's layout, with GB 2312's three glyph choices (01-04, 01-10, 03-04) and with UTN #60 was checked before the data was read | No licence is stated for the repository; the code-point mapping is treated as factual data, and none of its comments or prose is copied |
 | [UTN #60, Legacy Hangul Syllables Mappings](https://www.unicode.org/notes/tn60/), Ken Lunde and Jaemin Chung, 2026-07-02 | the GB/T 12052 column's 3,373 first-level Hangul assignments, every one equal to the transcription above; a check on the rows, not a source of them. The archaic second level maps to jamo sequences, which the note does not cover | Unicode Terms of Use |
 | [CBETA, 一般組字式基本規則](https://cbetaonline.dila.edu.tw/doc/en/02-04_create_word.php) ([Chinese](https://archive.cbeta.org/data-format/rare-rule.htm)) | the general arithmetic signs `*` (left-right), `/` (top-bottom), `@` (contain), `-` (delete), `-+` (replace), `?` (unknown), `()` and `[]` | Public pages; no separate data licence is stated. The rules are implemented; no records are copied |
+| [Noto Serif Tangut](https://github.com/notofonts/tangut), [Noto Serif Khitan Small Script](https://github.com/notofonts/khitan-small-script), [Alari Xuwasun Jurchen](https://dorontu.com/) | single-glyph subsets for the traditions chart | [OFL-1.1](../app/public/traditions/OFL.txt) |
 | [Noto Sans Nushu and Noto Serif Hentaigana](https://github.com/notofonts) | glyphs for Nüshu and hentaigana | OFL-1.1 |
 | [Jigmo](https://kamichikoichi.github.io/jigmo/) 2025-09-12, 上地宏一 | glyphs for the extension blocks, cut by `scripts/build_fonts.py` | CC0-1.0 |
 | [Sealie](https://github.com/iebb/sealie) 1.4.0 Regular, ieb, [release](https://github.com/iebb/sealie/releases/tag/v1.4.0) 2026-12-04, SHA-256 `1c37cadc…e758` | glyphs for the 11,328 Small Seal characters, cut by `scripts/build_fonts.py` into 256-code-point slices | OFL-1.1. A monoline display design marked experimental by its author; its README says OpenAI image generation made the first drawings and reviewed centrelines form the source. Its forms are a modern stylisation, not a facsimile of any Shuowen edition |
@@ -157,6 +158,14 @@ links open the site's search page.
   as search shards under `app/public/data`, which the browser fetches to answer a query; the method page
   shows the terms. Whether that use is permitted is for each rights holder.
 
+## Linked phonetic components
+
+In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E8%93%AE), 𤑞 (*renz*, DracoLoong’s Sawndip table) has 蓮 as its inferred first-level phonetic under the CNS11643 [reading rule below](#component-roles).
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) identifies 連 as the phonetic of 蓮, giving the second level (NGWU YOH, example and terminology, personal communication, 2026-12-16).
+
+The [reverse view for 連](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E9%80%A3) links back to 蓮.
+Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition.
+
 ## Component roles
 
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)
@@ -189,7 +198,7 @@ Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Uniha
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone.
 
-When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-and-chữ-nôm)
+When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
 below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
 and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
 The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
@@ -200,19 +209,29 @@ A shared reading can reflect meaning or coincidence, so the result is marked as 
 In the series view, a reading used to infer a role also appears in the comparison. It offers no independent
 confirmation of that role. Conflicting candidates from the primary sources remain unresolved.
 
-### Comparing Zhuang and Chữ Nôm
+### Comparing Zhuang, Chữ Nôm and Bouyei
 
-The [combined view](https://han.mkpo.li/series?q=zhuang+nom) takes the union of the two traditions.
-A character counts once even when both traditions list it. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+shared) requires at least one
-matching member from each tradition under the same phonetic after the other filters apply.
-The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+shared-chars) requires the same character
-under that phonetic in both traditions. It matches encoded characters by Unicode value and unencoded forms by
-catalogue record, preserving the readings of each tradition.
+The [default view](https://han.mkpo.li/series?q=zhuang+nom) combines Zhuang and Chữ Nôm.
+Select [Bouyei alone](https://han.mkpo.li/series?q=bouyei), any pair, or all three traditions.
+Clearing the selection shows the full index.
+
+Each character counts once. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+bouyei+shared)
+requires a matching member in every selected tradition under the same phonetic after the other filters apply.
+The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+bouyei+shared-chars) requires the same
+character under that phonetic in every selected tradition. It matches encoded characters by Unicode value
+and unencoded forms by catalogue record, preserving the readings of each tradition.
 
 | Tradition | Encoded reading tables | Catalogue tags |
 | --- | --- | --- |
 | Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
 | Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16), Wiktionary (vi) | nom |
+| Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16) | 布依字, 布依方塊字, bouyei |
+
+The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
+The index strips trailing dot-number suffixes from the source codes. Bouyei readings supply comparisons only.
+The table also lists descriptions such as ⿰大声 under `heems.0` (NGWU YOH, personal communication, 2026-12-16, checked against 字統網).
+A description alone supplies no phonetic assignment, so these rows fall outside the encoded reading index.
+Catalogue readings labelled `pcc` or `布依語` appear together under Bouyei.
 
 [English Wiktionary contributors via Wiktextract](https://kaikki.org/dictionary/rawdata.html) supply the supplementary forms.
 The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) (Glyph Atlas, live catalogue) supplies explicit tags and readings, including unencoded records.

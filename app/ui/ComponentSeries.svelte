@@ -1,6 +1,6 @@
 <script>
   import { readingLanguages } from '../../src/role-source.js'
-  import { componentLabel } from '../lib/role-labels.js'
+  import { componentLabel, traditionLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -11,11 +11,11 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], children?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, children, evidence = $bindable(), onselect, comparison = 'all', onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], children?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, children, evidence = $bindable(), onselect, comparison = 'all', traditions, onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
-  const result = $derived(roleGroups(entries, clues, evidence, {comparison, byCharacter:route.page === 'series'}))
+  const result = $derived(roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series'}))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())
@@ -63,7 +63,7 @@
         {@const limit = expanded.get(bucket) ?? chunk}
         {#if role === 'phonetic'}
           <div class="metadata ui-hint">
-            {#if bucket.tradition}<strong class="tradition">{bucket.tradition === 'zhuang' ? t('series.zhuang') : t('series.nom')} <span class="ui-count">{bucket.members.size}</span></strong>{/if}
+            {#if bucket.tradition}<strong class="tradition">{traditionLabel(bucket.tradition)} <span class="ui-count">{bucket.members.size}</span></strong>{/if}
             {#if !bucket.hasReading}
               {t('roles.unread')}
             {:else}
