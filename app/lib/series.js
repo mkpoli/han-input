@@ -59,6 +59,11 @@ export async function traditionReadings(key, load = loadSeriesTable) {
   return { missing, index:indexReadings(lists.flatMap(list => list.status === 'fulfilled' ? list.value : [])) }
 }
 
+/** @param {import('./roles.js').Composition | undefined} composition */
+export function isTableInference(composition) {
+  return readingLanguages.has(composition?.evidence ?? '')
+}
+
 /** A catalogue tag identifies a tradition even if no reading is recorded.
  * Keep the original record for the card and isolate readings for each view.
  * @param {import('./roles.js').Entry[]} entries
@@ -71,7 +76,7 @@ export function seriesEntries(entries, filters, readings) {
   for (const entry of entries) {
     // Exclude the analysis before merging by character. A separate catalogue
     // analysis of the same character can still qualify with its own evidence.
-    if (filters.excludeTableInferences && readingLanguages.has(entry.composition?.evidence ?? '')) continue
+    if (filters.excludeTableInferences && isTableInference(entry.composition)) continue
     if (filters.encoding !== 'all' && !!entry.mappedChar !== (filters.encoding === 'encoded')) continue
     if (!filters.traditions.length) {
       result.push(entry)
