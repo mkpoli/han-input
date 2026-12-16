@@ -365,6 +365,14 @@ SOURCES = [
         "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。",
     },
     {
+        "id": "siku-zongmu-42",
+        "title": "《欽定四庫全書總目》卷四十二（韻書之屬：切韻指掌圖・四聲等子・經史正音切韻指南）",
+        "author": "永瑢・紀昀等",
+        "year": 1782,
+        "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7042",
+        "note": "考《切韻指掌圖》「因《集韻》而成是圖」（元邵光祖《檢例》並據《廣韻》補定）；辨《四聲等子》與《經史正音切韻指南》同為內外十六攝圖並引元後至元丙子（1336）熊澤民序，述劉鑑《指南》承《四聲等子》而作。",
+    },
+    {
         "id": "nakada-kita-1966",
         "title": "倭玉篇 研究並びに索引",
         "author": "中田祝夫・北恭昭",
@@ -552,9 +560,12 @@ BOOKS = [
     {"id": "leiyu-pianhai", "title": "增廣類玉篇海", "alt": ["類玉篇海", "大定甲申重修類玉篇海"], "year": 1164, "period": "Jin", "family": "song-liao-jin", "author": "王太・祕祥等"},
     {"id": "xinxiu-yupian", "title": "新修玉篇（金刻本）", "alt": ["新修絫音引證羣籍玉篇"], "year": 1188, "period": "Jin", "family": "song-liao-jin", "author": "邢準"},
     {"id": "han-wuyin-pian", "title": "五音篇", "year": 1196, "period": "Jin", "family": "song-liao-jin", "author": "韓孝彥"},
+    {"id": "sisheng-dengzi", "title": "四聲等子", "alt": ["四聲全形等子"], "year": 1200, "period": "Song–Jin", "family": "song-liao-jin", "author": "佚名"},
+    {"id": "qieyun-zhizhangtu", "title": "切韻指掌圖", "year": 1203, "period": "Song", "family": "song-liao-jin", "author": "舊題司馬光"},
     {"id": "wuyin-pianhai", "title": "五音篇海", "alt": ["四聲篇海", "改併五音類聚四聲篇", "重編改併五音篇"], "year": 1208, "period": "Jin", "family": "song-liao-jin", "author": "韓道昭"},
     {"id": "wuyin-jixun", "title": "五音集韻", "year": 1212, "period": "Jin", "family": "song-liao-jin", "author": "韓道昭"},
     {"id": "yunhui", "title": "古今韻會舉要", "alt": ["韻會"], "year": 1297, "period": "Yuan", "family": "song-liao-jin", "author": "熊忠"},
+    {"id": "qieyun-zhinan", "title": "經史正音切韻指南", "alt": ["切韻指南"], "year": 1336, "period": "Yuan", "family": "song-liao-jin", "author": "劉鑑"},
 
     # Ming–Qing lexicographical backbone
     {"id": "hongwu-zhengyun", "title": "洪武正韻", "year": 1375, "period": "Ming", "family": "ming-qing", "author": "樂韶鳳・宋濂等"},
@@ -681,6 +692,10 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "wuyin-pianhai", "cited": "longkan", "kind": "quotes", "sourceId": "hydzd-fanli"},
     {"citing": "wuyin-jixun", "cited": "guangyun", "kind": "base", "sourceId": "siku-wuyin-jixun", "note": "《四庫提要》云「所收之字大抵以《廣韻》為藍本」，改二百六韻為一百六十韻並以三十六母四等排比。Uses Guangyun as its primary headword base, consolidating 206 rhymes to 160 and reordering entries by 36 initials and four divisions."},
     {"citing": "wuyin-jixun", "cited": "jiyun", "kind": "derived", "sourceId": "siku-wuyin-jixun", "note": "《四庫提要》云「增入之字則以《集韻》為藍本」（五萬三千五百二十五言與《集韻》幾相合）。Draws its 27,330 added headwords directly from Jiyun."},
+    {"citing": "sisheng-dengzi", "cited": "guangyun", "kind": "derived", "sourceId": "siku-zongmu-42", "note": "《四庫總目》卷四十二載其統攝《廣韻》二百六韻為內外十六攝圖並立等韻門法。Organizes the Guangyun rhyme categories into 16 rime-group tables (she) with fanqie rules (Siku Zongmu 42)."},
+    {"citing": "qieyun-zhizhangtu", "cited": "jiyun", "kind": "derived", "sourceId": "siku-zongmu-42", "note": "《四庫總目》卷四十二引原序稱「因《集韻》而成是圖」，以三十六字母科別清濁為二十圖。Arranges Jiyun syllables into 20 rime tables by the 36 initials and voiced/voiceless classes (Siku Zongmu 42)."},
+    {"citing": "qieyun-zhizhangtu", "cited": "guangyun", "kind": "derived", "sourceId": "siku-zongmu-42", "note": "《四庫總目》卷四十二載元邵光祖《檢例》據《廣韻》音切補定二十圖與代字。Paired with Shao Guangzu's guide keying its 20 tables directly to Guangyun fanqie readings (Siku Zongmu 42)."},
+    {"citing": "qieyun-zhinan", "cited": "sisheng-dengzi", "kind": "base", "sourceId": "siku-zongmu-42", "note": "《四庫總目》卷四十二引元後至元丙子（1336）熊澤民序，述劉鑑承《四聲等子》十六攝圖之制改編並附《門法玉鑰匙》為《經史正音切韻指南》。Revises the 16-she rime-table framework of Sisheng Dengzi in 1336 with expanded fanqie rule keys (Siku Zongmu 42)."},
     {"citing": "yunhui", "cited": "libu-yunlue", "kind": "base", "sourceId": "siku-yunhui", "note": "《四庫提要》云「此書以《禮部韻略》為主，而佐以毛晃、劉淵所增併」。Takes Libu Yunlue as its primary base, adopting Liu Yuan's merged rhyme groupings."},
     {"citing": "yunhui", "cited": "zengyun", "kind": "derived", "sourceId": "siku-yunhui", "note": "《四庫提要》云「佐以毛晃、劉淵所增併」。Incorporates Mao Huang's Zengyun expansions and annotations."},
     {"citing": "yunhui", "cited": "wuyin-jixun", "kind": "derived", "sourceId": "siku-yunhui", "note": "《四庫提要》云「字紐遵韓氏法」，沿用《五音集韻》七音四等三十六母排字體例。Adopts Han Daozhao's 36-initial and four-division ordering of homophone groups from Wuyin Jiyun."},

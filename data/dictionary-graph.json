@@ -240,6 +240,14 @@
       "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。"
     },
     {
+      "id": "siku-zongmu-42",
+      "title": "《欽定四庫全書總目》卷四十二（韻書之屬：切韻指掌圖・四聲等子・經史正音切韻指南）",
+      "author": "永瑢・紀昀等",
+      "year": 1782,
+      "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7042",
+      "note": "考《切韻指掌圖》「因《集韻》而成是圖」（元邵光祖《檢例》並據《廣韻》補定）；辨《四聲等子》與《經史正音切韻指南》同為內外十六攝圖並引元後至元丙子（1336）熊澤民序，述劉鑑《指南》承《四聲等子》而作。"
+    },
+    {
       "id": "nakada-kita-1966",
       "title": "倭玉篇 研究並びに索引",
       "author": "中田祝夫・北恭昭",
@@ -795,6 +803,25 @@
       "author": "韓孝彥"
     },
     {
+      "id": "sisheng-dengzi",
+      "title": "四聲等子",
+      "alt": [
+        "四聲全形等子"
+      ],
+      "year": 1200,
+      "period": "Song–Jin",
+      "family": "song-liao-jin",
+      "author": "佚名"
+    },
+    {
+      "id": "qieyun-zhizhangtu",
+      "title": "切韻指掌圖",
+      "year": 1203,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "舊題司馬光"
+    },
+    {
       "id": "wuyin-pianhai",
       "title": "五音篇海",
       "alt": [
@@ -827,6 +854,17 @@
       "family": "song-liao-jin",
       "author": "熊忠",
       "entries": 12284
+    },
+    {
+      "id": "qieyun-zhinan",
+      "title": "經史正音切韻指南",
+      "alt": [
+        "切韻指南"
+      ],
+      "year": 1336,
+      "period": "Yuan",
+      "family": "song-liao-jin",
+      "author": "劉鑑"
     },
     {
       "id": "hongwu-zhengyun",
@@ -9369,6 +9407,30 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "qieyun-zhinan",
+      "cited": "sisheng-dengzi",
+      "kind": "base",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二引元後至元丙子（1336）熊澤民序，述劉鑑承《四聲等子》十六攝圖之制改編並附《門法玉鑰匙》為《經史正音切韻指南》。Revises the 16-she rime-table framework of Sisheng Dengzi in 1336 with expanded fanqie rule keys (Siku Zongmu 42).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "qieyun-zhizhangtu",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二載元邵光祖《檢例》據《廣韻》音切補定二十圖與代字。Paired with Shao Guangzu's guide keying its 20 tables directly to Guangyun fanqie readings (Siku Zongmu 42).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "qieyun-zhizhangtu",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二引原序稱「因《集韻》而成是圖」，以三十六字母科別清濁為二十圖。Arranges Jiyun syllables into 20 rime tables by the 36 initials and voiced/voiceless classes (Siku Zongmu 42).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "sancang",
       "cited": "cangjiepian",
       "kind": "base",
@@ -9422,6 +9484,14 @@
       "kind": "base",
       "sourceId": "qingshigao-481",
       "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "sisheng-dengzi",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二載其統攝《廣韻》二百六韻為內外十六攝圖並立等韻門法。Organizes the Guangyun rhyme categories into 16 rime-group tables (she) with fanqie rules (Siku Zongmu 42).",
       "tier": "bibliographic"
     },
     {
