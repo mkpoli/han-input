@@ -190,7 +190,7 @@ Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Uniha
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone.
 
-When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-and-chữ-nôm)
+When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
 below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
 and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
 The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
@@ -201,19 +201,29 @@ A shared reading can reflect meaning or coincidence, so the result is marked as 
 In the series view, a reading used to infer a role also appears in the comparison. It offers no independent
 confirmation of that role. Conflicting candidates from the primary sources remain unresolved.
 
-### Comparing Zhuang and Chữ Nôm
+### Comparing Zhuang, Chữ Nôm and Bouyei
 
-The [combined view](https://han.mkpo.li/series?q=zhuang+nom) takes the union of the two traditions.
-A character counts once even when both traditions list it. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+shared) requires at least one
-matching member from each tradition under the same phonetic after the other filters apply.
-The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+shared-chars) requires the same character
-under that phonetic in both traditions. It matches encoded characters by Unicode value and unencoded forms by
-catalogue record, preserving the readings of each tradition.
+The [default view](https://han.mkpo.li/series?q=zhuang+nom) combines Zhuang and Chữ Nôm.
+Select [Bouyei alone](https://han.mkpo.li/series?q=bouyei), any pair, or all three traditions.
+Clearing the selection shows the full index.
+
+Each character counts once. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+bouyei+shared)
+requires a matching member in every selected tradition under the same phonetic after the other filters apply.
+The [shared-character filter](https://han.mkpo.li/series?q=zhuang+nom+bouyei+shared-chars) requires the same
+character under that phonetic in every selected tradition. It matches encoded characters by Unicode value
+and unencoded forms by catalogue record, preserving the readings of each tradition.
 
 | Tradition | Encoded reading tables | Catalogue tags |
 | --- | --- | --- |
 | Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
 | Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16), Wiktionary (vi) | nom |
+| Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16) | 布依字, 布依方塊字, bouyei |
+
+The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
+The index strips trailing dot-number suffixes from the source codes. Bouyei readings supply comparisons only.
+The table also lists descriptions such as ⿰大声 under `heems.0` (NGWU YOH, personal communication, 2026-12-16, checked against 字統網).
+A description alone supplies no phonetic assignment, so these rows fall outside the encoded reading index.
+Catalogue readings labelled `pcc` or `布依語` appear together under Bouyei.
 
 [English Wiktionary contributors via Wiktextract](https://kaikki.org/dictionary/rawdata.html) supply the supplementary forms.
 The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) (Glyph Atlas, live catalogue) supplies explicit tags and readings, including unencoded records.

@@ -18,7 +18,7 @@ const run = (query, entries = rows) => {
   const filters = seriesFilters(query)
   const parts = [{role:'phonetic',part:filters.phonetic}]
   if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
-  return roleGroups(seriesEntries(entries,filters,readings),parts,filters.evidence,{comparison:filters.comparison, byCharacter:true})
+  return roleGroups(seriesEntries(entries,filters,readings),parts,filters.evidence,{comparison:filters.comparison, traditions:filters.traditions, byCharacter:true})
 }
 
 describe('phonetic series across writing traditions', () => {
@@ -129,5 +129,82 @@ describe('phonetic series across writing traditions', () => {
     expect(run('zhuang nom shared listed',source).count).toBe(0)
     expect(run('zhuang nom shared encoded',source).count).toBe(0)
     expect(run('nom unencoded',source).count).toBe(1)
+  })
+})
+
+describe('Bouyei in phonetic series', () => {
+  const entries = unicodeCandidates([
+    ['垠','土','艮','makemeahanzi','⿰土艮','cmn','yín'],
+    ['眼','目','艮','makemeahanzi','⿰目艮','cmn','yǎn'],
+    ['背','⺼','北','makemeahanzi','⿱北⺼','cmn','bèi'],
+  ],[])
+  const readings = {
+    zhuang:indexReadings([{code:'haenz',chars:['垠']},{code:'nganx',chars:['眼']},{code:'beq',chars:['背']}]),
+    nom:indexReadings([{code:'ngăn',chars:['垠']},{code:'nhãn',chars:['眼']}]),
+    bouyei:indexReadings(['anl','anz','hanx'].map(code=>({code,chars:['垠']})).concat({code:'beil',chars:['背']})),
+  }
+  const compare = (query, source = entries, indexes = readings) => {
+    const filters = seriesFilters(query)
+    return roleGroups(seriesEntries(source,filters,indexes),clues,filters.evidence,{...filters,byCharacter:true})
+  }
+
+  test('keeps the original pair by default and round-trips every Bouyei selection', () => {
+    expect(seriesFilters('').traditions).toEqual(['zhuang','nom'])
+    for (const query of ['bouyei','nom bouyei shared','zhuang bouyei shared-chars','zhuang nom bouyei shared-chars']) {
+      expect(seriesQuery(seriesFilters(query))).toBe(query)
+    }
+    expect(seriesQuery({...seriesFilters('bouyei'),traditions:['bouyei','nom']})).toBe('nom bouyei')
+    expect(seriesQuery(seriesFilters('bouyei shared'))).toBe('bouyei')
+    expect(compare('bouyei').count).toBe(2)
+    expect(compare('nom bouyei shared-chars').count).toBe(1)
+    expect(compare('zhuang bouyei shared-chars').count).toBe(2)
+  })
+
+  test('requires every selected tradition and preserves all readings under one character', () => {
+    expect(compare('zhuang nom bouyei').count).toBe(3)
+    expect(compare('zhuang nom bouyei shared').count).toBe(2)
+    const result = compare('zhuang nom bouyei shared-chars')
+    expect(result.count).toBe(1)
+    expect(result.series[0].buckets.map(b=>[b.tradition,b.language,...b.members.get('垠').values]))
+      .toEqual([['zhuang','za','haenz'],['nom','vi','ngăn'],['bouyei','pcc','anl','anz','hanx']])
+    expect(compare('zhuang nom bouyei shared',entries,{...readings,bouyei:new Map()}).count).toBe(0)
+    expect(compare('zhuang nom bouyei shared-chars',entries,{...readings,bouyei:new Map()}).count).toBe(0)
+  })
+
+  test('uses explicit catalogue tags, respects Bouyei doculects and leaves the original record intact', () => {
+    const record = {...entries[0],id:71,tags:['布依方塊字'],readings:[{doculect:'布依語',value:'anl'},{doculect:'pcc',value:'anz'},{doculect:'za',value:'haenz'}]}
+    const result = compare('bouyei',[record])
+    expect(result.series[0].buckets).toHaveLength(1)
+    expect([...result.series[0].buckets[0].members.get('垠').values]).toEqual(['anl','anz'])
+    const merged = compare('bouyei',[...entries,record]).series.find(g=>g.part==='艮')
+    expect(merged.buckets).toHaveLength(1)
+    expect([...merged.buckets[0].members.get('垠').values]).toEqual(['anl','anz','hanx'])
+    expect(record.readings[0].doculect).toBe('布依語')
+    expect(compare('bouyei',[{...record,tags:['nom']}]).count).toBe(0)
+    expect(compare('bouyei',[{...record,tags:['bouyei'],readings:[]}]).series[0].buckets[0].language).toBe('pcc')
+    const shared = {...record,tags:['布依字','nom','sawndip'],mappedChar:''}
+    expect(compare('zhuang nom bouyei shared-chars unencoded',[shared]).count).toBe(1)
+  })
+
+  test('retries a failed Bouyei table and decodes all readings from the compressed rows', async () => {
+    const fetch = globalThis.fetch
+    const paths = []
+    try {
+      globalThis.fetch = async path => {
+        paths.push(path)
+        if (paths.length === 1) return new Response('',{status:503})
+        return new Response(Bun.gzipSync('anl\t垠\nanz\t垠\nhanx\t垠\nhans\t很𭦂\n'))
+      }
+      const failed = await traditionReadings('bouyei')
+      expect(failed.missing).toEqual(['bouyei'])
+      expect(failed.index.size).toBe(0)
+      const result = await traditionReadings('bouyei')
+      expect(paths).toEqual(['/data/s/bouyei.tsv.gz','/data/s/bouyei.tsv.gz'])
+      expect(result.missing).toEqual([])
+      expect([...result.index.get('垠')]).toEqual(['anl','anz','hanx'])
+      expect([...result.index.get('𭦂')]).toEqual(['hans'])
+    } finally {
+      globalThis.fetch = fetch
+    }
   })
 })

@@ -21,3 +21,12 @@ export function componentLabel(label) {
     default: return label
   }
 }
+
+/** @param {import('./series.js').Tradition} key */
+export function traditionLabel(key) {
+  switch (key) {
+    case 'zhuang': return t('series.zhuang')
+    case 'nom': return t('series.nom')
+    case 'bouyei': return t('series.bouyei')
+  }
+}

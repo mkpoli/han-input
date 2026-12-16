@@ -5,6 +5,7 @@
   import { choose, showRecord } from '../lib/ui.svelte.js'
   import { loadRoleRows, loadMethods } from '../lib/data.js'
   import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
+  import { traditionLabel } from '../lib/role-labels.js'
   import { unicodeCandidates } from '../lib/roles.js'
   import { seriesEntries, seriesFilters, seriesQuery, tables, traditions, traditionReadings } from '../lib/series.js'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
@@ -20,10 +21,8 @@
     return method ? nameOf(method.names) : id
   }
   const components = /** @type {const} */ (['phonetic','semantic'])
-  const scopes = /** @type {const} */ (['all','zhuang','nom','together'])
   const comparisons = /** @type {const} */ (['all','shared','shared-chars'])
   const encodings = /** @type {const} */ (['all','encoded','unencoded'])
-  const scope = $derived(filters.traditions.length === 2 ? 'together' : filters.traditions[0] ?? 'all')
   const clues = $derived.by(() => {
     /** @type {import('../lib/roles.js').RoleClue[]} */
     const parts = [{role:'phonetic',part:filters.phonetic}]
@@ -37,6 +36,8 @@
   let unicodeFailed = $state(false)
   let catalogueFailed = $state(false)
   let retry = $state(0)
+  // Keep in-flight table loads alive while a component filter changes.
+  const selection = $derived(filters.traditions.join(' '))
   const useUnicode = $derived(filters.encoding !== 'unencoded')
   $effect(() => {
     void retry
@@ -62,9 +63,9 @@
     void retry
     if (!useUnicode) return
     let active = true
-    const selected = scope
+    const selected = selection.split(' ')
     for (const key of traditions) {
-      if (selected !== key && selected !== 'together') continue
+      if (!selected.includes(key)) continue
       if (untrack(() => readings[key] && !missing[key]?.length)) continue
       traditionReadings(key).then(({index,missing:unavailable}) => {
         if (!active) return
@@ -109,15 +110,18 @@
     <div class="row" role="group" aria-label={t('nav.traditions')}>
       <span class="ui-label">{t('nav.traditions')}</span>
       <div class="ui-chip-row">
-        {#each scopes as key}
-          <button type="button" class="ui-chip" aria-pressed={scope === key}
-            onclick={() => key !== scope && update({traditions:key === 'together' ? [...traditions] : key === 'all' ? [] : [key], comparison:'all'})}>
-            {key === 'all' ? t('roles.all') : key === 'together' ? t('series.together') : key === 'zhuang' ? t('series.zhuang') : t('series.nom')}
+        <button type="button" class="ui-chip" aria-pressed={!filters.traditions.length}
+          onclick={() => filters.traditions.length && update({traditions:[]})}>{t('find.showAllChars')}</button>
+        {#each traditions as key}
+          {@const active = filters.traditions.includes(key)}
+          <button type="button" class="ui-chip" aria-pressed={active}
+            onclick={() => update({traditions:active ? filters.traditions.filter(k => k !== key) : [...filters.traditions,key]})}>
+            <span class="check" aria-hidden="true"></span>{traditionLabel(key)}
           </button>
         {/each}
       </div>
     </div>
-    {#if scope === 'together'}
+    {#if filters.traditions.length >= 2}
       <div class="row" role="group" aria-label={t('series.comparison')}>
         <span class="ui-label">{t('series.comparison')}</span>
         <div class="ui-chip-row">
@@ -133,7 +137,7 @@
       <span class="ui-label">{t('series.encoding')}</span>
       <div class="ui-chip-row">
         {#each encodings as key}
-          <button type="button" class="ui-chip" aria-pressed={filters.encoding === key} onclick={() => update({encoding:key})}>
+          <button type="button" class="ui-chip" aria-pressed={filters.encoding === key} onclick={() => key !== filters.encoding && update({encoding:key})}>
             {key === 'all' ? t('roles.all') : key === 'encoded' ? t('find.showEncoded') : t('find.showUnencoded')}
           </button>
         {/each}
@@ -168,7 +172,7 @@
   {/if}
   {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} onselect={select}
+    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
   {/if}
 </div>
@@ -176,6 +180,8 @@
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
   .row{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:var(--ui-space-xs)}
+  .check{display:inline-grid;place-items:center;width:.85em;height:.85em;border:1px solid currentColor;border-radius:2px}
+  [aria-pressed=true] .check::after{content:'';width:.28em;height:.52em;border:solid currentColor;border-width:0 .12em .12em 0;transform:translateY(-.06em) rotate(45deg)}
   .components{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-sm)}
   .components label{display:grid;gap:var(--ui-space-xs);min-width:0}
   input[type=search]{width:100%;min-width:0}
