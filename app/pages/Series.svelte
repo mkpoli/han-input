@@ -151,6 +151,7 @@
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
       <p>{t('series.basis')}{#if filters.comparison === 'shared-chars'} {t('traditions.noDirection')}{/if}</p>
+      <p>{t('series.inferenceNote')}</p>
       <div class="ui-chip-row">
         {#each traditions as key}
           {#each tables[key] as id}
@@ -169,7 +170,13 @@
   {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
     <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} onselect={select}
-      onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
+      onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
+      <button type="button" class="ui-chip" aria-pressed={filters.excludeTableInferences}
+        disabled={filters.encoding === 'unencoded' || filters.evidence === 'listed'}
+        title={t('series.inferenceNote')} onclick={() => update({excludeTableInferences:!filters.excludeTableInferences})}>
+        {t('series.excludeTableInferences')}
+      </button>
+    </ComponentSeries>
   {/if}
 </div>
 

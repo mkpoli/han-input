@@ -421,6 +421,8 @@
   "series.sharedChars": "共通字",
   "series.basis": "フィルターには壮字とチュノムの読み表と明示的なカタログタグを使用しています。構成要素が共通していても、同じ由来とは限りません。",
   "series.encoding": "文字コード",
+  "series.excludeTableInferences": "読み表からの推定を除外",
+  "series.inferenceNote": "このフィルターでは、壮字とチュノムの読み表から推定した漢字の構造上の役割を除外します。読みは引き続き表示されます。",
   "series.reset": "フィルターをリセット",
   "series.groups": "声符",
   "roles.title": "漢字の構造",

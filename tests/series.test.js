@@ -88,6 +88,39 @@ describe('phonetic series across writing traditions', () => {
     expect(groups.count).toBe(1)
   })
 
+  test('excludes only the role assignments based on the four comparison tables', () => {
+    const filters = seriesFilters('zhuang nom shared-chars inferred no-table-inference 聲旁:北 形旁:扌')
+    expect(filters.excludeTableInferences).toBe(true)
+    expect(seriesFilters(seriesQuery(filters))).toEqual(filters)
+    for (const method of ['sawndip','sawndip-wiktionary','nom-standard','nom-wiktionary']) {
+      const [local] = unicodeCandidates([['𢫣','扌','北',method,'⿰扌北']],[])
+      expect(run('all',[local]).count).toBe(1)
+      expect(run('all no-table-inference',[local]).count).toBe(0)
+      const mixed = [...rows,local]
+      expect(run('all inferred',mixed).count).toBe(2)
+      expect(run('all inferred no-table-inference',mixed).series.map(g=>g.part)).toEqual(['乙'])
+      expect(run('all listed no-table-inference',mixed)).toEqual(run('all listed',mixed))
+    }
+  })
+
+  test('filters evidence per analysis before matching traditions or merging identities', () => {
+    const [local] = unicodeCandidates([['𢫣','扌','北','sawndip','⿰扌北','za','baek','baek']],[])
+    const record = {...local,id:17,tags:['nom'],composition:{...local.composition,evidence:undefined},readings:[]}
+    const tables = {zhuang:new Map([['𢫣',new Set(['baek'])]]),nom:new Map([['𢫣',new Set(['bắc'])]])}
+    const filters = seriesFilters('zhuang nom shared no-table-inference')
+    const entries = seriesEntries([local,record],filters,tables)
+    expect(entries.map(e=>[e.id,e.tradition,e.readings[0].value])).toEqual([[17,'nom','bắc']])
+    expect(roleGroups(entries,clues,'all',{comparison:'shared',byCharacter:true}).count).toBe(0)
+    const both = {...record,tags:['sawndip','nom']}
+    const retained = seriesEntries([local,both],filters,tables)
+    const shared = roleGroups(retained,clues,'all',{comparison:'shared-chars',byCharacter:true})
+    expect(shared.count).toBe(1)
+    expect(shared.series[0].buckets.map(b=>[b.tradition,b.members.get('𢫣').entry.id,...b.members.get('𢫣').values]))
+      .toEqual([['zhuang',17,'baek'],['nom',17,'bắc']])
+    const unencoded = {...both,mappedChar:''}
+    expect(run('zhuang nom shared-chars unencoded no-table-inference',[unencoded]).count).toBe(1)
+  })
+
   test('retains the primary table when a supplement is absent', async () => {
     const result = await traditionReadings('nom',async id => {
       if (id === 'nom-wiktionary') throw new Error('offline')

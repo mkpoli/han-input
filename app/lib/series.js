@@ -1,4 +1,4 @@
-import { tables, languages } from '../../src/role-source.js'
+import { tables, languages, readingLanguages } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
@@ -7,7 +7,7 @@ export const traditions = /** @type {const} */ (['zhuang','nom'])
 export { tables }
 
 /** @typedef {typeof traditions[number]} Tradition */
-/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
 /** @typedef {Map<string,Set<string>>} Readings */
 
 /** @param {string} query @returns {Filters} */
@@ -19,6 +19,7 @@ export function seriesFilters(query) {
     traditions:selected,
     phonetic:clues.find(c => c.role === 'phonetic')?.part ?? '',
     semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
+    excludeTableInferences:flags.has('no-table-inference'),
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
     comparison:selected.length !== 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
@@ -27,9 +28,9 @@ export function seriesFilters(query) {
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {traditions,comparison,encoding,evidence,phonetic,semantic} = filters
+  const {traditions,comparison,encoding,evidence,excludeTableInferences,phonetic,semantic} = filters
   return [...traditions, !traditions.length && 'all', traditions.length === 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
-    evidence !== 'all' && evidence, phonetic && roleSearch('phonetic',phonetic,'en'),
+    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
 }
 
@@ -61,9 +62,12 @@ export async function traditionReadings(key, load = loadSeriesTable) {
  * @param {Partial<Record<Tradition,Readings>>} readings
  * @returns {import('./roles.js').Entry[]} */
 export function seriesEntries(entries, filters, readings) {
-  if (!filters.traditions.length && filters.encoding === 'all') return entries
+  if (!filters.traditions.length && filters.encoding === 'all' && !filters.excludeTableInferences) return entries
   const result = []
   for (const entry of entries) {
+    // Exclude the analysis before merging by character. A separate catalogue
+    // analysis of the same character can still qualify with its own evidence.
+    if (filters.excludeTableInferences && readingLanguages.has(entry.composition?.evidence ?? '')) continue
     if (filters.encoding !== 'all' && !!entry.mappedChar !== (filters.encoding === 'encoded')) continue
     if (!filters.traditions.length) {
       result.push(entry)

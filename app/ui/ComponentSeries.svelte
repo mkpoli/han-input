@@ -11,8 +11,8 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, evidence = $bindable(), onselect, comparison = 'all', onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], children?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, children, evidence = $bindable(), onselect, comparison = 'all', onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
   const result = $derived(roleGroups(entries, clues, evidence, {comparison, byCharacter:route.page === 'series'}))
@@ -45,6 +45,7 @@
         <button type="button" class="ui-button" data-size="sm" aria-pressed={evidence === option}
           onclick={() => { if (onevidence) onevidence(option); else evidence = option; localPage = 1 }}>{option === 'all' ? t('roles.all') : option === 'listed' ? t('roles.listed') : t('roles.inferred')}</button>
       {/each}
+      {@render children?.()}
     </div>
   </div>
   {#each visible as group (group.part)}

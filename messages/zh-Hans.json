@@ -421,6 +421,8 @@
   "series.sharedChars": "共有字",
   "series.basis": "筛选依据为壮字与喃字读音表，以及目录中明确标注的标签。共有声旁并不代表同源。",
   "series.encoding": "编码",
+  "series.excludeTableInferences": "排除读音表推定",
+  "series.inferenceNote": "排除依壮字或喃字读音表推定的构形，仍显示表中读音。",
   "series.reset": "重置筛选条件",
   "series.groups": "声旁",
   "roles.title": "构形",

@@ -421,6 +421,8 @@
   "series.sharedChars": "Shared characters",
   "series.basis": "The filters use Sawndip and Chữ Nôm reading tables and explicit catalogue tags. A shared component does not establish a common origin.",
   "series.encoding": "Encoding",
+  "series.excludeTableInferences": "Exclude reading-table inferences",
+  "series.inferenceNote": "This filter excludes roles inferred from the Sawndip and Chữ Nôm tables. Their readings still appear.",
   "series.reset": "Reset filters",
   "series.groups": "Phonetic components",
   "roles.title": "Character structure",
