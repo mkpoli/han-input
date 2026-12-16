@@ -189,7 +189,7 @@ Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Uniha
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone.
 
-When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-and-chữ-nôm)
+When no candidate qualifies from these sources, the index checks the [Sawndip and Chữ Nôm reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
 below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
 and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
 The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
@@ -220,6 +220,8 @@ and unencoded forms by catalogue record, preserving the readings of each traditi
 
 The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
 The index strips trailing dot-number suffixes from the source codes. Bouyei readings supply comparisons only.
+The table also lists descriptions such as ⿰大声 under `heems.0` (NGWU YOH, personal communication, 2026-12-16, checked against 字統網).
+A description alone supplies no phonetic assignment, so these rows fall outside the encoded reading index.
 Catalogue readings labelled `pcc` or `布依語` appear together under Bouyei.
 
 [English Wiktionary contributors via Wiktextract](https://kaikki.org/dictionary/rawdata.html) supply the supplementary forms.
