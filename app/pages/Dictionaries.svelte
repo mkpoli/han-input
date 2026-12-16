@@ -1,6 +1,6 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
-  import { bookRelations, edgeKey, filterGraph, layoutGraph, VIEWS } from '../../src/dictionary-graph.js'
+  import { bookRelations, edgeKey, filterGraph, layoutGraph, preferredViewForBook, VIEWS } from '../../src/dictionary-graph.js'
   import { FEATURED_TRACE_CHARS, isSingleHanQuery, parseTraceInput } from '../../src/dictionary-trace.js'
   import { charDictionaryEntries } from '../lib/data.js'
   import { backOr, goDictionaryTrace, route, setQuery } from '../lib/route.svelte.js'
@@ -45,10 +45,27 @@
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
+  const queryBookId = $derived(route.q?.trim() ?? '')
+
+  let lastSyncedBook = ''
+  $effect(() => {
+    if (!graph) return
+    if (!queryBookId || !bookById.has(queryBookId)) {
+      lastSyncedBook = ''
+      return
+    }
+    if (queryBookId === lastSyncedBook) return
+    lastSyncedBook = queryBookId
+    const nextView = preferredViewForBook(graph, queryBookId, view)
+    if (nextView !== view) {
+      view = nextView
+      zoom = null
+    }
+  })
 
   const selectedId = $derived.by(() => {
     if (!graph) return null
-    if (route.q && bookById.has(route.q)) return route.q
+    if (queryBookId && bookById.has(queryBookId)) return queryBookId
     if (view === 'haipian') return 'hp-xinjiao-zhiyin'
     if (view === 'sawndip') return 'gz-1989'
     if (view === 'backbone') return 'kangxi'
