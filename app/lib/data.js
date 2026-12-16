@@ -333,6 +333,7 @@ const roleFile = once(async path => {
   if (!body) throw new Error('Component index unavailable')
   return body.replace(/\n+$/,'').split('\n').map(line => line.split('\t'))
 })
+export const loadBouyeiForms = () => roleFile('bouyei-forms.tsv.gz')
 export const loadRoleRows = () => roleFile('roles.tsv.gz')
 
 /** Reading tables for the series view retain the source spellings and order.

@@ -123,6 +123,7 @@
             <span class="check" aria-hidden="true"></span>{traditionLabel(key)}
           </button>
         {/each}
+        <a class="ui-button" data-size="sm" href={link('series',{q:'bouyei forms'})}>{t('series.forms')} ↗</a>
       </div>
     </div>
     {#if filters.traditions.length >= 2}

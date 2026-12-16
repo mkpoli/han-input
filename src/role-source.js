@@ -1,3 +1,5 @@
+import { isHan } from './fold.js'
+
 export const revision = 'bddc96d41bef78427ed0e034e9f7e31d71fd1b92'
 export const ROLE_SOURCE = {
   id: 'makemeahanzi', name: 'Make Me a Hanzi · dictionary.txt',
@@ -20,3 +22,11 @@ export const traditions = /** @type {const} */ (['zhuang','nom','bouyei'])
 export const readingLanguages = new Map(traditions.flatMap(key =>
   tables[key].map(id => /** @type {const} */ ([id, languages[key]]))
 ))
+
+/** Two distinct Han components in a simple, non-overlapping description.
+ * @param {string} ids */
+export function binaryParts(ids) {
+  const [op,a,b,...extra] = [...ids]
+  if (extra.length || !'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿼⿽'.includes(op) || !a || !b || a === b || !isHan(a) || !isHan(b)) return []
+  return [a,b]
+}

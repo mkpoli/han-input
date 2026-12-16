@@ -236,7 +236,12 @@ The assignment of 忄 as semantic and 左 as phonetic is inferred from those mat
 The historical formation remains uncertain.
 
 The table also lists descriptions such as ⿰大声 under `heems.0` (NGWU YOH, personal communication, 2026-12-16, checked against 字統網).
-A description alone supplies no phonetic assignment, so these rows fall outside the encoded reading index.
+[Bouyei forms](https://han.mkpo.li/series?q=bouyei+forms) lists the 810 distinct forms outside the single-character index (字統網, G布依, checked 2026-12-17).
+For [58 forms](https://han.mkpo.li/series?q=bouyei+forms+same), a reading matches one of two distinct Han components in a simple, non-overlapping description, including the tone letters.
+Both *iel* and *yeal* match 𦬎 in ⿰手𦬎.
+
+[Catalogue links](https://han.mkpo.li/series?q=bouyei+forms+catalogue) match the description alone.
+Neither comparison assigns a component role or establishes the language of a catalogue record.
 Catalogue readings labelled `pcc` or `布依語` appear together under Bouyei.
 
 [English Wiktionary contributors via Wiktextract](https://kaikki.org/dictionary/rawdata.html) supply the supplementary forms.

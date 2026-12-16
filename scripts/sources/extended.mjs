@@ -77,9 +77,7 @@ export async function extendedMethods() {
       name: '字統網, G布依 character set', url: 'https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D',
       licence: 'No blanket licence located; the code mappings are treated as factual data', attribution: '字統網 (zi.tools)',
     },
-    entries: /** @type {[string, string][]} */ (bouyei.rows)
-      .map(([code, char]) => /** @type {[string, string]} */ ([String(code).replace(/\.\d+$/, ''), char]))
-      .filter(([code, char]) => Boolean(code) && isHan(char)),
+    ...bouyeiTables(bouyei.rows),
   })
   const forms = join(CACHE, 'wikt-forms.tsv')
   if (existsSync(forms)) {
@@ -91,4 +89,24 @@ export async function extendedMethods() {
     )
   }
   return out
+}
+
+/** A description can have several readings, but must never register its parts as headwords.
+ * @param {[string,string][]} rows */
+export function bouyeiTables(rows) {
+  /** @type {[string,string][]} */
+  const entries = []
+  /** @type {Map<string,Set<string>>} */
+  const formReadings = new Map()
+  for (const [key, form] of rows) {
+    const code = key.replace(/\.\d+$/, '')
+    if (!code || !form || /[\t\r\n]/.test(code + form)) continue
+    if (isHan(form)) entries.push([code,form])
+    else {
+      let codes = formReadings.get(form)
+      if (!codes) formReadings.set(form, codes = new Set())
+      codes.add(code)
+    }
+  }
+  return { entries, formReadings }
 }

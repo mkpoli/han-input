@@ -19,6 +19,7 @@
   import Methods from './pages/Methods.svelte'
   import Method from './pages/Method.svelte'
   import Readings from './pages/Readings.svelte'
+  import BouyeiForms from './pages/BouyeiForms.svelte'
   import Series from './pages/Series.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
@@ -136,9 +137,12 @@
     })
   }
 
+  const showBouyeiForms = $derived(route.page === 'series' && /^bouyei forms(?: |$)/.test(route.q))
   $effect(() => {
     void route.method
-    const { title, description } = pageMetadata(route.page)
+    const { title, description } = showBouyeiForms
+      ? {title:'series.forms',description:'series.formsNote'}
+      : pageMetadata(route.page)
     const name = t('app.name')
     applySeo(route.page, location.pathname, {
       title: route.page === '' ? `${name} — ${t(title)}` : `${t(title)} — ${name}`,
@@ -193,6 +197,7 @@
     {:else if route.page === 'methods'}<Methods />
     {:else if route.page === 'm' || route.page === 'v'}{#key route.page + route.method}<Method />{/key}
     {:else if route.page === 'readings'}<Readings />
+    {:else if showBouyeiForms}<BouyeiForms />
     {:else if route.page === 'series'}<Series />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
