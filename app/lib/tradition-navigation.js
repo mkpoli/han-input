@@ -26,7 +26,9 @@ async function navigate(query, focus, view, browsing = false) {
   if (route.q === query) close()
   else {
     route.c = ''
-    setQuery(query, { push: true, reset: !focus || view !== traditionView(route.q).view })
+    const sameView = view === traditionView(route.q).view
+    const tables = sameView && view === 'list' ? route.tables : undefined
+    setQuery(query, { push: true, reset: !focus || !sameView, tables })
   }
   await tick()
   const evidence = document.getElementById('tradition-evidence')
