@@ -41,7 +41,7 @@
     <table class="chain">
       <thead><tr>
         <th class="ui-label" scope="col">{t('series.first')}</th>
-        <th class="ui-label" scope="col">{t('traditions.evidence')}</th>
+        <th class="ui-label" scope="col">{t('series.evidence')}</th>
         <th class="ui-label" scope="col">{t('series.second')}</th>
       </tr></thead>
       <tbody>
