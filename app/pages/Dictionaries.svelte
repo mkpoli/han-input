@@ -45,18 +45,18 @@
 
   const bookById = $derived(new Map((graph?.books ?? []).map(book => [book.id, book])))
   const sourceById = $derived(new Map((graph?.sources ?? []).map(source => [source.id, source])))
+  const queryBookId = $derived(route.q?.trim() ?? '')
 
   let lastSyncedBook = ''
   $effect(() => {
     if (!graph) return
-    const q = route.q?.trim() ?? ''
-    if (!q || !bookById.has(q)) {
+    if (!queryBookId || !bookById.has(queryBookId)) {
       lastSyncedBook = ''
       return
     }
-    if (q === lastSyncedBook) return
-    lastSyncedBook = q
-    const nextView = preferredViewForBook(graph, q, view)
+    if (queryBookId === lastSyncedBook) return
+    lastSyncedBook = queryBookId
+    const nextView = preferredViewForBook(graph, queryBookId, view)
     if (nextView !== view) {
       view = nextView
       zoom = null
@@ -65,7 +65,7 @@
 
   const selectedId = $derived.by(() => {
     if (!graph) return null
-    if (route.q && bookById.has(route.q)) return route.q
+    if (queryBookId && bookById.has(queryBookId)) return queryBookId
     if (view === 'haipian') return 'hp-xinjiao-zhiyin'
     if (view === 'backbone') return 'kangxi'
     return 'guangyun'
