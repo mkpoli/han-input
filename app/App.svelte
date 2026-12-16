@@ -19,6 +19,7 @@
   import Methods from './pages/Methods.svelte'
   import Method from './pages/Method.svelte'
   import Readings from './pages/Readings.svelte'
+  import Series from './pages/Series.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
   import Traditions from './pages/Traditions.svelte'
@@ -192,6 +193,7 @@
     {:else if route.page === 'methods'}<Methods />
     {:else if route.page === 'm' || route.page === 'v'}{#key route.page + route.method}<Method />{/key}
     {:else if route.page === 'readings'}<Readings />
+    {:else if route.page === 'series'}<Series />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
     {:else if route.page === 'traditions'}<Traditions {notesInCard} />

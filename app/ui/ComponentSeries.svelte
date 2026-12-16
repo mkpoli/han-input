@@ -1,31 +1,32 @@
 <script>
   import { componentLabel } from '../lib/role-labels.js'
-  import { t } from '../lib/i18n.svelte.js'
+  import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void}} */
-  let { entries, clues, evidence = $bindable(), onselect } = $props()
+  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, shared?:boolean, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, evidence = $bindable(), onselect, shared = false, onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
-  const result = $derived(roleGroups(entries, clues, evidence))
-  const size = 12
-  const chunk = 48
-  let limit = $state(chunk)
-  let page = $state(1)
+  const result = $derived(roleGroups(entries, clues, evidence, shared))
+  const size = $derived(onfocuspart ? 6 : 12)
+  const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
+  let expanded = $state(new Map())
+  let localPage = $state(1)
   const pages = $derived(Math.ceil(result.series.length / size))
+  const page = $derived(onfocuspart ? Math.max(1,Math.min(route.p,pages)) : localPage)
   const visible = $derived(result.series.slice((page-1)*size, page*size))
-  $effect(() => { void clues; page = 1 })
-  $effect(() => { void page; void evidence; void clues; limit = chunk })
+  $effect(() => { void clues; localPage = 1 })
+  $effect(() => { void page; void result; expanded = new Map() })
   $effect(() => {
     const glyphs = visible.flatMap(group => group.buckets.flatMap(bucket =>
-      [...bucket.members.values()].slice(0,limit).map(m => m.entry.mappedChar)))
+      [...bucket.members.values()].slice(0,expanded.get(bucket) ?? chunk).map(m => m.entry.mappedChar)))
     void loadGlyphs(glyphs)
   })
   let top = $state(/** @type {HTMLElement | null} */ (null))
@@ -33,11 +34,15 @@
 
 <section class="ui-section" bind:this={top}>
   <div class="toolbar">
-    <h2 class="ui-label">{role === 'phonetic' ? t('roles.series') : componentLabel(role)} <span class="ui-count">{result.count}</span></h2>
+    {#if onfocuspart}
+      <h2 class="ui-label">{t('series.groups')} <span class="ui-count">{result.series.length.toLocaleString(i18n.locale)}</span> · {t('find.characters')} <span class="ui-count">{result.count.toLocaleString(i18n.locale)}</span></h2>
+    {:else}
+      <h2 class="ui-label">{role === 'phonetic' ? t('roles.series') : componentLabel(role)} <span class="ui-count">{result.count}</span></h2>
+    {/if}
     <div class="filters">
       {#each options as option}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={evidence === option}
-          onclick={() => { evidence = option; page = 1 }}>{option === 'all' ? t('roles.all') : option === 'listed' ? t('roles.listed') : t('roles.inferred')}</button>
+          onclick={() => { if (onevidence) onevidence(option); else evidence = option; localPage = 1 }}>{option === 'all' ? t('roles.all') : option === 'listed' ? t('roles.listed') : t('roles.inferred')}</button>
       {/each}
     </div>
   </div>
@@ -45,7 +50,7 @@
     <div class="series">
       <h3>
         {#if !clues[0].part}
-          <button type="button" class="ui-button" onclick={() => setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
+          <button type="button" class="ui-button" onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
         {:else}
           <b lang="und-Hani">{group.part}</b>
         {/if}
@@ -53,12 +58,14 @@
         <span class="ui-count">{group.count}</span>
       </h3>
       {#each group.buckets as bucket}
+        {@const limit = expanded.get(bucket) ?? chunk}
         {#if role === 'phonetic'}
           <div class="metadata ui-hint">
+            {#if bucket.tradition}<strong class="tradition">{bucket.tradition === 'zhuang' ? t('series.zhuang') : t('series.nom')} <span class="ui-count">{bucket.members.size}</span></strong>{/if}
             {#if !bucket.hasReading}
               {t('roles.unread')}
             {:else}
-              <span>{t('roles.language')} · {bucket.language || t('roles.unknown')}</span>
+              {#if !bucket.tradition}<span>{t('roles.language')} · {bucket.language || t('roles.unknown')}</span>{/if}
               {#if bucket.layer}<span>{t('roles.layer')} · {bucket.layer}</span>{/if}
               {#if bucket.rhyme}<span>{t('roles.rhyme')} · {bucket.rhyme}</span>{/if}
             {/if}
@@ -79,14 +86,14 @@
           {/each}
         </div>
         {#if bucket.members.size > limit}
-          <button type="button" class="ui-button" onclick={() => limit += chunk}>＋ {Math.min(chunk, bucket.members.size - limit)}</button>
+          <button type="button" class="ui-button" onclick={() => expanded = new Map(expanded).set(bucket,limit + chunk)}>＋ {Math.min(chunk, bucket.members.size - limit)}</button>
         {/if}
       {/each}
     </div>
   {:else}
     <p class="ui-hint">{t('find.none')}</p>
   {/each}
-  {#if pages > 1}<Pager {page} {pages} onchange={n => { page = n; top?.scrollIntoView({block:'start'}) }} />{/if}
+  {#if pages > 1}<Pager {page} {pages} href={onfocuspart ? pageHref : null} onchange={n => { if (onfocuspart) setPage(n); else localPage = n; top?.scrollIntoView({block:'start'}) }} />{/if}
 </section>
 <style>
   .toolbar,.filters,h3,.metadata{display:flex;align-items:center;gap:var(--ui-space-xs);flex-wrap:wrap}
@@ -95,6 +102,8 @@
   h3{margin:0}
   b{font:1.6rem var(--ui-font-script)}
   .metadata{column-gap:var(--ui-space-md);margin-block:var(--ui-space-xs)}
+  .members + button{margin-top:var(--ui-space-xs)}
+  .tradition{color:var(--ui-color-accent-ink)}
   .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));gap:var(--ui-space-xs);margin-top:var(--ui-space-sm)}
   .member{display:flex;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
   .glyph{flex:none;inline-size:44px;block-size:44px}

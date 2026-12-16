@@ -295,6 +295,13 @@ export const loadSealCuts = () => (
 const roleFile = once(async path => {
   const body = await readGz(path)
   if (!body) throw new Error('Component index unavailable')
-  return body.trimEnd().split('\n').map(line => line.split('\t'))
+  return body.replace(/\n+$/,'').split('\n').map(line => line.split('\t'))
 })
 export const loadRoleRows = () => roleFile('roles.tsv.gz')
+
+/** Reading tables for the series view retain the source spellings and order.
+ * @param {string} id */
+export async function loadSeriesTable(id) {
+  const rows = await roleFile(`s/${id}.tsv.gz`)
+  return rows.map(([code,chars]) => ({code,chars:[...chars]}))
+}
