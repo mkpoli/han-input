@@ -88,7 +88,7 @@ function walkFiles(dir, skip = new Set()) {
 export function dataInputDigest(root, cacheDir) {
   const hash = createHash('sha256')
   const repoFiles = [
-    ...['scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js']
+    ...['scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js', 'src/role-source.js']
       .map(rel => join(root, rel))
       .filter(existsSync),
     ...walkFiles(join(root, 'scripts', 'sources')),
@@ -185,6 +185,7 @@ export function dataProblem(dataDir) {
   if (!existsSync(join(dataDir, 'seal-cuts.json.gz'))) return 'data/seal-cuts.json.gz is missing'
   const sealDir = join(dataDir, 'seal-sheets')
   if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'data/seal-sheets has no sheets'
+  if (!existsSync(join(dataDir, 'roles.tsv.gz'))) return 'data/roles.tsv.gz is missing'
   return null
 }
 

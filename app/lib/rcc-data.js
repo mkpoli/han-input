@@ -2,6 +2,7 @@
 // Powers RCC as a first-class character set in Han Input, renders live RCC entries, and computes
 // automatic bidirectional membership between RCC and Han Input's other character sets.
 import { convertArithmetic } from '../../src/arithmetic.js'
+import { parseComposition } from './roles.js'
 import { BLOCKS } from './blocks.js'
 import { codesOf } from './data.js'
 import { loadDialects } from './dialects.js'
@@ -17,7 +18,7 @@ const UNICODE_VALUE = /^U\+([0-9A-F]{4,6})(?:\b|\s|\(|$)/i
 
 /**
  * @typedef {{ charset: string, code: string }} RccEncoding
- * @typedef {{ value: string, doculect: string | null }} RccReading
+ * @typedef {{ value: string, doculect: string | null, layer?: string, rhyme?: string }} RccReading
  * @typedef {{
  *   id: number,
  *   code: string,
@@ -34,6 +35,7 @@ const UNICODE_VALUE = /^U\+([0-9A-F]{4,6})(?:\b|\s|\(|$)/i
  *   encodings: RccEncoding[],
  *   mappedUnicode?: string,
  *   mappedChar: string,
+ *   composition?: import('./roles.js').Composition,
  *   readings: RccReading[],
  *   meanings: string[],
  *   tags: string[],
@@ -251,6 +253,8 @@ export function parseRccExport(doc) {
     const encodings = []
     /** @type {RccReading[]} */
     const readings = []
+    /** @type {import('./roles.js').Composition[]} */
+    const compositions = []
     /** @type {string[]} */
     const meanings = []
     /** @type {string[]} */
@@ -278,9 +282,18 @@ export function parseRccExport(doc) {
             }
           }
         }
+      } else if (kind === 'composition') {
+        const parsed = parseComposition(cleanIds(value), claim.data)
+        if (parsed) compositions.push(parsed)
       } else if (kind === 'reading') {
         const doculect = typeof claim.data?.doculect === 'string' && claim.data.doculect.trim() ? claim.data.doculect.trim() : null
-        readings.push({ value, doculect })
+        /** @type {RccReading} */
+        const reading = { value, doculect }
+        for (const key of /** @type {const} */ (['layer','rhyme'])) {
+          const field = claim.data?.[key]
+          if (typeof field === 'string' && field.trim()) reading[key] = field.trim()
+        }
+        readings.push(reading)
       } else if (kind === 'meaning') {
         if (!meanings.includes(value)) meanings.push(value)
       } else if (kind === 'tag') {
@@ -289,6 +302,7 @@ export function parseRccExport(doc) {
     }
 
     const allIds = [...idsSet]
+    const composition = compositions.find(item => item.ids === allIds[0])
     const entry = /** @type {RccEntry} */ ({
       id,
       code,
@@ -305,6 +319,7 @@ export function parseRccExport(doc) {
       encodings,
       mappedUnicode,
       mappedChar,
+      ...(composition ? { composition } : {}),
       readings,
       meanings,
       tags,
@@ -622,7 +637,7 @@ export function mapCharsetRccOverlap(dataset, { setId, members = [], codes, reco
   /** @type {Set<number>} */
   const uniqueIds = new Set()
 
-  if (!dataset || setId === RCC_CHARSET_ID) return { byChar, byRecordKey, count: 0, matchedCount: 0 }
+  if (!dataset || setId === RCC_CHARSET_ID) return { byChar, byRecordKey, uniqueIds, count: 0, matchedCount: 0 }
 
   for (const char of members) {
     /** @type {Map<number, RccEntry>} */
@@ -653,7 +668,7 @@ export function mapCharsetRccOverlap(dataset, { setId, members = [], codes, reco
     uniqueIds.add(claimed.id)
   }
 
-  return { byChar, byRecordKey, count: uniqueIds.size, matchedCount: byChar.size + byRecordKey.size }
+  return { byChar, byRecordKey, uniqueIds, count: uniqueIds.size, matchedCount: byChar.size + byRecordKey.size }
 }
 
 /** @typedef {{ id: string, label: string, names: import('./charsets.js').Charset['names'], code?: string }} MatchedCharset */

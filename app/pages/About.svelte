@@ -1,4 +1,5 @@
 <script>
+  import { ROLE_SOURCE } from '../../src/role-source.js'
   import Wiki from '../ui/Wiki.svelte'
   // What the site is for, and where every table came from.
   import { loadMethods, loadVariants } from '../lib/data.js'
@@ -114,6 +115,11 @@
       </div>
     </section>
   {/if}
+  <section class="ui-section">
+    <h2 class="ui-label">{t('roles.title')}</h2>
+    <div class="ui-hint"><a href={ROLE_SOURCE.url} target="_blank" rel="noreferrer">{ROLE_SOURCE.name}</a> · {ROLE_SOURCE.attribution} · {ROLE_SOURCE.version} · <a href={ROLE_SOURCE.url + '/COPYING'}>{ROLE_SOURCE.licence}</a></div>
+    <div class="ui-hint">{t('roles.inferred')} · BabelStone · CHISE · <a href="https://www.unicode.org/reports/tr38/#kRSUnicode">Unihan</a> · <a href="https://www.cns11643.gov.tw/">CNS11643</a></div>
+  </section>
   {#if writing.length}
     <section class="ui-section">
       <h2 class="ui-label">{t('about.writing')}</h2>

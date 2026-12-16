@@ -4,7 +4,7 @@ import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequ
 import { currentHeads, mergeHistory, dialectKey } from '../src/wiki.js'
 import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
-import { indexHun, parseDrafts, sameDraft } from '../app/lib/hun.js'
+import { indexHun, parseDrafts, readingForEdit, sameDraft } from '../app/lib/hun.js'
 import { NAV } from '../app/lib/paths.js'
 import rows from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import hun from '../app/public/hun/readings.json' with { type: 'json' }
@@ -139,7 +139,7 @@ test('shared Hun readings cannot inject links or overwrite a local draft', () =>
   expect(row.url).toBeUndefined()
   const shared = indexHun(hun,[],[row]).readings.find(r=>r.id===original.id)
   expect(shared).toMatchObject({community:true,draft:false,source:'fixture',dictionary:original.dictionary})
-  expect(indexHun(hun,[original],[row]).readings[0]).toMatchObject({draft:true,source:original.source})
+  expect(indexHun(hun,[original],[row]).drafts[0]).toMatchObject({draft:true,source:original.source})
 })
 
 test('snapshot replay discards superseded revisions and resolved suggestions across pages', () => {
@@ -170,6 +170,13 @@ test('a delayed live revision cannot duplicate a paged history row', () => {
   expect(mergeHistory(first, rows.slice(32))).toEqual(rows)
 })
 
+test('editing a saved reading without a revision preserves its draft identity', () => {
+  const stored = indexHun(hun,[]).readings[0]
+  const editor = readingForEdit(stored.char, {...stored, draft:true}, 9)
+  expect(editor.base).toBe(0)
+  expect(sameDraft(stored, {...editor, gloss:''})).toBe(true)
+})
+
 test('draft cleanup requires the same saved fields and revision across tabs', () => {
   const draft = {...indexHun(hun,[]).readings[0], base:1}
   expect(sameDraft(draft, {...draft, community:true})).toBe(true)
@@ -182,7 +189,7 @@ test('an edited gloss retains the catalogue proposal without accepting arbitrary
   const original = indexHun(hun,[]).readings.find(row => row.proposal)
   const edit = {...original, gloss:'changed', proposal:{url:'invalid'}}
   const shared = row => indexHun(hun,[],[row]).readings.find(item => item.id === row.id)
-  expect(indexHun(hun,[edit]).readings[0]).toMatchObject({draft:true, proposed:true, proposal:original.proposal})
+  expect(indexHun(hun,[edit]).drafts[0]).toMatchObject({draft:true, proposed:true, proposal:original.proposal})
   expect(shared(edit)).toMatchObject({community:true, proposed:true, proposal:original.proposal})
   expect(shared({...edit, reading:'different'}).proposal).toBeUndefined()
 })

@@ -106,6 +106,47 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'syp')).toBe(false)
     expect(graph.edges.some(edge => edge.citing === 'wuyin-pianhai' && edge.cited === 'jiyun')).toBe(false)
 
+    // Early Han–Wei–Jin–Sui foundations (Sancang, Guangya, Zilin, Yunji -> Qieyun).
+    expect(graph.sources.some(source => source.id === 'guangya-biao')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'siku-guangya')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'weishu-jiangshi')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'qieyun-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'suishu-jingjizhi')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'fengshi-wenjianji')).toBe(true)
+    expect(graph.books.some(book => book.id === 'sancang' && book.year === 100 && book.period === 'Eastern Han')).toBe(true)
+    expect(graph.books.some(book => book.id === 'yunji' && book.year === 300 && book.author === '呂靜')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'sancang' && edge.cited === 'cangjiepian' && edge.kind === 'base' && edge.sourceId === 'suishu-jingjizhi')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'erya' && edge.kind === 'derived' && edge.sourceId === 'guangya-biao')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'sancang' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'guangya' && edge.cited === 'fangyan' && edge.kind === 'derived' && edge.sourceId === 'siku-guangya')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'zilin' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'fengshi-wenjianji')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'yunji' && edge.cited === 'shenglei' && edge.kind === 'derived' && edge.sourceId === 'weishu-jiangshi')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qieyun' && edge.cited === 'yunji' && edge.kind === 'derived' && edge.sourceId === 'qieyun-xu')).toBe(true)
+
+    // Chronological invariant: no bibliographic base/derived edge cites a later book.
+    const yearById = new Map(graph.books.map(book => [book.id, book.year]))
+    for (const edge of graph.edges) {
+      if (edge.tier === 'bibliographic' && (edge.kind === 'base' || edge.kind === 'derived')) {
+        const citedYear = yearById.get(edge.cited)
+        const citingYear = yearById.get(edge.citing)
+        if (citedYear != null && citingYear != null) {
+          expect(citedYear).toBeLessThanOrEqual(citingYear)
+        }
+      }
+    }
+
+    // Qieyun manuscript witnesses aligned in Suzuki's 切韻諸本輯覽 (S.2055 切二, S.2071 切三, P.2011 王一, 王二).
+    expect(graph.sources.some(source => source.id === 'suzukish-qieyun')).toBe(true)
+    expect(graph.books.some(book => book.id === 'qie2' && book.year === 677)).toBe(true)
+    expect(graph.books.some(book => book.id === 'qie3' && book.year === 677)).toBe(true)
+    expect(graph.books.some(book => book.id === 'wang1' && book.year === 706)).toBe(true)
+    expect(graph.books.some(book => book.id === 'wang2' && book.year === 706)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qie2' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'qie3' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wang1' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wang2' && edge.cited === 'qieyun' && edge.kind === 'base' && edge.sourceId === 'suzukish-qieyun')).toBe(true)
+
     // Tang–Song–Jin–Yuan–Ming rhyme-book backbone (Tangyun, Libu Yunlue, Zengyun, Wuyin Jiyun, Yunhui, Hongwu Zhengyun, Pianyun Guanzhuji).
     expect(graph.sources.some(source => source.id === 'tangyun-xu')).toBe(true)
     expect(graph.sources.some(source => source.id === 'siku-yugong-zhinan')).toBe(true)
@@ -130,8 +171,35 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-pianhai' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'pianyunguazhu' && edge.cited === 'wuyin-jixun' && edge.kind === 'derived' && edge.sourceId === 'oi-2024' && edge.page === 'p. 3')).toBe(true)
 
+    // Muromachi–Edo Japanese Wagokuhen (倭玉篇 / 新刊倭玉篇) descending from Song Daguang Yihui Yupian.
+    expect(graph.sources.some(source => source.id === 'nakada-kita-1966')).toBe(true)
+    expect(graph.books.some(book => book.id === 'wagokuhen' && book.year === 1489 && book.family === 'japan')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'syp' && edge.kind === 'base' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'tsj' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'krm' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'wagokuhen' && edge.cited === 'longkan' && edge.kind === 'derived' && edge.sourceId === 'nakada-kita-1966')).toBe(true)
+
     // Oiwamoto (2004, p. 113): upper-register Yunlü in Aotou Haipian Xinjing abridges Hongwu Zhengyun.
     expect(graph.edges.some(edge => edge.citing === 'hp-aotou-xinjing' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'oiwamoto-2004')).toBe(true)
+
+    // Sawndip (Old Zhuang) lexicographical lineage.
+    expect(graph.sources.some(source => source.id === 'wei-1953')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-1989-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-2012-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'holm-2013-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'tay-nom-2003-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'gz-2024-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'unihan-tr38')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'sawndip-tables')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-1989' && book.year === 1989 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-2012' && book.year === 2012 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'holm-2013' && book.year === 2013 && book.family === 'sawndip')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gz-dazidian-2024' && book.year === 2024 && book.family === 'sawndip')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'gz-2012' && edge.cited === 'gz-1989' && edge.kind === 'base' && edge.sourceId === 'gz-2012-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'unihan-gz' && edge.cited === 'gz-1989' && edge.kind === 'base' && edge.sourceId === 'unihan-tr38')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'gz-dazidian-2024' && edge.cited === 'gz-1989' && edge.kind === 'derived' && edge.sourceId === 'gz-2024-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'holm-2013' && edge.cited === 'tay-nom-2003' && edge.kind === 'quotes' && edge.sourceId === 'holm-2013-pub')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'sawndip-tables-2026' && edge.cited === 'gz-dazidian-2024' && edge.kind === 'derived' && edge.sourceId === 'sawndip-tables')).toBe(true)
   })
 })
 
@@ -144,6 +212,13 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     const haipian = filterGraph(graph, { view: 'haipian' })
     expect(haipian.books.some(book => book.id === 'hp-xinjiao-zhiyin')).toBe(true)
     expect(haipian.books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
+
+    const sawndip = filterGraph(graph, { view: 'sawndip' })
+    expect(sawndip.books.length).toBe(10)
+    expect(sawndip.books.every(book => book.family === 'sawndip')).toBe(true)
+    expect(sawndip.books.some(book => book.id === 'gz-1989')).toBe(true)
+    expect(sawndip.books.some(book => book.id === 'gz-dazidian-2024')).toBe(true)
+    expect(sawndip.edges.some(edge => edge.citing === 'unihan-gz' && edge.cited === 'gz-1989')).toBe(true)
 
     const ego = filterGraph(graph, { view: 'all', focusId: 'kangxi', focusOnly: true })
     expect(ego.books.some(book => book.id === 'kangxi')).toBe(true)
@@ -175,9 +250,26 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '增韵' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '毛晃' }).books.map(book => book.id)).toEqual(['zengyun'])
     expect(filterGraph(noEdges, { view: 'all', query: '丁度' }).books.map(book => book.id)).toEqual(['libu-yunlue', 'jiyun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '韵集' }).books.map(book => book.id)).toEqual(['yunji'])
+    expect(filterGraph(noEdges, { view: 'all', query: '吕静' }).books.map(book => book.id)).toEqual(['yunji'])
+    expect(filterGraph(noEdges, { view: 'all', query: '广雅' }).books.map(book => book.id)).toEqual(['guangya'])
+    expect(filterGraph(noEdges, { view: 'all', query: '三苍' }).books.map(book => book.id)).toEqual(['sancang'])
+    expect(filterGraph(noEdges, { view: 'all', query: '三仓' }).books.map(book => book.id)).toEqual(['sancang'])
+    expect(filterGraph(noEdges, { view: 'all', query: '新刊倭玉篇' }).books.map(book => book.id)).toEqual(['wagokuhen'])
+    expect(filterGraph(noEdges, { view: 'all', query: '和玉篇' }).books.map(book => book.id)).toEqual(['wagokuhen'])
+    expect(filterGraph(noEdges, { view: 'all', query: '长孙讷言' }).books.map(book => book.id)).toEqual(['qie2'])
+    expect(filterGraph(noEdges, { view: 'all', query: 'S.2071' }).books.map(book => book.id)).toEqual(['qie3'])
+    expect(filterGraph(noEdges, { view: 'all', query: '裴务齐' }).books.map(book => book.id)).toEqual(['wang2'])
+    expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
+    expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
+    expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])
+    expect(filterGraph(noEdges, { view: 'all', query: '贺大卫' }).books.map(book => book.id)).toEqual(['holm-2013'])
+    expect(filterGraph(noEdges, { view: 'all', query: '岱族喃字词典' }).books.map(book => book.id)).toEqual(['tay-nom-2003'])
 
-    // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch.
+    // Backbone view includes Xiangjiao Pianhai -> Zihui and the Hongwu Zhengyun -> Yujian -> Huibian branch,
+    // and keeps the Sawndip branch in its dedicated view and All.
     const backbone = filterGraph(graph, { view: 'backbone' })
+    expect(backbone.books.some(book => book.family === 'sawndip')).toBe(false)
     expect(backbone.books.some(book => book.id === 'hp-xiangjiao-pianhai')).toBe(true)
     expect(backbone.books.some(book => book.id === 'hongwu-yujian')).toBe(true)
     expect(backbone.books.some(book => book.id === 'hongwu-huibian')).toBe(true)

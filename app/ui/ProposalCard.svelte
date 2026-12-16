@@ -9,6 +9,7 @@
   import { loadCharsets } from '../lib/charsets.js'
   import SourceCode from './SourceCode.svelte'
   import RecordGlyph from './RecordGlyph.svelte'
+  import ComponentRoles from './ComponentRoles.svelte'
   import RccGlyph from './RccGlyph.svelte'
   import RccTiles from './RccTiles.svelte'
   import { convertArithmetic } from '../../src/arithmetic.js'
@@ -150,6 +151,7 @@
     {#if rccEntry?.ids}
       <p class="related"><span class="ui-hint">IDS</span> <span class="formula" lang="und-Hani">{rccEntry.allIds.join(' · ')}</span></p>
     {/if}
+    {#if rccEntry?.composition}<ComponentRoles composition={rccEntry.composition} />{/if}
     {#if rccEntry && (rccEntry.radical || rccEntry.strokes !== null)}
       <dl class="notes">
         {#if rccEntry.radical}<div><dt class="ui-hint">{t('proposal.radical')}</dt><dd lang="und-Hani">{rccEntry.radical}</dd></div>{/if}
