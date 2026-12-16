@@ -82,8 +82,9 @@
     ...(needRoles && unicodeFailed ? ['Unicode'] : []),
     ...(useUnicode ? filters.traditions.flatMap(key => missing[key] ?? []).map(methodName) : []),
   ])
+  const rolesLoading = $derived(needRoles && !unicode && !unicodeFailed)
   const loading = $derived((!catalogue && !catalogueFailed) ||
-    (needRoles && !unicode && !unicodeFailed) || (useUnicode && filters.traditions.some(key => !readings[key])))
+    useUnicode && (rolesLoading || filters.traditions.some(key => !readings[key])))
   const source = $derived([...(unicode ?? []), ...(catalogue?.entries.filter(e => e.composition?.parts.some(part => part.role === 'phonetic')) ?? [])])
   const entries = $derived(seriesEntries(source, filters, readings))
 
@@ -151,7 +152,7 @@
         </label>
       {/each}
     </div>
-    {#if filters.phonetic && !loading}
+    {#if filters.phonetic && !loading && !rolesLoading}
       <SeriesLinks {source} {entries} {filters} />
     {/if}
     <details class="ui-hint">
@@ -173,8 +174,8 @@
       <button type="button" class="ui-button" data-size="sm" onclick={() => retry++}>{t('charset.retry')}</button>
     </div>
   {/if}
-  {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
-  {#if !loading || (entries.length && (!useUnicode || filters.traditions.every(key => readings[key])))}
+  {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
+  {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
     <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
   {/if}
