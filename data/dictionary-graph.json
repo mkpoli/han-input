@@ -104,6 +104,30 @@
       "note": "宋建隆二年（961）王溥撰，載唐開成二年（837）八月敕覆定石經字體翰林待詔唐玄度（避諱作元度）狀：「令所詳覆，多依司業張參《五經字》為准……纂錄為《新加九經字樣》一卷。」"
     },
     {
+      "id": "huilin-yinyi-xu",
+      "title": "《一切經音義》景審序（大正藏 T54n2128）",
+      "author": "景審",
+      "year": 807,
+      "url": "https://cbetaonline.dila.edu.tw/zh/T54n2128_p0311b11",
+      "note": "唐試太常寺奉禮郎景審〈一切經音義序〉（CBETA 《大正新脩大藏經》T54n2128）：述國初沙門玄應撰《一切經音義》二十五卷，慧琳自建中末至元和二年（807）撰成一百卷（元和十二年絕筆），「舊兩家音義合而次之，標名為異〔兩家謂玄應、慧苑等〕」，並以「玉篇、說文、字林、字統、古今正字、文字典說、開元文字音義」七家字書釋誼。"
+    },
+    {
+      "id": "song-gaosengzhuan-5",
+      "title": "《宋高僧傳》卷五〈唐京師西明寺慧琳傳〉",
+      "author": "贊寧",
+      "year": 988,
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B705",
+      "note": "宋端拱元年（988）贊寧撰：「引用《字林》、《字統》、《聲類》、《三蒼》、《切韻》、《玉篇》、諸經雜史，參合佛意，詳察是非，撰成《大藏音義》一百卷。」"
+    },
+    {
+      "id": "xilin-yinyi-xu",
+      "title": "《續一切經音義》自序（大正藏 T54n2129）",
+      "author": "釋希麟",
+      "year": 987,
+      "url": "https://cbetaonline.dila.edu.tw/zh/T54n2129_p0934a04",
+      "note": "遼統和五年（約987）燕京崇仁寺沙門希麟自序（CBETA 《大正新脩大藏經》T54n2129）：述唐初玄應撰二十五卷、慧琳撰一百卷依《開元釋教錄》，「自開元錄後，相繼翻傳經論及拾遺律傳等……總二百六十六卷，二十五帙，前音未載，今續者是也」。"
+    },
+    {
       "id": "fengshi-wenjianji",
       "title": "《封氏聞見記》卷二〈文字〉",
       "author": "封演",
@@ -468,6 +492,19 @@
       "author": "陸法言"
     },
     {
+      "id": "xuanying-yinyi",
+      "title": "一切經音義（玄應）",
+      "alt": [
+        "玄應音義",
+        "大唐眾經音義",
+        "眾經音義"
+      ],
+      "year": 650,
+      "period": "Tang",
+      "family": "early",
+      "author": "釋玄應"
+    },
+    {
       "id": "sunqiang-yupian",
       "title": "孫強增字本玉篇",
       "alt": [
@@ -564,6 +601,18 @@
       "author": "張參"
     },
     {
+      "id": "huilin-yinyi",
+      "title": "一切經音義（慧琳）",
+      "alt": [
+        "慧琳音義",
+        "大藏音義"
+      ],
+      "year": 807,
+      "period": "Tang",
+      "family": "early",
+      "author": "釋慧琳"
+    },
+    {
       "id": "ktb",
       "title": "篆隷万象名義",
       "year": 830,
@@ -594,6 +643,18 @@
       "family": "japan",
       "author": "昌住",
       "entries": 19981
+    },
+    {
+      "id": "xilin-yinyi",
+      "title": "續一切經音義",
+      "alt": [
+        "希麟音義",
+        "續音義"
+      ],
+      "year": 987,
+      "period": "Liao",
+      "family": "song-liao-jin",
+      "author": "釋希麟"
     },
     {
       "id": "longkan",
@@ -8921,6 +8982,62 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "huilin-yinyi",
+      "cited": "qieyun",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其「引用《字林》、《字統》、《聲類》、《三蒼》、《切韻》、《玉篇》……撰成《大藏音義》一百卷」。Draws phonological glosses from the Qieyun tradition (Song Gaosengzhuan 5).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "sancang",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用《三蒼》，保存大量唐以前古字書佚文。Preserves early lexical glosses from Sancang (Song Gaosengzhuan 5).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "shenglei",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用李登《聲類》。Cites Li Deng's Shenglei for phonetic and lexical glosses (Song Gaosengzhuan 5).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序明載慧琳以「玉篇、說文、字林、字統、古今正字、文字典說、開元文字音義」七家字書釋誼。Cites Shuowen Jiezi among its seven core lexical authorities for character glosses (Jing Shen's 807 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "xuanying-yinyi",
+      "kind": "base",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "唐景審《一切經音義序》（大正藏 T54n2128）載慧琳撰百卷音義時「舊兩家音義合而次之，標名為異〔兩家謂玄應、慧苑等〕」，直接承收並擴編唐初玄應二十五卷《一切經音義》。Incorporates and expands Xuanying's 25-fascicle Yiqiejing Yinyi into a 100-fascicle compendium (Jing Shen's 807 preface, T54n2128).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "yupian-tradition",
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序列《玉篇》為慧琳釋誼七家字書之首，《宋高僧傳》卷五亦記其引用《玉篇》。Names Yupian first among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "huilin-yinyi",
+      "cited": "zilin",
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序列《字林》為釋誼七家字書之一，《宋高僧傳》卷五亦記其引用《字林》。Cites Lü Chen's Zilin among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "hydzd",
       "cited": "guangyun",
       "kind": "quotes",
@@ -9015,7 +9132,42 @@
     },
     {
       "citing": "kangxi",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
       "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "kangxi",
+      "cited": "yunhui",
       "kind": "quotes",
       "sourceId": "kangxi-fanli",
       "tier": "bibliographic"
@@ -9036,6 +9188,14 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "kangxi",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "note": "Sources its 補遺 and 備考 appendices heavily from Zihuibu.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "ktb",
       "cited": "yyp",
       "kind": "base",
@@ -9049,6 +9209,13 @@
       "kind": "base",
       "sourceId": "hydzd-fanli",
       "note": "Radical-ordered companion lexicon compiled from Jiyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "leipian",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli",
       "tier": "bibliographic"
     },
     {
@@ -9290,6 +9457,14 @@
       "cited": "longkan",
       "kind": "quotes",
       "sourceId": "hydzd-fanli",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "xilin-yinyi",
+      "cited": "huilin-yinyi",
+      "kind": "base",
+      "sourceId": "xilin-yinyi-xu",
+      "note": "遼希麟《續一切經音義》自序（大正藏 T54n2129）述慧琳百卷依《開元釋教錄》編成，「自開元錄後，相繼翻傳經論及拾遺律傳等……總二百六十六卷，二十五帙，前音未載，今續者是也」。Directly continues Huilin's 100-fascicle Yiqiejing Yinyi for 266 fascicles of post-Kaiyuan translations and supplements (Xilin's preface, T54n2129).",
       "tier": "bibliographic"
     },
     {

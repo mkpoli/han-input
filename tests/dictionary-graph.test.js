@@ -145,6 +145,22 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'wujing-wenzi' && edge.cited === 'zilin' && edge.kind === 'derived' && edge.sourceId === 'wujing-wenzi-xu')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'jiujing-ziyang' && edge.cited === 'wujing-wenzi' && edge.kind === 'base' && edge.sourceId === 'tang-huiyao-77')).toBe(true)
 
+    // Tang–Liao Buddhist Yiqiejing Yinyi lineage (Xuanying 650 -> Huilin 807 -> Xilin 987).
+    expect(graph.sources.some(source => source.id === 'huilin-yinyi-xu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'song-gaosengzhuan-5')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'xilin-yinyi-xu')).toBe(true)
+    expect(graph.books.some(book => book.id === 'xuanying-yinyi' && book.year === 650 && book.author === '釋玄應')).toBe(true)
+    expect(graph.books.some(book => book.id === 'huilin-yinyi' && book.year === 807 && book.author === '釋慧琳')).toBe(true)
+    expect(graph.books.some(book => book.id === 'xilin-yinyi' && book.year === 987 && book.author === '釋希麟')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'xuanying-yinyi' && edge.kind === 'base' && edge.sourceId === 'huilin-yinyi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'huilin-yinyi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'yupian-tradition' && edge.kind === 'derived' && edge.sourceId === 'huilin-yinyi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'zilin' && edge.kind === 'derived' && edge.sourceId === 'huilin-yinyi-xu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'qieyun' && edge.kind === 'derived' && edge.sourceId === 'song-gaosengzhuan-5')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'sancang' && edge.kind === 'derived' && edge.sourceId === 'song-gaosengzhuan-5')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'huilin-yinyi' && edge.cited === 'shenglei' && edge.kind === 'derived' && edge.sourceId === 'song-gaosengzhuan-5')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'xilin-yinyi' && edge.cited === 'huilin-yinyi' && edge.kind === 'base' && edge.sourceId === 'xilin-yinyi-xu')).toBe(true)
+
     // Qieyun manuscript witnesses aligned in Suzuki's 切韻諸本輯覽 (S.2055 切二, S.2071 切三, P.2011 王一, 王二).
     expect(graph.sources.some(source => source.id === 'suzukish-qieyun')).toBe(true)
     expect(graph.books.some(book => book.id === 'qie2' && book.year === 677)).toBe(true)
@@ -271,6 +287,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '裴务齐' }).books.map(book => book.id)).toEqual(['wang2'])
     expect(filterGraph(noEdges, { view: 'all', query: '张参' }).books.map(book => book.id)).toEqual(['wujing-wenzi'])
     expect(filterGraph(noEdges, { view: 'all', query: '九经字样' }).books.map(book => book.id)).toEqual(['jiujing-ziyang'])
+    expect(filterGraph(noEdges, { view: 'all', query: '大唐众经音义' }).books.map(book => book.id)).toEqual(['xuanying-yinyi'])
+    expect(filterGraph(noEdges, { view: 'all', query: '慧琳音义' }).books.map(book => book.id)).toEqual(['huilin-yinyi'])
+    expect(filterGraph(noEdges, { view: 'all', query: '续一切经音义' }).books.map(book => book.id)).toEqual(['xilin-yinyi'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])
