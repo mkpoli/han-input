@@ -2,7 +2,7 @@ import { formatRccCode } from './rcc.js'
 
 // Examples illustrate the question on each dashed line. A source can document
 // one side of a comparison without establishing a historical connection.
-/** @typedef {{form: string, paired?:string, reading?:string, cantonese?:string, gloss?:string, record?:number, image?:string}} Example */
+/** @typedef {{form: string, paired?:string, components?:string[], reading?:string, cantonese?:string, gloss?:string, record?:number, image?:string}} Example */
 /** @typedef {{a:string, b:string, kind:string, citation:string, url:string, shared?:string, supplement?:string, note?:string, examples:Example[]}} Comparison */
 
 // Seven rows in 字統網 G方块壮字 contain U+30020. The wood form occurs twice.
@@ -10,6 +10,12 @@ import { formatRccCode } from './rcc.js'
 export const componentForms = ['⿰𰀠老', '⿰老𰀠', '⿰木𰀠', '⿰纟𰀠', '⿺𨑚𰀠', '⿰吉𰀠']
 const records = 'Glyph Atlas · 2026-12-16 · CC BY-SA 4.0'
 export const unihan = 'https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint='
+// The source tables identify each pair. These entries explain the first form.
+export const formSources = new Map([
+  ['kanji-hiragana', { form:'あ', citation:'漢字ペディア「安」· 2026-12-16', url:'https://www.kanjipedia.jp/kanji/0000097800' }],
+  ['kanji-katakana', { form:'ア', citation:'漢字ペディア「阿」· 2026-12-16', url:'https://www.kanjipedia.jp/kanji/0000002900' }],
+  ['han-kanji', { form:'山', citation:'漢字ペディア「山」· 2026-12-16', url:'https://www.kanjipedia.jp/kanji/0002633600' }],
+])
 const kana = {
   citation: '川幡太一 (2017) · hentaigana.el 1.170817',
   url: 'https://github.com/kawabata/hentaigana/blob/29c07a4e479239cdc389409630f57d8a103f7270/hentaigana.el',
@@ -29,17 +35,17 @@ function catalogue(a, b, shared, forms) {
 /** @type {Comparison[]} */
 const comparisons = [
   {
-    a: 'kanji', b: 'hiragana', kind: 'sourceForm', note: 'kanaNote', ...kana,
+    a: 'kanji', b: 'hiragana', kind: 'sourceForm', note: 'hiraganaNote', ...kana,
     examples: [{ paired: '安', form: 'あ' }, { paired: '以', form: 'い' }, { paired: '宇', form: 'う' }, { paired: '加', form: 'か' }],
   },
   {
-    a: 'kanji', b: 'katakana', kind: 'sourceForm', note: 'kanaNote',
+    a: 'kanji', b: 'katakana', kind: 'sourceForm', note: 'katakanaNote',
     citation: '村橋究理基 · かな→ルーツ漢字変換 · 2026-12-16',
     url: 'https://www.ep.sci.hokudai.ac.jp/~mkuriki/app/kana2kanji.html',
     examples: [{ paired: '阿', form: 'ア' }, { paired: '伊', form: 'イ' }, { paired: '宇', form: 'ウ' }, { paired: '加', form: 'カ' }],
   },
   {
-    a: 'kanji', b: 'hentaigana', kind: 'sourceForm', note: 'kanaNote', ...kana,
+    a: 'kanji', b: 'hentaigana', kind: 'sourceForm', note: 'hentaiganaNote', ...kana,
     examples: [{ paired: '安', form: '𛀂' }, { paired: '以', form: '𛀆' }, { paired: '宇', form: '𛀊' }, { paired: '加', form: '𛀘' }],
   },
   {
@@ -60,28 +66,28 @@ const comparisons = [
     examples: [{ paired: '人', form: '𛅳', reading: 'ie21' }, { paired: '一', form: '𛅰', reading: 'i5' }, { paired: '八', form: '𛅴', reading: 'poe5' }],
   },
   {
-    a: 'han', b: 'kanji', kind: 'sameForm', note: 'readingNote',
+    a: 'han', b: 'kanji', kind: 'hanReadings', note: 'japaneseNote',
     citation: 'Unicode 18.0 · Unihan · kJapanese', url: unihan + '6728',
     examples: [{ form: '木', reading: 'ボク モク き こ' }, { form: '山', reading: 'サン セン やま' }, { form: '人', reading: 'ジン ニン ひと' }],
   },
   {
-    a: 'han', b: 'hanja', kind: 'sameForm', note: 'readingNote',
+    a: 'han', b: 'hanja', kind: 'hanReadings', note: 'readingNote',
     citation: 'Unicode 18.0 · Unihan · kHangul', url: unihan + '6C34',
     examples: [{ form: '水', reading: '수' }, { form: '山', reading: '산' }, { form: '木', reading: '목' }],
   },
   {
-    a: 'han', b: 'yue', kind: 'sameForm', note: 'readingNote',
+    a: 'han', b: 'yue', kind: 'hanReadings', note: 'readingNote',
     citation: 'Unicode 18.0 · Unihan · kCantonese', url: unihan + '706B',
     examples: [{ form: '火', reading: 'fo2' }, { form: '山', reading: 'saan1' }, { form: '水', reading: 'seoi2' }],
   },
   {
-    a: 'han', b: 'nom', kind: 'sameForm',
+    a: 'han', b: 'nom', kind: 'sameForm', note:'borrowedNom',
     citation: 'Nguyễn Quang Hồng (2014) · Tự Điển Chữ Nôm Dẫn Giải · 山 A1',
     url: 'https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Dan_Giai/Tu-Dien-Chu-Nom-Dan_Giai?nom=%E5%B1%B1&radicalNum=46&strokeCt=0&uiLang=vn',
     examples: [{ form: '山', reading: 'sơn', gloss: 'mountain' }],
   },
   {
-    a: 'han', b: 'sawndip', kind: 'sameForm',
+    a: 'han', b: 'sawndip', kind: 'attestation', note: 'sawndipNote',
     citation: records, url: 'https://rare.glyphatlas.org/en/R+1040',
     examples: [{ form: '𣸤', reading: 'raengz', gloss: 'pool', record: 0x1040 }],
   },
@@ -94,7 +100,7 @@ const comparisons = [
   catalogue('bouyei', 'miao', 'bouyei-miao', [[0x05d0, '⿰扌谷'], [0x05cf, '⿰扌十']]),
   catalogue('maonan', 'miao', 'maonan-miao', [[0x03b7, '⿺乙一']]),
   {
-    a: 'yue', b: 'sawndip', kind: 'sameForm',
+    a: 'yue', b: 'sawndip', kind: 'sameForm', note: 'sharedNote',
     citation: 'Zev Handel (2019) · Sinography · Bauer (2000), 244–248',
     url: 'https://asian.washington.edu/research/publications/sinography-borrowing-and-adaptation-chinese-script',
     examples: [{ form: '蛤', cantonese: 'gap³', reading: 'goep', gloss: 'frog' }, { form: '乜', cantonese: 'mat¹', reading: 'moed', gloss: 'ant' }],
@@ -110,7 +116,7 @@ const comparisons = [
   {
     a: 'sawndip', b: 'maonan', kind: 'comparison', note: 'maonanOnly',
     citation: records, url: 'https://rare.glyphatlas.org/en/R+000F',
-    examples: [{ form: '⿰乂也', reading: 'ta⁴¹', gloss: 'fatherInLaw', record: 0x000f }],
+    examples: [{ form: '⿰乂也', reading: 'ta⁴¹', gloss: 'wifesFather', record: 0x000f }],
   },
   {
     a: 'latin', b: 'sawndip', kind: 'resemblance', note: 'caution',

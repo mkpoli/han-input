@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
-import { lineage, lineageFor, readings, treeLabel } from '../app/lib/tradition-lineage.js'
+import { coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
 import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -124,11 +124,11 @@ test('the default genealogy keeps unverified connections in the network', () => 
   expect(traditionView('genealogy:latin-sawndip')).toEqual(traditionView(''))
   expect(traditionView('proposals')).toEqual({ view:'proposals', focus:'' })
   expect(traditionView('proposals:latin-sawndip').focus).toBe('latin-sawndip')
-  expect(lineageFor('')).toHaveLength(10)
+  expect(lineageFor('')).toHaveLength(12)
   expect(lineageFor('kanji')).toHaveLength(1)
   expect(lineageFor('manyogana').map(row => row.b)).toEqual(['hiragana', 'hentaigana', 'katakana'])
   expect(lineageFor('hiragana')[0].a).toBe('manyogana')
-  expect(lineageFor('han')).toHaveLength(7)
+  expect(lineageFor('han')).toHaveLength(9)
   const csv = exampleCsv('en', lineageFor('han-hanja'))
   expect(csv).toContain('Unicode 18.0 §18.1')
   expect(csv).toContain('kHangul')
@@ -139,8 +139,8 @@ test('regional readings share one Han character and no descent arrow', () => {
   expect(readings.map(row => row.sample.form)).toEqual(['山', '山', '山'])
   expect(readings.map(row => row.sample.reading)).toEqual(['산', 'サン セン やま', 'saan1'])
   for (const row of readings) {
-    expect(row.kind).toBe('sameForm')
-    expect(treeLabel(row.b)).toBe(row.language)
+    expect(row.kind).toBe('hanReadings')
+    expect(treeLabel(row.b)).toBe(row.language.replace('Reading', 'Title'))
     expect(row.examples[0]).toBe(row.sample)
     expect(row.sample.paired).toBeUndefined()
   }
@@ -152,7 +152,7 @@ test('each genealogy selection keeps its network comparison and relationship sou
     expect(row.reference.url).toStartWith('https://')
     expect(traditionView('genealogy:' + row.key).focus).toBe(row.key)
     expect(lineageFor(row.key)).toEqual([row])
-    expect(selectedLink(row.key)?.b).toBe(row.b)
+    if (row.key !== row.b) expect(selectedLink(row.key)?.b).toBe(row.b)
     expect(exampleCsv('en', [row])).toContain(row.relation)
   }
   expect(lineageFor('kanji-hiragana')[0].relation).toBe('manyogana')
@@ -163,9 +163,10 @@ test('each genealogy selection keeps its network comparison and relationship sou
 
 test('the genealogy illustrates Nôm creation while the network compares a shared character', () => {
   const [nom] = lineageFor('han-nom')
-  expect(nom.examples[0]).toEqual({ form:'𡗶', reading:'trời' })
-  expect(exampleCsv('en', [nom])).toContain('"extended","","𡗶"')
+  expect(nom.examples[0]).toEqual({ form:'𡗶', components:['天','上'], reading:'trời', gloss:'sky' })
+  expect(exampleCsv('en', [nom])).toContain('"formation","","𡗶"')
   expect(linksFor('han-nom')[0].examples[0].form).toBe('山')
+  expect(exampleCsv('en', linksFor('han-nom'))).toContain('"sameForm","山","山","sơn"')
 })
 
 test('gugyeol abbreviations are contextual pairs, separate from Korean readings', () => {
@@ -180,4 +181,38 @@ test('gugyeol abbreviations are contextual pairs, separate from Korean readings'
   expect(links.filter(row => row.directed).map(row => row.b)).toEqual(['hiragana', 'katakana', 'hentaigana', 'gugyeol'])
   const csv = exampleCsv('ko', [row])
   for (const pair of ['"厓","厂"', '"爲","丷"', '"羅","亽"']) expect(csv).toContain(pair)
+})
+
+test('coinages describe construction within Han without a new script edge', () => {
+  for (const [row, form, parts, region] of [
+    [coinages[0], '峠', '山 + 上 + 下', 'kanji'],
+    [coinages[1], '畓', '水 + 田', 'hanja'],
+  ]) {
+    expect(row.kind).toBe('formation')
+    expect(row.directed).toBe(false)
+    expect(row.examples[0].form).toBe(form)
+    expect(row.examples[0].components.join(' + ')).toBe(parts)
+    expect(row.examples[0].gloss).toBeTruthy()
+    expect(exampleCsv('en', lineageFor(row.key))).toContain(parts)
+    expect(networkFocus(row.key)).toBe(region)
+    expect(traditionView('proposals:' + networkFocus(row.key)).focus).toBe(region)
+    expect(linksFor(row.key)).toHaveLength(0)
+  }
+})
+
+test('a lone written example cannot assert a shared form', () => {
+  expect(linksFor('han-sawndip')[0].kind).toBe('attestation')
+  expect(exampleCsv('en', lineageFor('han-sawndip'))).toContain('"attestation","","𣸤"')
+  expect(exampleCsv('en', lineageFor('han-hanja'))).toContain('"hanReadings","山","山"')
+})
+
+test('each explanatory citation applies only to the form it discusses', () => {
+  for (const [key, form] of [['kanji-hiragana','あ'], ['kanji-katakana','ア'], ['han-kanji','山']]) {
+    for (const group of [linksFor(key), lineageFor(key)]) {
+      const records = exampleCsv('en', group).trim().split('\r\n').slice(1)
+      const cited = records.filter(record => record.includes('www.kanjipedia.jp'))
+      expect(cited).toHaveLength(1)
+      expect(cited[0]).toContain('"' + form + '"')
+    }
+  }
 })

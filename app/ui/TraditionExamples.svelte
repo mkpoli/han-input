@@ -20,6 +20,12 @@
   /** @param {string} key */
   const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
 
+  /** @param {{b:string,kind:string}} item */
+  function exampleKind(item) {
+    if (item.kind !== 'sourceForm') return item.kind
+    return item.b === 'hiragana' ? 'cursive' : item.b === 'katakana' ? 'partial' : 'variantKana'
+  }
+
   /** @param {MouseEvent} event @param {string} char */
   async function inspect(event, char) {
     const card = event.currentTarget instanceof HTMLElement ? event.currentTarget.closest('aside') : null
@@ -32,7 +38,7 @@
   }
 </script>
 
-<section class="ui-section examples" class:compact id="tradition-examples">
+<section class="ui-section examples" class:compact>
   <div class="ui-section-head">
     <svelte:element this={compact ? 'h3' : 'h2'} class="ui-label">{t('traditions.examples')}</svelte:element>
     {#if focus}
@@ -42,18 +48,27 @@
   </div>
   {#if row}
     <div class="ui-section-head">
-      {#if !compact}<strong>{name(row.a)} · {name(row.b)}</strong>{/if}
-      <span class="ui-count">{name(row.kind)}</span>
+      <span class="ui-count">{name(exampleKind(row))}</span>
       {#if row.shared}
         <button type="button" class="ui-chip" onclick={() => setQuery('shared:' + row.shared, {push:true,reset:true})}>{t('traditions.overlap')} →</button>
       {/if}
     </div>
+    {#if row.note}<p class="example-note">{name(row.note)}</p>{/if}
     <div class="tiles">
       {#each row.examples as example}
         {@const label = example.form || example.reading}
         {@const url = exampleSource(example, row.url, i18n.locale)}
         {@const paired = example.paired}
-        <div class="item">
+        <div class="item" class:composed={example.components}>
+          {#if example.components}
+            <div class="components">
+              {#each example.components as part, index}
+                {#if index}<span class="relation">+</span>{/if}
+                <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, part)}>{part}</button>
+              {/each}
+              <span class="relation">=</span>
+            </div>
+          {/if}
           {#if paired}
             <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, paired)}>{paired}</button>
             <span class="relation" aria-hidden="true">{row.directed ? '→' : '·'}</span>
@@ -78,7 +93,7 @@
                 <strong class="ui-script">{example.form}</strong>
               {/if}
               {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
-              {#if row.note === 'readingNote'}
+              {#if row.kind === 'hanReadings'}
                 <a href={url} target="_blank" rel="noopener noreferrer">Unihan ↗</a>
               {:else if example.record}
                 <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
@@ -93,7 +108,7 @@
       {#each comparisons as row}
         <button class="choice" type="button" onclick={() => selectTradition(row.key)}>
           <TraditionGlyph example={row.examples[0]} />
-          <span>{focus ? name(row.a === focus ? row.b : row.a) : name(row.a) + ' · ' + name(row.b)}<small>{name(row.kind)}</small></span>
+          <span>{focus ? name(row.a === focus ? row.b : row.a) : tree ? name(row.b) : name(row.a) + ' · ' + name(row.b)}<small>{name(exampleKind(row))}</small></span>
         </button>
       {/each}
     </div>
@@ -101,6 +116,11 @@
 </section>
 
 <style>
+  .example-note { color:var(--ui-color-ink-soft); line-height:var(--ui-leading-loose); font-size:var(--ui-text-sm); margin:0 }
+  .components { display:flex; align-items:center; gap:5px }
+  .item.composed { flex-wrap:wrap; width:100%; gap:6px }
+  .components .ui-tile { inline-size:38px; block-size:42px; font-size:24px }
+  .composed .text { font-size:var(--ui-text-sm) }
   .ui-section-head { flex-wrap:wrap }
   .compact .item { min-inline-size:0; font-size:32px }
   .compact .ui-tile { inline-size:52px; block-size:52px }

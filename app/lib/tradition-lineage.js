@@ -34,6 +34,33 @@ export const readings = [
   reading('han-yue', 'cantoneseReading'),
 ]
 
+// These are individual character formations within Han. They have no
+// separate script nodes or edges in the network.
+const features = { a:'han', kind:'formation', relation:'formation', proposed:false, sketch:false, directed:false }
+/** @type {Array<ReturnType<typeof comparison> & {network:string}>} */
+export const coinages = [
+  {
+    ...features, key:'kokuji', b:'kokuji', network:'kanji', note:'kokujiNote',
+    examples:[{form:'峠', components:['山','上','下'], reading:'とうげ', gloss:'pass'}],
+    citation:'日本漢字能力検定協会 · 漢字ペディア「峠」· 2026-12-16',
+    url:'https://www.kanjipedia.jp/kanji/0005290100',
+    reference:han,
+  },
+  {
+    ...features, key:'gukja', b:'gukja', network:'hanja', note:'gukjaNote',
+    examples:[{form:'畓', components:['水','田'], reading:'답', gloss:'paddy'}],
+    citation:'이경원 (2010) · 비교문화연구 21 · 222, 주 14',
+    url:'https://journal.kci.go.kr/ccs/archive/articlePdf?artiId=ART001514236#page=10',
+    reference:{ citation:'이용주 (1995, 2024) · 한국민족문화대백과사전 · 한자어', url:'https://encykorea.aks.ac.kr/Article/E0061930' },
+  },
+]
+
+/** @param {string} key */
+export function networkFocus(key) {
+  if (key === 'manyogana') return 'kanji'
+  return coinages.find(row => row.key === key)?.network ?? key
+}
+
 export const hiragana = comparison('kanji-hiragana', 'manyogana', kana, 'manyogana')
 export const variants = comparison('kanji-hentaigana', 'variantKana', {
   citation: 'Unicode Consortium (2026) · Unicode 18.0 §18.4.5',
@@ -48,10 +75,10 @@ export const gugyeol = comparison('hanja-gugyeol', 'glossing', {
 export const extensions = [
   {
     ...comparison('han-nom', 'extended', handel),
-    kind: 'extended',
+    kind: 'formation', note: 'nomNote',
     citation: 'Nguyễn Quang Hồng (2014) · Tự Điển Chữ Nôm Dẫn Giải · 𡗶 E1',
     url: 'https://www.nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Dan_Giai/Tu-Dien-Chu-Nom-Dan_Giai?nom=%F0%A1%97%B6&radicalNum=37&strokeCt=4&uiLang=en',
-    examples: [{ form: '𡗶', reading: 'trời' }],
+    examples: [{ form: '𡗶', components:['天','上'], reading: 'trời', gloss:'sky' }],
   },
   comparison('han-sawndip', 'extended', handel),
 ]
@@ -59,7 +86,7 @@ export const nushu = comparison('han-nushu', 'hanInfluence', {
   citation: 'Unicode Consortium (2026) · Unicode 18.0 §18.8',
   url: unicode,
 })
-export const lineage = [...readings, hiragana, variants, katakana, gugyeol, ...extensions, nushu]
+export const lineage = [...readings, ...coinages, hiragana, variants, katakana, gugyeol, ...extensions, nushu]
 
 /** @param {string} focus */
 export function supportsLineage(focus) {
@@ -74,5 +101,8 @@ export function lineageFor(focus) {
 /** @param {string} key */
 export function treeLabel(key) {
   if (key === 'han') return 'hanScript'
-  return readings.find(row => row.b === key)?.language ?? key
+  if (key === 'hanja') return 'koreanTitle'
+  if (key === 'kanji') return 'japaneseTitle'
+  if (key === 'yue') return 'cantoneseTitle'
+  return key
 }

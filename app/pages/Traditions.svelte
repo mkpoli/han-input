@@ -3,9 +3,8 @@
   import { route, setQuery } from '../lib/route.svelte.js'
   import { links, linksFor, selectedLink } from '../lib/tradition-examples.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
-  import { supportsLineage } from '../lib/tradition-lineage.js'
+  import { networkFocus, supportsLineage } from '../lib/tradition-lineage.js'
   import TraditionTree from '../ui/TraditionTree.svelte'
-  import TraditionExamples from '../ui/TraditionExamples.svelte'
   import { proposals, traditionView } from '../lib/traditions.js'
   import TraditionNetwork from '../ui/TraditionNetwork.svelte'
   import TraditionNotes from '../ui/TraditionNotes.svelte'
@@ -29,7 +28,7 @@
   function switchView(view) {
     if (view === 'genealogy' || view === 'proposals') {
       const focus = ['genealogy', 'proposals'].includes(state.view) && state.view !== view ? state.focus : ''
-      if (view === 'proposals') selectTradition(focus === 'manyogana' ? 'kanji' : focus, view)
+      if (view === 'proposals') selectTradition(networkFocus(focus), view)
       else selectTradition(supportsLineage(focus) ? focus : '', view)
     } else setQuery(view, { push:true, reset:true })
   }
@@ -72,7 +71,6 @@
       </section>
     {/if}
     {#if !notesInCard}
-      <TraditionExamples />
       <TraditionNotes />
     {/if}
   {:else if state.view === 'shared'}

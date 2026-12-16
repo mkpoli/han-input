@@ -2,7 +2,6 @@ import { tick } from 'svelte'
 import { close, route, setQuery } from './route.svelte.js'
 import { ui } from './ui.svelte.js'
 import { traditionView } from './traditions.js'
-import { selectedLink } from './tradition-examples.js'
 
 /** @param {string} focus @param {string} [view] */
 export async function selectTradition(focus, view = traditionView(route.q).view) {
@@ -15,8 +14,8 @@ export async function selectTradition(focus, view = traditionView(route.q).view)
     setQuery(query, { push: true, reset: !focus || view !== traditionView(route.q).view })
   }
   await tick()
-  const examples = document.getElementById('tradition-examples')
-  const card = examples?.closest('.card')
+  const evidence = document.getElementById('tradition-evidence')
+  const card = evidence?.closest('.card')
   if (card) card.scrollTo({ top: 0 })
-  else if (selectedLink(focus)) examples?.scrollIntoView({ block: 'start' })
+  else if (focus) evidence?.scrollIntoView({ block: 'start' })
 }

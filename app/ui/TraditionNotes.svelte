@@ -4,8 +4,8 @@
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
   import { traditionView } from '../lib/traditions.js'
-  import { lineage, treeLabel } from '../lib/tradition-lineage.js'
-  import { selectedLink } from '../lib/tradition-examples.js'
+  import { coinages, lineage, networkFocus, treeLabel } from '../lib/tradition-lineage.js'
+  import { formSources, selectedLink } from '../lib/tradition-examples.js'
 
   /** @type {{ inCard?:boolean }} */
   let { inCard = false } = $props()
@@ -14,54 +14,58 @@
   const tree = $derived(state.view === 'genealogy')
   const entry = $derived(tree ? lineage.find(row => row.key === focus) : undefined)
   const link = $derived(tree ? entry : selectedLink(focus))
+  const source = $derived(formSources.get(focus))
+  const coinage = $derived(coinages.find(row => row.network === focus || row.network === link?.b))
   /** @param {string} key */
   const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
 </script>
 
-<section class="ui-section notes">
-  <h2>{link ? name(link.a) + ' · ' + name(link.b) : name(focus || state.view)}</h2>
-  {#if link}
+<section class="ui-section notes" id="tradition-evidence">
+  <h2>{link && !tree ? name(link.a) + ' · ' + name(link.b) : name(link?.b || focus || state.view)}</h2>
+  {#if link || coinage}
     <div class="ui-chip-row">
-      {#each [link.a, link.b] as key}
-        <button type="button" class="ui-chip" onclick={() => selectTradition(key)}>{name(key)}</button>
-      {/each}
+      {#if link && link.key !== link.b}
+        {#each (tree ? [link.a] : [link.a, link.b]) as key}
+          <button type="button" class="ui-chip" onclick={() => selectTradition(key)}>{name(key)}</button>
+        {/each}
+      {/if}
+      {#if coinage}
+        <button type="button" class="ui-chip" onclick={() => selectTradition(coinage.key, 'genealogy')}>{name(coinage.key)} · {coinage.examples[0].form}</button>
+      {:else if entry && entry.key === entry.b}
+        <button type="button" class="ui-chip" onclick={() => selectTradition('han-' + networkFocus(focus))}>{name('hanReadings')}</button>
+      {/if}
     </div>
   {/if}
-  {#if inCard && focus}<TraditionExamples compact />{/if}
-  {#if entry}
-    {@const source = entry.reference}
-    <h3 class="ui-label">{name(entry.relation)}</h3>
-    {#if entry.kind === 'sourceForm'}<p>{name('kanaHistory')}</p>{/if}
-    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation} ↗</a>
-  {/if}
-  {#if link || !tree || !focus}
-    <h3 class="ui-label">{t(entry ? 'traditions.forms' : 'traditions.evidence')}</h3>
-  {/if}
+  {#if focus}<TraditionExamples compact={inCard} />{/if}
   {#if link}
-    {#if link.kind !== 'extended'}<p>{link.note ? name(link.note) : t('traditions.noDirection')}</p>{/if}
-    {#if link.a === 'latin'}<p>{t('traditions.letterNote')}</p>{/if}
     {#if link.examples.some(example => example.record === 0x05cf)}
       <p>R+05CF · {t('traditions.threeWay')}</p>
     {/if}
-  {:else if !tree || !focus}
-    <p>{t(tree ? 'traditions.genealogyNote' : 'traditions.proposalNote')}</p>
-  {/if}
-  {#if link}
-    {#if !entry}<h3 class="ui-label">{t('traditions.source')}</h3>{/if}
+    <h3 class="ui-label">{t('traditions.source')}</h3>
     <a href={link.url} target="_blank" rel="noopener noreferrer">{link.citation} ↗</a>
+    {#if source}
+      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation} ↗</a>
+    {/if}
+    {#if entry}
+      <a href={entry.reference.url} target="_blank" rel="noopener noreferrer">{entry.reference.citation} ↗</a>
+    {/if}
     {#if link.supplement}
       <a href={link.supplement} target="_blank" rel="noopener noreferrer">Unicode 18.0 · NushuSources.txt ↗</a>
     {/if}
+    {#if link.a === 'latin'}<p>ISO/IEC 10646 (2026) · <a target="_blank" rel="noopener noreferrer" href="https://www.unicode.org/iso10646/edition7/charts/blocks/U30000.pdf#page=2">U+30020</a> · {t('traditions.origin')}</p>{/if}
     {#if link.a === 'latin' || link.a === 'digits'}
+      <h3 class="ui-label">{t('traditions.bouyeiExamples')}</h3>
+      <p>{name(link.a === 'latin' ? 'letterNote' : 'bouyeiNumber')}</p>
       <p>Gen Kojitani (2024) · <a target="_blank" rel="noopener noreferrer" href="https://www.unicode.org/irg/docs/n2744-IRGN2741Response.pdf#page=8">IRG N2744, 8–11</a> · <a target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1yqzaaIfDuEw4vTRyF-hRDjz4EvwmhyLY/view">{link.a === 'digits' ? '0–9' : '100–102'}</a></p>
     {/if}
-    {#if link.a === 'latin'}<p>ISO/IEC 10646 (2026) · <a target="_blank" rel="noopener noreferrer" href="https://www.unicode.org/iso10646/edition7/charts/blocks/U30000.pdf#page=2">U+30020</a> · {t('traditions.origin')}</p>{/if}
+  {:else if !focus}
+    <p>{t(tree ? 'traditions.genealogyNote' : 'traditions.proposalNote')}</p>
   {/if}
   {#if link?.sketch}
     <h3 class="ui-label">{t('traditions.sketch')}</h3>
     <p>NGWU YOH, 渚 · 12-13 22:14–22:21 · {t('traditions.communication')}</p>
   {/if}
-  {#if inCard && !focus}<TraditionExamples compact />{/if}
+  {#if !focus}<TraditionExamples compact={inCard} />{/if}
 </section>
 
 <style>

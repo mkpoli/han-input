@@ -1,7 +1,7 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
   import { proposals } from '../lib/traditions.js'
-  import { extensions, gugyeol, hiragana, katakana, nushu, readings, supportsLineage, variants } from '../lib/tradition-lineage.js'
+  import { coinages, extensions, gugyeol, hiragana, katakana, nushu, readings, supportsLineage, variants } from '../lib/tradition-lineage.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
@@ -40,6 +40,15 @@
           onclick={() => selectTradition(row.key)}>
           <span>{t('traditions.' + row.language)}</span>
           <strong>{row.sample.reading}</strong>
+        </button>
+      {/each}
+      <h2 class="ui-label">{t('traditions.formation')}</h2>
+      {#each coinages as row}
+        {@const example = row.examples[0]}
+        <button type="button" class="coinage" aria-pressed={focus === row.key}
+          onclick={() => selectTradition(row.key)}>
+          <span class="name">{t('traditions.' + row.b)}<small class="ui-script">{example.components?.join(' + ')}</small></span>
+          <span class="forms"><TraditionGlyph {example} /></span>
         </button>
       {/each}
     </div>
@@ -96,6 +105,8 @@
   .root { display:grid; width:100%; justify-items:center; gap:3px; padding:12px 2px; color:var(--ui-color-accent-ink); background:var(--ui-color-accent-soft) }
   .root strong { font-size:clamp(28px, 4.3cqi, 40px); line-height:1.25 }
   .han h2 { margin:14px 7px 4px }
+  .coinage { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:start; padding:6px; background:transparent }
+  .coinage small { margin-top:4px; font-size:var(--ui-text-md); color:var(--ui-color-ink-soft) }
   .reading { display:flex; align-items:center; justify-content:space-between; width:100%; padding:8px 6px; gap:4px; background:transparent; flex-wrap:wrap }
   .reading span { color:var(--ui-color-ink-soft) }
   .reading strong { margin-inline-start:auto; font-size:var(--ui-text-md); font-weight:var(--ui-weight-semibold) }
