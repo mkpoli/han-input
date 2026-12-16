@@ -26,7 +26,20 @@ export function loadHun() {
  * @typedef {{ char: string, rows: DisplayRow[] }} Headword
  */
 
-export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'position', 'original', 'loan', 'gloss', 'example', 'source'])
+export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan', 'original', 'position', 'gloss', 'example', 'source'])
+
+/** Only explicit, single-character 本字 candidates can supply a historical position.
+ * @param {Pick<Reading, 'original' | 'position'>} row */
+export function positionCharacters(row) {
+  if (row.position?.trim() || !row.original) return []
+  const candidates = row.original
+    .replace(/（[^（）]*）|\([^()]*\)/gu, '')
+    .split(/[、,，/／;；|｜·・\s]+/u)
+    .map(part => part.replace(/[?？]+$/u, ''))
+    .filter(isHan)
+  // Bound shard requests from the free-text field on each public reading.
+  return [...new Set(candidates)].slice(0, 8)
+}
 
 /** @param {unknown} value @returns {value is Reading} */
 export function validDraft(value) {
