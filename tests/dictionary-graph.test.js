@@ -191,6 +191,15 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'qieyun-zhizhangtu' && edge.cited === 'guangyun' && edge.kind === 'derived' && edge.sourceId === 'siku-zongmu-42')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'qieyun-zhinan' && edge.cited === 'sisheng-dengzi' && edge.kind === 'base' && edge.sourceId === 'siku-zongmu-42')).toBe(true)
 
+    // Tang–Song orthographic & paleographic lineage (Ganlu Zishu 720, Hanjian 977, Fugubian 1106).
+    expect(graph.sources.some(source => source.id === 'siku-zongmu-41')).toBe(true)
+    expect(graph.books.some(book => book.id === 'hanjian' && book.year === 977 && book.author === '郭忠恕')).toBe(true)
+    expect(graph.books.some(book => book.id === 'fugubian' && book.year === 1106 && book.author === '張有')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'ganlu' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'siku-zongmu-41')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hanjian' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'siku-zongmu-41')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'fugubian' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'siku-zongmu-41')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'fugubian' && edge.cited === 'ganlu' && edge.kind === 'derived' && edge.sourceId === 'siku-zongmu-41')).toBe(true)
+
     // Qieyun manuscript witnesses aligned in Suzuki's 切韻諸本輯覽 (S.2055 切二, S.2071 切三, P.2011 王一, 王二).
     expect(graph.sources.some(source => source.id === 'suzukish-qieyun')).toBe(true)
     expect(graph.books.some(book => book.id === 'qie2' && book.year === 677)).toBe(true)
@@ -328,6 +337,8 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '切韵指掌图' }).books.map(book => book.id)).toEqual(['qieyun-zhizhangtu'])
     expect(filterGraph(noEdges, { view: 'all', query: '四声等子' }).books.map(book => book.id)).toEqual(['sisheng-dengzi'])
     expect(filterGraph(noEdges, { view: 'all', query: '刘鉴' }).books.map(book => book.id)).toEqual(['qieyun-zhinan'])
+    expect(filterGraph(noEdges, { view: 'all', query: '汗简' }).books.map(book => book.id)).toEqual(['hanjian'])
+    expect(filterGraph(noEdges, { view: 'all', query: '复古编' }).books.map(book => book.id)).toEqual(['fugubian'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])

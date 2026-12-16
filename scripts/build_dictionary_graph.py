@@ -373,6 +373,14 @@ SOURCES = [
         "note": "考《切韻指掌圖》「因《集韻》而成是圖」（元邵光祖《檢例》並據《廣韻》補定）；辨《四聲等子》與《經史正音切韻指南》同為內外十六攝圖並引元後至元丙子（1336）熊澤民序，述劉鑑《指南》承《四聲等子》而作。",
     },
     {
+        "id": "siku-zongmu-41",
+        "title": "《欽定四庫全書總目》卷四十一（字書之屬：干祿字書・汗簡・復古編）",
+        "author": "永瑢・紀昀等",
+        "year": 1782,
+        "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7041",
+        "note": "引顏元孫《干祿字書》論隸楷與《說文》之際；記郭忠恕《汗簡》分部從《說文》之舊、徵引古文七十一家；記張有《復古編》「根據《說文解字》以辨俗體之訛……猶顏元孫《干祿字書》分正、俗、通三體之例」。",
+    },
+    {
         "id": "nakada-kita-1966",
         "title": "倭玉篇 研究並びに索引",
         "author": "中田祝夫・北恭昭",
@@ -549,6 +557,7 @@ BOOKS = [
     {"id": "wagokuhen", "title": "倭玉篇", "alt": ["和玉篇", "新刊倭玉篇"], "year": 1489, "period": "Muromachi–Edo", "family": "japan"},
 
     # Liao–Song–Jin lexica & rhyme books
+    {"id": "hanjian", "title": "汗簡", "year": 977, "period": "Song", "family": "song-liao-jin", "author": "郭忠恕"},
     {"id": "xilin-yinyi", "title": "續一切經音義", "alt": ["希麟音義", "續音義"], "year": 987, "period": "Liao", "family": "song-liao-jin", "author": "釋希麟"},
     {"id": "longkan", "title": "龍龕手鏡", "alt": ["龍龕手鑑"], "year": 997, "period": "Liao", "family": "song-liao-jin", "author": "釋行均"},
     {"id": "guangyun", "title": "廣韻", "alt": ["大宋重修廣韻"], "year": 1008, "period": "Song", "family": "song-liao-jin", "author": "陳彭年等"},
@@ -556,6 +565,7 @@ BOOKS = [
     {"id": "libu-yunlue", "title": "禮部韻略", "year": 1037, "period": "Song", "family": "song-liao-jin", "author": "丁度等"},
     {"id": "jiyun", "title": "集韻", "year": 1039, "period": "Song", "family": "song-liao-jin", "author": "丁度等"},
     {"id": "leipian", "title": "類篇", "year": 1066, "period": "Song", "family": "song-liao-jin", "author": "司馬光等"},
+    {"id": "fugubian", "title": "復古編", "year": 1106, "period": "Song", "family": "song-liao-jin", "author": "張有"},
     {"id": "zengyun", "title": "增修互註禮部韻略", "alt": ["增韻", "毛晃增韻"], "year": 1162, "period": "Song", "family": "song-liao-jin", "author": "毛晃・毛居正"},
     {"id": "leiyu-pianhai", "title": "增廣類玉篇海", "alt": ["類玉篇海", "大定甲申重修類玉篇海"], "year": 1164, "period": "Jin", "family": "song-liao-jin", "author": "王太・祕祥等"},
     {"id": "xinxiu-yupian", "title": "新修玉篇（金刻本）", "alt": ["新修絫音引證羣籍玉篇"], "year": 1188, "period": "Jin", "family": "song-liao-jin", "author": "邢準"},
@@ -648,6 +658,10 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "guangya", "cited": "fangyan", "kind": "derived", "sourceId": "siku-guangya", "note": "《欽定四庫全書》〈廣雅〉提要：「於雄《方言》亦備載無遺。」Incorporates dialect vocabulary systematically from Yang Xiong's Fangyan."},
     {"citing": "zilin", "cited": "shuowen", "kind": "base", "sourceId": "fengshi-wenjianji", "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji)."},
     {"citing": "wujing-wenzi", "cited": "shuowen", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "唐大歷十一年（776）張參《五經文字》序例述國子監書學立《說文》《石經》《字林》之學，參訂五經字體為一百六十部、三千二百三十五字。Draws on Shuowen Jiezi in standardizing 3,235 Five Classics orthographic forms across 160 radicals (776 preface)."},
+    {"citing": "ganlu", "cited": "shuowen", "kind": "derived", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一引顏元孫《干祿字書》：「自改篆行隸，漸失其真。若總據《說文》，便下筆多礙。當去泰去甚，使輕重各宜。」Balances Shuowen Jiezi seal orthography against regular-script usage across orthodox, common, and vulgar forms (Siku Zongmu 41)."},
+    {"citing": "hanjian", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記宋郭忠恕《汗簡》「其分部從《說文》之舊，所徵引古文凡七十一家」。Follows Shuowen Jiezi's radical arrangement to compile archaic script forms from 71 sources (Siku Zongmu 41)."},
+    {"citing": "fugubian", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記宋張有《復古編》「根據《說文解字》以辨俗體之訛，以四聲分隸諸字，於正體用篆書」。Bases its orthodox seal-script standard directly on Shuowen Jiezi while arranging entries by four tones (Siku Zongmu 41)."},
+    {"citing": "fugubian", "cited": "ganlu", "kind": "derived", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一指其別體、俗體附載注中，「猶顏元孫《干祿字書》分正、俗、通三體之例」。Follows Yan Yuansun's Ganlu Zishu convention of distinguishing orthodox, accepted, and vulgar forms (Siku Zongmu 41)."},
     {"citing": "wujing-wenzi", "cited": "zilin", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "張參《五經文字》序例並舉呂忱《字林》「集《說文》之所漏略」與國子監書學體系。Cites Lü Chen's Zilin alongside Shuowen Jiezi as part of the Directorate of Education orthographic standard (776 preface)."},
     {"citing": "jiujing-ziyang", "cited": "wujing-wenzi", "kind": "base", "sourceId": "tang-huiyao-77", "note": "《唐會要》卷七十七載開成二年（837）唐玄度狀：「令所詳覆，多依司業張參《五經字》為准」，補錄《五經文字》未載之九經疑闕字體為《新加九經字樣》一卷。Supplements Zhang Shen's Wujing Wenzi for the Kaicheng Stone Classics (837 memorial in Tang Huiyao 77)."},
     {"citing": "huilin-yinyi", "cited": "xuanying-yinyi", "kind": "base", "sourceId": "huilin-yinyi-xu", "note": "唐景審《一切經音義序》（大正藏 T54n2128）載慧琳撰百卷音義時「舊兩家音義合而次之，標名為異〔兩家謂玄應、慧苑等〕」，直接承收並擴編唐初玄應二十五卷《一切經音義》。Incorporates and expands Xuanying's 25-fascicle Yiqiejing Yinyi into a 100-fascicle compendium (Jing Shen's 807 preface, T54n2128)."},
