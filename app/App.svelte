@@ -212,7 +212,7 @@
         <div class="sheet-status ui-hint ui-glyph-text" class:show={ui.sheet && !!toast.message} bind:clientHeight={sheetStatusHeight} role="status" aria-live="polite">{#if ui.sheet}{#key toast.id}{toast.message}{/key}{/if}</div>
       </div>
     {/if}
-    {#if notesInCard}<TraditionNotes />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
+    {#if notesInCard}<TraditionNotes inCard />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
   </aside>
   <dialog class="sheet" bind:this={sheet} aria-label={t('card.label')} oncancel={event => { event.preventDefault(); dismissSheet() }}></dialog>
 

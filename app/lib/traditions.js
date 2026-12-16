@@ -1,13 +1,16 @@
-import { links } from './tradition-examples.js'
+import { links, unihan } from './tradition-examples.js'
 import { rccEntryUrl } from './rcc.js'
 
-// The selected links in the 13 December sketch by NGWU YOH and 渚
-// (personal communication). Neither direction nor chronology is established.
+// Positions are percentages of the diagram. Proximity carries no distance or dating claim.
 export const proposals = /** @type {const} */ ([
-  ['han', 17, 15, '通用漢字'], ['nom', 50, 15, '字喃'], ['yue', 83, 15, '粵語字'],
-  ['signs', 17, 50, '象形符號'], ['sawndip', 50, 50, '方塊僮字'], ['maonan', 83, 50, '方塊毛南字'],
-  ['latin', 33, 85, 'A–Z'], ['digits', 67, 85, '0–9'],
+  ['katakana', 15, 6, '片仮名'], ['hiragana', 50, 6, '平仮名'], ['hentaigana', 85, 6, '変体仮名'],
+  ['hanja', 15, 22, '韓國漢字'], ['kanji', 50, 22, '日本漢字'], ['nushu', 85, 22, '女書'],
+  ['yue', 15, 38, '粵語字'], ['han', 50, 38, '通用漢字'], ['nom', 85, 38, '字喃'],
+  ['signs', 12, 55, '象形符號'], ['sawndip', 43, 55, '方塊僮字'], ['miao', 72, 55, '方塊苗字'],
+  ['latin', 11, 73, 'A–Z'], ['maonan', 61, 84, '方塊毛南字'], ['bouyei', 87, 70, '方塊布依字'],
+  ['digits', 14, 93, '0–9'], ['yao', 38, 93, '方塊瑤字'],
 ])
+
 /** @param {string} query */
 export function traditionView(query) {
   const [page, key] = query.split(':')
@@ -78,6 +81,7 @@ export function sharedCsv(graph, locale) {
 
 /** @param {import('./tradition-examples.js').Example} example @param {string} source @param {string} locale */
 export function exampleSource(example, source, locale) {
+  if (source.startsWith(unihan)) return unihan + example.form.codePointAt(0)?.toString(16).toUpperCase()
   if (example.record) return rccEntryUrl(example.record, locale)
   if ([...example.form].length > 1) return 'https://ids.mkpo.li/' + encodeURIComponent(example.form)
   return source
@@ -86,10 +90,12 @@ export function exampleSource(example, source, locale) {
 /** @param {string} locale @param {typeof links} comparisons */
 export function exampleCsv(locale, comparisons = links) {
   const rows = comparisons.flatMap(link => link.examples.map(example => [
-    link.a, link.b, link.kind, example.form, example.reading ?? '', example.cantonese ?? '', example.image ?? '',
-    link.citation, link.url, exampleSource(example, link.url, locale),
+    link.a, link.b, link.kind, example.paired ?? (link.kind === 'sameForm' ? example.form : ''), example.form,
+    example.reading ?? '', example.cantonese ?? '', example.image ?? '',
+    link.citation, example.record || link.url.startsWith(unihan) ? exampleSource(example, link.url, locale) : link.url,
+    link.supplement ?? '', exampleSource(example, link.url, locale),
   ]))
-  return [['tradition_a', 'tradition_b', 'comparison', 'form_or_ids', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'example'], ...rows]
+  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example'], ...rows]
     .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 

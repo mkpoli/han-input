@@ -1,7 +1,7 @@
 <script>
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
-  import { links, linksFor } from '../lib/tradition-examples.js'
+  import { links, linksFor, selectedLink } from '../lib/tradition-examples.js'
   import TraditionExamples from '../ui/TraditionExamples.svelte'
   import { proposals, traditionView } from '../lib/traditions.js'
   import TraditionNetwork from '../ui/TraditionNetwork.svelte'
@@ -12,14 +12,14 @@
   let { notesInCard } = $props()
   const state = $derived(traditionView(route.q))
   const related = $derived(linksFor(state.focus))
-  const selected = $derived(related.length === 1 ? related[0] : undefined)
+  const selected = $derived(selectedLink(state.focus))
   const nodes = $derived(proposals.map(([key, x, y, label]) => ({
-    key, x, y, label, query: 'proposals:' + key,
+    key, x, y, label, wide:y < 45 || key === 'signs', query: 'proposals:' + key,
     endpoint: selected?.a === key || selected?.b === key,
   })))
   const edges = $derived(links.map(row => ({
-    a:row.a, b:row.b, active:related.includes(row), query:'proposals:' + row.key,
-    example:row.examples[0],
+    a:row.a, b:row.b, active:!!state.focus && related.includes(row), query:'proposals:' + row.key,
+    example:row.examples[0], derived:row.kind === 'sourceForm', hypothetical:row.proposed,
   })))
 
   // David Holm (2020), numerical lists on p. 200. The prose discrepancy is given below the chart.
@@ -48,11 +48,17 @@
   </div>
   {#if state.view === 'proposals'}
     <section class="ui-section">
-      <h2 class="ui-label"><span class="dash"></span>{t('traditions.hypothesis')}</h2>
+      <div class="ui-section-head legend">
+        <span><i></i>{t('traditions.sourceForm')}</span>
+        <span><i class="dot"></i>{t('traditions.correspondence')}</span>
+        <span><i class="dash"></i>{t('traditions.hypothesis')}</span>
+      </div>
       <TraditionNetwork {nodes} {edges} focus={state.focus} proposed />
     </section>
-    <TraditionExamples />
-    {#if !notesInCard}<TraditionNotes />{/if}
+    {#if !notesInCard}
+      <TraditionExamples />
+      <TraditionNotes />
+    {/if}
   {:else if state.view === 'shared'}
     <SharedRecords />
   {:else}
@@ -91,7 +97,10 @@
 </div>
 
 <style>
-  .dash { display: inline-block; width: 22px; margin-inline-end: 8px; border-top: 2px dashed var(--ui-color-accent); vertical-align: middle }
+  .legend { font-size: var(--ui-text-xs); color: var(--ui-color-ink-soft); flex-wrap: wrap }
+  .legend i { display:inline-block; width:20px; margin-inline-end:6px; border-top:2px solid var(--ui-color-ink); vertical-align:middle }
+  .legend i.dot { border-top-style:dotted; border-color:var(--ui-color-ink-muted) }
+  .legend i.dash { border-top-style:dashed; border-color:var(--ui-color-ink-muted) }
   .sample { display: grid; align-items: center; grid-template-columns: min(38%, 180px) 1fr 4.7em; gap: var(--ui-space-sm); font-size: var(--ui-text-sm) }
   .sample strong { text-align: right; font-variant-numeric: tabular-nums }
   .bar { background: var(--ui-color-surface-sunken); border-radius: var(--ui-radius-sm); overflow: hidden }

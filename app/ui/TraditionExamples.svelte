@@ -1,41 +1,48 @@
 <script>
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
+  import { selectTradition } from '../lib/tradition-navigation.js'
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
   import { downloadCsv, exampleCsv, exampleSource, traditionView } from '../lib/traditions.js'
-  import { linksFor } from '../lib/tradition-examples.js'
+  import { linksFor, selectedLink } from '../lib/tradition-examples.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
+  /** @type {{compact?:boolean}} */
+  let { compact = false } = $props()
   const focus = $derived(traditionView(route.q).focus)
   const comparisons = $derived(linksFor(focus))
-  const single = $derived(comparisons.length === 1)
+  const row = $derived(selectedLink(focus))
   /** @param {string} key */
   const name = key => t(`traditions.${key}`)
 </script>
 
-<section class="ui-section examples">
+<section class="ui-section examples" class:compact id="tradition-examples">
   <div class="ui-section-head">
-    <h2 class="ui-label">{t('traditions.examples')}</h2>
+    <svelte:element this={compact ? 'h3' : 'h2'} class="ui-label">{t('traditions.examples')}</svelte:element>
     {#if focus}
-      <button class="ui-chip" type="button" onclick={() => setQuery('', {push:true})}>{t('dictionaries.showAll')}</button>
+      <button class="ui-chip" type="button" onclick={() => selectTradition('')}>{t('dictionaries.showAll')}</button>
     {/if}
     <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
   </div>
-  {#if single}
-    {@const row = comparisons[0]}
+  {#if row}
     <div class="ui-section-head">
-      <strong>{name(row.a)} · {name(row.b)}</strong>
+      {#if !compact}<strong>{name(row.a)} · {name(row.b)}</strong>{/if}
       <span class="ui-count">{name(row.kind)}</span>
-      {#if row.key === 'nom-sawndip'}
-        <button type="button" class="ui-chip" onclick={() => setQuery('shared:zhuang-nom', {push:true,reset:true})}>{t('traditions.overlap')} →</button>
+      {#if row.shared}
+        <button type="button" class="ui-chip" onclick={() => setQuery('shared:' + row.shared, {push:true,reset:true})}>{t('traditions.overlap')} →</button>
       {/if}
     </div>
     <div class="tiles">
       {#each row.examples as example}
         {@const label = example.form || example.reading}
         {@const url = exampleSource(example, row.url, i18n.locale)}
+        {@const paired = example.paired}
         <div class="item">
+          {#if paired}
+            <button type="button" class="ui-tile ui-script" onclick={() => choose(paired)}>{paired}</button>
+            <span class="relation" aria-hidden="true">{row.kind === 'sourceForm' ? '→' : '·'}</span>
+          {/if}
           {#if [...example.form].length === 1}
             <button type="button" class="ui-tile" aria-label={label} onclick={() => choose(example.form)}>
               <TraditionGlyph {example} />
@@ -45,27 +52,31 @@
               <TraditionGlyph {example} />
             </a>
           {/if}
-          <div class="text">
-            {#if example.cantonese}
-              <span>{name('yue')} <strong>{example.cantonese}</strong></span>
-              <span>{name('zhuang')} <strong>{example.reading}</strong> · {name(example.gloss ?? '')}</span>
-            {:else if example.reading}
-              <strong>{example.reading}</strong>
-            {:else}
-              <strong class="ui-script">{example.form}</strong>
-            {/if}
-            {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
-            {#if example.record}
-              <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
-            {/if}
-          </div>
+          {#if !example.paired || example.reading}
+            <div class="text">
+              {#if example.cantonese}
+                <span>{name('yue')} <strong>{example.cantonese}</strong></span>
+                <span>{name('zhuang')} <strong>{example.reading}</strong> · {name(example.gloss ?? '')}</span>
+              {:else if example.reading}
+                <strong>{example.reading}</strong>
+              {:else}
+                <strong class="ui-script">{example.form}</strong>
+              {/if}
+              {#if example.gloss && !example.cantonese}<span>{name(example.gloss)}</span>{/if}
+              {#if row.note === 'readingNote'}
+                <a href={url} target="_blank" rel="noopener noreferrer">Unihan ↗</a>
+              {:else if example.record}
+                <a href={url} target="_blank" rel="noopener noreferrer">{formatRccCode(example.record)} ↗</a>
+              {/if}
+            </div>
+          {/if}
         </div>
       {/each}
     </div>
   {:else}
     <div class="choices">
       {#each comparisons as row}
-        <button class="choice" type="button" onclick={() => setQuery('proposals:' + row.key, { push:true })}>
+        <button class="choice" type="button" onclick={() => selectTradition(row.key)}>
           <TraditionGlyph example={row.examples[0]} />
           <span>{focus ? name(row.a === focus ? row.b : row.a) : name(row.a) + ' · ' + name(row.b)}<small>{name(row.kind)}</small></span>
         </button>
@@ -75,6 +86,11 @@
 </section>
 
 <style>
+  .ui-section-head { flex-wrap:wrap }
+  .compact .item { min-inline-size:0; font-size:32px }
+  .compact .ui-tile { inline-size:52px; block-size:52px }
+  .compact .tiles { gap: var(--ui-space-sm) }
+  .compact .choice { line-height:1.35 }
   .ui-button { margin-inline-start:auto }
   .choices { display:grid; gap:var(--ui-space-xs); grid-template-columns:repeat(auto-fit,minmax(min(144px,100%),1fr)) }
   .choice, .item { display:flex; align-items:center; gap:var(--ui-space-sm); font-size:32px }
@@ -84,6 +100,7 @@
   .choice small { display:block; color:var(--ui-color-ink-soft); font-size:var(--ui-text-xs) }
   .tiles { display:flex; align-items:center; flex-wrap:wrap; gap:var(--ui-space-md) }
   .item { font-size:40px; min-inline-size:148px }
+  .relation { color:var(--ui-color-ink-soft); font-size: var(--ui-text-lg) }
   .text { display:grid; gap:2px }
   .ui-tile { display:grid; place-items:center; inline-size:64px; block-size:64px; font-size:inherit }
 </style>

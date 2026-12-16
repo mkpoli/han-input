@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
-import { componentForms, links, linksFor } from '../app/lib/tradition-examples.js'
+import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
 import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -51,7 +51,7 @@ test('deep links select evidence, grouping and reference samples', () => {
 
 test('every proposed pair deep-links to sourced examples with local glyphs', () => {
   const nodes = proposals.map(([key]) => key)
-  expect(linksFor(traditionView('').focus)).toHaveLength(8)
+  expect(linksFor(traditionView('').focus)).toHaveLength(23)
   for (const link of links) {
     const { focus } = traditionView('proposals:' + link.key)
     expect(linksFor(focus)).toEqual([link])
@@ -79,12 +79,41 @@ test('the K-shaped examples match the distinct forms in G方块壮字', () => {
 })
 
 test('example exports follow the comparison and retain separate source and lookup URLs', () => {
-  expect(exampleCsv('en').trim().split('\r\n')).toHaveLength(17)
+  expect(exampleCsv('en').trim().split('\r\n')).toHaveLength(53)
   const csv = exampleCsv('en', linksFor('latin-sawndip'))
   expect(csv.trim().split('\r\n')).toHaveLength(7)
   expect(csv).toContain('zi.tools')
   expect(csv).toContain('https://ids.mkpo.li/' + encodeURIComponent('⿰𰀠老'))
   expect(csv).not.toContain('⿰乂也')
   expect(exampleCsv('ja', linksFor('maonan'))).toContain('/ja/entry/15')
-  expect(linksFor('maonan')[0].note).toBe('maonanOnly')
+  expect(linksFor('sawndip-maonan')[0].note).toBe('maonanOnly')
+})
+
+test('all six explicitly tagged traditions open their ungrouped record pairs', () => {
+  const { coverage } = compareTraditions([], false)
+  const pairs = links.filter(row => row.shared)
+  expect(pairs).toHaveLength(8)
+  for (const { a, b, shared, examples } of pairs) {
+    const groups = [a, b].map(key => key === 'sawndip' ? 'zhuang' : key)
+    expect(shared).toBe(coverage.filter(row => groups.includes(row.key)).map(row => row.key).join('-'))
+    expect(examples.every(example => example.record)).toBe(true)
+  }
+})
+
+test('only kana source characters imply derivation, and paired forms survive export', () => {
+  expect(proposals).toHaveLength(17)
+  for (const [key] of proposals) expect(linksFor(key).length).toBeGreaterThan(0)
+  expect(links.filter(row => row.kind === 'sourceForm').map(row => row.b)).toEqual(['hiragana', 'katakana', 'hentaigana'])
+  expect(exampleCsv('ja', linksFor('kanji-hiragana'))).toContain('"安","あ"')
+  expect(exampleCsv('en', linksFor('nushu'))).toContain('"correspondence","人","𛅳","ie21"')
+})
+
+test('node selection stays distinct from pair selection and citations resolve per character', () => {
+  expect(selectedLink('hanja')).toBeUndefined()
+  expect(selectedLink('han-hanja')?.sketch).toBe(false)
+  expect(selectedLink('han-hanja')?.proposed).toBe(false)
+  expect(selectedLink('latin-sawndip')?.proposed).toBe(true)
+  const csv = exampleCsv('en', linksFor('han-kanji'))
+  expect(csv.split('\r\n').find(row => row.includes('山'))).toContain('codepoint=5C71')
+  expect(csv.split('\r\n').find(row => row.includes('人'))).toContain('codepoint=4EBA')
 })

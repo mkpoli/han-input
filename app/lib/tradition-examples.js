@@ -1,14 +1,73 @@
+import { formatRccCode } from './rcc.js'
+
 // Examples illustrate the question on each dashed line. A source can document
 // one side of a comparison without establishing a historical connection.
-/** @typedef {{form: string, reading?:string, cantonese?:string, gloss?:string, record?:number, image?:string}} Example */
-/** @typedef {{a:string, b:string, kind:string, citation:string, url:string, note?:string, examples:Example[]}} Comparison */
+/** @typedef {{form: string, paired?:string, reading?:string, cantonese?:string, gloss?:string, record?:number, image?:string}} Example */
+/** @typedef {{a:string, b:string, kind:string, citation:string, url:string, shared?:string, supplement?:string, note?:string, examples:Example[]}} Comparison */
 
 // Seven rows in 字統網 G方块壮字 contain U+30020. The wood form occurs twice.
 // These are IDS catalogue entries. The spelling alone cannot identify a Latin donor.
 export const componentForms = ['⿰𰀠老', '⿰老𰀠', '⿰木𰀠', '⿰纟𰀠', '⿺𨑚𰀠', '⿰吉𰀠']
-const records = 'Glyph Atlas · 2026-12-15 · CC BY-SA 4.0'
+const records = 'Glyph Atlas · 2026-12-16 · CC BY-SA 4.0'
+export const unihan = 'https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint='
+const kana = {
+  citation: '川幡太一 (2017) · hentaigana.el 1.170817',
+  url: 'https://github.com/kawabata/hentaigana/blob/29c07a4e479239cdc389409630f57d8a103f7270/hentaigana.el',
+}
+
+// The shared-record filter uses explicit Zhuang tags. A combined Bouyei
+// grouping would hide some of the distinctions shown in these examples.
+/** @param {string} a @param {string} b @param {string} shared @param {[number, string][]} forms @returns {Comparison} */
+function catalogue(a, b, shared, forms) {
+  const examples = forms.map(([record, form]) => ({ record, form }))
+  return {
+    a, b, shared, examples, kind: 'sameForm', note: 'tagsNote', citation: records,
+    url: 'https://rare.glyphatlas.org/en/' + formatRccCode(examples[0].record),
+  }
+}
+
 /** @type {Comparison[]} */
 const comparisons = [
+  {
+    a: 'kanji', b: 'hiragana', kind: 'sourceForm', note: 'kanaNote', ...kana,
+    examples: [{ paired: '安', form: 'あ' }, { paired: '以', form: 'い' }, { paired: '宇', form: 'う' }, { paired: '加', form: 'か' }],
+  },
+  {
+    a: 'kanji', b: 'katakana', kind: 'sourceForm', note: 'kanaNote',
+    citation: '村橋究理基 · かな→ルーツ漢字変換 · 2026-12-16',
+    url: 'https://www.ep.sci.hokudai.ac.jp/~mkuriki/app/kana2kanji.html',
+    examples: [{ paired: '阿', form: 'ア' }, { paired: '伊', form: 'イ' }, { paired: '宇', form: 'ウ' }, { paired: '加', form: 'カ' }],
+  },
+  {
+    a: 'kanji', b: 'hentaigana', kind: 'sourceForm', note: 'kanaNote', ...kana,
+    examples: [{ paired: '安', form: '𛀂' }, { paired: '以', form: '𛀆' }, { paired: '宇', form: '𛀊' }, { paired: '加', form: '𛀘' }],
+  },
+  {
+    a: 'hiragana', b: 'hentaigana', kind: 'correspondence', note: 'kanaPairNote', ...kana,
+    examples: [{ paired: 'あ', form: '𛀃' }, { paired: 'い', form: '𛀇' }, { paired: 'う', form: '𛀋' }],
+  },
+  {
+    a: 'han', b: 'nushu', kind: 'correspondence', note: 'nushuNote',
+    supplement: 'https://www.unicode.org/Public/18.0.0/ucd/NushuSources.txt',
+    citation: 'osfans et al. · MCPDict cc3e293 · Unicode 18.0 · kNSHU_Reading',
+    url: 'https://github.com/osfans/MCPDict/blob/cc3e2932666fc0aff0d0b5d52751e75e5a2204bc/tools/tables/data/unicode_nushu_data.csv',
+    examples: [{ paired: '人', form: '𛅳', reading: 'ie21' }, { paired: '一', form: '𛅰', reading: 'i5' }, { paired: '八', form: '𛅴', reading: 'poe5' }],
+  },
+  {
+    a: 'han', b: 'kanji', kind: 'sameForm', note: 'readingNote',
+    citation: 'Unicode 18.0 · Unihan · kJapanese', url: unihan + '6728',
+    examples: [{ form: '木', reading: 'ボク モク き こ' }, { form: '山', reading: 'サン セン やま' }, { form: '人', reading: 'ジン ニン ひと' }],
+  },
+  {
+    a: 'han', b: 'hanja', kind: 'sameForm', note: 'readingNote',
+    citation: 'Unicode 18.0 · Unihan · kHangul', url: unihan + '6C34',
+    examples: [{ form: '水', reading: '수' }, { form: '山', reading: '산' }, { form: '木', reading: '목' }],
+  },
+  {
+    a: 'han', b: 'yue', kind: 'sameForm', note: 'readingNote',
+    citation: 'Unicode 18.0 · Unihan · kCantonese', url: unihan + '706B',
+    examples: [{ form: '火', reading: 'fo2' }, { form: '山', reading: 'saan1' }, { form: '水', reading: 'seoi2' }],
+  },
   {
     a: 'han', b: 'nom', kind: 'sameForm',
     citation: 'Nguyễn Quang Hồng (2014) · Tự Điển Chữ Nôm Dẫn Giải · 山 A1',
@@ -20,11 +79,14 @@ const comparisons = [
     citation: records, url: 'https://rare.glyphatlas.org/en/R+1040',
     examples: [{ form: '𣸤', reading: 'raengz', gloss: 'pool', record: 0x1040 }],
   },
-  {
-    a: 'nom', b: 'sawndip', kind: 'sameForm',
-    citation: records, url: 'https://rare.glyphatlas.org/en/R+028F',
-    examples: [{ form: '⿰月答', record: 0x028f }, { form: '⿰纟巠', record: 0x1991 }],
-  },
+  catalogue('nom', 'sawndip', 'zhuang-nom', [[0x028f, '⿰月答'], [0x1991, '⿰纟巠']]),
+  catalogue('nom', 'miao', 'nom-miao', [[0x05cf, '⿰扌十']]),
+  catalogue('nom', 'bouyei', 'nom-bouyei', [[0x05cf, '⿰扌十']]),
+  catalogue('sawndip', 'miao', 'zhuang-miao', [[0x02ba, '⿰日列']]),
+  catalogue('sawndip', 'yao', 'zhuang-yao', [[0x027b, '⿱父上'], [0x02a0, '⿱父下']]),
+  catalogue('bouyei', 'maonan', 'bouyei-maonan', [[0x031d, '⿰勾鸟']]),
+  catalogue('bouyei', 'miao', 'bouyei-miao', [[0x05d0, '⿰扌谷'], [0x05cf, '⿰扌十']]),
+  catalogue('maonan', 'miao', 'maonan-miao', [[0x03b7, '⿺乙一']]),
   {
     a: 'yue', b: 'sawndip', kind: 'sameForm',
     citation: 'Zev Handel (2019) · Sinography · Bauer (2000), 244–248',
@@ -58,10 +120,22 @@ const comparisons = [
   },
 ]
 
-export const links = comparisons.map(row => ({ ...row, key: row.a + '-' + row.b }))
+// Connections discussed by NGWU YOH and 渚 on 13 December.
+const sketch = new Set(['han-nom', 'han-sawndip', 'nom-sawndip', 'yue-sawndip',
+  'signs-sawndip', 'sawndip-maonan', 'latin-sawndip', 'digits-sawndip'])
+export const links = comparisons.map(row => {
+  const key = row.a + '-' + row.b
+  const proposed = row.kind === 'comparison' || row.kind === 'resemblance'
+  return { ...row, key, proposed, sketch: sketch.has(key) }
+})
 
 /** @param {string} focus */
 export function linksFor(focus) {
   if (!focus) return links
   return links.filter(row => row.key === focus || row.a === focus || row.b === focus)
+}
+
+/** @param {string} focus */
+export function selectedLink(focus) {
+  return links.find(row => row.key === focus)
 }
