@@ -1,4 +1,6 @@
 <script>
+  import { onMount } from 'svelte'
+  import { isRestoringHistory } from '../lib/scroll.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { directory } from '../lib/tradition-list.svelte.js'
@@ -15,17 +17,41 @@
   /** @param {string} key */
   const name = key => t('traditions.' + key)
   const rows = $derived(directory.rows.map(item => item.row))
+
+  /** @type {HTMLDivElement | undefined} */
+  let list = $state()
+  onMount(() => {
+    const tables = route.tables
+    const container = list
+    if (!container || !tables.length || isRestoringHistory()) return
+    // Earlier tables can grow by a full page of tiles before the destination settles.
+    const open = Array.from(container.querySelectorAll('details[open][data-table]'))
+    const byId = new Map(open.map(el => [el.getAttribute('data-table'), el]))
+    const target = tables.slice().reverse().map(value => byId.get(value.split(':')[0])).find(Boolean)
+    if (!target) return
+    const observer = new MutationObserver(() => {
+      if (tables !== route.tables || isRestoringHistory() || !target.isConnected) {
+        observer.disconnect()
+      } else if (open.every(el => el.querySelector('.ui-count, [role=alert]'))) {
+        observer.disconnect()
+        target.scrollIntoView({ block:'start' })
+      }
+    })
+    observer.observe(container, { childList:true, subtree:true })
+    return () => observer.disconnect()
+  })
+
   /** @param {string} key */
   function toggle(key) {
     if (!notesInCard && directory.chosen?.row.key === key) {
-      setQuery(listQuery('', directory.filter, directory.category))
+      setQuery(listQuery('', directory.filter, directory.category), {tables:route.tables})
     } else selectTradition(key, 'list')
   }
 
   const count = $derived(rows.reduce((n, row) => n + row.examples.length, 0))
 </script>
 
-<div class="ui-section list">
+<div class="ui-section list" bind:this={list}>
   <div class="search">
     <span class="ui-select-wrap">
       <select id="tradition-category" class="ui-select" aria-label={name('category')} value={directory.category}
@@ -38,7 +64,7 @@
     </span>
     <input class="ui-input" type="search" data-primary value={directory.filter}
       aria-label={name('listSearch')} placeholder={name('listSearch')}
-      oninput={event => setQuery(listQuery(directory.chosen?.row.key ?? '', event.currentTarget.value, directory.category))} />
+      oninput={event => setQuery(listQuery(directory.chosen?.row.key ?? '', event.currentTarget.value, directory.category), {tables:route.tables})} />
     <button class="ui-button" type="button" data-size="sm" disabled={!count}
       onclick={() => downloadCsv(exampleCsv(i18n.locale, rows, name), 'tradition-examples.csv')}>{name('exampleCsv')}</button>
   </div>
@@ -90,9 +116,7 @@
               {/each}
             </span>
             {#if item.view === 'genealogy'}
-              <TraditionInventory id={row.b} onexpand={() => {
-                if (notesInCard && !selected) setQuery(listQuery(row.key, directory.filter, directory.category))
-              }} />
+              <TraditionInventory id={row.b} entry={row.key} {notesInCard} />
             {/if}
           </div>
           {#if selected && !notesInCard}<TraditionNotes />{/if}
