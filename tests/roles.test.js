@@ -143,6 +143,13 @@ describe('Unicode component roles', () => {
         expect(resolve(...rows)).toEqual({char,semantic,phonetic,ids:first,evidence:key})
       }
       expect(resolve(second)?.ids).toBe(second)
+      const pair = resolve(first,second)
+      const row = [char,pair.semantic,pair.phonetic,pair.evidence,pair.ids]
+      const clues = roleQuery('聲旁:'+phonetic)
+      const matches = unicodeCandidates([row],clues)
+      expect(roleGroups(matches,clues,'inferred').count).toBe(1)
+      expect(roleGroups(matches,clues,'listed').count).toBe(0)
+      expect(unicodeCandidates([row],roleQuery('形旁:'+[...second][1]))).toHaveLength(0)
     }
   })
 
@@ -161,6 +168,13 @@ describe('Unicode component roles', () => {
     expect(resolve('⿰金乙','⿱金乙')).toMatchObject({semantic:'金',phonetic:'乙'})
     fields.delete('kMandarin')
     expect(resolve('⿰釒乙','⿰金乙')).toBeUndefined()
+
+    const food = new Map([
+      ['kRSUnicode',new Map([['飣','184.2'],['食','184.0'],['𩙿','184.0']])],
+      ['kMandarin',new Map([['飣','dìng'],['丁','dīng']])],
+    ])
+    const alternatives = new Map([['飣',[{text:'⿰食丁'},{text:'⿰𩙿丁'}]]])
+    expect(componentPairs(food,alternatives,new Map()).has('飣')).toBe(false)
   })
 
   test('ambiguous pairs and unsupported descriptions stay unresolved', () => {
