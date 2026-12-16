@@ -17,12 +17,12 @@
   const related = $derived(linksFor(state.focus))
   const selected = $derived(selectedLink(state.focus))
   const nodes = $derived(proposals.map(([key, x, y, label]) => ({
-    key, x, y, label, wide:y < 45 || key === 'signs', query: 'proposals:' + key,
+    key, x, y, label, wide:(y > 6 && y < 45) || key === 'signs' || key === 'hentaigana', query: 'proposals:' + key,
     endpoint: selected?.a === key || selected?.b === key,
   })))
   const edges = $derived(links.map(row => ({
     a:row.a, b:row.b, active:!!state.focus && related.includes(row), query:'proposals:' + row.key,
-    example:row.examples[0], derived:row.kind === 'sourceForm', hypothetical:row.proposed,
+    example:row.examples[0], derived:row.directed, hypothetical:row.proposed,
   })))
 
   /** @param {string} view */

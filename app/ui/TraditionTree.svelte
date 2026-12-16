@@ -1,7 +1,7 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
   import { proposals } from '../lib/traditions.js'
-  import { extensions, hiragana, katakana, nushu, readings, supportsLineage, variants } from '../lib/tradition-lineage.js'
+  import { extensions, gugyeol, hiragana, katakana, nushu, readings, supportsLineage, variants } from '../lib/tradition-lineage.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
@@ -20,7 +20,7 @@
     <span class="forms">
       {#if sample.paired}
         <span class="ui-script">{sample.paired}</span>
-        <span class="mark">{row.kind === 'sourceForm' ? '→' : '·'}</span>
+        <span class="mark">{row.directed ? '→' : '·'}</span>
       {/if}
       <TraditionGlyph example={sample} />
     </span>
@@ -54,6 +54,12 @@
             </div>
             {@render branch(katakana)}
           </div>
+        </section>
+      </li>
+      <li>
+        <section class="group">
+          <h2>{t('traditions.glossing')}</h2>
+          {@render branch(gugyeol)}
         </section>
       </li>
       <li>

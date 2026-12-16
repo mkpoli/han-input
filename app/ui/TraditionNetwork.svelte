@@ -91,7 +91,7 @@
     .proposed .node span { display:block }
   }
   @container (max-width: 345px) {
-    .proposed .node { width:18%; font-size:10.5px }
-    .proposed .node.wide { width:22% }
+    .proposed .node { width:18%; padding-inline:0; font-size:10.5px }
+    .proposed .node.wide { width:22.5% }
   }
 </style>

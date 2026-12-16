@@ -56,7 +56,7 @@
         <div class="item">
           {#if paired}
             <button type="button" class="ui-tile ui-script" onclick={event => inspect(event, paired)}>{paired}</button>
-            <span class="relation" aria-hidden="true">{row.kind === 'sourceForm' ? '→' : '·'}</span>
+            <span class="relation" aria-hidden="true">{row.directed ? '→' : '·'}</span>
           {/if}
           {#if [...example.form].length === 1}
             <button type="button" class="ui-tile" aria-label={label} onclick={event => inspect(event, example.form)}>

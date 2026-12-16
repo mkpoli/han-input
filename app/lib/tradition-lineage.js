@@ -1,7 +1,7 @@
 import { selectedLink } from './tradition-examples.js'
 
-// Each comparison keeps its network key for navigation. Only source forms
-// describe the direction of change between individual characters.
+// Keep the network key for navigation. A different source in the tree
+// identifies the writing practice or shared script behind the examples.
 const handel = {
   citation: 'Zev Handel (2019) · Sinography',
   url: 'https://asian.washington.edu/research/publications/sinography-borrowing-and-adaptation-chinese-script',
@@ -13,11 +13,11 @@ const kana = {
   url: 'https://nihon-u.repo.nii.ac.jp/record/2002081/files/Yoshida-Takashi-3.pdf#page=10',
 }
 
-/** @param {string} key @param {string} relation @param {typeof handel} reference */
-function comparison(key, relation, reference) {
+/** @param {string} key @param {string} relation @param {typeof handel} reference @param {string} [source] */
+function comparison(key, relation, reference, source) {
   const row = selectedLink(key)
   if (!row) throw new Error('Missing tradition comparison ' + key)
-  return { ...row, a: row.kind === 'sourceForm' ? 'manyogana' : row.a, relation, reference }
+  return { ...row, a: source ?? row.a, relation, reference }
 }
 
 /** @param {string} key @param {string} language */
@@ -34,12 +34,16 @@ export const readings = [
   reading('han-yue', 'cantoneseReading'),
 ]
 
-export const hiragana = comparison('kanji-hiragana', 'manyogana', kana)
+export const hiragana = comparison('kanji-hiragana', 'manyogana', kana, 'manyogana')
 export const variants = comparison('kanji-hentaigana', 'variantKana', {
   citation: 'Unicode Consortium (2026) · Unicode 18.0 §18.4.5',
   url: unicode,
-})
-export const katakana = comparison('kanji-katakana', 'manyogana', kana)
+}, 'manyogana')
+export const katakana = comparison('kanji-katakana', 'manyogana', kana, 'manyogana')
+export const gugyeol = comparison('hanja-gugyeol', 'glossing', {
+  citation: '남풍현 (1995, 2024) · 한국민족문화대백과사전 · 구결',
+  url: 'https://encykorea.aks.ac.kr/Article/E0005629',
+}, 'han')
 /** @type {ReturnType<typeof comparison>[]} */
 export const extensions = [
   {
@@ -55,7 +59,7 @@ export const nushu = comparison('han-nushu', 'hanInfluence', {
   citation: 'Unicode Consortium (2026) · Unicode 18.0 §18.8',
   url: unicode,
 })
-export const lineage = [...readings, hiragana, variants, katakana, ...extensions, nushu]
+export const lineage = [...readings, hiragana, variants, katakana, gugyeol, ...extensions, nushu]
 
 /** @param {string} focus */
 export function supportsLineage(focus) {

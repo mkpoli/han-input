@@ -43,6 +43,12 @@ const comparisons = [
     examples: [{ paired: '安', form: '𛀂' }, { paired: '以', form: '𛀆' }, { paired: '宇', form: '𛀊' }, { paired: '加', form: '𛀘' }],
   },
   {
+    a: 'hanja', b: 'gugyeol', kind: 'abbreviation', note: 'gugyeolNote',
+    citation: '김민수 (1995, 2025) · 한국민족문화대백과사전 · 약자',
+    url: 'https://encykorea.aks.ac.kr/Article/E0035353',
+    examples: [{ paired: '厓', form: '厂' }, { paired: '爲', form: '丷' }, { paired: '羅', form: '亽' }],
+  },
+  {
     a: 'hiragana', b: 'hentaigana', kind: 'correspondence', note: 'kanaPairNote', ...kana,
     examples: [{ paired: 'あ', form: '𛀃' }, { paired: 'い', form: '𛀇' }, { paired: 'う', form: '𛀋' }],
   },
@@ -126,7 +132,8 @@ const sketch = new Set(['han-nom', 'han-sawndip', 'nom-sawndip', 'yue-sawndip',
 export const links = comparisons.map(row => {
   const key = row.a + '-' + row.b
   const proposed = row.kind === 'comparison' || row.kind === 'resemblance'
-  return { ...row, key, proposed, sketch: sketch.has(key) }
+  const directed = row.kind === 'sourceForm' || row.kind === 'abbreviation'
+  return { ...row, key, proposed, directed, sketch: sketch.has(key) }
 })
 
 /** @param {string} focus */

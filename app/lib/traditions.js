@@ -4,7 +4,7 @@ import { rccEntryUrl } from './rcc.js'
 
 // Positions are percentages of the diagram. Proximity carries no distance or dating claim.
 export const proposals = /** @type {const} */ ([
-  ['katakana', 15, 6, '片仮名'], ['hiragana', 50, 6, '平仮名'], ['hentaigana', 85, 6, '変体仮名'],
+  ['gugyeol', 11, 6, '口訣'], ['katakana', 33, 6, '片仮名'], ['hiragana', 56, 6, '平仮名'], ['hentaigana', 87.5, 6, '変体仮名'],
   ['hanja', 15, 22, '韓國漢字'], ['kanji', 50, 22, '日本漢字'], ['nushu', 85, 22, '女書'],
   ['yue', 15, 38, '粵語字'], ['han', 50, 38, '通用漢字'], ['nom', 85, 38, '字喃'],
   ['signs', 12, 55, '象形符號'], ['sawndip', 43, 55, '方塊僮字'], ['miao', 72, 55, '方塊苗字'],
