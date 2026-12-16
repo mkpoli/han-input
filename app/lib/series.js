@@ -1,10 +1,13 @@
-import { tables, languages } from '../../src/role-source.js'
+import { tables as inferenceTables, languages as inferenceLanguages } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
-export const traditions = /** @type {const} */ (['zhuang','nom'])
-export { tables }
+const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
+export const traditions = /** @type {const} */ ([...defaultTraditions,'bouyei'])
+// Bouyei readings supply comparison evidence only.
+export const tables = {...inferenceTables, bouyei:['bouyei']}
+const languages = {...inferenceLanguages, bouyei:'pcc'}
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
@@ -13,7 +16,7 @@ export { tables }
 /** @param {string} query @returns {Filters} */
 export function seriesFilters(query) {
   const flags = new Set(query.split(/\s+/u))
-  const selected = query.trim() ? traditions.filter(key => flags.has(key)) : [...traditions]
+  const selected = query.trim() ? traditions.filter(key => flags.has(key)) : [...defaultTraditions]
   const clues = splitRoleQuery(query)?.clues ?? []
   return {
     traditions:selected,
@@ -21,14 +24,15 @@ export function seriesFilters(query) {
     semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
-    comparison:selected.length !== 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
+    comparison:selected.length < 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
   }
 }
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {traditions,comparison,encoding,evidence,phonetic,semantic} = filters
-  return [...traditions, !traditions.length && 'all', traditions.length === 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
+  const {comparison,encoding,evidence,phonetic,semantic} = filters
+  const selected = traditions.filter(key => filters.traditions.includes(key))
+  return [...selected, !selected.length && 'all', selected.length >= 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
     evidence !== 'all' && evidence, phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
 }
@@ -74,7 +78,12 @@ export function seriesEntries(entries, filters, readings) {
       const values = readings[tradition]?.get(entry.mappedChar)
       if ('tags' in entry) {
         if (!traditionTags[tradition].some(tag => entry.tags.includes(tag))) continue
-        const recorded = entry.readings.filter(r => r.doculect === doculect)
+        // Both labels occur in catalogue claims. Keep the original claim on the card.
+        const recorded = entry.readings.flatMap(r => {
+          if (r.doculect === doculect) return [r]
+          if (tradition === 'bouyei' && r.doculect === '布依語') return [{...r,doculect}]
+          return []
+        })
         if (recorded.length || !values) {
           result.push({...entry, tradition, readings:recorded})
           continue
