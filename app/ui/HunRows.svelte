@@ -1,5 +1,6 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
+  import HunPositions from './HunPositions.svelte'
   import RevisionBody from './RevisionBody.svelte'
   import { copy, say } from '../lib/clip.svelte.js'
   import { pageRoom, wikiError } from '../lib/wiki.svelte.js'
@@ -7,8 +8,8 @@
   import { editHun, hun, hunIndex, startHun, updateDraft } from '../lib/hun.svelte.js'
   import { choose, ui } from '../lib/ui.svelte.js'
 
-  /** @type {{ char: string, positions: string[] }} */
-  let { char, positions } = $props()
+  /** @type {{ char: string }} */
+  let { char } = $props()
   const index = $derived(hunIndex(char))
   let publishing = $state('')
   let error = $state('')
@@ -62,9 +63,6 @@
     </div>
     {#if error}<p role="alert">{error}</p>{/if}
     {#if ui.sheet && hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
-    {#if positions.length}
-      <div class="ui-hint"><a href="https://github.com/nk2028/tshet-uinh-data" target="_blank" rel="noopener noreferrer">{t('hun.historical')}</a> · {t('hun.position')} {positions.join('、')}</div>
-    {/if}
     {#each related as row}
       <div>{t('hun.head')} <button type="button" class="ui-button" data-size="sm" onclick={() => choose(row.char)}>{row.char} · {row.reading}</button></div>
     {/each}
@@ -83,8 +81,11 @@
         </div>
         {#if row.gloss}<p>{row.gloss}</p>{/if}
         <dl>
-          {#if row.position}<dt>{t('hun.position')}</dt><dd>{row.position}</dd>{/if}
-          {#if !row.unclassified}<dt>{t('hun.original')}</dt><dd>{row.original || '?'}</dd>{/if}
+          {#if !row.unclassified}
+            <dt>{t('hun.original')}</dt>
+            <dd>{row.original || '?'}<HunPositions {row} /></dd>
+          {/if}
+          {#if row.position?.trim()}<dt>{t('hun.position')}</dt><dd>{row.position}</dd>{/if}
           {#if row.loan}<dt>{t('hun.loan')}</dt><dd>{row.loan}</dd>{/if}
           {#if row.example}
             <dt>{t('hun.example')}</dt>

@@ -28,6 +28,15 @@ export function loadHun() {
 
 export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'position', 'original', 'loan', 'gloss', 'example', 'source'])
 
+/** Only explicit, single-character 本字 candidates can supply a historical position.
+ * @param {Pick<Reading, 'original' | 'position'>} row */
+export function positionCharacters(row) {
+  if (row.position?.trim() || !row.original) return []
+  const candidates = row.original.split(/[、,，/／;；|｜\s]+/u).filter(isHan)
+  // Bound shard requests from the free-text field on each public reading.
+  return [...new Set(candidates)].slice(0, 8)
+}
+
 /** @param {unknown} value @returns {value is Reading} */
 export function validDraft(value) {
   if (!value || typeof value !== 'object') return false
