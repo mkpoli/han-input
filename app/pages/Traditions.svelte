@@ -4,6 +4,7 @@
   import { links, linksFor, selectedLink } from '../lib/tradition-examples.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { networkFocus, supportsLineage } from '../lib/tradition-lineage.js'
+  import TraditionList from '../ui/TraditionList.svelte'
   import TraditionTree from '../ui/TraditionTree.svelte'
   import { proposals, traditionView } from '../lib/traditions.js'
   import TraditionNetwork from '../ui/TraditionNetwork.svelte'
@@ -30,7 +31,8 @@
       const focus = ['genealogy', 'proposals'].includes(state.view) && state.view !== view ? state.focus : ''
       if (view === 'proposals') selectTradition(networkFocus(focus), view)
       else selectTradition(supportsLineage(focus) ? focus : '', view)
-    } else setQuery(view, { push:true, reset:true })
+    } else if (view === 'list') selectTradition('', view)
+    else setQuery(view, { push:true, reset:true })
   }
 
   // David Holm (2020), numerical lists on p. 200. The prose discrepancy is given below the chart.
@@ -50,7 +52,7 @@
     <h1 class="ui-page-title">{t('traditions.title')}</h1>
   </header>
   <div class="ui-chip-row" role="group" aria-label={t('nav.traditions')}>
-    {#each ['genealogy', 'proposals', 'shared', 'manuscripts'] as key}
+    {#each ['genealogy', 'proposals', 'list', 'shared', 'manuscripts'] as key}
       <button type="button" class="ui-chip" aria-pressed={state.view === key}
         onclick={() => switchView(key)}>
         {t(`traditions.${key === 'shared' ? 'overlap' : key}`)}
@@ -73,6 +75,8 @@
     {#if !notesInCard}
       <TraditionNotes />
     {/if}
+  {:else if state.view === 'list'}
+    <TraditionList {notesInCard} />
   {:else if state.view === 'shared'}
     <SharedRecords />
   {:else}

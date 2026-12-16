@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
+import { catalogue, indexTraditions, listQuery } from '../app/lib/tradition-list.js'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
 import { branches, coinages, lineage, lineageFor, networkFocus, readings, treeLabel } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
@@ -258,4 +259,34 @@ test('the download retains the context of each reading and specific catalogue li
   expect(yao[1]).toContain('/entry/635')
   expect(yao[2]).toContain('/entry/672')
   expect(yao[2]).not.toContain('/entry/635')
+})
+
+test('the full list includes both charts without repeating their shared comparisons', () => {
+  expect(new Set(catalogue.map(({row}) => row.key)).size).toBe(catalogue.length)
+  expect(catalogue.filter(({view}) => view === 'genealogy').map(item => item.row)).toEqual(lineage)
+  expect(catalogue.filter(({view}) => view === 'proposals')).toHaveLength(14)
+  expect(catalogue.flatMap(({row}) => row.examples)).toHaveLength(96)
+  for (const link of links) {
+    const rows = catalogue.filter(item => networkFocus(item.row.key) === link.key)
+    for (const example of link.examples) {
+      expect(rows.some(item => item.row.examples.includes(example))).toBe(true)
+    }
+  }
+})
+
+test('list filtering includes readings, hidden components, catalogue IDs and graph-only forms', () => {
+  const search = indexTraditions(key => [key])
+  expect(search('')).toEqual(catalogue)
+  expect(search('  TAY   đao  ').map(item => item.row.key)).toEqual(['han-tay'])
+  expect(search('dao').map(item => item.row.key)).toContain('han-tay')
+  expect(search('ta41').map(item => item.row.key)).toContain('han-maonan')
+  expect(search('gap3').map(item => item.row.key)).toEqual(['yue-sawndip'])
+  expect(search('sơn').map(item => item.row.key)).toContain('han-vietnamese')
+  expect(search('山 下').map(item => item.row.key)).toContain('kokuji')
+  expect(search('R+02A0').map(item => item.row.key)).toContain('sawndip-yao')
+  expect(search('⿰𰀠老').map(item => item.row.key)).toEqual(['latin-sawndip'])
+  expect(search('𘱪').map(item => item.row.key)).toEqual(['han-khitanSmall'])
+  expect(search('no-such-reading')).toEqual([])
+  expect(traditionView(listQuery('han-kimmun','text:山'))).toEqual({view:'list', focus:'han-kimmun', filter:'text:山'})
+  expect(listQuery('', '')).toBe('list')
 })

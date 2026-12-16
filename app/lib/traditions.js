@@ -15,6 +15,7 @@ export const proposals = /** @type {const} */ ([
 /** @param {string} query */
 export function traditionView(query) {
   const [page, key] = query.split(':')
+  if (page === 'list') return { view:page, focus:key ?? '', filter:query.split(':').slice(2).join(':') }
   if (page === 'manuscripts') return { view: page, focus: key === 'bama' ? key : 'jingxi' }
   if (page === 'shared' || page === 'combined') return { view: 'shared', focus: key || '', combined: page === 'combined' }
   if (!page || page === 'genealogy') {

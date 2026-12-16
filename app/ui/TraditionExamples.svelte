@@ -2,29 +2,21 @@
   import { tick } from 'svelte'
   import { lineageFor, treeLabel } from '../lib/tradition-lineage.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { setQuery } from '../lib/route.svelte.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
-  import { downloadCsv, exampleCsv, exampleSource, traditionView } from '../lib/traditions.js'
+  import { downloadCsv, exampleCsv, exampleSource } from '../lib/traditions.js'
   import { linksFor, unihan } from '../lib/tradition-examples.js'
+  import { exampleKind } from '../lib/tradition-list.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
-  /** @type {{compact?:boolean}} */
-  let { compact = false } = $props()
-  const state = $derived(traditionView(route.q))
-  const focus = $derived(state.focus)
-  const tree = $derived(state.view === 'genealogy')
+  /** @type {{compact:boolean, focus:string, tree:boolean, list:boolean}} */
+  let { compact, focus, tree, list } = $props()
   const comparisons = $derived(tree ? lineageFor(focus) : linksFor(focus))
   const row = $derived(comparisons.find(item => item.key === focus))
   /** @param {string} key */
   const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
-
-  /** @param {{b:string,kind:string}} item */
-  function exampleKind(item) {
-    if (item.kind !== 'sourceForm') return item.kind
-    return item.b === 'hiragana' ? 'cursive' : item.b === 'katakana' ? 'partial' : 'variantKana'
-  }
 
   // Scripts outside the character index open their evidence directly.
   /** @param {string} form */
@@ -47,7 +39,7 @@
 <section class="ui-section examples" class:compact>
   <div class="ui-section-head">
     <svelte:element this={compact ? 'h3' : 'h2'} class="ui-label">{t('traditions.examples')}</svelte:element>
-    {#if focus}
+    {#if focus && !list}
       <button class="ui-chip" type="button" onclick={() => selectTradition('')}>{t('dictionaries.showAll')}</button>
     {/if}
     <button class="ui-button" type="button" data-size="sm" onclick={() => downloadCsv(exampleCsv(i18n.locale, comparisons, name), 'tradition-examples.csv')}>{t('traditions.exampleCsv')}</button>
