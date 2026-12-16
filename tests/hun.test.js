@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { hunRows } from '../scripts/sources/hun.mjs'
-import { positionCharacters, indexHun, visibleHun, readingForEdit, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, mergeDrafts } from '../app/lib/hun.js'
+import { positionCharacters, indexHun, visibleHun, readingForEdit, searchHun, draftOf, validDraft, proposalUrl, parseDrafts, draftLink, sharedDraft, DRAFT_EXPORT_FORMAT, MAX_IMPORT_BYTES, MAX_IMPORT_DRAFTS, exportDrafts, parseImportedDrafts, readDraftFiles, mergeDrafts } from '../app/lib/hun.js'
 
 const doc = JSON.parse(readFileSync(new URL('../app/public/hun/readings.json', import.meta.url), 'utf8'))
 
@@ -164,11 +164,11 @@ test('exportDrafts and parseImportedDrafts round-trip portable drafts and strip 
   expect(parseImportedDrafts(JSON.stringify(envelope), doc).drafts[0].pdf).toBeUndefined()
 
   const parsed = parseImportedDrafts(exported.files[0].json, doc)
-  expect(parsed).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
+  expect(parsed).toMatchObject({ part: 1, drafts: [catalogRow, localRow], skipped: 0 })
 
   // Also accepts a raw localStorage array dump.
   const rawArray = parseImportedDrafts(JSON.stringify([catalogRow, localRow]), doc)
-  expect(rawArray).toEqual({ ok: true, drafts: [catalogRow, localRow], skipped: 0 })
+  expect(rawArray).toMatchObject({ part: 1, drafts: [catalogRow, localRow], skipped: 0 })
 })
 
 test('exportDrafts splits oversized exports into importable batches by count and byte size', () => {
@@ -181,7 +181,7 @@ test('exportDrafts splits oversized exports into importable batches by count and
   const roundTripped = byCount.files.flatMap(file => {
     expect(new TextEncoder().encode(file.json).length).toBeLessThanOrEqual(MAX_IMPORT_BYTES)
     const parsed = parseImportedDrafts(file.json, doc)
-    expect(parsed.ok).toBe(true)
+    expect(parsed).not.toBeNull()
     expect(parsed.skipped).toBe(0)
     return parsed.drafts
   })
@@ -197,7 +197,7 @@ test('exportDrafts splits oversized exports into importable batches by count and
   const restored = bySize.files.flatMap(file => {
     expect(new TextEncoder().encode(file.json).length).toBeLessThanOrEqual(maxBytes)
     const parsed = parseImportedDrafts(file.json, doc)
-    expect(parsed.ok).toBe(true)
+    expect(parsed).not.toBeNull()
     expect(parsed.skipped).toBe(0)
     return parsed.drafts
   })
@@ -207,12 +207,12 @@ test('exportDrafts splits oversized exports into importable batches by count and
 
 test('parseImportedDrafts rejects malformed, oversized or unknown-format files and skips invalid entries', () => {
   const validLocal = draftOf({ id: 'local-202', char: '一', reading: 'tsi̍t', dialect: '臺灣台語', source: '筆記' })
-  expect(parseImportedDrafts('{', doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
-  expect(parseImportedDrafts(JSON.stringify({ format: 'wrong', drafts: [validLocal] }), doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
-  expect(parseImportedDrafts('[' + ' '.repeat(MAX_IMPORT_BYTES) + ']', doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+  expect(parseImportedDrafts('{', doc)).toBeNull()
+  expect(parseImportedDrafts(JSON.stringify({ format: 'wrong', drafts: [validLocal] }), doc)).toBeNull()
+  expect(parseImportedDrafts('[' + ' '.repeat(MAX_IMPORT_BYTES) + ']', doc)).toBeNull()
 
   const tooMany = Array.from({ length: MAX_IMPORT_DRAFTS + 1 }, (_, i) => ({ ...validLocal, id: `local-${i}` }))
-  expect(parseImportedDrafts(JSON.stringify({ format: DRAFT_EXPORT_FORMAT, drafts: tooMany }), doc)).toEqual({ ok: false, drafts: [], skipped: 0 })
+  expect(parseImportedDrafts(JSON.stringify({ format: DRAFT_EXPORT_FORMAT, drafts: tooMany }), doc)).toBeNull()
 
   const mixed = JSON.stringify({
     format: DRAFT_EXPORT_FORMAT,
@@ -227,7 +227,7 @@ test('parseImportedDrafts rejects malformed, oversized or unknown-format files a
     ],
   })
   const parsed = parseImportedDrafts(mixed, doc)
-  expect(parsed).toEqual({ ok: true, drafts: [validLocal], skipped: 6 })
+  expect(parsed).toMatchObject({ part: 1, drafts: [validLocal], skipped: 6 })
   expect(exportDrafts([{ ...validLocal, id: 'unknown-id' }], doc)).toBeNull()
 })
 
@@ -240,18 +240,18 @@ test('mergeDrafts adds new drafts, skips identical ones, and handles conflicts s
   const c = draftOf({ id: 'local-c', char: '三', reading: 'sann', dialect: '臺灣台語', source: '筆記' })
 
   const keepLocal = mergeDrafts([a1, b], [a2, b, c], false)
-  expect(keepLocal).toEqual({ drafts: [c, a1, b], added: 1, replaced: 0, unchanged: 1, conflicts: 1, conflicting: [a1] })
+  expect(keepLocal).toEqual({ drafts: [a1, b, c], added: 1, replaced: 0, unchanged: 1, conflicts: 1, conflicting: [a1] })
 
   const replaceLocal = mergeDrafts([a1, b], [a2, b, c], true)
-  expect(replaceLocal).toEqual({ drafts: [c, a2, b], added: 1, replaced: 1, unchanged: 1, conflicts: 1, conflicting: [a1] })
+  expect(replaceLocal).toEqual({ drafts: [a2, b, c], added: 1, replaced: 1, unchanged: 1, conflicts: 1, conflicting: [a1] })
 
   // Confirmed snapshot map only replaces drafts that still match what the user confirmed.
   const confirmed = new Map([[a1.id, a1]])
   const staleCrossTab = mergeDrafts([a3, b], [a2, b2, c], confirmed)
-  expect(staleCrossTab).toEqual({ drafts: [c, a3, b], added: 1, replaced: 0, unchanged: 0, conflicts: 2, conflicting: [a3, b] })
+  expect(staleCrossTab).toEqual({ drafts: [a3, b, c], added: 1, replaced: 0, unchanged: 0, conflicts: 2, conflicting: [a3, b] })
 
   const matchingSnapshot = mergeDrafts([a1, b], [a2, b2, c], confirmed)
-  expect(matchingSnapshot).toEqual({ drafts: [c, a2, b], added: 1, replaced: 1, unchanged: 0, conflicts: 2, conflicting: [a1, b] })
+  expect(matchingSnapshot).toEqual({ drafts: [a2, b, c], added: 1, replaced: 1, unchanged: 0, conflicts: 2, conflicting: [a1, b] })
 })
 
 test('editing a reading opens the current public copy even with a draft for that ID', () => {
@@ -298,4 +298,27 @@ test('original lookup skips annotations, deduplicates alternatives and limits fa
   expect(positionCharacters({ original: '擔？·斛（一說）・下?' })).toEqual(['擔', '斛', '下'])
   expect(positionCharacters({ original: '未知（擔）' })).toEqual([])
   expect(positionCharacters({ original: '一、二、三、四、五、六、七、八、九' })).toHaveLength(8)
+})
+
+test('restore all selected draft parts in export order with a single merge', async () => {
+  const originals = Array.from({length:12}, (_, i) => draftOf({ ...readings[0], id:'local-'+i, reference:undefined, base:i }))
+  const backup = exportDrafts(originals, doc, '2026-12-16', {maxDrafts:1})
+  const files = backup.files.map(({json}, i) => new File([json], 'renamed-' + i + '.json'))
+  const restored = await readDraftFiles([...files].reverse(), doc)
+  expect(restored).toEqual({drafts:originals, skipped:0, count:12, total:12})
+  const sequential = files.reduce((rows, _, i) => mergeDrafts(rows, [originals[i]]).drafts, [])
+  expect(sequential).toEqual(originals)
+  expect(await readDraftFiles([...files, files[0]], doc)).toEqual({drafts:originals, skipped:1, count:12, total:12})
+  const changed = new File([JSON.stringify([{ ...originals[0], gloss:'changed' }])], 'other.json')
+  expect(await readDraftFiles([...files, changed], doc)).toBe('conflict')
+  expect(await readDraftFiles([files[2]], doc)).toMatchObject({count:1, total:12})
+  const stale = new File([JSON.stringify([{ ...originals[0], id:'removed' }])], 'stale.json')
+  expect(await readDraftFiles([files[0], stale], doc)).toMatchObject({ drafts:[originals[0]], skipped:1 })
+  expect(parseImportedDrafts(JSON.stringify([originals[0], {...originals[0], gloss:'other'}]), doc)).toBeNull()
+  for (const invalid of [new File(['{'], 'broken.json'), new File(['[]'], 'empty.json')]) {
+    expect(await readDraftFiles([...files, invalid], doc)).toBeNull()
+  }
+  const unreadable = {size:MAX_IMPORT_BYTES, text:() => {throw Error('unexpected read')}}
+  expect(await readDraftFiles(Array(4).fill(unreadable), doc)).toBe('limit')
+  expect(await readDraftFiles(Array(33).fill(files[0]), doc)).toBe('limit')
 })

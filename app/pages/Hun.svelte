@@ -5,7 +5,7 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
-  import { exportDrafts, MAX_IMPORT_BYTES, mergeDrafts, parseImportedDrafts, searchHun, sharedDraft } from '../lib/hun.js'
+  import { exportDrafts, mergeDrafts, readDraftFiles, searchHun, sharedDraft } from '../lib/hun.js'
   import { editHun, hun, hunIndex, importDrafts, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
@@ -28,6 +28,7 @@
   let references = $state(/** @type {HTMLDivElement | null} */ (null))
   let importInput = $state(/** @type {HTMLInputElement | null} */ (null))
 
+  let importing = $state(false)
   let pendingLink = $state('')
   function readLink() {
     if (!location.hash.startsWith('#draft=')) return
@@ -106,32 +107,36 @@
   /** @param {Event} event */
   async function handleImportFile(event) {
     const input = /** @type {HTMLInputElement} */ (event.currentTarget)
-    const file = input.files?.[0]
+    const files = Array.from(input.files ?? [])
     input.value = ''
-    if (!file || !hun.data) return
-    if (file.size > MAX_IMPORT_BYTES) { say(t('hun.importInvalid')); return }
-    let raw = ''
-    try { raw = await file.text() } catch { say(t('hun.importInvalid')); return }
-    const parsed = parseImportedDrafts(raw, hun.data)
-    if (!parsed.ok || !parsed.drafts.length) { say(t('hun.importInvalid')); return }
+    if (!files.length || !hun.data || importing) return
+    importing = true
+    const parsed = await readDraftFiles(files, hun.data).catch(() => null)
+    importing = false
+    if (!input.isConnected) return
+    if (parsed === 'limit') { say(t('hun.importLimit')); return }
+    if (parsed === 'conflict') { say(t('hun.importConflict')); return }
+    if (!parsed) { say(t('hun.importInvalid')); return }
+    if (!parsed.drafts.length) { say(t('hun.importSkipped', { count: parsed.skipped })); return }
     refreshDrafts()
     const preview = mergeDrafts(hun.drafts, parsed.drafts, false)
     if (preview.conflicts && !confirm(t('hun.importReplace', { count: preview.conflicts }))) return
     const replace = new Map(preview.conflicting.map(row => [row.id, row]))
     const result = importDrafts(parsed.drafts, replace)
-    if (!result.ok) return
+    if (!result.ok) { say(t('hun.storage')); return }
     const importedCount = result.added + result.replaced
     const skipped = parsed.skipped + result.conflicts - result.replaced
+    const partial = parsed.count < parsed.total
+      ? ' · ' + t('hun.importPartial', { count: parsed.count, total: parsed.total }) : ''
     if (importedCount > 0) {
       if (route.q) setQuery('')
       hun.draftsOnly = true
       dialect = ''
       withOtherForms = false
       resetLimits()
-      say(t('hun.imported', { count: importedCount }) + skippedLabel(skipped))
-    } else {
-      say(t('hun.importNone') + skippedLabel(skipped))
     }
+    const summary = importedCount ? t('hun.imported', { count: importedCount }) : t('hun.importNone')
+    say(summary + skippedLabel(skipped) + partial)
   }
 </script>
 
@@ -169,8 +174,8 @@
         {:else if hun.drafts.length}
           <button type="button" class="ui-button" onclick={exportAllDrafts}>{t('hun.exportDrafts')}</button>
         {/if}
-        <button type="button" class="ui-button" onclick={() => importInput?.click()}>{t('hun.importDrafts')}</button>
-        <input bind:this={importInput} hidden type="file" accept="application/json,.json" onchange={handleImportFile} />
+        <button type="button" class="ui-button" disabled={importing} onclick={() => importInput?.click()}>{t('hun.importDrafts')}</button>
+        <input bind:this={importInput} hidden type="file" multiple accept="application/json,.json" onchange={handleImportFile} />
       </div>
     </div>
     {#if entries.length}

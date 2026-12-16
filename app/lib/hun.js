@@ -215,17 +215,10 @@ function portableDraft(row, data) {
 export const DRAFT_EXPORT_FORMAT = 'han-input:hun-drafts:v1'
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024
 export const MAX_IMPORT_DRAFTS = 2000
+const maxParts = 32
+const maxTotalBytes = 16 * 1024 * 1024
 
 const utf8 = new TextEncoder()
-
-/** @param {Record<string, unknown>[]} entries @param {string} exportedAt @param {number} maxBytes */
-function serializeDraftBatch(entries, exportedAt, maxBytes) {
-  const payload = { format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: entries }
-  let json = JSON.stringify(payload, null, 2) + '\n'
-  if (utf8.encode(json).length <= maxBytes) return json
-  json = JSON.stringify(payload)
-  return utf8.encode(json).length <= maxBytes ? json : null
-}
 
 /** Serialize portable local drafts into one or more importable JSON backups.
  * @param {Reading[]} drafts @param {Hun} data @param {string} [exportedAt]
@@ -251,71 +244,103 @@ export function exportDrafts(drafts, data, exportedAt = new Date().toISOString()
     }
     return entry
   })
-  const envelopeBytes = utf8.encode(JSON.stringify({ format: DRAFT_EXPORT_FORMAT, exportedAt, drafts: [] })).length
-  /** @type {{ count: number, json: string }[]} */
-  const files = []
-  for (let start = 0; start < list.length; start += maxDrafts) {
-    const chunk = list.slice(start, start + maxDrafts)
-    const direct = serializeDraftBatch(chunk, exportedAt, maxBytes)
-    if (direct !== null) {
-      files.push({ count: chunk.length, json: direct })
-      continue
+  // Reserve enough digits for the part numbers even with one row per file.
+  const header = { format: DRAFT_EXPORT_FORMAT, exportedAt }
+  const overhead = utf8.encode(JSON.stringify({ ...header, part: list.length, parts: list.length, drafts: [] })).length
+  /** @type {Record<string, unknown>[][]} */
+  const batches = []
+  /** @type {Record<string, unknown>[]} */
+  let batch = []
+  let bytes = overhead
+  for (const entry of list) {
+    const size = utf8.encode(JSON.stringify(entry)).length
+    if (overhead + size > maxBytes) return null
+    if (batch.length >= maxDrafts || (batch.length && bytes + 1 + size > maxBytes)) {
+      batches.push(batch)
+      batch = []
+      bytes = overhead
     }
-    /** @type {Record<string, unknown>[]} */
-    let batch = []
-    let bytes = envelopeBytes
-    for (const entry of chunk) {
-      const entryBytes = utf8.encode(JSON.stringify(entry)).length
-      if (envelopeBytes + entryBytes > maxBytes) return null
-      const added = batch.length ? entryBytes + 1 : entryBytes
-      if (batch.length && bytes + added > maxBytes) {
-        const json = serializeDraftBatch(batch, exportedAt, maxBytes)
-        if (json === null) return null
-        files.push({ count: batch.length, json })
-        batch = []
-        bytes = envelopeBytes
-      }
-      batch.push(entry)
-      bytes += batch.length === 1 ? entryBytes : entryBytes + 1
-    }
-    if (batch.length) {
-      const json = serializeDraftBatch(batch, exportedAt, maxBytes)
-      if (json === null) return null
-      files.push({ count: batch.length, json })
-    }
+    bytes += size + (batch.length ? 1 : 0)
+    batch.push(entry)
   }
+  batches.push(batch)
+  const files = batches.map((drafts, index) => ({
+    count: drafts.length,
+    json: JSON.stringify({ ...header, part: index + 1, parts: batches.length, drafts }),
+  }))
   return { count: list.length, skipped: drafts.length - list.length, files }
 }
 
-/** Parse and sanitize drafts from an exported JSON file or raw localStorage array.
- * @param {string} raw @param {Hun} data
- */
+/** @param {string} raw @param {Hun} data */
 export function parseImportedDrafts(raw, data) {
-  if (typeof raw !== 'string' || utf8.encode(raw).length > MAX_IMPORT_BYTES) {
-    return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 }
-  }
-  /** @type {unknown} */
+  if (typeof raw !== 'string' || utf8.encode(raw).length > MAX_IMPORT_BYTES) return null
   let parsed
-  try { parsed = JSON.parse(raw) } catch { return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 } }
-  /** @type {unknown[] | null} */
-  let rows = null
-  if (Array.isArray(parsed)) {
-    rows = parsed
-  } else if (parsed && typeof parsed === 'object'
-    && /** @type {{ format?: unknown, drafts?: unknown }} */ (parsed).format === DRAFT_EXPORT_FORMAT
-    && Array.isArray(/** @type {{ drafts?: unknown }} */ (parsed).drafts)) {
-    rows = /** @type {{ drafts: unknown[] }} */ (parsed).drafts
-  }
-  if (!rows || rows.length > MAX_IMPORT_DRAFTS) {
-    return { ok: false, drafts: /** @type {Reading[]} */ ([]), skipped: 0 }
-  }
+  try { parsed = JSON.parse(raw) } catch { return null }
+  const backup = parsed?.format === DRAFT_EXPORT_FORMAT
+  const rows = backup ? parsed.drafts : parsed
+  if (!Array.isArray(rows) || rows.length > MAX_IMPORT_DRAFTS) return null
+  /** @type {number} */
+  const part = backup ? parsed.part ?? 1 : 1
+  /** @type {number} */
+  const parts = backup ? parsed.parts ?? 1 : 1
+  /** @type {string} */
+  const exportedAt = backup ? parsed.exportedAt ?? '' : ''
+  if (!Number.isSafeInteger(part) || part < 1 || !Number.isSafeInteger(parts) || parts < part || parts > 100000 ||
+      typeof exportedAt !== 'string' || exportedAt.length > 64 || (parts > 1 && !exportedAt)) return null
   /** @type {Map<string, Reading>} */
   const byId = new Map()
   for (const row of rows) {
     const draft = portableDraft(row, data)
-    if (draft && !byId.has(draft.id)) byId.set(draft.id, draft)
+    if (!draft) continue
+    const other = byId.get(draft.id)
+    if (other && !sameDraft(other, draft)) return null
+    byId.set(draft.id, draft)
   }
-  return { ok: true, drafts: [...byId.values()], skipped: rows.length - byId.size }
+  return { part, parts, exportedAt, drafts: [...byId.values()], skipped: rows.length - byId.size }
+}
+
+/** Validate every selected file before asking to replace any local draft.
+ * File pickers may return the parts in a different order from the export.
+ * @param {File[]} files @param {Hun} data */
+export async function readDraftFiles(files, data) {
+  if (files.length > maxParts || files.reduce((sum, file) => sum + file.size, 0) > maxTotalBytes) return 'limit'
+  if (!files.length || files.some(file => file.size > MAX_IMPORT_BYTES)) return null
+  const parts = []
+  for (const file of files) {
+    const part = parseImportedDrafts(await file.text(), data)
+    if (!part || (!part.drafts.length && !part.skipped)) return null
+    parts.push(part)
+  }
+  // Keep each export together even when several backups are selected.
+  parts.sort((a, b) => a.exportedAt.localeCompare(b.exportedAt) || a.part - b.part)
+  /** @type {Map<string, Reading>} */
+  const drafts = new Map()
+  let skipped = 0
+  let total = 0
+  let count = 0
+  /** @type {typeof parts[number] | undefined} */
+  let previous
+  for (const part of parts) {
+    const prior = previous
+    const sameExport = prior && part.parts > 1 && part.exportedAt === prior.exportedAt
+    if (sameExport && prior.parts !== part.parts) return null
+    if (sameExport && prior.part === part.part) {
+      if (prior.drafts.length !== part.drafts.length ||
+          part.drafts.some((draft, i) => !sameDraft(draft, prior.drafts[i]))) return 'conflict'
+    } else {
+      if (!sameExport) total += part.parts
+      count++
+    }
+    previous = part
+    skipped += part.skipped
+    for (const draft of part.drafts) {
+      const other = drafts.get(draft.id)
+      if (!other) drafts.set(draft.id, draft)
+      else if (sameDraft(other, draft)) skipped++
+      else return 'conflict'
+    }
+  }
+  return { drafts: [...drafts.values()], skipped, count, total }
 }
 
 /** Merge imported drafts into existing local drafts.
@@ -354,8 +379,8 @@ export function mergeDrafts(existing, incoming, overwrite = false) {
     }
   }
   const drafts = [
-    ...addedRows,
     ...existing.map(row => replacements.get(row.id) ?? row),
+    ...addedRows,
   ]
   return { drafts, added, replaced, unchanged, conflicts, conflicting }
 }
