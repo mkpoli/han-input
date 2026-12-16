@@ -1,0 +1,138 @@
+import { cleanIds } from './rcc.js'
+
+// The catalogue aligns roles and optional functions with its own ordered parts.
+// A part may itself be an IDS. A missing role carries no implication about its neighbours.
+/** @typedef {'phonetic' | 'semantic' | 'symbol'} Role */
+/** @typedef {{ part: string, role: Role | null, label: string, note: string, inferred: boolean }} Component */
+/** @typedef {{ ids: string, formation: string, parts: Component[] }} Composition */
+/** @typedef {{ role: Role, part: string }} RoleClue */
+/** @typedef {import('./rcc-data.js').RccEntry} Entry */
+/** @typedef {'all' | 'listed' | 'inferred'} Evidence */
+
+const roles = /** @type {const} */ (['phonetic', 'semantic', 'symbol'])
+/** @type {Map<string, Role>} */
+const aliases = new Map([
+  ['聲旁','phonetic'], ['声旁','phonetic'], ['形旁','semantic'], ['符號','symbol'], ['符号','symbol'],
+  ['声符','phonetic'], ['意符','semantic'], ['記号','symbol'],
+  ['성부','phonetic'], ['의부','semantic'], ['기호','symbol'],
+  // phonetic: is already the scoped Unihan kPhonetic method.
+  ['phonophore','phonetic'], ['semantic','semantic'], ['symbol','symbol'],
+])
+
+/** @param {unknown} s */
+const text = s => typeof s === 'string' ? s.trim() : ''
+
+/** @param {string} ids @param {unknown} data @returns {Composition | null} */
+export function parseComposition(ids, data) {
+  if (!data || typeof data !== 'object') return null
+  const row = /** @type {Record<string,unknown>} */ (data)
+  const { parts, roles: labels, functions } = row
+  if (!Array.isArray(parts) || (!parts.length && !text(row.formation)) || !Array.isArray(labels) || parts.length !== labels.length) return null
+  if (parts.some(p => !text(p))) return null
+  return {
+    ids, formation: text(row.formation),
+    parts: parts.map((part, i) => {
+      const label = text(labels[i])
+      const note = Array.isArray(functions) ? text(functions[i]) : ''
+      const role = label === 'phonetic' ? label : aliases.get(label.replace(/^疑似/u, '')) ?? null
+      return { part: cleanIds(text(part)), role, label, note, inferred: text(row.formation).startsWith('疑似') || label.startsWith('疑似') || note.startsWith('疑似') }
+    }),
+  }
+}
+
+/** @param {string} token @returns {RoleClue | null} */
+export function roleClue(token) {
+  const match = /^([^：:]+)[：:](.*)$/u.exec(token)
+  const role = match && aliases.get(match[1].toLowerCase())
+  return role && match ? { role, part:match[2] } : null
+}
+
+/** @param {string} query */
+export function splitRoleQuery(query) {
+  const clues = []
+  const rest = []
+  const tokens = query.trim().split(/\s+/u).filter(Boolean)
+  for (const token of tokens) {
+    const clue = roleClue(token)
+    if (clue) clues.push(clue)
+    else rest.push(token)
+  }
+  if (!clues.length) return null
+  // A phonetic clue defines the series regardless of the order of the search terms.
+  clues.sort((a,b) => roles.indexOf(a.role) - roles.indexOf(b.role))
+  return { clues, rest }
+}
+
+/** @param {Role} role @param {string} part @param {string} locale */
+export function roleSearch(role, part = '', locale = 'zh-Hant') {
+  const prefixes = locale === 'en' ? ['phonophore','semantic','symbol']
+    : locale === 'ja' ? ['声符','意符','記号']
+    : locale === 'ko' ? ['성부','의부','기호']
+    : locale === 'zh-Hans' ? ['声旁','形旁','符号'] : ['聲旁','形旁','符號']
+  return prefixes[roles.indexOf(role)] + ':' + part
+}
+
+/** @param {string} query @param {Role} role @param {string} part */
+export function focusPart(query, role, part) {
+  return query.split(/(\s+)/u).map(token => {
+    const clue = roleClue(token)
+    return clue?.role === role && !clue.part ? token + part : token
+  }).join('')
+}
+
+/** @typedef {{entry: Entry, inferred: boolean, values: Set<string>}} Member */
+/** @typedef {{hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number,Member>}} Bucket */
+/** @typedef {{part:string, ids:Set<number>, buckets:Map<string,Bucket>}} Series */
+
+/**
+ * Group only readings attached to the entry. A component's own readings and
+ * translated names in free text cannot establish a reading of the whole form.
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence
+ */
+export function roleGroups(entries, clues, evidence) {
+  /** @type {Map<string,Series>} */
+  const groups = new Map()
+  const ids = new Set()
+  for (const entry of entries) {
+    const parts = entry.composition?.parts
+    if (!parts || !clues.length) continue
+    const matches = clues.map(c => parts.filter(p => p.role === c.role && (!c.part || c.part === p.part)))
+    if (matches.some(list => !list.length)) continue
+    for (const part of new Set(matches[0].map(p => p.part))) {
+      const inferred = matches[0].every(p => p.part !== part || p.inferred)
+      if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
+      ids.add(entry.id)
+      let group = groups.get(part)
+      if (!group) {
+        group = { part, ids:new Set(), buckets:new Map() }
+        groups.set(part, group)
+      }
+      group.ids.add(entry.id)
+      const readings = clues[0].role === 'phonetic' && entry.readings.length ? entry.readings : [null]
+      for (const reading of readings) {
+        const language = reading?.doculect ?? ''
+        const layer = reading?.layer ?? ''
+        const rhyme = reading?.rhyme ?? ''
+        const key = JSON.stringify([!!reading, language, layer, rhyme])
+        let bucket = group.buckets.get(key)
+        if (!bucket) {
+          bucket = { hasReading:!!reading, language, layer, rhyme, members:new Map() }
+          group.buckets.set(key, bucket)
+        }
+        let member = bucket.members.get(entry.id)
+        if (!member) {
+          member = { entry, inferred, values:new Set() }
+          bucket.members.set(entry.id, member)
+        }
+        if (reading) member.values.add(reading.value)
+      }
+    }
+  }
+  return {
+    count:ids.size,
+    series:[...groups.values()].sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
+      part:g.part, count:g.ids.size,
+      buckets:[...g.buckets.values()].sort((a,b) => Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
+    })),
+  }
+}

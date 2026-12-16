@@ -1,0 +1,23 @@
+import { t } from './i18n.svelte.js'
+
+/** Translate catalogue codes, preserving free-form labels from the record.
+ * @param {string} label */
+export function componentLabel(label) {
+  switch (label) {
+    case 'phonetic': return t('roles.phonetic')
+    case 'semantic': return t('roles.semantic')
+    case 'symbol': return t('roles.symbol')
+    case 'initial': return t('roles.initial')
+    case 'final': return t('roles.final')
+    case 'phonoSemantic': return t('roles.phonoSemantic')
+    case 'ideographic': return t('roles.ideographic')
+    case 'indicative': return t('roles.indicative')
+    case 'sign': return t('roles.sign')
+    case '切身字':
+    case 'fanqie': return t('roles.fanqie')
+    case 'single': return t('roles.single')
+    case 'unknown': return t('roles.unknown')
+    case '疑似形聲': return t('roles.phonoSemantic') + ' · ' + t('roles.inferred')
+    default: return label
+  }
+}
