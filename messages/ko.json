@@ -394,6 +394,7 @@
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "유니코드",
   "variant.source.rcc": "진자집람 (RCC)",
+  "variant.source.moedict-variants": "대만 교육부 이체자자전",
   "variant.source.glyphwiki": "GlyphWiki",
   "variant.source.cbeta": "CBETA 외자",
   "variant.source.tongyong-guifan": "통용규범한자표",
