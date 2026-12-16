@@ -241,5 +241,6 @@ Component assignments have separate evidence and can be inferred.
 
 The [comparison without table-based inferences](https://han.mkpo.li/series?q=zhuang+nom+shared-chars+no-table-inference)
 excludes assignments derived from the Sawndip and Chữ Nôm reading tables before matching characters or phonetic groups.
+The same exclusion applies to the analysis linking two phonetic components.
 The tables still supply readings and tradition membership. Analyses from other sources remain eligible, including
 separate catalogue records for the same character.

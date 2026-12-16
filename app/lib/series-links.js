@@ -1,3 +1,4 @@
+import { readingLanguages } from '../../src/role-source.js'
 import { roleGroups } from './roles.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
@@ -16,6 +17,7 @@ export function seriesLinks(source, entries, filters) {
   const edges = new Map()
   for (const {id,mappedChar:first,composition} of source) {
     if (!first || !composition) continue
+    if (filters.excludeTableInferences && readingLanguages.has(composition.evidence ?? '')) continue
     for (const {role,part:second,inferred} of composition.parts) {
       if (role !== 'phonetic' || !second || first === second || (first !== focus && second !== focus)) continue
       let targets = edges.get(first)

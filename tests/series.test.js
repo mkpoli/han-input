@@ -187,6 +187,9 @@ describe('Bouyei in phonetic series', () => {
       expect(seriesQuery(seriesFilters(query))).toBe(query)
     }
     expect(seriesQuery({...seriesFilters('bouyei'),traditions:['bouyei','nom']})).toBe('nom bouyei')
+    const allThree = 'zhuang nom bouyei shared-chars no-table-inference'
+    expect(seriesQuery(seriesFilters(allThree))).toBe(allThree)
+    expect(compare(allThree).count).toBe(1)
     expect(seriesQuery(seriesFilters('bouyei shared'))).toBe('bouyei')
     expect(compare('bouyei').count).toBe(2)
     expect(compare('nom bouyei shared-chars').count).toBe(1)

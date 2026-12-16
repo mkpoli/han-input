@@ -184,7 +184,7 @@
     <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       <button type="button" class="ui-chip" aria-pressed={filters.excludeTableInferences}
-        disabled={filters.encoding === 'unencoded' || filters.evidence === 'listed'}
+        disabled={!filters.phonetic && (filters.encoding === 'unencoded' || filters.evidence === 'listed')}
         title={t('series.inferenceNote')} onclick={() => update({excludeTableInferences:!filters.excludeTableInferences})}>
         {t('series.excludeTableInferences')}
       </button>
