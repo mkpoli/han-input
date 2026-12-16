@@ -425,7 +425,7 @@
   "series.groups": "聲旁",
   "series.first": "一級聲符",
   "series.second": "二級聲符",
-  "series.links": "在𤑞 → 蓮 → 連中，蓮是𤑞的聲符，連是蓮的聲符。篩選條件適用於系列中的字。每個連結都會顯示一級聲符內部構件的相關證據。",
+  "series.links": "在「𤑞 → 蓮 → 連」中，蓮是𤑞的聲符，連是蓮的聲符。篩選條件適用於系列中的字。點選證據欄可查閱一級聲符的構形分析。",
   "roles.title": "構形",
   "roles.series": "諧聲域",
   "roles.phonetic": "聲旁",

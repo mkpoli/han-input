@@ -151,7 +151,7 @@
         </label>
       {/each}
     </div>
-    {#if filters.phonetic}
+    {#if filters.phonetic && !loading}
       <SeriesLinks {source} {entries} {filters} />
     {/if}
     <details class="ui-hint">
@@ -174,7 +174,7 @@
     </div>
   {/if}
   {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
-  {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
+  {#if !loading || (entries.length && (!useUnicode || filters.traditions.every(key => readings[key])))}
     <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
   {/if}
