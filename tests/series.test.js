@@ -16,7 +16,7 @@ const readings = {
 const clues = [{role:'phonetic',part:''}]
 const run = (query, entries = rows) => {
   const filters = seriesFilters(query)
-  return roleGroups(seriesEntries(entries,filters,readings),clues,filters.evidence,filters.shared)
+  return roleGroups(seriesEntries(entries,filters,readings),clues,filters.evidence,{shared:filters.shared, byCharacter:true})
 }
 
 describe('phonetic series across writing traditions', () => {
@@ -56,6 +56,17 @@ describe('phonetic series across writing traditions', () => {
     expect(group.buckets).toHaveLength(1)
     expect(group.buckets[0].members.size).toBe(1)
     expect(record.readings).toEqual([])
+  })
+
+  test('counts a mapped character once even when its Unicode row is missing', () => {
+    const records = [101,102].map(id => ({...rows[0],id,tags:['nom'],readings:[]}))
+    const group = run('nom',records)
+    expect(group.count).toBe(1)
+    expect(group.series[0].count).toBe(1)
+    expect(group.series[0].buckets[0].members.size).toBe(1)
+    expect(run('all',records).count).toBe(1)
+    expect(run('nom',records.map(row=>({...row,mappedChar:''}))).count).toBe(2)
+    expect(roleGroups(records,clues,'all').count).toBe(2)
   })
 
   test('tests sharing after evidence filters and allows different characters under one component', () => {

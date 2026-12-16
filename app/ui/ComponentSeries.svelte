@@ -14,7 +14,7 @@
   let { entries, clues, evidence = $bindable(), onselect, shared = false, onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
-  const result = $derived(roleGroups(entries, clues, evidence, shared))
+  const result = $derived(roleGroups(entries, clues, evidence, {shared, byCharacter:route.page === 'series'}))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())

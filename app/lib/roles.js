@@ -90,14 +90,14 @@ export function focusPart(query, role, part) {
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {boolean} [shared]
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{shared?:boolean, byCharacter?:boolean}} [options]
  */
-export function roleGroups(entries, clues, evidence, shared = false) {
+export function roleGroups(entries, clues, evidence, {shared = false, byCharacter = false} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
-  // Multiple catalogue records retain their identity. In a mixed search a
-  // mapped Unicode character has one tile per component and reading bucket.
-  const mapped = new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
+  // Find keeps separate catalogue records unless the same character is
+  // already in the Unicode results. The series page always counts characters.
+  const mapped = byCharacter ? null : new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
   for (const entry of entries) {
     const parts = entry.composition?.parts
     if (!parts || !clues.length) continue
@@ -106,7 +106,7 @@ export function roleGroups(entries, clues, evidence, shared = false) {
     for (const part of new Set(matches[0].map(p => p.part))) {
       const inferred = matches[0].every(p => p.part !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
-      const keyId = mapped.has(entry.mappedChar) ? entry.mappedChar : entry.id
+      const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
       if (!group) {
         group = { part, ids:new Set(), buckets:new Map() }
