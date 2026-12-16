@@ -4,7 +4,7 @@
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { route } from '../lib/route.svelte.js'
   import { traditionView } from '../lib/traditions.js'
-  import { lineage } from '../lib/tradition-lineage.js'
+  import { lineage, treeLabel } from '../lib/tradition-lineage.js'
   import { selectedLink } from '../lib/tradition-examples.js'
 
   /** @type {{ inCard?:boolean }} */
@@ -12,14 +12,14 @@
   const state = $derived(traditionView(route.q))
   const focus = $derived(state.focus)
   const tree = $derived(state.view === 'genealogy')
-  const source = $derived(tree ? lineage.find(row => row.key === focus)?.reference : undefined)
-  const link = $derived(selectedLink(focus))
+  const entry = $derived(tree ? lineage.find(row => row.key === focus) : undefined)
+  const link = $derived(tree ? entry : selectedLink(focus))
   /** @param {string} key */
-  const name = key => t(`traditions.${tree && key === 'han' ? 'hanScript' : key}`)
+  const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
 </script>
 
 <section class="ui-section notes">
-  <h2>{link ? name(link.a) + (tree ? ' → ' : ' · ') + name(link.b) : name(focus || state.view)}</h2>
+  <h2>{link ? name(link.a) + ' · ' + name(link.b) : name(focus || state.view)}</h2>
   {#if link}
     <div class="ui-chip-row">
       {#each [link.a, link.b] as key}
@@ -28,22 +28,26 @@
     </div>
   {/if}
   {#if inCard && focus}<TraditionExamples compact />{/if}
-  {#if source}
-    <h3 class="ui-label">{t('traditions.branchSource')}</h3>
+  {#if entry}
+    {@const source = entry.reference}
+    <h3 class="ui-label">{name(entry.relation)}</h3>
+    {#if entry.kind === 'sourceForm'}<p>{name('kanaHistory')}</p>{/if}
     <a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation} ↗</a>
   {/if}
-  <h3 class="ui-label">{t(source ? 'traditions.forms' : 'traditions.evidence')}</h3>
+  {#if link || !tree || !focus}
+    <h3 class="ui-label">{t(entry ? 'traditions.forms' : 'traditions.evidence')}</h3>
+  {/if}
   {#if link}
-    <p>{link.note ? name(link.note) : t('traditions.noDirection')}</p>
+    {#if link.kind !== 'extended'}<p>{link.note ? name(link.note) : t('traditions.noDirection')}</p>{/if}
     {#if link.a === 'latin'}<p>{t('traditions.letterNote')}</p>{/if}
     {#if link.examples.some(example => example.record === 0x05cf)}
       <p>R+05CF · {t('traditions.threeWay')}</p>
     {/if}
-  {:else}
+  {:else if !tree || !focus}
     <p>{t(tree ? 'traditions.genealogyNote' : 'traditions.proposalNote')}</p>
   {/if}
   {#if link}
-    {#if !source}<h3 class="ui-label">{t('traditions.source')}</h3>{/if}
+    {#if !entry}<h3 class="ui-label">{t('traditions.source')}</h3>{/if}
     <a href={link.url} target="_blank" rel="noopener noreferrer">{link.citation} ↗</a>
     {#if link.supplement}
       <a href={link.supplement} target="_blank" rel="noopener noreferrer">Unicode 18.0 · NushuSources.txt ↗</a>

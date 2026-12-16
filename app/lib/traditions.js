@@ -92,16 +92,16 @@ export function exampleSource(example, source, locale) {
   return source
 }
 
-/** @param {string} locale @param {Array<(typeof links)[number] & {reference?:{citation:string,url:string}}>} comparisons */
+/** @param {string} locale @param {Array<(typeof links)[number] & {reference?:{citation:string,url:string},relation?:string}>} comparisons */
 export function exampleCsv(locale, comparisons = links) {
   const rows = comparisons.flatMap(link => link.examples.map(example => [
     link.a, link.b, link.kind, example.paired ?? (link.kind === 'sameForm' ? example.form : ''), example.form,
     example.reading ?? '', example.cantonese ?? '', example.image ?? '',
     link.citation, example.record || link.url.startsWith(unihan) ? exampleSource(example, link.url, locale) : link.url,
     link.supplement ?? '', exampleSource(example, link.url, locale),
-    link.reference?.citation ?? '', link.reference?.url ?? '',
+    link.reference?.citation ?? '', link.reference?.url ?? '', link.relation ?? '',
   ]))
-  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example', 'branch_citation', 'branch_source'], ...rows]
+  return [['tradition_a', 'tradition_b', 'comparison', 'form_a', 'form_b', 'reading_or_value', 'cantonese', 'figure', 'citation', 'source', 'supplement', 'example', 'branch_citation', 'branch_source', 'relationship'], ...rows]
     .map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 

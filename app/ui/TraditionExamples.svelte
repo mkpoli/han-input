@@ -1,13 +1,13 @@
 <script>
   import { tick } from 'svelte'
-  import { lineageFor } from '../lib/tradition-lineage.js'
+  import { lineageFor, treeLabel } from '../lib/tradition-lineage.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { selectTradition } from '../lib/tradition-navigation.js'
   import { choose } from '../lib/ui.svelte.js'
   import { formatRccCode } from '../lib/rcc.js'
   import { downloadCsv, exampleCsv, exampleSource, traditionView } from '../lib/traditions.js'
-  import { linksFor, selectedLink } from '../lib/tradition-examples.js'
+  import { linksFor } from '../lib/tradition-examples.js'
   import TraditionGlyph from './TraditionGlyph.svelte'
 
   /** @type {{compact?:boolean}} */
@@ -16,9 +16,9 @@
   const focus = $derived(state.focus)
   const tree = $derived(state.view === 'genealogy')
   const comparisons = $derived(tree ? lineageFor(focus) : linksFor(focus))
-  const row = $derived(selectedLink(focus))
+  const row = $derived(comparisons.find(item => item.key === focus))
   /** @param {string} key */
-  const name = key => t(`traditions.${tree && key === 'han' ? 'hanScript' : key}`)
+  const name = key => t(`traditions.${tree ? treeLabel(key) : key}`)
 
   /** @param {MouseEvent} event @param {string} char */
   async function inspect(event, char) {

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { componentForms, links, linksFor, selectedLink } from '../app/lib/tradition-examples.js'
-import { lineage, lineageFor } from '../app/lib/tradition-lineage.js'
+import { lineage, lineageFor, readings, treeLabel } from '../app/lib/tradition-lineage.js'
 import paths from '../app/lib/tradition-glyphs.json' with { type: 'json' }
 import { compareTraditions, exampleCsv, proposals, sharedCsv, traditionView } from '../app/lib/traditions.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -125,23 +125,45 @@ test('the default genealogy keeps unverified connections in the network', () => 
   expect(traditionView('proposals')).toEqual({ view:'proposals', focus:'' })
   expect(traditionView('proposals:latin-sawndip').focus).toBe('latin-sawndip')
   expect(lineageFor('')).toHaveLength(9)
-  expect(lineageFor('kanji')).toHaveLength(4)
+  expect(lineageFor('kanji')).toHaveLength(1)
+  expect(lineageFor('manyogana').map(row => row.b)).toEqual(['hiragana', 'hentaigana', 'katakana'])
+  expect(lineageFor('hiragana')[0].a).toBe('manyogana')
   expect(lineageFor('han')).toHaveLength(6)
   const csv = exampleCsv('en', lineageFor('han-hanja'))
-  expect(csv).toContain('Zev Handel (2019)')
+  expect(csv).toContain('Unicode 18.0 §18.1')
   expect(csv).toContain('kHangul')
-  expect(csv).not.toContain('Don Snow')
+  expect(csv).toContain('hanReadings')
 })
 
-test('each tree branch has a single path from Han and its own evidence', () => {
-  const seen = new Set(['han'])
+test('regional readings share one Han character and no descent arrow', () => {
+  expect(readings.map(row => row.sample.form)).toEqual(['山', '山', '山'])
+  expect(readings.map(row => row.sample.reading)).toEqual(['산', 'サン セン やま', 'saan1'])
+  for (const row of readings) {
+    expect(row.kind).toBe('sameForm')
+    expect(treeLabel(row.b)).toBe(row.language)
+    expect(row.examples[0]).toBe(row.sample)
+    expect(row.sample.paired).toBeUndefined()
+  }
+})
+
+test('each genealogy selection keeps its network comparison and relationship source', () => {
   for (const row of lineage) {
-    expect(seen.has(row.a)).toBe(true)
-    expect(seen.has(row.b)).toBe(false)
-    seen.add(row.b)
     expect(row.proposed).toBe(false)
-    if (row.kind !== 'sourceForm') expect(row.reference?.url).toStartWith('https://')
+    expect(row.reference.url).toStartWith('https://')
     expect(traditionView('genealogy:' + row.key).focus).toBe(row.key)
     expect(lineageFor(row.key)).toEqual([row])
+    expect(selectedLink(row.key)?.b).toBe(row.b)
+    expect(exampleCsv('en', [row])).toContain(row.relation)
   }
+  expect(lineageFor('kanji-hiragana')[0].relation).toBe('manyogana')
+  expect(lineageFor('kanji-hentaigana')[0].relation).toBe('variantKana')
+  expect(lineageFor('han-nushu')[0].relation).toBe('hanInfluence')
+  expect(lineage.filter(row => row.relation === 'extended').map(row => row.b)).toEqual(['nom', 'sawndip'])
+})
+
+test('the genealogy illustrates Nôm creation while the network compares a shared character', () => {
+  const [nom] = lineageFor('han-nom')
+  expect(nom.examples[0]).toEqual({ form:'𡗶', reading:'trời' })
+  expect(exampleCsv('en', [nom])).toContain('"extended","","𡗶"')
+  expect(linksFor('han-nom')[0].examples[0].form).toBe('山')
 })

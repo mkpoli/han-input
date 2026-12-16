@@ -707,7 +707,16 @@
   "traditions.genealogy": "譜系圖",
   "traditions.hanScript": "漢字",
   "traditions.otherLinks": "其他比較",
-  "traditions.branchSource": "書寫傳統",
-  "traditions.genealogyNote": "各分支呈現漢字的使用與改造脈絡，僅憑共用字形無法確立傳承關係。",
+  "traditions.genealogyNote": "「山」在各語言中讀音不同。箭頭標示假名的字源。",
+  "traditions.regional": "山的讀音",
+  "traditions.koreanReading": "韓語",
+  "traditions.japaneseReading": "日語",
+  "traditions.cantoneseReading": "粵語",
+  "traditions.extended": "漢字書寫的擴展",
+  "traditions.manyogana": "萬葉假名",
+  "traditions.hanInfluence": "漢字的影響",
+  "traditions.variantKana": "平假名異體",
+  "traditions.hanReadings": "漢字讀法",
+  "traditions.kanaHistory": "平假名和片假名源自借用漢字讀音來記錄日語的寫法。變體假名是平假名的異體形式。",
   "traditions.forms": "字形示例"
 }

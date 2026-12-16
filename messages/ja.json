@@ -707,7 +707,16 @@
   "traditions.genealogy": "系統図",
   "traditions.hanScript": "漢字",
   "traditions.otherLinks": "その他の比較",
-  "traditions.branchSource": "書記伝統",
-  "traditions.genealogyNote": "各分岐は漢字の使用と応用をたどっています。共通する文字があるだけでは系統関係は立証できません。",
+  "traditions.genealogyNote": "同じ漢字「山」でも、言語によって読みが異なります。矢印は仮名の字母を示します。",
+  "traditions.regional": "「山」の読み",
+  "traditions.koreanReading": "韓国語",
+  "traditions.japaneseReading": "日本語",
+  "traditions.cantoneseReading": "広東語",
+  "traditions.extended": "漢字の拡張表記",
+  "traditions.manyogana": "万葉仮名",
+  "traditions.hanInfluence": "漢字の影響",
+  "traditions.variantKana": "平仮名の異体字",
+  "traditions.hanReadings": "漢字の読み",
+  "traditions.kanaHistory": "平仮名と片仮名は、日本語の音を表すために使われた漢字から発展しました。変体仮名は平仮名の異体字です。",
   "traditions.forms": "字例"
 }

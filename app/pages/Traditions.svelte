@@ -29,8 +29,8 @@
   function switchView(view) {
     if (view === 'genealogy' || view === 'proposals') {
       const focus = ['genealogy', 'proposals'].includes(state.view) && state.view !== view ? state.focus : ''
-      const supported = view === 'proposals' || supportsLineage(focus)
-      selectTradition(supported ? focus : '', view)
+      if (view === 'proposals') selectTradition(focus === 'manyogana' ? 'kanji' : focus, view)
+      else selectTradition(supportsLineage(focus) ? focus : '', view)
     } else setQuery(view, { push:true, reset:true })
   }
 

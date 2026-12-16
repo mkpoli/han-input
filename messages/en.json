@@ -707,7 +707,16 @@
   "traditions.genealogy": "Genealogy",
   "traditions.hanScript": "Han script",
   "traditions.otherLinks": "Other comparisons",
-  "traditions.branchSource": "Writing tradition",
-  "traditions.genealogyNote": "Branches trace the use and adaptation of Han writing. A shared character alone cannot establish descent.",
+  "traditions.genealogyNote": "The same character 山 has different readings across languages. Arrows mark source characters for kana.",
+  "traditions.regional": "Readings of 山",
+  "traditions.koreanReading": "Korean",
+  "traditions.japaneseReading": "Japanese",
+  "traditions.cantoneseReading": "Cantonese",
+  "traditions.extended": "Extended Han writing",
+  "traditions.manyogana": "Man’yōgana",
+  "traditions.hanInfluence": "Han influence",
+  "traditions.variantKana": "Hiragana variants",
+  "traditions.hanReadings": "Han readings",
+  "traditions.kanaHistory": "Hiragana and katakana developed from Han characters used for their sound in Japanese. Hentaigana are variant forms of hiragana.",
   "traditions.forms": "Character examples"
 }
