@@ -2,6 +2,9 @@
 // serves the .gz files as they are.
 import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { createVariantStore } from 'han-variants'
+import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
+import { buildComponentIndex } from 'han-variants/derive'
+import { deriveFromWritings } from '../../src/variants.js'
 import { charShardKey } from '../../src/dictionary-trace.js'
 import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
@@ -191,6 +194,30 @@ export async function loadHanVariants(char) {
   } catch {
     return []
   }
+}
+
+/** @type {Promise<{ componentIndex: import('han-variants/derive').ComponentIndex, layouts: import('han-variants/components').LayoutAlternation[] } | null> | null} */
+let deriveRules = null
+
+/** Lazily loads `han-variants` component substitution and layout alternation rules. */
+export const loadDeriveRules = () => (deriveRules ??= Promise.all([
+  readGz('variants-meta/components.tsv.gz', 'low'),
+  readGz('variants-meta/layouts.tsv.gz', 'low'),
+]).then(([comp, lay]) => comp
+  ? { componentIndex: buildComponentIndex(parseComponentVariants(comp), 3), layouts: lay ? parseLayoutVariants(lay) : [] }
+  : null).catch(() => { deriveRules = null; return null }))
+
+/**
+ * Generates 1-step structural 異寫字 variants for a character's attested IDS writings.
+ * @param {readonly string[]} notations
+ * @param {number} [limit]
+ * @returns {Promise<import('han-variants/derive').DerivedVariant[]>}
+ */
+export async function deriveStructuralVariants(notations, limit = 12) {
+  if (!notations.length) return []
+  const rules = await loadDeriveRules()
+  if (!rules) return []
+  return deriveFromWritings(notations, rules.componentIndex, rules.layouts, limit)
 }
 
 /** @typedef {{ rank: number, strokes: number, radical: string }} CharRow */

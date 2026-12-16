@@ -2,8 +2,9 @@
 // and the JavaScript package in js/. Build the package's data and put the workspace in the package's
 // place, so `han-compose` resolves as it does from npm.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 const modules = join(process.cwd(), 'node_modules')
 
@@ -13,6 +14,13 @@ if (existsSync(variantBlocks)) {
   mkdirSync(join(process.cwd(), 'app', 'public', 'data'), { recursive: true })
   rmSync(publicVariants, { recursive: true, force: true })
   cpSync(variantBlocks, publicVariants, { recursive: true })
+}
+const variantDataDir = join(modules, 'han-variants', 'data')
+const publicVariantsMeta = join(process.cwd(), 'app', 'public', 'data', 'variants-meta')
+if (existsSync(join(variantDataDir, 'components.tsv')) && existsSync(join(variantDataDir, 'layouts.tsv'))) {
+  mkdirSync(publicVariantsMeta, { recursive: true })
+  writeFileSync(join(publicVariantsMeta, 'components.tsv.gz'), gzipSync(readFileSync(join(variantDataDir, 'components.tsv'))))
+  writeFileSync(join(publicVariantsMeta, 'layouts.tsv.gz'), gzipSync(readFileSync(join(variantDataDir, 'layouts.tsv'))))
 }
 
 const root = join(modules, 'han-compose')
