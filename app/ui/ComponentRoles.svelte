@@ -1,11 +1,12 @@
 <script>
-  import { componentLabel } from '../lib/rcc-labels.js'
+  import { ROLE_SOURCE } from '../../src/role-source.js'
+  import { componentLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { hideSheet } from '../lib/ui.svelte.js'
   import { link, route, setQuery } from '../lib/route.svelte.js'
-  import { roleSearch } from '../lib/rcc-roles.js'
+  import { roleSearch } from '../lib/roles.js'
 
-  /** @type {{composition: import('../lib/rcc-roles.js').Composition}} */
+  /** @type {{composition: import('../lib/roles.js').Composition}} */
   let { composition } = $props()
   /** @param {MouseEvent} event @param {string} q */
   function follow(event, q) {
@@ -31,6 +32,21 @@
           <span class="part"><b lang="und-Hani">{p.part}</b>{componentLabel(p.label)}</span>
         {/if}
       {/each}
+    </div>
+  {/if}
+  {#if composition.evidence}
+    <div class="ui-hint">
+      {#if composition.evidence === ROLE_SOURCE.id}
+        <a href={ROLE_SOURCE.url} target="_blank" rel="noreferrer">Make Me a Hanzi</a>
+      {:else}
+        Unihan
+        <a href="https://www.unicode.org/reports/tr38/#kRSUnicode" target="_blank" rel="noreferrer">kRSUnicode</a> ·
+        {#if composition.evidence === 'cns-zhuyin'}
+          <a href="https://www.cns11643.gov.tw/" target="_blank" rel="noreferrer">CNS11643</a>
+        {:else}
+          <a href={'https://www.unicode.org/reports/tr38/#'+composition.evidence} target="_blank" rel="noreferrer">{composition.evidence}</a>
+        {/if}
+      {/if}
     </div>
   {/if}
   {#each composition.parts as p}

@@ -156,3 +156,21 @@ links open the site's search page.
   some carry terms that do not permit redistribution (中易拼形, 宇浩). The build writes every indexed table
   as search shards under `app/public/data`, which the browser fetches to answer a query; the method page
   shows the terms. Whether that use is permitted is for each rights holder.
+
+## Component roles
+
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)
+(skishore and contributors, 2026-03-08, [LGPL-3.0-or-later](https://github.com/skishore/makemeahanzi/blob/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/COPYING))
+supplies explicit phonetic and semantic pairs from its dictionary. Its other formation types block automatic assignment.
+The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) supplies its own analyses and uncertainty labels.
+
+For inferred pairs, a two-part description from [BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT)
+(Andrew West, 2025-06-27) or [CHISE](https://github.com/chise/ids) (2026-11-04) must have one part indexed
+under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#kRSUnicode) with zero residual strokes.
+The other part must share a reading in one system or a [Casey class](https://www.unicode.org/reports/tr38/#kPhonetic)
+with the character. Class-only matches require a component used phonetically in a published pair.
+
+Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (Unicode, Inc., 2026)
+and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
+Mandarin and Cantonese comparisons ignore tone. Coincidental matches are possible, and ambiguous pairs
+or descriptions without enough evidence remain unassigned.
