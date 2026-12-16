@@ -248,6 +248,14 @@
       "note": "考《切韻指掌圖》「因《集韻》而成是圖」（元邵光祖《檢例》並據《廣韻》補定）；辨《四聲等子》與《經史正音切韻指南》同為內外十六攝圖並引元後至元丙子（1336）熊澤民序，述劉鑑《指南》承《四聲等子》而作。"
     },
     {
+      "id": "siku-zongmu-41",
+      "title": "《欽定四庫全書總目》卷四十一（字書之屬：干祿字書・汗簡・復古編）",
+      "author": "永瑢・紀昀等",
+      "year": 1782,
+      "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7041",
+      "note": "引顏元孫《干祿字書》論隸楷與《說文》之際；記郭忠恕《汗簡》分部從《說文》之舊、徵引古文七十一家；記張有《復古編》「根據《說文解字》以辨俗體之訛……猶顏元孫《干祿字書》分正、俗、通三體之例」。"
+    },
+    {
       "id": "nakada-kita-1966",
       "title": "倭玉篇 研究並びに索引",
       "author": "中田祝夫・北恭昭",
@@ -677,6 +685,14 @@
       "entries": 19981
     },
     {
+      "id": "hanjian",
+      "title": "汗簡",
+      "year": 977,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "郭忠恕"
+    },
+    {
       "id": "xilin-yinyi",
       "title": "續一切經音義",
       "alt": [
@@ -757,6 +773,14 @@
       "period": "Heian",
       "family": "japan",
       "entries": 32607
+    },
+    {
+      "id": "fugubian",
+      "title": "復古編",
+      "year": 1106,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "張有"
     },
     {
       "id": "zengyun",
@@ -8446,6 +8470,30 @@
       ]
     },
     {
+      "citing": "fugubian",
+      "cited": "ganlu",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一指其別體、俗體附載注中，「猶顏元孫《干祿字書》分正、俗、通三體之例」。Follows Yan Yuansun's Ganlu Zishu convention of distinguishing orthodox, accepted, and vulgar forms (Siku Zongmu 41).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "fugubian",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記宋張有《復古編》「根據《說文解字》以辨俗體之訛，以四聲分隸諸字，於正體用篆書」。Bases its orthodox seal-script standard directly on Shuowen Jiezi while arranging entries by four tones (Siku Zongmu 41).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "ganlu",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一引顏元孫《干祿字書》：「自改篆行隸，漸失其真。若總據《說文》，便下筆多礙。當去泰去甚，使輕重各宜。」Balances Shuowen Jiezi seal orthography against regular-script usage across orthodox, common, and vulgar forms (Siku Zongmu 41).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "guangya",
       "cited": "erya",
       "kind": "derived",
@@ -8581,6 +8629,14 @@
       "sourceId": "liang-2004",
       "page": "pp. 21–26",
       "note": "金明昌丙辰（1196）韓孝彥承《玉篇》《類玉篇海》舊法，改以五音三十六字母統攝部首為《五音篇》（梁春勝 2004；韓道昇 1208 序）。Reorganizes the Yupian / Leiyu Pianhai radicals under the 36 initials (five-sound order) in Mingchang 7 (1196).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "hanjian",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記宋郭忠恕《汗簡》「其分部從《說文》之舊，所徵引古文凡七十一家」。Follows Shuowen Jiezi's radical arrangement to compile archaic script forms from 71 sources (Siku Zongmu 41).",
       "tier": "bibliographic"
     },
     {
