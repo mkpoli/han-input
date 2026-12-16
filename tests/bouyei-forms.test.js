@@ -3,7 +3,7 @@ import { bouyeiTables } from '../scripts/sources/extended.mjs'
 import { binaryParts } from '../src/role-source.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 import { indexReadings } from '../app/lib/series.js'
-import { compareForms, filterForms, formFilters, formQuery } from '../app/lib/bouyei-forms.js'
+import { compareForms, filterForms, formFilters, formQuery, isBouyeiFormsQuery } from '../app/lib/bouyei-forms.js'
 
 // 字統網, G布依 (2026-12-17), https://zi.tools/api/ma/ma/bouyei.json
 const {entries,formReadings} = bouyeiTables([
@@ -43,5 +43,9 @@ test('shared readings and exact catalogue descriptions are independent filters',
 
 test('search text cannot turn on filters when a link is reopened', () => {
   const filters = {same:false,catalogue:true,text:'𦬎 same q:iel'}
+  expect(isBouyeiFormsQuery(formQuery(filters))).toBe(true)
+  expect(isBouyeiFormsQuery('bouyei formsx')).toBe(false)
+  expect(isBouyeiFormsQuery('bouyei  forms\tsame')).toBe(true)
+  expect(formFilters('bouyei  forms\tcatalogue\tq:𦬎 same q:iel')).toEqual(filters)
   expect(formFilters(formQuery(filters))).toEqual(filters)
 })

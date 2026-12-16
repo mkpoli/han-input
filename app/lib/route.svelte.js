@@ -183,3 +183,10 @@ addEventListener('popstate', () => {
   for (const fn of popListeners) fn()
   void restoreScroll()
 })
+
+/** @param {MouseEvent} event @param {() => void} action */
+export function follow(event, action) {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  action()
+}

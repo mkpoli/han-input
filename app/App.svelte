@@ -19,6 +19,7 @@
   import Methods from './pages/Methods.svelte'
   import Method from './pages/Method.svelte'
   import Readings from './pages/Readings.svelte'
+  import { isBouyeiFormsQuery } from './lib/bouyei-forms.js'
   import BouyeiForms from './pages/BouyeiForms.svelte'
   import Series from './pages/Series.svelte'
   import Rhymes from './pages/Rhymes.svelte'
@@ -137,7 +138,7 @@
     })
   }
 
-  const showBouyeiForms = $derived(route.page === 'series' && /^bouyei forms(?: |$)/.test(route.q))
+  const showBouyeiForms = $derived(route.page === 'series' && isBouyeiFormsQuery(route.q))
   $effect(() => {
     void route.method
     const { title, description } = showBouyeiForms

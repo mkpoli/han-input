@@ -1,5 +1,8 @@
 import { binaryParts } from '../../src/role-source.js'
 
+/** @param {string} query */
+export const isBouyeiFormsQuery = query => /^bouyei\s+forms(?:\s|$)/u.test(query)
+
 /** @param {string[][]} rows @param {import('./series.js').Readings} readings */
 export function compareForms(rows, readings) {
   return rows.map(([form,...codes]) => {
@@ -11,8 +14,8 @@ export function compareForms(rows, readings) {
 
 /** @param {string} query */
 export function formFilters(query) {
-  const split = query.indexOf(' q:')
-  const flags = new Set((split < 0 ? query : query.slice(0,split)).split(' '))
+  const split = query.search(/\sq:/u)
+  const flags = new Set((split < 0 ? query : query.slice(0,split)).split(/\s+/u))
   return {same:flags.has('same'), catalogue:flags.has('catalogue'), text:split < 0 ? '' : query.slice(split+3)}
 }
 

@@ -1,10 +1,10 @@
 <script>
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { route, setQuery, link, pageHref, setPage } from '../lib/route.svelte.js'
+  import { follow, route, setQuery, link, pageHref, setPage } from '../lib/route.svelte.js'
   import { loadBouyeiForms, loadSeriesTable } from '../lib/data.js'
-  import { loadRccDataset, RCC_EXPORT_URL } from '../lib/rcc-data.js'
-  import { rccEntryUrl } from '../lib/rcc.js'
-  import { choose } from '../lib/ui.svelte.js'
+  import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
+  import { RCC_ORIGIN, rccEntryUrl } from '../lib/rcc.js'
+  import { choose, showRecord, ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { indexReadings } from '../lib/series.js'
   import { compareForms, filterForms, formFilters, formQuery } from '../lib/bouyei-forms.js'
@@ -40,17 +40,17 @@
   function update(change) {
     setQuery(formQuery({...filters,...change}), {push:change.text === undefined})
   }
-  /** @param {MouseEvent} event @param {string} part */
-  function select(event,part) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    choose(part)
+  /** @param {import('../lib/rcc-data.js').RccEntry} entry */
+  function selectRecord(entry) {
+    const {record,document} = rccEntryToProposal(entry)
+    showRecord(record,document)
   }
 </script>
 
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
-    <a href={link('series',{q:'bouyei'})}>← {t('roles.series')}</a>
+    <a href={link('series',{q:'bouyei',c:route.c})}
+      onclick={event => follow(event, () => setQuery('bouyei',{push:true,reset:true}))}>← {t('roles.series')}</a>
     <h1 class="ui-page-title">{t('series.forms')}</h1>
   </header>
   <div class="controls">
@@ -69,7 +69,7 @@
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
       <p>{t('series.formsNote')}</p>
-      <a href="https://zi.tools/api/ma/ma/bouyei.json">字統網 · G布依</a> · <a href={RCC_EXPORT_URL}>{t('rcc.name')}</a>
+      <a href="https://zi.tools/?secondary=character_set&amp;set=G%E5%B8%83%E4%BE%9D">字統網 · G布依</a> · <a href={RCC_ORIGIN}>{t('rcc.name')}</a>
     </details>
   </div>
   {#if catalogueFailed}
@@ -100,14 +100,18 @@
                 <th scope="rowgroup" rowspan={row.matches.length}>
                   <span class="form" lang="und-Hani">{row.form}</span>
                   {#each catalogue?.byIds.get(row.form) ?? [] as record}
-                    <a class="record" href={rccEntryUrl(record.id,i18n.locale)}>{record.code}</a>
+                    <a class="record" href={rccEntryUrl(record.id,i18n.locale)}
+                      aria-current={ui.record?.record.rcc?.id === record.id ? 'true' : undefined}
+                      onclick={event => follow(event, () => selectRecord(record))}>{record.code}</a>
                   {/each}
                 </th>
               {/if}
               <td lang="pcc">{match.code}</td>
               <td>
                 {#each match.parts as part}
-                  <a class="part" lang="und-Hani" href={link('series',{q:route.q,c:part,p:page})} onclick={event => select(event,part)}>{part}</a>
+                  <a class="part" lang="und-Hani" href={link('series',{q:route.q,c:part,p:page})}
+                    aria-current={!ui.record && route.c === part ? 'true' : undefined}
+                    onclick={event => follow(event, () => choose(part))}>{part}</a>
                 {:else}
                   <span class="ui-hint">—</span>
                 {/each}
@@ -131,6 +135,7 @@
   tbody{border-top:1px solid var(--ui-color-border)}
   .form,.part{font:1.4rem var(--ui-font-script)}
   .part{display:inline-grid;place-items:center;min-width:2rem;min-height:2rem}
+  a[aria-current=true]{color:var(--ui-color-accent-ink);text-decoration-thickness:3px}
   .record{display:inline-block;margin-inline-start:var(--ui-space-xs);font-size:var(--ui-text-sm)}
   @media(max-width:600px){.record{display:block;margin:0}.form{font-size:1.2rem}}
 </style>
