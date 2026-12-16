@@ -267,3 +267,28 @@ test('mapped glyphs respect explicit Tian forms and otherwise use their Unicode 
   expect(glyphSequence('⿰木木', '林')).toBe('')
   expect(glyphSequence('⿰木木', '')).toBe('⿰木木')
 })
+
+test('nested 天 uses the bundled Serif layout without downloading a second layout', async () => {
+  const { compose } = await import('han-compose/loader')
+  const { sourceFor } = await import('han-compose/source')
+  const original = globalThis.fetch
+  const requests = []
+  clearComposeCache()
+  try {
+    globalThis.fetch = async url => { requests.push(url); throw new Error('offline') }
+    const options = { fontStyle: 'serif' }
+    for (const first of ['天', '天\u{E0100}', '&GW-u5929-g;']) {
+      for (const second of ['天', '天\u{E0100}']) {
+        const ids = '⿱天⿰' + first + second
+        const plain = ids.replaceAll('&GW-u5929-g;', '天')
+        const reference = await compose(sourceFor(plain, options), plain, options)
+        expect(reference.d).toBeTruthy()
+        expect((await composeGlyph(ids))?.d).toBe(reference.d)
+      }
+    }
+    expect(requests).toHaveLength(0)
+  } finally {
+    globalThis.fetch = original
+    clearComposeCache()
+  }
+})
