@@ -21,6 +21,7 @@
   }
   const components = /** @type {const} */ (['phonetic','semantic'])
   const scopes = /** @type {const} */ (['all','zhuang','nom','together'])
+  const comparisons = /** @type {const} */ (['all','shared','shared-chars'])
   const encodings = /** @type {const} */ (['all','encoded','unencoded'])
   const scope = $derived(filters.traditions.length === 2 ? 'together' : filters.traditions[0] ?? 'all')
   const clues = $derived.by(() => {
@@ -110,15 +111,24 @@
       <div class="ui-chip-row">
         {#each scopes as key}
           <button type="button" class="ui-chip" aria-pressed={scope === key}
-            onclick={() => key !== scope && update({traditions:key === 'together' ? [...traditions] : key === 'all' ? [] : [key], shared:false})}>
+            onclick={() => key !== scope && update({traditions:key === 'together' ? [...traditions] : key === 'all' ? [] : [key], comparison:'all'})}>
             {key === 'all' ? t('roles.all') : key === 'together' ? t('series.together') : key === 'zhuang' ? t('series.zhuang') : t('series.nom')}
           </button>
         {/each}
-        {#if scope === 'together'}
-          <label class="shared"><input type="checkbox" checked={filters.shared} onchange={() => update({shared:!filters.shared})} />{t('series.shared')}</label>
-        {/if}
       </div>
     </div>
+    {#if scope === 'together'}
+      <div class="row" role="group" aria-label={t('series.comparison')}>
+        <span class="ui-label">{t('series.comparison')}</span>
+        <div class="ui-chip-row">
+          {#each comparisons as key}
+            <button type="button" class="ui-chip" aria-pressed={filters.comparison === key} onclick={() => key !== filters.comparison && update({comparison:key})}>
+              {key === 'all' ? t('roles.all') : key === 'shared' ? t('series.shared') : t('series.sharedChars')}
+            </button>
+          {/each}
+        </div>
+      </div>
+    {/if}
     <div class="row" role="group" aria-label={t('series.encoding')}>
       <span class="ui-label">{t('series.encoding')}</span>
       <div class="ui-chip-row">
@@ -140,7 +150,7 @@
     </div>
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
-      <p>{t('series.basis')}</p>
+      <p>{t('series.basis')}{#if filters.comparison === 'shared-chars'} {t('traditions.noDirection')}{/if}</p>
       <div class="ui-chip-row">
         {#each traditions as key}
           {#each tables[key] as id}
@@ -158,7 +168,7 @@
   {/if}
   {#if loading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} evidence={filters.evidence} shared={filters.shared} onselect={select}
+    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})} />
   {/if}
 </div>
@@ -166,7 +176,6 @@
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
   .row{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:var(--ui-space-xs)}
-  .shared{display:flex;align-items:center;gap:.25rem;font-size:var(--ui-text-sm)}
   .components{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-sm)}
   .components label{display:grid;gap:var(--ui-space-xs);min-width:0}
   input[type=search]{width:100%;min-width:0}

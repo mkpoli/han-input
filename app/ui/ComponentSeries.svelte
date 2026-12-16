@@ -10,11 +10,11 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, shared?:boolean, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, evidence = $bindable(), onselect, shared = false, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, evidence = $bindable(), onselect, comparison = 'all', onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
-  const result = $derived(roleGroups(entries, clues, evidence, {shared, byCharacter:route.page === 'series'}))
+  const result = $derived(roleGroups(entries, clues, evidence, {comparison, byCharacter:route.page === 'series'}))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())

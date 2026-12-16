@@ -11,6 +11,7 @@ import { cleanIds } from './rcc.js'
 /** @typedef {{ id:string, mappedChar:string, code:string, ids:string, composition:Composition, readings:import('./rcc-data.js').RccReading[] }} UnicodeEntry */
 /** @typedef {(import('./rcc-data.js').RccEntry | UnicodeEntry) & {tradition?:'zhuang'|'nom'}} Entry */
 /** @typedef {'all' | 'listed' | 'inferred'} Evidence */
+/** @typedef {'all' | 'shared' | 'shared-chars'} Comparison */
 
 const roles = /** @type {const} */ (['phonetic', 'semantic', 'symbol'])
 /** @type {Map<string, Role>} */
@@ -87,12 +88,30 @@ export function focusPart(query, role, part) {
 /** @typedef {{tradition?:string, hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
 /** @typedef {{part:string, ids:Set<number|string>, buckets:Map<string,Bucket>}} Series */
 
+/** Intersect one phonetic group after evidence and role filtering. Preserve
+ * every reading bucket for the surviving characters in each tradition.
+ * @param {Series} group @returns {Series | undefined} */
+function sharedCharacters(group) {
+  const rows = [...group.buckets.values()]
+  /** @param {string} tradition */
+  const idsFor = tradition => rows.filter(b => b.tradition === tradition).flatMap(b => [...b.members.keys()])
+  const zhuang = new Set(idsFor('zhuang'))
+  const ids = new Set(idsFor('nom').filter(id => zhuang.has(id)))
+  if (!ids.size) return
+  const buckets = new Map()
+  for (const [key,bucket] of group.buckets) {
+    const members = new Map([...bucket.members].filter(([id]) => ids.has(id)))
+    if (members.size) buckets.set(key, {...bucket,members})
+  }
+  return {part:group.part,ids,buckets}
+}
+
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{shared?:boolean, byCharacter?:boolean}} [options]
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, byCharacter?:boolean}} [options]
  */
-export function roleGroups(entries, clues, evidence, {shared = false, byCharacter = false} = {}) {
+export function roleGroups(entries, clues, evidence, {comparison = 'all', byCharacter = false} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
   // Find keeps separate catalogue records unless the same character is
@@ -137,11 +156,19 @@ export function roleGroups(entries, clues, evidence, {shared = false, byCharacte
       }
     }
   }
-  const selected = [...groups.values()].filter(group => {
-    if (!shared) return true
-    const labels = new Set([...group.buckets.values()].map(bucket => bucket.tradition))
-    return labels.has('nom') && labels.has('zhuang')
-  })
+  const selected = []
+  for (const group of groups.values()) {
+    if (comparison === 'shared-chars') {
+      const narrowed = sharedCharacters(group)
+      if (narrowed) selected.push(narrowed)
+    } else {
+      if (comparison === 'shared') {
+        const labels = new Set([...group.buckets.values()].map(bucket => bucket.tradition))
+        if (!labels.has('nom') || !labels.has('zhuang')) continue
+      }
+      selected.push(group)
+    }
+  }
   return {
     count:new Set(selected.flatMap(group => [...group.ids])).size,
     series:selected.sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
