@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fetchOnce, sha256 } from '../lib.mjs'
 import { isHan } from '../../src/fold.js'
 
-import { revision, ROLE_SOURCE, readingLanguages } from '../../src/role-source.js'
+import { revision, ROLE_SOURCE, readingLanguages, binaryParts } from '../../src/role-source.js'
 
 /** @typedef {{type:string, semantic?:string, phonetic?:string}} Analysis */
 /** @typedef {Map<string,Map<string,string>>} Fields */
@@ -112,8 +112,8 @@ export function componentPairs(fields, descriptions, analyses) {
     /** @type {Pair[]} */
     const fallback = []
     for (const {text:ids} of rows) {
-      const [op,a,b,...extra] = [...ids]
-      if (extra.length || !'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿼⿽'.includes(op) || !a || !b || a === b || a === char || b === char || !isHan(a) || !isHan(b)) continue
+      const [a,b] = binaryParts(ids)
+      if (!a || a === char || b === char) continue
       for (const [semantic,phonetic] of [[a,b],[b,a]]) {
         if (analysis?.semantic && analysis.semantic !== semantic || analysis?.phonetic && analysis.phonetic !== phonetic) continue
         const forms = rs?.get(semantic)?.split(/\s+/).filter(v => v.endsWith('.0')) ?? []

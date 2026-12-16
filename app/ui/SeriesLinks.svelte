@@ -3,7 +3,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { seriesLinks } from '../lib/series-links.js'
   import { seriesQuery } from '../lib/series.js'
-  import { link, route, setQuery } from '../lib/route.svelte.js'
+  import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { rccEntryUrl } from '../lib/rcc.js'
 
@@ -15,13 +15,6 @@
   const visible = $derived(links.slice(0,limit))
   $effect(() => { void links; limit = 6 })
   $effect(() => { void loadGlyphs(visible.flatMap(row => [row.first,row.second])) })
-
-  /** @param {MouseEvent} event @param {() => void} action */
-  function follow(event, action) {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    action()
-  }
 </script>
 
 {#snippet component(part = '', count = 0)}

@@ -21,7 +21,7 @@ export function scratch(name) {
 /**
  * @typedef {{ name: string, url: string, licence: string, attribution?: string, version?: string, note?: string }} Source
  * @typedef {'shape' | 'reading' | 'extended' | 'historical' | 'direct' | 'index' | 'encoding'} Family
- * @typedef {{ id: string, family: Family, names: Names, source: Source, about?: string, keys?: string, tone?: 'pinyin', entries: Iterable<[string, string]> }} Method
+ * @typedef {{ id: string, family: Family, names: Names, source: Source, about?: string, keys?: string, tone?: 'pinyin', entries: Iterable<[string, string]>, formReadings?: Map<string, Set<string>> }} Method
  */
 
 /** Download once, into cache/, under its own name; a digest pins what was fetched. @param {string} url @param {string} [as] @returns {Promise<string>} the local path */

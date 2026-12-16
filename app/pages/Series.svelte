@@ -1,7 +1,7 @@
 <script>
   import { untrack } from 'svelte'
   import { t, nameOf } from '../lib/i18n.svelte.js'
-  import { route, setQuery, link } from '../lib/route.svelte.js'
+  import { follow, route, setQuery, link } from '../lib/route.svelte.js'
   import { choose, showRecord } from '../lib/ui.svelte.js'
   import { loadRoleRows, loadMethods } from '../lib/data.js'
   import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
@@ -123,6 +123,8 @@
             <span class="check" aria-hidden="true"></span>{traditionLabel(key)}
           </button>
         {/each}
+        <a class="ui-button" data-size="sm" href={link('series',{q:'bouyei forms',c:route.c})}
+          onclick={event => follow(event, () => setQuery('bouyei forms',{push:true,reset:true}))}>{t('series.forms')}</a>
       </div>
     </div>
     {#if filters.traditions.length >= 2}

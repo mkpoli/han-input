@@ -1,5 +1,6 @@
 // Builds app/public/data from the pinned sources in cache/.
 //   roles.tsv.gz     character, semantic part, phonetic part, evidence, IDS, language, readings, optional local matches
+//   <id>-forms.tsv.gz  source form outside the character index, then one reading per column
 //   s/<id>.tsv.gz    one method: code, tab, its characters
 //   c/<bucket>.gz    every code of every method, by its first two folded characters
 //   x/<plane>.gz     every code of every character, by code point: character, method, then one code per column
@@ -95,6 +96,10 @@ for (const method of methods) {
   const lines = [...table].map(([code, set]) => [code, [...set].join('')])
   lines.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   writeFileSync(join(OUT, 's', `${method.id}.tsv.gz`), gz(lines.map(line => line.join('\t')).join('\n')))
+  if (method.formReadings) {
+    const forms = [...method.formReadings].map(([form, codes]) => [form, ...codes].join('\t'))
+    writeFileSync(join(OUT, `${method.id}-forms.tsv.gz`), gz(forms.join('\n')))
+  }
   const covered = new Set()
   /** @type {Map<string, string[]>} */
   const perChar = new Map()
