@@ -13,6 +13,7 @@ describe('page metadata', () => {
     expect(pageMetadata('')).toEqual({ title: 'find.seoTitle', description: 'find.seo' })
     expect(pageMetadata('methods')).toEqual({ title: 'methods.title', description: 'methods.seo' })
     expect(pageMetadata('readings')).toEqual({ title: 'readings.title', description: 'readings.seo' })
+    expect(pageMetadata('series')).toEqual({ title: 'roles.series', description: 'series.seo' })
     expect(pageMetadata('rhymes')).toEqual({ title: 'rhymes.title', description: 'rhymes.seo' })
     expect(pageMetadata('dictionaries')).toEqual({ title: 'dictionaries.title', description: 'dictionaries.seo' })
     expect(pageMetadata('traditions')).toEqual({ title: 'traditions.title', description: 'traditions.proposalNote' })
@@ -35,7 +36,7 @@ describe('page metadata', () => {
 
 describe('catalogues', () => {
   test('holds every title and description key in every language', () => {
-    for (const page of ['', 'methods', 'readings', 'rhymes', 'dictionaries', 'traditions', 'seal', 'radicals', 'dialects', 'hun', 'convert', 'composition', 'about', 'notfound', 'm', 'v']) {
+    for (const page of ['', 'methods', 'readings', 'series', 'rhymes', 'dictionaries', 'traditions', 'seal', 'radicals', 'dialects', 'hun', 'convert', 'composition', 'about', 'notfound', 'm', 'v']) {
       const { title, description } = pageMetadata(page)
       for (const [locale, catalogue] of Object.entries(CATALOGUES)) {
         expect(title in catalogue, `${locale} ${title}`).toBe(true)
