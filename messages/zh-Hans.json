@@ -425,6 +425,7 @@
   "series.inferenceNote": "排除依壮字或喃字读音表推定的构形，仍显示表中读音。",
   "series.reset": "重置筛选条件",
   "series.groups": "声旁",
+  "series.evidence": "证据",
   "series.first": "一级声符",
   "series.second": "二级声符",
   "series.links": "在「𤑞 → 蓮 → 連」中，蓮是𤑞的声符，連是蓮的声符。筛选条件适用于系列中的字。点击证据栏可查看一级声符的构形分析。",
