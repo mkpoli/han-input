@@ -29,6 +29,7 @@ export function traditionLabel(key) {
     case 'zhuang': return t('series.zhuang')
     case 'nom': return t('series.nom')
     case 'bouyei': return t('series.bouyei')
+    case 'ja-kun': return t('series.jaKun')
   }
 }
 

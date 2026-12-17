@@ -228,6 +228,7 @@ and unencoded forms by catalogue record, preserving the readings of each traditi
 | Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
 | Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16), Wiktionary (vi) | nom |
 | Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16) | 布依字, 布依方塊字, bouyei |
+| Japanese kun | [Unihan 18.0 `kJapaneseKun`](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (`japanese-kun`, 5,171 readings over 11,296 characters) | 日本, kokuji, 假名聲旁字 |
 
 The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
 The index strips trailing dot-number suffixes from the source codes.
@@ -262,3 +263,9 @@ In the [Sawndip and Bouyei series for 黑](https://han.mkpo.li/series?q=zhuang+b
 readings belonging to the *ndaem* series (derived from the native semantic reading of 黑 "black": Zhuang *ndaem* on 䆀, 𣘸, 𨶯, 𮤸, 𱗻 and 㩏; checked-coda *ndaep* "extinguish" on 嘿; Bouyei *ndaml* on 䆀)
 are separated into a semantic-reading (訓讀) layer bucket, distinct from Sino-Zhuang *hwk* (𩻤) and other readings
 (NGWU YOH, personal communication, 2026-12-17; attested in DracoLoong’s Sawndip table, English Wiktionary, 字統網 G布依, and 蒙元耀・韋如柱, 《古壯字大字典》, 2024, p. 260).
+
+In the [Japanese kun view](https://han.mkpo.li/series?q=ja-kun), readings that match a phonetic component’s own
+Unihan `kJapaneseKun` reading (such as 柾 *masa* under 正 *masa*, or 喰 *kuu* under 食 *kuu*) are separated into the
+semantic-reading (訓讀) layer bucket while preserving explicit catalogue layers
+(NGWU YOH, personal communication, 2026-12-17; [@JUMANJIKYO](https://x.com/JUMANJIKYO/status/1354469092862746624), 2021-01-27,
+and [@JUMANJIKYO](https://x.com/JUMANJIKYO/status/1760671405069480339), 2024-02-22).

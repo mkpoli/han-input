@@ -1,11 +1,14 @@
 import { isHan } from '../../src/fold.js'
-import { tables, languages, readingLanguages, traditions } from '../../src/role-source.js'
+import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
 const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
-export { tables, traditions }
+export const tables = { ...roleTables, 'ja-kun': ['japanese-kun'] }
+export const languages = { ...roleLanguages, 'ja-kun': 'ja' }
+export const traditions = /** @type {const} */ ([...roleTraditions, 'ja-kun'])
+const seriesTags = { ...traditionTags, 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
@@ -84,12 +87,13 @@ export function seriesEntries(entries, filters, readings) {
       const doculect = languages[tradition]
       const values = readings[tradition]?.get(entry.mappedChar)
       if ('tags' in entry) {
-        if (!traditionTags[tradition].some(tag => entry.tags.includes(tag))) continue
+        if (!seriesTags[tradition].some(tag => entry.tags.includes(tag))) continue
         // Both labels occur in catalogue claims. Keep the original claim on the card.
         const recorded = entry.readings.flatMap(r => {
-          if (r.doculect === doculect) return [r]
-          if (tradition === 'bouyei' && r.doculect === '布依語') return [{...r,doculect}]
-          return []
+          const match = r.doculect === doculect
+            || (tradition === 'bouyei' && r.doculect === '布依語')
+            || (tradition === 'ja-kun' && (r.doculect === 'ja-kun' || r.doculect === '日語'))
+          return match ? [{...r, doculect}] : []
         })
         if (recorded.length || !values) {
           result.push({...entry, tradition, readings:recorded})

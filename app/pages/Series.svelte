@@ -43,6 +43,7 @@
   // Keep in-flight table loads alive while a component filter changes.
   const selection = $derived(filters.traditions.join(' '))
   const useUnicode = $derived(filters.encoding !== 'unencoded')
+  const needKun = $derived(filters.traditions.includes('ja-kun'))
   // Even an unencoded member can have an encoded phonetic component.
   const needRoles = $derived(useUnicode || !!filters.phonetic)
   $effect(() => {
@@ -67,11 +68,11 @@
   })
   $effect(() => {
     void retry
-    if (!useUnicode) return
+    if (!useUnicode && !needKun) return
     let active = true
     const selected = selection.split(' ')
     for (const key of traditions) {
-      if (!selected.includes(key)) continue
+      if (!selected.includes(key) || (!useUnicode && key !== 'ja-kun')) continue
       if (untrack(() => readings[key] && !missing[key]?.length)) continue
       traditionReadings(key).then(({index,missing:unavailable}) => {
         if (!active) return
@@ -84,11 +85,11 @@
   const relevantFailures = $derived([
     ...(catalogueFailed ? [t('rcc.name')] : []),
     ...(needRoles && unicodeFailed ? ['Unicode'] : []),
-    ...(useUnicode ? filters.traditions.flatMap(key => missing[key] ?? []).map(methodName) : []),
+    ...filters.traditions.flatMap(key => (useUnicode || key === 'ja-kun') ? missing[key] ?? [] : []).map(methodName),
   ])
   const rolesLoading = $derived(needRoles && !unicode && !unicodeFailed)
   const loading = $derived((!catalogue && !catalogueFailed) ||
-    useUnicode && (rolesLoading || filters.traditions.some(key => !readings[key])))
+    (useUnicode && rolesLoading) || filters.traditions.some(key => (useUnicode || key === 'ja-kun') && !readings[key]))
   const source = $derived([...(unicode ?? []), ...(catalogue?.entries.filter(e => e.composition?.parts.some(part => part.role === 'phonetic')) ?? [])])
   const entries = $derived(seriesEntries(source, filters, readings))
   const specialParts = $derived(specialPhonetics(entries, filters))
@@ -252,7 +253,7 @@
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} onselect={select}
+    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       {#snippet extraFilters()}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={filters.excludeTableInferences}
