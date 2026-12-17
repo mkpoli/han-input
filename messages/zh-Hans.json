@@ -450,6 +450,7 @@
   "series.inferenceNote": "排除依壮字、喃字或布依语读音表推定的构形，仍显示表中读音。",
   "series.reset": "重置筛选条件",
   "series.groups": "声旁",
+  "series.specialPhonetics": "特殊声符",
   "series.evidence": "证据",
   "series.first": "一级声符",
   "series.second": "二级声符",

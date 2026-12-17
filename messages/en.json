@@ -450,6 +450,7 @@
   "series.inferenceNote": "This filter excludes component roles inferred from Sawndip, Chữ Nôm and Bouyei reading tables. Readings remain visible.",
   "series.reset": "Reset filters",
   "series.groups": "Phonetic components",
+  "series.specialPhonetics": "Special phonetics",
   "series.evidence": "Evidence",
   "series.first": "First-level phonetic",
   "series.second": "Second-level phonetic",

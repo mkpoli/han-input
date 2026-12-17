@@ -450,6 +450,7 @@
   "series.inferenceNote": "장자, 쯔놈, 부이어 독음표에서 추정한 구성 요소의 역할을 제외하되 독음은 계속 표시합니다.",
   "series.reset": "필터 초기화",
   "series.groups": "성부",
+  "series.specialPhonetics": "특수 성부",
   "series.evidence": "근거",
   "series.first": "1차 성부",
   "series.second": "2차 성부",

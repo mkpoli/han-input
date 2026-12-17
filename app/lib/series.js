@@ -1,6 +1,7 @@
+import { isHan } from '../../src/fold.js'
 import { tables, languages, readingLanguages, traditions } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
-import { roleSearch, splitRoleQuery } from './roles.js'
+import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
 const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
@@ -99,4 +100,37 @@ export function seriesEntries(entries, filters, readings) {
     }
   }
   return result
+}
+
+/** Whether a phonetic component is non-standard or hard to enter on a standard
+ * IME: composite IDS, numbered/entity notation, non-Han symbols/digits (such as
+ * pictographic 3), or supplementary-plane Han characters (U+10000+).
+ * @param {string} part */
+export function isSpecialPhonetic(part) {
+  if (!part) return false
+  const chars = [...part]
+  if (chars.length > 1) return true
+  const cp = part.codePointAt(0) ?? 0
+  return cp > 0xFFFF || !isHan(part)
+}
+
+/** List special phonetic components present in the current filtered view,
+ * ranking non-Han, numbered and composite IDS forms ahead of supplementary-plane
+ * Han characters. Ignores filters.phonetic so the hint bar stays selectable.
+ * @param {import('./roles.js').Entry[]} entries
+ * @param {Filters} filters
+ * @returns {{part:string, count:number}[]} */
+export function specialPhonetics(entries, filters) {
+  /** @type {import('./roles.js').RoleClue[]} */
+  const clues = [{role:'phonetic', part:''}]
+  if (filters.semantic) clues.push({role:'semantic', part:filters.semantic})
+  const {series} = roleGroups(entries, clues, filters.evidence, {
+    comparison:filters.comparison, traditions:filters.traditions, byCharacter:true,
+  })
+  /** @param {string} part */
+  const tier = part => [...part].length > 1 || !isHan(part) ? 0 : 1
+  return series
+    .filter(group => isSpecialPhonetic(group.part))
+    .sort((a,b) => tier(a.part) - tier(b.part) || b.count - a.count || a.part.localeCompare(b.part, 'zh-Hant'))
+    .map(({part, count}) => ({part, count}))
 }
