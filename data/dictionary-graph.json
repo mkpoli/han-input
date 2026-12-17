@@ -257,11 +257,11 @@
     },
     {
       "id": "siku-zongmu-41",
-      "title": "《欽定四庫全書總目》卷四十一（字書之屬：干祿字書・汗簡・復古編）",
+      "title": "《欽定四庫全書總目》卷四十一（字書之屬：說文二徐本・干祿字書・汗簡・復古編）",
       "author": "永瑢・紀昀等",
       "year": 1782,
       "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7041",
-      "note": "引顏元孫《干祿字書》論隸楷與《說文》之際；記郭忠恕《汗簡》分部從《說文》之舊、徵引古文七十一家；記張有《復古編》「根據《說文解字》以辨俗體之訛……猶顏元孫《干祿字書》分正、俗、通三體之例」。"
+      "note": "記南唐徐鍇《說文繫傳》四十卷（小徐本）及宋雍熙三年（986）徐鉉等奉敕校定《說文解字》三十卷（大徐本，「音切則一以孫愐《唐韻》為定」）；並載顏元孫《干祿字書》、郭忠恕《汗簡》、張有《復古編》。"
     },
     {
       "id": "qunjing-yinbian-xu",
@@ -717,12 +717,37 @@
       "entries": 19981
     },
     {
+      "id": "shuowen-xiaoxu",
+      "title": "說文解字繫傳（小徐本）",
+      "alt": [
+        "說文繫傳",
+        "說文系傳",
+        "小徐本"
+      ],
+      "year": 974,
+      "period": "Southern Tang",
+      "family": "song-liao-jin",
+      "author": "徐鍇"
+    },
+    {
       "id": "hanjian",
       "title": "汗簡",
       "year": 977,
       "period": "Song",
       "family": "song-liao-jin",
       "author": "郭忠恕"
+    },
+    {
+      "id": "shuowen-daxu",
+      "title": "說文解字（大徐本）",
+      "alt": [
+        "大徐本說文",
+        "大徐本"
+      ],
+      "year": 986,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "徐鉉等"
     },
     {
       "id": "xilin-yinyi",
@@ -9695,6 +9720,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "shuowen-daxu",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記宋雍熙三年（986）詔徐鉉等校定《說文解字》三十卷並增「新附字」，為後世通行之大徐本。Northern Song official 986 recension of Shuowen Jiezi by Xu Xuan et al. (Da-Xu recension) with newly appended characters (Siku Zongmu 41).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-daxu",
+      "cited": "tangyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一明言徐鉉校定《說文》「音切則一以孫愐《唐韻》為定」。Supplies standard fanqie readings throughout the Da-Xu recension directly from Sun Mian's Tangyun (Siku Zongmu 41).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "shuowen-duanzhu",
       "cited": "shuowen",
       "kind": "base",
@@ -9732,6 +9773,14 @@
       "kind": "base",
       "sourceId": "qingshigao-481",
       "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-xiaoxu",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記南唐徐鍇撰《說文繫傳》四十卷（小徐本），以許慎《說文》十五篇析為《通釋》三十卷並加考證音切。Xu Kai's Southern Tang recension and 40-juan commentary on Shuowen Jiezi (Xiao-Xu recension; Siku Zongmu 41).",
       "tier": "bibliographic"
     },
     {
