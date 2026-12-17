@@ -62,6 +62,8 @@ const KNOWN_HAN_SOURCES = new Set([
   'wikidata',
   'mj-shrink-map',
   'hng-basic-data',
+  'cursive-glyphs',
+  'moe-pua',
 ])
 
 /** @param {readonly string[]} sources */
@@ -90,8 +92,9 @@ export function mergeHanVariants(base, links) {
     const linkSources = orderedHanSources(link.sources)
     const existing = byChar.get(link.target)
     if (existing) {
-      const merged = [...new Set([...(existing.sources ?? [existing.source]), ...linkSources])]
-      existing.sources = merged
+      const prev = existing.sources ?? [existing.source]
+      const extra = prev.includes('unicode') ? linkSources.filter(s => s !== 'unicode-ucd') : linkSources
+      existing.sources = [...new Set([...prev, ...extra])]
       if (!existing.note && link.note) existing.note = link.note
       continue
     }
@@ -114,11 +117,21 @@ export function mergeHanVariants(base, links) {
 export function mergeHanIdsVariants(links) {
   /** @type {IdsVariant[]} */
   const out = []
-  const seen = new Set()
+  /** @type {Map<string, IdsVariant>} */
+  const byIds = new Map()
   for (const link of links) {
-    if (link.kind !== 'ids' || !link.written || seen.has(link.target)) continue
-    seen.add(link.target)
-    out.push({ ids: link.target, sources: orderedHanSources(link.sources), ...(link.note ? { note: link.note } : {}) })
+    if (link.kind !== 'ids' || !link.written) continue
+    const linkSources = orderedHanSources(link.sources)
+    const existing = byIds.get(link.target)
+    if (existing) {
+      existing.sources = orderedHanSources([...existing.sources, ...linkSources])
+      if (!existing.note && link.note) existing.note = link.note
+      continue
+    }
+    /** @type {IdsVariant} */
+    const row = { ids: link.target, sources: linkSources, ...(link.note ? { note: link.note } : {}) }
+    byIds.set(link.target, row)
+    out.push(row)
   }
   return out
 }

@@ -27,6 +27,18 @@ describe('han-variants integration in han-input', () => {
     expect(shuVar?.note).toContain('A00474-002')
     const idsVars = mergeHanIdsVariants(links)
     expect(idsVars.some(row => row.ids === '⿰尗刂')).toBe(true)
+    // Duplicate IDS links merge sources and notes instead of dropping subsequent entries
+    const mergedIds = mergeHanIdsVariants([
+      { target: '⿰尗刂', kind: 'ids', written: true, widens: true, simplified: false, relations: [], sources: ['glyphwiki'] },
+      { target: '⿰尗刂', kind: 'ids', written: true, widens: true, simplified: false, relations: [], sources: ['rcc'], note: 'R+1234' },
+    ])
+    expect(mergedIds).toEqual([{ ids: '⿰尗刂', sources: ['rcc', 'glyphwiki'], note: 'R+1234' }])
+    // Compatibility base rows with source='unicode' do not duplicate 'unicode-ucd'
+    const deduped = mergeHanVariants(
+      [{ char: '豈', relation: 'compatibility', source: 'unicode' }],
+      [{ target: '豈', kind: 'char', written: true, widens: true, simplified: false, relations: [], sources: ['unicode-ucd', 'cjkvi-variants'] }],
+    )
+    expect(deduped[0].sources).toEqual(['unicode', 'cjkvi-variants'])
   })
 
   test('preserves existing IWDS/Unicode rows and surfaces RCC variants without duplicate characters', async () => {

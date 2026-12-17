@@ -419,6 +419,8 @@
   "variant.source.wikidata": "Wikidata",
   "variant.source.mj-shrink-map": "MJ縮退マップ",
   "variant.source.hng-basic-data": "HNG",
+  "variant.source.cursive-glyphs": "草書字形データ",
+  "variant.source.moe-pua": "台湾教育部外字",
   "variant.source.han-variants": "han-variants",
   "series.seo": "構成要素、文字体系、文字コード、典拠ごとに諧声系列を調べ、壮字、チュノム、ブイ語の読みを比較できます。",
   "series.zhuang": "壮字",

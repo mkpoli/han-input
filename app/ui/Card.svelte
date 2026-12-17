@@ -165,11 +165,11 @@
       return found
     }).catch(() => [])
     const hanLinksReq = loadHanVariants(at)
+    hanLinksReq.then(hanLinks => {
+      if (at === char) idsVariants = mergeHanIdsVariants(hanLinks)
+    }).catch(() => {})
     Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), hanLinksReq]).then(([found, hanLinks]) => {
-      if (at === char) {
-        variants = mergeHanVariants(characterVariants(at, found), hanLinks)
-        idsVariants = mergeHanIdsVariants(hanLinks)
-      }
+      if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
     }).catch(() => {})
     Promise.all([writingsReq, hanLinksReq]).then(([found, hanLinks]) => {
       if (at !== char || !found.length) return
