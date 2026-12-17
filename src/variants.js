@@ -64,6 +64,9 @@ const KNOWN_HAN_SOURCES = new Set([
   'hng-basic-data',
   'chd',
   'xinhua12',
+  'mcpdict',
+  'hdic',
+  'kip-sutian',
   'cursive-glyphs',
   'moe-pua',
 ])

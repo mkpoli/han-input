@@ -6,7 +6,7 @@
       "name": "han-input",
       "dependencies": {
         "han-compose": "github:mkpoli/han-compose#3cd0e728b4490b4e9129f628edeb1ebf0fa14e63",
-        "han-variants": "github:mkpoli/han-variants#fe83a044f5d4357f5ac7ca11fb231cda56c3e755",
+        "han-variants": "github:mkpoli/han-variants#9e03c3227696202ab926aad33eb042b210f04015",
       },
       "devDependencies": {
         "@cloudflare/workers-types": "5.20260819.1",
@@ -285,7 +285,7 @@
 
     "han-compose": ["han-compose@github:mkpoli/han-compose#3cd0e72", { "dependencies": { "clipper-lib": "6.4.2", "d3-contour": "4.0.2" } }, "mkpoli-han-compose-3cd0e72", "sha512-P2pXhuSXmj/PTiW6BMqhXa17a6LBA1Jz+4xyk07Rf3KFe5mERuSguYUmA7iofrYAeFlB8+SqS7CyHtEpwRoODw=="],
 
-    "han-variants": ["han-variants@github:mkpoli/han-variants#fe83a04", {}, "mkpoli-han-variants-fe83a04", "sha512-6f1TZUOr4rPwfx8hhWjk7XJ8w4Tk3tfFbmbVxK4v0aOfnZl6oRH5U4l2fkDhVJAfRNGpvxWTgYWDb4mvgDO7ug=="],
+    "han-variants": ["han-variants@github:mkpoli/han-variants#9e03c32", {}, "mkpoli-han-variants-9e03c32", "sha512-bGqxsteevZzjK07zXa2+PzWj91bK/qLDnpQv7v/V+kDrKbSAaBP76V38CPo3k1thIP+QhujzZMwqR+g69Saa4A=="],
 
     "ignore": ["ignore@7.0.14", "", {}, "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ=="],
 
