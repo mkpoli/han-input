@@ -25,7 +25,7 @@
   }
   loadGraph()
 
-  let view = $state(/** @type {GraphView} */ ('corpus'))
+  let view = $state(/** @type {GraphView} */ ('backbone'))
   let search = $state('')
   let traceInput = $state('')
   let focusOnly = $state(false)
@@ -76,6 +76,14 @@
   const viewBookIds = $derived.by(() => {
     if (!graph) return new Set()
     return new Set(filterGraph(graph, { view }).books.map(book => book.id))
+  })
+
+  const viewCounts = $derived.by(() => {
+    const g = graph
+    if (!g) return null
+    return /** @type {Record<GraphView, number>} */ (
+      Object.fromEntries(VIEWS.map(item => [item, filterGraph(g, { view: item }).books.length]))
+    )
   })
 
   const selectedInView = $derived(Boolean(selectedId && viewBookIds.has(selectedId)))
@@ -307,8 +315,14 @@
           aria-pressed={view === item}
           class="tab"
           class:on={view === item}
+          title={t(`dictionaries.viewTip.${item}`)}
           onclick={() => pickView(item)}
-        >{t(`dictionaries.view.${item}`)}</button>
+        >
+          <span>{t(`dictionaries.view.${item}`)}</span>
+          {#if viewCounts}
+            <span class="tab-count">{viewCounts[item]}</span>
+          {/if}
+        </button>
       {/each}
     </div>
     <div class="controls">
@@ -380,7 +394,7 @@
           <g class="col-guides" aria-hidden="true">
             {#each layout.columns as col (col.col)}
               {#if col.col > 0}
-                <line class="col-sep" x1={col.x - 32} y1="12" x2={col.x - 32} y2={layout.height - 12} />
+                <line class="col-sep" x1={col.x - 42} y1="12" x2={col.x - 42} y2={layout.height - 12} />
               {/if}
               {#if col.minYear !== null}
                 <text class="col-label" x={col.x + col.w / 2} y="22" text-anchor="middle">{formatRange(col.minYear, col.maxYear)}</text>
@@ -604,9 +618,11 @@
   .trace-mini { min-block-size: 24px; padding-inline: var(--ui-space-sm); font-size: var(--ui-text-2xs); }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-space-md); }
   .views { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: var(--ui-radius-md); background: var(--ui-color-surface-sunken); border: 1px solid var(--ui-color-border); }
-  .tab { border: 0; background: transparent; color: var(--ui-color-ink-soft); padding: 5px 11px; border-radius: var(--ui-radius-sm); font-size: var(--ui-text-sm); cursor: pointer; transition: background-color var(--ui-duration-fast) var(--ui-ease), color var(--ui-duration-fast) var(--ui-ease); }
+  .tab { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--ui-color-ink-soft); padding: 5px 11px; border-radius: var(--ui-radius-sm); font-size: var(--ui-text-sm); cursor: pointer; transition: background-color var(--ui-duration-fast) var(--ui-ease), color var(--ui-duration-fast) var(--ui-ease); }
   .tab:hover { color: var(--ui-color-ink); background: var(--ui-color-surface-hover); }
   .tab.on { background: var(--ui-color-surface); color: var(--ui-color-ink); font-weight: var(--ui-weight-semibold); box-shadow: var(--ui-shadow-1); }
+  .tab-count { font-size: var(--ui-text-2xs); font-variant-numeric: tabular-nums; font-weight: var(--ui-weight-normal); color: var(--ui-color-ink-muted); padding: 1px 5px; border-radius: 999px; background: var(--ui-color-surface-sunken); }
+  .tab.on .tab-count { color: var(--ui-color-ink-soft); }
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-sm); }
   .search { inline-size: 200px; min-block-size: var(--ui-control-h-sm); }
   .stat { font-size: var(--ui-text-xs); }
