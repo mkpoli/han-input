@@ -9,7 +9,8 @@
   import { applySeo, localeOf } from './lib/seo.js'
   import { ui, applyTheme, closeRecord, hideSheet } from './lib/ui.svelte.js'
   import { toast } from './lib/clip.svelte.js'
-  import { t } from './lib/i18n.svelte.js'
+  import { i18n, t } from './lib/i18n.svelte.js'
+  import { COMMUNITY_LABEL, communityUrl } from './lib/community.js'
   import Writing from './ui/Writing.svelte'
   import SettingsRows from './ui/SettingsRows.svelte'
   import Card from './ui/Card.svelte'
@@ -211,6 +212,11 @@
     {:else if route.page === 'notfound'}<NotFound />
     {:else if route.page === 'composition'}<Composition />
     {:else}<About />{/if}
+    {#if route.page !== 'notfound'}
+      <footer class="foot ui-hint">
+        <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a>
+      </footer>
+    {/if}
   </main>
 
   <aside class="card" class:in-sheet={mobile} bind:this={card} onfocusin={() => requestAnimationFrame(keepFocusVisible)} style:scroll-padding-block-start={mobile ? `calc(${sheetHeaderHeight}px + 4px)` : undefined} style:scroll-padding-block-end={mobile ? `calc(${sheetStatusHeight}px + 4px)` : undefined} style:padding-block-end={mobile ? `${sheetStatusHeight}px` : undefined} aria-label={t('card.label')}>
@@ -243,6 +249,8 @@
   .gear:hover{color:var(--p-rail-ink);background:var(--p-rail-active)}
   .pop{position:absolute;inset-inline-start:calc(100% + var(--ui-space-sm));inset-block-end:0;z-index:var(--ui-z-menu);inline-size:320px;padding:var(--ui-space-2xs) var(--ui-space-lg);color:var(--ui-color-ink)}
   .finder{grid-column:2;grid-row:1;min-inline-size:0;overflow:auto;padding:var(--ui-space-3xl) clamp(var(--ui-space-xl),4vw,72px) var(--ui-space-3xl)}
+  .foot{margin-top:var(--ui-space-4xl);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-soft)}
+  .foot a{color:inherit;text-underline-offset:2px}
   .card{grid-column:3;grid-row:1;overflow:auto;background:var(--ui-color-surface);border-inline-start:1px solid var(--ui-color-border);overscroll-behavior:contain}
   .back{position:sticky;top:0;z-index:1;padding:var(--ui-space-sm);background:var(--ui-color-surface)}
   .sheet-status{position:fixed;inset-block-end:0;inset-inline:0;overflow-wrap:anywhere;background:var(--ui-color-surface)}
