@@ -466,6 +466,7 @@
   "roles.listed": "Explicit",
   "roles.all": "All",
   "roles.layer": "Reading layer",
+  "roles.semanticReading": "Semantic reading",
   "roles.rhyme": "Rhyme",
   "roles.language": "Language",
   "roles.unknown": "Unspecified",

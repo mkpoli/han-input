@@ -466,6 +466,7 @@
   "roles.listed": "明示",
   "roles.all": "全部",
   "roles.layer": "讀音層次",
+  "roles.semanticReading": "訓讀",
   "roles.rhyme": "韻部",
   "roles.language": "語言",
   "roles.unknown": "未指定",

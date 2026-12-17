@@ -110,6 +110,24 @@ function sharedCharacters(group, traditions) {
   return {part:group.part,ids,buckets}
 }
 
+/** Attested semantic-reading (訓讀) series where a component supplies a native
+ * non-Sino reading as phonetic in extended sinographies.
+ * 黑 "black" -> Zhuang ndaem / ndaep, Bouyei ndaml.
+ * @type {ReadonlyMap<string, ReadonlyMap<string, RegExp>>} */
+const semanticReadingSeries = new Map([
+  ['黑', new Map([
+    ['za', /^ndae(?:m[zjxhq]?|p)$/u],
+    ['pcc', /^ndam[lzxsctqh]?$/u],
+  ])],
+])
+
+/** @param {string} part @param {string} language @param {string} value */
+export function semanticReadingLayer(part, language, value) {
+  const normalized = language === '布依語' ? 'pcc' : language
+  const pattern = semanticReadingSeries.get(part)?.get(normalized)
+  return pattern?.test(value) ? 'semantic-reading' : ''
+}
+
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
@@ -139,7 +157,7 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
       const readings = clues[0].role === 'phonetic' && entry.readings.length ? entry.readings : [null]
       for (const reading of readings) {
         const language = reading?.doculect ?? ''
-        const layer = reading?.layer ?? ''
+        const layer = reading?.layer || (reading ? semanticReadingLayer(part, language, reading.value) : '')
         const rhyme = reading?.rhyme ?? ''
         const key = JSON.stringify([entry.tradition, !!reading, language, layer, rhyme])
         let bucket = group.buckets.get(key)
