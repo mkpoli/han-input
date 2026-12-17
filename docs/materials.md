@@ -166,6 +166,8 @@ In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3
 The [reverse view for 連](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E9%80%A3) links back to 蓮.
 Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition.
 
+Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与 / 𭁈), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
+
 ## Component roles
 
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)

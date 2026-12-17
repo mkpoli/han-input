@@ -40,3 +40,25 @@ export function seriesLinks(source, entries, filters) {
   return links.sort((a,b) => Number(b.second === focus) - Number(a.second === focus) || Number(a.inferred) - Number(b.inferred)
     || b.count - a.count || a.second.localeCompare(b.second,'zh-Hant') || a.first.localeCompare(b.first,'zh-Hant'))
 }
+
+/** Find attested variant forms of the focused phonetic component that have
+ * matching members in the current filtered view, without merging series.
+ * @param {Entry[]} entries
+ * @param {import('./series.js').Filters} filters
+ * @param {Iterable<string>} targets
+ * @returns {{part:string, count:number}[]} */
+export function seriesVariantLinks(entries, filters, targets) {
+  const focus = filters.phonetic
+  if (!focus) return []
+  const allowed = new Set([...targets].filter(part => part && part !== focus))
+  if (!allowed.size) return []
+  const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && allowed.has(p.part)))
+  if (!candidates.length) return []
+  /** @type {import('./roles.js').RoleClue[]} */
+  const clues = [{role:'phonetic', part:''}]
+  if (filters.semantic) clues.push({role:'semantic', part:filters.semantic})
+  const {series} = roleGroups(candidates, clues, filters.evidence, {...filters, byCharacter:true})
+  return series
+    .filter(group => allowed.has(group.part))
+    .map(({part, count}) => ({part, count}))
+}

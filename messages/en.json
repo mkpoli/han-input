@@ -451,6 +451,7 @@
   "series.reset": "Reset filters",
   "series.groups": "Phonetic components",
   "series.specialPhonetics": "Special phonetics",
+  "series.variantPhonetics": "Variant phonetics",
   "series.evidence": "Evidence",
   "series.first": "First-level phonetic",
   "series.second": "Second-level phonetic",

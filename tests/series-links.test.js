@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { unicodeCandidates } from '../app/lib/roles.js'
-import { seriesLinks } from '../app/lib/series-links.js'
+import { seriesLinks, seriesVariantLinks } from '../app/lib/series-links.js'
 import { seriesFilters, seriesEntries, indexReadings } from '../app/lib/series.js'
 
 const source = unicodeCandidates([
@@ -67,4 +67,26 @@ test('excluding reading-table inferences applies to both directions of a phoneti
     expect(links('all no-table-inference 聲旁:'+part,rows)).toEqual([])
   }
   expect(links('zhuang no-table-inference 聲旁:蓮')).toEqual(chain)
+})
+
+test('links attested variant phonetic components that have matching series members', () => {
+  const rows = unicodeCandidates([
+    ['鑼','釒','羅','makemeahanzi','⿰釒羅','cmn','luó'],
+    ['锣','钅','罗','makemeahanzi','⿰钅罗','cmn','luó'],
+    ['箩','𥫗','罗','makemeahanzi','⿱𥫗罗','cmn','luó'],
+    ['𱀀','口','𭁈','sawndip','⿰口𭁈','za','yij','yij'],
+    ['嶼','山','與','makemeahanzi','⿰山與','cmn','yǔ'],
+  ],[])
+  const tables = {
+    zhuang:indexReadings([{code:'loz',chars:['鑼','锣','箩']},{code:'yij',chars:['𱀀','嶼']}]),
+  }
+  const run = (q, targets) => {
+    const filters = seriesFilters(q)
+    return seriesVariantLinks(seriesEntries(rows, filters, tables), filters, targets)
+  }
+  expect(run('zhuang 聲旁:羅', ['羅','罗','邏'])).toEqual([{part:'罗', count:2}])
+  expect(run('zhuang 聲旁:羅 形旁:钅', ['罗'])).toEqual([{part:'罗', count:1}])
+  expect(run('zhuang 聲旁:與', ['与','𭁈'])).toEqual([{part:'𭁈', count:1}])
+  expect(run('zhuang listed 聲旁:與', ['与','𭁈'])).toEqual([])
+  expect(run('zhuang', ['罗'])).toEqual([])
 })

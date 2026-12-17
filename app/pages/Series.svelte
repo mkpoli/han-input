@@ -3,7 +3,9 @@
   import { t, nameOf } from '../lib/i18n.svelte.js'
   import { follow, route, setQuery, link } from '../lib/route.svelte.js'
   import { choose, showRecord } from '../lib/ui.svelte.js'
-  import { loadRoleRows, loadMethods } from '../lib/data.js'
+  import { loadHanVariants, loadMethods, loadRoleRows, loadVariants } from '../lib/data.js'
+  import { characterVariants } from '../../src/variants.js'
+  import { seriesVariantLinks } from '../lib/series-links.js'
   import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { unicodeCandidates } from '../lib/roles.js'
@@ -101,6 +103,30 @@
   })
   $effect(() => { void specialParts; specialLimit = 12 })
   $effect(() => { void loadGlyphs(visibleSpecial.flatMap(item => [...item.part])) })
+  let variantTargets = $state.raw(/** @type {string[]} */ ([]))
+  $effect(() => {
+    const focus = filters.phonetic
+    variantTargets = []
+    if (!focus || [...focus].length !== 1) return
+    let active = true
+    Promise.all([
+      loadHanVariants(focus).catch(() => []),
+      loadVariants('low').catch(() => null),
+    ]).then(([links, iwds]) => {
+      if (!active) return
+      /** @type {Set<string>} */
+      const set = new Set()
+      for (const item of links) if (item.target && item.target !== focus) set.add(item.target)
+      if (iwds) {
+        for (const row of characterVariants(focus, iwds)) if (row.char && row.char !== focus) set.add(row.char)
+        for (const row of iwds.component[focus] ?? []) if (row.component && row.component !== focus) set.add(row.component)
+      }
+      variantTargets = [...set]
+    })
+    return () => { active = false }
+  })
+  const variantLinks = $derived(seriesVariantLinks(entries, filters, variantTargets))
+  $effect(() => { void loadGlyphs(variantLinks.flatMap(item => [...item.part])) })
 
   /** @param {Partial<Filters>} change @param {boolean} [push] */
   function update(change, push = true) {
@@ -189,6 +215,20 @@
     {/if}
     {#if filters.phonetic && !loading && !rolesLoading}
       <SeriesLinks {source} {entries} {filters} />
+      {#if variantLinks.length}
+        <div class="row" role="group" aria-label={t('series.variantPhonetics')}>
+          <span class="ui-label">{t('series.variantPhonetics')}</span>
+          <div class="ui-chip-row">
+            {#each variantLinks as item (item.part)}
+              {@const q = seriesQuery({...filters, phonetic: item.part})}
+              <a class="ui-chip" href={link('series', {q, c: route.c})}
+                onclick={event => follow(event, () => setQuery(q, {push: true, reset: true}))}>
+                <span class="ui-script" lang="und-Hani">{item.part}</span> <span class="ui-count">{item.count}</span>
+              </a>
+            {/each}
+          </div>
+        </div>
+      {/if}
     {/if}
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
@@ -235,5 +275,6 @@
   input[type=search]{width:100%;min-width:0}
   summary{cursor:pointer}
   details a{margin-right:var(--ui-space-sm)}
+  a.ui-chip{text-decoration:none}
   @media(max-width:650px){.row{grid-template-columns:1fr}}
 </style>
