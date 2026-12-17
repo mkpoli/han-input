@@ -33,25 +33,25 @@
   <div class="links">
     <table class="chain">
       <thead><tr>
-        <th class="ui-label" scope="col">{t('series.first')}</th>
-        <th class="ui-label" scope="col">{t('series.evidence')}</th>
         <th class="ui-label" scope="col">{t('series.second')}</th>
+        <th class="ui-label" scope="col">{t('series.evidence')}</th>
+        <th class="ui-label" scope="col">{t('series.first')}</th>
       </tr></thead>
       <tbody>
         {#each visible as row}
           {@const label = row.inferred ? t('roles.inferred') : t('roles.listed')}
           <tr>
-            <td>{@render component(row.first,row.count)}</td>
+            <td>{@render component(row.second,row.count)}</td>
             <td>
               {#if typeof row.sourceId === 'number'}
                 <a class="edge" class:inferred={row.inferred} href={rccEntryUrl(row.sourceId,i18n.locale)}>{label}</a>
               {:else}
-                <a class="edge" class:inferred={row.inferred} href={link('series',{q:route.q,c:row.first,p:route.p})}
-                  onclick={event => follow(event, () => choose(row.first))}>{label}</a>
+                <a class="edge" class:inferred={row.inferred} href={link('series',{q:route.q,c:row.second,p:route.p})}
+                  onclick={event => follow(event, () => choose(row.second))}>{label}</a>
               {/if}
               <span aria-hidden="true">→</span>
             </td>
-            <td>{@render component(row.second)}</td>
+            <td>{@render component(row.first)}</td>
           </tr>
         {/each}
       </tbody>
