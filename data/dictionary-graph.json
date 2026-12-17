@@ -360,6 +360,14 @@
       "note": "大修館書店（1955–1960）刊行諸橋轍次《大漢和辞典》，依《康熙字典》二百一十四部首收親字約五萬字並引《說文解字》等古今字書；臺北中國文化研究所（1962–1968）《中文大辭典》即參考《大漢和辞典》與《康熙字典》編纂。"
     },
     {
+      "id": "joseon-lexica-bib",
+      "title": "朝鮮王朝韻書與玉篇系書目考述（東國正韻・韻會玉篇・奎章全韻・全韻玉篇）",
+      "author": "韓國民族文化大百科事典",
+      "year": 1796,
+      "url": "https://encykorea.aks.ac.kr/Article/E0016278",
+      "note": "朝鮮世宗三十年（1448）申叔舟等奉命參照《洪武正韻》《古今韻會舉要》頒行《東國正韻》；中宗三十一年（1536）崔世珍據《古今韻會舉要》編《韻會玉篇》為部首檢字索引；正祖二十年（1796）奎章閣奉敕編刊《奎章全韻》及其二百一十四部首配套字典《全韻玉篇》。"
+    },
+    {
       "id": "zhzh-shuoming",
       "title": "《中華字海》編寫說明",
       "author": "冷玉龍・韋一心",
@@ -1018,6 +1026,14 @@
       "author": "蘭茂"
     },
     {
+      "id": "dongguk-jeongun",
+      "title": "東國正韻",
+      "year": 1448,
+      "period": "Joseon",
+      "family": "ming-qing",
+      "author": "申叔舟等"
+    },
+    {
       "id": "wagokuhen",
       "title": "倭玉篇",
       "alt": [
@@ -1035,6 +1051,14 @@
       "period": "Ming",
       "family": "ming-qing",
       "author": "釋真空"
+    },
+    {
+      "id": "unhoe-okpyeon",
+      "title": "韻會玉篇",
+      "year": 1536,
+      "period": "Joseon",
+      "family": "ming-qing",
+      "author": "崔世珍"
     },
     {
       "id": "haipian-tradition",
@@ -1476,6 +1500,22 @@
       "period": "Qing",
       "family": "ming-qing",
       "author": "王念孫"
+    },
+    {
+      "id": "gyujang-jeonun",
+      "title": "奎章全韻",
+      "year": 1796,
+      "period": "Joseon",
+      "family": "ming-qing",
+      "author": "李德懋等"
+    },
+    {
+      "id": "jeonun-okpyeon",
+      "title": "全韻玉篇",
+      "year": 1796,
+      "period": "Joseon",
+      "family": "ming-qing",
+      "author": "李德懋等"
     },
     {
       "id": "shuowen-yizheng",
@@ -8659,6 +8699,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "dongguk-jeongun",
+      "cited": "hongwu-zhengyun",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮世宗三十年（1448）申叔舟等奉敕頒行，效法明代《洪武正韻》規範正音之體例以訓民正音標定朝鮮標準漢字音。Joseon royal standard rhyme dictionary (1448) modeled on the prescriptive framework of Ming Hongwu Zhengyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "dongguk-jeongun",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "收字與音韻分析廣泛參據元代《古今韻會舉要》。Draws headwords and phonological structure from Yuan Gujin Yunhui Juyao.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "erya-yishu",
       "cited": "erya",
       "kind": "base",
@@ -8776,6 +8832,22 @@
       "kind": "base",
       "sourceId": "tshet-uinh",
       "note": "Direct Song expansion of Sun Mian's Tangyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "gyujang-jeonun",
+      "cited": "hongwu-zhengyun",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮正祖二十年（1796）奎章閣奉敕編刊，參校明《洪武正韻》與東國漢字音成官定韻書。Royal Joseon rhyme book (1796) reconciling Korean Sino-Korean readings with Ming Hongwu Zhengyun.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "gyujang-jeonun",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "韻部與音切亦參據《古今韻會舉要》。Draws rhyme organization and readings from Gujin Yunhui Juyao.",
       "tier": "bibliographic"
     },
     {
@@ -9513,6 +9585,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "jeonun-okpyeon",
+      "cited": "gyujang-jeonun",
+      "kind": "base",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮正祖朝與《奎章全韻》配套編纂之部首字典，以便檢索《奎章全韻》所收漢字音義。Companion radical dictionary to Gyujang Jeonun, indexing its headwords and readings.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jeonun-okpyeon",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "採用《康熙字典》二百一十四部首編排字頭。Adopts the 214-radical system of the Kangxi Dictionary.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "jiujing-ziyang",
       "cited": "wujing-wenzi",
       "kind": "base",
@@ -9881,6 +9969,14 @@
       "kind": "base",
       "sourceId": "tangyun-xu",
       "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "unhoe-okpyeon",
+      "cited": "yunhui",
+      "kind": "base",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮中宗三十一年（1536）崔世珍撰，為元《古今韻會舉要》編製之部首檢字索引（玉篇）。Choe Sejin's 1536 radical index enabling lookup of characters in Gujin Yunhui Juyao.",
       "tier": "bibliographic"
     },
     {

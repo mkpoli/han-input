@@ -227,6 +227,17 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'dai-kanwa' && edge.cited === 'kangxi' && edge.kind === 'base' && edge.sourceId === 'daikanwa-bib')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'zhongwen-dacidian' && edge.cited === 'dai-kanwa' && edge.kind === 'base' && edge.sourceId === 'daikanwa-bib')).toBe(true)
 
+    // Joseon Korean Sinosphere lexica (Dongguk Jeongun 1448, Unhoe Okpyeon 1536, Gyujang Jeonun & Jeonun Okpyeon 1796).
+    expect(graph.sources.some(source => source.id === 'joseon-lexica-bib')).toBe(true)
+    expect(graph.books.some(book => book.id === 'dongguk-jeongun' && book.year === 1448 && book.author === '申叔舟等')).toBe(true)
+    expect(graph.books.some(book => book.id === 'unhoe-okpyeon' && book.year === 1536 && book.author === '崔世珍')).toBe(true)
+    expect(graph.books.some(book => book.id === 'gyujang-jeonun' && book.year === 1796)).toBe(true)
+    expect(graph.books.some(book => book.id === 'jeonun-okpyeon' && book.year === 1796)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'dongguk-jeongun' && edge.cited === 'hongwu-zhengyun' && edge.kind === 'derived' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'unhoe-okpyeon' && edge.cited === 'yunhui' && edge.kind === 'base' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'gyujang-jeonun' && edge.kind === 'base' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'kangxi' && edge.kind === 'derived' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
+
     // Classical phonology gloss lineage (Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
     expect(graph.books.some(book => book.id === 'jingdian-shiwen' && book.year === 583 && book.author === '陸德明')).toBe(true)
@@ -396,6 +407,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '陆费逵' }).books.map(book => book.id)).toEqual(['zhonghua-dazidian'])
     expect(filterGraph(noEdges, { view: 'all', query: '诸桥辙次' }).books.map(book => book.id)).toEqual(['dai-kanwa'])
     expect(filterGraph(noEdges, { view: 'all', query: '中文大辞典' }).books.map(book => book.id)).toEqual(['zhongwen-dacidian'])
+    expect(filterGraph(noEdges, { view: 'all', query: '东国正韵' }).books.map(book => book.id)).toEqual(['dongguk-jeongun'])
+    expect(filterGraph(noEdges, { view: 'all', query: '崔世珍' }).books.map(book => book.id)).toEqual(['unhoe-okpyeon'])
+    expect(filterGraph(noEdges, { view: 'all', query: '全韵玉篇' }).books.map(book => book.id)).toEqual(['jeonun-okpyeon'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])
