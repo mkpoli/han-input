@@ -238,6 +238,22 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'gyujang-jeonun' && edge.kind === 'base' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'kangxi' && edge.kind === 'derived' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
 
+    // 2026 terminus: Zihai (冷玉龍・韋一心等, Shanghai Lexicographical Publishing House, 2026) and its bibliography (pp. 6028–6037).
+    expect(graph.sources.some(source => source.id === 'zihai-2026-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'zihai-2026-bib')).toBe(true)
+    expect(graph.books.some(book => book.id === 'zihai-2026' && book.year === 2026 && book.author === '冷玉龍・韋一心等')).toBe(true)
+    const zihai2026Edges = graph.edges.filter(edge => edge.citing === 'zihai-2026')
+    expect(zihai2026Edges.length).toBeGreaterThanOrEqual(80)
+    expect(zihai2026Edges.some(edge => edge.cited === 'zhonghua-zihai' && edge.kind === 'base' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'zhonghua-dazidian' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hydzd' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'dai-kanwa' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'gz-1989' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'shuowen' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'kangxi' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hp-xiangjiao-pianhai' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'ktb' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+
     // Classical phonology gloss lineage (Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
     expect(graph.books.some(book => book.id === 'jingdian-shiwen' && book.year === 583 && book.author === '陸德明')).toBe(true)
@@ -333,8 +349,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(haipian.books.some(book => book.id === 'wuyin-pianhai')).toBe(true)
 
     const sawndip = filterGraph(graph, { view: 'sawndip' })
-    expect(sawndip.books.length).toBe(10)
-    expect(sawndip.books.every(book => book.family === 'sawndip')).toBe(true)
+    expect(sawndip.books.length).toBe(11)
+    expect(sawndip.books.some(book => book.id === 'zihai-2026')).toBe(true)
+    expect(sawndip.books.every(book => book.family === 'sawndip' || book.id === 'zihai-2026')).toBe(true)
     expect(sawndip.books.some(book => book.id === 'gz-1989')).toBe(true)
     expect(sawndip.books.some(book => book.id === 'gz-dazidian-2024')).toBe(true)
     expect(sawndip.edges.some(edge => edge.citing === 'unihan-gz' && edge.cited === 'gz-1989')).toBe(true)
@@ -410,6 +427,7 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '东国正韵' }).books.map(book => book.id)).toEqual(['dongguk-jeongun'])
     expect(filterGraph(noEdges, { view: 'all', query: '崔世珍' }).books.map(book => book.id)).toEqual(['unhoe-okpyeon'])
     expect(filterGraph(noEdges, { view: 'all', query: '全韵玉篇' }).books.map(book => book.id)).toEqual(['jeonun-okpyeon'])
+    expect(filterGraph(noEdges, { view: 'all', query: '字海（2026）' }).books.map(book => book.id)).toEqual(['zihai-2026'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])
