@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "han-compose": "github:mkpoli/han-compose#3cd0e728b4490b4e9129f628edeb1ebf0fa14e63",
-    "han-variants": "github:mkpoli/han-variants#9e03c3227696202ab926aad33eb042b210f04015"
+    "han-variants": "github:mkpoli/han-variants#226d08a230a5425f607addcd22d97c03e964eb7a"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260819.1",

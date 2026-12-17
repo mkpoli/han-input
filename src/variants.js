@@ -67,6 +67,9 @@ const KNOWN_HAN_SOURCES = new Set([
   'mcpdict',
   'hdic',
   'kip-sutian',
+  'classical-dicts',
+  'ids-input',
+  'glyph-atlas',
   'cursive-glyphs',
   'moe-pua',
 ])
