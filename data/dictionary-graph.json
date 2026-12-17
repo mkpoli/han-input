@@ -344,6 +344,22 @@
       "note": "Major historical dictionary systematically citing 說文解字, 玉篇, 廣韻, 集韻, 類篇, 龍龕手鑑, 四聲篇海, 字彙, 正字通, 字彙補, and 康熙字典."
     },
     {
+      "id": "zhonghua-dazidian-bib",
+      "title": "《中華大字典》凡例・書目考述",
+      "author": "陸費逵・歐陽溥存等",
+      "year": 1915,
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E5%A4%A7%E5%AD%97%E5%85%B8",
+      "note": "上海中華書局民國四年（1915）初版，收單字約四萬八千餘字，沿用《康熙字典》二百一十四部首並訂正《康熙字典》訛誤二千餘條，音切兼取《集韻》反切與直音。"
+    },
+    {
+      "id": "daikanwa-bib",
+      "title": "《大漢和辞典》・《中文大辭典》書目考述",
+      "author": "諸橋轍次・林尹・高明等",
+      "year": 1955,
+      "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%BC%A2%E5%92%8C%E8%BE%9E%E5%85%B8",
+      "note": "大修館書店（1955–1960）刊行諸橋轍次《大漢和辞典》，依《康熙字典》二百一十四部首收親字約五萬字並引《說文解字》等古今字書；臺北中國文化研究所（1962–1968）《中文大辭典》即參考《大漢和辞典》與《康熙字典》編纂。"
+    },
+    {
       "id": "zhzh-shuoming",
       "title": "《中華字海》編寫說明",
       "author": "冷玉龍・韋一心",
@@ -1512,12 +1528,40 @@
       "author": "王筠"
     },
     {
+      "id": "zhonghua-dazidian",
+      "title": "中華大字典",
+      "year": 1915,
+      "period": "Modern",
+      "family": "modern",
+      "author": "陸費逵・歐陽溥存等"
+    },
+    {
       "id": "wei-fangkuai-1953",
       "title": "廣西壯族的方塊文字",
       "year": 1953,
       "period": "Modern",
       "family": "sawndip",
       "author": "韋慶穩"
+    },
+    {
+      "id": "dai-kanwa",
+      "title": "大漢和辞典",
+      "alt": [
+        "大漢和辭典",
+        "諸橋大漢和"
+      ],
+      "year": 1955,
+      "period": "Modern",
+      "family": "modern",
+      "author": "諸橋轍次"
+    },
+    {
+      "id": "zhongwen-dacidian",
+      "title": "中文大辭典",
+      "year": 1962,
+      "period": "Modern",
+      "family": "modern",
+      "author": "林尹・高明等"
     },
     {
       "id": "gz-1989",
@@ -8599,6 +8643,22 @@
       ]
     },
     {
+      "citing": "dai-kanwa",
+      "cited": "kangxi",
+      "kind": "base",
+      "sourceId": "daikanwa-bib",
+      "note": "諸橋轍次編、大修館書店刊（1955–1960），沿用《康熙字典》二百一十四部首體系，收親字約五萬字。Morohashi Tetsuji's monumental Sino-Japanese dictionary (Taishūkan Shoten, 1955–1960), organized by the 214 Kangxi radicals (~50,000 headwords).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "dai-kanwa",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "daikanwa-bib",
+      "note": "字形溯源與篆文解說系統徵引《說文解字》。Systematically cites Shuowen Jiezi for seal forms and structural analyses.",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "erya-yishu",
       "cited": "erya",
       "kind": "base",
@@ -10063,6 +10123,22 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "zhonghua-dazidian",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "zhonghua-dazidian-bib",
+      "note": "反切音讀兼採《集韻》舊切與直音。Draws traditional fanqie pronunciations from Jiyun alongside direct-sound glosses.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhonghua-dazidian",
+      "cited": "kangxi",
+      "kind": "base",
+      "sourceId": "zhonghua-dazidian-bib",
+      "note": "民國四年（1915）中華書局刊行，沿用《康熙字典》二百一十四部首，訂正訛誤二千餘條並增補近代新字至四萬八千餘字。Revises and expands the Kangxi Dictionary (214 radicals) to ~48,000 headwords, correcting over 2,000 errors (Zhonghua Shuju, 1915).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "zhonghua-zihai",
       "cited": "guangyun",
       "kind": "quotes",
@@ -10137,6 +10213,22 @@
       "cited": "zihui",
       "kind": "quotes",
       "sourceId": "zhzh-shuoming",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhongwen-dacidian",
+      "cited": "dai-kanwa",
+      "kind": "base",
+      "sourceId": "daikanwa-bib",
+      "note": "臺北中國文化研究所（1962–1968）編纂，直接參酌諸橋轍次《大漢和辞典》體例與收字擴編而成。Taipei comprehensive dictionary (1962–1968, ~49,900 headwords) compiled directly upon Morohashi's Dai Kan-Wa Jiten.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "zhongwen-dacidian",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "daikanwa-bib",
+      "note": "沿用《康熙字典》二百一十四部首與字頭體系。Retains the 214-radical Kangxi Dictionary organization and headword inventory.",
       "tier": "bibliographic"
     },
     {
