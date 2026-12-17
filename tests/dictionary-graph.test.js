@@ -180,6 +180,13 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'guangya-shuzheng' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'qingshigao-481')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'shuowen-duanzhu' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'qingshigao-481')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'shuowen-tongxun-dingsheng' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'qingshigao-481')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'qingshigao-482')).toBe(true)
+    expect(graph.books.some(book => book.id === 'shuowen-yizheng' && book.year === 1805 && book.author === '桂馥')).toBe(true)
+    expect(graph.books.some(book => book.id === 'shuowen-judou' && book.year === 1850 && book.author === '王筠')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'shuowen-yizheng' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'qingshigao-481')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'shuowen-judou' && edge.cited === 'shuowen' && edge.kind === 'base' && edge.sourceId === 'qingshigao-482')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'shuowen-judou' && edge.cited === 'shuowen-duanzhu' && edge.kind === 'derived' && edge.sourceId === 'qingshigao-482')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'shuowen-judou' && edge.cited === 'shuowen-yizheng' && edge.kind === 'derived' && edge.sourceId === 'qingshigao-482')).toBe(true)
 
     // Song–Yuan rime-table tradition (Sisheng Dengzi c. 1200 -> Qieyun Zhinan 1336; Qieyun Zhizhangtu 1203).
     expect(graph.sources.some(source => source.id === 'siku-zongmu-42')).toBe(true)
@@ -360,6 +367,8 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '贾昌朝' }).books.map(book => book.id)).toEqual(['qunjing-yinbian'])
     expect(filterGraph(noEdges, { view: 'all', query: '韵镜' }).books.map(book => book.id)).toEqual(['yunjing'])
     expect(filterGraph(noEdges, { view: 'all', query: '郑樵' }).books.map(book => book.id)).toEqual(['qiyinlue'])
+    expect(filterGraph(noEdges, { view: 'all', query: '桂馥' }).books.map(book => book.id)).toEqual(['shuowen-yizheng'])
+    expect(filterGraph(noEdges, { view: 'all', query: '说文句读' }).books.map(book => book.id)).toEqual(['shuowen-judou'])
     expect(filterGraph(noEdges, { view: 'all', query: '古壮字大字典' }).books.map(book => book.id)).toEqual(['gz-dazidian-2024'])
     expect(filterGraph(noEdges, { view: 'all', query: '韦庆稳' }).books.map(book => book.id)).toEqual(['wei-fangkuai-1953'])
     expect(filterGraph(noEdges, { view: 'all', query: '苏永勤' }).books.map(book => book.id)).toEqual(['gz-1989'])

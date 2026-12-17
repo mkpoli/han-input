@@ -233,11 +233,19 @@
     },
     {
       "id": "qingshigao-481",
-      "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・朱駿聲）",
+      "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・桂馥・朱駿聲）",
       "author": "趙爾巽・繆荃孫等",
       "year": 1928,
       "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481",
-      "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。"
+      "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、桂馥「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。"
+    },
+    {
+      "id": "qingshigao-482",
+      "title": "《清史稿》卷四百八十二〈儒林三〉（王筠）",
+      "author": "趙爾巽・繆荃孫等",
+      "year": 1928,
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7482",
+      "note": "載王筠評桂馥、段玉裁《說文》二家得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。"
     },
     {
       "id": "siku-zongmu-42",
@@ -1421,6 +1429,17 @@
       "author": "王念孫"
     },
     {
+      "id": "shuowen-yizheng",
+      "title": "說文解字義證",
+      "alt": [
+        "說文義證"
+      ],
+      "year": 1805,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "桂馥"
+    },
+    {
       "id": "shuowen-duanzhu",
       "title": "說文解字注",
       "alt": [
@@ -1439,6 +1458,17 @@
       "period": "Qing",
       "family": "ming-qing",
       "author": "朱駿聲"
+    },
+    {
+      "id": "shuowen-judou",
+      "title": "說文句讀",
+      "alt": [
+        "說文解字句讀"
+      ],
+      "year": 1850,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "王筠"
     },
     {
       "id": "wei-fangkuai-1953",
@@ -9633,11 +9663,43 @@
       "tier": "bibliographic"
     },
     {
+      "citing": "shuowen-judou",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠著《說文句讀》三十卷（道光三十年 1850 刊成），折衷諸家以疏解許說。Wang Yun's 30-juan synthesis commentary on Shuowen Jiezi (1850; Qingshigao 482).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-judou",
+      "cited": "shuowen-duanzhu",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠評桂、段得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。Synthesizes and critiques Duan Yucai's Shuowen Jiezi Zhu (Qingshigao 482).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-judou",
+      "cited": "shuowen-yizheng",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠「採桂、段諸家之說，著《說文句讀》三十卷」，取資桂馥《說文義證》博證古籍之長。Draws on Gui Fu's Shuowen Jiezi Yizheng alongside Duan Yucai's commentary (Qingshigao 482).",
+      "tier": "bibliographic"
+    },
+    {
       "citing": "shuowen-tongxun-dingsheng",
       "cited": "shuowen",
       "kind": "base",
       "sourceId": "qingshigao-481",
       "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "shuowen-yizheng",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載桂馥四十年間「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」（嘉慶十年 1805 卒前定稿，咸豐二年 1852 刊行），專臚古籍以佐許說。Gui Fu's 50-juan evidentiary commentary on Shuowen Jiezi (completed by 1805, printed 1852), amassing classical parallels to corroborate Xu Shen's glosses (Qingshigao 481).",
       "tier": "bibliographic"
     },
     {
