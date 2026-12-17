@@ -233,19 +233,19 @@
     },
     {
       "id": "qingshigao-481",
-      "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・王念孫・桂馥・朱駿聲）",
+      "title": "《清史稿》卷四百八十一〈儒林二〉（段玉裁・邵晉涵・王念孫・桂馥・朱駿聲）",
       "author": "趙爾巽・繆荃孫等",
       "year": 1928,
       "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481",
-      "note": "載段玉裁「專說《說文》，著《說文解字注》三十卷」、王念孫「撰《廣雅疏證》……就古音以求古義，引伸觸類，擴充於《爾雅》、《說文》」、桂馥「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」、朱駿聲「受許氏《說文》……進呈所著《說文通訓定聲》」。"
+      "note": "載段玉裁《說文解字注》三十卷、邵晉涵《爾雅正義》二十卷、王念孫《廣雅疏證》、桂馥《說文義證》五十卷、朱駿聲《說文通訓定聲》。"
     },
     {
       "id": "qingshigao-482",
-      "title": "《清史稿》卷四百八十二〈儒林三〉（王筠）",
+      "title": "《清史稿》卷四百八十二〈儒林三〉（郝懿行・王筠）",
       "author": "趙爾巽・繆荃孫等",
       "year": 1928,
       "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7482",
-      "note": "載王筠評桂馥、段玉裁《說文》二家得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。"
+      "note": "載郝懿行著《爾雅義疏》十九卷以補邵晉涵《爾雅正義》聲音訓詁之原；並載王筠「採桂、段諸家之說，著《說文句讀》三十卷」。"
     },
     {
       "id": "siku-zongmu-42",
@@ -1421,6 +1421,14 @@
       "entries": 29446
     },
     {
+      "id": "erya-zhengyi",
+      "title": "爾雅正義",
+      "year": 1788,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "邵晉涵"
+    },
+    {
       "id": "guangya-shuzheng",
       "title": "廣雅疏證",
       "year": 1796,
@@ -1450,6 +1458,14 @@
       "period": "Qing",
       "family": "ming-qing",
       "author": "段玉裁"
+    },
+    {
+      "id": "erya-yishu",
+      "title": "爾雅義疏",
+      "year": 1822,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "郝懿行"
     },
     {
       "id": "shuowen-tongxun-dingsheng",
@@ -8556,6 +8572,30 @@
           "loc": "s1017a402"
         }
       ]
+    },
+    {
+      "citing": "erya-yishu",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載郝懿行著《爾雅義疏》十九卷（道光二年 1822 卒前定稿），「於古訓同異、名物疑似，必詳加辨論，疏通證明」。Hao Yixing's 19-juan commentary on Erya (completed by 1822), combining phonological etymology with empirical botanical and zoological observation (Qingshigao 482).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "erya-yishu",
+      "cited": "erya-zhengyi",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二引郝懿行語：「邵晉涵《爾雅正義》蒐輯較廣，然聲音訓詁之原，尚多壅閡……今余作《義疏》，於字借聲轉處，詞繁不殺，殆欲明其所以然。」Builds upon and critiques Shao Jinhan's Erya Zhengyi with phonological-etymological analysis (Qingshigao 482).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "erya-zhengyi",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載邵晉涵以邢疏淺陋，「乃別為《正義》二十卷，以郭璞為宗，而兼採舍人、樊、劉、李、孫諸家」（乾隆五十三年 1788 刊成）。Shao Jinhan's 20-juan philological commentary on Erya (1788), grounding Guo Pu's glosses in pre-Tang exegetical fragments (Qingshigao 481).",
+      "tier": "bibliographic"
     },
     {
       "citing": "fugubian",
