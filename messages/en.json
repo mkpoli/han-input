@@ -419,6 +419,8 @@
   "variant.source.wikidata": "Wikidata",
   "variant.source.mj-shrink-map": "MJ Shrink Map",
   "variant.source.hng-basic-data": "HNG",
+  "variant.source.chd": "CHD Monographs",
+  "variant.source.xinhua12": "Xinhua Zidian (12th ed.)",
   "variant.source.cursive-glyphs": "Cursive Glyphs",
   "variant.source.moe-pua": "MOE PUA",
   "variant.source.han-variants": "han-variants",

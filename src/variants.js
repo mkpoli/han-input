@@ -62,6 +62,8 @@ const KNOWN_HAN_SOURCES = new Set([
   'wikidata',
   'mj-shrink-map',
   'hng-basic-data',
+  'chd',
+  'xinhua12',
   'cursive-glyphs',
   'moe-pua',
 ])
