@@ -382,11 +382,11 @@ SOURCES = [
     },
     {
         "id": "siku-zongmu-41",
-        "title": "《欽定四庫全書總目》卷四十一（字書之屬：干祿字書・汗簡・復古編）",
+        "title": "《欽定四庫全書總目》卷四十一（字書之屬：說文二徐本・干祿字書・汗簡・復古編）",
         "author": "永瑢・紀昀等",
         "year": 1782,
         "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE_(%E6%B5%99%E6%9C%AC)/%E5%8D%B7041",
-        "note": "引顏元孫《干祿字書》論隸楷與《說文》之際；記郭忠恕《汗簡》分部從《說文》之舊、徵引古文七十一家；記張有《復古編》「根據《說文解字》以辨俗體之訛……猶顏元孫《干祿字書》分正、俗、通三體之例」。",
+        "note": "記南唐徐鍇《說文繫傳》四十卷（小徐本）及宋雍熙三年（986）徐鉉等奉敕校定《說文解字》三十卷（大徐本，「音切則一以孫愐《唐韻》為定」）；並載顏元孫《干祿字書》、郭忠恕《汗簡》、張有《復古編》。",
     },
     {
         "id": "qunjing-yinbian-xu",
@@ -582,7 +582,9 @@ BOOKS = [
     {"id": "wagokuhen", "title": "倭玉篇", "alt": ["和玉篇", "新刊倭玉篇"], "year": 1489, "period": "Muromachi–Edo", "family": "japan"},
 
     # Liao–Song–Jin lexica & rhyme books
+    {"id": "shuowen-xiaoxu", "title": "說文解字繫傳（小徐本）", "alt": ["說文繫傳", "說文系傳", "小徐本"], "year": 974, "period": "Southern Tang", "family": "song-liao-jin", "author": "徐鍇"},
     {"id": "hanjian", "title": "汗簡", "year": 977, "period": "Song", "family": "song-liao-jin", "author": "郭忠恕"},
+    {"id": "shuowen-daxu", "title": "說文解字（大徐本）", "alt": ["大徐本說文", "大徐本"], "year": 986, "period": "Song", "family": "song-liao-jin", "author": "徐鉉等"},
     {"id": "xilin-yinyi", "title": "續一切經音義", "alt": ["希麟音義", "續音義"], "year": 987, "period": "Liao", "family": "song-liao-jin", "author": "釋希麟"},
     {"id": "longkan", "title": "龍龕手鏡", "alt": ["龍龕手鑑"], "year": 997, "period": "Liao", "family": "song-liao-jin", "author": "釋行均"},
     {"id": "guangyun", "title": "廣韻", "alt": ["大宋重修廣韻"], "year": 1008, "period": "Song", "family": "song-liao-jin", "author": "陳彭年等"},
@@ -692,6 +694,9 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "wujing-wenzi", "cited": "shuowen", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "唐大歷十一年（776）張參《五經文字》序例述國子監書學立《說文》《石經》《字林》之學，參訂五經字體為一百六十部、三千二百三十五字。Draws on Shuowen Jiezi in standardizing 3,235 Five Classics orthographic forms across 160 radicals (776 preface)."},
     {"citing": "ganlu", "cited": "shuowen", "kind": "derived", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一引顏元孫《干祿字書》：「自改篆行隸，漸失其真。若總據《說文》，便下筆多礙。當去泰去甚，使輕重各宜。」Balances Shuowen Jiezi seal orthography against regular-script usage across orthodox, common, and vulgar forms (Siku Zongmu 41)."},
     {"citing": "hanjian", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記宋郭忠恕《汗簡》「其分部從《說文》之舊，所徵引古文凡七十一家」。Follows Shuowen Jiezi's radical arrangement to compile archaic script forms from 71 sources (Siku Zongmu 41)."},
+    {"citing": "shuowen-xiaoxu", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記南唐徐鍇撰《說文繫傳》四十卷（小徐本），以許慎《說文》十五篇析為《通釋》三十卷並加考證音切。Xu Kai's Southern Tang recension and 40-juan commentary on Shuowen Jiezi (Xiao-Xu recension; Siku Zongmu 41)."},
+    {"citing": "shuowen-daxu", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記宋雍熙三年（986）詔徐鉉等校定《說文解字》三十卷並增「新附字」，為後世通行之大徐本。Northern Song official 986 recension of Shuowen Jiezi by Xu Xuan et al. (Da-Xu recension) with newly appended characters (Siku Zongmu 41)."},
+    {"citing": "shuowen-daxu", "cited": "tangyun", "kind": "derived", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一明言徐鉉校定《說文》「音切則一以孫愐《唐韻》為定」。Supplies standard fanqie readings throughout the Da-Xu recension directly from Sun Mian's Tangyun (Siku Zongmu 41)."},
     {"citing": "fugubian", "cited": "shuowen", "kind": "base", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一記宋張有《復古編》「根據《說文解字》以辨俗體之訛，以四聲分隸諸字，於正體用篆書」。Bases its orthodox seal-script standard directly on Shuowen Jiezi while arranging entries by four tones (Siku Zongmu 41)."},
     {"citing": "fugubian", "cited": "ganlu", "kind": "derived", "sourceId": "siku-zongmu-41", "note": "《四庫總目》卷四十一指其別體、俗體附載注中，「猶顏元孫《干祿字書》分正、俗、通三體之例」。Follows Yan Yuansun's Ganlu Zishu convention of distinguishing orthodox, accepted, and vulgar forms (Siku Zongmu 41)."},
     {"citing": "wujing-wenzi", "cited": "zilin", "kind": "derived", "sourceId": "wujing-wenzi-xu", "note": "張參《五經文字》序例並舉呂忱《字林》「集《說文》之所漏略」與國子監書學體系。Cites Lü Chen's Zilin alongside Shuowen Jiezi as part of the Directorate of Education orthographic standard (776 preface)."},
