@@ -501,6 +501,14 @@ SOURCES = [
         "note": "Compendium (85,568 headwords) compiling character inventories from 說文解字, 玉篇, 廣韻, 集韻, 龍龕手鑑, 篇海, 字彙, 正字通, 康熙字典, and 漢語大字典.",
     },
     {
+        "id": "zihai-2026-pub",
+        "title": "《字海》（全六冊）出版說明",
+        "author": "冷玉龍・韋一心等",
+        "year": 2026,
+        "url": "https://www.cishu.com.cn/",
+        "note": "上海辭書出版社（2026）出版，冷玉龍、韋一心等主編，中日韓越學者歷時三十餘年合編，收錄漢字字形約三十三萬字；在《中華字海》基礎上擴編，涵蓋歷代字書、古壯字等少數民族衍生漢字與日韓越域外漢字。",
+    },
+    {
         "id": "wei-1953",
         "title": "廣西壯族的方塊文字",
         "author": "韋慶穩",
@@ -700,6 +708,7 @@ BOOKS = [
     {"id": "zhongwen-dacidian", "title": "中文大辭典", "year": 1962, "period": "Modern", "family": "modern", "author": "林尹・高明等"},
     {"id": "hydzd", "title": "漢語大字典", "year": 1990, "period": "Modern", "family": "modern", "entries": 54678},
     {"id": "zhonghua-zihai", "title": "中華字海", "year": 1994, "period": "Modern", "family": "modern", "author": "冷玉龍・韋一心", "entries": 85568},
+    {"id": "zihai-2026", "title": "字海", "alt": ["字海（2026）", "字海（全六冊）"], "year": 2026, "period": "Modern", "family": "modern", "author": "冷玉龍・韋一心等"},
 
     # Sawndip (Old Zhuang) lexicographical lineage
     {"id": "wei-fangkuai-1953", "title": "廣西壯族的方塊文字", "year": 1953, "period": "Modern", "family": "sawndip", "author": "韋慶穩"},
@@ -866,6 +875,11 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "zhonghua-zihai", "cited": "zhengzitong", "kind": "quotes", "sourceId": "zhzh-shuoming"},
     {"citing": "zhonghua-zihai", "cited": "kangxi", "kind": "quotes", "sourceId": "zhzh-shuoming"},
     {"citing": "zhonghua-zihai", "cited": "hydzd", "kind": "quotes", "sourceId": "zhzh-shuoming"},
+    {"citing": "zihai-2026", "cited": "zhonghua-zihai", "kind": "base", "sourceId": "zihai-2026-pub", "note": "上海辭書出版社（2026）全六冊，冷玉龍、韋一心等在1994年《中華字海》（85,568字）基礎上歷時三十餘年擴編至約三十三萬字形。Direct 6-volume successor (Shanghai Lexicographical Publishing House, 2026) expanding 1994 Zhonghua Zihai (85,568 headwords) to ~330,000 character forms."},
+    {"citing": "zihai-2026", "cited": "hydzd", "kind": "derived", "sourceId": "zihai-2026-pub", "note": "兼收並擴編《漢語大字典》等當代大型漢字工具書收字。Incorporates and expands upon the headword inventory of Hanyu Da Zidian."},
+    {"citing": "zihai-2026", "cited": "dai-kanwa", "kind": "derived", "sourceId": "zihai-2026-pub", "note": "中日韓越學者合編，系統收錄日本漢字等域外漢字。Systematically incorporates Sinosphere character forms including Japanese kanji alongside Chinese, Korean, and Vietnamese scholarship."},
+    {"citing": "zihai-2026", "cited": "zhongwen-dacidian", "kind": "derived", "sourceId": "zihai-2026-pub", "note": "彙整二十世紀大型綜合字書字形體系。Integrates character inventories from 20th-century comprehensive Hanzi dictionaries."},
+    {"citing": "zihai-2026", "cited": "gz-1989", "kind": "derived", "sourceId": "zihai-2026-pub", "note": "系統收錄古壯字等少數民族衍生漢字。Systematically incorporates minority Siniform scripts including Sawndip (Old Zhuang characters)."},
 
     # Ming Haipian lineage — strictly attested in Oiwamoto (2004), pp. 102–134
     {"citing": "haipian-tradition", "cited": "wuyin-pianhai", "kind": "derived", "sourceId": "oiwamoto-2004", "page": "p. 102", "note": "Generic reference to Ming Haipian-family dictionaries descending from Wuyin Pianhai."},
