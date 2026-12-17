@@ -277,6 +277,24 @@ describe('dictionary-graph dataset integrity', () => {
     expect(zihai2026Edges.some(edge => edge.cited === 'ciyuan' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
     expect(zihai2026Edges.some(edge => edge.cited === 'cihai' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
 
+    // Modern comprehensive & variant compendia (Hanyu Da Cidian 1993, MOE Variants 2000, Dunhuang Suzidian 2005, Hanzihai 2018).
+    expect(graph.sources.some(source => source.id === 'hydcd-fanli')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'moe-variants-bib')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'dunhuang-suzidian-bib')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'hanzihai-2018-bib')).toBe(true)
+    expect(graph.books.some(book => book.id === 'hydcd' && book.year === 1993 && book.author === '羅竹風等')).toBe(true)
+    expect(graph.books.some(book => book.id === 'moe-variants' && book.year === 2000)).toBe(true)
+    expect(graph.books.some(book => book.id === 'dunhuang-suzidian' && book.year === 2005 && book.author === '黃征')).toBe(true)
+    expect(graph.books.some(book => book.id === 'hanzihai-2018' && book.year === 2018 && book.author === '藍德康等')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hydcd' && edge.cited === 'ciyuan' && edge.kind === 'derived' && edge.sourceId === 'hydcd-fanli')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'moe-variants' && edge.cited === 'zhonghua-zihai' && edge.kind === 'quotes' && edge.sourceId === 'moe-variants-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'dunhuang-suzidian' && edge.cited === 'longkan' && edge.kind === 'quotes' && edge.sourceId === 'dunhuang-suzidian-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hanzihai-2018' && edge.cited === 'zhonghua-zihai' && edge.kind === 'derived' && edge.sourceId === 'hanzihai-2018-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hydcd' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'moe-variants' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'dunhuang-suzidian' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hanzihai-2018' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+
     // Classical phonology gloss lineage (Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
     expect(graph.books.some(book => book.id === 'jingdian-shiwen' && book.year === 583 && book.author === '陸德明')).toBe(true)

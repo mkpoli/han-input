@@ -400,6 +400,38 @@
       "note": "朝鮮世宗三十年（1448）申叔舟等奉命參照《洪武正韻》《古今韻會舉要》頒行《東國正韻》；中宗三十一年（1536）崔世珍據《古今韻會舉要》編《韻會玉篇》為部首檢字索引；正祖二十年（1796）奎章閣奉敕編刊《奎章全韻》及其二百一十四部首配套字典《全韻玉篇》。"
     },
     {
+      "id": "hydcd-fanli",
+      "title": "《漢語大詞典》凡例・編纂說明",
+      "author": "羅竹風等",
+      "year": 1993,
+      "url": "https://zh.wikipedia.org/wiki/%E6%B1%89%E8%AF%AD%E5%A4%A7%E8%AF%8D%E5%85%B8",
+      "note": "漢語大詞典出版社（1986–1993）全十二卷，收單字約二萬三千、詞目三十七萬餘條，古今兼收、源流並重，承繼《康熙字典》《經籍簒詁》《辭源》《辭海》等歷代字書與辭書成果。"
+    },
+    {
+      "id": "moe-variants-bib",
+      "title": "《異體字字典》凡例・引用文獻",
+      "author": "教育部國語推行委員會",
+      "year": 2000,
+      "url": "https://dict.variants.moe.edu.tw/",
+      "note": "臺灣教育部國語推行委員會編纂（2000年正式一版，2017年六版），收錄十萬六千餘字形，逐字詳列《說文解字》《玉篇》《廣韻》《集韻》《龍龕手鑑》《字彙》《正字通》《康熙字典》《中華字海》等歷代文獻書證。"
+    },
+    {
+      "id": "dunhuang-suzidian-bib",
+      "title": "《敦煌俗字典》前言・凡例",
+      "author": "黃征",
+      "year": 2005,
+      "url": "https://zh.wikipedia.org/wiki/%E6%95%A6%E7%85%8C%E4%BF%97%E5%AD%97%E5%85%B8",
+      "note": "上海教育出版社（2005）黃征編著，系統輯錄敦煌遺書俗字，並與《干祿字書》《龍龕手鏡》等唐遼俗字字書互參比勘。"
+    },
+    {
+      "id": "hanzihai-2018-bib",
+      "title": "《漢字海》編纂說明",
+      "author": "藍德康等",
+      "year": 2018,
+      "url": "https://zh.wikipedia.org/wiki/%E6%BC%A2%E5%AD%97%E6%B5%B7",
+      "note": "華語教學出版社（2018）藍德康等主編，全四冊收錄漢字十萬餘字，彙整並擴編《中華字海》《漢語大字典》等現代大型字書收字。"
+    },
+    {
       "id": "zhzh-shuoming",
       "title": "《中華字海》編寫說明",
       "author": "冷玉龍・韋一心",
@@ -1698,6 +1730,14 @@
       "entries": 54678
     },
     {
+      "id": "hydcd",
+      "title": "漢語大詞典",
+      "year": 1993,
+      "period": "Modern",
+      "family": "modern",
+      "author": "羅竹風等"
+    },
+    {
       "id": "zhonghua-zihai",
       "title": "中華字海",
       "year": 1994,
@@ -1705,6 +1745,34 @@
       "family": "modern",
       "author": "冷玉龍・韋一心",
       "entries": 85568
+    },
+    {
+      "id": "moe-variants",
+      "title": "異體字字典",
+      "alt": [
+        "教育部異體字字典",
+        "臺灣異體字字典"
+      ],
+      "year": 2000,
+      "period": "Modern",
+      "family": "modern",
+      "author": "教育部國語推行委員會"
+    },
+    {
+      "id": "dunhuang-suzidian",
+      "title": "敦煌俗字典",
+      "year": 2005,
+      "period": "Modern",
+      "family": "modern",
+      "author": "黃征"
+    },
+    {
+      "id": "hanzihai-2018",
+      "title": "漢字海",
+      "year": 2018,
+      "period": "Modern",
+      "family": "modern",
+      "author": "藍德康等"
     },
     {
       "id": "zihai-2026",
@@ -10052,6 +10120,142 @@
     },
     {
       "tier": "bibliographic",
+      "citing": "hydcd",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "hydcd-fanli",
+      "note": "單字立目與部首檢索參照《康熙字典》傳統體系。Draws on the Kangxi Dictionary headword and radical framework."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydcd",
+      "cited": "jingji-zuangu",
+      "kind": "quotes",
+      "sourceId": "hydcd-fanli",
+      "note": "古漢語釋義與古訓溯源系統徵引《經籍簒詁》。Systematically cites Jingji Zuangu for classical glosses."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydcd",
+      "cited": "ciyuan",
+      "kind": "derived",
+      "sourceId": "hydcd-fanli",
+      "note": "承繼並大幅擴編《辭源》古今語詞釋義體系。Expands upon Ciyuan's historical Chinese word-dictionary architecture."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydcd",
+      "cited": "cihai",
+      "kind": "derived",
+      "sourceId": "hydcd-fanli",
+      "note": "參酌《辭海》釋義體例並專力擴充歷代語詞書證。Builds on Cihai's lexicographical conventions with exhaustive historical citations."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "逐字標引《說文解字》小篆與字形說解。Cites Shuowen Jiezi for seal forms and structural analyses across headwords."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引宋本《大廣益會玉篇》異體字證。Systematically cites Song Yupian variant attestations."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引《廣韻》字頭與異體。Systematically cites Guangyun headwords and variants."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引《集韻》所收大量異體字。Systematically cites Jiyun's extensive variant inventory."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引《龍龕手鑑》俗體與異形字證。Systematically cites Longkan Shoujian vernacular variants."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "zihui",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引明梅膺祚《字彙》異體字證。Systematically cites Zihui variant forms."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引《正字通》異體字證。Systematically cites Zhengzitong variant forms."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統徵引《康熙字典》正俗字證。Systematically cites Kangxi Dictionary attestations."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "moe-variants",
+      "cited": "zhonghua-zihai",
+      "kind": "quotes",
+      "sourceId": "moe-variants-bib",
+      "note": "系統收錄並對照《中華字海》所收罕用字與異體。Systematically cross-references rare and variant forms from Zhonghua Zihai."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "dunhuang-suzidian",
+      "cited": "ganlu",
+      "kind": "quotes",
+      "sourceId": "dunhuang-suzidian-bib",
+      "note": "以唐顏元孫《干祿字書》正通俗三體比勘敦煌寫卷俗字。Compares Dunhuang manuscript vernacular forms against Ganlu Zishu."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "dunhuang-suzidian",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "dunhuang-suzidian-bib",
+      "note": "與遼行均《龍龕手鏡》佛經俗字互參印證。Cross-references Buddhist vernacular graphs with Longkan Shoujing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanzihai-2018",
+      "cited": "zhonghua-zihai",
+      "kind": "derived",
+      "sourceId": "hanzihai-2018-bib",
+      "note": "彙整並擴編《中華字海》收字至十萬餘字。Consolidates and expands the Zhonghua Zihai headword inventory past 100,000 characters."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanzihai-2018",
+      "cited": "hydzd",
+      "kind": "derived",
+      "sourceId": "hanzihai-2018-bib",
+      "note": "兼收《漢語大字典》字頭與釋義體系。Incorporates Hanyu Da Zidian headwords and glosses."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zihai-2026",
       "cited": "zhonghua-zihai",
       "kind": "base",
@@ -10697,6 +10901,38 @@
       "kind": "quotes",
       "sourceId": "zihai-2026-bib",
       "note": "《辭海》（夏征農等，上海辭書出版社1989年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hydcd",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《漢語大詞典》（羅竹風等，漢語大詞典出版社1993年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "moe-variants",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《異體字字典》（網絡版，2017年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "dunhuang-suzidian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《敦煌俗字典》（黃征，上海教育出版社2005年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hanzihai-2018",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《漢字海》（藍德康等，華語教學出版社2018年）。"
     },
     {
       "tier": "bibliographic",
