@@ -384,6 +384,14 @@
       "note": "上海辭書出版社（2026）出版，冷玉龍、韋一心等主編，中日韓越學者歷時三十餘年合編，收錄漢字字形約三十三萬字；在《中華字海》基礎上擴編，涵蓋歷代字書、古壯字等少數民族衍生漢字與日韓越域外漢字。"
     },
     {
+      "id": "zihai-2026-bib",
+      "title": "《字海》主要參考引用資料（頁6028–6037）",
+      "author": "冷玉龍・韋一心等",
+      "year": 2026,
+      "url": "https://www.cishu.com.cn/",
+      "note": "上海辭書出版社（2026）《字海》卷末〈主要參考引用資料〉十頁書目，著錄本書重點參考引用之歷代字書、韻書、音義、明代海篇、清代小學、域外辭書與現代工具書版本。"
+    },
+    {
       "id": "wei-1953",
       "title": "廣西壯族的方塊文字",
       "author": "韋慶穩",
@@ -10332,6 +10340,662 @@
       "tier": "bibliographic"
     },
     {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zhonghua-zihai",
+      "kind": "base",
+      "sourceId": "zihai-2026-pub",
+      "note": "上海辭書出版社（2026）全六冊，冷玉龍、韋一心等在1994年《中華字海》（85,568字）基礎上歷時三十餘年擴編至約三十三萬字形。Direct 6-volume successor (Shanghai Lexicographical Publishing House, 2026) expanding 1994 Zhonghua Zihai (85,568 headwords) to ~330,000 character forms."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zhonghua-dazidian",
+      "kind": "derived",
+      "sourceId": "zihai-2026-pub",
+      "note": "〈主要參考引用資料〉著錄《中華大字典》（陸費逵等，中華書局1978年重印1935年本）。Listed in Zihai (2026) bibliography (Zhonghua Da Zidian, 1935/1978)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hydzd",
+      "kind": "derived",
+      "sourceId": "zihai-2026-pub",
+      "note": "〈主要參考引用資料〉著錄《漢語大字典》第一版（1995）、第二版（2010）。Listed in Zihai (2026) bibliography (Hanyu Da Zidian, 1st & 2nd eds.)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "dai-kanwa",
+      "kind": "derived",
+      "sourceId": "zihai-2026-pub",
+      "note": "〈主要參考引用資料〉著錄《大漢和辞典》（諸橋轍次等，大修館書店1985年）。Listed in Zihai (2026) bibliography (Dai Kan-Wa Jiten, 1985)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zhongwen-dacidian",
+      "kind": "derived",
+      "sourceId": "zihai-2026-pub",
+      "note": "〈主要參考引用資料〉著錄《中文大辭典》（中國文化研究所1982年）。Listed in Zihai (2026) bibliography (Zhongwen Da Cidian, 1982)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "gz-1989",
+      "kind": "derived",
+      "sourceId": "zihai-2026-pub",
+      "note": "〈主要參考引用資料〉著錄《古壯字字典》（廣西民族出版社1989年）。Listed in Zihai (2026) bibliography (Gu Zhuangzi Zidian, 1989)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "cangjiepian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《倉頡篇輯本》《倉頡篇補本》（清・孫星衍，光緒十六年刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "erya",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《爾雅》（上海古籍出版社1983年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《方言》（漢・揚雄，四部叢刊本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字》（漢・許慎，中華書局1981年、上海古籍出版社2007年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shiming",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《釋名》（漢・劉熙，文淵閣四庫全書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "guangya",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《廣雅》（三國魏・張揖，畿輔叢書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zilin",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字林考逸》（清・任大椿，光緒十六年江蘇書局刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "yyp",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《原本玉篇殘卷》（南朝梁・顧野王，中華書局1985年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "qieyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《切韻殘卷》（隋・陸法言，中華書局《唐五代韻書集存》本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "xuanying-yinyi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《一切經音義》（唐・釋玄應，《高麗大藏經》影印本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wang1",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《刊謬補缺切韻》（劉復本，即P.2011王一，《唐五代韻書集存》本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wang2",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《刊謬補缺切韻》（裴務齊正字本，《唐五代韻書集存》本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wang3",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《刊謬補缺切韻》（故宮本，即王三，《唐五代韻書集存》本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "ganlu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《干祿字書》（唐・顏元孫，小學彙函本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "tangyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《唐韻殘卷》（唐・孫愐，《唐五代韻書集存》本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wujing-wenzi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《五經文字》（唐・張參，小學彙函本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "huilin-yinyi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《一切經音義》（唐・釋慧琳，《高麗大藏經》影印本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "ktb",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《篆隸萬象名義》（日本・釋空海，中華書局1995年影印崇文叢書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "jiujing-ziyang",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《九經字樣》（唐・玄度，小學彙函本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "tsj",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《新撰字鏡》（日本・釋昌住，天治元年抄本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-xiaoxu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字繫傳》（南唐・徐鍇，中華書局1987年影印清刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-daxu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字》（大徐本，中華書局1981年影印陳昌治本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "xilin-yinyi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《續一切經音義》（遼・釋希麟，《高麗大藏經》影印本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《龍龕手鏡》《龍龕手鑑》（遼・釋行均，高麗本、宋刊本、朝鮮本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《廣韻》《鉅宋廣韻》《原本廣韻》（宋・陳彭年等）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《玉篇》《大廣益會玉篇》（宋・陳彭年等重修，澤存堂本、元刊本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《集韻》（宋・丁度等，述古堂本、宋刻本、揚州使院本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "leipian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《類篇》（宋・司馬光等，汲古閣本、姚刊三韻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "krm",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《類聚名義抄》（日本鎌倉時代抄本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "fugubian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《復古編》（宋・張有，文淵閣四庫全書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zengyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《增修互注禮部韻略》（宋・毛晃，文淵閣四庫全書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "xinxiu-yupian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《新修累音引證群籍玉篇》（金・邢準，續修四庫全書影印金刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "han-wuyin-pian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《泰和五音新改併類聚四聲篇》《至元重刊五音篇》（金・韓道昭）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wuyin-pianhai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《重刊改併五音類聚四聲篇海》（明・釋文儒1467年本、釋真空1515年本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "wuyin-jixun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《五音集韻》（金・韓道昭，明正德十年重刊本、四庫本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "yunhui",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《古今韻會舉要》（元・黃公紹、熊忠）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《洪武正韻》（明・樂韶鳳、宋濂等，文淵閣四庫全書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "yunlue-yitong",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《韻略易通》（明・蘭廷秀［蘭茂］，明嘉靖三十二年刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "pianyunguazhu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《篇韻貫珠集》（明・釋真空，明弘治十一年刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇直音》（明嘉靖二十三年1544刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-aotou-xinjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇心鏡》（明・蕭良有，萬曆十年、二十二年刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-taigu-daquan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《篇韻大全》（明・鄒德溥，明萬曆十七年1589刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-quanbu-zhiyin",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《全補海篇》（明・蔡爚，明萬曆二十三年1595刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-yunhai-quanshu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《韻海全書》（明・李廷機，明萬曆二十三年1595刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-daban-xinjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《大板海篇心鏡》（明・劉孔當，明萬曆二十四年1596刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-daban-mingjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇明鏡》（明・陳五昌，日本內閣文庫藏明刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-zhengzong",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇正宗》（明・余象斗，明萬曆四十八年1620刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-wuyin-daquan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇大全》（明萬曆三十年1602刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-yutang-xinjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《韻律海篇心鏡》（明・朱之蕃，明萬曆三十一年1603刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-dacheng",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇大成》（明・曾六德，明萬曆三十二年1604刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《詳校篇海》（明・李登，明萬曆三十六年1608刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-siming",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《四明海篇》（明・吳亮，明萬曆三十七年1609刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-yujian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇玉鑑》（明・武緯子，明萬曆年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-zhenghu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇正鵠》（明・唐文獻，明萬曆年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zihui",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字彙》（明・梅膺祚，清康熙二十七年刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-qihu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇棲鵠》（明・凌霄鳳編，日本內閣文庫藏明刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-jinjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇金鏡》（日本內閣文庫藏明刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《五侯鯖字海》（明・湯顯祖，明刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-yinyun-zihai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《音韻字海》（明・張溥，明天啟年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-zihai-mingzhu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字海明珠》（明・翁正春，明萬曆年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《正字通》（明・張自烈，清康熙九年弘文書院刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-ziyun-hebi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字韻合璧》（明・朱孔陽，明崇禎元年1628刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-chaozong",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇朝宗》（明・陳仁錫，明天啟年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-xingjing",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇星鏡》（明・葉向高，日本內閣文庫藏明刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-pianhai-leibian",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《篇海類編》（明・張嘉和輯、屠隆訂正，續修四庫全書本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-shizhai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇群玉》（明・黃道周，明崇禎十二年1639刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-tongwen-yuhai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《同文玉海》（明・黃道周，明崇禎年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hp-xizhao",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《海篇犀炤》（明・黃道周，明崇禎十七年1644刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字彙補》（清・吳任臣，清康熙五年1666刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《康熙字典》（清・張玉書等，中華書局影印同文書局本、標點整理本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "guangya-shuzheng",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《廣雅疏證》（清・王念孫，中華書局1983年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-yizheng",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字義證》（清・桂馥，道光三十年至咸豐二年本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-duanzhu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字注》（清・段玉裁，上海古籍出版社1981年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "erya-yishu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《爾雅義疏》（清・郝懿行，上海古籍出版社1983年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-tongxun-dingsheng",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文通訓定聲》（清・朱駿聲，武漢市古籍書店1983年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-judou",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字句讀》（清・王筠，中華書局1988年）。"
+    },
+    {
       "citing": "zhongwen-dacidian",
       "cited": "dai-kanwa",
       "kind": "base",
@@ -10345,46 +11009,6 @@
       "kind": "derived",
       "sourceId": "daikanwa-bib",
       "note": "沿用《康熙字典》二百一十四部首與字頭體系。Retains the 214-radical Kangxi Dictionary organization and headword inventory.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihai-2026",
-      "cited": "dai-kanwa",
-      "kind": "derived",
-      "sourceId": "zihai-2026-pub",
-      "note": "中日韓越學者合編，系統收錄日本漢字等域外漢字。Systematically incorporates Sinosphere character forms including Japanese kanji alongside Chinese, Korean, and Vietnamese scholarship.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihai-2026",
-      "cited": "gz-1989",
-      "kind": "derived",
-      "sourceId": "zihai-2026-pub",
-      "note": "系統收錄古壯字等少數民族衍生漢字。Systematically incorporates minority Siniform scripts including Sawndip (Old Zhuang characters).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihai-2026",
-      "cited": "hydzd",
-      "kind": "derived",
-      "sourceId": "zihai-2026-pub",
-      "note": "兼收並擴編《漢語大字典》等當代大型漢字工具書收字。Incorporates and expands upon the headword inventory of Hanyu Da Zidian.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihai-2026",
-      "cited": "zhonghua-zihai",
-      "kind": "base",
-      "sourceId": "zihai-2026-pub",
-      "note": "上海辭書出版社（2026）全六冊，冷玉龍、韋一心等在1994年《中華字海》（85,568字）基礎上歷時三十餘年擴編至約三十三萬字形。Direct 6-volume successor (Shanghai Lexicographical Publishing House, 2026) expanding 1994 Zhonghua Zihai (85,568 headwords) to ~330,000 character forms.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihai-2026",
-      "cited": "zhongwen-dacidian",
-      "kind": "derived",
-      "sourceId": "zihai-2026-pub",
-      "note": "彙整二十世紀大型綜合字書字形體系。Integrates character inventories from 20th-century comprehensive Hanzi dictionaries.",
       "tier": "bibliographic"
     },
     {

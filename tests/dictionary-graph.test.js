@@ -238,13 +238,21 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'gyujang-jeonun' && edge.kind === 'base' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'jeonun-okpyeon' && edge.cited === 'kangxi' && edge.kind === 'derived' && edge.sourceId === 'joseon-lexica-bib')).toBe(true)
 
-    // 2026 terminus: Zihai (冷玉龍・韋一心等, Shanghai Lexicographical Publishing House, 2026).
+    // 2026 terminus: Zihai (冷玉龍・韋一心等, Shanghai Lexicographical Publishing House, 2026) and its bibliography (pp. 6028–6037).
     expect(graph.sources.some(source => source.id === 'zihai-2026-pub')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'zihai-2026-bib')).toBe(true)
     expect(graph.books.some(book => book.id === 'zihai-2026' && book.year === 2026 && book.author === '冷玉龍・韋一心等')).toBe(true)
-    expect(graph.edges.some(edge => edge.citing === 'zihai-2026' && edge.cited === 'zhonghua-zihai' && edge.kind === 'base' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
-    expect(graph.edges.some(edge => edge.citing === 'zihai-2026' && edge.cited === 'hydzd' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
-    expect(graph.edges.some(edge => edge.citing === 'zihai-2026' && edge.cited === 'dai-kanwa' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
-    expect(graph.edges.some(edge => edge.citing === 'zihai-2026' && edge.cited === 'gz-1989' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    const zihai2026Edges = graph.edges.filter(edge => edge.citing === 'zihai-2026')
+    expect(zihai2026Edges.length).toBeGreaterThanOrEqual(80)
+    expect(zihai2026Edges.some(edge => edge.cited === 'zhonghua-zihai' && edge.kind === 'base' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'zhonghua-dazidian' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hydzd' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'dai-kanwa' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'gz-1989' && edge.kind === 'derived' && edge.sourceId === 'zihai-2026-pub')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'shuowen' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'kangxi' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hp-xiangjiao-pianhai' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'ktb' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
 
     // Classical phonology gloss lineage (Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
