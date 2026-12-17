@@ -451,6 +451,7 @@
   "series.reset": "필터 초기화",
   "series.groups": "성부",
   "series.specialPhonetics": "특수 성부",
+  "series.variantPhonetics": "이체 성부",
   "series.evidence": "근거",
   "series.first": "1차 성부",
   "series.second": "2차 성부",
