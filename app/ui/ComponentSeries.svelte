@@ -1,5 +1,5 @@
 <script>
-  import { componentLabel, evidenceLabel, traditionLabel } from '../lib/role-labels.js'
+  import { componentLabel, evidenceLabel, layerLabel, traditionLabel } from '../lib/role-labels.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -67,7 +67,7 @@
               {t('roles.unread')}
             {:else}
               {#if !bucket.tradition}<span>{t('roles.language')} · {bucket.language || t('roles.unknown')}</span>{/if}
-              {#if bucket.layer}<span>{t('roles.layer')} · {bucket.layer}</span>{/if}
+              {#if bucket.layer}<span>{t('roles.layer')} · {layerLabel(bucket.layer)}</span>{/if}
               {#if bucket.rhyme}<span>{t('roles.rhyme')} · {bucket.rhyme}</span>{/if}
             {/if}
           </div>

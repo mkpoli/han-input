@@ -255,3 +255,8 @@ excludes assignments derived from the Sawndip, Chữ Nôm and Bouyei reading tab
 The same exclusion applies to the analysis linking two phonetic components.
 The tables still supply readings and tradition membership. Analyses from other sources remain eligible, including
 separate catalogue records for the same character.
+
+In the [Sawndip and Bouyei series for 黑](https://han.mkpo.li/series?q=zhuang+bouyei+phonophore%3A%E9%BB%91),
+readings belonging to the *ndaem* series (derived from the native semantic reading of 黑 "black": Zhuang *ndaem* on 䆀, 𣘸, 𨶯, 𮤸, 𱗻 and 㩏; checked-coda *ndaep* "extinguish" on 嘿; Bouyei *ndaml* on 䆀)
+are separated into a semantic-reading (訓讀) layer bucket, distinct from Sino-Zhuang *hwk* (𩻤) and other readings
+(NGWU YOH, personal communication, 2026-12-17; attested in DracoLoong’s Sawndip table, English Wiktionary, 字統網 G布依, and 蒙元耀・韋如柱, 《古壯字大字典》, 2024, p. 260).

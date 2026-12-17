@@ -42,3 +42,12 @@ export function evidenceLabel(evidence, inferred) {
     default: return t('roles.inferred')
   }
 }
+
+/** Translate known reading layers, preserving free-form labels from the catalogue.
+ * @param {string} layer */
+export function layerLabel(layer) {
+  switch (layer) {
+    case 'semantic-reading': return t('roles.semanticReading')
+    default: return layer
+  }
+}

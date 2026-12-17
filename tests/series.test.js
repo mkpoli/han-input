@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { seriesQuery, seriesFilters, seriesEntries, indexReadings, traditionReadings } from '../app/lib/series.js'
-import { roleGroups, unicodeCandidates } from '../app/lib/roles.js'
+import { roleGroups, semanticReadingLayer, unicodeCandidates } from '../app/lib/roles.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 
 const rows = unicodeCandidates([
@@ -258,5 +258,79 @@ describe('Bouyei in phonetic series', () => {
     } finally {
       globalThis.fetch = fetch
     }
+  })
+})
+
+describe('semantic-reading (訓讀) split in phonetic series', () => {
+  const entries = unicodeCandidates([
+    ['嘿','口','黑','makemeahanzi','⿰口黑','cmn','hēi'],
+    ['𩻤','魚','黑','kMandarin','⿰魚黑','cmn','hēi'],
+    ['㩏','扌','黑','cns-zhuyin','⿰扌黑','cmn-Bopo','ㄏㄟ'],
+    ['䆀','禾','黑','sawndip','⿰禾黑','za','ndaem','ndaem'],
+    ['𣘸','木','黑','sawndip-wiktionary','⿰木黑','za','ndaem','ndaem'],
+    ['𮤸','门','黑','sawndip','⿵门黑','za','laep ndaem','ndaem'],
+    ['𨶯','門','黑','sawndip','⿵門黑','za','ndaem','ndaem'],
+    ['黯','黑','音','makemeahanzi','⿰黑音','cmn','àn'],
+  ],[])
+  const tables = {
+    zhuang:indexReadings([
+      {code:'ndaep',chars:['嘿']},
+      {code:'hwk',chars:['𩻤']},
+      {code:'moeb',chars:['㩏']},
+      {code:'laep',chars:['𮤸']},
+      {code:'ndaem',chars:['䆀','㩏','𣘸','𮤸','𨶯','黯']},
+    ]),
+    bouyei:indexReadings([
+      {code:'ndaml',chars:['䆀']},
+    ]),
+  }
+  const query = (q, source = entries) => {
+    const filters = seriesFilters(q)
+    const parts = [{role:'phonetic',part:filters.phonetic}]
+    if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
+    return roleGroups(seriesEntries(source,filters,tables),parts,filters.evidence,{comparison:filters.comparison,traditions:filters.traditions,byCharacter:true})
+  }
+
+  test('separates the ndaem/ndaep/ndaml semantic-reading series under 黑 without double-counting', () => {
+    const result = query('zhuang bouyei 聲旁:黑')
+    expect(result.count).toBe(7)
+    const group = result.series[0]
+    expect(group.part).toBe('黑')
+    expect(group.count).toBe(7)
+    expect(group.buckets.map(b => [b.tradition,b.layer,[...b.members.keys()],...b.members.values()].slice(0,3)))
+      .toEqual([
+        ['zhuang','',['𩻤','㩏','𮤸']],
+        ['zhuang','semantic-reading',['嘿','㩏','䆀','𣘸','𮤸','𨶯']],
+        ['bouyei','semantic-reading',['䆀']],
+      ])
+    expect([...group.buckets[0].members.get('㩏').values]).toEqual(['moeb'])
+    expect([...group.buckets[1].members.get('㩏').values]).toEqual(['ndaem'])
+    expect([...group.buckets[1].members.get('嘿').values]).toEqual(['ndaep'])
+    expect([...group.buckets[2].members.get('䆀').values]).toEqual(['ndaml'])
+  })
+
+  test('preserves shared-chars intersection and explicit catalogue layers, and scopes to 黑', () => {
+    const shared = query('zhuang bouyei shared-chars 聲旁:黑')
+    expect(shared.count).toBe(1)
+    expect(shared.series[0].buckets.map(b => [b.tradition,b.layer,...b.members.get('䆀').values]))
+      .toEqual([['zhuang','semantic-reading','ndaem'],['bouyei','semantic-reading','ndaml']])
+
+    const other = query('zhuang 聲旁:音')
+    expect(other.series[0].buckets.map(b => [b.tradition,b.layer,...b.members.get('黯').values]))
+      .toEqual([['zhuang','','ndaem']])
+
+    const explicit = {...entries[3],id:901,tags:['sawndip'],readings:[{doculect:'za',value:'ndaem',layer:'白讀'}]}
+    expect(query('zhuang 聲旁:黑',[explicit]).series[0].buckets[0].layer).toBe('白讀')
+
+    const bouyeiAlias = {...entries[3],id:902,tags:['bouyei'],readings:[{doculect:'布依語',value:'ndaml'}]}
+    expect(query('all 聲旁:黑',[bouyeiAlias]).series[0].buckets[0].layer).toBe('semantic-reading')
+
+    expect(semanticReadingLayer('黑','za','ndaem')).toBe('semantic-reading')
+    expect(semanticReadingLayer('黑','za','ndaep')).toBe('semantic-reading')
+    expect(semanticReadingLayer('黑','pcc','ndaml')).toBe('semantic-reading')
+    expect(semanticReadingLayer('黑','布依語','ndaml')).toBe('semantic-reading')
+    expect(semanticReadingLayer('黑','za','hwk')).toBe('')
+    expect(semanticReadingLayer('黑','vi','ndaem')).toBe('')
+    expect(semanticReadingLayer('音','za','ndaem')).toBe('')
   })
 })
