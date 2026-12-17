@@ -419,6 +419,8 @@
   "variant.source.wikidata": "Wikidata",
   "variant.source.mj-shrink-map": "MJ縮退表",
   "variant.source.hng-basic-data": "HNG",
+  "variant.source.chd": "電腦漢字字典專著",
+  "variant.source.xinhua12": "《新華字典》第12版",
   "variant.source.cursive-glyphs": "草書字形庫",
   "variant.source.moe-pua": "教育部造字檔",
   "variant.source.han-variants": "han-variants",
