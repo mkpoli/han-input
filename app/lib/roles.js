@@ -121,8 +121,9 @@ const semanticReadingSeries = new Map([
   ])],
 ])
 
-/** @param {string} part @param {string} language @param {string} value */
-export function semanticReadingLayer(part, language, value) {
+/** @param {string} part @param {string} language @param {string} value @param {ReadonlyMap<string, ReadonlySet<string>>} [kunReadings] */
+export function semanticReadingLayer(part, language, value, kunReadings) {
+  if (language === 'ja' && kunReadings?.get(part)?.has(value)) return 'semantic-reading'
   const normalized = language === '布依語' ? 'pcc' : language
   const pattern = semanticReadingSeries.get(part)?.get(normalized)
   return pattern?.test(value) ? 'semantic-reading' : ''
@@ -131,9 +132,9 @@ export function semanticReadingLayer(part, language, value) {
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, traditions?:Tradition[], byCharacter?:boolean}} [options]
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, traditions?:Tradition[], byCharacter?:boolean, kunReadings?:ReadonlyMap<string, ReadonlySet<string>>}} [options]
  */
-export function roleGroups(entries, clues, evidence, {comparison = 'all', traditions = [], byCharacter = false} = {}) {
+export function roleGroups(entries, clues, evidence, {comparison = 'all', traditions = [], byCharacter = false, kunReadings} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
   // Find keeps separate catalogue records unless the same character is
@@ -157,7 +158,7 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
       const readings = clues[0].role === 'phonetic' && entry.readings.length ? entry.readings : [null]
       for (const reading of readings) {
         const language = reading?.doculect ?? ''
-        const layer = reading?.layer || (reading ? semanticReadingLayer(part, language, reading.value) : '')
+        const layer = reading?.layer || (reading ? semanticReadingLayer(part, language, reading.value, entry.tradition === 'ja-kun' ? kunReadings : undefined) : '')
         const rhyme = reading?.rhyme ?? ''
         const key = JSON.stringify([entry.tradition, !!reading, language, layer, rhyme])
         let bucket = group.buckets.get(key)

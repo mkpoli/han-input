@@ -381,3 +381,76 @@ describe('special phonetic components hint bar', () => {
     ])
   })
 })
+
+describe('Japanese kun-reading phonetic series (ja-kun)', () => {
+  const entries = unicodeCandidates([
+    ['柾','木','正','kKorean','⿰木正','ko','KWU CENG'],
+    ['政','攵','正','makemeahanzi','⿰正攵','cmn','zhèng'],
+    ['喰','口','食','kKorean','⿰口食','ko','SIK'],
+  ],[])
+  const tables = {
+    'ja-kun':indexReadings([
+      {code:'masa',chars:['正','柾']},
+      {code:'tadasu',chars:['正','政']},
+      {code:'matsurigoto',chars:['政']},
+      {code:'kuu',chars:['食','喰']},
+      {code:'kui',chars:['喰']},
+    ]),
+  }
+  const run = (q, source = entries) => {
+    const filters = seriesFilters(q)
+    const parts = [{role:'phonetic',part:filters.phonetic}]
+    if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
+    return roleGroups(seriesEntries(source, filters, tables), parts, filters.evidence, {comparison:filters.comparison, traditions:filters.traditions, byCharacter:true, kunReadings:tables['ja-kun']})
+  }
+
+  test('round-trips ja-kun and separates shared component kun readings into semantic-reading layer', () => {
+    expect(seriesQuery(seriesFilters('ja-kun 聲旁:正'))).toBe('ja-kun phonophore:正')
+    const group = run('ja-kun 聲旁:正').series[0]
+    expect(group.count).toBe(2)
+    expect(group.buckets.map(b => [b.tradition, b.layer, [...b.members.keys()]]))
+      .toEqual([
+        ['ja-kun', '', ['政']],
+        ['ja-kun', 'semantic-reading', ['柾', '政']],
+      ])
+    expect([...group.buckets[0].members.get('政').values]).toEqual(['matsurigoto'])
+    expect([...group.buckets[1].members.get('柾').values]).toEqual(['masa'])
+    expect([...group.buckets[1].members.get('政').values]).toEqual(['tadasu'])
+
+    const food = run('ja-kun 聲旁:食').series[0]
+    expect(food.buckets.map(b => [b.tradition, b.layer, [...b.members.get('喰').values]]))
+      .toEqual([
+        ['ja-kun', '', ['kui']],
+        ['ja-kun', 'semantic-reading', ['kuu']],
+      ])
+  })
+
+  test('includes Japanese catalogue records by tag and preserves explicit catalogue layers', () => {
+    const kana = parseRccExport([{
+      id:1578, ids:'⿰舟ツ', claims:[
+        {kind:'tag', value:'日本'},
+        {kind:'tag', value:'假名聲旁字'},
+        {kind:'composition', value:'⿰舟ツ', data:{parts:['舟','ツ'], roles:['semantic','phonetic']}},
+        {kind:'reading', value:'tsu', data:{doculect:'日語'}},
+      ],
+    }]).entries[0]
+    const result = run('ja-kun', [kana])
+    expect(result.count).toBe(1)
+    expect(result.series[0].buckets[0].language).toBe('ja')
+    expect([...result.series[0].buckets[0].members.get(1578).values]).toEqual(['tsu'])
+
+    const explicit = {...entries[0], id:999, tags:['kokuji'], readings:[{doculect:'ja', value:'masa', layer:'慣用訓'}]}
+    expect(run('ja-kun 聲旁:正', [explicit]).series[0].buckets[0].layer).toBe('慣用訓')
+
+    const multi = parseRccExport([{
+      id:1001, ids:'⿰正食', claims:[
+        {kind:'tag', value:'日本'},
+        {kind:'composition', value:'⿰正食', data:{parts:['正','食'], roles:['phonetic','phonetic']}},
+        {kind:'reading', value:'masa', data:{doculect:'ja'}},
+      ],
+    }]).entries[0]
+    const groups = run('ja-kun', [multi]).series
+    expect(groups.find(g => g.part === '正').buckets[0].layer).toBe('semantic-reading')
+    expect(groups.find(g => g.part === '食').buckets[0].layer).toBe('')
+  })
+})
