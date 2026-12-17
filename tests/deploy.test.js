@@ -112,10 +112,12 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'data', 'variants.json'), '{}')
     writeFileSync(join(cache, 'Unihan.zip'), 'abc')
     const base = dataInputDigest(repo, cache)
-    // Font, built-data, and R2 sync marker caches do not affect build.mjs / build_readings.mjs outputs.
+    // Font, built-data, R2 sync marker caches, and Vite-only data/dictionary-graph.json
+    // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
     writeFileSync(join(cache, '.r2-synced-digest'), 'abc')
+    writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
     expect(dataInputDigest(repo, cache)).toBe(base)
     // Editing a build script or cache input invalidates the digest.
     writeFileSync(join(repo, 'scripts', 'build.mjs'), 'v2')

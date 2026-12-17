@@ -18,6 +18,7 @@ const WRANGLER = 'wrangler@4.156.0'
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
 
 /**
  * Why this checkout may not be uploaded, or null when it is merged main as it stands.
@@ -92,7 +93,7 @@ export function dataInputDigest(root, cacheDir) {
       .map(rel => join(root, rel))
       .filter(existsSync),
     ...walkFiles(join(root, 'scripts', 'sources')),
-    ...walkFiles(join(root, 'data')),
+    ...walkFiles(join(root, 'data'), IGNORED_DATA_FILES),
   ].sort()
   for (const file of repoFiles) {
     hash.update(`repo:${relative(root, file)}\0`)
