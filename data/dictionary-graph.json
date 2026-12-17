@@ -344,6 +344,38 @@
       "note": "Major historical dictionary systematically citing 說文解字, 玉篇, 廣韻, 集韻, 類篇, 龍龕手鑑, 四聲篇海, 字彙, 正字通, 字彙補, and 康熙字典."
     },
     {
+      "id": "ziguan-fanli",
+      "title": "《字貫》凡例・書目考述",
+      "author": "王錫侯",
+      "year": 1775,
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%97%E8%B4%AF",
+      "note": "清乾隆四十年（1775）王錫侯編刊四十卷，感《康熙字典》收字繁富而難於貫通，依天文、地理、人事、物類四大類重編；乾隆四十二年（1777）以凡例直書廟諱興文字獄遭禁燬，日本翻刻本傳世。"
+    },
+    {
+      "id": "jingji-zuangu-fanli",
+      "title": "《經籍簒詁》序・凡例",
+      "author": "阮元等",
+      "year": 1798,
+      "url": "https://zh.wikipedia.org/wiki/%E7%B6%93%E7%B1%8D%E7%B0%92%E8%A9%81",
+      "note": "清嘉慶三年（1798）阮元督學浙江時主編、臧庸等總纂，一百零六卷依平水韻分部，專輯唐以前經傳子史及《爾雅》《方言》《說文》《釋名》《廣雅》《經典釋文》《一切經音義》諸書古訓。"
+    },
+    {
+      "id": "shuowen-gulin-xu",
+      "title": "《說文解字詁林》序・引用書目",
+      "author": "丁福保",
+      "year": 1928,
+      "url": "https://zh.wikipedia.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97%E8%A9%81%E6%9E%97",
+      "note": "上海醫學書局民國十七年（1928）出版，丁福保彙集歷代《說文》校注一百八十二家，全文剪貼大徐本、小徐本與段玉裁、桂馥、朱駿聲、王筠等清代四大家注釋於每字之下。"
+    },
+    {
+      "id": "ciyuan-cihai-bib",
+      "title": "《辭源》・《辭海》編纂說明與書目考述",
+      "author": "陸爾奎・舒新城等",
+      "year": 1936,
+      "url": "https://zh.wikipedia.org/wiki/%E8%BE%AD%E6%B5%B7",
+      "note": "商務印書館民國四年（1915）陸爾奎等主編《辭源》以《康熙字典》部首收單字與古今語詞；中華書局民國二十五年（1936）舒新城等主編《辭海》，繼承《中華大字典》單字體例並參照《辭源》《康熙字典》綜收語詞與百科條目。"
+    },
+    {
       "id": "zhonghua-dazidian-bib",
       "title": "《中華大字典》凡例・書目考述",
       "author": "陸費逵・歐陽溥存等",
@@ -539,20 +571,20 @@
       "author": "張揖"
     },
     {
-      "id": "yunji",
-      "title": "韻集",
-      "year": 300,
-      "period": "Jin",
-      "family": "early",
-      "author": "呂靜"
-    },
-    {
       "id": "zilin",
       "title": "字林",
       "year": 300,
       "period": "Jin",
       "family": "early",
       "author": "呂忱"
+    },
+    {
+      "id": "yunji",
+      "title": "韻集",
+      "year": 300,
+      "period": "Jin",
+      "family": "early",
+      "author": "呂靜"
     },
     {
       "id": "zishu",
@@ -565,17 +597,6 @@
       "family": "early"
     },
     {
-      "id": "yupian-tradition",
-      "title": "玉篇（通稱）",
-      "alt": [
-        "玉篇"
-      ],
-      "year": 543,
-      "period": "Liang–Song",
-      "family": "early",
-      "author": "顧野王等"
-    },
-    {
       "id": "yyp",
       "title": "原本玉篇",
       "alt": [
@@ -586,6 +607,17 @@
       "family": "early",
       "author": "顧野王",
       "entries": 2087
+    },
+    {
+      "id": "yupian-tradition",
+      "title": "玉篇（通稱）",
+      "alt": [
+        "玉篇"
+      ],
+      "year": 543,
+      "period": "Liang–Song",
+      "family": "early",
+      "author": "顧野王等"
     },
     {
       "id": "jingdian-shiwen",
@@ -725,15 +757,6 @@
       "author": "釋慧琳"
     },
     {
-      "id": "ktb",
-      "title": "篆隷万象名義",
-      "year": 830,
-      "period": "Heian",
-      "family": "japan",
-      "author": "空海",
-      "entries": 18932
-    },
-    {
       "id": "jiujing-ziyang",
       "title": "九經字樣",
       "alt": [
@@ -743,6 +766,15 @@
       "period": "Tang",
       "family": "early",
       "author": "唐玄度"
+    },
+    {
+      "id": "ktb",
+      "title": "篆隷万象名義",
+      "year": 830,
+      "period": "Heian",
+      "family": "japan",
+      "author": "空海",
+      "entries": 18932
     },
     {
       "id": "tsj",
@@ -755,6 +787,25 @@
       "family": "japan",
       "author": "昌住",
       "entries": 19981
+    },
+    {
+      "id": "krm",
+      "title": "類聚名義抄（観智院本）",
+      "year": 1100,
+      "period": "Heian",
+      "family": "japan",
+      "entries": 32607
+    },
+    {
+      "id": "wagokuhen",
+      "title": "倭玉篇",
+      "alt": [
+        "和玉篇",
+        "新刊倭玉篇"
+      ],
+      "year": 1489,
+      "period": "Muromachi–Edo",
+      "family": "japan"
     },
     {
       "id": "shuowen-xiaoxu",
@@ -875,31 +926,12 @@
       "entries": 18095
     },
     {
-      "id": "krm",
-      "title": "類聚名義抄（観智院本）",
-      "year": 1100,
-      "period": "Heian",
-      "family": "japan",
-      "entries": 32607
-    },
-    {
       "id": "fugubian",
       "title": "復古編",
       "year": 1106,
       "period": "Song",
       "family": "song-liao-jin",
       "author": "張有"
-    },
-    {
-      "id": "qiyinlue",
-      "title": "七音略",
-      "alt": [
-        "通志七音略"
-      ],
-      "year": 1161,
-      "period": "Song",
-      "family": "song-liao-jin",
-      "author": "鄭樵"
     },
     {
       "id": "yunjing",
@@ -912,6 +944,17 @@
       "period": "Song",
       "family": "song-liao-jin",
       "author": "張麟之刊"
+    },
+    {
+      "id": "qiyinlue",
+      "title": "七音略",
+      "alt": [
+        "通志七音略"
+      ],
+      "year": 1161,
+      "period": "Song",
+      "family": "song-liao-jin",
+      "author": "鄭樵"
     },
     {
       "id": "zengyun",
@@ -1050,17 +1093,6 @@
       "author": "申叔舟等"
     },
     {
-      "id": "wagokuhen",
-      "title": "倭玉篇",
-      "alt": [
-        "和玉篇",
-        "新刊倭玉篇"
-      ],
-      "year": 1489,
-      "period": "Muromachi–Edo",
-      "family": "japan"
-    },
-    {
       "id": "pianyunguazhu",
       "title": "篇韻貫珠集",
       "year": 1498,
@@ -1077,28 +1109,6 @@
       "author": "崔世珍"
     },
     {
-      "id": "haipian-tradition",
-      "title": "海篇（通稱）",
-      "alt": [
-        "海篇",
-        "明代海篇"
-      ],
-      "year": 1544,
-      "period": "Ming",
-      "family": "haipian"
-    },
-    {
-      "id": "hp-xinjiao-zhiyin",
-      "title": "新校經史海篇直音",
-      "alt": [
-        "海篇直音"
-      ],
-      "year": 1544,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "zhiyin"
-    },
-    {
       "id": "hongwu-yujian",
       "title": "洪武正韻玉鍵",
       "alt": [
@@ -1109,109 +1119,6 @@
       "period": "Ming",
       "family": "ming-qing",
       "author": "張士佩"
-    },
-    {
-      "id": "hp-chongjiao-zhiyin",
-      "title": "重校經史海篇直音",
-      "year": 1575,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "zhiyin"
-    },
-    {
-      "id": "hp-aotou-xinjing",
-      "title": "鰲頭海篇心鏡",
-      "alt": [
-        "翰林筆削字義韻律鰲頭海篇心鏡",
-        "海篇心鏡"
-      ],
-      "year": 1582,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "蕭良有・余應奎"
-    },
-    {
-      "id": "hp-taigu-daquan",
-      "title": "刻太古遺跡海篇集韻大全",
-      "alt": [
-        "海篇集韻大全"
-      ],
-      "year": 1589,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "鄒德溥・夏從仁"
-    },
-    {
-      "id": "hp-quanbu-zhiyin",
-      "title": "重校全補海篇直音",
-      "year": 1595,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "zhiyin",
-      "author": "李廷機・蔡彜"
-    },
-    {
-      "id": "hp-yunhai-quanshu",
-      "title": "韻海全書",
-      "alt": [
-        "新鐫玉堂釐正龍頭字林備攷韻海全書"
-      ],
-      "year": 1595,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "李廷機・林一新"
-    },
-    {
-      "id": "hp-daban-xinjing",
-      "title": "大板海篇心鏡",
-      "alt": [
-        "翰林重攷字義韻律大板海篇心鏡"
-      ],
-      "year": 1596,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "劉孔當・彭應起"
-    },
-    {
-      "id": "hp-daban-mingjing",
-      "title": "海篇明鏡",
-      "alt": [
-        "翰林重攷字義韻律大板海篇"
-      ],
-      "year": 1597,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "陳五昌"
-    },
-    {
-      "id": "hp-bianyi-zhengyun",
-      "title": "辨疑正韻海篇",
-      "alt": [
-        "新鐫中書科刪訂字義辨疑正韻海篇"
-      ],
-      "year": 1598,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "李喬嶽・劉日寧"
-    },
-    {
-      "id": "hp-zhengzong",
-      "title": "三台海篇正宗",
-      "alt": [
-        "考古詳訂遵韻海篇正宗",
-        "海篇正宗"
-      ],
-      "year": 1598,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "余象斗・李廷機"
     },
     {
       "id": "hongwu-huibian",
@@ -1225,93 +1132,6 @@
       "author": "周家棟"
     },
     {
-      "id": "hp-wuyin-daquan",
-      "title": "五音類聚四聲切韻直音海篇大全",
-      "year": 1602,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "題韓孝彦重校"
-    },
-    {
-      "id": "hp-yutang-xinjing",
-      "title": "玉堂釐正字義韻律海篇心鏡",
-      "year": 1603,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "朱之蕃序"
-    },
-    {
-      "id": "hp-dacheng",
-      "title": "海篇大成",
-      "alt": [
-        "鼎刻臺閣攷正遵古韻律海篇大成"
-      ],
-      "year": 1604,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "曾六德"
-    },
-    {
-      "id": "hp-xiangjiao-pianhai",
-      "title": "重刊詳校篇海",
-      "alt": [
-        "詳校篇海"
-      ],
-      "year": 1608,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "pianhai",
-      "author": "趙欽湯・李登"
-    },
-    {
-      "id": "hp-siming",
-      "title": "四明海篇",
-      "alt": [
-        "鋟五車字義韻學事類四明海篇"
-      ],
-      "year": 1609,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "吳亮"
-    },
-    {
-      "id": "hp-yujian",
-      "title": "海篇玉鑑",
-      "alt": [
-        "經書切字海篇玉鑑"
-      ],
-      "year": 1610,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "武緯子・王衡"
-    },
-    {
-      "id": "hp-yuheng",
-      "title": "海篇玉衡",
-      "alt": [
-        "增補音切通用海篇心鏡"
-      ],
-      "year": 1615,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "張侗初"
-    },
-    {
-      "id": "hp-zhenghu",
-      "title": "海篇正鵠",
-      "year": 1615,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "唐文獻"
-    },
-    {
       "id": "zihui",
       "title": "字彙",
       "year": 1615,
@@ -1320,148 +1140,12 @@
       "author": "梅膺祚"
     },
     {
-      "id": "hp-qihu",
-      "title": "海篇棲鵠",
-      "year": 1618,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "凌霄鳳"
-    },
-    {
-      "id": "hp-jinjing",
-      "title": "海篇金鏡",
-      "year": 1620,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing"
-    },
-    {
-      "id": "hp-wuhouqing-zihai",
-      "title": "五侯鯖字海",
-      "alt": [
-        "精刻海若湯先生校訂音釋五侯鯖字海"
-      ],
-      "year": 1620,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "zihai",
-      "author": "題湯顯祖"
-    },
-    {
-      "id": "hp-tonghui",
-      "title": "海篇統匯",
-      "year": 1621,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "題湯顯祖"
-    },
-    {
-      "id": "hp-yinyun-zihai",
-      "title": "音韻字海",
-      "year": 1625,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "zihai"
-    },
-    {
-      "id": "hp-zihai-mingzhu",
-      "title": "字海明珠",
-      "year": 1625,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "翁正春"
-    },
-    {
       "id": "zhengzitong",
       "title": "正字通",
       "year": 1627,
       "period": "Ming",
       "family": "ming-qing",
       "author": "張自烈"
-    },
-    {
-      "id": "hp-ziyun-hebi",
-      "title": "訂正字韻合璧",
-      "year": 1628,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "朱孔陽"
-    },
-    {
-      "id": "hp-chaozong",
-      "title": "海篇朝宗",
-      "year": 1630,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "陳仁錫・譚元春"
-    },
-    {
-      "id": "hp-xingjing",
-      "title": "海篇星鏡",
-      "year": 1630,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "葉向高・朱鼎臣"
-    },
-    {
-      "id": "hp-pianhai-leibian",
-      "title": "篇海類編",
-      "year": 1633,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "pianhai",
-      "author": "題宋濂・屠隆"
-    },
-    {
-      "id": "hp-yujian-sun",
-      "title": "增補音切玉鑑海篇",
-      "alt": [
-        "海篇全鏡"
-      ],
-      "year": 1633,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "孫月峰"
-    },
-    {
-      "id": "hp-dingzheng-pianhai",
-      "title": "重刊訂正篇海",
-      "alt": [
-        "訂正篇海"
-      ],
-      "year": 1634,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "pianhai",
-      "author": "張忻"
-    },
-    {
-      "id": "hp-shizhai",
-      "title": "石齋海篇（海篇群玉）",
-      "alt": [
-        "海篇群玉"
-      ],
-      "year": 1639,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "黃道周"
-    },
-    {
-      "id": "hp-tongwen-yuhai",
-      "title": "同文玉海",
-      "year": 1640,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "黃道周・陳子龍"
     },
     {
       "id": "yunlue-huitong",
@@ -1474,15 +1158,6 @@
       "period": "Ming",
       "family": "ming-qing",
       "author": "畢拱辰"
-    },
-    {
-      "id": "hp-xizhao",
-      "title": "海篇犀炤",
-      "year": 1644,
-      "period": "Ming",
-      "family": "haipian",
-      "subfamily": "xinjing",
-      "author": "黃道周・鄭尚玄"
     },
     {
       "id": "zihuibu",
@@ -1500,6 +1175,14 @@
       "family": "ming-qing",
       "author": "張玉書・陳廷敬等",
       "entries": 29446
+    },
+    {
+      "id": "ziguan",
+      "title": "字貫",
+      "year": 1775,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "王錫侯"
     },
     {
       "id": "erya-zhengyi",
@@ -1532,6 +1215,17 @@
       "period": "Joseon",
       "family": "ming-qing",
       "author": "李德懋等"
+    },
+    {
+      "id": "jingji-zuangu",
+      "title": "經籍簒詁",
+      "alt": [
+        "經籍纂詁"
+      ],
+      "year": 1798,
+      "period": "Qing",
+      "family": "ming-qing",
+      "author": "阮元等"
     },
     {
       "id": "shuowen-yizheng",
@@ -1584,6 +1278,363 @@
       "author": "王筠"
     },
     {
+      "id": "haipian-tradition",
+      "title": "海篇（通稱）",
+      "alt": [
+        "海篇",
+        "明代海篇"
+      ],
+      "year": 1544,
+      "period": "Ming",
+      "family": "haipian"
+    },
+    {
+      "id": "hp-xinjiao-zhiyin",
+      "title": "新校經史海篇直音",
+      "alt": [
+        "海篇直音"
+      ],
+      "year": 1544,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin"
+    },
+    {
+      "id": "hp-chongjiao-zhiyin",
+      "title": "重校經史海篇直音",
+      "year": 1575,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin"
+    },
+    {
+      "id": "hp-quanbu-zhiyin",
+      "title": "重校全補海篇直音",
+      "year": 1595,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zhiyin",
+      "author": "李廷機・蔡彜"
+    },
+    {
+      "id": "hp-xiangjiao-pianhai",
+      "title": "重刊詳校篇海",
+      "alt": [
+        "詳校篇海"
+      ],
+      "year": 1608,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "趙欽湯・李登"
+    },
+    {
+      "id": "hp-dingzheng-pianhai",
+      "title": "重刊訂正篇海",
+      "alt": [
+        "訂正篇海"
+      ],
+      "year": 1634,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "張忻"
+    },
+    {
+      "id": "hp-pianhai-leibian",
+      "title": "篇海類編",
+      "year": 1633,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "pianhai",
+      "author": "題宋濂・屠隆"
+    },
+    {
+      "id": "hp-aotou-xinjing",
+      "title": "鰲頭海篇心鏡",
+      "alt": [
+        "翰林筆削字義韻律鰲頭海篇心鏡",
+        "海篇心鏡"
+      ],
+      "year": 1582,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "蕭良有・余應奎"
+    },
+    {
+      "id": "hp-taigu-daquan",
+      "title": "刻太古遺跡海篇集韻大全",
+      "alt": [
+        "海篇集韻大全"
+      ],
+      "year": 1589,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "鄒德溥・夏從仁"
+    },
+    {
+      "id": "hp-yunhai-quanshu",
+      "title": "韻海全書",
+      "alt": [
+        "新鐫玉堂釐正龍頭字林備攷韻海全書"
+      ],
+      "year": 1595,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "李廷機・林一新"
+    },
+    {
+      "id": "hp-daban-xinjing",
+      "title": "大板海篇心鏡",
+      "alt": [
+        "翰林重攷字義韻律大板海篇心鏡"
+      ],
+      "year": 1596,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "劉孔當・彭應起"
+    },
+    {
+      "id": "hp-daban-mingjing",
+      "title": "海篇明鏡",
+      "alt": [
+        "翰林重攷字義韻律大板海篇"
+      ],
+      "year": 1597,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "陳五昌"
+    },
+    {
+      "id": "hp-zhengzong",
+      "title": "三台海篇正宗",
+      "alt": [
+        "考古詳訂遵韻海篇正宗",
+        "海篇正宗"
+      ],
+      "year": 1598,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "余象斗・李廷機"
+    },
+    {
+      "id": "hp-bianyi-zhengyun",
+      "title": "辨疑正韻海篇",
+      "alt": [
+        "新鐫中書科刪訂字義辨疑正韻海篇"
+      ],
+      "year": 1598,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "李喬嶽・劉日寧"
+    },
+    {
+      "id": "hp-wuyin-daquan",
+      "title": "五音類聚四聲切韻直音海篇大全",
+      "year": 1602,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "題韓孝彦重校"
+    },
+    {
+      "id": "hp-yutang-xinjing",
+      "title": "玉堂釐正字義韻律海篇心鏡",
+      "year": 1603,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "朱之蕃序"
+    },
+    {
+      "id": "hp-dacheng",
+      "title": "海篇大成",
+      "alt": [
+        "鼎刻臺閣攷正遵古韻律海篇大成"
+      ],
+      "year": 1604,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "曾六德"
+    },
+    {
+      "id": "hp-siming",
+      "title": "四明海篇",
+      "alt": [
+        "鋟五車字義韻學事類四明海篇"
+      ],
+      "year": 1609,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "吳亮"
+    },
+    {
+      "id": "hp-yujian",
+      "title": "海篇玉鑑",
+      "alt": [
+        "經書切字海篇玉鑑"
+      ],
+      "year": 1610,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "武緯子・王衡"
+    },
+    {
+      "id": "hp-yuheng",
+      "title": "海篇玉衡",
+      "alt": [
+        "增補音切通用海篇心鏡"
+      ],
+      "year": 1615,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "張侗初"
+    },
+    {
+      "id": "hp-zhenghu",
+      "title": "海篇正鵠",
+      "year": 1615,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "唐文獻"
+    },
+    {
+      "id": "hp-qihu",
+      "title": "海篇棲鵠",
+      "year": 1618,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "凌霄鳳"
+    },
+    {
+      "id": "hp-tonghui",
+      "title": "海篇統匯",
+      "year": 1621,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "題湯顯祖"
+    },
+    {
+      "id": "hp-ziyun-hebi",
+      "title": "訂正字韻合璧",
+      "year": 1628,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "朱孔陽"
+    },
+    {
+      "id": "hp-chaozong",
+      "title": "海篇朝宗",
+      "year": 1630,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "陳仁錫・譚元春"
+    },
+    {
+      "id": "hp-xingjing",
+      "title": "海篇星鏡",
+      "year": 1630,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "葉向高・朱鼎臣"
+    },
+    {
+      "id": "hp-yujian-sun",
+      "title": "增補音切玉鑑海篇",
+      "alt": [
+        "海篇全鏡"
+      ],
+      "year": 1633,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "孫月峰"
+    },
+    {
+      "id": "hp-shizhai",
+      "title": "石齋海篇（海篇群玉）",
+      "alt": [
+        "海篇群玉"
+      ],
+      "year": 1639,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周"
+    },
+    {
+      "id": "hp-xizhao",
+      "title": "海篇犀炤",
+      "year": 1644,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周・鄭尚玄"
+    },
+    {
+      "id": "hp-jinjing",
+      "title": "海篇金鏡",
+      "year": 1620,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing"
+    },
+    {
+      "id": "hp-tongwen-yuhai",
+      "title": "同文玉海",
+      "year": 1640,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "黃道周・陳子龍"
+    },
+    {
+      "id": "hp-zihai-mingzhu",
+      "title": "字海明珠",
+      "year": 1625,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "xinjing",
+      "author": "翁正春"
+    },
+    {
+      "id": "hp-wuhouqing-zihai",
+      "title": "五侯鯖字海",
+      "alt": [
+        "精刻海若湯先生校訂音釋五侯鯖字海"
+      ],
+      "year": 1620,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zihai",
+      "author": "題湯顯祖"
+    },
+    {
+      "id": "hp-yinyun-zihai",
+      "title": "音韻字海",
+      "year": 1625,
+      "period": "Ming",
+      "family": "haipian",
+      "subfamily": "zihai"
+    },
+    {
       "id": "zhonghua-dazidian",
       "title": "中華大字典",
       "year": 1915,
@@ -1592,12 +1643,31 @@
       "author": "陸費逵・歐陽溥存等"
     },
     {
-      "id": "wei-fangkuai-1953",
-      "title": "廣西壯族的方塊文字",
-      "year": 1953,
+      "id": "ciyuan",
+      "title": "辭源",
+      "year": 1915,
       "period": "Modern",
-      "family": "sawndip",
-      "author": "韋慶穩"
+      "family": "modern",
+      "author": "陸爾奎等"
+    },
+    {
+      "id": "shuowen-gulin",
+      "title": "說文解字詁林",
+      "alt": [
+        "說文詁林"
+      ],
+      "year": 1928,
+      "period": "Modern",
+      "family": "modern",
+      "author": "丁福保"
+    },
+    {
+      "id": "cihai",
+      "title": "辭海",
+      "year": 1936,
+      "period": "Modern",
+      "family": "modern",
+      "author": "舒新城等"
     },
     {
       "id": "dai-kanwa",
@@ -1620,6 +1690,43 @@
       "author": "林尹・高明等"
     },
     {
+      "id": "hydzd",
+      "title": "漢語大字典",
+      "year": 1990,
+      "period": "Modern",
+      "family": "modern",
+      "entries": 54678
+    },
+    {
+      "id": "zhonghua-zihai",
+      "title": "中華字海",
+      "year": 1994,
+      "period": "Modern",
+      "family": "modern",
+      "author": "冷玉龍・韋一心",
+      "entries": 85568
+    },
+    {
+      "id": "zihai-2026",
+      "title": "字海",
+      "alt": [
+        "字海（2026）",
+        "字海（全六冊）"
+      ],
+      "year": 2026,
+      "period": "Modern",
+      "family": "modern",
+      "author": "冷玉龍・韋一心等"
+    },
+    {
+      "id": "wei-fangkuai-1953",
+      "title": "廣西壯族的方塊文字",
+      "year": 1953,
+      "period": "Modern",
+      "family": "sawndip",
+      "author": "韋慶穩"
+    },
+    {
       "id": "gz-1989",
       "title": "古壯字字典（初稿）",
       "alt": [
@@ -1633,29 +1740,12 @@
       "entries": 10700
     },
     {
-      "id": "hydzd",
-      "title": "漢語大字典",
-      "year": 1990,
-      "period": "Modern",
-      "family": "modern",
-      "entries": 54678
-    },
-    {
       "id": "gz-wenxian-1992",
       "title": "古壯字文獻選注",
       "year": 1992,
       "period": "Modern",
       "family": "sawndip",
       "author": "張元生・梁庭望・韋星朗"
-    },
-    {
-      "id": "zhonghua-zihai",
-      "title": "中華字海",
-      "year": 1994,
-      "period": "Modern",
-      "family": "modern",
-      "author": "冷玉龍・韋一心",
-      "entries": 85568
     },
     {
       "id": "tay-nom-2003",
@@ -1739,18 +1829,6 @@
       "family": "sawndip",
       "author": "DracoLoong",
       "entries": 15911
-    },
-    {
-      "id": "zihai-2026",
-      "title": "字海",
-      "alt": [
-        "字海（2026）",
-        "字海（全六冊）"
-      ],
-      "year": 2026,
-      "period": "Modern",
-      "family": "modern",
-      "author": "冷玉龍・韋一心等"
     }
   ],
   "edges": [
@@ -8711,1633 +8789,1266 @@
       ]
     },
     {
-      "citing": "dai-kanwa",
-      "cited": "kangxi",
+      "tier": "bibliographic",
+      "citing": "sancang",
+      "cited": "cangjiepian",
       "kind": "base",
-      "sourceId": "daikanwa-bib",
-      "note": "諸橋轍次編、大修館書店刊（1955–1960），沿用《康熙字典》二百一十四部首體系，收親字約五萬字。Morohashi Tetsuji's monumental Sino-Japanese dictionary (Taishūkan Shoten, 1955–1960), organized by the 214 Kangxi radicals (~50,000 headwords).",
-      "tier": "bibliographic"
+      "sourceId": "suishu-jingjizhi",
+      "note": "《隋書·經籍志》：「《三蒼》三卷，郭璞注。秦相李斯作《蒼頡篇》，漢揚雄作《訓纂篇》，後漢郎中賈魴作《滂喜篇》，故曰《三蒼》。」Combines Qin Li Si's Cangjiepian with Yang Xiong's Xunzuanpian and Eastern Han Jia Fang's Pangxipian into the three-scroll Sancang (Suishu Jingjizhi)."
     },
     {
-      "citing": "dai-kanwa",
-      "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "daikanwa-bib",
-      "note": "字形溯源與篆文解說系統徵引《說文解字》。Systematically cites Shuowen Jiezi for seal forms and structural analyses.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "dongguk-jeongun",
-      "cited": "hongwu-zhengyun",
-      "kind": "derived",
-      "sourceId": "joseon-lexica-bib",
-      "note": "朝鮮世宗三十年（1448）申叔舟等奉敕頒行，效法明代《洪武正韻》規範正音之體例以訓民正音標定朝鮮標準漢字音。Joseon royal standard rhyme dictionary (1448) modeled on the prescriptive framework of Ming Hongwu Zhengyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "dongguk-jeongun",
-      "cited": "yunhui",
-      "kind": "derived",
-      "sourceId": "joseon-lexica-bib",
-      "note": "收字與音韻分析廣泛參據元代《古今韻會舉要》。Draws headwords and phonological structure from Yuan Gujin Yunhui Juyao.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "erya-yishu",
-      "cited": "erya",
-      "kind": "base",
-      "sourceId": "qingshigao-482",
-      "note": "《清史稿》卷四百八十二載郝懿行著《爾雅義疏》十九卷（道光二年 1822 卒前定稿），「於古訓同異、名物疑似，必詳加辨論，疏通證明」。Hao Yixing's 19-juan commentary on Erya (completed by 1822), combining phonological etymology with empirical botanical and zoological observation (Qingshigao 482).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "erya-yishu",
-      "cited": "erya-zhengyi",
-      "kind": "derived",
-      "sourceId": "qingshigao-482",
-      "note": "《清史稿》卷四百八十二引郝懿行語：「邵晉涵《爾雅正義》蒐輯較廣，然聲音訓詁之原，尚多壅閡……今余作《義疏》，於字借聲轉處，詞繁不殺，殆欲明其所以然。」Builds upon and critiques Shao Jinhan's Erya Zhengyi with phonological-etymological analysis (Qingshigao 482).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "erya-zhengyi",
-      "cited": "erya",
-      "kind": "base",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一載邵晉涵以邢疏淺陋，「乃別為《正義》二十卷，以郭璞為宗，而兼採舍人、樊、劉、李、孫諸家」（乾隆五十三年 1788 刊成）。Shao Jinhan's 20-juan philological commentary on Erya (1788), grounding Guo Pu's glosses in pre-Tang exegetical fragments (Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "fugubian",
-      "cited": "ganlu",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一指其別體、俗體附載注中，「猶顏元孫《干祿字書》分正、俗、通三體之例」。Follows Yan Yuansun's Ganlu Zishu convention of distinguishing orthodox, accepted, and vulgar forms (Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "fugubian",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一記宋張有《復古編》「根據《說文解字》以辨俗體之訛，以四聲分隸諸字，於正體用篆書」。Bases its orthodox seal-script standard directly on Shuowen Jiezi while arranging entries by four tones (Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "ganlu",
-      "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一引顏元孫《干祿字書》：「自改篆行隸，漸失其真。若總據《說文》，便下筆多礙。當去泰去甚，使輕重各宜。」Balances Shuowen Jiezi seal orthography against regular-script usage across orthodox, common, and vulgar forms (Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
+      "tier": "bibliographic",
       "citing": "guangya",
       "cited": "erya",
       "kind": "derived",
       "sourceId": "guangya-biao",
-      "note": "魏博士張揖《廣雅》表：「不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」Compiles lexical material absent from Erya across three parts totaling 18,150 characters (Zhang Yi's memorial; Siku Tiyao notes it follows Erya's topical headings).",
-      "tier": "bibliographic"
+      "note": "魏博士張揖《廣雅》表：「不在《爾雅》者，詳錄品覈，以著于篇，凡萬八千一百五十文，分為上中下。」Compiles lexical material absent from Erya across three parts totaling 18,150 characters (Zhang Yi's memorial; Siku Tiyao notes it follows Erya's topical headings)."
     },
     {
+      "tier": "bibliographic",
+      "citing": "guangya",
+      "cited": "sancang",
+      "kind": "derived",
+      "sourceId": "siku-guangya",
+      "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Sancang to expand Erya."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "guangya",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "siku-guangya",
+      "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Shuowen Jiezi to expand Erya."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "guangya",
       "cited": "fangyan",
       "kind": "derived",
       "sourceId": "siku-guangya",
-      "note": "《欽定四庫全書》〈廣雅〉提要：「於雄《方言》亦備載無遺。」Incorporates dialect vocabulary systematically from Yang Xiong's Fangyan.",
-      "tier": "bibliographic"
+      "note": "《欽定四庫全書》〈廣雅〉提要：「於雄《方言》亦備載無遺。」Incorporates dialect vocabulary systematically from Yang Xiong's Fangyan."
     },
     {
-      "citing": "guangya",
-      "cited": "sancang",
-      "kind": "derived",
-      "sourceId": "siku-guangya",
-      "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Sancang to expand Erya.",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "zilin",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "fengshi-wenjianji",
+      "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji)."
     },
     {
-      "citing": "guangya",
+      "tier": "bibliographic",
+      "citing": "wujing-wenzi",
       "cited": "shuowen",
       "kind": "derived",
-      "sourceId": "siku-guangya",
-      "note": "《欽定四庫全書》〈廣雅〉提要：「博采諸儒箋註及《三蒼》《說文》諸書以增廣之。」Draws lexical entries from Shuowen Jiezi to expand Erya.",
-      "tier": "bibliographic"
+      "sourceId": "wujing-wenzi-xu",
+      "note": "唐大歷十一年（776）張參《五經文字》序例述國子監書學立《說文》《石經》《字林》之學，參訂五經字體為一百六十部、三千二百三十五字。Draws on Shuowen Jiezi in standardizing 3,235 Five Classics orthographic forms across 160 radicals (776 preface)."
     },
     {
-      "citing": "guangya-shuzheng",
-      "cited": "erya",
-      "kind": "derived",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Erya (Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "guangya-shuzheng",
-      "cited": "guangya",
-      "kind": "base",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一載王念孫「撰《廣雅疏證》……就古音以求古義……蓋藉張揖之書以納諸說」，嘉慶元年（1796）成書。Philological commentary on Zhang Yi's Guangya using Old Chinese phonology to trace etymological families (Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "guangya-shuzheng",
+      "tier": "bibliographic",
+      "citing": "ganlu",
       "cited": "shuowen",
       "kind": "derived",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Shuowen Jiezi (Qingshigao 481).",
-      "tier": "bibliographic"
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一引顏元孫《干祿字書》：「自改篆行隸，漸失其真。若總據《說文》，便下筆多礙。當去泰去甚，使輕重各宜。」Balances Shuowen Jiezi seal orthography against regular-script usage across orthodox, common, and vulgar forms (Siku Zongmu 41)."
     },
     {
-      "citing": "guangyun",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "tshet-uinh",
-      "note": "Northern Song official redaction of the Qieyun / Tangyun rhyme-book tradition.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "guangyun",
-      "cited": "tangyun",
-      "kind": "base",
-      "sourceId": "tshet-uinh",
-      "note": "Direct Song expansion of Sun Mian's Tangyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gyujang-jeonun",
-      "cited": "hongwu-zhengyun",
-      "kind": "derived",
-      "sourceId": "joseon-lexica-bib",
-      "note": "朝鮮正祖二十年（1796）奎章閣奉敕編刊，參校明《洪武正韻》與東國漢字音成官定韻書。Royal Joseon rhyme book (1796) reconciling Korean Sino-Korean readings with Ming Hongwu Zhengyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gyujang-jeonun",
-      "cited": "yunhui",
-      "kind": "derived",
-      "sourceId": "joseon-lexica-bib",
-      "note": "韻部與音切亦參據《古今韻會舉要》。Draws rhyme organization and readings from Gujin Yunhui Juyao.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-1989",
-      "cited": "wei-fangkuai-1953",
-      "kind": "derived",
-      "sourceId": "wei-1953",
-      "note": "承襲韋慶穩（1953）對古壯字六書式構字分類與語言學分析框架。Builds on Wei Qingwen's 1953 structural classification of Sawndip character formation.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-2012",
-      "cited": "gz-1989",
-      "kind": "base",
-      "sourceId": "gz-2012-pub",
-      "note": "在1989年《古壯字字典（初稿）》基礎上修訂規範再版（ISBN 978-7-5363-6389-2）。Revised formal edition of the 1989 draft Sawndip Sawdenj.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-dazidian-2024",
-      "cited": "buluotuo-2004",
-      "kind": "quotes",
-      "sourceId": "gz-2024-pub",
-      "note": "吸收歷年搶救整理之麽經《布洛陀》與民間古籍影印譯注語料。Incorporates attested headwords and examples from Buluotuo Mo scripture facsimile editions.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-dazidian-2024",
-      "cited": "gz-1989",
-      "kind": "derived",
-      "sourceId": "gz-2024-pub",
-      "note": "從1989年初稿約10,700形（4,918字頭）大幅擴充至16,500餘單字字目。Expands the 1989 draft inventory (~10,700 forms / 4,918 headwords) to 16,500+ single-character entries.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-dazidian-2024",
-      "cited": "gz-2012",
-      "kind": "derived",
-      "sourceId": "gz-2024-pub",
-      "note": "承接2012年修訂版《古壯字字典》，同屬廣西少數民族古籍整理體系。Continues and supersedes the 2012 revised edition under the Guangxi minority classics program.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "gz-dazidian-2024",
-      "cited": "gz-wenxian-1992",
-      "kind": "quotes",
-      "sourceId": "gz-2024-pub",
-      "note": "條目釋義附帶具名古壯字文獻與經書例句出處。Cites annotated Sawndip literary and ritual texts for attested examples.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "haipian-tradition",
-      "cited": "wuyin-pianhai",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 102",
-      "note": "Generic reference to Ming Haipian-family dictionaries descending from Wuyin Pianhai.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "han-wuyin-pian",
-      "cited": "leiyu-pianhai",
-      "kind": "base",
-      "sourceId": "liang-2004",
-      "page": "pp. 21–26",
-      "note": "金明昌丙辰（1196）韓孝彥承《玉篇》《類玉篇海》舊法，改以五音三十六字母統攝部首為《五音篇》（梁春勝 2004；韓道昇 1208 序）。Reorganizes the Yupian / Leiyu Pianhai radicals under the 36 initials (five-sound order) in Mingchang 7 (1196).",
-      "tier": "bibliographic"
-    },
-    {
+      "tier": "bibliographic",
       "citing": "hanjian",
       "cited": "shuowen",
       "kind": "base",
       "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一記宋郭忠恕《汗簡》「其分部從《說文》之舊，所徵引古文凡七十一家」。Follows Shuowen Jiezi's radical arrangement to compile archaic script forms from 71 sources (Siku Zongmu 41).",
-      "tier": "bibliographic"
+      "note": "《四庫總目》卷四十一記宋郭忠恕《汗簡》「其分部從《說文》之舊，所徵引古文凡七十一家」。Follows Shuowen Jiezi's radical arrangement to compile archaic script forms from 71 sources (Siku Zongmu 41)."
     },
     {
-      "citing": "holm-2013",
-      "cited": "buluotuo-2004",
-      "kind": "quotes",
-      "sourceId": "holm-2013-pub",
-      "note": "引用壯族麽經《布洛陀》手抄本與影印譯注語料進行方言地理比對。Draws on Buluotuo Mo scripture manuscripts and facsimile editions in regional variant mapping.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "holm-2013",
-      "cited": "gz-1989",
-      "kind": "quotes",
-      "sourceId": "holm-2013-pub",
-      "note": "將45處田野手抄本調查字形與1989年《古壯字字典（初稿）》逐項互校。Cross-references 45 fieldwork manuscript sites against Sawndip Sawdenj (1989).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "holm-2013",
-      "cited": "tay-nom-2003",
-      "kind": "quotes",
-      "sourceId": "holm-2013-pub",
-      "note": "跨國界對照越南北部岱儂喃字辭書《Từ điển chữ Nôm Tày》（2003）與桂西南古壯字異體。Compares northern Vietnamese Tày Nôm entries with southern Guangxi Sawndip forms.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hongwu-huibian",
-      "cited": "hongwu-yujian",
-      "kind": "derived",
-      "sourceId": "hongwu-huibian-xu",
-      "note": "周家棟《凡例》明言「是編部本《玉鍵》，而直以其數匯之」，借鑒其簡化部首理念並改為部首（全240部，含末尾雜部）與部內收字雙向依筆畫排列。Explicitly cites Yujian as the inspiration for reducing radical counts while reordering both radicals (240 including a trailing miscellaneous section) and entries by stroke count (Oi 2024, p. 3).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hongwu-huibian",
-      "cited": "hongwu-zhengyun",
-      "kind": "base",
-      "sourceId": "hongwu-huibian-xu",
-      "note": "以《洪武正韻》收字與音義為底本，改按部首與筆畫重編四卷。Reorganizes Hongwu Zhengyun's headwords, readings, and glosses into a four-juan radical-and-stroke dictionary.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hongwu-yujian",
-      "cited": "hongwu-zhengyun",
-      "kind": "base",
-      "sourceId": "oi-2024",
-      "page": "p. 3",
-      "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hongwu-zhengyun",
-      "cited": "zengyun",
-      "kind": "base",
-      "sourceId": "siku-hongwu-zhengyun",
-      "note": "《四庫提要》云「其注釋一以毛晃《增韻》為藁本，而稍以他書損益之」。Takes Mao Huang's Zengyun as its primary gloss draft while consolidating rhymes into 76 groups.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-aotou-xinjing",
-      "cited": "hongwu-zhengyun",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 113",
-      "note": "上層《韻律》節錄《洪武正韻》（76韻）義訓改附直音，與下層《海篇直音》正文分層並列。Upper-register Yunlü section abridges Hongwu Zhengyun (76 rhymes) with direct-sound glosses, independent of the lower-register Haipian Zhiyin body.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-aotou-xinjing",
-      "cited": "hp-xinjiao-zhiyin",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 112–113",
-      "note": "Main dictionary body follows Haipian Zhiyin with topical radical grouping.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-bianyi-zhengyun",
-      "cited": "hp-yunhai-quanshu",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 127",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-chaozong",
-      "cited": "hp-zhengzong",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 123–124",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-chongjiao-zhiyin",
-      "cited": "hp-xinjiao-zhiyin",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 105–106",
-      "note": "Main body follows Xinjiao Jingshi Haipian Zhiyin.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-chongjiao-zhiyin",
-      "cited": "wuyin-pianhai",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "note": "Opening matter appears compiled directly from Wuyin Pianhai.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-daban-mingjing",
-      "cited": "hp-daban-xinjing",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 116",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-daban-xinjing",
-      "cited": "hp-aotou-xinjing",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 115",
-      "note": "Expands Aotou Haipian Xinjing with an added introductory juan.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-daban-xinjing",
-      "cited": "hp-quanbu-zhiyin",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 115",
-      "note": "Added introductory miscellanea largely follow Chongjiao Quanbu Haipian Zhiyin.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-dacheng",
-      "cited": "hp-zhengzong",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 121–122",
-      "note": "Main body and miscellanea follow Haipian Zhengzong.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-dacheng",
-      "cited": "wuyin-jixun",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 121",
-      "note": "Supplements miscellanea from Zhengde Wuyin Jiyun appendices.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-dingzheng-pianhai",
-      "cited": "hp-xiangjiao-pianhai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 109",
-      "note": "Nearly identical in content and editorial principles to Xiangjiao Pianhai.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-jinjing",
-      "cited": "hp-aotou-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 131",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-pianhai-leibian",
-      "cited": "hp-wuhouqing-zihai",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 110",
-      "note": "Appendix miscellanea appear excerpted from Wuhouqing Zihai.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-pianhai-leibian",
-      "cited": "hp-xiangjiao-pianhai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 110",
-      "note": "Dictionary glosses reproduce Xiangjiao Pianhai verbatim while regrouping radicals into 20 semantic categories.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-qihu",
-      "cited": "hp-siming",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 127–128",
-      "note": "Shares miscellanea categories with Siming Haipian in greater detail.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-quanbu-zhiyin",
-      "cited": "hongwu-zhengyun",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-quanbu-zhiyin",
-      "cited": "hp-aotou-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "note": "Adds front-matter miscellanea (雑法) based on Haipian Xinjing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-quanbu-zhiyin",
-      "cited": "hp-chongjiao-zhiyin",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "note": "Collation of the Huizhou edition (Chongjiao Jingshi Haipian Zhiyin).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-quanbu-zhiyin",
-      "cited": "pianyunguazhu",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "note": "Supplements front-matter phonological charts from Zhengde Wuyin Jiyun appendix Pianyun Guanzhuji.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-quanbu-zhiyin",
+      "tier": "bibliographic",
+      "citing": "shuowen-xiaoxu",
       "cited": "shuowen",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 106",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-shizhai",
-      "cited": "hp-taigu-daquan",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 124–125",
-      "note": "Dazang Zhiyin section and preface match Haipian Daquan.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-shizhai",
-      "cited": "hp-yujian",
       "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 124–125",
-      "note": "Haipian Qunyu section shares definitions with Haipian Yujian (abridged).",
-      "tier": "bibliographic"
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記南唐徐鍇撰《說文繫傳》四十卷（小徐本），以許慎《說文》十五篇析為《通釋》三十卷並加考證音切。Xu Kai's Southern Tang recension and 40-juan commentary on Shuowen Jiezi (Xiao-Xu recension; Siku Zongmu 41)."
     },
     {
-      "citing": "hp-siming",
-      "cited": "hp-zhengzong",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 126",
-      "note": "Cites Haipian Zhengzong while correcting errors.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-siming",
-      "cited": "yunlue-yitong",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 126",
-      "note": "Incorporates the Zaomeishi (早梅詩) fanqie method from Yunlüe Yitong.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-taigu-daquan",
-      "cited": "hp-aotou-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 116–117",
-      "note": "Difficult-character glosses and topical structure follow Haipian Xinjing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-tonghui",
-      "cited": "hp-wuhouqing-zihai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 132",
-      "note": "Nearly identical in content to Wuhouqing Zihai (noted in Siku Quanshu Zongmu).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-tongwen-yuhai",
-      "cited": "hp-aotou-xinjing",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 131–132",
-      "note": "Nearly identical to Ye Rulin edition of Aotou Haipian Xinjing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-wuhouqing-zihai",
-      "cited": "hp-quanbu-zhiyin",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 133",
-      "note": "Dictionary main body matches Quanbu Haipian Zhiyin in 36-initial arrangement.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-wuhouqing-zihai",
-      "cited": "hp-zhengzong",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 133",
-      "note": "Miscellanea match Haipian Zhengzong item order.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-wuyin-daquan",
-      "cited": "wuyin-pianhai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 128–129",
-      "note": "Based on Zhengde/Wanli Wuyin Pianhai, pairing its fanqie with Haipian direct-sound glosses.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xiangjiao-pianhai",
-      "cited": "hongwu-zhengyun",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 108",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xiangjiao-pianhai",
-      "cited": "hp-xinjiao-zhiyin",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 108",
-      "note": "Adopts direct-sound (直音) readings from Haipian Zhiyin.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xiangjiao-pianhai",
-      "cited": "jiyun",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 108",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xiangjiao-pianhai",
-      "cited": "wuyin-pianhai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 107–108",
-      "note": "Retains Wuyin Pianhai 36-initial arrangement while trimming verbose glosses.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xiangjiao-pianhai",
-      "cited": "yunhui",
-      "kind": "quotes",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 108",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xingjing",
-      "cited": "hp-zhengzong",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 125–126",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xinjiao-zhiyin",
-      "cited": "wuyin-pianhai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 102",
-      "note": "Uses Wuyin Pianhai as base text, converting all fanqie into direct-sound (直音) glosses.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-xizhao",
-      "cited": "hp-qihu",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 128",
-      "note": "Nearly identical to Haipian Qihu with minor omissions.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yinyun-zihai",
-      "cited": "hp-wuhouqing-zihai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 134",
-      "note": "Same woodblocks/content as Wuhouqing Zihai under a later title.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yuheng",
-      "cited": "hp-yujian",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 123",
-      "note": "Abridged from Haipian Yujian, matching its lead-character definitions.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yujian",
-      "cited": "hp-bianyi-zhengyun",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 122",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yujian",
-      "cited": "hp-zhengzong",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 122–123",
-      "note": "Shares miscellanea and fanqie with Haipian Zhengzong.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yujian-sun",
-      "cited": "hp-zhengzong",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 131",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yunhai-quanshu",
-      "cited": "wuyin-pianhai",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 117–118",
-      "note": "Phonological hand-charts match Ming Wuyin Pianhai appendix directly.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-yutang-xinjing",
-      "cited": "hp-daban-xinjing",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 120–121",
-      "note": "Direct tracing/copy of Daban Haipian Xinjing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhenghu",
-      "cited": "hp-daban-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 129",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhenghu",
-      "cited": "hp-dacheng",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 129",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhenghu",
-      "cited": "hp-zhengzong",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 129",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhengzong",
-      "cited": "hp-daban-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 119",
-      "note": "Remaining miscellanea largely borrowed from Daban Haipian Xinjing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhengzong",
-      "cited": "hp-taigu-daquan",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 119",
-      "note": "Fanqie spelling characters match Taigu Yiji Haipian Jiyun Daquan.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zhengzong",
-      "cited": "hp-yunhai-quanshu",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 119",
-      "note": "Phonological tables and stroke-count layout drawn from Yunhai Quanshu.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-zihai-mingzhu",
-      "cited": "hp-yutang-xinjing",
-      "kind": "derived",
-      "sourceId": "oiwamoto-2004",
-      "page": "p. 130",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hp-ziyun-hebi",
-      "cited": "hp-wuhouqing-zihai",
-      "kind": "base",
-      "sourceId": "oiwamoto-2004",
-      "page": "pp. 132–133",
-      "note": "Reorganizes Zihai-lineage entries into topical radical divisions.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "huilin-yinyi",
-      "cited": "qieyun",
-      "kind": "derived",
-      "sourceId": "song-gaosengzhuan-5",
-      "note": "《宋高僧傳》卷五〈慧琳傳〉記其「引用《字林》、《字統》、《聲類》、《三蒼》、《切韻》、《玉篇》……撰成《大藏音義》一百卷」。Draws phonological glosses from the Qieyun tradition (Song Gaosengzhuan 5).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "huilin-yinyi",
-      "cited": "sancang",
-      "kind": "derived",
-      "sourceId": "song-gaosengzhuan-5",
-      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用《三蒼》，保存大量唐以前古字書佚文。Preserves early lexical glosses from Sancang (Song Gaosengzhuan 5).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "huilin-yinyi",
-      "cited": "shenglei",
-      "kind": "derived",
-      "sourceId": "song-gaosengzhuan-5",
-      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用李登《聲類》。Cites Li Deng's Shenglei for phonetic and lexical glosses (Song Gaosengzhuan 5).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "huilin-yinyi",
+      "tier": "bibliographic",
+      "citing": "shuowen-daxu",
       "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "huilin-yinyi-xu",
-      "note": "景審序明載慧琳以「玉篇、說文、字林、字統、古今正字、文字典說、開元文字音義」七家字書釋誼。Cites Shuowen Jiezi among its seven core lexical authorities for character glosses (Jing Shen's 807 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "huilin-yinyi",
-      "cited": "xuanying-yinyi",
       "kind": "base",
-      "sourceId": "huilin-yinyi-xu",
-      "note": "唐景審《一切經音義序》（大正藏 T54n2128）載慧琳撰百卷音義時「舊兩家音義合而次之，標名為異〔兩家謂玄應、慧苑等〕」，直接承收並擴編唐初玄應二十五卷《一切經音義》。Incorporates and expands Xuanying's 25-fascicle Yiqiejing Yinyi into a 100-fascicle compendium (Jing Shen's 807 preface, T54n2128).",
-      "tier": "bibliographic"
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記宋雍熙三年（986）詔徐鉉等校定《說文解字》三十卷並增「新附字」，為後世通行之大徐本。Northern Song official 986 recension of Shuowen Jiezi by Xu Xuan et al. (Da-Xu recension) with newly appended characters (Siku Zongmu 41)."
     },
     {
-      "citing": "huilin-yinyi",
-      "cited": "yupian-tradition",
+      "tier": "bibliographic",
+      "citing": "shuowen-daxu",
+      "cited": "tangyun",
       "kind": "derived",
-      "sourceId": "huilin-yinyi-xu",
-      "note": "景審序列《玉篇》為慧琳釋誼七家字書之首，《宋高僧傳》卷五亦記其引用《玉篇》。Names Yupian first among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5).",
-      "tier": "bibliographic"
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一明言徐鉉校定《說文》「音切則一以孫愐《唐韻》為定」。Supplies standard fanqie readings throughout the Da-Xu recension directly from Sun Mian's Tangyun (Siku Zongmu 41)."
     },
     {
-      "citing": "huilin-yinyi",
+      "tier": "bibliographic",
+      "citing": "fugubian",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一記宋張有《復古編》「根據《說文解字》以辨俗體之訛，以四聲分隸諸字，於正體用篆書」。Bases its orthodox seal-script standard directly on Shuowen Jiezi while arranging entries by four tones (Siku Zongmu 41)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "fugubian",
+      "cited": "ganlu",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-41",
+      "note": "《四庫總目》卷四十一指其別體、俗體附載注中，「猶顏元孫《干祿字書》分正、俗、通三體之例」。Follows Yan Yuansun's Ganlu Zishu convention of distinguishing orthodox, accepted, and vulgar forms (Siku Zongmu 41)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wujing-wenzi",
       "cited": "zilin",
       "kind": "derived",
-      "sourceId": "huilin-yinyi-xu",
-      "note": "景審序列《字林》為釋誼七家字書之一，《宋高僧傳》卷五亦記其引用《字林》。Cites Lü Chen's Zilin among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5).",
-      "tier": "bibliographic"
+      "sourceId": "wujing-wenzi-xu",
+      "note": "張參《五經文字》序例並舉呂忱《字林》「集《說文》之所漏略」與國子監書學體系。Cites Lü Chen's Zilin alongside Shuowen Jiezi as part of the Directorate of Education orthographic standard (776 preface)."
     },
     {
-      "citing": "hydzd",
-      "cited": "guangyun",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "jiyun",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "kangxi",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "leipian",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "longkan",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "shuowen",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "syp",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "wuyin-pianhai",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "zhengzitong",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "zihui",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "hydzd",
-      "cited": "zihuibu",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "jeonun-okpyeon",
-      "cited": "gyujang-jeonun",
-      "kind": "base",
-      "sourceId": "joseon-lexica-bib",
-      "note": "朝鮮正祖朝與《奎章全韻》配套編纂之部首字典，以便檢索《奎章全韻》所收漢字音義。Companion radical dictionary to Gyujang Jeonun, indexing its headwords and readings.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "jeonun-okpyeon",
-      "cited": "kangxi",
+      "tier": "bibliographic",
+      "citing": "wujing-wenzi",
+      "cited": "jingdian-shiwen",
       "kind": "derived",
-      "sourceId": "joseon-lexica-bib",
-      "note": "採用《康熙字典》二百一十四部首編排字頭。Adopts the 214-radical system of the Kangxi Dictionary.",
-      "tier": "bibliographic"
+      "sourceId": "wujing-wenzi-xu",
+      "note": "張參《五經文字》序例並舉陸德明《經典釋文》以考訂五經字體音義。Draws on Lu Deming's Jingdian Shiwen alongside Shuowen and Zilin in verifying Five Classics orthography (776 preface)."
     },
     {
+      "tier": "bibliographic",
       "citing": "jiujing-ziyang",
       "cited": "wujing-wenzi",
       "kind": "base",
       "sourceId": "tang-huiyao-77",
-      "note": "《唐會要》卷七十七載開成二年（837）唐玄度狀：「令所詳覆，多依司業張參《五經字》為准」，補錄《五經文字》未載之九經疑闕字體為《新加九經字樣》一卷。Supplements Zhang Shen's Wujing Wenzi for the Kaicheng Stone Classics (837 memorial in Tang Huiyao 77).",
-      "tier": "bibliographic"
+      "note": "《唐會要》卷七十七載開成二年（837）唐玄度狀：「令所詳覆，多依司業張參《五經字》為准」，補錄《五經文字》未載之九經疑闕字體為《新加九經字樣》一卷。Supplements Zhang Shen's Wujing Wenzi for the Kaicheng Stone Classics (837 memorial in Tang Huiyao 77)."
     },
     {
-      "citing": "jiyun",
-      "cited": "guangyun",
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "xuanying-yinyi",
       "kind": "base",
-      "sourceId": "hydzd-fanli",
-      "note": "Expanded Northern Song rhyme dictionary revising Guangyun.",
-      "tier": "bibliographic"
+      "sourceId": "huilin-yinyi-xu",
+      "note": "唐景審《一切經音義序》（大正藏 T54n2128）載慧琳撰百卷音義時「舊兩家音義合而次之，標名為異〔兩家謂玄應、慧苑等〕」，直接承收並擴編唐初玄應二十五卷《一切經音義》。Incorporates and expands Xuanying's 25-fascicle Yiqiejing Yinyi into a 100-fascicle compendium (Jing Shen's 807 preface, T54n2128)."
     },
     {
-      "citing": "jiyun",
-      "cited": "qunjing-yinbian",
-      "kind": "derived",
-      "sourceId": "qunjing-yinbian-xu",
-      "note": "宋寶元二年（1039）中書門下牒載：「翰林學士丁度等劄子奏：昨刊修《集韻》，曾奏取賈昌朝所撰《羣經音辨》七卷，參酌修入。」Incorporated into Jiyun on Ding Du's petition during the imperial compilation (1039 Secretariat-Chancellery edict).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "kangxi",
-      "cited": "guangyun",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "kangxi",
-      "cited": "hongwu-zhengyun",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "kangxi",
-      "cited": "jiyun",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "kangxi",
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
       "cited": "shuowen",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序明載慧琳以「玉篇、說文、字林、字統、古今正字、文字典說、開元文字音義」七家字書釋誼。Cites Shuowen Jiezi among its seven core lexical authorities for character glosses (Jing Shen's 807 preface)."
     },
     {
-      "citing": "kangxi",
-      "cited": "syp",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "yupian-tradition",
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序列《玉篇》為慧琳釋誼七家字書之首，《宋高僧傳》卷五亦記其引用《玉篇》。Names Yupian first among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5)."
     },
     {
-      "citing": "kangxi",
-      "cited": "yunhui",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "zilin",
+      "kind": "derived",
+      "sourceId": "huilin-yinyi-xu",
+      "note": "景審序列《字林》為釋誼七家字書之一，《宋高僧傳》卷五亦記其引用《字林》。Cites Lü Chen's Zilin among its seven core lexical authorities (Jing Shen's 807 preface; Song Gaosengzhuan 5)."
     },
     {
-      "citing": "kangxi",
-      "cited": "zhengzitong",
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "qieyun",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其「引用《字林》、《字統》、《聲類》、《三蒼》、《切韻》、《玉篇》……撰成《大藏音義》一百卷」。Draws phonological glosses from the Qieyun tradition (Song Gaosengzhuan 5)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "sancang",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用《三蒼》，保存大量唐以前古字書佚文。Preserves early lexical glosses from Sancang (Song Gaosengzhuan 5)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "huilin-yinyi",
+      "cited": "shenglei",
+      "kind": "derived",
+      "sourceId": "song-gaosengzhuan-5",
+      "note": "《宋高僧傳》卷五〈慧琳傳〉記其引用李登《聲類》。Cites Li Deng's Shenglei for phonetic and lexical glosses (Song Gaosengzhuan 5)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "xilin-yinyi",
+      "cited": "huilin-yinyi",
       "kind": "base",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
+      "sourceId": "xilin-yinyi-xu",
+      "note": "遼希麟《續一切經音義》自序（大正藏 T54n2129）述慧琳百卷依《開元釋教錄》編成，「自開元錄後，相繼翻傳經論及拾遺律傳等……總二百六十六卷，二十五帙，前音未載，今續者是也」。Directly continues Huilin's 100-fascicle Yiqiejing Yinyi for 266 fascicles of post-Kaiyuan translations and supplements (Xilin's preface, T54n2129)."
     },
     {
-      "citing": "kangxi",
-      "cited": "zihui",
-      "kind": "base",
-      "sourceId": "kangxi-fanli",
-      "note": "Adopts the 214-radical system of Zihui and Zhengzitong.",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "yunji",
+      "cited": "shenglei",
+      "kind": "derived",
+      "sourceId": "weishu-jiangshi",
+      "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial)."
     },
     {
-      "citing": "kangxi",
-      "cited": "zihuibu",
-      "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "note": "Sources its 補遺 and 備考 appendices heavily from Zihuibu.",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "qieyun",
+      "cited": "yunji",
+      "kind": "derived",
+      "sourceId": "qieyun-xu",
+      "note": "隋仁壽元年（601）陸法言《切韻》序首舉呂靜《韻集》等六家韻書「各有乖互」，遂博採「諸家音韻，古今字書」定為《切韻》五卷。Names Lü Jing's Yunji first among six earlier rhyme books whose discrepancies the 601 preface sets out to resolve when compiling Qieyun."
     },
     {
+      "tier": "bibliographic",
       "citing": "ktb",
       "cited": "yyp",
       "kind": "base",
       "sourceId": "hdic",
-      "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian.",
-      "tier": "bibliographic"
+      "note": "Kūkai's Heian abridgement of Gu Yewang's Original Yupian."
     },
     {
+      "tier": "bibliographic",
+      "citing": "sunqiang-yupian",
+      "cited": "yyp",
+      "kind": "base",
+      "sourceId": "syp-xu",
+      "note": "唐上元元年歲次甲戌（674）孫強增字減注本，承梁大同九年（543）顧野王《原本玉篇》。Tang Shangyuan 1 (674) expanded and abridged redaction of Gu Yewang's Original Yupian (543)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "syp",
+      "cited": "sunqiang-yupian",
+      "kind": "base",
+      "sourceId": "syp-xu",
+      "note": "北宋大中祥符六年（1013）陳彭年等奉敕據唐孫強增字本重修為《大廣益會玉篇》。Northern Song official revision (1013) expanding Tang Sun Qiang's Shangyuan 1 (674) Yupian."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wagokuhen",
+      "cited": "syp",
+      "kind": "base",
+      "sourceId": "nakada-kita-1966",
+      "note": "室町至江戶時代漢和部首字書總稱（長享三年1489寫本至慶長・寬永《新刊倭玉篇》整版本），收字與部首體系主要依託宋《大廣益會玉篇》並附片假名音訓。Muromachi–Edo Japanese radical-dictionary tradition (1489 Chōkyō MS through Keichō and Kan'ei woodblock editions such as Shinkan Wagokuhen), basing its headwords and radical structure chiefly on Song Daguang Yihui Yupian with katakana on/kun readings."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wagokuhen",
+      "cited": "tsj",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "和訓與收字亦受平安古辭書《新撰字鏡》影響（中田祝夫・北恭昭 1966）。Incorporates Japanese kun-readings and headwords from Heian Shinsen Jikyō."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wagokuhen",
+      "cited": "krm",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "和訓與收字承襲平安古辭書《類聚名義抄》（中田祝夫・北恭昭 1966）。Draws Japanese kun-readings and headwords from Heian Ruiju Myōgishō."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wagokuhen",
+      "cited": "longkan",
+      "kind": "derived",
+      "sourceId": "nakada-kita-1966",
+      "note": "俗字異體與字音亦參取遼代《龍龕手鏡》（中田祝夫・北恭昭 1966）。Draws variant forms and readings from Liao Longkan Shoujing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qie2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2055（切二），存1,034字，載唐儀鳳二年（677）長孫訥言箋注序及陸法言《切韻》殘卷（切韻諸本輯覽）。Dunhuang manuscript S.2055 (Qie II, British Library; 1,034 entries in Suzuki's parallel edition), transmitting Lu Fayan's Qieyun with Changsun Nayan's 677 preface and glosses."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qie3",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "大英圖書館藏敦煌寫本S.2071（切三），存8,077字，為敦煌所出最完整之《切韻》箋注系寫本之一（切韻諸本輯覽）。Dunhuang manuscript S.2071 (Qie III, British Library; 8,077 entries in Suzuki's parallel edition), the most extensive surviving Dunhuang witness of the Qieyun recension."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wang1",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "法國國家圖書館藏敦煌寫本P.2011（王一），為王仁昫《刊謬補缺切韻》敦煌殘卷（切韻諸本輯覽）。Dunhuang manuscript P.2011 (Wang I, BnF Paris), a fragmentary witness of Wang Renxu's Kanmiu Buque Qieyun revising Lu Fayan's Qieyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wang2",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "suzukish-qieyun",
+      "note": "北京故宮博物院藏《刊謬補缺切韻》殘卷（王二；學界亦多歸為裴務齊正字本系，切韻諸本輯覽並列對照）。Palace Museum manuscript Wang II, a Tang Qieyun revision traditionally grouped with Wang Renxu's Kanmiu Buque Qieyun (often linked to Pei Wuqi's Zhengziben recension)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wang3",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Tang revision and expansion of Lu Fayan's Qieyun (601)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "tangyun",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tangyun-xu",
+      "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "guangyun",
+      "cited": "qieyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Northern Song official redaction of the Qieyun / Tangyun rhyme-book tradition."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "guangyun",
+      "cited": "tangyun",
+      "kind": "base",
+      "sourceId": "tshet-uinh",
+      "note": "Direct Song expansion of Sun Mian's Tangyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "libu-yunlue",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-wuyin-jixun",
+      "note": "《五音集韻》提要載：《廣韻》獨用同用之注「下迄宋景祐四年〔1037〕功令之所遵用……及《禮部韻略》頒行，始因賈昌朝請改併韻窄十有三處」。Promulgated in Jingyou 4 (1037) as the official examination rhyme standard succeeding Guangyun, revising adjacent-use (同用) groupings across 13 narrow rhymes on Jia Changchao's petition while keeping the 206 rhyme categories."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jiyun",
+      "cited": "guangyun",
+      "kind": "base",
+      "sourceId": "hydzd-fanli",
+      "note": "Expanded Northern Song rhyme dictionary revising Guangyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qunjing-yinbian",
+      "cited": "jingdian-shiwen",
+      "kind": "base",
+      "sourceId": "qunjing-yinbian-xu",
+      "note": "賈昌朝《羣經音辨序》明言「惟唐陸德明《經典釋文》備載諸家音訓……既《釋文》具載，今悉取焉」，分五門系統辨析經典異讀。Systematically classifies classical multiple-reading glosses drawn primarily from Lu Deming's Jingdian Shiwen (Jia Changchao's 1039 preface)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qunjing-yinbian",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "qunjing-yinbian-xu",
+      "note": "賈昌朝《羣經音辨序》稱「凡字之首音雖顯而經傳不載者，則依《說文》」。Consults Shuowen Jiezi for primary readings not attested in classical commentaries (Jia Changchao's 1039 preface)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jiyun",
+      "cited": "qunjing-yinbian",
+      "kind": "derived",
+      "sourceId": "qunjing-yinbian-xu",
+      "note": "宋寶元二年（1039）中書門下牒載：「翰林學士丁度等劄子奏：昨刊修《集韻》，曾奏取賈昌朝所撰《羣經音辨》七卷，參酌修入。」Incorporated into Jiyun on Ding Du's petition during the imperial compilation (1039 Secretariat-Chancellery edict)."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "leipian",
       "cited": "jiyun",
       "kind": "base",
       "sourceId": "hydzd-fanli",
-      "note": "Radical-ordered companion lexicon compiled from Jiyun.",
-      "tier": "bibliographic"
+      "note": "Radical-ordered companion lexicon compiled from Jiyun."
     },
     {
+      "tier": "bibliographic",
       "citing": "leipian",
       "cited": "shuowen",
       "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
+      "sourceId": "hydzd-fanli"
     },
     {
+      "tier": "bibliographic",
+      "citing": "zengyun",
+      "cited": "libu-yunlue",
+      "kind": "base",
+      "sourceId": "siku-zengyun",
+      "note": "《四庫提要》載：宋毛晃因丁度《禮部韻略》收字太狹而增注（〈禹貢指南〉提要記紹興三十二年〔1162〕表進），其子毛居正校勘續增一千四百二字，世稱《增韻》。Southern Song expansion of Ding Du's Libu Yunlue by Mao Huang (1162 presentation per Siku Yugong Zhinan Tiyao), later expanded by 1,402 characters by his son Mao Juzheng."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zengyun",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-zengyun",
+      "note": "《四庫提要》指「每字別出重音用《廣韻》之例」。Follows Guangyun's convention for separating multiple readings per character."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zengyun",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "siku-zengyun",
+      "note": "《四庫提要》指「每字疊收重文用《集韻》之例」。Follows Jiyun's convention for grouping graphic variants under headwords."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "leiyu-pianhai",
       "cited": "sunqiang-yupian",
       "kind": "base",
       "sourceId": "wei-2011",
       "page": "pp. 160–166",
-      "note": "金初王太、祕祥等（甲辰歲 1124 初排，大定甲申 1164 重修）排廣唐孫強本《玉篇》並按筆畫分段為《增廣類玉篇海》（魏現軍 2011；韓道昇 1208 序作「秘詳」）。Reorganizes Tang Sun Qiang's Yupian (22,872 entries) by stroke-count divisions into Leiyu Pianhai (initial compilation 1124, Dading 4 revision 1164).",
-      "tier": "bibliographic"
+      "note": "金初王太、祕祥等（甲辰歲 1124 初排，大定甲申 1164 重修）排廣唐孫強本《玉篇》並按筆畫分段為《增廣類玉篇海》（魏現軍 2011；韓道昇 1208 序作「秘詳」）。Reorganizes Tang Sun Qiang's Yupian (22,872 entries) by stroke-count divisions into Leiyu Pianhai (initial compilation 1124, Dading 4 revision 1164)."
     },
     {
-      "citing": "libu-yunlue",
-      "cited": "guangyun",
-      "kind": "derived",
-      "sourceId": "siku-wuyin-jixun",
-      "note": "《五音集韻》提要載：《廣韻》獨用同用之注「下迄宋景祐四年〔1037〕功令之所遵用……及《禮部韻略》頒行，始因賈昌朝請改併韻窄十有三處」。Promulgated in Jingyou 4 (1037) as the official examination rhyme standard succeeding Guangyun, revising adjacent-use (同用) groupings across 13 narrow rhymes on Jia Changchao's petition while keeping the 206 rhyme categories.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "pianyunguazhu",
-      "cited": "wuyin-jixun",
-      "kind": "derived",
-      "sourceId": "oi-2024",
-      "page": "p. 3",
-      "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》配套之附錄（大居司 2024）。Compiled as a companion appendix to Wuyin Pianhai and Wuyin Jiyun (Oi 2024, p. 3).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "pianyunguazhu",
-      "cited": "wuyin-pianhai",
-      "kind": "derived",
-      "sourceId": "oi-2024",
-      "page": "p. 3",
-      "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》之附錄；其〈第三・檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Compiled as an appendix to Wuyin Pianhai and Wuyin Jiyun (1498 preface); chapter 3 (檢篇海捷法) indexes Wuyin Pianhai's 444 radicals in rough stroke order in verse (Oi 2024, p. 3).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qie2",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "suzukish-qieyun",
-      "note": "大英圖書館藏敦煌寫本S.2055（切二），存1,034字，載唐儀鳳二年（677）長孫訥言箋注序及陸法言《切韻》殘卷（切韻諸本輯覽）。Dunhuang manuscript S.2055 (Qie II, British Library; 1,034 entries in Suzuki's parallel edition), transmitting Lu Fayan's Qieyun with Changsun Nayan's 677 preface and glosses.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qie3",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "suzukish-qieyun",
-      "note": "大英圖書館藏敦煌寫本S.2071（切三），存8,077字，為敦煌所出最完整之《切韻》箋注系寫本之一（切韻諸本輯覽）。Dunhuang manuscript S.2071 (Qie III, British Library; 8,077 entries in Suzuki's parallel edition), the most extensive surviving Dunhuang witness of the Qieyun recension.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qieyun",
-      "cited": "yunji",
-      "kind": "derived",
-      "sourceId": "qieyun-xu",
-      "note": "隋仁壽元年（601）陸法言《切韻》序首舉呂靜《韻集》等六家韻書「各有乖互」，遂博採「諸家音韻，古今字書」定為《切韻》五卷。Names Lü Jing's Yunji first among six earlier rhyme books whose discrepancies the 601 preface sets out to resolve when compiling Qieyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qieyun-zhinan",
-      "cited": "sisheng-dengzi",
-      "kind": "base",
-      "sourceId": "siku-zongmu-42",
-      "note": "《四庫總目》卷四十二引元後至元丙子（1336）熊澤民序，述劉鑑承《四聲等子》十六攝圖之制改編並附《門法玉鑰匙》為《經史正音切韻指南》。Revises the 16-she rime-table framework of Sisheng Dengzi in 1336 with expanded fanqie rule keys (Siku Zongmu 42).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qieyun-zhizhangtu",
-      "cited": "guangyun",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-42",
-      "note": "《四庫總目》卷四十二載元邵光祖《檢例》據《廣韻》音切補定二十圖與代字。Paired with Shao Guangzu's guide keying its 20 tables directly to Guangyun fanqie readings (Siku Zongmu 42).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qieyun-zhizhangtu",
-      "cited": "jiyun",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-42",
-      "note": "《四庫總目》卷四十二引原序稱「因《集韻》而成是圖」，以三十六字母科別清濁為二十圖。Arranges Jiyun syllables into 20 rime tables by the 36 initials and voiced/voiceless classes (Siku Zongmu 42).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qiyinlue",
-      "cited": "guangyun",
-      "kind": "derived",
-      "sourceId": "riben-fangshuzhi-4",
-      "note": "南宋紹興三十一年（1161）鄭樵《通志・七音略》以四十三圖表系統歸納《廣韻》四聲四等音系。Zheng Qiao's 43-table phonological compendium in Tongzhi (1161) organizing the Guangyun syllable system.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qiyinlue",
-      "cited": "yunjing",
-      "kind": "aligned",
-      "sourceId": "riben-fangshuzhi-4",
-      "note": "楊守敬《日本訪書志》卷四指《韻鏡》「蓋即鄭夾漈《七音序略》所云《七音韻鑒》者也」，二書同源於宋代四十三轉等韻圖體系。Parallel 43-table rime-table witness sharing the same Song Qiyin Yunjian archetype as Yunjing (Riben Fangshuzhi 4).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qunjing-yinbian",
-      "cited": "jingdian-shiwen",
-      "kind": "base",
-      "sourceId": "qunjing-yinbian-xu",
-      "note": "賈昌朝《羣經音辨序》明言「惟唐陸德明《經典釋文》備載諸家音訓……既《釋文》具載，今悉取焉」，分五門系統辨析經典異讀。Systematically classifies classical multiple-reading glosses drawn primarily from Lu Deming's Jingdian Shiwen (Jia Changchao's 1039 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "qunjing-yinbian",
-      "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "qunjing-yinbian-xu",
-      "note": "賈昌朝《羣經音辨序》稱「凡字之首音雖顯而經傳不載者，則依《說文》」。Consults Shuowen Jiezi for primary readings not attested in classical commentaries (Jia Changchao's 1039 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sancang",
-      "cited": "cangjiepian",
-      "kind": "base",
-      "sourceId": "suishu-jingjizhi",
-      "note": "《隋書·經籍志》：「《三蒼》三卷，郭璞注。秦相李斯作《蒼頡篇》，漢揚雄作《訓纂篇》，後漢郎中賈魴作《滂喜篇》，故曰《三蒼》。」Combines Qin Li Si's Cangjiepian with Yang Xiong's Xunzuanpian and Eastern Han Jia Fang's Pangxipian into the three-scroll Sancang (Suishu Jingjizhi).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sawndip-tables-2026",
-      "cited": "gz-1989",
-      "kind": "derived",
-      "sourceId": "sawndip-tables",
-      "note": "DracoLoong 明確註明收字與讀音取自《古壯字字典（初稿）》（1989）。Explicitly compiled from Gu Zhuangzi Zidian (Draft, 1989).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sawndip-tables-2026",
-      "cited": "gz-dazidian-2024",
-      "kind": "derived",
-      "sourceId": "sawndip-tables",
-      "note": "DracoLoong 明確註明整合2024年《古壯字大字典》字目與讀音。Explicitly integrates entries and readings from Gu Zhuangzi Dazidian (2024).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sawndip-tables-2026",
-      "cited": "holm-2013",
-      "kind": "derived",
-      "sourceId": "sawndip-tables",
-      "note": "DracoLoong 明確註明吸收 David Holm《Mapping the Old Zhuang Character Script》（2013）之田野字形與讀音。Explicitly incorporates forms and readings from Holm (2013).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sawndip-tables-2026",
-      "cited": "unihan-gz",
-      "kind": "aligned",
-      "sourceId": "sawndip-tables",
-      "note": "將早期 PUA 碼位遷移至 Unicode 正式編碼字位（含 GZ- 擴展區），剔除未編碼字目。Aligns legacy PUA entries to assigned Unicode code points including GZ- extension blocks.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-daxu",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一記宋雍熙三年（986）詔徐鉉等校定《說文解字》三十卷並增「新附字」，為後世通行之大徐本。Northern Song official 986 recension of Shuowen Jiezi by Xu Xuan et al. (Da-Xu recension) with newly appended characters (Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-daxu",
-      "cited": "tangyun",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一明言徐鉉校定《說文》「音切則一以孫愐《唐韻》為定」。Supplies standard fanqie readings throughout the Da-Xu recension directly from Sun Mian's Tangyun (Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-duanzhu",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一載段玉裁「積數十年精力，專說《說文》，著《說文解字注》三十卷」（嘉慶二十年 1815 刊成），以形統音義並辨本義與假借。Duan Yucai's 30-juan philological commentary on Shuowen Jiezi (printed 1815), uniting graphic structure, Old Chinese phonology, and primary vs. loan senses (Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-judou",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "qingshigao-482",
-      "note": "《清史稿》卷四百八十二載王筠著《說文句讀》三十卷（道光三十年 1850 刊成），折衷諸家以疏解許說。Wang Yun's 30-juan synthesis commentary on Shuowen Jiezi (1850; Qingshigao 482).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-judou",
-      "cited": "shuowen-duanzhu",
-      "kind": "derived",
-      "sourceId": "qingshigao-482",
-      "note": "《清史稿》卷四百八十二載王筠評桂、段得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。Synthesizes and critiques Duan Yucai's Shuowen Jiezi Zhu (Qingshigao 482).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-judou",
-      "cited": "shuowen-yizheng",
-      "kind": "derived",
-      "sourceId": "qingshigao-482",
-      "note": "《清史稿》卷四百八十二載王筠「採桂、段諸家之說，著《說文句讀》三十卷」，取資桂馥《說文義證》博證古籍之長。Draws on Gui Fu's Shuowen Jiezi Yizheng alongside Duan Yucai's commentary (Qingshigao 482).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-tongxun-dingsheng",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-xiaoxu",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "siku-zongmu-41",
-      "note": "《四庫總目》卷四十一記南唐徐鍇撰《說文繫傳》四十卷（小徐本），以許慎《說文》十五篇析為《通釋》三十卷並加考證音切。Xu Kai's Southern Tang recension and 40-juan commentary on Shuowen Jiezi (Xiao-Xu recension; Siku Zongmu 41).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "shuowen-yizheng",
-      "cited": "shuowen",
-      "kind": "base",
-      "sourceId": "qingshigao-481",
-      "note": "《清史稿》卷四百八十一載桂馥四十年間「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」（嘉慶十年 1805 卒前定稿，咸豐二年 1852 刊行），專臚古籍以佐許說。Gui Fu's 50-juan evidentiary commentary on Shuowen Jiezi (completed by 1805, printed 1852), amassing classical parallels to corroborate Xu Shen's glosses (Qingshigao 481).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sisheng-dengzi",
-      "cited": "guangyun",
-      "kind": "derived",
-      "sourceId": "siku-zongmu-42",
-      "note": "《四庫總目》卷四十二載其統攝《廣韻》二百六韻為內外十六攝圖並立等韻門法。Organizes the Guangyun rhyme categories into 16 rime-group tables (she) with fanqie rules (Siku Zongmu 42).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "sunqiang-yupian",
-      "cited": "yyp",
-      "kind": "base",
-      "sourceId": "syp-xu",
-      "note": "唐上元元年歲次甲戌（674）孫強增字減注本，承梁大同九年（543）顧野王《原本玉篇》。Tang Shangyuan 1 (674) expanded and abridged redaction of Gu Yewang's Original Yupian (543).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "syp",
-      "cited": "sunqiang-yupian",
-      "kind": "base",
-      "sourceId": "syp-xu",
-      "note": "北宋大中祥符六年（1013）陳彭年等奉敕據唐孫強增字本重修為《大廣益會玉篇》。Northern Song official revision (1013) expanding Tang Sun Qiang's Shangyuan 1 (674) Yupian.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "tangyun",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "tangyun-xu",
-      "note": "唐天寶十載（751）孫愐補訂陸法言《切韻》成《唐韻》。Tang Tianbao 10 (751) expansion and revision of Lu Fayan's Qieyun (601).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "unhoe-okpyeon",
-      "cited": "yunhui",
-      "kind": "base",
-      "sourceId": "joseon-lexica-bib",
-      "note": "朝鮮中宗三十一年（1536）崔世珍撰，為元《古今韻會舉要》編製之部首檢字索引（玉篇）。Choe Sejin's 1536 radical index enabling lookup of characters in Gujin Yunhui Juyao.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "unihan-gz",
-      "cited": "gz-1989",
-      "kind": "base",
-      "sourceId": "unihan-tr38",
-      "note": "Unicode UAX #38 明確將 kIRG_GSource 的 GZ- 前綴指向1989年版《古壯字字典》（ISBN 7-5363-0614-8），自 CJK 擴展 F 起陸續收編。UAX #38 defines the kIRG_GSource GZ- prefix directly from the 1989 Ancient Zhuang Character Dictionary (ISBN 7-5363-0614-8), encoded across CJK Extensions F–J.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wagokuhen",
-      "cited": "krm",
-      "kind": "derived",
-      "sourceId": "nakada-kita-1966",
-      "note": "和訓與收字承襲平安古辭書《類聚名義抄》（中田祝夫・北恭昭 1966）。Draws Japanese kun-readings and headwords from Heian Ruiju Myōgishō.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wagokuhen",
-      "cited": "longkan",
-      "kind": "derived",
-      "sourceId": "nakada-kita-1966",
-      "note": "俗字異體與字音亦參取遼代《龍龕手鏡》（中田祝夫・北恭昭 1966）。Draws variant forms and readings from Liao Longkan Shoujing.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wagokuhen",
-      "cited": "syp",
-      "kind": "base",
-      "sourceId": "nakada-kita-1966",
-      "note": "室町至江戶時代漢和部首字書總稱（長享三年1489寫本至慶長・寬永《新刊倭玉篇》整版本），收字與部首體系主要依託宋《大廣益會玉篇》並附片假名音訓。Muromachi–Edo Japanese radical-dictionary tradition (1489 Chōkyō MS through Keichō and Kan'ei woodblock editions such as Shinkan Wagokuhen), basing its headwords and radical structure chiefly on Song Daguang Yihui Yupian with katakana on/kun readings.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wagokuhen",
-      "cited": "tsj",
-      "kind": "derived",
-      "sourceId": "nakada-kita-1966",
-      "note": "和訓與收字亦受平安古辭書《新撰字鏡》影響（中田祝夫・北恭昭 1966）。Incorporates Japanese kun-readings and headwords from Heian Shinsen Jikyō.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wang1",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "suzukish-qieyun",
-      "note": "法國國家圖書館藏敦煌寫本P.2011（王一），為王仁昫《刊謬補缺切韻》敦煌殘卷（切韻諸本輯覽）。Dunhuang manuscript P.2011 (Wang I, BnF Paris), a fragmentary witness of Wang Renxu's Kanmiu Buque Qieyun revising Lu Fayan's Qieyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wang2",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "suzukish-qieyun",
-      "note": "北京故宮博物院藏《刊謬補缺切韻》殘卷（王二；學界亦多歸為裴務齊正字本系，切韻諸本輯覽並列對照）。Palace Museum manuscript Wang II, a Tang Qieyun revision traditionally grouped with Wang Renxu's Kanmiu Buque Qieyun (often linked to Pei Wuqi's Zhengziben recension).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wang3",
-      "cited": "qieyun",
-      "kind": "base",
-      "sourceId": "tshet-uinh",
-      "note": "Tang revision and expansion of Lu Fayan's Qieyun (601).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wujing-wenzi",
-      "cited": "jingdian-shiwen",
-      "kind": "derived",
-      "sourceId": "wujing-wenzi-xu",
-      "note": "張參《五經文字》序例並舉陸德明《經典釋文》以考訂五經字體音義。Draws on Lu Deming's Jingdian Shiwen alongside Shuowen and Zilin in verifying Five Classics orthography (776 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wujing-wenzi",
-      "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "wujing-wenzi-xu",
-      "note": "唐大歷十一年（776）張參《五經文字》序例述國子監書學立《說文》《石經》《字林》之學，參訂五經字體為一百六十部、三千二百三十五字。Draws on Shuowen Jiezi in standardizing 3,235 Five Classics orthographic forms across 160 radicals (776 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wujing-wenzi",
-      "cited": "zilin",
-      "kind": "derived",
-      "sourceId": "wujing-wenzi-xu",
-      "note": "張參《五經文字》序例並舉呂忱《字林》「集《說文》之所漏略」與國子監書學體系。Cites Lü Chen's Zilin alongside Shuowen Jiezi as part of the Directorate of Education orthographic standard (776 preface).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wuyin-jixun",
-      "cited": "guangyun",
-      "kind": "base",
-      "sourceId": "siku-wuyin-jixun",
-      "note": "《四庫提要》云「所收之字大抵以《廣韻》為藍本」，改二百六韻為一百六十韻並以三十六母四等排比。Uses Guangyun as its primary headword base, consolidating 206 rhymes to 160 and reordering entries by 36 initials and four divisions.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wuyin-jixun",
-      "cited": "jiyun",
-      "kind": "derived",
-      "sourceId": "siku-wuyin-jixun",
-      "note": "《四庫提要》云「增入之字則以《集韻》為藍本」（五萬三千五百二十五言與《集韻》幾相合）。Draws its 27,330 added headwords directly from Jiyun.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wuyin-pianhai",
-      "cited": "han-wuyin-pian",
-      "kind": "base",
-      "sourceId": "wuyin-pianhai-xu",
-      "note": "金泰和八年（1208）韓道昭承其父韓孝彥《五音篇》舊本，併部為四百四十四部並增補俗字背篇及《搜真玉鏡》等一萬二千三百四十五言成《改併五音類聚四聲篇》（韓道昇 1208 序）。Expands Han Xiaoyan's Wuyin Pian (1196), consolidating radicals to 444 and adding 12,345 characters from popular-character appendices and Souzhen Yujing in Taihe 8 (1208).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wuyin-pianhai",
-      "cited": "leipian",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "wuyin-pianhai",
-      "cited": "longkan",
-      "kind": "quotes",
-      "sourceId": "hydzd-fanli",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "xilin-yinyi",
-      "cited": "huilin-yinyi",
-      "kind": "base",
-      "sourceId": "xilin-yinyi-xu",
-      "note": "遼希麟《續一切經音義》自序（大正藏 T54n2129）述慧琳百卷依《開元釋教錄》編成，「自開元錄後，相繼翻傳經論及拾遺律傳等……總二百六十六卷，二十五帙，前音未載，今續者是也」。Directly continues Huilin's 100-fascicle Yiqiejing Yinyi for 266 fascicles of post-Kaiyuan translations and supplements (Xilin's preface, T54n2129).",
-      "tier": "bibliographic"
-    },
-    {
+      "tier": "bibliographic",
       "citing": "xinxiu-yupian",
       "cited": "leiyu-pianhai",
       "kind": "base",
       "sourceId": "liang-2004",
       "page": "pp. 21–26",
-      "note": "金大定二十八年（1188）邢準據王太・祕祥等《大定甲申重修增廣類玉篇海》增修成書，卷端仍存大定甲申序（梁春勝 2004；魏現軍 2011）。Jin Dading 28 (1188) revision expanding Leiyu Pianhai and preserving its 1164 preface and Sun Qiang Yupian base.",
-      "tier": "bibliographic"
+      "note": "金大定二十八年（1188）邢準據王太・祕祥等《大定甲申重修增廣類玉篇海》增修成書，卷端仍存大定甲申序（梁春勝 2004；魏現軍 2011）。Jin Dading 28 (1188) revision expanding Leiyu Pianhai and preserving its 1164 preface and Sun Qiang Yupian base."
     },
     {
-      "citing": "yunhui",
-      "cited": "libu-yunlue",
+      "tier": "bibliographic",
+      "citing": "han-wuyin-pian",
+      "cited": "leiyu-pianhai",
       "kind": "base",
-      "sourceId": "siku-yunhui",
-      "note": "《四庫提要》云「此書以《禮部韻略》為主，而佐以毛晃、劉淵所增併」。Takes Libu Yunlue as its primary base, adopting Liu Yuan's merged rhyme groupings.",
-      "tier": "bibliographic"
+      "sourceId": "liang-2004",
+      "page": "pp. 21–26",
+      "note": "金明昌丙辰（1196）韓孝彥承《玉篇》《類玉篇海》舊法，改以五音三十六字母統攝部首為《五音篇》（梁春勝 2004；韓道昇 1208 序）。Reorganizes the Yupian / Leiyu Pianhai radicals under the 36 initials (five-sound order) in Mingchang 7 (1196)."
     },
     {
-      "citing": "yunhui",
-      "cited": "wuyin-jixun",
+      "tier": "bibliographic",
+      "citing": "wuyin-pianhai",
+      "cited": "han-wuyin-pian",
+      "kind": "base",
+      "sourceId": "wuyin-pianhai-xu",
+      "note": "金泰和八年（1208）韓道昭承其父韓孝彥《五音篇》舊本，併部為四百四十四部並增補俗字背篇及《搜真玉鏡》等一萬二千三百四十五言成《改併五音類聚四聲篇》（韓道昇 1208 序）。Expands Han Xiaoyan's Wuyin Pian (1196), consolidating radicals to 444 and adding 12,345 characters from popular-character appendices and Souzhen Yujing in Taihe 8 (1208)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wuyin-pianhai",
+      "cited": "leipian",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wuyin-pianhai",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wuyin-jixun",
+      "cited": "guangyun",
+      "kind": "base",
+      "sourceId": "siku-wuyin-jixun",
+      "note": "《四庫提要》云「所收之字大抵以《廣韻》為藍本」，改二百六韻為一百六十韻並以三十六母四等排比。Uses Guangyun as its primary headword base, consolidating 206 rhymes to 160 and reordering entries by 36 initials and four divisions."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "wuyin-jixun",
+      "cited": "jiyun",
       "kind": "derived",
-      "sourceId": "siku-yunhui",
-      "note": "《四庫提要》云「字紐遵韓氏法」，沿用《五音集韻》七音四等三十六母排字體例。Adopts Han Daozhao's 36-initial and four-division ordering of homophone groups from Wuyin Jiyun.",
-      "tier": "bibliographic"
+      "sourceId": "siku-wuyin-jixun",
+      "note": "《四庫提要》云「增入之字則以《集韻》為藍本」（五萬三千五百二十五言與《集韻》幾相合）。Draws its 27,330 added headwords directly from Jiyun."
     },
     {
-      "citing": "yunhui",
-      "cited": "zengyun",
+      "tier": "bibliographic",
+      "citing": "sisheng-dengzi",
+      "cited": "guangyun",
       "kind": "derived",
-      "sourceId": "siku-yunhui",
-      "note": "《四庫提要》云「佐以毛晃、劉淵所增併」。Incorporates Mao Huang's Zengyun expansions and annotations.",
-      "tier": "bibliographic"
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二載其統攝《廣韻》二百六韻為內外十六攝圖並立等韻門法。Organizes the Guangyun rhyme categories into 16 rime-group tables (she) with fanqie rules (Siku Zongmu 42)."
     },
     {
-      "citing": "yunji",
-      "cited": "shenglei",
-      "kind": "derived",
-      "sourceId": "weishu-jiangshi",
-      "note": "《魏書·江式傳》載延昌三年（514）論書表：「忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」Imitates Li Deng's five-note rhyme framework from Shenglei (Weishu, Jiang Shi's 514 memorial).",
-      "tier": "bibliographic"
-    },
-    {
+      "tier": "bibliographic",
       "citing": "yunjing",
       "cited": "guangyun",
       "kind": "derived",
       "sourceId": "riben-fangshuzhi-4",
-      "note": "南宋紹興辛巳（1161）張麟之序刊《指微韻鏡》（後傳日本享祿・永祿刻本並入《古逸叢書》），以四十三轉四聲四等表統攝《廣韻》音系（楊守敬《日本訪書志》卷四）。Tabularizes the Guangyun Middle Chinese syllable inventory into 43 rime tables (first prefaced by Zhang Linzhi in 1161; Riben Fangshuzhi 4).",
-      "tier": "bibliographic"
+      "note": "南宋紹興辛巳（1161）張麟之序刊《指微韻鏡》（後傳日本享祿・永祿刻本並入《古逸叢書》），以四十三轉四聲四等表統攝《廣韻》音系（楊守敬《日本訪書志》卷四）。Tabularizes the Guangyun Middle Chinese syllable inventory into 43 rime tables (first prefaced by Zhang Linzhi in 1161; Riben Fangshuzhi 4)."
     },
     {
-      "citing": "yunlue-huitong",
-      "cited": "yunlue-yitong",
-      "kind": "base",
-      "sourceId": "lu-zhiwei-1947",
-      "note": "明崇禎十五年（1642）畢拱辰以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部（陸志韋 1947《燕京學報》第33期）。Revises Lan Mao's Yunlue Yitong in Chongzhen 15 (1642), retaining the 20 Zaomeishi initials while merging 20 rhymes into 16 (Lu Zhiwei 1947).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "yunlue-yitong",
+      "tier": "bibliographic",
+      "citing": "qiyinlue",
       "cited": "guangyun",
       "kind": "derived",
-      "sourceId": "yunlue-yitong-xu",
-      "note": "凡例明言「《廣韻》即字之聲而尋其文……數十萬言難於周覽」，簡併為二十韻部以切近明代官話音系。Condenses Guangyun's phonological inventory into 20 rhymes tailored to Ming Mandarin (1442 editorial notes).",
-      "tier": "bibliographic"
+      "sourceId": "riben-fangshuzhi-4",
+      "note": "南宋紹興三十一年（1161）鄭樵《通志・七音略》以四十三圖表系統歸納《廣韻》四聲四等音系。Zheng Qiao's 43-table phonological compendium in Tongzhi (1161) organizing the Guangyun syllable system."
     },
     {
+      "tier": "bibliographic",
+      "citing": "qiyinlue",
+      "cited": "yunjing",
+      "kind": "aligned",
+      "sourceId": "riben-fangshuzhi-4",
+      "note": "楊守敬《日本訪書志》卷四指《韻鏡》「蓋即鄭夾漈《七音序略》所云《七音韻鑒》者也」，二書同源於宋代四十三轉等韻圖體系。Parallel 43-table rime-table witness sharing the same Song Qiyin Yunjian archetype as Yunjing (Riben Fangshuzhi 4)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qieyun-zhizhangtu",
+      "cited": "jiyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二引原序稱「因《集韻》而成是圖」，以三十六字母科別清濁為二十圖。Arranges Jiyun syllables into 20 rime tables by the 36 initials and voiced/voiceless classes (Siku Zongmu 42)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qieyun-zhizhangtu",
+      "cited": "guangyun",
+      "kind": "derived",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二載元邵光祖《檢例》據《廣韻》音切補定二十圖與代字。Paired with Shao Guangzu's guide keying its 20 tables directly to Guangyun fanqie readings (Siku Zongmu 42)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "qieyun-zhinan",
+      "cited": "sisheng-dengzi",
+      "kind": "base",
+      "sourceId": "siku-zongmu-42",
+      "note": "《四庫總目》卷四十二引元後至元丙子（1336）熊澤民序，述劉鑑承《四聲等子》十六攝圖之制改編並附《門法玉鑰匙》為《經史正音切韻指南》。Revises the 16-she rime-table framework of Sisheng Dengzi in 1336 with expanded fanqie rule keys (Siku Zongmu 42)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "yunhui",
+      "cited": "libu-yunlue",
+      "kind": "base",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「此書以《禮部韻略》為主，而佐以毛晃、劉淵所增併」。Takes Libu Yunlue as its primary base, adopting Liu Yuan's merged rhyme groupings."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "yunhui",
+      "cited": "zengyun",
+      "kind": "derived",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「佐以毛晃、劉淵所增併」。Incorporates Mao Huang's Zengyun expansions and annotations."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "yunhui",
+      "cited": "wuyin-jixun",
+      "kind": "derived",
+      "sourceId": "siku-yunhui",
+      "note": "《四庫提要》云「字紐遵韓氏法」，沿用《五音集韻》七音四等三十六母排字體例。Adopts Han Daozhao's 36-initial and four-division ordering of homophone groups from Wuyin Jiyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hongwu-zhengyun",
+      "cited": "zengyun",
+      "kind": "base",
+      "sourceId": "siku-hongwu-zhengyun",
+      "note": "《四庫提要》云「其注釋一以毛晃《增韻》為藁本，而稍以他書損益之」。Takes Mao Huang's Zengyun as its primary gloss draft while consolidating rhymes into 76 groups."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "dongguk-jeongun",
+      "cited": "hongwu-zhengyun",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮世宗三十年（1448）申叔舟等奉敕頒行，效法明代《洪武正韻》規範正音之體例以訓民正音標定朝鮮標準漢字音。Joseon royal standard rhyme dictionary (1448) modeled on the prescriptive framework of Ming Hongwu Zhengyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "dongguk-jeongun",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "收字與音韻分析廣泛參據元代《古今韻會舉要》。Draws headwords and phonological structure from Yuan Gujin Yunhui Juyao."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "unhoe-okpyeon",
+      "cited": "yunhui",
+      "kind": "base",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮中宗三十一年（1536）崔世珍撰，為元《古今韻會舉要》編製之部首檢字索引（玉篇）。Choe Sejin's 1536 radical index enabling lookup of characters in Gujin Yunhui Juyao."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gyujang-jeonun",
+      "cited": "hongwu-zhengyun",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮正祖二十年（1796）奎章閣奉敕編刊，參校明《洪武正韻》與東國漢字音成官定韻書。Royal Joseon rhyme book (1796) reconciling Korean Sino-Korean readings with Ming Hongwu Zhengyun."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gyujang-jeonun",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "韻部與音切亦參據《古今韻會舉要》。Draws rhyme organization and readings from Gujin Yunhui Juyao."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jeonun-okpyeon",
+      "cited": "gyujang-jeonun",
+      "kind": "base",
+      "sourceId": "joseon-lexica-bib",
+      "note": "朝鮮正祖朝與《奎章全韻》配套編纂之部首字典，以便檢索《奎章全韻》所收漢字音義。Companion radical dictionary to Gyujang Jeonun, indexing its headwords and readings."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jeonun-okpyeon",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "joseon-lexica-bib",
+      "note": "採用《康熙字典》二百一十四部首編排字頭。Adopts the 214-radical system of the Kangxi Dictionary."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "yunlue-yitong",
       "cited": "yupian-tradition",
       "kind": "derived",
       "sourceId": "yunlue-yitong-xu",
-      "note": "正統七年（1442）蘭茂自序與凡例以《玉篇》《廣韻》簡帙浩繁為由，去繁就簡並以《早梅詩》二十字母重編《韻略易通》。Abridges and reorganizes headwords from the Yupian tradition under the 20 Zaomeishi initials (1442 preface and editorial notes).",
-      "tier": "bibliographic"
+      "note": "正統七年（1442）蘭茂自序與凡例以《玉篇》《廣韻》簡帙浩繁為由，去繁就簡並以《早梅詩》二十字母重編《韻略易通》。Abridges and reorganizes headwords from the Yupian tradition under the 20 Zaomeishi initials (1442 preface and editorial notes)."
     },
     {
-      "citing": "zengyun",
+      "tier": "bibliographic",
+      "citing": "yunlue-yitong",
       "cited": "guangyun",
       "kind": "derived",
-      "sourceId": "siku-zengyun",
-      "note": "《四庫提要》指「每字別出重音用《廣韻》之例」。Follows Guangyun's convention for separating multiple readings per character.",
-      "tier": "bibliographic"
+      "sourceId": "yunlue-yitong-xu",
+      "note": "凡例明言「《廣韻》即字之聲而尋其文……數十萬言難於周覽」，簡併為二十韻部以切近明代官話音系。Condenses Guangyun's phonological inventory into 20 rhymes tailored to Ming Mandarin (1442 editorial notes)."
     },
     {
-      "citing": "zengyun",
-      "cited": "jiyun",
-      "kind": "derived",
-      "sourceId": "siku-zengyun",
-      "note": "《四庫提要》指「每字疊收重文用《集韻》之例」。Follows Jiyun's convention for grouping graphic variants under headwords.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zengyun",
-      "cited": "libu-yunlue",
+      "tier": "bibliographic",
+      "citing": "yunlue-huitong",
+      "cited": "yunlue-yitong",
       "kind": "base",
-      "sourceId": "siku-zengyun",
-      "note": "《四庫提要》載：宋毛晃因丁度《禮部韻略》收字太狹而增注（〈禹貢指南〉提要記紹興三十二年〔1162〕表進），其子毛居正校勘續增一千四百二字，世稱《增韻》。Southern Song expansion of Ding Du's Libu Yunlue by Mao Huang (1162 presentation per Siku Yugong Zhinan Tiyao), later expanded by 1,402 characters by his son Mao Juzheng.",
-      "tier": "bibliographic"
+      "sourceId": "lu-zhiwei-1947",
+      "note": "明崇禎十五年（1642）畢拱辰以蘭茂《韻略易通》為底本增刪修訂，沿用《早梅詩》二十聲母並歸併二十韻為十六韻部（陸志韋 1947《燕京學報》第33期）。Revises Lan Mao's Yunlue Yitong in Chongzhen 15 (1642), retaining the 20 Zaomeishi initials while merging 20 rhymes into 16 (Lu Zhiwei 1947)."
     },
     {
+      "tier": "bibliographic",
+      "citing": "guangya-shuzheng",
+      "cited": "guangya",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載王念孫「撰《廣雅疏證》……就古音以求古義……蓋藉張揖之書以納諸說」，嘉慶元年（1796）成書。Philological commentary on Zhang Yi's Guangya using Old Chinese phonology to trace etymological families (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "erya-zhengyi",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載邵晉涵以邢疏淺陋，「乃別為《正義》二十卷，以郭璞為宗，而兼採舍人、樊、劉、李、孫諸家」（乾隆五十三年 1788 刊成）。Shao Jinhan's 20-juan philological commentary on Erya (1788), grounding Guo Pu's glosses in pre-Tang exegetical fragments (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "erya-yishu",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載郝懿行著《爾雅義疏》十九卷（道光二年 1822 卒前定稿），「於古訓同異、名物疑似，必詳加辨論，疏通證明」。Hao Yixing's 19-juan commentary on Erya (completed by 1822), combining phonological etymology with empirical botanical and zoological observation (Qingshigao 482)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "erya-yishu",
+      "cited": "erya-zhengyi",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二引郝懿行語：「邵晉涵《爾雅正義》蒐輯較廣，然聲音訓詁之原，尚多壅閡……今余作《義疏》，於字借聲轉處，詞繁不殺，殆欲明其所以然。」Builds upon and critiques Shao Jinhan's Erya Zhengyi with phonological-etymological analysis (Qingshigao 482)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "guangya-shuzheng",
+      "cited": "erya",
+      "kind": "derived",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Erya (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "guangya-shuzheng",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一稱其「引伸觸類，擴充於《爾雅》、《說文》，無所不達」。Systematically cross-references and extends lexical glosses from Shuowen Jiezi (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-duanzhu",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載段玉裁「積數十年精力，專說《說文》，著《說文解字注》三十卷」（嘉慶二十年 1815 刊成），以形統音義並辨本義與假借。Duan Yucai's 30-juan philological commentary on Shuowen Jiezi (printed 1815), uniting graphic structure, Old Chinese phonology, and primary vs. loan senses (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-tongxun-dingsheng",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載朱駿聲「受許氏《說文》……著《說文通訓定聲》」（道光十三年 1833 成書），改按古音十八部諧聲聲符重編《說文》並辨轉注假借。Reorganizes Shuowen Jiezi by 18 Old Chinese rhyme groups and phonetic series (completed 1833; Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-yizheng",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-481",
+      "note": "《清史稿》卷四百八十一載桂馥四十年間「日取許氏《說文》與諸經之義相疏證，為《說文義證》五十卷」（嘉慶十年 1805 卒前定稿，咸豐二年 1852 刊行），專臚古籍以佐許說。Gui Fu's 50-juan evidentiary commentary on Shuowen Jiezi (completed by 1805, printed 1852), amassing classical parallels to corroborate Xu Shen's glosses (Qingshigao 481)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-judou",
+      "cited": "shuowen",
+      "kind": "base",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠著《說文句讀》三十卷（道光三十年 1850 刊成），折衷諸家以疏解許說。Wang Yun's 30-juan synthesis commentary on Shuowen Jiezi (1850; Qingshigao 482)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-judou",
+      "cited": "shuowen-duanzhu",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠評桂、段得失，「乃採桂、段諸家之說，著《說文句讀》三十卷」。Synthesizes and critiques Duan Yucai's Shuowen Jiezi Zhu (Qingshigao 482)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-judou",
+      "cited": "shuowen-yizheng",
+      "kind": "derived",
+      "sourceId": "qingshigao-482",
+      "note": "《清史稿》卷四百八十二載王筠「採桂、段諸家之說，著《說文句讀》三十卷」，取資桂馥《說文義證》博證古籍之長。Draws on Gui Fu's Shuowen Jiezi Yizheng alongside Duan Yucai's commentary (Qingshigao 482)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "pianyunguazhu",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oi-2024",
+      "page": "p. 3",
+      "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》之附錄；其〈第三・檢篇海捷法〉以歌訣依筆畫大序檢索四百四十四部（大居司 2024）。Compiled as an appendix to Wuyin Pianhai and Wuyin Jiyun (1498 preface); chapter 3 (檢篇海捷法) indexes Wuyin Pianhai's 444 radicals in rough stroke order in verse (Oi 2024, p. 3)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "pianyunguazhu",
+      "cited": "wuyin-jixun",
+      "kind": "derived",
+      "sourceId": "oi-2024",
+      "page": "p. 3",
+      "note": "明弘治十一年（1498）序釋真空編，為《五音篇海》《五音集韻》配套之附錄（大居司 2024）。Compiled as a companion appendix to Wuyin Pianhai and Wuyin Jiyun (Oi 2024, p. 3)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hongwu-yujian",
+      "cited": "hongwu-zhengyun",
+      "kind": "base",
+      "sourceId": "oi-2024",
+      "page": "p. 3",
+      "note": "張士佩萬曆二年（1574）序《洪武正韻玉鍵》為《洪武正韻》部首檢字索引（起自水部，非依部首筆畫排序；何湛之序云「有《玉鍵》因形分韻，猝索稱便」）。Radical index to Hongwu Zhengyun compiled by Zhang Shipei (1574 preface; non-stroke-ordered radical table beginning with 水部)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hongwu-huibian",
+      "cited": "hongwu-zhengyun",
+      "kind": "base",
+      "sourceId": "hongwu-huibian-xu",
+      "note": "以《洪武正韻》收字與音義為底本，改按部首與筆畫重編四卷。Reorganizes Hongwu Zhengyun's headwords, readings, and glosses into a four-juan radical-and-stroke dictionary."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hongwu-huibian",
+      "cited": "hongwu-yujian",
+      "kind": "derived",
+      "sourceId": "hongwu-huibian-xu",
+      "note": "周家棟《凡例》明言「是編部本《玉鍵》，而直以其數匯之」，借鑒其簡化部首理念並改為部首（全240部，含末尾雜部）與部內收字雙向依筆畫排列。Explicitly cites Yujian as the inspiration for reducing radical counts while reordering both radicals (240 including a trailing miscellaneous section) and entries by stroke count (Oi 2024, p. 3)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihui",
+      "cited": "hongwu-zhengyun",
+      "kind": "base",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「字宗《正韻》，已得其概。」Adopts Hongwu Zhengyun as its primary headword base."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihui",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「而增以《說文》。」Supplements headwords and definitions from Shuowen Jiezi."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihui",
+      "cited": "yunhui",
+      "kind": "derived",
+      "sourceId": "zihui-fanli",
+      "note": "凡例一：「參以《韻會》。」Cross-references Gujin Yunhui Juyao for headwords and readings."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihui",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "derived",
+      "sourceId": "wu-zheng-2016",
+      "page": "pp. 254–258",
+      "note": "《字彙》非《洪武正韻》收字之音切主要取資《重刊詳校篇海》（吳萍・鄭賢章 2016），正文釋義亦見其影響（周艷紅 2016）。Supplies the bulk of Zihui's fanqie and direct-sound readings for characters absent from Hongwu Zhengyun (Wu & Zheng 2016), with textual influence also documented in Zhou (2016)."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zhengzitong",
       "cited": "zihui",
       "kind": "base",
       "sourceId": "kangxi-fanli",
-      "note": "Revises and expands Mei Yingzuo's Zihui (214 radicals).",
-      "tier": "bibliographic"
+      "note": "Revises and expands Mei Yingzuo's Zihui (214 radicals)."
     },
     {
-      "citing": "zhonghua-dazidian",
+      "tier": "bibliographic",
+      "citing": "zihuibu",
+      "cited": "zihui",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "note": "Supplementing rare, variant, and archaic characters omitted from Zihui."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihuibu",
+      "cited": "hp-pianhai-leibian",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
       "cited": "jiyun",
-      "kind": "derived",
-      "sourceId": "zhonghua-dazidian-bib",
-      "note": "反切音讀兼採《集韻》舊切與直音。Draws traditional fanqie pronunciations from Jiyun alongside direct-sound glosses.",
-      "tier": "bibliographic"
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
     },
     {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "yunhui",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "zihui",
+      "kind": "base",
+      "sourceId": "kangxi-fanli",
+      "note": "Adopts the 214-radical system of Zihui and Zhengzitong."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "zhengzitong",
+      "kind": "base",
+      "sourceId": "kangxi-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kangxi",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "kangxi-fanli",
+      "note": "Sources its 補遺 and 備考 appendices heavily from Zihuibu."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "ziguan",
+      "cited": "kangxi",
+      "kind": "base",
+      "sourceId": "ziguan-fanli",
+      "note": "清乾隆四十年（1775）王錫侯以《康熙字典》收字繁富而難檢，依天文、地理、人事、物類四大類重編四十卷。Reorganizes Kangxi Dictionary headwords into four thematic classes (Qianlong 40, 1775)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "erya",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "專輯唐以前經傳與小學古訓，首重《爾雅》。Compiles pre-Tang classical glosses beginning with Erya."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "fangyan",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "系統輯錄《方言》訓詁。Systematically excerpts glosses from Fangyan."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "系統輯錄《說文解字》說解。Systematically excerpts glosses from Shuowen Jiezi."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "shiming",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "系統輯錄《釋名》聲訓。Systematically excerpts paronomastic glosses from Shiming."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "guangya",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "系統輯錄《廣雅》訓詁。Systematically excerpts glosses from Guangya."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "jingdian-shiwen",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "系統輯錄陸德明《經典釋文》音義。Systematically excerpts phonetic and semantic glosses from Jingdian Shiwen."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "xuanying-yinyi",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "輯錄唐玄應《一切經音義》所存古訓。Excerpts early lexical glosses preserved in Xuanying's Yiqiejing Yinyi."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "jingji-zuangu",
+      "cited": "huilin-yinyi",
+      "kind": "quotes",
+      "sourceId": "jingji-zuangu-fanli",
+      "note": "輯錄唐慧琳《一切經音義》所存古訓。Excerpts early lexical glosses preserved in Huilin's Yiqiejing Yinyi."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "ciyuan",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "ciyuan-cihai-bib",
+      "note": "沿用《康熙字典》二百一十四部首，收單字與古今詞語（商務印書館1915）。Follows the 214-radical Kangxi arrangement while expanding into a modern encyclopedic word dictionary (Commercial Press, 1915)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-daxu",
+      "kind": "base",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "以大徐本《說文解字》為底本，於每字下全文剪貼歷代百八十二家校注。Uses the Song Da-Xu recension as its base text and collates 182 commentaries under every headword."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-xiaoxu",
+      "kind": "derived",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "全文收錄南唐徐鍇《說文解字繫傳》（小徐本）。Reproduces Xu Kai's Shuowen Jiezi Xizhuan (Xiao-Xu recension) in full."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-duanzhu",
+      "kind": "derived",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "全文收錄段玉裁《說文解字注》。Reproduces Duan Yucai's Shuowen Jiezi Zhu in full."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-yizheng",
+      "kind": "derived",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "全文收錄桂馥《說文解字義證》。Reproduces Gui Fu's Shuowen Jiezi Yizheng in full."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-tongxun-dingsheng",
+      "kind": "derived",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "全文收錄朱駿聲《說文通訓定聲》。Reproduces Zhu Junsheng's Shuowen Tongxun Dingsheng in full."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "shuowen-gulin",
+      "cited": "shuowen-judou",
+      "kind": "derived",
+      "sourceId": "shuowen-gulin-xu",
+      "note": "全文收錄王筠《說文句讀》。Reproduces Wang Jun's Shuowen Judou in full."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "cihai",
+      "cited": "zhonghua-dazidian",
+      "kind": "derived",
+      "sourceId": "ciyuan-cihai-bib",
+      "note": "中華書局（1936）在《中華大字典》單字體例基礎上擴編為綜合性大型辭書。Builds on Zhonghua Shuju's Zhonghua Da Zidian character framework (1936)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "cihai",
+      "cited": "ciyuan",
+      "kind": "derived",
+      "sourceId": "ciyuan-cihai-bib",
+      "note": "參酌《辭源》體例並補強百科詞目與出處核證。Draws upon Ciyuan's modern word-dictionary format while expanding encyclopedic entries and source verification."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "cihai",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "ciyuan-cihai-bib",
+      "note": "初版沿用《康熙字典》二百一十四部首排列單字。First edition (1936) retains the 214-radical Kangxi ordering."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "syp",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "leipian",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "wuyin-pianhai",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "zihui",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "zihuibu",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hydzd",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "hydzd-fanli"
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zhonghua-dazidian",
       "cited": "kangxi",
       "kind": "base",
       "sourceId": "zhonghua-dazidian-bib",
-      "note": "民國四年（1915）中華書局刊行，沿用《康熙字典》二百一十四部首，訂正訛誤二千餘條並增補近代新字至四萬八千餘字。Revises and expands the Kangxi Dictionary (214 radicals) to ~48,000 headwords, correcting over 2,000 errors (Zhonghua Shuju, 1915).",
-      "tier": "bibliographic"
+      "note": "民國四年（1915）中華書局刊行，沿用《康熙字典》二百一十四部首，訂正訛誤二千餘條並增補近代新字至四萬八千餘字。Revises and expands the Kangxi Dictionary (214 radicals) to ~48,000 headwords, correcting over 2,000 errors (Zhonghua Shuju, 1915)."
     },
     {
-      "citing": "zhonghua-zihai",
-      "cited": "guangyun",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zhonghua-zihai",
-      "cited": "hp-pianhai-leibian",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zhonghua-zihai",
-      "cited": "hydzd",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zhonghua-zihai",
+      "tier": "bibliographic",
+      "citing": "zhonghua-dazidian",
       "cited": "jiyun",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "kind": "derived",
+      "sourceId": "zhonghua-dazidian-bib",
+      "note": "反切音讀兼採《集韻》舊切與直音。Draws traditional fanqie pronunciations from Jiyun alongside direct-sound glosses."
     },
     {
-      "citing": "zhonghua-zihai",
+      "tier": "bibliographic",
+      "citing": "dai-kanwa",
       "cited": "kangxi",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "kind": "base",
+      "sourceId": "daikanwa-bib",
+      "note": "諸橋轍次編、大修館書店刊（1955–1960），沿用《康熙字典》二百一十四部首體系，收親字約五萬字。Morohashi Tetsuji's monumental Sino-Japanese dictionary (Taishūkan Shoten, 1955–1960), organized by the 214 Kangxi radicals (~50,000 headwords)."
     },
     {
-      "citing": "zhonghua-zihai",
-      "cited": "longkan",
-      "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "tier": "bibliographic",
+      "citing": "dai-kanwa",
+      "cited": "shuowen",
+      "kind": "derived",
+      "sourceId": "daikanwa-bib",
+      "note": "字形溯源與篆文解說系統徵引《說文解字》。Systematically cites Shuowen Jiezi for seal forms and structural analyses."
     },
     {
+      "tier": "bibliographic",
+      "citing": "zhongwen-dacidian",
+      "cited": "dai-kanwa",
+      "kind": "base",
+      "sourceId": "daikanwa-bib",
+      "note": "臺北中國文化研究所（1962–1968）編纂，直接參酌諸橋轍次《大漢和辞典》體例與收字擴編而成。Taipei comprehensive dictionary (1962–1968, ~49,900 headwords) compiled directly upon Morohashi's Dai Kan-Wa Jiten."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhongwen-dacidian",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "daikanwa-bib",
+      "note": "沿用《康熙字典》二百一十四部首與字頭體系。Retains the 214-radical Kangxi Dictionary organization and headword inventory."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zhonghua-zihai",
       "cited": "shuowen",
       "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "sourceId": "zhzh-shuoming"
     },
     {
+      "tier": "bibliographic",
       "citing": "zhonghua-zihai",
       "cited": "syp",
       "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "sourceId": "zhzh-shuoming"
     },
     {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "guangyun",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zhonghua-zihai",
       "cited": "wuyin-pianhai",
       "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "sourceId": "zhzh-shuoming"
     },
     {
+      "tier": "bibliographic",
       "citing": "zhonghua-zihai",
-      "cited": "zhengzitong",
+      "cited": "hp-pianhai-leibian",
       "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "sourceId": "zhzh-shuoming"
     },
     {
+      "tier": "bibliographic",
       "citing": "zhonghua-zihai",
       "cited": "zihui",
       "kind": "quotes",
-      "sourceId": "zhzh-shuoming",
-      "tier": "bibliographic"
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "zhengzitong",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "kangxi",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zhonghua-zihai",
+      "cited": "hydzd",
+      "kind": "quotes",
+      "sourceId": "zhzh-shuoming"
     },
     {
       "tier": "bibliographic",
@@ -10950,6 +10661,46 @@
     {
       "tier": "bibliographic",
       "citing": "zihai-2026",
+      "cited": "ziguan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《字貫》（清・王錫侯，遼寧省圖書館藏清日本翻刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "jingji-zuangu",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《經籍纂詁》（清・阮元，清嘉慶年間刻本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "ciyuan",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《辭源》（商務印書館1988年修訂本）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "shuowen-gulin",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《說文解字詁林》（丁福保，中華書局1988年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "cihai",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《辭海》（夏征農等，上海辭書出版社1989年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
       "cited": "guangya-shuzheng",
       "kind": "quotes",
       "sourceId": "zihai-2026-bib",
@@ -10996,76 +10747,595 @@
       "note": "《說文解字句讀》（清・王筠，中華書局1988年）。"
     },
     {
-      "citing": "zhongwen-dacidian",
-      "cited": "dai-kanwa",
-      "kind": "base",
-      "sourceId": "daikanwa-bib",
-      "note": "臺北中國文化研究所（1962–1968）編纂，直接參酌諸橋轍次《大漢和辞典》體例與收字擴編而成。Taipei comprehensive dictionary (1962–1968, ~49,900 headwords) compiled directly upon Morohashi's Dai Kan-Wa Jiten.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zhongwen-dacidian",
-      "cited": "kangxi",
+      "tier": "bibliographic",
+      "citing": "haipian-tradition",
+      "cited": "wuyin-pianhai",
       "kind": "derived",
-      "sourceId": "daikanwa-bib",
-      "note": "沿用《康熙字典》二百一十四部首與字頭體系。Retains the 214-radical Kangxi Dictionary organization and headword inventory.",
-      "tier": "bibliographic"
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 102",
+      "note": "Generic reference to Ming Haipian-family dictionaries descending from Wuyin Pianhai."
     },
     {
-      "citing": "zihui",
+      "tier": "bibliographic",
+      "citing": "hp-xinjiao-zhiyin",
+      "cited": "wuyin-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 102",
+      "note": "Uses Wuyin Pianhai as base text, converting all fanqie into direct-sound (直音) glosses."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-chongjiao-zhiyin",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 105–106",
+      "note": "Main body follows Xinjiao Jingshi Haipian Zhiyin."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-chongjiao-zhiyin",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Opening matter appears compiled directly from Wuyin Pianhai."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "hp-chongjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Collation of the Huizhou edition (Chongjiao Jingshi Haipian Zhiyin)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Adds front-matter miscellanea (雑法) based on Haipian Xinjing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-quanbu-zhiyin",
+      "cited": "pianyunguazhu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106",
+      "note": "Supplements front-matter phonological charts from Zhengde Wuyin Jiyun appendix Pianyun Guanzhuji."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-quanbu-zhiyin",
       "cited": "hongwu-zhengyun",
-      "kind": "base",
-      "sourceId": "zihui-fanli",
-      "note": "凡例一：「字宗《正韻》，已得其概。」Adopts Hongwu Zhengyun as its primary headword base.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihui",
-      "cited": "hp-xiangjiao-pianhai",
-      "kind": "derived",
-      "sourceId": "wu-zheng-2016",
-      "page": "pp. 254–258",
-      "note": "《字彙》非《洪武正韻》收字之音切主要取資《重刊詳校篇海》（吳萍・鄭賢章 2016），正文釋義亦見其影響（周艷紅 2016）。Supplies the bulk of Zihui's fanqie and direct-sound readings for characters absent from Hongwu Zhengyun (Wu & Zheng 2016), with textual influence also documented in Zhou (2016).",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihui",
-      "cited": "shuowen",
-      "kind": "derived",
-      "sourceId": "zihui-fanli",
-      "note": "凡例一：「而增以《說文》。」Supplements headwords and definitions from Shuowen Jiezi.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihui",
-      "cited": "yunhui",
-      "kind": "derived",
-      "sourceId": "zihui-fanli",
-      "note": "凡例一：「參以《韻會》。」Cross-references Gujin Yunhui Juyao for headwords and readings.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zihuibu",
-      "cited": "hp-pianhai-leibian",
       "kind": "quotes",
-      "sourceId": "kangxi-fanli",
-      "tier": "bibliographic"
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106"
     },
     {
-      "citing": "zihuibu",
-      "cited": "zihui",
-      "kind": "base",
-      "sourceId": "kangxi-fanli",
-      "note": "Supplementing rare, variant, and archaic characters omitted from Zihui.",
-      "tier": "bibliographic"
-    },
-    {
-      "citing": "zilin",
+      "tier": "bibliographic",
+      "citing": "hp-quanbu-zhiyin",
       "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 106"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "wuyin-pianhai",
       "kind": "base",
-      "sourceId": "fengshi-wenjianji",
-      "note": "《封氏聞見記》卷二：「晉有呂忱，更按羣典搜求異字，復撰《字林》七卷，亦五百四十部，凡一萬二千八百二十四字，諸部皆依《說文》，《說文》所無者，是忱所益。」Follows Shuowen Jiezi's 540 radicals directly, expanding headwords to 12,824 (Fengshi Wenjianji).",
-      "tier": "bibliographic"
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 107–108",
+      "note": "Retains Wuyin Pianhai 36-initial arrangement while trimming verbose glosses."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108",
+      "note": "Adopts direct-sound (直音) readings from Haipian Zhiyin."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "hongwu-zhengyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "yunhui",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xiangjiao-pianhai",
+      "cited": "jiyun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 108"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-dingzheng-pianhai",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 109",
+      "note": "Nearly identical in content and editorial principles to Xiangjiao Pianhai."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-pianhai-leibian",
+      "cited": "hp-xiangjiao-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 110",
+      "note": "Dictionary glosses reproduce Xiangjiao Pianhai verbatim while regrouping radicals into 20 semantic categories."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-pianhai-leibian",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 110",
+      "note": "Appendix miscellanea appear excerpted from Wuhouqing Zihai."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-aotou-xinjing",
+      "cited": "hp-xinjiao-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 112–113",
+      "note": "Main dictionary body follows Haipian Zhiyin with topical radical grouping."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-aotou-xinjing",
+      "cited": "hongwu-zhengyun",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 113",
+      "note": "上層《韻律》節錄《洪武正韻》（76韻）義訓改附直音，與下層《海篇直音》正文分層並列。Upper-register Yunlü section abridges Hongwu Zhengyun (76 rhymes) with direct-sound glosses, independent of the lower-register Haipian Zhiyin body."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-taigu-daquan",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 116–117",
+      "note": "Difficult-character glosses and topical structure follow Haipian Xinjing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yunhai-quanshu",
+      "cited": "wuyin-pianhai",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 117–118",
+      "note": "Phonological hand-charts match Ming Wuyin Pianhai appendix directly."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-daban-xinjing",
+      "cited": "hp-aotou-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 115",
+      "note": "Expands Aotou Haipian Xinjing with an added introductory juan."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-daban-xinjing",
+      "cited": "hp-quanbu-zhiyin",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 115",
+      "note": "Added introductory miscellanea largely follow Chongjiao Quanbu Haipian Zhiyin."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-daban-mingjing",
+      "cited": "hp-daban-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 116"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhengzong",
+      "cited": "hp-yunhai-quanshu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Phonological tables and stroke-count layout drawn from Yunhai Quanshu."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhengzong",
+      "cited": "hp-daban-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Remaining miscellanea largely borrowed from Daban Haipian Xinjing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhengzong",
+      "cited": "hp-taigu-daquan",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 119",
+      "note": "Fanqie spelling characters match Taigu Yiji Haipian Jiyun Daquan."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-bianyi-zhengyun",
+      "cited": "hp-yunhai-quanshu",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 127"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-wuyin-daquan",
+      "cited": "wuyin-pianhai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 128–129",
+      "note": "Based on Zhengde/Wanli Wuyin Pianhai, pairing its fanqie with Haipian direct-sound glosses."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yutang-xinjing",
+      "cited": "hp-daban-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 120–121",
+      "note": "Direct tracing/copy of Daban Haipian Xinjing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-dacheng",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 121–122",
+      "note": "Main body and miscellanea follow Haipian Zhengzong."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-dacheng",
+      "cited": "wuyin-jixun",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 121",
+      "note": "Supplements miscellanea from Zhengde Wuyin Jiyun appendices."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-siming",
+      "cited": "hp-zhengzong",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 126",
+      "note": "Cites Haipian Zhengzong while correcting errors."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-siming",
+      "cited": "yunlue-yitong",
+      "kind": "quotes",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 126",
+      "note": "Incorporates the Zaomeishi (早梅詩) fanqie method from Yunlüe Yitong."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yujian",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 122–123",
+      "note": "Shares miscellanea and fanqie with Haipian Zhengzong."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yujian",
+      "cited": "hp-bianyi-zhengyun",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 122"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yuheng",
+      "cited": "hp-yujian",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 123",
+      "note": "Abridged from Haipian Yujian, matching its lead-character definitions."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhenghu",
+      "cited": "hp-dacheng",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhenghu",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zhenghu",
+      "cited": "hp-daban-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 129"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-qihu",
+      "cited": "hp-siming",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 127–128",
+      "note": "Shares miscellanea categories with Siming Haipian in greater detail."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xizhao",
+      "cited": "hp-qihu",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 128",
+      "note": "Nearly identical to Haipian Qihu with minor omissions."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-tonghui",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 132",
+      "note": "Nearly identical in content to Wuhouqing Zihai (noted in Siku Quanshu Zongmu)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-ziyun-hebi",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 132–133",
+      "note": "Reorganizes Zihai-lineage entries into topical radical divisions."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-chaozong",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 123–124"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-xingjing",
+      "cited": "hp-zhengzong",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 125–126"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yujian-sun",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 131"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-shizhai",
+      "cited": "hp-yujian",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 124–125",
+      "note": "Haipian Qunyu section shares definitions with Haipian Yujian (abridged)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-shizhai",
+      "cited": "hp-taigu-daquan",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 124–125",
+      "note": "Dazang Zhiyin section and preface match Haipian Daquan."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-jinjing",
+      "cited": "hp-aotou-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 131"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-tongwen-yuhai",
+      "cited": "hp-aotou-xinjing",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "pp. 131–132",
+      "note": "Nearly identical to Ye Rulin edition of Aotou Haipian Xinjing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-zihai-mingzhu",
+      "cited": "hp-yutang-xinjing",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 130"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-wuhouqing-zihai",
+      "cited": "hp-quanbu-zhiyin",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 133",
+      "note": "Dictionary main body matches Quanbu Haipian Zhiyin in 36-initial arrangement."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-wuhouqing-zihai",
+      "cited": "hp-zhengzong",
+      "kind": "derived",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 133",
+      "note": "Miscellanea match Haipian Zhengzong item order."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hp-yinyun-zihai",
+      "cited": "hp-wuhouqing-zihai",
+      "kind": "base",
+      "sourceId": "oiwamoto-2004",
+      "page": "p. 134",
+      "note": "Same woodblocks/content as Wuhouqing Zihai under a later title."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-1989",
+      "cited": "wei-fangkuai-1953",
+      "kind": "derived",
+      "sourceId": "wei-1953",
+      "note": "承襲韋慶穩（1953）對古壯字六書式構字分類與語言學分析框架。Builds on Wei Qingwen's 1953 structural classification of Sawndip character formation."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-2012",
+      "cited": "gz-1989",
+      "kind": "base",
+      "sourceId": "gz-2012-pub",
+      "note": "在1989年《古壯字字典（初稿）》基礎上修訂規範再版（ISBN 978-7-5363-6389-2）。Revised formal edition of the 1989 draft Sawndip Sawdenj."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "holm-2013",
+      "cited": "gz-1989",
+      "kind": "quotes",
+      "sourceId": "holm-2013-pub",
+      "note": "將45處田野手抄本調查字形與1989年《古壯字字典（初稿）》逐項互校。Cross-references 45 fieldwork manuscript sites against Sawndip Sawdenj (1989)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "holm-2013",
+      "cited": "tay-nom-2003",
+      "kind": "quotes",
+      "sourceId": "holm-2013-pub",
+      "note": "跨國界對照越南北部岱儂喃字辭書《Từ điển chữ Nôm Tày》（2003）與桂西南古壯字異體。Compares northern Vietnamese Tày Nôm entries with southern Guangxi Sawndip forms."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "holm-2013",
+      "cited": "buluotuo-2004",
+      "kind": "quotes",
+      "sourceId": "holm-2013-pub",
+      "note": "引用壯族麽經《布洛陀》手抄本與影印譯注語料進行方言地理比對。Draws on Buluotuo Mo scripture manuscripts and facsimile editions in regional variant mapping."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "unihan-gz",
+      "cited": "gz-1989",
+      "kind": "base",
+      "sourceId": "unihan-tr38",
+      "note": "Unicode UAX #38 明確將 kIRG_GSource 的 GZ- 前綴指向1989年版《古壯字字典》（ISBN 7-5363-0614-8），自 CJK 擴展 F 起陸續收編。UAX #38 defines the kIRG_GSource GZ- prefix directly from the 1989 Ancient Zhuang Character Dictionary (ISBN 7-5363-0614-8), encoded across CJK Extensions F–J."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-dazidian-2024",
+      "cited": "gz-1989",
+      "kind": "derived",
+      "sourceId": "gz-2024-pub",
+      "note": "從1989年初稿約10,700形（4,918字頭）大幅擴充至16,500餘單字字目。Expands the 1989 draft inventory (~10,700 forms / 4,918 headwords) to 16,500+ single-character entries."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-dazidian-2024",
+      "cited": "gz-2012",
+      "kind": "derived",
+      "sourceId": "gz-2024-pub",
+      "note": "承接2012年修訂版《古壯字字典》，同屬廣西少數民族古籍整理體系。Continues and supersedes the 2012 revised edition under the Guangxi minority classics program."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-dazidian-2024",
+      "cited": "gz-wenxian-1992",
+      "kind": "quotes",
+      "sourceId": "gz-2024-pub",
+      "note": "條目釋義附帶具名古壯字文獻與經書例句出處。Cites annotated Sawndip literary and ritual texts for attested examples."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "gz-dazidian-2024",
+      "cited": "buluotuo-2004",
+      "kind": "quotes",
+      "sourceId": "gz-2024-pub",
+      "note": "吸收歷年搶救整理之麽經《布洛陀》與民間古籍影印譯注語料。Incorporates attested headwords and examples from Buluotuo Mo scripture facsimile editions."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "sawndip-tables-2026",
+      "cited": "gz-1989",
+      "kind": "derived",
+      "sourceId": "sawndip-tables",
+      "note": "DracoLoong 明確註明收字與讀音取自《古壯字字典（初稿）》（1989）。Explicitly compiled from Gu Zhuangzi Zidian (Draft, 1989)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "sawndip-tables-2026",
+      "cited": "holm-2013",
+      "kind": "derived",
+      "sourceId": "sawndip-tables",
+      "note": "DracoLoong 明確註明吸收 David Holm《Mapping the Old Zhuang Character Script》（2013）之田野字形與讀音。Explicitly incorporates forms and readings from Holm (2013)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "sawndip-tables-2026",
+      "cited": "gz-dazidian-2024",
+      "kind": "derived",
+      "sourceId": "sawndip-tables",
+      "note": "DracoLoong 明確註明整合2024年《古壯字大字典》字目與讀音。Explicitly integrates entries and readings from Gu Zhuangzi Dazidian (2024)."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "sawndip-tables-2026",
+      "cited": "unihan-gz",
+      "kind": "aligned",
+      "sourceId": "sawndip-tables",
+      "note": "將早期 PUA 碼位遷移至 Unicode 正式編碼字位（含 GZ- 擴展區），剔除未編碼字目。Aligns legacy PUA entries to assigned Unicode code points including GZ- extension blocks."
     }
   ]
 }
