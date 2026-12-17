@@ -7,7 +7,8 @@
   import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { unicodeCandidates } from '../lib/roles.js'
-  import { seriesEntries, seriesFilters, seriesQuery, tables, traditions, traditionReadings } from '../lib/series.js'
+  import { loadGlyphs } from '../lib/fonts.js'
+  import { seriesEntries, seriesFilters, seriesQuery, specialPhonetics, tables, traditions, traditionReadings } from '../lib/series.js'
   import SeriesLinks from '../ui/SeriesLinks.svelte'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
 
@@ -88,6 +89,18 @@
     useUnicode && (rolesLoading || filters.traditions.some(key => !readings[key])))
   const source = $derived([...(unicode ?? []), ...(catalogue?.entries.filter(e => e.composition?.parts.some(part => part.role === 'phonetic')) ?? [])])
   const entries = $derived(seriesEntries(source, filters, readings))
+  const specialParts = $derived(specialPhonetics(entries, filters))
+  let specialLimit = $state(12)
+  const visibleSpecial = $derived.by(() => {
+    const slice = specialParts.slice(0, specialLimit)
+    if (filters.phonetic && !slice.some(item => item.part === filters.phonetic)) {
+      const active = specialParts.find(item => item.part === filters.phonetic)
+      if (active) return [active, ...slice]
+    }
+    return slice
+  })
+  $effect(() => { void specialParts; specialLimit = 12 })
+  $effect(() => { void loadGlyphs(visibleSpecial.flatMap(item => [...item.part])) })
 
   /** @param {Partial<Filters>} change @param {boolean} [push] */
   function update(change, push = true) {
@@ -158,6 +171,22 @@
         </label>
       {/each}
     </div>
+    {#if specialParts.length && !loading && !rolesLoading}
+      <div class="row" role="group" aria-label={t('series.specialPhonetics')}>
+        <span class="ui-label">{t('series.specialPhonetics')}</span>
+        <div class="ui-chip-row">
+          {#each visibleSpecial as item (item.part)}
+            <button type="button" class="ui-chip" aria-pressed={filters.phonetic === item.part}
+              onclick={() => update({phonetic: filters.phonetic === item.part ? '' : item.part})}>
+              <span class="ui-script" lang="und-Hani">{item.part}</span> <span class="ui-count">{item.count}</span>
+            </button>
+          {/each}
+          {#if specialParts.length > visibleSpecial.length}
+            <button type="button" class="ui-button" data-size="sm" onclick={() => specialLimit += 24}>＋ {Math.min(24, specialParts.length - visibleSpecial.length)}</button>
+          {/if}
+        </div>
+      </div>
+    {/if}
     {#if filters.phonetic && !loading && !rolesLoading}
       <SeriesLinks {source} {entries} {filters} />
     {/if}

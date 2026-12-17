@@ -450,6 +450,7 @@
   "series.inferenceNote": "壮字、チュノム、ブイ語の読み表から推定した構成要素の役割を除外し、読みはそのまま表示します。",
   "series.reset": "フィルターをリセット",
   "series.groups": "声符",
+  "series.specialPhonetics": "特殊声符",
   "series.evidence": "証拠",
   "series.first": "一級声符",
   "series.second": "二級声符",

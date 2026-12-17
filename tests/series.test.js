@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { seriesQuery, seriesFilters, seriesEntries, indexReadings, traditionReadings } from '../app/lib/series.js'
+import { seriesQuery, seriesFilters, seriesEntries, indexReadings, traditionReadings, isSpecialPhonetic, specialPhonetics } from '../app/lib/series.js'
 import { roleGroups, semanticReadingLayer, unicodeCandidates } from '../app/lib/roles.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 
@@ -332,5 +332,52 @@ describe('semantic-reading (訓讀) split in phonetic series', () => {
     expect(semanticReadingLayer('黑','za','hwk')).toBe('')
     expect(semanticReadingLayer('黑','vi','ndaem')).toBe('')
     expect(semanticReadingLayer('音','za','ndaem')).toBe('')
+  })
+})
+
+describe('special phonetic components hint bar', () => {
+  test('classifies non-Han, numbered, composite IDS and supplementary-plane phonetics', () => {
+    expect(isSpecialPhonetic('3')).toBe(true)
+    expect(isSpecialPhonetic('{3}')).toBe(true)
+    expect(isSpecialPhonetic('⿰𦮔房')).toBe(true)
+    expect(isSpecialPhonetic('𠬶')).toBe(true)
+    expect(isSpecialPhonetic('蓮')).toBe(false)
+    expect(isSpecialPhonetic('黑')).toBe(false)
+    expect(isSpecialPhonetic('')).toBe(false)
+  })
+
+  test('ranks non-Han and composite phonetics ahead of supplementary-plane ones and ignores active phonetic filter', () => {
+    const unicode = unicodeCandidates([
+      ['𢬶','扌','𠬶','kMandarin','⿰扌𠬶','cmn','jìn'],
+      ['𢬷','木','𠬶','kMandarin','⿰木𠬶','cmn','jìn'],
+      ['海','氵','每','makemeahanzi','⿰氵每','cmn','hǎi'],
+    ],[])
+    const rcc = parseRccExport([
+      { id:7574, ids:'⿰扌3', claims:[
+        { kind:'tag', value:'古壯字' },
+        { kind:'composition', value:'⿰扌3', data:{ parts:['扌','3'], roles:['semantic','phonetic'] } },
+      ] },
+      { id:7575, ids:'⿰土3', claims:[
+        { kind:'tag', value:'古壯字' },
+        { kind:'composition', value:'⿰土3', data:{ parts:['土','3'], roles:['semantic','phonetic'] } },
+      ] },
+      { id:8001, ids:'⿰口⿰𦮔房', claims:[
+        { kind:'tag', value:'古壯字' },
+        { kind:'composition', value:'⿰口⿰𦮔房', data:{ parts:['口','⿰𦮔房'], roles:['semantic','phonetic'] } },
+      ] },
+    ]).entries
+    const tables = { zhuang:indexReadings([{code:'ndaemq',chars:['𢬶','𢬷']},{code:'hai',chars:['海']}]) }
+    const filters = seriesFilters('zhuang 聲旁:3')
+    const list = specialPhonetics(seriesEntries([...unicode,...rcc], filters, tables), filters)
+    expect(list).toEqual([
+      { part:'3', count:2 },
+      { part:'⿰𦮔房', count:1 },
+      { part:'𠬶', count:2 },
+    ])
+    const semanticOnly = seriesFilters('zhuang 形旁:扌')
+    expect(specialPhonetics(seriesEntries([...unicode,...rcc], semanticOnly, tables), semanticOnly)).toEqual([
+      { part:'3', count:1 },
+      { part:'𠬶', count:1 },
+    ])
   })
 })
