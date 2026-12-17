@@ -12,7 +12,7 @@ const links = (query, rows = source) => {
   const filters = seriesFilters(query)
   return seriesLinks(rows, seriesEntries(rows,filters,readings), filters)
 }
-const chain = [{first:'蓮',second:'連',sourceId:'蓮',inferred:false,count:1}]
+const chain = [{first:'連',second:'蓮',sourceId:'蓮',inferred:false,count:1}]
 
 test('finds the same two levels from either end without requiring a reading for the intermediate', () => {
   expect(links('zhuang 聲旁:蓮')).toEqual(chain)
@@ -51,10 +51,10 @@ test('shows both directions around 胡 without following a third link or merging
     ['𫊊','艹','糊','cns-zhuyin','⿱艹糊'],
   ],[])
   const result = links('all 聲旁:胡',rows)
-  expect(result.map(r=>[r.first,r.second,r.count])).toEqual([['胡','古',2],['湖','胡',1],['糊','胡',1]])
+  expect(result.map(r=>[r.second,r.first,r.count])).toEqual([['胡','古',2],['湖','胡',1],['糊','胡',1]])
   expect(links('all 聲旁:胡',[...rows].reverse())).toEqual(result)
   const tagged = rows.map((row,id)=>({...row,id,tags:id===4?['nom']:['nom','sawndip']}))
-  expect(links('zhuang nom shared 聲旁:胡',tagged).map(r=>r.first)).toEqual(['胡','湖'])
+  expect(links('zhuang nom shared 聲旁:胡',tagged).map(r=>r.second)).toEqual(['胡','湖'])
 })
 
 test('excluding reading-table inferences applies to both directions of a phonetic link', () => {

@@ -160,8 +160,8 @@ links open the site's search page.
 
 ## Linked phonetic components
 
-In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E8%93%AE), 𤑞 (*renz*, DracoLoong’s Sawndip table) has 蓮 as its inferred first-level phonetic under the CNS11643 [reading rule below](#component-roles).
-[Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) identifies 連 as the phonetic of 蓮, giving the second level (NGWU YOH, example and terminology, personal communication, 2026-12-16).
+In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E8%93%AE), 𤑞 (*renz*, DracoLoong’s Sawndip table) has 蓮 as its inferred second-level phonetic under the CNS11643 [reading rule below](#component-roles).
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) identifies 連 as the first-level phonetic inside 蓮 (NGWU YOH, example and terminology, personal communication, 2026-12-16 and 2026-12-17).
 
 The [reverse view for 連](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E9%80%A3) links back to 蓮.
 Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition.
