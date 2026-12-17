@@ -400,6 +400,38 @@
       "note": "朝鮮世宗三十年（1448）申叔舟等奉命參照《洪武正韻》《古今韻會舉要》頒行《東國正韻》；中宗三十一年（1536）崔世珍據《古今韻會舉要》編《韻會玉篇》為部首檢字索引；正祖二十年（1796）奎章閣奉敕編刊《奎章全韻》及其二百一十四部首配套字典《全韻玉篇》。"
     },
     {
+      "id": "kokuji-jiten-bib",
+      "title": "《國字の字典》凡例・參考文獻",
+      "author": "菅原義三・飛田良文",
+      "year": 1990,
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E5%AD%97",
+      "note": "東京堂出版（1990）菅原義三編、飛田良文監修，收錄日本製和字（國字）逾一千五百字，系統參引《大漢和辞典》《倭玉篇》等古今字書文獻。"
+    },
+    {
+      "id": "goryeo-tripitaka-bib",
+      "title": "《高麗大藏經異體字典》凡例・解題",
+      "author": "李圭甲",
+      "year": 2000,
+      "url": "https://kabc.dongguk.edu/",
+      "note": "韓國高麗大藏經研究所（2000）李圭甲編著，系統輯錄高麗大藏經刻板異體字形，並以《慧琳音義》《續一切經音義》《龍龕手鏡》等佛典音義字書比勘字形異同。"
+    },
+    {
+      "id": "tu-dien-chu-nom-bib",
+      "title": "Từ điển chữ Nôm（《喃字字典》）前言・凡例",
+      "author": "Nguyễn Quang Hồng（阮光紅）",
+      "year": 2006,
+      "url": "https://vi.wikipedia.org/wiki/Ch%E1%BB%AF_N%C3%B4m",
+      "note": "越南教育出版社（Nhà xuất bản Giáo dục，2006）阮光紅主編，收錄越南歷代喃字字形與讀音，依傳統康熙二百一十四部首檢索並對照漢越音義。"
+    },
+    {
+      "id": "hanhan-daesajeon-bib",
+      "title": "《韓漢大辭典》編纂說明與書目考述",
+      "author": "檀國大學東洋學研究所",
+      "year": 2008,
+      "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%ED%95%9C%EB%8C%80%EC%82%AC%EC%A0%84",
+      "note": "韓國檀國大學校東洋學研究所（1999–2008）全十六卷，收漢字五萬五千餘字、詞彙四十五萬餘條，承繼《全韻玉篇》《康熙字典》部首傳統並參照《大漢和辞典》《中文大辭典》兼收韓國固有漢字與漢文文獻用例。"
+    },
+    {
       "id": "hydcd-fanli",
       "title": "《漢語大詞典》凡例・編纂說明",
       "author": "羅竹風等",
@@ -1730,6 +1762,19 @@
       "entries": 54678
     },
     {
+      "id": "kokuji-jiten",
+      "title": "國字の字典",
+      "alt": [
+        "国字の字典",
+        "國字字典",
+        "国字字典"
+      ],
+      "year": 1990,
+      "period": "Modern",
+      "family": "japan",
+      "author": "菅原義三"
+    },
+    {
       "id": "hydcd",
       "title": "漢語大詞典",
       "year": 1993,
@@ -1759,12 +1804,46 @@
       "author": "教育部國語推行委員會"
     },
     {
+      "id": "goryeo-tripitaka-variants",
+      "title": "高麗大藏經異體字典",
+      "alt": [
+        "고려대장경 이체자전"
+      ],
+      "year": 2000,
+      "period": "Korea",
+      "family": "modern",
+      "author": "李圭甲"
+    },
+    {
       "id": "dunhuang-suzidian",
       "title": "敦煌俗字典",
       "year": 2005,
       "period": "Modern",
       "family": "modern",
       "author": "黃征"
+    },
+    {
+      "id": "tu-dien-chu-nom-2006",
+      "title": "喃字字典",
+      "alt": [
+        "Từ điển chữ Nôm",
+        "越南喃字字典"
+      ],
+      "year": 2006,
+      "period": "Vietnam",
+      "family": "modern",
+      "author": "阮光紅"
+    },
+    {
+      "id": "hanhan-daesajeon",
+      "title": "韓漢大辭典",
+      "alt": [
+        "한한대사전"
+      ],
+      "year": 2008,
+      "period": "Korea",
+      "family": "modern",
+      "author": "檀國大學東洋學研究所"
     },
     {
       "id": "hanzihai-2018",
@@ -10256,6 +10335,78 @@
     },
     {
       "tier": "bibliographic",
+      "citing": "kokuji-jiten",
+      "cited": "dai-kanwa",
+      "kind": "quotes",
+      "sourceId": "kokuji-jiten-bib",
+      "note": "系統對照諸橋《大漢和辞典》所收國字條目與解說。Cross-references kokuji headwords and glosses from Dai Kan-Wa Jiten."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "kokuji-jiten",
+      "cited": "wagokuhen",
+      "kind": "quotes",
+      "sourceId": "kokuji-jiten-bib",
+      "note": "追溯《倭玉篇》等室町・江戶字書之國字書證。Traces historical kokuji attestations to Wagokuhen and Edo lexica."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "goryeo-tripitaka-variants",
+      "cited": "huilin-yinyi",
+      "kind": "quotes",
+      "sourceId": "goryeo-tripitaka-bib",
+      "note": "以高麗藏所收《慧琳音義》比勘佛典異體字。Compares Tripitaka variant forms against Huilin's Yiqiejing Yinyi."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "goryeo-tripitaka-variants",
+      "cited": "longkan",
+      "kind": "quotes",
+      "sourceId": "goryeo-tripitaka-bib",
+      "note": "與高麗本《龍龕手鏡》佛經俗字互參。Cross-references Buddhist vernacular graphs with the Goryeo edition of Longkan Shoujing."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "tu-dien-chu-nom-2006",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "tu-dien-chu-nom-bib",
+      "note": "沿用《康熙字典》二百一十四部首檢索體系並對照漢越字形。Uses the 214-radical Kangxi lookup system alongside Sino-Vietnamese character forms."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanhan-daesajeon",
+      "cited": "kangxi",
+      "kind": "derived",
+      "sourceId": "hanhan-daesajeon-bib",
+      "note": "沿用《康熙字典》二百一十四部首排列體系。Follows the 214-radical Kangxi ordering."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanhan-daesajeon",
+      "cited": "jeonun-okpyeon",
+      "kind": "derived",
+      "sourceId": "hanhan-daesajeon-bib",
+      "note": "承繼朝鮮《全韻玉篇》韓國漢字音訓與玉篇編纂傳統。Continues the Joseon Jeonun Okpyeon tradition of Korean hanja lexicography."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanhan-daesajeon",
+      "cited": "dai-kanwa",
+      "kind": "derived",
+      "sourceId": "hanhan-daesajeon-bib",
+      "note": "參照諸橋《大漢和辞典》大型漢文辭書體例並擴收韓國漢文文獻用例。Draws on Dai Kan-Wa Jiten's encyclopedic model while expanding Korean Literary Sinitic citations."
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "hanhan-daesajeon",
+      "cited": "zhongwen-dacidian",
+      "kind": "derived",
+      "sourceId": "hanhan-daesajeon-bib",
+      "note": "參酌《中文大辭典》語詞釋義體例。References Zhongwen Da Cidian's lexical structure."
+    },
+    {
+      "tier": "bibliographic",
       "citing": "zihai-2026",
       "cited": "zhonghua-zihai",
       "kind": "base",
@@ -10933,6 +11084,38 @@
       "kind": "quotes",
       "sourceId": "zihai-2026-bib",
       "note": "《漢字海》（藍德康等，華語教學出版社2018年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "kokuji-jiten",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《國字字典》（日本・菅原義三編，東京堂1990年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "goryeo-tripitaka-variants",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《高麗大藏經異體字典》（韓國・李圭甲，韓國高麗大藏經研究所2000年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "tu-dien-chu-nom-2006",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《喃字字典》（越南・阮光紅，越南教育出版社2006年）。"
+    },
+    {
+      "tier": "bibliographic",
+      "citing": "zihai-2026",
+      "cited": "hanhan-daesajeon",
+      "kind": "quotes",
+      "sourceId": "zihai-2026-bib",
+      "note": "《韓漢大辭典》（檀國大學東洋學研究所，檀國大學出版部2008年）。"
     },
     {
       "tier": "bibliographic",

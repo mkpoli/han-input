@@ -295,6 +295,24 @@ describe('dictionary-graph dataset integrity', () => {
     expect(zihai2026Edges.some(edge => edge.cited === 'dunhuang-suzidian' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
     expect(zihai2026Edges.some(edge => edge.cited === 'hanzihai-2018' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
 
+    // Sinosphere modern lexica (Kokuji no Jiten 1990, Goryeo Tripitaka Variants 2000, Tu dien chu Nom 2006, Hanhan Daesajeon 2008).
+    expect(graph.sources.some(source => source.id === 'kokuji-jiten-bib')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'goryeo-tripitaka-bib')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'tu-dien-chu-nom-bib')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'hanhan-daesajeon-bib')).toBe(true)
+    expect(graph.books.some(book => book.id === 'kokuji-jiten' && book.year === 1990 && book.author === '菅原義三')).toBe(true)
+    expect(graph.books.some(book => book.id === 'goryeo-tripitaka-variants' && book.year === 2000 && book.author === '李圭甲')).toBe(true)
+    expect(graph.books.some(book => book.id === 'tu-dien-chu-nom-2006' && book.year === 2006 && book.author === '阮光紅')).toBe(true)
+    expect(graph.books.some(book => book.id === 'hanhan-daesajeon' && book.year === 2008)).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'kokuji-jiten' && edge.cited === 'dai-kanwa' && edge.kind === 'quotes' && edge.sourceId === 'kokuji-jiten-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'goryeo-tripitaka-variants' && edge.cited === 'longkan' && edge.kind === 'quotes' && edge.sourceId === 'goryeo-tripitaka-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'tu-dien-chu-nom-2006' && edge.cited === 'kangxi' && edge.kind === 'derived' && edge.sourceId === 'tu-dien-chu-nom-bib')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'hanhan-daesajeon' && edge.cited === 'jeonun-okpyeon' && edge.kind === 'derived' && edge.sourceId === 'hanhan-daesajeon-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'kokuji-jiten' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'goryeo-tripitaka-variants' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'tu-dien-chu-nom-2006' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+    expect(zihai2026Edges.some(edge => edge.cited === 'hanhan-daesajeon' && edge.kind === 'quotes' && edge.sourceId === 'zihai-2026-bib')).toBe(true)
+
     // Classical phonology gloss lineage (Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
     expect(graph.books.some(book => book.id === 'jingdian-shiwen' && book.year === 583 && book.author === '陸德明')).toBe(true)
