@@ -27,7 +27,7 @@
   import { HUES } from '../lib/dialects.js'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
-  import { characterVariants, mergeHanVariants } from '../../src/variants.js'
+  import { characterVariants, mergeHanIdsVariants, mergeHanVariants } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
   const room = $derived(cardRoom())
 
@@ -119,6 +119,8 @@
   let writings = $state([])
   /** @type {import('../../src/variants.js').CharacterVariant[]} */
   let variants = $state([])
+  /** @type {import('../../src/variants.js').IdsVariant[]} */
+  let idsVariants = $state([])
   /** @type {import('han-variants/derive').DerivedVariant[]} */
   let derivedVariants = $state([])
   /** @type {import('../lib/notation.js').Components} */
@@ -151,6 +153,7 @@
     codes = new Map()
     writings = []
     variants = []
+    idsVariants = []
     derivedVariants = []
     readings = []
     if (!at) return
@@ -163,7 +166,10 @@
     }).catch(() => [])
     const hanLinksReq = loadHanVariants(at)
     Promise.all([loadVariants('low').catch(() => ({ sources: [], component: {}, character: {} })), hanLinksReq]).then(([found, hanLinks]) => {
-      if (at === char) variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+      if (at === char) {
+        variants = mergeHanVariants(characterVariants(at, found), hanLinks)
+        idsVariants = mergeHanIdsVariants(hanLinks)
+      }
     }).catch(() => {})
     Promise.all([writingsReq, hanLinksReq]).then(([found, hanLinks]) => {
       if (at !== char || !found.length) return
@@ -317,17 +323,35 @@
       </section>
     {/if}
 
-    {#if variants.length}
+    {#if variants.length || idsVariants.length}
       <section class="family">
-        <h3 class="ui-label">{t('card.variants')} <span class="ui-count">{variants.length}</span></h3>
-        <dl>
-          {#each variants as row (row.char + row.relation)}
-            <div class="row">
-              <dt><a class="variant-char" href={link(route.page, { method: route.method, c: row.char })} lang="und-Hani" onclick={event => follow(event, row.char)}>{row.char}</a></dt>
-              <dd>{t(`variant.relation.${row.relation}`)} · {t(`variant.source.${row.source}`)}</dd>
-            </div>
-          {/each}
-        </dl>
+        <h3 class="ui-label">{t('card.variants')} <span class="ui-count">{variants.length + idsVariants.length}</span></h3>
+        {#if variants.length}
+          <dl class="variants-list">
+            {#each variants as row (row.char + row.relation)}
+              <div class="row" title={row.note || undefined}>
+                <dt><a class="variant-char" href={link(route.page, { method: route.method, c: row.char })} lang="und-Hani" onclick={event => follow(event, row.char)}>{row.char}</a></dt>
+                <dd class="variant-meta">
+                  <span>{t(`variant.relation.${row.relation}`)}</span>
+                  <span class="tags">{#each row.sources ?? [row.source] as src (src)}<span class="tag">{t(`variant.source.${src}`)}</span>{/each}</span>
+                </dd>
+              </div>
+            {/each}
+          </dl>
+        {/if}
+        {#if idsVariants.length}
+          <details class="derived-writing">
+            <summary class="ui-label">{t('card.idsVariants')} <span class="ui-count">{idsVariants.length}</span></summary>
+            <dl class="writing">
+              {#each idsVariants as row (row.ids)}
+                <div class="row" title={row.note || undefined}>
+                  <dt class="seq" lang="und-Hani">{@render draw(pieces(row.ids, components))}</dt>
+                  <dd><span class="tags">{#each row.sources as src (src)}<span class="tag">{t(`variant.source.${src}`)}</span>{/each}</span></dd>
+                </div>
+              {/each}
+            </dl>
+          </details>
+        {/if}
       </section>
     {/if}
 
@@ -471,7 +495,7 @@
   dt a:hover{color:var(--ui-color-ink);text-decoration:underline}
   dd{margin:0;font-size:var(--ui-text-xs);overflow-wrap:anywhere;font-family:'Han Ext',var(--ui-font-mono),var(--ui-font-sans),'Jigmo'}
   .pua .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm)}
-  .writing .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
+  .writing .row,.variants-list .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
   .variant-char{font-family:var(--ui-font-script);font-size:20px;line-height:1.2}
   .writing .seq{font-size:18px;line-height:1.3;overflow-wrap:anywhere;font-family:var(--ui-font-script)}
   .writing .mark{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-color:var(--ui-color-accent);color:var(--ui-color-accent);cursor:help}
@@ -483,9 +507,11 @@
   .derived-writing[open] summary::before{content:'▾ '}
   .derived-writing .writing{margin-top:var(--ui-space-xs)}
   .derived-rule{border-style:dashed}
+  .variant-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
   .regions{margin-inline-end:4px;padding:0 4px;border-radius:2px;font-size:10px;letter-spacing:.08em;color:var(--ui-color-ink-soft);background:var(--ui-color-canvas);cursor:help}
   .code{color:inherit;text-decoration:none}
   .code:hover{text-decoration:underline}
-  .tags{display:inline-flex;gap:3px;margin-inline-start:6px;vertical-align:1px}
+  .tags{display:inline-flex;flex-wrap:wrap;gap:3px;margin-inline-start:6px;vertical-align:1px}
+  .variant-meta .tags{margin-inline-start:0}
   .tag{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:2px;font-size:10px;line-height:15px;color:var(--ui-color-ink-soft);white-space:nowrap}
 </style>

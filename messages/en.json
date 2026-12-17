@@ -50,6 +50,7 @@
   "card.more": "Read more about it",
   "card.writing": "Writing",
   "card.variants": "Variants",
+  "card.idsVariants": "Unencoded IDS variants",
   "card.derivedVariants": "Derived forms",
   "card.regions": "Source regions: {regions}",
   "card.number": "BabelStone component {n}: {description}",

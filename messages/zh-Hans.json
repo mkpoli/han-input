@@ -50,6 +50,7 @@
   "card.more": "详细查询",
   "card.writing": "写法",
   "card.variants": "异体",
+  "card.idsVariants": "未编码IDS异体",
   "card.derivedVariants": "结构推导异写",
   "card.regions": "来源地区：{regions}",
   "card.number": "BabelStone 部件 {n}：{description}",

@@ -50,6 +50,7 @@
   "card.more": "자세히 보기",
   "card.writing": "쓰는 법",
   "card.variants": "이체자",
+  "card.idsVariants": "미부호화 IDS 이체",
   "card.derivedVariants": "구조 도출 이체",
   "card.regions": "출처 지역: {regions}",
   "card.number": "BabelStone 구성 요소 {n}: {description}",

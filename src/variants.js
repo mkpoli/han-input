@@ -3,7 +3,8 @@
 import { deriveIdsVariants } from 'han-variants/derive'
 
 /** @typedef {{ component: string, group: string }} ComponentVariant */
-/** @typedef {{ char: string, relation: string, source: string, group?: string }} CharacterVariant */
+/** @typedef {{ char: string, relation: string, source: string, sources?: string[], note?: string, group?: string }} CharacterVariant */
+/** @typedef {{ ids: string, sources: string[], note?: string }} IdsVariant */
 /** @typedef {{ sources: { name: string, url: string, licence: string, retrieved?: string }[], component: Record<string, ComponentVariant[]>, character: Record<string, CharacterVariant[]>, fuzzy?: Record<string, ComponentVariant[]> }} Variants */
 
 /** Every spelling of a run of parts, the run itself first. @param {string[]} parts @param {Variants} variants @param {number} [cap] */
@@ -63,25 +64,61 @@ const KNOWN_HAN_SOURCES = new Set([
   'hng-basic-data',
 ])
 
+/** @param {readonly string[]} sources */
+function orderedHanSources(sources) {
+  const known = sources.filter(s => KNOWN_HAN_SOURCES.has(s))
+  if (!known.length) return ['han-variants']
+  const unique = [...new Set(known)]
+  return unique.includes('rcc') ? ['rcc', ...unique.filter(s => s !== 'rcc')] : unique
+}
+
 /**
  * Merge sharded `han-variants` links into `han-input`'s CharacterVariant rows,
- * preserving existing IWDS/Unicode entries first and deduplicating by character.
+ * preserving existing IWDS/Unicode entries first, merging multi-source attributions,
+ * and deduplicating by character.
  * @param {CharacterVariant[]} base
  * @param {readonly import('han-variants').VariantLink[]} links
  * @returns {CharacterVariant[]}
  */
 export function mergeHanVariants(base, links) {
-  const out = [...base]
-  const seen = new Set(base.map(row => row.char))
+  /** @type {CharacterVariant[]} */
+  const out = base.map(row => ({ ...row, sources: [...new Set(row.sources ?? [row.source])] }))
+  /** @type {Map<string, CharacterVariant>} */
+  const byChar = new Map(out.map(row => [row.char, row]))
   for (const link of links) {
-    if (link.kind !== 'char' || !link.written || seen.has(link.target)) continue
-    seen.add(link.target)
+    if (link.kind !== 'char' || !link.written) continue
+    const linkSources = orderedHanSources(link.sources)
+    const existing = byChar.get(link.target)
+    if (existing) {
+      const merged = [...new Set([...(existing.sources ?? [existing.source]), ...linkSources])]
+      existing.sources = merged
+      if (!existing.note && link.note) existing.note = link.note
+      continue
+    }
     const primaryRel = link.relations[0]?.relation ?? 'variant'
     const relation = HAN_RELATION_MAP[/** @type {keyof typeof HAN_RELATION_MAP} */ (primaryRel)] ?? 'allograph'
-    const primarySource = link.sources.includes('rcc')
-      ? 'rcc'
-      : link.sources.find(s => KNOWN_HAN_SOURCES.has(s)) ?? 'han-variants'
-    out.push({ char: link.target, relation, source: primarySource })
+    /** @type {CharacterVariant} */
+    const row = { char: link.target, relation, source: linkSources[0], sources: linkSources, ...(link.note ? { note: link.note } : {}) }
+    byChar.set(link.target, row)
+    out.push(row)
+  }
+  return out
+}
+
+/**
+ * Extract attested unencoded IDS variants (`kind === 'ids' && written`) from `han-variants` links,
+ * strictly separate from editorial derived forms.
+ * @param {readonly import('han-variants').VariantLink[]} links
+ * @returns {IdsVariant[]}
+ */
+export function mergeHanIdsVariants(links) {
+  /** @type {IdsVariant[]} */
+  const out = []
+  const seen = new Set()
+  for (const link of links) {
+    if (link.kind !== 'ids' || !link.written || seen.has(link.target)) continue
+    seen.add(link.target)
+    out.push({ ids: link.target, sources: orderedHanSources(link.sources), ...(link.note ? { note: link.note } : {}) })
   }
   return out
 }
