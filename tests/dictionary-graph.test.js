@@ -529,10 +529,39 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     for (const list of tallerByCol.values()) {
       list.sort((a, b) => a.y - b.y)
       for (let i = 1; i < list.length; i++) {
-        expect(list[i].y).toBeGreaterThanOrEqual(list[i - 1].y + list[i - 1].h)
+        expect(list[i].y).toBeGreaterThanOrEqual(list[i - 1].y + list[i - 1].h + 18)
       }
     }
     expect(taller.nodes.find(n => n.book.id === 'guangyun')?.h).toBe(76)
+
+    // Single-node terminal columns (e.g. Zihai 2026 in backbone view) relax vertically toward their
+    // incoming neighbors instead of being pinned to the top edge of the canvas.
+    const bb = filterGraph(graph, { view: 'backbone' })
+    const bbLaid = layoutGraph(bb.books, bb.edges)
+    const zihaiNode = bbLaid.nodes.find(n => n.book.id === 'zihai-2026')
+    expect(zihaiNode).toBeDefined()
+    expect(zihaiNode.y).toBeGreaterThan(bbLaid.height * 0.25)
+    // Tradition bands inside a shared column receive a wider vertical gap (>= 38px) than same-band rows.
+    const bbByCol = new Map()
+    for (const node of bbLaid.nodes) {
+      const list = bbByCol.get(node.col) ?? []
+      list.push(node)
+      bbByCol.set(node.col, list)
+    }
+    let sawBandGap = false
+    for (const list of bbByCol.values()) {
+      list.sort((a, b) => a.y - b.y)
+      for (let i = 1; i < list.length; i++) {
+        const prevBand = list[i - 1].book.family === 'japan' || list[i - 1].book.period === 'Joseon' ? 2 : list[i - 1].book.family === 'haipian' ? 1 : 0
+        const curBand = list[i].book.family === 'japan' || list[i].book.period === 'Joseon' ? 2 : list[i].book.family === 'haipian' ? 1 : 0
+        expect(curBand).toBeGreaterThanOrEqual(prevBand)
+        if (curBand > prevBand) {
+          expect(list[i].y - (list[i - 1].y + list[i - 1].h)).toBeGreaterThanOrEqual(38)
+          sawBandGap = true
+        }
+      }
+    }
+    expect(sawBandGap).toBe(true)
   })
 
   test('scrollTargetForNode centers selected nodes and clamps within scroll bounds', () => {

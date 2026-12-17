@@ -5,7 +5,7 @@
  * @typedef {'quotes' | 'base' | 'aligned' | 'derived'} EdgeKind
  * @typedef {'corpus' | 'bibliographic'} EdgeTier
  * @typedef {'early' | 'japan' | 'song-liao-jin' | 'haipian' | 'ming-qing' | 'modern' | 'sawndip'} BookFamily
- * @typedef {'corpus' | 'haipian' | 'sawndip' | 'backbone' | 'all'} GraphView
+ * @typedef {'backbone' | 'corpus' | 'haipian' | 'sawndip' | 'all'} GraphView
  *
  * @typedef {{ id: string, title: string, author?: string, year?: number, licence?: string, url: string, note?: string }} GraphSource
  * @typedef {{ id: string, title: string, alt?: string[], year?: number, period: string, family: BookFamily, subfamily?: string, author?: string, entries?: number }} GraphBook
@@ -18,7 +18,7 @@
  * @typedef {{ col: number, x: number, w: number, minYear: number | null, maxYear: number | null }} LayoutColumn
  */
 
-export const VIEWS = /** @type {const} */ (['corpus', 'haipian', 'sawndip', 'backbone', 'all'])
+export const VIEWS = /** @type {const} */ (['backbone', 'corpus', 'haipian', 'sawndip', 'all'])
 export const FAMILIES = /** @type {const} */ (['early', 'japan', 'song-liao-jin', 'haipian', 'ming-qing', 'modern', 'sawndip'])
 
 /** Stable key identifying one directed edge. @param {GraphEdge} edge */
@@ -184,13 +184,26 @@ export function bookRelations(graph, bookId) {
 
 const NODE_W = 164
 const NODE_H = 44
-const COL_GAP = 64
-const ROW_GAP = 12
+const COL_GAP = 84
+const ROW_GAP = 18
+const GROUP_GAP = 38
 const PAD_X = 20
 const PAD_TOP = 38
 const PAD_BOTTOM = 20
-const MAX_COL_CENTER_OFFSET = 14
 const PARALLEL_EDGE_OFFSET = 6
+
+/**
+ * Assigns a vertical tradition band so distinct lexicographical traditions stay cleanly separated
+ * inside shared columns (0: core Chinese, 1: Ming Haipian, 2: Japan & Joseon, 3: Sawndip).
+ * @param {GraphBook | undefined} book
+ */
+function bandOf(book) {
+  if (!book) return 0
+  if (book.family === 'sawndip') return 3
+  if (book.family === 'japan' || book.period === 'Joseon') return 2
+  if (book.family === 'haipian') return 1
+  return 0
+}
 
 /**
  * Assigns chronological left-to-right columns via topological longest-path + chronological alignment
@@ -287,15 +300,16 @@ export function layoutGraph(books, edges, options = {}) {
   const columns = Array.from({ length: maxCol + 1 }, () => [])
   for (const id of order) columns[colOf.get(id) ?? 0].push(id)
 
-  // Initial sort per column: year then id.
+  // Initial sort per column: tradition band, then year, then id.
   for (const col of columns) {
     col.sort((a, b) => {
       const ba = byId.get(a), bb = byId.get(b)
-      return (ba?.year ?? 9999) - (bb?.year ?? 9999) || (ba?.id ?? '').localeCompare(bb?.id ?? '')
+      return bandOf(ba) - bandOf(bb) || (ba?.year ?? 9999) - (bb?.year ?? 9999) || (ba?.id ?? '').localeCompare(bb?.id ?? '')
     })
   }
 
-  // Two-pass barycenter sweep (left-to-right then right-to-left) to minimize edge crossings.
+  // Two-pass barycenter sweep (left-to-right then right-to-left) within each tradition band
+  // to minimize edge crossings while keeping distinct traditions vertically separated.
   /** @type {Map<string, number>} */
   const rowIndex = new Map()
   const indexRows = () => {
@@ -305,21 +319,27 @@ export function layoutGraph(books, edges, options = {}) {
   for (let pass = 0; pass < 2; pass++) {
     for (let c = 1; c < columns.length; c++) {
       columns[c].sort((a, b) => {
+        const ba = byId.get(a), bb = byId.get(b)
+        const bandDiff = bandOf(ba) - bandOf(bb)
+        if (bandDiff !== 0) return bandDiff
         const avg = (/** @type {string} */ id) => {
           const ps = [...(parents.get(id) ?? [])]
           return ps.length ? ps.reduce((sum, p) => sum + (rowIndex.get(p) ?? 0), 0) / ps.length : rowIndex.get(id) ?? 0
         }
-        return avg(a) - avg(b) || ((byId.get(a)?.year ?? 9999) - (byId.get(b)?.year ?? 9999))
+        return avg(a) - avg(b) || ((ba?.year ?? 9999) - (bb?.year ?? 9999))
       })
       indexRows()
     }
     for (let c = columns.length - 2; c >= 0; c--) {
       columns[c].sort((a, b) => {
+        const ba = byId.get(a), bb = byId.get(b)
+        const bandDiff = bandOf(ba) - bandOf(bb)
+        if (bandDiff !== 0) return bandDiff
         const avg = (/** @type {string} */ id) => {
           const cs = [...(children.get(id) ?? [])]
           return cs.length ? cs.reduce((sum, ch) => sum + (rowIndex.get(ch) ?? 0), 0) / cs.length : rowIndex.get(id) ?? 0
         }
-        return avg(a) - avg(b) || ((byId.get(a)?.year ?? 9999) - (byId.get(b)?.year ?? 9999))
+        return avg(a) - avg(b) || ((ba?.year ?? 9999) - (bb?.year ?? 9999))
       })
       indexRows()
     }
@@ -331,12 +351,79 @@ export function layoutGraph(books, edges, options = {}) {
     const h = book && options.nodeHeight ? options.nodeHeight(book) : NODE_H
     return Number.isFinite(h) && h > 0 ? h : NODE_H
   }
+  /** @param {string} prevId @param {string} nextId */
+  const gapBetween = (prevId, nextId) => (bandOf(byId.get(prevId)) !== bandOf(byId.get(nextId)) ? GROUP_GAP : ROW_GAP)
+
   const colHeights = columns.map(col =>
-    col.reduce((sum, id, idx) => sum + heightOf(id) + (idx > 0 ? ROW_GAP : 0), 0),
+    col.reduce((sum, id, idx) => sum + heightOf(id) + (idx > 0 ? gapBetween(col[idx - 1], id) : 0), 0),
   )
   const contentHeight = Math.max(...colHeights, NODE_H)
   let width = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP
   const height = PAD_TOP + PAD_BOTTOM + contentHeight
+  const maxBottom = PAD_TOP + contentHeight
+
+  // Initial vertical placement: center each column vertically in the canvas.
+  /** @type {Map<string, number>} */
+  const yOf = new Map()
+  columns.forEach((col, c) => {
+    let cursorY = PAD_TOP + (contentHeight - colHeights[c]) / 2
+    col.forEach((id, idx) => {
+      if (idx > 0) cursorY += gapBetween(col[idx - 1], id)
+      yOf.set(id, cursorY)
+      cursorY += heightOf(id)
+    })
+  })
+
+  // Relax vertical coordinates toward connected neighbors' vertical centers while strictly
+  // preserving in-column order, ROW_GAP, and GROUP_GAP between tradition bands.
+  /** @param {string[]} col @param {number[]} desired */
+  const packColumn = (col, desired) => {
+    const n = col.length
+    if (!n) return
+    const ys = desired.slice()
+    ys[0] = Math.max(PAD_TOP, ys[0])
+    for (let i = 1; i < n; i++) {
+      const minY = ys[i - 1] + heightOf(col[i - 1]) + gapBetween(col[i - 1], col[i])
+      if (ys[i] < minY) ys[i] = minY
+    }
+    const overflow = ys[n - 1] + heightOf(col[n - 1]) - maxBottom
+    if (overflow > 0) {
+      ys[n - 1] -= overflow
+      for (let i = n - 2; i >= 0; i--) {
+        const maxY = ys[i + 1] - gapBetween(col[i], col[i + 1]) - heightOf(col[i])
+        if (ys[i] > maxY) ys[i] = maxY
+      }
+      if (ys[0] < PAD_TOP) {
+        ys[0] = PAD_TOP
+        for (let i = 1; i < n; i++) {
+          const minY = ys[i - 1] + heightOf(col[i - 1]) + gapBetween(col[i - 1], col[i])
+          if (ys[i] < minY) ys[i] = minY
+        }
+      }
+    }
+    for (let i = 0; i < n; i++) yOf.set(col[i], Math.round(ys[i]))
+  }
+
+  /** @param {string} id @param {'parents' | 'children'} dir */
+  const targetTopFor = (id, dir) => {
+    const primary = [...((dir === 'parents' ? parents : children).get(id) ?? [])]
+    const fallback = [...((dir === 'parents' ? children : parents).get(id) ?? [])]
+    const refs = primary.length ? primary : fallback
+    const curY = yOf.get(id) ?? PAD_TOP
+    if (!refs.length) return curY
+    const avgCenter = refs.reduce((sum, ref) => sum + (yOf.get(ref) ?? PAD_TOP) + heightOf(ref) / 2, 0) / refs.length
+    const idealTop = avgCenter - heightOf(id) / 2
+    return curY + (idealTop - curY) * 0.65
+  }
+
+  for (let pass = 0; pass < 3; pass++) {
+    for (let c = 1; c < columns.length; c++) {
+      packColumn(columns[c], columns[c].map(id => targetTopFor(id, 'parents')))
+    }
+    for (let c = columns.length - 2; c >= 0; c--) {
+      packColumn(columns[c], columns[c].map(id => targetTopFor(id, 'children')))
+    }
+  }
 
   /** @type {Map<string, LayoutNode>} */
   const nodeById = new Map()
@@ -347,8 +434,6 @@ export function layoutGraph(books, edges, options = {}) {
   /** @type {LayoutColumn[]} */
   const layoutColumns = []
   columns.forEach((col, c) => {
-    const colHeight = colHeights[c]
-    const offsetY = PAD_TOP + Math.min((contentHeight - colHeight) / 2, MAX_COL_CENTER_OFFSET)
     const x = PAD_X + c * (NODE_W + COL_GAP)
     const colYears = col
       .map(id => byId.get(id)?.year)
@@ -360,11 +445,9 @@ export function layoutGraph(books, edges, options = {}) {
       minYear: colYears.length ? Math.min(...colYears) : null,
       maxYear: colYears.length ? Math.max(...colYears) : null,
     })
-    let cursorY = offsetY
     col.forEach((id, r) => {
       const h = heightOf(id)
-      const y = cursorY
-      cursorY += h + ROW_GAP
+      const y = yOf.get(id) ?? PAD_TOP
       const node = {
         book: /** @type {GraphBook} */ (byId.get(id)),
         x,
