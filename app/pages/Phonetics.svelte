@@ -1,9 +1,9 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
-  import { t, i18n } from '../lib/i18n.svelte.js'
+  import { t, i18n, nameOf } from '../lib/i18n.svelte.js'
   import { follow, goQuery, link, route, setQuery } from '../lib/route.svelte.js'
-  import { loadPhoneticCandidates } from '../lib/data.js'
+  import { loadMethods, loadPhoneticCandidates } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { roleGroups } from '../lib/roles.js'
@@ -25,6 +25,11 @@
   // The index opens on the vernacular traditions, where the merges were asked for.
   const filters = $derived((mergeRules(), seriesFilters(route.q || 'zhuang nom bouyei')))
   const data = new SeriesSource(() => filters)
+  let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
+  loadMethods().then(list => { methods = list }).catch(() => {})
+  /** @param {string} id */
+  const methodName = id => { const method = methods.find(m => m.id === id); return method ? nameOf(method.names) : id }
+  const failures = $derived([...(data.needRoles && data.unicodeFailed ? ['Unicode'] : []), ...data.missingTables.map(methodName)])
   const entries = $derived((mergeRules(), seriesEntries(data.entries, filters, data.readings)))
   const groups = $derived((mergeRules(), roleGroups(entries, [{role:'phonetic', part:''}], 'all',
     {comparison:filters.comparison, traditions:filters.traditions, byCharacter:true, kunReadings:data.readings['ja-kun']}).series))
@@ -129,7 +134,11 @@
     </label>
   </section>
 
-  {#if data.loading || data.rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
+  {#if failures.length}
+    <div role="status" class="ui-hint">{failures.join(' · ')} · {t('charset.error')}
+      <button type="button" class="ui-button" data-size="sm" onclick={() => data.retry++}>{t('charset.retry')}</button>
+    </div>
+  {:else if data.loading || data.rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
 
   <section class="ui-section" aria-labelledby="components-title">
     <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
@@ -196,7 +205,7 @@
               <td class="arrow" aria-hidden="true">→</td>
               <td><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}>{row[1]}</a></td>
               <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
-              <td><span class="ui-count">{row[4] || row[5]}</span> <span class="readings">{row[8]}</span></td>
+              <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span></td>
               <td class="ui-count">{row[6]} / {row[7]}</td>
               <td class="action">
                 <button type="button" class="ui-button" data-size="sm" onclick={() => edit(row[0], row[1], true)}>{t('phonetics.merge')}</button>

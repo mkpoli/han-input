@@ -19,12 +19,14 @@ let effective = new Map(mergedPhonetics)
  * @returns {Map<string, string>} */
 export function applyRules(rules) {
   const merges = new Map(mergedPhonetics)
+  // The latest decision on a pair stands.
+  rules = [...new Map(rules.map(rule => [rule.part + ' ' + rule.head, rule])).values()]
+  // Keeping pairs apart first lets a merge that an earlier pair blocked take effect
+  // once that pair is kept apart.
+  for (const {part, head, merge} of rules) if (!merge && merges.get(part) === head) merges.delete(part)
   for (const {part, head, merge} of rules) {
-    if (!merge) { if (merges.get(part) === head) merges.delete(part); continue }
-    // A merge whose head already leads back to the part would close a loop; it waits
-    // until the pair that makes the loop is kept apart.
-    if (follow(merges, head) === part) continue
-    merges.set(part, head)
+    // A merge whose head already leads through the part would close a loop.
+    if (merge && !path(merges, head).has(part)) merges.set(part, head)
   }
   return merges
 }
@@ -41,6 +43,14 @@ export const currentMerges = () => effective
 /** The component a phonetic series is filed under. Follows a merged head that was
  * itself merged. @param {string} part */
 export const seriesHead = part => follow(effective, part)
+
+/** Every component on the way from a part to its head, both included.
+ * @param {ReadonlyMap<string, string>} merges @param {string} part */
+function path(merges, part) {
+  const seen = new Set([part])
+  for (let next = merges.get(part); next && !seen.has(next); next = merges.get(next)) seen.add(next)
+  return seen
+}
 
 /** @param {ReadonlyMap<string, string>} merges @param {string} part */
 function follow(merges, part) {
