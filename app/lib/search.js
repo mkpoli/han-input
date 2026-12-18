@@ -14,6 +14,7 @@ import { crossPairs, elementsOf, leavesOf, recombinations } from '../../src/reco
  * @typedef {{ char: string, relation: string, source: string, group?: string }} VariantRow
  * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], elements: string[], recombined: Recombined[], contained: Recombined[], chars: string[] }} Answer
  * @typedef {{ char: string, ids: string }} Recombined
+ * @typedef {{ level: number, chars: string[], notes: Map<string, string> }} PartLevel
  */
 
 /** @param {string} term @param {boolean} alone @returns {Clue} */
@@ -321,4 +322,24 @@ export function tallyReadings(hits) {
   const tally = new Map()
   for (const hit of hits) for (const char of hit.chars) tally.set(char, (tally.get(char) ?? 0) + 1)
   return [...tally].sort((a, b) => b[1] - a[1])
+}
+
+/**
+ * The characters holding a part, grouped by how deep the part sits: 黨 holds 黑 directly, 儻 through
+ * 黨. Each nested character is noted with the parts between it and the query, outermost first.
+ * @param {string[]} chars @param {Map<string, string>} via @returns {PartLevel[]} */
+export function partLevels(chars, via) {
+  /** @type {Map<number, PartLevel>} */
+  const levels = new Map()
+  for (const char of chars) {
+    /** @type {string[]} */
+    const chain = []
+    for (let step = via.get(char); step && chain.length < chars.length && !chain.includes(step); step = via.get(step)) chain.push(step)
+    const level = chain.length + 1
+    let group = levels.get(level)
+    if (!group) levels.set(level, group = { level, chars: [], notes: new Map() })
+    group.chars.push(char)
+    if (chain.length) group.notes.set(char, chain.join('›'))
+  }
+  return [...levels.values()].sort((a, b) => a.level - b.level)
 }

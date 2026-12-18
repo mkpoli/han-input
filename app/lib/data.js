@@ -1,6 +1,6 @@
 // The static files, each fetched once when first needed. Gzip is undone here, since the hosting
 // serves the .gz files as they are.
-import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
+import { charBucket, codeBucket, fold, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { createVariantStore } from 'han-variants'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
@@ -50,6 +50,7 @@ const codeFile = once(bucket => readGz(`c/${bucket}.gz`))
 const charFile = once(bucket => readGz(`x/${bucket}.gz`))
 const wordFile = once(bucket => readGz(`m/${bucket}.gz`))
 const partFile = once(bucket => readGz(`p/${bucket}.gz`))
+const nestFile = once(bucket => readGz(`n/${bucket}.gz`))
 const writingFile = once(bucket => readGz(`i/${bucket}.gz`))
 const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
@@ -143,11 +144,26 @@ export async function descriptionsOf(char) {
   return out
 }
 
-/** The characters written with a part. @param {string} part @returns {Promise<string[]>} */
+/** The characters written with a part, at any depth. @param {string} part @returns {Promise<string[]>} */
 export async function findPart(part) {
   const body = await partFile(partBucket(part))
   const row = body.split('\n').find(line => line.startsWith(`${part}\t`))
   return row ? [...row.split('\t')[1]] : []
+}
+
+/**
+ * For each character holding a part below the top, the direct part that holds it, as 儻 holds 黑
+ * through 黨. @param {string} part @returns {Promise<Map<string, string>>} */
+export async function nestedPart(part) {
+  const body = await nestFile(nestBucket(part))
+  const row = body.split('\n').find(line => line.startsWith(`${part}\t`))
+  /** @type {Map<string, string>} */
+  const via = new Map()
+  for (const run of row ? row.split('\t')[1].split(',') : []) {
+    const [holder, ...held] = [...run]
+    for (const char of held) via.set(char, holder)
+  }
+  return via
 }
 
 /**
