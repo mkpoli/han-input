@@ -1,5 +1,5 @@
 <script>
-  import { ROLE_SOURCE, readingLanguages } from '../../src/role-source.js'
+  import { ROLE_SOURCE, WIKTIONARY_ROLES, readingLanguages } from '../../src/role-source.js'
   import { componentLabel } from '../lib/role-labels.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { hideSheet } from '../lib/ui.svelte.js'
@@ -9,8 +9,8 @@
   import { roleSearch } from '../lib/roles.js'
   import { CURATED, CURATED_DOCS } from '../lib/curated-roles.js'
 
-  /** @type {{composition: import('../lib/roles.js').Composition, methods?:import('../lib/data.js').Method[], onmethod?:(event:MouseEvent, id:string)=>void}} */
-  let { composition, methods = [], onmethod } = $props()
+  /** @type {{composition: import('../lib/roles.js').Composition, char?:string, methods?:import('../lib/data.js').Method[], onmethod?:(event:MouseEvent, id:string)=>void}} */
+  let { composition, char = '', methods = [], onmethod } = $props()
   /** @param {MouseEvent} event @param {string} q @param {boolean} series */
   function follow(event, q, series) {
     if ((route.page && !series) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -42,6 +42,8 @@
     <div class="ui-hint">
       {#if composition.evidence === ROLE_SOURCE.id}
         <a href={ROLE_SOURCE.url} target="_blank" rel="noreferrer">Make Me a Hanzi</a>
+      {:else if composition.evidence === WIKTIONARY_ROLES.id}
+        <a href={char ? 'https://en.wiktionary.org/wiki/' + encodeURIComponent(char) : WIKTIONARY_ROLES.url} target="_blank" rel="noreferrer">Wiktionary</a>
       {:else if composition.evidence === CURATED}
         <a href={CURATED_DOCS} target="_blank" rel="noreferrer">{t('roles.curated')}</a>
       {:else}

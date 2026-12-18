@@ -1,6 +1,7 @@
 // Reads Wiktionary into the meaning index: a word of gloss to the characters it describes. Entries
-// themselves are not kept. Writes cache/meaning.tsv, and cache/wikt-forms.tsv for readings of
-// Vietnamese and Zhuang words written in Han characters.
+// themselves are not kept. Writes cache/meaning.tsv, cache/wikt-forms.tsv for readings of
+// Vietnamese and Zhuang words written in Han characters, and cache/wikt-compounds.tsv for the
+// meaning and sound parts Wiktionary names in those characters.
 //   bun scripts/build_wiktionary.mjs /mnt/f/WikiData/Wiktionary
 import { spawn } from 'node:child_process'
 import { createWriteStream, writeFileSync } from 'node:fs'
@@ -8,6 +9,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { CACHE } from './lib.mjs'
 import { glossWords } from './sources/meaning.mjs'
+import { compoundRoles } from './sources/wiktionary-roles.mjs'
 
 const ROOT = process.argv[2] ?? '/mnt/f/WikiData/Wiktionary'
 const HAN_LANGS = new Set(['zh', 'cmn', 'yue', 'nan', 'hak', 'wuu', 'och', 'ltc', 'lzh', 'ja', 'ojp', 'ko', 'okm', 'vi', 'za', 'mul'])
@@ -25,6 +27,8 @@ function add(word, han, weight) {
 }
 
 const forms = createWriteStream(join(CACHE, 'wikt-forms.tsv'))
+/** @type {Map<string, Set<string>>} */
+const compounds = new Map()
 
 /** @param {string[]} command */
 function lines(command) {
@@ -49,6 +53,11 @@ for await (const line of lines(['zcat', join(ROOT, 'raw-wiktextract-data.jsonl.g
     continue
   }
   if (code === 'vi' || code === 'za') {
+    for (const [semantic, phonetic] of compoundRoles(entry)) {
+      const key = `${code}\t${word}`
+      if (!compounds.has(key)) compounds.set(key, new Set())
+      compounds.get(key)?.add(`${semantic}\t${phonetic}`)
+    }
     for (const form of entry.forms ?? []) {
       if (ALL_HAN.test(form.form ?? '') && [...form.form].length === 1 && /^[\p{L} -]+$/u.test(word) && !ALL_HAN.test(word)) forms.write(`${code}\t${word}\t${form.form}\n`)
     }
@@ -61,6 +70,10 @@ for await (const line of lines(['zcat', join(ROOT, 'raw-wiktextract-data.jsonl.g
   }
 }
 forms.end()
+// A character with two different analyses keeps neither.
+writeFileSync(join(CACHE, 'wikt-compounds.tsv'), [...compounds].filter(([, roles]) => roles.size === 1)
+  .map(([key, roles]) => `${key}\t${[...roles][0]}`).sort().join('\n') + '\n')
+console.log(`compounds: ${compounds.size} characters`)
 console.log(`English edition done: ${index.size} words`)
 
 // The Chinese and Japanese editions, read for their definition lines.

@@ -272,7 +272,7 @@
         </div>
       </div>
     </header>
-    {#if composition}<ComponentRoles {composition} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
+    {#if composition}<ComponentRoles {composition} {char} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
     {#if route.page === 'dialects' || Object.hasOwn(HUES,route.set)}<DialectRows entryKey={char} />{/if}

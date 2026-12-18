@@ -212,6 +212,8 @@ The rows below rest on the same Hanoi mergers: *d*, *gi*, *r* as [z]; *ch*, *tr*
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)
 (skishore and contributors, 2026-03-08, [LGPL-3.0-or-later](https://github.com/skishore/makemeahanzi/blob/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/COPYING))
 supplies explicit phonetic and semantic pairs from its dictionary. Its other formation types block automatic assignment.
+English Wiktionary (Wiktionary contributors, through the wiktextract extract downloaded 2026-11-04, CC BY-SA 4.0 and GFDL) names the parts of Chữ Nôm and Sawndip characters in the `{{Han compound}}` template of their etymology.
+A two-part phono-semantic analysis in the entry's own language counts as explicit for characters Make Me a Hanzi does not analyse, when a BabelStone or CHISE description has both parts. The description may write a radical in another form (水 as 氵), and its spelling is kept. A character analysed two different ways is left out.
 The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) supplies its own analyses and uncertainty labels.
 
 For inferred pairs, a two-part description from [BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT)
@@ -220,10 +222,11 @@ under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#k
 The other part must share a reading in one system or a [Casey class](https://www.unicode.org/reports/tr38/#kPhonetic)
 with the character. Class-only matches require a component used phonetically in a published pair.
 
-A Chữ Nôm reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son* or 𠒷 ⿰先信 *tin*.
+A Chữ Nôm reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son* or 𬫀 ⿰野圭 *quê*.
 The phonetic must share the character's reading in the same Nôm table, or as its Sino-Vietnamese reading in Unihan `kVietnamese`, and the other part must not.
 The pair is rejected when only the phonetic carries the character's Unihan radical, since such parts usually match through a meaning reading (𤮟 ⿰瓦塊 *ngói*, where 瓦 means "tile").
-The Nôm marks 亇 and 丶 never count as the meaning part.
+The Nôm marks 亇 and 丶 never count as either part.
+A meaning part that also carries the word as a Nôm reading can still be taken for the phonetic (𤄍 ⿰酒留 *rượu*, where 酒 is also read *rượu*); Wiktionary's analysis replaces such a pair where it exists.
 
 When the qualifying descriptions agree on the phonetic part and differ only in the spelling of a radical,
 the index uses the positional form if a description records it. For example, BabelStone gives 釔 as
