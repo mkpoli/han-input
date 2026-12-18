@@ -7,6 +7,24 @@ export const CURATED_DOCS = 'https://github.com/mkpoli/han-input/blob/main/docs/
 
 export const curatedRoles = [
   ['𲵗','移','𡗶',CURATED,'⿰移𡗶','vi','dời'],
+  ['𢄂','市','助',CURATED,'⿱助市','vi','chợ'],
+  ['𦝄','月','夌',CURATED,'⿰月夌','vi','giăng lưng trăng'],
+  ['𨦥','釒','池',CURATED,'⿰釒池','vi','chì'],
+  ['𪇪','鳥','摘',CURATED,'⿰摘鳥','vi','chích'],
+  ['𣖛','末','卒',CURATED,'⿰卒末','vi','chót'],
+  ['𫇳','艹','𠆳',CURATED,'⿱艹𠆳','vi','chùm'],
+  ['𢹅','扌','濁',CURATED,'⿰扌濁','vi','chọc'],
+  ['𤞫','犭','戒',CURATED,'⿰犭戒','vi','rái'],
+  ['𧎠','虫','胤',CURATED,'⿰虫胤','vi','rận'],
+  ['𠟹','刀','預',CURATED,'⿱刀預','vi','rựa'],
+  ['𨮌','釒','預',CURATED,'⿰釒預','vi','rựa'],
+  ['𥰈','𥫗','侱',CURATED,'⿱𥫗侱','vi','siểng'],
+  ['𨦁','釒','仕',CURATED,'⿰釒仕','vi','sả xẻ'],
+  ['𩽤','魚','醜',CURATED,'⿰魚醜','vi','sấu'],
+  ['𧕚','虫','齋',CURATED,'⿰虫齋','vi','trai'],
+  ['𣌆','日','諸',CURATED,'⿱日諸','vi','trưa'],
+  ['𫧬','午','諸',CURATED,'⿰午諸','vi','trưa'],
+  ['𬁑','日','猪',CURATED,'⿱日猪','vi','trưa'],
 ]
 
 const byChar = new Map(curatedRoles.map(row => [row[0], row]))

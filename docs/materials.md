@@ -182,6 +182,29 @@ Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses t
 
 For 𲵗, the phonetic match is editorial: 𡗶 reads *giời* (Unihan `kVietnamese`) and *trời*, and Hanoi Vietnamese pronounces *d*, *gi* and *r* alike as [z] (Miyake 2003: 119, Table 5.6, after Thompson 1987: 58). No reading table used here lists 𲵗, so the row also supplies its reading.
 
+The rows below rest on the same Hanoi mergers: *d*, *gi*, *r* as [z]; *ch*, *tr* as [c]; *s*, *x* as [s] (Miyake 2003: 119). Character readings come from the Chữ Nôm tables in Wiktionary or NomStandardization; component readings come from those tables or Unihan `kVietnamese`. Descriptions are from [BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT) and CHISE, which agree. They were found by comparing every two-part Chữ Nôm character without a role row against its parts and checked by hand; 𬪽 (⿰重亇) was left out because 亇 marks a Nôm reading and carries no meaning.
+
+| Character | Description | Semantic | Phonetic | Readings matched |
+| --- | --- | --- | --- | --- |
+| 𢄂 U+22102 | ⿱助市 | 市 | 助 | *chợ* ~ *trợ* |
+| 𦝄 U+26744 | ⿰月夌 | 月 | 夌 | *giăng* ~ *răng* |
+| 𨦥 U+289A5 | ⿰釒池 | 釒 | 池 | *chì* ~ *trì* |
+| 𪇪 U+2A1EA | ⿰摘鳥 | 鳥 | 摘 | *chích* ~ *trích* |
+| 𣖛 U+2359B | ⿰卒末 | 末 | 卒 | *chót* ~ *trót* |
+| 𫇳 U+2B1F3 | ⿱艹𠆳 | 艹 | 𠆳 | *chùm* ~ *trùm* |
+| 𢹅 U+22E45 | ⿰扌濁 | 扌 | 濁 | *chọc* ~ *trọc* |
+| 𤞫 U+247AB | ⿰犭戒 | 犭 | 戒 | *rái* ~ *dái* |
+| 𧎠 U+273A0 | ⿰虫胤 | 虫 | 胤 | *rận* ~ *dận* |
+| 𠟹 U+207F9 | ⿱刀預 | 刀 | 預 | *rựa* ~ *dựa* |
+| 𨮌 U+28B8C | ⿰釒預 | 釒 | 預 | *rựa* ~ *dựa* |
+| 𥰈 U+25C08 | ⿱𥫗侱 | 𥫗 | 侱 | *siểng* ~ *xiểng* |
+| 𨦁 U+28981 | ⿰釒仕 | 釒 | 仕 | *xẻ* ~ *sẻ* |
+| 𩽤 U+29F64 | ⿰魚醜 | 魚 | 醜 | *sấu* ~ *xấu* |
+| 𧕚 U+2755A | ⿰虫齋 | 虫 | 齋 | *trai* ~ *chai* |
+| 𣌆 U+23306 | ⿱日諸 | 日 | 諸 | *trưa* ~ *chưa* |
+| 𫧬 U+2B9EC | ⿰午諸 | 午 | 諸 | *trưa* ~ *chưa* |
+| 𬁑 U+2C051 | ⿱日猪 | 日 | 猪 | *trưa* ~ *chưa* |
+
 ## Component roles
 
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)
