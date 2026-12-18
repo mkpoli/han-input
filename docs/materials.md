@@ -124,7 +124,9 @@ The seal radical has a group of its own: the unified 卩 and the Kangxi radical 
 UnicodeData maps to 卩 with a compatibility decomposition. 卪 is a different character whose shape is close;
 it is offered as a similar part in its own section, never merged into the results. The Korean Idu -n mark
 that prompted this is a longer form of 卩 with no encoded character of its own (NGWU YOH, personal
-communication, 2026-11-09). Groups are checked in at
+communication, 2026-11-09). The crossed shapes 㐅, 乂, X, ㄨ and メ are offered for one another the same way:
+㐅 and 乂 are different characters, and ⿰X也 is recorded apart from ⿰㐅也 and ⿰乂也 (渚 and 你家胡妹,
+Glyph Atlas #中文, 2026-12-18; [glyph-atlas#2752](https://github.com/mkpoli/glyph-atlas/issues/2752)). Groups are checked in at
 [data/variant-groups.json](../data/variant-groups.json), separately from IWDS.
 
 Both relations are readings of the sources, not proof that the forms are one character. IWDS calls most

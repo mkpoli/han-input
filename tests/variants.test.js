@@ -71,6 +71,14 @@ describe('the checked-in table', () => {
     expect(data.component['卩']).toEqual([{ component: '⼙', group: 'seal-forms' }, { component: '𰆊', group: 'seal-forms' }])
     expect(data.character['卩']).toContainEqual({ char: '⼙', relation: 'compatibility', source: 'unicode' })
   })
+  test('offers the crossed shapes for one another as fuzzy neighbours, never as spellings', () => {
+    const crossed = ['㐅', '乂', 'X', 'ㄨ', 'メ']
+    for (const part of crossed) {
+      expect(data.fuzzy[part]?.filter(row => row.group === 'crossed-similar').map(row => row.component)).toEqual(crossed.filter(other => other !== part))
+      expect(data.component[part]?.some(row => crossed.includes(row.component) && row.group === 'crossed-similar') ?? false).toBe(false)
+    }
+  })
+
   test('keeps 卪 as a fuzzy neighbour of 卩, not a spelling', () => {
     expect(data.fuzzy['卩']).toEqual([{ component: '卪', group: 'seal-similar' }])
     expect(data.component['卩']?.some(row => row.component === '卪')).toBe(false)

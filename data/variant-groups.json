@@ -11,6 +11,12 @@
       "name": "NGWU YOH, personal communication",
       "date": "2026-11-09",
       "licence": "Private correspondence, cited with permission"
+    },
+    {
+      "id": "glyph-atlas-2752",
+      "name": "渚 and 你家胡妹, Glyph Atlas #中文 chat (mkpoli/glyph-atlas#2752)",
+      "date": "2026-12-18",
+      "url": "https://github.com/mkpoli/glyph-atlas/issues/2752"
     }
   ],
   "groups": [
@@ -37,6 +43,21 @@
       "note": "卪 is a different character with a close shape, a fuzzy alternative for the seal radical.",
       "sources": [
         "ngwu-yoh"
+      ]
+    },
+    {
+      "id": "crossed-similar",
+      "kind": "fuzzy",
+      "components": [
+        "㐅",
+        "乂",
+        "X",
+        "ㄨ",
+        "メ"
+      ],
+      "note": "The crossed shapes: 㐅 and 乂 are different characters, and ⿰X也 is recorded apart from ⿰㐅也 and ⿰乂也, so each is offered for the others as a similar part and never merged into their results.",
+      "sources": [
+        "glyph-atlas-2752"
       ]
     }
   ]
