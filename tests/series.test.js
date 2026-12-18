@@ -489,7 +489,7 @@ test('files the variant phonetic series requested on 2026-12-18 under their head
   ],[])
   for (const query of ['all 聲旁:羅', 'all 聲旁:𪜀', 'all 聲旁:𱺵'])
     expect(run(query, luo).series.map(group => [group.part, group.count])).toEqual([['羅',3]])
-  for (const [part, head] of [['𭁈','與'],['𱽐','葻'],['𱑏','舉'],['𲋄','風'],['𠬠','𠬛'],['𬢱','議'],['𦥷','興']])
+  for (const [part, head] of [['𭁈','與'],['𱽐','葻'],['𱑏','舉'],['𲋄','風'],['𠬠','𠬛'],['𬢱','議'],['𦥷','興'],['𡆫','圍']])
     expect(seriesFilters('all 聲旁:'+part).phonetic).toBe(head)
   const ju = unicodeCandidates([['𲈳','門','𱑏','nom-wiktionary','⿵門𱑏','vi','cửa','cửa']],[])
   expect(run('all 聲旁:舉', ju).series.map(group => [group.part, group.count])).toEqual([['舉',1]])
