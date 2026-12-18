@@ -286,7 +286,9 @@ if (import.meta.main) {
     if (dry) {
       console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest})`)
     } else {
-      run('rclone', ['sync', r2Stage, R2_REMOTE, '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+      // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
+      // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
+      run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
       writeFileSync(syncedFile, `${r2Digest}\n`)
     }
     rmSync(r2Stage, { recursive: true, force: true })
