@@ -71,15 +71,21 @@ function sharedSound(fields, char, part, keys) {
 const nomTables = local.filter(key => readingLanguages.get(key) === 'vi')
 const nomMarks = new Set(['亇','丶'])
 
-/** The Nôm table whose reading of the character the component shares in the
- * same table or as its Sino-Vietnamese reading (Unihan kVietnamese).
+/** @param {string|undefined} value */
+const nomWords = value => (value ?? '').normalize('NFC').toLowerCase().split(/\s+/).filter(Boolean)
+
+/** A component's readings in one Nôm table together with its Sino-Vietnamese
+ * reading (Unihan kVietnamese), lowercased.
+ * @param {Fields} fields @param {string} key @param {string} part */
+const nomComponent = (fields, key, part) =>
+  new Set([...nomWords(fields.get(key)?.get(part)), ...nomWords(fields.get('kVietnamese')?.get(part))])
+
+/** The Nôm table whose reading of the character the component shares.
  * @param {Fields} fields @param {string} char @param {string} part */
 function nomSound(fields, char, part) {
-  const words = (/** @type {string|undefined} */ value) => (value ?? '').toLowerCase().split(/\s+/).filter(Boolean)
-  const sinoVietnamese = words(fields.get('kVietnamese')?.get(part))
   return nomTables.find(key => {
-    const component = new Set([...words(fields.get(key)?.get(part)), ...sinoVietnamese])
-    return words(fields.get(key)?.get(char)).some(word => component.has(word))
+    const component = nomComponent(fields, key, part)
+    return nomWords(fields.get(key)?.get(char)).some(word => component.has(word))
   }) ?? ''
 }
 
@@ -141,7 +147,7 @@ export function componentPairs(fields, descriptions, analyses) {
         if (!forms.some(v => own.includes(radicals(v)[0]))) {
           // Exactly one part may share the reading. A sound part that alone carries
           // the character's radical usually matches through a meaning reading (瓦 ngói).
-          if (nomMarks.has(semantic) || (carries(phonetic) && !carries(semantic)) || nomSound(fields,char,semantic)) continue
+          if (nomMarks.has(semantic) || nomMarks.has(phonetic) || (carries(phonetic) && !carries(semantic)) || nomSound(fields,char,semantic)) continue
           const match = nomSound(fields,char,phonetic)
           if (match) nom.push({char,semantic,phonetic,evidence:match,ids})
           continue
@@ -177,7 +183,13 @@ export function roleRow(fields, {char,semantic,phonetic,evidence,ids}) {
   const row = [char,semantic,phonetic,evidence,ids,language ?? (source ? primaryLanguages[source] : ''),value]
   if (language) {
     const component = new Set(fields.get(evidence)?.get(phonetic)?.split(' '))
-    row.push(value.split(' ').filter(code => component.has(code)).join(' '))
+    let match = value.split(' ').filter(code => component.has(code))
+    // A Nôm pair can match regardless of case or through the Sino-Vietnamese reading.
+    if (!match.length && language === 'vi') {
+      const words = nomComponent(fields, evidence, phonetic)
+      match = value.split(' ').filter(code => words.has(code.normalize('NFC').toLowerCase()))
+    }
+    row.push(match.join(' '))
   }
   return row
 }

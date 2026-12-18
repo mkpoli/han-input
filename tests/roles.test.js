@@ -163,6 +163,7 @@ describe('Unicode component roles', () => {
     data.set('kVietnamese',new Map([['信','tín tin']]))
     indexRoleReadings(data,'nom-standard',new Map([['𠒷',['tin']]]))
     expect(pair(data,'𠒷','⿰先信')).toMatchObject({semantic:'先',phonetic:'信',evidence:'nom-standard'})
+    expect(roleRow(data,pair(data,'𠒷','⿰先信')).at(-1)).toBe('tin')
     // 𤮟 ngói: the matching part alone carries the radical, so 瓦 is the meaning.
     data = rs([['𤮟','98.13'],['瓦','98.0'],['塊','32.10']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𤮟',['ngói']],['瓦',['ngói']]]))
@@ -171,6 +172,9 @@ describe('Unicode component roles', () => {
     data = rs([['𫧣','8.9'],['亇','8.1'],['南','24.7']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𫧣',['năm']],['南',['nam','năm']]]))
     expect(pair(data,'𫧣','⿰南亇')).toBeUndefined()
+    data = rs([['𫧣','24.7'],['亇','8.1'],['夕','36.0']])
+    indexRoleReadings(data,'nom-wiktionary',new Map([['𫧣',['cá']],['亇',['cá']]]))
+    expect(pair(data,'𫧣','⿰夕亇')).toBeUndefined()
     // Both parts sharing the reading leaves the analysis open.
     data = rs([['𱗬','32.6'],['在','32.3'],['於','70.4']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𱗬',['ở']],['在',['ở']],['於',['ở']]]))
