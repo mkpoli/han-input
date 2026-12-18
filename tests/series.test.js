@@ -470,3 +470,16 @@ test('files a merged phonetic component under its head', () => {
   const members = run('all', merged).series[0].buckets.flatMap(bucket => [...bucket.members])
   expect(new Map(members).get('𩵿').entry.composition.parts.find(p => p.role === 'phonetic').part).toBe('𪟽')
 })
+
+test('files the 𱢒 and 𱤽 phonetic series under 曩 and 歷', () => {
+  const merged = unicodeCandidates([
+    ['㶞','氵','曩','kMandarin','⿰氵曩','cmn','nǎng'],
+    ['𪱆','日','𱢒','nom-wiktionary','⿰日𱢒','vi','nắng','nắng'],
+    ['瀝','氵','歷','makemeahanzi','⿰氵歷','cmn','lì'],
+    ['𧙼','衤','𱤽','nom-wiktionary','⿰衤𱤽','vi','rách','rách'],
+  ],[])
+  expect(seriesFilters('all 聲旁:𱢒').phonetic).toBe('曩')
+  expect(seriesFilters('all 聲旁:𱤽').phonetic).toBe('歷')
+  expect(run('all', merged).series.map(group => [group.part, group.count]).sort()).toEqual([['曩',2],['歷',2]])
+  expect(run('all 聲旁:𱤽', merged).series.map(group => [group.part, group.count])).toEqual([['歷',2]])
+})

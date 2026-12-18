@@ -25,7 +25,7 @@ export const readingLanguages = new Map(traditions.flatMap(key =>
 
 // Phonetic components filed under another component's series. Each pair is an
 // editorial grouping; docs/materials.md cites the source.
-export const mergedPhonetics = new Map([['𪟽','𠤕']])
+export const mergedPhonetics = new Map([['𪟽','𠤕'],['𱢒','曩'],['𱤽','歷']])
 
 /** The component a phonetic series is filed under.
  * @param {string} part */
