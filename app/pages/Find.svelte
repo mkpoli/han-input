@@ -287,6 +287,8 @@
   const tallyNotes = $derived(new Map(tally.map(([char, count]) => [char, String(count)])))
   const recombinedChars = $derived(single ? single.recombined.map(row => row.char) : [])
   const recombinedNotes = $derived(new Map(single ? single.recombined.map(row => [row.char, row.ids]) : []))
+  const containedChars = $derived(single ? single.contained.map(row => row.char) : [])
+  const containedNotes = $derived(new Map(single ? single.contained.map(row => [row.char, row.ids]) : []))
   const varieties = $derived(single ? new Set(single.readings.map(hit => hit.n)).size : 0)
   const rccCode = $derived(single?.clue.kind === 'rcc' && single.clue.value ? single.clue.value : null)
   $effect(() => {
@@ -585,11 +587,17 @@
         <PaginatedTiles chars={shape.chars} label={title} />
       </section>
     {/each}
-    {#if single.recombined.length}
+    {#if single.recombined.length || single.contained.length}
       <section class="ui-section">
         <h2 class="ui-label">{t('find.recombined')} <span class="ui-count">{single.recombined.length}</span></h2>
         <p class="clues">{#each single.elements as element (element)}<span class="clue">{element}</span>{/each}</p>
-        <PaginatedTiles chars={recombinedChars} notes={recombinedNotes} label={t('find.recombined')} />
+        {#if single.recombined.length}<PaginatedTiles chars={recombinedChars} notes={recombinedNotes} label={t('find.recombined')} />{/if}
+      </section>
+    {/if}
+    {#if single.contained.length}
+      <section class="ui-section">
+        <h2 class="ui-label">{t('find.recombinedWithin')} <span class="ui-count">{single.contained.length}</span></h2>
+        <PaginatedTiles chars={containedChars} notes={containedNotes} label={t('find.recombinedWithin')} />
       </section>
     {/if}
     {@render recordSection()}

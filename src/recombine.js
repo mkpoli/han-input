@@ -1,5 +1,5 @@
 // The parts of a few characters, put back together in other ways. 舟扎 gives 舟, 扌 and 乚, and so
-// ⿰扌舟 and ⿰舟乚 among the shapes a reader may have meant.
+// ⿰扌舟, ⿱扌舟 and ⿰舟乚 among the shapes a reader may have meant, in any arrangement.
 
 /** Arrangements whose operands stand apart, so each operand is a part a reader can name. Overlaid
  * (⿻) and transformed (⿾⿿〾) shapes stay whole. */
@@ -36,6 +36,9 @@ export function operandsOf(notation) {
   return operands
 }
 
+/** The parts a description names at any nesting, each once. @param {string} notation @returns {string[]} */
+export const leavesOf = notation => [...new Set((notation.match(TOKEN) ?? []).filter(token => !OPERATORS.has(token)))]
+
 /** An operand written out as a description of its own has no character to search by. @param {string} operand */
 const single = operand => [...operand].length === 1 && !OPERATORS.has(operand)
 
@@ -62,27 +65,52 @@ export function elementsOf(chars, notations) {
       const operands = operandsOf(notation)
       for (const operand of operands) if (single(operand) && operand !== char) add(operand, from)
       for (let at = 0; at + 1 < operands.length; at++) written.add(operands[at] + operands[at + 1])
+      written.add(operands.join(''))
     }
   })
   for (let at = 0; at + 1 < chars.length; at++) written.add(chars[at] + chars[at + 1])
+  written.add(chars.join(''))
   return { elements, written }
 }
 
 /**
  * Every ordered pair of elements that mixes characters, or puts one character's parts in an order
- * none of its descriptions uses. A character is not paired with its own parts.
- * @param {Element[]} elements @param {Set<string>} written @param {string[]} chars
+ * none of its descriptions uses, and every ordered triple that mixes characters. A character is not
+ * combined with its own parts.
+ * @param {Element[]} elements @param {Set<string>} written @param {string[]} chars @param {2 | 3} size
  * @returns {string[][]}
  */
-export function recombinations(elements, written, chars) {
+export function recombinations(elements, written, chars, size = 2) {
   /** @type {string[][]} */
   const out = []
-  for (const a of elements) {
-    for (const b of elements) {
-      if (a === b || written.has(a.text + b.text)) continue
-      if (a.from === b.from && (chars.includes(a.text) || chars.includes(b.text))) continue
-      out.push([a.text, b.text])
+  /** @param {Element[]} picked */
+  const extend = picked => {
+    if (picked.length === size) {
+      if (written.has(picked.map(element => element.text).join(''))) return
+      if (size > 2 && new Set(picked.map(element => element.from)).size < 2) return
+      out.push(picked.map(element => element.text))
+      return
+    }
+    for (const next of elements) {
+      if (picked.includes(next)) continue
+      if (picked.some(element => element.from === next.from && (chars.includes(element.text) || chars.includes(next.text)))) continue
+      extend([...picked, next])
     }
   }
+  extend([])
+  return out
+}
+
+/**
+ * The unordered pairs of elements from different characters, for finding characters that hold both
+ * within two levels.
+ * @param {Element[]} elements @returns {string[][]}
+ */
+export function crossPairs(elements) {
+  /** @type {string[][]} */
+  const out = []
+  elements.forEach((a, at) => {
+    for (const b of elements.slice(at + 1)) if (a.from !== b.from) out.push([a.text, b.text])
+  })
   return out
 }

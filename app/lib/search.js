@@ -6,13 +6,13 @@ import { convertArithmetic, isArithmetic } from '../../src/arithmetic.js'
 import { descriptionsOf, findCodes, findMeaning, findPart, findReadings, findRun, loadChars, loadHanVariants, loadVariants, readRun } from './data.js'
 import { fuzzyComponents, characterVariants, mergeHanVariants, spellings } from '../../src/variants.js'
 import { parseRccCode } from './rcc.js'
-import { elementsOf, recombinations } from '../../src/recombine.js'
+import { crossPairs, elementsOf, leavesOf, recombinations } from '../../src/recombine.js'
 
 /**
  * @typedef {{ kind: 'code' | 'scoped' | 'strokes' | 'point' | 'rcc' | 'pua' | 'arithmetic' | 'text' | 'part', text: string, method?: string, code?: string, value?: number, char?: string, chars?: string[] }} Clue
  * @typedef {{ text: string, chars: string[], exact: boolean }} Shape
  * @typedef {{ char: string, relation: string, source: string, group?: string }} VariantRow
- * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], elements: string[], recombined: Recombined[], chars: string[] }} Answer
+ * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], elements: string[], recombined: Recombined[], contained: Recombined[], chars: string[] }} Answer
  * @typedef {{ char: string, ids: string }} Recombined
  */
 
@@ -53,14 +53,14 @@ export async function answer(clue) {
   const rank = (/** @type {string} */ char) => rows.get(char)?.rank ?? 1e10
   for (const hit of [...found.hits, ...found.readings]) hit.chars.sort((a, b) => rank(a) - rank(b))
   for (const shape of [...found.shapes, ...found.partVariants, ...found.similarParts]) shape.chars.sort((a, b) => rank(a) - rank(b))
-  found.recombined.sort((a, b) => rank(a.char) - rank(b.char))
+  for (const list of [found.recombined, found.contained]) list.sort((a, b) => rank(a.char) - rank(b.char))
   return found
 }
 
 /** @param {Clue} clue @returns {Promise<Answer>} */
 async function lookUp(clue) {
   /** @type {Answer} */
-  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], elements: [], recombined: [], chars: [] }
+  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], elements: [], recombined: [], contained: [], chars: [] }
   if (clue.kind === 'point') {
     if (clue.value !== undefined && clue.value <= 0x10FFFF) out.chars = [String.fromCodePoint(clue.value)]
     return out
@@ -129,7 +129,8 @@ async function lookUp(clue) {
     } else if (chars.length <= 3 && chars.every(isHan)) {
       // Two or three parts in a row are also a way of writing a character; the run is shown beside
       // any code of the same spelling, since a method may use Han characters as its codes.
-      ;[out.shapes, { elements: out.elements, recombined: out.recombined }] = await Promise.all([shapesOf(clue.text, variants), recombine(chars, variants)])
+      out.shapes = await shapesOf(clue.text, variants)
+      ;({ elements: out.elements, recombined: out.recombined, contained: out.contained } = await recombine(chars, variants, new Set(out.shapes.flatMap(shape => shape.chars))))
     }
     out.meaning = await findMeaning(clue.text)
     return out
@@ -253,24 +254,65 @@ async function shapesOf(text, variants) {
   return runs.flatMap((run, at) => found[at].length ? [{ text: run, chars: found[at], exact: run === text }] : [])
 }
 
+/** Above this many elements, triples are not tried: twelve elements would make 1,320 of them. */
+const TRIPLE_ELEMENTS = 6
+
 /**
- * The characters written as one operator over two of the query's parts, taken across its characters:
- * 舟扎 gives 舟, 扌 and 乚, and so ⿰扌舟. Each pair is also tried under the other spellings of its parts.
- * @param {string[]} chars @param {import('../../src/variants.js').Variants} variants
- * @returns {Promise<{ elements: string[], recombined: Recombined[] }>}
+ * The query's parts put back together across its characters: 舟扎 gives 舟, 扌 and 乚. `recombined`
+ * holds the characters written as one operator, any operator, over two or three of them (⿰扌舟);
+ * `contained` those that hold two of them from different characters within two levels (搬, ⿰扌般).
+ * Each run is also tried under the other spellings of its parts.
+ * @param {string[]} chars @param {import('../../src/variants.js').Variants} variants @param {Set<string>} shown characters other sections give
+ * @returns {Promise<{ elements: string[], recombined: Recombined[], contained: Recombined[] }>}
  */
-async function recombine(chars, variants) {
+async function recombine(chars, variants, shown) {
   const notations = await Promise.all(chars.map(async char => (await descriptionsOf(char)).map(row => row.notation)))
   const { elements, written } = elementsOf(chars, notations)
-  const runs = [...new Set(recombinations(elements, written, chars)
-    .flatMap(pair => spellings(pair, variants, 4).map(spelling => spelling.join(''))))]
-  const found = await Promise.all(runs.map(run => readRun(run)))
+  const tuples = [
+    ...recombinations(elements, written, chars, 2).flatMap(pair => spellings(pair, variants, 4)),
+    ...(elements.length <= TRIPLE_ELEMENTS ? recombinations(elements, written, chars, 3) : []),
+  ]
+  const runs = [...new Set(tuples.map(tuple => tuple.join('')))]
+  // A single stroke such as 乚 sits inside 几, 匕 and much else, so it counts only in a whole recombination.
+  const rows = await loadChars()
+  const pairs = crossPairs(elements.filter(({ text }) => !/[\u31C0-\u31EF]/u.test(text) && (rows.get(text)?.strokes ?? 2) > 1))
+  const [found, holders] = await Promise.all([
+    Promise.all(runs.map(run => readRun(run))),
+    Promise.all([...new Set(pairs.flat())].map(async part => /** @type {const} */ ([part, new Set(await findPart(part))]))).then(rows => new Map(rows)),
+  ])
   /** @type {Map<string, string>} */
   const recombined = new Map()
   runs.forEach((run, at) => {
     for (const { char, operator } of found[at].whole) if (!chars.includes(char) && !recombined.has(char)) recombined.set(char, operator + run)
   })
-  return { elements: elements.map(element => element.text), recombined: [...recombined].map(([char, ids]) => ({ char, ids })) }
+  /** @type {Set<string>} */
+  const candidates = new Set()
+  for (const [a, b] of pairs) {
+    const withB = holders.get(b) ?? new Set()
+    for (const char of holders.get(a) ?? []) {
+      if (withB.has(char) && !chars.includes(char) && !recombined.has(char) && !shown.has(char)) candidates.add(char)
+    }
+  }
+  // A part counts within two levels, as 舟 in 搬 (⿰扌般, 般 ⿰舟殳).
+  /** @type {Map<string, Promise<string[]>>} */
+  const notationCache = new Map()
+  /** @param {string} char */
+  const notationsOf = char => {
+    let known = notationCache.get(char)
+    if (!known) notationCache.set(char, known = descriptionsOf(char).then(rows => rows.map(row => row.notation)))
+    return known
+  }
+  const contained = (await Promise.all([...candidates].map(async char => {
+    const notations = await notationsOf(char)
+    const own = [...new Set(notations.flatMap(leavesOf))]
+    const near = new Set([...own, ...(await Promise.all(own.map(notationsOf))).flat().flatMap(leavesOf)])
+    return pairs.some(([a, b]) => near.has(a) && near.has(b)) ? [{ char, ids: notations[0] ?? '' }] : []
+  }))).flat()
+  return {
+    elements: elements.map(element => element.text),
+    recombined: [...recombined].map(([char, ids]) => ({ char, ids })),
+    contained,
+  }
 }
 
 /** The characters a reading names, those named by the most varieties first. @param {import('./data.js').ReadingHit[]} hits */

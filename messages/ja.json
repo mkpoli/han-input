@@ -84,6 +84,7 @@
   "find.structureVariant": "{parts}とも書く字",
   "find.structureNote": "資料によってこの並びの書き方が異なります。",
   "find.recombined": "部品の組み替え",
+  "find.recombinedWithin": "組み替えた部品を含む字",
   "find.sameCharacter": "異体",
   "find.sameCharacterNote": "IWDSが収録する異体と、Unicodeがこの字に対応づける符号位置です。",
   "find.variantOf": "{part}とも書く字",

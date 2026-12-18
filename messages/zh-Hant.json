@@ -84,6 +84,7 @@
   "find.structureVariant": "也寫作{parts}的字",
   "find.structureNote": "不同來源對這個排列的寫法不一。",
   "find.recombined": "部件重組",
+  "find.recombinedWithin": "含重組部件的字",
   "find.sameCharacter": "異體",
   "find.sameCharacterNote": "IWDS收錄的異體，以及Unicode對應到本字的碼位。",
   "find.variantOf": "也含{part}的字",

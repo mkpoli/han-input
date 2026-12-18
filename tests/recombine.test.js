@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { elementsOf, operandsOf, recombinations } from '../src/recombine.js'
+import { crossPairs, elementsOf, operandsOf, recombinations } from '../src/recombine.js'
 import { wholeRun } from '../scripts/sources/ids.mjs'
 
 describe('operandsOf', () => {
@@ -30,6 +30,18 @@ describe('recombinations', () => {
     expect(pairs).not.toContain('舟扎')
     expect(pairs).not.toContain('扌乚')
     expect(pairs).not.toContain('扎扌')
+  })
+  test('tries triples that mix characters, in every order', () => {
+    const chars = ['舟', '扎']
+    const { elements, written } = elementsOf(chars, [[], ['⿰扌乚']])
+    const triples = recombinations(elements, written, chars, 3).map(triple => triple.join(''))
+    expect(triples).toContain('扌舟乚')
+    expect(triples).toContain('乚舟扌')
+    expect(triples.some(triple => triple.includes('扎'))).toBe(false)
+  })
+  test('pairs elements of different characters for the characters that hold both', () => {
+    const { elements } = elementsOf(['舟', '扎'], [[], ['⿰扌乚']])
+    expect(crossPairs(elements).map(pair => pair.join(''))).toEqual(['舟扎', '舟扌', '舟乚'])
   })
   test('leaves out parts written out as descriptions of their own', () => {
     const { elements } = elementsOf(['䌽', '木'], [['⿰糹⿱爫木'], []])
