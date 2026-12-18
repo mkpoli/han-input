@@ -1,5 +1,6 @@
 import { isHan } from '../../src/fold.js'
-import { ROLE_SOURCE, seriesHead } from '../../src/role-source.js'
+import { ROLE_SOURCE } from '../../src/role-source.js'
+import { seriesHead } from './merged-phonetics.js'
 import { cleanIds } from './rcc.js'
 
 // The catalogue aligns roles and optional functions with its own ordered parts.

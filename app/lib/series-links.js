@@ -1,6 +1,6 @@
 import { isTableInference } from './series.js'
 import { roleGroups } from './roles.js'
-import { seriesHead } from '../../src/role-source.js'
+import { seriesHead } from './merged-phonetics.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
 /** @typedef {{first:string, second:string, inferred:boolean, sourceId:string|number, count:number}} SeriesLink */

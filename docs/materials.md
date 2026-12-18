@@ -168,7 +168,7 @@ Filters apply to members such as 𤑞. The link label describes the separate ana
 
 Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
 
-The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, of 𱤽 under 歷, of 𭁈 under 與, of 𪜀 and 𱺵 under 羅, of 𱽐 under 葻, of 𱑏 under 舉, of 𲋄 under 風, of 𠬠 under 𠬛, of 𬢱 under 議, of 𦥷 under 興, and of 𡆫 under 圍 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). No variant table used here links these pairs, so they are listed by hand in [`src/role-source.js`](../src/role-source.js); each member keeps the component its own description shows.
+The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, of 𱤽 under 歷, of 𭁈 under 與, of 𪜀 and 𱺵 under 羅, of 𱽐 under 葻, of 𱑏 under 舉, of 𲋄 under 風, of 𠬠 under 𠬛, of 𬢱 under 議, of 𦥷 under 興, and of 𡆫 under 圍 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). The pairs are listed by hand in [`app/lib/merged-phonetics.js`](../app/lib/merged-phonetics.js); each member keeps the component its own description shows.
 
 ## Component roles
 

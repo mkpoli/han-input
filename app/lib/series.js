@@ -1,5 +1,6 @@
 import { isHan } from '../../src/fold.js'
-import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions, seriesHead } from '../../src/role-source.js'
+import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
+import { seriesHead } from './merged-phonetics.js'
 import { loadSeriesTable } from './data.js'
 import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
