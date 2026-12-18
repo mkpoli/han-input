@@ -66,6 +66,23 @@ function sharedSound(fields, char, part, keys) {
   return ''
 }
 
+// A Chữ Nôm reading can identify the phonetic beside a meaning part that is not
+// itself a radical (𲵗 ⿰移𡗶). These marks only flag a Nôm reading.
+const nomTables = local.filter(key => readingLanguages.get(key) === 'vi')
+const nomMarks = new Set(['亇','丶'])
+
+/** The Nôm table whose reading of the character the component shares in the
+ * same table or as its Sino-Vietnamese reading (Unihan kVietnamese).
+ * @param {Fields} fields @param {string} char @param {string} part */
+function nomSound(fields, char, part) {
+  const words = (/** @type {string|undefined} */ value) => (value ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  const sinoVietnamese = words(fields.get('kVietnamese')?.get(part))
+  return nomTables.find(key => {
+    const component = new Set([...words(fields.get(key)?.get(part)), ...sinoVietnamese])
+    return words(fields.get(key)?.get(char)).some(word => component.has(word))
+  }) ?? ''
+}
+
 // Alternate spellings in the BabelStone and CHISE descriptions. The first
 // prefix is the positional form. Only select it when a source actually uses it.
 const positionalForms = [
@@ -111,13 +128,24 @@ export function componentPairs(fields, descriptions, analyses) {
     const candidates = []
     /** @type {Pair[]} */
     const fallback = []
+    /** @type {Pair[]} */
+    const nom = []
+    /** @param {string} part */
+    const carries = part => radicals(rs?.get(part) ?? '').some(n => own.includes(n))
     for (const {text:ids} of rows) {
       const [a,b] = binaryParts(ids)
       if (!a || a === char || b === char) continue
       for (const [semantic,phonetic] of [[a,b],[b,a]]) {
         if (analysis?.semantic && analysis.semantic !== semantic || analysis?.phonetic && analysis.phonetic !== phonetic) continue
         const forms = rs?.get(semantic)?.split(/\s+/).filter(v => v.endsWith('.0')) ?? []
-        if (!forms.some(v => own.includes(radicals(v)[0]))) continue
+        if (!forms.some(v => own.includes(radicals(v)[0]))) {
+          // Exactly one part may share the reading. A sound part that alone carries
+          // the character's radical usually matches through a meaning reading (瓦 ngói).
+          if (nomMarks.has(semantic) || (carries(phonetic) && !carries(semantic)) || nomSound(fields,char,semantic)) continue
+          const match = nomSound(fields,char,phonetic)
+          if (match) nom.push({char,semantic,phonetic,evidence:match,ids})
+          continue
+        }
         const evidence = sharedSound(fields,char,phonetic,primary)
         if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) {
           candidates.push({char,semantic,phonetic,evidence,ids})
@@ -129,7 +157,7 @@ export function componentPairs(fields, descriptions, analyses) {
     }
     // Local readings can fill gaps. A conflict among primary candidates
     // must remain unresolved even if one has a matching local reading.
-    const pair = resolvePair(candidates.length ? candidates : fallback)
+    const pair = resolvePair(candidates.length ? candidates : fallback.length ? fallback : nom)
     if (pair) pairs.set(char, pair)
   }
   return pairs
