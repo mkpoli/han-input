@@ -26,6 +26,17 @@ describe('curated component analyses', () => {
     expect([...series[0].buckets.flatMap(b => [...b.members.keys()])].sort()).toEqual(['𧋹','𲵗'])
   })
 
+  test('list each character once, with a Han description of its two parts', () => {
+    const chars = withCuratedRoles([]).map(row => row[0])
+    expect(new Set(chars).size).toBe(chars.length)
+    for (const [char,semantic,phonetic,,ids,language,readings] of withCuratedRoles([])) {
+      expect([...ids].slice(1).sort()).toEqual([semantic,phonetic].sort())
+      expect(char).not.toBe(phonetic)
+      expect(language).toBe('vi')
+      expect(readings.trim()).not.toBe('')
+    }
+  })
+
   test('give the card an inferred analysis', () => {
     const composition = unicodeComposition(curatedCardRoles('𲵗') ?? [])
     expect(composition?.evidence).toBe(CURATED)
