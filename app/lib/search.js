@@ -335,7 +335,7 @@ export function partLevels(chars, via) {
   for (const char of chars) {
     /** @type {string[]} */
     const chain = []
-    for (let step = via.get(char); step && chain.length < chars.length && !chain.includes(step); step = via.get(step)) chain.push(step)
+    for (let step = via.get(char); step && chain.length < via.size && !chain.includes(step); step = via.get(step)) chain.push(step)
     const level = chain.length + 1
     let group = levels.get(level)
     if (!group) levels.set(level, group = { level, chars: [], notes: new Map() })

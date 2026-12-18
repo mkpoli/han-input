@@ -104,6 +104,10 @@ describe('partLevels', () => {
     expect(levels[2].notes.get('𪓀')).toBe('儻›黨')
     expect(levels[0].notes.size).toBe(0)
   })
+  test('walks the whole chain when the list is filtered', () => {
+    const levels = partLevels(['𪓀'], new Map([['儻', '黨'], ['𪓀', '儻']]))
+    expect(levels).toEqual([{ level: 3, chars: ['𪓀'], notes: new Map([['𪓀', '儻›黨']]) }])
+  })
   test('stops on a loop in the data', () => {
     const levels = partLevels(['甲', '乙'], new Map([['甲', '乙'], ['乙', '甲']]))
     expect(levels.flatMap(group => group.chars).sort()).toEqual(['乙', '甲'])
