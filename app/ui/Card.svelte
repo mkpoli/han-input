@@ -17,6 +17,7 @@
   import SourceCode from './SourceCode.svelte'
   import ComponentRoles from './ComponentRoles.svelte'
   import { unicodeComposition } from '../lib/roles.js'
+  import { curatedCardRoles } from '../lib/curated-roles.js'
   import RccTiles from './RccTiles.svelte'
   import { isHan } from '../../src/fold.js'
   import { hasLxgwSeal } from '../lib/lxgw-seal.js'
@@ -207,7 +208,7 @@
     }
   }
 
-  const composition = $derived(unicodeComposition(codes.get(':roles') ?? []))
+  const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
   const families = $derived(FAMILIES.map(family => ({
     family,

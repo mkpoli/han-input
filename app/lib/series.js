@@ -2,6 +2,7 @@ import { isHan } from '../../src/fold.js'
 import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
 import { seriesHead } from './merged-phonetics.js'
 import { loadSeriesTable } from './data.js'
+import { addCuratedReadings } from './curated-roles.js'
 import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
@@ -58,7 +59,7 @@ export function indexReadings(rows) {
 export async function traditionReadings(key, load = loadSeriesTable) {
   const lists = await Promise.allSettled(tables[key].map(id => load(id)))
   const missing = tables[key].filter((_,i) => lists[i].status === 'rejected')
-  return { missing, index:indexReadings(lists.flatMap(list => list.status === 'fulfilled' ? list.value : [])) }
+  return { missing, index:addCuratedReadings(indexReadings(lists.flatMap(list => list.status === 'fulfilled' ? list.value : [])), languages[key]) }
 }
 
 /** @param {import('./roles.js').Composition | undefined} composition */

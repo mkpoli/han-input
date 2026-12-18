@@ -472,6 +472,7 @@
   "roles.fromNom": "쯔놈 독음으로 추정",
   "roles.fromBouyei": "부이어 독음으로 추정",
   "roles.listed": "명시",
+  "roles.curated": "편자 분석",
   "roles.all": "전체",
   "roles.layer": "독음 층위",
   "roles.semanticReading": "훈독",

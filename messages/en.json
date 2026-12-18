@@ -472,6 +472,7 @@
   "roles.fromNom": "Inferred from Chữ Nôm",
   "roles.fromBouyei": "Inferred from Bouyei",
   "roles.listed": "Explicit",
+  "roles.curated": "Editorial",
   "roles.all": "All",
   "roles.layer": "Reading layer",
   "roles.semanticReading": "Semantic reading",
