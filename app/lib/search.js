@@ -326,7 +326,8 @@ export function tallyReadings(hits) {
 
 /**
  * The characters holding a part, grouped by how deep the part sits: 黨 holds 黑 directly, 儻 through
- * 黨. Each nested character is noted with the parts between it and the query, outermost first.
+ * 黨. Each nested character is noted with the parts between it and the query, from its own part down:
+ * 爋 gives 勳›熏.
  * @param {string[]} chars @param {Map<string, string>} via @returns {PartLevel[]} */
 export function partLevels(chars, via) {
   /** @type {Map<number, PartLevel>} */
