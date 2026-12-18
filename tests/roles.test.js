@@ -202,6 +202,8 @@ describe('Unicode component roles', () => {
     expect(compoundRoles(compound({ 1:'酒', 2:'留', c1:'s', c2:'p' }, 'za'))).toEqual([])
     expect(compoundRoles(compound({ 1:'酒', 2:'留', 3:'水', c1:'s', c2:'p', c3:'s' }))).toEqual([])
     expect(compoundRoles(compound({ 1:'酒', 2:'留', c1:'s', c2:'s' }))).toEqual([])
+    // An empty third slot (箕|記||) still leaves two parts.
+    expect(compoundRoles(compound({ 1:'箕', 2:'記', 3:'', c1:'p', c2:'s' }, 'vi', '𫂮'))).toEqual([['記','箕']])
     // 𤄍 rượu: 酒 shares the reading through its meaning, so inference alone would take it as the sound.
     const data = new Map([['kRSUnicode',new Map([['𤄍','85.17'],['酒','164.3'],['留','102.5']])]])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𤄍',['rượu']],['酒',['rượu']]]))
@@ -217,9 +219,16 @@ describe('Unicode component roles', () => {
     const found = componentPairs(forms,new Map([['㳥',[{text:'⿰氵弄'}]],['㭙',[{text:'⿰木寺'}]]]),new Map(),both)
     expect(found.get('㳥')).toMatchObject({semantic:'氵',phonetic:'弄',ids:'⿰氵弄',evidence:'wiktionary'})
     expect(found.get('㭙')).toBeUndefined()
-    // Make Me a Hanzi keeps a character it already analyses.
+    // Without a reading in its own language, the row carries none.
+    const silent = new Map([['kRSUnicode',new Map([['㳥','85.7'],['氵','85.0'],['水','85.0'],['弄','55.4']])],['kMandarin',new Map([['㳥','nòng']])]])
+    expect(roleRow(silent,/** @type {any} */ (found.get('㳥')))).toEqual(['㳥','氵','弄','wiktionary','⿰氵弄','vi',''])
+    // Two parts with one radical could stand in either role.
+    const twin = componentPairs(new Map([['kRSUnicode',new Map([['𣲷','85.4'],['氵','85.0'],['水','85.0']])]]),new Map([['𣲷',[{text:'⿰氵水'}]]]),new Map(),new Map([['𣲷',{semantic:'水',phonetic:'氵',language:'vi'}]]))
+    expect(twin.size).toBe(0)
+    // Make Me a Hanzi keeps a character it already analyses, whatever its formation.
     const listed = new Map([['𤄍',{type:'pictophonetic',semantic:'水',phonetic:'留'}]])
     expect(componentPairs(data,ids,listed,named).get('𤄍')?.evidence).toBe('makemeahanzi')
+    expect(componentPairs(data,ids,new Map([['𤄍',{type:'ideographic'}]]),named).size).toBe(0)
   })
 
   test('a character Wiktionary analyses two ways keeps neither', () => {

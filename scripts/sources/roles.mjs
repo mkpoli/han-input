@@ -132,13 +132,15 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
   /** @param {string} written @param {string} named */
   const same = (written, named) => written === named || [...radicalForms(written)].some(n => radicalForms(named).has(n))
   for (const [char, {semantic, phonetic, language}] of compounds) {
-    if (pairs.has(char)) continue
+    if (pairs.has(char) || analyses.has(char)) continue
     /** @type {Pair[]} */
     const found = []
     for (const {text:ids} of descriptions.get(char) ?? []) {
       const [a,b] = binaryParts(ids)
       if (!a) continue
-      for (const [s,p] of [[a,b],[b,a]]) if (same(s,semantic) && same(p,phonetic)) found.push({char, semantic:s, phonetic:p, evidence:WIKTIONARY_ROLES.id, ids, language})
+      const fits = [[a,b],[b,a]].filter(([s,p]) => same(s,semantic) && same(p,phonetic))
+      // Parts that could stand in either role leave the roles open.
+      if (fits.length === 1) found.push({char, semantic:fits[0][0], phonetic:fits[0][1], evidence:WIKTIONARY_ROLES.id, ids, language})
     }
     const pair = resolvePair(found) ?? found[0]
     if (pair) pairs.set(char, pair)
@@ -202,11 +204,11 @@ const primaryLanguages = { kMandarin:'cmn', kHanyuPinyin:'cmn', 'cns-zhuyin':'cm
 export function roleRow(fields, {char,semantic,phonetic,evidence,ids,language:named}) {
   const language = readingLanguages.get(evidence)
   // A named analysis keeps the reading of its own language, from a local table before Unihan.
-  const own = named ? [...readingLanguages].filter(([, lang]) => lang === named).map(([key]) => key).concat(Object.keys(primaryLanguages).filter(key => primaryLanguages[key] === named)) : []
-  const source = language || primaryLanguages[evidence] ? evidence : [...own, ...Object.keys(primaryLanguages)].find(key => fields.get(key)?.has(char))
+  const own = named ? [...readingLanguages].filter(([, lang]) => lang === named).map(([key]) => key).concat(Object.keys(primaryLanguages).filter(key => primaryLanguages[key] === named)) : Object.keys(primaryLanguages)
+  const source = language || primaryLanguages[evidence] ? evidence : own.find(key => fields.get(key)?.has(char))
   const raw = source ? fields.get(source)?.get(char) ?? '' : ''
   const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
-  const row = [char,semantic,phonetic,evidence,ids,language ?? (source ? readingLanguages.get(source) ?? primaryLanguages[source] : ''),value]
+  const row = [char,semantic,phonetic,evidence,ids,language ?? named ?? (source ? primaryLanguages[source] : ''),value]
   if (language) {
     // A Nôm pair can match regardless of case or through the Sino-Vietnamese reading.
     const vi = language === 'vi'

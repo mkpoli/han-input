@@ -16,7 +16,7 @@ export function compoundRoles(entry) {
   const out = []
   for (const { name, args = {} } of entry.etymology_templates ?? []) {
     if (name !== 'Han compound' || args.lang !== entry.lang_code || args.ls !== 'psc') continue
-    const parts = Object.keys(args).filter(key => /^\d+$/.test(key)).sort((a, b) => Number(a) - Number(b))
+    const parts = Object.keys(args).filter(key => /^\d+$/.test(key) && args[key].trim()).sort((a, b) => Number(a) - Number(b))
     if (parts.length !== 2) continue
     const semantic = parts.find(key => args[`c${key}`] === 's'), phonetic = parts.find(key => args[`c${key}`] === 'p')
     if (!semantic || !phonetic) continue
