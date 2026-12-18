@@ -20,10 +20,10 @@
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { charBucket, codeBucket, fold, inScope, isHan, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
+import { charBucket, codeBucket, fold, inScope, isHan, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
-import { IDS_SOURCES, components, partsOf, readDescriptions, runsOf, wholeRun } from './sources/ids.mjs'
+import { IDS_SOURCES, components, nestedRuns, partsOf, readDescriptions, runsOf, wholeRun } from './sources/ids.mjs'
 import { indexRoleReadings, roleRows } from './sources/roles.mjs'
 import { allMethods } from './sources/index.mjs'
 import { meaningWords } from './sources/meaning.mjs'
@@ -33,9 +33,9 @@ import * as OpenCC from 'opencc-js'
 
 const OUT = join(import.meta.dirname, '..', 'app', 'public', 'data')
 const SPOOL = scratch('spool')
-for (const dir of ['s', 'c', 'x', 'm', 'p', 'i', 'g']) rmSync(join(OUT, dir), { recursive: true, force: true })
+for (const dir of ['s', 'c', 'x', 'm', 'p', 'n', 'i', 'g']) rmSync(join(OUT, dir), { recursive: true, force: true })
 rmSync(SPOOL, { recursive: true, force: true })
-for (const dir of ['s', 'c', 'x', 'm', 'p', 'i', 'g']) mkdirSync(join(OUT, dir), { recursive: true })
+for (const dir of ['s', 'c', 'x', 'm', 'p', 'n', 'i', 'g']) mkdirSync(join(OUT, dir), { recursive: true })
 for (const dir of ['c', 'x', 'm']) mkdirSync(join(SPOOL, dir), { recursive: true })
 
 const gz = (/** @type {string} */ text) => gzipSync(text, { level: 6 })
@@ -170,12 +170,20 @@ writeFileSync(join(OUT, 'ids-components.json'), JSON.stringify(components()))
 console.log('parts')
 /** @type {Map<string, string[]>} */
 const partFiles = new Map()
+/** The nested characters, apart since only grouping by depth reads them: 黑 → 黨儻戃,熏勳. @type {Map<string, string[]>} */
+const nestFiles = new Map()
 for (const [part, list] of partsOf(descriptions)) {
   const bucket = partBucket(part)
   if (!partFiles.has(bucket)) partFiles.set(bucket, [])
-  ;/** @type {string[]} */ (partFiles.get(bucket)).push(`${part}\t${list.join('')}`)
+  ;/** @type {string[]} */ (partFiles.get(bucket)).push(`${part}\t${list.map(([char]) => char).join('')}`)
+  const nested = nestedRuns(list)
+  if (!nested) continue
+  const nest = nestBucket(part)
+  if (!nestFiles.has(nest)) nestFiles.set(nest, [])
+  ;/** @type {string[]} */ (nestFiles.get(nest)).push(`${part}\t${nested}`)
 }
 for (const [bucket, rows] of partFiles) writeFileSync(join(OUT, 'p', `${bucket}.gz`), gz(rows.join('\n')))
+for (const [bucket, rows] of nestFiles) writeFileSync(join(OUT, 'n', `${bucket}.gz`), gz(rows.join('\n')))
 
 console.log('shapes')
 /** @type {Map<string, Set<string>>} */

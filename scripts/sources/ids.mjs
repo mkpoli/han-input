@@ -259,7 +259,11 @@ export function wholeRun(text) {
   return parts.length === ('⿲⿳'.includes(operator) ? 3 : 2) ? { operator, run: parts.join('') } : null
 }
 
-/** Parts at any depth, keyed by part, from every description given. @param {Map<string, Description[]>} descriptions */
+/**
+ * Parts at any depth, keyed by part, from every description given. Each character comes with the
+ * direct part that holds the keyed part on its shortest path, empty when the character is written
+ * with it directly: 儻 holds 黑 through 黨.
+ * @param {Map<string, Description[]>} descriptions @returns {Map<string, [string, string][]>} */
 export function partsOf(descriptions) {
   /** @type {Map<string, Set<string>>} */
   const direct = new Map()
@@ -273,30 +277,46 @@ export function partsOf(descriptions) {
     }
     if (parts.size) direct.set(char, parts)
   }
-  /** @type {Map<string, Set<string>>} */
+  /** @typedef {{ depth: number, via: string }} Reach */
+  /** @type {Map<string, Map<string, Reach>>} */
   const memo = new Map()
-  /** @param {string} char @param {Set<string>} path */
+  /** @param {string} char @param {Set<string>} path @returns {Map<string, Reach>} */
   const expand = (char, path) => {
     const known = memo.get(char)
     if (known) return known
-    const all = new Set()
+    /** @type {Map<string, Reach>} */
+    const all = new Map()
+    /** @param {string} part @param {number} depth @param {string} via */
+    const reach = (part, depth, via) => {
+      const seen = all.get(part)
+      if (!seen || depth < seen.depth) all.set(part, { depth, via })
+    }
     for (const part of direct.get(char) ?? []) {
       if (path.has(part)) continue
-      all.add(part)
+      reach(part, 1, '')
       path.add(part)
-      for (const deeper of expand(part, path)) all.add(deeper)
+      for (const [deeper, { depth }] of expand(part, path)) reach(deeper, depth + 1, part)
       path.delete(part)
     }
     memo.set(char, all)
     return all
   }
-  /** @type {Map<string, string[]>} */
+  /** @type {Map<string, [string, string][]>} */
   const inverted = new Map()
   for (const char of direct.keys()) {
-    for (const part of expand(char, new Set([char]))) {
+    for (const [part, { via }] of expand(char, new Set([char]))) {
       if (!inverted.has(part)) inverted.set(part, [])
-      ;/** @type {string[]} */ (inverted.get(part)).push(char)
+      ;/** @type {[string, string][]} */ (inverted.get(part)).push([char, via])
     }
   }
   return inverted
+}
+
+/** The nested characters of one part, a run per direct part that holds it: that part, then its
+ * characters, runs split by commas. @param {[string, string][]} list */
+export function nestedRuns(list) {
+  /** @type {Map<string, string>} */
+  const runs = new Map()
+  for (const [char, via] of list) if (via) runs.set(via, (runs.get(via) ?? '') + char)
+  return [...runs].map(([via, chars]) => via + chars).join(',')
 }
