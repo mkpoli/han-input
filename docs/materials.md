@@ -170,6 +170,16 @@ Focusing a phonetic component also lists attested variant forms with matching se
 
 The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, of 𱤽 under 歷, of 𭁈 under 與, of 𪜀 and 𱺵 under 羅, of 𱽐 under 葻, of 𱑏 under 舉, of 𲋄 under 風, of 𠬠 under 𠬛, of 𬢱 under 議, of 𦥷 under 興, and of 𡆫 under 圍 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). No variant table used here links these pairs, so they are listed by hand in [`src/role-source.js`](../src/role-source.js); each member keeps the component its own description shows.
 
+## Curated analyses
+
+Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses that the reading tables cannot infer. Each is labelled as an editorial inference and replaces any built analysis of the same character.
+
+| Character | Description | Semantic | Phonetic | Reading | Sources |
+| --- | --- | --- | --- | --- | --- |
+| 𲵗 U+32D57 | ⿰移𡗶 ([CHISE](https://github.com/chise/ids)) | 移 | 𡗶 | Nôm *dời* | Reported missing from the 𡗶 series (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). Reading and gloss “Như 移 dời”: [zi.tools](https://zi.tools/zi/%F0%B2%B5%97) (accessed 2026-12-18; secondary aggregation, citing its sources F1 and A2); IRG source VN-F1A94. |
+
+For 𲵗, the phonetic match is editorial: 𡗶 reads *giời* (Unihan `kVietnamese`) and *trời*, and Hanoi Vietnamese pronounces *d*, *gi* and *r* alike as [z] (Miyake 2003: 119, Table 5.6, after Thompson 1987: 58). No reading table used here lists 𲵗, so the row also supplies its reading.
+
 ## Component roles
 
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)
