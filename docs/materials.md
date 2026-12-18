@@ -220,6 +220,11 @@ under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#k
 The other part must share a reading in one system or a [Casey class](https://www.unicode.org/reports/tr38/#kPhonetic)
 with the character. Class-only matches require a component used phonetically in a published pair.
 
+A Chữ Nôm reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son* or 𠒷 ⿰先信 *tin*.
+The phonetic must share the character's reading in the same Nôm table, or as its Sino-Vietnamese reading in Unihan `kVietnamese`, and the other part must not.
+The pair is rejected when only the phonetic carries the character's Unihan radical, since such parts usually match through a meaning reading (𤮟 ⿰瓦塊 *ngói*, where 瓦 means "tile").
+The Nôm marks 亇 and 丶 never count as the meaning part.
+
 When the qualifying descriptions agree on the phonetic part and differ only in the spelling of a radical,
 the index uses the positional form if a description records it. For example, BabelStone gives 釔 as
 ⿰釒乙 and CHISE gives ⿰金乙, so the inferred pair is 釒 and 乙. Searches match the indexed spelling exactly,
