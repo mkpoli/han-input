@@ -251,6 +251,14 @@ export function runsOf(text, lengths) {
   return runs
 }
 
+/** The run of a description that is one operator over two or three single parts, as ⿰扌舟.
+ * @param {string} text @returns {{ operator: string, run: string } | null} */
+export function wholeRun(text) {
+  const [operator, ...parts] = [...text]
+  if (!operator || !OPERATORS.has(operator) || parts.some(part => OPERATORS.has(part))) return null
+  return parts.length === ('⿲⿳'.includes(operator) ? 3 : 2) ? { operator, run: parts.join('') } : null
+}
+
 /** Parts at any depth, keyed by part, from every description given. @param {Map<string, Description[]>} descriptions */
 export function partsOf(descriptions) {
   /** @type {Map<string, Set<string>>} */

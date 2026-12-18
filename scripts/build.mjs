@@ -6,7 +6,8 @@
 //   x/<plane>.gz     every code of every character, by code point: character, method, then one code per column
 //   m/<bucket>.gz    meaning words to characters
 //   p/<plane>.gz     parts to the characters written with them
-//   g/<bucket>.gz    runs of parts to the characters written with them, as sources spell them
+//   g/<bucket>.gz    runs of parts to the characters written with them, as sources spell them, then
+//                    each character described by one operator over just that run, after its operator
 //   i/<plane>.gz     each character's descriptions as the source writes them, and the sources
 //   ids-components.json  BabelStone's numbered components: PUA character, description, fragment,
 //                        and the CHISE entities each aligns with
@@ -22,7 +23,7 @@ import { gzipSync } from 'node:zlib'
 import { charBucket, codeBucket, fold, inScope, isHan, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
-import { IDS_SOURCES, components, partsOf, readDescriptions, runsOf } from './sources/ids.mjs'
+import { IDS_SOURCES, components, partsOf, readDescriptions, runsOf, wholeRun } from './sources/ids.mjs'
 import { indexRoleReadings, roleRows } from './sources/roles.mjs'
 import { allMethods } from './sources/index.mjs'
 import { meaningWords } from './sources/meaning.mjs'
@@ -179,6 +180,8 @@ for (const [bucket, rows] of partFiles) writeFileSync(join(OUT, 'p', `${bucket}.
 console.log('shapes')
 /** @type {Map<string, Set<string>>} */
 const shapes = new Map()
+/** Characters described by one operator over exactly the run, with that operator. @type {Map<string, Map<string, string>>} */
+const wholeShapes = new Map()
 for (const [char, rows] of descriptions) {
   for (const { text } of rows) {
     for (const run of runsOf(text, [2, 3])) {
@@ -186,6 +189,11 @@ for (const [char, rows] of descriptions) {
       if (!chars) shapes.set(run, chars = new Set())
       chars.add(char)
     }
+    const whole = wholeRun(text)
+    if (!whole) continue
+    let chars = wholeShapes.get(whole.run)
+    if (!chars) wholeShapes.set(whole.run, chars = new Map())
+    if (!chars.has(char)) chars.set(char, whole.operator)
   }
 }
 /** @type {Map<string, string[]>} */
@@ -193,7 +201,8 @@ const shapeFiles = new Map()
 for (const [run, chars] of shapes) {
   const bucket = runBucket(run)
   if (!shapeFiles.has(bucket)) shapeFiles.set(bucket, [])
-  ;/** @type {string[]} */ (shapeFiles.get(bucket)).push(`${run}\t${[...chars].join('')}`)
+  const whole = [...(wholeShapes.get(run) ?? [])].map(([char, operator]) => operator + char).join('')
+  ;/** @type {string[]} */ (shapeFiles.get(bucket)).push(`${run}\t${[...chars].join('')}${whole ? `\t${whole}` : ''}`)
 }
 for (const [bucket, rows] of shapeFiles) writeFileSync(join(OUT, 'g', `${bucket}.gz`), gz(rows.join('\n')))
 writeFileSync(join(OUT, 'variants.json.gz'), gz(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8')))

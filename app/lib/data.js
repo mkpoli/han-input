@@ -155,9 +155,23 @@ export async function findPart(part) {
  * the caller asks for every spelling it knows.
  * @param {string} run @returns {Promise<string[]>} */
 export async function findRun(run) {
+  return (await readRun(run)).chars
+}
+
+/**
+ * The characters written with a run of parts, and among them those described by one operator over
+ * just that run, each with its operator.
+ * @param {string} run @returns {Promise<{ chars: string[], whole: { char: string, operator: string }[] }>} */
+export async function readRun(run) {
   const body = await runFile(runBucket(run))
   const row = body.split('\n').find(line => line.startsWith(`${run}\t`))
-  return row ? [...row.split('\t')[1]] : []
+  if (!row) return { chars: [], whole: [] }
+  const [, chars, whole = ''] = row.split('\t')
+  const pairs = [...whole]
+  /** @type {{ char: string, operator: string }[]} */
+  const out = []
+  for (let at = 0; at + 1 < pairs.length; at += 2) out.push({ operator: pairs[at], char: pairs[at + 1] })
+  return { chars: [...chars], whole: out }
 }
 
 /** @typedef {import('../../src/variants.js').Variants} Variants */
