@@ -470,3 +470,27 @@ test('files a merged phonetic component under its head', () => {
   const members = run('all', merged).series[0].buckets.flatMap(bucket => [...bucket.members])
   expect(new Map(members).get('𩵿').entry.composition.parts.find(p => p.role === 'phonetic').part).toBe('𪟽')
 })
+
+test('files the variant phonetic series requested on 2026-12-18 under their heads', () => {
+  const merged = unicodeCandidates([
+    ['㶞','氵','曩','kMandarin','⿰氵曩','cmn','nǎng'],
+    ['𪱆','日','𱢒','nom-wiktionary','⿰日𱢒','vi','nắng','nắng'],
+    ['瀝','氵','歷','makemeahanzi','⿰氵歷','cmn','lì'],
+    ['𧙼','衤','𱤽','nom-wiktionary','⿰衤𱤽','vi','rách','rách'],
+  ],[])
+  expect(seriesFilters('all 聲旁:𱢒').phonetic).toBe('曩')
+  expect(seriesFilters('all 聲旁:𱤽').phonetic).toBe('歷')
+  expect(run('all', merged).series.map(group => [group.part, group.count]).sort()).toEqual([['曩',2],['歷',2]])
+  expect(run('all 聲旁:𱤽', merged).series.map(group => [group.part, group.count])).toEqual([['歷',2]])
+  const luo = unicodeCandidates([
+    ['鑼','釒','羅','makemeahanzi','⿰釒羅','cmn','luó'],
+    ['𱺵','罒','𪜀','nom-wiktionary','⿱罒𪜀','vi','là','là'],
+    ['𪡔','口','𱺵','nom-wiktionary','⿰口𱺵','vi','là','là'],
+  ],[])
+  for (const query of ['all 聲旁:羅', 'all 聲旁:𪜀', 'all 聲旁:𱺵'])
+    expect(run(query, luo).series.map(group => [group.part, group.count])).toEqual([['羅',3]])
+  for (const [part, head] of [['𭁈','與'],['𱽐','葻'],['𱑏','舉'],['𲋄','風'],['𠬠','𠬛'],['𬢱','議'],['𦥷','興'],['𡆫','圍']])
+    expect(seriesFilters('all 聲旁:'+part).phonetic).toBe(head)
+  const ju = unicodeCandidates([['𲈳','門','𱑏','nom-wiktionary','⿵門𱑏','vi','cửa','cửa']],[])
+  expect(run('all 聲旁:舉', ju).series.map(group => [group.part, group.count])).toEqual([['舉',1]])
+})
