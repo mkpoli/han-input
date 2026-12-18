@@ -4,7 +4,7 @@ import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
-import { dialectKey } from '../src/wiki.js'
+import { dialectKey, mergeId } from '../src/wiki.js'
 import { isHan } from '../src/fold.js'
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
@@ -130,6 +130,13 @@ export function content(topic, id, data) {
     return { kind: 'hun', id: id.slice(4), char, reading:reading.trim(), dialect:dialect.trim(), position:position?.trim(),
       original:original?.trim(), loan:loan?.trim(), gloss:gloss?.trim(), example:example?.trim(), reference, source }
   }
+  if (data.kind === 'merge' && topic === 'page:/phonetics') {
+    const { part, head, merge, note } = data
+    if (source.length > 300 || typeof part !== 'string' || typeof head !== 'string' || [...part].length !== 1 || [...head].length !== 1
+      || !isHan(part) || !isHan(head) || part === head || id !== mergeId(part, head) || typeof merge !== 'boolean'
+      || (note !== undefined && !text(note, 300, true))) return null
+    return { kind: 'merge', part, head, merge, source, note: note?.trim() || undefined }
+  }
   if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
     if (data.original !== undefined && !text(data.original, 3000, true)) return null
     return { kind: 'post', field: data.field.trim(), text: data.text.trim(), source, original:data.original }
@@ -178,7 +185,7 @@ export class Wiki {
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
   change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
-    if (!text(id, 110) || !/^(post|new|row|hun)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (!text(id, 110) || !/^(post|new|row|hun|merge)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
     const prior = this.head(id)
     const review = action === 'accept' || action === 'dismiss'

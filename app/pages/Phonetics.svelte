@@ -1,0 +1,244 @@
+<script>
+  import Wiki from '../ui/Wiki.svelte'
+  import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
+  import { t, i18n } from '../lib/i18n.svelte.js'
+  import { follow, goQuery, link, route, setQuery } from '../lib/route.svelte.js'
+  import { loadPhoneticCandidates } from '../lib/data.js'
+  import { loadGlyphs } from '../lib/fonts.js'
+  import { traditionLabel } from '../lib/role-labels.js'
+  import { roleGroups } from '../lib/roles.js'
+  import { seriesEntries, seriesFilters, seriesQuery, traditions } from '../lib/series.js'
+  import { SeriesSource } from '../lib/series-source.svelte.js'
+  import { mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
+  import { currentMerges, editorialSource, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
+
+  /** @typedef {import('../lib/merge-rules.svelte.js').RuleDraft} RuleDraft */
+  /** @typedef {import('../lib/data.js').PhoneticCandidate} Candidate */
+
+  const PAGE = 240
+  const tiers = /** @type {const} */ (['A','B','C'])
+  const tierText = $derived({
+    A: [t('phonetics.tierA'), t('phonetics.tierAHelp')],
+    B: [t('phonetics.tierB'), t('phonetics.tierBHelp')],
+    C: [t('phonetics.tierC'), t('phonetics.tierCHelp')],
+  })
+  // The index opens on the vernacular traditions, where the merges were asked for.
+  const filters = $derived((mergeRules(), seriesFilters(route.q || 'zhuang nom bouyei')))
+  const data = new SeriesSource(() => filters)
+  const entries = $derived((mergeRules(), seriesEntries(data.entries, filters, data.readings)))
+  const groups = $derived((mergeRules(), roleGroups(entries, [{role:'phonetic', part:''}], 'all',
+    {comparison:filters.comparison, traditions:filters.traditions, byCharacter:true, kunReadings:data.readings['ja-kun']}).series))
+
+  /** Components filed under each head, with how many characters each brings. */
+  const absorbed = $derived.by(() => {
+    mergeRules()
+    /** @type {Map<string, Map<string, Set<string>>>} */
+    const out = new Map()
+    for (const entry of entries) {
+      for (const part of entry.composition?.parts ?? []) {
+        if (part.role !== 'phonetic') continue
+        const head = seriesHead(part.part)
+        if (head === part.part) continue
+        if (!out.has(head)) out.set(head, new Map())
+        const chars = out.get(head)
+        if (!chars?.has(part.part)) chars?.set(part.part, new Set())
+        chars?.get(part.part)?.add(String(entry.mappedChar ?? entry.id))
+      }
+    }
+    return out
+  })
+
+  let search = $state('')
+  let limit = $state(PAGE)
+  const shown = $derived(search ? groups.filter(group => group.part === search || absorbed.get(group.part)?.has(search)) : groups)
+  $effect(() => { void filters; void search; limit = PAGE })
+  $effect(() => { void loadGlyphs(shown.slice(0, limit).flatMap(group => [group.part, ...absorbed.get(group.part)?.keys() ?? []])) })
+
+  /** Every pair a rule touches: editorial pairs and published decisions, newest decision first. */
+  const rules = $derived.by(() => {
+    const decided = ruleRows()
+    const seen = new Set(decided.map(row => row.data.kind === 'merge' ? row.data.part + row.data.head : ''))
+    return [
+      ...decided.flatMap(row => row.data.kind === 'merge' ? [{...row.data, community:true, rev:row.rev}] : []),
+      ...[...mergedPhonetics].filter(([part, head]) => !seen.has(part + head))
+        .map(([part, head]) => ({part, head, merge:true, source:editorialSource, note:'', community:false, rev:0})),
+    ]
+  })
+
+  let candidates = $state.raw(/** @type {Candidate[] | null} */ (null))
+  let candidatesFailed = $state(false)
+  $effect(() => {
+    let active = true
+    loadPhoneticCandidates().then(rows => { if (active) candidates = rows }).catch(() => { if (active) candidatesFailed = true })
+    return () => { active = false }
+  })
+  let tier = $state(/** @type {'A'|'B'|'C'} */ ('A'))
+  const open = $derived.by(() => {
+    mergeRules()
+    const merges = currentMerges()
+    const decided = new Set(rules.map(rule => rule.part + rule.head))
+    return (candidates ?? []).filter(row => !decided.has(row[0] + row[1]) && merges.get(row[0]) !== row[1]
+      && (!filters.traditions.length || filters.traditions.includes(/** @type {any} */ (row[2]))))
+  })
+  const tierRows = $derived(open.filter(row => row[3] === tier))
+  let candidateLimit = $state(60)
+  $effect(() => { void tier; candidateLimit = 60 })
+  $effect(() => { void loadGlyphs([...rules, ...tierRows.slice(0, candidateLimit).map(row => ({part:row[0], head:row[1]}))].flatMap(row => [row.part, row.head])) })
+
+  let draft = $state(/** @type {RuleDraft | null} */ (null))
+  /** @param {string} part @param {string} head @param {boolean} merge @param {string} [source] */
+  const edit = (part, head, merge, source = '') => { draft = {part, head, merge, source, note:''} }
+
+  /** @param {string} part */
+  const seriesLink = part => {
+    const q = seriesQuery({...filters, phonetic:part})
+    return { href:link('series', {q}), onclick:(/** @type {MouseEvent} */ event) => follow(event, () => goQuery('series', q)) }
+  }
+  /** @param {import('../lib/series.js').Filters['traditions']} next */
+  const choose = next => setQuery(seriesQuery({...filters, traditions:next, phonetic:''}) || 'all', {push:true})
+</script>
+
+<div class="ui-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="wiki-heading">
+      <h1 class="ui-page-title">{t('phonetics.title')}</h1>
+      <Wiki />
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="row" role="group" aria-label={t('nav.traditions')}>
+      <span class="ui-label">{t('nav.traditions')}</span>
+      <div class="ui-chip-row">
+        <button type="button" class="ui-chip" aria-pressed={!filters.traditions.length} onclick={() => filters.traditions.length && choose([])}>{t('find.showAllChars')}</button>
+        {#each traditions as key}
+          {@const active = filters.traditions.includes(key)}
+          <button type="button" class="ui-chip" aria-pressed={active}
+            onclick={() => choose(active ? filters.traditions.filter(k => k !== key) : [...filters.traditions, key])}>
+            <span class="check" aria-hidden="true"></span>{traditionLabel(key)}
+          </button>
+        {/each}
+      </div>
+    </div>
+    <label class="row"><span class="ui-label">{t('phonetics.part')}</span>
+      <input class="ui-input" type="search" lang="und-Hani" placeholder={t('roles.all')} spellcheck="false" autocomplete="off"
+        value={search} oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) search = event.currentTarget.value.trim() }}
+        oncompositionend={event => search = event.currentTarget.value.trim()} />
+    </label>
+  </section>
+
+  {#if data.loading || data.rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
+
+  <section class="ui-section" aria-labelledby="components-title">
+    <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
+    <ul class="ui-tiles components">
+      {#each shown.slice(0, limit) as group (group.part)}
+        {@const merged = absorbed.get(group.part)}
+        <li>
+          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
+            title={merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}>
+            <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
+            <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{#each [...merged.keys()] as part}＋{part}{/each}</span> {/if}{group.count}</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+    {#if shown.length > limit}
+      <button type="button" class="ui-button" onclick={() => limit += PAGE}>＋ {Math.min(PAGE, shown.length - limit)}</button>
+    {/if}
+  </section>
+
+  <section class="ui-section" aria-labelledby="rules-title">
+    <div class="section-head">
+      <h2 class="ui-label" id="rules-title">{t('phonetics.rules')} <span class="ui-count">{rules.length}</span></h2>
+      <button type="button" class="ui-button" data-size="sm" onclick={() => edit('', '', true)}>＋ {t('phonetics.add')}</button>
+    </div>
+    <table class="rules">
+      <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('phonetics.status')}</th><th>{t('hun.sourceLabel')}</th><th></th></tr></thead>
+      <tbody>
+        {#each rules as rule (rule.part + rule.head)}
+          <tr data-apart={!rule.merge || undefined}>
+            <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a></td>
+            <td class="arrow" aria-hidden="true">→</td>
+            <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a></td>
+            <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
+              <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}</span></td>
+            <td class="source">{rule.source}{#if rule.note}<span class="ui-hint"> · {rule.note}</span>{/if}</td>
+            <td class="action"><button type="button" class="ui-button" data-size="sm"
+              onclick={() => edit(rule.part, rule.head, !rule.merge)}>{t(rule.merge ? 'phonetics.keepApart' : 'phonetics.merge')}</button></td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ui-section" aria-labelledby="candidates-title">
+    <div class="section-head">
+      <h2 class="ui-label" id="candidates-title">{t('phonetics.candidates')} <span class="ui-count">{open.length}</span></h2>
+      <div class="ui-chip-row" role="group" aria-label={t('phonetics.candidates')}>
+        {#each tiers as key}
+          <button type="button" class="ui-chip" aria-pressed={tier === key} title={tierText[key][1]}
+            onclick={() => tier = key}>{tierText[key][0]} <span class="ui-count">{open.filter(row => row[3] === key).length}</span></button>
+        {/each}
+      </div>
+    </div>
+    {#if candidatesFailed}<p class="ui-hint">{t('charset.error')}</p>
+    {:else if !candidates}<p class="ui-hint" role="status">{t('charset.loading')}</p>
+    {:else}
+      <table class="candidates">
+        <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('nav.traditions')}</th><th>{t('phonetics.shared')}</th><th>{t('phonetics.members')}</th><th></th></tr></thead>
+        <tbody>
+          {#each tierRows.slice(0, candidateLimit) as row (row[0] + row[1])}
+            <tr>
+              <td><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}>{row[0]}</a></td>
+              <td class="arrow" aria-hidden="true">→</td>
+              <td><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}>{row[1]}</a></td>
+              <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
+              <td><span class="ui-count">{row[4] || row[5]}</span> <span class="readings">{row[8]}</span></td>
+              <td class="ui-count">{row[6]} / {row[7]}</td>
+              <td class="action">
+                <button type="button" class="ui-button" data-size="sm" onclick={() => edit(row[0], row[1], true)}>{t('phonetics.merge')}</button>
+                <button type="button" class="ui-button" data-size="sm" data-variant="quiet" onclick={() => edit(row[0], row[1], false)}>{t('phonetics.keepApart')}</button>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      {#if tierRows.length > candidateLimit}
+        <button type="button" class="ui-button" onclick={() => candidateLimit += 60}>＋ {Math.min(60, tierRows.length - candidateLimit)}</button>
+      {/if}
+    {/if}
+  </section>
+</div>
+
+{#if draft}<PhoneticRuleEditor {draft} close={() => draft = null} />{/if}
+
+<style>
+  .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
+  .row{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:var(--ui-space-xs)}
+  .check{display:inline-grid;place-items:center;width:.85em;height:.85em;border:1px solid currentColor;border-radius:2px}
+  [aria-pressed=true] .check::after{content:'';width:.28em;height:.52em;border:solid currentColor;border-width:0 .12em .12em 0;transform:translateY(-.06em) rotate(45deg)}
+  input[type=search]{width:100%;min-width:0;max-width:16rem}
+  .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .components{--ui-tile-size:72px;list-style:none;margin:0;padding:0}
+  .components a{text-decoration:none}
+  .components [data-merged]{border-color:var(--ui-color-accent)}
+  .absorbed{font-family:var(--ui-font-script);font-size:var(--ui-text-sm);color:var(--ui-color-accent-ink)}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:start;padding:var(--ui-space-xs) var(--ui-space-sm);vertical-align:middle;border-bottom:1px solid var(--ui-color-border)}
+  thead{font-size:var(--ui-text-sm);color:var(--ui-color-ink-muted)}
+  a.glyph{font:1.6rem var(--ui-font-script);text-decoration:none;color:inherit}
+  a.glyph:hover{color:var(--ui-color-accent-ink)}
+  .arrow{color:var(--ui-color-ink-muted);padding-inline:0}
+  .status{display:block;white-space:nowrap}
+  tr[data-apart] .status{color:var(--ui-color-ink-muted);text-decoration:line-through}
+  .source{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
+  td:has(> a.glyph),.arrow{width:1%;white-space:nowrap}
+  th{white-space:nowrap}
+  .readings{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .action{text-align:end;white-space:nowrap}
+  @media(max-width:700px){
+    .row{grid-template-columns:1fr}
+    .rules .source,.rules thead th:nth-child(5),.candidates td:nth-child(6),.candidates thead th:nth-child(6){display:none}
+  }
+</style>

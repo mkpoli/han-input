@@ -3,7 +3,7 @@ import { pdfLimit } from '../src/wiki.js'
 import { Database } from 'bun:sqlite'
 import { expect, test } from 'bun:test'
 import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequest } from '../worker/wiki.js'
-import { currentHeads, mergeHistory, dialectKey } from '../src/wiki.js'
+import { currentHeads, mergeHistory, dialectKey, mergeId } from '../src/wiki.js'
 import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
 import { indexHun, parseDrafts, readingForEdit, sameDraft } from '../app/lib/hun.js'
@@ -337,4 +337,28 @@ test('daily storage and download limits leave text edits available', async () =>
   expect((await send({...hunChange,base:2})).status).toBe(200)
   env.PDF_READS = {limit:async()=>({success:false})}
   expect((await get(1)).status).toBe(429)
+})
+
+test('phonetic merge decisions are stored only as single-character pairs on the index page', () => {
+  const rule = {kind:'merge', part:'𪜀', head:'羅', merge:true, source:'NGWU YOH, Glyph Atlas chat, 2026-12-18'}
+  const id = mergeId('𪜀','羅')
+  expect(content('page:/phonetics',id,rule)).toEqual({...rule, note:undefined})
+  expect(content('page:/phonetics',id,{...rule, note:'  same series  '})?.note).toBe('same series')
+  expect(content('page:/series',id,rule)).toBeNull()
+  expect(content('page:/phonetics',mergeId('羅','𪜀'),rule)).toBeNull()
+  for (const patch of [{head:'𪜀'},{part:'羅羅'},{head:'a'},{merge:'yes'},{source:''},{note:7}]) {
+    expect(content('page:/phonetics',id,{...rule,...patch})).toBeNull()
+  }
+  expect(validTopic('page:/phonetics')).toBe(true)
+})
+
+test('the index page publishes a merge decision under its pair id', async () => {
+  const { room } = setup({}, 'page:/phonetics')
+  const rule = {kind:'merge', part:'龙', head:'龍', merge:true, source:'Test'}
+  const post = body => room.fetch(new Request('https://example.org/api/wiki?topic=page:/phonetics', {
+    method:'POST', body:JSON.stringify(body), headers:{'x-actor':'visitor'},
+  }))
+  expect((await post({id:mergeId('龙','龍'), base:0, action:'publish', data:rule})).status).toBe(200)
+  expect((await post({id:mergeId('龙','龍'), base:1, action:'publish', data:{...rule, merge:false}})).status).toBe(200)
+  expect((await post({id:'merge-x', base:0, action:'publish', data:rule})).status).toBe(400)
 })

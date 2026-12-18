@@ -67,6 +67,17 @@ export function go(page, method = '') {
   pushScroll(href(route), true)
 }
 
+/** Go to a page with a query; the open character stays open. @param {string} page @param {string} q */
+export function goQuery(page, q) {
+  route.page = page
+  route.tables = []
+  route.method = ''
+  route.q = q
+  route.set = ''
+  route.p = 1
+  pushScroll(href(route), true)
+}
+
 /** Close the open character, leaving a record card free to take its place. */
 export function close() {
   if (!route.c) return

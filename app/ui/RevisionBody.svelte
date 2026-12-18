@@ -18,6 +18,9 @@
   {:else if data.kind === 'dialect'}
     <b>{data.key} · {data.sets.map(id => sets?.find(set => set.id === id)?.label ?? id).join('、')}</b>
     <p>{[...data.readings.map(pair => pair.join(' ')), data.def, data.note].filter(Boolean).join('\n')}</p>
+  {:else if data.kind === 'merge'}
+    <b><span class="ui-script" lang="und-Hani">{data.part}</span> → <span class="ui-script" lang="und-Hani">{data.head}</span> · {t(data.merge ? 'phonetics.merged' : 'phonetics.apart')}</b>
+    {#if data.note}<p>{data.note}</p>{/if}
   {:else}
     <b>{data.char} · {data.dialect} · {data.reading}</b>
     {@const reading = attributedReading(data)}
