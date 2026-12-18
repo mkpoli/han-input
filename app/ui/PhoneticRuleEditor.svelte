@@ -1,6 +1,6 @@
 <script>
   import RevisionConflict from './RevisionConflict.svelte'
-  import { onMount } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { rulesRoom } from '../lib/merge-rules.svelte.js'
@@ -17,7 +17,8 @@
   const room = rulesRoom()
   const id = $derived(mergeId(draft.part.trim(), draft.head.trim()))
   let base = $state(0)
-  $effect(() => { base = room.current(id)?.rev ?? 0 })
+  // The revision the draft starts from; a newer one published meanwhile shows as a conflict.
+  $effect(() => { const pair = id; base = untrack(() => room.current(pair)?.rev ?? 0) })
   const latest = $derived(room.current(id))
   const conflict = $derived(latest && latest.rev !== base ? latest : null)
   onMount(() => dialog.showModal())

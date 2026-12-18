@@ -56,13 +56,15 @@
 
   /** Every pair a rule touches: editorial pairs and published decisions, newest decision first. */
   const rules = $derived.by(() => {
+    mergeRules()
+    const merges = currentMerges()
     const decided = ruleRows()
     const seen = new Set(decided.map(row => row.data.kind === 'merge' ? row.data.part + row.data.head : ''))
     return [
       ...decided.flatMap(row => row.data.kind === 'merge' ? [{...row.data, community:true, rev:row.rev}] : []),
       ...[...mergedPhonetics].filter(([part, head]) => !seen.has(part + head))
         .map(([part, head]) => ({part, head, merge:true, source:editorialSource, note:'', community:false, rev:0})),
-    ]
+    ].map(rule => ({...rule, inForce: rule.merge ? merges.get(rule.part) === rule.head : merges.get(rule.part) !== rule.head}))
   })
 
   let candidates = $state.raw(/** @type {Candidate[] | null} */ (null))
@@ -157,12 +159,12 @@
       <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('phonetics.status')}</th><th>{t('hun.sourceLabel')}</th><th></th></tr></thead>
       <tbody>
         {#each rules as rule (rule.part + rule.head)}
-          <tr data-apart={!rule.merge || undefined}>
+          <tr data-apart={!rule.merge || undefined} data-idle={!rule.inForce || undefined}>
             <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a></td>
             <td class="arrow" aria-hidden="true">→</td>
             <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a></td>
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
-              <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}</span></td>
+              <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
             <td class="source">{rule.source}{#if rule.note}<span class="ui-hint"> · {rule.note}</span>{/if}</td>
             <td class="action"><button type="button" class="ui-button" data-size="sm"
               onclick={() => edit(rule.part, rule.head, !rule.merge)}>{t(rule.merge ? 'phonetics.keepApart' : 'phonetics.merge')}</button></td>
@@ -231,6 +233,7 @@
   a.glyph:hover{color:var(--ui-color-accent-ink)}
   .arrow{color:var(--ui-color-ink-muted);padding-inline:0}
   .status{display:block;white-space:nowrap}
+  tr[data-idle] :is(a.glyph,.status,.source){opacity:.55}
   tr[data-apart] .status{color:var(--ui-color-ink-muted);text-decoration:line-through}
   .source{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
   td:has(> a.glyph),.arrow{width:1%;white-space:nowrap}

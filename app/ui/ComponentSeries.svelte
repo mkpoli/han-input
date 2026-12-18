@@ -5,6 +5,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
+  import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
 
@@ -14,7 +15,8 @@
   let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
-  const result = $derived(roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings}))
+  $effect(followRules)
+  const result = $derived((mergeRules(), roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings})))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())

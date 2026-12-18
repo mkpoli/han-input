@@ -911,5 +911,6 @@
   "phonetics.tierAHelp": "Unihan以并入声符为此声符的繁体，且两个谐声域至少有两个共同读音。",
   "phonetics.tierBHelp": "异体字表连接两个声符，且两个谐声域有共同读音。",
   "phonetics.tierCHelp": "扩展区声符与并入声符共用部件及结构，且两个谐声域有共同读音。须逐对审核。",
-  "phonetics.seo": "浏览古壮字、喃字、布依字的声符，并查看将异体声符归入同一谐声域的规则。"
+  "phonetics.seo": "浏览古壮字、喃字、布依字的声符，并查看将异体声符归入同一谐声域的规则。",
+  "phonetics.idle": "未生效"
 }

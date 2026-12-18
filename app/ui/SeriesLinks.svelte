@@ -2,6 +2,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { seriesLinks } from '../lib/series-links.js'
+  import { mergeRules } from '../lib/merge-rules.svelte.js'
   import { seriesQuery } from '../lib/series.js'
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
@@ -10,7 +11,7 @@
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @type {{source:Entry[], entries:Entry[], filters:import('../lib/series.js').Filters}} */
   let {source,entries,filters} = $props()
-  const links = $derived(seriesLinks(source,entries,filters))
+  const links = $derived((mergeRules(), seriesLinks(source,entries,filters)))
   let limit = $state(6)
   const visible = $derived(links.slice(0,limit))
   $effect(() => { void links; limit = 6 })

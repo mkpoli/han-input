@@ -20,8 +20,11 @@ let effective = new Map(mergedPhonetics)
 export function applyRules(rules) {
   const merges = new Map(mergedPhonetics)
   for (const {part, head, merge} of rules) {
-    if (merge) merges.set(part, head)
-    else if (merges.get(part) === head) merges.delete(part)
+    if (!merge) { if (merges.get(part) === head) merges.delete(part); continue }
+    // A merge whose head already leads back to the part would close a loop; it waits
+    // until the pair that makes the loop is kept apart.
+    if (follow(merges, head) === part) continue
+    merges.set(part, head)
   }
   return merges
 }
@@ -36,13 +39,15 @@ export function setCommunityRules(rules) {
 export const currentMerges = () => effective
 
 /** The component a phonetic series is filed under. Follows a merged head that was
- * itself merged, and stops at a cycle.
- * @param {string} part */
-export function seriesHead(part) {
+ * itself merged. @param {string} part */
+export const seriesHead = part => follow(effective, part)
+
+/** @param {ReadonlyMap<string, string>} merges @param {string} part */
+function follow(merges, part) {
+  const seen = new Set([part])
   let head = part
-  for (let step = 0; step < 8; step++) {
-    const next = effective.get(head)
-    if (!next || next === part) break
+  for (let next = merges.get(head); next && !seen.has(next); next = merges.get(head)) {
+    seen.add(next)
     head = next
   }
   return head

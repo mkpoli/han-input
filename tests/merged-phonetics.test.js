@@ -18,9 +18,19 @@ test('a later decision on a pair wins', () => {
   expect(applyRules([rule('门','門',false), rule('门','門')]).get('门')).toBe('門')
 })
 
-test('a merged head that is itself merged resolves to the final head, and a cycle stops', () => {
+test('a merged head that is itself merged resolves to the final head', () => {
   setCommunityRules([rule('閅','门'), rule('门','門')])
   expect(seriesHead('閅')).toBe('門')
+})
+
+test('a merge that would close a loop is set aside, so every member keeps one head', () => {
   setCommunityRules([rule('甲','乙'), rule('乙','甲')])
-  expect(['甲','乙']).toContain(seriesHead('甲'))
+  expect([seriesHead('甲'), seriesHead('乙')]).toEqual(['乙','乙'])
+  setCommunityRules([rule('甲','乙'), rule('乙','丙'), rule('丙','乙')])
+  expect(['甲','乙','丙'].map(seriesHead)).toEqual(['丙','丙','丙'])
+  setCommunityRules([rule('羅','𪜀')])
+  expect(['𪜀','𱺵','羅'].map(seriesHead)).toEqual(['羅','羅','羅'])
+  setCommunityRules([rule('𪜀','羅',false), rule('羅','𪜀')])
+  expect(['𪜀','𱺵','羅'].map(seriesHead)).toEqual(['𪜀','𪜀','𪜀'])
+  setCommunityRules([])
 })
