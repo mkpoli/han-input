@@ -277,36 +277,51 @@ export function partsOf(descriptions) {
     }
     if (parts.size) direct.set(char, parts)
   }
-  /** @typedef {{ depth: number, via: string }} Reach */
-  /** @type {Map<string, Map<string, Reach>>} */
+  // Which parts a character holds: depth first, skipping a part already on the path.
+  /** @type {Map<string, Set<string>>} */
   const memo = new Map()
-  /** @param {string} char @param {Set<string>} path @returns {Map<string, Reach>} */
+  /** @param {string} char @param {Set<string>} path @returns {Set<string>} */
   const expand = (char, path) => {
     const known = memo.get(char)
     if (known) return known
-    /** @type {Map<string, Reach>} */
-    const all = new Map()
-    /** @param {string} part @param {number} depth @param {string} via */
-    const reach = (part, depth, via) => {
-      const seen = all.get(part)
-      if (!seen || depth < seen.depth) all.set(part, { depth, via })
-    }
+    const all = new Set()
     for (const part of direct.get(char) ?? []) {
       if (path.has(part)) continue
-      reach(part, 1, '')
+      all.add(part)
       path.add(part)
-      for (const [deeper, { depth }] of expand(part, path)) reach(deeper, depth + 1, part)
+      for (const deeper of expand(part, path)) all.add(deeper)
       path.delete(part)
     }
     memo.set(char, all)
     return all
   }
+  // How deep each of those parts sits: breadth first, so a part is reached at its shortest depth and
+  // credited to the direct part that leads there first, cycles in the descriptions included.
+  /** @param {string} char @returns {Map<string, string>} */
+  const holders = char => {
+    /** @type {Map<string, string>} */
+    const via = new Map()
+    /** @type {[string, string][]} */
+    let frontier = [...(direct.get(char) ?? [])].map(part => [part, ''])
+    while (frontier.length) {
+      /** @type {[string, string][]} */
+      const next = []
+      for (const [part, holder] of frontier) {
+        if (part === char || via.has(part)) continue
+        via.set(part, holder)
+        for (const deeper of direct.get(part) ?? []) next.push([deeper, holder || part])
+      }
+      frontier = next
+    }
+    return via
+  }
   /** @type {Map<string, [string, string][]>} */
   const inverted = new Map()
   for (const char of direct.keys()) {
-    for (const [part, { via }] of expand(char, new Set([char]))) {
+    const via = holders(char)
+    for (const part of expand(char, new Set([char]))) {
       if (!inverted.has(part)) inverted.set(part, [])
-      ;/** @type {[string, string][]} */ (inverted.get(part)).push([char, via])
+      ;/** @type {[string, string][]} */ (inverted.get(part)).push([char, via.get(part) ?? ''])
     }
   }
   return inverted

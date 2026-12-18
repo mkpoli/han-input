@@ -107,4 +107,15 @@ describe('parts', () => {
     expect(new Map(parts.get('黑'))).toEqual(new Map([['黨', ''], ['儻', '黨'], ['𪒿', ''], ['𪓀', '儻']]))
     expect(nestedRuns(/** @type {[string, string][]} */ (parts.get('黑')))).toBe('黨儻,儻𪓀')
   })
+
+  test('finds the shortest route through a cycle in the descriptions', () => {
+    const into = empty()
+    addDescription(into, '甲', '⿰乙木', '⿰乙木', 'G', 'babelstone')
+    addDescription(into, '乙', '⿰甲丙', '⿰甲丙', 'G', 'babelstone')
+    addDescription(into, '丙', '⿰丁丁', '⿰丁丁', 'G', 'babelstone')
+    addDescription(into, '丁', '⿰木木', '⿰木木', 'G', 'babelstone')
+    const parts = partsOf(into)
+    expect(new Map(parts.get('木'))).toEqual(new Map([['甲', ''], ['乙', '甲'], ['丙', '丁'], ['丁', '']]))
+    expect(parts.get('乙')?.map(([char]) => char)).toEqual(['甲'])
+  })
 })
