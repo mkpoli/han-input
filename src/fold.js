@@ -83,7 +83,8 @@ export const wordBucket = word => (hash(word) % 1024).toString(16).padStart(3, '
 export const partBucket = part => ((part.codePointAt(0) ?? 0) >> 8).toString(16)
 
 /** The file under `n/` holding the nested characters of a part, by the direct part that holds it. @param {string} part */
-export const nestBucket = part => (hash(part) % 1024).toString(16).padStart(3, '0')
+export const nestBucket = part => (hash(part) % NEST_BUCKETS).toString(16).padStart(3, '0')
+export const NEST_BUCKETS = 1024
 
 /** The file under `g/` holding the characters written with a run of parts. @param {string} run */
 export const runBucket = run => (hash(run) % BUCKETS).toString(16).padStart(3, '0')

@@ -20,7 +20,7 @@
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { charBucket, codeBucket, fold, inScope, isHan, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
+import { NEST_BUCKETS, charBucket, codeBucket, fold, inScope, isHan, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
 import { IDS_SOURCES, components, nestedRuns, partsOf, readDescriptions, runsOf, wholeRun } from './sources/ids.mjs'
@@ -183,7 +183,11 @@ for (const [part, list] of partsOf(descriptions)) {
   ;/** @type {string[]} */ (nestFiles.get(nest)).push(`${part}\t${nested}`)
 }
 for (const [bucket, rows] of partFiles) writeFileSync(join(OUT, 'p', `${bucket}.gz`), gz(rows.join('\n')))
-for (const [bucket, rows] of nestFiles) writeFileSync(join(OUT, 'n', `${bucket}.gz`), gz(rows.join('\n')))
+// Every bucket is written, even empty, so the app can tell a missing file from a part with nothing nested.
+for (let at = 0; at < NEST_BUCKETS; at++) {
+  const bucket = at.toString(16).padStart(3, '0')
+  writeFileSync(join(OUT, 'n', `${bucket}.gz`), gz((nestFiles.get(bucket) ?? []).join('\n')))
+}
 
 console.log('shapes')
 /** @type {Map<string, Set<string>>} */

@@ -11,13 +11,17 @@ import { hasHan, SIMPLIFIED } from '../../src/script.js'
 
 /** @typedef {'high' | 'low'} FetchPriority */
 
-/** @param {string} path @param {FetchPriority} [priority] @returns {Promise<string>} empty for a file that does not exist */
-async function readGz(path, priority) {
+/** @param {string} path @param {FetchPriority} [priority] @param {boolean} [required] a missing file is an error, not an empty one
+ * @returns {Promise<string>} empty for a file that does not exist */
+async function readGz(path, priority, required = false) {
   /** @type {RequestInit & { priority?: FetchPriority }} */
   const init = priority ? { priority } : {}
   const response = await fetch(`/data/${path}`, init)
   // A missing file is answered with the app's own page, so that is what a miss looks like.
-  if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) return ''
+  if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) {
+    if (required) throw new Error(`Search data unavailable: ${path}`)
+    return ''
+  }
   if (!response.ok) throw new Error(`Search data unavailable: ${path}`)
   const bytes = new Uint8Array(await response.arrayBuffer())
   if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return new TextDecoder().decode(bytes)
@@ -50,7 +54,8 @@ const codeFile = once(bucket => readGz(`c/${bucket}.gz`))
 const charFile = once(bucket => readGz(`x/${bucket}.gz`))
 const wordFile = once(bucket => readGz(`m/${bucket}.gz`))
 const partFile = once(bucket => readGz(`p/${bucket}.gz`))
-const nestFile = once(bucket => readGz(`n/${bucket}.gz`))
+// Every bucket is written, so a missing one is unavailable data rather than a part with nothing nested.
+const nestFile = once(bucket => readGz(`n/${bucket}.gz`, undefined, true))
 const writingFile = once(bucket => readGz(`i/${bucket}.gz`))
 const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
