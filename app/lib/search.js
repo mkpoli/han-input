@@ -12,8 +12,9 @@ import { crossPairs, elementsOf, leavesOf, recombinations } from '../../src/reco
  * @typedef {{ kind: 'code' | 'scoped' | 'strokes' | 'point' | 'rcc' | 'pua' | 'arithmetic' | 'text' | 'part', text: string, method?: string, code?: string, value?: number, char?: string, chars?: string[] }} Clue
  * @typedef {{ text: string, chars: string[], exact: boolean }} Shape
  * @typedef {{ char: string, relation: string, source: string, group?: string }} VariantRow
- * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], elements: string[], recombined: Recombined[], contained: Recombined[], chars: string[] }} Answer
+ * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], chars: string[] }} Answer
  * @typedef {{ char: string, ids: string }} Recombined
+ * @typedef {{ elements: string[], recombined: Recombined[], contained: Recombined[] }} Recombination
  */
 
 /** @param {string} term @param {boolean} alone @returns {Clue} */
@@ -53,14 +54,13 @@ export async function answer(clue) {
   const rank = (/** @type {string} */ char) => rows.get(char)?.rank ?? 1e10
   for (const hit of [...found.hits, ...found.readings]) hit.chars.sort((a, b) => rank(a) - rank(b))
   for (const shape of [...found.shapes, ...found.partVariants, ...found.similarParts]) shape.chars.sort((a, b) => rank(a) - rank(b))
-  for (const list of [found.recombined, found.contained]) list.sort((a, b) => rank(a.char) - rank(b.char))
   return found
 }
 
 /** @param {Clue} clue @returns {Promise<Answer>} */
 async function lookUp(clue) {
   /** @type {Answer} */
-  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], elements: [], recombined: [], contained: [], chars: [] }
+  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], chars: [] }
   if (clue.kind === 'point') {
     if (clue.value !== undefined && clue.value <= 0x10FFFF) out.chars = [String.fromCodePoint(clue.value)]
     return out
@@ -130,7 +130,6 @@ async function lookUp(clue) {
       // Two or three parts in a row are also a way of writing a character; the run is shown beside
       // any code of the same spelling, since a method may use Han characters as its codes.
       out.shapes = await shapesOf(clue.text, variants)
-      ;({ elements: out.elements, recombined: out.recombined, contained: out.contained } = await recombine(chars, variants, new Set(out.shapes.flatMap(shape => shape.chars))))
     }
     out.meaning = await findMeaning(clue.text)
     return out
@@ -254,6 +253,22 @@ async function shapesOf(text, variants) {
   return runs.flatMap((run, at) => found[at].length ? [{ text: run, chars: found[at], exact: run === text }] : [])
 }
 
+/**
+ * The recombination of a clue of two or three Han characters, or null for any other clue. It takes
+ * several rounds of fetches, so the page asks for it after the rest of the answer is shown.
+ * @param {Clue} clue @param {Set<string>} shown characters other sections give
+ * @returns {Promise<Recombination | null>}
+ */
+export async function recombineClue(clue, shown) {
+  const chars = [...clue.text]
+  if (clue.kind !== 'text' || chars.length < 2 || chars.length > 3 || !chars.every(isHan)) return null
+  const [variants, rows] = await Promise.all([loadVariants(), loadChars()])
+  const found = await recombine(chars, variants, shown)
+  const rank = (/** @type {string} */ char) => rows.get(char)?.rank ?? 1e10
+  for (const list of [found.recombined, found.contained]) list.sort((a, b) => rank(a.char) - rank(b.char))
+  return found
+}
+
 /** Above this many elements, triples are not tried: twelve elements would make 1,320 of them. */
 const TRIPLE_ELEMENTS = 6
 
@@ -263,7 +278,7 @@ const TRIPLE_ELEMENTS = 6
  * `contained` those that hold two of them from different characters within two levels (搬, ⿰扌般).
  * Each run is also tried under the other spellings of its parts.
  * @param {string[]} chars @param {import('../../src/variants.js').Variants} variants @param {Set<string>} shown characters other sections give
- * @returns {Promise<{ elements: string[], recombined: Recombined[], contained: Recombined[] }>}
+ * @returns {Promise<Recombination>}
  */
 async function recombine(chars, variants, shown) {
   const notations = await Promise.all(chars.map(async char => (await descriptionsOf(char)).map(row => row.notation)))
