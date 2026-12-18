@@ -57,10 +57,11 @@ export function optionsOf(args) {
 /**
  * CI's verdict on a commit from its GitHub check runs: `success`, `failure`, `pending`, or
  * `missing` when the workflow has not reported yet.
- * @param {Array<{ name: string, status: string, conclusion: string | null }>} runs
+ * Only runs from GitHub Actions count, so another app's check of the same name cannot stand in.
+ * @param {Array<{ name: string, status: string, conclusion: string | null, app?: { slug?: string } | null }>} runs
  */
 export function ciVerdict(runs) {
-  const verify = runs.filter(run => run.name === CI_CHECK)
+  const verify = runs.filter(run => run.name === CI_CHECK && run.app?.slug === 'github-actions')
   if (!verify.length) return 'missing'
   if (verify.some(run => run.status !== 'completed')) return 'pending'
   return verify.every(run => run.conclusion === 'success') ? 'success' : 'failure'
@@ -71,8 +72,10 @@ async function checkRuns(commit) {
   const response = await fetch(`https://api.github.com/repos/${REPO}/commits/${commit}/check-runs?per_page=100`, {
     headers: { accept: 'application/vnd.github+json', 'user-agent': 'han-input-deploy' },
   }).catch(() => null)
+  // The unauthenticated limit will not lift within the wait, so a refusal comes at once.
+  if (response && [403, 429].includes(response.status)) return 'limited'
   if (!response?.ok) return null
-  const body = /** @type {{ check_runs: Array<{ name: string, status: string, conclusion: string | null }> }} */ (await response.json())
+  const body = /** @type {{ check_runs: Array<{ name: string, status: string, conclusion: string | null, app?: { slug?: string } | null }> }} */ (await response.json())
   return body.check_runs
 }
 
@@ -82,6 +85,7 @@ async function requireCi(commit) {
   let said = ''
   for (;;) {
     const runs = await checkRuns(commit)
+    if (runs === 'limited') { console.error('\ndeploy refused: the GitHub API rate limit is reached; rerun with --local-checks'); process.exit(1) }
     const verdict = runs ? ciVerdict(runs) : 'unreachable'
     if (verdict === 'success') { console.log(`
 CI ${CI_CHECK} passed for ${commit.slice(0, 9)}`); return }
@@ -291,7 +295,8 @@ if (import.meta.main) {
   if (problem) console.log(`not uploadable as it stands: ${problem}`)
 
   run('bun', ['install', '--frozen-lockfile'])
-  if (options.localChecks) {
+  // CI has not seen a dry run of unmerged or uncommitted work, so that is checked here.
+  if (options.localChecks || problem) {
     await runParallel([
       ['bun', ['run', 'test', '--timeout', '60000']],
       ['bun', ['run', 'check']],

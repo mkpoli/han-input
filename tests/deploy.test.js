@@ -25,13 +25,14 @@ test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refus
 })
 
 test('reads CI as passed only when every verify run on the commit succeeded', () => {
-  const run = (/** @type {string} */ status, /** @type {string | null} */ conclusion, name = 'verify') => ({ name, status, conclusion })
+  const run = (/** @type {string} */ status, /** @type {string | null} */ conclusion, name = 'verify', slug = 'github-actions') => ({ name, status, conclusion, app: { slug } })
   expect(ciVerdict([])).toBe('missing')
   expect(ciVerdict([run('completed', 'success', 'CodeRabbit')])).toBe('missing')
   expect(ciVerdict([run('in_progress', null)])).toBe('pending')
   expect(ciVerdict([run('completed', 'success')])).toBe('success')
   expect(ciVerdict([run('completed', 'success'), run('completed', 'failure')])).toBe('failure')
   expect(ciVerdict([run('completed', 'cancelled')])).toBe('failure')
+  expect(ciVerdict([run('completed', 'success', 'verify', 'other-app')])).toBe('missing')
 })
 
 test('refuses a staged data directory without methods, varieties, dictionary shards, or Small Seal cuts', () => {
