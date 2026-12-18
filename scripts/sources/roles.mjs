@@ -182,14 +182,10 @@ export function roleRow(fields, {char,semantic,phonetic,evidence,ids}) {
   const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
   const row = [char,semantic,phonetic,evidence,ids,language ?? (source ? primaryLanguages[source] : ''),value]
   if (language) {
-    const component = new Set(fields.get(evidence)?.get(phonetic)?.split(' '))
-    let match = value.split(' ').filter(code => component.has(code))
     // A Nôm pair can match regardless of case or through the Sino-Vietnamese reading.
-    if (!match.length && language === 'vi') {
-      const words = nomComponent(fields, evidence, phonetic)
-      match = value.split(' ').filter(code => words.has(code.normalize('NFC').toLowerCase()))
-    }
-    row.push(match.join(' '))
+    const vi = language === 'vi'
+    const component = vi ? nomComponent(fields, evidence, phonetic) : new Set(fields.get(evidence)?.get(phonetic)?.split(' '))
+    row.push(value.split(' ').filter(code => component.has(vi ? code.normalize('NFC').toLowerCase() : code)).join(' '))
   }
   return row
 }

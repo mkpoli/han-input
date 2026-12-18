@@ -161,9 +161,9 @@ describe('Unicode component roles', () => {
     // The Sino-Vietnamese reading of the sound part also counts.
     data = rs([['𠒷','10.7'],['先','10.4'],['信','9.7']])
     data.set('kVietnamese',new Map([['信','tín tin']]))
-    indexRoleReadings(data,'nom-standard',new Map([['𠒷',['tin']]]))
+    indexRoleReadings(data,'nom-standard',new Map([['𠒷',['tin','tín']],['信',['tin']]]))
     expect(pair(data,'𠒷','⿰先信')).toMatchObject({semantic:'先',phonetic:'信',evidence:'nom-standard'})
-    expect(roleRow(data,pair(data,'𠒷','⿰先信')).at(-1)).toBe('tin')
+    expect(roleRow(data,pair(data,'𠒷','⿰先信')).at(-1)).toBe('tin tín')
     // 𤮟 ngói: the matching part alone carries the radical, so 瓦 is the meaning.
     data = rs([['𤮟','98.13'],['瓦','98.0'],['塊','32.10']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𤮟',['ngói']],['瓦',['ngói']]]))
