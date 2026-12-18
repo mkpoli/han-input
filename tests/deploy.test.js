@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, optionsOf } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, optionsOf } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -12,15 +12,26 @@ test('uploads only merged main as it stands', () => {
   expect(deployProblem({ head: main, main, dirty: [' M src/strokes.js', '?? notes.txt'] })).toBe('the checkout has uncommitted changes:  M src/strokes.js, ?? notes.txt')
 })
 
-test('takes --dry-run, --rebuild-data, and --sync-data and refuses anything else', () => {
+test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refuses anything else', () => {
   expect(optionsOf([])).toEqual({ dry: false })
   expect(optionsOf(['--dry-run'])).toEqual({ dry: true })
   expect(optionsOf(['--rebuild-data'])).toEqual({ dry: false, rebuildData: true })
   expect(optionsOf(['--sync-data'])).toEqual({ dry: false, syncData: true })
   expect(optionsOf(['--dry-run', '--rebuild-data', '--sync-data'])).toEqual({ dry: true, rebuildData: true, syncData: true })
+  expect(optionsOf(['--local-checks'])).toEqual({ dry: false, localChecks: true })
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
   expect(optionsOf(['--dry-run', '--force'])).toEqual({ unknown: '--force' })
+})
+
+test('reads CI as passed only when every verify run on the commit succeeded', () => {
+  const run = (/** @type {string} */ status, /** @type {string | null} */ conclusion, name = 'verify') => ({ name, status, conclusion })
+  expect(ciVerdict([])).toBe('missing')
+  expect(ciVerdict([run('completed', 'success', 'CodeRabbit')])).toBe('missing')
+  expect(ciVerdict([run('in_progress', null)])).toBe('pending')
+  expect(ciVerdict([run('completed', 'success')])).toBe('success')
+  expect(ciVerdict([run('completed', 'success'), run('completed', 'failure')])).toBe('failure')
+  expect(ciVerdict([run('completed', 'cancelled')])).toBe('failure')
 })
 
 test('refuses a staged data directory without methods, varieties, dictionary shards, or Small Seal cuts', () => {
