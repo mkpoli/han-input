@@ -89,7 +89,7 @@ function walkFiles(dir, skip = new Set()) {
 export function dataInputDigest(root, cacheDir) {
   const hash = createHash('sha256')
   const repoFiles = [
-    ...['package.json', 'scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/lib.mjs', 'src/fold.js', 'src/role-source.js']
+    ...['package.json', 'scripts/build.mjs', 'scripts/build_readings.mjs', 'scripts/build_phonetic_candidates.mjs', 'scripts/lib.mjs', 'src/fold.js', 'src/role-source.js']
       .map(rel => join(root, rel))
       .filter(existsSync),
     ...walkFiles(join(root, 'scripts', 'sources')),
@@ -261,6 +261,7 @@ if (import.meta.main) {
     mkdirSync(DATA, { recursive: true })
     run('bun', ['scripts/build.mjs'])
     run('bun', ['scripts/build_readings.mjs'])
+    run('bun', ['scripts/build_phonetic_candidates.mjs'])
     const staging = `${cachedData}.tmp-${process.pid}`
     rmSync(staging, { recursive: true, force: true })
     linkOrCopyTree(DATA, staging)

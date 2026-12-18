@@ -50,6 +50,15 @@ let methods = null
 /** @returns {Promise<Method[]>} */
 export const loadMethods = () => (methods ??= fetch('/data/methods.json').then(response => response.json()))
 
+/** @typedef {[part:string, head:string, tradition:string, tier:'A'|'B'|'C', exact:number, toneless:number, partMembers:number, headMembers:number, shared:string]} PhoneticCandidate */
+/** @type {Promise<PhoneticCandidate[]> | undefined} */
+let phoneticCandidates
+/** Suggested phonetic merges from the data build, strongest first. */
+export const loadPhoneticCandidates = () => (phoneticCandidates ??= fetch('/data/phonetic-candidates.json').then(response => {
+  if (!response.ok || !(response.headers.get('content-type') ?? '').includes('json')) throw new Error('unavailable')
+  return response.json()
+}).catch(error => { phoneticCandidates = undefined; throw error }))
+
 const codeFile = once(bucket => readGz(`c/${bucket}.gz`))
 const charFile = once(bucket => readGz(`x/${bucket}.gz`))
 const wordFile = once(bucket => readGz(`m/${bucket}.gz`))
