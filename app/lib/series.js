@@ -1,5 +1,5 @@
 import { isHan } from '../../src/fold.js'
-import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
+import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions, seriesHead } from '../../src/role-source.js'
 import { loadSeriesTable } from './data.js'
 import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
@@ -21,7 +21,7 @@ export function seriesFilters(query) {
   const clues = splitRoleQuery(query)?.clues ?? []
   return {
     traditions:selected,
-    phonetic:clues.find(c => c.role === 'phonetic')?.part ?? '',
+    phonetic:seriesHead(clues.find(c => c.role === 'phonetic')?.part ?? ''),
     semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
     excludeTableInferences:flags.has('no-table-inference'),
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',

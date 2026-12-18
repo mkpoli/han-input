@@ -1,5 +1,5 @@
 import { isHan } from '../../src/fold.js'
-import { ROLE_SOURCE } from '../../src/role-source.js'
+import { ROLE_SOURCE, seriesHead } from '../../src/role-source.js'
 import { cleanIds } from './rcc.js'
 
 // The catalogue aligns roles and optional functions with its own ordered parts.
@@ -129,6 +129,10 @@ export function semanticReadingLayer(part, language, value, kunReadings) {
   return pattern?.test(value) ? 'semantic-reading' : ''
 }
 
+/** Merged phonetic components share the series of their head.
+ * @param {string | null} role @param {string} part */
+const head = (role, part) => role === 'phonetic' ? seriesHead(part) : part
+
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
@@ -143,10 +147,10 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
   for (const entry of entries) {
     const parts = entry.composition?.parts
     if (!parts || !clues.length) continue
-    const matches = clues.map(c => parts.filter(p => p.role === c.role && (!c.part || c.part === p.part)))
+    const matches = clues.map(c => parts.filter(p => p.role === c.role && (!c.part || head(c.role, c.part) === head(p.role, p.part))))
     if (matches.some(list => !list.length)) continue
-    for (const part of new Set(matches[0].map(p => p.part))) {
-      const inferred = matches[0].every(p => p.part !== part || p.inferred)
+    for (const part of new Set(matches[0].map(p => head(p.role, p.part)))) {
+      const inferred = matches[0].every(p => head(p.role, p.part) !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
       const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
@@ -218,7 +222,7 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
 export function unicodeCandidates(rows, clues) {
   const entries = []
   for (const row of rows) {
-    if (clues.some(c => c.role === 'symbol' || c.part && c.part !== row[c.role === 'semantic' ? 1 : 2])) continue
+    if (clues.some(c => c.role === 'symbol' || c.part && head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))) continue
     if (!row[0] || !isHan(row[0])) continue
     const char = row[0], composition = unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue

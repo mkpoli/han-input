@@ -168,6 +168,8 @@ Filters apply to members such as 𤑞. The link label describes the separate ana
 
 Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与 / 𭁈), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
 
+The series of 𪟽 is filed under 𠤕 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). No variant table used here links the two, so the pair is listed by hand in [`src/role-source.js`](../src/role-source.js); each member keeps the component its own description shows.
+
 ## Component roles
 
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92)

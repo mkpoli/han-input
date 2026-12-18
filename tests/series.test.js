@@ -453,4 +453,20 @@ describe('Japanese kun-reading phonetic series (ja-kun)', () => {
     expect(groups.find(g => g.part === '正').buckets[0].layer).toBe('semantic-reading')
     expect(groups.find(g => g.part === '食').buckets[0].layer).toBe('')
   })
+
+})
+
+test('files a merged phonetic component under its head', () => {
+  const merged = unicodeCandidates([
+    ['肄','聿','𠤕','kMandarin','⿰𠤕聿','cmn','yì'],
+    ['𩵿','魚','𪟽','nom-wiktionary','⿰魚𪟽','vi','ngờ','ngờ'],
+  ],[])
+  expect(seriesFilters('all 聲旁:𪟽').phonetic).toBe('𠤕')
+  for (const query of ['all', 'all 聲旁:𠤕', 'all 聲旁:𪟽']) {
+    const {series} = run(query, merged)
+    expect(series.map(group => [group.part, group.count])).toEqual([['𠤕',2]])
+  }
+  expect(unicodeCandidates([['𩵿','魚','𪟽','nom-wiktionary','⿰魚𪟽','vi','ngờ','ngờ']], [{role:'phonetic',part:'𠤕'}])).toHaveLength(1)
+  const members = run('all', merged).series[0].buckets.flatMap(bucket => [...bucket.members])
+  expect(new Map(members).get('𩵿').entry.composition.parts.find(p => p.role === 'phonetic').part).toBe('𪟽')
 })

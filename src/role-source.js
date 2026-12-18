@@ -23,6 +23,14 @@ export const readingLanguages = new Map(traditions.flatMap(key =>
   tables[key].map(id => /** @type {const} */ ([id, languages[key]]))
 ))
 
+// Phonetic components filed under another component's series. Each pair is an
+// editorial grouping; docs/materials.md cites the source.
+export const mergedPhonetics = new Map([['𪟽','𠤕']])
+
+/** The component a phonetic series is filed under.
+ * @param {string} part */
+export const seriesHead = part => mergedPhonetics.get(part) ?? part
+
 /** Two distinct Han components in a simple, non-overlapping description.
  * @param {string} ids */
 export function binaryParts(ids) {

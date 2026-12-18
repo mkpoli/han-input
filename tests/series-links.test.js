@@ -90,3 +90,13 @@ test('links attested variant phonetic components that have matching series membe
   expect(run('zhuang listed 聲旁:與', ['与','𭁈'])).toEqual([])
   expect(run('zhuang', ['罗'])).toEqual([])
 })
+
+test('counts members of a merged phonetic component in the link of its head', () => {
+  const rows = unicodeCandidates([
+    ['肄','聿','𠤕','kMandarin','⿰𠤕聿','cmn','yì'],
+    ['𩵿','魚','𪟽','nom-wiktionary','⿰魚𪟽','vi','ngờ','ngờ'],
+    ['𠤕','匕','矢','cns-zhuyin','⿱匕矢','cmn-Bopo','ㄧˊ'],
+  ],[])
+  const filters = seriesFilters('all 聲旁:𪟽')
+  expect(seriesLinks(rows, seriesEntries(rows,filters,{}), filters)).toEqual([{first:'矢',second:'𠤕',sourceId:'𠤕',inferred:true,count:2}])
+})
