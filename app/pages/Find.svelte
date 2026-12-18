@@ -9,7 +9,7 @@
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setPage, pageHref, link, go } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
-  import { answer, groupHits, intersect, partLevels, readQuery, tallyReadings } from '../lib/search.js'
+  import { answer, groupHits, intersect, partLevels, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
   import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
@@ -285,9 +285,21 @@
   const tallyChars = $derived(tally.map(([char]) => char))
   const variantChars = $derived(single ? single.variants.map(row => row.char) : [])
   const tallyNotes = $derived(new Map(tally.map(([char, count]) => [char, String(count)])))
-  const recombinedChars = $derived(single ? single.recombined.map(row => row.char) : [])
-  const recombinedNotes = $derived(new Map(single ? single.recombined.map(row => [row.char, row.ids]) : []))
-  const containedChars = $derived(single ? single.contained.map(row => row.char) : [])
+  let recombination = $state.raw(/** @type {import('../lib/search.js').Recombination | null} */ (null))
+  $effect(() => {
+    const item = single
+    recombination = null
+    if (!item) return
+    let active = true
+    recombineClue(item.clue, new Set(item.shapes.flatMap(shape => shape.chars)))
+      .then(found => { if (active) recombination = found })
+      .catch(() => {})
+    return () => { active = false }
+  })
+  const recombinedChars = $derived(recombination ? recombination.recombined.map(row => row.char) : [])
+  const recombinedNotes = $derived(new Map(recombination ? recombination.recombined.map(row => [row.char, row.ids]) : []))
+  const containedChars = $derived(recombination ? recombination.contained.map(row => row.char) : [])
+  const containedNotes = $derived(new Map(recombination ? recombination.contained.map(row => [row.char, row.ids]) : []))
   // The characters holding the query part, flat by default or grouped by how deep the part sits.
   let byLevel = $state(false)
   let nested = $state(/** @type {{ part: string, via: Map<string, string> } | null} */ (null))
@@ -299,7 +311,6 @@
     return () => { active = false }
   })
   const levels = $derived(single && byLevel && nested?.part === single.clue.text ? partLevels(single.parts, nested.via) : [])
-  const containedNotes = $derived(new Map(single ? single.contained.map(row => [row.char, row.ids]) : []))
   const varieties = $derived(single ? new Set(single.readings.map(hit => hit.n)).size : 0)
   const rccCode = $derived(single?.clue.kind === 'rcc' && single.clue.value ? single.clue.value : null)
   $effect(() => {
@@ -598,16 +609,16 @@
         <PaginatedTiles chars={shape.chars} label={title} />
       </section>
     {/each}
-    {#if single.recombined.length || single.contained.length}
+    {#if recombination && (recombination.recombined.length || recombination.contained.length)}
       <section class="ui-section">
-        <h2 class="ui-label">{t('find.recombined')} <span class="ui-count">{single.recombined.length}</span></h2>
-        <p class="clues">{#each single.elements as element (element)}<span class="clue">{element}</span>{/each}</p>
-        {#if single.recombined.length}<PaginatedTiles chars={recombinedChars} notes={recombinedNotes} label={t('find.recombined')} />{/if}
+        <h2 class="ui-label">{t('find.recombined')} <span class="ui-count">{recombination.recombined.length}</span></h2>
+        <p class="clues">{#each recombination.elements as element (element)}<span class="clue">{element}</span>{/each}</p>
+        {#if recombination.recombined.length}<PaginatedTiles chars={recombinedChars} notes={recombinedNotes} label={t('find.recombined')} />{/if}
       </section>
     {/if}
-    {#if single.contained.length}
+    {#if recombination?.contained.length}
       <section class="ui-section">
-        <h2 class="ui-label">{t('find.recombinedWithin')} <span class="ui-count">{single.contained.length}</span></h2>
+        <h2 class="ui-label">{t('find.recombinedWithin')} <span class="ui-count">{recombination.contained.length}</span></h2>
         <PaginatedTiles chars={containedChars} notes={containedNotes} label={t('find.recombinedWithin')} />
       </section>
     {/if}
