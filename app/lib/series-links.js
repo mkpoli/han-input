@@ -53,7 +53,7 @@ export function seriesLinks(source, entries, filters) {
 export function seriesVariantLinks(entries, filters, targets) {
   const focus = filters.phonetic
   if (!focus) return []
-  const allowed = new Set([...targets].filter(part => part && part !== focus))
+  const allowed = new Set([...targets].filter(part => part && seriesHead(part) !== focus))
   if (!allowed.size) return []
   const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && allowed.has(p.part)))
   if (!candidates.length) return []

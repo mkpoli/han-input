@@ -166,9 +166,9 @@ In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3
 The [reverse view for 連](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E9%80%A3) links back to 蓮.
 Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition.
 
-Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与 / 𭁈), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
+Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
 
-The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, and of 𱤽 under 歷 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). No variant table used here links these pairs, so they are listed by hand in [`src/role-source.js`](../src/role-source.js); each member keeps the component its own description shows.
+The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, of 𱤽 under 歷, of 𭁈 under 與, and of 𪜀 and 𱺵 under 羅 (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). No variant table used here links these pairs, so they are listed by hand in [`src/role-source.js`](../src/role-source.js); each member keeps the component its own description shows.
 
 ## Component roles
 

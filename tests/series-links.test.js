@@ -86,7 +86,7 @@ test('links attested variant phonetic components that have matching series membe
   }
   expect(run('zhuang 聲旁:羅', ['羅','罗','邏'])).toEqual([{part:'罗', count:2}])
   expect(run('zhuang 聲旁:羅 形旁:钅', ['罗'])).toEqual([{part:'罗', count:1}])
-  expect(run('zhuang 聲旁:與', ['与','𭁈'])).toEqual([{part:'𭁈', count:1}])
+  expect(run('zhuang 聲旁:與', ['与','𭁈'])).toEqual([])
   expect(run('zhuang listed 聲旁:與', ['与','𭁈'])).toEqual([])
   expect(run('zhuang', ['罗'])).toEqual([])
 })

@@ -471,7 +471,7 @@ test('files a merged phonetic component under its head', () => {
   expect(new Map(members).get('𩵿').entry.composition.parts.find(p => p.role === 'phonetic').part).toBe('𪟽')
 })
 
-test('files the 𱢒 and 𱤽 phonetic series under 曩 and 歷', () => {
+test('files the 𱢒, 𱤽, 𭁈, 𪜀 and 𱺵 phonetic series under their heads', () => {
   const merged = unicodeCandidates([
     ['㶞','氵','曩','kMandarin','⿰氵曩','cmn','nǎng'],
     ['𪱆','日','𱢒','nom-wiktionary','⿰日𱢒','vi','nắng','nắng'],
@@ -482,4 +482,12 @@ test('files the 𱢒 and 𱤽 phonetic series under 曩 and 歷', () => {
   expect(seriesFilters('all 聲旁:𱤽').phonetic).toBe('歷')
   expect(run('all', merged).series.map(group => [group.part, group.count]).sort()).toEqual([['曩',2],['歷',2]])
   expect(run('all 聲旁:𱤽', merged).series.map(group => [group.part, group.count])).toEqual([['歷',2]])
+  const luo = unicodeCandidates([
+    ['鑼','釒','羅','makemeahanzi','⿰釒羅','cmn','luó'],
+    ['𱺵','罒','𪜀','nom-wiktionary','⿱罒𪜀','vi','là','là'],
+    ['𪡔','口','𱺵','nom-wiktionary','⿰口𱺵','vi','là','là'],
+  ],[])
+  for (const query of ['all 聲旁:羅', 'all 聲旁:𪜀', 'all 聲旁:𱺵'])
+    expect(run(query, luo).series.map(group => [group.part, group.count])).toEqual([['羅',3]])
+  expect(seriesFilters('all 聲旁:𭁈').phonetic).toBe('與')
 })
