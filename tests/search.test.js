@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, readClue } from '../app/lib/search.js'
+import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, partLevels, readClue } from '../app/lib/search.js'
 
 describe('readClue', () => {
   test('reads a private-use code point as its slot, whatever scheme it belongs to', () => {
@@ -93,5 +93,23 @@ describe('groupPages', () => {
 
   test('has no page when there are no groups', () => {
     expect(groupPages([])).toEqual([])
+  })
+})
+
+describe('partLevels', () => {
+  test('groups by depth and notes the parts in between', () => {
+    const levels = partLevels(['黨', '儻', '𪓀', '默'], new Map([['儻', '黨'], ['𪓀', '儻']]))
+    expect(levels.map(group => [group.level, group.chars])).toEqual([[1, ['黨', '默']], [2, ['儻']], [3, ['𪓀']]])
+    expect(levels[1].notes.get('儻')).toBe('黨')
+    expect(levels[2].notes.get('𪓀')).toBe('儻›黨')
+    expect(levels[0].notes.size).toBe(0)
+  })
+  test('walks the whole chain when the list is filtered', () => {
+    const levels = partLevels(['𪓀'], new Map([['儻', '黨'], ['𪓀', '儻']]))
+    expect(levels).toEqual([{ level: 3, chars: ['𪓀'], notes: new Map([['𪓀', '儻›黨']]) }])
+  })
+  test('stops on a loop in the data', () => {
+    const levels = partLevels(['甲', '乙'], new Map([['甲', '乙'], ['乙', '甲']]))
+    expect(levels.flatMap(group => group.chars).sort()).toEqual(['乙', '甲'])
   })
 })

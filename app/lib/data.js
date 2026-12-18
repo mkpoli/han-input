@@ -1,6 +1,6 @@
 // The static files, each fetched once when first needed. Gzip is undone here, since the hosting
 // serves the .gz files as they are.
-import { charBucket, codeBucket, fold, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
+import { charBucket, codeBucket, fold, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { createVariantStore } from 'han-variants'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
@@ -11,13 +11,17 @@ import { hasHan, SIMPLIFIED } from '../../src/script.js'
 
 /** @typedef {'high' | 'low'} FetchPriority */
 
-/** @param {string} path @param {FetchPriority} [priority] @returns {Promise<string>} empty for a file that does not exist */
-async function readGz(path, priority) {
+/** @param {string} path @param {FetchPriority} [priority] @param {boolean} [required] a missing file is an error, not an empty one
+ * @returns {Promise<string>} empty for a file that does not exist */
+async function readGz(path, priority, required = false) {
   /** @type {RequestInit & { priority?: FetchPriority }} */
   const init = priority ? { priority } : {}
   const response = await fetch(`/data/${path}`, init)
   // A missing file is answered with the app's own page, so that is what a miss looks like.
-  if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) return ''
+  if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) {
+    if (required) throw new Error(`Search data unavailable: ${path}`)
+    return ''
+  }
   if (!response.ok) throw new Error(`Search data unavailable: ${path}`)
   const bytes = new Uint8Array(await response.arrayBuffer())
   if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return new TextDecoder().decode(bytes)
@@ -50,6 +54,8 @@ const codeFile = once(bucket => readGz(`c/${bucket}.gz`))
 const charFile = once(bucket => readGz(`x/${bucket}.gz`))
 const wordFile = once(bucket => readGz(`m/${bucket}.gz`))
 const partFile = once(bucket => readGz(`p/${bucket}.gz`))
+// Every bucket is written, so a missing one is unavailable data rather than a part with nothing nested.
+const nestFile = once(bucket => readGz(`n/${bucket}.gz`, undefined, true))
 const writingFile = once(bucket => readGz(`i/${bucket}.gz`))
 const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
@@ -143,11 +149,26 @@ export async function descriptionsOf(char) {
   return out
 }
 
-/** The characters written with a part. @param {string} part @returns {Promise<string[]>} */
+/** The characters written with a part, at any depth. @param {string} part @returns {Promise<string[]>} */
 export async function findPart(part) {
   const body = await partFile(partBucket(part))
   const row = body.split('\n').find(line => line.startsWith(`${part}\t`))
   return row ? [...row.split('\t')[1]] : []
+}
+
+/**
+ * For each character holding a part below the top, the direct part that holds it, as 儻 holds 黑
+ * through 黨. @param {string} part @returns {Promise<Map<string, string>>} */
+export async function nestedPart(part) {
+  const body = await nestFile(nestBucket(part))
+  const row = body.split('\n').find(line => line.startsWith(`${part}\t`))
+  /** @type {Map<string, string>} */
+  const via = new Map()
+  for (const run of row ? row.split('\t')[1].split(',') : []) {
+    const [holder, ...held] = [...run]
+    for (const char of held) via.set(char, holder)
+  }
+  return via
 }
 
 /**

@@ -9,8 +9,8 @@
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setPage, pageHref, link, go } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
-  import { answer, groupHits, intersect, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
-  import { loadMethods, loadRoleRows } from '../lib/data.js'
+  import { answer, groupHits, intersect, partLevels, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
+  import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
@@ -300,6 +300,17 @@
   const recombinedNotes = $derived(new Map(recombination ? recombination.recombined.map(row => [row.char, row.ids]) : []))
   const containedChars = $derived(recombination ? recombination.contained.map(row => row.char) : [])
   const containedNotes = $derived(new Map(recombination ? recombination.contained.map(row => [row.char, row.ids]) : []))
+  // The characters holding the query part, flat by default or grouped by how deep the part sits.
+  let byLevel = $state(false)
+  let nested = $state(/** @type {{ part: string, via: Map<string, string> } | null} */ (null))
+  $effect(() => {
+    const part = single?.parts.length ? single.clue.text : ''
+    if (!byLevel || !part || nested?.part === part) return
+    let active = true
+    nestedPart(part).then(via => { if (active) nested = { part, via } }).catch(() => { if (active) byLevel = false })
+    return () => { active = false }
+  })
+  const levels = $derived(single && byLevel && nested?.part === single.clue.text ? partLevels(single.parts, nested.via) : [])
   const varieties = $derived(single ? new Set(single.readings.map(hit => hit.n)).size : 0)
   const rccCode = $derived(single?.clue.kind === 'rcc' && single.clue.value ? single.clue.value : null)
   $effect(() => {
@@ -627,9 +638,22 @@
       </section>
     {/if}
     {#if single.parts.length}
+      {@const title = t('find.parts', { part: single.clue.text })}
       <section class="ui-section">
-        <h2 class="ui-label">{t('find.parts', { part: single.clue.text })} <span class="ui-count">{single.parts.length}</span></h2>
-        <PaginatedTiles chars={single.parts} label={t('find.parts', { part: single.clue.text })} />
+        <div class="ui-section-head">
+          <h2 class="ui-label">{title} <span class="ui-count">{single.parts.length}</span></h2>
+          {#if single.parts.length > 1}
+            <button class="ui-button level-toggle" data-size="sm" type="button" aria-pressed={byLevel} title={t('find.byLevelHint', { part: single.clue.text })} onclick={() => byLevel = !byLevel}>{t('find.byLevel')}</button>
+          {/if}
+        </div>
+        {#if levels.length}
+          {#each levels as group (group.level)}
+            <h3 class="ui-label">{t('find.level', { level: group.level })} <span class="ui-count">{group.chars.length}</span></h3>
+            <PaginatedTiles chars={group.chars} notes={group.notes} label={`${title} · ${t('find.level', { level: group.level })}`} />
+          {/each}
+        {:else}
+          <PaginatedTiles chars={single.parts} label={title} />
+        {/if}
       </section>
     {/if}
     {#each single.partVariants as group (group.text)}
@@ -663,6 +687,7 @@
   .browse-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
   .seg{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .browse-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
+  .level-toggle[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .rcc-fallback{margin:var(--ui-space-xs) 0 0}
   .rcc-search{display:inline-flex;align-items:baseline;gap:var(--ui-space-2xs);padding:4px var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);color:var(--ui-color-ink);font-size:var(--ui-text-sm);text-decoration:none;white-space:nowrap}
   .rcc-search:hover{background:var(--ui-color-surface-hover)}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { addDescription, alignDescriptions, partsOf, runsOf, writeOut } from '../scripts/sources/ids.mjs'
+import { addDescription, alignDescriptions, nestedRuns, partsOf, runsOf, writeOut } from '../scripts/sources/ids.mjs'
 
 /** @returns {Map<string, { text: string, notation: string, regions: string, sources: string[] }[]>} */
 const empty = () => new Map()
@@ -93,7 +93,29 @@ describe('parts', () => {
     addDescription(into, '森', '⿱木林', '⿱木林', 'G', 'babelstone')
     addDescription(into, '林', '⿰木木', '⿰木木', 'G', 'babelstone')
     const parts = partsOf(into)
-    expect(parts.get('木')).toEqual(['森', '林'])
-    expect(parts.get('林')).toEqual(['森'])
+    expect(parts.get('木')).toEqual([['森', ''], ['林', '']])
+    expect(parts.get('林')).toEqual([['森', '']])
+  })
+
+  test('names the direct part a nested character holds the part through', () => {
+    const into = empty()
+    addDescription(into, '黨', '⿱尚黑', '⿱尚黑', 'G', 'babelstone')
+    addDescription(into, '儻', '⿰亻黨', '⿰亻黨', 'G', 'babelstone')
+    addDescription(into, '𪒿', '⿰黑儻', '⿰黑儻', 'G', 'babelstone')
+    addDescription(into, '𪓀', '⿱艹儻', '⿱艹儻', 'G', 'babelstone')
+    const parts = partsOf(into)
+    expect(new Map(parts.get('黑'))).toEqual(new Map([['黨', ''], ['儻', '黨'], ['𪒿', ''], ['𪓀', '儻']]))
+    expect(nestedRuns(/** @type {[string, string][]} */ (parts.get('黑')))).toBe('黨儻,儻𪓀')
+  })
+
+  test('finds the shortest route through a cycle in the descriptions', () => {
+    const into = empty()
+    addDescription(into, '甲', '⿰乙木', '⿰乙木', 'G', 'babelstone')
+    addDescription(into, '乙', '⿰甲丙', '⿰甲丙', 'G', 'babelstone')
+    addDescription(into, '丙', '⿰丁丁', '⿰丁丁', 'G', 'babelstone')
+    addDescription(into, '丁', '⿰木木', '⿰木木', 'G', 'babelstone')
+    const parts = partsOf(into)
+    expect(new Map(parts.get('木'))).toEqual(new Map([['甲', ''], ['乙', '甲'], ['丙', '丁'], ['丁', '']]))
+    expect(parts.get('乙')?.map(([char]) => char)).toEqual(['甲'])
   })
 })
