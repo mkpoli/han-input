@@ -1,5 +1,6 @@
 import { isTableInference } from './series.js'
 import { roleGroups } from './roles.js'
+import { seriesHead } from '../../src/role-source.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
 /** @typedef {{first:string, second:string, inferred:boolean, sourceId:string|number, count:number}} SeriesLink */
@@ -19,7 +20,8 @@ export function seriesLinks(source, entries, filters) {
   for (const {id,mappedChar:second,composition} of source) {
     if (!second || !composition) continue
     if (filters.excludeTableInferences && isTableInference(composition)) continue
-    for (const {role,part:first,inferred} of composition.parts) {
+    for (const {role,part,inferred} of composition.parts) {
+      const first = seriesHead(part)
       if (role !== 'phonetic' || !first || second === first || (second !== focus && first !== focus)) continue
       let targets = edges.get(second)
       if (!targets) edges.set(second, targets = new Map())
