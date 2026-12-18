@@ -472,6 +472,7 @@
   "roles.fromNom": "依喃字讀音推定",
   "roles.fromBouyei": "依布依語讀音推定",
   "roles.listed": "明示",
+  "roles.curated": "編者分析",
   "roles.all": "全部",
   "roles.layer": "讀音層次",
   "roles.semanticReading": "訓讀",

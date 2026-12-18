@@ -6,6 +6,7 @@
   import { link, route, setQuery } from '../lib/route.svelte.js'
   import { seriesFilters, seriesQuery } from '../lib/series.js'
   import { roleSearch } from '../lib/roles.js'
+  import { CURATED, CURATED_DOCS } from '../lib/curated-roles.js'
 
   /** @type {{composition: import('../lib/roles.js').Composition, methods?:import('../lib/data.js').Method[], onmethod?:(event:MouseEvent, id:string)=>void}} */
   let { composition, methods = [], onmethod } = $props()
@@ -40,6 +41,8 @@
     <div class="ui-hint">
       {#if composition.evidence === ROLE_SOURCE.id}
         <a href={ROLE_SOURCE.url} target="_blank" rel="noreferrer">Make Me a Hanzi</a>
+      {:else if composition.evidence === CURATED}
+        <a href={CURATED_DOCS} target="_blank" rel="noreferrer">{t('roles.curated')}</a>
       {:else}
         Unihan
         <a href="https://www.unicode.org/reports/tr38/#kRSUnicode" target="_blank" rel="noreferrer">kRSUnicode</a> ·
