@@ -466,6 +466,7 @@ test('files a merged phonetic component under its head', () => {
     const {series} = run(query, merged)
     expect(series.map(group => [group.part, group.count])).toEqual([['𠤕',2]])
   }
+  expect(unicodeCandidates([['𩵿','魚','𪟽','nom-wiktionary','⿰魚𪟽','vi','ngờ','ngờ']], [{role:'phonetic',part:'𠤕'}])).toHaveLength(1)
   const members = run('all', merged).series[0].buckets.flatMap(bucket => [...bucket.members])
   expect(new Map(members).get('𩵿').entry.composition.parts.find(p => p.role === 'phonetic').part).toBe('𪟽')
 })

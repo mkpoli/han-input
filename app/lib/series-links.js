@@ -17,7 +17,8 @@ export function seriesLinks(source, entries, filters) {
   if (!focus) return []
   /** @type {Map<string,Map<string,{inferred:boolean,sourceId:string|number}>>} */
   const edges = new Map()
-  for (const {id,mappedChar:second,composition} of source) {
+  for (const {id,mappedChar,composition} of source) {
+    const second = seriesHead(mappedChar)
     if (!second || !composition) continue
     if (filters.excludeTableInferences && isTableInference(composition)) continue
     for (const {role,part,inferred} of composition.parts) {
@@ -30,7 +31,7 @@ export function seriesLinks(source, entries, filters) {
     }
   }
   if (!edges.size) return []
-  const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && edges.has(p.part)))
+  const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && edges.has(seriesHead(p.part))))
   /** @type {import('./roles.js').RoleClue[]} */
   const clues = [{role:'phonetic',part:''}]
   if (filters.semantic) clues.push({role:'semantic',part:filters.semantic})

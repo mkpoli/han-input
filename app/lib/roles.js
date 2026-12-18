@@ -222,7 +222,7 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
 export function unicodeCandidates(rows, clues) {
   const entries = []
   for (const row of rows) {
-    if (clues.some(c => c.role === 'symbol' || c.part && c.part !== row[c.role === 'semantic' ? 1 : 2])) continue
+    if (clues.some(c => c.role === 'symbol' || c.part && head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))) continue
     if (!row[0] || !isHan(row[0])) continue
     const char = row[0], composition = unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue
