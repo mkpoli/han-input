@@ -161,6 +161,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/phonetics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/phonetics"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/phonetics?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/phonetics?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/phonetics?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/phonetics?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/phonetics"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/series?lang=ja</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/series"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/series?lang=ja"/>
@@ -168,6 +178,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/series?lang=zh-Hant"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/series?lang=ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/series"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/phonetics?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/phonetics"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/phonetics?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/phonetics?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/phonetics?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/phonetics?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/phonetics"/>
     <priority>0.8</priority>
   </url>
   <url>
@@ -181,6 +201,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/phonetics?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/phonetics"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/phonetics?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/phonetics?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/phonetics?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/phonetics?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/phonetics"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/series?lang=zh-Hant</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/series"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/series?lang=ja"/>
@@ -191,6 +221,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/phonetics?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/phonetics"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/phonetics?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/phonetics?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/phonetics?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/phonetics?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/phonetics"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/series?lang=ko</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/series"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/series?lang=ja"/>
@@ -198,6 +238,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/series?lang=zh-Hant"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/series?lang=ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/series"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/phonetics?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/phonetics"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/phonetics?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/phonetics?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/phonetics?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/phonetics?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/phonetics"/>
     <priority>0.8</priority>
   </url>
   <url>

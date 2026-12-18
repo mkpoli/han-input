@@ -1,22 +1,22 @@
 <script>
-  import { untrack } from 'svelte'
   import { t, nameOf } from '../lib/i18n.svelte.js'
   import { follow, route, setQuery, link } from '../lib/route.svelte.js'
   import { choose, showRecord } from '../lib/ui.svelte.js'
-  import { loadHanVariants, loadMethods, loadRoleRows, loadVariants } from '../lib/data.js'
+  import { loadHanVariants, loadMethods, loadVariants } from '../lib/data.js'
+  import { SeriesSource } from '../lib/series-source.svelte.js'
+  import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import { characterVariants } from '../../src/variants.js'
   import { seriesVariantLinks } from '../lib/series-links.js'
-  import { loadRccDataset, rccEntryToProposal } from '../lib/rcc-data.js'
+  import { rccEntryToProposal } from '../lib/rcc-data.js'
   import { traditionLabel } from '../lib/role-labels.js'
-  import { unicodeCandidates } from '../lib/roles.js'
   import { loadGlyphs } from '../lib/fonts.js'
-  import { seriesEntries, seriesFilters, seriesQuery, specialPhonetics, tables, traditions, traditionReadings } from '../lib/series.js'
+  import { seriesEntries, seriesFilters, seriesQuery, specialPhonetics, tables, traditions } from '../lib/series.js'
   import SeriesLinks from '../ui/SeriesLinks.svelte'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
 
   /** @typedef {import('../lib/series.js').Filters} Filters */
   /** @typedef {import('../lib/roles.js').Entry} Entry */
-  const filters = $derived(seriesFilters(route.q))
+  const filters = $derived((mergeRules(), seriesFilters(route.q)))
   let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
   loadMethods().then(list => { methods = list }).catch(() => {})
   /** @param {string} id */
@@ -33,65 +33,18 @@
     if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
     return parts
   })
-  let unicode = $state.raw(/** @type {Entry[] | null} */ (null))
-  let catalogue = $state.raw(/** @type {import('../lib/rcc-data.js').RccDataset | null} */ (null))
-  let readings = $state.raw(/** @type {Partial<Record<import('../lib/series.js').Tradition,import('../lib/series.js').Readings>>} */ ({}))
-  let missing = $state.raw(/** @type {Partial<Record<import('../lib/series.js').Tradition,string[]>>} */ ({}))
-  let unicodeFailed = $state(false)
-  let catalogueFailed = $state(false)
-  let retry = $state(0)
-  // Keep in-flight table loads alive while a component filter changes.
-  const selection = $derived(filters.traditions.join(' '))
-  const useUnicode = $derived(filters.encoding !== 'unencoded')
-  const needKun = $derived(filters.traditions.includes('ja-kun'))
-  // Even an unencoded member can have an encoded phonetic component.
-  const needRoles = $derived(useUnicode || !!filters.phonetic)
-  $effect(() => {
-    void retry
-    if (untrack(() => catalogue)) return
-    let active = true
-    catalogueFailed = false
-    loadRccDataset().then(data => {
-      if (active) catalogue = data
-    }).catch(() => { if (active) catalogueFailed = true })
-    return () => { active = false }
-  })
-  $effect(() => {
-    void retry
-    if (!needRoles || untrack(() => unicode)) return
-    let active = true
-    unicodeFailed = false
-    loadRoleRows().then(rows => {
-      if (active) unicode = unicodeCandidates(rows, [])
-    }).catch(() => { if (active) unicodeFailed = true })
-    return () => { active = false }
-  })
-  $effect(() => {
-    void retry
-    if (!useUnicode && !needKun) return
-    let active = true
-    const selected = selection.split(' ')
-    for (const key of traditions) {
-      if (!selected.includes(key) || (!useUnicode && key !== 'ja-kun')) continue
-      if (untrack(() => readings[key] && !missing[key]?.length)) continue
-      traditionReadings(key).then(({index,missing:unavailable}) => {
-        if (!active) return
-        readings = {...readings,[key]:index}
-        missing = {...missing,[key]:unavailable}
-      })
-    }
-    return () => { active = false }
-  })
+  const data = new SeriesSource(() => filters)
+  $effect(followRules)
+  const readings = $derived(data.readings)
   const relevantFailures = $derived([
-    ...(catalogueFailed ? [t('rcc.name')] : []),
-    ...(needRoles && unicodeFailed ? ['Unicode'] : []),
-    ...filters.traditions.flatMap(key => (useUnicode || key === 'ja-kun') ? missing[key] ?? [] : []).map(methodName),
+    ...(data.catalogueFailed ? [t('rcc.name')] : []),
+    ...(data.needRoles && data.unicodeFailed ? ['Unicode'] : []),
+    ...data.missingTables.map(methodName),
   ])
-  const rolesLoading = $derived(needRoles && !unicode && !unicodeFailed)
-  const loading = $derived((!catalogue && !catalogueFailed) ||
-    (useUnicode && rolesLoading) || filters.traditions.some(key => (useUnicode || key === 'ja-kun') && !readings[key]))
-  const source = $derived([...(unicode ?? []), ...(catalogue?.entries.filter(e => e.composition?.parts.some(part => part.role === 'phonetic')) ?? [])])
-  const entries = $derived(seriesEntries(source, filters, readings))
+  const rolesLoading = $derived(data.rolesLoading)
+  const loading = $derived(data.loading)
+  const source = $derived(data.entries)
+  const entries = $derived((mergeRules(), seriesEntries(source, filters, readings)))
   const specialParts = $derived(specialPhonetics(entries, filters))
   let specialLimit = $state(12)
   const visibleSpecial = $derived.by(() => {
@@ -136,7 +89,7 @@
   /** @param {Entry} item */
   function select(item) {
     if (typeof item.id === 'string') return choose(item.mappedChar)
-    const original = catalogue?.byId.get(item.id)
+    const original = data.catalogue?.byId.get(item.id)
     if (!original) return
     const {record,document} = rccEntryToProposal(original)
     showRecord(record,document)
@@ -248,7 +201,7 @@
   </section>
   {#if relevantFailures.length}
     <div role="status" class="ui-hint">{relevantFailures.join(' · ')} · {t('charset.error')}
-      <button type="button" class="ui-button" data-size="sm" onclick={() => retry++}>{t('charset.retry')}</button>
+      <button type="button" class="ui-button" data-size="sm" onclick={() => data.retry++}>{t('charset.retry')}</button>
     </div>
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}

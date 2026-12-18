@@ -6,7 +6,8 @@ export const pdfLimit = 2 * 1024 * 1024
  * @typedef {{kind:'post', field:string, text:string, source:string, original?:string}} Post
  * @typedef {{kind:'dialect', key:string, sets:string[], readings:[string,string][], def:string, note:string, source:string}} Usage
  * @typedef {{kind:'hun', pdf?:number} & import('../app/lib/hun.js').Reading} Hun
- * @typedef {Post | Usage | Hun} Content
+ * @typedef {{kind:'merge', part:string, head:string, merge:boolean, source:string, note?:string}} Merge
+ * @typedef {Post | Usage | Hun | Merge} Content
  * @typedef {{id:string, rev:number, base:number, action:string, actor:string, time:number, data:Content, suggestion:number}} Revision
  * @typedef {{id:string, base:number, action:string, data?:Content, target?:number, removePdf?:boolean}} Change
  */
@@ -31,6 +32,10 @@ export function dialectKey(key) {
   }
   return slots === 0
 }
+
+/** The record id of a decision on filing one phonetic component under another.
+ * @param {string} part @param {string} head */
+export const mergeId = (part, head) => 'merge-' + [part, head].map(char => (char.codePointAt(0) ?? 0).toString(16)).join('-')
 
 /** @param {Revision[]} existing @param {Revision[]} incoming */
 export function mergeHistory(existing, incoming) {

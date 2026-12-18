@@ -5,6 +5,7 @@
   import { hideSheet } from '../lib/ui.svelte.js'
   import { link, route, setQuery } from '../lib/route.svelte.js'
   import { seriesFilters, seriesQuery } from '../lib/series.js'
+  import { mergeRules } from '../lib/merge-rules.svelte.js'
   import { roleSearch } from '../lib/roles.js'
   import { CURATED, CURATED_DOCS } from '../lib/curated-roles.js'
 
@@ -26,7 +27,7 @@
       {#each composition.parts as p}
         {#if p.role}
           {@const series = route.page === 'series' && p.role !== 'symbol'}
-          {@const q = series ? seriesQuery({...seriesFilters(route.q), [p.role]:p.part}) : roleSearch(p.role, p.part, i18n.locale)}
+          {@const q = series ? (mergeRules(), seriesQuery({...seriesFilters(route.q), [p.role]:p.part})) : roleSearch(p.role, p.part, i18n.locale)}
           <a href={link(series ? 'series' : '', {q, set:route.page ? '' : route.set})} onclick={event => follow(event,q,series)} class:tentative={p.inferred}>
             <b lang="und-Hani">{p.part}</b>
             <span>{componentLabel(p.role)}{#if p.inferred} · {t('roles.inferred')}{/if}</span>

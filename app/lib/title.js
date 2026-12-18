@@ -6,6 +6,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   methods: ['methods.title', 'methods.seo'],
   readings: ['readings.title', 'readings.seo'],
   series: ['roles.series', 'series.seo'],
+  phonetics: ['phonetics.title', 'phonetics.seo'],
   rhymes: ['rhymes.title', 'rhymes.seo'],
   dictionaries: ['dictionaries.title', 'dictionaries.seo'],
   traditions: ['traditions.title', 'traditions.proposalNote'],
