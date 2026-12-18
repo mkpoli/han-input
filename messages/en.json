@@ -83,6 +83,7 @@
   "find.structure": "Written as {parts}",
   "find.structureVariant": "Also written as {parts}",
   "find.structureNote": "Sources spell this sequence in more than one way.",
+  "find.recombined": "Recombined parts",
   "find.sameCharacter": "Variants",
   "find.sameCharacterNote": "Variants IWDS records, and code points Unicode maps to this character.",
   "find.variantOf": "Also written with {part}",
