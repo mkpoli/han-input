@@ -55,6 +55,7 @@ describe('alignment', () => {
     expect(bestAlignment(['⿸厂元'], ['⿸厂&CDP-8BC4;', '⿸厂⿱白小'], spellings)?.fullIds).toBe('⿸厂⿱白小')
     expect(bestAlignment(['⿰原页'], ['⿸原心'], spellings)?.kind).toBe('whole')
     expect(bestAlignment(['⿰马介'], [], spellings)).toBeNull()
+    expect(bestAlignment(['⿰リ帚'], ['⿰{49}帚', '⿰{49}𫜹'], spellings)).toBeNull()
   })
 })
 
@@ -65,7 +66,7 @@ describe('rows', () => {
     entry(3, '⿸厂丶', ['abbreviation'], [{ char: '歷', kind: 'variant' }, { char: '厂', kind: 'homograph' }]),
     entry(4, '⿰马念', ['simplified-cn'], [{ char: '验', kind: 'variant' }]),
     entry(5, '⿰木木', ['nom'], [{ char: '林', kind: 'variant' }]),
-    entry(6, '⿱一介', ['ryakuji', '日本'], [{ char: '?', kind: 'simplified' }]),
+    entry(6, '⿱一介', ['ryakuji', '日本'], [{ char: '?', kind: 'simplified' }, { char: '⿰齒夬', kind: 'variant' }, { char: '?', kind: 'variant' }]),
   ]
   const descriptions = new Map([['验', ['⿰马佥']], ['归', ['⿰{49}𫜹']], ['歷', ['⿸厤止']]])
   const rows = abbreviationRows(entries, descriptions, spellings)
@@ -73,6 +74,7 @@ describe('rows', () => {
   test('abbreviations only, with the characters they stand for', () => {
     expect(rows.map(row => row.entry.id)).toEqual([1, 2, 3, 4, 6])
     expect(rows[2].targets.map(item => item.char)).toEqual(['歷'])
+    expect(rows[4].targets.map(item => item.char)).toEqual(['?'])
     expect(rows[4].targets[0].alignment).toBeNull()
   })
   test('regions named or implied, in the compendium order', () => {

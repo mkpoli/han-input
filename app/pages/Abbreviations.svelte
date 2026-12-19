@@ -9,7 +9,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import {
     NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows,
-    correspondences, filterRows, parseSpellings, targetsOf,
+    correspondences, filterRows, parseSpellings, samePart, targetsOf,
   } from '../lib/abbreviations.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import Pager from '../ui/Pager.svelte'
@@ -54,7 +54,7 @@
   const offered = $derived(rows ? correspondences(filterRows(rows, {...filters, part: ''}, spellings), spellings, filters.part) : {parts: [], full: []})
   const visibleParts = $derived.by(() => {
     const slice = offered.parts.slice(0, partLimit)
-    const active = filters.part && !slice.some(item => item.part === filters.part) && offered.parts.find(item => item.part === filters.part)
+    const active = filters.part && !slice.some(item => pressed(item.part)) && offered.parts.find(item => pressed(item.part))
     return active ? [active, ...slice] : slice
   })
   const regionCounts = $derived.by(() => {
@@ -74,6 +74,10 @@
   function update(change, push = true) {
     setQuery(abbreviationQuery({...filters, ...change}), {push})
   }
+  /** @param {string} part */
+  const pressed = part => !!filters.part && samePart(part, filters.part, spellings)
+  /** A part never holds a colon, which would read as a filter. @param {string} value */
+  const typed = value => value.replace(/[\s:：]+/gu, '')
   /** @param {string} part */
   const partHref = part => link('abbreviations', {q: abbreviationQuery({...filters, part}), c: route.c})
   /** A part that one character writes is shown as text; a description is drawn. @param {string} part */
@@ -119,16 +123,16 @@
     </div>
     <label class="search"><span class="ui-label">{t('abbreviations.part')}</span>
       <input class="ui-input" data-primary type="search" placeholder={t('roles.all')} spellcheck="false" autocapitalize="off" autocomplete="off" value={filters.part}
-        oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) update({part: event.currentTarget.value.replace(/\s+/gu, '')}, false) }}
-        oncompositionend={event => update({part: event.currentTarget.value.replace(/\s+/gu, '')}, false)} />
+        oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) update({part: typed(event.currentTarget.value)}, false) }}
+        oncompositionend={event => update({part: typed(event.currentTarget.value)}, false)} />
     </label>
     {#if offered.parts.length}
       <div class="row" role="group" aria-label={t('abbreviations.parts')}>
         <span class="ui-label">{t('abbreviations.parts')}</span>
         <div class="ui-chip-row">
           {#each visibleParts as item (item.part)}
-            <button type="button" class="ui-chip" aria-pressed={filters.part === item.part}
-              onclick={() => update({part: filters.part === item.part ? '' : item.part})}>
+            <button type="button" class="ui-chip" aria-pressed={pressed(item.part)}
+              onclick={() => update({part: pressed(item.part) ? '' : item.part})}>
               {@render part(item.part)} <span class="ui-count">{item.count}</span>
             </button>
           {/each}

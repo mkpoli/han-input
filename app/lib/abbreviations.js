@@ -25,6 +25,7 @@ const TERNARY = new Set(['⿲', '⿳'])
 const UNARY = new Set(['⿾', '⿿'])
 const OPERATOR = /^[\u2FF0-\u2FFF\u31EF]$/u
 const VARIATION = /^[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]$/u
+const VARIATION_ANY = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu
 
 /** @typedef {string | { op: string, parts: Node[] }} Node */
 /** @typedef {{ abbr: string, full: string }} Pair */
@@ -119,14 +120,16 @@ export function alignIds(abbrIds, fullIds, spellings) {
 /** @param {Alignment} item */
 const cost = item => item.kind === 'whole' ? Infinity : item.pairs.reduce((sum, pair) => sum + size(/** @type {Node} */ (parseIds(pair.full))), 0)
 
-/** The closest alignment among every pair of descriptions. @param {string[]} abbrIds @param {string[]} fullIds @param {Spellings} spellings */
+/** The closest alignment among every pair of descriptions; none when a description of the
+ * character spells the abbreviation exactly. @param {string[]} abbrIds @param {string[]} fullIds @param {Spellings} spellings */
 export function bestAlignment(abbrIds, fullIds, spellings) {
   /** @type {Alignment | null} */
   let best = null
   for (const a of abbrIds) {
     for (const b of fullIds) {
       const item = alignIds(a, b, spellings)
-      if (item && item.kind !== 'same' && (!best || cost(item) < cost(best))) best = item
+      if (item?.kind === 'same') return null
+      if (item && (!best || cost(item) < cost(best))) best = item
     }
   }
   return best
@@ -175,9 +178,11 @@ export function abbreviationEntries(entries) {
   return entries.filter(entry => entry.tags.some(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag))))
 }
 
-/** The characters a record stands for. @param {import('./rcc-data.js').RccEntry} entry */
+/** The characters a record stands for, once each: a relation to a description or a record code is left out.
+ * @param {import('./rcc-data.js').RccEntry} entry */
 export function targetsOf(entry) {
-  return entry.relations.filter(item => TARGET_KINDS.has(item.kind) && item.char !== entry.mappedChar)
+  const kept = entry.relations.filter(item => TARGET_KINDS.has(item.kind) && item.char !== entry.mappedChar && [...item.char.replace(VARIATION_ANY, '')].length === 1)
+  return kept.filter((item, at) => kept.findIndex(other => other.char === item.char) === at)
 }
 
 /**
@@ -211,6 +216,9 @@ export function abbreviationFilters(q) {
 export function abbreviationQuery(filters) {
   return [filters.part, filters.region && `region:${filters.region}`, filters.kind !== 'all' && `kind:${filters.kind}`].filter(Boolean).join(' ')
 }
+
+/** Whether two spellings name one part. @param {string} a @param {string} b @param {Spellings} spellings */
+export const samePart = (a, b, spellings) => key(parseIds(a) ?? a, spellings) === key(parseIds(b) ?? b, spellings)
 
 /** Every part a description holds, at any depth, by key. @param {string} ids @param {Spellings} spellings */
 function partKeys(ids, spellings) {
