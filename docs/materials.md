@@ -181,6 +181,8 @@ The 略字 page (`/abbreviations`) lists the [Rare Character Compendium](https:/
 
 The corresponding parts (リ for 𠂤) are an editorial inference. The page compares each record's description with the descriptions of its character from [BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT), CHISE and zi.tools, and reads off the parts that differ under a shared layout. Spellings of one form, such as リ, `{49}` and `⿰丶丿`, are matched through the confirmed spellings in the [IDS Workshop's table of unencoded forms](https://ids.mkpo.li/unencoded) (`ids-input` `data/custom-forms.tsv`). A form that shares no part with its character counts as abbreviated whole. The compendium's relations are not always directional, so a correspondence can pair a part with a longer form of itself.
 
+Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
+
 ## Curated analyses
 
 Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses that the reading tables cannot infer. Each is labelled as an editorial inference and replaces any built analysis of the same character.

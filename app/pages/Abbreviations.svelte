@@ -11,11 +11,17 @@
     NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows,
     correspondences, filterRows, parseSpellings, samePart, targetsOf,
   } from '../lib/abbreviations.js'
+  import { generalPairs, rowEdits } from '../lib/abbreviation-edits.js'
+  import { account, loadAccount, signInHref } from '../lib/account.svelte.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import Pager from '../ui/Pager.svelte'
+  import AbbreviationEditor from '../ui/AbbreviationEditor.svelte'
 
   /** @typedef {import('../lib/abbreviations.js').Filters} Filters */
   /** @typedef {import('../lib/abbreviations.js').Row} Row */
+  /** @typedef {import('../lib/abbreviations.js').Pair} Pair */
+  /** @typedef {import('../lib/abbreviation-edits.js').Edit} Edit */
+  /** @typedef {import('../lib/abbreviation-edits.js').Draft} Draft */
   const PAGE_SIZE = 60
   const kinds = /** @type {const} */ (['all', 'component', 'whole'])
 
@@ -28,6 +34,40 @@
   let retry = $state(0)
   let page = $state(1)
   let partLimit = $state(24)
+  let edits = $state.raw(/** @type {Edit[]} */ ([]))
+  let editing = $state(false)
+  let draft = $state(/** @type {Draft | null} */ (null))
+
+  loadAccount()
+  $effect(() => {
+    let active = true
+    fetch('/api/abbreviations/edits').then(response => response.ok ? response.json() : null)
+      .then(body => { if (active && Array.isArray(body?.edits)) edits = body.edits }).catch(() => {})
+    return () => { active = false }
+  })
+  /** @param {Response} response */
+  const failure = response => new Error(t(response.status === 401 ? 'abbreviations.signedOut' : response.status === 409 ? 'abbreviations.exists'
+    : response.status === 429 ? 'wiki.limited' : response.status === 400 ? 'abbreviations.invalid' : 'abbreviations.failed'))
+  /** @param {Draft} next */
+  async function save(next) {
+    const response = await fetch('/api/abbreviations/edits', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(next) })
+      .catch(() => null)
+    if (!response?.ok) throw response ? failure(response) : new Error(t('abbreviations.failed'))
+    const stored = /** @type {Edit} */ (await response.json())
+    edits = [...edits, stored]
+  }
+  /** @param {Edit} edit */
+  async function withdraw(edit) {
+    const response = await fetch(`/api/abbreviations/edits?id=${edit.id}`, { method: 'DELETE' }).catch(() => null)
+    if (response?.ok || response?.status === 404) edits = edits.filter(other => other.id !== edit.id)
+  }
+  /** @param {Partial<Draft> & { action: Draft['action'] }} start */
+  const open = start => { draft = { abbr: '', full: '', record: '', source: '', note: '', ...start } }
+  /** @param {Edit | null} edit */
+  const mine = edit => !!edit?.mine && !!account.person
+  /** @param {Edit} edit */
+  const credit = edit => [edit.name || t('account.unnamed'), edit.source, edit.note].filter(Boolean).join(' · ')
+  const same = (/** @type {string} */ a, /** @type {string} */ b) => samePart(a, b, spellings)
 
   $effect(() => {
     void retry
@@ -53,6 +93,7 @@
   })
 
   const shown = $derived(rows ? filterRows(rows, filters, spellings) : [])
+  const general = $derived(filters.part ? generalPairs(edits, same, filters.part) : [])
   const pages = $derived(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)))
   const visible = $derived(shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE))
   $effect(() => { void route.q; page = 1; partLimit = 24 })
@@ -92,6 +133,19 @@
   const regionLabel = id => t(id === NO_REGION ? 'abbreviations.noRegion' : `abbreviations.region.${id}`)
 </script>
 
+{#snippet withdrawButton(/** @type {Edit} */ edit)}
+  <button type="button" class="mini" aria-label={t('abbreviations.withdraw')} title={t('abbreviations.withdraw')} onclick={() => withdraw(edit)}>↺</button>
+{/snippet}
+
+{#snippet derivedPair(/** @type {Row} */ row, /** @type {Pair} */ pair, /** @type {ReturnType<typeof rowEdits>} */ said)}
+  {@const removal = said.removal(pair)}
+  <span class="pair" class:struck={!!removal} title={removal ? credit(removal) : t('abbreviations.derived')}>{@render part(pair.abbr)}<span aria-hidden="true">＝</span>{@render part(pair.full)}
+    {#if editing && removal && mine(removal)}{@render withdrawButton(removal)}
+    {:else if editing && !removal}<button type="button" class="mini" aria-label={t('abbreviations.action.remove')} title={t('abbreviations.action.remove')}
+      onclick={() => open({ action: 'remove', abbr: pair.abbr, full: pair.full, record: row.entry.code })}>✕</button>{/if}
+  </span>
+{/snippet}
+
 {#snippet part(/** @type {string} */ text)}
   {#if plain(text)}<span class="ui-script" lang="und-Hani">{text}</span>{:else}<span class="drawn" title={text}><RccGlyph ids={text} size="sm" /></span>{/if}
 {/snippet}
@@ -101,6 +155,11 @@
     <div class="wiki-heading">
       <h1 class="ui-page-title">{t('nav.abbreviations')}</h1>
       <button type="button" class="ui-button" data-size="sm" disabled={!route.q} onclick={() => setQuery('', {push: true})}>{t('series.reset')}</button>
+      {#if account.person}
+        <button type="button" class="ui-button" data-size="sm" aria-pressed={editing} onclick={() => { editing = !editing }}>✎ {t('wiki.edit')}</button>
+      {:else if account.offered}
+        <a class="ui-button" data-size="sm" href={signInHref()}>✎ {t('wiki.edit')}</a>
+      {/if}
     </div>
   </header>
   <section class="controls" aria-label={t('abbreviations.seo')}>
@@ -148,7 +207,7 @@
         </div>
       </div>
     {/if}
-    {#if offered.full.length}
+    {#if offered.full.length || general.length || (editing && filters.part)}
       <div class="row" role="group" aria-label={t('abbreviations.fullParts')}>
         <span class="ui-label">{t('abbreviations.fullParts')}</span>
         <div class="ui-chip-row">
@@ -157,6 +216,16 @@
               {@render part(item.part)} <span class="ui-count">{item.count}</span>
             </a>
           {/each}
+          {#each general as edit (edit.id)}
+            {@const other = edit.full}
+            <span class="manual-chip" title={credit(edit)}>
+              <a class="ui-chip" data-manual href={partHref(other)} onclick={event => follow(event, () => update({part: other}))}>{@render part(other)}</a>
+              {#if editing && mine(edit)}{@render withdrawButton(edit)}{/if}
+            </span>
+          {/each}
+          {#if editing && filters.part}
+            <button type="button" class="ui-button" data-size="sm" onclick={() => open({ action: 'add', abbr: filters.part })}>＋ {t('abbreviations.action.add')}</button>
+          {/if}
         </div>
       </div>
     {/if}
@@ -189,7 +258,8 @@
     <p class="ui-hint total">{t('abbreviations.count', {count: shown.length})}</p>
     <ul class="list">
       {#each visible as row (row.entry.id)}
-        <li class="item">
+        {@const said = rowEdits(row, edits, same)}
+        <li class="item" class:excluded={!!said.excluded}>
           <a class="ui-tile tile" href={rccEntryUrl(row.entry.id, i18n.locale)} target="_blank" rel="noopener noreferrer" title={t('rcc.entryLabel', {code: row.entry.code})}>
             <span class="glyph-box"><RccGlyph ids={row.entry.ids} mappedChar={row.entry.mappedChar} /></span>
             <span class="ui-tile-note ui-mono">{row.entry.code}<span aria-hidden="true">↗</span></span>
@@ -202,10 +272,8 @@
                   <span class="ui-script" lang="und-Hani">{item.char}</span>
                 </button>
                 {#if item.alignment?.kind === 'component'}
-                  <span class="pairs" title={t('abbreviations.derived')}>
-                    {#each item.alignment.pairs as pair}
-                      <span class="pair">{@render part(pair.abbr)}<span aria-hidden="true">＝</span>{@render part(pair.full)}</span>
-                    {/each}
+                  <span class="pairs">
+                    {#each item.alignment.pairs as pair}{@render derivedPair(row, pair, said)}{/each}
                   </span>
                 {:else if item.alignment?.kind === 'whole'}
                   <span class="tag" title={t('abbreviations.derived')}>{t('abbreviations.whole')}</span>
@@ -214,9 +282,33 @@
             {:else}
               <span class="ui-hint">{row.entry.description ?? t('abbreviations.noTarget')}</span>
             {/each}
+            {#if said.added.length}
+              <span class="pairs">
+                {#each said.added as edit (edit.id)}
+                  {@const removal = said.removal(edit)}
+                  <span class="pair" data-manual class:struck={!!removal} title={credit(removal ?? edit)}>{@render part(edit.abbr)}<span aria-hidden="true">＝</span>{@render part(edit.full)}
+                    {#if editing && mine(edit)}{@render withdrawButton(edit)}{/if}
+                  </span>
+                {/each}
+              </span>
+            {/if}
           </div>
           <div class="regions">
+            {#if said.excluded}
+              <span class="tag" data-manual title={credit(said.excluded)}>{t('abbreviations.excluded')}</span>
+              {#if editing && mine(said.excluded)}{@render withdrawButton(said.excluded)}{/if}
+            {/if}
             {#each row.regions as id}<span class="tag">{regionLabel(id)}</span>{/each}
+            {#if editing}
+              <span class="actions">
+                <button type="button" class="mini" aria-label={t('abbreviations.action.add')} title={t('abbreviations.action.add')}
+                  onclick={() => open({ action: 'add', record: row.entry.code })}>＋</button>
+                {#if !said.excluded}
+                  <button type="button" class="mini" aria-label={t('abbreviations.action.exclude')} title={t('abbreviations.action.exclude')}
+                    onclick={() => open({ action: 'exclude', record: row.entry.code })}>⊘</button>
+                {/if}
+              </span>
+            {/if}
           </div>
         </li>
       {/each}
@@ -225,6 +317,8 @@
   {/if}
   {/if}
 </div>
+
+{#if draft}<AbbreviationEditor {draft} {save} close={() => { draft = null }} />{/if}
 
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
@@ -249,6 +343,14 @@
   .pairs{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
   .pair{display:inline-flex;align-items:center;gap:2px;padding:0 var(--ui-space-2xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);font-size:1.05rem}
   .tag{justify-self:start;padding:0 var(--ui-space-xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
-  .regions{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs);align-self:end}
+  .regions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs);align-self:end}
+  [data-manual]{border-style:dashed;border-color:var(--ui-color-accent)}
+  .struck{opacity:.55;text-decoration:line-through}
+  .excluded{opacity:.6}
+  .excluded .tile{filter:grayscale(1)}
+  .manual-chip{display:inline-flex;align-items:center;gap:2px}
+  .actions{display:inline-flex;gap:2px;margin-inline-start:auto}
+  .mini{display:inline-grid;place-items:center;inline-size:1.25rem;block-size:1.25rem;padding:0;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:none;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs);cursor:pointer}
+  .mini:hover,.mini:focus-visible{border-color:var(--ui-color-border);color:var(--ui-color-ink);background:var(--ui-color-accent-soft)}
   @media(max-width:650px){.row{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
 </style>

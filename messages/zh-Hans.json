@@ -943,5 +943,16 @@
   "account.label": "账户",
   "account.signIn": "登录",
   "account.signOut": "退出登录",
-  "account.unnamed": "未命名"
+  "account.unnamed": "未命名",
+  "abbreviations.action.add": "添加对应",
+  "abbreviations.action.remove": "移除对应",
+  "abbreviations.action.exclude": "非略字",
+  "abbreviations.excluded": "非略字",
+  "abbreviations.abbr": "略字部件",
+  "abbreviations.full": "正字部件",
+  "abbreviations.withdraw": "撤回",
+  "abbreviations.invalid": "请检查两个部件及来源。",
+  "abbreviations.exists": "已有相同记录。",
+  "abbreviations.signedOut": "登录已失效，请重新登录。",
+  "abbreviations.failed": "未能保存，请重试。"
 }

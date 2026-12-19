@@ -943,5 +943,16 @@
   "account.label": "Account",
   "account.signIn": "Sign in",
   "account.signOut": "Sign out",
-  "account.unnamed": "Unnamed"
+  "account.unnamed": "Unnamed",
+  "abbreviations.action.add": "Add correspondence",
+  "abbreviations.action.remove": "Strike correspondence",
+  "abbreviations.action.exclude": "Not an abbreviation",
+  "abbreviations.excluded": "Not an abbreviation",
+  "abbreviations.abbr": "Abbreviated part",
+  "abbreviations.full": "Full part",
+  "abbreviations.withdraw": "Withdraw",
+  "abbreviations.invalid": "Check both parts and the source.",
+  "abbreviations.exists": "This is already recorded.",
+  "abbreviations.signedOut": "Signed out. Sign in again.",
+  "abbreviations.failed": "Couldn’t save. Try again."
 }
