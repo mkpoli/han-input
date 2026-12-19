@@ -948,5 +948,16 @@
   "account.label": "帳戶",
   "account.signIn": "登入",
   "account.signOut": "登出",
-  "account.unnamed": "未命名"
+  "account.unnamed": "未命名",
+  "abbreviations.action.add": "新增對應",
+  "abbreviations.action.remove": "移除對應",
+  "abbreviations.action.exclude": "非略字",
+  "abbreviations.excluded": "非略字",
+  "abbreviations.abbr": "略字部件",
+  "abbreviations.full": "正字部件",
+  "abbreviations.withdraw": "撤回",
+  "abbreviations.invalid": "請檢查兩個部件及來源。",
+  "abbreviations.exists": "已有相同記錄。",
+  "abbreviations.signedOut": "登入已失效，請重新登入。",
+  "abbreviations.failed": "未能儲存，請重試。"
 }

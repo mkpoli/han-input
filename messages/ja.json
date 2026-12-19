@@ -948,5 +948,16 @@
   "account.label": "アカウント",
   "account.signIn": "ログイン",
   "account.signOut": "ログアウト",
-  "account.unnamed": "名前なし"
+  "account.unnamed": "名前なし",
+  "abbreviations.action.add": "対応を追加",
+  "abbreviations.action.remove": "対応を外す",
+  "abbreviations.action.exclude": "略字ではない",
+  "abbreviations.excluded": "略字ではない",
+  "abbreviations.abbr": "略字部品",
+  "abbreviations.full": "正字部品",
+  "abbreviations.withdraw": "取り下げ",
+  "abbreviations.invalid": "両方の部品と出典を確認してください。",
+  "abbreviations.exists": "すでに記録されています。",
+  "abbreviations.signedOut": "ログインが切れました。再度ログインしてください。",
+  "abbreviations.failed": "保存できませんでした。もう一度お試しください。"
 }

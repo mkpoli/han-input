@@ -948,5 +948,16 @@
   "account.label": "計定",
   "account.signIn": "로그인",
   "account.signOut": "로그아웃",
-  "account.unnamed": "이름 없음"
+  "account.unnamed": "이름 없음",
+  "abbreviations.action.add": "對應 追加",
+  "abbreviations.action.remove": "對應 削除",
+  "abbreviations.action.exclude": "略字 아님",
+  "abbreviations.excluded": "略字 아님",
+  "abbreviations.abbr": "略字 部件",
+  "abbreviations.full": "正字 部件",
+  "abbreviations.withdraw": "撤回",
+  "abbreviations.invalid": "두 部件과 出典을 確認하십시오.",
+  "abbreviations.exists": "이미 記錄되어 있습니다.",
+  "abbreviations.signedOut": "로그인이 끊겼습니다. 다시 로그인하십시오.",
+  "abbreviations.failed": "保存하지 못했습니다. 다시 試圖하십시오."
 }
