@@ -88,6 +88,18 @@ describe('han-variants integration in han-input', () => {
     ]
     expect(mergeHanVariants([], links)[0].relation).toBe('simplified')
     expect(mergeHanVariants([], [...links].reverse())[0].relation).toBe('simplified')
+
+    const writtenSubstitute = mergeHanVariants([], [
+      link({
+        target: '嫺', written: true,
+        relations: [
+          { dir: '>', relation: 'reduction' },
+          { dir: '<', relation: 'substitute' },
+          { dir: '<', relation: 'variant' },
+        ],
+      }),
+    ])
+    expect(writtenSubstitute[0].relation).toBe('allograph')
   })
 
   test('surfaces every 歸 link in han-variants', async () => {

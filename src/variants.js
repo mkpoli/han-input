@@ -57,15 +57,18 @@ function strongerRelation(current, candidate) {
 }
 
 /**
- * The bucket a han-variants link belongs in. The simplified flag wins first, then loans and
- * substitutes, then the existing relation families; all other relations count as variants.
+ * The bucket a han-variants link belongs in. The simplified flag wins first. Unwritten links
+ * can be loans or substitutes; written links that also carry those relations still count as
+ * variants. The remaining relation families follow; all other relations count as variants.
  * @param {import('han-variants').VariantLink} link
  */
 function hanVariantRelation(link) {
   if (link.simplified) return 'simplified'
   const relations = new Set(link.relations.map(row => row.relation))
-  if (relations.has('borrowed')) return 'borrowed'
-  if (relations.has('substitute')) return 'substitute'
+  if (!link.written) {
+    if (relations.has('borrowed')) return 'borrowed'
+    if (relations.has('substitute')) return 'substitute'
+  }
   if (relations.has('small-seal') || relations.has('shuowen')) return 'seal'
   if (relations.has('specialized-semantic') || relations.has('overlap') || relations.has('semantic')) return 'semantic'
   if (relations.has('shinjitai')) return 'shinjitai'
