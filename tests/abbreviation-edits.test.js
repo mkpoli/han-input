@@ -16,11 +16,15 @@ describe('abbreviation edits', () => {
     expect(editProblem(draftOf({ action: 'exclude', record: 'r+1234', source: 'X' }))).toBeNull()
     expect(editProblem(draftOf({ action: 'exclude', record: 'R+12', source: 'X' }))).toBe('record')
     expect(editProblem(draftOf({ action: 'delete', source: 'X' }))).toBe('action')
+    expect(editProblem(draftOf({ action: 'add', abbr: 'リ\u200B', full: '𠂤', source: 'X' }))).toBe('parts')
+    expect(editProblem(draftOf({ action: 'add', abbr: 'リ', full: '𠂤', source: 'X\u202E' }))).toBe('source')
+    // A compatibility ideograph keeps its shape: U+FA5E is not U+8279.
+    expect(draftOf({ action: 'add', abbr: '\uFA5E', full: '艸', source: 'X' }).abbr).toBe('\uFA5E')
   })
 
   test('lay over a row: added pairs, struck pairs and an exclusion', () => {
     const row = /** @type {any} */ ({ entry: { code: 'R+0001' }, regions: [], targets: [{ char: '辨', kind: 'simplified', evidence: '', alignment: { kind: 'component', pairs: [{ abbr: 'リ', full: '⿰辛辛' }], abbrIds: '', fullIds: '' } }] })
-    const base = { full: '', abbr: '', note: '', sub: 'u1', name: '', at: 0, source: 'X' }
+    const base = { full: '', abbr: '', note: '', mine: true, name: '', at: 0, source: 'X' }
     const edits = /** @type {any[]} */ ([
       { ...base, id: 1, action: 'remove', record: 'R+0001', abbr: 'リ', full: '⿰辛辛' },
       { ...base, id: 2, action: 'add', record: 'R+0001', abbr: '丶', full: '辛' },
@@ -35,7 +39,7 @@ describe('abbreviation edits', () => {
     expect(said.removal({ abbr: 'リ', full: '⿰辛辛' })?.id).toBe(1)
     expect(said.excluded?.id).toBe(4)
     expect(generalPairs(edits, same, 'リ').map(edit => edit.id)).toEqual([5])
-    expect(generalPairs(edits, same, '𠂤').map(edit => edit.id)).toEqual([5])
+    expect(generalPairs(edits, same, '𠂤')).toEqual([])
   })
 
   test('are read by anyone, written by a signed-in person from this site, and withdrawn by their author', async () => {
@@ -61,11 +65,14 @@ describe('abbreviation edits', () => {
     const created = await post(first, edit)
     expect(created.status).toBe(201)
     const stored = await created.json()
-    expect(stored).toMatchObject({ action: 'add', abbr: 'リ', full: '𠂤', record: '', sub: 'u1', name: '渚' })
+    expect(stored).toMatchObject({ action: 'add', abbr: 'リ', full: '𠂤', record: '', mine: true, name: '渚' })
+    expect(stored).not.toHaveProperty('sub')
     expect((await post(second, edit)).status).toBe(409)
 
     const listed = await (await editsRequest(new Request(url), bindings)).json()
-    expect(listed.edits.map((/** @type {any} */ item) => item.id)).toEqual([stored.id])
+    expect(listed.edits.map((/** @type {any} */ item) => [item.id, item.mine])).toEqual([[stored.id, false]])
+    const own = await (await editsRequest(new Request(url, { headers: { cookie: first } }), bindings)).json()
+    expect(own.edits[0].mine).toBe(true)
 
     const remove = (/** @type {string} */ cookie) => editsRequest(new Request(`${url}?id=${stored.id}`, { method: 'DELETE', headers: { cookie, origin: ORIGIN } }), bindings)
     expect((await remove(second)).status).toBe(404)

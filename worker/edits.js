@@ -10,10 +10,11 @@ const headers = { 'cache-control': 'no-store' }
 /** @param {number} status @param {unknown} [body] */
 const answer = (status, body) => body === undefined ? new Response(null, { status, headers }) : Response.json(body, { status, headers })
 
-/** @param {Record<string, unknown>} row @returns {Edit} */
-const editOf = row => ({
+/** An edit as the page sees it: whether the reader made it, never the author's account id.
+ * @param {Record<string, unknown>} row @param {string | undefined} reader @returns {Edit} */
+const editOf = (row, reader) => ({
   id: Number(row.id), action: /** @type {Edit['action']} */ (row.action), abbr: String(row.abbr), full: String(row.full),
-  record: String(row.record), source: String(row.source), note: String(row.note), sub: String(row.sub), name: String(row.name ?? ''), at: Number(row.created_at),
+  record: String(row.record), source: String(row.source), note: String(row.note), mine: !!reader && row.sub === reader, name: String(row.name ?? ''), at: Number(row.created_at),
 })
 
 const SELECT = 'SELECT e.id, e.action, e.abbr, e.full, e.record, e.source, e.note, e.sub, e.created_at, p.name FROM abbreviation_edits e JOIN people p ON p.sub = e.sub'
@@ -26,8 +27,11 @@ export async function editsRequest(request, env) {
   const ip = request.headers.get('cf-connecting-ip') ?? 'local'
   if (request.method === 'GET') {
     if (!(await env.READS.limit({ key: ip })).success) return answer(429)
-    const { results } = await env.DB.prepare(`${SELECT} WHERE e.withdrawn_at IS NULL ORDER BY e.id LIMIT ?1`).bind(STANDING_MAX).all()
-    return answer(200, { edits: results.map(editOf) })
+    const [{ results }, reader] = await Promise.all([
+      env.DB.prepare(`${SELECT} WHERE e.withdrawn_at IS NULL ORDER BY e.id LIMIT ?1`).bind(STANDING_MAX).all(),
+      personOf(request, env),
+    ])
+    return answer(200, { edits: results.map(row => editOf(row, reader?.sub)) })
   }
   if (request.method !== 'POST' && request.method !== 'DELETE') return answer(405)
   if (request.headers.get('origin') !== url.origin) return answer(403)
@@ -52,5 +56,5 @@ export async function editsRequest(request, env) {
     ON CONFLICT DO NOTHING RETURNING id`).bind(draft.action, draft.abbr, draft.full, draft.record, draft.source, draft.note, person.sub, Date.now()).first()
   if (!row) return answer(409)
   const stored = await env.DB.prepare(`${SELECT} WHERE e.id = ?1`).bind(row.id).first()
-  return answer(201, stored ? editOf(stored) : null)
+  return answer(201, stored ? editOf(stored, person.sub) : null)
 }

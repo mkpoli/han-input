@@ -64,7 +64,7 @@
   /** @param {Partial<Draft> & { action: Draft['action'] }} start */
   const open = start => { draft = { abbr: '', full: '', record: '', source: '', note: '', ...start } }
   /** @param {Edit | null} edit */
-  const mine = edit => !!edit && edit.sub === account.person?.sub
+  const mine = edit => !!edit?.mine && !!account.person
   /** @param {Edit} edit */
   const credit = edit => [edit.name || t('account.unnamed'), edit.source, edit.note].filter(Boolean).join(' · ')
   const same = (/** @type {string} */ a, /** @type {string} */ b) => samePart(a, b, spellings)
@@ -217,7 +217,7 @@
             </a>
           {/each}
           {#each general as edit (edit.id)}
-            {@const other = same(edit.abbr, filters.part) ? edit.full : edit.abbr}
+            {@const other = edit.full}
             <span class="manual-chip" title={credit(edit)}>
               <a class="ui-chip" data-manual href={partHref(other)} onclick={event => follow(event, () => update({part: other}))}>{@render part(other)}</a>
               {#if editing && mine(edit)}{@render withdrawButton(edit)}{/if}

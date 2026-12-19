@@ -3,9 +3,11 @@
 // abbreviation. The worker checks an edit with `editProblem`; the page lays the standing edits over
 // the derived rows.
 
+import { composeKeepingCompatibility } from '../../src/compose-text.js'
+
 /** @typedef {'add' | 'remove' | 'exclude'} Action */
 /** @typedef {{ action: Action, abbr: string, full: string, record: string, source: string, note: string }} Draft */
-/** @typedef {Draft & { id: number, sub: string, name: string, at: number }} Edit */
+/** @typedef {Draft & { id: number, mine: boolean, name: string, at: number }} Edit */
 /** @typedef {import('./abbreviations.js').Row} Row */
 /** @typedef {import('./abbreviations.js').Pair} Pair */
 /** @typedef {(a: string, b: string) => boolean} Same */
@@ -15,11 +17,12 @@ export const PART_MAX = 40
 export const SOURCE_MAX = 300
 export const NOTE_MAX = 500
 const RECORD = /^R\+[0-9A-F]{4,6}$/
-const PART = /^[^\p{Cc}\p{Cs}\p{Z}]+$/u
-const CONTROL = /[\0-\x09\x0B-\x1F\x7F]/
+// Invisible characters would make two parts or credits that look the same differ.
+const PART = /^[^\p{Cc}\p{Cf}\p{Cs}\p{Z}]+$/u
+const CONTROL = /[\0-\x09\x0B-\x1F\x7F-\x9F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/
 
-/** @param {unknown} value */
-const text = value => typeof value === 'string' ? value.normalize('NFC').trim() : ''
+/** Compatibility ideographs keep their own shapes, as the page's descriptions do. @param {unknown} value */
+const text = value => typeof value === 'string' ? composeKeepingCompatibility(value).trim() : ''
 
 /** An edit as the worker stores it, read from a request body. @param {unknown} body @returns {Draft} */
 export function draftOf(body) {
@@ -74,8 +77,8 @@ export function rowEdits(row, edits, same) {
   }
 }
 
-/** Correspondences added without a record, for one part when a part is given.
+/** Correspondences added without a record, for one abbreviated part when a part is given.
  * @param {Edit[]} edits @param {Same} same @param {string} [part] */
 export function generalPairs(edits, same, part = '') {
-  return edits.filter(edit => edit.action === 'add' && !edit.record && (!part || same(edit.abbr, part) || same(edit.full, part)))
+  return edits.filter(edit => edit.action === 'add' && !edit.record && (!part || same(edit.abbr, part)))
 }
