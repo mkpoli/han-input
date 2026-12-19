@@ -913,6 +913,7 @@
   "phonetics.tierAHelp": "Unihanが統合先をこの声符の繁体字とし、二つの諧声系列が二つ以上の読みを共有する。",
   "phonetics.tierBHelp": "異体字表が二つの声符を結び、二つの諧声系列が声調を除いて読みを共有する。",
   "phonetics.tierCHelp": "拡張区の声符が統合先と部品と構造を共有し、二つの諧声系列が声調を除いて読みを共有する。一組ずつ確認が必要。",
+  "phonetics.sourceExample": "文献、論文、URL、チャットの発言など",
   "phonetics.seo": "古壮字・チュノム・プイ字の声符を一覧し、異体声符を一つの諧声系列にまとめる規則を確認できます。",
   "phonetics.idle": "未適用",
   "phonetics.toneless": "声調を除いた場合のみ読みが一致する。"

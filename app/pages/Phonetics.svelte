@@ -174,7 +174,7 @@
             <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a></td>
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
               <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
-            <td class="source">{rule.source}{#if rule.note}<span class="ui-hint"> · {rule.note}</span>{/if}</td>
+            <td class="source">{rule.source}{#if rule.note}<span class="ui-hint">{rule.source ? ' · ' : ''}{rule.note}</span>{/if}</td>
             <td class="action"><button type="button" class="ui-button" data-size="sm"
               onclick={() => edit(rule.part, rule.head, !rule.merge)}>{t(rule.merge ? 'phonetics.keepApart' : 'phonetics.merge')}</button></td>
           </tr>

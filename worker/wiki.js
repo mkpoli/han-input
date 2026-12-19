@@ -110,7 +110,7 @@ const text = (value, max, optional = false) => typeof value === 'string' && valu
 
 /** Only store public editable fields. @param {string} topic @param {string} id @param {Content} data @returns {Content | null} */
 export function content(topic, id, data) {
-  if (!data || !text(data.source, 500, data.kind === 'post')) return null
+  if (!data || !text(data.source, 500, data.kind === 'post' || data.kind === 'merge')) return null
   const source = data.source.trim()
   if (data.kind === 'dialect' && topic === 'page:/dialects' && (originals.has(id) || (id.startsWith('new-') && uuid.test(id.slice(4))))) {
     const { key, sets, readings, def, note } = data
