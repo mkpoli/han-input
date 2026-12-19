@@ -50,7 +50,7 @@ describe('abbreviation edits', () => {
     db.query('INSERT INTO people VALUES (?, ?, ?, ?)').run('u2', 'mkpoli', at, at)
     const tokenFor = async (/** @type {string} */ sub, /** @type {string} */ raw) => {
       const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)))].map(byte => byte.toString(16).padStart(2, '0')).join('')
-      db.query('INSERT INTO sessions VALUES (?, ?, ?, ?)').run(hash, sub, at, at + 60_000)
+      db.query('INSERT INTO sessions (token_hash, session_id, sub, created_at, expires_at) VALUES (?, ?, ?, ?, ?)').run(hash, `s-${sub}`, sub, at, at + 60_000)
       return `__Host-han.session=${raw}`
     }
     const first = await tokenFor('u1', 'a'.repeat(43))
