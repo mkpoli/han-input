@@ -8,7 +8,7 @@ export const pdfLimit = 2 * 1024 * 1024
  * @typedef {{kind:'hun', pdf?:number} & import('../app/lib/hun.js').Reading} Hun
  * @typedef {{kind:'merge', part:string, head:string, merge:boolean, source:string, note?:string}} Merge
  * @typedef {Post | Usage | Hun | Merge} Content
- * @typedef {{id:string, rev:number, base:number, action:string, actor:string, time:number, data:Content, suggestion:number}} Revision
+ * @typedef {{id:string, rev:number, base:number, action:string, actor:string, author?:string, time:number, data:Content, suggestion:number}} Revision
  * @typedef {{id:string, base:number, action:string, data?:Content, target?:number, removePdf?:boolean}} Change
  */
 

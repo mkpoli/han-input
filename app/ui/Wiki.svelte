@@ -136,7 +136,7 @@
         {@const current = room.current(row.id)}
         {@const previous = tab === 'history' ? room.history.find(other => other.rev === row.base) : current?.rev === row.base ? current : undefined}
         <article>
-          <div class="ui-hint">#{row.rev} · {t('wiki.' + row.action)} · {t('wiki.anonymous',{id:row.actor})} · {new Date(row.time).toLocaleString(i18n.locale)}</div>
+          <div class="ui-hint">#{row.rev} · {t('wiki.' + row.action)} · {row.author !== undefined ? row.author || t('account.unnamed') : t('wiki.anonymous',{id:row.actor})} · {new Date(row.time).toLocaleString(i18n.locale)}</div>
           <RevisionBody data={row.data} />
           {#if previous && previous.rev !== row.rev && previous.action !== 'remove'}
             <details><summary>{t('wiki.previous')} · #{previous.rev}</summary><RevisionBody data={previous.data} /></details>
