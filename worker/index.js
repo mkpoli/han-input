@@ -1,5 +1,6 @@
 import { wikiRequest } from './wiki.js'
 import { callback, session, signIn, signOut } from './auth.js'
+import { editsRequest } from './edits.js'
 export { Wiki } from './wiki.js'
 
 // Serves the built app, answers known app paths with index.html, and lets everything else keep
@@ -151,6 +152,7 @@ export default {
     if (reads && (url.pathname === '/api/session' || url.pathname === '/auth/sign-in' || url.pathname === '/auth/callback')
       && !(await env.ACCOUNT_READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
     if (url.pathname === '/api/session' && reads) return session(request, env)
+    if (url.pathname === '/api/abbreviations/edits') return editsRequest(request, env)
     if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
     if (url.pathname === '/auth/callback' && reads) return callback(request, env)
     if (url.pathname === '/auth/sign-out') return signOut(request, env)
