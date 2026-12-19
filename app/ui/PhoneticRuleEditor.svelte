@@ -29,7 +29,7 @@
     if (busy || conflict) return
     const action = event.submitter?.getAttribute('value') ?? 'suggest'
     const part = draft.part.trim(), head = draft.head.trim()
-    if ([...part].length !== 1 || [...head].length !== 1 || !isHan(part) || !isHan(head) || part === head || !draft.source.trim()) {
+    if ([...part].length !== 1 || [...head].length !== 1 || !isHan(part) || !isHan(head) || part === head) {
       error = t('wiki.invalid')
       return
     }
@@ -51,7 +51,7 @@
     <h2 id="rule-title">{t('phonetics.rules')}</h2>
     <button type="button" class="ui-button" data-variant="quiet" aria-label={t('wiki.close')} onclick={() => dialog.close()}>✕</button>
   </header>
-  <form onsubmit={submit}>
+  <form novalidate onsubmit={submit}>
     <div class="pair">
       <label>{t('phonetics.part')} *<input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" lang="und-Hani" required maxlength="2" bind:value={draft.part} /></label>
       <span class="arrow" aria-hidden="true">→</span>
@@ -61,7 +61,7 @@
       <button type="button" class="ui-chip" aria-pressed={draft.merge} disabled={busy}
         onclick={() => draft.merge = !draft.merge}><span class="check" aria-hidden="true"></span>{t('phonetics.merge')}</button>
     </div>
-    <label>{t('hun.sourceLabel')} *<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" required maxlength="300" bind:value={draft.source} /></label>
+    <label>{t('hun.sourceLabel')}<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="300" placeholder={t('phonetics.sourceExample')} bind:value={draft.source} /></label>
     <label>{t('wiki.note')}<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="300" bind:value={draft.note} /></label>
     {#if conflict}
       <RevisionConflict latest={conflict} apply={() => { if (latest) base = latest.rev; error = '' }} />

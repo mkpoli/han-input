@@ -913,6 +913,7 @@
   "phonetics.tierAHelp": "Unihan以併入聲符為此聲符的繁體，且兩個諧聲域至少有兩個共同讀音。",
   "phonetics.tierBHelp": "異體字表連結兩個聲符，且兩個諧聲域有共同讀音（不計聲調）。",
   "phonetics.tierCHelp": "擴展區聲符與併入聲符共用部件及結構，且兩個諧聲域有共同讀音（不計聲調）。須逐對審核。",
+  "phonetics.sourceExample": "書目、論文、網址或聊天記錄",
   "phonetics.seo": "瀏覽古壯字、喃字、布依字的聲符，並查看將異體聲符歸入同一諧聲域的規則。",
   "phonetics.idle": "未生效",
   "phonetics.toneless": "僅在不計聲調時讀音相同。"

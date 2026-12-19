@@ -913,6 +913,7 @@
   "phonetics.tierAHelp": "Unihan gives the head as the traditional form of the component, and the two series share at least two readings.",
   "phonetics.tierBHelp": "A variant table links the two components, and their series share a reading, tones aside.",
   "phonetics.tierCHelp": "An extension-block component shares a part and a layout with the head, and their series share a reading, tones aside. Review each pair.",
+  "phonetics.sourceExample": "Book, paper, link or chat message",
   "phonetics.seo": "Browse the phonetic components of Sawndip, Chữ Nôm and Bouyei characters, with the rules that file variant components under one series.",
   "phonetics.idle": "Not in force",
   "phonetics.toneless": "Readings match only when tones are ignored."

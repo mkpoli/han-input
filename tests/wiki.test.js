@@ -346,7 +346,9 @@ test('phonetic merge decisions are stored only as single-character pairs on the 
   expect(content('page:/phonetics',id,{...rule, note:'  same series  '})?.note).toBe('same series')
   expect(content('page:/series',id,rule)).toBeNull()
   expect(content('page:/phonetics',mergeId('羅','𪜀'),rule)).toBeNull()
-  for (const patch of [{head:'𪜀'},{part:'羅羅'},{head:'a'},{merge:'yes'},{source:''},{note:7}]) {
+  // A decision may rest on the editor's own judgement.
+  expect(content('page:/phonetics',id,{...rule, source:'  '})?.source).toBe('')
+  for (const patch of [{head:'𪜀'},{part:'羅羅'},{head:'a'},{merge:'yes'},{source:7},{note:7}]) {
     expect(content('page:/phonetics',id,{...rule,...patch})).toBeNull()
   }
   expect(validTopic('page:/phonetics')).toBe(true)
