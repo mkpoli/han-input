@@ -4,6 +4,7 @@
 // queue cancellation on unmount, and an in-memory LRU cache.
 
 import { tianFamily } from 'han-compose/variants'
+import { composeKeepingCompatibility } from '../../src/compose-text.js'
 
 const tianForms = tianFamily.forms.flatMap(form => [form.text, ...(form.aliases ?? [])])
 /** @param {string} sequence */
@@ -16,7 +17,7 @@ const usesTian = sequence => tianForms.some(form => sequence.includes(form))
  * @param {string} mappedChar
  */
 export function glyphSequence(ids, mappedChar) {
-  const sequence = (ids ?? '').normalize('NFC').replace(/\s+/gu, '')
+  const sequence = composeKeepingCompatibility(ids ?? '').replace(/\s+/gu, '')
   if (!mappedChar) return sequence
   if (tianForms.includes(mappedChar) && mappedChar !== tianFamily.reference) return mappedChar
   if (usesTian(sequence)) return sequence
@@ -145,7 +146,7 @@ function drain() {
  */
 export function composeGlyph(ids, options = {}) {
   const { signal, timeoutMs = DEFAULT_TIMEOUT_MS, runtime = getRuntime } = options
-  const clean = ids.normalize('NFC').replace(/\s+/gu, '')
+  const clean = composeKeepingCompatibility(ids).replace(/\s+/gu, '')
   if (!clean || signal?.aborted) return Promise.resolve(null)
   if (cache.has(clean)) {
     const hit = cache.get(clean) ?? null
