@@ -168,6 +168,7 @@
   "proposal.idsMachine": "機械変換IDS",
   "proposal.reviewed": "確認済みIDS",
   "proposal.proposed": "推定字",
+  "proposal.guess": "推定IDS",
   "methods.title": "すべての入力法",
   "methods.intro": "開くとその方式で入力できます。",
   "methods.filter": "名前で絞り込む",

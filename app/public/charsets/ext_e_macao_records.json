@@ -32,121 +32,241 @@
       "source": "MAC00013",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00013.png"
+      "glyph": "glyphs/ext-e-macao/MAC00013.png",
+      "guess": {
+        "ids": "⿱艹袍",
+        "confidence": 0.94,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00024",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00024.png"
+      "glyph": "glyphs/ext-e-macao/MAC00024.png",
+      "guess": {
+        "ids": "⿰金奕",
+        "confidence": 0.96,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00030",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00030.png"
+      "glyph": "glyphs/ext-e-macao/MAC00030.png",
+      "guess": {
+        "ids": "⿰口飲",
+        "confidence": 0.965,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00062",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00062.png"
+      "glyph": "glyphs/ext-e-macao/MAC00062.png",
+      "guess": {
+        "ids": "⿱业⿸羊昌",
+        "confidence": 0.8,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00075",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00075.png"
+      "glyph": "glyphs/ext-e-macao/MAC00075.png",
+      "guess": {
+        "ids": "⿰女立",
+        "confidence": 0.967,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00077",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00077.png"
+      "glyph": "glyphs/ext-e-macao/MAC00077.png",
+      "guess": {
+        "ids": "⿰土叩",
+        "confidence": 0.69,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00079",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00079.png"
+      "glyph": "glyphs/ext-e-macao/MAC00079.png",
+      "guess": {
+        "ids": "⿳口十回",
+        "confidence": 0.965,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00081",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00081.png"
+      "glyph": "glyphs/ext-e-macao/MAC00081.png",
+      "guess": {
+        "ids": "⿰女庒",
+        "confidence": 0.95,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00082",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00082.png"
+      "glyph": "glyphs/ext-e-macao/MAC00082.png",
+      "guess": {
+        "ids": "⿱𦍌口",
+        "confidence": 0.963,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00083",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00083.png"
+      "glyph": "glyphs/ext-e-macao/MAC00083.png",
+      "guess": {
+        "ids": "⿱宀䍃",
+        "confidence": 0.903,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00087",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00087.png"
+      "glyph": "glyphs/ext-e-macao/MAC00087.png",
+      "guess": {
+        "ids": "⿳丿罒𧰨",
+        "confidence": 0.914,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00089",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00089.png"
+      "glyph": "glyphs/ext-e-macao/MAC00089.png",
+      "guess": {
+        "ids": "⿺廴由",
+        "confidence": 0.932,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00117",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00117.png"
+      "glyph": "glyphs/ext-e-macao/MAC00117.png",
+      "guess": {
+        "ids": "⿸广𡨝",
+        "confidence": 0.969,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00120",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00120.png"
+      "glyph": "glyphs/ext-e-macao/MAC00120.png",
+      "guess": {
+        "ids": "⿰木已",
+        "confidence": 0.95,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00121",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00121.png"
+      "glyph": "glyphs/ext-e-macao/MAC00121.png",
+      "guess": {
+        "ids": "⿳米𬺢良",
+        "confidence": 0.759,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00123",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00123.png"
+      "glyph": "glyphs/ext-e-macao/MAC00123.png",
+      "guess": {
+        "ids": "⿰女窩",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00125",
       "document": "n1854",
       "page": 2,
-      "glyph": "glyphs/ext-e-macao/MAC00125.png"
+      "glyph": "glyphs/ext-e-macao/MAC00125.png",
+      "guess": {
+        "ids": "⿱艹已",
+        "confidence": 0.933,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00130",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00130.png"
+      "glyph": "glyphs/ext-e-macao/MAC00130.png",
+      "guess": {
+        "ids": "⿱天水",
+        "confidence": 0.97,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00131",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00131.png"
+      "glyph": "glyphs/ext-e-macao/MAC00131.png",
+      "guess": {
+        "ids": "⿰火玉",
+        "confidence": 0.968,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "source": "MAC00132",
       "document": "n1854",
       "page": 1,
-      "glyph": "glyphs/ext-e-macao/MAC00132.png"
+      "glyph": "glyphs/ext-e-macao/MAC00132.png",
+      "guess": {
+        "ids": "⿰良刂",
+        "confidence": 0.973,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     }
   ]
 }

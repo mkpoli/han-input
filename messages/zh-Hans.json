@@ -168,6 +168,7 @@
   "proposal.idsMachine": "机器转换IDS",
   "proposal.reviewed": "审校IDS",
   "proposal.proposed": "推定字",
+  "proposal.guess": "推测IDS",
   "methods.title": "所有输入方法",
   "methods.intro": "打开即可用它输入。",
   "methods.filter": "按名称筛选",

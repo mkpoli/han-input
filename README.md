@@ -110,6 +110,12 @@ The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,
 and writes `app/public/charsets/glyphs/` plus one records file per set.
 
+A record whose only shape is a printed image also carries a `guess`, read from that image by han2ids
+v0.14-zitools-soup. `scripts/guess_ids.py` writes the sequence, confidence, model and variant beside
+the image; a guess never enters the attested `kind: "ids"` field. The checkpoint is a release asset
+whose digest the script verifies, and the script runs from the han2ids checkout; its header gives the
+commands.
+
 The part spellings and character variants come from the committed [variant snapshot](data/variants.json),
 built by `bun scripts/import_variants.mjs` from IWDS, the curated [Idu groups](data/variant-groups.json)
 and UnicodeData.

@@ -46,6 +46,7 @@
   // CBETA writes its formulas in the general arithmetic notation; one that does not parse shows alone.
   const ids = $derived(record?.composition ? convertArithmetic(record.composition, 'general').ids : '')
   const unified = $derived(record?.unifiedWith ?? '')
+  const guessed = $derived(record?.guess ?? null)
   const unifiedChar = $derived(unified.startsWith('U+') ? String.fromCodePoint(parseInt(unified.slice(2), 16)) : '')
   let reviewed = $state(/** @type {import('../lib/glyph-ids.js').GlyphIds | null} */ (null))
   $effect(() => {
@@ -134,6 +135,9 @@
       <figure class="rcc-photo">
         <img src={rccMediaUrl(rccEntry.coverKey)} alt={t('rcc.entryLabel', { code: rccEntry.code })} loading="lazy" decoding="async" />
       </figure>
+    {/if}
+    {#if guessed}
+      <p class="related guess"><span class="ui-hint">{t('proposal.guess')}</span> <span class="formula" lang="und-Hani">{guessed.ids}</span> <span class="ui-mono ui-hint" title={guessed.model}>{guessed.confidence >= 0.01 ? guessed.confidence.toFixed(2) : '<0.01'}</span></p>
     {/if}
     {#if record.status}<p class="ui-hint">{record.status}</p>{/if}
     {#if rccEntry?.description}<p class="rcc-desc">{rccEntry.description}</p>{/if}

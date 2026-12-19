@@ -33,469 +33,871 @@
       "source": "TC-214E",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A702.png"
+      "glyph": "glyphs/ext-c-pdam5/2A702.png",
+      "guess": {
+        "ids": "⿱一凡",
+        "confidence": 0.935,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A7F5",
       "source": "TC-2D27",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A7F5.png"
+      "glyph": "glyphs/ext-c-pdam5/2A7F5.png",
+      "guess": {
+        "ids": "⿱十⿴𠀃三",
+        "confidence": 0.96,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A84A",
       "source": "G_ZFY00754",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A84A.png"
+      "glyph": "glyphs/ext-c-pdam5/2A84A.png",
+      "guess": {
+        "ids": "⿰口芉",
+        "confidence": 0.931,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A8BA",
       "source": "TC-297B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A8BA.png"
+      "glyph": "glyphs/ext-c-pdam5/2A8BA.png",
+      "guess": {
+        "ids": "⿱攵土",
+        "confidence": 0.953,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A8C3",
       "source": "CYY00225",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A8C3.png"
+      "glyph": "glyphs/ext-c-pdam5/2A8C3.png",
+      "guess": {
+        "ids": "⿱文土",
+        "confidence": 0.964,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A8DB",
       "source": "TC-4574",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A8DB.png"
+      "glyph": "glyphs/ext-c-pdam5/2A8DB.png",
+      "guess": {
+        "ids": "⿱廿⿻丄𠮡",
+        "confidence": 0.898,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A938",
       "source": "TC-257C",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A938.png"
+      "glyph": "glyphs/ext-c-pdam5/2A938.png",
+      "guess": {
+        "ids": "⿱士兀",
+        "confidence": 0.966,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A939",
       "source": "TC-4631",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A939.png"
+      "glyph": "glyphs/ext-c-pdam5/2A939.png",
+      "guess": {
+        "ids": "⿰⿱士几⿱士几",
+        "confidence": 0.848,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A93F",
       "source": "TC-2623",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A93F.png"
+      "glyph": "glyphs/ext-c-pdam5/2A93F.png",
+      "guess": {
+        "ids": "⿱上夕",
+        "confidence": 0.975,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A97F",
       "source": "TC-466C",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A97F.png"
+      "glyph": "glyphs/ext-c-pdam5/2A97F.png",
+      "guess": {
+        "ids": "⿰女焉",
+        "confidence": 0.759,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2A9D0",
       "source": "JK-75314",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2A9D0.png"
+      "glyph": "glyphs/ext-c-pdam5/2A9D0.png",
+      "guess": {
+        "ids": "⿱宀土",
+        "confidence": 0.968,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA06",
       "source": "TC-556C",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA06.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA06.png",
+      "guess": {
+        "ids": "⿳𫜹巩寸",
+        "confidence": 0.933,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "fit 0.15"
+      }
     },
     {
       "serial": "2AA14",
       "source": "TC-2137",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA14.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA14.png",
+      "guess": {
+        "ids": "⿻⿸丿乚𠃊",
+        "confidence": 0.953,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA17",
       "source": "TD-3944",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA17.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA17.png",
+      "guess": {
+        "ids": "⿺尤首",
+        "confidence": 0.952,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA35",
       "source": "TC-2A7A",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA35.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA35.png",
+      "guess": {
+        "ids": "⿱山支",
+        "confidence": 0.877,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA39",
       "source": "TC-2A68",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA39.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA39.png",
+      "guess": {
+        "ids": "⿸尸山",
+        "confidence": 0.942,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA6F",
       "source": "TE-2B6A",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA6F.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA6F.png",
+      "guess": {
+        "ids": "⿱山頟",
+        "confidence": 0.895,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA76",
       "source": "TC-3142",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA76.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA76.png",
+      "guess": {
+        "ids": "⿱工句",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA77",
       "source": "TC-5647",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA77.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA77.png",
+      "guess": {
+        "ids": "⿰工具",
+        "confidence": 0.972,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AA83",
       "source": "TD-2623",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AA83.png"
+      "glyph": "glyphs/ext-c-pdam5/2AA83.png",
+      "guess": {
+        "ids": "⿰⿱己千⿱己千",
+        "confidence": 0.934,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AACF",
       "source": "TC-223F",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AACF.png"
+      "glyph": "glyphs/ext-c-pdam5/2AACF.png",
+      "guess": {
+        "ids": "⿺⿻㇂厂丶",
+        "confidence": 0.913,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AAD0",
       "source": "TC-2378",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AAD0.png"
+      "glyph": "glyphs/ext-c-pdam5/2AAD0.png",
+      "guess": {
+        "ids": "⿻人弓",
+        "confidence": 0.924,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2ABBB",
       "source": "TD-5C4B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2ABBB.png"
+      "glyph": "glyphs/ext-c-pdam5/2ABBB.png",
+      "guess": {
+        "ids": "⿱⿲〢⿹⿺𠃑一丨⿰丨⿹𠃑一手",
+        "confidence": 0.684,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2ABE6",
       "source": "G_ZJW00399",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2ABE6.png"
+      "glyph": "glyphs/ext-c-pdam5/2ABE6.png",
+      "guess": {
+        "ids": "⿰皀攴",
+        "confidence": 0.929,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC0B",
       "source": "JK-65202",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC0B.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC0B.png",
+      "guess": {
+        "ids": "⿰𠀁方",
+        "confidence": 0.618,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "fit 0.08"
+      }
     },
     {
       "serial": "2AC49",
       "source": "TD-286B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC49.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC49.png",
+      "guess": {
+        "ids": "⿶⿰#(𠃑-一丨)#(丨-一𠃑)日",
+        "confidence": 0.779,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC55",
       "source": "TD-4C59",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC55.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC55.png",
+      "guess": {
+        "ids": "⿰日皐",
+        "confidence": 0.787,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC78",
       "source": "TC-3C7A",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC78.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC78.png",
+      "guess": {
+        "ids": "⿰𢆉月",
+        "confidence": 0.953,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC83",
       "source": "TD-4421",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC83.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC83.png",
+      "guess": {
+        "ids": "⿰月皇",
+        "confidence": 0.954,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC85",
       "source": "TD-3C3C",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC85.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC85.png",
+      "guess": {
+        "ids": "⿰月泰",
+        "confidence": 0.939,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC87",
       "source": "TD-4D2B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC87.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC87.png",
+      "guess": {
+        "ids": "⿰月离",
+        "confidence": 0.949,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AC98",
       "source": "TC-3336",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AC98.png"
+      "glyph": "glyphs/ext-c-pdam5/2AC98.png",
+      "guess": {
+        "ids": "⿰木丒",
+        "confidence": 0.781,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "fit 0.15"
+      }
     },
     {
       "serial": "2ACAD",
       "source": "KP1-4B50",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2ACAD.png"
+      "glyph": "glyphs/ext-c-pdam5/2ACAD.png",
+      "guess": {
+        "ids": "⿱㲽木",
+        "confidence": 0.969,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AD0B",
       "source": "TD-5D5B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AD0B.png"
+      "glyph": "glyphs/ext-c-pdam5/2AD0B.png",
+      "guess": {
+        "ids": "⿰木庻",
+        "confidence": 0.958,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AD73",
       "source": "TD-6B6D",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AD73.png"
+      "glyph": "glyphs/ext-c-pdam5/2AD73.png",
+      "guess": {
+        "ids": "⿰豪殳",
+        "confidence": 0.862,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AD94",
       "source": "TC-3376",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AD94.png"
+      "glyph": "glyphs/ext-c-pdam5/2AD94.png",
+      "guess": {
+        "ids": "⿰氵⿱匕工",
+        "confidence": 0.964,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AE47",
       "source": "G_CH200843",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AE47.png"
+      "glyph": "glyphs/ext-c-pdam5/2AE47.png",
+      "guess": {
+        "ids": "⿰火𠬤",
+        "confidence": 0.968,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AE5D",
       "source": "TD-2C3B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AE5D.png"
+      "glyph": "glyphs/ext-c-pdam5/2AE5D.png",
+      "guess": {
+        "ids": "⿰火畏",
+        "confidence": 0.611,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AE68",
       "source": "TD-2C54",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AE68.png"
+      "glyph": "glyphs/ext-c-pdam5/2AE68.png",
+      "guess": {
+        "ids": "⿱𠛱火",
+        "confidence": 0.963,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AE77",
       "source": "TD-3F3B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AE77.png"
+      "glyph": "glyphs/ext-c-pdam5/2AE77.png",
+      "guess": {
+        "ids": "⿱𤇾𰀁",
+        "confidence": 0.977,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AEDF",
       "source": "G_HC100308",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AEDF.png"
+      "glyph": "glyphs/ext-c-pdam5/2AEDF.png",
+      "guess": {
+        "ids": "⿺友丶",
+        "confidence": 0.807,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AEE3",
       "source": "TC-4658",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AEE3.png"
+      "glyph": "glyphs/ext-c-pdam5/2AEE3.png",
+      "guess": {
+        "ids": "⿱㓞犬",
+        "confidence": 0.932,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AF0F",
       "source": "TC-5C2E",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AF0F.png"
+      "glyph": "glyphs/ext-c-pdam5/2AF0F.png",
+      "guess": {
+        "ids": "⿰王兑",
+        "confidence": 0.967,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AF11",
       "source": "TC-5B6E",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AF11.png"
+      "glyph": "glyphs/ext-c-pdam5/2AF11.png",
+      "guess": {
+        "ids": "⿰王⿱刀兄",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AF2F",
       "source": "TD-4045",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AF2F.png"
+      "glyph": "glyphs/ext-c-pdam5/2AF2F.png",
+      "guess": {
+        "ids": "⿰王⿸尸开",
+        "confidence": 0.681,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2AFAB",
       "source": "TC-5C4F",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2AFAB.png"
+      "glyph": "glyphs/ext-c-pdam5/2AFAB.png",
+      "guess": {
+        "ids": "⿱白⿻𠦏一",
+        "confidence": 0.829,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B02C",
       "source": "TE-364E",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B02C.png"
+      "glyph": "glyphs/ext-c-pdam5/2B02C.png",
+      "guess": {
+        "ids": "⿱與石",
+        "confidence": 0.811,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B0B6",
       "source": "TD-5274",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B0B6.png"
+      "glyph": "glyphs/ext-c-pdam5/2B0B6.png",
+      "guess": {
+        "ids": "⿳𥫗𠔿𰀠",
+        "confidence": 0.857,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B129",
       "source": "TD-6239",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B129.png"
+      "glyph": "glyphs/ext-c-pdam5/2B129.png",
+      "guess": {
+        "ids": "⿰糸𬎾",
+        "confidence": 0.959,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B1B9",
       "source": "TD-4374",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B1B9.png"
+      "glyph": "glyphs/ext-c-pdam5/2B1B9.png",
+      "guess": {
+        "ids": "⿰耳⿱甶㇉",
+        "confidence": 0.87,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B1BD",
       "source": "TD-626C",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B1BD.png"
+      "glyph": "glyphs/ext-c-pdam5/2B1BD.png",
+      "guess": {
+        "ids": "⿰耳翁",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B224",
       "source": "TC-4172",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B224.png"
+      "glyph": "glyphs/ext-c-pdam5/2B224.png",
+      "guess": {
+        "ids": "⿱芖丂",
+        "confidence": 0.869,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B236",
       "source": "TC-5F53",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B236.png"
+      "glyph": "glyphs/ext-c-pdam5/2B236.png",
+      "guess": {
+        "ids": "⿱艹羗",
+        "confidence": 0.878,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B247",
       "source": "TD-3128",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B247.png"
+      "glyph": "glyphs/ext-c-pdam5/2B247.png",
+      "guess": {
+        "ids": "⿱艹卧",
+        "confidence": 0.96,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B25C",
       "source": "TD-452A",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B25C.png"
+      "glyph": "glyphs/ext-c-pdam5/2B25C.png",
+      "guess": {
+        "ids": "⿱艹展",
+        "confidence": 0.746,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B265",
       "source": "K5H00029",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B265.png"
+      "glyph": "glyphs/ext-c-pdam5/2B265.png",
+      "guess": {
+        "ids": "⿱艹⿰方尔",
+        "confidence": 0.708,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "fit 0.15"
+      }
     },
     {
       "serial": "2B29E",
       "source": "HC101428",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B29E.png"
+      "glyph": "glyphs/ext-c-pdam5/2B29E.png",
+      "guess": {
+        "ids": "⿱艹𡩋",
+        "confidence": 0.874,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B460",
       "source": "TC-425E",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B460.png"
+      "glyph": "glyphs/ext-c-pdam5/2B460.png",
+      "guess": {
+        "ids": "⿺辶圣",
+        "confidence": 0.943,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B488",
       "source": "BK101916",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B488.png"
+      "glyph": "glyphs/ext-c-pdam5/2B488.png",
+      "guess": {
+        "ids": "⿺辶⿳白㓁方",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B497",
       "source": "TC-2D59 G_XC201924",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B497.png"
+      "glyph": "glyphs/ext-c-pdam5/2B497.png",
+      "guess": {
+        "ids": "⿰龵阝",
+        "confidence": 0.963,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B561",
       "source": "TD-716B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B561.png"
+      "glyph": "glyphs/ext-c-pdam5/2B561.png",
+      "guess": {
+        "ids": "⿵門免",
+        "confidence": 0.739,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B58F",
       "source": "TD-4740",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B58F.png"
+      "glyph": "glyphs/ext-c-pdam5/2B58F.png",
+      "guess": {
+        "ids": "⿰阝⿳亠⿴〢二⿵冂丅",
+        "confidence": 0.961,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B597",
       "source": "TD-7176",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B597.png"
+      "glyph": "glyphs/ext-c-pdam5/2B597.png",
+      "guess": {
+        "ids": "⿰阝鬲",
+        "confidence": 0.71,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B5CA",
       "source": "UTC00249",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B5CA.png"
+      "glyph": "glyphs/ext-c-pdam5/2B5CA.png",
+      "guess": {
+        "ids": "⿰革𧈪",
+        "confidence": 0.962,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B5D9",
       "source": "G_KX139614",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B5D9.png"
+      "glyph": "glyphs/ext-c-pdam5/2B5D9.png",
+      "guess": {
+        "ids": "⿰巿⿱次韭",
+        "confidence": 0.868,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B611",
       "source": "TD-3840",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B611.png"
+      "glyph": "glyphs/ext-c-pdam5/2B611.png",
+      "guess": {
+        "ids": "⿱⿻土丷食",
+        "confidence": 0.964,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     },
     {
       "serial": "2B68F",
       "source": "TD-666B",
       "document": "n1330",
       "page": 2,
-      "glyph": "glyphs/ext-c-pdam5/2B68F.png"
+      "glyph": "glyphs/ext-c-pdam5/2B68F.png",
+      "guess": {
+        "ids": "⿺⿱甶儿隹",
+        "confidence": 0.899,
+        "model": "han2ids-v0.14-zitools-soup",
+        "variant": "em"
+      }
     }
   ]
 }
