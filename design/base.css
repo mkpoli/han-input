@@ -176,8 +176,9 @@ html {
 
 @media (prefers-contrast: more) {
   :root {
-    --ui-color-ink-muted: light-dark(#344a56, #b3c7ce);
-    --ui-color-border: light-dark(#b3c4cc, #3c535c);
+    --ui-color-ink-muted: light-dark(#3f3931, #c9bfb0);
+    --ui-color-border: light-dark(#8a7d6c, #6f6454);
+    --ui-color-border-strong: light-dark(#6f6454, #8e816d);
     --ui-color-control-border: var(--ui-color-ink-muted);
     --ui-color-control-border-hover: var(--ui-color-ink-muted);
   }
