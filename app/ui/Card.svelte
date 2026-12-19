@@ -470,7 +470,7 @@
   .blank{display:grid;gap:var(--ui-space-sm);padding:var(--ui-space-4xl) var(--ui-space-2xl);text-align:center;color:var(--ui-color-ink-soft)}
   .blank-glyph{font-size:72px;line-height:1;color:var(--ui-color-border-strong)}
   .record{display:grid;gap:var(--ui-space-xl);padding:var(--ui-space-xl)}
-  .head{display:flex;gap:var(--ui-space-lg);align-items:flex-start}
+  .head{display:flex;gap:var(--ui-space-lg);align-items:center}
   .head.dual{display:grid;gap:var(--ui-space-md)}
   .specimens{display:flex;gap:var(--ui-space-sm);flex-wrap:wrap}
   .specimen{display:grid;gap:4px;margin:0;justify-items:center}
