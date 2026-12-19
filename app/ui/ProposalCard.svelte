@@ -12,6 +12,8 @@
   import ComponentRoles from './ComponentRoles.svelte'
   import RccGlyph from './RccGlyph.svelte'
   import RccTiles from './RccTiles.svelte'
+  import Tiles from './Tiles.svelte'
+  import { loadGlyphs } from '../lib/fonts.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
   import { glyphIds, sourceOf } from '../lib/glyph-ids.js'
   import { isIdsSequence, matchRccByCode, matchRccByIdsList, rccEntryUrl, rccSearchUrl } from '../lib/rcc.js'
@@ -56,7 +58,25 @@
     glyphIds(key).then(found => { if (record?.key === key) reviewed = found })
   })
   const reviewedSource = $derived(reviewed?.verdict === 'known' ? sourceOf(reviewed.by) : null)
-  const candidateIds = $derived([...new Set([reviewed?.ids, ids, record?.workbook?.ids, record?.workbook?.idsMachine].filter(/** @param {string | undefined} value @returns {value is string} */ value => !!value && isIdsSequence(value)))])
+  const candidateIds = $derived([...new Set([reviewed?.ids, ids, record?.workbook?.ids, record?.workbook?.idsMachine, guessed?.ids].filter(/** @param {string | undefined} value @returns {value is string} */ value => !!value && isIdsSequence(value)))])
+  /** Characters with the same shape as a guessed IDS; a guess uses the zi.tools dialect. @type {string[]} */
+  let sameShape = $state([])
+  $effect(() => {
+    const sequence = guessed?.ids ?? ''
+    sameShape = []
+    if (!sequence) return
+    let active = true
+    const controller = new AbortController()
+    import('../lib/ids.js')
+      .then(({ findByDescription }) => findByDescription(sequence, { signal: controller.signal }))
+      .then(found => {
+        if (!active) return
+        sameShape = found.described
+        void loadGlyphs(sameShape)
+      })
+      .catch(() => {})
+    return () => { active = false; controller.abort() }
+  })
   const rccQuery = $derived(candidateIds[0] || mapped || code)
   /** @type {import('../lib/rcc.js').RccMatch[]} */
   let rccMatches = $state([])
@@ -229,6 +249,12 @@
             <a href={link('', { c: notes.proposed })} lang="und-Hani" onclick={event => { event.preventDefault(); if (notes.proposed) choose(notes.proposed) }}>{notes.proposed}</a>
           </p>
         {/if}
+      </section>
+    {/if}
+    {#if sameShape.length}
+      <section class="rcc">
+        <h3 class="ui-label">{t('proposal.sameShape')} <span class="ui-count">{sameShape.length}</span></h3>
+        <Tiles chars={sameShape} size={56} limit={24} label={t('proposal.sameShape')} />
       </section>
     {/if}
     {#if rccMatches.length}

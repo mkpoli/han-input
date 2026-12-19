@@ -113,15 +113,18 @@ describe('RCC dataset parsing and charset mapping', () => {
     const dataset = parseRccExport(SAMPLE_EXPORT)
     const record = /** @type {any} */ ({ document: 'n1531', serial: '01887', source: 'G_CYY00497', key: 'ext_d_g_withdrawals:01887' })
     expect(findRccForRecord(dataset, record, '⿱女上').map(e => e.code)).toEqual(['R+0269'])
+    const guessed = /** @type {any} */ ({ document: 'n1531', serial: '01888', source: 'G_CYY00498', key: 'ext_d_g_withdrawals:01888', guess: { ids: '⿱女上' } })
+    expect(findRccForRecord(dataset, guessed).map(e => e.code)).toEqual(['R+0269'])
 
     const overlap = mapCharsetRccOverlap(dataset, {
       setId: 'ext_d_g_withdrawals',
       members: ['噐', '字'],
-      records: [record],
+      records: [record, guessed],
       glyphIdsTable: new Map([['ext_d_g_withdrawals:01887', { ids: '⿱女上', verdict: 'known', by: 'zi.tools' }]]),
     })
     expect(overlap.byChar.get('噐')?.map(e => e.code)).toEqual(['R+0004'])
     expect(overlap.byRecordKey.get('ext_d_g_withdrawals:01887')?.map(e => e.code)).toEqual(['R+0269'])
+    expect(overlap.byRecordKey.get('ext_d_g_withdrawals:01888')?.map(e => e.code)).toEqual(['R+0269'])
     expect(overlap.count).toBe(2)
 
     const wsOverlap = mapCharsetRccOverlap(dataset, { setId: 'ws2024', members: [], records: [] })

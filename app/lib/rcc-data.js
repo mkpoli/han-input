@@ -617,7 +617,7 @@ export function findRccForRecord(dataset, record, reviewedIds = null, setId = ''
   }
 
   const convertedIds = record.composition ? convertArithmetic(record.composition, 'general').ids : ''
-  const idsCandidates = [reviewedIds, record.ids, record.kind === 'ids' ? record.source : null, record.workbook?.ids, record.workbook?.idsMachine, convertedIds]
+  const idsCandidates = [reviewedIds, record.ids, record.kind === 'ids' ? record.source : null, record.workbook?.ids, record.workbook?.idsMachine, convertedIds, record.guess?.ids]
   for (const seq of idsCandidates) {
     if (typeof seq === 'string' && seq.trim()) add(dataset.byIds.get(cleanIds(seq)))
   }

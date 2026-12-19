@@ -169,6 +169,7 @@
   "proposal.reviewed": "Reviewed IDS",
   "proposal.proposed": "Proposed match",
   "proposal.guess": "Guessed IDS",
+  "proposal.sameShape": "Same shape",
   "methods.title": "Every way in",
   "methods.intro": "Open a method to type in it.",
   "methods.filter": "Filter by name",

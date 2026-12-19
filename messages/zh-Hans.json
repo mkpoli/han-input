@@ -169,6 +169,7 @@
   "proposal.reviewed": "审校IDS",
   "proposal.proposed": "推定字",
   "proposal.guess": "推测IDS",
+  "proposal.sameShape": "同形字",
   "methods.title": "所有输入方法",
   "methods.intro": "打开即可用它输入。",
   "methods.filter": "按名称筛选",
