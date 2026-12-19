@@ -8,6 +8,17 @@ export const ROLE_SOURCE = {
   version: '2026-03-08',
 }
 
+// The {{Han compound}} analyses of English Wiktionary's Chữ Nôm and Sawndip entries.
+export const WIKTIONARY_ROLES = {
+  id: 'wiktionary', name: 'English Wiktionary · Han compound',
+  url: 'https://kaikki.org/dictionary/rawdata.html',
+  licence: 'CC BY-SA 4.0 and GFDL', attribution: 'Wiktionary contributors, through wiktextract',
+  version: '2026-11-04',
+}
+
+// Sources that name the parts themselves. Every other analysis is inferred.
+export const explicitRoles = new Set([ROLE_SOURCE.id, WIKTIONARY_ROLES.id])
+
 // Literal readings only. Telex input codes and general Sino-Vietnamese
 // readings cannot identify a Nôm reading.
 export const tables = {

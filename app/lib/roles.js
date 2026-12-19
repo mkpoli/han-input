@@ -1,5 +1,5 @@
 import { isHan } from '../../src/fold.js'
-import { ROLE_SOURCE } from '../../src/role-source.js'
+import { explicitRoles } from '../../src/role-source.js'
 import { seriesHead } from './merged-phonetics.js'
 import { cleanIds } from './rcc.js'
 
@@ -212,7 +212,7 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
  * @param {string[]} row @returns {Composition | undefined} */
 export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
   if (!semantic || !phonetic || !evidence) return
-  const inferred = evidence !== ROLE_SOURCE.id
+  const inferred = !explicitRoles.has(evidence)
   const meaning = { part:semantic, role:/** @type {const} */ ('semantic'), label:'semantic', note:'', inferred }
   const sound = { part:phonetic, role:/** @type {const} */ ('phonetic'), label:'phonetic', note:'', inferred }
   const parts = ids && ids.endsWith(phonetic+semantic) ? [sound,meaning] : [meaning,sound]

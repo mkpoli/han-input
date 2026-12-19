@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs'
 import { fetchOnce, sha256 } from '../lib.mjs'
 import { isHan } from '../../src/fold.js'
 
-import { revision, ROLE_SOURCE, readingLanguages, binaryParts } from '../../src/role-source.js'
+import { revision, ROLE_SOURCE, WIKTIONARY_ROLES, readingLanguages, binaryParts } from '../../src/role-source.js'
+import { readCompoundRoles } from './wiktionary-roles.mjs'
 
 /** @typedef {{type:string, semantic?:string, phonetic?:string}} Analysis */
 /** @typedef {Map<string,Map<string,string>>} Fields */
-/** @typedef {{char:string, semantic:string, phonetic:string, evidence:string, ids:string}} Pair */
+/** @typedef {{char:string, semantic:string, phonetic:string, evidence:string, ids:string, language?:string}} Pair */
+/** @typedef {Map<string,{semantic:string, phonetic:string, language:string}>} Compounds */
 
 export async function dictionaryRoles() {
   const file = await fetchOnce('https://raw.githubusercontent.com/skishore/makemeahanzi/' + revision + '/dictionary.txt', 'makemeahanzi-' + revision + '.txt')
@@ -108,16 +110,40 @@ function resolvePair(candidates) {
   }
 }
 
-/** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions @param {Map<string,Analysis>} analyses */
-export function componentPairs(fields, descriptions, analyses) {
+/** A two-part description of the character made of exactly these parts.
+ * @param {Map<string,{text:string}[]>} descriptions @param {string} char @param {string} semantic @param {string} phonetic */
+const pairIds = (descriptions, char, semantic, phonetic) =>
+  descriptions.get(char)?.find(({text}) => [...text].length === 3 && (text.endsWith(phonetic+semantic) || text.endsWith(semantic+phonetic)))?.text ?? ''
+
+/** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions @param {Map<string,Analysis>} analyses @param {Compounds} [compounds] */
+export function componentPairs(fields, descriptions, analyses, compounds = new Map()) {
   const rs = fields.get('kRSUnicode')
   /** @type {Map<string,Pair>} */
   const pairs = new Map()
   for (const [char, row] of analyses) {
     const {phonetic, semantic} = row
     if (row.type !== 'pictophonetic' || !phonetic || !semantic || phonetic === semantic || char === phonetic || char === semantic || !isHan(phonetic) || !isHan(semantic)) continue
-    const ids = descriptions.get(char)?.find(({text}) => [...text].length === 3 && (text.endsWith(phonetic+semantic) || text.endsWith(semantic+phonetic)))?.text ?? ''
-    pairs.set(char, {char, semantic, phonetic, evidence:ROLE_SOURCE.id, ids})
+    pairs.set(char, {char, semantic, phonetic, evidence:ROLE_SOURCE.id, ids:pairIds(descriptions, char, semantic, phonetic)})
+  }
+  // Wiktionary names the parts of Chữ Nôm and Sawndip characters, which Make Me a Hanzi does not cover.
+  // A description must hold both parts; it may write a radical in another form (水 as 氵), and its spelling is kept.
+  /** @param {string} part */
+  const radicalForms = part => new Set((rs?.get(part) ?? '').split(/\s+/).filter(v => v.endsWith('.0')).map(v => radicals(v)[0]))
+  /** @param {string} written @param {string} named */
+  const same = (written, named) => written === named || [...radicalForms(written)].some(n => radicalForms(named).has(n))
+  for (const [char, {semantic, phonetic, language}] of compounds) {
+    if (pairs.has(char) || analyses.has(char)) continue
+    /** @type {Pair[]} */
+    const found = []
+    for (const {text:ids} of descriptions.get(char) ?? []) {
+      const [a,b] = binaryParts(ids)
+      if (!a) continue
+      const fits = [[a,b],[b,a]].filter(([s,p]) => same(s,semantic) && same(p,phonetic))
+      // Parts that could stand in either role leave the roles open.
+      if (fits.length === 1) found.push({char, semantic:fits[0][0], phonetic:fits[0][1], evidence:WIKTIONARY_ROLES.id, ids, language})
+    }
+    const pair = resolvePair(found) ?? found[0]
+    if (pair) pairs.set(char, pair)
   }
   // A shared Casey class alone can cover graphical lookalikes. Require a
   // phonophore already identified in a published pair before relying on it.
@@ -175,12 +201,14 @@ export function componentPairs(fields, descriptions, analyses) {
 const primaryLanguages = { kMandarin:'cmn', kHanyuPinyin:'cmn', 'cns-zhuyin':'cmn-Bopo', kCantonese:'yue', kVietnamese:'vi', kJapaneseOn:'ja', kKorean:'ko', kZhuang:'za' }
 
 /** @param {Fields} fields @param {Pair} pair */
-export function roleRow(fields, {char,semantic,phonetic,evidence,ids}) {
+export function roleRow(fields, {char,semantic,phonetic,evidence,ids,language:named}) {
   const language = readingLanguages.get(evidence)
-  const source = language || primaryLanguages[evidence] ? evidence : Object.keys(primaryLanguages).find(key => fields.get(key)?.has(char))
+  // A named analysis keeps the reading of its own language, from a local table before Unihan.
+  const own = named ? [...readingLanguages].filter(([, lang]) => lang === named).map(([key]) => key).concat(Object.keys(primaryLanguages).filter(key => primaryLanguages[key] === named)) : Object.keys(primaryLanguages)
+  const source = language || primaryLanguages[evidence] ? evidence : own.find(key => fields.get(key)?.has(char))
   const raw = source ? fields.get(source)?.get(char) ?? '' : ''
   const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
-  const row = [char,semantic,phonetic,evidence,ids,language ?? (source ? primaryLanguages[source] : ''),value]
+  const row = [char,semantic,phonetic,evidence,ids,language ?? named ?? (source ? primaryLanguages[source] : ''),value]
   if (language) {
     // A Nôm pair can match regardless of case or through the Sino-Vietnamese reading.
     const vi = language === 'vi'
@@ -192,6 +220,6 @@ export function roleRow(fields, {char,semantic,phonetic,evidence,ids}) {
 
 /** @param {Fields} fields @param {Map<string,{text:string}[]>} descriptions */
 export async function roleRows(fields, descriptions) {
-  const pairs = componentPairs(fields, descriptions, await dictionaryRoles())
+  const pairs = componentPairs(fields, descriptions, await dictionaryRoles(), readCompoundRoles())
   return [...pairs.values()].map(pair => roleRow(fields, pair))
 }

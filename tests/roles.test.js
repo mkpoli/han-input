@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { componentPairs, indexRoleReadings, roleRow } from '../scripts/sources/roles.mjs'
+import { compoundRoles, readCompoundRoles } from '../scripts/sources/wiktionary-roles.mjs'
 import { roleCandidates } from '../app/lib/role-find.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 import { unicodeCandidates, unicodeComposition, parseComposition, roleGroups, splitRoleQuery, roleSearch, focusPart } from '../app/lib/roles.js'
@@ -158,12 +162,17 @@ describe('Unicode component roles', () => {
     let data = rs([['𪳔','75.8'],['朱','75.2'],['侖','9.6']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𪳔',['son']],['侖',['lùn','son']]]))
     expect(pair(data,'𪳔','⿱朱侖')).toMatchObject({semantic:'朱',phonetic:'侖',evidence:'nom-wiktionary'})
-    // The Sino-Vietnamese reading of the sound part also counts.
-    data = rs([['𠒷','10.7'],['先','10.4'],['信','9.7']])
-    data.set('kVietnamese',new Map([['信','tín tin']]))
-    indexRoleReadings(data,'nom-standard',new Map([['𠒷',['tin','tín']],['信',['tin']]]))
-    expect(pair(data,'𠒷','⿰先信')).toMatchObject({semantic:'先',phonetic:'信',evidence:'nom-standard'})
-    expect(roleRow(data,pair(data,'𠒷','⿰先信')).at(-1)).toBe('tin tín')
+    // The Sino-Vietnamese reading of the sound part also counts: 𬫀 quê, 野 "countryside" beside 圭 quê.
+    data = rs([['𬫀','166.10'],['野','166.4'],['圭','32.3']])
+    data.set('kVietnamese',new Map([['圭','quê']]))
+    indexRoleReadings(data,'nom-wiktionary',new Map([['𬫀',['quê']]]))
+    expect(pair(data,'𬫀','⿰野圭')).toMatchObject({semantic:'野',phonetic:'圭',evidence:'nom-wiktionary'})
+    expect(roleRow(data,pair(data,'𬫀','⿰野圭')).at(-1)).toBe('quê')
+    // The match lists readings found in the table and through kVietnamese alike (𠫆 dày đầy).
+    data = rs([['𠫆','27.16'],['厚','27.7'],['苔','140.5']])
+    data.set('kVietnamese',new Map([['苔','đầy']]))
+    indexRoleReadings(data,'nom-wiktionary',new Map([['𠫆',['dày','đầy']],['苔',['dày']]]))
+    expect(roleRow(data,pair(data,'𠫆','⿰厚苔')).at(-1)).toBe('dày đầy')
     // 𤮟 ngói: the matching part alone carries the radical, so 瓦 is the meaning.
     data = rs([['𤮟','98.13'],['瓦','98.0'],['塊','32.10']])
     indexRoleReadings(data,'nom-wiktionary',new Map([['𤮟',['ngói']],['瓦',['ngói']]]))
@@ -184,6 +193,49 @@ describe('Unicode component roles', () => {
     indexRoleReadings(data,'nom-standard',new Map([['𪳔',['son']]]))
     indexRoleReadings(data,'nom-wiktionary',new Map([['侖',['son']]]))
     expect(pair(data,'𪳔','⿱朱侖')).toBeUndefined()
+  })
+
+  test('Wiktionary names the parts of a Nôm character, above any reading match', () => {
+    const compound = (/** @type {Record<string,string>} */ args, lang = 'vi', word = '𤄍') => ({ word, lang_code:'vi', etymology_templates:[{ name:'Han compound', args:{ lang, ls:'psc', ...args } }] })
+    expect(compoundRoles(compound({ 1:'酒', 2:'留', c1:'s', c2:'p' }))).toEqual([['酒','留']])
+    expect(compoundRoles(compound({ 1:'先', 2:'信', c1:'p', c2:'s' }, 'vi', '𠒷'))).toEqual([['信','先']])
+    expect(compoundRoles(compound({ 1:'酒', 2:'留', c1:'s', c2:'p' }, 'za'))).toEqual([])
+    expect(compoundRoles(compound({ 1:'酒', 2:'留', 3:'水', c1:'s', c2:'p', c3:'s' }))).toEqual([])
+    expect(compoundRoles(compound({ 1:'酒', 2:'留', c1:'s', c2:'s' }))).toEqual([])
+    // An empty third slot (箕|記||) still leaves two parts.
+    expect(compoundRoles(compound({ 1:'箕', 2:'記', 3:'', c1:'p', c2:'s' }, 'vi', '𫂮'))).toEqual([['記','箕']])
+    // 𤄍 rượu: 酒 shares the reading through its meaning, so inference alone would take it as the sound.
+    const data = new Map([['kRSUnicode',new Map([['𤄍','85.17'],['酒','164.3'],['留','102.5']])]])
+    indexRoleReadings(data,'nom-wiktionary',new Map([['𤄍',['rượu']],['酒',['rượu']]]))
+    const ids = new Map([['𤄍',[{text:'⿰酒留'}]]])
+    const named = new Map([['𤄍',{semantic:'酒',phonetic:'留',language:'vi'}]])
+    const pair = componentPairs(data,ids,new Map(),named).get('𤄍')
+    expect(pair).toMatchObject({semantic:'酒',phonetic:'留',evidence:'wiktionary',ids:'⿰酒留'})
+    expect(roleRow(data,/** @type {any} */ (pair))).toEqual(['𤄍','酒','留','wiktionary','⿰酒留','vi','rượu'])
+    expect(unicodeComposition(['酒','留','wiktionary','⿰酒留']).parts.every(p => !p.inferred)).toBe(true)
+    // The description's spelling of a radical is kept (水 as 氵); a sound part that is not a component is refused.
+    const forms = new Map([['kRSUnicode',new Map([['㳥','85.7'],['氵','85.0'],['水','85.0'],['弄','55.4'],['㭙','75.6'],['木','75.0'],['寺','41.3'],['持','64.6']])]])
+    const both = new Map([['㳥',{semantic:'水',phonetic:'弄',language:'vi'}],['㭙',{semantic:'木',phonetic:'持',language:'vi'}]])
+    const found = componentPairs(forms,new Map([['㳥',[{text:'⿰氵弄'}]],['㭙',[{text:'⿰木寺'}]]]),new Map(),both)
+    expect(found.get('㳥')).toMatchObject({semantic:'氵',phonetic:'弄',ids:'⿰氵弄',evidence:'wiktionary'})
+    expect(found.get('㭙')).toBeUndefined()
+    // Without a reading in its own language, the row carries none.
+    const silent = new Map([['kRSUnicode',new Map([['㳥','85.7'],['氵','85.0'],['水','85.0'],['弄','55.4']])],['kMandarin',new Map([['㳥','nòng']])]])
+    expect(roleRow(silent,/** @type {any} */ (found.get('㳥')))).toEqual(['㳥','氵','弄','wiktionary','⿰氵弄','vi',''])
+    // Two parts with one radical could stand in either role.
+    const twin = componentPairs(new Map([['kRSUnicode',new Map([['𣲷','85.4'],['氵','85.0'],['水','85.0']])]]),new Map([['𣲷',[{text:'⿰氵水'}]]]),new Map(),new Map([['𣲷',{semantic:'水',phonetic:'氵',language:'vi'}]]))
+    expect(twin.size).toBe(0)
+    // Make Me a Hanzi keeps a character it already analyses, whatever its formation.
+    const listed = new Map([['𤄍',{type:'pictophonetic',semantic:'水',phonetic:'留'}]])
+    expect(componentPairs(data,ids,listed,named).get('𤄍')?.evidence).toBe('makemeahanzi')
+    expect(componentPairs(data,ids,new Map([['𤄍',{type:'ideographic'}]]),named).size).toBe(0)
+  })
+
+  test('a character Wiktionary analyses two ways keeps neither', () => {
+    const file = join(mkdtempSync(join(tmpdir(),'wikt-')),'compounds.tsv')
+    writeFileSync(file,'vi\t𤄍\t酒\t留\nvi\t𢧚\t成\t年\nza\t𢧚\t年\t成\n')
+    expect([...readCompoundRoles(file)]).toEqual([['𤄍',{semantic:'酒',phonetic:'留',language:'vi'}]])
+    expect(readCompoundRoles(join(tmpdir(),'missing-wikt-compounds.tsv')).size).toBe(0)
   })
 
   test('serializes the exact match separately from the complete list of readings', () => {
