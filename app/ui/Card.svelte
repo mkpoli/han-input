@@ -351,10 +351,12 @@
                 {#each group.rows as row (row.char + row.relation)}
                   {@const relation = t(`variant.relation.${row.relation}`)}
                   {@const sources = (row.sources ?? [row.source]).map(src => t(`variant.source.${src}`))}
-                  <a class="variant-char" href={link(route.page, { method: route.method, c: row.char })} lang="und-Hani"
+                  <a class="variant-char" href={link(route.page, { method: route.method, c: row.char })}
                     title={[relation, ...sources, row.note].filter(Boolean).join(' · ')}
-                    aria-label={`${row.char} · ${[relation, ...sources, row.note].filter(Boolean).join(' · ')}`}
-                    onclick={event => follow(event, row.char)}>{row.char}</a>
+                    onclick={event => follow(event, row.char)}>
+                    <span lang="und-Hani">{row.char}</span>
+                    <span class="ui-visually-hidden"> · {[relation, ...sources, row.note].filter(Boolean).join(' · ')}</span>
+                  </a>
                 {/each}
               </div>
             </div>
