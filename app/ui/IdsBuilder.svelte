@@ -1,6 +1,6 @@
 <script>
   // The IDS Workshop's editor over Find's query, whose box is the editor's field: a description built
-  // part by part is the query, and a description typed in the box opens in the editor. The operators, the description as a tree, the
+  // part by part is a clue of the query, and a description typed in the box opens in the editor. The operators, the description as a tree, the
   // chosen part and the pickers a part is taken from (palette, by name or reading, from another
   // character, by template) all edit the same sequence.
   import { untrack } from 'svelte'
@@ -13,7 +13,6 @@
   import hans from 'ids-input/messages/zh-Hans.json' with { type: 'json' }
   import hant from 'ids-input/messages/zh-Hant.json' with { type: 'json' }
   import { adapter } from '../lib/ids.js'
-  import { isIdsSequence } from '../lib/rcc.js'
   import { i18n } from '../lib/i18n.svelte.js'
 
   /** @type {Record<string, Record<string, string>>} */
@@ -27,19 +26,41 @@
   // The editor's own catalogue names its controls.
   const say = $derived(editor.t)
 
-  /** Whether the box holds something the editor reads as a description, or nothing. @param {string} text */
-  const readable = text => !text.trim() || isIdsSequence(text.trim())
+  // The editor holds one clue of the query, the first with an operator in it (a lone ⿱ too); the
+  // query's other clues stay as they are.
+  const IDC = /[\u2FF0-\u2FFF\u31EF]/u
+  /** @param {string} text */
+  const termsOf = text => text.trim().split(/\s+/).filter(Boolean)
+  // The clue the editor last held, and the query it last wrote.
+  let held = ''
+  let sent = ''
 
-  // The box leads when it holds a description the editor does not: typed, pasted or an example.
+  // The box leads when its description differs from the editor's: typed, pasted or an example.
   $effect(() => {
-    const text = query.trim()
-    if (!readable(text)) return
-    if (untrack(() => editor.draft) !== text) untrack(() => editor.reset(text))
+    const text = query
+    if (untrack(() => text === sent)) return
+    const terms = termsOf(text)
+    const term = terms.find(item => IDC.test(item)) ?? (terms.includes(held) ? held : '')
+    untrack(() => {
+      if (editor.draft === term) return
+      held = term
+      editor.reset(term)
+    })
   })
-  // Each edit here is the new query.
-  $effect(() => editor.listen(text => {
-    if (text !== untrack(() => query).trim()) untrack(() => onchange(text))
-  }))
+  // Each edit here replaces the clue it came from, or joins the query as a clue of its own.
+  $effect(() => editor.listen(text => untrack(() => {
+    const before = held
+    if (text === before) return
+    held = text
+    const terms = termsOf(query)
+    let at = before ? terms.indexOf(before) : -1
+    if (at < 0) at = terms.findIndex(item => IDC.test(item))
+    if (at < 0) { if (text) terms.unshift(text) }
+    else if (text) terms[at] = text
+    else terms.splice(at, 1)
+    sent = terms.join(' ')
+    if (sent !== query.trim()) onchange(sent)
+  })))
 
   /** @type {HTMLElement | null} */
   let root = $state(null)
@@ -76,7 +97,7 @@
     --ids-line: var(--ui-color-border); --ids-line-strong: var(--ui-color-border-strong); --ids-control-border: var(--ui-color-control-border);
     --ids-surface: var(--ui-color-surface); --ids-surface-subtle: var(--ui-color-surface-sunken); --ids-surface-selected: var(--ui-color-accent-soft);
     --ids-accent: var(--ui-color-accent); --ids-accent-light: var(--ui-color-accent-soft); --ids-focus: var(--ui-color-focus); --ids-fault: var(--ui-color-danger);
-    --ids-font: var(--ui-font-ids); --ids-ui-font: var(--ui-font-sans); --ids-radius-sm: var(--ui-radius-sm);
+    --ids-font: var(--ui-font-ids), var(--fallback-font, "IDS Fallback"); --ids-ui-font: var(--ui-font-sans); --ids-radius-sm: var(--ui-radius-sm);
   }
   .edit, .pick { display: flex; flex-direction: column; gap: var(--ui-space-sm); min-inline-size: 0 }
   .builder :global(.ids-tree) { min-block-size: 96px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface-sunken) }
