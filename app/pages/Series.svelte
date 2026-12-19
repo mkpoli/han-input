@@ -221,7 +221,7 @@
 
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
-  .row{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:var(--ui-space-xs)}
+  .row{display:grid;grid-template-columns:11rem 1fr;align-items:center;gap:var(--ui-space-xs)}
   .check{display:inline-grid;place-items:center;width:.85em;height:.85em;border:1px solid currentColor;border-radius:2px}
   [aria-pressed=true] .check::after{content:'';width:.28em;height:.52em;border:solid currentColor;border-width:0 .12em .12em 0;transform:translateY(-.06em) rotate(45deg)}
   .components{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-sm)}

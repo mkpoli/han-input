@@ -228,7 +228,7 @@
 
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
-  .row{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:var(--ui-space-xs)}
+  .row{display:grid;grid-template-columns:11rem 1fr;align-items:center;gap:var(--ui-space-xs)}
   .search{display:grid;gap:var(--ui-space-xs);max-width:24rem}
   input[type=search]{width:100%;min-width:0}
   summary{cursor:pointer}
