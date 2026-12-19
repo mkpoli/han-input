@@ -384,6 +384,7 @@
       readings: [],
       meanings: [],
       tags: [],
+      relations: [],
     }
     const { record, document } = rccEntryToProposal(entry)
     showRecord(record, document)

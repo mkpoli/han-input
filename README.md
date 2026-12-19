@@ -26,6 +26,7 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
   encoded or only unencoded members.
 - **Methods**: every input method, each usable as an input method of its own.
 - **Readings**: every variety in 漢字音典, each typed the same way.
+- **Abbreviations**: 略字 from the Rare Character Compendium, found by a part they are written with, such as `リ`, or by a part that corresponds to one in the characters they stand for. Each record lists those characters, the parts that correspond, derived from both descriptions, and its regions, and links to its evidence on the compendium. See [abbreviations](docs/materials.md#abbreviations).
 - **Rhyme tables**: the Guangyun by rhyme, initial, grade and tone.
 - **Radicals**: the 214 Kangxi radicals by residual strokes.
 - **Dialects**: every character in the [dialect-character sets](docs/character-sets.md#dialect-characters) on one grid, filtered by variety. Shapes that several varieties use can be shown alone; on this page the card adds the source's rows, with their readings by place and gloss.

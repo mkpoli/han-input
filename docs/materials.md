@@ -175,6 +175,12 @@ The series of 𪟽 is filed under 𠤕, of 𱢒 under 曩, of 𱤽 under 歷, of
 
 The page also proposes candidate pairs, built by [`scripts/build_phonetic_candidates.mjs`](../scripts/build_phonetic_candidates.mjs) from series that share readings in the Sawndip, Chữ Nôm or Bouyei tables. A pair qualifies when Unihan `kTraditionalVariant` or `han-variants` links the two components, or when an extension-block component shares a part and a layout with the other ([BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT)). Candidates are a reading aid, and none takes effect until someone decides on it.
 
+## Abbreviations
+
+The 略字 page (`/abbreviations`) lists the [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=index) records filed under its 略字・簡化字 category, each beside the characters its `simplified` and `variant` relations name. Regions come from the record's region tags and from the subcategories the compendium maps to a region (日本新字體 and 日本俗略字 to 日本, 大陸簡體字 and 二簡字 to 大陸, 韓國略字 to 韓國; `unencoded-db` migration `0026_typed_tags.sql`). Evidence images stay on the compendium, and each record links there (渚, Glyph Atlas chat, 中文 room, 2026-12-19).
+
+The corresponding parts (リ for 𠂤) are an editorial inference. The page compares each record's description with the descriptions of its character from [BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT), CHISE and zi.tools, and reads off the parts that differ under a shared layout. Spellings of one form, such as リ, `{49}` and `⿰丶丿`, are matched through the confirmed spellings in the [IDS Workshop's table of unencoded forms](https://ids.mkpo.li/unencoded) (`ids-input` `data/custom-forms.tsv`). A form that shares no part with its character counts as abbreviated whole. The compendium's relations are not always directional, so a correspondence can pair a part with a longer form of itself.
+
 ## Curated analyses
 
 Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses that the reading tables cannot infer. Each is labelled as an editorial inference and replaces any built analysis of the same character.

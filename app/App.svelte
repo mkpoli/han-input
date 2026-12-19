@@ -24,6 +24,7 @@
   import BouyeiForms from './pages/BouyeiForms.svelte'
   import Series from './pages/Series.svelte'
   import Phonetics from './pages/Phonetics.svelte'
+  import Abbreviations from './pages/Abbreviations.svelte'
   import Rhymes from './pages/Rhymes.svelte'
   import Dictionaries from './pages/Dictionaries.svelte'
   import Traditions from './pages/Traditions.svelte'
@@ -203,6 +204,7 @@
     {:else if showBouyeiForms}<BouyeiForms />
     {:else if route.page === 'series'}<Series />
     {:else if route.page === 'phonetics'}<Phonetics />
+    {:else if route.page === 'abbreviations'}<Abbreviations />
     {:else if route.page === 'rhymes'}<Rhymes />
     {:else if route.page === 'dictionaries'}<Dictionaries />
     {:else if route.page === 'traditions'}<Traditions {notesInCard} />
