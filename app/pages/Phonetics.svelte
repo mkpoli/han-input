@@ -10,7 +10,7 @@
   import { seriesEntries, seriesFilters, seriesQuery, traditions } from '../lib/series.js'
   import { SeriesSource } from '../lib/series-source.svelte.js'
   import { mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
-  import { currentMerges, editorialSource, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
+  import { currentMerges, editorialSources, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
 
   /** @typedef {import('../lib/merge-rules.svelte.js').RuleDraft} RuleDraft */
   /** @typedef {import('../lib/data.js').PhoneticCandidate} Candidate */
@@ -68,7 +68,7 @@
     return [
       ...decided.flatMap(row => row.data.kind === 'merge' ? [{...row.data, community:true, rev:row.rev}] : []),
       ...[...mergedPhonetics].filter(([part, head]) => !seen.has(part + head))
-        .map(([part, head]) => ({part, head, merge:true, source:editorialSource, note:'', community:false, rev:0})),
+        .map(([part, head]) => ({part, head, merge:true, source:editorialSources.get(part) ?? '', note:'', community:false, rev:0})),
     ].map(rule => ({...rule, inForce: rule.merge ? merges.get(rule.part) === rule.head : merges.get(rule.part) !== rule.head}))
   })
 
