@@ -359,6 +359,8 @@ if (import.meta.main) {
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
+  // The schema goes first, so the new worker never meets a table it does not know.
+  run('bunx', [WRANGLER, 'd1', 'migrations', dry ? 'list' : 'apply', 'DB', '--remote'])
   run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 

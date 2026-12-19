@@ -939,5 +939,9 @@
   "phonetics.sourceExample": "书目、论文、网址或聊天记录",
   "phonetics.seo": "浏览古壮字、喃字、布依字的声符，并查看将异体声符归入同一谐声域的规则。",
   "phonetics.idle": "未生效",
-  "phonetics.toneless": "仅在不计声调时读音相同。"
+  "phonetics.toneless": "仅在不计声调时读音相同。",
+  "account.label": "账户",
+  "account.signIn": "登录",
+  "account.signOut": "退出登录",
+  "account.unnamed": "未命名"
 }

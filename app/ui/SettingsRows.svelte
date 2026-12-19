@@ -1,8 +1,11 @@
 <script>
-  // The reader's display settings: the light or dark side and the interface language. The same rows
-  // serve the desktop popover and the phone's settings sheet.
+  // The reader's settings: the light or dark side, the interface language and the account. The same
+  // rows serve the desktop popover and the phone's settings sheet.
   import { i18n, LOCALES, setLocale, t } from '../lib/i18n.svelte.js'
   import { setTheme, ui } from '../lib/ui.svelte.js'
+  import { account, loadAccount, signInHref, signOut } from '../lib/account.svelte.js'
+
+  loadAccount()
 </script>
 
 <div class="settings-rows">
@@ -27,6 +30,18 @@
       </select>
     </span>
   </label>
+
+  {#if account.offered}
+    <div class="settings-row">
+      <span class="ui-label">{t('account.label')}</span>
+      {#if account.person}
+        <span class="person"><span class="name">{account.person.name || t('account.unnamed')}</span>
+          <button type="button" class="ui-button" data-size="sm" onclick={signOut}>{t('account.signOut')}</button></span>
+      {:else}
+        <a class="ui-button" data-size="sm" href={signInHref()}>{t('account.signIn')}</a>
+      {/if}
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -34,4 +49,7 @@
   .settings-row{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:var(--ui-space-md);padding-block:var(--ui-space-md);border-bottom:1px solid var(--ui-color-border)}
   .settings-row:last-child{border-bottom:0}
   .settings-row > :global(.ui-select-wrap){inline-size:100%}
+  .settings-row > a{justify-self:start}
+  .person{display:flex;align-items:center;justify-content:space-between;gap:var(--ui-space-sm);min-width:0}
+  .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>

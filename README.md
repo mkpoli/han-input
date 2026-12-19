@@ -62,6 +62,14 @@ bun run verify          # unit tests, type check, messages
 before `build:data` reads it. `bun scripts/import_hun_readings.mjs` rebuilds `app/public/hun/readings.json` from the pinned dictionary download. The generated `app/public/data/` is about 300 MB and is not committed.
 Results are ordered with a privately supplied classical frequency table, `cache/frequency/综合频率表(由高到低).csv`; `build:data` stops if it is missing.
 
+### Accounts
+
+Readers sign in with their [Glyph Atlas](https://glyphatlas.org) account, the provider 珍字集覽 also uses. The site keeps each person's id, display name and sessions in its D1 database (`migrations/`); Glyph Atlas keeps the account. Sign-in sits in the settings panel.
+
+The site is a client of Glyph Atlas's OpenID Connect provider: a row in its `oauthClient` table, with `https://han.mkpo.li/auth/callback` as the redirect address. `ATLAS_ISSUER`, `ATLAS_CLIENT_ID` and `ATLAS_CLIENT_SECRET` are Worker secrets; until all three are set, the site offers no sign-in. `bun run deploy` applies new migrations before it uploads the Worker.
+
+For local work, put the three values in `.dev.vars` and apply the migrations with `bunx wrangler@4.156.0 d1 migrations apply DB --local`.
+
 ### Local wiki
 
 The Vite server alone serves the interface. To exercise persistence and live updates after preparing the data, run the built site with local Worker bindings.

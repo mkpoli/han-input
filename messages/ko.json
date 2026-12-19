@@ -939,5 +939,9 @@
   "phonetics.sourceExample": "문헌, 논문, 링크, 채팅 메시지 등",
   "phonetics.seo": "고장자·쯔놈·부이자의 성부를 살펴보고, 이체 성부를 하나의 해성 계열로 묶는 규칙을 확인할 수 있습니다.",
   "phonetics.idle": "미적용",
-  "phonetics.toneless": "성조를 무시할 때만 독음이 일치한다."
+  "phonetics.toneless": "성조를 무시할 때만 독음이 일치한다.",
+  "account.label": "計定",
+  "account.signIn": "로그인",
+  "account.signOut": "로그아웃",
+  "account.unnamed": "이름 없음"
 }

@@ -939,5 +939,9 @@
   "phonetics.sourceExample": "Book, paper, link or chat message",
   "phonetics.seo": "Browse the phonetic components of Sawndip, Chữ Nôm and Bouyei characters, with the rules that file variant components under one series.",
   "phonetics.idle": "Not in force",
-  "phonetics.toneless": "Readings match only when tones are ignored."
+  "phonetics.toneless": "Readings match only when tones are ignored.",
+  "account.label": "Account",
+  "account.signIn": "Sign in",
+  "account.signOut": "Sign out",
+  "account.unnamed": "Unnamed"
 }
