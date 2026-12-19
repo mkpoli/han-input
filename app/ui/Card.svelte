@@ -210,6 +210,22 @@
 
   const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
+  const variantGroups = $derived.by(() => {
+    /** @type {{ relation: string, rows: import('../../src/variants.js').CharacterVariant[] }[]} */
+    const groups = []
+    /** @type {Map<string, { relation: string, rows: import('../../src/variants.js').CharacterVariant[] }>} */
+    const byRelation = new Map()
+    for (const row of variants) {
+      let group = byRelation.get(row.relation)
+      if (!group) {
+        group = { relation: row.relation, rows: [] }
+        byRelation.set(row.relation, group)
+        groups.push(group)
+      }
+      group.rows.push(row)
+    }
+    return groups
+  })
   const families = $derived(FAMILIES.map(family => ({
     family,
     rows: methods.filter(method => method.family === family && codes.has(method.id)).map(method => ({ method, codes: codes.get(method.id) ?? [] })),
@@ -328,17 +344,32 @@
       <section class="family">
         <h3 class="ui-label">{t('card.variants')} <span class="ui-count">{variants.length + idsVariants.length}</span></h3>
         {#if variants.length}
-          <dl class="variants-list">
-            {#each variants as row (row.char + row.relation)}
-              <div class="row" title={row.note || undefined}>
-                <dt><a class="variant-char" href={link(route.page, { method: route.method, c: row.char })} lang="und-Hani" onclick={event => follow(event, row.char)}>{row.char}</a></dt>
-                <dd class="variant-meta">
-                  <span>{t(`variant.relation.${row.relation}`)}</span>
-                  <span class="tags">{#each row.sources ?? [row.source] as src (src)}<span class="tag">{t(`variant.source.${src}`)}</span>{/each}</span>
-                </dd>
+          {#each variantGroups as group (group.relation)}
+            <div class="variant-group">
+              <h4 class="variant-group-label">{t(`variant.relation.${group.relation}`)}</h4>
+              <div class="variant-glyphs">
+                {#each group.rows as row (row.char + row.relation)}
+                  {@const relation = t(`variant.relation.${row.relation}`)}
+                  {@const sources = (row.sources ?? [row.source]).map(src => t(`variant.source.${src}`))}
+                  <a class="variant-char" href={link(route.page, { method: route.method, c: row.char })} lang="und-Hani"
+                    title={[relation, ...sources, row.note].filter(Boolean).join(' · ')}
+                    aria-label={`${row.char} · ${[relation, ...sources].join(' · ')}`}
+                    onclick={event => follow(event, row.char)}>{row.char}</a>
+                {/each}
               </div>
-            {/each}
-          </dl>
+            </div>
+          {/each}
+          <details class="variant-sources">
+            <summary>{t('method.source')}</summary>
+            <dl class="variant-source-list">
+              {#each variants as row (row.char + row.relation)}
+                <div class="row">
+                  <dt lang="und-Hani">{row.char}</dt>
+                  <dd>{t(`variant.relation.${row.relation}`)} · {(row.sources ?? [row.source]).map(src => t(`variant.source.${src}`)).join(' · ')}{#if row.note} · {row.note}{/if}</dd>
+                </div>
+              {/each}
+            </dl>
+          </details>
         {/if}
         {#if idsVariants.length}
           <details class="derived-writing">
@@ -468,36 +499,51 @@
   .supplement summary{cursor:pointer}
   .supplement>div{display:grid;gap:var(--ui-space-xl);margin-block-start:var(--ui-space-md)}
   .blank{display:grid;gap:var(--ui-space-sm);padding:var(--ui-space-4xl) var(--ui-space-2xl);text-align:center;color:var(--ui-color-ink-soft)}
-  .blank-glyph{font-size:72px;line-height:1;color:var(--ui-color-border-strong)}
-  .record{display:grid;gap:var(--ui-space-xl);padding:var(--ui-space-xl)}
-  .head{display:flex;gap:var(--ui-space-lg);align-items:flex-start}
+  .blank-glyph{font-size:96px;line-height:1;color:var(--ui-color-border-strong)}
+  .record{display:grid;gap:var(--ui-space-2xl);padding:var(--ui-space-2xl)}
+  .head{display:flex;gap:var(--ui-space-xl);align-items:center}
   .head.dual{display:grid;gap:var(--ui-space-md)}
   .specimens{display:flex;gap:var(--ui-space-sm);flex-wrap:wrap}
   .specimen{display:grid;gap:4px;margin:0;justify-items:center}
   .face-name{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted);line-height:1.2}
-  .glyph{flex:none;inline-size:112px;block-size:112px;display:grid;place-items:center;font-size:84px;line-height:1;background:var(--ui-color-canvas);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
+  .glyph{flex:none;inline-size:128px;block-size:128px;display:grid;place-items:center;font-size:112px;line-height:1;color:var(--ui-color-ink)}
+  .head.dual .glyph{inline-size:104px;block-size:104px;font-size:88px}
   .lxgw-seal{font-family:'LXGW Seal',var(--ui-font-script);font-weight:400}
-  .facts{display:grid;gap:var(--ui-space-xs);min-inline-size:0}
-  .cp{justify-self:start;padding:0;border:0;background:none;color:var(--ui-color-ink-soft);cursor:pointer;font-size:var(--ui-text-sm)}
-  .gloss{font-size:var(--ui-text-sm);line-height:var(--ui-leading-normal,1.5);color:var(--ui-color-ink)}
+  .facts{display:grid;gap:var(--ui-space-sm);align-content:center;min-inline-size:0}
+  .head:not(.dual) .facts{padding-inline-start:var(--ui-space-xl);border-inline-start:1px solid var(--ui-color-border)}
+  .cp{justify-self:start;padding:0;border:0;background:none;color:var(--ui-color-ink-muted);cursor:pointer;font-size:var(--ui-text-xs);letter-spacing:.02em}
+  .cp:hover{color:var(--ui-color-accent-ink)}
+  .gloss{font-family:var(--ui-font-serif);font-size:var(--ui-text-md);line-height:1.45;color:var(--ui-color-ink)}
   .acts{display:flex;gap:var(--ui-space-2xs);flex-wrap:wrap}
-  .more,.family{display:grid;gap:var(--ui-space-xs)}
-  .links{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
-  .links a{padding:2px var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);font-size:var(--ui-text-xs);color:var(--ui-color-ink);text-decoration:none;white-space:nowrap}
-  .links a:hover{background:var(--ui-color-surface-hover)}
-  .links a.first{background:var(--ui-color-accent);border-color:var(--ui-color-accent);color:var(--ui-color-on-accent)}
+  .more,.family{display:grid;gap:var(--ui-space-sm);min-inline-size:0}
+  .family,.more{padding-block-start:var(--ui-space-xl);border-block-start:1px solid var(--ui-color-border)}
+  .links{display:flex;flex-wrap:wrap;gap:2px var(--ui-space-lg)}
+  .links a{padding:0;border:0;border-radius:0;font-size:var(--ui-text-xs);line-height:1.55;color:var(--ui-color-ink-soft);text-decoration:none;white-space:normal}
+  .links a:hover{color:var(--ui-color-accent-ink);text-decoration:underline;text-underline-offset:2px}
+  .links a.first{color:var(--ui-color-accent-ink);font-weight:var(--ui-weight-medium)}
   .branch summary{cursor:pointer;padding-block:3px;font-size:var(--ui-text-sm);border-bottom:1px solid var(--ui-color-border)}
   .branch .branch{margin-inline-start:var(--ui-space-sm);padding-inline-start:var(--ui-space-2xs);border-inline-start:1px solid var(--ui-color-border)}
   .rows{margin-inline-start:var(--ui-space-sm)}
   dl{display:grid;margin:0}
-  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-space-sm);padding-block:3px;border-bottom:1px solid var(--ui-color-border)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ui-space-sm);padding-block:5px;border-bottom:1px solid var(--ui-color-border)}
   dt{font-size:var(--ui-text-xs);min-inline-size:0}
   dt a{color:var(--ui-color-ink-soft);text-decoration:none}
   dt a:hover{color:var(--ui-color-ink);text-decoration:underline}
   dd{margin:0;font-size:var(--ui-text-xs);overflow-wrap:anywhere;font-family:'Han Ext',var(--ui-font-mono),var(--ui-font-sans),'Jigmo'}
   .pua .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm)}
-  .writing .row,.variants-list .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
-  .variant-char{font-family:var(--ui-font-script);font-size:20px;line-height:1.2}
+  .writing .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
+  .variant-group{display:grid;gap:2px}
+  .variant-group+.variant-group{margin-block-start:var(--ui-space-sm)}
+  .variant-group-label{font-family:var(--ui-font-serif);font-size:var(--ui-text-xs);font-weight:var(--ui-weight-semibold);line-height:1.4;color:var(--ui-color-ink-soft)}
+  .variant-glyphs{display:flex;flex-wrap:wrap;gap:0 2px}
+  .variant-char{display:grid;place-items:center;min-inline-size:34px;block-size:38px;padding:0 2px;border-radius:var(--ui-radius-sm);color:var(--ui-color-ink);font-family:var(--ui-font-script);font-size:27px;line-height:1;text-decoration:none}
+  .variant-char:hover{background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
+  .variant-sources{font-size:var(--ui-text-xs);color:var(--ui-color-ink-muted)}
+  .variant-sources summary{cursor:pointer;inline-size:max-content}
+  .variant-source-list{margin-block-start:var(--ui-space-2xs)}
+  .variant-source-list .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);padding-block:3px;font-size:var(--ui-text-2xs)}
+  .variant-source-list dt{font-family:var(--ui-font-script);font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .variant-source-list dd{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted);font-family:var(--ui-font-sans)}
   .writing .seq{font-size:18px;line-height:1.3;overflow-wrap:anywhere;font-family:var(--ui-font-script)}
   .writing .mark{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-color:var(--ui-color-accent);color:var(--ui-color-accent);cursor:help}
   .writing .pua{font-family:'IDS Numbered','Han Ext',serif}
@@ -508,11 +554,10 @@
   .derived-writing[open] summary::before{content:'▾ '}
   .derived-writing .writing{margin-top:var(--ui-space-xs)}
   .derived-rule{border-style:dashed}
-  .variant-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
   .regions{margin-inline-end:4px;padding:0 4px;border-radius:2px;font-size:10px;letter-spacing:.08em;color:var(--ui-color-ink-soft);background:var(--ui-color-canvas);cursor:help}
   .code{color:inherit;text-decoration:none}
   .code:hover{text-decoration:underline}
-  .tags{display:inline-flex;flex-wrap:wrap;gap:3px;margin-inline-start:6px;vertical-align:1px}
-  .variant-meta .tags{margin-inline-start:0}
-  .tag{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:2px;font-size:10px;line-height:15px;color:var(--ui-color-ink-soft);white-space:nowrap}
+  .tags{display:inline-flex;flex-wrap:wrap;gap:0;margin-inline-start:0;vertical-align:baseline}
+  .tag{padding:0;border:0;border-radius:0;font-size:var(--ui-text-2xs);line-height:1.5;color:var(--ui-color-ink-muted);white-space:normal}
+  .tag+.tag::before{content:' · ';color:var(--ui-color-ink-muted)}
 </style>
