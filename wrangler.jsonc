@@ -15,7 +15,14 @@
     { "name": "WRITES", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
     { "name": "PDF_WRITES", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } },
     { "name": "PDF_READS", "namespace_id": "1004", "simple": { "limit": 12, "period": 60 } },
-    { "name": "READS", "namespace_id": "1002", "simple": { "limit": 360, "period": 60 } }
+    { "name": "READS", "namespace_id": "1002", "simple": { "limit": 360, "period": 60 } },
+    { "name": "ACCOUNT_READS", "namespace_id": "1005", "simple": { "limit": 60, "period": 60 } }
+  ],
+  // Accounts and edits (`migrations/`). ATLAS_ISSUER, ATLAS_CLIENT_ID and ATLAS_CLIENT_SECRET are secrets:
+  // the issuer and this site's row in Glyph Atlas's `oauthClient` table, which redirects to
+  // https://han.mkpo.li/auth/callback. Until all are set, the site offers no sign-in.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "han-input", "database_id": "2e4077f1-e79f-4e02-9667-07d000041dd7", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
     {

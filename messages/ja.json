@@ -939,5 +939,9 @@
   "phonetics.sourceExample": "文献、論文、URL、チャットの発言など",
   "phonetics.seo": "古壮字・チュノム・プイ字の声符を一覧し、異体声符を一つの諧声系列にまとめる規則を確認できます。",
   "phonetics.idle": "未適用",
-  "phonetics.toneless": "声調を除いた場合のみ読みが一致する。"
+  "phonetics.toneless": "声調を除いた場合のみ読みが一致する。",
+  "account.label": "アカウント",
+  "account.signIn": "ログイン",
+  "account.signOut": "ログアウト",
+  "account.unnamed": "名前なし"
 }

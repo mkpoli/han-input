@@ -1,4 +1,5 @@
 import { wikiRequest } from './wiki.js'
+import { callback, session, signIn, signOut } from './auth.js'
 export { Wiki } from './wiki.js'
 
 // Serves the built app, answers known app paths with index.html, and lets everything else keep
@@ -139,7 +140,7 @@ async function serveR2Data(request, env, ctx, url) {
 export default {
   /**
    * @param {Request} request
-   * @param {import("./wiki.js").Bindings & { ASSETS: { fetch: (request: Request) => Promise<Response> }, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+   * @param {import("./wiki.js").Bindings & import("./auth.js").AuthBindings & { ASSETS: { fetch: (request: Request) => Promise<Response> }, ACCOUNT_READS: import('@cloudflare/workers-types').RateLimit, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
    * @param {{ waitUntil?: (promise: Promise<unknown>) => void }} [ctx]
    * @returns {Promise<Response>}
    */
@@ -147,6 +148,12 @@ export default {
     const reads = request.method === 'GET' || request.method === 'HEAD'
     const url = new URL(request.url)
     if (url.pathname === '/api/wiki') return wikiRequest(request, env)
+    if (reads && (url.pathname === '/api/session' || url.pathname === '/auth/sign-in' || url.pathname === '/auth/callback')
+      && !(await env.ACCOUNT_READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
+    if (url.pathname === '/api/session' && reads) return session(request, env)
+    if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
+    if (url.pathname === '/auth/callback' && reads) return callback(request, env)
+    if (url.pathname === '/auth/sign-out') return signOut(request, env)
     const lang = url.searchParams.get('lang')
     if (reads && url.pathname === '/') {
       const index = await env.ASSETS.fetch(indexAt(url, request))
