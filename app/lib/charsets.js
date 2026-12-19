@@ -127,6 +127,7 @@ export function filterAnswer(answer, membership, setId = '') {
     clue: isLiteral ? { ...answer.clue, kind: 'text' } : answer.clue,
     chars: [...new Set([...keep(answer.chars), ...(isLiteral ? literal : [])])],
     meaning: keep(answer.meaning), parts: keep(answer.parts),
+    described: keep(answer.described), contains: keep(answer.contains),
     hits: answer.hits.map(hit => ({ ...hit, chars: keep(hit.chars) })).filter(hit => hit.chars.length),
     readings: answer.readings.map(hit => ({ ...hit, chars: keep(hit.chars) })).filter(hit => hit.chars.length),
     pua: answer.pua.filter(reading => membership.has(reading.char || reading.slot) || (!reading.char && reading.set === setId)),

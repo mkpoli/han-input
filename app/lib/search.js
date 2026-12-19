@@ -5,14 +5,14 @@ import { isPuaChar, loadPua, loadPuaCodes, puaSlot, readingsOf, slotsOfCode } fr
 import { convertArithmetic, isArithmetic } from '../../src/arithmetic.js'
 import { descriptionsOf, findCodes, findMeaning, findPart, findReadings, findRun, loadChars, loadHanVariants, loadVariants, readRun } from './data.js'
 import { fuzzyComponents, characterVariants, mergeHanVariants, spellings } from '../../src/variants.js'
-import { parseRccCode } from './rcc.js'
+import { isIdsSequence, parseRccCode } from './rcc.js'
 import { crossPairs, elementsOf, leavesOf, recombinations } from '../../src/recombine.js'
 
 /**
- * @typedef {{ kind: 'code' | 'scoped' | 'strokes' | 'point' | 'rcc' | 'pua' | 'arithmetic' | 'text' | 'part', text: string, method?: string, code?: string, value?: number, char?: string, chars?: string[] }} Clue
+ * @typedef {{ kind: 'code' | 'scoped' | 'strokes' | 'point' | 'rcc' | 'pua' | 'ids' | 'arithmetic' | 'text' | 'part', text: string, method?: string, code?: string, value?: number, char?: string, chars?: string[] }} Clue
  * @typedef {{ text: string, chars: string[], exact: boolean }} Shape
  * @typedef {{ char: string, relation: string, source: string, group?: string }} VariantRow
- * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], chars: string[] }} Answer
+ * @typedef {{ clue: Clue, hits: import('./data.js').CodeHit[], readings: import('./data.js').ReadingHit[], meaning: string[], parts: string[], partVariants: Shape[], similarParts: Shape[], shapes: Shape[], variants: VariantRow[], pua: import('../../src/pua.js').PuaReading[], described: string[], contains: string[], chars: string[] }} Answer
  * @typedef {{ char: string, ids: string }} Recombined
  * @typedef {{ elements: string[], recombined: Recombined[], contained: Recombined[] }} Recombination
  * @typedef {{ level: number, chars: string[], notes: Map<string, string> }} PartLevel
@@ -32,6 +32,8 @@ export function readClue(term, alone) {
   if (/^CB\d{5}$/i.test(term)) return { kind: 'pua', text: term, code: term.toUpperCase() }
   const strokes = term.match(/^(\d{1,2})[畫画劃划]$/)
   if (strokes) return { kind: 'strokes', text: term, value: Number(strokes[1]) }
+  // A description: ⿰氵青, or ⿰氵⬚ with a part left open.
+  if (isIdsSequence(term)) return { kind: 'ids', text: term }
   if (isArithmetic(term)) return { kind: 'arithmetic', text: term }
   const scoped = term.match(/^([a-z][\w-]*):(.+)$/)
   if (scoped) return { kind: 'scoped', text: term, method: scoped[1], code: scoped[2] }
@@ -61,12 +63,20 @@ export async function answer(clue) {
 /** @param {Clue} clue @returns {Promise<Answer>} */
 async function lookUp(clue) {
   /** @type {Answer} */
-  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], chars: [] }
+  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], described: [], contains: [], chars: [] }
   if (clue.kind === 'point') {
     if (clue.value !== undefined && clue.value <= 0x10FFFF) out.chars = [String.fromCodePoint(clue.value)]
     return out
   }
   if (clue.kind === 'rcc') return out
+  if (clue.kind === 'ids') {
+    const { findByDescription } = await import('./ids.js')
+    const found = await findByDescription(clue.text)
+    out.described = found.described
+    out.contains = found.contains
+    out.chars = [...found.described, ...found.contains]
+    return out
+  }
   if (clue.kind === 'pua') {
     out.pua = await puaReadings(clue.char ? [clue.char] : [], clue.code ?? '')
     // A slot no scheme reads is still a code point, shown as it is.
