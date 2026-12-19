@@ -67,10 +67,12 @@ export async function metadata(issuer, fetcher = fetch) {
   return data
 }
 
-/** Where sign-in returns: a page of this site, nothing else. @param {unknown} value */
+/** Where sign-in returns: a page of this site, nothing else. A browser reads a backslash as a slash,
+ * so `/\host` would leave the site. @param {unknown} value */
 export function nextPage(value) {
-  if (typeof value !== 'string' || value.length > 1500 || !/^\/(?!\/)[\x21-\x7e]*$/.test(value) || value.startsWith('/auth/')) return '/'
-  return value
+  if (typeof value !== 'string' || value.length > 1500 || !/^\/(?![/\\])[\x21-\x7e]*$/.test(value) || value.includes('\\') || value.startsWith('/auth/')) return '/'
+  const base = 'https://site.invalid'
+  return new URL(value, base).origin === base ? value : '/'
 }
 
 /** @param {string | undefined} value @param {number} [now] @returns {Flow | null} */

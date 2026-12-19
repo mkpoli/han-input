@@ -148,6 +148,8 @@ export default {
     const reads = request.method === 'GET' || request.method === 'HEAD'
     const url = new URL(request.url)
     if (url.pathname === '/api/wiki') return wikiRequest(request, env)
+    if ((url.pathname === '/api/session' || url.pathname === '/auth/sign-in') && reads
+      && !(await env.READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
     if (url.pathname === '/api/session' && reads) return session(request, env)
     if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
     if (url.pathname === '/auth/callback' && reads) return callback(request, env)

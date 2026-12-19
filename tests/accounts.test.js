@@ -56,7 +56,7 @@ describe('sign-in', () => {
   test('returns only to pages of this site', () => {
     expect(nextPage('/abbreviations?q=リ')).toBe('/')
     expect(nextPage('/abbreviations?q=%E3%83%AA')).toBe('/abbreviations?q=%E3%83%AA')
-    for (const bad of ['//evil.example', 'https://evil.example', '/auth/callback', '', null]) expect(nextPage(bad)).toBe('/')
+    for (const bad of ['//evil.example', '/\\evil.example/x', 'https://evil.example', '/auth/callback', '', null]) expect(nextPage(bad)).toBe('/')
   })
 
   test('without configuration offers none', async () => {
