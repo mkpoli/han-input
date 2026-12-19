@@ -12,14 +12,15 @@ const BABELSTONE = {
   version: '2025-06-27',
 }
 
-/** CHISE's UCS files, pinned as the manifest in the sibling ids-input project pins them. */
+/** CHISE's UCS files at one upstream commit, so the digests stay valid while CHISE keeps editing. */
 const CHISE = {
   id: 'chise',
   name: 'CHISE IDS',
   url: 'https://github.com/chise/ids',
   licence: 'GPL-2.0-or-later',
   attribution: 'CHISE project',
-  version: 'main@2026-11-04',
+  commit: 'c3057f890b4d7a990628873f19274ec33b58a7aa',
+  version: '2026-11-04 (c3057f8)',
   files: [
     ['IDS-UCS-Basic.txt', '497ab2be984a86233848fe3631046351f3bb0334bfaac1d8f836aff2d3f87ba0'],
     ['IDS-UCS-Compat-Supplement.txt', 'c1d265a791a24a8b4d7d963cb7cf31a6a3b1b234b630477d3f27798c9ccab930'],
@@ -224,7 +225,7 @@ export async function readDescriptions() {
     }
   }
   for (const [file, digest] of CHISE.files) {
-    const path = await fetchOnce(`https://raw.githubusercontent.com/chise/ids/main/${file}`, file)
+    const path = await fetchOnce(`https://raw.githubusercontent.com/chise/ids/${CHISE.commit}/${file}`, file)
     if (sha256(path) !== digest) throw new Error(`${file}: pinned ${digest}, fetched ${sha256(path)}`)
     for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
       if (!line || line.startsWith(';;')) continue
