@@ -28,7 +28,7 @@
   import { HUES } from '../lib/dialects.js'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
-  import { characterVariants, mergeHanIdsVariants, mergeHanVariants } from '../../src/variants.js'
+  import { characterVariants, mergeHanIdsVariants, mergeHanVariants, variantGroupOf } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
   const room = $derived(cardRoom())
 
@@ -226,21 +226,27 @@
 
   const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
+  const VARIANT_RELATION_ORDER = ['allograph', 'variant', 'borrowed', 'substitute', 'abbreviation', 'semantic', 'seal', 'compatibility']
   const variantGroups = $derived.by(() => {
     /** @type {{ relation: string, rows: import('../../src/variants.js').CharacterVariant[] }[]} */
     const groups = []
     /** @type {Map<string, { relation: string, rows: import('../../src/variants.js').CharacterVariant[] }>} */
     const byRelation = new Map()
     for (const row of variants) {
-      let group = byRelation.get(row.relation)
+      const relation = variantGroupOf(row.relation)
+      let group = byRelation.get(relation)
       if (!group) {
-        group = { relation: row.relation, rows: [] }
-        byRelation.set(row.relation, group)
+        group = { relation, rows: [] }
+        byRelation.set(relation, group)
         groups.push(group)
       }
       group.rows.push(row)
     }
-    return groups
+    return groups.sort((a, b) => {
+      const at = VARIANT_RELATION_ORDER.indexOf(a.relation)
+      const bt = VARIANT_RELATION_ORDER.indexOf(b.relation)
+      return (at === -1 ? VARIANT_RELATION_ORDER.length : at) - (bt === -1 ? VARIANT_RELATION_ORDER.length : bt)
+    })
   })
   const families = $derived(FAMILIES.map(family => ({
     family,
@@ -369,13 +375,18 @@
                 {#each group.rows as row (row.char + row.relation)}
                   {@const relation = t(`variant.relation.${row.relation}`)}
                   {@const sources = (row.sources ?? [row.source]).map(src => t(`variant.source.${src}`))}
-                  <a class="variant-char" href={link(route.page, { method: route.method, c: row.char })}
+                  {@const pua = isPuaChar(row.char)}
+                  <a class="variant-char" class:variant-char-pua={pua} href={link(route.page, { method: route.method, c: row.char })}
                     onpointerenter={event => showVariantTip(event, row, relation, sources)}
                     onpointerleave={hideVariantTip}
                     onfocus={event => showVariantTip(event, row, relation, sources)}
                     onblur={hideVariantTip}
                     onclick={event => { hideVariantTip(); follow(event, row.char) }}>
-                    <span lang="und-Hani">{row.char}</span>
+                    {#if pua}
+                      <span class="variant-char-code" aria-hidden="true">{codePoints(row.char)}</span>
+                    {:else}
+                      <span lang="und-Hani">{row.char}</span>
+                    {/if}
                     <span class="ui-visually-hidden"> · {[codePoints(row.char), relation, ...sources, row.note].filter(Boolean).join(' · ')}</span>
                   </a>
                 {/each}
@@ -386,8 +397,12 @@
             <div class="variant-tip" class:variant-tip-above={variantTip.above} aria-hidden="true"
               style:--tip-x={`${variantTip.x}px`} style:--tip-y={`${variantTip.y}px`}>
               <div class="variant-tip-head">
-                <span class="variant-tip-glyph" lang="und-Hani">{variantTip.char}</span>
-                <span class="ui-mono">{variantTip.cp}</span>
+                {#if isPuaChar(variantTip.char)}
+                  <span class="variant-tip-code ui-mono">{variantTip.cp}</span>
+                {:else}
+                  <span class="variant-tip-glyph" lang="und-Hani">{variantTip.char}</span>
+                  <span class="ui-mono">{variantTip.cp}</span>
+                {/if}
               </div>
               <div class="variant-tip-relation">{variantTip.relation}</div>
               <div class="variant-tip-source"><span class="variant-tip-label">{t('method.source')}</span> {variantTip.sources.join(' · ')}</div>
@@ -399,7 +414,11 @@
             <dl class="variant-source-list">
               {#each variants as row (row.char + row.relation)}
                 <div class="row">
-                  <dt lang="und-Hani">{row.char}</dt>
+                  {#if isPuaChar(row.char)}
+                    <dt class="ui-mono">{codePoints(row.char)}</dt>
+                  {:else}
+                    <dt lang="und-Hani">{row.char}</dt>
+                  {/if}
                   <dd>{t(`variant.relation.${row.relation}`)} · {(row.sources ?? [row.source]).map(src => t(`variant.source.${src}`)).join(' · ')}{#if row.note} · {row.note}{/if}</dd>
                 </div>
               {/each}
@@ -569,18 +588,21 @@
   .variant-glyphs{display:flex;flex-wrap:wrap;gap:0 2px}
   .variant-char{display:grid;place-items:center;min-inline-size:34px;block-size:38px;padding:0 2px;border-radius:var(--ui-radius-sm);color:var(--ui-color-ink);font-family:var(--ui-font-script);font-size:27px;line-height:1;text-decoration:none}
   .variant-char:hover{background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
+  .variant-char-pua{padding-inline:4px;font-family:var(--ui-font-mono);font-size:var(--ui-text-2xs);letter-spacing:-.02em}
   .variant-sources{font-size:var(--ui-text-xs);color:var(--ui-color-ink-muted)}
   .variant-sources summary{cursor:pointer;inline-size:max-content}
   .variant-tip{position:fixed;inset-block-start:var(--tip-y);inset-inline-start:var(--tip-x);z-index:var(--ui-z-hint);display:grid;gap:2px;inline-size:max-content;max-inline-size:min(320px,calc(100vw - 16px));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border-strong);border-radius:var(--ui-radius-md);background:var(--ui-color-surface);color:var(--ui-color-ink);box-shadow:var(--ui-shadow-2);font-size:var(--ui-text-xs);line-height:1.45;pointer-events:none}
   .variant-tip.variant-tip-above{transform:translateY(-100%)}
   .variant-tip-head{display:flex;align-items:baseline;gap:var(--ui-space-sm)}
   .variant-tip-glyph{font-family:var(--ui-font-script);font-size:24px;line-height:1.1}
+  .variant-tip-code{font-size:var(--ui-text-sm);font-weight:var(--ui-weight-semibold)}
   .variant-tip-relation{font-weight:var(--ui-weight-semibold);color:var(--ui-color-ink-soft)}
   .variant-tip-source,.variant-tip-note{overflow-wrap:anywhere;color:var(--ui-color-ink-soft)}
   .variant-tip-label{font-size:var(--ui-text-2xs);letter-spacing:var(--ui-tracking-caps);text-transform:uppercase;color:var(--ui-color-ink-muted)}
   .variant-source-list{margin-block-start:var(--ui-space-2xs)}
   .variant-source-list .row{grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);padding-block:3px;font-size:var(--ui-text-2xs)}
   .variant-source-list dt{font-family:var(--ui-font-script);font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .variant-source-list dt.ui-mono{font-family:var(--ui-font-mono);font-size:var(--ui-text-2xs)}
   .variant-source-list dd{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted);font-family:var(--ui-font-sans)}
   .writing .seq{font-size:18px;line-height:1.3;overflow-wrap:anywhere;font-family:var(--ui-font-script)}
   .writing .mark{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-color:var(--ui-color-accent);color:var(--ui-color-accent);cursor:help}

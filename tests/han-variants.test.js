@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { createFileStore } from 'han-variants/node'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
-import { characterVariants, deriveFromWritings, mergeHanIdsVariants, mergeHanVariants } from '../src/variants.js'
+import { characterVariants, deriveFromWritings, mergeHanIdsVariants, mergeHanVariants, variantGroupOf } from '../src/variants.js'
 
 const store = createFileStore()
 const legacy = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8'))
@@ -13,6 +13,12 @@ const componentIndex = buildComponentIndex(parseComponentVariants(readFileSync(j
 const layouts = parseLayoutVariants(readFileSync(join(dataDir, 'layouts.tsv'), 'utf8'))
 
 describe('han-variants integration in han-input', () => {
+  test('groups simplified and shinjitai forms as abbreviations', () => {
+    expect(variantGroupOf('simplified')).toBe('abbreviation')
+    expect(variantGroupOf('shinjitai')).toBe('abbreviation')
+    expect(variantGroupOf('borrowed')).toBe('borrowed')
+  })
+
   test('enriches 叔 from 0 legacy variants to full attributed 異體字 including 𠦑', async () => {
     const before = characterVariants('叔', legacy)
     const links = (await store.lookup('叔', { writtenOnly: true })).links
@@ -48,6 +54,64 @@ describe('han-variants integration in han-input', () => {
     expect(after.some(row => row.source === 'rcc')).toBe(true)
     const chars = after.map(row => row.char)
     expect(new Set(chars).size).toBe(chars.length)
+  })
+
+  test('keeps loans, substitutes, simplified forms and PUA links, and skips non-cognate and spoofing pairs', () => {
+    const link = overrides => ({
+      target: '', kind: 'char', written: false, widens: false, simplified: false,
+      relations: [], sources: ['cjkvi-variants'], ...overrides,
+    })
+    const rows = mergeHanVariants([], [
+      link({ target: '愧', relations: [{ dir: '=', relation: 'borrowed' }] }),
+      link({ target: '規', relations: [{ dir: '>', relation: 'substitute' }] }),
+      link({ target: '归', written: true, simplified: true, relations: [{ dir: '<', relation: 'reduction' }, { dir: '>', relation: 'simplified' }] }),
+      link({ target: '\uE400', kind: 'pua', written: true, relations: [{ dir: '>', relation: 'pua' }] }),
+      link({ target: '喊', relations: [{ dir: '<', relation: 'non-cognate' }] }),
+      link({ target: '𠰌', relations: [{ dir: '=', relation: 'spoofing' }] }),
+    ])
+    expect(rows.map(row => [row.char, row.relation])).toEqual([
+      ['愧', 'borrowed'],
+      ['規', 'substitute'],
+      ['归', 'simplified'],
+      ['\uE400', 'allograph'],
+    ])
+    const upgraded = mergeHanVariants(
+      [{ char: '归', relation: 'variant', source: 'iwds' }],
+      [link({ target: '归', written: true, simplified: true, relations: [], sources: ['opencc'] })],
+    )
+    expect(upgraded[0].relation).toBe('simplified')
+    expect(upgraded[0].sources).toEqual(['iwds', 'opencc'])
+
+    const links = [
+      link({ target: '归', written: true, relations: [{ dir: '=', relation: 'borrowed' }] }),
+      link({ target: '归', written: true, simplified: true, relations: [{ dir: '=', relation: 'simplified' }] }),
+    ]
+    expect(mergeHanVariants([], links)[0].relation).toBe('simplified')
+    expect(mergeHanVariants([], [...links].reverse())[0].relation).toBe('simplified')
+
+    const writtenSubstitute = mergeHanVariants([], [
+      link({
+        target: '嫺', written: true,
+        relations: [
+          { dir: '>', relation: 'reduction' },
+          { dir: '<', relation: 'substitute' },
+          { dir: '<', relation: 'variant' },
+        ],
+      }),
+    ])
+    expect(writtenSubstitute[0].relation).toBe('allograph')
+  })
+
+  test('surfaces every 歸 link in han-variants', async () => {
+    const links = (await store.lookup('歸')).links
+    const rows = mergeHanVariants(characterVariants('歸', legacy), links)
+    const ids = mergeHanIdsVariants(links)
+    expect(rows.length + ids.length).toBe(links.length)
+    expect(rows.find(row => row.char === '愧')?.relation).toBe('borrowed')
+    expect(rows.find(row => row.char === '饋')?.relation).toBe('borrowed')
+    expect(rows.find(row => row.char === '規')?.relation).toBe('substitute')
+    expect(rows.find(row => row.char === '归')?.relation).toBe('simplified')
+    expect(rows.some(row => row.char === '\uE400')).toBe(true)
   })
 
   test('derives 1-step structural 異寫字 from attested IDS writings without duplicating attested inputs or IDS variants', async () => {

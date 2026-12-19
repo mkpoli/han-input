@@ -231,11 +231,11 @@ const hanVariantStore = createVariantStore(async block => {
   }
 })
 
-/** Attributed 異體字 links from `han-variants` (Unihan, CJKVI, yitizi, OpenCC, Wikidata, MJ, HNG, RCC). @param {string} char */
-export async function loadHanVariants(char) {
+/** Attributed variant links from `han-variants` (Unihan, CJKVI, yitizi, OpenCC, Wikidata, MJ, HNG, RCC). @param {string} char @param {import('han-variants').LookupOptions} [options] */
+export async function loadHanVariants(char, options = {}) {
   if ([...char].length !== 1) return []
   try {
-    return (await hanVariantStore.lookup(char, { writtenOnly: true })).links
+    return (await hanVariantStore.lookup(char, options)).links
   } catch {
     return []
   }
