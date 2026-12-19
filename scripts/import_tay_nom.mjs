@@ -30,7 +30,7 @@ function decode(text) {
       const point = name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10)
       return Number.isFinite(point) ? String.fromCodePoint(point) : whole
     }
-    return NAMED[/** @type {keyof NAMED} */ (name.toLowerCase())] ?? whole
+    return NAMED[/** @type {keyof typeof NAMED} */ (name.toLowerCase())] ?? whole
   })
 }
 

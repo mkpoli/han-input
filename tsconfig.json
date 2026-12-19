@@ -9,7 +9,8 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["bun"]
   },
   "include": ["app/**/*.js", "app/**/*.d.ts", "app/**/*.svelte", "src/**/*.js", "scripts/**/*.mjs", "worker/**/*.js"]
 }

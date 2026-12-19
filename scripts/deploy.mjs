@@ -3,6 +3,9 @@
 //   bun run deploy --dry-run       build, and let wrangler check the upload without making it
 //   bun run deploy --rebuild-data  force rebuilding data even when the cache digest matches
 //   bun run deploy --sync-data     force syncing cached data to R2 even when the synced digest matches
+//   bun run deploy --local-checks  run tests, type checks, and i18n here instead of reading CI
+// Merged main has already passed CI, so the deploy reads CI's verdict for the commit rather than
+// repeating the checks; it waits for a run still in progress and refuses a failed one.
 // The built site carries the commit it was built from at /data/build.json (served from ASSETS).
 // Static `/data/*` shards (~26,000 files, ~330 MB) live in the `han-input-data` R2 bucket and are
 // synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets.
@@ -15,6 +18,9 @@ import { CACHE } from './lib.mjs'
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
 const WRANGLER = 'wrangler@4.156.0'
+const REPO = 'mkpoli/han-input'
+const CI_CHECK = 'verify'
+const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
@@ -34,18 +40,65 @@ export function deployProblem({ head, main, dirty }) {
  * What the command was asked to do. An argument it does not know is refused, so a mistyped
  * `--dry-run` does not upload.
  * @param {string[]} args
- * @returns {{ dry: boolean, rebuildData?: boolean, syncData?: boolean } | { unknown: string }}
+ * @returns {{ dry: boolean, rebuildData?: boolean, syncData?: boolean, localChecks?: boolean } | { unknown: string }}
  */
 export function optionsOf(args) {
-  const unknown = args.find(arg => arg !== '--dry-run' && arg !== '--rebuild-data' && arg !== '--sync-data')
+  const known = ['--dry-run', '--rebuild-data', '--sync-data', '--local-checks']
+  const unknown = args.find(arg => !known.includes(arg))
   if (unknown !== undefined) return { unknown }
-  const dry = args.includes('--dry-run')
-  const rebuildData = args.includes('--rebuild-data')
-  const syncData = args.includes('--sync-data')
   return {
-    dry,
-    ...(rebuildData ? { rebuildData: true } : {}),
-    ...(syncData ? { syncData: true } : {}),
+    dry: args.includes('--dry-run'),
+    ...(args.includes('--rebuild-data') ? { rebuildData: true } : {}),
+    ...(args.includes('--sync-data') ? { syncData: true } : {}),
+    ...(args.includes('--local-checks') ? { localChecks: true } : {}),
+  }
+}
+
+/**
+ * CI's verdict on a commit from its GitHub check runs: `success`, `failure`, `pending`, or
+ * `missing` when the workflow has not reported yet.
+ * Only runs from GitHub Actions count, so another app's check of the same name cannot stand in.
+ * @param {Array<{ name: string, status: string, conclusion: string | null, app?: { slug?: string } | null }>} runs
+ */
+export function ciVerdict(runs) {
+  const verify = runs.filter(run => run.name === CI_CHECK && run.app?.slug === 'github-actions')
+  if (!verify.length) return 'missing'
+  if (verify.some(run => run.status !== 'completed')) return 'pending'
+  return verify.every(run => run.conclusion === 'success') ? 'success' : 'failure'
+}
+
+/** @param {string} commit */
+async function checkRuns(commit) {
+  const response = await fetch(`https://api.github.com/repos/${REPO}/commits/${commit}/check-runs?per_page=100`, {
+    headers: { accept: 'application/vnd.github+json', 'user-agent': 'han-input-deploy' },
+  }).catch(() => null)
+  // The unauthenticated limit will not lift within the wait, so a refusal comes at once.
+  if (response && [403, 429].includes(response.status)) return 'limited'
+  if (!response?.ok) return null
+  const body = /** @type {{ check_runs: Array<{ name: string, status: string, conclusion: string | null, app?: { slug?: string } | null }> }} */ (await response.json())
+  return body.check_runs
+}
+
+/** Waits for CI on a commit and stops the deploy unless it passed. @param {string} commit */
+async function requireCi(commit) {
+  const until = Date.now() + CI_WAIT_MS
+  let said = ''
+  for (;;) {
+    const runs = await checkRuns(commit)
+    if (runs === 'limited') { console.error('\ndeploy refused: the GitHub API rate limit is reached; rerun with --local-checks'); process.exit(1) }
+    const verdict = runs ? ciVerdict(runs) : 'unreachable'
+    if (verdict === 'success') { console.log(`
+CI ${CI_CHECK} passed for ${commit.slice(0, 9)}`); return }
+    if (verdict === 'failure') { console.error(`
+deploy refused: CI ${CI_CHECK} failed for ${commit.slice(0, 9)}`); process.exit(1) }
+    if (Date.now() > until) {
+      console.error(`
+deploy refused: CI ${CI_CHECK} is ${verdict} for ${commit.slice(0, 9)}; rerun with --local-checks to check here`)
+      process.exit(1)
+    }
+    if (verdict !== said) { console.log(`
+waiting for CI ${CI_CHECK} (${verdict})`); said = verdict }
+    await new Promise(resolve => setTimeout(resolve, 20_000))
   }
 }
 
@@ -230,7 +283,7 @@ const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd
 
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
-  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, and --sync-data are the only ones`); process.exit(2) }
+  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, --sync-data, and --local-checks are the only ones`); process.exit(2) }
   const dry = options.dry
   const rebuildData = Boolean(options.rebuildData)
   const syncData = Boolean(options.syncData)
@@ -242,12 +295,16 @@ if (import.meta.main) {
   if (problem) console.log(`not uploadable as it stands: ${problem}`)
 
   run('bun', ['install', '--frozen-lockfile'])
-  // Run unit tests, type/Svelte checks, and i18n checks concurrently.
-  await runParallel([
-    ['bun', ['run', 'test', '--timeout', '60000']],
-    ['bun', ['run', 'check']],
-    ['bun', ['run', 'i18n']],
-  ])
+  // CI has not seen a dry run of unmerged or uncommitted work, so that is checked here.
+  if (options.localChecks || problem) {
+    await runParallel([
+      ['bun', ['run', 'test', '--timeout', '60000']],
+      ['bun', ['run', 'check']],
+      ['bun', ['run', 'i18n']],
+    ])
+  } else {
+    await requireCi(head)
+  }
 
   // Build static data once per input digest and sync to R2 only when inputs change.
   const digest = dataInputDigest(ROOT, CACHE)
