@@ -39,7 +39,9 @@ const UNICODE_VALUE = /^U\+([0-9A-F]{4,6})(?:\b|\s|\(|$)/i
  *   readings: RccReading[],
  *   meanings: string[],
  *   tags: string[],
+ *   relations: RccRelation[],
  * }} RccEntry
+ * @typedef {{ char: string, kind: string, evidence: string }} RccRelation
  * @typedef {{
  *   entries: RccEntry[],
  *   byId: Map<number, RccEntry>,
@@ -259,6 +261,8 @@ export function parseRccExport(doc) {
     const meanings = []
     /** @type {string[]} */
     const tags = []
+    /** @type {RccRelation[]} */
+    const relations = []
     /** @type {string | undefined} */
     let mappedUnicode
     let mappedChar = ''
@@ -298,6 +302,10 @@ export function parseRccExport(doc) {
         if (!meanings.includes(value)) meanings.push(value)
       } else if (kind === 'tag') {
         if (!tags.includes(value)) tags.push(value)
+      } else if (kind === 'relation') {
+        const relationship = typeof claim.data?.relationship === 'string' ? claim.data.relationship.trim() : ''
+        const evidence = typeof claim.data?.evidence === 'string' ? claim.data.evidence.trim() : ''
+        if (relationship && !relations.some(item => item.char === value && item.kind === relationship)) relations.push({ char: value, kind: relationship, evidence })
       }
     }
 
@@ -323,6 +331,7 @@ export function parseRccExport(doc) {
       readings,
       meanings,
       tags,
+      relations,
     })
 
     entries.push(entry)
