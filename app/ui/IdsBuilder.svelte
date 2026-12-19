@@ -39,6 +39,8 @@
   $effect(() => {
     const text = query
     if (untrack(() => text === sent)) return
+    // The editor's own echo has passed; a later return to that text is the reader's.
+    sent = ''
     const terms = termsOf(text)
     const term = terms.find(item => IDC.test(item)) ?? (terms.includes(held) ? held : '')
     untrack(() => {
