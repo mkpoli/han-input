@@ -118,6 +118,8 @@ export function alignIds(abbrIds, fullIds, spellings) {
 }
 
 /** @param {Alignment} item */
+const unreadable = item => /[{&]/u.test(item.fullIds)
+/** @param {Alignment} item */
 const cost = item => item.kind === 'whole' ? Infinity : item.pairs.reduce((sum, pair) => sum + size(/** @type {Node} */ (parseIds(pair.full))), 0)
 
 /** The closest alignment among every pair of descriptions; none when a description of the
@@ -129,7 +131,7 @@ export function bestAlignment(abbrIds, fullIds, spellings) {
     for (const b of fullIds) {
       const item = alignIds(a, b, spellings)
       if (item?.kind === 'same') return null
-      if (item && (!best || cost(item) < cost(best))) best = item
+      if (item && (!best || cost(item) < cost(best) || (cost(item) === cost(best) && unreadable(best) && !unreadable(item)))) best = item
     }
   }
   return best

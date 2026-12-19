@@ -909,6 +909,7 @@
   "abbreviations.basis": "Records filed under abbreviations in the Rare Character Compendium, with the characters it relates them to and its region tags. Each record links to its evidence there.",
   "abbreviations.derived": "Corresponding parts are derived by comparing the description of each abbreviation with those of its character, and spellings of one form are matched through the IDS Workshop’s table of unencoded forms. A form sharing no part with its character counts as abbreviated whole.",
   "abbreviations.empty": "No abbreviation matches these filters.",
+  "abbreviations.incomplete": "Some characters’ descriptions could not be loaded, so their corresponding parts are missing.",
   "abbreviations.count": "{count} records",
   "abbreviations.noTarget": "No related character on record",
   "abbreviations.relation.simplified": "Simplified form of this character",

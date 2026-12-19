@@ -55,6 +55,7 @@ describe('alignment', () => {
     expect(bestAlignment(['⿸厂元'], ['⿸厂&CDP-8BC4;', '⿸厂⿱白小'], spellings)?.fullIds).toBe('⿸厂⿱白小')
     expect(bestAlignment(['⿰原页'], ['⿸原心'], spellings)?.kind).toBe('whole')
     expect(bestAlignment(['⿰马介'], [], spellings)).toBeNull()
+    expect(bestAlignment(['⿰马介'], ['⿰马&CDP-0001;', '⿰马⿱人一'], spellings)?.fullIds).toBe('⿰马⿱人一')
     expect(bestAlignment(['⿰リ帚'], ['⿰{49}帚', '⿰{49}𫜹'], spellings)).toBeNull()
   })
 })

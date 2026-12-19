@@ -23,6 +23,8 @@
   let rows = $state.raw(/** @type {Row[] | null} */ (null))
   let spellings = $state.raw(/** @type {import('../lib/abbreviations.js').Spellings} */ (new Map()))
   let failed = $state(false)
+  // Some characters' descriptions could not be read, so their correspondences are missing.
+  let incomplete = $state(false)
   let retry = $state(0)
   let page = $state(1)
   let partLimit = $state(24)
@@ -33,15 +35,19 @@
     failed = false
     Promise.all([
       loadRccDataset(),
-      fetch(spellingsUrl).then(response => response.ok ? response.text() : ''),
+      fetch(spellingsUrl).then(response => {
+        if (!response.ok) throw new Error(`Spellings unavailable: ${response.status}`)
+        return response.text()
+      }),
     ]).then(async ([dataset, body]) => {
       const entries = abbreviationEntries(dataset.entries)
       const chars = [...new Set(entries.flatMap(entry => targetsOf(entry).map(item => item.char)))]
-      const found = await Promise.all(chars.map(char => descriptionsOf(char).then(list => list.map(item => item.notation)).catch(() => [])))
+      const found = await Promise.all(chars.map(char => descriptionsOf(char).then(list => list.map(item => item.notation)).catch(() => null)))
       if (!active) return
       const known = parseSpellings(body)
       spellings = known
-      rows = abbreviationRows(entries, new Map(chars.map((char, at) => [char, found[at]])), known)
+      incomplete = found.includes(null)
+      rows = abbreviationRows(entries, new Map(chars.map((char, at) => [char, found[at] ?? []])), known)
     }).catch(() => { if (active) failed = true })
     return () => { active = false }
   })
@@ -165,12 +171,19 @@
     </details>
   </section>
   {#if failed}
-    <div role="status" class="ui-hint">{t('rcc.name')} · {t('charset.error')}
+    <div role="status" class="ui-hint">{t('charset.error')}
       <button type="button" class="ui-button" data-size="sm" onclick={() => retry++}>{t('charset.retry')}</button>
     </div>
   {:else if !rows}
     <p class="ui-hint" role="status">{t('charset.loading')}</p>
-  {:else if !shown.length}
+  {/if}
+  {#if rows && incomplete && !failed}
+    <div role="status" class="ui-hint">{t('abbreviations.incomplete')}
+      <button type="button" class="ui-button" data-size="sm" onclick={() => retry++}>{t('charset.retry')}</button>
+    </div>
+  {/if}
+  {#if rows && !failed}
+  {#if !shown.length}
     <p class="ui-hint" role="status">{t('abbreviations.empty')}</p>
   {:else}
     <p class="ui-hint total">{t('abbreviations.count', {count: shown.length})}</p>
@@ -209,6 +222,7 @@
       {/each}
     </ul>
     {#if pages > 1}<Pager {page} {pages} onchange={next => { page = next }} />{/if}
+  {/if}
   {/if}
 </div>
 

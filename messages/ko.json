@@ -909,6 +909,7 @@
   "abbreviations.basis": "진자집람에서 ‘약자・간화자’로 분류된 기록을, 관련 글자와 지역 태그와 함께 담았습니다. 각 기록은 진자집람의 증거로 연결됩니다.",
   "abbreviations.derived": "부건 대응은 약자와 본래 글자의 IDS를 대조해 얻었고, 같은 자형의 다른 표기는 IDS 공방의 미부호화 자형표로 맞췄습니다. 본래 글자와 공통 부건이 없으면 글자 전체를 줄인 것으로 봅니다.",
   "abbreviations.empty": "조건에 맞는 약자가 없습니다.",
+  "abbreviations.incomplete": "일부 글자의 IDS를 불러오지 못해 그 부건 대응이 빠져 있습니다.",
   "abbreviations.count": "기록 {count}건",
   "abbreviations.noTarget": "관련 글자 기록 없음",
   "abbreviations.relation.simplified": "이 글자의 간화자",

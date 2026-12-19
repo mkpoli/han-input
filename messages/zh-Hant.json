@@ -909,6 +909,7 @@
   "abbreviations.basis": "收錄珍字集覽「略字・簡化字」類記錄，附其所關聯的字與地區標記；每條記錄皆連結至珍字集覽中的證據。",
   "abbreviations.derived": "部件對應由比對略字與其正字的構字式得出；同一字形的不同寫法依IDS工坊的未編碼字形表歸併。與正字全無共同部件者，計為整字略寫。",
   "abbreviations.empty": "沒有符合篩選條件的略字。",
+  "abbreviations.incomplete": "部分字的構字式未能載入，其部件對應暫缺。",
   "abbreviations.count": "{count}條記錄",
   "abbreviations.noTarget": "未記錄關聯字",
   "abbreviations.relation.simplified": "此字的簡化字",

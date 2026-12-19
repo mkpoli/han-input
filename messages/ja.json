@@ -909,6 +909,7 @@
   "abbreviations.basis": "珍字集覧で「略字・簡化字」に分類された記録を、関連づけられた字と地域タグとともに収録しています。各記録から珍字集覧の該当する証拠へ移動できます。",
   "abbreviations.derived": "部品の対応は、略字と元の字の構字式を照らし合わせて導いたものです。同じ字形の別表記はIDS工房の未符号化字形表で揃え、元の字と共通の部品がないものは字全体の略記とみなします。",
   "abbreviations.empty": "条件に合う略字はありません。",
+  "abbreviations.incomplete": "一部の字の構字式を読み込めなかったため、その部品の対応が欠けています。",
   "abbreviations.count": "{count}件",
   "abbreviations.noTarget": "関連する字の記録なし",
   "abbreviations.relation.simplified": "この字の簡化字",
