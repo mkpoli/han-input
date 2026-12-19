@@ -10,5 +10,11 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     target: 'es2022',
+    // The IDS editor fetches its tables as files of their own, gzip ones included.
+    assetsInlineLimit: file => file.includes('ids-input') ? false : undefined,
   },
+  // The IDS editor's description search runs in a module worker that imports the adapter.
+  worker: { format: 'es' },
+  // Both packages resolve their workers and data from their own files, so they stay out of pre-bundling.
+  optimizeDeps: { exclude: ['ids-input', 'han-compose', '@han-compose/composer'] },
 })

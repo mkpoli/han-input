@@ -31,6 +31,11 @@ describe('readClue', () => {
     expect(readClue('FFFFFF', true)).toEqual({ kind: 'code', text: 'FFFFFF' })
     expect(readClue('123456', true)).toEqual({ kind: 'code', text: '123456' })
   })
+  test('reads a description as its own clue, open slots included', () => {
+    expect(readClue('⿰氵青', true)).toEqual({ kind: 'ids', text: '⿰氵青' })
+    expect(readClue('⿱⿰木木⬚', false)).toEqual({ kind: 'ids', text: '⿱⿰木木⬚' })
+    expect(readClue('⿰', true).kind).toBe('code')
+  })
   test('reads a 破字 formula as its own clue', () => {
     expect(readClue('氵+飛', true)).toEqual({ kind: 'arithmetic', text: '氵+飛' })
     expect(readClue('▼{日/央}', true).kind).toBe('arithmetic')

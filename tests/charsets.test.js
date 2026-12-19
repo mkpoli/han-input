@@ -103,6 +103,7 @@ test('a browsed row follows the code digit', () => {
 test('filters every answer channel without changing cached results', () => {
   const answer = {
     clue: { kind: 'code', text: 'zi' }, chars: ['字', '子'], parts: ['子'], meaning: ['字', '子'],
+    described: ['字', '子'], contains: ['子', '字'],
     hits: [{ method: 'a', code: 'zi', exact: true, literal: true, chars: ['字', '子'] }, { method: 'b', code: 'z', chars: ['子'] }],
     readings: [{ n: 1, form: 'zi', chars: ['字', '子'] }, { n: 2, form: 'zi', chars: ['子'] }],
     pua: [
@@ -116,6 +117,8 @@ test('filters every answer channel without changing cached results', () => {
   expect(filtered.chars).toEqual(['字'])
   expect(filtered.meaning).toEqual(['字'])
   expect(filtered.parts).toEqual([])
+  expect(filtered.described).toEqual(['字'])
+  expect(filtered.contains).toEqual(['字'])
   expect(filtered.hits).toHaveLength(1)
   expect(filtered.hits[0].chars).toEqual(['字'])
   expect(filtered.readings).toHaveLength(1)
@@ -135,7 +138,7 @@ test('counts the characters two listed sets share', () => {
 
 test('selected literal scalars remain searchable outside the general script parser', () => {
   for (const char of ['㇀', '\u3099', 'ー', '㇀㇁']) {
-    const answer = { clue: { kind: 'code', text: char }, chars: [], parts: [], meaning: [], hits: [], readings: [], pua: [] }
+    const answer = { clue: { kind: 'code', text: char }, chars: [], parts: [], meaning: [], hits: [], readings: [], pua: [], described: [], contains: [] }
     expect(filterAnswer(answer, new Set([...char])).chars).toEqual([...char])
     expect(filterAnswer(answer, new Set(['字'])).chars).toEqual([])
   }

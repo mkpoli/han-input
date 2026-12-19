@@ -16,6 +16,9 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
   covers `⼙` (Kangxi radical) and `𰆊` (Idu -n mark), and offers `卪` as a look-alike.
   Two or three characters in a row are also split into their parts and recombined in any arrangement:
   `舟扎` gives `舟`, `扌` and `乚`, finds `𰓞` (`⿰扌舟`), then the characters holding two of them, such as `搬`.
+  An IDS such as `⿰氵⿱龶月` finds the character it describes and those written with it; `⬚` leaves a part open,
+  as in `⿱⿰木木⬚`. **Compose IDS** opens the [IDS Workshop](https://ids.mkpo.li/)'s editor over the box, to build
+  the description from operators and a parts palette.
   Search `聲旁:青` for a phonetic series or `形旁:氵 聲旁:青` for both roles. These filters match the
   written component exactly. See the [sources and inference rules](docs/materials.md#component-roles).
   A [character-set filter](docs/character-sets.md) narrows the results or browses a set on its own. A browsed set

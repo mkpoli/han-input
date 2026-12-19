@@ -33,7 +33,7 @@
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
 
-  const EXAMPLES = ['ユタヘヘミ', 'jnd', 'luong', '端一東平', '30407', 'tsɿ', '氵 12畫', '口匕', 'river ジ', 'chữ', 'a-1', 'a672', 'U+5B57', '氵+青', '日*月']
+  const EXAMPLES = ['ユタヘヘミ', 'jnd', 'luong', '端一東平', '30407', 'tsɿ', '氵 12畫', '口匕', 'river ジ', 'chữ', 'a-1', 'a672', 'U+5B57', '氵+青', '日*月', '⿱⿰木木⬚']
   // A browsed set and the common-results grid turn 240 characters at a time; other grids use 96.
   const GRID_LIMIT = 240
 
@@ -48,6 +48,8 @@
   }
 
   const query = $derived(route.q)
+  // The IDS editor opens with a description already in the box, and stays as the reader leaves it.
+  let composing = $state(isIdsSequence(route.q.trim()))
   const roleClues = $derived(splitRoleQuery(query))
   const roleExamples = $derived([roleSearch('phonetic','也',i18n.locale), roleSearch('semantic','魚',i18n.locale), roleSearch('symbol','𠃑',i18n.locale)])
   let roleEntries = $state.raw(/** @type {import('../lib/roles.js').Entry[]} */ ([]))
@@ -396,7 +398,7 @@
       }).catch(() => {})
     }
   }
-  const hasLocalHits = $derived(common.length > 0 || groups.length > 0 || !!single?.pua.length || recordHits.length > 0)
+  const hasLocalHits = $derived(common.length > 0 || groups.length > 0 || !!single?.pua.length || !!single?.described.length || !!single?.contains.length || recordHits.length > 0)
   const empty = $derived(!busy && !rccBusy && answers.length > 0 && !hasLocalHits && !rccCode && !rccHits.length)
   const rccFallbackQuery = $derived.by(() => {
     if (!empty || route.set || !single) return ''
@@ -489,6 +491,20 @@
       <button class="ui-button" data-variant="primary" type="button" disabled={!uses}
         onclick={() => editUsage(dialectKey(query.trim()) ? query.trim() : '', [route.set])}>＋ {t('wiki.submit')}</button>
     </section>
+  {/if}
+  <div class="box-tools">
+    <button class="ui-button" data-size="sm" type="button" aria-pressed={composing} aria-controls="ids-builder" onclick={() => composing = !composing}>{t('find.compose')}</button>
+  </div>
+  {#if composing}
+    <div id="ids-builder">
+      {#await import('../ui/IdsBuilder.svelte')}
+        <p class="ui-hint" role="status">{t('charset.loading')}</p>
+      {:then { default: IdsBuilder }}
+        <IdsBuilder {query} onchange={text => setQuery(text)} />
+      {:catch}
+        <p class="ui-hint" role="alert">{t('charset.error')}</p>
+      {/await}
+    </div>
   {/if}
   <CharsetFilter charsets={allCharsets} selected={route.set} onchange={id => { ui.dialect = ''; setCharset(id) }} failed={catalogueFailed && !route.set} onretry={() => retry++}
     rccOverlapCount={rccOverlap.count} rccFilterCount={rccOverlap.matchedCount} {rccOnly} onRccOnlyChange={setRccOnly} />
@@ -601,6 +617,20 @@
         <PaginatedTiles chars={single.chars} size={72} label={t('find.characters')} />
       </section>
     {/if}
+    {#if single.described.length}
+      {@const title = t('find.structure', { parts: single.clue.text })}
+      <section class="ui-section">
+        <h2 class="ui-label">{title} <span class="ui-count">{single.described.length}</span></h2>
+        <PaginatedTiles chars={single.described} size={72} label={title} />
+      </section>
+    {/if}
+    {#if single.contains.length}
+      {@const title = t('find.parts', { part: single.clue.text })}
+      <section class="ui-section">
+        <h2 class="ui-label">{title} <span class="ui-count">{single.contains.length}</span></h2>
+        <PaginatedTiles chars={single.contains} label={title} />
+      </section>
+    {/if}
     {#each single.shapes as shape, at (shape.text)}
       {#if at === 1}<p class="ui-hint">{t('find.structureNote')}</p>{/if}
       {@const title = shape.exact ? t('find.structure', { parts: shape.text }) : t('find.structureVariant', { parts: shape.text })}
@@ -681,6 +711,8 @@
 
 <style>
   .box{font-size:22px;block-size:52px}
+  .box-tools{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
+  .box-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .examples{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .clues{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
   .clue{padding:2px var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm)}
