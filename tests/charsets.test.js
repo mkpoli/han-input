@@ -333,6 +333,14 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
       const sprite = readFileSync(new URL(`ebag-sprites/${record.sprite.sheet}.svg`, base), 'utf8')
       expect(sprite).toContain(`id="${record.sprite.symbol}"`)
     }
+    for (const record of records.records.filter(record => record.guess)) {
+      expect(record.guess.model).toBe('han2ids-v0.14-zitools-soup')
+      expect(record.guess.variant).toMatch(/^(?:em|fit 0\.(?:03|08|15))$/)
+      expect(record.guess.ids).toBeTruthy()
+      expect(record.guess.confidence).toBeGreaterThan(0)
+      expect(record.guess.confidence).toBeLessThanOrEqual(1)
+    }
+    expect(records.records.filter(record => (record.glyph || record.sprite) && record.kind !== 'ids' && !record.guess)).toEqual([])
     const members = membersOf(readFileSync(new URL(`${set.id}.txt`, base), 'utf8'))
     expect(members.length).toBe(set.chars)
     expect(new Set(members).size).toBe(set.chars)

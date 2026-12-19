@@ -168,6 +168,8 @@
   "proposal.idsMachine": "기계 변환 IDS",
   "proposal.reviewed": "검토된 IDS",
   "proposal.proposed": "추정자",
+  "proposal.guess": "추정 IDS",
+  "proposal.sameShape": "동형자",
   "methods.title": "모든 입력법",
   "methods.intro": "열면 그 방식으로 입력합니다.",
   "methods.filter": "이름으로 거르기",
