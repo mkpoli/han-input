@@ -33,10 +33,11 @@ async function legacyActor(request, url) {
 }
 /** @param {URL} url @param {string} name */
 const expiredCookie = (url, name) => `${name}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${url.protocol === 'https:' ? '; Secure' : ''}`
-/** @param {Response} response @param {string} line */
-function withSetCookie(response, line) {
-  const result = new Response(response.body, response)
-  result.headers.append('set-cookie', line)
+/** @param {Response} response @param {string[]} lines */
+function withSetCookies(response, lines) {
+  if (!lines.length) return response
+  const result = new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers })
+  for (const line of lines) result.headers.append('set-cookie', line)
   return result
 }
 
@@ -93,7 +94,7 @@ export async function wikiRequest(request, env) {
   }
   if (!write) {
     const response = await room.fetch(request)
-    return clearLegacy && legacy ? withSetCookie(response, expiredCookie(url, legacy.name)) : response
+    return clearLegacy && legacy ? withSetCookies(response, [expiredCookie(url, legacy.name)]) : response
   }
   const locked = env.WIKI_LOCKED
   if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return new Response(null, { status: 403 })
@@ -125,7 +126,8 @@ export async function wikiRequest(request, env) {
   let actor
   if (person) {
     actor = await accountActor(person.sub)
-    await claimActor(env, actor, person.sub)
+    const claimed = await claimActor(env, actor, person.sub)
+    if (claimed !== 'claimed' && claimed !== 'same') return new Response(null, { status: 503, headers })
   } else if (legacy) {
     actor = legacy.actor
   } else {
@@ -133,12 +135,11 @@ export async function wikiRequest(request, env) {
     actor = await actorOf(newToken)
   }
   const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor, 'content-type': type }, body: bytes.subarray(0, offset) })
-  if (!response.ok) return clearLegacy && legacy ? withSetCookie(response, expiredCookie(url, legacy.name)) : response
-  if (!clearLegacy && !newToken) return response
-  const result = new Response(response.body, response)
-  if (clearLegacy && legacy) result.headers.append('set-cookie', expiredCookie(url, legacy.name))
-  if (newToken) result.headers.append('set-cookie', legacyCookieName(url) + '=' + newToken + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
-  return result
+  if (!response.ok) return clearLegacy && legacy ? withSetCookies(response, [expiredCookie(url, legacy.name)]) : response
+  const cookies = []
+  if (clearLegacy && legacy) cookies.push(expiredCookie(url, legacy.name))
+  if (newToken) cookies.push(legacyCookieName(url) + '=' + newToken + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
+  return withSetCookies(response, cookies)
 }
 
 /** @param {unknown} value @param {number} max @param {boolean} [optional] @returns {value is string} */

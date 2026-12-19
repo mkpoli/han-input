@@ -64,6 +64,9 @@ describe('wiki account attribution', () => {
     const firstRevision = await first.json()
     expect(firstRevision.actor).toBe(legacyActor)
     expect(firstRevision).not.toHaveProperty('author')
+    const unclaimed = await read(legacyCookie)
+    expect(unclaimed.headers.getSetCookie()).toEqual([])
+    expect(await unclaimed.json()).toMatchObject([{ actor: legacyActor }])
 
     const claimed = await read(`${session}; ${legacyCookie}`)
     expect(claimed.status).toBe(200)
@@ -103,5 +106,29 @@ describe('wiki account attribution', () => {
     expect(await claimActor(env, 'legacy', 'u2')).toBe('other')
     expect(await accountActor('u1')).not.toBe(await accountActor('u2'))
     expect(await claimActor({}, 'legacy', 'u1')).toBe('error')
+  })
+
+  test('expires a stale cookie owned by another account and attributes the new edit to the signed-in account', async () => {
+    const { db, write, read } = setup()
+    const firstSession = await sessionFor(db, 'u1', '渚', 'a'.repeat(43))
+    const secondSession = await sessionFor(db, 'u2', 'mkpoli', 'c'.repeat(43))
+    const legacyToken = '00000000-0000-4000-8000-000000000002'
+    const legacyCookie = `__Host-han=${legacyToken}`
+    await write(legacyCookie, 'post-' + crypto.randomUUID())
+    await read(`${firstSession}; ${legacyCookie}`)
+    const result = await write(`${secondSession}; ${legacyCookie}`, 'post-' + crypto.randomUUID())
+    expect(result.status).toBe(200)
+    expect(await result.json()).toMatchObject({ actor: await accountActor('u2'), author: 'mkpoli' })
+    expect(result.headers.getSetCookie().some(line => line.startsWith('__Host-han=;'))).toBe(true)
+    const current = await (await read(secondSession)).json()
+    expect(current.map((/** @type {any} */ row) => row.author)).toEqual(['渚', 'mkpoli'])
+  })
+
+  test('does not silently store an unattributed signed-in edit when the actor cannot be claimed', async () => {
+    const { db, write } = setup()
+    const session = await sessionFor(db, 'u1', '渚')
+    db.exec('DROP TABLE actor_accounts')
+    const response = await write(session, 'post-' + crypto.randomUUID())
+    expect(response.status).toBe(503)
   })
 })
