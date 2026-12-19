@@ -32,6 +32,9 @@ export function spellings(parts, variants, cap = 32) {
 /** @param {string} char @param {Variants} variants @returns {CharacterVariant[]} */
 export const characterVariants = (char, variants) => variants.character[char] ?? []
 
+/** @param {string} relation */
+export const variantGroupOf = relation => relation === 'simplified' || relation === 'shinjitai' ? 'abbreviation' : relation
+
 const NON_VARIANT_RELATIONS = new Set(['non-cognate', 'spoofing'])
 
 const RELATION_PRIORITY = {

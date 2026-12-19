@@ -410,6 +410,7 @@
   "variant.relation.seal": "Small seal",
   "variant.relation.borrowed": "Borrowed",
   "variant.relation.substitute": "Substitute",
+  "variant.relation.abbreviation": "Abbreviations",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "Unicode",
   "variant.source.rcc": "Rare Character Compendium (RCC)",

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { createFileStore } from 'han-variants/node'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
-import { characterVariants, deriveFromWritings, mergeHanIdsVariants, mergeHanVariants } from '../src/variants.js'
+import { characterVariants, deriveFromWritings, mergeHanIdsVariants, mergeHanVariants, variantGroupOf } from '../src/variants.js'
 
 const store = createFileStore()
 const legacy = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'data', 'variants.json'), 'utf8'))
@@ -13,6 +13,12 @@ const componentIndex = buildComponentIndex(parseComponentVariants(readFileSync(j
 const layouts = parseLayoutVariants(readFileSync(join(dataDir, 'layouts.tsv'), 'utf8'))
 
 describe('han-variants integration in han-input', () => {
+  test('groups simplified and shinjitai forms as abbreviations', () => {
+    expect(variantGroupOf('simplified')).toBe('abbreviation')
+    expect(variantGroupOf('shinjitai')).toBe('abbreviation')
+    expect(variantGroupOf('borrowed')).toBe('borrowed')
+  })
+
   test('enriches 叔 from 0 legacy variants to full attributed 異體字 including 𠦑', async () => {
     const before = characterVariants('叔', legacy)
     const links = (await store.lookup('叔', { writtenOnly: true })).links

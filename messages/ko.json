@@ -410,6 +410,7 @@
   "variant.relation.seal": "소전",
   "variant.relation.borrowed": "가차",
   "variant.relation.substitute": "대용자",
+  "variant.relation.abbreviation": "약자",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "유니코드",
   "variant.source.rcc": "진자집람 (RCC)",

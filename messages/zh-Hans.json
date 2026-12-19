@@ -410,6 +410,7 @@
   "variant.relation.seal": "小篆",
   "variant.relation.borrowed": "通假字",
   "variant.relation.substitute": "代用字",
+  "variant.relation.abbreviation": "略字",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "Unicode",
   "variant.source.rcc": "珍字集览（RCC）",

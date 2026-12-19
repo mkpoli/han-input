@@ -28,7 +28,7 @@
   import { HUES } from '../lib/dialects.js'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
-  import { characterVariants, mergeHanIdsVariants, mergeHanVariants } from '../../src/variants.js'
+  import { characterVariants, mergeHanIdsVariants, mergeHanVariants, variantGroupOf } from '../../src/variants.js'
   import { pieces } from '../lib/notation.js'
   const room = $derived(cardRoom())
 
@@ -226,17 +226,18 @@
 
   const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
-  const VARIANT_RELATION_ORDER = ['allograph', 'variant', 'borrowed', 'substitute', 'simplified', 'semantic', 'seal', 'shinjitai', 'compatibility']
+  const VARIANT_RELATION_ORDER = ['allograph', 'variant', 'borrowed', 'substitute', 'abbreviation', 'semantic', 'seal', 'compatibility']
   const variantGroups = $derived.by(() => {
     /** @type {{ relation: string, rows: import('../../src/variants.js').CharacterVariant[] }[]} */
     const groups = []
     /** @type {Map<string, { relation: string, rows: import('../../src/variants.js').CharacterVariant[] }>} */
     const byRelation = new Map()
     for (const row of variants) {
-      let group = byRelation.get(row.relation)
+      const relation = variantGroupOf(row.relation)
+      let group = byRelation.get(relation)
       if (!group) {
-        group = { relation: row.relation, rows: [] }
-        byRelation.set(row.relation, group)
+        group = { relation, rows: [] }
+        byRelation.set(relation, group)
         groups.push(group)
       }
       group.rows.push(row)
