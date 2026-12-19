@@ -211,7 +211,7 @@
       </div>
     </div>
   </details>
-  <button class="ui-button overview" data-size="sm" type="button" onclick={showCns}>{t('charset.cnsOverview')}</button>
+  <button class="ui-button overview" data-size="sm" data-variant="quiet" type="button" onclick={showCns}>{t('charset.cnsOverview')}</button>
   {#if failed}
     <div role="alert">
       <p class="ui-hint">{t('charset.error')}</p>

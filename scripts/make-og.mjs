@@ -36,14 +36,14 @@ await page.setContent(`
     @font-face{font-family:"Jigmo";src:url(data:font/woff2;base64,${face('jigmo-bmp.woff2')}) format("woff2")}
     @font-face{font-family:"Noto Hentaigana";src:url(data:font/woff2;base64,${face('noto-hentaigana.woff2')}) format("woff2")}
     @font-face{font-family:"Noto Nushu";src:url(data:font/woff2;base64,${face('noto-nushu.woff2')}) format("woff2")}
-    body{margin:0;background:#eef3f7;color:#14233a;font-family:"DejaVu Serif",Georgia,serif;display:grid;
+    body{margin:0;background:#f6f2e9;color:#211d18;font-family:"DejaVu Serif",Georgia,serif;display:grid;
       grid-template-columns:720px 1fr;align-items:center;padding:0 72px;gap:24px;box-sizing:border-box;
       width:1200px;height:630px;overflow:hidden}
     .copy{width:720px}
     h1{margin:0;font-size:60px;line-height:1.12;letter-spacing:-.01em}
     .mark{display:flex;align-items:center;gap:18px;margin-bottom:26px}
     .mark img{width:76px;height:76px;border-radius:14px}
-    .lead{margin:18px 0 0;font-size:27px;line-height:1.4;color:#33475f;max-width:19em;font-family:system-ui,sans-serif}
+    .lead{margin:18px 0 0;font-size:27px;line-height:1.4;color:#4b443b;max-width:19em;font-family:system-ui,sans-serif}
     .glyphs{font-family:"Jigmo";font-size:96px;line-height:1.05;color:#b5362a;
       display:grid;grid-template-columns:repeat(2,96px);gap:8px 18px;justify-content:center}
     .glyphs .hentaigana{font-family:"Noto Hentaigana"}

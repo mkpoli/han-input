@@ -132,7 +132,8 @@ html {
 
 /* An overline: the name of a column, a section or a field group. */
 .ui-label {
-  font-size: var(--ui-text-2xs);
+  font-family: var(--ui-font-serif);
+  font-size: var(--ui-text-sm);
   font-weight: var(--ui-weight-semibold);
   letter-spacing: var(--ui-tracking-caps);
   text-transform: uppercase;

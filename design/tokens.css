@@ -1,5 +1,5 @@
-/* Han Input design tokens. The colours are named after traditional Chinese ones: a 月白 ground, 靛青
-   and 黛藍 for ink and controls, 朱砂 only for the seal.
+/* Han Input design tokens. The colours are named after traditional Chinese ones: a 月白 paper ground,
+   墨 ink, and 朱砂 for the seal and the one action colour.
 
    The semantic layer and the primitives. Every colour is a light-dark() pair,
    so `color-scheme` alone picks the side; a page that offers a switch sets `data-theme="light"`
@@ -24,38 +24,38 @@
 
 :root {
   --p-seal: #b5362a;
-  --p-rail: light-dark(#14304f, #0a1422);
-  --p-rail-ink: #dbe7f2;
-  --p-rail-soft: #9db4cb;
-  --p-rail-active: light-dark(#1f4e79, #1b3550);
+  --p-rail: light-dark(#f1ece2, #12100d);
+  --p-rail-ink: light-dark(#211d18, #f0e9dc);
+  --p-rail-soft: light-dark(#655b4e, #9a8e7d);
+  --p-rail-active: light-dark(#e7ddcc, #28221b);
   /* The primitives; the semantic tokens below read them. */
-  --p-canvas: light-dark(#eef3f7, #0f1620);
-  --p-surface: light-dark(#fbfdfe, #16202c);
-  --p-sunken: light-dark(#dfe8ef, #0a1018);
-  --p-hover: light-dark(#e6eef4, #1f2c3a);
-  --p-active: light-dark(#d6e2ec, #293949);
-  --p-ink: light-dark(#14233a, #e6edf4);
-  --p-soft: light-dark(#33475f, #b6c5d6);
-  --p-muted: light-dark(#52667f, #8ea0b5);
-  --p-border: light-dark(#d3dee8, #27364a);
-  --p-border-strong: light-dark(#a9bccd, #42566d);
-  --p-control: light-dark(#67809a, #6f88a2);
-  --p-control-hover: light-dark(#4b647f, #8ea0b5);
-  --p-accent: light-dark(#1f4e79, #7fb2e0);
-  --p-accent-hover: light-dark(#173c5e, #9ec6ea);
-  --p-accent-active: light-dark(#102c46, #bcd8f1);
-  --p-accent-soft: light-dark(#d9e7f3, #1b3550);
-  --p-accent-ink: light-dark(#173c5e, #9ec6ea);
-  --p-on-accent: light-dark(#f7fbff, #0b1a2a);
-  --p-danger: light-dark(#b3261e, #ff8f87);
-  --p-danger-hover: light-dark(#93201a, #ffaaa3);
-  --p-danger-soft: light-dark(#fbe9e8, #3a1f1f);
-  --p-on-danger: light-dark(#fdf6f5, #2a0b0a);
-  --p-inverse-surface: light-dark(#14233a, #e6edf4);
-  --p-inverse-ink: light-dark(#fbfdfe, #0f1620);
-  --p-selection: light-dark(#c8dcee, #23425f);
-  --p-scrollbar: light-dark(#a9bccd, #42566d);
-  --p-scrollbar-hover: light-dark(#67809a, #6f88a2);
+  --p-canvas: light-dark(#f6f2e9, #161411);
+  --p-surface: light-dark(#fffdf9, #1e1b17);
+  --p-sunken: light-dark(#ece4d6, #100f0d);
+  --p-hover: light-dark(#f2ebdf, #29241e);
+  --p-active: light-dark(#e9dfcf, #342d25);
+  --p-ink: light-dark(#211d18, #f0e9dc);
+  --p-soft: light-dark(#4b443b, #c4b9a9);
+  --p-muted: light-dark(#6b6154, #a09483);
+  --p-border: light-dark(#e0d7c9, #37312a);
+  --p-border-strong: light-dark(#c9bead, #4d453a);
+  --p-control: light-dark(#8a7d6c, #8e816d);
+  --p-control-hover: light-dark(#6f6354, #a99b84);
+  --p-accent: light-dark(#b23a2a, #e08370);
+  --p-accent-hover: light-dark(#8f2c20, #ee9c88);
+  --p-accent-active: light-dark(#701f17, #f6b5a5);
+  --p-accent-soft: light-dark(#f3e1da, #3a211c);
+  --p-accent-ink: light-dark(#9c2e21, #f0a391);
+  --p-on-accent: light-dark(#fffaf4, #1a0e0b);
+  --p-danger: light-dark(#a3261f, #ff9a8e);
+  --p-danger-hover: light-dark(#821c17, #ffb5ac);
+  --p-danger-soft: light-dark(#f8e5e2, #3d1f1b);
+  --p-on-danger: light-dark(#fff8f5, #2a0b0a);
+  --p-inverse-surface: light-dark(#211d18, #f0e9dc);
+  --p-inverse-ink: light-dark(#fffdf9, #161411);
+  --p-selection: light-dark(#ead8c9, #463026);
+  --p-scrollbar: light-dark(#c9bead, #4d453a);
+  --p-scrollbar-hover: light-dark(#8a7d6c, #7b6f5e);
 
   /* Surfaces. There are three: the page, the panel, and the inset. Hover and pressed are the
      only other fills, so a page does not grow a stack of near-identical greys. */
@@ -64,7 +64,7 @@
   --ui-color-surface-sunken: var(--p-sunken);
   --ui-color-surface-hover: var(--p-hover);
   --ui-color-surface-active: var(--p-active);
-  --ui-color-overlay: light-dark(rgb(8 24 32 / 0.34), rgb(0 0 0 / 0.62));
+  --ui-color-overlay: light-dark(rgb(38 28 18 / 0.34), rgb(0 0 0 / 0.62));
 
   /* Text */
   --ui-color-ink: var(--p-ink);
@@ -121,15 +121,17 @@
   --ui-color-inverse-ink: var(--p-inverse-ink);
 
   /* Shadow: only overlays cast one. The page itself is flat. */
-  --ui-shadow-color-2: light-dark(rgb(10 34 46 / 0.18), rgb(0 0 0 / 0.6));
-  --ui-shadow-1: 0 1px 2px light-dark(rgb(10 34 46 / 0.08), rgb(0 0 0 / 0.45));
+  --ui-shadow-color-2: light-dark(rgb(50 37 22 / 0.18), rgb(0 0 0 / 0.6));
+  --ui-shadow-1: 0 1px 2px light-dark(rgb(50 37 22 / 0.08), rgb(0 0 0 / 0.45));
   --ui-shadow-2: 0 10px 28px var(--ui-shadow-color-2);
 
   /* Type */
   --ui-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP',
     'Noto Sans SC', sans-serif;
   --ui-font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
-    'Noto Serif JP', 'Songti SC', serif;
+    'Noto Serif CJK TC', 'Noto Serif TC', 'Noto Serif CJK SC', 'Noto Serif SC',
+    'Noto Serif JP', 'Songti TC', 'Songti SC', 'Hiragino Mincho ProN', 'Yu Mincho',
+    'Noto Serif KR', serif;
   --ui-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas,
     monospace;
   /* The script this site is about, and the face its structure operators come from. A host page
@@ -151,7 +153,7 @@
   --ui-weight-medium: 500;
   --ui-weight-semibold: 600;
   --ui-weight-bold: 650;
-  --ui-tracking-caps: 0.08em;
+  --ui-tracking-caps: 0.05em;
 
   /* Space */
   --ui-space-3xs: 2px;
@@ -187,7 +189,7 @@
   --ui-switch-height: 24px;
   --ui-switch-thumb: 18px;
   --ui-switch-travel: 16px;
-  --ui-color-switch-thumb: light-dark(#f8fbfc, #e3eef1);
+  --ui-color-switch-thumb: light-dark(#fffdf9, #efe8db);
   --ui-disabled-opacity: 0.45;
 
   /* Focus: one ring, everywhere. */
