@@ -716,9 +716,7 @@
 <style>
   .search-field{position:relative}
   .search-icon{position:absolute;inset-inline-start:var(--ui-space-xl);inset-block-start:50%;transform:translateY(-50%);color:var(--ui-color-ink-muted);pointer-events:none}
-  .box{block-size:var(--ui-control-h-xl);padding-inline-start:44px;font-size:22px;background:var(--ui-color-surface);border-color:var(--ui-color-control-border);border-radius:var(--ui-radius-xl)}
-  .search-field:focus-within .box{border-color:var(--ui-color-accent);box-shadow:var(--ui-shadow-1)}
-  .search-field .box:focus-visible{outline-color:var(--ui-color-accent);outline-offset:0}
+  .box{block-size:var(--ui-control-h-xl);padding-inline-start:44px;font-size:22px;background:var(--ui-color-surface);border-radius:var(--ui-radius-xl)}
   .box-tools{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .box-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .examples{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
