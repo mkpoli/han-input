@@ -483,8 +483,11 @@
     <p class="ui-page-intro">{t('find.intro')}</p>
   </header>
 
-  <input class="ui-input box" data-primary type="search" lang="und-Hani" use:autofocus value={query} aria-label={t('find.label')}
-    placeholder={t('find.placeholder')} spellcheck="false" autocomplete="off" autocapitalize="off" oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => setQuery(event.currentTarget.value)}>
+  <div class="search-field">
+    <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.5 12.5 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <input class="ui-input box" data-primary type="search" lang="und-Hani" use:autofocus value={query} aria-label={t('find.label')}
+      placeholder={t('find.placeholder')} spellcheck="false" autocomplete="off" autocapitalize="off" oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => setQuery(event.currentTarget.value)}>
+  </div>
   {#if inDialect}
     <section class="wiki-heading" aria-label={t('dialects.title')}>
       <h2 class="ui-label">{t('dialects.title')}</h2>
@@ -711,7 +714,9 @@
 </div>
 
 <style>
-  .box{font-size:22px;block-size:52px}
+  .search-field{position:relative}
+  .search-icon{position:absolute;inset-inline-start:var(--ui-space-xl);inset-block-start:50%;transform:translateY(-50%);color:var(--ui-color-ink-muted);pointer-events:none}
+  .box{block-size:var(--ui-control-h-xl);padding-inline-start:44px;font-size:22px;background:var(--ui-color-surface);border-radius:var(--ui-radius-xl)}
   .box-tools{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .box-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .examples{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
