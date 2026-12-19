@@ -31,9 +31,11 @@ export async function findByDescription(sequence, { signal } = {}) {
   const text = sequence.trim()
   // Operators and open slots alone name nothing yet.
   if (!/[^\u2FF0-\u2FFF\u31EF⬚＋？?\s]/u.test(text)) return { described: [], contains: [] }
+  // A modifier narrows the description to one character (⿻[1:]丨日 is 甲, ⿻丨日 申), so only exact
+  // descriptions name it. A table that cannot be read is an error, not an empty answer.
   const [exact, found] = await Promise.all([
-    adapter.encoded?.(text, { signal }).catch(() => []) ?? [],
-    adapter.findByIds?.(text, { limit: STRUCTURE_LIMIT, signal }).catch(() => null) ?? null,
+    adapter.encoded?.(text, { signal, exact: true }) ?? [],
+    adapter.findByIds?.(text, { limit: STRUCTURE_LIMIT, signal }) ?? null,
   ])
   const described = [...new Set(exact)].filter(char => [...char].length === 1 && inScope(char))
   const named = new Set(described)
