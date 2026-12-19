@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { applyRules, currentMerges, mergedPhonetics, seriesHead, setCommunityRules } from '../app/lib/merged-phonetics.js'
+import { applyRules, currentMerges, editorialSources, mergedPhonetics, seriesHead, setCommunityRules } from '../app/lib/merged-phonetics.js'
 
 afterEach(() => setCommunityRules([]))
 
@@ -37,4 +37,10 @@ test('a merge that would close a loop is set aside, so every member keeps one he
   setCommunityRules([rule('羅','𪜀'), rule('𪜀','羅',false)])
   expect(['𪜀','𱺵','羅'].map(seriesHead)).toEqual(['𪜀','𪜀','𪜀'])
   setCommunityRules([])
+})
+
+test('each editorial pair cites the request it came from', () => {
+  expect([...mergedPhonetics.keys()].every(part => editorialSources.get(part)?.startsWith('NGWU YOH'))).toBe(true)
+  expect(editorialSources.get('対')).toMatch(/2026-12-19$/)
+  expect(editorialSources.get('𪟽')).toMatch(/2026-12-18$/)
 })
