@@ -28,7 +28,11 @@ export const COMPOSER_BASE = 'https://ids-input-composer.mkpoli.workers.dev/6290
 
 const CACHE_LIMIT = 1000
 const MAX_CONCURRENT = 8
-const DEFAULT_TIMEOUT_MS = 15_000
+// One request may take this long; a job fetches several, and on a slow link they queue behind each
+// other, so a job gets longer, and the composer's one-time start longer still.
+const FETCH_TIMEOUT_MS = 15_000
+const DEFAULT_TIMEOUT_MS = 30_000
+const RUNTIME_TIMEOUT_MS = 60_000
 
 /** @typedef {{ d: string, cut: string | null }} ComposedGlyph */
 /** @typedef {{ compose: (source: unknown, ids: string, options?: { fontStyle?: 'sans' | 'serif' }) => Promise<{ d?: string, cut?: string | null, missing?: string[] } | null | undefined>, source: unknown }} ComposerRuntime */
@@ -69,7 +73,7 @@ function boundedFetch(input, init = {}) {
     if (upstream.aborted) controller.abort()
     else upstream.addEventListener('abort', onAbort, { once: true })
   }
-  const timer = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
   return fetch(input, { ...init, signal: controller.signal }).finally(() => {
     clearTimeout(timer)
     if (upstream) upstream.removeEventListener('abort', onAbort)
@@ -175,7 +179,7 @@ export function composeGlyph(ids, options = {}) {
         active++
         ;(async () => {
           try {
-            const { compose, source } = await withTimeout(runtime(), timeoutMs)
+            const { compose, source } = await withTimeout(runtime(), Math.max(timeoutMs, RUNTIME_TIMEOUT_MS))
             const drawn = await withTimeout(compose(source, clean, { fontStyle: 'serif' }), timeoutMs)
             if (created.epoch !== epoch) return null
             if (!drawn?.d || drawn.missing?.length) {
