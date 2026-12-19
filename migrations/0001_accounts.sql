@@ -8,6 +8,7 @@ CREATE TABLE people (
 );
 CREATE TABLE sessions (
   token_hash TEXT PRIMARY KEY,
+  session_id TEXT NOT NULL UNIQUE,
   sub TEXT NOT NULL REFERENCES people (sub) ON DELETE CASCADE,
   created_at INTEGER NOT NULL,
   expires_at INTEGER NOT NULL

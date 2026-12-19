@@ -9,6 +9,7 @@
 /** @typedef {{ issuer: string, authorization_endpoint: string, token_endpoint: string, jwks_uri: string }} Metadata */
 /** @typedef {{ state: string, verifier: string, nonce: string, at: number, next: string }} Flow */
 /** @typedef {{ sub: string, name: string }} Person */
+/** @typedef {{ person: Person, session: string }} SignedIn */
 
 const encoder = new TextEncoder()
 const FLOW_AGE = 600
@@ -34,7 +35,9 @@ const flowName = url => secure(url) ? '__Host-han.auth' : 'han.auth'
 export function cookie(request, name) {
   for (const part of (request.headers.get('cookie') ?? '').split(';')) {
     const at = part.indexOf('=')
-    if (at > 0 && part.slice(0, at).trim() === name) return decodeURIComponent(part.slice(at + 1).trim())
+    if (at > 0 && part.slice(0, at).trim() === name) {
+      try { return decodeURIComponent(part.slice(at + 1).trim()) } catch { return '' }
+    }
   }
   return ''
 }
@@ -158,10 +161,11 @@ export async function callback(request, env, fetcher = fetch) {
     person = await verifyIdToken(tokens.id_token, /** @type {{ keys: JsonWebKey[] }} */ (await keys.json()), { issuer: settings.issuer, clientId: settings.clientId, nonce: flow.nonce })
   } catch { return new Response(null, { status: 502, headers: { 'set-cookie': clear } }) }
   const token = random()
+  const sessionId = random()
   const now = Date.now()
   await settings.db.batch([
     settings.db.prepare('INSERT INTO people (sub, name, created_at, updated_at) VALUES (?1, ?2, ?3, ?3) ON CONFLICT(sub) DO UPDATE SET name = excluded.name, updated_at = excluded.updated_at').bind(person.sub, person.name, now),
-    settings.db.prepare('INSERT INTO sessions (token_hash, sub, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)').bind(await digest(token), person.sub, now, now + SESSION_AGE * 1000),
+    settings.db.prepare('INSERT INTO sessions (token_hash, session_id, sub, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(await digest(token), sessionId, person.sub, now, now + SESSION_AGE * 1000),
     settings.db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
   ])
   const headers = new Headers({ location: flow.next, 'cache-control': 'no-store' })
@@ -170,27 +174,38 @@ export async function callback(request, env, fetcher = fetch) {
   return new Response(null, { status: 303, headers })
 }
 
-/** The signed-in person, or null. @param {Request} request @param {AuthBindings} env @returns {Promise<Person | null>} */
-export async function personOf(request, env) {
+/** The session's person and public id, or null. @param {Request} request @param {AuthBindings} env @returns {Promise<SignedIn | null>} */
+async function signedIn(request, env) {
   if (!env.DB) return null
   const token = cookie(request, sessionName(new URL(request.url)))
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null
-  const row = await env.DB.prepare('SELECT people.sub AS sub, people.name AS name FROM sessions JOIN people ON people.sub = sessions.sub WHERE sessions.token_hash = ?1 AND sessions.expires_at > ?2')
+  const row = await env.DB.prepare('SELECT sessions.session_id AS session, people.sub AS sub, people.name AS name FROM sessions JOIN people ON people.sub = sessions.sub WHERE sessions.token_hash = ?1 AND sessions.expires_at > ?2')
     .bind(await digest(token), Date.now()).first()
-  return row ? { sub: String(row.sub), name: String(row.name ?? '') } : null
+  return row ? { person: { sub: String(row.sub), name: String(row.name ?? '') }, session: String(row.session) } : null
 }
 
-/** End the session, from this site's own pages only. @param {Request} request @param {AuthBindings} env */
+/** The signed-in person, or null. @param {Request} request @param {AuthBindings} env @returns {Promise<Person | null>} */
+export async function personOf(request, env) {
+  return (await signedIn(request, env))?.person ?? null
+}
+
+/** End the session the page showed, from this site's own pages only. @param {Request} request @param {AuthBindings} env */
 export async function signOut(request, env) {
   const url = new URL(request.url)
   if (request.method !== 'POST' || request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
+  const body = await request.json().catch(() => null)
+  const expected = body && typeof body.session === 'string' ? body.session : ''
   const token = cookie(request, sessionName(url))
-  if (env.DB && token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(await digest(token)).run()
+  if (env.DB && token) {
+    const current = await signedIn(request, env)
+    if (current && current.session !== expected) return new Response(null, { status: 409, headers: { 'cache-control': 'no-store' } })
+    if (current) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(await digest(token)).run()
+  }
   return new Response(null, { status: 204, headers: { 'set-cookie': setCookie(url, sessionName(url), '', 0), 'cache-control': 'no-store' } })
 }
 
 /** Who is signed in, and whether sign-in is offered. @param {Request} request @param {AuthBindings} env */
 export async function session(request, env) {
-  const person = await personOf(request, env)
-  return Response.json({ person, signIn: Boolean(config(env)) }, { headers: { 'cache-control': 'no-store' } })
+  const current = await signedIn(request, env)
+  return Response.json({ person: current?.person ?? null, session: current?.session ?? null, signIn: Boolean(config(env)) }, { headers: { 'cache-control': 'no-store' } })
 }

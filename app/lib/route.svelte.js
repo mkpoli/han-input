@@ -31,6 +31,18 @@ function read() {
 
 export const route = $state(read())
 
+/** The address shown now. Reads the route so a mounted link or `$derived` follows navigation. */
+export function currentHref() {
+  void route.page
+  void route.method
+  void route.q
+  void route.c
+  void route.set
+  void route.p
+  void route.tables
+  return location.pathname + location.search
+}
+
 /** @param {Route} next */
 function href(next) {
   const params = new URLSearchParams()

@@ -56,6 +56,21 @@ describe('app paths', () => {
 })
 
 describe('worker', () => {
+  test('limits account reads with their own quota', async () => {
+    const keys = []
+    const account = { limit: async (/** @type {{ key: string }} */ request) => { keys.push(request.key); return { success: true } } }
+    const deny = { limit: async () => ({ success: false }) }
+    const readEnv = { ...env, ACCOUNT_READS: account }
+    for (const path of ['/api/session', '/auth/sign-in', '/auth/callback']) {
+      const response = await worker.fetch(new Request(`https://han.mkpo.li${path}`, { headers: { 'cf-connecting-ip': '203.0.113.7' } }), readEnv)
+      expect(response.status).not.toBe(429)
+    }
+    expect(keys).toEqual(['203.0.113.7', '203.0.113.7', '203.0.113.7'])
+    for (const path of ['/api/session', '/auth/sign-in', '/auth/callback']) {
+      const response = await worker.fetch(new Request(`https://han.mkpo.li${path}`, { headers: { 'cf-connecting-ip': '203.0.113.7' } }), { ...readEnv, ACCOUNT_READS: deny })
+      expect(response.status).toBe(429)
+    }
+  })
   test('serves a known app path with its own head and hreflang cluster', async () => {
     const response = await fetch('/methods', { headers: { accept: 'text/html' } })
     expect(response.status).toBe(200)

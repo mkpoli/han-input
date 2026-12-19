@@ -62,7 +62,13 @@ describe('sign-in', () => {
   test('without configuration offers none', async () => {
     const response = await signIn(new Request(`${ORIGIN}/auth/sign-in`), {})
     expect(response.status).toBe(503)
-    expect(await (await session(new Request(`${ORIGIN}/api/session`), {})).json()).toEqual({ person: null, signIn: false })
+    expect(await (await session(new Request(`${ORIGIN}/api/session`), {})).json()).toEqual({ person: null, session: null, signIn: false })
+  })
+
+  test('reads a malformed session cookie as signed out', async () => {
+    const response = await session(new Request(`${ORIGIN}/api/session`, { headers: { cookie: '__Host-han.session=%' } }), {})
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ person: null, session: null, signIn: false })
   })
 
   test('opens a session that the edit API knows, and signing out ends it', async () => {
@@ -94,10 +100,21 @@ describe('sign-in', () => {
 
     const signedIn = new Request(`${ORIGIN}/api/session`, { headers: { cookie: sessionCookie } })
     expect(await personOf(signedIn, bindings)).toEqual({ sub: 'u1', name: '渚' })
+    const { session: sessionId } = await (await session(signedIn, bindings)).json()
+    expect(typeof sessionId).toBe('string')
 
     const foreign = await signOut(new Request(`${ORIGIN}/auth/sign-out`, { method: 'POST', headers: { cookie: sessionCookie, origin: 'https://evil.example' } }), bindings)
     expect(foreign.status).toBe(403)
-    const out = await signOut(new Request(`${ORIGIN}/auth/sign-out`, { method: 'POST', headers: { cookie: sessionCookie, origin: ORIGIN } }), bindings)
+    const stale = await signOut(new Request(`${ORIGIN}/auth/sign-out`, {
+      method: 'POST', headers: { cookie: sessionCookie, origin: ORIGIN, 'content-type': 'application/json' },
+      body: JSON.stringify({ session: 'another-session' }),
+    }), bindings)
+    expect(stale.status).toBe(409)
+    expect(await personOf(signedIn, bindings)).toEqual({ sub: 'u1', name: '渚' })
+    const out = await signOut(new Request(`${ORIGIN}/auth/sign-out`, {
+      method: 'POST', headers: { cookie: sessionCookie, origin: ORIGIN, 'content-type': 'application/json' },
+      body: JSON.stringify({ session: sessionId }),
+    }), bindings)
     expect(out.status).toBe(204)
     expect(await personOf(signedIn, bindings)).toBeNull()
   })

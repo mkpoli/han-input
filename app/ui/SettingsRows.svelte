@@ -6,6 +6,7 @@
   import { account, loadAccount, signInHref, signOut } from '../lib/account.svelte.js'
 
   loadAccount()
+  const signIn = $derived(signInHref())
 </script>
 
 <div class="settings-rows">
@@ -31,14 +32,14 @@
     </span>
   </label>
 
-  {#if account.offered}
+  {#if account.person || account.offered}
     <div class="settings-row">
       <span class="ui-label">{t('account.label')}</span>
       {#if account.person}
         <span class="person"><span class="name">{account.person.name || t('account.unnamed')}</span>
           <button type="button" class="ui-button" data-size="sm" onclick={signOut}>{t('account.signOut')}</button></span>
       {:else}
-        <a class="ui-button" data-size="sm" href={signInHref()}>{t('account.signIn')}</a>
+        <a class="ui-button" data-size="sm" href={signIn}>{t('account.signIn')}</a>
       {/if}
     </div>
   {/if}

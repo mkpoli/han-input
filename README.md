@@ -68,7 +68,7 @@ Readers sign in with their [Glyph Atlas](https://glyphatlas.org) account, the pr
 
 The site is a client of Glyph Atlas's OpenID Connect provider: a row in its `oauthClient` table, with `https://han.mkpo.li/auth/callback` as the redirect address. `ATLAS_ISSUER`, `ATLAS_CLIENT_ID` and `ATLAS_CLIENT_SECRET` are Worker secrets; until all three are set, the site offers no sign-in. `bun run deploy` applies new migrations before it uploads the Worker.
 
-For local work, put the three values in `.dev.vars` and apply the migrations with `bunx wrangler@4.156.0 d1 migrations apply DB --local`.
+For local work, put the three values in `.dev.vars` and apply the migrations with `bunx wrangler@4.156.0 d1 migrations apply DB --local`. To try sign-in locally, Glyph Atlas must also accept the local callback address, for example `http://localhost:5356/auth/callback`, for the same client.
 
 ### Local wiki
 

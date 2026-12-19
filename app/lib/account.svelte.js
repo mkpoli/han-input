@@ -1,30 +1,47 @@
 // The signed-in person, read once from the worker. Sign-in goes through Glyph Atlas and returns to
 // the page it started from.
 
+import { currentHref } from './route.svelte.js'
+
 /** @typedef {{ sub: string, name: string }} Person */
 
-/** @type {{ person: Person | null, offered: boolean, ready: boolean }} */
-export const account = $state({ person: null, offered: false, ready: false })
+/** @type {{ person: Person | null, session: string | null, offered: boolean, ready: boolean }} */
+export const account = $state({ person: null, session: null, offered: false, ready: false })
 
 /** @type {Promise<void> | null} */
 let loading = null
 
 export function loadAccount() {
   loading ??= fetch('/api/session', { credentials: 'same-origin' })
-    .then(response => response.ok ? response.json() : null)
+    .then(response => {
+      if (!response.ok) throw new Error('Session unavailable')
+      return response.json()
+    })
     .then(body => {
       account.person = body?.person ?? null
+      account.session = body?.session ?? null
       account.offered = Boolean(body?.signIn)
     })
-    .catch(() => {})
+    .catch(() => { loading = null })
     .finally(() => { account.ready = true })
   return loading
 }
 
-/** The sign-in address for the page shown now. */
-export const signInHref = () => `/auth/sign-in?next=${encodeURIComponent(location.pathname + location.search)}`
+/** The sign-in address for the page shown now. Reads the route so a mounted caller follows navigation. */
+export const signInHref = () => `/auth/sign-in?next=${encodeURIComponent(currentHref())}`
 
 export async function signOut() {
-  const response = await fetch('/auth/sign-out', { method: 'POST', credentials: 'same-origin' })
-  if (response.ok) account.person = null
+  const response = await fetch('/auth/sign-out', {
+    method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ session: account.session }),
+  })
+  if (response.ok) {
+    account.person = null
+    account.session = null
+    return
+  }
+  if (response.status === 409) {
+    loading = null
+    await loadAccount()
+  }
 }
