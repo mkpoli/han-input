@@ -408,6 +408,8 @@
   "variant.relation.shinjitai": "신자체",
   "variant.relation.semantic": "의미 이체",
   "variant.relation.seal": "소전",
+  "variant.relation.borrowed": "가차",
+  "variant.relation.substitute": "대용자",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "유니코드",
   "variant.source.rcc": "진자집람 (RCC)",

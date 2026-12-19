@@ -408,6 +408,8 @@
   "variant.relation.shinjitai": "新字体",
   "variant.relation.semantic": "语义异体",
   "variant.relation.seal": "小篆",
+  "variant.relation.borrowed": "通假字",
+  "variant.relation.substitute": "代用字",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "Unicode",
   "variant.source.rcc": "珍字集览（RCC）",

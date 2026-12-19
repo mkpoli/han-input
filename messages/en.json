@@ -408,6 +408,8 @@
   "variant.relation.shinjitai": "Shinjitai",
   "variant.relation.semantic": "Semantic variant",
   "variant.relation.seal": "Small seal",
+  "variant.relation.borrowed": "Borrowed",
+  "variant.relation.substitute": "Substitute",
   "variant.source.iwds": "IWDS",
   "variant.source.unicode": "Unicode",
   "variant.source.rcc": "Rare Character Compendium (RCC)",

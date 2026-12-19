@@ -13,6 +13,7 @@
   import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
+  import { isPuaChar } from '../../src/pua.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
   import { autofocus, showRecord, choose, showDialect, ui } from '../lib/ui.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
@@ -285,7 +286,11 @@
   const prefixGroups = $derived(groups.filter(group => !group.literal))
   const tally = $derived(single ? tallyReadings(single.readings) : [])
   const tallyChars = $derived(tally.map(([char]) => char))
-  const variantChars = $derived(single ? single.variants.map(row => row.char) : [])
+  // The tile grid draws encoded variants; loans and substitutes are different characters, and
+  // PUA targets have no Unicode shape to draw.
+  const variantTiles = $derived(single ? single.variants.filter(row =>
+    !isPuaChar(row.char) && row.relation !== 'borrowed' && row.relation !== 'substitute') : [])
+  const variantChars = $derived(variantTiles.map(row => row.char))
   const tallyNotes = $derived(new Map(tally.map(([char, count]) => [char, String(count)])))
   let recombination = $state.raw(/** @type {import('../lib/search.js').Recombination | null} */ (null))
   $effect(() => {
@@ -657,9 +662,9 @@
       </section>
     {/if}
     {@render recordSection()}
-    {#if single.variants.length}
+    {#if variantTiles.length}
       <section class="ui-section">
-        <h2 class="ui-label">{t('find.sameCharacter')} <span class="ui-count">{single.variants.length}</span></h2>
+        <h2 class="ui-label">{t('find.sameCharacter')} <span class="ui-count">{variantTiles.length}</span></h2>
         <p class="ui-hint">{t('find.sameCharacterNote')}</p>
         <PaginatedTiles chars={variantChars} label={t('find.sameCharacter')} />
       </section>

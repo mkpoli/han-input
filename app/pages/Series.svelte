@@ -64,7 +64,7 @@
     if (!focus || [...focus].length !== 1) return
     let active = true
     Promise.all([
-      loadHanVariants(focus).catch(() => []),
+      loadHanVariants(focus, { writtenOnly: true }).catch(() => []),
       loadVariants('low').catch(() => null),
     ]).then(([links, iwds]) => {
       if (!active) return
