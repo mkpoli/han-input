@@ -237,4 +237,18 @@ describe('wiki account attribution', () => {
     const rows = await snapshot.json()
     expect(rows.map((/** @type {any} */ row) => row.rev)).toEqual([1])
   })
+
+  test('resolves author on 409 conflict responses without broadcasting', async () => {
+    const { db, write, messages } = setup()
+    const session = await sessionFor(db, 'u1', '渚')
+    const id = 'post-' + crypto.randomUUID()
+    const first = await write(session, id, 'Initial')
+    expect(first.status).toBe(200)
+    const sentBefore = messages.length
+
+    const conflict = await write(session, id, 'Stale base')
+    expect(conflict.status).toBe(409)
+    expect(await conflict.json()).toMatchObject({ id, author: '渚' })
+    expect(messages.length).toBe(sentBefore)
+  })
 })

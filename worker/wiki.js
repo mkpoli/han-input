@@ -315,7 +315,13 @@ export class Wiki {
       this.ready = true
     }
     const result = this.ctx.storage.transactionSync(() => this.change(params.get('topic') ?? '', request.headers.get('x-actor') ?? '', body, upload?.pdf))
-    if (!result.ok) return result
+    if (!result.ok) {
+      if (result.status === 409 && result.headers.get('content-type')?.includes('application/json')) {
+        const [authored] = await this.authors([await result.json()])
+        return Response.json(authored, { status: 409, headers })
+      }
+      return result
+    }
     const revision = await result.json()
     const [authored] = await this.authors([revision])
     const outgoing = Response.json(authored, { status: result.status, headers })
