@@ -79,7 +79,7 @@
     loadPhoneticCandidates().then(rows => { if (active) candidates = rows }).catch(() => { if (active) candidatesFailed = true })
     return () => { active = false }
   })
-  let tier = $state(/** @type {'A'|'B'|'C'} */ ('A'))
+  let selectedTier = $state(/** @type {'A'|'B'|'C'|null} */ (null))
   const open = $derived.by(() => {
     mergeRules()
     const merges = currentMerges()
@@ -87,10 +87,14 @@
     return (candidates ?? []).filter(row => !decided.has(row[0] + row[1]) && merges.get(row[0]) !== row[1]
       && (!filters.traditions.length || filters.traditions.includes(/** @type {any} */ (row[2]))))
   })
+  const tier = $derived(selectedTier ?? tiers.find(key => open.some(row => row[3] === key)) ?? 'A')
   const tierRows = $derived(open.filter(row => row[3] === tier))
+  const shownRules = $derived(search ? rules.filter(rule => rule.part === search || rule.head === search) : rules)
+  let ruleLimit = $state(60)
+  $effect(() => { void search; ruleLimit = 60 })
   let candidateLimit = $state(60)
   $effect(() => { void tier; candidateLimit = 60 })
-  $effect(() => { void loadGlyphs([...rules, ...tierRows.slice(0, candidateLimit).map(row => ({part:row[0], head:row[1]}))].flatMap(row => [row.part, row.head])) })
+  $effect(() => { void loadGlyphs([...shownRules.slice(0, ruleLimit), ...tierRows.slice(0, candidateLimit).map(row => ({part:row[0], head:row[1]}))].flatMap(row => [row.part, row.head])) })
 
   let draft = $state(/** @type {RuleDraft | null} */ (null))
   /** @param {string} part @param {string} head @param {boolean} merge @param {string} [source] */
@@ -161,13 +165,13 @@
 
   <section class="ui-section" aria-labelledby="rules-title">
     <div class="section-head">
-      <h2 class="ui-label" id="rules-title">{t('phonetics.rules')} <span class="ui-count">{rules.length}</span></h2>
+      <h2 class="ui-label" id="rules-title">{t('phonetics.rules')} <span class="ui-count">{shownRules.length}</span></h2>
       <button type="button" class="ui-button" data-size="sm" onclick={() => edit('', '', true)}>＋ {t('phonetics.add')}</button>
     </div>
     <table class="rules">
       <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('phonetics.status')}</th><th>{t('hun.sourceLabel')}</th><th></th></tr></thead>
       <tbody>
-        {#each rules as rule (rule.part + rule.head)}
+        {#each shownRules.slice(0, ruleLimit) as rule (rule.part + rule.head)}
           <tr data-apart={!rule.merge || undefined} data-idle={!rule.inForce || undefined}>
             <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a></td>
             <td class="arrow" aria-hidden="true">→</td>
@@ -181,6 +185,9 @@
         {/each}
       </tbody>
     </table>
+    {#if shownRules.length > ruleLimit}
+      <button type="button" class="ui-button" onclick={() => ruleLimit += 60}>＋ {Math.min(60, shownRules.length - ruleLimit)}</button>
+    {/if}
   </section>
 
   <section class="ui-section" aria-labelledby="candidates-title">
@@ -189,7 +196,7 @@
       <div class="ui-chip-row" role="group" aria-label={t('phonetics.candidates')}>
         {#each tiers as key}
           <button type="button" class="ui-chip" aria-pressed={tier === key} title={tierText[key][1]}
-            onclick={() => tier = key}>{tierText[key][0]} <span class="ui-count">{open.filter(row => row[3] === key).length}</span></button>
+            onclick={() => selectedTier = key}>{tierText[key][0]} <span class="ui-count">{open.filter(row => row[3] === key).length}</span></button>
         {/each}
       </div>
     </div>
