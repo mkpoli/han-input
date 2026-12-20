@@ -1,6 +1,9 @@
 // Phonetic components filed under another component's series. Each pair is an
-// editorial grouping; docs/materials.md cites the source.
+// editorial grouping or a Unihan kTraditionalVariant simplified → traditional
+// mapping; docs/materials.md cites the sources.
 // Kept out of src/ so that adding a pair does not invalidate the built data.
+import { simplifiedPhonetics } from './simplified-phonetics.js'
+
 /** @type {Array<[string, Array<[string, string]>]>} the date of each request, and its pairs */
 const editorial = [
   ['2026-12-18', [
@@ -10,10 +13,21 @@ const editorial = [
   ]],
   ['2026-12-19', [['㪯','舉'],['対','對']]],
 ]
-export const mergedPhonetics = new Map(editorial.flatMap(([, pairs]) => pairs))
+const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
+const handPairs = editorial.flatMap(([, pairs]) => pairs)
+const handParts = new Set(handPairs.map(([part]) => part))
+export const mergedPhonetics = new Map([
+  ...handPairs,
+  ...simplifiedPhonetics.filter(([part]) => !handParts.has(part)),
+])
 /** Part → the source of its editorial pair. */
-export const editorialSources = new Map(editorial.flatMap(([date, pairs]) =>
-  pairs.map(([part]) => [part, `NGWU YOH, Glyph Atlas chat, 中文 room, ${date}`])))
+export const editorialSources = new Map([
+  ...editorial.flatMap(([date, pairs]) =>
+    pairs.map(([part]) => /** @type {[string, string]} */ ([part, `NGWU YOH, Glyph Atlas chat, 中文 room, ${date}`]))),
+  ...simplifiedPhonetics
+    .filter(([part]) => !handParts.has(part))
+    .map(([part]) => /** @type {[string, string]} */ ([part, simplifiedSource])),
+])
 
 /** @typedef {{part:string, head:string, merge:boolean, source:string, note?:string}} MergeRule */
 
