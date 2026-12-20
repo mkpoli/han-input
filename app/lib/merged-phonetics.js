@@ -1,8 +1,9 @@
 // Phonetic components filed under another component's series. Each pair is an
-// editorial grouping or a Unihan kTraditionalVariant simplified → traditional
-// mapping; docs/materials.md cites the sources.
+// editorial grouping, a Unihan kTraditionalVariant simplified → traditional
+// mapping, or an OpenCC jp→t Japanese shinjitai → traditional mapping;
+// docs/materials.md cites the sources.
 // Kept out of src/ so that adding a pair does not invalidate the built data.
-import { simplifiedPhonetics } from './simplified-phonetics.js'
+import { shinjitaiPhonetics, simplifiedPhonetics } from './simplified-phonetics.js'
 
 /** @type {Array<[string, Array<[string, string]>]>} the date of each request, and its pairs */
 const editorial = [
@@ -14,19 +15,23 @@ const editorial = [
   ['2026-12-19', [['㪯','舉'],['対','對']]],
 ]
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
+const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · OpenCC jp→t (excluding Big5)'
 const handPairs = editorial.flatMap(([, pairs]) => pairs)
 const handParts = new Set(handPairs.map(([part]) => part))
+const autoSimplified = simplifiedPhonetics.filter(([part]) => !handParts.has(part))
+const simplifiedParts = new Set([...handParts, ...autoSimplified.map(([part]) => part)])
+const autoShinjitai = shinjitaiPhonetics.filter(([part]) => !simplifiedParts.has(part))
 export const mergedPhonetics = new Map([
   ...handPairs,
-  ...simplifiedPhonetics.filter(([part]) => !handParts.has(part)),
+  ...autoSimplified,
+  ...autoShinjitai,
 ])
 /** Part → the source of its editorial pair. */
 export const editorialSources = new Map([
   ...editorial.flatMap(([date, pairs]) =>
     pairs.map(([part]) => /** @type {[string, string]} */ ([part, `NGWU YOH, Glyph Atlas chat, 中文 room, ${date}`]))),
-  ...simplifiedPhonetics
-    .filter(([part]) => !handParts.has(part))
-    .map(([part]) => /** @type {[string, string]} */ ([part, simplifiedSource])),
+  ...autoSimplified.map(([part]) => /** @type {[string, string]} */ ([part, simplifiedSource])),
+  ...autoShinjitai.map(([part]) => /** @type {[string, string]} */ ([part, shinjitaiSource])),
 ])
 
 /** @typedef {{part:string, head:string, merge:boolean, source:string, note?:string}} MergeRule */
