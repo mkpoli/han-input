@@ -21,6 +21,7 @@ export function loadAccount() {
       account.person = body?.person ?? null
       account.session = body?.session ?? null
       account.offered = Boolean(body?.signIn)
+      if (body?.claim) void fetch('/auth/claim', { method: 'POST', credentials: 'same-origin' }).catch(() => {})
     })
     .catch(() => { loading = null })
     .finally(() => { account.ready = true })

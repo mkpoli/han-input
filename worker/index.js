@@ -1,5 +1,5 @@
 import { wikiRequest } from './wiki.js'
-import { callback, session, signIn, signOut } from './auth.js'
+import { callback, claimLegacy, session, signIn, signOut } from './auth.js'
 import { editsRequest } from './edits.js'
 export { Wiki } from './wiki.js'
 
@@ -156,6 +156,7 @@ export default {
     if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
     if (url.pathname === '/auth/callback' && reads) return callback(request, env)
     if (url.pathname === '/auth/sign-out') return signOut(request, env)
+    if (url.pathname === '/auth/claim') return claimLegacy(request, env)
     const lang = url.searchParams.get('lang')
     if (reads && url.pathname === '/') {
       const index = await env.ASSETS.fetch(indexAt(url, request))

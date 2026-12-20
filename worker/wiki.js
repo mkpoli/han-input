@@ -1,6 +1,6 @@
 import { downloadPdf, filterPdfs, jsonLimit, purgePdfs, readUpload, storePdf, uploadLimit } from './evidence.js'
 import { cookie, personOf } from './auth.js'
-import { accountActor, actorOf, claimActor } from './actors.js'
+import { accountActor, actorClaimed, actorOf, claimActor, expiredLegacyCookie, legacyActorOf, legacyCookieName } from './actors.js'
 import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
@@ -23,16 +23,6 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 const headers = { 'cache-control': 'no-store' }
 const invalid = () => new Response(null, { status: 400 })
 const conflict = () => new Response(null, { status: 409 })
-/** @param {URL} url */
-const legacyCookieName = url => url.protocol === 'https:' ? '__Host-han' : 'han'
-/** @param {Request} request @param {URL} url */
-async function legacyActor(request, url) {
-  const name = legacyCookieName(url)
-  const token = cookie(request, name)
-  return uuid.test(token) ? { name, actor: await actorOf(token) } : null
-}
-/** @param {URL} url @param {string} name */
-const expiredCookie = (url, name) => `${name}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${url.protocol === 'https:' ? '; Secure' : ''}`
 /** @param {Response} response @param {string[]} lines */
 function withSetCookies(response, lines) {
   if (!lines.length) return response
@@ -85,29 +75,28 @@ export async function wikiRequest(request, env) {
     return new Response(null, { status:429 })
   }
   const room = env.WIKI.getByName(topic)
-  const legacy = socket ? null : await legacyActor(request, url)
-  const person = write || legacy ? await personOf(request, env) : null
+  if (!write) return room.fetch(request)
+  const legacy = await legacyActorOf(cookie(request, legacyCookieName(url)))
+  const person = await personOf(request, env)
   let clearLegacy = false
   if (person && legacy) {
-    const claimed = await claimActor(env, legacy.actor, person.sub)
+    const claimed = await claimActor(env, legacy, person.sub)
     if (claimed !== 'error') clearLegacy = true
   }
-  if (!write) {
-    const response = await room.fetch(request)
-    return clearLegacy && legacy ? withSetCookies(response, [expiredCookie(url, legacy.name)]) : response
-  }
+  /** @param {Response} response */
+  const finish = response => clearLegacy ? withSetCookies(response, [expiredLegacyCookie(url)]) : response
   const locked = env.WIKI_LOCKED
-  if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return new Response(null, { status: 403 })
+  if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return finish(new Response(null, { status: 403 }))
   const type = request.headers.get('content-type') ?? ''
   const mime = type.split(';')[0].trim().toLowerCase()
   const upload = topic === 'page:/hun' && mime === 'multipart/form-data'
-  if ((!upload && mime !== 'application/json') || !request.body) return invalid()
+  if ((!upload && mime !== 'application/json') || !request.body) return finish(invalid())
   if (upload && !(await env.PDF_WRITES.limit({key:request.headers.get('cf-connecting-ip') ?? 'local'})).success) {
-    return new Response(null, { status:429 })
+    return finish(new Response(null, { status:429 }))
   }
   const size = Number(request.headers.get('content-length'))
   const limit = upload ? uploadLimit : jsonLimit
-  if (size > limit || request.headers.has('content-encoding')) return new Response(null, { status: 413 })
+  if (size > limit || request.headers.has('content-encoding')) return finish(new Response(null, { status: 413 }))
   const reader = request.body.getReader()
   const bytes = new Uint8Array(limit)
   let offset = 0
@@ -116,7 +105,7 @@ export async function wikiRequest(request, env) {
     if (done) break
     if (offset + value.length > limit) {
       await reader.cancel()
-      return new Response(null, { status: 413 })
+      return finish(new Response(null, { status: 413 }))
     }
     bytes.set(value, offset)
     offset += value.length
@@ -127,17 +116,24 @@ export async function wikiRequest(request, env) {
   if (person) {
     actor = await accountActor(person.sub)
     const claimed = await claimActor(env, actor, person.sub)
-    if (claimed !== 'claimed' && claimed !== 'same') return new Response(null, { status: 503, headers })
+    if (claimed !== 'claimed' && claimed !== 'same') return finish(new Response(null, { status: 503, headers }))
   } else if (legacy) {
-    actor = legacy.actor
+    const owned = await actorClaimed(env, legacy)
+    if (owned === 'error') return new Response(null, { status: 503, headers })
+    if (owned === 'claimed') {
+      newToken = crypto.randomUUID()
+      actor = await actorOf(newToken)
+    } else {
+      actor = legacy
+    }
   } else {
     newToken = crypto.randomUUID()
     actor = await actorOf(newToken)
   }
   const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor, 'content-type': type }, body: bytes.subarray(0, offset) })
-  if (!response.ok) return clearLegacy && legacy ? withSetCookies(response, [expiredCookie(url, legacy.name)]) : response
+  if (!response.ok) return finish(response)
   const cookies = []
-  if (clearLegacy && legacy) cookies.push(expiredCookie(url, legacy.name))
+  if (clearLegacy) cookies.push(expiredLegacyCookie(url))
   if (newToken) cookies.push(legacyCookieName(url) + '=' + newToken + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
   return withSetCookies(response, cookies)
 }
@@ -300,10 +296,12 @@ export class Wiki {
         return decode(row)
       })
       filterPdfs(this.sql, rows.filter(row => 'data' in row))
+      const watermark = !history && cursor === 0
+        ? this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one().rev
+        : null
       const authored = await this.authors(rows)
-      if (!history && cursor === 0) {
-        const { rev } = this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one()
-        return Response.json(authored, { headers: { ...headers, 'x-wiki-revision': String(rev) } })
+      if (watermark !== null) {
+        return Response.json(authored, { headers: { ...headers, 'x-wiki-revision': String(watermark) } })
       }
       return Response.json(authored, { headers })
     }

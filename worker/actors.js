@@ -2,6 +2,7 @@
 // actor, and a legacy browser actor can be claimed when its cookie is presented alongside a session.
 
 const encoder = new TextEncoder()
+const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 
 /** @param {string} value */
 export async function actorOf(value) {
@@ -12,8 +13,34 @@ export async function actorOf(value) {
 /** @param {string} sub */
 export const accountActor = sub => actorOf(`account:${sub}`)
 
+/** @param {URL} url */
+export const legacyCookieName = url => url.protocol === 'https:' ? '__Host-han' : 'han'
+
+/** @param {URL} url */
+export const expiredLegacyCookie = url =>
+  `${legacyCookieName(url)}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${url.protocol === 'https:' ? '; Secure' : ''}`
+
+/** @param {string} token */
+export const legacyActorOf = async token => uuid.test(token) ? actorOf(token) : null
+
 /** @param {unknown} value */
 const text = value => typeof value === 'string' ? value : ''
+
+/**
+ * Whether an opaque actor is already bound to an account.
+ * @param {{ DB?: import('@cloudflare/workers-types').D1Database }} env
+ * @param {string} actor
+ * @returns {Promise<'claimed' | 'unclaimed' | 'error'>}
+ */
+export async function actorClaimed(env, actor) {
+  if (!env.DB) return 'unclaimed'
+  try {
+    const row = await env.DB.prepare('SELECT 1 AS claimed FROM actor_accounts WHERE actor = ?1').bind(actor).first()
+    return row ? 'claimed' : 'unclaimed'
+  } catch {
+    return 'error'
+  }
+}
 
 /**
  * Tie an opaque actor to a person. A legacy browser actor keeps its first owner; a second browser

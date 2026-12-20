@@ -4,6 +4,8 @@
 // secrets: the issuer and this site's row in Glyph Atlas's `oauthClient` table. Until all three
 // and the DB binding exist, the site offers no sign-in.
 
+import { claimActor, expiredLegacyCookie, legacyActorOf, legacyCookieName } from './actors.js'
+
 /** @typedef {import('@cloudflare/workers-types').D1Database} D1Database */
 /** @typedef {{ DB?: D1Database, ATLAS_ISSUER?: string, ATLAS_CLIENT_ID?: string, ATLAS_CLIENT_SECRET?: string }} AuthBindings */
 /** @typedef {{ issuer: string, authorization_endpoint: string, token_endpoint: string, jwks_uri: string }} Metadata */
@@ -168,9 +170,12 @@ export async function callback(request, env, fetcher = fetch) {
     settings.db.prepare('INSERT INTO sessions (token_hash, session_id, sub, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(await digest(token), sessionId, person.sub, now, now + SESSION_AGE * 1000),
     settings.db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
   ])
+  const legacy = await legacyActorOf(cookie(request, legacyCookieName(url)))
+  const claimed = legacy ? await claimActor(env, legacy, person.sub, now) : null
   const headers = new Headers({ location: flow.next, 'cache-control': 'no-store' })
   headers.append('set-cookie', clear)
   headers.append('set-cookie', setCookie(url, sessionName(url), token, SESSION_AGE))
+  if (claimed && claimed !== 'error') headers.append('set-cookie', expiredLegacyCookie(url))
   return new Response(null, { status: 303, headers })
 }
 
@@ -204,8 +209,24 @@ export async function signOut(request, env) {
   return new Response(null, { status: 204, headers: { 'set-cookie': setCookie(url, sessionName(url), '', 0), 'cache-control': 'no-store' } })
 }
 
+/** Claim a browser's legacy anonymous wiki cookie for the signed-in account, from this site's own pages only.
+ * @param {Request} request @param {AuthBindings} env */
+export async function claimLegacy(request, env) {
+  const url = new URL(request.url)
+  if (request.method !== 'POST' || request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
+  const person = await personOf(request, env)
+  if (!person) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } })
+  const legacy = await legacyActorOf(cookie(request, legacyCookieName(url)))
+  if (!legacy) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } })
+  const claimed = await claimActor(env, legacy, person.sub)
+  if (claimed === 'error') return new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } })
+  return new Response(null, { status: 204, headers: { 'set-cookie': expiredLegacyCookie(url), 'cache-control': 'no-store' } })
+}
+
 /** Who is signed in, and whether sign-in is offered. @param {Request} request @param {AuthBindings} env */
 export async function session(request, env) {
+  const url = new URL(request.url)
   const current = await signedIn(request, env)
-  return Response.json({ person: current?.person ?? null, session: current?.session ?? null, signIn: Boolean(config(env)) }, { headers: { 'cache-control': 'no-store' } })
+  const claim = Boolean(current && await legacyActorOf(cookie(request, legacyCookieName(url))))
+  return Response.json({ person: current?.person ?? null, session: current?.session ?? null, signIn: Boolean(config(env)), ...(claim ? { claim: true } : {}) }, { headers: { 'cache-control': 'no-store' } })
 }
