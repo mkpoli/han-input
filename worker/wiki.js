@@ -1,4 +1,6 @@
 import { downloadPdf, filterPdfs, jsonLimit, purgePdfs, readUpload, storePdf, uploadLimit } from './evidence.js'
+import { cookie, personOf } from './auth.js'
+import { accountActor, actorClaimed, actorOf, claimActor, expiredLegacyCookie, legacyActorOf, legacyCookieName } from './actors.js'
 import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
@@ -10,7 +12,7 @@ import { isHan } from '../src/fold.js'
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
 /** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
-/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, WIKI_PURGE_PDFS?:Record<string,string> | string, PDF_READS: import('@cloudflare/workers-types').RateLimit, PDF_WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string}} Bindings */
+/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, WIKI_PURGE_PDFS?:Record<string,string> | string, PDF_READS: import('@cloudflare/workers-types').RateLimit, PDF_WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string, DB?: import('@cloudflare/workers-types').D1Database}} Bindings */
 
 const setIds = new Set([...sets.map(set => set.id), 'rcc'])
 const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
@@ -21,6 +23,13 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 const headers = { 'cache-control': 'no-store' }
 const invalid = () => new Response(null, { status: 400 })
 const conflict = () => new Response(null, { status: 409 })
+/** @param {Response} response @param {string[]} lines */
+function withSetCookies(response, lines) {
+  if (!lines.length) return response
+  const result = new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers })
+  for (const line of lines) result.headers.append('set-cookie', line)
+  return result
+}
 
 /** @param {string} topic */
 export function validTopic(topic) {
@@ -67,18 +76,27 @@ export async function wikiRequest(request, env) {
   }
   const room = env.WIKI.getByName(topic)
   if (!write) return room.fetch(request)
+  const legacy = await legacyActorOf(cookie(request, legacyCookieName(url)))
+  const person = await personOf(request, env)
+  let clearLegacy = false
+  if (person && legacy) {
+    const claimed = await claimActor(env, legacy, person.sub)
+    if (claimed !== 'error') clearLegacy = true
+  }
+  /** @param {Response} response */
+  const finish = response => clearLegacy ? withSetCookies(response, [expiredLegacyCookie(url)]) : response
   const locked = env.WIKI_LOCKED
-  if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return new Response(null, { status: 403 })
+  if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return finish(new Response(null, { status: 403 }))
   const type = request.headers.get('content-type') ?? ''
   const mime = type.split(';')[0].trim().toLowerCase()
   const upload = topic === 'page:/hun' && mime === 'multipart/form-data'
-  if ((!upload && mime !== 'application/json') || !request.body) return invalid()
+  if ((!upload && mime !== 'application/json') || !request.body) return finish(invalid())
   if (upload && !(await env.PDF_WRITES.limit({key:request.headers.get('cf-connecting-ip') ?? 'local'})).success) {
-    return new Response(null, { status:429 })
+    return finish(new Response(null, { status:429 }))
   }
   const size = Number(request.headers.get('content-length'))
   const limit = upload ? uploadLimit : jsonLimit
-  if (size > limit || request.headers.has('content-encoding')) return new Response(null, { status: 413 })
+  if (size > limit || request.headers.has('content-encoding')) return finish(new Response(null, { status: 413 }))
   const reader = request.body.getReader()
   const bytes = new Uint8Array(limit)
   let offset = 0
@@ -87,22 +105,37 @@ export async function wikiRequest(request, env) {
     if (done) break
     if (offset + value.length > limit) {
       await reader.cancel()
-      return new Response(null, { status: 413 })
+      return finish(new Response(null, { status: 413 }))
     }
     bytes.set(value, offset)
     offset += value.length
   }
   const secure = url.protocol === 'https:'
-  const name = secure ? '__Host-han' : 'han'
-  const cookie = request.headers.get('cookie')?.split(/;\s*/).find(c => c.startsWith(name + '='))?.slice(name.length + 1)
-  const token = cookie && uuid.test(cookie) ? cookie : crypto.randomUUID()
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))
-  const actor = Array.from(new Uint8Array(hash, 0, 6), n => n.toString(16).padStart(2, '0')).join('')
+  let newToken = ''
+  let actor
+  if (person) {
+    actor = await accountActor(person.sub)
+    const claimed = await claimActor(env, actor, person.sub)
+    if (claimed !== 'claimed' && claimed !== 'same') return finish(new Response(null, { status: 503, headers }))
+  } else if (legacy) {
+    const owned = await actorClaimed(env, legacy)
+    if (owned === 'error') return new Response(null, { status: 503, headers })
+    if (owned === 'claimed') {
+      newToken = crypto.randomUUID()
+      actor = await actorOf(newToken)
+    } else {
+      actor = legacy
+    }
+  } else {
+    newToken = crypto.randomUUID()
+    actor = await actorOf(newToken)
+  }
   const response = await room.fetch(url.href, { method: 'POST', headers: { 'x-actor': actor, 'content-type': type }, body: bytes.subarray(0, offset) })
-  if (!response.ok || token === cookie) return response
-  const result = new Response(response.body, response)
-  result.headers.append('set-cookie', name + '=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
-  return result
+  if (!response.ok) return finish(response)
+  const cookies = []
+  if (clearLegacy) cookies.push(expiredLegacyCookie(url))
+  if (newToken) cookies.push(legacyCookieName(url) + '=' + newToken + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000' + (secure ? '; Secure' : ''))
+  return withSetCookies(response, cookies)
 }
 
 /** @param {unknown} value @param {number} max @param {boolean} [optional] @returns {value is string} */
@@ -162,10 +195,11 @@ export const historyQuery = 'SELECT * FROM revisions WHERE rev < ? ORDER BY rev 
 
 /** Each page, set or card owns its history and subscribers. */
 export class Wiki {
-  /** @param {State} ctx @param {Pick<Bindings,'WIKI_HIDDEN'|'WIKI_PURGE_PDFS'>} [env] */
+  /** @param {State} ctx @param {Pick<Bindings,'WIKI_HIDDEN'|'WIKI_PURGE_PDFS'|'DB'>} [env] */
   constructor(ctx, env = {}) {
     this.ctx = ctx
     this.sql = ctx.storage.sql
+    this.db = env.DB
     this.hidden = new Set(hiddenIds(env.WIKI_HIDDEN, ctx.id?.name ?? ''))
     if (ctx.id?.name === 'page:/hun' && env.WIKI_PURGE_PDFS !== undefined) {
       ctx.storage.transactionSync(() => purgePdfs(this.sql, env.WIKI_PURGE_PDFS))
@@ -180,6 +214,25 @@ export class Wiki {
     const revision = decode(row)
     filterPdfs(this.sql, [revision])
     return revision
+  }
+
+  /** Resolve opaque revision actors to the current account names, without exposing account ids.
+   * @param {any[]} rows */
+  async authors(rows) {
+    if (!this.db) return rows
+    const actors = [...new Set(rows.map(row => row.actor).filter(actor => typeof actor === 'string' && actor))]
+    if (!actors.length) return rows
+    try {
+      const marks = actors.map(() => '?').join(', ')
+      const { results } = await this.db.prepare(
+        `SELECT a.actor, p.name FROM actor_accounts a JOIN people p ON p.sub = a.sub WHERE a.actor IN (${marks})`,
+      ).bind(...actors).all()
+      /** @type {Map<string, string>} */
+      const names = new Map(results.map(row => [String(row.actor), String(row.name ?? '')]))
+      return rows.map(row => names.has(row.actor) ? { ...row, author: names.get(row.actor) } : row)
+    } catch {
+      return rows
+    }
   }
 
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
@@ -243,11 +296,14 @@ export class Wiki {
         return decode(row)
       })
       filterPdfs(this.sql, rows.filter(row => 'data' in row))
-      if (!history && cursor === 0) {
-        const { rev } = this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one()
-        return Response.json(rows, { headers: { ...headers, 'x-wiki-revision': String(rev) } })
+      const watermark = !history && cursor === 0
+        ? this.sql.exec('SELECT COALESCE(MAX(rev), 0) AS rev FROM revisions').one().rev
+        : null
+      const authored = await this.authors(rows)
+      if (watermark !== null) {
+        return Response.json(authored, { headers: { ...headers, 'x-wiki-revision': String(watermark) } })
       }
-      return Response.json(rows, { headers })
+      return Response.json(authored, { headers })
     }
     const upload = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'multipart/form-data'
       ? await readUpload(request) : null
@@ -259,13 +315,21 @@ export class Wiki {
       this.ready = true
     }
     const result = this.ctx.storage.transactionSync(() => this.change(params.get('topic') ?? '', request.headers.get('x-actor') ?? '', body, upload?.pdf))
-    if (result.ok) {
-      const message = await result.clone().text()
-      for (const socket of this.ctx.getWebSockets()) {
-        try { socket.send(message) } catch { /* A disconnected reader will reload on reconnect. */ }
+    if (!result.ok) {
+      if (result.status === 409 && result.headers.get('content-type')?.includes('application/json')) {
+        const [authored] = await this.authors([await result.json()])
+        return Response.json(authored, { status: 409, headers })
       }
+      return result
     }
-    return result
+    const revision = await result.json()
+    const [authored] = await this.authors([revision])
+    const outgoing = Response.json(authored, { status: result.status, headers })
+    const message = JSON.stringify(authored)
+    for (const socket of this.ctx.getWebSockets()) {
+      try { socket.send(message) } catch { /* A disconnected reader will reload on reconnect. */ }
+    }
+    return outgoing
   }
 
   /** @param {import('@cloudflare/workers-types').WebSocket} socket */

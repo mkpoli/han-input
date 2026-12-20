@@ -36,7 +36,7 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
 
 ## Community contributions
 
-Each page, character set and card has posts, suggestions and revision history. Character cards share their posts across pages. A first contribution assigns the browser an anonymous cookie. The history shows a pseudonym, the time and the contents of each revision.
+Each page, character set and card has posts, suggestions and revision history. Character cards share their posts across pages. Signed-in contributions are attributed to the Glyph Atlas account; a signed-out first contribution assigns the browser an anonymous cookie. The history shows the account name or a pseudonym, the time and the contents of each revision. When a signed-in browser still carries an old anonymous cookie, the pseudonym from that browser is claimed for the account, or stays with the account that already holds it; the old cookie is cleared either way so later signed-out edits start fresh. Edits whose old cookie is gone stay pseudonymous.
 
 On **Dialects** or any dialect set, use **Submit character** for a character or IDS. Each set has its own discussion. The history beside **Submit character** covers dialect entries across all sets.
 
