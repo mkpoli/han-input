@@ -65,3 +65,49 @@ export function seriesVariantLinks(entries, filters, targets) {
     .filter(group => allowed.has(group.part))
     .map(({part, count}) => ({part, count}))
 }
+
+/** Collect 1st- through Nth-level phonetic heads derived from the focused
+ * phonetic component across scripts (e.g. 古 → 胡 → 湖 for levels 1 → 2 → 3).
+ * Returns a map from phonetic head to its shortest derivation level.
+ * @param {Entry[]} source
+ * @param {import('./series.js').Filters} filters
+ * @returns {Map<string, import('./series.js').PhoneticDepth>} */
+export function seriesDescendants(source, filters) {
+  const focus = filters.phonetic
+  /** @type {Map<string, import('./series.js').PhoneticDepth>} */
+  const levels = new Map()
+  if (!focus) return levels
+  levels.set(focus, 1)
+  if (filters.levels <= 1) return levels
+  /** @type {Map<string, Set<string>>} */
+  const children = new Map()
+  for (const {mappedChar, composition} of source) {
+    const child = seriesHead(mappedChar)
+    if (!child || !composition) continue
+    if (filters.excludeTableInferences && isTableInference(composition)) continue
+    for (const {role, part} of composition.parts) {
+      if (role !== 'phonetic') continue
+      const parent = seriesHead(part)
+      if (!parent || parent === child) continue
+      let next = children.get(parent)
+      if (!next) children.set(parent, next = new Set())
+      next.add(child)
+    }
+  }
+  let frontier = [focus]
+  for (let depth = 2; depth <= filters.levels; depth++) {
+    const level = /** @type {import('./series.js').PhoneticDepth} */ (depth)
+    /** @type {string[]} */
+    const next = []
+    for (const parent of frontier) {
+      for (const child of children.get(parent) ?? []) {
+        if (levels.has(child)) continue
+        levels.set(child, level)
+        next.push(child)
+      }
+    }
+    frontier = next
+    if (!frontier.length) break
+  }
+  return levels
+}

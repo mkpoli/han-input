@@ -167,7 +167,7 @@ In the [Sawndip series for 蓮](https://han.mkpo.li/series?q=zhuang+phonophore%3
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92) identifies 連 as the first-level phonetic inside 蓮 (NGWU YOH, example and terminology, personal communication, 2026-12-16 and 2026-12-17).
 
 The [reverse view for 連](https://han.mkpo.li/series?q=zhuang+phonophore%3A%E9%80%A3) links back to 蓮.
-Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition.
+Filters apply to members such as 𤑞. The link label describes the separate analysis of 蓮, which need not have a reading in the selected tradition. When a first-level phonetic component is focused on `/series`, the level selector (`levels:2` or `levels:3`) can also expand the view to include all 2nd- and 3rd-level derived phonetic series (for example 古 → 胡 → 湖), grouped by component and ordered by level (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20).
 
 Focusing a phonetic component also lists attested variant forms with matching series members (such as 羅 ↔ 罗 and 與 ↔ 与), drawn from `han-variants` and IWDS/Unicode without merging separate series (NGWU YOH, personal communication, 2026-12-17).
 

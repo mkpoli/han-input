@@ -6,7 +6,7 @@
   import { SeriesSource } from '../lib/series-source.svelte.js'
   import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import { characterVariants } from '../../src/variants.js'
-  import { seriesVariantLinks } from '../lib/series-links.js'
+  import { seriesDescendants, seriesVariantLinks } from '../lib/series-links.js'
   import { rccEntryToProposal } from '../lib/rcc-data.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -27,6 +27,7 @@
   const components = /** @type {const} */ (['phonetic','semantic'])
   const comparisons = /** @type {const} */ (['all','shared','shared-chars'])
   const encodings = /** @type {const} */ (['all','encoded','unencoded'])
+  const depths = /** @type {const} */ ([1,2,3])
   const clues = $derived.by(() => {
     /** @type {import('../lib/roles.js').RoleClue[]} */
     const parts = [{role:'phonetic',part:filters.phonetic}]
@@ -45,6 +46,7 @@
   const loading = $derived(data.loading)
   const source = $derived(data.entries)
   const entries = $derived((mergeRules(), seriesEntries(source, filters, readings)))
+  const phoneticLevels = $derived((mergeRules(), filters.phonetic && filters.levels > 1 ? seriesDescendants(source, filters) : undefined))
   const specialParts = $derived(specialPhonetics(entries, filters))
   let specialLimit = $state(12)
   const visibleSpecial = $derived.by(() => {
@@ -167,6 +169,18 @@
         </div>
       </div>
     {/if}
+    {#if filters.phonetic}
+      <div class="row" role="group" aria-label={t('series.levels')}>
+        <span class="ui-label">{t('series.levels')}</span>
+        <div class="ui-chip-row">
+          {#each depths as depth}
+            <button type="button" class="ui-chip" aria-pressed={filters.levels === depth} onclick={() => depth !== filters.levels && update({levels:depth})}>
+              {depth === 1 ? t('series.levels1') : depth === 2 ? t('series.levels2') : t('series.levels3')}
+            </button>
+          {/each}
+        </div>
+      </div>
+    {/if}
     {#if filters.phonetic && !loading && !rolesLoading}
       <SeriesLinks {source} {entries} {filters} />
       {#if variantLinks.length}
@@ -206,7 +220,7 @@
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} onselect={select}
+    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       {#snippet extraFilters()}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={filters.excludeTableInferences}
