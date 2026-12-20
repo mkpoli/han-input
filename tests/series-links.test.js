@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
-import { unicodeCandidates } from '../app/lib/roles.js'
-import { seriesLinks, seriesVariantLinks } from '../app/lib/series-links.js'
-import { seriesFilters, seriesEntries, indexReadings } from '../app/lib/series.js'
+import { roleGroups, unicodeCandidates } from '../app/lib/roles.js'
+import { seriesDescendants, seriesLinks, seriesVariantLinks } from '../app/lib/series-links.js'
+import { seriesFilters, seriesEntries, seriesQuery, indexReadings } from '../app/lib/series.js'
 
 const source = unicodeCandidates([
   ['𤑞','火','蓮','cns-zhuyin','⿰火蓮','cmn-Bopo','ㄌㄧㄢˊ'],
@@ -99,4 +99,48 @@ test('counts members of a merged phonetic component in the link of its head', ()
   ],[])
   const filters = seriesFilters('all 聲旁:𪟽')
   expect(seriesLinks(rows, seriesEntries(rows,filters,{}), filters)).toEqual([{first:'矢',second:'𠤕',sourceId:'𠤕',inferred:true,count:2}])
+})
+
+test('seriesDescendants collects 1st, 2nd, and 3rd-level phonetic heads and roleGroups orders by level', () => {
+  const rows = unicodeCandidates([
+    ['胡','⺼','古','makemeahanzi','⿰古⺼'],
+    ['姑','女','古','makemeahanzi','⿰女古'],
+    ['湖','氵','胡','makemeahanzi','⿰氵胡'],
+    ['糊','米','胡','makemeahanzi','⿰米胡'],
+    ['𫉣','艹','湖','cns-zhuyin','⿱艹湖'],
+    ['𫊊','艹','糊','cns-zhuyin','⿱艹糊'],
+    ['𪪣','口','𫉣','kMandarin','⿰口𫉣'],
+  ],[])
+  const f1 = seriesFilters('all 聲旁:古')
+  expect(f1.levels).toBe(1)
+  expect([...seriesDescendants(rows, f1)]).toEqual([['古', 1]])
+
+  const f2 = seriesFilters('all levels:2 聲旁:古')
+  expect(f2.levels).toBe(2)
+  expect(seriesQuery(f2)).toContain('levels:2')
+  expect(seriesDescendants(rows, f2)).toEqual(new Map([['古', 1], ['胡', 2], ['姑', 2]]))
+
+  const f3 = seriesFilters('all levels:3 聲旁:古')
+  expect(f3.levels).toBe(3)
+  const levels = seriesDescendants(rows, f3)
+  expect(levels).toEqual(new Map([['古', 1], ['胡', 2], ['姑', 2], ['湖', 3], ['糊', 3]]))
+  expect(levels.has('𫉣')).toBe(false)
+
+  const grouped = roleGroups(rows, [{role:'phonetic', part:'古'}], 'all', {byCharacter:true, phoneticLevels:levels})
+  expect(grouped.series.map(g => [g.part, g.count])).toEqual([['古', 2], ['胡', 2], ['湖', 1], ['糊', 1]])
+  expect(grouped.count).toBe(6)
+
+  // Clearing phonetic clears levels from filters and query.
+  expect(seriesFilters('all levels:3').levels).toBe(1)
+  expect(seriesQuery({...f3, phonetic:''})).not.toContain('levels:')
+})
+
+test('seriesDescendants respects excludeTableInferences and stops on cycles', () => {
+  const rows = unicodeCandidates([
+    ['𦬑','艹','女','nom-wiktionary','⿱艹女'],
+    ['𠴑','口','𦬑','kVietnamese','⿰口𦬑'],
+    ['女','亻','𠴑','makemeahanzi','⿰亻𠴑'],
+  ],[])
+  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:女'))).toEqual(new Map([['女', 1], ['𦬑', 2], ['𠴑', 3]]))
+  expect(seriesDescendants(rows, seriesFilters('all no-table-inference levels:3 聲旁:女'))).toEqual(new Map([['女', 1]]))
 })

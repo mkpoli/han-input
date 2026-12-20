@@ -137,9 +137,9 @@ const head = (role, part) => role === 'phonetic' ? seriesHead(part) : part
 /**
  * Group only readings attached to the entry. A component's own readings and
  * translated names in free text cannot establish a reading of the whole form.
- * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, traditions?:Tradition[], byCharacter?:boolean, kunReadings?:ReadonlyMap<string, ReadonlySet<string>>}} [options]
+ * @param {Entry[]} entries @param {RoleClue[]} clues @param {Evidence} evidence @param {{comparison?:Comparison, traditions?:Tradition[], byCharacter?:boolean, kunReadings?:ReadonlyMap<string, ReadonlySet<string>>, phoneticLevels?:ReadonlyMap<string, number>}} [options]
  */
-export function roleGroups(entries, clues, evidence, {comparison = 'all', traditions = [], byCharacter = false, kunReadings} = {}) {
+export function roleGroups(entries, clues, evidence, {comparison = 'all', traditions = [], byCharacter = false, kunReadings, phoneticLevels} = {}) {
   /** @type {Map<string,Series>} */
   const groups = new Map()
   // Find keeps separate catalogue records unless the same character is
@@ -148,7 +148,11 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
   for (const entry of entries) {
     const parts = entry.composition?.parts
     if (!parts || !clues.length) continue
-    const matches = clues.map(c => parts.filter(p => p.role === c.role && (!c.part || head(c.role, c.part) === head(p.role, p.part))))
+    const matches = clues.map(c => parts.filter(p => p.role === c.role && (
+      c.role === 'phonetic' && phoneticLevels?.size
+        ? phoneticLevels.has(head('phonetic', p.part))
+        : (!c.part || head(c.role, c.part) === head(p.role, p.part))
+    )))
     if (matches.some(list => !list.length)) continue
     for (const part of new Set(matches[0].map(p => head(p.role, p.part)))) {
       const inferred = matches[0].every(p => head(p.role, p.part) !== part || p.inferred)
@@ -199,9 +203,10 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
   }
   /** @param {Bucket} bucket */
   const order = bucket => bucket.tradition ? traditions.indexOf(bucket.tradition) : -1
+  const levelOf = (/** @type {string} */ part) => phoneticLevels?.get(part) ?? 99
   return {
     count:new Set(selected.flatMap(group => [...group.ids])).size,
-    series:selected.sort((a,b) => b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
+    series:selected.sort((a,b) => (phoneticLevels?.size ? levelOf(a.part) - levelOf(b.part) : 0) || b.ids.size - a.ids.size || a.part.localeCompare(b.part, 'zh-Hant')).map(g => ({
       part:g.part, count:g.ids.size,
       buckets:[...g.buckets.values()].sort((a,b) => order(a) - order(b) || Number(b.hasReading) - Number(a.hasReading) || a.language.localeCompare(b.language) || a.layer.localeCompare(b.layer) || a.rhyme.localeCompare(b.rhyme)),
     })),

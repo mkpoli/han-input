@@ -13,7 +13,8 @@ export const traditions = /** @type {const} */ ([...roleTraditions, 'ja-kun'])
 const seriesTags = { ...traditionTags, 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
 
 /** @typedef {typeof traditions[number]} Tradition */
-/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
+/** @typedef {1 | 2 | 3} PhoneticDepth */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, levels:PhoneticDepth, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
 /** @typedef {Map<string,Set<string>>} Readings */
 
 /** @param {string} query @returns {Filters} */
@@ -21,10 +22,13 @@ export function seriesFilters(query) {
   const flags = new Set(query.split(/\s+/u))
   const selected = query.trim() ? traditions.filter(key => flags.has(key)) : [...defaultTraditions]
   const clues = splitRoleQuery(query)?.clues ?? []
+  const phonetic = seriesHead(clues.find(c => c.role === 'phonetic')?.part ?? '')
+  const levels = phonetic ? (flags.has('levels:3') ? 3 : flags.has('levels:2') ? 2 : 1) : 1
   return {
     traditions:selected,
-    phonetic:seriesHead(clues.find(c => c.role === 'phonetic')?.part ?? ''),
+    phonetic,
     semantic:clues.find(c => c.role === 'semantic')?.part ?? '',
+    levels,
     excludeTableInferences:flags.has('no-table-inference'),
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
@@ -34,10 +38,11 @@ export function seriesFilters(query) {
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {comparison,encoding,evidence,excludeTableInferences,phonetic,semantic} = filters
+  const {comparison,encoding,evidence,excludeTableInferences,levels,phonetic,semantic} = filters
   const selected = traditions.filter(key => filters.traditions.includes(key))
   return [...selected, !selected.length && 'all', selected.length >= 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
-    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', phonetic && roleSearch('phonetic',phonetic,'en'),
+    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', phonetic && levels > 1 && `levels:${levels}`,
+    phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
 }
 

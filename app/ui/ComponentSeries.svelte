@@ -11,12 +11,12 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, phoneticLevels, onfocuspart, onevidence } = $props()
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
   $effect(followRules)
-  const result = $derived((mergeRules(), roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings})))
+  const result = $derived((mergeRules(), roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings, phoneticLevels})))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())
@@ -50,14 +50,15 @@
     </div>
   </div>
   {#each visible as group (group.part)}
+    {@const level = phoneticLevels?.get(group.part)}
     <div class="series">
       <h3>
-        {#if !clues[0].part}
+        {#if !clues[0].part || (phoneticLevels?.size && group.part !== clues[0].part)}
           <button type="button" class="ui-button" onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
         {:else}
           <b lang="und-Hani">{group.part}</b>
         {/if}
-        <span class="ui-hint">{componentLabel(role)}</span>
+        <span class="ui-hint">{level === 1 ? t('series.first') : level === 2 ? t('series.second') : level === 3 ? t('series.third') : componentLabel(role)}</span>
         <span class="ui-count">{group.count}</span>
       </h3>
       {#each group.buckets as bucket}
