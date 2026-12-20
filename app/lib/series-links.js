@@ -53,9 +53,9 @@ export function seriesLinks(source, entries, filters) {
 export function seriesVariantLinks(entries, filters, targets) {
   const focus = filters.phonetic
   if (!focus) return []
-  const allowed = new Set([...targets].filter(part => part && seriesHead(part) !== focus))
+  const allowed = new Set([...targets].map(part => part ? seriesHead(part) : '').filter(part => part && part !== focus))
   if (!allowed.size) return []
-  const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && allowed.has(p.part)))
+  const candidates = entries.filter(e => e.composition?.parts.some(p => p.role === 'phonetic' && allowed.has(seriesHead(p.part))))
   if (!candidates.length) return []
   /** @type {import('./roles.js').RoleClue[]} */
   const clues = [{role:'phonetic', part:''}]

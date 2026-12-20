@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import { CACHE } from './lib.mjs'
 import { readUnihan } from './sources/unihan.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -14,7 +15,7 @@ const OUT = join(ROOT, 'app', 'lib', 'simplified-phonetics.js')
 function rolesPath() {
   const built = join(ROOT, 'app', 'public', 'data', 'roles.tsv.gz')
   if (existsSync(built)) return built
-  const cacheDir = join(ROOT, 'cache', '.built-data')
+  const cacheDir = join(CACHE, '.built-data')
   if (existsSync(cacheDir)) {
     const latest = readdirSync(cacheDir)
       .map(name => join(cacheDir, name, 'roles.tsv.gz'))
