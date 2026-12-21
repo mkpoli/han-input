@@ -108,6 +108,7 @@ const KNOWN_HAN_SOURCES = new Set([
   'kip-sutian',
   'classical-dicts',
   'ids-input',
+  'han-simplified',
   'glyph-atlas',
   'cursive-glyphs',
   'moe-pua',
