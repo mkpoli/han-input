@@ -218,7 +218,8 @@
     {:else}<About />{/if}
     {#if route.page !== 'notfound'}
       <footer class="foot ui-hint">
-        <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a>
+        <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a> ·
+        <a href="#feedback" data-feedback-open data-feedback-label>Feedback</a>
       </footer>
     {/if}
   </main>
