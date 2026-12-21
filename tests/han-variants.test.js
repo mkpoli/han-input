@@ -56,6 +56,19 @@ describe('han-variants integration in han-input', () => {
     expect(new Set(chars).size).toBe(chars.length)
   })
 
+  test('surfaces han-simplified historical simplification links and unencoded IDS forms', async () => {
+    const yanLinks = (await store.lookup('鹽', { writtenOnly: true })).links
+    const yanRows = mergeHanVariants([], yanLinks)
+    const yan1935 = yanRows.find(row => row.char === '𥂁')
+    expect(yan1935?.sources).toContain('han-simplified')
+    expect(yan1935?.relation).toBe('simplified')
+
+    const diaoLinks = (await store.lookup('雕', { writtenOnly: true })).links
+    const diaoIds = mergeHanIdsVariants(diaoLinks)
+    const diao1977 = diaoIds.find(row => row.ids === '⿰刁鸟')
+    expect(diao1977?.sources).toContain('han-simplified')
+  })
+
   test('keeps loans, substitutes, simplified forms and PUA links, and skips non-cognate and spoofing pairs', () => {
     const link = overrides => ({
       target: '', kind: 'char', written: false, widens: false, simplified: false,

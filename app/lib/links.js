@@ -7,6 +7,8 @@ import { rccSearchUrl } from './rcc.js'
 const cp = (/** @type {string} */ char) => (char.codePointAt(0) ?? 0).toString(16)
 const hex = (/** @type {string} */ char) => cp(char).toUpperCase().padStart(4, '0')
 const e = encodeURIComponent
+const HANS_LOCALES = new Set(['en', 'ja', 'ko', 'vi', 'zh-Hans', 'zh-Hant'])
+const hansLocale = (/** @type {string | undefined} */ locale) => (locale && HANS_LOCALES.has(locale) ? locale : 'en')
 
 /** @type {{ key: string, name: string, kind: 'all' | 'dict' | 'sound' | 'shape', url: (char: string, locale?: string) => string, deep: boolean, every?: boolean, seal?: boolean }[]} */
 export const LINKS = [
@@ -24,6 +26,7 @@ export const LINKS = [
   { key: 'kaom', name: '古音小鏡 kaom', kind: 'sound', deep: false, url: () => 'http://www.kaom.net/' },
   { key: 'glyphatlas', seal: true, name: 'Glyph Atlas', kind: 'shape', deep: true, url: c => `https://glyphatlas.org/character/U+${hex(c)}` },
   { key: 'rare', name: 'Rare Character Compendium', kind: 'shape', deep: true, url: (c, locale) => rccSearchUrl(c, locale) },
+  { key: 'hans', name: '簡化字源', kind: 'shape', deep: false, url: (_, locale) => `https://hans.glyphatlas.org/${hansLocale(locale)}/schemes` },
   { key: 'ids', name: 'IDS Workshop', kind: 'shape', deep: true, url: c => `https://ids.mkpo.li/${e(c)}` },
   { key: 'glyphwiki', name: 'GlyphWiki', kind: 'shape', deep: true, url: c => `https://glyphwiki.org/wiki/u${cp(c)}` },
   { key: 'chise', name: 'CHISE', kind: 'shape', deep: true, url: c => `https://www.chise.org/est/view/character/${e(c)}` },
