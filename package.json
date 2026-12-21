@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "han-compose": "github:mkpoli/han-compose#7452807503097630591169067872809f90acd714",
-    "han-variants": "github:mkpoli/han-variants#689bf87893f3994010431b16ef19cb850d5344d5",
+    "han-variants": "github:mkpoli/han-variants#bac5884dacee50013eefeded951b4440da7e117e",
     "ids-input": "github:mkpoli/ids-input#bef09af2c40728d7282d4845813b66276a8d2841"
   },
   "devDependencies": {
