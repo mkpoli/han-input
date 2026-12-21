@@ -9,7 +9,7 @@
   const uid = $props.id()
   const SITES = [
     { id: 'atlas', href: 'https://glyphatlas.org/', logo: '/sites/glyph-atlas.svg', name: 'Glyph Atlas' },
-    { id: 'hans', href: 'https://hans.glyphatlas.org/', logo: '/sites/han-simplified.svg', name: '簡化字源' },
+    { id: 'hans', href: 'https://hans.glyphatlas.org/', logo: '/sites/han-simplified.svg', name: '簡化字譜' },
     { id: 'tangut', href: 'https://tangut.mkpo.li/', logo: '/sites/tangut.svg', name: 'Tangut Input' },
     { id: 'jurchen', href: 'https://jurchen.mkpo.li/', logo: '/sites/jurchen.svg', name: 'Jurchen Input' },
     { id: 'han', href: '/', logo: '/favicon.svg', name: 'Han Input' },
