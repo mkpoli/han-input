@@ -17,7 +17,7 @@
     "postinstall": "node scripts/prepare-composer.mjs"
   },
   "dependencies": {
-    "han-compose": "github:mkpoli/han-compose#8742213745d6c57b62f615db3fcaad122bee8327",
+    "han-compose": "github:mkpoli/han-compose#7452807503097630591169067872809f90acd714",
     "han-variants": "github:mkpoli/han-variants#689bf87893f3994010431b16ef19cb850d5344d5",
     "ids-input": "github:mkpoli/ids-input#bef09af2c40728d7282d4845813b66276a8d2841"
   },
