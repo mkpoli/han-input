@@ -14,7 +14,7 @@ describe('character card links', () => {
     const glyphAtlas = sites.find(site => site.key === 'glyphatlas')
     expect(glyphAtlas?.url('字')).toBe('https://glyphatlas.org/character/U+5B57')
     const hans = sites.find(site => site.key === 'hans')
-    expect(hans?.name).toBe('簡化字源')
+    expect(hans?.name).toBe('簡化字譜')
     expect(hans?.url('字', 'zh-Hant')).toBe('https://hans.glyphatlas.org/zh-Hant/schemes')
     expect(hans?.url('字', 'unknown')).toBe('https://hans.glyphatlas.org/en/schemes')
     expect(sites.some(site => site.key === 'zitools')).toBe(true)
