@@ -67,6 +67,12 @@ describe('han-variants integration in han-input', () => {
     const diaoIds = mergeHanIdsVariants(diaoLinks)
     const diao1977 = diaoIds.find(row => row.ids === '⿰刁鸟')
     expect(diao1977?.sources).toContain('han-simplified')
+
+    const biLinks = (await store.lookup('鼻', { writtenOnly: true })).links
+    const biRows = mergeHanVariants([], biLinks)
+    const bi1977 = biRows.find(row => row.char === '𢍂')
+    expect(bi1977?.sources).toContain('han-simplified')
+    expect(bi1977?.relation).toBe('simplified')
   })
 
   test('keeps loans, substitutes, simplified forms and PUA links, and skips non-cognate and spoofing pairs', () => {
