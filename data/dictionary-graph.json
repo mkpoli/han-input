@@ -72,6 +72,14 @@
       "note": "南朝陳至德元年（583，癸卯）陸德明序錄（文淵閣《欽定四庫全書》本）：自序云「研精六籍，采摭九流，搜訪異同，校之《蒼》《雅》」；〈條例〉舉「孫炎始為反語，魏朝以降漸繁……如徐仙民反易為神石，郭景純反餤為羽鹽，劉昌宗用承音乘，許叔重讀皿為猛」並「兼采《說文》《字詁》」；〈注解傳述人〉詳列漢魏六朝諸經「作音人」，包括孫炎、郭璞、李軌、徐邈、劉昌宗、沈重、戚袞、施乾、謝嶠、顧野王等前代音義書。"
     },
     {
+      "id": "shiwen-zhouli",
+      "title": "《經典釋文》卷八〈周禮音義上〉",
+      "author": "陸德明",
+      "year": 583,
+      "url": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%85%B8%E9%87%8B%E6%96%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B708/2",
+      "note": "南朝陳至德元年（583）陸德明撰（文淵閣《欽定四庫全書》本）：卷一〈序錄〉未將東漢大司農鄭眾（卒於建初八年，83）列入〈三禮作音人〉，僅於〈周禮〉載鄭興父子「並作《周禮解詁》」，然卷八・九〈周禮音義〉正文屢與鄭音、徐音、劉音並列直引「司農音」，如卷八〈春官·司尊彝〉「獻酌：素何反，司農音儀」（本鄭司農云「獻讀為儀」）、〈春官·司几筵〉「紛純：章允反，劉之閏反，司農音均」等。"
+    },
+    {
       "id": "qieyun-xu",
       "title": "《切韻》序",
       "author": "陸法言",
@@ -584,6 +592,21 @@
       "period": "Han",
       "family": "early",
       "author": "揚雄"
+    },
+    {
+      "id": "zhengzhong-zhouguanjiegu",
+      "title": "周官解詁（鄭眾）",
+      "alt": [
+        "周禮解詁",
+        "司農音",
+        "鄭司農音",
+        "鄭眾音",
+        "鄭司農"
+      ],
+      "year": 80,
+      "period": "Eastern Han",
+      "family": "early",
+      "author": "鄭眾"
     },
     {
       "id": "sancang",
@@ -11978,6 +12001,14 @@
       "kind": "quotes",
       "sourceId": "shiwen-xulu",
       "note": "自序明言「搜訪異同，校之《蒼》《雅》」，全書廣泛徵引張揖《廣雅》訓釋諸經名物與詞義。Cites Zhang Yi's Guangya extensively alongside Erya and Sancang for lexical verification (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "zhengzhong-zhouguanjiegu",
+      "kind": "quotes",
+      "sourceId": "shiwen-zhouli",
+      "note": "《經典釋文·序錄》雖未將鄭眾（鄭司農）列入三禮作音人（僅於〈周禮〉載鄭興父子「並作《周禮解詁》」），然卷八・九〈周禮音義〉正文多處與鄭音、徐音、劉音並列直引「司農音」，如〈春官·司尊彝〉「獻酌：素何反，司農音儀」（本鄭司農云「獻讀為儀」）、〈司几筵〉「紛純：劉之閏反，司農音均」。Although omitted from the 583 preface's Three Rites yinyi list, the Zhouli Yinyi main text explicitly cites 'Sinong yin' alongside Zheng Xuan, Xu Miao, and Liu Changzong (e.g. Chungan Sizunyi: '獻酌: 司農音儀').",
       "tier": "bibliographic"
     }
   ]

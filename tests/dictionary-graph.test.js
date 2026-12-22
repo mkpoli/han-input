@@ -315,7 +315,9 @@ describe('dictionary-graph dataset integrity', () => {
 
     // Classical phonology gloss lineage (earlier yinyi works -> Jingdian Shiwen 583 -> Wujing Wenzi / Qunjing Yinbian 1037 -> Jiyun 1039).
     expect(graph.sources.some(source => source.id === 'shiwen-xulu')).toBe(true)
+    expect(graph.sources.some(source => source.id === 'shiwen-zhouli')).toBe(true)
     expect(graph.sources.some(source => source.id === 'qunjing-yinbian-xu')).toBe(true)
+    expect(graph.books.some(book => book.id === 'zhengzhong-zhouguanjiegu' && book.year === 80 && book.author === '鄭眾')).toBe(true)
     expect(graph.books.some(book => book.id === 'sunyan-eryayin' && book.year === 230 && book.author === '孫炎')).toBe(true)
     expect(graph.books.some(book => book.id === 'guopu-eryayin' && book.year === 310 && book.author === '郭璞')).toBe(true)
     expect(graph.books.some(book => book.id === 'ligui-zhujingyin' && book.year === 350 && book.author === '李軌')).toBe(true)
@@ -339,6 +341,7 @@ describe('dictionary-graph dataset integrity', () => {
     expect(graph.edges.some(edge => edge.citing === 'jingdian-shiwen' && edge.cited === 'sancang' && edge.kind === 'quotes' && edge.sourceId === 'shiwen-xulu')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'jingdian-shiwen' && edge.cited === 'shuowen' && edge.kind === 'quotes' && edge.sourceId === 'shiwen-xulu')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'jingdian-shiwen' && edge.cited === 'guangya' && edge.kind === 'quotes' && edge.sourceId === 'shiwen-xulu')).toBe(true)
+    expect(graph.edges.some(edge => edge.citing === 'jingdian-shiwen' && edge.cited === 'zhengzhong-zhouguanjiegu' && edge.kind === 'quotes' && edge.sourceId === 'shiwen-zhouli')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'wujing-wenzi' && edge.cited === 'jingdian-shiwen' && edge.kind === 'derived' && edge.sourceId === 'wujing-wenzi-xu')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'qunjing-yinbian' && edge.cited === 'jingdian-shiwen' && edge.kind === 'base' && edge.sourceId === 'qunjing-yinbian-xu')).toBe(true)
     expect(graph.edges.some(edge => edge.citing === 'qunjing-yinbian' && edge.cited === 'shuowen' && edge.kind === 'derived' && edge.sourceId === 'qunjing-yinbian-xu')).toBe(true)
@@ -491,6 +494,9 @@ describe('filterGraph, bookRelations, and layoutGraph', () => {
     expect(filterGraph(noEdges, { view: 'all', query: '四声等子' }).books.map(book => book.id)).toEqual(['sisheng-dengzi'])
     expect(filterGraph(noEdges, { view: 'all', query: '刘鉴' }).books.map(book => book.id)).toEqual(['qieyun-zhinan'])
     expect(filterGraph(noEdges, { view: 'all', query: '孙炎尔雅音' }).books.map(book => book.id)).toEqual(['sunyan-eryayin'])
+    expect(filterGraph(noEdges, { view: 'all', query: '周官解诂' }).books.map(book => book.id)).toEqual(['zhengzhong-zhouguanjiegu'])
+    expect(filterGraph(noEdges, { view: 'all', query: '司农音' }).books.map(book => book.id)).toEqual(['zhengzhong-zhouguanjiegu'])
+    expect(filterGraph(noEdges, { view: 'all', query: '郑众' }).books.map(book => book.id)).toEqual(['zhengzhong-zhouguanjiegu'])
     expect(filterGraph(noEdges, { view: 'all', query: '尔雅音图赞' }).books.map(book => book.id)).toEqual(['guopu-eryayin'])
     expect(filterGraph(noEdges, { view: 'all', query: '李轨' }).books.map(book => book.id)).toEqual(['ligui-zhujingyin'])
     expect(filterGraph(noEdges, { view: 'all', query: '五经音' }).books.map(book => book.id)).toEqual(['xumiao-wujingyin'])
