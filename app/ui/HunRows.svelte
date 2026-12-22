@@ -7,7 +7,8 @@
   import { copy, say } from '../lib/clip.svelte.js'
   import { pageRoom, wikiError } from '../lib/wiki.svelte.js'
   import { draftLink, draftOf, proposalUrl, sameDraft } from '../lib/hun.js'
-  import { editHun, hun, hunIndex, startHun, updateDraft } from '../lib/hun.svelte.js'
+  import { account } from '../lib/account.svelte.js'
+  import { editHun, hun, hunIndex, refreshDrafts, startHun, updateDraft } from '../lib/hun.svelte.js'
   import { choose, ui } from '../lib/ui.svelte.js'
 
   /** @type {{ char: string }} */
@@ -16,6 +17,11 @@
   let publishing = $state('')
   let error = $state('')
   $effect(() => { void char; error = '' })
+  $effect(() => {
+    void account.person?.sub
+    if (!account.ready) return
+    void refreshDrafts()
+  })
 
   /** @param {import('../lib/hun.js').Reading} row */
   function share(row) {
@@ -41,9 +47,9 @@
     error = ''
     try {
       await room.write({ id, base, action:'publish', data:{ ...draft, kind:'hun' } })
-      const removed = updateDraft(draft, true)
+      const removed = await updateDraft(draft, true)
       if (removed && pageRoom() === room && char === draft.char) hun.draftsOnly = false
-      say(t('wiki.saved') + (removed ? '' : ' · ' + t('hun.draft')))
+      say(t('wiki.saved') + (removed ? '' : ' · ' + t(hun.synced ? 'hun.syncedDraft' : 'hun.draft')))
     } catch (e) {
       if (char !== draft.char || pageRoom() !== room) return
       if (e instanceof Error && e.message === 'wiki.conflict' && !hun.editor && hun.drafts.some(item => sameDraft(item, draft))) {
@@ -64,7 +70,7 @@
       <button type="button" class="ui-button" data-size="sm" onclick={() => editHun(char)}>＋ {t('hun.add')}</button>
     </div>
     {#if error}<p role="alert">{error}</p>{/if}
-    {#if ui.sheet && hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
+    {#if ui.sheet && hun.storageError}<p role="alert">{t(hun.synced ? 'hun.syncError' : 'hun.storage')}</p>{/if}
     {#each related as row}
       <div>{t('hun.head')} <button type="button" class="ui-button" data-size="sm" onclick={() => choose(row.char)}>{row.char} · {row.reading}</button></div>
     {/each}
@@ -74,7 +80,7 @@
         <div class="head">
           <b class="ui-mono">{row.reading}</b>
           <span>{row.dialect}</span>
-          {#if row.draft}<span class="tag">{t('hun.draft')}</span>
+          {#if row.draft}<span class="tag">{t(hun.synced ? 'hun.syncedDraft' : 'hun.draft')}</span>
           {:else if row.community}<span class="tag">{t('wiki.publicContribution')}</span>
           {:else if row.unclassified}<span class="tag">{t('hun.unclassified')}</span>
           {/if}
@@ -121,7 +127,7 @@
           </div>
           <div class="head">
             <a href={proposalUrl(row)} target="_blank" rel="noopener noreferrer">{t('hun.share')} ↗</a>
-            <button type="button" class="ui-button" data-size="sm" disabled={publishing === row.id} onclick={() => { if (confirm(t('hun.confirm'))) updateDraft(row, true) }}>{t('hun.remove')}</button>
+            <button type="button" class="ui-button" data-size="sm" disabled={publishing === row.id} onclick={async () => { if (confirm(t(hun.synced ? 'hun.confirmAccount' : 'hun.confirm'))) await updateDraft(row, true) }}>{t('hun.remove')}</button>
           </div>
         {/if}
       </div>

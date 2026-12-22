@@ -1,6 +1,7 @@
 import { wikiRequest } from './wiki.js'
 import { callback, claimLegacy, session, signIn, signOut } from './auth.js'
 import { editsRequest } from './edits.js'
+import { hunDraftsRequest } from './hun-drafts.js'
 export { Wiki } from './wiki.js'
 
 // Serves the built app, answers known app paths with index.html, and lets everything else keep
@@ -153,6 +154,7 @@ export default {
       && !(await env.ACCOUNT_READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
     if (url.pathname === '/api/session' && reads) return session(request, env)
     if (url.pathname === '/api/abbreviations/edits') return editsRequest(request, env)
+    if (url.pathname === '/api/hun/drafts') return hunDraftsRequest(request, env)
     if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
     if (url.pathname === '/auth/callback' && reads) return callback(request, env)
     if (url.pathname === '/auth/sign-out') return signOut(request, env)
