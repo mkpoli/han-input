@@ -13,8 +13,8 @@ import {
 const SAMPLE_RAW = {
   cell: 160,
   rowsPerSheet: 20,
-  cols: 9,
-  total: 5,
+  cols: 10,
+  total: 6,
   sheets: 1,
   radicals: [
     [1, '3D000', '一'],
@@ -27,12 +27,12 @@ const SAMPLE_RAW = {
     '吏': '叓',
   },
   rows: [
-    ['3D000', '一', 0, 0b111111111, 'TE00026 巻1', 0, 0],
-    ['3D001', '弌', 0, 0b000101111, 'TE00026 巻1', 0, 1],
-    ['3D119', '中', 1, 0b101111111, 'TE00026 巻1', 14, 1],
-    ['3D11B', '𠁩', 1, 0b001111111, '', 14, 3],
-    ['3EB5C', '豕', 2, 0b111111111, 'TE00024 巻3', 350, 4],
-    ['', '桓', -1, 0b100000000, '', 567, 0],
+    ['3D000', '一', 0, 0b1111111111, 'TE00026 巻1', 0, 0],
+    ['3D001', '弌', 0, 0b0000101111, 'TE00026 巻1', 0, 1],
+    ['3D119', '中', 1, 0b1101111111, 'TE00026 巻1', 14, 1],
+    ['3D11B', '𠁩', 1, 0b0001111111, '', 14, 3],
+    ['3EB5C', '豕', 2, 0b0111111111, 'TE00024 巻3', 350, 4],
+    ['', '桓', -1, 0b0100000000, '', 567, 0],
   ],
 }
 
@@ -81,6 +81,7 @@ describe('Small Seal cuts helpers', () => {
     expect(filterSealRows(idx, { coverage: 'renju' }).map(r => r.cp)).toEqual(['3D000', '3D119', '3D11B', '3EB5C'])
     expect(filterSealRows(idx, { coverage: 'tang' }).map(r => r.cp)).toEqual(['3D000', '3EB5C'])
     expect(filterSealRows(idx, { coverage: 'hanjian' }).map(r => r.cp || r.han)).toEqual(['3D000', '3D119', '3EB5C', '桓'])
+    expect(filterSealRows(idx, { coverage: 'guwen' }).map(r => r.cp)).toEqual(['3D000', '3D119'])
     expect(filterSealRows(idx, { coverage: 'unencoded' }).map(r => r.han)).toEqual(['桓'])
     expect(filterSealRows(idx, { query: 'U+6853' }).map(r => r.han)).toEqual(['桓'])
   })
