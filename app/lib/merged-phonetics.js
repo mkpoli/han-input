@@ -1,6 +1,6 @@
 // Phonetic components filed under another component's series. Each pair is an
 // editorial grouping, a Unihan kTraditionalVariant simplified → traditional
-// mapping, or an OpenCC jp→t Japanese shinjitai → traditional mapping;
+// mapping, or a han-variants shinjitai → traditional mapping;
 // docs/materials.md cites the sources.
 // Kept out of src/ so that adding a pair does not invalidate the built data.
 import { shinjitaiPhonetics, simplifiedPhonetics } from './simplified-phonetics.js'
@@ -15,7 +15,7 @@ const editorial = [
   ['2026-12-19', [['㪯','舉'],['対','對']]],
 ]
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
-const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · OpenCC jp→t (excluding Big5)'
+const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · han-variants shinjitai (excluding Big5)'
 const handPairs = editorial.flatMap(([, pairs]) => pairs)
 const handParts = new Set(handPairs.map(([part]) => part))
 const autoSimplified = simplifiedPhonetics.filter(([part]) => !handParts.has(part))
