@@ -31,6 +31,7 @@
   import TraditionNotes from './ui/TraditionNotes.svelte'
   import { traditionView } from './lib/traditions.js'
   import SealTable from './pages/SealTable.svelte'
+  import Taboo from './pages/Taboo.svelte'
   import Radicals from './pages/Radicals.svelte'
   import Dialects from './pages/Dialects.svelte'
   import Hun from './pages/Hun.svelte'
@@ -210,6 +211,7 @@
     {:else if route.page === 'dictionaries'}<Dictionaries />
     {:else if route.page === 'traditions'}<Traditions {notesInCard} />
     {:else if route.page === 'seal'}<SealTable />
+    {:else if route.page === 'taboo'}<Taboo />
     {:else if route.page === 'radicals'}<Radicals />
     {:else if route.page === 'dialects'}<Dialects />
     {:else if route.page === 'hun'}<Hun />

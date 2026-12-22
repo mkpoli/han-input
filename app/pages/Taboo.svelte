@@ -1,0 +1,512 @@
+<script>
+  import Wiki from '../ui/Wiki.svelte'
+  import rawData from '../../data/taboo.json' with { type: 'json' }
+  import { i18n, t } from '../lib/i18n.svelte.js'
+  import { open, route } from '../lib/route.svelte.js'
+  import {
+    TABOO_DYNASTIES,
+    codePointHex,
+    countByDynasty,
+    filterTabooEntries,
+  } from '../../src/taboo.js'
+
+  const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
+  const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
+  const dynastyCounts = countByDynasty(dataset.entries)
+
+  let query = $state(route.q || '')
+  let dynasty = $state('all')
+  let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
+
+  $effect(() => {
+    if (route.page === 'taboo' && route.q && route.q !== query) {
+      query = route.q
+    }
+  })
+
+  const filtered = $derived(filterTabooEntries(dataset.entries, { query, dynasty, filter }))
+  const isEnglish = $derived(i18n.locale === 'en')
+</script>
+
+<div class="taboo-page">
+  <header class="page-head">
+    <div class="title-row">
+      <h1>{t('taboo.title')}</h1>
+      <Wiki />
+      <span class="ui-count count-pill">{filtered.length} / {dataset.entries.length}</span>
+    </div>
+    <p class="intro">{t('taboo.intro')}</p>
+
+    <div class="toolbar">
+      <input
+        class="ui-input search-input"
+        type="search"
+        data-primary
+        bind:value={query}
+        placeholder={t('taboo.searchPlaceholder')}
+        aria-label={t('taboo.searchPlaceholder')}
+      />
+      <select
+        class="ui-select"
+        aria-label={t('taboo.dynastyLabel')}
+        bind:value={dynasty}
+      >
+        <option value="all">{t('taboo.dynasty.all')} ({dataset.entries.length})</option>
+        {#each TABOO_DYNASTIES as d (d)}
+          <option value={d}>{t(`taboo.dynasty.${d}`)} ({dynastyCounts.get(d) ?? 0})</option>
+        {/each}
+      </select>
+      <select
+        class="ui-select"
+        aria-label={t('taboo.filterLabel')}
+        bind:value={filter}
+      >
+        <option value="all">{t('taboo.filter.all')}</option>
+        <option value="encoded">{t('taboo.filter.encoded')}</option>
+        <option value="witness">{t('taboo.filter.witness')}</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div
+    tabindex="0"
+    role="region"
+    aria-labelledby="taboo-table-caption"
+    class="table-wrapper"
+    style={`--label-2:${JSON.stringify(t('taboo.col.form'))};--label-3:${JSON.stringify(t('taboo.col.ruler'))};--label-4:${JSON.stringify(t('taboo.col.omission'))};--label-5:${JSON.stringify(t('taboo.col.source'))}`}
+  >
+    <table>
+      <caption id="taboo-table-caption" class="sr-only">{t('taboo.title')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t('taboo.col.char')}</th>
+          <th scope="col">{t('taboo.col.form')}</th>
+          <th scope="col">{t('taboo.col.ruler')}</th>
+          <th scope="col">{t('taboo.col.omission')}</th>
+          <th scope="col">{t('taboo.col.source')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each filtered as entry (entry.id)}
+          {@const src = sourcesById.get(entry.sourceId)}
+          <tr
+            class:selected={route.c === entry.char}
+            onclick={() => open(entry.char)}
+          >
+            <th scope="row">
+              <div class="char-cell">
+                <span class="glyph-main" lang="zh-Hant">{entry.char}</span>
+                <span class="cp ui-mono">{codePointHex(entry.char)}</span>
+                {#if entry.related.length}
+                  <span class="related" title={t('taboo.relatedLabel')}>
+                    {#each entry.related as rel (rel)}
+                      <button
+                        type="button"
+                        class="rel-chip"
+                        lang="zh-Hant"
+                        onclick={e => { e.stopPropagation(); open(rel) }}
+                      >{rel}</button>
+                    {/each}
+                  </span>
+                {/if}
+              </div>
+            </th>
+            <td class="form-cell">
+              <div class="form-stack">
+                {#if entry.witnessImg}
+                  <img
+                    class="witness-img"
+                    src={entry.witnessImg}
+                    alt={`${entry.char} ${t('taboo.witnessAlt')}`}
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                {/if}
+                {#if entry.tabooForm}
+                  <button
+                    type="button"
+                    class="form-btn"
+                    onclick={e => { e.stopPropagation(); open(entry.tabooForm) }}
+                  >
+                    <span class="glyph-form" lang="zh-Hant">{entry.tabooForm}</span>
+                    <span class="cp ui-mono">{codePointHex(entry.tabooForm)}</span>
+                  </button>
+                {:else if !entry.witnessImg}
+                  <span class="unencoded-tag">{t('taboo.unencoded')}</span>
+                {/if}
+              </div>
+            </td>
+            <td class="ruler-cell">
+              <span class="dynasty-badge" data-dynasty={entry.dynasty}>{t(`taboo.dynasty.${entry.dynasty}`)}</span>
+              <span class="ruler-name" lang={isEnglish ? 'en' : 'zh-Hant'}>
+                {isEnglish ? entry.rulerEn : entry.ruler}
+              </span>
+            </td>
+            <td class="omission-cell">
+              <span class="kind-tag">{t(`taboo.kind.${entry.kind}`)}</span>
+              <span lang={isEnglish ? 'en' : 'zh-Hant'}>
+                {isEnglish ? entry.omissionEn : entry.omissionZh}
+              </span>
+            </td>
+            <td class="source-cell">
+              <span lang="zh-Hant">{entry.citation}</span>
+              {#if src?.url}
+                <a
+                  class="src-link"
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick={e => e.stopPropagation()}
+                >{t('taboo.viewScan')}</a>
+              {/if}
+            </td>
+          </tr>
+        {:else}
+          <tr>
+            <td colspan="5" class="empty-msg">{t('taboo.empty')}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="sources-box" aria-label={t('taboo.sourcesTitle')}>
+    <h2 class="ui-label">{t('taboo.sourcesTitle')}</h2>
+    <ul>
+      {#each dataset.sources as src (src.id)}
+        <li>
+          {#if src.url}
+            <a href={src.url} target="_blank" rel="noopener noreferrer">{isEnglish ? src.titleEn : src.title}</a>
+          {:else}
+            {isEnglish ? src.titleEn : src.title}
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .taboo-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-md);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .page-head {
+    display: grid;
+    gap: 8px;
+  }
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--ui-text-xl, 1.35rem);
+    line-height: 1.25;
+  }
+  .intro {
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    color: var(--ui-color-ink-muted);
+    max-width: 68ch;
+  }
+  .count-pill {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .search-input {
+    width: 220px;
+  }
+  .toolbar select {
+    width: auto;
+    max-width: 200px;
+  }
+
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(68vh, 720px);
+    container-type: inline-size;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface);
+  }
+  .table-wrapper:focus-visible {
+    outline: 2px solid var(--ui-color-accent);
+    outline-offset: -2px;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: var(--ui-text-sm);
+  }
+  thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  thead th {
+    background: var(--ui-color-surface);
+    color: var(--ui-color-ink);
+    border-bottom: 1px solid var(--ui-color-border);
+    padding: 8px 10px;
+    text-align: left;
+    font-size: var(--ui-text-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr {
+    cursor: pointer;
+  }
+  tbody tr:hover th,
+  tbody tr:hover td,
+  tbody tr.selected th,
+  tbody tr.selected td {
+    background: var(--ui-color-canvas);
+  }
+  tbody tr.selected th {
+    box-shadow: inset 3px 0 0 var(--ui-color-accent);
+  }
+  tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--ui-color-surface);
+    border-bottom: 1px solid var(--ui-color-border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    min-width: 96px;
+  }
+  tbody td {
+    border-bottom: 1px solid var(--ui-color-border);
+    padding: 8px 10px;
+    vertical-align: top;
+    background: var(--ui-color-surface);
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .char-cell {
+    display: grid;
+    gap: 2px;
+  }
+  .glyph-main {
+    font-size: 1.55rem;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .cp {
+    font-size: 0.68rem;
+    color: var(--ui-color-ink-muted);
+  }
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .rel-chip {
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    background: var(--ui-color-canvas);
+    color: var(--ui-color-ink);
+    font-size: 0.78rem;
+    line-height: 1.2;
+    padding: 1px 4px;
+    cursor: pointer;
+  }
+  .rel-chip:hover {
+    border-color: var(--ui-color-accent);
+  }
+
+  .form-cell {
+    min-width: 112px;
+  }
+  .form-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .witness-img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    background: #fff;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .witness-img {
+      filter: invert(1) brightness(0.92);
+      mix-blend-mode: screen;
+      background: #000;
+    }
+  }
+  :global(:root[data-theme='dark']) .witness-img {
+    filter: invert(1) brightness(0.92);
+    mix-blend-mode: screen;
+    background: #000;
+  }
+  .form-btn {
+    display: inline-grid;
+    justify-items: start;
+    gap: 1px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-color-canvas);
+    color: var(--ui-color-ink);
+    padding: 3px 7px;
+    cursor: pointer;
+  }
+  .form-btn:hover {
+    border-color: var(--ui-color-accent);
+  }
+  .glyph-form {
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+  .unencoded-tag {
+    font-size: var(--ui-text-2xs);
+    color: var(--ui-color-ink-muted);
+  }
+
+  .ruler-cell {
+    min-width: 140px;
+  }
+  .dynasty-badge {
+    display: inline-block;
+    font-size: var(--ui-text-2xs);
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--ui-color-border);
+    background: var(--ui-color-canvas);
+    margin-inline-end: 6px;
+    margin-bottom: 2px;
+  }
+  .ruler-name {
+    display: block;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-color-ink);
+  }
+
+  .omission-cell {
+    min-width: 180px;
+    font-size: var(--ui-text-xs);
+    line-height: 1.45;
+  }
+  .kind-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    color: var(--ui-color-ink-muted);
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    padding: 0 5px;
+    margin-inline-end: 5px;
+  }
+
+  .source-cell {
+    min-width: 220px;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-color-ink-muted);
+    line-height: 1.45;
+  }
+  .src-link {
+    display: inline-block;
+    margin-inline-start: 6px;
+    color: var(--ui-color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .src-link:hover {
+    text-decoration: underline;
+  }
+  .empty-msg {
+    text-align: center;
+    padding: var(--ui-space-xl);
+    color: var(--ui-color-ink-muted);
+  }
+
+  .sources-box {
+    display: grid;
+    gap: 6px;
+    padding-top: var(--ui-space-xs);
+  }
+  .sources-box h2 {
+    margin: 0;
+  }
+  .sources-box ul {
+    margin: 0;
+    padding-inline-start: 18px;
+    display: grid;
+    gap: 4px;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-color-ink-muted);
+  }
+  .sources-box a {
+    color: var(--ui-color-accent);
+    text-decoration: none;
+  }
+  .sources-box a:hover {
+    text-decoration: underline;
+  }
+
+  @container (width < 680px) {
+    table, thead, tbody, tr, th, td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      border-bottom: 2px solid var(--ui-color-border);
+      padding-bottom: 6px;
+    }
+    tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--ui-color-canvas);
+      border-bottom: 1px solid var(--ui-color-border);
+    }
+    tbody td {
+      border-bottom: 0;
+      padding: 5px 10px;
+    }
+    td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
+    td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+    td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+  }
+</style>

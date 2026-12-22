@@ -801,6 +801,56 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/taboo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/taboo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/taboo?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/taboo?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/taboo?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/taboo?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/taboo"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/taboo?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/taboo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/taboo?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/taboo?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/taboo?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/taboo?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/taboo"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/taboo?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/taboo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/taboo?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/taboo?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/taboo?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/taboo?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/taboo"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/taboo?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/taboo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/taboo?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/taboo?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/taboo?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/taboo?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/taboo"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/taboo?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/taboo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/taboo?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/taboo?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/taboo?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/taboo?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/taboo"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/about"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/about?lang=ja"/>

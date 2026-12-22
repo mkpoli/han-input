@@ -1,0 +1,67 @@
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+  TABOO_DYNASTIES,
+  codePointHex,
+  countByDynasty,
+  filterTabooEntries,
+} from '../src/taboo.js'
+
+const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
+
+describe('taboo-character reference dataset and helpers', () => {
+  test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
+    const sourceIds = new Set(DATA.sources.map(s => s.id))
+    const ids = new Set()
+    expect(DATA.entries.length).toBeGreaterThanOrEqual(30)
+    for (const entry of DATA.entries) {
+      expect(ids.has(entry.id)).toBe(false)
+      ids.add(entry.id)
+      expect([...entry.char]).toHaveLength(1)
+      expect(TABOO_DYNASTIES).toContain(entry.dynasty)
+      expect(sourceIds.has(entry.sourceId)).toBe(true)
+      expect(entry.citation.length).toBeGreaterThan(5)
+      expect(entry.omissionZh.length).toBeGreaterThan(0)
+      expect(entry.omissionEn.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('includes 淵 and 世 attested in Xinjia Jiujing Ziyang with witness images', () => {
+    const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
+    expect(yuan).toBeDefined()
+    expect(yuan.char).toBe('淵')
+    expect(yuan.witnessImg).toBe('/taboo/jjzy-yuan.webp')
+    expect(yuan.sourceId).toBe('jiujing-ziyang-wul')
+
+    const shi = DATA.entries.find(e => e.id === 'tang-shi')
+    expect(shi).toBeDefined()
+    expect(shi.char).toBe('世')
+    expect(shi.tabooForm).toBe('卋')
+    expect(shi.witnessImg).toBe('/taboo/jjzy-shi.webp')
+  })
+
+  test('formats BMP and supplementary Unicode code points', () => {
+    expect(codePointHex('淵')).toBe('U+6DF5')
+    expect(codePointHex('卋')).toBe('U+534B')
+    expect(codePointHex('𤣥')).toBe('U+248E5')
+    expect(codePointHex('')).toBe('')
+  })
+
+  test('filters by query, code point, related character, dynasty, and witness/encoded preset', () => {
+    expect(filterTabooEntries(DATA.entries, { query: '淵' })[0]?.id).toBe('tang-yuan')
+    expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
+    expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
+    expect(filterTabooEntries(DATA.entries, { query: '號' }).map(e => e.id)).toEqual(['tang-hu'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
+    expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
+    expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
+  })
+
+  test('counts entries per dynasty', () => {
+    const counts = countByDynasty(DATA.entries)
+    expect(counts.get('tang')).toBe(5)
+    expect(counts.get('qing')).toBeGreaterThanOrEqual(10)
+    expect(counts.get('song')).toBeGreaterThanOrEqual(15)
+  })
+})
