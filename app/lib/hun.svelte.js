@@ -1,6 +1,6 @@
 import { account, loadAccount } from './account.svelte.js'
 import { pageRoom } from './wiki.svelte.js'
-import { draftOf, indexHun, loadHun, mergeDrafts, parseDrafts, readingForEdit, sameDraft, visibleHun } from './hun.js'
+import { chunkDraftBatch, draftOf, indexHun, loadHun, mergeDrafts, parseDrafts, readingForEdit, sameDraft, visibleHun } from './hun.js'
 
 const KEY = 'han-input:hun:v1'
 
@@ -79,7 +79,10 @@ export async function refreshDrafts(options = {}) {
     hun.syncing = false
     try {
       setDrafts(readLocalDrafts())
-    } catch { hun.storageError = true }
+    } catch {
+      setDrafts([])
+      hun.storageError = true
+    }
     return
   }
   if (!options.force && syncedSub === sub && hun.synced) return
@@ -90,31 +93,50 @@ export async function refreshDrafts(options = {}) {
     if (!migratedSubs.has(sub)) {
       try { localDrafts = readLocalDrafts() } catch { localDrafts = [] }
     }
-    const response = localDrafts.length
-      ? await fetch('/api/hun/drafts', {
+    /** @type {import('./hun.js').Reading[]} */
+    let drafts = []
+    if (localDrafts.length) {
+      const chunks = chunkDraftBatch(localDrafts, false)
+      for (const chunk of chunks) {
+        const response = await fetch('/api/hun/drafts', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ drafts: localDrafts, overwrite: false }),
+          body: JSON.stringify(chunk),
         })
-      : await fetch('/api/hun/drafts', { credentials: 'same-origin' })
-    if (token !== syncToken || account.person?.sub !== sub) return
-    if (response.status === 401) {
-      syncedSub = null
-      hun.synced = false
-      try { setDrafts(readLocalDrafts()) } catch { hun.storageError = true }
-      return
-    }
-    if (!response.ok) {
-      hun.storageError = true
-      return
-    }
-    const body = await response.json()
-    if (token !== syncToken || account.person?.sub !== sub) return
-    const drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : []
-    if (localDrafts.length) {
+        if (token !== syncToken || account.person?.sub !== sub) return
+        if (response.status === 401) {
+          syncedSub = null
+          hun.synced = false
+          try { setDrafts(readLocalDrafts()) } catch { setDrafts([]); hun.storageError = true }
+          return
+        }
+        if (!response.ok) {
+          hun.storageError = true
+          return
+        }
+        const body = await response.json()
+        if (token !== syncToken || account.person?.sub !== sub) return
+        drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : []
+      }
       migratedSubs.add(sub)
       pruneMigratedLocal(drafts)
+    } else {
+      const response = await fetch('/api/hun/drafts', { credentials: 'same-origin' })
+      if (token !== syncToken || account.person?.sub !== sub) return
+      if (response.status === 401) {
+        syncedSub = null
+        hun.synced = false
+        try { setDrafts(readLocalDrafts()) } catch { setDrafts([]); hun.storageError = true }
+        return
+      }
+      if (!response.ok) {
+        hun.storageError = true
+        return
+      }
+      const body = await response.json()
+      if (token !== syncToken || account.person?.sub !== sub) return
+      drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : []
     }
     syncedSub = sub
     hun.synced = true
@@ -209,37 +231,52 @@ export async function importDrafts(incoming, overwrite = false) {
   if (account.person) {
     const sub = account.person.sub
     const token = ++syncToken
-    const overwritePayload = overwrite instanceof Map ? Object.fromEntries(overwrite) : overwrite
+    const chunks = chunkDraftBatch(incoming, overwrite)
+    let added = 0
+    let replaced = 0
+    let unchanged = 0
+    let conflicts = 0
+    let latestDrafts = hun.drafts
     try {
-      const response = await fetch('/api/hun/drafts', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ drafts: incoming.map(draftOf), overwrite: overwritePayload }),
-      })
-      if (account.person?.sub !== sub || !response.ok) {
-        if (account.person?.sub === sub) hun.storageError = true
-        return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+      for (const chunk of chunks) {
+        const response = await fetch('/api/hun/drafts', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(chunk),
+        })
+        if (account.person?.sub !== sub || !response.ok) {
+          if (account.person?.sub === sub) hun.storageError = true
+          return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+        }
+        const body = await response.json()
+        if (account.person?.sub !== sub) {
+          return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+        }
+        latestDrafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : latestDrafts
+        added += Number(body?.added ?? 0)
+        replaced += Number(body?.replaced ?? 0)
+        unchanged += Number(body?.unchanged ?? 0)
+        conflicts += Number(body?.conflicts ?? 0)
       }
-      const body = await response.json()
-      if (account.person?.sub !== sub) {
-        return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+      if (token === syncToken) {
+        syncToken++
+        setDrafts(latestDrafts)
+      } else {
+        void refreshDrafts({ force: true })
       }
-      const drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : hun.drafts
-      syncToken = Math.max(syncToken, token) + 1
-      setDrafts(drafts)
       return {
         ok: true,
-        drafts,
-        added: Number(body?.added ?? 0),
-        replaced: Number(body?.replaced ?? 0),
-        unchanged: Number(body?.unchanged ?? 0),
-        conflicts: Number(body?.conflicts ?? 0),
+        drafts: hun.drafts,
+        added,
+        replaced,
+        unchanged,
+        conflicts,
         conflicting: /** @type {import('./hun.js').Reading[]} */ ([]),
       }
     } catch {
       if (account.person?.sub === sub) hun.storageError = true
-      return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+      return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
     }
   }
   try {

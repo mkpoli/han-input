@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { d1 } from './d1.js'
 import worker from '../worker/index.js'
 import { DRAFTS_MAX, hunDraftsRequest, sanitizeDraft, SQL } from '../worker/hun-drafts.js'
+import { chunkDraftBatch } from '../app/lib/hun.js'
 
 const ORIGIN = 'https://han.mkpo.li'
 const URL_BASE = `${ORIGIN}/api/hun/drafts`
@@ -271,5 +272,24 @@ describe('hun drafts API', () => {
     unindexed.exec('DROP INDEX hun_drafts_sub_updated')
     const degradedPlan = unindexed.query('EXPLAIN QUERY PLAN ' + SQL.list).all('u1', DRAFTS_MAX).map((/** @type {any} */ row) => row.detail).join(' | ')
     expect(degradedPlan).toContain('USE TEMP B-TREE FOR ORDER BY')
+  })
+
+  test('chunkDraftBatch splits large batches and partitions overwrite snapshots within byte budget', () => {
+    const items = Array.from({ length: 6 }, (_, i) => ({
+      ...sampleLocal,
+      id: `local-chunk-${i}`,
+      gloss: '釋義'.repeat(30),
+    }))
+    const overwrite = new Map([[items[0].id, items[0]], [items[4].id, items[4]]])
+    const chunks = chunkDraftBatch(items, overwrite, 900)
+    expect(chunks.length).toBeGreaterThan(2)
+    for (const chunk of chunks) {
+      expect(new TextEncoder().encode(JSON.stringify(chunk)).length).toBeLessThanOrEqual(900)
+      const ids = new Set(chunk.drafts.map(d => d.id))
+      for (const key of Object.keys(/** @type {Record<string, unknown>} */ (chunk.overwrite))) {
+        expect(ids.has(key)).toBe(true)
+      }
+    }
+    expect(chunks.flatMap(c => c.drafts.map(d => d.id))).toEqual(items.map(d => d.id))
   })
 })

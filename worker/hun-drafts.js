@@ -170,8 +170,11 @@ export async function hunDraftsRequest(request, env) {
     if (inserted.meta.changes) return answer(200, { draft: draftOf(draft) })
     const existingRow = await db.prepare(SQL.get).bind(person.sub, draft.id).first()
     if (existingRow) {
-      await db.prepare(SQL.update).bind(person.sub, draft.id, payload, now).run()
-      return answer(200, { draft: draftOf(draft) })
+      const retried = await db.prepare(SQL.update).bind(person.sub, draft.id, payload, now).run()
+      if (retried.meta.changes) return answer(200, { draft: draftOf(draft) })
+      const reinserted = await db.prepare(SQL.insertCapped).bind(person.sub, draft.id, payload, now, DRAFTS_MAX).run()
+      if (reinserted.meta.changes) return answer(200, { draft: draftOf(draft) })
+      return answer(409, { problem: 'conflict' })
     }
     return answer(409, { problem: 'limit' })
   }
@@ -242,6 +245,7 @@ export async function hunDraftsRequest(request, env) {
 
   let added = 0
   let replaced = 0
+  let failedInserts = 0
   if (ops.length) {
     const baseTime = Date.now()
     for (let i = 0; i < ops.length; i += BATCH_CHUNK) {
@@ -260,6 +264,8 @@ export async function hunDraftsRequest(request, env) {
         if (batchResults[j]?.meta?.changes) {
           if (slice[j].kind === 'insert') added++
           else replaced++
+        } else if (slice[j].kind === 'insert') {
+          failedInserts++
         }
       }
     }
@@ -274,6 +280,6 @@ export async function hunDraftsRequest(request, env) {
     added,
     replaced,
     unchanged: merged.unchanged,
-    conflicts: merged.conflicts + (ops.length - added - replaced),
+    conflicts: merged.conflicts + failedInserts,
   })
 }

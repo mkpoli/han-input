@@ -11,7 +11,9 @@ export const account = $state({ person: null, session: null, offered: false, rea
 /** @type {Promise<void> | null} */
 let loading = null
 
-export function loadAccount() {
+/** @param {{ force?: boolean }} [options] */
+export function loadAccount(options = {}) {
+  if (options.force) loading = null
   loading ??= fetch('/api/session', { credentials: 'same-origin' })
     .then(response => {
       if (!response.ok) throw new Error('Session unavailable')
