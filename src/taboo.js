@@ -48,10 +48,10 @@ export function codePointHex(ch) {
 /**
  * Filter taboo-character entries by search query, dynasty, and witness/form filter.
  * @param {readonly TabooEntry[]} entries
- * @param {{ query?: string, dynasty?: string, filter?: 'all' | 'encoded' | 'witness' }} [opts]
+ * @param {{ query?: string, dynasty?: string, filter?: 'all' | 'encoded' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
  * @returns {TabooEntry[]}
  */
-export function filterTabooEntries(entries, { query = '', dynasty = 'all', filter = 'all' } = {}) {
+export function filterTabooEntries(entries, { query = '', dynasty = 'all', filter = 'all', sourcesById } = {}) {
   const q = query.trim().toLowerCase()
   const qHex = q.replace(/^u\+/, '')
   return entries.filter(entry => {
@@ -61,6 +61,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
     if (!q) return true
     const charHex = codePointHex(entry.char).slice(2).toLowerCase()
     const formHex = codePointHex(entry.tabooForm).slice(2).toLowerCase()
+    const src = sourcesById?.get(entry.sourceId)
     return (
       entry.char.includes(query.trim()) ||
       (entry.tabooForm && entry.tabooForm.includes(query.trim())) ||
@@ -70,6 +71,8 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
       entry.omissionZh.toLowerCase().includes(q) ||
       entry.omissionEn.toLowerCase().includes(q) ||
       entry.citation.toLowerCase().includes(q) ||
+      (src?.title.toLowerCase().includes(q) ?? false) ||
+      (src?.titleEn.toLowerCase().includes(q) ?? false) ||
       (qHex && (charHex.includes(qHex) || (formHex && formHex.includes(qHex))))
     )
   })

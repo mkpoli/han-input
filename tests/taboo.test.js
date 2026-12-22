@@ -56,6 +56,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
+    const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
+    expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
   })
 
   test('counts entries per dynasty', () => {
