@@ -90,7 +90,7 @@
         {#snippet children(record, index)}
           {@const rccHits = !rccMode && record.key ? rccByRecord?.get(record.key) : undefined}
           <button class="ui-tile" class:in-rcc={!!rccHits?.length} type="button" tabindex={index === 0 ? 0 : -1} aria-current={ui.record?.record === record ? 'true' : undefined}
-            title={[code(record), record.rcc?.ids, sourceName(record), rccHits?.map(hit => hit.code).join(' '), documents.get(record.document)?.document].filter(Boolean).join(' · ')}
+            title={[code(record), record.rcc?.ids ?? record.ids, sourceName(record), rccHits?.map(hit => hit.code).join(' '), documents.get(record.document)?.document].filter(Boolean).join(' · ')}
             onclick={() => { const doc = documents.get(record.document); if (doc) showRecord(record, doc) }}>
             {#if rccHits?.length}<span class="rcc-badge ui-mono">{rccHits[0].code}</span>{/if}
             {#if record.rcc}

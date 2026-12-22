@@ -34,12 +34,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A702.png",
-      "guess": {
-        "ids": "⿱一凡",
-        "confidence": 0.935,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱一凡",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A7F5",
@@ -47,12 +43,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A7F5.png",
-      "guess": {
-        "ids": "⿱十⿴𠀃三",
-        "confidence": 0.96,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱十且",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A84A",
@@ -73,12 +65,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A8BA.png",
-      "guess": {
-        "ids": "⿱攵土",
-        "confidence": 0.953,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱攵土",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A8C3",
@@ -99,12 +87,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A8DB.png",
-      "guess": {
-        "ids": "⿱廿⿻丄𠮡",
-        "confidence": 0.898,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱革一",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A938",
@@ -112,12 +96,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A938.png",
-      "guess": {
-        "ids": "⿱士兀",
-        "confidence": 0.966,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱士兀",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A939",
@@ -125,12 +105,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A939.png",
-      "guess": {
-        "ids": "⿰⿱士几⿱士几",
-        "confidence": 0.848,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰⿱士几⿱士几",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A93F",
@@ -138,12 +114,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A93F.png",
-      "guess": {
-        "ids": "⿱上夕",
-        "confidence": 0.975,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱上夕",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A97F",
@@ -151,12 +123,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2A97F.png",
-      "guess": {
-        "ids": "⿰女焉",
-        "confidence": 0.759,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰女⿱正⿺㇉一",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2A9D0",
@@ -177,12 +145,9 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA06.png",
-      "guess": {
-        "ids": "⿳𫜹巩寸",
-        "confidence": 0.933,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "fit 0.15"
-      }
+      "ids": "⿳𫜹巩寸",
+      "idsSource": "zi.tools",
+      "idsEntry": "𡬶"
     },
     {
       "serial": "2AA14",
@@ -190,12 +155,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA14.png",
-      "guess": {
-        "ids": "⿻⿸丿乚𠃊",
-        "confidence": 0.953,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿻⿸丿乚𠃊",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA17",
@@ -203,12 +164,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA17.png",
-      "guess": {
-        "ids": "⿺尤首",
-        "confidence": 0.952,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿺尤首",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA35",
@@ -216,12 +173,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA35.png",
-      "guess": {
-        "ids": "⿱山支",
-        "confidence": 0.877,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱山支",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA39",
@@ -229,12 +182,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA39.png",
-      "guess": {
-        "ids": "⿸尸山",
-        "confidence": 0.942,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿸𠁣山",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA6F",
@@ -242,12 +191,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA6F.png",
-      "guess": {
-        "ids": "⿱山頟",
-        "confidence": 0.895,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱山𬱃",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA76",
@@ -255,12 +200,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA76.png",
-      "guess": {
-        "ids": "⿱工句",
-        "confidence": 0.962,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱工句",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA77",
@@ -268,12 +209,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA77.png",
-      "guess": {
-        "ids": "⿰工具",
-        "confidence": 0.972,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰工具",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AA83",
@@ -281,12 +218,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AA83.png",
-      "guess": {
-        "ids": "⿰⿱己千⿱己千",
-        "confidence": 0.934,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱⿰己己𠦅",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AACF",
@@ -294,12 +227,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AACF.png",
-      "guess": {
-        "ids": "⿺⿻㇂厂丶",
-        "confidence": 0.913,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿺⿻㇂厂丶",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AAD0",
@@ -307,12 +236,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AAD0.png",
-      "guess": {
-        "ids": "⿻人弓",
-        "confidence": 0.924,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿻人弓",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2ABBB",
@@ -320,12 +245,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2ABBB.png",
-      "guess": {
-        "ids": "⿱⿲〢⿹⿺𠃑一丨⿰丨⿹𠃑一手",
-        "confidence": 0.684,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱𫤰手",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2ABE6",
@@ -359,12 +280,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC49.png",
-      "guess": {
-        "ids": "⿶⿰#(𠃑-一丨)#(丨-一𠃑)日",
-        "confidence": 0.779,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿶⿰#(𠃑-一丿)#(丨-一𠃑)日",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AC55",
@@ -372,12 +289,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC55.png",
-      "guess": {
-        "ids": "⿰日皐",
-        "confidence": 0.787,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰日⿱日𠦂",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AC78",
@@ -385,12 +298,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC78.png",
-      "guess": {
-        "ids": "⿰𢆉月",
-        "confidence": 0.953,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰𢆉月",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AC83",
@@ -398,12 +307,9 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC83.png",
-      "guess": {
-        "ids": "⿰月皇",
-        "confidence": 0.954,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰⺼皇",
+      "idsSource": "zi.tools",
+      "idsEntry": "𪱦"
     },
     {
       "serial": "2AC85",
@@ -411,12 +317,9 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC85.png",
-      "guess": {
-        "ids": "⿰月泰",
-        "confidence": 0.939,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰⺼泰",
+      "idsSource": "zi.tools",
+      "idsEntry": "𬛍"
     },
     {
       "serial": "2AC87",
@@ -424,12 +327,9 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC87.png",
-      "guess": {
-        "ids": "⿰月离",
-        "confidence": 0.949,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰⺼离",
+      "idsSource": "zi.tools",
+      "idsEntry": "𪱩"
     },
     {
       "serial": "2AC98",
@@ -437,12 +337,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AC98.png",
-      "guess": {
-        "ids": "⿰木丒",
-        "confidence": 0.781,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "fit 0.15"
-      }
+      "ids": "⿰木⿼ユ乂",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2ACAD",
@@ -463,12 +359,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AD0B.png",
-      "guess": {
-        "ids": "⿰木庻",
-        "confidence": 0.958,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰木庻",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AD73",
@@ -476,12 +368,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AD73.png",
-      "guess": {
-        "ids": "⿰豪殳",
-        "confidence": 0.862,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰⿳亠口豕殳",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AD94",
@@ -489,12 +377,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AD94.png",
-      "guess": {
-        "ids": "⿰氵⿱匕工",
-        "confidence": 0.964,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰氵⿱匕工",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AE47",
@@ -515,12 +399,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AE5D.png",
-      "guess": {
-        "ids": "⿰火畏",
-        "confidence": 0.611,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰火⿱旦𰀠",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AE68",
@@ -528,12 +408,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AE68.png",
-      "guess": {
-        "ids": "⿱𠛱火",
-        "confidence": 0.963,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱𠛱火",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AE77",
@@ -541,12 +417,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AE77.png",
-      "guess": {
-        "ids": "⿱𤇾𰀁",
-        "confidence": 0.977,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱𤇾𰀁",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AEDF",
@@ -567,12 +439,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AEE3.png",
-      "guess": {
-        "ids": "⿱㓞犬",
-        "confidence": 0.932,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱㓞犬",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AF0F",
@@ -580,12 +448,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AF0F.png",
-      "guess": {
-        "ids": "⿰王兑",
-        "confidence": 0.967,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰王兑",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AF11",
@@ -593,12 +457,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AF11.png",
-      "guess": {
-        "ids": "⿰王⿱刀兄",
-        "confidence": 0.962,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰王⿱刀兄",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AF2F",
@@ -606,12 +466,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AF2F.png",
-      "guess": {
-        "ids": "⿰王⿸尸开",
-        "confidence": 0.681,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰王⿸尸幵",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2AFAB",
@@ -619,12 +475,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2AFAB.png",
-      "guess": {
-        "ids": "⿱白⿻𠦏一",
-        "confidence": 0.829,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱白𠦏",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B02C",
@@ -632,12 +484,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B02C.png",
-      "guess": {
-        "ids": "⿱與石",
-        "confidence": 0.811,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿶⿱𲻋石爻",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B0B6",
@@ -645,12 +493,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B0B6.png",
-      "guess": {
-        "ids": "⿳𥫗𠔿𰀠",
-        "confidence": 0.857,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿳𥫗⿴𠀃人𰀠",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B129",
@@ -658,12 +502,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B129.png",
-      "guess": {
-        "ids": "⿰糸𬎾",
-        "confidence": 0.959,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰糸⿷⿻丨⿱𫜹⺝丶",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B1B9",
@@ -671,12 +511,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B1B9.png",
-      "guess": {
-        "ids": "⿰耳⿱甶㇉",
-        "confidence": 0.87,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰耳⿱甶㇉",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B1BD",
@@ -684,12 +520,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B1BD.png",
-      "guess": {
-        "ids": "⿰耳翁",
-        "confidence": 0.962,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰耳⿳八一羽",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B224",
@@ -697,12 +529,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B224.png",
-      "guess": {
-        "ids": "⿱芖丂",
-        "confidence": 0.869,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱芖丂",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B236",
@@ -710,12 +538,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B236.png",
-      "guess": {
-        "ids": "⿱艹羗",
-        "confidence": 0.878,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱𦬒⿷兀厶",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B247",
@@ -723,12 +547,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B247.png",
-      "guess": {
-        "ids": "⿱艹卧",
-        "confidence": 0.96,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱艹卧",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B25C",
@@ -736,12 +556,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B25C.png",
-      "guess": {
-        "ids": "⿱艹展",
-        "confidence": 0.746,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱艹𲓻",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B265",
@@ -775,12 +591,9 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B460.png",
-      "guess": {
-        "ids": "⿺辶圣",
-        "confidence": 0.943,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿺辶圣",
+      "idsSource": "zi.tools",
+      "idsEntry": "𮷠"
     },
     {
       "serial": "2B488",
@@ -801,12 +614,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B497.png",
-      "guess": {
-        "ids": "⿰龵阝",
-        "confidence": 0.963,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰龵阝",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B561",
@@ -814,12 +623,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B561.png",
-      "guess": {
-        "ids": "⿵門免",
-        "confidence": 0.739,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿵門⿱⺈兄",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B58F",
@@ -827,12 +632,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B58F.png",
-      "guess": {
-        "ids": "⿰阝⿳亠⿴〢二⿵冂丅",
-        "confidence": 0.961,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰阝⿳亠⿴〢二⿵冂丅",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B597",
@@ -840,12 +641,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B597.png",
-      "guess": {
-        "ids": "⿰阝鬲",
-        "confidence": 0.71,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿰阝⿳亠口⿵冂𢆉",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B5CA",
@@ -879,12 +676,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B611.png",
-      "guess": {
-        "ids": "⿱⿻土丷食",
-        "confidence": 0.964,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿱⿻土丷食",
+      "idsSource": "zi.tools"
     },
     {
       "serial": "2B68F",
@@ -892,12 +685,8 @@
       "document": "n1330",
       "page": 2,
       "glyph": "glyphs/ext-c-pdam5/2B68F.png",
-      "guess": {
-        "ids": "⿺⿱甶儿隹",
-        "confidence": 0.899,
-        "model": "han2ids-v0.14-zitools-soup",
-        "variant": "em"
-      }
+      "ids": "⿺⿱甶儿住",
+      "idsSource": "zi.tools"
     }
   ]
 }

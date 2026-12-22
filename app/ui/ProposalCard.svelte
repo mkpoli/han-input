@@ -15,7 +15,7 @@
   import Tiles from './Tiles.svelte'
   import { loadGlyphs } from '../lib/fonts.js'
   import { convertArithmetic } from '../../src/arithmetic.js'
-  import { glyphIds, sourceOf } from '../lib/glyph-ids.js'
+  import { glyphIds, recordIdsSource, sourceOf } from '../lib/glyph-ids.js'
   import { isIdsSequence, matchRccByCode, matchRccByIdsList, rccEntryUrl, rccSearchUrl } from '../lib/rcc.js'
   import { findCharsetsForRccEntry, rccMediaUrl } from '../lib/rcc-data.js'
   import { plannedBlockOf } from '../lib/blocks.js'
@@ -38,7 +38,7 @@
       'proposal.radical':record.workbook?.radical || rccEntry?.radical,
       'proposal.strokes':record.workbook?.strokes || rccEntry?.strokes,
       'proposal.zhuyin':record.workbook?.zhuyin?.join(' · '), 'proposal.idsMachine':record.workbook?.idsMachine,
-      'card.writing':record.workbook?.ids || rccEntry?.ids, 'hun.gloss':rccEntry?.meanings.join(' · '),
+      'card.writing':record.ids || record.workbook?.ids || rccEntry?.ids, 'hun.gloss':rccEntry?.meanings.join(' · '),
       'hun.sourceLabel':document?.title,
     })) if (value) fields.push([t(key), String(value)])
     return fields
@@ -48,6 +48,8 @@
   // CBETA writes its formulas in the general arithmetic notation; one that does not parse shows alone.
   const ids = $derived(record?.composition ? convertArithmetic(record.composition, 'general').ids : '')
   const unified = $derived(record?.unifiedWith ?? '')
+  const recordIds = $derived(record?.ids ?? '')
+  const recordSource = $derived(recordIdsSource(record))
   const guessed = $derived(record?.guess ?? null)
   const unifiedChar = $derived(unified.startsWith('U+') ? String.fromCodePoint(parseInt(unified.slice(2), 16)) : '')
   let reviewed = $state(/** @type {import('../lib/glyph-ids.js').GlyphIds | null} */ (null))
@@ -58,11 +60,11 @@
     glyphIds(key).then(found => { if (record?.key === key) reviewed = found })
   })
   const reviewedSource = $derived(reviewed?.verdict === 'known' ? sourceOf(reviewed.by) : null)
-  const candidateIds = $derived([...new Set([reviewed?.ids, ids, record?.workbook?.ids, record?.workbook?.idsMachine, guessed?.ids].filter(/** @param {string | undefined} value @returns {value is string} */ value => !!value && isIdsSequence(value)))])
-  /** Characters with the same shape as a guessed IDS; a guess uses the zi.tools dialect. @type {string[]} */
+  const candidateIds = $derived([...new Set([reviewed?.ids, recordIds, ids, record?.workbook?.ids, record?.workbook?.idsMachine, guessed?.ids].filter(/** @param {string | undefined} value @returns {value is string} */ value => !!value && isIdsSequence(value)))])
+  /** Characters with the same shape as the record's or guessed IDS (zi.tools dialect). @type {string[]} */
   let sameShape = $state([])
   $effect(() => {
-    const sequence = guessed?.ids ?? ''
+    const sequence = recordIds || guessed?.ids || ''
     sameShape = []
     if (!sequence) return
     let active = true
@@ -156,6 +158,11 @@
         <img src={rccMediaUrl(rccEntry.coverKey)} alt={t('rcc.entryLabel', { code: rccEntry.code })} loading="lazy" decoding="async" />
       </figure>
     {/if}
+    {#if recordIds}
+      <p class="related"><span class="ui-hint">IDS</span> <span class="formula" lang="und-Hani">{recordIds}</span>
+        {#if recordSource}<a class="source" href={recordSource.url} target="_blank" rel="noopener noreferrer">{recordSource.name}</a>{/if}
+      </p>
+    {/if}
     {#if guessed}
       <p class="related guess"><span class="ui-hint">{t('proposal.guess')}</span> <span class="formula" lang="und-Hani">{guessed.ids}</span> <span class="ui-mono ui-hint" title={guessed.model}>{guessed.confidence >= 0.01 ? guessed.confidence.toFixed(2) : '<0.01'}</span></p>
     {/if}
@@ -222,7 +229,7 @@
         <a href={link('', { c: record.common })} lang="und-Hani" onclick={event => { event.preventDefault(); if (record.common) choose(record.common) }}>{record.common}</a>
       </p>
     {/if}
-    {#if reviewed}
+    {#if reviewed && reviewed.ids !== recordIds}
       <p class="related"><span class="ui-hint">{reviewed.verdict === 'known' ? 'IDS' : t('proposal.reviewed')}</span> <span class="formula" lang="und-Hani">{reviewed.ids}</span>
         {#if reviewedSource}<a class="source" href={reviewedSource.url} target="_blank" rel="noopener noreferrer">{reviewedSource.name}</a>{/if}
       </p>

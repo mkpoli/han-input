@@ -340,7 +340,11 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
       expect(record.guess.confidence).toBeGreaterThan(0)
       expect(record.guess.confidence).toBeLessThanOrEqual(1)
     }
-    expect(records.records.filter(record => (record.glyph || record.sprite) && record.kind !== 'ids' && !record.guess)).toEqual([])
+    for (const record of records.records.filter(record => record.ids)) {
+      expect(record.ids).toMatch(/[\u2FF0-\u2FFF\u31EF]/u)
+      expect(record.guess).toBeUndefined()
+    }
+    expect(records.records.filter(record => (record.glyph || record.sprite) && record.kind !== 'ids' && !record.ids && !record.guess)).toEqual([])
     const members = membersOf(readFileSync(new URL(`${set.id}.txt`, base), 'utf8'))
     expect(members.length).toBe(set.chars)
     expect(new Set(members).size).toBe(set.chars)
@@ -407,6 +411,16 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(pdam5.chars).toBe(0)
   expect(pdam5.total).toBe(67)
   expect(pdam5.records).toEqual({ file: '/charsets/ext_c_pdam5_records.json', count: 67, glyphs: 67 })
+  const pdam5Records = JSON.parse(readFileSync(new URL('ext_c_pdam5_records.json', base), 'utf8')).records
+  const pdam5T = pdam5Records.filter(record => /\bT[0-9A-F]+-[0-9A-F]{4}\b/.test(record.source ?? ''))
+  const pdam5Other = pdam5Records.filter(record => !/\bT[0-9A-F]+-[0-9A-F]{4}\b/.test(record.source ?? ''))
+  expect(pdam5T).toHaveLength(54)
+  expect(pdam5Other).toHaveLength(13)
+  expect(pdam5T.every(record => record.ids && record.idsSource === 'zi.tools' && !record.guess)).toBe(true)
+  expect(pdam5Other.every(record => !record.ids && record.guess?.ids && record.guess?.confidence > 0)).toBe(true)
+  expect(pdam5Records.find(record => record.source === 'TC-2D27')?.ids).toBe('⿱十且')
+  expect(pdam5Records.find(record => record.source === 'TC-556C')).toMatchObject({ ids: '⿳𫜹巩寸', idsSource: 'zi.tools', idsEntry: '𡬶' })
+  expect(pdam5Records.find(record => record.source === 'TC-2D59 G_XC201924')?.ids).toBe('⿰龵阝')
   const tWithdrawals = catalogue.find(row => row.id === 'ext_d_withdrawals_1306')
   expect(tWithdrawals.group).toBe('Proposals')
   expect(tWithdrawals.chars).toBe(0)
@@ -416,6 +430,8 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   const tRecords = JSON.parse(readFileSync(new URL('ext_d_withdrawals_1306_records.json', base), 'utf8'))
   expect(tRecords.records).toHaveLength(6545)
   expect(tRecords.records.every(record => record.document === 'n1306' && !record.glyph)).toBe(true)
+  expect(tRecords.records.filter(record => record.ids && record.idsSource === 'zi.tools').length).toBeGreaterThan(6500)
+  expect(tRecords.records.find(record => record.source === 'TC-2143')).toMatchObject({ ids: '⿻⺆一', idsSource: 'zi.tools' })
   expect(new Set(tRecords.records.map(record => record.sequence)).size).toBe(6545)
   expect(Math.min(...tRecords.records.map(record => Number(record.sequence)))).toBe(1)
   expect(Math.max(...tRecords.records.map(record => Number(record.sequence)))).toBe(6545)

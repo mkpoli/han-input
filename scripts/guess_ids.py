@@ -157,7 +157,7 @@ def targets(files: list[Path], limit: int | None, refresh: bool) -> list[tuple[P
     for path in files:
         data = json.loads(path.read_text())
         for index, record in enumerate(data.get("records", [])):
-            if record.get("kind") == "ids" or (record.get("guess") and not refresh):
+            if record.get("kind") == "ids" or record.get("ids") or (record.get("guess") and not refresh):
                 continue
             if not (record.get("glyph") or record.get("sprite")):
                 continue

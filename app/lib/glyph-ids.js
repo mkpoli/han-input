@@ -55,3 +55,9 @@ export function sourceOf(by) {
   if (name === 'babelstone') return { name: 'BabelStone', url: 'https://www.babelstone.co.uk/CJK/IDS.TXT' }
   return null
 }
+
+/** Where a record's own attested IDS comes from. @param {{ ids?: string, idsSource?: string, idsEntry?: string } | null | undefined} record */
+export function recordIdsSource(record) {
+  if (!record?.ids || record.idsSource !== 'zi.tools') return null
+  return { name: 'zi.tools', url: `https://zi.tools/zi/${encodeURIComponent(record.idsEntry || record.ids)}` }
+}
