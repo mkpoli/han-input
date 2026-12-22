@@ -13,6 +13,7 @@ const editorial = [
     ['𦥷','興'],['𡆫','圍'],
   ]],
   ['2026-12-19', [['㪯','舉'],['対','對']]],
+  ['2026-12-22', [['𤰞','卑']]],
 ]
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
 const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · han-variants shinjitai (excluding Big5)'
