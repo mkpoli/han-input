@@ -1,5 +1,6 @@
 import { isHan } from '../../src/fold.js'
 import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
+import { DEFAULT_QIEYUN_SCHEME, isQieyunScheme } from './qieyun.js'
 import { seriesHead } from './merged-phonetics.js'
 import { loadSeriesTable } from './data.js'
 import { addCuratedReadings } from './curated-roles.js'
@@ -14,7 +15,7 @@ const seriesTags = { ...traditionTags, 'ja-kun': ['日本', 'kokuji', '假名聲
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {1 | 2 | 3} PhoneticDepth */
-/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, levels:PhoneticDepth, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison}} Filters */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, levels:PhoneticDepth, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison, qieyun:import('./qieyun.js').QieyunSchemeId}} Filters */
 /** @typedef {Map<string,Set<string>>} Readings */
 
 /** @param {string} query @returns {Filters} */
@@ -24,6 +25,8 @@ export function seriesFilters(query) {
   const clues = splitRoleQuery(query)?.clues ?? []
   const phonetic = seriesHead(clues.find(c => c.role === 'phonetic')?.part ?? '')
   const levels = phonetic ? (flags.has('levels:3') ? 3 : flags.has('levels:2') ? 2 : 1) : 1
+  const qieyunFlag = [...flags].find(flag => flag.startsWith('qieyun:'))?.slice(7) ?? ''
+  const qieyun = isQieyunScheme(qieyunFlag) ? qieyunFlag : DEFAULT_QIEYUN_SCHEME
   return {
     traditions:selected,
     phonetic,
@@ -33,15 +36,17 @@ export function seriesFilters(query) {
     encoding:flags.has('encoded') ? 'encoded' : flags.has('unencoded') ? 'unencoded' : 'all',
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
     comparison:selected.length < 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
+    qieyun,
   }
 }
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {comparison,encoding,evidence,excludeTableInferences,levels,phonetic,semantic} = filters
+  const {comparison,encoding,evidence,excludeTableInferences,levels,phonetic,qieyun,semantic} = filters
   const selected = traditions.filter(key => filters.traditions.includes(key))
   return [...selected, !selected.length && 'all', selected.length >= 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
-    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', phonetic && levels > 1 && `levels:${levels}`,
+    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', qieyun && qieyun !== DEFAULT_QIEYUN_SCHEME && `qieyun:${qieyun}`,
+    phonetic && levels > 1 && `levels:${levels}`,
     phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')
 }

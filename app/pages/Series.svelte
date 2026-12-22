@@ -10,7 +10,9 @@
   import { rccEntryToProposal } from '../lib/rcc-data.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { loadGlyphs } from '../lib/fonts.js'
+  import { QieyunSource } from '../lib/qieyun.svelte.js'
   import { seriesEntries, seriesFilters, seriesQuery, specialPhonetics, tables, traditions } from '../lib/series.js'
+  import QieyunSelector from '../ui/QieyunSelector.svelte'
   import SeriesLinks from '../ui/SeriesLinks.svelte'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
 
@@ -35,6 +37,7 @@
     return parts
   })
   const data = new SeriesSource(() => filters)
+  const qieyun = new QieyunSource(() => filters.qieyun)
   $effect(followRules)
   const readings = $derived(data.readings)
   const relevantFailures = $derived([
@@ -144,6 +147,7 @@
         {/each}
       </div>
     </div>
+    <QieyunSelector value={filters.qieyun} failed={qieyun.failed} onselect={next => update({qieyun:next})} onretry={() => qieyun.retry++} />
     <div class="components">
       {#each components as key}
         <label><span class="ui-label">{t('roles.'+key)}</span>
@@ -202,6 +206,7 @@
       <summary>{t('traditions.source')}</summary>
       <p>{t('series.links')}</p>
       <p>{t('series.basis')}{#if filters.comparison === 'shared-chars'} {t('traditions.noDirection')}{/if}</p>
+      <p>{t('qieyun.sourceNote')}</p>
       <p><strong>{t('series.excludeTableInferences')}</strong> · {t('series.inferenceNote')}</p>
       <div class="ui-chip-row">
         {#each traditions as key}
@@ -220,7 +225,7 @@
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} onselect={select}
+    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} qieyunReadings={qieyun.readings} qieyunAll={qieyun.all} qieyunKind={qieyun.scheme?.kind} onqieyunmore={() => qieyun.loadMore()} onselect={select}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       {#snippet extraFilters()}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={filters.excludeTableInferences}

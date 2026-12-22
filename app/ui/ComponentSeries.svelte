@@ -5,14 +5,40 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
+  import { formatQieyun } from '../lib/qieyun.js'
   import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
+  import QieyunTip from './QieyunTip.svelte'
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @param {string | undefined} char @param {number} max */
+  const qieyunOf = (char, max) => char && qieyunKind && qieyunReadings?.size ? formatQieyun(qieyunReadings.get(char), { max, kind: qieyunKind }) : null
+  const qieyunLang = $derived(qieyunKind === 'han' ? 'zh-Hant' : undefined)
+
+  /** @type {{ char: string, note?: string, x: number, y: number, above: boolean } | null} */
+  let tip = $state(null)
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let tipTimer = null
+  const cancelTipClose = () => { if (tipTimer) { clearTimeout(tipTimer); tipTimer = null } }
+  const hideTip = () => { cancelTipClose(); tip = null }
+  const leaveTip = () => { cancelTipClose(); tipTimer = setTimeout(() => { tip = null }, 120) }
+  /** @param {PointerEvent | FocusEvent} event @param {string | undefined} char */
+  function showTip(event, char) {
+    if (!qieyunKind || !char) return
+    if (event.type === 'pointerenter' && typeof matchMedia === 'function' && !matchMedia('(hover: hover)').matches) return
+    cancelTipClose()
+    onqieyunmore?.()
+    const rect = /** @type {HTMLElement} */ (event.currentTarget).getBoundingClientRect()
+    const width = Math.min(320, innerWidth - 16)
+    const x = Math.max(8, Math.min(innerWidth - width - 8, rect.left + rect.width / 2 - width / 2))
+    const above = rect.bottom + 180 > innerHeight
+    tip = { char, x, y: above ? rect.top - 8 : rect.bottom + 8, above }
+  }
+  $effect(() => () => cancelTipClose())
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
   $effect(followRules)
@@ -51,13 +77,21 @@
   </div>
   {#each visible as group (group.part)}
     {@const level = phoneticLevels?.get(group.part)}
+    {@const headReading = qieyunOf(group.part, 3)}
     <div class="series">
       <h3>
         {#if !clues[0].part || (phoneticLevels?.size && group.part !== clues[0].part)}
-          <button type="button" class="ui-button" onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
+          <button type="button" class="ui-button"
+            aria-describedby={tip?.char === group.part ? 'series-qieyun-tip' : undefined}
+            onpointerenter={event => showTip(event, group.part)}
+            onpointerleave={leaveTip}
+            onfocus={event => showTip(event, group.part)}
+            onblur={hideTip}
+            onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
         {:else}
-          <b lang="und-Hani">{group.part}</b>
+          <b lang="und-Hani" onpointerenter={event => showTip(event, group.part)} onpointerleave={leaveTip}>{group.part}</b>
         {/if}
+        {#if headReading}<span class="qieyun head-qieyun" lang={qieyunLang} onpointerenter={event => showTip(event, group.part)} onpointerleave={leaveTip}>{headReading.text}</span>{/if}
         <span class="ui-hint">{level === 1 ? t('series.first') : level === 2 ? t('series.second') : level === 3 ? t('series.third') : componentLabel(role)}</span>
         <span class="ui-count">{group.count}</span>
       </h3>
@@ -78,13 +112,21 @@
         <div class="members">
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
+            {@const memberReading = qieyunOf(entry.mappedChar, 2)}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
-              aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
+              aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined}
+              aria-describedby={entry.mappedChar && tip?.char === entry.mappedChar ? 'series-qieyun-tip' : undefined}
+              onpointerenter={event => showTip(event, entry.mappedChar)}
+              onpointerleave={leaveTip}
+              onfocus={event => showTip(event, entry.mappedChar)}
+              onblur={hideTip}
+              onclick={() => { hideTip(); onselect(entry) }} title={!qieyunKind ? (entry.ids || entry.code) : undefined}>
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
               <span class="details">
                 <span class="ui-mono">{entry.code}</span>
                 <span class="ui-hint">{evidenceLabel(entry.composition?.evidence, member.inferred)}</span>
                 {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
+                {#if memberReading}<span class="qieyun member-qieyun" lang={qieyunLang}>{memberReading.text}</span>{/if}
               </span>
             </button>
           {/each}
@@ -99,6 +141,7 @@
   {/each}
   {#if pages > 1}<Pager {page} {pages} href={onfocuspart ? pageHref : null} onchange={n => { if (onfocuspart) setPage(n); else localPage = n; top?.scrollIntoView({block:'start'}) }} />{/if}
 </section>
+<QieyunTip id="series-qieyun-tip" target={tip} tables={qieyunAll} onenter={cancelTipClose} onleave={leaveTip} ondismiss={hideTip} />
 <style>
   .toolbar,.filters,h3,.metadata{display:flex;align-items:center;gap:var(--ui-space-xs);flex-wrap:wrap}
   .toolbar{justify-content:space-between}
@@ -113,6 +156,9 @@
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
   .details .ui-hint{text-wrap:balance}
+  .qieyun{font-family:var(--ui-font-sans);color:var(--ui-color-ink-soft);font-weight:normal}
+  .head-qieyun{font-size:var(--ui-text-sm)}
+  .member-qieyun{font-size:var(--ui-text-xs)}
   .tentative{border-style:dashed}
   .tentative .ui-hint{color:var(--ui-color-accent-ink)}
 </style>
