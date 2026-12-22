@@ -7,6 +7,7 @@ export const CURATED_DOCS = 'https://github.com/mkpoli/han-input/blob/main/docs/
 
 export const curatedRoles = [
   ['𲵗','移','𡗶',CURATED,'⿰移𡗶','vi','dời'],
+  ['辻','十','邁',CURATED,'⿺辶十','vi','mười mươi'],
   ['𢄂','市','助',CURATED,'⿱助市','vi','chợ'],
   ['𦝄','月','夌',CURATED,'⿰月夌','vi','giăng lưng trăng'],
   ['𨦥','釒','池',CURATED,'⿰釒池','vi','chì'],

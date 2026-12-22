@@ -190,6 +190,7 @@ Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses t
 | Character | Description | Semantic | Phonetic | Reading | Sources |
 | --- | --- | --- | --- | --- | --- |
 | 𲵗 U+32D57 | ⿰移𡗶 ([CHISE](https://github.com/chise/ids)) | 移 | 𡗶 | Nôm *dời* | Reported missing from the 𡗶 series (NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-18). Reading and gloss “Như 移 dời”: [zi.tools](https://zi.tools/zi/%F0%B2%B5%97) (accessed 2026-12-18; secondary aggregation, citing its sources F1 and A2); IRG source VN-F1A94. |
+| 辻 U+8FBB | ⿺辶十 ([BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT), [CHISE](https://github.com/chise/ids)) | 十 | 邁 | Nôm *mười*, *mươi* | Reclassified from 十 to 邁聲 (Misura, Glyph Atlas chat, 中文 room, 2026-12-17; [han-input#257](https://github.com/mkpoli/han-input/issues/257)). English Wiktionary `{{Han compound}}` (wiktextract dump 2026-11-04) analyses Chữ Nôm 辻 as semantic 十 with phonetic 邁 abbreviated to 辶 (*mười*, *mươi*); the automatic pipeline skipped it because 辶 and 邁 do not match as radical forms in ⿺辶十, falling back to Unihan `kMandarin` *shí*. |
 
 For 𲵗, the phonetic match is editorial: 𡗶 reads *giời* (Unihan `kVietnamese`) and *trời*, and Hanoi Vietnamese pronounces *d*, *gi* and *r* alike as [z] (Miyake 2003: 119, Table 5.6, after Thompson 1987: 58). No reading table used here lists 𲵗, so the row also supplies its reading.
 
