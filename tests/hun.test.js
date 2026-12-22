@@ -322,3 +322,24 @@ test('restore all selected draft parts in export order with a single merge', asy
   expect(await readDraftFiles(Array(4).fill(unreadable), doc)).toBe('limit')
   expect(await readDraftFiles(Array(33).fill(files[0]), doc)).toBe('limit')
 })
+
+test('indexes Cantonese 廣州話 訓讀 readings from 玄平方 without damaged U+FFFD forms', () => {
+  const gz = readings.filter(row => row.dialect === '廣州話')
+  expect(gz).toHaveLength(56)
+  expect(new Set(gz.map(row => row.char)).size).toBe(51)
+  expect(new Set(gz.map(row => row.id)).size).toBe(56)
+  expect(gz.every(row => validDraft(row) && row.url === 'https://zhuanlan.zhihu.com/p/425580724')).toBe(true)
+  expect(gz.some(row => [row.char, row.reading, row.original ?? '', row.example ?? ''].some(s => s.includes('\uFFFD')))).toBe(false)
+
+  expect(find('彙', '廣州話')[0].rows.map(row => [row.reading, row.original])).toEqual([
+    ['wui6', '匯'],
+    ['leoi6', '類'],
+  ])
+  expect(find('訂', '廣州話')[0].rows.map(row => row.reading)).toEqual(['ding6、deng6', 'deng1'])
+  expect(find('leng', '廣州話')[0]).toMatchObject({ char: '靚', rows: [{ reading: 'leng3', original: '令（俗作「姈」）', example: '靚女' }] })
+  expect(find('熨斗', '廣州話')[0].char).toBe('熨')
+  expect(positionCharacters(gz.find(row => row.char === '靚'))).toEqual(['令'])
+  expect(positionCharacters(gz.find(row => row.char === '無'))).toEqual(['冇'])
+  expect(positionCharacters(gz.find(row => row.char === '撓'))).toEqual([])
+  expect(positionCharacters(gz.find(row => row.char === '凹'))).toEqual([])
+})
