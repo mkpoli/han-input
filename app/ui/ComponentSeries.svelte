@@ -113,13 +113,15 @@
             onfocus={event => showTip(event, group.part)}
             onblur={hideTip}
             onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
-        {:else}
+        {:else if qieyunKind}
           <button type="button" class="head-tip"
             aria-describedby={tip?.char === group.part ? 'series-qieyun-tip' : undefined}
             onpointerenter={event => showTip(event, group.part)}
             onpointerleave={leaveTip}
             onfocus={event => showTip(event, group.part)}
             onblur={hideTip}><b lang="und-Hani">{group.part}</b></button>
+        {:else}
+          <b lang="und-Hani">{group.part}</b>
         {/if}
         {#if headReading}<button type="button" class="head-tip qieyun head-qieyun" lang={qieyunLang}
           aria-describedby={tip?.char === group.part ? 'series-qieyun-tip' : undefined}
