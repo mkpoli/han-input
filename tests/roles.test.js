@@ -197,6 +197,20 @@ describe('Unicode component roles', () => {
     indexRoleReadings(data,'nom-standard',new Map([['𪳔',['son']]]))
     indexRoleReadings(data,'nom-wiktionary',new Map([['侖',['son']]]))
     expect(pair(data,'𪳔','⿱朱侖')).toBeUndefined()
+    // Stroke radicals 1–6 still allow non-radical Sawndip/Nôm matches (𬻹 ⿰个恩 under radical 2).
+    data = rs([['𬻹','2.12'],['个','2.2'],['恩','61.6']])
+    indexRoleReadings(data,'sawndip',new Map([['𬻹',['aen']],['恩',['aen']]]))
+    expect(pair(data,'𬻹','⿰个恩')).toMatchObject({semantic:'个',phonetic:'恩',evidence:'sawndip'})
+    // Non-radical matching also falls back to toneless matches and Unihan variants when only one part matches.
+    data = rs([['𱷃','116.8'],['空','116.3'],['包','20.3']])
+    indexRoleReadings(data,'sawndip',new Map([['𱷃',['bauz']],['包',['bau']]]))
+    expect(pair(data,'𱷃','⿰空包')).toMatchObject({semantic:'空',phonetic:'包',evidence:'sawndip'})
+    expect(roleRow(data, /** @type {any} */ (pair(data,'𱷃','⿰空包'))).at(-1)).toBe('bauz')
+    // Radical-semantic Nôm matching also checks Unihan kVietnamese on the phonetic component.
+    data = rs([['𤃛','85.11'],['氵','85.0']])
+    data.set('kVietnamese',new Map([['瓢','bầu']]))
+    indexRoleReadings(data,'nom-wiktionary',new Map([['𤃛',['bầu']]]))
+    expect(pair(data,'𤃛','⿰氵瓢')).toMatchObject({semantic:'氵',phonetic:'瓢',evidence:'nom-wiktionary'})
   })
 
   test('Wiktionary names the parts of a Nôm character, above any reading match', () => {
