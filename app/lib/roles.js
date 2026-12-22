@@ -220,7 +220,11 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
   const inferred = !explicitRoles.has(evidence)
   const meaning = { part:semantic, role:/** @type {const} */ ('semantic'), label:'semantic', note:'', inferred }
   const sound = { part:phonetic, role:/** @type {const} */ ('phonetic'), label:'phonetic', note:'', inferred }
-  const parts = ids && ids.endsWith(phonetic+semantic) ? [sound,meaning] : [meaning,sound]
+  const soundFirst = Boolean(ids && (
+    ids.endsWith(phonetic + semantic)
+    || (!ids.endsWith(semantic + phonetic) && ids.endsWith(semantic) && !ids.includes(phonetic))
+  ))
+  const parts = soundFirst ? [sound,meaning] : [meaning,sound]
   return {ids, evidence, match, formation:inferred ? '疑似形聲' : 'phonoSemantic', parts}
 }
 
