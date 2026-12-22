@@ -7,6 +7,7 @@
   import { roleGroups, focusPart } from '../lib/roles.js'
   import { formatQieyun } from '../lib/qieyun.js'
   import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
+  import { DEFAULT_NOM_IPA_VARIETY, NOM_IPA_VARIETIES, nomReadingIpas } from '../../src/vietnamese-ipa.js'
   import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
@@ -14,25 +15,42 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, nomIpa?:import('../../src/vietnamese-ipa.js').NomIpaVariety, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, nomIpa = DEFAULT_NOM_IPA_VARIETY, phoneticLevels, onfocuspart, onevidence } = $props()
   /** @param {string | undefined} char @param {number} max */
   const qieyunOf = (char, max) => char && qieyunKind && qieyunReadings?.size ? formatQieyun(qieyunReadings.get(char), { max, kind: qieyunKind }) : null
   const qieyunLang = $derived(qieyunKind === 'han' ? 'zh-Hant' : undefined)
 
+  /** @typedef {import('../lib/qieyun.js').ReadingIpa} ReadingIpa */
+
   /** @param {string | undefined} tradition @param {ReadonlySet<string>} values */
   function readingIpas(tradition, values) {
-    /** @type {{ reading: string, ipa: string | null }[]} */
+    /** @type {ReadingIpa[]} */
     const pairs = []
     /** @type {string[]} */
     const unique = []
     const seen = new Set()
+    const isNom = tradition === 'nom' || tradition === 'vi'
     for (const reading of values) {
-      const ipa = traditionReadingIpa(tradition, reading)
-      pairs.push({ reading, ipa })
-      if (ipa && !seen.has(ipa)) {
-        seen.add(ipa)
-        unique.push(ipa)
+      if (isNom) {
+        if (nomIpa === 'off') continue
+        const set = nomReadingIpas(reading)
+        const varieties = NOM_IPA_VARIETIES
+          .map(v => ({ labelKey: v.labelKey, ipa: set[v.id] }))
+          .filter(/** @returns {item is { labelKey: string, ipa: string }} */ item => Boolean(item.ipa))
+        if (varieties.length) pairs.push({ reading, varieties })
+        const active = set[nomIpa]
+        if (active && !seen.has(active)) {
+          seen.add(active)
+          unique.push(active)
+        }
+      } else {
+        const ipa = traditionReadingIpa(tradition, reading)
+        pairs.push({ reading, ipa })
+        if (ipa && !seen.has(ipa)) {
+          seen.add(ipa)
+          unique.push(ipa)
+        }
       }
     }
     const truncated = unique.length > 2
@@ -43,16 +61,16 @@
     }
   }
 
-  /** @type {{ char: string, note?: string, readings?: { reading: string, ipa: string | null }[], x: number, y: number, above: boolean } | null} */
+  /** @type {{ char: string, note?: string, readings?: ReadingIpa[], x: number, y: number, above: boolean } | null} */
   let tip = $state(null)
   /** @type {ReturnType<typeof setTimeout> | null} */
   let tipTimer = null
   const cancelTipClose = () => { if (tipTimer) { clearTimeout(tipTimer); tipTimer = null } }
   const hideTip = () => { cancelTipClose(); tip = null }
   const leaveTip = () => { cancelTipClose(); tipTimer = setTimeout(() => { tip = null }, 120) }
-  /** @param {PointerEvent | FocusEvent} event @param {string | undefined} char @param {{ reading: string, ipa: string | null }[]} [readings] */
+  /** @param {PointerEvent | FocusEvent} event @param {string | undefined} char @param {ReadingIpa[]} [readings] */
   function showTip(event, char, readings) {
-    const hasReadingIpa = readings?.some(r => r.ipa)
+    const hasReadingIpa = readings?.some(r => r.ipa || r.varieties?.length)
     if ((!qieyunKind && !hasReadingIpa) || !char) return
     if (event.type === 'pointerenter' && typeof matchMedia === 'function' && !matchMedia('(hover: hover)').matches) return
     cancelTipClose()
@@ -60,7 +78,7 @@
     const rect = /** @type {HTMLElement} */ (event.currentTarget).getBoundingClientRect()
     const width = Math.min(320, innerWidth - 16)
     const x = Math.max(8, Math.min(innerWidth - width - 8, rect.left + rect.width / 2 - width / 2))
-    const above = rect.bottom + 180 > innerHeight
+    const above = rect.bottom + 240 > innerHeight
     tip = { char, readings, x, y: above ? rect.top - 8 : rect.bottom + 8, above }
   }
   $effect(() => () => cancelTipClose())

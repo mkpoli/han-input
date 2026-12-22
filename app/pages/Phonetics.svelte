@@ -2,7 +2,9 @@
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
   import QieyunSelector from '../ui/QieyunSelector.svelte'
+  import NomIpaSelector from '../ui/NomIpaSelector.svelte'
   import QieyunTip from '../ui/QieyunTip.svelte'
+  import { NOM_IPA_VARIETIES, nomReadingIpas, vietnameseToIpa } from '../../src/vietnamese-ipa.js'
   import { t, i18n, nameOf } from '../lib/i18n.svelte.js'
   import { follow, goQuery, link, route, setQuery } from '../lib/route.svelte.js'
   import { loadMethods, loadPhoneticCandidates } from '../lib/data.js'
@@ -36,7 +38,47 @@
     : null
   const qieyunLang = $derived(qieyun.scheme?.kind === 'han' ? 'zh-Hant' : undefined)
 
-  /** @type {{ char: string, note?: string, x: number, y: number, above: boolean } | null} */
+  /** @typedef {import('../lib/qieyun.js').ReadingIpa} ReadingIpa */
+  const showNomIpa = $derived(!filters.traditions.length || filters.traditions.includes('nom'))
+
+  /** @param {string} char @returns {ReadingIpa[]} */
+  function nomTipReadings(char) {
+    if (!showNomIpa || filters.nomIpa === 'off' || !char) return []
+    const values = data.readings.nom?.get(char)
+    if (!values?.size) return []
+    /** @type {ReadingIpa[]} */
+    const out = []
+    for (const reading of [...values].slice(0, 4)) {
+      const set = nomReadingIpas(reading)
+      const varieties = NOM_IPA_VARIETIES
+        .map(v => ({ labelKey: v.labelKey, ipa: set[v.id] }))
+        .filter(/** @returns {item is { labelKey: string, ipa: string }} */ item => Boolean(item.ipa))
+      if (varieties.length) out.push({ reading, varieties })
+    }
+    return out
+  }
+
+  /** @param {string} raw @returns {string} */
+  function nomCandidateIpa(raw) {
+    if (filters.nomIpa === 'off' || !raw) return ''
+    /** @type {string[]} */
+    const unique = []
+    const seen = new Set()
+    for (const token of raw.split(/\s*[·,]\s*|\s+/u)) {
+      if (!token) continue
+      const ipa = vietnameseToIpa(token, filters.nomIpa)
+      if (ipa && !seen.has(ipa)) {
+        seen.add(ipa)
+        unique.push(ipa)
+      }
+    }
+    if (!unique.length) return ''
+    const truncated = unique.length > 3
+    const shown = truncated ? unique.slice(0, 3) : unique
+    return `[${shown.join(' · ')}${truncated ? '…' : ''}]`
+  }
+
+  /** @type {{ char: string, note?: string, readings?: ReadingIpa[], x: number, y: number, above: boolean } | null} */
   let tip = $state(null)
   /** @type {ReturnType<typeof setTimeout> | null} */
   let tipTimer = null
@@ -45,15 +87,16 @@
   const leaveTip = () => { cancelTipClose(); tipTimer = setTimeout(() => { tip = null }, 120) }
   /** @param {PointerEvent | FocusEvent} event @param {string} char @param {string} [note] */
   function showTip(event, char, note) {
-    if (!qieyun.scheme || !char) return
+    const readings = nomTipReadings(char)
+    if ((!qieyun.scheme && !readings.length) || !char) return
     if (event.type === 'pointerenter' && typeof matchMedia === 'function' && !matchMedia('(hover: hover)').matches) return
     cancelTipClose()
-    qieyun.loadMore()
+    if (qieyun.scheme) qieyun.loadMore()
     const rect = /** @type {HTMLElement} */ (event.currentTarget).getBoundingClientRect()
     const width = Math.min(320, innerWidth - 16)
     const x = Math.max(8, Math.min(innerWidth - width - 8, rect.left + rect.width / 2 - width / 2))
-    const above = rect.bottom + 180 > innerHeight
-    tip = { char, note, x, y: above ? rect.top - 8 : rect.bottom + 8, above }
+    const above = rect.bottom + 240 > innerHeight
+    tip = { char, note, readings, x, y: above ? rect.top - 8 : rect.bottom + 8, above }
   }
   $effect(() => () => cancelTipClose())
   let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
@@ -170,6 +213,10 @@
     <QieyunSelector value={filters.qieyun} failed={qieyun.failed}
       onselect={next => setQuery(seriesQuery({...filters, qieyun:next, phonetic:''}) || 'all', {push:true})}
       onretry={() => qieyun.retry++} />
+    {#if showNomIpa}
+      <NomIpaSelector value={filters.nomIpa}
+        onselect={next => setQuery(seriesQuery({...filters, nomIpa:next, phonetic:''}) || 'all', {push:true})} />
+    {/if}
   </section>
 
   {#if failures.length}
@@ -255,6 +302,7 @@
           {#each tierRows.slice(0, candidateLimit) as row (row[0] + row[1])}
             {@const partReading = qieyunOf(row[0], 2)}
             {@const headReading = qieyunOf(row[1], 2)}
+            {@const candIpa = row[2] === 'nom' ? nomCandidateIpa(row[8]) : ''}
             <tr>
               <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}
                 onpointerenter={event => showTip(event, row[0])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[0])} onblur={hideTip}>{row[0]}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
@@ -262,7 +310,7 @@
               <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}
                 onpointerenter={event => showTip(event, row[1])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[1])} onblur={hideTip}>{row[1]}</a>{#if headReading}<span class="qieyun" lang={qieyunLang}>{headReading.text}</span>{/if}</span></td>
               <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
-              <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span></td>
+              <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span>{#if candIpa} <span class="nom-ipa" lang="und-fonipa">{candIpa}</span>{/if}</td>
               <td class="ui-count">{row[6]} / {row[7]}</td>
               <td class="action">
                 <button type="button" class="ui-button" data-size="sm" onclick={() => edit(row[0], row[1], true)}>{t('phonetics.merge')}</button>
@@ -310,7 +358,8 @@
   .source{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
   td:has(> .glyph-cell),.arrow{width:1%;white-space:nowrap}
   th{white-space:nowrap}
-  .readings{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .readings,.nom-ipa{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .nom-ipa{font-size:var(--ui-text-xs)}
   .action{text-align:end;white-space:nowrap}
   @media(max-width:700px){
     .row{grid-template-columns:1fr}
