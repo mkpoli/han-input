@@ -134,6 +134,7 @@
         <option value="renju">{t('seal.cov.renju')}</option>
         <option value="tang">{t('seal.cov.tang')}</option>
         <option value="hanjian">{t('seal.cov.hanjian')}</option>
+        <option value="guwen">{t('seal.cov.guwen')}</option>
         <option value="unencoded">{t('seal.cov.unencoded')}</option>
         <option value="all7">{t('seal.cov.all7')}</option>
       </select>

@@ -2,7 +2,7 @@
 """
 Build Small Seal edition cut sprite sheets and compact metadata index for Han Input.
 
-Generates 9-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
+Generates 10-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
   0: THX      (Unicode 18.0 code chart — 藤花榭本)
   1: CCZ      (Unicode 18.0 code chart — 陳昌治本)
   2: QJZ      (Unicode 18.0 code chart — 祁雋藻本)
@@ -12,9 +12,10 @@ Generates 9-column WebP sprite sheets (20 rows per sheet, 160x160 px per cell):
   6: Renju    (CODH 篆書字体データセット — 聯珠篆文 TE00003)
   7: Tang     (Waseda ho04_00621_0002 — 唐寫本說文解字木部箋異)
   8: Hanjian  (CODH 篆書字体データセット — 汗簡 TE00005)
+  9: Guwen    (Waseda ho04_00037 — 新集古文四聲韻)
 
 Sealie and LXGW Seal are rendered directly as webfonts in the app, so sheets hold
-only the 9 historical/reference print witnesses.
+only the 10 historical/reference print witnesses.
 
 Usage:
   uv run --with numpy --with opencv-python-headless --with pillow \
@@ -58,13 +59,14 @@ from PIL import Image
 
 CELL = 160
 ROWS_PER_SHEET = 20
-COLS = 9
+COLS = 10
 
 # Globals populated in parent process before fork
 SP: dict = {}
 REFS: dict = {}
 TANG: dict = {}
 HANJIAN: dict = {}
+GUWEN: dict = {}
 UNENCODED: dict = {}
 SHEETS_DIR = ""
 
@@ -139,6 +141,11 @@ def render_sheet(args: tuple[int, list[str], bool]) -> tuple[int, int]:
             m = render_mask(rhj)
             if m is not None:
                 canvas[y:y + CELL, 8 * CELL:9 * CELL] = m
+        rgw = GUWEN.get(cp)
+        if rgw is not None:
+            m = render_mask(rgw)
+            if m is not None:
+                canvas[y:y + CELL, 9 * CELL:10 * CELL] = m
 
     out_path = os.path.join(SHEETS_DIR, f"sheet-{sheet_idx:03d}.webp")
     Image.fromarray(canvas, mode="L").save(out_path, format="WEBP", quality=80, method=4)
@@ -174,6 +181,7 @@ def main() -> None:
     ap.add_argument("--meta", default="/mnt/l/AtlasData/sealie-parts/meta.pkl")
     ap.add_argument("--tang", default="/mnt/l/AtlasData/sealie-parts/tang_waseda.pkl")
     ap.add_argument("--hanjian", default="/mnt/l/AtlasData/sealie-parts/te00005_hanjian.pkl")
+    ap.add_argument("--guwen", default="/mnt/l/AtlasData/sealie-parts/guwen_wul.pkl")
     ap.add_argument("--unencoded", default="/mnt/l/AtlasData/sealie-parts/unencoded_seal.pkl")
     ap.add_argument("--sheets-from", type=int, default=0, help="Only render WebP sheets with index >= N.")
     ap.add_argument(
@@ -210,6 +218,10 @@ def main() -> None:
         with open(args.hanjian, "rb") as f:
             HANJIAN.update(pickle.load(f))
         print(f"Loaded CODH TE00005 Hanjian cuts: {len(HANJIAN)}", flush=True)
+    if args.guwen and os.path.exists(args.guwen):
+        with open(args.guwen, "rb") as f:
+            GUWEN.update(pickle.load(f))
+        print(f"Loaded Waseda Guwen Sishengyun cuts: {len(GUWEN)}", flush=True)
     if args.unencoded and os.path.exists(args.unencoded):
         with open(args.unencoded, "rb") as f:
             UNENCODED.update(pickle.load(f))
@@ -253,6 +265,8 @@ def main() -> None:
                 bits |= 1 << 7
             if cp in HANJIAN:
                 bits |= 1 << 8
+            if cp in GUWEN:
+                bits |= 1 << 9
             ridx = rad_to_idx.get(rad.get(cp, ""), -1)
             rows.append([cp, mc.get(cp, ""), ridx, bits, svol, s_idx, r_i])
 
