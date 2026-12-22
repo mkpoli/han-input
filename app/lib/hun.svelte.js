@@ -15,12 +15,14 @@ function readLocalDrafts() {
   return drafts
 }
 
-/** Remove local drafts that now match the server copy, keeping any conflicting local drafts safe.
- * @param {import('./hun.js').Reading[]} localDrafts
+/** Remove only current localStorage drafts that match the server copy, preserving any edits
+ * made in another tab while migration was in flight.
  * @param {import('./hun.js').Reading[]} serverDrafts */
-function pruneMigratedLocal(localDrafts, serverDrafts) {
+function pruneMigratedLocal(serverDrafts) {
+  let currentLocal
+  try { currentLocal = readLocalDrafts() } catch { return }
   const serverById = new Map(serverDrafts.map(row => [row.id, row]))
-  const remaining = localDrafts.filter(row => {
+  const remaining = currentLocal.filter(row => {
     const remote = serverById.get(row.id)
     return !remote || !sameDraft(row, remote)
   })
@@ -112,7 +114,7 @@ export async function refreshDrafts(options = {}) {
     const drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : []
     if (localDrafts.length) {
       migratedSubs.add(sub)
-      pruneMigratedLocal(localDrafts, drafts)
+      pruneMigratedLocal(drafts)
     }
     syncedSub = sub
     hun.synced = true
@@ -137,6 +139,7 @@ export async function startHun() {
 export async function updateDraft(row, discard = false, expected = row) {
   if (account.person) {
     const sub = account.person.sub
+    const token = ++syncToken
     try {
       const response = discard
         ? await fetch(`/api/hun/drafts?id=${encodeURIComponent(row.id)}`, {
@@ -154,7 +157,9 @@ export async function updateDraft(row, discard = false, expected = row) {
       if (account.person?.sub !== sub) return false
       if (response.status === 409) {
         const body = await response.json().catch(() => null)
+        if (account.person?.sub !== sub) return false
         if (body && 'draft' in body) {
+          syncToken = Math.max(syncToken, token) + 1
           applyServerDraft(row.id, body.draft)
           return false
         }
@@ -162,6 +167,7 @@ export async function updateDraft(row, discard = false, expected = row) {
         return false
       }
       if (response.status === 204 || response.status === 404) {
+        syncToken = Math.max(syncToken, token) + 1
         setDrafts(hun.drafts.filter(item => item.id !== row.id))
         return true
       }
@@ -170,11 +176,13 @@ export async function updateDraft(row, discard = false, expected = row) {
         return false
       }
       const body = await response.json()
+      if (account.person?.sub !== sub) return false
       const saved = body?.draft ? draftOf(body.draft) : draftOf(row)
+      syncToken = Math.max(syncToken, token) + 1
       setDrafts([saved, ...hun.drafts.filter(item => item.id !== saved.id)])
       return true
     } catch {
-      hun.storageError = true
+      if (account.person?.sub === sub) hun.storageError = true
       return false
     }
   }
@@ -200,6 +208,7 @@ export async function updateDraft(row, discard = false, expected = row) {
 export async function importDrafts(incoming, overwrite = false) {
   if (account.person) {
     const sub = account.person.sub
+    const token = ++syncToken
     const overwritePayload = overwrite instanceof Map ? Object.fromEntries(overwrite) : overwrite
     try {
       const response = await fetch('/api/hun/drafts', {
@@ -209,11 +218,15 @@ export async function importDrafts(incoming, overwrite = false) {
         body: JSON.stringify({ drafts: incoming.map(draftOf), overwrite: overwritePayload }),
       })
       if (account.person?.sub !== sub || !response.ok) {
-        hun.storageError = true
+        if (account.person?.sub === sub) hun.storageError = true
         return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
       }
       const body = await response.json()
+      if (account.person?.sub !== sub) {
+        return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
+      }
       const drafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : hun.drafts
+      syncToken = Math.max(syncToken, token) + 1
       setDrafts(drafts)
       return {
         ok: true,
@@ -225,7 +238,7 @@ export async function importDrafts(incoming, overwrite = false) {
         conflicting: /** @type {import('./hun.js').Reading[]} */ ([]),
       }
     } catch {
-      hun.storageError = true
+      if (account.person?.sub === sub) hun.storageError = true
       return { ok: false, drafts: hun.drafts, added: 0, replaced: 0, unchanged: 0, conflicts: 0, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
     }
   }

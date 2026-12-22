@@ -21,9 +21,11 @@ const answer = (status, body) => body === undefined ? new Response(null, { statu
 export const SQL = {
   list: 'SELECT id, payload, updated_at FROM hun_drafts WHERE sub = ?1 ORDER BY updated_at DESC, id ASC LIMIT ?2',
   get: 'SELECT payload, updated_at FROM hun_drafts WHERE sub = ?1 AND id = ?2',
-  countCapped: 'SELECT COUNT(*) AS n FROM (SELECT 1 FROM hun_drafts WHERE sub = ?1 LIMIT ?2)',
-  upsert: 'INSERT INTO hun_drafts (sub, id, payload, updated_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(sub, id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at',
+  insertCapped: 'INSERT INTO hun_drafts (sub, id, payload, updated_at) SELECT ?1, ?2, ?3, ?4 WHERE NOT EXISTS (SELECT 1 FROM hun_drafts WHERE sub = ?1 AND id = ?2) AND (SELECT COUNT(*) FROM (SELECT 1 FROM hun_drafts WHERE sub = ?1 LIMIT ?5)) < ?5',
+  update: 'UPDATE hun_drafts SET payload = ?3, updated_at = ?4 WHERE sub = ?1 AND id = ?2',
+  updateIfMatch: 'UPDATE hun_drafts SET payload = ?3, updated_at = ?4 WHERE sub = ?1 AND id = ?2 AND payload = ?5',
   remove: 'DELETE FROM hun_drafts WHERE sub = ?1 AND id = ?2',
+  removeIfMatch: 'DELETE FROM hun_drafts WHERE sub = ?1 AND id = ?2 AND payload = ?3',
 }
 
 /** Validate and strip a client-supplied draft down to canonical persisted fields.
@@ -40,13 +42,17 @@ export function sanitizeDraft(value) {
   const clean = draftOf({ ...value, reference })
   /** @type {Reading} */
   const stored = { id: clean.id, char: clean.char, dialect: clean.dialect, reading: clean.reading, source: clean.source }
-  if (clean.base !== undefined) stored.base = clean.base
+  // Normalize base to undefined when 0 so canonical JSON matches sameDraft's (base ?? 0) semantics.
+  if (clean.base) stored.base = clean.base
   if (clean.reference !== undefined) stored.reference = clean.reference
   for (const key of fields) {
     if (clean[key] !== undefined) stored[key] = clean[key]
   }
   return stored
 }
+
+/** @param {Reading} draft */
+const serializeDraft = draft => JSON.stringify(draft)
 
 /** @param {unknown} raw @returns {Reading | null} */
 function parseStored(raw) {
@@ -105,16 +111,22 @@ export async function hunDraftsRequest(request, env) {
         else {
           const clean = sanitizeDraft(parsed.body.expected)
           if (!clean) return answer(400)
-          expected = draftOf(clean)
+          expected = clean
         }
       }
     }
-    if (expected !== undefined) {
+    if (expected === null) {
       const existingRow = await db.prepare(SQL.get).bind(person.sub, id).first()
       const current = existingRow ? parseStored(existingRow.payload) : null
-      if (!sameDraft(current ?? undefined, expected ?? undefined)) {
-        return answer(409, { draft: current })
-      }
+      if (current) return answer(409, { draft: current })
+      return answer(404)
+    }
+    if (expected !== undefined) {
+      const done = await db.prepare(SQL.removeIfMatch).bind(person.sub, id, serializeDraft(expected)).run()
+      if (done.meta.changes) return answer(204)
+      const existingRow = await db.prepare(SQL.get).bind(person.sub, id).first()
+      const current = existingRow ? parseStored(existingRow.payload) : null
+      return answer(409, { draft: current })
     }
     const done = await db.prepare(SQL.remove).bind(person.sub, id).run()
     return answer(done.meta.changes ? 204 : 404)
@@ -134,21 +146,34 @@ export async function hunDraftsRequest(request, env) {
       else {
         const cleanExpected = sanitizeDraft(body.expected)
         if (!cleanExpected) return answer(400)
-        expected = draftOf(cleanExpected)
+        expected = cleanExpected
       }
     }
-    const existingRow = await db.prepare(SQL.get).bind(person.sub, draft.id).first()
-    const current = existingRow ? parseStored(existingRow.payload) : null
-    if (expected !== undefined && !sameDraft(current ?? undefined, expected ?? undefined)) {
-      return answer(409, { draft: current })
-    }
-    if (!existingRow) {
-      const countRow = await db.prepare(SQL.countCapped).bind(person.sub, DRAFTS_MAX).first()
-      if (Number(countRow?.n ?? 0) >= DRAFTS_MAX) return answer(409, { problem: 'limit' })
-    }
     const now = Date.now()
-    await db.prepare(SQL.upsert).bind(person.sub, draft.id, JSON.stringify(draft), now).run()
-    return answer(200, { draft: draftOf(draft) })
+    const payload = serializeDraft(draft)
+    if (expected === null) {
+      const done = await db.prepare(SQL.insertCapped).bind(person.sub, draft.id, payload, now, DRAFTS_MAX).run()
+      if (done.meta.changes) return answer(200, { draft: draftOf(draft) })
+      const existingRow = await db.prepare(SQL.get).bind(person.sub, draft.id).first()
+      if (existingRow) return answer(409, { draft: parseStored(existingRow.payload) })
+      return answer(409, { problem: 'limit' })
+    }
+    if (expected !== undefined) {
+      const done = await db.prepare(SQL.updateIfMatch).bind(person.sub, draft.id, payload, now, serializeDraft(expected)).run()
+      if (done.meta.changes) return answer(200, { draft: draftOf(draft) })
+      const existingRow = await db.prepare(SQL.get).bind(person.sub, draft.id).first()
+      return answer(409, { draft: existingRow ? parseStored(existingRow.payload) : null })
+    }
+    const updated = await db.prepare(SQL.update).bind(person.sub, draft.id, payload, now).run()
+    if (updated.meta.changes) return answer(200, { draft: draftOf(draft) })
+    const inserted = await db.prepare(SQL.insertCapped).bind(person.sub, draft.id, payload, now, DRAFTS_MAX).run()
+    if (inserted.meta.changes) return answer(200, { draft: draftOf(draft) })
+    const existingRow = await db.prepare(SQL.get).bind(person.sub, draft.id).first()
+    if (existingRow) {
+      await db.prepare(SQL.update).bind(person.sub, draft.id, payload, now).run()
+      return answer(200, { draft: draftOf(draft) })
+    }
+    return answer(409, { problem: 'limit' })
   }
 
   // POST: batch merge (used for backup import and signing in with existing local drafts).
@@ -186,45 +211,69 @@ export async function hunDraftsRequest(request, env) {
   }
 
   const { results } = await db.prepare(SQL.list).bind(person.sub, DRAFTS_MAX).all()
-  const existing = results.flatMap(row => {
+  /** @type {Map<string, string>} */
+  const existingPayloadById = new Map()
+  /** @type {Reading[]} */
+  const existing = []
+  for (const row of results) {
     const item = parseStored(row.payload)
-    return item ? [item] : []
-  })
+    if (item && typeof row.payload === 'string') {
+      existing.push(item)
+      existingPayloadById.set(item.id, row.payload)
+    }
+  }
   const incoming = [...incomingById.values()]
   const merged = mergeDrafts(existing, incoming, overwrite)
   if (merged.drafts.length > DRAFTS_MAX) return answer(409, { problem: 'limit' })
 
   const existingById = new Map(existing.map(row => [row.id, row]))
-  /** @type {Reading[]} */
-  const toWrite = []
+  /** @type {Array<{ kind: 'insert' | 'update', draft: Reading, priorPayload?: string }>} */
+  const ops = []
   for (const row of merged.drafts) {
     const prior = existingById.get(row.id)
-    if (!prior || !sameDraft(prior, row)) {
-      const clean = sanitizeDraft(row)
-      if (clean) toWrite.push(clean)
+    const clean = sanitizeDraft(row)
+    if (!clean) continue
+    if (!prior) {
+      ops.push({ kind: 'insert', draft: clean })
+    } else if (!sameDraft(prior, row)) {
+      ops.push({ kind: 'update', draft: clean, priorPayload: existingPayloadById.get(row.id) })
     }
   }
-  if (toWrite.length) {
+
+  let added = 0
+  let replaced = 0
+  if (ops.length) {
     const baseTime = Date.now()
-    for (let i = 0; i < toWrite.length; i += BATCH_CHUNK) {
-      const slice = toWrite.slice(i, i + BATCH_CHUNK)
-      // Preserve order within the batch by giving earlier items slightly higher timestamps.
-      await db.batch(slice.map((draft, offset) =>
-        db.prepare(SQL.upsert).bind(person.sub, draft.id, JSON.stringify(draft), baseTime - (i + offset))
-      ))
+    for (let i = 0; i < ops.length; i += BATCH_CHUNK) {
+      const slice = ops.slice(i, i + BATCH_CHUNK)
+      const batchResults = await db.batch(slice.map((op, offset) => {
+        const at = baseTime - (i + offset)
+        const payload = serializeDraft(op.draft)
+        if (op.kind === 'insert') {
+          return db.prepare(SQL.insertCapped).bind(person.sub, op.draft.id, payload, at, DRAFTS_MAX)
+        }
+        return op.priorPayload !== undefined
+          ? db.prepare(SQL.updateIfMatch).bind(person.sub, op.draft.id, payload, at, op.priorPayload)
+          : db.prepare(SQL.update).bind(person.sub, op.draft.id, payload, at)
+      }))
+      for (let j = 0; j < slice.length; j++) {
+        if (batchResults[j]?.meta?.changes) {
+          if (slice[j].kind === 'insert') added++
+          else replaced++
+        }
+      }
     }
   }
-  // Return in the same newest-first order as GET.
-  const writtenIds = new Set(toWrite.map(row => row.id))
-  const ordered = [
-    ...merged.drafts.filter(row => writtenIds.has(row.id)),
-    ...merged.drafts.filter(row => !writtenIds.has(row.id)),
-  ]
+  const { results: latestRows } = await db.prepare(SQL.list).bind(person.sub, DRAFTS_MAX).all()
+  const drafts = latestRows.flatMap(row => {
+    const item = parseStored(row.payload)
+    return item ? [item] : []
+  })
   return answer(200, {
-    drafts: ordered,
-    added: merged.added,
-    replaced: merged.replaced,
+    drafts,
+    added,
+    replaced,
     unchanged: merged.unchanged,
-    conflicts: merged.conflicts,
+    conflicts: merged.conflicts + (ops.length - added - replaced),
   })
 }

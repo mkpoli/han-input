@@ -195,6 +195,13 @@ describe('hun drafts API', () => {
       body: JSON.stringify({ expected: v2 }),
     }), bindings)
     expect(okDel.status).toBe(204)
+
+    // Overlapping creates for the same id: only one succeeds, the other gets 409.
+    const [r1, r2] = await Promise.all([
+      put({ draft: { ...sampleLocal, gloss: 'race-a' }, expected: null }),
+      put({ draft: { ...sampleLocal, gloss: 'race-b' }, expected: null }),
+    ])
+    expect([r1.status, r2.status].sort()).toEqual([200, 409])
   })
 
   test('batch POST merges local drafts without clobbering conflicts unless explicitly confirmed', async () => {
@@ -247,9 +254,17 @@ describe('hun drafts API', () => {
     expect(getPlan).toContain('SEARCH hun_drafts USING')
     expect(getPlan).not.toMatch(/\bSCAN hun_drafts\b/)
 
-    const countPlan = planOf(SQL.countCapped, ['u1', DRAFTS_MAX])
-    expect(countPlan).toContain('USING COVERING INDEX')
-    expect(countPlan).not.toMatch(/\bSCAN hun_drafts\b(?! USING )/)
+    const insertPlan = planOf(SQL.insertCapped, ['u1', 'local-100', '{}', Date.now(), DRAFTS_MAX])
+    expect(insertPlan).toContain('USING COVERING INDEX')
+    expect(insertPlan).not.toMatch(/\bSCAN hun_drafts\b(?! USING )/)
+
+    const updatePlan = planOf(SQL.updateIfMatch, ['u1', 'local-100', '{}', Date.now(), '{}'])
+    expect(updatePlan).toContain('SEARCH hun_drafts USING')
+    expect(updatePlan).not.toMatch(/\bSCAN hun_drafts\b/)
+
+    const deletePlan = planOf(SQL.removeIfMatch, ['u1', 'local-100', '{}'])
+    expect(deletePlan).toContain('SEARCH hun_drafts USING')
+    expect(deletePlan).not.toMatch(/\bSCAN hun_drafts\b/)
 
     // Prove the index guard: dropping hun_drafts_sub_updated forces a temp B-tree for ORDER BY.
     const { db: unindexed } = d1()
