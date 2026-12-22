@@ -113,10 +113,22 @@
             onfocus={event => showTip(event, group.part)}
             onblur={hideTip}
             onclick={() => onfocuspart ? onfocuspart(group.part) : setQuery(focusPart(route.q,role,group.part), {push:true})}><b lang="und-Hani">{group.part}</b></button>
+        {:else if qieyunKind}
+          <button type="button" class="head-tip"
+            aria-describedby={tip?.char === group.part ? 'series-qieyun-tip' : undefined}
+            onpointerenter={event => showTip(event, group.part)}
+            onpointerleave={leaveTip}
+            onfocus={event => showTip(event, group.part)}
+            onblur={hideTip}><b lang="und-Hani">{group.part}</b></button>
         {:else}
-          <b lang="und-Hani" onpointerenter={event => showTip(event, group.part)} onpointerleave={leaveTip}>{group.part}</b>
+          <b lang="und-Hani">{group.part}</b>
         {/if}
-        {#if headReading}<span class="qieyun head-qieyun" lang={qieyunLang} onpointerenter={event => showTip(event, group.part)} onpointerleave={leaveTip}>{headReading.text}</span>{/if}
+        {#if headReading}<button type="button" class="head-tip qieyun head-qieyun" lang={qieyunLang}
+          aria-describedby={tip?.char === group.part ? 'series-qieyun-tip' : undefined}
+          onpointerenter={event => showTip(event, group.part)}
+          onpointerleave={leaveTip}
+          onfocus={event => showTip(event, group.part)}
+          onblur={hideTip}>{headReading.text}</button>{/if}
         <span class="ui-hint">{level === 1 ? t('series.first') : level === 2 ? t('series.second') : level === 3 ? t('series.third') : componentLabel(role)}</span>
         <span class="ui-count">{group.count}</span>
       </h3>
@@ -175,6 +187,7 @@
   .series{border-block-start:1px solid var(--ui-color-border);padding-block:var(--ui-space-sm);overflow-wrap:anywhere}
   h3{margin:0}
   b{font:1.6rem var(--ui-font-script)}
+  .head-tip{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;line-height:inherit}
   .metadata{column-gap:var(--ui-space-md);margin-block:var(--ui-space-xs)}
   .members + button{margin-top:var(--ui-space-xs)}
   .tradition{color:var(--ui-color-accent-ink)}
