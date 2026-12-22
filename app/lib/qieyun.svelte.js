@@ -1,16 +1,16 @@
-import { ipaSchemeOf, loadIpaReadings } from './ipa.js'
+import { loadQieyunReadings, qieyunSchemeOf } from './qieyun.js'
 
-/** Reactive loader for the active IPA phonological table on /phonetics and /series. */
-export class IpaSource {
-  /** @type {import('./ipa.js').IpaMap} */
+/** Reactive loader for the active tshet-uinh table on /phonetics and /series. */
+export class QieyunSource {
+  /** @type {import('./qieyun.js').QieyunMap} */
   readings = $state.raw(new Map())
   loading = $state(false)
   failed = $state(false)
   retry = $state(0)
 
-  /** @param {() => import('./ipa.js').IpaSchemeId} scheme */
+  /** @param {() => import('./qieyun.js').QieyunSchemeId} scheme */
   constructor(scheme) {
-    this.scheme = $derived(ipaSchemeOf(scheme()))
+    this.scheme = $derived(qieyunSchemeOf(scheme()))
     $effect(() => {
       void this.retry
       const id = scheme()
@@ -23,7 +23,7 @@ export class IpaSource {
       let active = true
       this.loading = true
       this.failed = false
-      loadIpaReadings(id).then(map => {
+      loadQieyunReadings(id).then(map => {
         if (!active) return
         this.readings = map
         this.loading = false

@@ -1,18 +1,18 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
-  import { IPA_SCHEMES } from '../lib/ipa.js'
+  import { QIEYUN_SCHEMES } from '../lib/qieyun.js'
 
-  /** @typedef {import('../lib/ipa.js').IpaSchemeId} IpaSchemeId */
-  /** @type {{ value: IpaSchemeId, failed?: boolean, onselect: (next: IpaSchemeId) => void, onretry?: () => void }} */
+  /** @typedef {import('../lib/qieyun.js').QieyunSchemeId} QieyunSchemeId */
+  /** @type {{ value: QieyunSchemeId, failed?: boolean, onselect: (next: QieyunSchemeId) => void, onretry?: () => void }} */
   let { value, failed = false, onselect, onretry } = $props()
   const labelId = $props.id()
 </script>
 
 <div class="row" role="group" aria-labelledby={labelId}>
-  <span class="ui-label" id={labelId}>{t('ipa.label')}</span>
+  <span class="ui-label" id={labelId}>{t('qieyun.label')}</span>
   <div class="ui-chip-row">
-    <button type="button" class="ui-chip" aria-pressed={value === 'off'} onclick={() => value !== 'off' && onselect('off')}>{t('ipa.off')}</button>
-    {#each IPA_SCHEMES as scheme (scheme.id)}
+    <button type="button" class="ui-chip" aria-pressed={value === 'off'} onclick={() => value !== 'off' && onselect('off')}>{t('qieyun.off')}</button>
+    {#each QIEYUN_SCHEMES as scheme (scheme.id)}
       <button type="button" class="ui-chip" aria-pressed={value === scheme.id} onclick={() => value !== scheme.id && onselect(scheme.id)}>
         {t(scheme.labelKey)}
       </button>

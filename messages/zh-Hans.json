@@ -965,14 +965,11 @@
   "abbreviations.exists": "已有相同记录。",
   "abbreviations.signedOut": "登录已失效，请重新登录。",
   "abbreviations.failed": "未能保存，请重试。",
-  "ipa.label": "国际音标",
-  "ipa.off": "不显示",
-  "ipa.panwuyun": "潘悟云（中古）",
-  "ipa.unt": "unt（中古）",
-  "ipa.wangli": "王力（中古）",
-  "ipa.karlgren": "高本汉（中古）",
-  "ipa.msoeg": "msoeg V8（中古）",
-  "ipa.zhengzhang": "郑张（上古）",
-  "ipa.pboc": "PBOC（上古）",
-  "ipa.sourceNote": "中古国际音标拟音取自tshet-uinh-examples（依TshetUinh.js《广韵》音韵地位推导）；上古国际音标拟音取自《汉字音典》（MCPDict）。"
+  "qieyun.label": "切韵音系",
+  "qieyun.off": "不显示",
+  "qieyun.place": "《广韵》音韵地位",
+  "qieyun.fanqie": "反切",
+  "qieyun.tupa": "切韵拼音",
+  "qieyun.baxter": "白一平转写",
+  "qieyun.sourceNote": "《广韵》音韵地位、反切与切韵转写取自tshet-uinh-data与tshet-uinh-examples（TshetUinh.js）。"
 }
