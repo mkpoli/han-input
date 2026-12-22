@@ -5,14 +5,17 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
+  import { formatIpa } from '../lib/ipa.js'
   import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, ipaReadings?:import('../lib/ipa.js').IpaMap, ipaEra?:'mc' | 'oc', phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, ipaReadings, ipaEra, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @param {string | undefined} char @param {number} max */
+  const ipaOf = (char, max) => char && ipaEra && ipaReadings?.size ? formatIpa(ipaReadings.get(char), { max, era: ipaEra }) : null
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
   $effect(followRules)
@@ -51,6 +54,7 @@
   </div>
   {#each visible as group (group.part)}
     {@const level = phoneticLevels?.get(group.part)}
+    {@const headIpa = ipaOf(group.part, 3)}
     <div class="series">
       <h3>
         {#if !clues[0].part || (phoneticLevels?.size && group.part !== clues[0].part)}
@@ -58,6 +62,7 @@
         {:else}
           <b lang="und-Hani">{group.part}</b>
         {/if}
+        {#if headIpa}<span class="ipa head-ipa" lang="und-fonipa" title={headIpa.truncated ? headIpa.full : undefined}>{headIpa.text}</span>{/if}
         <span class="ui-hint">{level === 1 ? t('series.first') : level === 2 ? t('series.second') : level === 3 ? t('series.third') : componentLabel(role)}</span>
         <span class="ui-count">{group.count}</span>
       </h3>
@@ -78,6 +83,7 @@
         <div class="members">
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
+            {@const memberIpa = ipaOf(entry.mappedChar, 2)}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
               aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined} onclick={() => onselect(entry)} title={entry.ids || entry.code}>
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
@@ -85,6 +91,7 @@
                 <span class="ui-mono">{entry.code}</span>
                 <span class="ui-hint">{evidenceLabel(entry.composition?.evidence, member.inferred)}</span>
                 {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
+                {#if memberIpa}<span class="ipa member-ipa" lang="und-fonipa" title={memberIpa.truncated ? memberIpa.full : undefined}>{memberIpa.text}</span>{/if}
               </span>
             </button>
           {/each}
@@ -113,6 +120,9 @@
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
   .details .ui-hint{text-wrap:balance}
+  .ipa{font-family:var(--ui-font-sans);color:var(--ui-color-ink-soft);font-weight:normal}
+  .head-ipa{font-size:var(--ui-text-sm)}
+  .member-ipa{font-size:var(--ui-text-xs)}
   .tentative{border-style:dashed}
   .tentative .ui-hint{color:var(--ui-color-accent-ink)}
 </style>

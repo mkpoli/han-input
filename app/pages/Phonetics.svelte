@@ -1,10 +1,13 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
+  import IpaSelector from '../ui/IpaSelector.svelte'
   import { t, i18n, nameOf } from '../lib/i18n.svelte.js'
   import { follow, goQuery, link, route, setQuery } from '../lib/route.svelte.js'
   import { loadMethods, loadPhoneticCandidates } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
+  import { formatIpa } from '../lib/ipa.js'
+  import { IpaSource } from '../lib/ipa.svelte.js'
   import { traditionLabel } from '../lib/role-labels.js'
   import { roleGroups } from '../lib/roles.js'
   import { seriesEntries, seriesFilters, seriesQuery, traditions } from '../lib/series.js'
@@ -25,6 +28,9 @@
   // The index opens on the vernacular traditions, where the merges were asked for.
   const filters = $derived((mergeRules(), seriesFilters(route.q || 'zhuang nom bouyei')))
   const data = new SeriesSource(() => filters)
+  const ipa = new IpaSource(() => filters.ipa)
+  /** @param {string} char @param {number} [max] */
+  const ipaOf = (char, max = 2) => ipa.scheme ? formatIpa(ipa.readings.get(char), { max, era: ipa.scheme.era }) : null
   let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
   loadMethods().then(list => { methods = list }).catch(() => {})
   /** @param {string} id */
@@ -136,6 +142,9 @@
         value={search} oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) search = event.currentTarget.value.trim() }}
         oncompositionend={event => search = event.currentTarget.value.trim()} />
     </label>
+    <IpaSelector value={filters.ipa} failed={ipa.failed}
+      onselect={next => setQuery(seriesQuery({...filters, ipa:next, phonetic:''}) || 'all', {push:true})}
+      onretry={() => ipa.retry++} />
   </section>
 
   {#if failures.length}
@@ -146,13 +155,15 @@
 
   <section class="ui-section" aria-labelledby="components-title">
     <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
-    <ul class="ui-tiles components">
+    <ul class="ui-tiles components" data-ipa={ipa.scheme ? '' : undefined}>
       {#each shown.slice(0, limit) as group (group.part)}
         {@const merged = absorbed.get(group.part)}
+        {@const partIpa = ipaOf(group.part, 2)}
+        {@const tip = [partIpa?.full, merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : ''].filter(Boolean).join(' · ') || undefined}
         <li>
-          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
-            title={merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}>
+          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)} title={tip}>
             <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
+            {#if partIpa}<span class="ipa" lang="und-fonipa">{partIpa.text}</span>{/if}
             <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
           </a>
         </li>
@@ -169,13 +180,15 @@
       <button type="button" class="ui-button" data-size="sm" onclick={() => edit('', '', true)}>＋ {t('phonetics.add')}</button>
     </div>
     <table class="rules">
-      <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('phonetics.status')}</th><th>{t('hun.sourceLabel')}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">{t('phonetics.part')}</th><th scope="col"></th><th scope="col">{t('phonetics.head')}</th><th scope="col">{t('phonetics.status')}</th><th scope="col">{t('hun.sourceLabel')}</th><th scope="col"></th></tr></thead>
       <tbody>
         {#each shownRules.slice(0, ruleLimit) as rule (rule.part + rule.head)}
+          {@const partIpa = ipaOf(rule.part, 2)}
+          {@const headIpa = ipaOf(rule.head, 2)}
           <tr data-apart={!rule.merge || undefined} data-idle={!rule.inForce || undefined}>
-            <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a></td>
+            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a>{#if partIpa}<span class="ipa" lang="und-fonipa" title={partIpa.truncated ? partIpa.full : undefined}>{partIpa.text}</span>{/if}</span></td>
             <td class="arrow" aria-hidden="true">→</td>
-            <td><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a></td>
+            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a>{#if headIpa}<span class="ipa" lang="und-fonipa" title={headIpa.truncated ? headIpa.full : undefined}>{headIpa.text}</span>{/if}</span></td>
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
               <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
             <td class="source">{rule.source}{#if rule.note}<span class="ui-hint">{rule.source ? ' · ' : ''}{rule.note}</span>{/if}</td>
@@ -204,13 +217,15 @@
     {:else if !candidates}<p class="ui-hint" role="status">{t('charset.loading')}</p>
     {:else}
       <table class="candidates">
-        <thead><tr><th>{t('phonetics.part')}</th><th></th><th>{t('phonetics.head')}</th><th>{t('nav.traditions')}</th><th>{t('phonetics.shared')}</th><th>{t('phonetics.members')}</th><th></th></tr></thead>
+        <thead><tr><th scope="col">{t('phonetics.part')}</th><th scope="col"></th><th scope="col">{t('phonetics.head')}</th><th scope="col">{t('nav.traditions')}</th><th scope="col">{t('phonetics.shared')}</th><th scope="col">{t('phonetics.members')}</th><th scope="col"></th></tr></thead>
         <tbody>
           {#each tierRows.slice(0, candidateLimit) as row (row[0] + row[1])}
+            {@const partIpa = ipaOf(row[0], 2)}
+            {@const headIpa = ipaOf(row[1], 2)}
             <tr>
-              <td><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}>{row[0]}</a></td>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}>{row[0]}</a>{#if partIpa}<span class="ipa" lang="und-fonipa" title={partIpa.truncated ? partIpa.full : undefined}>{partIpa.text}</span>{/if}</span></td>
               <td class="arrow" aria-hidden="true">→</td>
-              <td><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}>{row[1]}</a></td>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}>{row[1]}</a>{#if headIpa}<span class="ipa" lang="und-fonipa" title={headIpa.truncated ? headIpa.full : undefined}>{headIpa.text}</span>{/if}</span></td>
               <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
               <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span></td>
               <td class="ui-count">{row[6]} / {row[7]}</td>
@@ -239,9 +254,13 @@
   input[type=search]{width:100%;min-width:0;max-width:16rem}
   .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
   .components{--ui-tile-size:72px;list-style:none;margin:0;padding:0}
+  .components[data-ipa]{--ui-tile-size:96px}
+  .components[data-ipa] .ui-tile{padding-inline:4px}
   .components a{text-decoration:none}
   .components [data-merged]{border-color:var(--ui-color-accent)}
   .absorbed{font-family:var(--ui-font-script);font-size:var(--ui-text-sm);color:var(--ui-color-accent-ink)}
+  .ipa{font-family:var(--ui-font-sans);font-size:var(--ui-text-xs);line-height:1.2;color:var(--ui-color-ink-soft);max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .glyph-cell{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px}
   table{border-collapse:collapse;width:100%}
   th,td{text-align:start;padding:var(--ui-space-xs) var(--ui-space-sm);vertical-align:middle;border-bottom:1px solid var(--ui-color-border)}
   thead{font-size:var(--ui-text-sm);color:var(--ui-color-ink-muted)}
@@ -249,10 +268,10 @@
   a.glyph:hover{color:var(--ui-color-accent-ink)}
   .arrow{color:var(--ui-color-ink-muted);padding-inline:0}
   .status{display:block;white-space:nowrap}
-  tr[data-idle] :is(a.glyph,.status,.source){opacity:.55}
+  tr[data-idle] :is(a.glyph,.status,.source,.ipa){opacity:.55}
   tr[data-apart] .status{color:var(--ui-color-ink-muted);text-decoration:line-through}
   .source{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
-  td:has(> a.glyph),.arrow{width:1%;white-space:nowrap}
+  td:has(> .glyph-cell),.arrow{width:1%;white-space:nowrap}
   th{white-space:nowrap}
   .readings{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .action{text-align:end;white-space:nowrap}

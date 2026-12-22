@@ -964,5 +964,15 @@
   "abbreviations.invalid": "두 部件과 出典을 確認하십시오.",
   "abbreviations.exists": "이미 記錄되어 있습니다.",
   "abbreviations.signedOut": "로그인이 끊겼습니다. 다시 로그인하십시오.",
-  "abbreviations.failed": "保存하지 못했습니다. 다시 試圖하십시오."
+  "abbreviations.failed": "保存하지 못했습니다. 다시 試圖하십시오.",
+  "ipa.label": "國際音聲記號",
+  "ipa.off": "숨김",
+  "ipa.panwuyun": "潘悟雲(中古)",
+  "ipa.unt": "unt(中古)",
+  "ipa.wangli": "王力(中古)",
+  "ipa.karlgren": "高本漢(中古)",
+  "ipa.msoeg": "msoeg V8(中古)",
+  "ipa.zhengzhang": "鄭張(上古)",
+  "ipa.pboc": "PBOC(上古)",
+  "ipa.sourceNote": "中古 國際音聲記號 擬音은 tshet-uinh-examples(TshetUinh.js 《廣韻》 音韻地位 導出), 上古 擬音은 《漢字音典》(MCPDict)을 따릅니다."
 }

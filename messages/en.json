@@ -964,5 +964,15 @@
   "abbreviations.invalid": "Check both parts and the source.",
   "abbreviations.exists": "This is already recorded.",
   "abbreviations.signedOut": "Signed out. Sign in again.",
-  "abbreviations.failed": "Couldn’t save. Try again."
+  "abbreviations.failed": "Couldn’t save. Try again.",
+  "ipa.label": "IPA",
+  "ipa.off": "Off",
+  "ipa.panwuyun": "Pan Wuyun (MC)",
+  "ipa.unt": "unt (MC)",
+  "ipa.wangli": "Wang Li (MC)",
+  "ipa.karlgren": "Karlgren (MC)",
+  "ipa.msoeg": "msoeg V8 (MC)",
+  "ipa.zhengzhang": "Zhengzhang (OC)",
+  "ipa.pboc": "PBOC (OC)",
+  "ipa.sourceNote": "Middle Chinese IPA reconstructions come from tshet-uinh-examples over TshetUinh.js (Guangyun positions); Old Chinese IPA reconstructions come from 漢字音典 (MCPDict)."
 }

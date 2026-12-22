@@ -964,5 +964,15 @@
   "abbreviations.invalid": "請檢查兩個部件及來源。",
   "abbreviations.exists": "已有相同記錄。",
   "abbreviations.signedOut": "登入已失效，請重新登入。",
-  "abbreviations.failed": "未能儲存，請重試。"
+  "abbreviations.failed": "未能儲存，請重試。",
+  "ipa.label": "國際音標",
+  "ipa.off": "不顯示",
+  "ipa.panwuyun": "潘悟雲（中古）",
+  "ipa.unt": "unt（中古）",
+  "ipa.wangli": "王力（中古）",
+  "ipa.karlgren": "高本漢（中古）",
+  "ipa.msoeg": "msoeg V8（中古）",
+  "ipa.zhengzhang": "鄭張（上古）",
+  "ipa.pboc": "PBOC（上古）",
+  "ipa.sourceNote": "中古國際音標擬音取自tshet-uinh-examples（依TshetUinh.js《廣韻》音韻地位推導）；上古國際音標擬音取自《漢字音典》（MCPDict）。"
 }

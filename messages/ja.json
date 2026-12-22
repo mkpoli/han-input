@@ -964,5 +964,15 @@
   "abbreviations.invalid": "両方の部品と出典を確認してください。",
   "abbreviations.exists": "すでに記録されています。",
   "abbreviations.signedOut": "ログインが切れました。再度ログインしてください。",
-  "abbreviations.failed": "保存できませんでした。もう一度お試しください。"
+  "abbreviations.failed": "保存できませんでした。もう一度お試しください。",
+  "ipa.label": "国際音声記号",
+  "ipa.off": "非表示",
+  "ipa.panwuyun": "潘悟雲（中古）",
+  "ipa.unt": "unt（中古）",
+  "ipa.wangli": "王力（中古）",
+  "ipa.karlgren": "高本漢（中古）",
+  "ipa.msoeg": "msoeg V8（中古）",
+  "ipa.zhengzhang": "鄭張（上古）",
+  "ipa.pboc": "PBOC（上古）",
+  "ipa.sourceNote": "中古音のIPA推定音はtshet-uinh-examples（TshetUinh.js《広韻》音韻地位より導出）、上古音のIPA推定音は《漢字音典》（MCPDict）によります。"
 }
