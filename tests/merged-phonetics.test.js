@@ -100,6 +100,9 @@ test('a merge that would close a loop is set aside, so every member keeps one he
 
 test('each editorial pair cites the request it came from', () => {
   expect([...mergedPhonetics.keys()].every(part => editorialSources.get(part)?.startsWith('NGWU YOH'))).toBe(true)
+  expect(seriesHead('𡆫')).toBe('圍')
+  expect(seriesHead('𤰞')).toBe('卑')
+  expect(editorialSources.get('𤰞')).toMatch(/2026-12-22$/)
   expect(editorialSources.get('対')).toMatch(/2026-12-19$/)
   expect(editorialSources.get('𪟽')).toMatch(/2026-12-18$/)
   expect(editorialSources.get('车')).toMatch(/Unihan 18\.0\.0 kTraditionalVariant$/)

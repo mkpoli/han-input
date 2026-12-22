@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { CURATED, curatedCardRoles, withCuratedRoles } from '../app/lib/curated-roles.js'
 import { roleGroups, unicodeCandidates, unicodeComposition } from '../app/lib/roles.js'
+import { seriesDescendants, seriesLinks } from '../app/lib/series-links.js'
 import { seriesEntries, seriesFilters, traditionReadings } from '../app/lib/series.js'
 import { isHan } from '../src/fold.js'
 import { binaryParts } from '../src/role-source.js'
@@ -64,6 +65,29 @@ describe('curated component analyses', () => {
     }
   })
 
+  test('link 𡗉 (⿺堯多) as a subordinate phonetic under 堯', async () => {
+    const load = async (/** @type {string} */ id) => id === 'nom-standard'
+      ? [{code:'nhiều', chars:['𡗉', '𬲢']}]
+      : []
+    const nom = (await traditionReadings('nom', load)).index
+    expect([...nom.get('𡗉') ?? []]).toEqual(['nhiều'])
+    const rows = unicodeCandidates(withCuratedRoles([
+      ['𬲢','飠','𡗉','nom-wiktionary','⿰飠𡗉','vi','nhiều'],
+      ['𤄮','氵','𡗉','cns-zhuyin','⿰氵𡗉','cmn-Bopo','ㄇㄡˇ'],
+    ]), [])
+    const yaoFilters = seriesFilters('nom phonophore:堯')
+    const yaoEntries = seriesEntries(rows, yaoFilters, {nom})
+    expect(seriesLinks(rows, yaoEntries, yaoFilters)).toEqual([
+      {first:'堯', second:'𡗉', sourceId:'𡗉', inferred:true, count:1},
+    ])
+    const level2 = seriesFilters('all levels:2 phonophore:堯')
+    const levels = seriesDescendants(rows, level2)
+    expect(levels.get('堯')).toBe(1)
+    expect(levels.get('𡗉')).toBe(2)
+    const grouped = roleGroups(rows, [{role:'phonetic', part:'堯'}], 'all', {byCharacter:true, phoneticLevels:levels})
+    expect(grouped.series.map(g => [g.part, g.count])).toEqual([['堯', 1], ['𡗉', 2]])
+  })
+
   test('give the card an inferred analysis', () => {
     const composition = unicodeComposition(curatedCardRoles('𲵗') ?? [])
     expect(composition?.evidence).toBe(CURATED)
@@ -72,6 +96,10 @@ describe('curated component analyses', () => {
     expect(tsuji?.evidence).toBe(CURATED)
     expect(tsuji?.ids).toBe('⿺辶十')
     expect(tsuji?.parts.map(p => [p.part, p.role, p.inferred])).toEqual([['十','semantic',true],['邁','phonetic',true]])
+    const nhieu = unicodeComposition(curatedCardRoles('𡗉') ?? [])
+    expect(nhieu?.evidence).toBe(CURATED)
+    expect(nhieu?.ids).toBe('⿺堯多')
+    expect(nhieu?.parts.map(p => [p.part, p.role, p.inferred])).toEqual([['堯','phonetic',true],['多','semantic',true]])
     expect(curatedCardRoles('海')).toBeUndefined()
   })
 })
