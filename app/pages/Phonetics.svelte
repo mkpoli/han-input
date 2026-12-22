@@ -153,7 +153,7 @@
           <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
             title={merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}>
             <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
-            <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{#each [...merged.keys()] as part}＋{part}{/each}</span> {/if}{group.count}</span>
+            <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
           </a>
         </li>
       {/each}
