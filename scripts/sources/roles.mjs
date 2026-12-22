@@ -29,8 +29,17 @@ const radicals = value => value.split(/\s+/).map(row => row.split('.')[0].replac
 
 // Radical component forms whose Unihan kRSUnicode does not list the radical at .0:
 // 月 (74.0) and ⺼ (not in Unihan) write radical 130 肉; 阝 (170.0) writes 163 邑 on the right;
-// 王 (96.-1) writes radical 96 玉.
-const extraRadicals = new Map([['月', ['130']], ['⺼', ['130']], ['阝', ['163']], ['王', ['96']]])
+// 王 (96.-1) writes radical 96 玉; 耂 (125.-2) writes radical 125 老; plus CJK Radicals Supplement forms.
+const extraRadicals = new Map([
+  ['月', ['130']], ['⺼', ['130']], ['阝', ['163']], ['王', ['96']], ['耂', ['125']],
+  ['⺅', ['9']], ['⺉', ['18']], ['⺓', ['52']], ['⺖', ['61']], ['⺗', ['61']], ['⺘', ['64']],
+  ['⺙', ['66']], ['⺡', ['85']], ['⺣', ['86']], ['⺤', ['87']], ['⺥', ['87']], ['⺨', ['94']],
+  ['⺩', ['96']], ['⺫', ['122']], ['⺮', ['118']], ['⺰', ['120']], ['⺲', ['122']], ['⺳', ['122']],
+  ['⺶', ['123']], ['⺷', ['123']], ['⺹', ['125']], ['⺾', ['140']], ['⺭', ['113']], ['⻂', ['145']],
+  ['⻈', ['149']], ['⻉', ['154']], ['⻊', ['157']], ['⻋', ['159']], ['⻌', ['162']], ['⻏', ['163']],
+  ['⻐', ['167']], ['⻔', ['169']], ['⻖', ['170']], ['⻗', ['173']], ['⻟', ['184']], ['⻠', ['184']],
+  ['⻢', ['187']], ['⻥', ['195']], ['⻦', ['196']],
+])
 
 /** Compare readings only within the same system. Retain ü and ê when removing Mandarin tones.
  * @param {string} key @param {string} raw */
@@ -101,11 +110,13 @@ function sharedSound(fields, char, part, keys, { toneless = false, variants = fa
     if (!target) continue
     const lang = readingLanguages.get(key)
     const parts = variants ? [part, ...unihanVariants(fields, part)] : [part]
-    const targetVals = toneless && lang ? readings(key, target).map(v => tonelessLocal(lang, v)) : readings(key, target)
+    const useLocalComp = lang === 'vi' || lang === 'za'
+    const targetRaw = useLocalComp ? nomWords(target) : readings(key, target)
+    const targetVals = toneless && lang ? targetRaw.map(v => tonelessLocal(lang, v)) : targetRaw
     for (const candidate of parts) {
-      const component = source?.get(candidate)
-      if (!component) continue
-      const compVals = toneless && lang ? readings(key, component).map(v => tonelessLocal(lang, v)) : readings(key, component)
+      const compRaw = useLocalComp ? [...localComponent(fields, key, candidate)] : readings(key, source?.get(candidate) ?? '')
+      if (!compRaw.length) continue
+      const compVals = toneless && lang ? compRaw.map(v => tonelessLocal(lang, v)) : compRaw
       if (targetVals.some(v => v && compVals.includes(v))) return key
     }
   }
@@ -113,13 +124,12 @@ function sharedSound(fields, char, part, keys, { toneless = false, variants = fa
 }
 
 // A vernacular reading (Chữ Nôm, Sawndip, Bouyei) can identify the phonetic beside a meaning
-// part that is not itself a radical (𲵗 ⿰移𡗶, 𫨰 ⿰悲去). These marks only flag a Nôm reading.
-const nomTables = local.filter(key => readingLanguages.get(key) === 'vi')
+// part that is not itself a radical (𲵗 ⿰移𡗶, 𫨰 ⿰悲去, 𬻹 ⿰个恩). These marks only flag a Nôm reading.
 const nonRadicalTables = local.filter(key => ['vi', 'za', 'pcc'].includes(readingLanguages.get(key) ?? ''))
 const nomMarks = new Set(['亇','丶'])
 
 /** @param {string|undefined} value */
-const nomWords = value => (value ?? '').normalize('NFC').toLowerCase().split(/\s+/).filter(Boolean)
+const nomWords = value => (value ?? '').normalize('NFC').toLowerCase().split(/\s+/).filter(Boolean).map(w => w.replace(/\*$/, ''))
 
 /** A component's readings in one vernacular table, plus Sino-Vietnamese (Unihan kVietnamese)
  * for Nôm tables or Unihan kZhuang for Sawndip tables, lowercased.
@@ -131,12 +141,19 @@ function localComponent(fields, key, part) {
   return new Set([...nomWords(fields.get(key)?.get(part)), ...extra])
 }
 
-/** The vernacular table whose reading of the character the component shares.
- * @param {Fields} fields @param {string} char @param {string} part */
-function localNonRadicalSound(fields, char, part) {
+/** The vernacular table whose reading of the character the component shares (exact or toneless, with Unihan variants).
+ * @param {Fields} fields @param {string} char @param {string} part @param {{toneless?:boolean}} [options] */
+function localNonRadicalSound(fields, char, part, { toneless = false } = {}) {
+  const parts = [part, ...unihanVariants(fields, part)]
   return nonRadicalTables.find(key => {
-    const component = localComponent(fields, key, part)
-    return nomWords(fields.get(key)?.get(char)).some(word => component.has(word))
+    const lang = readingLanguages.get(key) ?? ''
+    const target = nomWords(fields.get(key)?.get(char))
+    if (!target.length) return false
+    const comp = new Set(parts.flatMap(candidate => [...localComponent(fields, key, candidate)]))
+    if (!comp.size) return false
+    if (!toneless) return target.some(word => comp.has(word))
+    const bare = new Set([...comp].map(word => tonelessLocal(lang, word)))
+    return target.some(word => bare.has(tonelessLocal(lang, word)))
   }) ?? ''
 }
 
@@ -205,9 +222,10 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
     if (pairs.has(char) || (analysis && analysis.type !== 'pictophonetic')) continue
     const radical = rs?.get(char)
     if (!radical) continue
-    // The first six Kangxi headings can be just a single stroke.
-    if (radicals(radical).every(n => Number(n) <= 6)) continue
     const own = radicals(radical)
+    // The first six Kangxi headings can be just a single stroke, so radical-based
+    // inference skips them; non-radical Sawndip/Nôm/Bouyei matches still apply.
+    const allowRadical = !own.every(n => Number(n) <= 6)
     /** @type {Pair[]} */
     const candidates = []
     /** @type {Pair[]} */
@@ -216,6 +234,8 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
     const toneless = []
     /** @type {Pair[]} */
     const nonRadical = []
+    /** @type {Pair[]} */
+    const nonRadicalToneless = []
     /** @param {string} part */
     const carries = part => radicals(rs?.get(part) ?? '').some(n => own.includes(n)) || (extraRadicals.get(part) ?? []).some(n => own.includes(n))
     for (const {text:ids} of rows) {
@@ -224,12 +244,21 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
       for (const [semantic,phonetic] of [[a,b],[b,a]]) {
         if (analysis?.semantic && analysis.semantic !== semantic || analysis?.phonetic && analysis.phonetic !== phonetic) continue
         const forms = radicalForms(semantic)
-        if (!own.some(n => forms.has(n))) {
+        if (!allowRadical || !own.some(n => forms.has(n))) {
           // Exactly one part may share the reading. A sound part that alone carries
           // the character's radical usually matches through a meaning reading (瓦 ngói).
-          if (nomMarks.has(semantic) || nomMarks.has(phonetic) || (carries(phonetic) && !carries(semantic)) || localNonRadicalSound(fields,char,semantic)) continue
-          const match = localNonRadicalSound(fields,char,phonetic)
-          if (match) nonRadical.push({char,semantic,phonetic,evidence:match,ids})
+          if (nomMarks.has(semantic) || nomMarks.has(phonetic) || (carries(phonetic) && !carries(semantic))) continue
+          if (!localNonRadicalSound(fields, char, semantic)) {
+            const match = localNonRadicalSound(fields, char, phonetic)
+            if (match) {
+              nonRadical.push({char,semantic,phonetic,evidence:match,ids})
+              continue
+            }
+          }
+          if (!localNonRadicalSound(fields, char, semantic, { toneless: true })) {
+            const loose = localNonRadicalSound(fields, char, phonetic, { toneless: true })
+            if (loose) nonRadicalToneless.push({char,semantic,phonetic,evidence:loose,ids})
+          }
           continue
         }
         const evidence = sharedSound(fields,char,phonetic,primary)
@@ -248,7 +277,12 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
     }
     // Local readings can fill gaps. A conflict among primary candidates
     // must remain unresolved even if one has a matching local reading.
-    const pair = resolvePair(candidates.length ? candidates : fallback.length ? fallback : toneless.length ? toneless : nonRadical)
+    const tier = candidates.length ? candidates
+      : fallback.length ? fallback
+      : toneless.length ? toneless
+      : nonRadical.length ? nonRadical
+      : nonRadicalToneless
+    const pair = resolvePair(tier)
     if (pair) pairs.set(char, pair)
   }
   return pairs

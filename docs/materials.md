@@ -237,12 +237,12 @@ The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=in
 For inferred pairs, a two-part description from [BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT)
 (Andrew West, 2025-06-27) or [CHISE](https://github.com/chise/ids) (2026-11-04) must have one part indexed
 under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#kRSUnicode) with zero residual strokes
-(plus the positional forms 月 and ⺼ for radical 130 肉, 阝 for radical 163 邑, and 王 for radical 96 玉).
+(plus the positional forms 月 and ⺼ for radical 130 肉, 阝 for radical 163 邑, 王 for radical 96 玉, 耂 for radical 125 老, and CJK Radicals Supplement forms).
 The other part must share a reading in one system or a [Casey class](https://www.unicode.org/reports/tr38/#kPhonetic)
 with the character. Class-only matches require a component used phonetically in a published pair.
 
-A Chữ Nôm, Sawndip or Bouyei reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son*, 𬫀 ⿰野圭 *quê*, or 𫨰 ⿰悲去 *bae*.
-The phonetic must share the character's exact reading in the same vernacular table (or Unihan `kVietnamese` for Nôm / `kZhuang` for Sawndip), and the other part must not.
+A Chữ Nôm, Sawndip or Bouyei reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son*, 𬫀 ⿰野圭 *quê*, 𫨰 ⿰悲去 *bae*, or 𬻹 ⿰个恩 *aen* (including characters filed under stroke radicals 1–6).
+Exact matches take priority over toneless fallback; the phonetic may match in the same vernacular table, through Unihan `kVietnamese` (for Nôm) or `kZhuang` (for Sawndip), or through an Unihan traditional/simplified variant, provided the other part does not also match.
 The pair is rejected when only the phonetic carries the character's Unihan radical, since such parts usually match through a meaning reading (𤮟 ⿰瓦塊 *ngói*, where 瓦 means "tile").
 The Nôm marks 亇 and 丶 never count as either part.
 A meaning part that also carries the word as a Nôm reading can still be taken for the phonetic (𤄍 ⿰酒留 *rượu*, where 酒 is also read *rượu*); Wiktionary's analysis replaces such a pair where it exists.
