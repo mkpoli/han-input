@@ -118,9 +118,25 @@ export async function readUnihan() {
   return fields
 }
 
+/** Chữ Nôm IRG V-source prefixes in Unihan (excludes V1 TCVN 6056:1995 Sino-Vietnamese). */
+const NOM_VSOURCE = /^(?:V0|V2|V3|V4|VN)-/
+
+/** Unihan kVietnamese readings restricted to Chữ Nôm V-source characters.
+ * @param {Map<string, Map<string, string>>} fields */
+export function* nomUnihanEntries(fields) {
+  const viet = fields.get('kVietnamese')
+  const vsource = fields.get('kIRG_VSource')
+  if (!viet || !vsource) return
+  for (const [char, value] of viet) {
+    if (!NOM_VSOURCE.test(vsource.get(char) ?? '')) continue
+    for (const code of words(value)) if (code) yield /** @type {[string, string]} */ ([code, char])
+  }
+}
+
 /** @param {Map<string, Map<string, string>>} fields @returns {import('../lib.mjs').Method[]} */
 export function unihanMethods(fields) {
-  return FIELDS.filter(([, field]) => fields.has(field)).map(([id, field, family, en, zh, read, tone]) => ({
+  /** @type {import('../lib.mjs').Method[]} */
+  const methods = FIELDS.filter(([, field]) => fields.has(field)).map(([id, field, family, en, zh, read, tone]) => ({
     id, family, names: { en, zh }, source: SOURCE(field),
     tone: /** @type {'pinyin' | undefined} */ (tone),
     entries: (function* () {
@@ -129,6 +145,15 @@ export function unihanMethods(fields) {
       }
     })(),
   }))
+  if (fields.has('kVietnamese') && fields.has('kIRG_VSource')) {
+    methods.push({
+      id: 'nom-unihan', family: 'extended',
+      names: { en: 'Chữ Nôm (Unihan V-source)', zh: '字喃（Unihan 越源）' },
+      source: SOURCE('kVietnamese, kIRG_VSource'),
+      entries: nomUnihanEntries(fields),
+    })
+  }
+  return methods
 }
 
 const UNIHAN_BLOCK = (/** @type {number} */ cp) =>

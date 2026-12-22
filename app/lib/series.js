@@ -12,7 +12,7 @@ const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
 export const tables = { ...roleTables, 'ja-kun': ['japanese-kun'] }
 export const languages = { ...roleLanguages, 'ja-kun': 'ja' }
 export const traditions = /** @type {const} */ ([...roleTraditions, 'ja-kun'])
-const seriesTags = { ...traditionTags, 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
+const seriesTags = { ...traditionTags, yue: ['yue', '粵語', '粵語字'], 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {1 | 2 | 3} PhoneticDepth */
@@ -110,6 +110,7 @@ export function seriesEntries(entries, filters, readings) {
         const recorded = entry.readings.flatMap(r => {
           const match = r.doculect === doculect
             || (tradition === 'bouyei' && r.doculect === '布依語')
+            || (tradition === 'yue' && (r.doculect === '粵語' || r.doculect === '粤语' || r.doculect === '粵'))
             || (tradition === 'ja-kun' && (r.doculect === 'ja-kun' || r.doculect === '日語'))
           return match ? [{...r, doculect}] : []
         })

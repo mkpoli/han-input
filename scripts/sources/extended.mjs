@@ -27,6 +27,40 @@ export function tayNomPairs(doc) {
   return pairs
 }
 
+/** Parse NomStandardization.csv into single-character Quốc ngữ and Telex pairs,
+ * expanding pipe-separated monosyllabic alternatives (dropping uncertain parenthetical notes)
+ * and 1-to-1 syllable-aligned compounds.
+ * @param {string} standard */
+export function nomStandardPairs(standard) {
+  /** @type {[string, string][]} */
+  const telex = []
+  /** @type {[string, string][]} */
+  const quocNgu = []
+  for (const line of standard.split(/\r?\n/).slice(1)) {
+    const [, code = '', reading = '', nom = ''] = line.split('\t')
+    if (!nom || !reading) continue
+    const syls = reading.trim().split(/\s+/).filter(Boolean)
+    const codes = code.trim().split(/\s+/).filter(Boolean)
+    const clean = nom.replace(/[（(][^）)]*[）)]/g, '')
+    for (const alt of clean.split('|')) {
+      const trimmed = alt.trim()
+      if (!trimmed) continue
+      const chars = [...trimmed]
+      if (syls.length === 1 && chars.length === 1 && isHan(chars[0])) {
+        quocNgu.push([syls[0], chars[0]])
+        if (codes.length === 1) telex.push([codes[0], chars[0]])
+      } else if (syls.length > 1 && chars.length === syls.length) {
+        for (let i = 0; i < chars.length; i++) {
+          if (!isHan(chars[i])) continue
+          quocNgu.push([syls[i], chars[i]])
+          if (codes.length === syls.length) telex.push([codes[i], chars[i]])
+        }
+      }
+    }
+  }
+  return { quocNgu, telex }
+}
+
 /** @returns {Promise<import('../lib.mjs').Method[]>} */
 export async function extendedMethods() {
   const out = [
@@ -34,16 +68,7 @@ export async function extendedMethods() {
     await rimeMethod({ repo: 'nomnaviet/rime-nom-viet', ref: 'main', file: 'nom_viet.dict.yaml', id: 'nom-viet', family: 'extended', en: 'Chữ Nôm in Telex (Nôm Na Việt)', zh: '字喃 Telex（Nôm Na Việt）', licence: 'MIT', attribution: 'nomnaviet' }),
   ]
   const standard = readFileSync(await fetchOnce('https://raw.githubusercontent.com/valestanov/ChuNomStandardization/HEAD/NomStandardization.csv'), 'utf8')
-  /** @type {[string, string][]} */
-  const telex = []
-  /** @type {[string, string][]} */
-  const quocNgu = []
-  for (const line of standard.split(/\r?\n/).slice(1)) {
-    const [, code, reading, nom] = line.split('\t')
-    if (!nom || [...nom].length !== 1) continue
-    telex.push([code, nom])
-    quocNgu.push([reading, nom])
-  }
+  const { quocNgu, telex } = nomStandardPairs(standard)
   const STANDARD = { name: 'NomStandardization.csv', url: 'https://github.com/valestanov/ChuNomStandardization', licence: 'MIT', attribution: 'valestanov' }
   out.push(
     { id: 'nom-standard', family: 'extended', names: { en: 'Chữ Nôm by Quốc ngữ', zh: '字喃（國語字）' }, source: STANDARD, entries: quocNgu },

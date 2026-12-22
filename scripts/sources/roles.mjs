@@ -27,6 +27,11 @@ export async function dictionaryRoles() {
 /** @param {string} value */
 const radicals = value => value.split(/\s+/).map(row => row.split('.')[0].replaceAll("'", ''))
 
+// Radical component forms whose Unihan kRSUnicode does not list the radical at .0:
+// 月 (74.0) and ⺼ (not in Unihan) write radical 130 肉; 阝 (170.0) writes 163 邑 on the right;
+// 王 (96.-1) writes radical 96 玉.
+const extraRadicals = new Map([['月', ['130']], ['⺼', ['130']], ['阝', ['163']], ['王', ['96']]])
+
 /** Compare readings only within the same system. Retain ü and ê when removing Mandarin tones.
  * @param {string} key @param {string} raw */
 function readings(key, raw) {
@@ -34,59 +39,103 @@ function readings(key, raw) {
   return raw.split(/[,\s]+/).filter(Boolean).map(value => {
     if (key === 'kMandarin' || key === 'kHanyuPinyin') return value.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]|[1-5]$/gu,'')
     if (key === 'cns-zhuyin') return value.replace(/[˙ˊˇˋ]/g, '')
-    if (key === 'kCantonese') return value.replace(/[1-6]$/, '')
+    if (key === 'kCantonese' || key === 'cantonese' || key === 'jyutping') return value.replace(/[1-6]$/, '')
     if (key === 'kPhonetic') return value.replace(/\*$/, '')
     return value
   })
+}
+
+/** Strip only tone markers for a local vernacular reading while preserving segmental
+ * distinctions (vowel qualities ă â ê ô ơ ư, đ, and checked codas p/t/k/b/d/g).
+ * @param {string} lang @param {string} value */
+function tonelessLocal(lang, value) {
+  const lower = value.normalize('NFC').toLowerCase()
+  if (lang === 'za') return lower.replace(/[zjxhq]$/, '')
+  if (lang === 'pcc') return lower.replace(/[lzxsctqh]$/, '')
+  if (lang === 'vi') return lower.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/gu, '').normalize('NFC')
+  if (lang === 'yue') return lower.replace(/[1-6]$/, '')
+  return lower
 }
 
 // Preserve complete readings from one table. Reject affixes, phrases and
 // input codes before serializing the readings as space-separated values.
 /** @param {Fields} fields @param {string} method @param {Map<string,string[]>} perChar */
 export function indexRoleReadings(fields, method, perChar) {
-  if (!readingLanguages.has(method)) return
+  const lang = readingLanguages.get(method)
+  if (!lang) return
+  const pattern = lang === 'yue' ? /^[a-z]+[1-6]?$/u : /^\p{L}+$/u
   const index = new Map()
   for (const [char, codes] of perChar) {
-    const words = codes.map(code => code.normalize('NFC')).filter(word => /^\p{L}+$/u.test(word))
+    const words = codes.map(code => code.normalize('NFC')).filter(word => pattern.test(word))
     if (words.length) index.set(char, words.join(' '))
   }
   fields.set(method, index)
 }
 
 const primary = ['kMandarin','kHanyuPinyin','cns-zhuyin','kCantonese','kVietnamese','kJapaneseOn','kKorean','kZhuang','kPhonetic']
-const local = [...readingLanguages.keys()]
+// Unihan kCantonese is already in primary; cantonese is its table mirror.
+const local = [...readingLanguages.keys()].filter(key => key !== 'cantonese')
 
-/** @param {Fields} fields @param {string} char @param {string} part @param {string[]} keys */
-function sharedSound(fields, char, part, keys) {
+/** Unihan traditional/simplified variants of a character, for looking up a variant phonetic's reading.
+ * @param {Fields} fields @param {string} part */
+function unihanVariants(fields, part) {
+  /** @type {string[]} */
+  const out = []
+  for (const key of ['kTraditionalVariant', 'kSimplifiedVariant']) {
+    const raw = fields.get(key)?.get(part)
+    if (!raw) continue
+    for (const token of raw.split(/\s+/)) {
+      if (!token.startsWith('U+')) continue
+      const ch = String.fromCodePoint(parseInt(token.slice(2), 16))
+      if (ch !== part && !out.includes(ch)) out.push(ch)
+    }
+  }
+  return out
+}
+
+/** @param {Fields} fields @param {string} char @param {string} part @param {string[]} keys @param {{toneless?:boolean, variants?:boolean}} [options] */
+function sharedSound(fields, char, part, keys, { toneless = false, variants = false } = {}) {
   for (const key of keys) {
     const source = fields.get(key)
-    const target = source?.get(char), component = source?.get(part)
-    if (!target || !component) continue
-    const values = readings(key,component)
-    if (readings(key,target).some(v => v && values.includes(v))) return key
+    const target = source?.get(char)
+    if (!target) continue
+    const lang = readingLanguages.get(key)
+    const parts = variants ? [part, ...unihanVariants(fields, part)] : [part]
+    const targetVals = toneless && lang ? readings(key, target).map(v => tonelessLocal(lang, v)) : readings(key, target)
+    for (const candidate of parts) {
+      const component = source?.get(candidate)
+      if (!component) continue
+      const compVals = toneless && lang ? readings(key, component).map(v => tonelessLocal(lang, v)) : readings(key, component)
+      if (targetVals.some(v => v && compVals.includes(v))) return key
+    }
   }
   return ''
 }
 
-// A Chữ Nôm reading can identify the phonetic beside a meaning part that is not
-// itself a radical (𲵗 ⿰移𡗶). These marks only flag a Nôm reading.
+// A vernacular reading (Chữ Nôm, Sawndip, Bouyei) can identify the phonetic beside a meaning
+// part that is not itself a radical (𲵗 ⿰移𡗶, 𫨰 ⿰悲去). These marks only flag a Nôm reading.
 const nomTables = local.filter(key => readingLanguages.get(key) === 'vi')
+const nonRadicalTables = local.filter(key => ['vi', 'za', 'pcc'].includes(readingLanguages.get(key) ?? ''))
 const nomMarks = new Set(['亇','丶'])
 
 /** @param {string|undefined} value */
 const nomWords = value => (value ?? '').normalize('NFC').toLowerCase().split(/\s+/).filter(Boolean)
 
-/** A component's readings in one Nôm table together with its Sino-Vietnamese
- * reading (Unihan kVietnamese), lowercased.
+/** A component's readings in one vernacular table, plus Sino-Vietnamese (Unihan kVietnamese)
+ * for Nôm tables or Unihan kZhuang for Sawndip tables, lowercased.
  * @param {Fields} fields @param {string} key @param {string} part */
-const nomComponent = (fields, key, part) =>
-  new Set([...nomWords(fields.get(key)?.get(part)), ...nomWords(fields.get('kVietnamese')?.get(part))])
+function localComponent(fields, key, part) {
+  const lang = readingLanguages.get(key)
+  const extra = lang === 'vi' ? nomWords(fields.get('kVietnamese')?.get(part))
+    : lang === 'za' ? nomWords(fields.get('kZhuang')?.get(part)) : []
+  return new Set([...nomWords(fields.get(key)?.get(part)), ...extra])
+}
 
-/** The Nôm table whose reading of the character the component shares.
+/** The vernacular table whose reading of the character the component shares.
  * @param {Fields} fields @param {string} char @param {string} part */
-function nomSound(fields, char, part) {
-  return nomTables.find(key => {
-    const component = nomComponent(fields, key, part)
+function localNonRadicalSound(fields, char, part) {
+  return nonRadicalTables.find(key => {
+    const component = localComponent(fields, key, part)
     return nomWords(fields.get(key)?.get(char)).some(word => component.has(word))
   }) ?? ''
 }
@@ -95,7 +144,7 @@ function nomSound(fields, char, part) {
 // prefix is the positional form. Only select it when a source actually uses it.
 const positionalForms = [
   ['⿰釒','⿰金'], ['⿰訁','⿰言'], ['⿰糹','⿰糸'], ['⿰礻','⿰示'],
-  ['⿰牜','⿰牛'], ['⿰飠','⿰𩙿','⿰食'], ['⿱𥫗','⿱竹'],
+  ['⿰牜','⿰牛'], ['⿰飠','⿰𩙿','⿰食'], ['⿱𥫗','⿱竹'], ['⿰月','⿰⺼'],
 ]
 
 /** @param {Pair[]} candidates */
@@ -128,7 +177,10 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
   // Wiktionary names the parts of Chữ Nôm and Sawndip characters, which Make Me a Hanzi does not cover.
   // A description must hold both parts; it may write a radical in another form (水 as 氵), and its spelling is kept.
   /** @param {string} part */
-  const radicalForms = part => new Set((rs?.get(part) ?? '').split(/\s+/).filter(v => v.endsWith('.0')).map(v => radicals(v)[0]))
+  const radicalForms = part => new Set([
+    ...(rs?.get(part) ?? '').split(/\s+/).filter(v => v.endsWith('.0')).map(v => radicals(v)[0]),
+    ...(extraRadicals.get(part) ?? []),
+  ])
   /** @param {string} written @param {string} named */
   const same = (written, named) => written === named || [...radicalForms(written)].some(n => radicalForms(named).has(n))
   for (const [char, {semantic, phonetic, language}] of compounds) {
@@ -161,35 +213,42 @@ export function componentPairs(fields, descriptions, analyses, compounds = new M
     /** @type {Pair[]} */
     const fallback = []
     /** @type {Pair[]} */
-    const nom = []
+    const toneless = []
+    /** @type {Pair[]} */
+    const nonRadical = []
     /** @param {string} part */
-    const carries = part => radicals(rs?.get(part) ?? '').some(n => own.includes(n))
+    const carries = part => radicals(rs?.get(part) ?? '').some(n => own.includes(n)) || (extraRadicals.get(part) ?? []).some(n => own.includes(n))
     for (const {text:ids} of rows) {
       const [a,b] = binaryParts(ids)
       if (!a || a === char || b === char) continue
       for (const [semantic,phonetic] of [[a,b],[b,a]]) {
         if (analysis?.semantic && analysis.semantic !== semantic || analysis?.phonetic && analysis.phonetic !== phonetic) continue
-        const forms = rs?.get(semantic)?.split(/\s+/).filter(v => v.endsWith('.0')) ?? []
-        if (!forms.some(v => own.includes(radicals(v)[0]))) {
+        const forms = radicalForms(semantic)
+        if (!own.some(n => forms.has(n))) {
           // Exactly one part may share the reading. A sound part that alone carries
           // the character's radical usually matches through a meaning reading (瓦 ngói).
-          if (nomMarks.has(semantic) || nomMarks.has(phonetic) || (carries(phonetic) && !carries(semantic)) || nomSound(fields,char,semantic)) continue
-          const match = nomSound(fields,char,phonetic)
-          if (match) nom.push({char,semantic,phonetic,evidence:match,ids})
+          if (nomMarks.has(semantic) || nomMarks.has(phonetic) || (carries(phonetic) && !carries(semantic)) || localNonRadicalSound(fields,char,semantic)) continue
+          const match = localNonRadicalSound(fields,char,phonetic)
+          if (match) nonRadical.push({char,semantic,phonetic,evidence:match,ids})
           continue
         }
         const evidence = sharedSound(fields,char,phonetic,primary)
         if (evidence && (evidence !== 'kPhonetic' || known.has(phonetic))) {
           candidates.push({char,semantic,phonetic,evidence,ids})
         } else {
-          const match = sharedSound(fields,char,phonetic,local)
-          if (match) fallback.push({char,semantic,phonetic,evidence:match,ids})
+          const match = sharedSound(fields,char,phonetic,local,{variants:true})
+          if (match) {
+            fallback.push({char,semantic,phonetic,evidence:match,ids})
+          } else {
+            const loose = sharedSound(fields,char,phonetic,local,{toneless:true,variants:true})
+            if (loose) toneless.push({char,semantic,phonetic,evidence:loose,ids})
+          }
         }
       }
     }
     // Local readings can fill gaps. A conflict among primary candidates
     // must remain unresolved even if one has a matching local reading.
-    const pair = resolvePair(candidates.length ? candidates : fallback.length ? fallback : nom)
+    const pair = resolvePair(candidates.length ? candidates : fallback.length ? fallback : toneless.length ? toneless : nonRadical)
     if (pair) pairs.set(char, pair)
   }
   return pairs
@@ -210,10 +269,18 @@ export function roleRow(fields, {char,semantic,phonetic,evidence,ids,language:na
   const value = source === 'kHanyuPinyin' ? raw.replace(/\d+\.\d+:/g, '').replaceAll(',', ' ') : raw
   const row = [char,semantic,phonetic,evidence,ids,language ?? named ?? (source ? primaryLanguages[source] : ''),value]
   if (language) {
-    // A Nôm pair can match regardless of case or through the Sino-Vietnamese reading.
-    const vi = language === 'vi'
-    const component = vi ? nomComponent(fields, evidence, phonetic) : new Set(fields.get(evidence)?.get(phonetic)?.split(' '))
-    row.push(value.split(' ').filter(code => component.has(vi ? code.normalize('NFC').toLowerCase() : code)).join(' '))
+    // Match exact readings first (including Sino-Vietnamese/Unihan kZhuang and Unihan variants),
+    // then fall back to toneless matches for pairs inferred without tone.
+    const parts = [phonetic, ...unihanVariants(fields, phonetic)]
+    const exactSet = new Set(parts.flatMap(part => [...localComponent(fields, evidence, part)]))
+    const codes = value.split(' ').filter(Boolean)
+    const exact = codes.filter(code => exactSet.has(code.normalize('NFC').toLowerCase()))
+    if (exact.length) {
+      row.push(exact.join(' '))
+    } else {
+      const looseSet = new Set([...exactSet].map(v => tonelessLocal(language, v)))
+      row.push(codes.filter(code => looseSet.has(tonelessLocal(language, code))).join(' '))
+    }
   }
   return row
 }

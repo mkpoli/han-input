@@ -3,6 +3,8 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { componentPairs, indexRoleReadings, roleRow } from '../scripts/sources/roles.mjs'
+import { nomStandardPairs } from '../scripts/sources/extended.mjs'
+import { nomUnihanEntries } from '../scripts/sources/unihan.mjs'
 import { compoundRoles, readCompoundRoles } from '../scripts/sources/wiktionary-roles.mjs'
 import { roleCandidates } from '../app/lib/role-find.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
@@ -129,10 +131,12 @@ describe('Unicode component roles', () => {
   const localFields = () => new Map([['kRSUnicode',new Map([['𢫣','64.5'],['扌','64.0']])]])
   for (const [id,whole,part,expected] of [
     ['nom-standard-telex',['bawcs'],['bawcs'],false],
-    ['nom-wiktionary',['băc','bắc nam'],['bắc'],false],
+    ['nom-wiktionary',['bâc','bắc nam'],['bắc'],false],
     ['sawndip-wiktionary',['-boux','dax-'],['-boux','dax-'],false],
     ['nom-wiktionary',['bắc'.normalize('NFD')],['bắc'],true],
+    ['nom-wiktionary',['băc'],['bắc'],true],
     ['sawndip',['baek'],['baek'],true],
+    ['jyutping',['bat1','bat1 pat1'],['bat6'],true],
   ]) {
     test('local table matching for '+id+' '+whole.join(', '), () => {
       const data = localFields()
@@ -379,5 +383,75 @@ describe('Unicode component roles', () => {
     const result=roleGroups([...local,extra],clues,'all')
     expect(result.count).toBe(1)
     expect(result.series[0].buckets[0].members.size).toBe(1)
+  })
+
+  test('recognizes positional radicals 月/⺼ (130), 阝 (163), and 王 (96) and resolves 月 vs ⺼', () => {
+    const data = new Map([
+      ['kRSUnicode', new Map([['𦢄','130.14'],['月','74.0'],['裴','145.8'],['邦','163.4'],['阝','170.0'],['珍','96.5'],['王','96.-1']])],
+      ['kMandarin', new Map([['邦','bāng'],['丰','fēng'],['珍','zhēn'],['㐱','zhěn']])],
+    ])
+    indexRoleReadings(data, 'nom-wiktionary', new Map([['𦢄',['buồi']],['裴',['buồi']]]))
+    const ids = new Map([
+      ['𦢄', [{text:'⿰月裴'}, {text:'⿰⺼裴'}]],
+      ['珍', [{text:'⿰王㐱'}]],
+    ])
+    const pairs = componentPairs(data, ids, new Map())
+    expect(pairs.get('𦢄')).toMatchObject({ semantic:'月', phonetic:'裴', evidence:'nom-wiktionary', ids:'⿰月裴' })
+    expect(pairs.get('珍')).toMatchObject({ semantic:'王', phonetic:'㐱', evidence:'kMandarin', ids:'⿰王㐱' })
+  })
+
+  test('supports toneless fallback with radical, non-radical Sawndip/Bouyei, and Unihan variant phonetics', () => {
+    // Toneless fallback with radical for Sawndip (a vs aq), Chữ Nôm (bê vs bề), Bouyei (bul vs buz)
+    const data = new Map([
+      ['kRSUnicode', new Map([
+        ['𮬨','196.3'],['鳥','196.0'],
+        ['𠶎','30.8'],['口','30.0'],
+        ['㳅','85.4'],['氵','85.0'],
+        ['𫨰','28.15'],['去','28.3'],['悲','61.8'],
+        ['𱒔','30.6'],
+      ])],
+      ['kTraditionalVariant', new Map([['压','U+58D3']])],
+    ])
+    indexRoleReadings(data, 'sawndip', new Map([
+      ['𮬨',['a']], ['丫',['aq']],
+      ['𫨰',['bae']], ['悲',['bae']],
+      ['𱒔',['aep']], ['壓',['aep']],
+    ]))
+    indexRoleReadings(data, 'nom-wiktionary', new Map([['𠶎',['bê']],['彼',['bề']]]))
+    indexRoleReadings(data, 'bouyei', new Map([['㳅',['bul']],['不',['buz']]]))
+    const ids = new Map([
+      ['𮬨', [{text:'⿰丫鳥'}]],
+      ['𠶎', [{text:'⿰口彼'}]],
+      ['㳅', [{text:'⿰氵不'}]],
+      ['𫨰', [{text:'⿰悲去'}]],
+      ['𱒔', [{text:'⿰口压'}]],
+    ])
+    const pairs = componentPairs(data, ids, new Map())
+    expect(pairs.get('𮬨')).toMatchObject({ semantic:'鳥', phonetic:'丫', evidence:'sawndip' })
+    expect(roleRow(data, /** @type {any} */ (pairs.get('𮬨'))).at(-1)).toBe('a')
+    expect(pairs.get('𠶎')).toMatchObject({ semantic:'口', phonetic:'彼', evidence:'nom-wiktionary' })
+    expect(pairs.get('㳅')).toMatchObject({ semantic:'氵', phonetic:'不', evidence:'bouyei' })
+    expect(pairs.get('𫨰')).toMatchObject({ semantic:'去', phonetic:'悲', evidence:'sawndip' })
+    expect(pairs.get('𱒔')).toMatchObject({ semantic:'口', phonetic:'压', evidence:'sawndip' })
+    expect(roleRow(data, /** @type {any} */ (pairs.get('𱒔'))).at(-1)).toBe('aep')
+  })
+
+  test('parses NomStandardization.csv pipe alternatives and aligned compounds and filters Unihan V-source Nôm', () => {
+    const csv = [
+      'No\tTELEX\tQNC\tCHUNOM\tENG',
+      '1\taamf\tầm\t𩆢\tboom',
+      '11\taamr\tẩm\t飲|𤀔（𣼩？）\tdamp',
+      '14\taamr uwowts\tẩm ướt\t𤀔㲸\twet',
+      '15\tsenz ngos\tsen ngó\t？𦬶\tlotus',
+    ].join('\n')
+    const { quocNgu, telex } = nomStandardPairs(csv)
+    expect(quocNgu).toEqual([['ầm','𩆢'], ['ẩm','飲'], ['ẩm','𤀔'], ['ẩm','𤀔'], ['ướt','㲸'], ['ngó','𦬶']])
+    expect(telex).toEqual([['aamf','𩆢'], ['aamr','飲'], ['aamr','𤀔'], ['aamr','𤀔'], ['uwowts','㲸'], ['ngos','𦬶']])
+
+    const unihan = new Map([
+      ['kVietnamese', new Map([['一','nhất'], ['㑫','nộm'], ['𠁄','luồn'], ['㬿','thôn']])],
+      ['kIRG_VSource', new Map([['一','V1-4A21'], ['㑫','V0-3031'], ['𠁄','V4-4021'], ['㬿','VN-03B3F']])],
+    ])
+    expect([...nomUnihanEntries(unihan)]).toEqual([['nộm','㑫'], ['luồn','𠁄'], ['thôn','㬿']])
   })
 })
