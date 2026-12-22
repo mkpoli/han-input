@@ -972,6 +972,7 @@
   "qieyun.tupa": "切韵拼音",
   "qieyun.baxter": "白一平转写",
   "qieyun.sourceNote": "《广韵》音韵地位、反切与切韵转写取自tshet-uinh-data与tshet-uinh-examples（TshetUinh.js）。",
+  "series.ipaNote": "壮字与布依文国际音标分别依1982年标准壮文（武鸣音）与1985年标准布依文（望谟音）正字法规则转写；非常规方言拼法及汉语借词韵母不予标注。",
 "nav.bouyeiZhuang": "布依壮文",
   "bouyeiZhuang.title": "布依文・新壮文转换",
   "bouyeiZhuang.seo": "在1985年布依文（望谟音）与1982年新壮文（武鸣音）之间转换规则拼写对应，并标记方言、借词与不规则音节。",

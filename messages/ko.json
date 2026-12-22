@@ -972,6 +972,7 @@
   "qieyun.tupa": "切韻拼音",
   "qieyun.baxter": "白一平 轉寫",
   "qieyun.sourceNote": "《廣韻》 音韻地位·反切 및 切韻 轉寫는 tshet-uinh-data와 tshet-uinh-examples(TshetUinh.js)를 따릅니다.",
+  "series.ipaNote": "壯字와 布依文 國際音聲記號는 1982年 標準 壯文(武鳴音)과 1985年 標準 布依文(望謨音) 正字法 規則에 따라 轉寫하며, 非正規 方言 表記와 漢語 借用語 韻母는 省略합니다.",
 "nav.bouyeiZhuang": "布依·壯文",
   "bouyeiZhuang.title": "布依文·新壯文 變換",
   "bouyeiZhuang.seo": "1985年 布依文(望謨音)과 1982年 新壯文(武鳴音) 사이의 規則的 正書法 對應을 變換하고 方言·借用語·不規則 音節을 表示합니다.",

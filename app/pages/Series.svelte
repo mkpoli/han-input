@@ -207,6 +207,7 @@
       <p>{t('series.links')}</p>
       <p>{t('series.basis')}{#if filters.comparison === 'shared-chars'} {t('traditions.noDirection')}{/if}</p>
       <p>{t('qieyun.sourceNote')}</p>
+      <p>{t('series.ipaNote')}</p>
       <p><strong>{t('series.excludeTableInferences')}</strong> · {t('series.inferenceNote')}</p>
       <div class="ui-chip-row">
         {#each traditions as key}
