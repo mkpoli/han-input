@@ -38,7 +38,8 @@ html, body { overflow: hidden; block-size: 100%; scrollbar-gutter: auto; }
   font-size: var(--ui-text-sm);
 }
 
-.wiki-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.wiki-dialog:modal { overscroll-behavior: contain; }
+.wiki-dialog::backdrop { background: rgb(0 0 0 / .45); overflow: hidden; overscroll-behavior: contain; }
 .wiki-dialog header { margin-block-end: var(--ui-space-lg); }
 .wiki-dialog h2 { margin: 0; font-size: var(--ui-text-lg); }
 .wiki-dialog :is(input, textarea, select) { min-inline-size: 0; max-inline-size: 100%; }

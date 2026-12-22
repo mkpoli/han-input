@@ -1,6 +1,7 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
+  import PhoneticHierarchyEditor from '../ui/PhoneticHierarchyEditor.svelte'
   import QieyunSelector from '../ui/QieyunSelector.svelte'
   import NomIpaSelector from '../ui/NomIpaSelector.svelte'
   import QieyunTip from '../ui/QieyunTip.svelte'
@@ -15,10 +16,12 @@
   import { roleGroups } from '../lib/roles.js'
   import { seriesEntries, seriesFilters, seriesQuery, traditions } from '../lib/series.js'
   import { SeriesSource } from '../lib/series-source.svelte.js'
-  import { mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
+  import { hierarchyRuleRows, hierarchyRules, mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
   import { currentMerges, editorialSources, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
+  import { applyHierarchyRules, buildBaseHierarchy, isHierarchyRuleInForce } from '../lib/phonetic-hierarchy.js'
 
   /** @typedef {import('../lib/merge-rules.svelte.js').RuleDraft} RuleDraft */
+  /** @typedef {import('../lib/merge-rules.svelte.js').HierarchyDraft} HierarchyDraft */
   /** @typedef {import('../lib/data.js').PhoneticCandidate} Candidate */
 
   const PAGE = 240
@@ -166,13 +169,37 @@
   const shownRules = $derived(search ? rules.filter(rule => rule.part === search || rule.head === search) : rules)
   let ruleLimit = $state(60)
   $effect(() => { void search; ruleLimit = 60 })
+
+  const hierarchyList = $derived.by(() => {
+    mergeRules()
+    hierarchyRules()
+    const edges = applyHierarchyRules(buildBaseHierarchy(data.entries))
+    return hierarchyRuleRows()
+      .flatMap(row => row.data.kind === 'hierarchy' ? [{...row.data, rev: row.rev}] : [])
+      .map(rule => ({...rule, inForce: isHierarchyRuleInForce(edges, rule)}))
+  })
+  const shownHierarchy = $derived(search ? hierarchyList.filter(rule => rule.part === search || rule.parent === search) : hierarchyList)
+  let hierarchyLimit = $state(60)
+  $effect(() => { void search; hierarchyLimit = 60 })
+
   let candidateLimit = $state(60)
   $effect(() => { void tier; candidateLimit = 60 })
-  $effect(() => { void loadGlyphs([...shownRules.slice(0, ruleLimit), ...tierRows.slice(0, candidateLimit).map(row => ({part:row[0], head:row[1]}))].flatMap(row => [row.part, row.head])) })
+  $effect(() => {
+    void loadGlyphs([
+      ...shownRules.slice(0, ruleLimit).flatMap(row => [row.part, row.head]),
+      ...shownHierarchy.slice(0, hierarchyLimit).flatMap(row => [row.part, row.parent]),
+      ...tierRows.slice(0, candidateLimit).flatMap(row => [row[0], row[1]]),
+    ])
+  })
 
   let draft = $state(/** @type {RuleDraft | null} */ (null))
   /** @param {string} part @param {string} head @param {boolean} merge @param {string} [source] */
   const edit = (part, head, merge, source = '') => { draft = {part, head, merge, source, note:''} }
+  let hierarchyDraft = $state(/** @type {HierarchyDraft | null} */ (null))
+  /** @param {string} part @param {string} parent @param {boolean} link @param {string} [source] @param {string} [note] @param {string} [previousParent] */
+  const editHierarchy = (part, parent, link, source = '', note = '', previousParent = undefined) => {
+    hierarchyDraft = { part, parent, link, source, note, previousParent }
+  }
 
   /** @param {string} part */
   const seriesLink = part => {
@@ -285,6 +312,45 @@
     {/if}
   </section>
 
+  <section class="ui-section" aria-labelledby="hierarchy-title">
+    <div class="section-head">
+      <h2 class="ui-label" id="hierarchy-title">{t('phonetics.hierarchy')} <span class="ui-count">{shownHierarchy.length}</span></h2>
+      <button type="button" class="ui-button" data-size="sm" onclick={() => editHierarchy('', '', true)}>＋ {t('phonetics.addHierarchy')}</button>
+    </div>
+    {#if shownHierarchy.length}
+      <table class="rules">
+        <thead><tr><th scope="col">{t('phonetics.subPhonetic')}</th><th scope="col"></th><th scope="col">{t('phonetics.parentPhonetic')}</th><th scope="col">{t('phonetics.status')}</th><th scope="col">{t('hun.sourceLabel')}</th><th scope="col"></th></tr></thead>
+        <tbody>
+          {#each shownHierarchy.slice(0, hierarchyLimit) as rule (rule.part + rule.parent)}
+            {@const partReading = qieyunOf(rule.part, 2)}
+            {@const parentReading = qieyunOf(rule.parent, 2)}
+            <tr data-apart={!rule.link || undefined} data-idle={!rule.inForce || undefined}>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}
+                aria-describedby={tip?.char === rule.part ? 'phonetics-qieyun-tip' : undefined}
+                onpointerenter={event => showTip(event, rule.part)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.part)} onblur={hideTip}>{rule.part}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
+              <td class="arrow" aria-hidden="true">→</td>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.parent)}
+                aria-describedby={tip?.char === rule.parent ? 'phonetics-qieyun-tip' : undefined}
+                onpointerenter={event => showTip(event, rule.parent)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.parent)} onblur={hideTip}>{rule.parent}</a>{#if parentReading}<span class="qieyun" lang={qieyunLang}>{parentReading.text}</span>{/if}</span></td>
+              <td><span class="status">{t(rule.link ? 'phonetics.linked' : 'phonetics.unlinked')}</span>
+                <span class="ui-hint">{t('phonetics.community')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
+              <td class="source">{rule.source}{#if rule.note}<span class="ui-hint">{rule.source ? ' · ' : ''}{rule.note}</span>{/if}</td>
+              <td class="action">
+                <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
+                  onclick={() => editHierarchy(rule.part, rule.parent, true, rule.source, rule.note ?? '', rule.link ? rule.parent : undefined)}>{t('wiki.edit')}</button>
+                <button type="button" class="ui-button" data-size="sm"
+                  onclick={() => editHierarchy(rule.part, rule.parent, !rule.link)}>{t(rule.link ? 'phonetics.unlink' : 'phonetics.linkHierarchy')}</button>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      {#if shownHierarchy.length > hierarchyLimit}
+        <button type="button" class="ui-button" onclick={() => hierarchyLimit += 60}>＋ {Math.min(60, shownHierarchy.length - hierarchyLimit)}</button>
+      {/if}
+    {/if}
+  </section>
+
   <section class="ui-section" aria-labelledby="candidates-title">
     <div class="section-head">
       <h2 class="ui-label" id="candidates-title">{t('phonetics.candidates')} <span class="ui-count">{open.length}</span></h2>
@@ -332,6 +398,7 @@
 </div>
 
 {#if draft}<PhoneticRuleEditor {draft} close={() => draft = null} />{/if}
+{#if hierarchyDraft}<PhoneticHierarchyEditor draft={hierarchyDraft} source={data.entries} close={() => hierarchyDraft = null} />{/if}
 <QieyunTip id="phonetics-qieyun-tip" target={tip} tables={qieyun.all} onenter={cancelTipClose} onleave={leaveTip} ondismiss={hideTip} />
 
 <style>
