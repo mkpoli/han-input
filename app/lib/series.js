@@ -1,6 +1,7 @@
 import { isHan } from '../../src/fold.js'
 import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
 import { DEFAULT_QIEYUN_SCHEME, isQieyunScheme } from './qieyun.js'
+import { DEFAULT_NOM_IPA_VARIETY, isNomIpaVariety } from '../../src/vietnamese-ipa.js'
 import { seriesHead } from './merged-phonetics.js'
 import { loadSeriesTable } from './data.js'
 import { addCuratedReadings } from './curated-roles.js'
@@ -15,7 +16,7 @@ const seriesTags = { ...traditionTags, 'ja-kun': ['日本', 'kokuji', '假名聲
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {1 | 2 | 3} PhoneticDepth */
-/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, levels:PhoneticDepth, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison, qieyun:import('./qieyun.js').QieyunSchemeId}} Filters */
+/** @typedef {{traditions:Tradition[], phonetic:string, semantic:string, levels:PhoneticDepth, excludeTableInferences:boolean, encoding:'all'|'encoded'|'unencoded', evidence:import('./roles.js').Evidence, comparison:import('./roles.js').Comparison, qieyun:import('./qieyun.js').QieyunSchemeId, nomIpa:import('../../src/vietnamese-ipa.js').NomIpaVariety}} Filters */
 /** @typedef {Map<string,Set<string>>} Readings */
 
 /** @param {string} query @returns {Filters} */
@@ -27,6 +28,8 @@ export function seriesFilters(query) {
   const levels = phonetic ? (flags.has('levels:3') ? 3 : flags.has('levels:2') ? 2 : 1) : 1
   const qieyunFlag = [...flags].find(flag => flag.startsWith('qieyun:'))?.slice(7) ?? ''
   const qieyun = isQieyunScheme(qieyunFlag) ? qieyunFlag : DEFAULT_QIEYUN_SCHEME
+  const nomIpaFlag = [...flags].find(flag => flag.startsWith('nom-ipa:'))?.slice(8) ?? ''
+  const nomIpa = isNomIpaVariety(nomIpaFlag) ? nomIpaFlag : DEFAULT_NOM_IPA_VARIETY
   return {
     traditions:selected,
     phonetic,
@@ -37,15 +40,18 @@ export function seriesFilters(query) {
     evidence:flags.has('listed') ? 'listed' : flags.has('inferred') ? 'inferred' : 'all',
     comparison:selected.length < 2 ? 'all' : flags.has('shared-chars') ? 'shared-chars' : flags.has('shared') ? 'shared' : 'all',
     qieyun,
+    nomIpa,
   }
 }
 
 /** @param {Filters} filters */
 export function seriesQuery(filters) {
-  const {comparison,encoding,evidence,excludeTableInferences,levels,phonetic,qieyun,semantic} = filters
+  const {comparison,encoding,evidence,excludeTableInferences,levels,nomIpa,phonetic,qieyun,semantic} = filters
   const selected = traditions.filter(key => filters.traditions.includes(key))
   return [...selected, !selected.length && 'all', selected.length >= 2 && comparison !== 'all' && comparison, encoding !== 'all' && encoding,
-    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference', qieyun && qieyun !== DEFAULT_QIEYUN_SCHEME && `qieyun:${qieyun}`,
+    evidence !== 'all' && evidence, excludeTableInferences && 'no-table-inference',
+    qieyun && qieyun !== DEFAULT_QIEYUN_SCHEME && `qieyun:${qieyun}`,
+    nomIpa && nomIpa !== DEFAULT_NOM_IPA_VARIETY && `nom-ipa:${nomIpa}`,
     phonetic && levels > 1 && `levels:${levels}`,
     phonetic && roleSearch('phonetic',phonetic,'en'),
     semantic && roleSearch('semantic',semantic,'en')].filter(Boolean).join(' ')

@@ -10,6 +10,8 @@ import { loadSeriesTable } from './data.js'
  * @typedef {ReadonlyMap<string, readonly string[]>} QieyunMap
  * @typedef {Partial<Record<ActiveQieyunSchemeId, QieyunMap>>} QieyunTables
  * @typedef {{ text: string, full: string, truncated: boolean }} FormattedQieyun
+ * @typedef {{ labelKey: string, ipa: string }} VarietyIpa
+ * @typedef {{ reading: string, ipa?: string | null, varieties?: VarietyIpa[] }} ReadingIpa
  */
 
 /** @type {readonly QieyunScheme[]} */

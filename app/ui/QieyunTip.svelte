@@ -2,13 +2,13 @@
   import { t } from '../lib/i18n.svelte.js'
   import { qieyunDetails } from '../lib/qieyun.js'
 
-  /** @typedef {{ reading: string, ipa: string | null }} ReadingIpa */
+  /** @typedef {import('../lib/qieyun.js').ReadingIpa} ReadingIpa */
   /** @typedef {{ char: string, note?: string, readings?: ReadingIpa[], x: number, y: number, above: boolean }} TipTarget */
   /** @type {{ target: TipTarget | null, tables: import('../lib/qieyun.js').QieyunTables, id?: string, onenter?: () => void, onleave?: () => void, ondismiss?: () => void }} */
   let { target, tables, id = 'qieyun-tip', onenter, onleave, ondismiss } = $props()
 
   const rows = $derived(target ? qieyunDetails(target.char, tables) : [])
-  const readingRows = $derived(target?.readings?.filter(r => r.ipa) ?? [])
+  const readingRows = $derived(target?.readings?.filter(r => r.ipa || r.varieties?.length) ?? [])
 </script>
 
 <svelte:window
@@ -33,14 +33,30 @@
       {#if target.note}<span class="note">{target.note}</span>{/if}
     </div>
     {#if readingRows.length}
-      <dl class="rows reading-rows">
+      <div class="reading-rows">
         {#each readingRows as item (item.reading)}
-          <div class="row">
-            <dt>{item.reading}</dt>
-            <dd lang="und-fonipa">[{item.ipa}]</dd>
-          </div>
+          {#if item.varieties?.length}
+            <div class="reading-group">
+              <span class="reading-head" lang="vi">{item.reading}</span>
+              <dl class="rows">
+                {#each item.varieties as v (v.labelKey)}
+                  <div class="row">
+                    <dt>{t(v.labelKey)}</dt>
+                    <dd lang="und-fonipa">[{v.ipa}]</dd>
+                  </div>
+                {/each}
+              </dl>
+            </div>
+          {:else if item.ipa}
+            <dl class="rows">
+              <div class="row">
+                <dt>{item.reading}</dt>
+                <dd lang="und-fonipa">[{item.ipa}]</dd>
+              </div>
+            </dl>
+          {/if}
         {/each}
-      </dl>
+      </div>
     {/if}
     {#if rows.length}
       <dl class="rows">
@@ -62,7 +78,9 @@
   .glyph{font-family:var(--ui-font-script);font-size:22px;line-height:1.1}
   .note{color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
   .rows{display:grid;gap:2px;margin:0}
-  .reading-rows{padding-block-end:var(--ui-space-2xs);border-block-end:1px solid var(--ui-color-border)}
+  .reading-rows{display:grid;gap:var(--ui-space-2xs);padding-block-end:var(--ui-space-2xs);border-block-end:1px solid var(--ui-color-border)}
+  .reading-group{display:grid;gap:1px}
+  .reading-head{font-weight:600;color:var(--ui-color-ink)}
   .row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
   dt{color:var(--ui-color-ink-muted);white-space:nowrap}
   dd{margin:0;color:var(--ui-color-ink);overflow-wrap:anywhere}
