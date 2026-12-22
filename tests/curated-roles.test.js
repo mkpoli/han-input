@@ -60,7 +60,7 @@ describe('curated component analyses', () => {
       expect(semantic).not.toBe(phonetic)
       expect(char).not.toBe(phonetic)
       expect(char).not.toBe(semantic)
-      expect(language).toBe('vi')
+      expect(['vi', 'cmn']).toContain(language)
       expect(readings.trim()).not.toBe('')
     }
   })
@@ -88,6 +88,26 @@ describe('curated component analyses', () => {
     expect(grouped.series.map(g => [g.part, g.count])).toEqual([['堯', 1], ['𡗉', 2]])
   })
 
+  test('reclassify simplified 寧-series characters from 宁 to 寧 while keeping classical 宁 (*zhù*) separate', () => {
+    const sample = [
+      ['貯','貝','宁','makemeahanzi','⿰貝宁','cmn','zhù'],
+      ['苧','艹','宁','makemeahanzi','⿱艹宁','cmn','níng zhù'],
+      ['柠','木','宁','makemeahanzi','⿰木宁','cmn','níng'],
+      ['狞','犭','宁','makemeahanzi','⿰犭宁','cmn','níng'],
+      ['咛','口','宁','makemeahanzi','⿰口宁','cmn','níng'],
+      ['拧','扌','宁','makemeahanzi','⿰扌宁','cmn','níng'],
+      ['聍','耳','宁','makemeahanzi','⿰耳宁','cmn','níng'],
+      ['𰣩','疒','宁','kMandarin','⿸疒宁','cmn','níng'],
+    ]
+    const rows = unicodeCandidates(withCuratedRoles(sample), [])
+    const ning = roleGroups(rows, [{role:'phonetic', part:'寧'}], 'all', {byCharacter:true})
+    const ningChars = ning.series.flatMap(g => g.buckets.flatMap(b => [...b.members.keys()]))
+    expect(ningChars).toEqual(expect.arrayContaining(['柠','狞','咛','拧','聍','𪥰','𮫂','𬲲','𰚔','𫛢','𬬾','𰣩']))
+    const zhu = roleGroups(rows, [{role:'phonetic', part:'宁'}], 'all', {byCharacter:true})
+    const zhuChars = zhu.series.flatMap(g => g.buckets.flatMap(b => [...b.members.keys()])).sort()
+    expect(zhuChars).toEqual(['苧', '貯'])
+  })
+
   test('give the card an inferred analysis', () => {
     const composition = unicodeComposition(curatedCardRoles('𲵗') ?? [])
     expect(composition?.evidence).toBe(CURATED)
@@ -95,11 +115,18 @@ describe('curated component analyses', () => {
     const tsuji = unicodeComposition(curatedCardRoles('辻') ?? [])
     expect(tsuji?.evidence).toBe(CURATED)
     expect(tsuji?.ids).toBe('⿺辶十')
-    expect(tsuji?.parts.map(p => [p.part, p.role, p.inferred])).toEqual([['十','semantic',true],['邁','phonetic',true]])
+    expect(tsuji?.parts.map(p => [p.part, p.role, p.inferred])).toEqual([['邁','phonetic',true],['十','semantic',true]])
     const nhieu = unicodeComposition(curatedCardRoles('𡗉') ?? [])
     expect(nhieu?.evidence).toBe(CURATED)
     expect(nhieu?.ids).toBe('⿺堯多')
     expect(nhieu?.parts.map(p => [p.part, p.role, p.inferred])).toEqual([['堯','phonetic',true],['多','semantic',true]])
+    // Reclassified simplified 寧-series characters preserve graphical IDS order when 宁 is first.
+    const ningMao = unicodeComposition(curatedCardRoles('𰚔') ?? [])
+    expect(ningMao?.parts.map(p => [p.part, p.role])).toEqual([['寧','phonetic'],['毛','semantic']])
+    const ningNiao = unicodeComposition(curatedCardRoles('𫛢') ?? [])
+    expect(ningNiao?.parts.map(p => [p.part, p.role])).toEqual([['寧','phonetic'],['鸟','semantic']])
+    const ningMu = unicodeComposition(curatedCardRoles('柠') ?? [])
+    expect(ningMu?.parts.map(p => [p.part, p.role])).toEqual([['木','semantic'],['寧','phonetic']])
     expect(curatedCardRoles('海')).toBeUndefined()
   })
 })
