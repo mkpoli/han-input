@@ -2,13 +2,22 @@ import { describe, expect, test } from 'bun:test'
 import {
   FINAL_TABLE,
   INITIAL_TABLE,
+  SCHEMES,
   TONE_TABLE,
   bouyeiToIpa,
+  convertBetween,
   convertBouyeiToZhuang,
+  convertOldZhuangToZhuang,
   convertText,
   convertZhuangToBouyei,
+  convertZhuangToOldZhuang,
+  oldZhuangToIpa,
   parseBouyeiSyllable,
+  parseIpaSyllable,
+  parseOldZhuangSyllable,
+  parseTayNungSyllable,
   parseZhuangSyllable,
+  tayNungToIpa,
   traditionReadingIpa,
   zhuangToIpa,
 } from '../src/bouyei-zhuang.js'
@@ -269,10 +278,195 @@ describe('Standard Zhuang and Bouyei orthography to IPA', () => {
   test('dispatches by tradition or doculect code and returns null for other traditions', () => {
     expect(traditionReadingIpa('zhuang', 'loengx')).toBe('loŋ˦˨')
     expect(traditionReadingIpa('za', 'loengz')).toBe('loŋ˧˩')
+    expect(traditionReadingIpa('old-zhuang', 'lɵŋч')).toBe('loŋ˦˨')
+    expect(traditionReadingIpa('zhuang', 'mɯŋƨ')).toBe('mɯŋ˧˩')
     expect(traditionReadingIpa('bouyei', 'anl')).toBe('ʔan˨˦')
     expect(traditionReadingIpa('pcc', 'anz')).toBe('ʔan˩˩')
     expect(traditionReadingIpa('布依語', 'hanx')).toBe('xan˧˩')
+    expect(traditionReadingIpa('tay-nung', 'slam')).toBe('ɬaːm˧')
+    expect(traditionReadingIpa('tyz', 'mạ')).toBe('maː˧˨ˀ')
     expect(traditionReadingIpa('nom', 'lòng')).toBeNull()
     expect(traditionReadingIpa('ja-kun', 'masa')).toBeNull()
+  })
+})
+
+describe('Old Zhuang (1957 / Bouyei–Zhuang Alliance) conversion', () => {
+  test('parses Old Zhuang initials, special vowels, and tone letters including ɜ/ǝ aliases', () => {
+    expect(parseOldZhuangSyllable('ƌəm')).toMatchObject({ initial: 'ƌ', final: 'əm', tone: 1, checked: false })
+    expect(parseOldZhuangSyllable('ƃɯn')).toMatchObject({ initial: 'ƃ', final: 'ɯn', tone: 1, checked: false })
+    expect(parseOldZhuangSyllable('ŋɵnƨ')).toMatchObject({ initial: 'ŋ', final: 'ɵn', tone: 2, checked: false })
+    expect(parseOldZhuangSyllable('hɯnз')).toMatchObject({ initial: 'h', final: 'ɯn', tone: 3, checked: false })
+    expect(parseOldZhuangSyllable('hɯnɜ')).toMatchObject({ initial: 'h', final: 'ɯn', tone: 3, checked: false })
+    expect(parseOldZhuangSyllable('rǝmч')).toMatchObject({ initial: 'r', final: 'əm', tone: 4, checked: false })
+    expect(parseOldZhuangSyllable('gvaƽ')).toMatchObject({ initial: 'gv', final: 'a', tone: 5, checked: false })
+    expect(parseOldZhuangSyllable('daƅ')).toMatchObject({ initial: 'd', final: 'a', tone: 6, checked: false })
+    expect(parseOldZhuangSyllable('dəp')).toMatchObject({ initial: 'd', final: 'əb', tone: 7, checked: true })
+    expect(parseOldZhuangSyllable('dəb')).toMatchObject({ initial: 'd', final: 'əb', tone: 8, checked: true })
+    expect(parseOldZhuangSyllable('ndaem')).toBeNull()
+  })
+
+  test('converts attested 1957 Old Zhuang sentences and words accurately to 1982 New Zhuang and Bouyei', () => {
+    // 6-tone mnemonic
+    expect(convertOldZhuangToZhuang('Son mɯŋƨ hɯnз maч gvaƽ daƅ').text)
+      .toBe('Son mwngz hwnj max gvaq dah')
+    expect(convertZhuangToOldZhuang('Son mwngz hwnj max gvaq dah').text)
+      .toBe('Son mɯŋƨ hɯnз maч gvaƽ daƅ')
+
+    // Special diphthong mappings: əi <-> ae, əɯ <-> aw
+    expect(convertOldZhuangToZhuang('Səɯcueŋƅ bəi bəu bəɯ ƌəm rəmч ranƨ ləbbənƨ').text)
+      .toBe('Sawcuengh bae baeu baw ndaem raemx ranz laebbaenz')
+    expect(convertZhuangToOldZhuang('Sawcuengh bae baeu baw ndaem raemx ranz laebbaenz').text)
+      .toBe('Səɯcueŋƅ bəi bəu bəɯ ƌəm rəmч ranƨ ləbbənƨ')
+
+    // UDHR Article 1 excerpt
+    expect(convertOldZhuangToZhuang('Bouч bouч ma dəŋƨ laзƃɯn couƅ miƨ cɯyouƨ, biŋƨdəŋз').text)
+      .toBe('Boux boux ma daengz lajmbwn couh miz cwyouz, bingzdaengj')
+
+    // Old Zhuang <-> Bouyei
+    expect(convertBetween('Səɯcueŋƅ ƌəm rəmч ranƨ mɯŋƨ', 'old-zhuang', 'bouyei').text)
+      .toBe('Saelxuangh ndaml ramx raanz mengz')
+    expect(convertBetween('Saelxuangh ndaml ramx raanz mengz', 'bouyei', 'old-zhuang').text)
+      .toBe('Səɯcueŋƅ ƌəm rəmч ranƨ mɯŋƨ')
+  })
+
+  test('exhaustive round-trip between 1957 Old Zhuang and 1982 New Zhuang', () => {
+    const initials = ['b', 'mb', 'm', 'f', 'v', 'd', 'nd', 'n', 's', 'l', 'g', 'gv', 'ng', 'ngv', 'h', 'r', 'c', 'gy', 'ny', 'y', 'by', 'my', '']
+    const openFinals = ['a', 'o', 'e', 'i', 'u', 'w', 'ai', 'ae', 'ei', 'oi', 'ui', 'wi', 'au', 'aeu', 'eu', 'iu', 'ou', 'aw', 'am', 'aem', 'om', 'oem', 'em', 'iem', 'im', 'uem', 'um', 'wen', 'wn', 'wng']
+    const checkedFinals = ['ap', 'aep', 'op', 'oep', 'ep', 'iep', 'ip', 'uep', 'up', 'at', 'aet', 'wet', 'wt', 'ak', 'aek', 'ok', 'oek', 'ek', 'iek', 'ik', 'uek', 'uk', 'wk', 'ab', 'aeb', 'ad', 'aed', 'ag', 'aeg', 'wg']
+
+    for (const ini of initials) {
+      for (const fin of openFinals) {
+        for (const tone of ['', 'z', 'j', 'x', 'q', 'h']) {
+          const z = ini + fin + tone
+          const o = convertZhuangToOldZhuang(z)
+          expect(o.flagged, z).toBe(0)
+          const back = convertOldZhuangToZhuang(o.text)
+          expect(back.flagged, `${z} -> ${o.text}`).toBe(0)
+          expect(back.text, `${z} -> ${o.text}`).toBe(z)
+        }
+      }
+      for (const fin of checkedFinals) {
+        const z = ini + fin
+        const o = convertZhuangToOldZhuang(z)
+        expect(o.flagged, z).toBe(0)
+        const back = convertOldZhuangToZhuang(o.text)
+        expect(back.flagged, `${z} -> ${o.text}`).toBe(0)
+        expect(back.text, `${z} -> ${o.text}`).toBe(z)
+      }
+    }
+  })
+
+  test('transcribes Old Zhuang to identical Wuming IPA as New Zhuang', () => {
+    expect(oldZhuangToIpa('mɯŋƨ')).toBe('mɯŋ˧˩')
+    expect(oldZhuangToIpa('ƌəm')).toBe('ɗam˨˦')
+    expect(oldZhuangToIpa('hɯnз')).toBe('hɯn˥')
+    expect(oldZhuangToIpa('gvaƽ')).toBe('kʷaː˧˥')
+    expect(oldZhuangToIpa('daƅ')).toBe('taː˧')
+    expect(convertBetween('Səɯcueŋƅ', 'old-zhuang', 'ipa').text).toBe('θaɯ˨˦ ɕuːŋ˧')
+  })
+})
+
+describe('Tày–Nùng Quốc ngữ (1961) parsing, IPA, and multi-way conversion', () => {
+  test('parses 1961 Tày–Nùng syllables across all 6 smooth and 2 checked tones', () => {
+    expect(parseTayNungSyllable('ma')).toMatchObject({ initial: 'm', final: 'a', tone: 1, checked: false })
+    expect(parseTayNungSyllable('mà')).toMatchObject({ initial: 'm', final: 'a', tone: 2, checked: false })
+    expect(parseTayNungSyllable('hả')).toMatchObject({ initial: 'h', final: 'a', tone: 3, checked: false })
+    expect(parseTayNungSyllable('mạ')).toMatchObject({ initial: 'm', final: 'a', tone: 4, checked: false })
+    expect(parseTayNungSyllable('slí')).toMatchObject({ initial: 'sl', final: 'i', tone: 5, checked: false })
+    expect(parseTayNungSyllable('ta\u0331')).toMatchObject({ initial: 't', final: 'a', tone: 6, checked: false })
+    // Checked tone 7: both 1961 unmarked and modern acute-marked
+    expect(parseTayNungSyllable('pac')).toMatchObject({ initial: 'p', final: 'ac', tone: 7, checked: true })
+    expect(parseTayNungSyllable('pác')).toMatchObject({ initial: 'p', final: 'ac', tone: 7, checked: true })
+    expect(parseTayNungSyllable('bjoóc')).toMatchObject({ initial: 'bj', final: 'ooc', tone: 7, checked: true })
+    expect(parseTayNungSyllable('mjạc')).toMatchObject({ initial: 'mj', final: 'ac', tone: 8, checked: true })
+    // Vietnamese loanword tone (tilde) & initial (g, tr)
+    expect(parseTayNungSyllable('mã')).toMatchObject({ loanwordTone: true })
+    expect(parseTayNungSyllable('gương')).toMatchObject({ initial: 'g', loanwordInitial: true })
+  })
+
+  test('transcribes Tày–Nùng syllables into IPA accurately', () => {
+    expect(tayNungToIpa('ma')).toBe('maː˧')
+    expect(tayNungToIpa('mà')).toBe('maː˧˨')
+    expect(tayNungToIpa('hả')).toBe('haː˨˩˧')
+    expect(tayNungToIpa('mạ')).toBe('maː˧˨ˀ')
+    expect(tayNungToIpa('slí')).toBe('ɬiː˧˥')
+    expect(tayNungToIpa('ta\u0331')).toBe('taː˩')
+    expect(tayNungToIpa('slam')).toBe('ɬaːm˧')
+    expect(tayNungToIpa('pja')).toBe('pʲaː˧')
+    expect(tayNungToIpa('phja')).toBe('pʰʲaː˧')
+    expect(tayNungToIpa('bjoóc')).toBe('ɓʲɔːk̚˧˥')
+    expect(tayNungToIpa('nặm')).toBe('nam˧˨ˀ')
+    expect(tayNungToIpa('bươn')).toBe('ɓɯən˧')
+    expect(tayNungToIpa('gương')).toBeNull() // Vietnamese loanword initial
+  })
+
+  test('converts regular Tày–Nùng <-> New Zhuang, Old Zhuang, and Bouyei with honest caveats and flags', () => {
+    expect(convertBetween('ma mà hả mạ ta\u0331 pja pi nhả nặm cáy bươn rườn', 'tay-nung', 'zhuang').text)
+      .toBe('ma maz haj max dah bya bi nyaj naemx gaeq mbwen rwenz')
+    expect(convertBetween('ma mà hả mạ ta\u0331 pja pi nhả', 'tay-nung', 'old-zhuang').text)
+      .toBe('ma maƨ haз maч daƅ bya bi nyaз')
+    expect(convertBetween('ma mà hả mạ ta\u0331 pja pi nhả', 'tay-nung', 'bouyei').text)
+      .toBe('mal maz hac max dah byal bil nyac')
+
+    // sl / x -> s with caveat; reverse s -> sl with alternative x
+    const slRes = convertBetween('slam slí', 'tay-nung', 'zhuang')
+    expect(slRes.text).toBe('sam siq')
+    expect(slRes.caveats).toBe(2)
+    expect(slRes.issues[0].reasons).toContain('taynung-s-split')
+
+    const sRev = convertBetween('sam', 'zhuang', 'tay-nung')
+    expect(sRev.text).toBe('slam')
+    expect(sRev.issues[0].alternative).toBe('xam')
+
+    // Front-vowel spelling rules: g -> k before i/e/ê, c otherwise; gv -> qu; ng -> ngh before i/e/ê
+    expect(convertBetween('ga gi gvaq ngaz ngi', 'zhuang', 'tay-nung').text)
+      .toBe('ca ki quá ngà nghi')
+
+    // Tày-Nùng-only initials (ph, th, kh, bj, phj) and finals (ơ, â-) are flagged rather than guessed
+    const flagged = convertBetween('phja tha khao bjoóc bân nớ', 'tay-nung', 'zhuang')
+    expect(flagged.flagged).toBe(6)
+    expect(flagged.converted).toBe(0)
+    expect(flagged.issues.some(i => i.syllable === 'phja' && i.reasons.includes('taynung-only-initial'))).toBe(true)
+    expect(flagged.issues.some(i => i.syllable === 'nớ' && i.reasons.includes('taynung-only-final'))).toBe(true)
+
+    // Zhuang-only initials (gy, ngv) are flagged when targeting Tày-Nùng
+    const zOnly = convertBetween('gyang ngvaeng', 'zhuang', 'tay-nung')
+    expect(zOnly.flagged).toBe(2)
+    expect(zOnly.issues.every(i => i.reasons.includes('zhuang-only-initial'))).toBe(true)
+
+    // Direct Bouyei <-> Tày-Nùng shared diphthongs (ie/ue/ea/eam/eang/eab <-> ia/ua/ưa/ươm/ương/ươp)
+    expect(convertBetween('mìa tua mừa mường ngườm', 'tay-nung', 'bouyei').text)
+      .toBe('miez duel meaz meangz ngeamz')
+    expect(convertBetween('miez duel meaz meangz ngeamz', 'bouyei', 'tay-nung').text)
+      .toBe('mìa tua mừa mường ngườm')
+  })
+})
+
+describe('IPA multi-way conversion', () => {
+  test('converts orthographies to IPA running text and back from IPA (Chao letters and digits)', () => {
+    const zIpa = convertBetween('Son mwngz hwnj max gvaq dah', 'zhuang', 'ipa')
+    expect(zIpa.text).toBe('θoːn˨˦ mɯŋ˧˩ hɯn˥ maː˦˨ kʷaː˧˥ taː˧')
+    expect(zIpa.flagged).toBe(0)
+
+    // Round-trip IPA -> New Zhuang, Old Zhuang, Bouyei
+    expect(convertBetween(zIpa.text, 'ipa', 'zhuang').text).toBe('son mwngz hwnj max gvaq dah')
+    expect(convertBetween(zIpa.text, 'ipa', 'old-zhuang').text).toBe('son mɯŋƨ hɯnз maч gvaƽ daƅ')
+    expect(convertBetween(zIpa.text, 'ipa', 'bouyei').text).toBe('soonl mengz henc max gvas dah')
+
+    // Numeric Chao tone digits and brackets accepted
+    expect(parseIpaSyllable('[θoːn24]', 'zhuang')).toMatchObject({ initial: 's', final: 'on', tone: 1 })
+    expect(convertBetween('[ɗam24] [ɣam42]', 'ipa', 'zhuang').text).toBe('[ndaem] [raemx]')
+
+    // Bouyei IPA -> Bouyei & Zhuang
+    const bIpa = convertBetween('ndaml ramx raanz mengz', 'bouyei', 'ipa')
+    expect(bIpa.text).toBe('ɗam˨˦ zam˧˩ zaːn˩˩ mɯŋ˩˩')
+    expect(convertBetween(bIpa.text, 'ipa', 'bouyei').text).toBe('ndaml ramx raanz mengz')
+
+    // Tày-Nùng IPA -> Tày-Nùng
+    const tIpa = convertBetween('slam pja nhả nặm ta\u0331', 'tay-nung', 'ipa')
+    expect(tIpa.text).toBe('ɬaːm˧ pʲaː˧ ɲaː˨˩˧ nam˧˨ˀ taː˩')
+    expect(convertBetween(tIpa.text, 'ipa', 'tay-nung').text).toBe('slam pja nhả nặm ta\u0331')
+
+    expect(SCHEMES.map(s => s.id)).toEqual(['old-zhuang', 'bouyei', 'zhuang', 'tay-nung', 'ipa'])
   })
 })
