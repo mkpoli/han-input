@@ -8,6 +8,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { indexReadings } from '../lib/series.js'
   import { compareForms, filterForms, formFilters, formQuery } from '../lib/bouyei-forms.js'
+  import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
   import Pager from '../ui/Pager.svelte'
 
   let forms = $state.raw(/** @type {ReturnType<typeof compareForms> | null} */ (null))
@@ -69,6 +70,7 @@
     <details class="ui-hint">
       <summary>{t('traditions.source')}</summary>
       <p>{t('series.formsNote')}</p>
+      <p>{t('series.ipaNote')}</p>
       <a href="https://zi.tools/?secondary=character_set&amp;set=G%E5%B8%83%E4%BE%9D">字統網 · G布依</a> · <a href={RCC_ORIGIN}>{t('rcc.name')}</a>
     </details>
   </div>
@@ -95,6 +97,7 @@
       {#each visible as row (row.form)}
         <tbody>
           {#each row.matches as match,i}
+            {@const ipa = traditionReadingIpa('bouyei', match.code)}
             <tr>
               {#if i === 0}
                 <th scope="rowgroup" rowspan={row.matches.length}>
@@ -106,7 +109,7 @@
                   {/each}
                 </th>
               {/if}
-              <td lang="pcc">{match.code}</td>
+              <td><span lang="pcc">{match.code}</span>{#if ipa} <span class="tradition-ipa" lang="und-fonipa">[{ipa}]</span>{/if}</td>
               <td>
                 {#each match.parts as part}
                   <a class="part" lang="und-Hani" href={link('series',{q:route.q,c:part,p:page})}
@@ -134,6 +137,7 @@
   thead{font-size:var(--ui-text-sm);word-break:keep-all}
   tbody{border-top:1px solid var(--ui-color-border)}
   .form,.part{font:1.4rem var(--ui-font-script)}
+  .tradition-ipa{font-family:var(--ui-font-sans);font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .part{display:inline-grid;place-items:center;min-width:2rem;min-height:2rem}
   a[aria-current=true]{color:var(--ui-color-accent-ink);text-decoration-thickness:3px}
   .record{display:inline-block;margin-inline-start:var(--ui-space-xs);font-size:var(--ui-text-sm)}
