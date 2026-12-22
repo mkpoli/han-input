@@ -385,6 +385,54 @@ export function mergeDrafts(existing, incoming, overwrite = false) {
   return { drafts, added, replaced, unchanged, conflicts, conflicting }
 }
 
+/** Split a draft batch (and any matching per-id overwrite map) into serialized JSON
+ * payloads that stay within `maxBytes` (default 1.5 MiB, well below the 2 MiB API cap).
+ * @param {Reading[]} drafts
+ * @param {boolean | ReadonlyMap<string, Reading>} [overwrite]
+ * @param {number} [maxBytes]
+ * @returns {Array<{ drafts: Reading[], overwrite: boolean | Record<string, Reading> }>}
+ */
+export function chunkDraftBatch(drafts, overwrite = false, maxBytes = 1536 * 1024) {
+  const clean = drafts.map(draftOf)
+  if (!clean.length) return []
+  const isMap = overwrite instanceof Map
+  const overwriteFlag = typeof overwrite === 'boolean' ? overwrite : false
+  /** @type {Array<{ drafts: Reading[], overwrite: boolean | Record<string, Reading> }>} */
+  const chunks = []
+  /** @type {Reading[]} */
+  let batch = []
+  /** @type {Record<string, Reading>} */
+  let mapSlice = {}
+  /** @param {Reading[]} list @param {Record<string, Reading>} slice */
+  const sizeOf = (list, slice) => utf8.encode(JSON.stringify({
+    drafts: list,
+    overwrite: isMap ? slice : overwriteFlag,
+  })).length
+
+  for (const row of clean) {
+    const nextBatch = [...batch, row]
+    const nextSlice = isMap ? { ...mapSlice } : mapSlice
+    if (isMap) {
+      const expected = overwrite.get(row.id)
+      if (expected) nextSlice[row.id] = draftOf(expected)
+    }
+    if (batch.length && sizeOf(nextBatch, nextSlice) > maxBytes) {
+      chunks.push({ drafts: batch, overwrite: isMap ? mapSlice : overwriteFlag })
+      batch = [row]
+      mapSlice = {}
+      if (isMap) {
+        const expected = overwrite.get(row.id)
+        if (expected) mapSlice[row.id] = draftOf(expected)
+      }
+    } else {
+      batch = nextBatch
+      mapSlice = nextSlice
+    }
+  }
+  if (batch.length) chunks.push({ drafts: batch, overwrite: isMap ? mapSlice : overwriteFlag })
+  return chunks
+}
+
 /** @param {Reading} row */
 export function proposalUrl(row) {
   const url = new URL('https://github.com/mkpoli/han-input/issues/new')

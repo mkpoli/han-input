@@ -6,7 +6,7 @@
   import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
   import { exportDrafts, mergeDrafts, readDraftFiles, searchHun, sharedDraft } from '../lib/hun.js'
-  import { account, signInHref } from '../lib/account.svelte.js'
+  import { account, loadAccount, signInHref } from '../lib/account.svelte.js'
   import { editHun, hun, hunIndex, importDrafts, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
@@ -147,7 +147,7 @@
   }
 </script>
 
-<svelte:window onstorage={() => { if (!account.person) void refreshDrafts({ force: true }) }} onfocus={() => { if (account.person) void refreshDrafts({ force: true }) }} onhashchange={readLink} />
+<svelte:window onstorage={() => { if (!account.person) void refreshDrafts({ force: true }) }} onfocus={() => { void loadAccount({ force: true }).then(() => { if (account.person) void refreshDrafts({ force: true }) }) }} onhashchange={readLink} />
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
     <div class="controls">

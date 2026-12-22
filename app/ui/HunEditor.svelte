@@ -12,6 +12,7 @@
   import { hun, updateDraft } from '../lib/hun.svelte.js'
   let busy = $state(false)
   let error = $state('')
+  let generatedId = ''
 
   /** @type {{ row: import('../lib/hun.js').DisplayRow, saved: (char: string, draft: boolean) => void }} */
   let { row, saved } = $props()
@@ -49,7 +50,8 @@
     event.preventDefault()
     if (published) return
     const form = new FormData(/** @type {HTMLFormElement} */ (event.currentTarget))
-    const draft = { ...draftOf(row), base, id: row.id || 'local-' + crypto.getRandomValues(new Uint32Array(4)).join('-') }
+    const id = row.id || (generatedId ||= 'local-' + crypto.getRandomValues(new Uint32Array(4)).join('-'))
+    const draft = { ...draftOf(row), base, id }
     for (const key of fields) draft[key] = String(form.get(key) ?? '').trim()
     invalid = !validDraft(draft)
     if (invalid || busy) return
