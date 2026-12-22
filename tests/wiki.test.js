@@ -3,7 +3,7 @@ import { pdfLimit } from '../src/wiki.js'
 import { Database } from 'bun:sqlite'
 import { expect, test } from 'bun:test'
 import { Wiki, content, currentQuery, historyQuery, schema, validTopic, wikiRequest } from '../worker/wiki.js'
-import { currentHeads, mergeHistory, dialectKey, mergeId } from '../src/wiki.js'
+import { currentHeads, mergeHistory, dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
 import { identifyRows } from '../scripts/sources/charsets-dialect.mjs'
 import { groupDialects, withUsages } from '../app/lib/dialects.js'
 import { indexHun, parseDrafts, readingForEdit, sameDraft } from '../app/lib/hun.js'
@@ -363,4 +363,28 @@ test('the index page publishes a merge decision under its pair id', async () => 
   expect((await post({id:mergeId('龙','龍'), base:0, action:'publish', data:rule})).status).toBe(200)
   expect((await post({id:mergeId('龙','龍'), base:1, action:'publish', data:{...rule, merge:false}})).status).toBe(200)
   expect((await post({id:'merge-x', base:0, action:'publish', data:rule})).status).toBe(400)
+})
+
+test('phonetic hierarchy decisions are stored only as single-character pairs on the index page', () => {
+  const rule = {kind:'hierarchy', part:'亭', parent:'丁', link:true, source:'NGWU YOH, Matrix #zh, 2026-12-22'}
+  const id = hierarchyId('亭','丁')
+  expect(content('page:/phonetics',id,rule)).toEqual({...rule, note:undefined})
+  expect(content('page:/phonetics',id,{...rule, note:'  2nd-level phonetic  '})?.note).toBe('2nd-level phonetic')
+  expect(content('page:/series',id,rule)).toBeNull()
+  expect(content('page:/phonetics',hierarchyId('丁','亭'),rule)).toBeNull()
+  expect(content('page:/phonetics',id,{...rule, source:'  '})?.source).toBe('')
+  for (const patch of [{parent:'亭'},{part:'亭亭'},{parent:'a'},{link:'yes'},{source:7},{note:7}]) {
+    expect(content('page:/phonetics',id,{...rule,...patch})).toBeNull()
+  }
+})
+
+test('the index page publishes a hierarchy decision under its pair id', async () => {
+  const { room } = setup({}, 'page:/phonetics')
+  const rule = {kind:'hierarchy', part:'亭', parent:'丁', link:true, source:'Test'}
+  const post = body => room.fetch(new Request('https://example.org/api/wiki?topic=page:/phonetics', {
+    method:'POST', body:JSON.stringify(body), headers:{'x-actor':'visitor'},
+  }))
+  expect((await post({id:hierarchyId('亭','丁'), base:0, action:'publish', data:rule})).status).toBe(200)
+  expect((await post({id:hierarchyId('亭','丁'), base:1, action:'publish', data:{...rule, link:false}})).status).toBe(200)
+  expect((await post({id:'hierarchy-x', base:0, action:'publish', data:rule})).status).toBe(400)
 })

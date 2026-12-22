@@ -6,7 +6,7 @@ import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
-import { dialectKey, mergeId } from '../src/wiki.js'
+import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
 import { isHan } from '../src/fold.js'
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
@@ -143,7 +143,7 @@ const text = (value, max, optional = false) => typeof value === 'string' && valu
 
 /** Only store public editable fields. @param {string} topic @param {string} id @param {Content} data @returns {Content | null} */
 export function content(topic, id, data) {
-  if (!data || !text(data.source, 500, data.kind === 'post' || data.kind === 'merge')) return null
+  if (!data || !text(data.source, 500, data.kind === 'post' || data.kind === 'merge' || data.kind === 'hierarchy')) return null
   const source = data.source.trim()
   if (data.kind === 'dialect' && topic === 'page:/dialects' && (originals.has(id) || (id.startsWith('new-') && uuid.test(id.slice(4))))) {
     const { key, sets, readings, def, note } = data
@@ -169,6 +169,13 @@ export function content(topic, id, data) {
       || !isHan(part) || !isHan(head) || part === head || id !== mergeId(part, head) || typeof merge !== 'boolean'
       || (note !== undefined && !text(note, 300, true))) return null
     return { kind: 'merge', part, head, merge, source, note: note?.trim() || undefined }
+  }
+  if (data.kind === 'hierarchy' && topic === 'page:/phonetics') {
+    const { part, parent, link, note } = data
+    if (source.length > 300 || typeof part !== 'string' || typeof parent !== 'string' || [...part].length !== 1 || [...parent].length !== 1
+      || !isHan(part) || !isHan(parent) || part === parent || id !== hierarchyId(part, parent) || typeof link !== 'boolean'
+      || (note !== undefined && !text(note, 300, true))) return null
+    return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
     if (data.original !== undefined && !text(data.original, 3000, true)) return null
@@ -238,7 +245,7 @@ export class Wiki {
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
   change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
-    if (!text(id, 110) || !/^(post|new|row|hun|merge)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
     const prior = this.head(id)
     const review = action === 'accept' || action === 'dismiss'

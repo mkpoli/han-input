@@ -1,13 +1,13 @@
-import { isTableInference } from './series.js'
 import { roleGroups } from './roles.js'
 import { seriesHead } from './merged-phonetics.js'
+import { applyHierarchyRules, buildBaseHierarchy } from './phonetic-hierarchy.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
-/** @typedef {{first:string, second:string, inferred:boolean, sourceId:string|number, count:number}} SeriesLink */
+/** @typedef {{first:string, second:string, inferred:boolean, sourceId:string|number, count:number, community?:boolean, source?:string, note?:string}} SeriesLink */
 
 /** Look up the second-level phonetic component's own analysis across scripts
- * (second -> first, e.g. 蓮 -> 連), then count only series members in the
- * selected view. Never traverse recursively.
+ * (second -> first, e.g. 蓮 -> 連), apply community hierarchy rules, then count
+ * series members in the selected view. Never traverse recursively.
  * @param {Entry[]} source
  * @param {Entry[]} entries
  * @param {import('./series.js').Filters} filters
@@ -15,19 +15,15 @@ import { seriesHead } from './merged-phonetics.js'
 export function seriesLinks(source, entries, filters) {
   const focus = filters.phonetic
   if (!focus) return []
-  /** @type {Map<string,Map<string,{inferred:boolean,sourceId:string|number}>>} */
+  const allEdges = applyHierarchyRules(buildBaseHierarchy(source, filters.excludeTableInferences))
+  /** @type {Map<string,Map<string,import('./phonetic-hierarchy.js').HierarchyEdge>>} */
   const edges = new Map()
-  for (const {id,mappedChar,composition} of source) {
-    const second = seriesHead(mappedChar)
-    if (!second || !composition) continue
-    if (filters.excludeTableInferences && isTableInference(composition)) continue
-    for (const {role,part,inferred} of composition.parts) {
-      const first = seriesHead(part)
-      if (role !== 'phonetic' || !first || second === first || (second !== focus && first !== focus)) continue
-      let targets = edges.get(second)
-      if (!targets) edges.set(second, targets = new Map())
-      const prior = targets.get(first)
-      if (!prior || (prior.inferred && !inferred)) targets.set(first, {inferred,sourceId:id})
+  for (const [second, targets] of allEdges) {
+    for (const [first, analysis] of targets) {
+      if (second !== focus && first !== focus) continue
+      let filtered = edges.get(second)
+      if (!filtered) edges.set(second, filtered = new Map())
+      filtered.set(first, analysis)
     }
   }
   if (!edges.size) return []
@@ -36,9 +32,15 @@ export function seriesLinks(source, entries, filters) {
   const clues = [{role:'phonetic',part:''}]
   if (filters.semantic) clues.push({role:'semantic',part:filters.semantic})
   const {series} = roleGroups(candidates,clues,filters.evidence,{...filters,byCharacter:true})
+  /** @type {Map<string, number>} */
+  const counts = new Map(series.map(({part, count}) => [part, count]))
   const links = []
-  for (const {part:second,count} of series) {
-    for (const [first,analysis] of edges.get(second) ?? []) links.push({first,second,...analysis,count})
+  for (const [second, targets] of edges) {
+    const count = counts.get(second) ?? 0
+    for (const [first, analysis] of targets) {
+      if (!count && !analysis.community) continue
+      links.push({first, second, ...analysis, count})
+    }
   }
   return links.sort((a,b) => Number(b.second === focus) - Number(a.second === focus) || Number(a.inferred) - Number(b.inferred)
     || b.count - a.count || a.second.localeCompare(b.second,'zh-Hant') || a.first.localeCompare(b.first,'zh-Hant'))
@@ -79,16 +81,11 @@ export function seriesDescendants(source, filters) {
   if (!focus) return levels
   levels.set(focus, 1)
   if (filters.levels <= 1) return levels
+  const edges = applyHierarchyRules(buildBaseHierarchy(source, filters.excludeTableInferences))
   /** @type {Map<string, Set<string>>} */
   const children = new Map()
-  for (const {mappedChar, composition} of source) {
-    const child = seriesHead(mappedChar)
-    if (!child || !composition) continue
-    if (filters.excludeTableInferences && isTableInference(composition)) continue
-    for (const {role, part} of composition.parts) {
-      if (role !== 'phonetic') continue
-      const parent = seriesHead(part)
-      if (!parent || parent === child) continue
+  for (const [child, parents] of edges) {
+    for (const parent of parents.keys()) {
       let next = children.get(parent)
       if (!next) children.set(parent, next = new Set())
       next.add(child)

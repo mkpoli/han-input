@@ -4,7 +4,7 @@
   import { choose, showRecord } from '../lib/ui.svelte.js'
   import { loadHanVariants, loadMethods, loadVariants } from '../lib/data.js'
   import { SeriesSource } from '../lib/series-source.svelte.js'
-  import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
+  import { followRules, hierarchyRules, mergeRules } from '../lib/merge-rules.svelte.js'
   import { characterVariants } from '../../src/variants.js'
   import { seriesDescendants, seriesVariantLinks } from '../lib/series-links.js'
   import { rccEntryToProposal } from '../lib/rcc-data.js'
@@ -16,9 +16,12 @@
   import NomIpaSelector from '../ui/NomIpaSelector.svelte'
   import SeriesLinks from '../ui/SeriesLinks.svelte'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
+  import PhoneticHierarchyEditor from '../ui/PhoneticHierarchyEditor.svelte'
 
   /** @typedef {import('../lib/series.js').Filters} Filters */
   /** @typedef {import('../lib/roles.js').Entry} Entry */
+  /** @typedef {import('../lib/merge-rules.svelte.js').HierarchyDraft} HierarchyDraft */
+  let hierarchyDraft = $state(/** @type {HierarchyDraft | null} */ (null))
   const filters = $derived((mergeRules(), seriesFilters(route.q)))
   let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
   loadMethods().then(list => { methods = list }).catch(() => {})
@@ -50,7 +53,7 @@
   const loading = $derived(data.loading)
   const source = $derived(data.entries)
   const entries = $derived((mergeRules(), seriesEntries(source, filters, readings)))
-  const phoneticLevels = $derived((mergeRules(), filters.phonetic && filters.levels > 1 ? seriesDescendants(source, filters) : undefined))
+  const phoneticLevels = $derived((mergeRules(), hierarchyRules(), filters.phonetic && filters.levels > 1 ? seriesDescendants(source, filters) : undefined))
   const specialParts = $derived(specialPhonetics(entries, filters))
   let specialLimit = $state(12)
   const visibleSpecial = $derived.by(() => {
@@ -186,11 +189,15 @@
               {depth === 1 ? t('series.levels1') : depth === 2 ? t('series.levels2') : t('series.levels3')}
             </button>
           {/each}
+          <button type="button" class="ui-button" data-size="sm"
+            onclick={() => hierarchyDraft = { part: '', parent: filters.phonetic, link: true, source: '', note: '' }}>＋ {t('phonetics.addSub')}</button>
+          <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
+            onclick={() => hierarchyDraft = { part: filters.phonetic, parent: '', link: true, source: '', note: '' }}>{t('phonetics.setParent')}</button>
         </div>
       </div>
     {/if}
     {#if filters.phonetic && !loading && !rolesLoading}
-      <SeriesLinks {source} {entries} {filters} />
+      <SeriesLinks {source} {entries} {filters} onedit={next => hierarchyDraft = next} />
       {#if variantLinks.length}
         <div class="row" role="group" aria-label={t('series.variantPhonetics')}>
           <span class="ui-label">{t('series.variantPhonetics')}</span>
@@ -243,6 +250,10 @@
     </ComponentSeries>
   {/if}
 </div>
+
+{#if hierarchyDraft}
+  <PhoneticHierarchyEditor draft={hierarchyDraft} {source} excludeTableInferences={filters.excludeTableInferences} close={() => hierarchyDraft = null} />
+{/if}
 
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
