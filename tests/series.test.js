@@ -92,7 +92,7 @@ describe('phonetic series across writing traditions', () => {
     const filters = seriesFilters('zhuang nom shared-chars inferred no-table-inference 聲旁:北 形旁:扌')
     expect(filters.excludeTableInferences).toBe(true)
     expect(seriesFilters(seriesQuery(filters))).toEqual(filters)
-    for (const method of ['sawndip','sawndip-wiktionary','nom-standard','nom-wiktionary']) {
+    for (const method of ['sawndip','sawndip-wiktionary','nom-standard','nom-wiktionary','nom-unihan','jyutping']) {
       const [local] = unicodeCandidates([['𢫣','扌','北',method,'⿰扌北']],[])
       expect(run('all',[local]).count).toBe(1)
       expect(run('all no-table-inference',[local]).count).toBe(0)
@@ -493,4 +493,48 @@ test('files the variant phonetic series requested on 2026-12-18 under their head
     expect(seriesFilters('all 聲旁:'+part).phonetic).toBe(head)
   const ju = unicodeCandidates([['𲈳','門','𱑏','nom-wiktionary','⿵門𱑏','vi','cửa','cửa']],[])
   expect(run('all 聲旁:舉', ju).series.map(group => [group.part, group.count])).toEqual([['舉',1]])
+})
+
+describe('Cantonese phonetic series (yue)', () => {
+  const entries = unicodeCandidates([
+    ['啲','口','的','cns-zhuyin','⿰口的','cmn-Bopo','ㄉㄧ'],
+    ['𠱓','口','危','kCantonese','⿰口危','yue','ngai1'],
+    ['𢳂','扌','畢','jyutping','⿰扌畢','yue','bat1','bat1'],
+  ],[])
+  const tables = {
+    yue:indexReadings([
+      {code:'di1',chars:['啲']},
+      {code:'ngai1',chars:['𠱓']},
+      {code:'bat1',chars:['𢳂']},
+    ]),
+    zhuang:indexReadings([{code:'di',chars:['啲']}]),
+  }
+  const compare = (query, source = entries) => {
+    const filters = seriesFilters(query)
+    const parts = [{role:'phonetic',part:filters.phonetic}]
+    if (filters.semantic) parts.push({role:'semantic',part:filters.semantic})
+    return roleGroups(seriesEntries(source, filters, tables), parts, filters.evidence, {comparison:filters.comparison, traditions:filters.traditions, byCharacter:true})
+  }
+
+  test('round-trips yue queries and compares Cantonese with other traditions', () => {
+    expect(seriesQuery(seriesFilters('yue 聲旁:的'))).toBe('yue phonophore:的')
+    expect(seriesQuery(seriesFilters('zhuang yue shared-chars'))).toBe('zhuang yue shared-chars')
+    expect(compare('yue').count).toBe(3)
+    expect(compare('zhuang yue shared-chars').count).toBe(1)
+    expect(compare('yue no-table-inference').count).toBe(2)
+  })
+
+  test('includes Cantonese catalogue records by tag and doculect aliases', () => {
+    const record = parseRccExport([{
+      id:2026, ids:'⿰口毕', claims:[
+        {kind:'tag', value:'yue'},
+        {kind:'composition', value:'⿰口毕', data:{parts:['口','毕'], roles:['semantic','phonetic']}},
+        {kind:'reading', value:'bat1', data:{doculect:'粵語'}},
+      ],
+    }]).entries[0]
+    const result = compare('yue', [record])
+    expect(result.count).toBe(1)
+    expect(result.series[0].buckets[0].language).toBe('yue')
+    expect([...result.series[0].buckets[0].members.get(2026).values]).toEqual(['bat1'])
+  })
 })

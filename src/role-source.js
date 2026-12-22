@@ -23,13 +23,14 @@ export const explicitRoles = new Set([ROLE_SOURCE.id, WIKTIONARY_ROLES.id])
 // readings cannot identify a Nôm reading.
 export const tables = {
   zhuang: ['sawndip', 'sawndip-wiktionary'],
-  nom: ['nom-standard', 'nom-wiktionary'],
+  nom: ['nom-standard', 'nom-wiktionary', 'nom-unihan'],
   bouyei: ['bouyei'],
+  yue: ['cantonese', 'jyutping'],
 }
-export const languages = { zhuang:'za', nom:'vi', bouyei:'pcc' }
+export const languages = { zhuang:'za', nom:'vi', bouyei:'pcc', yue:'yue' }
 
 // This order also determines which table is cited when several match.
-export const traditions = /** @type {const} */ (['zhuang','nom','bouyei'])
+export const traditions = /** @type {const} */ (['zhuang','nom','bouyei','yue'])
 export const readingLanguages = new Map(traditions.flatMap(key =>
   tables[key].map(id => /** @type {const} */ ([id, languages[key]]))
 ))

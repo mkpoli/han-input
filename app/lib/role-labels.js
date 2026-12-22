@@ -29,6 +29,7 @@ export function traditionLabel(key) {
     case 'zhuang': return t('series.zhuang')
     case 'nom': return t('series.nom')
     case 'bouyei': return t('series.bouyei')
+    case 'yue': return t('series.yue')
     case 'ja-kun': return t('series.jaKun')
   }
 }
@@ -40,6 +41,7 @@ export function evidenceLabel(evidence, inferred) {
     case 'za': return t('roles.fromZhuang')
     case 'vi': return t('roles.fromNom')
     case 'pcc': return t('roles.fromBouyei')
+    case 'yue': return t('roles.fromYue')
     default: return t('roles.inferred')
   }
 }

@@ -235,12 +235,13 @@ The [Rare Character Compendium](https://rare.glyphatlas.org/api/export?format=in
 
 For inferred pairs, a two-part description from [BabelStone](https://www.babelstone.co.uk/CJK/IDS.TXT)
 (Andrew West, 2025-06-27) or [CHISE](https://github.com/chise/ids) (2026-11-04) must have one part indexed
-under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#kRSUnicode) with zero residual strokes.
+under the character’s [Unihan radical](https://www.unicode.org/reports/tr38/#kRSUnicode) with zero residual strokes
+(plus the positional forms 月 and ⺼ for radical 130 肉, 阝 for radical 163 邑, and 王 for radical 96 玉).
 The other part must share a reading in one system or a [Casey class](https://www.unicode.org/reports/tr38/#kPhonetic)
 with the character. Class-only matches require a component used phonetically in a published pair.
 
-A Chữ Nôm reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son* or 𬫀 ⿰野圭 *quê*.
-The phonetic must share the character's reading in the same Nôm table, or as its Sino-Vietnamese reading in Unihan `kVietnamese`, and the other part must not.
+A Chữ Nôm, Sawndip or Bouyei reading can also identify the phonetic when the meaning part is not a radical, as in 𪳔 ⿱朱侖 *son*, 𬫀 ⿰野圭 *quê*, or 𫨰 ⿰悲去 *bae*.
+The phonetic must share the character's exact reading in the same vernacular table (or Unihan `kVietnamese` for Nôm / `kZhuang` for Sawndip), and the other part must not.
 The pair is rejected when only the phonetic carries the character's Unihan radical, since such parts usually match through a meaning reading (𤮟 ⿰瓦塊 *ngói*, where 瓦 means "tile").
 The Nôm marks 亇 and 丶 never count as either part.
 A meaning part that also carries the word as a Nôm reading can still be taken for the phonetic (𤄍 ⿰酒留 *rượu*, where 酒 is also read *rượu*); Wiktionary's analysis replaces such a pair where it exists.
@@ -259,18 +260,17 @@ so `形旁:釒` finds this pair and `形旁:金` excludes it.
 | Left | 牜 | 牛 |
 | Left | 飠 | 𩙿, 食 |
 | Top | 𥫗 | 竹 |
+| Left | 月 | ⺼ |
 
 Readings come from [Unihan 18.0](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (Unicode, Inc., 2026)
 and [CNS11643](https://www.cns11643.gov.tw/opendata/Properties.zip) (數位發展部, CNS_phonetic.txt).
 Mandarin and Cantonese comparisons ignore tone.
 
-When no candidate qualifies from these sources, the index checks the [Sawndip, Chữ Nôm and Bouyei reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
-below. The character and the proposed phonetic must have an identical whole reading in one table, including tone
-and diacritics. The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
-The same radical and two-part description requirements apply. A Casey class with an unconfirmed phonetic
-cannot establish a pair on its own. An exact local match can qualify independently.
-Cards show the matching readings from the first supporting table, checking Sawndip, Chữ Nôm and Bouyei
-in that order, with each primary table before its Wiktionary supplement.
+When no candidate qualifies from these sources, the index checks the [Sawndip, Chữ Nôm, Bouyei and Cantonese reading tables](#comparing-zhuang-chữ-nôm-and-bouyei)
+below. For radical-bearing descriptions, exact whole-reading matches (including Unihan traditional/simplified variants of the phonetic) take priority, followed by toneless matches that strip only tone markers while preserving segmental contrasts (Zhuang `[zjxhq]`, Bouyei `[lzxsctqh]`, Vietnamese tone diacritics, Cantonese `[1-6]`). The comparison uses Unicode NFC and excludes affixes, phrases and Telex input codes.
+A Casey class with an unconfirmed phonetic cannot establish a pair on its own. A local match can qualify independently.
+Cards show the matching readings from the first supporting table, checking Sawndip, Chữ Nôm, Bouyei and Cantonese
+in that order, with each primary table before its supplements.
 A shared reading can reflect meaning or coincidence, so the result is marked as inferred.
 In the series view, a reading used to infer a role also appears in the comparison. It offers no independent
 confirmation of that role. Conflicting candidates from the primary sources remain unresolved.
@@ -278,7 +278,7 @@ confirmation of that role. Conflicting candidates from the primary sources remai
 ### Comparing Zhuang, Chữ Nôm and Bouyei
 
 The [default view](https://han.mkpo.li/series?q=zhuang+nom) combines Zhuang and Chữ Nôm.
-Select [Bouyei alone](https://han.mkpo.li/series?q=bouyei), any pair, or all three traditions.
+Select [Bouyei alone](https://han.mkpo.li/series?q=bouyei), [Cantonese alone](https://han.mkpo.li/series?q=yue), any pair, or any combination of traditions.
 Clearing the selection shows the full index.
 
 Each character counts once. The [shared-component filter](https://han.mkpo.li/series?q=zhuang+nom+bouyei+shared)
@@ -290,9 +290,12 @@ and unencoded forms by catalogue record, preserving the readings of each traditi
 | Tradition | Encoded reading tables | Catalogue tags |
 | --- | --- | --- |
 | Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
-| Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16), Wiktionary (vi) | nom |
-| Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16) | 布依字, 布依方塊字, bouyei |
+| Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16; pipe alternatives and aligned compounds), Wiktionary (vi), Unihan 18.0 `kVietnamese` (Nôm V-sources `V0`/`V2`/`V3`/`V4`/`VN`, excluding `V1` Sino-Vietnamese) | nom |
+| Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16; Libo 《布依方塊古文字》) | 布依字, 布依方塊字, bouyei |
+| Cantonese | Unihan 18.0 `kCantonese` (`cantonese`), [Rime Cantonese](https://github.com/rime/rime-cantonese) (`jyutping`) | yue, 粵語, 粵語字 |
 | Japanese kun | [Unihan 18.0 `kJapaneseKun`](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (`japanese-kun`, 5,171 readings over 11,296 characters) | 日本, kokuji, 假名聲旁字 |
+
+The Bouyei table (`bouyei`) currently comes exclusively from Libo 《布依方塊古文字》 (via 字統網 `G布依`). If 《望謨布依字典》 is ingested in the future, it must be stored and cited as a distinct source table rather than merged into Libo 《布依方塊古文字》.
 
 The [Bouyei readings under 艮](https://han.mkpo.li/series?q=bouyei+phonophore%3A%E8%89%AE) include *anl*, *anz* and *hanx* for 垠.
 The index strips trailing dot-number suffixes from the source codes.
