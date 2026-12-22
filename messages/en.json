@@ -991,7 +991,7 @@
   "bouyeiZhuang.reason.bouyei-only-final": "Final has no 1982 Standard Zhuang counterpart",
   "bouyeiZhuang.reason.zhuang-only-final": "Final has no native 1985 Bouyei counterpart",
   "bouyeiZhuang.reason.unparsed": "Unrecognized syllable",
-  "bouyeiZhuang.reason.glottal-initial": "Bouyei distinguishes plain and glottalized initial in yin tones",
+  "bouyeiZhuang.reason.glottal-initial": "Bouyei distinguishes plain and glottalized initial in tones 1, 4, 5, and 7",
   "bouyeiZhuang.reason.ambiguous-split": "Multiple syllable splits possible; insert ’ to disambiguate",
   "bouyeiZhuang.table.tones": "Tone correspondences",
   "bouyeiZhuang.table.initials": "Initial correspondences",

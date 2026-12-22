@@ -991,7 +991,7 @@
   "bouyeiZhuang.reason.bouyei-only-final": "新壮文に直接対応する韻母がない",
   "bouyeiZhuang.reason.zhuang-only-final": "布依文固有韻母に直接対応がない",
   "bouyeiZhuang.reason.unparsed": "解析できない音節",
-  "bouyeiZhuang.reason.glottal-initial": "布依文の陰調は通常音と前声門化音を区別",
+  "bouyeiZhuang.reason.glottal-initial": "布依文の第1・4・5・7声調は通常音と前声門化音を区別",
   "bouyeiZhuang.reason.ambiguous-split": "音節区切りに曖昧さがあります（’で明示可能）",
   "bouyeiZhuang.table.tones": "声調対応表",
   "bouyeiZhuang.table.initials": "声母対応表",

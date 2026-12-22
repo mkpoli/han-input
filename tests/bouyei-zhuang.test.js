@@ -92,20 +92,22 @@ describe('initial correspondences and caveats', () => {
     expect(convertBouyeiToZhuang('xaangl jaangl').text).toBe('cang gyang')
   })
 
-  test('maps Bouyei qv/qy to Zhuang v/y and caveats Zhuang v/y in yin tones', () => {
+  test('maps Bouyei qv/qy to Zhuang v/y and caveats Zhuang v/y in tones 1, 4, 5, and 7', () => {
     const b2z = convertBouyeiToZhuang('qyaix qvanl')
     expect(b2z.text).toBe('yaex vaen')
     expect(b2z.flagged).toBe(0)
 
-    const yin = convertZhuangToBouyei('vaen yaj')
-    expect(yin.text).toBe('vanl yac')
-    expect(yin.caveats).toBe(2)
-    expect(yin.issues[0]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qvanl' })
-    expect(yin.issues[1]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qyac' })
+    const glottal = convertZhuangToBouyei('vaen yaex vaq yaep')
+    expect(glottal.text).toBe('vanl yaix vas yabt')
+    expect(glottal.caveats).toBe(4)
+    expect(glottal.issues[0]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qvanl' })
+    expect(glottal.issues[1]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qyaix' })
+    expect(glottal.issues[2]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qvas' })
+    expect(glottal.issues[3]).toMatchObject({ status: 'caveat', reasons: ['glottal-initial'], alternative: 'qyabt' })
 
-    const yang = convertZhuangToBouyei('vah yaz')
-    expect(yang.text).toBe('vah yaz')
-    expect(yang.caveats).toBe(0)
+    const nonGlottal = convertZhuangToBouyei('yaz yaj vah')
+    expect(nonGlottal.text).toBe('yaz yac vah')
+    expect(nonGlottal.caveats).toBe(0)
   })
 })
 
@@ -157,11 +159,29 @@ describe('polysyllabic words, apostrophes, and casing', () => {
     expect(convertZhuangToBouyei('SAWCUENGH').text).toBe('SAELXUANGH')
   })
 
-  test('preserves explicit apostrophes and inserts apostrophe on vowel boundary collisions', () => {
+  test('preserves explicit apostrophes and follows Article 7 boundary rules', () => {
     expect(convertZhuangToBouyei("bya'gaq").text).toBe("byal'gas")
+    // Article 7: two consonants between vowels split 1+1 (bigvaq -> big+vaq, banda -> ban+da)
+    expect(convertZhuangToBouyei('bigvaq').text).toBe('bigvas')
+    expect(convertZhuangToBouyei("bi'gvaq").text).toBe("bil'gvas")
+    expect(convertZhuangToBouyei('banda').text).toBe('baanldal')
+    // Reverse: Bouyei bil+gvas -> Zhuang bi'gvaq (apostrophe inserted so it does not parse as big+vaq)
+    expect(convertBouyeiToZhuang('bilgvas').text).toBe("bi'gvaq")
     // Bouyei nal + aangh -> Zhuang na + angh would merge into nangh without apostrophe
     expect(convertBouyeiToZhuang("nal'aangh").text).toBe("na'angh")
     expect(convertBouyeiToZhuang('nalaangh').text).toBe("na'angh")
+  })
+
+  test('counts ambiguous-split caveats and scales linearly on long words', () => {
+    const amb = convertZhuangToBouyei('goien')
+    expect(amb.caveats).toBeGreaterThan(0)
+    expect(amb.issues.some(i => i.reasons.includes('ambiguous-split'))).toBe(true)
+
+    const start = performance.now()
+    const longRes = convertBouyeiToZhuang('nal'.repeat(2000))
+    const elapsed = performance.now() - start
+    expect(longRes.converted).toBe(2000)
+    expect(elapsed).toBeLessThan(200)
   })
 })
 

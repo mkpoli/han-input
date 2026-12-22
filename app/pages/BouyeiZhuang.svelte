@@ -87,6 +87,7 @@
         id="bz-output"
         class="ui-textarea roman-field output"
         role="textbox"
+        tabindex="0"
         aria-readonly="true"
         aria-multiline="true"
         aria-label={direction === 'bouyei-to-zhuang' ? t('bouyeiZhuang.zhuang') : t('bouyeiZhuang.bouyei')}

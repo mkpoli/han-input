@@ -991,7 +991,7 @@
   "bouyeiZhuang.reason.bouyei-only-final": "新壮文无直接对应韵母",
   "bouyeiZhuang.reason.zhuang-only-final": "布依文本族韵母无直接对应",
   "bouyeiZhuang.reason.unparsed": "未能切分的音节",
-  "bouyeiZhuang.reason.glottal-initial": "布依文阴调区分普通与先喉塞声母",
+  "bouyeiZhuang.reason.glottal-initial": "布依文1、4、5、7调区分普通与先喉塞声母",
   "bouyeiZhuang.reason.ambiguous-split": "音节切分存在歧义，可加隔音符’区分",
   "bouyeiZhuang.table.tones": "声调对应表",
   "bouyeiZhuang.table.initials": "声母对应表",

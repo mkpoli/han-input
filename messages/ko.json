@@ -991,7 +991,7 @@
   "bouyeiZhuang.reason.bouyei-only-final": "新壯文에 直接 對應하는 韻母 없음",
   "bouyeiZhuang.reason.zhuang-only-final": "布依文 固有 韻母에 直接 對應 없음",
   "bouyeiZhuang.reason.unparsed": "解析되지 않은 音節",
-  "bouyeiZhuang.reason.glottal-initial": "布依文 陰調는 一般音과 先喉塞音을 區別",
+  "bouyeiZhuang.reason.glottal-initial": "布依文 1·4·5·7調는 一般音과 先喉塞音을 區別",
   "bouyeiZhuang.reason.ambiguous-split": "音節 區分이 曖昧함 (’로 明示 可能)",
   "bouyeiZhuang.table.tones": "聲調 對應表",
   "bouyeiZhuang.table.initials": "聲母 對應表",

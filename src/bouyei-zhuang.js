@@ -260,7 +260,8 @@ const Z_TO_B_INITIAL = {
   c: 'x', gy: 'j', ny: 'ny', y: 'y', by: 'by', my: 'my',
 }
 
-const YIN_TONES = new Set([1, 3, 5, 7])
+// In Wangmo Bouyei, preglottalized initials (mb, nd, qv, qy) occur in tones 1, 4, 5, and 7.
+const BOUYEI_GLOTTAL_TONES = new Set([1, 4, 5, 7])
 
 // ---------------------------------------------------------------------------
 // Single-syllable parsers
@@ -391,9 +392,11 @@ export function parseZhuangSyllable(raw) {
 // ---------------------------------------------------------------------------
 
 /**
- * Segment one apostrophe-free lowercase run into valid syllables.
- * Minimizes syllable count, then loanword/dialect count, then prefers longer
- * onsets on later syllables (official maximal-onset rule: byagaq -> bya + gaq).
+ * Segment one apostrophe-free lowercase run into valid syllables in O(n) space/time
+ * using backpointers. Minimizes syllable count, then loanword/dialect count, then
+ * follows the official Article 7 boundary preference: a single consonant between
+ * vowels attaches to the following syllable (byagaq -> bya+gaq), and two consonants
+ * split 1+1 across syllables (bigvaq -> big+vaq, banda -> ban+da).
  * @param {string} chunk
  * @param {Direction} direction
  * @returns {{ slices: string[], parsed: ParsedSyllable[], ambiguous: boolean } | null}
@@ -408,15 +411,16 @@ function segmentChunk(chunk, direction) {
    *   count: number,
    *   nonNative: number,
    *   onsetScore: number,
-   *   slices: string[],
-   *   parsed: ParsedSyllable[],
+   *   prevIndex: number,
+   *   slice: string,
+   *   syl: ParsedSyllable | null,
    *   ambiguous: boolean,
    * }} State
    */
 
   /** @type {(State | null)[]} */
   const dp = new Array(n + 1).fill(null)
-  dp[0] = { count: 0, nonNative: 0, onsetScore: 0, slices: [], parsed: [], ambiguous: false }
+  dp[0] = { count: 0, nonNative: 0, onsetScore: 0, prevIndex: -1, slice: '', syl: null, ambiguous: false }
 
   for (let i = 0; i < n; i++) {
     const prev = dp[i]
@@ -428,15 +432,17 @@ function segmentChunk(chunk, direction) {
       const syl = parse(slice)
       if (!syl) continue
       const nonNativePenalty = (syl.loanwordInitial || syl.loanwordFinal || syl.loanwordTone || syl.dialectInitial) ? 1 : 0
-      // Reward non-empty onset on non-initial syllables (maximal-onset rule)
-      const onsetBonus = i > 0 ? syl.initial.length : 0
+      // Article 7 boundary preference for non-initial syllables:
+      // single-letter onset (V+CV or VC+CV) > digraph/trigraph onset (V+CCV) > vowel-initial (VC+V)
+      const onsetBonus = i === 0 ? 0 : syl.initial.length === 1 ? 2 : syl.initial.length > 1 ? 1 : 0
       /** @type {State} */
       const cand = {
         count: prev.count + 1,
         nonNative: prev.nonNative + nonNativePenalty,
         onsetScore: prev.onsetScore + onsetBonus,
-        slices: [...prev.slices, slice],
-        parsed: [...prev.parsed, syl],
+        prevIndex: i,
+        slice,
+        syl,
         ambiguous: prev.ambiguous,
       }
       const cur = dp[j]
@@ -447,21 +453,31 @@ function segmentChunk(chunk, direction) {
       } else if (cand.nonNative !== cur.nonNative) {
         if (cand.nonNative < cur.nonNative) dp[j] = cand
       } else if (cand.onsetScore !== cur.onsetScore) {
-        // Different onset scores at the same syllable count: maximal-onset wins,
-        // still mark ambiguous only when both splits have identical onset score,
-        // OR when a vowel-final + vowel-initial split vs consonant-coda split occurs?
-        // Actually in official Zhuang, `byagaq` has only one valid split (`bya+gaq` since `byag+aq` fails `aq`? No, `aq` IS valid!).
-        // `byag` + `aq` (onset 0) vs `bya` + `gaq` (onset 1): official rule explicitly says `byagaq` is unambiguous `bya+gaq`.
         if (cand.onsetScore > cur.onsetScore) dp[j] = cand
       } else {
-        // Exact tie in count, native-ness, and onset score: genuinely ambiguous
         cur.ambiguous = true
       }
     }
   }
 
   const best = dp[n]
-  return best ? { slices: best.slices, parsed: best.parsed, ambiguous: best.ambiguous } : null
+  if (!best) return null
+
+  /** @type {string[]} */
+  const slices = []
+  /** @type {ParsedSyllable[]} */
+  const parsed = []
+  let idx = n
+  while (idx > 0) {
+    const state = dp[idx]
+    if (!state || !state.syl) break
+    slices.push(state.slice)
+    parsed.push(state.syl)
+    idx = state.prevIndex
+  }
+  slices.reverse()
+  parsed.reverse()
+  return { slices, parsed, ambiguous: best.ambiguous }
 }
 
 // ---------------------------------------------------------------------------
@@ -535,8 +551,8 @@ function convertZhuangSyllable(source, syl) {
 
   const out = applyCase(source, targetInitial + targetFinal)
 
-  // In yin tones (1, 3, 5, 7), Bouyei distinguishes v/qv and y/qy whereas Zhuang writes both v/y.
-  if ((syl.initial === 'v' || syl.initial === 'y') && YIN_TONES.has(syl.tone)) {
+  // In tones 1, 4, 5, and 7, Bouyei distinguishes v/qv and y/qy whereas Zhuang writes both v/y.
+  if ((syl.initial === 'v' || syl.initial === 'y') && BOUYEI_GLOTTAL_TONES.has(syl.tone)) {
     const alt = applyCase(source, `q${targetInitial}${targetFinal}`)
     return {
       source,
@@ -735,6 +751,7 @@ export function convertText(text, direction) {
         }
       }
       if (token.reasons.includes('ambiguous-split')) {
+        if (!token.syllables.some(s => s.status === 'caveat')) caveats++
         const key = `ambiguous:${token.source}`
         if (!seenIssues.has(key)) {
           seenIssues.add(key)
