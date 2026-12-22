@@ -3,11 +3,14 @@ import {
   FINAL_TABLE,
   INITIAL_TABLE,
   TONE_TABLE,
+  bouyeiToIpa,
   convertBouyeiToZhuang,
   convertText,
   convertZhuangToBouyei,
   parseBouyeiSyllable,
   parseZhuangSyllable,
+  traditionReadingIpa,
+  zhuangToIpa,
 } from '../src/bouyei-zhuang.js'
 
 describe('syllable parsers', () => {
@@ -223,5 +226,53 @@ describe('exhaustive round-trip over regular inventory', () => {
     expect(INITIAL_TABLE.length).toBe(24)
     expect(FINAL_TABLE.length).toBeGreaterThanOrEqual(20)
     expect(convertText('', 'bouyei-to-zhuang').text).toBe('')
+  })
+})
+
+describe('Standard Zhuang and Bouyei orthography to IPA', () => {
+  test('transcribes 1982 Standard Zhuang (Wuming) smooth and checked syllables', () => {
+    expect(zhuangToIpa('son')).toBe('θoːn˨˦')
+    expect(zhuangToIpa('mwngz')).toBe('mɯŋ˧˩')
+    expect(zhuangToIpa('hwnj')).toBe('hɯn˥')
+    expect(zhuangToIpa('max')).toBe('maː˦˨')
+    expect(zhuangToIpa('gvaq')).toBe('kʷaː˧˥')
+    expect(zhuangToIpa('dah')).toBe('taː˧')
+    expect(zhuangToIpa('mbwn')).toBe('ɓɯn˨˦')
+    expect(zhuangToIpa('ndaem')).toBe('ɗam˨˦')
+    expect(zhuangToIpa('roengz')).toBe('ɣoŋ˧˩')
+    expect(zhuangToIpa('rongz')).toBe('ɣoːŋ˧˩')
+    expect(zhuangToIpa('a')).toBe('ʔaː˨˦')
+    expect(zhuangToIpa('baek')).toBe('pak̚˥')
+    expect(zhuangToIpa('bak')).toBe('paːk̚˧˥')
+    expect(zhuangToIpa('bag')).toBe('paːk̚˧')
+    expect(zhuangToIpa('-boux')).toBeNull()
+    expect(zhuangToIpa('dcae')).toBeNull()
+  })
+
+  test('transcribes 1985 Standard Bouyei (Wangmo) native syllables and omits loanword finals', () => {
+    expect(bouyeiToIpa('mal')).toBe('ma˨˦')
+    expect(bouyeiToIpa('maz')).toBe('ma˩˩')
+    expect(bouyeiToIpa('mac')).toBe('ma˥˧')
+    expect(bouyeiToIpa('max')).toBe('ma˧˩')
+    expect(bouyeiToIpa('mas')).toBe('ma˧˥')
+    expect(bouyeiToIpa('meeh')).toBe('me˧˧')
+    expect(bouyeiToIpa('ndaml')).toBe('ɗam˨˦')
+    expect(bouyeiToIpa('anl')).toBe('ʔan˨˦')
+    expect(bouyeiToIpa('hanx')).toBe('xan˧˩')
+    expect(bouyeiToIpa('baabt')).toBe('paːp̚˧˥')
+    expect(bouyeiToIpa('baab')).toBe('paːp̚˧˧')
+    expect(bouyeiToIpa('qyal')).toBe('ˀja˨˦')
+    expect(bouyeiToIpa('gaol')).toBeNull()
+    expect(bouyeiToIpa('invalid')).toBeNull()
+  })
+
+  test('dispatches by tradition or doculect code and returns null for other traditions', () => {
+    expect(traditionReadingIpa('zhuang', 'loengx')).toBe('loŋ˦˨')
+    expect(traditionReadingIpa('za', 'loengz')).toBe('loŋ˧˩')
+    expect(traditionReadingIpa('bouyei', 'anl')).toBe('ʔan˨˦')
+    expect(traditionReadingIpa('pcc', 'anz')).toBe('ʔan˩˩')
+    expect(traditionReadingIpa('布依語', 'hanx')).toBe('xan˧˩')
+    expect(traditionReadingIpa('nom', 'lòng')).toBeNull()
+    expect(traditionReadingIpa('ja-kun', 'masa')).toBeNull()
   })
 })

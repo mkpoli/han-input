@@ -2,11 +2,13 @@
   import { t } from '../lib/i18n.svelte.js'
   import { qieyunDetails } from '../lib/qieyun.js'
 
-  /** @typedef {{ char: string, note?: string, x: number, y: number, above: boolean }} TipTarget */
+  /** @typedef {{ reading: string, ipa: string | null }} ReadingIpa */
+  /** @typedef {{ char: string, note?: string, readings?: ReadingIpa[], x: number, y: number, above: boolean }} TipTarget */
   /** @type {{ target: TipTarget | null, tables: import('../lib/qieyun.js').QieyunTables, id?: string, onenter?: () => void, onleave?: () => void, ondismiss?: () => void }} */
   let { target, tables, id = 'qieyun-tip', onenter, onleave, ondismiss } = $props()
 
   const rows = $derived(target ? qieyunDetails(target.char, tables) : [])
+  const readingRows = $derived(target?.readings?.filter(r => r.ipa) ?? [])
 </script>
 
 <svelte:window
@@ -15,7 +17,7 @@
   onkeydown={event => { if (event.key === 'Escape' && target) ondismiss?.() }}
 />
 
-{#if target && (rows.length || target.note)}
+{#if target && (rows.length || readingRows.length || target.note)}
   <div
     {id}
     class="qieyun-tip"
@@ -30,6 +32,16 @@
       <span class="glyph" lang="und-Hani">{target.char}</span>
       {#if target.note}<span class="note">{target.note}</span>{/if}
     </div>
+    {#if readingRows.length}
+      <dl class="rows reading-rows">
+        {#each readingRows as item (item.reading)}
+          <div class="row">
+            <dt>{item.reading}</dt>
+            <dd lang="und-fonipa">[{item.ipa}]</dd>
+          </div>
+        {/each}
+      </dl>
+    {/if}
     {#if rows.length}
       <dl class="rows">
         {#each rows as row (row.scheme.id)}
@@ -50,6 +62,7 @@
   .glyph{font-family:var(--ui-font-script);font-size:22px;line-height:1.1}
   .note{color:var(--ui-color-ink-soft);overflow-wrap:anywhere}
   .rows{display:grid;gap:2px;margin:0}
+  .reading-rows{padding-block-end:var(--ui-space-2xs);border-block-end:1px solid var(--ui-color-border)}
   .row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--ui-space-sm);align-items:baseline}
   dt{color:var(--ui-color-ink-muted);white-space:nowrap}
   dd{margin:0;color:var(--ui-color-ink);overflow-wrap:anywhere}

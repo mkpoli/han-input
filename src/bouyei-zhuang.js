@@ -784,3 +784,137 @@ export const convertBouyeiToZhuang = text => convertText(text, 'bouyei-to-zhuang
 
 /** @param {string} text */
 export const convertZhuangToBouyei = text => convertText(text, 'zhuang-to-bouyei')
+
+// ---------------------------------------------------------------------------
+// Orthography -> IPA (Standard Zhuang 1982 Wuming; Standard Bouyei 1985 Wangmo)
+// ---------------------------------------------------------------------------
+
+/** @type {Record<string, string>} */
+const ZHUANG_INITIAL_IPA = {
+  '': 'ʔ', b: 'p', mb: 'ɓ', m: 'm', f: 'f', v: 'v',
+  d: 't', nd: 'ɗ', n: 'n', s: 'θ', l: 'l',
+  g: 'k', gv: 'kʷ', ng: 'ŋ', ngv: 'ŋʷ', h: 'h', r: 'ɣ',
+  c: 'ɕ', gy: 'kʲ', ny: 'ɲ', y: 'j', by: 'pʲ', my: 'mʲ',
+}
+
+/** @type {Record<string, string>} */
+const ZHUANG_OPEN_FINAL_IPA = {
+  a: 'aː', o: 'oː', e: 'eː', i: 'iː', u: 'uː', w: 'ɯː',
+  ai: 'aːi', ae: 'ai', oi: 'oːi', wi: 'ɯːi', au: 'aːu', aeu: 'au', eu: 'eːu', iu: 'iːu', aw: 'aɯ',
+  ei: 'ei', ui: 'uːi', ou: 'ou',
+  am: 'aːm', an: 'aːn', ang: 'aːŋ',
+  aem: 'am', aen: 'an', aeng: 'aŋ',
+  om: 'oːm', on: 'oːn', ong: 'oːŋ',
+  oem: 'om', oen: 'on', oeng: 'oŋ',
+  em: 'eːm', en: 'eːn', eng: 'eːŋ',
+  iem: 'iːm', ien: 'iːn', ieng: 'iːŋ',
+  im: 'im', in: 'in', ing: 'iŋ',
+  uem: 'uːm', uen: 'uːn', ueng: 'uːŋ',
+  um: 'um', un: 'un', ung: 'uŋ',
+  wen: 'ɯːn', wn: 'ɯn', wng: 'ɯŋ',
+}
+
+/** @type {Record<string, string>} */
+const ZHUANG_CHECKED_STEM_IPA = {
+  ab: 'aːp̚', ad: 'aːt̚', ag: 'aːk̚',
+  aeb: 'ap̚', aed: 'at̚', aeg: 'ak̚',
+  ob: 'oːp̚', od: 'oːt̚', og: 'oːk̚',
+  oeb: 'op̚', oed: 'ot̚', oeg: 'ok̚',
+  eb: 'eːp̚', ed: 'eːt̚', eg: 'eːk̚',
+  ieb: 'iːp̚', ied: 'iːt̚', ieg: 'iːk̚',
+  ib: 'ip̚', id: 'it̚', ig: 'ik̚',
+  ueb: 'uːp̚', ued: 'uːt̚', ueg: 'uːk̚',
+  ub: 'up̚', ud: 'ut̚', ug: 'uk̚',
+  wed: 'ɯːt̚', wd: 'ɯt̚', wg: 'ɯk̚',
+}
+
+const ZHUANG_LONG_CHECKED = new Set([
+  'ab', 'ad', 'ag', 'ob', 'od', 'og', 'eb', 'ed', 'eg',
+  'ieb', 'ied', 'ieg', 'ueb', 'ued', 'ueg', 'wed',
+])
+
+/** @type {Record<number, string>} */
+const ZHUANG_TONE_IPA = { 1: '˨˦', 2: '˧˩', 3: '˥', 4: '˦˨', 5: '˧˥', 6: '˧' }
+
+/** @type {Record<string, string>} */
+const BOUYEI_INITIAL_IPA = {
+  '': 'ʔ', b: 'p', mb: 'ɓ', m: 'm', f: 'f', v: 'v', qv: 'ˀv',
+  d: 't', nd: 'ɗ', n: 'n', s: 's', l: 'l',
+  g: 'k', gv: 'kʷ', ng: 'ŋ', ngv: 'ŋʷ', h: 'x', r: 'z',
+  x: 'ɕ', j: 'tɕ', ny: 'ɲ', y: 'j', qy: 'ˀj', by: 'pʲ', my: 'mʲ',
+  p: 'pʰ', t: 'tʰ', k: 'kʰ', q: 'tɕʰ', z: 'ts', c: 'tsʰ',
+  sl: 'ɬ', hr: 'ɣ',
+}
+
+/** @type {Record<string, string>} */
+const BOUYEI_OPEN_FINAL_IPA = {
+  a: 'a', o: 'o', ee: 'e', i: 'i', u: 'u', e: 'ɯ', ie: 'iə', ue: 'uə', ea: 'ɯə',
+  aai: 'aːi', ai: 'ai', oi: 'oi', ei: 'ɯi', aau: 'aːu', au: 'au', eeu: 'eu', iu: 'iu', ae: 'aɯ',
+  aam: 'aːm', aan: 'aːn', aang: 'aːŋ',
+  am: 'am', an: 'an', ang: 'aŋ',
+  oom: 'oːm', oon: 'oːn', oong: 'oːŋ',
+  om: 'om', on: 'on', ong: 'oŋ',
+  eem: 'em', een: 'en', eeng: 'eŋ',
+  iam: 'iəm', ian: 'iən', iang: 'iəŋ',
+  im: 'im', in: 'in', ing: 'iŋ',
+  uam: 'uəm', uan: 'uən', uang: 'uəŋ',
+  um: 'um', un: 'un', ung: 'uŋ',
+  eam: 'ɯəm', ean: 'ɯən', eang: 'ɯəŋ',
+  en: 'ɯn', eng: 'ɯŋ',
+}
+
+/** @type {Record<string, string>} */
+const BOUYEI_CHECKED_STEM_IPA = {
+  aab: 'aːp̚', ab: 'ap̚', oob: 'oːp̚', ob: 'op̚', eeb: 'ep̚',
+  iab: 'iəp̚', ib: 'ip̚', uab: 'uəp̚', ub: 'up̚', eab: 'ɯəp̚',
+  aad: 'aːt̚', ad: 'at̚', ood: 'oːt̚', od: 'ot̚', eed: 'et̚',
+  iad: 'iət̚', id: 'it̚', uad: 'uət̚', ud: 'ut̚', ead: 'ɯət̚', ed: 'ɯt̚',
+  ag: 'ak̚', og: 'ok̚', eeg: 'ek̚', ig: 'ik̚', ug: 'uk̚', eg: 'ɯk̚',
+}
+
+/** @type {Record<number, string>} */
+const BOUYEI_TONE_IPA = { 1: '˨˦', 2: '˩˩', 3: '˥˧', 4: '˧˩', 5: '˧˥', 6: '˧˧', 7: '˧˥', 8: '˧˧' }
+
+/**
+ * Transcribe one 1982 Standard Zhuang (Wuming) syllable into IPA, or null if not a regular syllable.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function zhuangToIpa(raw) {
+  const parsed = parseZhuangSyllable(raw.trim())
+  if (!parsed) return null
+  const init = ZHUANG_INITIAL_IPA[parsed.initial]
+  const fin = parsed.checked ? ZHUANG_CHECKED_STEM_IPA[parsed.final] : ZHUANG_OPEN_FINAL_IPA[parsed.final]
+  if (init === undefined || !fin) return null
+  const tone = parsed.checked
+    ? (parsed.tone === 7 ? (ZHUANG_LONG_CHECKED.has(parsed.final) ? '˧˥' : '˥') : '˧')
+    : ZHUANG_TONE_IPA[parsed.tone]
+  return tone ? `${init}${fin}${tone}` : null
+}
+
+/**
+ * Transcribe one 1985 Standard Bouyei (Wangmo Fuxing) syllable into IPA, or null if loanword-final or unparsed.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function bouyeiToIpa(raw) {
+  const parsed = parseBouyeiSyllable(raw.trim())
+  if (!parsed || parsed.loanwordFinal) return null
+  const init = BOUYEI_INITIAL_IPA[parsed.initial]
+  const fin = parsed.checked ? BOUYEI_CHECKED_STEM_IPA[parsed.final] : BOUYEI_OPEN_FINAL_IPA[parsed.final]
+  const tone = BOUYEI_TONE_IPA[parsed.tone]
+  if (init === undefined || !fin || !tone) return null
+  return `${init}${fin}${tone}`
+}
+
+/**
+ * Transcribe a Sawndip (Zhuang) or Bouyei reading string into IPA, or null for other traditions or unparsed forms.
+ * @param {string | undefined} traditionOrLang
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function traditionReadingIpa(traditionOrLang, raw) {
+  if (traditionOrLang === 'zhuang' || traditionOrLang === 'za') return zhuangToIpa(raw)
+  if (traditionOrLang === 'bouyei' || traditionOrLang === 'pcc' || traditionOrLang === '布依語') return bouyeiToIpa(raw)
+  return null
+}
