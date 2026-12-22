@@ -33,19 +33,28 @@ test('Japanese shinjitai phonetic components merge into their traditional head w
   expect(seriesHead('竜')).toBe('龍')
   expect(seriesHead('楽')).toBe('樂')
   expect(seriesHead('会')).toBe('會')
+  // Additional shinjitai pairs sourced from han-variants (beyond OpenCC jp→t).
+  expect(seriesHead('内')).toBe('內')
+  expect(seriesHead('呉')).toBe('吳')
+  expect(seriesHead('舎')).toBe('舍')
+  expect(seriesHead('册')).toBe('冊')
+  expect(seriesHead('着')).toBe('著')
   // Independent Big5 characters repurposed in Japanese stay separate.
   expect(seriesHead('欠')).toBe('欠')
   expect(seriesHead('予')).toBe('予')
   expect(seriesHead('芸')).toBe('芸')
   expect(seriesHead('糸')).toBe('糸')
   expect(seriesHead('豊')).toBe('豊')
+  // A community keep-apart decision can override an automatic shinjitai merge.
+  setCommunityRules([rule('内','內',false)])
+  expect(seriesHead('内')).toBe('内')
 })
 
-test('deriveShinjitaiPhonetics excludes Big5, compatibility, and already-covered forms', () => {
-  const parts = new Set(['広','廣','欠','缺','刃','刃','来','來'])
-  const big5 = new Set(['欠','缺','廣','刃','來'])
-  const jp2t = (/** @type {string} */ c) => ({'広':'廣','欠':'缺','刃':'刃','来':'來'}[c] ?? c)
-  expect(deriveShinjitaiPhonetics(parts, big5, jp2t, new Set(['来']))).toEqual([['広', '廣']])
+test('deriveShinjitaiPhonetics excludes Big5, compatibility, non-Big5 heads, and already-covered forms', async () => {
+  const parts = new Set(['広','廣','内','內','欠','缺','刃','刃','来','來','敍','叙'])
+  const big5 = new Set(['欠','缺','廣','內','刃','來'])
+  const targetsFor = (/** @type {string} */ c) => ({'広':['廣'],'内':['內'],'欠':['缺'],'刃':['刃'],'来':['來'],'敍':['叙']}[c] ?? [])
+  expect(await deriveShinjitaiPhonetics(parts, big5, targetsFor, new Set(['来']))).toEqual([['内', '內'], ['広', '廣']])
 })
 
 test('deriveSimplifiedPhonetics excludes self-standing forms and ambiguous multi-head forms', () => {
@@ -94,5 +103,5 @@ test('each editorial pair cites the request it came from', () => {
   expect(editorialSources.get('対')).toMatch(/2026-12-19$/)
   expect(editorialSources.get('𪟽')).toMatch(/2026-12-18$/)
   expect(editorialSources.get('车')).toMatch(/Unihan 18\.0\.0 kTraditionalVariant$/)
-  expect(editorialSources.get('広')).toMatch(/OpenCC jp→t \(excluding Big5\)$/)
+  expect(editorialSources.get('広')).toMatch(/han-variants shinjitai \(excluding Big5\)$/)
 })
