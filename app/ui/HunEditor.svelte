@@ -58,13 +58,19 @@
     if (action === 'local') {
       if (file || detach || (!direct && changed)) return
       const previous = direct ? stored ?? null : expected
-      if (direct && previous && !sameDraft(draft, previous) && !confirm(t('hun.replaceDraft'))) return
-      if (!updateDraft(draft, false, previous)) {
-        if (direct && !hun.storageError) error = t('wiki.draftChanged')
-        return
-      }
-      dialog.close()
-      saved(draft.char, true)
+      if (direct && previous && !sameDraft(draft, previous) && !confirm(t(hun.synced ? 'hun.replaceDraftAccount' : 'hun.replaceDraft'))) return
+      busy = true
+      error = ''
+      try {
+        const ok = await updateDraft(draft, false, previous)
+        if (!dialog?.open) return
+        if (!ok) {
+          if (direct && !hun.storageError) error = t('wiki.draftChanged')
+          return
+        }
+        dialog.close()
+        saved(draft.char, true)
+      } finally { busy = false }
       return
     }
     if (conflict) return
@@ -72,14 +78,14 @@
     error = ''
     try {
       await room.write({id:'hun-' + draft.id, base:draft.base ?? 0, action, removePdf:detach, data:{...draft,kind:'hun'}}, file)
-      const kept = action === 'publish' && expected && !updateDraft(draft, true, expected)
+      const kept = action === 'publish' && expected && !(await updateDraft(draft, true, expected))
       if (!dialog?.open) return
       if (kept && hun.storageError) {
         published = true
         return
       }
       dialog.close()
-      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent') + (kept || (direct && stored && action === 'publish') ? ' · ' + t('hun.draft') : ''))
+      say(t(action === 'publish' ? 'wiki.saved' : 'wiki.sent') + (kept || (direct && stored && action === 'publish') ? ' · ' + t(hun.synced ? 'hun.syncedDraft' : 'hun.draft') : ''))
       if (action === 'publish') saved(draft.char, false)
     } catch (e) { error = wikiError(e) }
     finally { busy = false }
@@ -124,10 +130,10 @@
         <span class="ui-hint">≤ {pdfLimit / 1024 / 1024} MiB</span>
       {/if}
     </div>
-    {#if invalid || hun.storageError}<p class="wide" role="alert">{invalid ? t('hun.invalid') : t('hun.storage')}</p>{/if}
+    {#if invalid || hun.storageError}<p class="wide" role="alert">{invalid ? t('hun.invalid') : t(hun.synced ? 'hun.syncError' : 'hun.storage')}</p>{/if}
     {#if !direct && changed && !busy && !published}
       <div class="wide">
-        <p role="alert">{t(hun.shared ? 'hun.draft' : 'wiki.draftChanged')}</p>
+        <p role="alert">{t(hun.shared ? (hun.synced ? 'hun.syncedDraft' : 'hun.draft') : 'wiki.draftChanged')}</p>
         {#if stored}<RevisionBody data={{...stored,kind:'hun'}} />{/if}
         <button type="button" class="ui-button" onclick={() => { expected = stored ?? null }}>{t('wiki.rebase')}</button>
       </div>
@@ -140,11 +146,14 @@
     <footer>
       <button class="ui-button" type="button" onclick={() => dialog.close()}>{t('hun.cancel')}</button>
       {#if published}
-        <button type="button" class="ui-button" disabled={changed} onclick={() => {
-          if (expected && updateDraft(expected, true, expected)) dialog.close()
+        <button type="button" class="ui-button" disabled={changed || busy} onclick={async () => {
+          if (!expected) return
+          busy = true
+          try { if (await updateDraft(expected, true, expected)) dialog.close() }
+          finally { busy = false }
         }}>{t('hun.remove')}</button>
       {:else}
-        <button class="ui-button" type="submit" disabled={busy || !!file || detach || (!direct && changed)} title={file ? t('hun.pdfLocal') : undefined} value="local">{t('hun.save')}</button>
+        <button class="ui-button" type="submit" disabled={busy || !!file || detach || (!direct && changed)} title={file ? t('hun.pdfLocal') : undefined} value="local">{t(hun.synced ? 'hun.saveAccount' : 'hun.save')}</button>
         <button class="ui-button" type="submit" disabled={busy || !!conflict || !!invalidPdf || (!!file && !consent)} value="suggest">{t('wiki.suggest')}</button>
         <button class="ui-button" data-variant="primary" type="submit" disabled={busy || !!conflict || !!invalidPdf || (!!file && !consent)} value="publish">{t('wiki.publish')}</button>
       {/if}

@@ -6,6 +6,7 @@
   import { say } from '../lib/clip.svelte.js'
   import { choose, put, ui } from '../lib/ui.svelte.js'
   import { exportDrafts, mergeDrafts, readDraftFiles, searchHun, sharedDraft } from '../lib/hun.js'
+  import { account, signInHref } from '../lib/account.svelte.js'
   import { editHun, hun, hunIndex, importDrafts, refreshDrafts, startHun } from '../lib/hun.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
   import { isHan } from '../../src/fold.js'
@@ -43,6 +44,12 @@
     if (!draft) { say(t('hun.invalidLink')); return }
     hun.shared = true
     hun.editor = draft
+  })
+
+  $effect(() => {
+    void account.person?.sub
+    if (!account.ready) return
+    void refreshDrafts()
   })
 
   onMount(() => {
@@ -118,12 +125,12 @@
     if (parsed === 'conflict') { say(t('hun.importConflict')); return }
     if (!parsed) { say(t('hun.importInvalid')); return }
     if (!parsed.drafts.length) { say(t('hun.importSkipped', { count: parsed.skipped })); return }
-    refreshDrafts()
+    await refreshDrafts({ force: true })
     const preview = mergeDrafts(hun.drafts, parsed.drafts, false)
-    if (preview.conflicts && !confirm(t('hun.importReplace', { count: preview.conflicts }))) return
+    if (preview.conflicts && !confirm(t(hun.synced ? 'hun.importReplaceAccount' : 'hun.importReplace', { count: preview.conflicts }))) return
     const replace = new Map(preview.conflicting.map(row => [row.id, row]))
-    const result = importDrafts(parsed.drafts, replace)
-    if (!result.ok) { say(t('hun.storage')); return }
+    const result = await importDrafts(parsed.drafts, replace)
+    if (!result.ok) { say(t(hun.synced ? 'hun.syncError' : 'hun.storage')); return }
     const importedCount = result.added + result.replaced
     const skipped = parsed.skipped + result.conflicts - result.replaced
     const partial = parsed.count < parsed.total
@@ -140,7 +147,7 @@
   }
 </script>
 
-<svelte:window onstorage={refreshDrafts} onhashchange={readLink} />
+<svelte:window onstorage={() => { if (!account.person) void refreshDrafts({ force: true }) }} onfocus={() => { if (account.person) void refreshDrafts({ force: true }) }} onhashchange={readLink} />
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
     <div class="controls">
@@ -149,7 +156,7 @@
       <button type="button" class="ui-button" disabled={!source} data-variant="primary" onclick={() => editHun(isHan(route.q.trim()) ? route.q.trim() : '')}>＋ {t('hun.add')}</button>
     </div>
   </header>
-  {#if hun.storageError}<p role="alert">{t('hun.storage')}</p>{/if}
+  {#if hun.storageError}<p role="alert">{t(hun.synced ? 'hun.syncError' : 'hun.storage')}</p>{/if}
   {#if hun.failed}
     <p class="ui-hint">{t('hun.failed')} <button type="button" class="ui-button" data-size="sm" onclick={startHun}>{t('hun.retry')}</button></p>
   {:else if source}
@@ -166,6 +173,11 @@
             <button type="button" class="ui-button" aria-pressed={!hun.draftsOnly} onclick={() => selectView(false)}>{t('wiki.latest')}</button>
             <button type="button" class="ui-button" aria-pressed={hun.draftsOnly} onclick={() => selectView(true)}>{t('hun.drafts')} · {hun.drafts.length}</button>
           </div>
+        {/if}
+        {#if hun.synced}
+          <span class="sync-badge">{t('hun.synced')}</span>
+        {:else if account.offered && hun.drafts.length}
+          <a class="ui-button" href={signInHref()}>{t('hun.signInToSync')}</a>
         {/if}
         {#if parts}
           {#each parts.files as _, i}
@@ -191,7 +203,7 @@
                   {#each entry.rows as row}
                     <span>
                       <b class="ui-mono">{row.reading}</b> {row.dialect}
-                      {#if row.draft}<small>{t('hun.draft')}</small>
+                      {#if row.draft}<small>{t(hun.synced ? 'hun.syncedDraft' : 'hun.draft')}</small>
                       {:else if row.community}<small title={t('wiki.publicContribution')}>{t('wiki.public')}</small>
                       {/if}
                       {#if row.proposed}<small>{t('hun.proposed')}</small>{/if}
@@ -235,6 +247,7 @@
 <style>
   .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
   .draft-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm)}
+  .sync-badge{color:var(--ui-color-accent-ink);background:var(--ui-color-accent-soft);border:1px solid var(--ui-color-accent);border-radius:var(--ui-radius-pill,999px);padding:2px var(--ui-space-sm);font-size:var(--ui-text-xs);line-height:1.4}
   .versions{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
   .versions [aria-pressed="true"]{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .search{flex:1 1 220px}
