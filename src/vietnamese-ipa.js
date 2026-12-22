@@ -131,7 +131,7 @@ const JING_INITIALS = {
   ng:   'ŋ',
   ngh:  'ŋ',
   nh:   null,
-  p:    'p',
+  p:    null,
   ph:   'f',
   q:    'k',
   r:    'j',
@@ -287,7 +287,7 @@ export function parseVietnameseSyllable(raw) {
   if (initial === 'gi') {
     if (!final || /^[cmnpt]/u.test(final)) {
       final = 'i' + final
-    } else if (final.startsWith('ê') && final.length > 1) {
+    } else if (final.startsWith('ê') && final.length > 1 && final !== 'ên') {
       final = 'i' + final
     }
   } else if (initial === 'q') {
@@ -366,6 +366,7 @@ export function vietnameseToIpa(raw, variety = DEFAULT_NOM_IPA_VARIETY) {
       if (fin.startsWith('w')) {
         init = ''
       } else if (fin.startsWith('u')) {
+        init = ''
         fin = 'w' + fin.slice(1)
       }
     }

@@ -265,9 +265,11 @@
           {@const headReading = qieyunOf(rule.head, 2)}
           <tr data-apart={!rule.merge || undefined} data-idle={!rule.inForce || undefined}>
             <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}
+              aria-describedby={tip?.char === rule.part ? 'phonetics-qieyun-tip' : undefined}
               onpointerenter={event => showTip(event, rule.part)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.part)} onblur={hideTip}>{rule.part}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
             <td class="arrow" aria-hidden="true">→</td>
             <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}
+              aria-describedby={tip?.char === rule.head ? 'phonetics-qieyun-tip' : undefined}
               onpointerenter={event => showTip(event, rule.head)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.head)} onblur={hideTip}>{rule.head}</a>{#if headReading}<span class="qieyun" lang={qieyunLang}>{headReading.text}</span>{/if}</span></td>
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
               <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
@@ -302,12 +304,14 @@
           {#each tierRows.slice(0, candidateLimit) as row (row[0] + row[1])}
             {@const partReading = qieyunOf(row[0], 2)}
             {@const headReading = qieyunOf(row[1], 2)}
-            {@const candIpa = row[2] === 'nom' ? nomCandidateIpa(row[8]) : ''}
+            {@const candIpa = row[2] === 'nom' && row[4] > 0 ? nomCandidateIpa(row[8]) : ''}
             <tr>
               <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}
+                aria-describedby={tip?.char === row[0] ? 'phonetics-qieyun-tip' : undefined}
                 onpointerenter={event => showTip(event, row[0])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[0])} onblur={hideTip}>{row[0]}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
               <td class="arrow" aria-hidden="true">→</td>
               <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}
+                aria-describedby={tip?.char === row[1] ? 'phonetics-qieyun-tip' : undefined}
                 onpointerenter={event => showTip(event, row[1])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[1])} onblur={hideTip}>{row[1]}</a>{#if headReading}<span class="qieyun" lang={qieyunLang}>{headReading.text}</span>{/if}</span></td>
               <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
               <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span>{#if candIpa} <span class="nom-ipa" lang="und-fonipa">{candIpa}</span>{/if}</td>

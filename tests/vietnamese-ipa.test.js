@@ -29,6 +29,7 @@ describe('Vietnamese Quốc Ngữ syllable parser', () => {
     expect(parseVietnameseSyllable('gìn')).toEqual({ initial: 'gi', final: 'in', tone: 2, checked: false })
     expect(parseVietnameseSyllable('già')).toEqual({ initial: 'gi', final: 'a', tone: 2, checked: false })
     expect(parseVietnameseSyllable('giết')).toEqual({ initial: 'gi', final: 'iêt', tone: 3, checked: true })
+    expect(parseVietnameseSyllable('giền')).toEqual({ initial: 'gi', final: 'ên', tone: 2, checked: false })
     expect(parseVietnameseSyllable('qua')).toEqual({ initial: 'q', final: 'ua', tone: 1, checked: false })
     expect(parseVietnameseSyllable('quốc')).toEqual({ initial: 'q', final: 'uôc', tone: 3, checked: true })
     expect(parseVietnameseSyllable('Bạch')).toEqual({ initial: 'b', final: 'ach', tone: 6, checked: true })
@@ -87,9 +88,11 @@ describe('Southern Vietnamese (Saigon / Ho Chi Minh City) IPA', () => {
     expect(vietnameseToIpa('rừng', 'saigon')).toBe('ɹɨŋ˨˩')
     expect(vietnameseToIpa('dân', 'saigon')).toBe('jəŋ˧˧')
     expect(vietnameseToIpa('giết', 'saigon')).toBe('jiək̚˦˥')
+    expect(vietnameseToIpa('giền', 'hanoi')).toBe('zen˨˩')
+    expect(vietnameseToIpa('giền', 'saigon')).toBe('jəːn˨˩')
     expect(vietnameseToIpa('khác', 'saigon')).toBe('kʰaːk̚˦˥')
     expect(vietnameseToIpa('qua', 'saigon')).toBe('waː˧˧')
-    expect(vietnameseToIpa('quốc', 'saigon')).toBe('kwək̚˦˥')
+    expect(vietnameseToIpa('quốc', 'saigon')).toBe('wək̚˦˥')
   })
 
   test('reflects Southern coda mergers and optional labial medials', () => {
@@ -135,6 +138,7 @@ describe('Jing / Gin Three Islands (京族三島音) IPA', () => {
   test('omits lexically split or unattested Jing forms rather than guessing', () => {
     expect(vietnameseToIpa('trời', 'jing')).toBeNull() // tr splits /t/ vs /j/
     expect(vietnameseToIpa('nhà', 'jing')).toBeNull() // nh splits /ɲ/ vs /j/
+    expect(vietnameseToIpa('pin', 'jing')).toBeNull() // /p/ restricted to Cantonese loans in Jing
     expect(vietnameseToIpa('bệnh', 'jing')).toBeNull() // ênh merger unattested
     expect(vietnameseToIpa('lệch', 'jing')).toBeNull() // êch merger unattested
     expect(vietnameseToIpa('xuân', 'jing')).toBeNull() // non-velar labial medial

@@ -167,14 +167,15 @@
         <div class="members">
           {#each [...bucket.members.values()].slice(0,limit) as member (member.entry.id)}
             {@const entry = member.entry}
+            {@const tipKey = entry.mappedChar || entry.ids || entry.code}
             {@const memberReading = qieyunOf(entry.mappedChar, 2)}
             {@const ipaInfo = readingIpas(bucket.tradition || bucket.language, member.values)}
             <button type="button" class="ui-tile member" class:tentative={member.inferred}
               aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined}
-              aria-describedby={entry.mappedChar && tip?.char === entry.mappedChar ? 'series-qieyun-tip' : undefined}
-              onpointerenter={event => showTip(event, entry.mappedChar || entry.ids || entry.code, ipaInfo.pairs)}
+              aria-describedby={tipKey && tip?.char === tipKey ? 'series-qieyun-tip' : undefined}
+              onpointerenter={event => showTip(event, tipKey, ipaInfo.pairs)}
               onpointerleave={leaveTip}
-              onfocus={event => showTip(event, entry.mappedChar || entry.ids || entry.code, ipaInfo.pairs)}
+              onfocus={event => showTip(event, tipKey, ipaInfo.pairs)}
               onblur={hideTip}
               onclick={() => { hideTip(); onselect(entry) }} title={!qieyunKind && !ipaInfo.inline ? (entry.ids || entry.code) : undefined}>
               <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
