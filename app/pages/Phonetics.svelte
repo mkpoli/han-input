@@ -2,6 +2,7 @@
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
   import QieyunSelector from '../ui/QieyunSelector.svelte'
+  import QieyunTip from '../ui/QieyunTip.svelte'
   import { t, i18n, nameOf } from '../lib/i18n.svelte.js'
   import { follow, goQuery, link, route, setQuery } from '../lib/route.svelte.js'
   import { loadMethods, loadPhoneticCandidates } from '../lib/data.js'
@@ -34,6 +35,27 @@
     ? formatQieyun(qieyun.readings.get(char), { max: max ?? (qieyun.scheme.kind === 'han' ? 1 : 2), kind: qieyun.scheme.kind })
     : null
   const qieyunLang = $derived(qieyun.scheme?.kind === 'han' ? 'zh-Hant' : undefined)
+
+  /** @type {{ char: string, note?: string, x: number, y: number, above: boolean } | null} */
+  let tip = $state(null)
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let tipTimer = null
+  const cancelTipClose = () => { if (tipTimer) { clearTimeout(tipTimer); tipTimer = null } }
+  const hideTip = () => { cancelTipClose(); tip = null }
+  const leaveTip = () => { cancelTipClose(); tipTimer = setTimeout(() => { tip = null }, 120) }
+  /** @param {PointerEvent | FocusEvent} event @param {string} char @param {string} [note] */
+  function showTip(event, char, note) {
+    if (!qieyun.scheme || !char) return
+    if (event.type === 'pointerenter' && typeof matchMedia === 'function' && !matchMedia('(hover: hover)').matches) return
+    cancelTipClose()
+    qieyun.loadMore()
+    const rect = /** @type {HTMLElement} */ (event.currentTarget).getBoundingClientRect()
+    const width = Math.min(320, innerWidth - 16)
+    const x = Math.max(8, Math.min(innerWidth - width - 8, rect.left + rect.width / 2 - width / 2))
+    const above = rect.bottom + 180 > innerHeight
+    tip = { char, note, x, y: above ? rect.top - 8 : rect.bottom + 8, above }
+  }
+  $effect(() => () => cancelTipClose())
   let methods = $state.raw(/** @type {import('../lib/data.js').Method[]} */ ([]))
   loadMethods().then(list => { methods = list }).catch(() => {})
   /** @param {string} id */
@@ -158,13 +180,19 @@
 
   <section class="ui-section" aria-labelledby="components-title">
     <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
-    <ul class="ui-tiles components" data-qieyun={qieyun.scheme ? '' : undefined}>
+    <ul class="ui-tiles components" data-qieyun={qieyun.scheme?.kind}>
       {#each shown.slice(0, limit) as group (group.part)}
         {@const merged = absorbed.get(group.part)}
         {@const partReading = qieyunOf(group.part)}
-        {@const tip = [partReading?.full, merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : ''].filter(Boolean).join(' · ') || undefined}
+        {@const mergedNote = merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}
         <li>
-          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)} title={tip}>
+          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
+            aria-describedby={tip?.char === group.part ? 'phonetics-qieyun-tip' : undefined}
+            title={!qieyun.scheme ? mergedNote : undefined}
+            onpointerenter={event => showTip(event, group.part, mergedNote)}
+            onpointerleave={leaveTip}
+            onfocus={event => showTip(event, group.part, mergedNote)}
+            onblur={hideTip}>
             <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
             {#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}
             <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
@@ -189,9 +217,11 @@
           {@const partReading = qieyunOf(rule.part, 2)}
           {@const headReading = qieyunOf(rule.head, 2)}
           <tr data-apart={!rule.merge || undefined} data-idle={!rule.inForce || undefined}>
-            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}>{rule.part}</a>{#if partReading}<span class="qieyun" lang={qieyunLang} title={partReading.truncated ? partReading.full : undefined}>{partReading.text}</span>{/if}</span></td>
+            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.part)}
+              onpointerenter={event => showTip(event, rule.part)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.part)} onblur={hideTip}>{rule.part}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
             <td class="arrow" aria-hidden="true">→</td>
-            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}>{rule.head}</a>{#if headReading}<span class="qieyun" lang={qieyunLang} title={headReading.truncated ? headReading.full : undefined}>{headReading.text}</span>{/if}</span></td>
+            <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(rule.head)}
+              onpointerenter={event => showTip(event, rule.head)} onpointerleave={leaveTip} onfocus={event => showTip(event, rule.head)} onblur={hideTip}>{rule.head}</a>{#if headReading}<span class="qieyun" lang={qieyunLang}>{headReading.text}</span>{/if}</span></td>
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
               <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
             <td class="source">{rule.source}{#if rule.note}<span class="ui-hint">{rule.source ? ' · ' : ''}{rule.note}</span>{/if}</td>
@@ -226,9 +256,11 @@
             {@const partReading = qieyunOf(row[0], 2)}
             {@const headReading = qieyunOf(row[1], 2)}
             <tr>
-              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}>{row[0]}</a>{#if partReading}<span class="qieyun" lang={qieyunLang} title={partReading.truncated ? partReading.full : undefined}>{partReading.text}</span>{/if}</span></td>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[0])}
+                onpointerenter={event => showTip(event, row[0])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[0])} onblur={hideTip}>{row[0]}</a>{#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}</span></td>
               <td class="arrow" aria-hidden="true">→</td>
-              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}>{row[1]}</a>{#if headReading}<span class="qieyun" lang={qieyunLang} title={headReading.truncated ? headReading.full : undefined}>{headReading.text}</span>{/if}</span></td>
+              <td><span class="glyph-cell"><a class="glyph" lang="und-Hani" {...seriesLink(row[1])}
+                onpointerenter={event => showTip(event, row[1])} onpointerleave={leaveTip} onfocus={event => showTip(event, row[1])} onblur={hideTip}>{row[1]}</a>{#if headReading}<span class="qieyun" lang={qieyunLang}>{headReading.text}</span>{/if}</span></td>
               <td>{traditionLabel(/** @type {any} */ (row[2]))}</td>
               <td title={row[4] ? undefined : t('phonetics.toneless')}><span class="ui-count">{row[4] ? row[4] : '≈' + row[5]}</span> <span class="readings">{row[8]}</span></td>
               <td class="ui-count">{row[6]} / {row[7]}</td>
@@ -248,6 +280,7 @@
 </div>
 
 {#if draft}<PhoneticRuleEditor {draft} close={() => draft = null} />{/if}
+<QieyunTip id="phonetics-qieyun-tip" target={tip} tables={qieyun.all} onenter={cancelTipClose} onleave={leaveTip} ondismiss={hideTip} />
 
 <style>
   .controls{display:grid;gap:var(--ui-space-md);padding:var(--ui-space-md);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
@@ -257,7 +290,8 @@
   input[type=search]{width:100%;min-width:0;max-width:16rem}
   .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
   .components{--ui-tile-size:72px;list-style:none;margin:0;padding:0}
-  .components[data-qieyun]{--ui-tile-size:96px}
+  .components[data-qieyun=latin]{--ui-tile-size:84px}
+  .components[data-qieyun=han]{--ui-tile-size:96px}
   .components[data-qieyun] .ui-tile{padding-inline:4px}
   .components a{text-decoration:none}
   .components [data-merged]{border-color:var(--ui-color-accent)}

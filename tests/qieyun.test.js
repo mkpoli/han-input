@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { DEFAULT_QIEYUN_SCHEME, QIEYUN_SCHEMES, formatQieyun, indexQieyunRows, isQieyunScheme, loadQieyunReadings, qieyunSchemeOf } from '../app/lib/qieyun.js'
+import { DEFAULT_QIEYUN_SCHEME, QIEYUN_SCHEMES, formatQieyun, indexQieyunRows, isQieyunScheme, loadAllQieyunReadings, loadQieyunReadings, qieyunDetails, qieyunSchemeOf } from '../app/lib/qieyun.js'
 import { seriesFilters, seriesQuery } from '../app/lib/series.js'
 
 describe('Qieyun (tshet-uinh) scheme metadata and formatting', () => {
-  test('recognizes built-in tshet-uinh schemes and off, and rejects IPA or unknown names', () => {
-    expect(DEFAULT_QIEYUN_SCHEME).toBe('place')
+  test('defaults to tupa, recognizes built-in tshet-uinh schemes and off, and rejects IPA or unknown names', () => {
+    expect(DEFAULT_QIEYUN_SCHEME).toBe('tupa')
     expect(isQieyunScheme('off')).toBe(true)
     for (const scheme of QIEYUN_SCHEMES) {
       expect(isQieyunScheme(scheme.id)).toBe(true)
@@ -46,35 +46,53 @@ describe('Qieyun (tshet-uinh) scheme metadata and formatting', () => {
       truncated: true,
     })
   })
+
+  test('collects all available tshet-uinh detail rows for hover display in scheme order', () => {
+    const tables = {
+      tupa: new Map([['龍', ['luong']]]),
+      place: new Map([['龍', ['來三鍾平']]]),
+      fanqie: new Map([['龍', ['力鍾']]]),
+      baxter: new Map([['龍', ['ljowng']]]),
+    }
+    expect(qieyunDetails('龍', tables).map(r => [r.scheme.id, r.value])).toEqual([
+      ['tupa', 'luong'],
+      ['place', '來三鍾平'],
+      ['fanqie', '力鍾'],
+      ['baxter', 'ljowng'],
+    ])
+    expect(qieyunDetails('未', tables)).toEqual([])
+  })
 })
 
 describe('Qieyun table loading and URL filter round-tripping', () => {
-  test('loads tshet-uinh method tables by sourceId and returns empty map for off', async () => {
+  test('loads individual and combined tshet-uinh tables and returns empty map for off', async () => {
     const seen = []
-    const place = await loadQieyunReadings('place', async id => {
-      seen.push(id)
-      return [{ code: '幫二麻平', chars: ['巴'] }]
-    })
-    expect(seen).toEqual(['guangyun-place'])
-    expect(place.get('巴')).toEqual(['幫二麻平'])
-
     const tupa = await loadQieyunReadings('tupa', async id => {
       seen.push(id)
       return [{ code: 'pae', chars: ['巴'] }]
     })
-    expect(seen).toEqual(['guangyun-place', 'tupa'])
+    expect(seen).toEqual(['tupa'])
     expect(tupa.get('巴')).toEqual(['pae'])
+
+    const all = await loadAllQieyunReadings(async id => {
+      if (id === 'baxter') throw new Error('offline')
+      return [{ code: id, chars: ['巴'] }]
+    })
+    expect(all.tupa?.get('巴')).toEqual(['tupa'])
+    expect(all.place?.get('巴')).toEqual(['guangyun-place'])
+    expect(all.fanqie?.get('巴')).toEqual(['guangyun-fanqie'])
+    expect(all.baxter).toBeUndefined()
 
     expect((await loadQieyunReadings('off')).size).toBe(0)
   })
 
-  test('round-trips non-default qieyun filter in seriesQuery and omits default', () => {
-    expect(seriesFilters('zhuang nom').qieyun).toBe('place')
+  test('round-trips non-default qieyun filter in seriesQuery and omits default tupa', () => {
+    expect(seriesFilters('zhuang nom').qieyun).toBe('tupa')
     expect(seriesQuery(seriesFilters('zhuang nom'))).toBe('zhuang nom')
-    expect(seriesFilters('zhuang nom qieyun:tupa').qieyun).toBe('tupa')
-    expect(seriesQuery(seriesFilters('zhuang nom qieyun:tupa'))).toBe('zhuang nom qieyun:tupa')
+    expect(seriesFilters('zhuang nom qieyun:place').qieyun).toBe('place')
+    expect(seriesQuery(seriesFilters('zhuang nom qieyun:place'))).toBe('zhuang nom qieyun:place')
     expect(seriesFilters('zhuang nom qieyun:off').qieyun).toBe('off')
     expect(seriesQuery(seriesFilters('zhuang nom qieyun:off'))).toBe('zhuang nom qieyun:off')
-    expect(seriesFilters('zhuang nom qieyun:panwuyun').qieyun).toBe('place')
+    expect(seriesFilters('zhuang nom qieyun:panwuyun').qieyun).toBe('tupa')
   })
 })

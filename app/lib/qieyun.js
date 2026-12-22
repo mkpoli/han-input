@@ -4,23 +4,24 @@
 import { loadSeriesTable } from './data.js'
 
 /**
- * @typedef {'place' | 'fanqie' | 'tupa' | 'baxter'} ActiveQieyunSchemeId
+ * @typedef {'tupa' | 'place' | 'fanqie' | 'baxter'} ActiveQieyunSchemeId
  * @typedef {ActiveQieyunSchemeId | 'off'} QieyunSchemeId
  * @typedef {{ id: ActiveQieyunSchemeId, sourceId: string, kind: 'han' | 'latin', labelKey: string }} QieyunScheme
  * @typedef {ReadonlyMap<string, readonly string[]>} QieyunMap
+ * @typedef {Partial<Record<ActiveQieyunSchemeId, QieyunMap>>} QieyunTables
  * @typedef {{ text: string, full: string, truncated: boolean }} FormattedQieyun
  */
 
 /** @type {readonly QieyunScheme[]} */
 export const QIEYUN_SCHEMES = [
+  { id: 'tupa', sourceId: 'tupa', kind: 'latin', labelKey: 'qieyun.tupa' },
   { id: 'place', sourceId: 'guangyun-place', kind: 'han', labelKey: 'qieyun.place' },
   { id: 'fanqie', sourceId: 'guangyun-fanqie', kind: 'han', labelKey: 'qieyun.fanqie' },
-  { id: 'tupa', sourceId: 'tupa', kind: 'latin', labelKey: 'qieyun.tupa' },
   { id: 'baxter', sourceId: 'baxter', kind: 'latin', labelKey: 'qieyun.baxter' },
 ]
 
 /** @type {ActiveQieyunSchemeId} */
-export const DEFAULT_QIEYUN_SCHEME = 'place'
+export const DEFAULT_QIEYUN_SCHEME = 'tupa'
 
 /** @type {ReadonlyMap<string, QieyunScheme>} */
 const BY_ID = new Map(QIEYUN_SCHEMES.map(scheme => [scheme.id, scheme]))
@@ -87,6 +88,24 @@ export async function loadQieyunReadings(schemeId, loadMethod) {
 }
 
 /**
+ * Load all tshet-uinh tables in parallel for rich hover/focus details.
+ * Partial failures still return the tables that succeeded.
+ * @param {typeof loadSeriesTable} [loadMethod]
+ * @returns {Promise<QieyunTables>}
+ */
+export async function loadAllQieyunReadings(loadMethod) {
+  const settled = await Promise.allSettled(
+    QIEYUN_SCHEMES.map(async scheme => /** @type {const} */ ([scheme.id, await loadQieyunReadings(scheme.id, loadMethod)])),
+  )
+  /** @type {QieyunTables} */
+  const out = {}
+  for (const result of settled) {
+    if (result.status === 'fulfilled') out[result.value[0]] = result.value[1]
+  }
+  return out
+}
+
+/**
  * Format a character's Qieyun readings for compact display and full tooltip text.
  * @param {readonly string[] | undefined} readings
  * @param {{ max?: number, kind?: 'han' | 'latin' }} [options]
@@ -103,4 +122,21 @@ export function formatQieyun(readings, { max = 2, kind = 'han' } = {}) {
     full: readings.join(sep),
     truncated,
   }
+}
+
+/**
+ * Collect all available tshet-uinh entries for a character across loaded tables, in scheme order.
+ * @param {string} char
+ * @param {QieyunTables} tables
+ * @returns {{ scheme: QieyunScheme, value: string }[]}
+ */
+export function qieyunDetails(char, tables) {
+  if (!char) return []
+  /** @type {{ scheme: QieyunScheme, value: string }[]} */
+  const rows = []
+  for (const scheme of QIEYUN_SCHEMES) {
+    const formatted = formatQieyun(tables[scheme.id]?.get(char), { max: 12, kind: scheme.kind })
+    if (formatted) rows.push({ scheme, value: formatted.full })
+  }
+  return rows
 }
