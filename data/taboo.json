@@ -31,8 +31,8 @@
       "ruler": "晉景帝司馬師",
       "rulerEn": "Sima Shi (Emperor Jing of Jin)",
       "kind": "stroke-omission",
-      "omissionZh": "省左旁「𠂤」首橫畫作「帥」",
-      "omissionEn": "Omits the top horizontal stroke of 𠂤, yielding 帥",
+      "omissionZh": "省右旁「帀」首橫畫作「巾」，全字寫作「帥」",
+      "omissionEn": "Omits the top horizontal stroke of the right component 帀 (yielding 巾), written as 帥",
       "related": [],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）凡例：「避司馬師之諱，『師』字缺筆寫作『帥』。」"

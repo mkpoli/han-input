@@ -2,7 +2,7 @@
   import Wiki from '../ui/Wiki.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { open, route } from '../lib/route.svelte.js'
+  import { open, route, setQuery } from '../lib/route.svelte.js'
   import {
     TABOO_DYNASTIES,
     codePointHex,
@@ -14,17 +14,11 @@
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const dynastyCounts = countByDynasty(dataset.entries)
 
-  let query = $state(route.q || '')
   let dynasty = $state('all')
   let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
 
-  $effect(() => {
-    if (route.page === 'taboo' && route.q && route.q !== query) {
-      query = route.q
-    }
-  })
-
-  const filtered = $derived(filterTabooEntries(dataset.entries, { query, dynasty, filter }))
+  const query = $derived(route.page === 'taboo' ? route.q : '')
+  const filtered = $derived(filterTabooEntries(dataset.entries, { query, dynasty, filter, sourcesById }))
   const isEnglish = $derived(i18n.locale === 'en')
 </script>
 
@@ -42,7 +36,8 @@
         class="ui-input search-input"
         type="search"
         data-primary
-        bind:value={query}
+        value={query}
+        oninput={e => setQuery(e.currentTarget.value)}
         placeholder={t('taboo.searchPlaceholder')}
         aria-label={t('taboo.searchPlaceholder')}
       />
