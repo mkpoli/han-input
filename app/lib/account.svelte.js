@@ -10,23 +10,29 @@ export const account = $state({ person: null, session: null, offered: false, rea
 
 /** @type {Promise<void> | null} */
 let loading = null
+let loadToken = 0
 
 /** @param {{ force?: boolean }} [options] */
 export function loadAccount(options = {}) {
   if (options.force) loading = null
-  loading ??= fetch('/api/session', { credentials: 'same-origin' })
-    .then(response => {
-      if (!response.ok) throw new Error('Session unavailable')
-      return response.json()
-    })
-    .then(body => {
-      account.person = body?.person ?? null
-      account.session = body?.session ?? null
-      account.offered = Boolean(body?.signIn)
-      if (body?.claim) void fetch('/auth/claim', { method: 'POST', credentials: 'same-origin' }).catch(() => {})
-    })
-    .catch(() => { loading = null })
-    .finally(() => { account.ready = true })
+  if (!loading) {
+    const token = ++loadToken
+    const request = fetch('/api/session', { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Session unavailable')
+        return response.json()
+      })
+      .then(body => {
+        if (token !== loadToken) return
+        account.person = body?.person ?? null
+        account.session = body?.session ?? null
+        account.offered = Boolean(body?.signIn)
+        if (body?.claim) void fetch('/auth/claim', { method: 'POST', credentials: 'same-origin' }).catch(() => {})
+      })
+      .catch(() => { if (loading === request) loading = null })
+      .finally(() => { if (token === loadToken) account.ready = true })
+    loading = request
+  }
   return loading
 }
 

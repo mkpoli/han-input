@@ -237,6 +237,16 @@ export async function importDrafts(incoming, overwrite = false) {
     let unchanged = 0
     let conflicts = 0
     let latestDrafts = hun.drafts
+    let syncedAny = false
+    const applyCommitted = () => {
+      if (!syncedAny || account.person?.sub !== sub) return
+      if (token === syncToken) {
+        syncToken++
+        setDrafts(latestDrafts)
+      } else {
+        void refreshDrafts({ force: true })
+      }
+    }
     try {
       for (const chunk of chunks) {
         const response = await fetch('/api/hun/drafts', {
@@ -246,6 +256,7 @@ export async function importDrafts(incoming, overwrite = false) {
           body: JSON.stringify(chunk),
         })
         if (account.person?.sub !== sub || !response.ok) {
+          applyCommitted()
           if (account.person?.sub === sub) hun.storageError = true
           return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
         }
@@ -254,17 +265,13 @@ export async function importDrafts(incoming, overwrite = false) {
           return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
         }
         latestDrafts = Array.isArray(body?.drafts) ? body.drafts.map(draftOf) : latestDrafts
+        syncedAny = true
         added += Number(body?.added ?? 0)
         replaced += Number(body?.replaced ?? 0)
         unchanged += Number(body?.unchanged ?? 0)
         conflicts += Number(body?.conflicts ?? 0)
       }
-      if (token === syncToken) {
-        syncToken++
-        setDrafts(latestDrafts)
-      } else {
-        void refreshDrafts({ force: true })
-      }
+      applyCommitted()
       return {
         ok: true,
         drafts: hun.drafts,
@@ -275,6 +282,7 @@ export async function importDrafts(incoming, overwrite = false) {
         conflicting: /** @type {import('./hun.js').Reading[]} */ ([]),
       }
     } catch {
+      applyCommitted()
       if (account.person?.sub === sub) hun.storageError = true
       return { ok: false, drafts: hun.drafts, added, replaced, unchanged, conflicts, conflicting: /** @type {import('./hun.js').Reading[]} */ ([]) }
     }
