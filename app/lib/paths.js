@@ -17,6 +17,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'hun', label: 'nav.hun' },
   { path: 'convert', label: 'nav.convert' },
   { path: 'composition', label: 'nav.composition' },
+  { path: 'bouyei-zhuang', label: 'nav.bouyeiZhuang' },
   { path: 'about', label: 'nav.about' },
 ])
 

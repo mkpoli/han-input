@@ -39,6 +39,7 @@
   import Convert from './pages/Convert.svelte'
   import NotFound from './pages/NotFound.svelte'
   import Composition from './pages/Composition.svelte'
+  import BouyeiZhuang from './pages/BouyeiZhuang.svelte'
 
   $effect(() => route.page === 'notfound' ? undefined : pageRoom().connect())
   $effect(() => cardRoom()?.connect())
@@ -215,6 +216,7 @@
     {:else if route.page === 'convert'}<Convert />
     {:else if route.page === 'notfound'}<NotFound />
     {:else if route.page === 'composition'}<Composition />
+    {:else if route.page === 'bouyei-zhuang'}<BouyeiZhuang />
     {:else}<About />{/if}
     {#if route.page !== 'notfound'}
       <footer class="foot ui-hint">
