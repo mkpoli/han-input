@@ -64,6 +64,14 @@
       "note": "北齊魏收撰（554），載北魏延昌三年（514）江式論書表：「晉世義陽王典祠令任城呂忱表上《字林》六卷，尋其況趣，附託許慎《說文》……忱弟靜別放故左校令李登《聲類》之法，作《韻集》五卷，宮商角徵羽各為一篇。」"
     },
     {
+      "id": "shiwen-xulu",
+      "title": "《經典釋文》卷一〈序錄〉",
+      "author": "陸德明",
+      "year": 583,
+      "url": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%85%B8%E9%87%8B%E6%96%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B701",
+      "note": "南朝陳至德元年（583，癸卯）陸德明序錄（文淵閣《欽定四庫全書》本）：自序云「研精六籍，采摭九流，搜訪異同，校之《蒼》《雅》」；〈條例〉舉「孫炎始為反語，魏朝以降漸繁……如徐仙民反易為神石，郭景純反餤為羽鹽，劉昌宗用承音乘，許叔重讀皿為猛」並「兼采《說文》《字詁》」；〈注解傳述人〉詳列漢魏六朝諸經「作音人」，包括孫炎、郭璞、李軌、徐邈、劉昌宗、沈重、戚袞、施乾、謝嶠、顧野王等前代音義書。"
+    },
+    {
       "id": "qieyun-xu",
       "title": "《切韻》序",
       "author": "陸法言",
@@ -616,6 +624,18 @@
       "author": "李登"
     },
     {
+      "id": "sunyan-eryayin",
+      "title": "爾雅音（孫炎）",
+      "alt": [
+        "孫炎爾雅音",
+        "爾雅音義（孫炎）"
+      ],
+      "year": 230,
+      "period": "Wei",
+      "family": "early",
+      "author": "孫炎"
+    },
+    {
       "id": "guangya",
       "title": "廣雅",
       "alt": [
@@ -651,6 +671,62 @@
       "author": "呂靜"
     },
     {
+      "id": "guopu-eryayin",
+      "title": "爾雅音（郭璞）",
+      "alt": [
+        "郭璞爾雅音",
+        "爾雅音圖贊"
+      ],
+      "year": 310,
+      "period": "Eastern Jin",
+      "family": "early",
+      "author": "郭璞"
+    },
+    {
+      "id": "ligui-zhujingyin",
+      "title": "諸經音（李軌）",
+      "alt": [
+        "李軌音",
+        "李弘範音",
+        "周易音",
+        "尚書音",
+        "春秋左氏傳音"
+      ],
+      "year": 350,
+      "period": "Eastern Jin",
+      "family": "early",
+      "author": "李軌"
+    },
+    {
+      "id": "xumiao-wujingyin",
+      "title": "五經音",
+      "alt": [
+        "徐邈五經音",
+        "五經音訓",
+        "徐仙民音",
+        "徐邈音"
+      ],
+      "year": 380,
+      "period": "Eastern Jin",
+      "family": "early",
+      "author": "徐邈"
+    },
+    {
+      "id": "liuchangzong-sanliyin",
+      "title": "三禮音（劉昌宗）",
+      "alt": [
+        "禮音",
+        "周禮音",
+        "儀禮音",
+        "禮記音",
+        "劉昌宗音"
+      ],
+      "year": 390,
+      "period": "Eastern Jin",
+      "family": "early",
+      "author": "劉昌宗"
+    },
+    {
       "id": "zishu",
       "title": "字書（古字書）",
       "alt": [
@@ -682,6 +758,31 @@
       "period": "Liang–Song",
       "family": "early",
       "author": "顧野王等"
+    },
+    {
+      "id": "shenzhong-shiliyinyi",
+      "title": "毛詩音義（沈重）",
+      "alt": [
+        "詩音義",
+        "沈重詩音義",
+        "周禮禮記音"
+      ],
+      "year": 555,
+      "period": "Liang–Northern Zhou",
+      "family": "early",
+      "author": "沈重"
+    },
+    {
+      "id": "guyewang-eryayin",
+      "title": "爾雅音（顧野王）",
+      "alt": [
+        "顧野王爾雅音",
+        "顧野王音"
+      ],
+      "year": 560,
+      "period": "Chen",
+      "family": "early",
+      "author": "顧野王"
     },
     {
       "id": "jingdian-shiwen",
@@ -851,6 +952,17 @@
       "family": "japan",
       "author": "昌住",
       "entries": 19981
+    },
+    {
+      "id": "wamyo",
+      "title": "和名類聚抄",
+      "alt": [
+        "倭名類聚抄"
+      ],
+      "year": 934,
+      "period": "Heian",
+      "family": "japan",
+      "author": "源順"
     },
     {
       "id": "krm",
@@ -11755,6 +11867,118 @@
       "kind": "aligned",
       "sourceId": "sawndip-tables",
       "note": "將早期 PUA 碼位遷移至 Unicode 正式編碼字位（含 GZ- 擴展區），剔除未編碼字目。Aligns legacy PUA entries to assigned Unicode code points including GZ- extension blocks."
+    },
+    {
+      "citing": "sunyan-eryayin",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "shiwen-xulu",
+      "note": "《經典釋文·序錄》載曹魏孫炎撰《爾雅注》三卷、《音》一卷，〈條例〉稱「古人音書止為譬況之說，孫炎始為反語」（《隋書·經籍志》亦著錄梁有孫炎《爾雅音》）。Wei-dynasty Erya sound glosses credited in Lu Deming's 583 preface with introducing fanqie spelling to classical glossography.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "guopu-eryayin",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "shiwen-xulu",
+      "note": "《經典釋文·序錄》載東晉郭璞撰《爾雅注》三卷、《音》一卷、《圖贊》二卷（《隋書·經籍志》著錄梁有孫炎、郭璞《爾雅音》二卷）。Eastern Jin Erya commentary and sound glosses by Guo Pu (583 preface; Suishu Jingjizhi).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "guyewang-eryayin",
+      "cited": "erya",
+      "kind": "base",
+      "sourceId": "shiwen-xulu",
+      "note": "《經典釋文·序錄》載南朝陳舍人顧野王撰《爾雅音》，與施乾、謝嶠並列為近代爾雅音名家。Chen-dynasty Erya sound glosses compiled by Gu Yewang (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "sunyan-eryayin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "《經典釋文·序錄》〈條例〉明言「孫炎始為反語，魏朝以降漸繁」，〈爾雅〉著錄孫炎《爾雅注》與《音》一卷並採錄其反切。Draws on Sun Yan's Erya Yin, the foundational fanqie gloss work named in the 583 preface.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "guopu-eryayin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈條例〉舉「郭景純反餤為羽鹽……今亦存之音內」，〈爾雅序錄〉明言「今依郭本為正」，為《爾雅音義》核心音切來源。Takes Guo Pu's Erya text and sound glosses as the primary authority for Erya Yinyi (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "ligui-zhujingyin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈序錄〉各經著錄東晉祠部郎中李軌（字弘範）撰《周易》《尚書》《毛詩》《周禮》《儀禮》《禮記》《左氏》《公羊》《莊子》諸音（《隋書·經籍志》亦多著錄），〈條例〉並稱「徐、李等音」。Synthesizes Eastern Jin scholar Li Gui's sound glosses across nine classics and Zhuangzi (583 preface; Suishu Jingjizhi).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "xumiao-wujingyin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈條例〉舉「徐仙民反易為神石……今亦存之音內」，〈序錄〉著錄東晉徐邈撰《易》《書》《詩》《周禮》《禮記》《左氏》《論語》《莊子》諸音（《隋書·經籍志》著錄《五經音》十卷），為全書徵引最頻之前代音義。Draws extensively on Eastern Jin scholar Xu Miao's Wujing Yin (10 juan in Suishu Jingjizhi), the most frequently cited earlier yinyi authority in Jingdian Shiwen.",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "liuchangzong-sanliyin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈條例〉舉「劉昌宗用承音乘……今亦存之音內」，〈三禮作音人〉著錄劉昌宗《周禮》《儀禮》音各一卷、《禮記音》五卷（《隋書·經籍志》著錄《禮音》三卷）。Incorporates Eastern Jin scholar Liu Changzong's Three Rites sound glosses (583 preface; Suishu Jingjizhi).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "shenzhong-shiliyinyi",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈序錄〉載梁・北周吳興沈重撰《詩音義》及《周禮》《禮記》音，為陸德明所採近世南朝音義要籍。Incorporates Liang–Northern Zhou scholar Shen Zhong's Maoshi Yinyi and Rites sound glosses (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "guyewang-eryayin",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "〈爾雅序錄〉稱「陳博士施乾、國子祭酒謝嶠、舍人顧野王並撰音，既是名家，今亦采之，附於先儒之末」。Appends Chen-dynasty scholar Gu Yewang's Erya sound glosses alongside Shi Qian and Xie Qiao (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "erya",
+      "kind": "derived",
+      "sourceId": "shiwen-xulu",
+      "note": "自序明言「撰集五典、孝經、論語及老莊、爾雅等音……校之《蒼》《雅》」，全書以《爾雅音義》殿末並以《爾雅》訓詁考校諸經。Includes Erya Yinyi as one of its 14 component classics and uses Erya throughout to verify classical glosses (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "sancang",
+      "kind": "quotes",
+      "sourceId": "shiwen-xulu",
+      "note": "自序明言「搜訪異同，校之《蒼》《雅》」，書中多引《三蒼》考釋古字音義。Cites Sancang to verify archaic character forms and glosses (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "shuowen",
+      "kind": "quotes",
+      "sourceId": "shiwen-xulu",
+      "note": "〈條例〉明言「許叔重讀皿為猛……今亦存之音內」並「兼采《說文》《字詁》以示同異者也」。Cites Xu Shen's Shuowen Jiezi for archaic readings and orthographic variants (583 preface).",
+      "tier": "bibliographic"
+    },
+    {
+      "citing": "jingdian-shiwen",
+      "cited": "guangya",
+      "kind": "quotes",
+      "sourceId": "shiwen-xulu",
+      "note": "自序明言「搜訪異同，校之《蒼》《雅》」，全書廣泛徵引張揖《廣雅》訓釋諸經名物與詞義。Cites Zhang Yi's Guangya extensively alongside Erya and Sancang for lexical verification (583 preface).",
+      "tier": "bibliographic"
     }
   ]
 }
