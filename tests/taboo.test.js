@@ -195,6 +195,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'qing-ye-ref')?.kind).toBe('component-omission')
     expect(DATA.entries.find(e => e.id === 'song-zhen-variant')?.ids).toBe('㇯貞丶')
     expect(DATA.entries.find(e => e.id === 'song-zhen-ref')?.ids).toBe('㇯貞二')
+    expect(filterTabooEntries(DATA.entries, { query: 'U+25B9F' }).map(e => e.id)).toEqual(['song-25b9f'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+25FAC' }).map(e => e.id)).toEqual(['qing-25fac'])
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
