@@ -37,28 +37,40 @@ describe('radicals', () => {
     expect(splitsForRadical(102).map(s => s.glyph)).toContain('男')
   })
 
-  test('parseRadicalQuery handles Kangxi, split, remainder, and invalid queries', () => {
-    expect(parseRadicalQuery('102')).toEqual({ radical: 102, split: null, remainder: false })
+  test('parseRadicalQuery handles Kangxi, split, cross-radical, remainder, and invalid queries', () => {
+    expect(parseRadicalQuery('102')).toEqual({ radical: 102, split: null, remainder: false, allRadicals: false })
     const nan = parseRadicalQuery('102.男')
     expect(nan.radical).toBe(102)
     expect(nan.split?.id).toBe('102.男')
     expect(nan.remainder).toBe(false)
+    expect(nan.allRadicals).toBe(false)
 
-    expect(parseRadicalQuery('102.-')).toEqual({ radical: 102, split: null, remainder: true })
-    expect(parseRadicalQuery('1.-')).toEqual({ radical: 1, split: null, remainder: false })
-    expect(parseRadicalQuery('102.未知')).toEqual({ radical: 102, split: null, remainder: false })
-    expect(parseRadicalQuery('')).toEqual({ radical: 0, split: null, remainder: false })
-    expect(parseRadicalQuery('0')).toEqual({ radical: 0, split: null, remainder: false })
-    expect(parseRadicalQuery('215')).toEqual({ radical: 0, split: null, remainder: false })
-    expect(parseRadicalQuery('abc')).toEqual({ radical: 0, split: null, remainder: false })
+    const nanAll = parseRadicalQuery('102.男:all')
+    expect(nanAll.radical).toBe(102)
+    expect(nanAll.split?.id).toBe('102.男')
+    expect(nanAll.allRadicals).toBe(true)
+
+    const xinAll = parseRadicalQuery('61.忄:all')
+    expect(xinAll.split?.id).toBe('61.忄')
+    expect(xinAll.allRadicals).toBe(false)
+
+    expect(parseRadicalQuery('102.-')).toEqual({ radical: 102, split: null, remainder: true, allRadicals: false })
+    expect(parseRadicalQuery('1.-')).toEqual({ radical: 1, split: null, remainder: false, allRadicals: false })
+    expect(parseRadicalQuery('102.未知')).toEqual({ radical: 102, split: null, remainder: false, allRadicals: false })
+    expect(parseRadicalQuery('')).toEqual({ radical: 0, split: null, remainder: false, allRadicals: false })
+    expect(parseRadicalQuery('0')).toEqual({ radical: 0, split: null, remainder: false, allRadicals: false })
+    expect(parseRadicalQuery('215')).toEqual({ radical: 0, split: null, remainder: false, allRadicals: false })
+    expect(parseRadicalQuery('abc')).toEqual({ radical: 0, split: null, remainder: false, allRadicals: false })
   })
 
-  test('groupByResidualStrokes groups plain, compound split, allograph split, and remainder', () => {
+  test('groupByResidualStrokes groups plain, compound split, cross-radical split, allograph split, and remainder', () => {
     const rows = new Map([
       ['田', { strokes: 5, radical: '102.0' }],
       ['男', { strokes: 7, radical: '102.2' }],
       ['𤱘', { strokes: 12, radical: '102.7' }],
       ['界', { strokes: 9, radical: '102.4' }],
+      ['甥', { strokes: 12, radical: '100.7' }],
+      ['舅', { strokes: 13, radical: '134.7' }],
       ['心', { strokes: 4, radical: '61.0' }],
       ['忙', { strokes: 6, radical: '61.3' }],
       ['思', { strokes: 9, radical: '61.5' }],
@@ -72,9 +84,15 @@ describe('radicals', () => {
     ])
 
     const nan = findSplitRadical(102, '男')
-    expect(groupByResidualStrokes(rows, 102, { split: nan, memberSet: new Set(['𤱘']) })).toEqual([
+    expect(groupByResidualStrokes(rows, 102, { split: nan, memberSet: new Set(['𤱘', '甥', '舅']) })).toEqual([
       [0, ['男']],
       [5, ['𤱘']],
+    ])
+
+    expect(groupByResidualStrokes(rows, 102, { split: nan, memberSet: new Set(['𤱘', '甥', '舅']), allRadicals: true })).toEqual([
+      [0, ['男']],
+      [5, ['𤱘', '甥']],
+      [6, ['舅']],
     ])
 
     expect(groupByResidualStrokes(rows, 102, { excludeSet: new Set(['男', '𤱘']) })).toEqual([

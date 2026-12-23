@@ -90,24 +90,32 @@ export function findSplitRadical(radical, glyph) {
  * Parse `/radicals?q=` query strings:
  * - `"102"` -> Kangxi radical 102
  * - `"102.男"` -> split radical 男 under Kangxi radical 102
+ * - `"102.男:all"` -> compound split radical 男 across all Kangxi radicals
  * - `"102.-"` -> Kangxi radical 102 excluding its split radicals
  *
  * @param {string} q
- * @returns {{ radical: number, split: SplitRadical | null, remainder: boolean }}
+ * @returns {{ radical: number, split: SplitRadical | null, remainder: boolean, allRadicals: boolean }}
  */
 export function parseRadicalQuery(q) {
-  if (!q) return { radical: 0, split: null, remainder: false }
+  if (!q) return { radical: 0, split: null, remainder: false, allRadicals: false }
   const match = /^(\d+)(?:\.(.+))?$/.exec(q.trim())
-  if (!match) return { radical: 0, split: null, remainder: false }
+  if (!match) return { radical: 0, split: null, remainder: false, allRadicals: false }
   const radical = Number(match[1])
   if (!Number.isInteger(radical) || radical < 1 || radical > 214) {
-    return { radical: 0, split: null, remainder: false }
+    return { radical: 0, split: null, remainder: false, allRadicals: false }
   }
   const suffix = match[2] ?? ''
-  if (!suffix) return { radical, split: null, remainder: false }
-  if (suffix === '-') return { radical, split: null, remainder: hasSplitRadicals(radical) }
-  const split = findSplitRadical(radical, suffix)
-  return { radical, split, remainder: false }
+  if (!suffix) return { radical, split: null, remainder: false, allRadicals: false }
+  if (suffix === '-') return { radical, split: null, remainder: hasSplitRadicals(radical), allRadicals: false }
+  const wantsAll = suffix.endsWith(':all')
+  const glyph = wantsAll ? suffix.slice(0, -4) : suffix
+  const split = findSplitRadical(radical, glyph)
+  return {
+    radical,
+    split,
+    remainder: false,
+    allRadicals: Boolean(wantsAll && split?.kind === 'compound'),
+  }
 }
 
 /**
@@ -116,18 +124,19 @@ export function parseRadicalQuery(q) {
  *
  * @param {Map<string, { strokes: number, radical: string }>} rows
  * @param {number} radical
- * @param {{ split?: SplitRadical | null, memberSet?: ReadonlySet<string> | null, excludeSet?: ReadonlySet<string> | null }} [options]
+ * @param {{ split?: SplitRadical | null, memberSet?: ReadonlySet<string> | null, excludeSet?: ReadonlySet<string> | null, allRadicals?: boolean }} [options]
  * @returns {[number, string[]][]}
  */
 export function groupByResidualStrokes(rows, radical, options = {}) {
   if (!radical || radical < 1 || radical > 214) return []
-  const { split = null, memberSet = null, excludeSet = null } = options
+  const { split = null, memberSet = null, excludeSet = null, allRadicals = false } = options
+  const crossRadical = Boolean(split?.kind === 'compound' && allRadicals)
   /** @type {Map<number, string[]>} */
   const byRest = new Map()
   for (const [char, row] of rows) {
     if (!row.radical) continue
     const [radPart, restPart] = row.radical.split('.')
-    if (parseInt(radPart, 10) !== radical) continue
+    if (!crossRadical && parseInt(radPart, 10) !== radical) continue
     if (split) {
       if (char !== split.glyph && !memberSet?.has(char)) continue
     } else if (excludeSet) {

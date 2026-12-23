@@ -186,6 +186,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.evidence).toBe('inferred')
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.tabooForm).toBe('𰰔')
     expect(filterTabooEntries(DATA.entries, { query: 'U+30C14' }).map(e => e.id)).toEqual(['song-lang-moe'])
+    expect(DATA.entries.find(e => e.id === 'song-shu-shu')?.ids).toBe('㇯戍㇒')
+    expect(DATA.entries.find(e => e.id === 'goryeo-wu-omit')?.ids).toBe('㇯武㇂')
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.kind).toBe('component-substitution')
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.witnessImg).toBeUndefined()
     expect(DATA.entries.find(e => e.id === 'qing-yan-omit')?.kind).toBe('stroke-omission')
@@ -206,7 +208,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('pairs per-glyph IDS with each form and keeps distinct witness IDS separate', () => {
     const shi = DATA.entries.find(e => e.id === 'tang-shi')
     expect(idsForForm(shi, '卋')).toBe('⿱十廿')
-    expect(idsForForm(shi, '𠃒')).toBe('㇯世一')
+    expect(idsForForm(shi, '𠃒')).toBe('⿻㇄十')
     expect(witnessIds(shi)).toBe('')
 
     const yin = DATA.entries.find(e => e.id === 'qing-yin')

@@ -197,6 +197,8 @@
   "radicals.all": "全部",
   "radicals.remainder": "其餘",
   "radicals.fromParent": "分自{parent}部",
+  "radicals.scope": "範圍",
+  "radicals.allRadicals": "跨部首全部",
   "radicals.kind.compound": "合體獨立",
   "radicals.kind.allograph": "偏旁分立",
   "dialects.title": "方言字",
