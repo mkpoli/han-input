@@ -7,11 +7,12 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
-import { TABOO_DYNASTIES, isTabooGlyph } from '../src/taboo.js'
+import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
 const tabooDynastySet = new Set(/** @type {readonly string[]} */ (TABOO_DYNASTIES))
 const tabooRuleSet = new Set(['stroke-omission', 'component-omission', 'component-substitution', 'substitution'])
+const tabooEvidenceSet = new Set(/** @type {readonly string[]} */ (TABOO_EVIDENCE_TIERS))
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
@@ -182,13 +183,14 @@ export function content(topic, id, data) {
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, evidence, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
       || cleanAlts.length > 8 || cleanAlts.some(ch => !isTabooGlyph(ch))
+      || (evidence !== undefined && !tabooEvidenceSet.has(evidence))
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
       || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
       || !text(omissionZh, 500) || !text(omissionEn ?? '', 500, true)
@@ -199,6 +201,7 @@ export function content(topic, id, data) {
       char: cleanChar,
       tabooForm: cleanForm,
       ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
+      ...(evidence ? { evidence } : {}),
       dynasty,
       ruler: ruler.trim(),
       rulerEn: (rulerEn ?? '').trim(),

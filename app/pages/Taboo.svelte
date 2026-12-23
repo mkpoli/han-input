@@ -36,6 +36,7 @@
         char: head.data.char,
         tabooForm: head.data.tabooForm,
         ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
+        ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
         ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
         dynasty: head.data.dynasty,
         ruler: head.data.ruler,
@@ -216,6 +217,9 @@
               </span>
             </td>
             <td class="source-cell">
+              {#if entry.evidence}
+                <span class="evidence-tag" data-tier={entry.evidence}>{t(`taboo.evidence.${entry.evidence}`)}</span>
+              {/if}
               <span lang="zh-Hant">{entry.citation}</span>
               {#if src?.url}
                 <a
@@ -549,6 +553,20 @@
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
     line-height: 1.45;
+  }
+  .evidence-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    padding: 0 5px;
+    margin-inline-end: 5px;
+    color: var(--ui-color-ink-muted);
+    background: var(--ui-color-canvas);
+  }
+  .evidence-tag[data-tier='inferred'] {
+    border-style: dashed;
+    color: var(--ui-color-accent);
   }
   .src-link {
     display: inline-block;

@@ -2,6 +2,7 @@
 
 /**
  * @typedef {'jin' | 'tang' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'vietnam' | 'japan'} TabooDynasty
+ * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
  *
  * @typedef {{
  *   id: string,
@@ -16,6 +17,7 @@
  *   tabooForm: string,
  *   altForms?: string[],
  *   ivd?: string,
+ *   evidence?: TabooEvidenceTier,
  *   witnessImg?: string,
  *   dynasty: TabooDynasty,
  *   ruler: string,
@@ -33,6 +35,8 @@
  *   entries: TabooEntry[],
  * }} TabooDataset
  */
+
+export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
 
 export const TABOO_DYNASTIES = /** @type {const} */ ([
   'jin',

@@ -45,9 +45,21 @@
     },
     {
       "id": "irg-n3010r",
-      "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026-12-18）；Unicode IRG「Taboo Ideographs」",
-      "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026-12-18); Unicode IRG Taboo Ideographs",
+      "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026-12-18）",
+      "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026-12-18)",
       "url": "https://unicode.org/irg/docs/n3010r-EvidenceTabooIdeographs.pdf"
+    },
+    {
+      "id": "irg-taboo-misc",
+      "title": "Unicode IRG「Taboo Ideographs」",
+      "titleEn": "Unicode IRG Taboo Ideographs",
+      "url": "https://unicode.org/irg/misc.html#Taboo"
+    },
+    {
+      "id": "moe-variants",
+      "title": "臺灣教育部《異體字字典》（正式七版，2024）",
+      "titleEn": "Taiwan MOE Dictionary of Chinese Character Variants (7th ed., 2024)",
+      "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20507"
     }
   ],
   "entries": [
@@ -83,6 +95,7 @@
       "id": "tang-yuan",
       "char": "淵",
       "tabooForm": "𱦎",
+      "evidence": "primary",
       "witnessImg": "/taboo/jjzy-yuan.webp",
       "dynasty": "tang",
       "ruler": "唐高祖李淵",
@@ -99,6 +112,7 @@
       "char": "世",
       "tabooForm": "卋",
       "altForms": ["𠃒"],
+      "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
@@ -199,6 +213,7 @@
       "id": "song-lang",
       "char": "朗",
       "tabooForm": "",
+      "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
@@ -208,6 +223,21 @@
       "related": [],
       "sourceId": "bian-2015",
       "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱。"
+    },
+    {
+      "id": "song-lang-moe",
+      "char": "朗",
+      "tabooForm": "",
+      "evidence": "inferred",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗",
+      "rulerEn": "Zhao Xuanlang (Song Shizu)",
+      "kind": "component-omission",
+      "omissionZh": "省筆異體（教育部《異體字字典》A01847-008研訂者推斷「蓋因避宋太祖始祖玄朗諱而省」，待補原典避諱明言）",
+      "omissionEn": "Reduced variant in MOE Dictionary of Chinese Character Variants (A01847-008, citing Jiyun); taboo attribution is editorial inference pending primary witness",
+      "related": [],
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》A01847-008（2024）〔關鍵文獻〕《集韻・上聲・蕩韻》；研訂按語推斷「此形為避宋太祖始祖玄朗諱而省」。"
     },
     {
       "id": "song-ting",
@@ -650,16 +680,17 @@
     {
       "id": "qing-yan",
       "char": "琰",
-      "tabooForm": "",
+      "tabooForm": "𤥎",
+      "evidence": "primary",
       "dynasty": "qing",
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "右旁之下「火」改作「又」",
-      "omissionEn": "Replaces the lower-right component 火 with 又",
+      "omissionZh": "右旁之下「火」改作「又」（⿰王𤆌）作「𤥎」",
+      "omissionEn": "Replaces the lower-right component 火 with 又 (⿰王𤆌), encoded as 𤥎 (U+2494E)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」"
+      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。"
     },
     {
       "id": "qing-min",
