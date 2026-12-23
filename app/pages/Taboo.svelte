@@ -7,9 +7,11 @@
   import { pageRoom } from '../lib/wiki.svelte.js'
   import {
     TABOO_DYNASTY_GROUPS,
+    TABOO_KINDS,
     allTabooForms,
     codePointHex,
     countByDynasty,
+    countByKind,
     entriesByTabooForm,
     filterTabooEntries,
     sharedFormPeers,
@@ -55,14 +57,16 @@
   })
 
   const dynastyCounts = $derived(countByDynasty(entries))
+  const kindCounts = $derived(countByKind(entries))
   const byForm = $derived(entriesByTabooForm(entries))
 
   let dynasty = $state('all')
+  let kind = $state('all')
   let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
   let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
   const query = $derived(route.page === 'taboo' ? route.q : '')
-  const filtered = $derived(filterTabooEntries(entries, { query, dynasty, filter, sourcesById }))
+  const filtered = $derived(filterTabooEntries(entries, { query, dynasty, kind, filter, sourcesById }))
   const isEnglish = $derived(i18n.locale === 'en')
 
   /** @param {import('../../src/taboo.js').TabooEntry | null} entry */
@@ -104,6 +108,16 @@
               <option value={d}>{t(`taboo.dynasty.${d}`)} ({dynastyCounts.get(d) ?? 0})</option>
             {/each}
           </optgroup>
+        {/each}
+      </select>
+      <select
+        class="ui-select"
+        aria-label={t('taboo.kindLabel')}
+        bind:value={kind}
+      >
+        <option value="all">{t('taboo.kind.all')} ({entries.length})</option>
+        {#each TABOO_KINDS as k (k)}
+          <option value={k}>{t(`taboo.kind.${k}`)} ({kindCounts.get(k) ?? 0})</option>
         {/each}
       </select>
       <select
@@ -220,7 +234,7 @@
                     <button
                       type="button"
                       class="peer-chip"
-                      onclick={e => { e.stopPropagation(); dynasty = 'all'; setQuery(forms[0] ?? peer.char) }}
+                      onclick={e => { e.stopPropagation(); dynasty = 'all'; kind = 'all'; setQuery(forms[0] ?? peer.char) }}
                     >{t(`taboo.dynasty.${peer.dynasty}`)}・{isEnglish ? peer.rulerEn : peer.ruler}</button>
                   {/each}
                 </div>

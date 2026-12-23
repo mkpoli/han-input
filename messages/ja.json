@@ -693,6 +693,8 @@
   "taboo.col.ruler": "時代・諱",
   "taboo.col.omission": "避諱の方式",
   "taboo.col.source": "典拠",
+  "taboo.kindLabel": "避諱の方式で絞り込み",
+  "taboo.kind.all": "すべての方式",
   "taboo.kind.stroke-omission": "缺筆",
   "taboo.kind.component-omission": "省旁",
   "taboo.kind.component-substitution": "改旁",

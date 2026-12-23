@@ -4,18 +4,11 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_SCRIPTS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
+  import { TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
   /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
   /** @typedef {TabooEntry['kind']} TabooRule */
-
-  const RULES = /** @type {const} */ ([
-    'stroke-omission',
-    'component-omission',
-    'component-substitution',
-    'substitution',
-  ])
 
   /** @type {{ entry: TabooEntry | null, base: number, close: () => void }} */
   let { entry, base, close } = $props()
@@ -188,7 +181,7 @@
       <label>
         <span>{t('taboo.col.omission')} *</span>
         <select disabled={busy} class="ui-select" bind:value={rule}>
-          {#each RULES as r (r)}
+          {#each TABOO_KINDS as r (r)}
             <option value={r}>{t(`taboo.kind.${r}`)}</option>
           {/each}
         </select>
