@@ -1,6 +1,7 @@
 // The static files, each fetched once when first needed. Gzip is undone here, since the hosting
 // serves the .gz files as they are.
 import { charBucket, codeBucket, fold, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
+import { disambiguateMethodNames } from '../../src/method-names.js'
 import { withCuratedRoles } from './curated-roles.js'
 import { createVariantStore } from 'han-variants'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
@@ -49,7 +50,7 @@ function once(load) {
 /** @type {Promise<Method[]> | null} */
 let methods = null
 /** @returns {Promise<Method[]>} */
-export const loadMethods = () => (methods ??= fetch('/data/methods.json').then(response => response.json()))
+export const loadMethods = () => (methods ??= fetch('/data/methods.json').then(response => /** @type {Promise<Method[]>} */ (response.json())).then(disambiguateMethodNames))
 
 /** @typedef {[part:string, head:string, tradition:string, tier:'A'|'B'|'C', exact:number, toneless:number, partMembers:number, headMembers:number, shared:string]} PhoneticCandidate */
 /** @type {Promise<PhoneticCandidate[]> | undefined} */
