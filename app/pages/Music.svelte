@@ -154,7 +154,6 @@
       role="region"
       aria-labelledby="music-table-caption"
       class="table-wrapper"
-      style={`--label-2:${JSON.stringify(t('music.col.system'))};--label-3:${JSON.stringify(t('music.col.pitch'))};--label-4:${JSON.stringify(t('music.col.role'))};--label-5:${JSON.stringify(t('music.col.source'))}`}
     >
       <table>
         <caption id="music-table-caption" class="sr-only">{t('music.title')}</caption>
@@ -654,30 +653,69 @@
   }
 
   @container (width < 680px) {
-    table, thead, tbody, tr, th, td {
+    table, tbody {
       display: block;
     }
     thead {
       display: none;
     }
     tbody tr {
-      border-bottom: 2px solid var(--ui-color-border);
-      padding-bottom: 6px;
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      grid-template-areas: 'glyph names system' 'glyph role role' 'glyph source source';
+      grid-template-rows: auto auto 1fr;
+      gap: 4px 12px;
+      padding: 10px;
+      border-bottom: 1px solid var(--ui-color-border);
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 96px;
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--ui-color-accent) 6%, transparent);
+    }
+    tbody tr.selected {
+      background: color-mix(in srgb, var(--ui-color-accent) 12%, transparent);
+    }
+    tbody tr th,
+    tbody tr td,
+    tbody tr:hover th,
+    tbody tr:hover td,
+    tbody tr.selected th,
+    tbody tr.selected td {
+      position: static;
+      min-width: 0;
+      padding: 0;
+      border-bottom: 0;
+      background: none;
     }
     tbody th {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 2;
-      background: var(--ui-color-canvas);
-      border-bottom: 1px solid var(--ui-color-border);
+      grid-area: glyph;
     }
-    tbody td {
-      border-bottom: 0;
-      padding: 5px 10px;
+    .pitch-cell {
+      grid-area: names;
     }
-    td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
-    td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
-    td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
-    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
+    .role-cell {
+      grid-area: role;
+    }
+    .source-cell {
+      grid-area: source;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 10px;
+    }
+    .sys-cell {
+      grid-area: system;
+      text-align: end;
+    }
+    .empty-msg {
+      grid-column: 1 / -1;
+    }
+    .ids-chip {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 </style>
