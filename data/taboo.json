@@ -42,6 +42,12 @@
       "id": "japan-kekkaku",
       "title": "日本《太政類典》「御諱御名ノ文字ヲ闕画セシム」（明治元年行政官布告第821號，1868；明治五年太政官布告第24號廢止）及光格天皇朝避諱欠畫令",
       "titleEn": "Japan, Dajōkan / Gyōseikan Proclamation No. 821 (1868, rescinded by Proclamation No. 24, 1872) and Kōkaku-era imperial stroke-omission edicts"
+    },
+    {
+      "id": "irg-n3010r",
+      "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026）；Unicode IRG「Taboo Ideographs」",
+      "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026); Unicode IRG Taboo Ideographs",
+      "url": "https://unicode.org/irg/misc.html#Taboo"
     }
   ],
   "entries": [
@@ -76,32 +82,33 @@
     {
       "id": "tang-yuan",
       "char": "淵",
-      "tabooForm": "",
+      "tabooForm": "𱦎",
       "witnessImg": "/taboo/jjzy-yuan.webp",
       "dynasty": "tang",
       "ruler": "唐高祖李淵",
       "rulerEn": "Li Yuan (Emperor Gaozu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "闕右畫（省右旁末筆豎畫「丨」）",
-      "omissionEn": "Omits the final right vertical stroke (丨)",
+      "omissionZh": "闕右畫（省右旁末筆豎畫「丨」）作「𱦎」",
+      "omissionEn": "Omits the final right vertical stroke (丨), encoded as 𱦎 (U+3198E)",
       "related": [],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》水部（早大本 22a）：「廟諱闕右畫。」亦見《開成石經》、孟蜀石經。"
+      "citation": "唐玄度《新加九經字樣》水部（早大本 22a）：「廟諱闕右畫。」亦見《開成石經》、孟蜀石經、IRG N3010R #21。"
     },
     {
       "id": "tang-shi",
       "char": "世",
       "tabooForm": "卋",
+      "altForms": ["𠃒"],
       "witnessImg": "/taboo/jjzy-shi.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "省中豎改作「卋」（或省下橫作「𠀐」）",
-      "omissionEn": "Omits inner stroke to write 卋 (U+534B)",
+      "omissionZh": "省中豎改作「卋」，或省末橫作「𠃒」",
+      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or final stroke as 𠃒 (U+200D2)",
       "related": ["葉", "泄", "枻"],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》。"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》、IRG N3010R #3。"
     },
     {
       "id": "tang-min",
@@ -130,6 +137,34 @@
       "related": [],
       "sourceId": "bian-2015",
       "citation": "羅振玉《敦煌古籍敘錄》（《漢字與避諱》引）：「《修文殿御覽》殘卷『虎』『民』『治』諸字缺筆，而『隆』字則否，知其繕寫之歲，尚在開、天之前。」"
+    },
+    {
+      "id": "tang-dan",
+      "char": "旦",
+      "tabooForm": "𬺣",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆底橫作「𬺣」",
+      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𬺣 (U+2CEA3)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #16（2026）：唐睿宗李旦諱，「旦」缺末筆作「𬺣」（U+2CEA3）。"
+    },
+    {
+      "id": "tang-heng",
+      "char": "恒",
+      "tabooForm": "𢘆",
+      "dynasty": "tang",
+      "ruler": "唐穆宗李恒",
+      "rulerEn": "Li Heng (Emperor Muzong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆底橫作「𢘆」（宋真宗趙恒亦同形）",
+      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Song Emperor Zhenzong",
+      "related": ["恆"],
+      "sourceId": "irg-n3010r",
+      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #6（2026）：唐穆宗李恒、宋真宗趙恒並諱「恒」，缺末筆作「𢘆」（U+22606）。"
     },
     {
       "id": "song-xuan",
@@ -190,16 +225,16 @@
     {
       "id": "song-hong",
       "char": "弘",
-      "tabooForm": "",
+      "tabooForm": "𢎞",
       "dynasty": "song",
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (Song Xuanzu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」",
-      "omissionEn": "Omits the final dot stroke (丶) of 厶",
+      "omissionZh": "缺末筆點畫「丶」作「𢎞」（清高宗弘曆亦同形）",
+      "omissionEn": "Omits the final dot stroke (丶) of 厶, encoded as 𢎞 (U+2239E)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：宋刻書籍、碑文於「匡、允、敬、弘、殷、恒、禎、曙、桓、構、昚」等字最為顯著。"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 著錄缺筆形「𢎞」（U+2239E）。"
     },
     {
       "id": "song-yin-xuanzu",
@@ -218,30 +253,30 @@
     {
       "id": "song-kuang",
       "char": "匡",
-      "tabooForm": "",
+      "tabooForm": "𭅖",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺首筆橫畫或末筆",
-      "omissionEn": "Omits the first horizontal stroke or final stroke",
+      "omissionZh": "缺末筆豎折作「𭅖」（文獻亦見缺首筆橫畫）",
+      "omissionEn": "Omits the final stroke as 𭅖 (U+2D156), or omits the first horizontal stroke",
       "related": ["筐", "眶"],
       "sourceId": "bian-2015",
-      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）：「『匡』字缺首筆。」"
+      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 著錄缺末筆形「𭅖」（U+2D156）。"
     },
     {
       "id": "song-yin",
       "char": "胤",
-      "tabooForm": "",
+      "tabooForm": "𦙍",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆",
-      "omissionEn": "Omits the final stroke",
+      "omissionZh": "缺末筆作「𦙍」（清世宗胤禛亦同形）",
+      "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D); shared with Qing Yongzheng Emperor",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：宋代雕版古書凡遇「胤、恒、禎、曙、頊、煦、桓、構」等字皆缺筆避諱。"
+      "citation": "卞仁海《中國避諱學史》（2017）；IRG N3010R #14 著錄缺末筆形「𦙍」（U+2664D）。"
     },
     {
       "id": "song-jiong",
@@ -260,16 +295,16 @@
     {
       "id": "song-heng",
       "char": "恒",
-      "tabooForm": "",
+      "tabooForm": "𢘆",
       "dynasty": "song",
       "ruler": "宋真宗趙恒",
       "rulerEn": "Zhao Heng (Emperor Zhenzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫",
-      "omissionEn": "Omits the bottom horizontal stroke",
+      "omissionZh": "缺末筆底橫作「𢘆」（唐穆宗李恒亦同形）",
+      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Tang Emperor Muzong",
       "related": ["恆"],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112；IRG N3010R #6 著錄「𢘆」（U+22606）。"
     },
     {
       "id": "song-zhen",
@@ -286,6 +321,20 @@
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」"
     },
     {
+      "id": "song-zhen-variant",
+      "char": "貞",
+      "tabooForm": "𭾛",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆作「𭾛」",
+      "omissionEn": "Omits the final stroke, encoded as 𭾛 (U+2DF9B)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #18（2026）：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
+    },
+    {
       "id": "song-shu",
       "char": "曙",
       "tabooForm": "",
@@ -293,11 +342,25 @@
       "ruler": "宋英宗趙曙",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆；嫌名「署」「樹」「豎」同例",
-      "omissionEn": "Omits the final stroke; extends to 署, 樹, 豎",
-      "related": ["署", "樹", "豎"],
+      "omissionZh": "缺末筆；嫌名「署」「樹」「豎」「戍」同例",
+      "omissionEn": "Omits the final stroke; extends to 署, 樹, 豎, 戍",
+      "related": ["署", "樹", "豎", "戍"],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」"
+    },
+    {
+      "id": "song-shu-shu",
+      "char": "戍",
+      "tabooForm": "𭚠",
+      "dynasty": "song",
+      "ruler": "宋英宗趙曙（嫌名）",
+      "rulerEn": "Zhao Shu (Emperor Yingzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆點畫作「𭚠」",
+      "omissionEn": "Omits the final dot stroke, encoded as 𭚠 (U+2D6A0)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #17（2026）：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
     },
     {
       "id": "song-xu",
@@ -456,58 +519,59 @@
     {
       "id": "qing-ye",
       "char": "燁",
-      "tabooForm": "",
+      "tabooForm": "𤍞",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆（右旁末豎或底橫）",
-      "omissionEn": "Omits the final stroke",
-      "related": [],
+      "omissionZh": "缺末筆作「𤍞」（異體「爗」缺筆作「𤑻」）",
+      "omissionEn": "Omits the final stroke, encoded as 𤍞 (U+2435E)",
+      "related": ["爗"],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 著錄「𤍞」（U+2435E）。"
     },
     {
       "id": "qing-yin",
       "char": "胤",
-      "tabooForm": "",
+      "tabooForm": "𦙍",
+      "altForms": ["𦙌"],
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆",
-      "omissionEn": "Omits the final stroke",
+      "omissionZh": "缺末筆作「𦙍」或「𦙌」（「𦙍」亦見宋太祖趙匡胤諱）",
+      "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13–#14 著錄「𦙌」（U+2664C）、「𦙍」（U+2664D）。"
     },
     {
       "id": "qing-zhen",
       "char": "禛",
-      "tabooForm": "",
+      "tabooForm": "𥛄",
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆",
-      "omissionEn": "Omits the final stroke",
+      "omissionZh": "缺末筆作「𥛄」",
+      "omissionEn": "Omits the final stroke, encoded as 𥛄 (U+256C4)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #12 著錄「𥛄」（U+256C4）。"
     },
     {
       "id": "qing-hong",
       "char": "弘",
-      "tabooForm": "",
+      "tabooForm": "𢎞",
       "dynasty": "qing",
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」",
-      "omissionEn": "Omits the final dot stroke (丶) of 厶",
+      "omissionZh": "缺末筆點畫「丶」作「𢎞」（宋宣祖趙弘殷亦同形）",
+      "omissionEn": "Omits the final dot stroke (丶) of 厶, encoded as 𢎞 (U+2239E)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #5 著錄「𢎞」（U+2239E）。"
     },
     {
       "id": "qing-li",
@@ -552,18 +616,33 @@
       "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」"
     },
     {
-      "id": "qing-ning",
-      "char": "寧",
-      "tabooForm": "寜",
+      "id": "qing-min",
+      "char": "旻",
+      "tabooForm": "𣅐",
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆省作「寜」或「甯」",
-      "omissionEn": "Written with reduced form 寜 (U+5BDC) or 甯",
+      "omissionZh": "缺末筆作「𣅐」",
+      "omissionEn": "Omits the final stroke, encoded as 𣅐 (U+23150)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #8（2026）：清宣宗旻寧諱，「旻」缺筆作「𣅐」（U+23150）。"
+    },
+    {
+      "id": "qing-ning",
+      "char": "寧",
+      "tabooForm": "寜",
+      "altForms": ["𡩬"],
+      "dynasty": "qing",
+      "ruler": "清宣宗旻寧（道光）",
+      "rulerEn": "Minning (Daoguang Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺筆省作「寜」「𡩬」或「甯」",
+      "omissionEn": "Written with reduced form 寜 (U+5BDC), 𡩬 (U+21A6C), or 甯",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338。"
+      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338；IRG N3010R #4 著錄「𡩬」（U+21A6C）。"
     },
     {
       "id": "qing-chun",
@@ -572,12 +651,12 @@
       "dynasty": "qing",
       "ruler": "清穆宗載淳（同治）",
       "rulerEn": "Zaichun (Tongzhi Emperor)",
-      "kind": "stroke-omission",
-      "omissionZh": "缺筆或改作「湻」",
-      "omissionEn": "Omits final stroke or writes 湻 (U+6E7B)",
+      "kind": "component-substitution",
+      "omissionZh": "將右旁聲旁「享」改換為「亯」（⿰氵享 → ⿰氵亯）作「湻」",
+      "omissionEn": "Replaces the phonetic component 享 with 亯 (⿰氵享 → ⿰氵亯), written as 湻 (U+6E7B)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338。"
+      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338（改換聲旁「享」作「亯」為「湻」）。"
     },
     {
       "id": "qing-tian",
@@ -597,15 +676,16 @@
       "id": "sage-qiu",
       "char": "丘",
       "tabooForm": "邱",
+      "altForms": ["𠀉"],
       "dynasty": "sage",
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "substitution",
-      "omissionZh": "宋金刻本常見缺筆；清雍正三年（1725）諭旨令除四書五經外加邑旁改作「邱」並讀如「期」",
-      "omissionEn": "Stroke-omitted in Song–Jin woodblocks; Qing Yongzheng 3 (1725) edict mandated adding 阝 to write 邱 (U+90B1) outside the Classics",
+      "omissionZh": "宋金刻本常見缺末筆作「𠀉」；清雍正三年（1725）諭旨令除四書五經外加邑旁改作「邱」並讀如「期」",
+      "omissionEn": "Final stroke omitted as 𠀉 (U+20009) in Song–Jin woodblocks; Qing Yongzheng 3 (1725) edict mandated adding 阝 to write 邱 (U+90B1) outside the Classics",
       "related": [],
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷一、卷二〈宋金避孔子諱例〉（1928）：清雍正三年諭旨除經書外凡遇「丘」字加邑旁作「邱」，宋金刻本亦見避聖諱缺筆。"
+      "citation": "陳垣《史諱舉例》卷一、卷二〈宋金避孔子諱例〉（1928）；IRG N3010R #2 著錄缺筆形「𠀉」（U+20009）。"
     },
     {
       "id": "sage-dan",
@@ -653,15 +733,16 @@
       "id": "goryeo-wu",
       "char": "武",
       "tabooForm": "虎",
+      "altForms": ["㱐"],
       "dynasty": "goryeo",
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「虎」（如明「洪武」改「洪虎」、聞慶鳳巖寺塔碑「武班」改「虎班」、《三國遺事》「武王」改「虎王」）",
-      "omissionEn": "Substituted with 虎 (e.g. 洪武→洪虎, 武班→虎班 on the Bongamsa stele, 武王→虎王 in Samguk Yusa)",
+      "omissionZh": "改作「虎」（如明「洪武」改「洪虎」、聞慶鳳巖寺塔碑「武班」改「虎班」、《三國遺事》「武王」改「虎王」）；亦見缺筆形「㱐」",
+      "omissionEn": "Substituted with 虎 (e.g. 洪武→洪虎, 武班→虎班 on the Bongamsa stele, 武王→虎王 in Samguk Yusa); stroke-omitted form encoded as 㱐 (U+3C50)",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避惠宗王武諱，改「洪武」為「洪虎」、塔碑「武班」為「虎班」。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）；IRG N3010R #1 著錄缺筆形「㱐」（U+3C50）。"
     },
     {
       "id": "goryeo-yao",

@@ -14,11 +14,12 @@
  *   id: string,
  *   char: string,
  *   tabooForm: string,
+ *   altForms?: string[],
  *   witnessImg?: string,
  *   dynasty: TabooDynasty,
  *   ruler: string,
  *   rulerEn: string,
- *   kind: 'stroke-omission' | 'component-omission' | 'substitution',
+ *   kind: 'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution',
  *   omissionZh: string,
  *   omissionEn: string,
  *   related: string[],
@@ -45,6 +46,59 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
 ])
 
 /**
+ * Return all encoded Unicode taboo forms for an entry, deduplicated in order.
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms'>} entry
+ * @returns {string[]}
+ */
+export function allTabooForms(entry) {
+  /** @type {string[]} */
+  const out = []
+  for (const form of [entry.tabooForm, ...(entry.altForms ?? [])]) {
+    if (form && !out.includes(form)) out.push(form)
+  }
+  return out
+}
+
+/**
+ * Group entries by encoded taboo form to surface many-to-many reuse across dynasties/rulers.
+ * @param {readonly TabooEntry[]} entries
+ * @returns {Map<string, TabooEntry[]>}
+ */
+export function entriesByTabooForm(entries) {
+  /** @type {Map<string, TabooEntry[]>} */
+  const map = new Map()
+  for (const entry of entries) {
+    for (const form of allTabooForms(entry)) {
+      const list = map.get(form)
+      if (list) list.push(entry)
+      else map.set(form, [entry])
+    }
+  }
+  return map
+}
+
+/**
+ * Return other entries that share at least one encoded taboo form with `entry`.
+ * @param {TabooEntry} entry
+ * @param {ReadonlyMap<string, TabooEntry[]>} byForm
+ * @returns {TabooEntry[]}
+ */
+export function sharedFormPeers(entry, byForm) {
+  /** @type {TabooEntry[]} */
+  const peers = []
+  const seen = new Set([entry.id])
+  for (const form of allTabooForms(entry)) {
+    for (const other of byForm.get(form) ?? []) {
+      if (!seen.has(other.id)) {
+        seen.add(other.id)
+        peers.push(other)
+      }
+    }
+  }
+  return peers
+}
+
+/**
  * Format a single character's Unicode scalar value as `U+XXXX`.
  * @param {string} ch
  * @returns {string}
@@ -65,16 +119,17 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
   const q = query.trim().toLowerCase()
   const qHex = q.replace(/^u\+/, '')
   return entries.filter(entry => {
+    const forms = allTabooForms(entry)
     if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
-    if (filter === 'encoded' && !entry.tabooForm) return false
+    if (filter === 'encoded' && !forms.length) return false
     if (filter === 'witness' && !entry.witnessImg) return false
     if (!q) return true
     const charHex = codePointHex(entry.char).slice(2).toLowerCase()
-    const formHex = codePointHex(entry.tabooForm).slice(2).toLowerCase()
+    const formHexes = forms.map(f => codePointHex(f).slice(2).toLowerCase())
     const src = sourcesById?.get(entry.sourceId)
     return (
       entry.char.includes(query.trim()) ||
-      (entry.tabooForm && entry.tabooForm.includes(query.trim())) ||
+      forms.some(f => f.includes(query.trim())) ||
       entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||
@@ -83,7 +138,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
       entry.citation.toLowerCase().includes(q) ||
       (src?.title.toLowerCase().includes(q) ?? false) ||
       (src?.titleEn.toLowerCase().includes(q) ?? false) ||
-      (qHex && (charHex.includes(qHex) || (formHex && formHex.includes(qHex))))
+      (qHex && (charHex.includes(qHex) || formHexes.some(h => h && h.includes(qHex))))
     )
   })
 }
