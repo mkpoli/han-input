@@ -10,6 +10,7 @@ import {
   filterTabooEntries,
   sharedFormPeers,
 } from '../src/taboo.js'
+import { content } from '../worker/wiki.js'
 
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
@@ -97,5 +98,43 @@ describe('taboo-character reference dataset and helpers', () => {
     const songXuan = DATA.entries.find(e => e.id === 'song-xuan')
     expect(sharedFormPeers(songXuan, byForm).map(e => e.id)).toEqual(['qing-xuan'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin'))).toEqual(['𦙍', '𦙌'])
+  })
+
+  test('validates structured taboo wiki revisions for page:/taboo', () => {
+    const valid = content('page:/taboo', 'taboo-song-kuang', {
+      kind: 'taboo',
+      id: 'song-kuang',
+      char: '匡',
+      tabooForm: '𭅖',
+      altForms: ['𭅖'],
+      dynasty: 'song',
+      ruler: '宋太祖趙匡胤',
+      rulerEn: 'Zhao Kuangyin',
+      rule: 'stroke-omission',
+      omissionZh: '缺末筆作「𭅖」',
+      omissionEn: 'Omits final stroke as 𭅖',
+      related: ['筐', '眶'],
+      source: 'IRG N3010R #20',
+    })
+    expect(valid).toEqual({
+      kind: 'taboo',
+      id: 'song-kuang',
+      char: '匡',
+      tabooForm: '𭅖',
+      altForms: ['𭅖'],
+      dynasty: 'song',
+      ruler: '宋太祖趙匡胤',
+      rulerEn: 'Zhao Kuangyin',
+      rule: 'stroke-omission',
+      omissionZh: '缺末筆作「𭅖」',
+      omissionEn: 'Omits final stroke as 𭅖',
+      related: ['筐', '眶'],
+      source: 'IRG N3010R #20',
+    })
+    // Rejects wrong topic, invalid dynasty, or multi-char headword
+    expect(content('page:/hun', 'taboo-song-kuang', valid)).toBeNull()
+    expect(content('page:/taboo', 'taboo-bad', { ...valid, dynasty: 'invalid' })).toBeNull()
+    expect(content('page:/taboo', 'taboo-bad', { ...valid, char: '匡胤' })).toBeNull()
+    expect(content('page:/taboo', 'taboo-bad', { ...valid, source: '' })).toBeNull()
   })
 })

@@ -1,8 +1,10 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
+  import TabooEditor from '../ui/TabooEditor.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
+  import { pageRoom } from '../lib/wiki.svelte.js'
   import {
     TABOO_DYNASTIES,
     allTabooForms,
@@ -15,23 +17,65 @@
 
   const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
-  const dynastyCounts = countByDynasty(dataset.entries)
-  const byForm = entriesByTabooForm(dataset.entries)
+  const room = pageRoom()
+
+  const entries = $derived.by(() => {
+    /** @type {Map<string, import('../../src/taboo.js').TabooEntry>} */
+    const map = new Map(dataset.entries.map(e => [e.id, e]))
+    for (const head of room.heads) {
+      if (!head.id.startsWith('taboo-') || head.action === 'suggest') continue
+      const key = head.id.slice(6)
+      if (head.action === 'remove') {
+        map.delete(key)
+        continue
+      }
+      if (head.data.kind !== 'taboo') continue
+      const orig = map.get(key)
+      map.set(key, {
+        id: key,
+        char: head.data.char,
+        tabooForm: head.data.tabooForm,
+        ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
+        ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
+        dynasty: head.data.dynasty,
+        ruler: head.data.ruler,
+        rulerEn: head.data.rulerEn || head.data.ruler,
+        kind: head.data.rule,
+        omissionZh: head.data.omissionZh,
+        omissionEn: head.data.omissionEn || head.data.omissionZh,
+        related: head.data.related,
+        sourceId: orig?.sourceId ?? '',
+        citation: head.data.source,
+      })
+    }
+    return [...map.values()]
+  })
+
+  const dynastyCounts = $derived(countByDynasty(entries))
+  const byForm = $derived(entriesByTabooForm(entries))
 
   let dynasty = $state('all')
   let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
+  let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
   const query = $derived(route.page === 'taboo' ? route.q : '')
-  const filtered = $derived(filterTabooEntries(dataset.entries, { query, dynasty, filter, sourcesById }))
+  const filtered = $derived(filterTabooEntries(entries, { query, dynasty, filter, sourcesById }))
   const isEnglish = $derived(i18n.locale === 'en')
+
+  /** @param {import('../../src/taboo.js').TabooEntry | null} entry */
+  function openEditor(entry) {
+    const rev = entry ? room.current('taboo-' + entry.id)?.rev ?? 0 : 0
+    editing = { entry, base: rev }
+  }
 </script>
 
 <div class="taboo-page">
   <header class="page-head">
     <div class="title-row">
       <h1>{t('taboo.title')}</h1>
+      <button type="button" class="ui-button" data-size="sm" onclick={() => openEditor(null)}>＋ {t('taboo.addEntry')}</button>
       <Wiki />
-      <span class="ui-count count-pill">{filtered.length} / {dataset.entries.length}</span>
+      <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
     </div>
     <p class="intro">{t('taboo.intro')}</p>
 
@@ -50,7 +94,7 @@
         aria-label={t('taboo.dynastyLabel')}
         bind:value={dynasty}
       >
-        <option value="all">{t('taboo.dynasty.all')} ({dataset.entries.length})</option>
+        <option value="all">{t('taboo.dynasty.all')} ({entries.length})</option>
         {#each TABOO_DYNASTIES as d (d)}
           <option value={d}>{t(`taboo.dynasty.${d}`)} ({dynastyCounts.get(d) ?? 0})</option>
         {/each}
@@ -179,6 +223,11 @@
                   onclick={e => e.stopPropagation()}
                 >{t('taboo.viewScan')}</a>
               {/if}
+              <button
+                type="button"
+                class="edit-row-btn"
+                onclick={e => { e.stopPropagation(); openEditor(entry) }}
+              >{t('wiki.edit')}</button>
             </td>
           </tr>
         {:else}
@@ -204,6 +253,10 @@
       {/each}
     </ul>
   </section>
+
+  {#if editing}
+    <TabooEditor entry={editing.entry} base={editing.base} close={() => { editing = null }} />
+  {/if}
 </div>
 
 <style>
@@ -499,6 +552,23 @@
   }
   .src-link:hover {
     text-decoration: underline;
+  }
+  .edit-row-btn {
+    display: inline-block;
+    margin-inline-start: 6px;
+    padding: 0 5px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    background: var(--ui-color-canvas);
+    color: var(--ui-color-ink-muted);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .edit-row-btn:hover {
+    border-color: var(--ui-color-accent);
+    color: var(--ui-color-ink);
   }
   .empty-msg {
     text-align: center;

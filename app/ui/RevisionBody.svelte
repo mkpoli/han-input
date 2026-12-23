@@ -24,6 +24,11 @@
   {:else if data.kind === 'hierarchy'}
     <b><span class="ui-script" lang="und-Hani">{data.part}</span> → <span class="ui-script" lang="und-Hani">{data.parent}</span> · {t(data.link ? 'phonetics.linked' : 'phonetics.unlinked')}</b>
     {#if data.note}<p>{data.note}</p>{/if}
+  {:else if data.kind === 'taboo'}
+    {@const forms = [data.tabooForm, ...(data.altForms ?? [])].filter(Boolean)}
+    <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${data.dynasty}`)} · {data.ruler}</b>
+    <p>{t(`taboo.kind.${data.rule}`)} · {data.omissionZh}</p>
+    {#if data.omissionEn}<p>{data.omissionEn}</p>{/if}
   {:else}
     <b>{data.char} · {data.dialect} · {data.reading}</b>
     {@const reading = attributedReading(data)}
