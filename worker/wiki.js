@@ -7,7 +7,7 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
-import { TABOO_DYNASTIES } from '../src/taboo.js'
+import { TABOO_DYNASTIES, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
 const tabooDynastySet = new Set(/** @type {readonly string[]} */ (TABOO_DYNASTIES))
@@ -187,8 +187,8 @@ export function content(topic, id, data) {
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
-    if ([...cleanChar].length !== 1 || (cleanForm && [...cleanForm].length !== 1)
-      || cleanAlts.length > 8 || cleanAlts.some(ch => [...ch].length !== 1)
+    if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
+      || cleanAlts.length > 8 || cleanAlts.some(ch => !isTabooGlyph(ch))
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
       || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
       || !text(omissionZh, 500) || !text(omissionEn ?? '', 500, true)

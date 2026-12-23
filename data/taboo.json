@@ -181,6 +181,21 @@
       "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 141（清聖祖玄燁亦沿此缺末筆作「𤣥」）。"
     },
     {
+      "id": "song-xian-ivd",
+      "char": "絃",
+      "tabooForm": "絃󠄂",
+      "ivd": "CAAPH J8084",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗",
+      "rulerEn": "Zhao Xuanlang (Song Shizu)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末筆點畫，收錄於IVD序列 ⟨U+7D43, U+E0102⟩（CAAPH J8084；清聖祖玄燁亦同形）",
+      "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Qing Kangxi Emperor",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字匯典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+    },
+    {
       "id": "song-lang",
       "char": "朗",
       "tabooForm": "",
@@ -515,6 +530,21 @@
       "related": ["弦", "牽", "率"],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）、卞仁海《漢字與避諱》（2015）p. 55、p. 92。"
+    },
+    {
+      "id": "qing-xian-ivd",
+      "char": "絃",
+      "tabooForm": "絃󠄂",
+      "ivd": "CAAPH J8084",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末筆點畫，收錄於IVD序列 ⟨U+7D43, U+E0102⟩（CAAPH J8084；宋始祖趙玄朗亦同形）",
+      "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Song Shizu",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字匯典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
     },
     {
       "id": "qing-ye",

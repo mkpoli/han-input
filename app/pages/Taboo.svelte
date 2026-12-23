@@ -176,10 +176,13 @@
                       <button
                         type="button"
                         class="form-btn"
-                        onclick={e => { e.stopPropagation(); open(form) }}
+                        onclick={e => { e.stopPropagation(); open([...form][0] ?? form) }}
                       >
                         <span class="glyph-form" lang="zh-Hant">{form}</span>
                         <span class="cp ui-mono">{codePointHex(form)}</span>
+                        {#if entry.ivd && form === entry.tabooForm}
+                          <span class="ivd-tag ui-mono">{entry.ivd}</span>
+                        {/if}
                       </button>
                     {/each}
                   </div>
@@ -496,6 +499,10 @@
   .glyph-form {
     font-size: 1.4rem;
     line-height: 1.15;
+  }
+  .ivd-tag {
+    font-size: 0.62rem;
+    color: var(--ui-color-accent);
   }
   .unencoded-tag {
     font-size: var(--ui-text-2xs);
