@@ -712,6 +712,7 @@
   "taboo.script.kaishu": "해서(楷書)",
   "taboo.script.lishu": "예서(隸書)",
   "taboo.script.zhuanshu": "전서(篆書)",
+  "taboo.idsLabel": "IDS(㇯ 결획 등)",
   "taboo.relatedLabel": "연관 편방·혐명",
   "taboo.witnessAlt": "원판 도판",
   "taboo.unencoded": "미부호화",

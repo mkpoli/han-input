@@ -184,12 +184,14 @@ export function content(topic, id, data) {
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
+    const cleanIds = typeof ids === 'string' ? ids.trim() : ''
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
+      || (cleanIds && !text(cleanIds, 64))
       || cleanAlts.length > 8 || cleanAlts.some(ch => !isTabooGlyph(ch))
       || (evidence !== undefined && !tabooEvidenceSet.has(evidence))
       || (script !== undefined && !tabooScriptSet.has(script))
@@ -203,6 +205,7 @@ export function content(topic, id, data) {
       char: cleanChar,
       tabooForm: cleanForm,
       ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
+      ...(cleanIds ? { ids: cleanIds } : {}),
       ...(evidence ? { evidence } : {}),
       ...(script ? { script } : {}),
       dynasty,

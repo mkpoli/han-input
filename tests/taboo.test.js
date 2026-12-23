@@ -155,6 +155,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+2494E' }).map(e => e.id)).toEqual(['qing-yan'])
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.evidence).toBe('inferred')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
+    expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
+    expect(filterTabooEntries(DATA.entries, { query: '㇯民乚' }).map(e => e.id)).toEqual(['tang-min'])
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
     const byForm = entriesByTabooForm(DATA.entries)
     expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])

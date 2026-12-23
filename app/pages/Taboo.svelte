@@ -36,6 +36,7 @@
         char: head.data.char,
         tabooForm: head.data.tabooForm,
         ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
+        ...(head.data.ids ? { ids: head.data.ids } : orig?.ids ? { ids: orig.ids } : {}),
         ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
         ...(head.data.script ? { script: head.data.script } : orig?.script ? { script: orig.script } : {}),
         ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
@@ -194,6 +195,16 @@
                   </div>
                 {:else if !entry.witnessImg}
                   <span class="unencoded-tag">{t('taboo.unencoded')}</span>
+                {/if}
+                {#if entry.ids}
+                  <a
+                    class="ids-chip"
+                    href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={t('taboo.idsLabel')}
+                    onclick={e => e.stopPropagation()}
+                  >{entry.ids}</a>
                 {/if}
               </div>
             </td>
@@ -519,6 +530,22 @@
   .unencoded-tag {
     font-size: var(--ui-text-2xs);
     color: var(--ui-color-ink-muted);
+  }
+  .ids-chip {
+    display: inline-block;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    padding: 1px 6px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    background: var(--ui-color-canvas);
+    color: var(--ui-color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ids-chip:hover {
+    border-color: var(--ui-color-accent);
+    text-decoration: underline;
   }
 
   .ruler-cell {

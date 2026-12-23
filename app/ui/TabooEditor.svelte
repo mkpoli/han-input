@@ -29,6 +29,7 @@
   let char = $state(entry?.char ?? '')
   let tabooForm = $state(entry?.tabooForm ?? '')
   let altFormsText = $state((entry?.altForms ?? []).join(' '))
+  let ids = $state(entry?.ids ?? '')
   let dynasty = $state(/** @type {TabooDynasty} */ (entry?.dynasty ?? 'tang'))
   let ruler = $state(entry?.ruler ?? '')
   let rulerEn = $state(entry?.rulerEn ?? '')
@@ -102,6 +103,7 @@
           char: cleanChar,
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
+          ...(ids.trim() ? { ids: ids.trim() } : {}),
           ...(evidence ? { evidence } : {}),
           ...(script ? { script } : {}),
           dynasty,
@@ -162,10 +164,14 @@
         <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="32" bind:value={altFormsText} />
       </label>
       <label>
-        <span>{t('taboo.relatedLabel')}</span>
-        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" bind:value={relatedText} />
+        <span>{t('taboo.idsLabel')}</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" placeholder="㇯玄丶" bind:value={ids} />
       </label>
     </div>
+    <label>
+      <span>{t('taboo.relatedLabel')}</span>
+      <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" bind:value={relatedText} />
+    </label>
     <div class="row-2">
       <label>
         <span>{t('taboo.dynastyLabel')} *</span>
