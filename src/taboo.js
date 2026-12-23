@@ -131,6 +131,15 @@ export function idsForForm(entry, form) {
 }
 
 /**
+ * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it.
+ * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
+ * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
+ * @param {string} form
+ * @returns {string}
+ */
+export const drawnFormIds = (entry, form) => ([...form][0] === entry.char ? idsForForm(entry, form) : '')
+
+/**
  * Return the entry-level / witness-image IDS when not already displayed on an encoded form.
  * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @returns {string}
@@ -252,8 +261,10 @@ export function entryCategory(entry) {
  * @returns {TabooEntry}
  */
 export function applyTabooRevision(orig, id, data) {
-  const ids = data.ids || orig?.ids
-  const formIds = data.formIds ?? orig?.formIds
+  // A recorded structure describes the recorded form only.
+  const sameForm = orig?.char === data.char && orig.tabooForm === data.tabooForm
+  const ids = data.ids || (sameForm ? orig.ids : undefined)
+  const formIds = data.formIds ?? (sameForm ? orig.formIds : undefined)
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
   const script = data.script ?? orig?.script

@@ -8,6 +8,7 @@ import {
   allTabooForms,
   applyTabooRevision,
   codePointHex,
+  drawnFormIds,
   countByCategory,
   countByDynasty,
   countByKind,
@@ -21,10 +22,20 @@ import {
   witnessIds,
 } from '../src/taboo.js'
 import { content } from '../worker/wiki.js'
+import glyphPaths from '../app/lib/taboo-glyphs.json' with { type: 'json' }
 
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
 describe('taboo-character reference dataset and helpers', () => {
+  test('stores a drawing for every taboo form unified with its regular character', () => {
+    const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char).map(f => drawnFormIds(e, f)))
+    expect(unified).not.toContain('')
+    expect(Object.keys(glyphPaths).sort()).toEqual([...new Set(unified)].sort())
+    expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
+    for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
+    expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
+  })
+
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
     const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
@@ -124,9 +135,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
     expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual([
       'song-xuan',
+      'song-xian-ivd',
       'song-xuan-bow',
       'song-xuan-gun',
       'qing-xuan',
+      'qing-xian-ivd',
       'qing-25a5a',
       'qing-xuan-fire',
       'qing-xuan-bow',
@@ -464,6 +477,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(toNaming?.category).toBe('naming')
     expect(entryCategory(applyTabooRevision(orig, orig.id, toNaming))).toBe('naming')
     expect(entryCategory(applyTabooRevision(orig, orig.id, content('page:/taboo', 'taboo-qing-jibi-di-sub', basePayload)))).toBe('avoidance')
+  })
+
+  test('a revision keeps the recorded structure only for the recorded form', () => {
+    const orig = DATA.entries.find(e => e.id === 'qing-25a5a')
+    const data = { ...orig, rule: orig.kind, source: orig.citation, ids: undefined }
+    expect(applyTabooRevision(orig, orig.id, data).ids).toBe('⿰立𤣥')
+    expect(applyTabooRevision(orig, orig.id, { ...data, char: '𥾬', tabooForm: '𥾬' }).ids).toBeUndefined()
   })
 
   test('covers every 玄-component character on Wang 2009, p. 319', () => {
