@@ -4,7 +4,7 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_DYNASTIES } from '../../src/taboo.js'
+  import { TABOO_DYNASTIES, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
   /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
@@ -47,7 +47,21 @@
 
   /** @param {string} raw */
   function parseChars(raw) {
-    return [...new Set([...raw.replace(/[\s,、，;/]+/g, '')])]
+    /** @type {string[]} */
+    const out = []
+    for (const token of raw.split(/[\s,、，;/]+/).filter(Boolean)) {
+      const scalars = [...token]
+      for (let i = 0; i < scalars.length; i++) {
+        const next = scalars[i + 1]
+        if (next && isVariationSelector(next.codePointAt(0) ?? 0)) {
+          out.push(scalars[i] + next)
+          i++
+        } else {
+          out.push(scalars[i])
+        }
+      }
+    }
+    return [...new Set(out)]
   }
 
   /** @param {SubmitEvent} event */
@@ -61,8 +75,9 @@
     const cleanRel = parseChars(relatedText)
     if (
       [...cleanChar].length !== 1 ||
-      (cleanForm && [...cleanForm].length !== 1) ||
+      (cleanForm && !isTabooGlyph(cleanForm)) ||
       cleanAlts.length > 8 ||
+      cleanAlts.some(ch => !isTabooGlyph(ch)) ||
       cleanRel.length > 20 ||
       !ruler.trim() ||
       !omissionZh.trim() ||
@@ -134,7 +149,7 @@
       </label>
       <label>
         <span>{t('taboo.col.form')}</span>
-        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" maxlength="2" bind:value={tabooForm} />
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" maxlength="4" bind:value={tabooForm} />
       </label>
     </div>
     <div class="row-2">

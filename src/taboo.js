@@ -15,6 +15,7 @@
  *   char: string,
  *   tabooForm: string,
  *   altForms?: string[],
+ *   ivd?: string,
  *   witnessImg?: string,
  *   dynasty: TabooDynasty,
  *   ruler: string,
@@ -99,14 +100,42 @@ export function sharedFormPeers(entry, byForm) {
 }
 
 /**
- * Format a single character's Unicode scalar value as `U+XXXX`.
+ * Whether `cp` is a Unicode Variation Selector (SVS U+FE00..U+FE0F or IVS U+E0100..U+E01EF).
+ * @param {number} cp
+ */
+export function isVariationSelector(cp) {
+  return (cp >= 0xfe00 && cp <= 0xfe0f) || (cp >= 0xe0100 && cp <= 0xe01ef)
+}
+
+/**
+ * Whether `glyph` is a single Unicode scalar or a base scalar + Variation Selector (IVD/SVS).
+ * @param {string} glyph
+ */
+export function isTabooGlyph(glyph) {
+  const chars = [...glyph]
+  if (chars.length === 1) return !isVariationSelector(chars[0].codePointAt(0) ?? 0)
+  if (chars.length === 2) {
+    const base = chars[0].codePointAt(0) ?? 0
+    const vs = chars[1].codePointAt(0) ?? 0
+    return !isVariationSelector(base) && isVariationSelector(vs)
+  }
+  return false
+}
+
+/**
+ * Format a single character or IVD/SVS sequence as `U+XXXX` (space-separated for sequences).
  * @param {string} ch
  * @returns {string}
  */
 export function codePointHex(ch) {
   if (!ch) return ''
-  const cp = ch.codePointAt(0)
-  return cp === undefined ? '' : `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`
+  return [...ch]
+    .map(c => {
+      const cp = c.codePointAt(0)
+      return cp === undefined ? '' : `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`
+    })
+    .filter(Boolean)
+    .join(' ')
 }
 
 /**
@@ -125,11 +154,14 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
     if (filter === 'witness' && !entry.witnessImg) return false
     if (!q) return true
     const charHex = codePointHex(entry.char).slice(2).toLowerCase()
-    const formHexes = forms.map(f => codePointHex(f).slice(2).toLowerCase())
+    const formHexes = forms.flatMap(f =>
+      [...f].map(c => (c.codePointAt(0)?.toString(16).padStart(4, '0') ?? '').toLowerCase()),
+    )
     const src = sourcesById?.get(entry.sourceId)
     return (
       entry.char.includes(query.trim()) ||
       forms.some(f => f.includes(query.trim())) ||
+      (entry.ivd?.toLowerCase().includes(q) ?? false) ||
       entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||

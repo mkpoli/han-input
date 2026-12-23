@@ -8,6 +8,7 @@ import {
   countByDynasty,
   entriesByTabooForm,
   filterTabooEntries,
+  isTabooGlyph,
   sharedFormPeers,
 } from '../src/taboo.js'
 import { content } from '../worker/wiki.js'
@@ -45,11 +46,16 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(shi.witnessImg).toBe('/taboo/jjzy-shi.webp')
   })
 
-  test('formats BMP and supplementary Unicode code points', () => {
+  test('formats BMP, supplementary, and IVD sequence code points', () => {
     expect(codePointHex('淵')).toBe('U+6DF5')
     expect(codePointHex('卋')).toBe('U+534B')
     expect(codePointHex('𤣥')).toBe('U+248E5')
+    expect(codePointHex('絃\u{E0102}')).toBe('U+7D43 U+E0102')
     expect(codePointHex('')).toBe('')
+    expect(isTabooGlyph('𤣥')).toBe(true)
+    expect(isTabooGlyph('絃\u{E0102}')).toBe(true)
+    expect(isTabooGlyph('絃絃')).toBe(false)
+    expect(isTabooGlyph('\u{E0102}')).toBe(false)
   })
 
   test('filters by query, code point, related character, dynasty, and witness/encoded preset', () => {
@@ -131,10 +137,20 @@ describe('taboo-character reference dataset and helpers', () => {
       related: ['筐', '眶'],
       source: 'IRG N3010R #20',
     })
+    // Accepts IVD sequence in tabooForm
+    expect(content('page:/taboo', 'taboo-ivd', { ...valid, char: '絃', tabooForm: '絃\u{E0102}', altForms: [] })?.tabooForm).toBe('絃\u{E0102}')
     // Rejects wrong topic, invalid dynasty, or multi-char headword
     expect(content('page:/hun', 'taboo-song-kuang', valid)).toBeNull()
     expect(content('page:/taboo', 'taboo-bad', { ...valid, dynasty: 'invalid' })).toBeNull()
     expect(content('page:/taboo', 'taboo-bad', { ...valid, char: '匡胤' })).toBeNull()
     expect(content('page:/taboo', 'taboo-bad', { ...valid, source: '' })).toBeNull()
+
+    // Finds IRG N3010R #19 and Moji_Joho IVD sequences by selector hex, IVD collection ID, and shared peer
+    expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'CAAPH' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-221b0-ivd'])
+    expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
+    const byForm = entriesByTabooForm(DATA.entries)
+    expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
   })
 })
