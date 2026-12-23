@@ -17,6 +17,7 @@
  *   char: string,
  *   tabooForm: string,
  *   altForms?: string[],
+ *   ids?: string,
  *   ivd?: string,
  *   evidence?: TabooEvidenceTier,
  *   script?: TabooScript,
@@ -184,6 +185,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
     return (
       entry.char.includes(query.trim()) ||
       forms.some(f => f.includes(query.trim())) ||
+      (entry.ids?.includes(query.trim()) ?? false) ||
       (entry.ivd?.toLowerCase().includes(q) ?? false) ||
       entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||

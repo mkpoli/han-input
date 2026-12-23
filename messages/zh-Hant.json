@@ -712,6 +712,7 @@
   "taboo.script.kaishu": "楷書",
   "taboo.script.lishu": "隸書",
   "taboo.script.zhuanshu": "篆書",
+  "taboo.idsLabel": "構字式（IDS／㇯減筆）",
   "taboo.relatedLabel": "連及偏旁或嫌名",
   "taboo.witnessAlt": "原刻書影",
   "taboo.unencoded": "未編碼",
