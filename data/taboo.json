@@ -249,6 +249,17 @@
       "noteEn": "Includes the Bihuilu"
     },
     {
+      "id": "guangyun-shaoxing",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "陳彭年等",
+      "authorEn": "Chen Pengnian et al.",
+      "work": "大宋重修廣韻",
+      "workEn": "Da Song Chongxiu Guangyun",
+      "edition": "宋紹興刻本，存卷一、二、四；中國國家圖書館藏（善本書號11277）",
+      "editionEn": "Southern Song Shaoxing-era print, juan 1, 2 and 4 extant; National Library of China (rare book 11277)"
+    },
+    {
       "id": "xiang-2016",
       "author": "向熹",
       "authorEn": "Xiang Xi",
@@ -636,7 +647,7 @@
       "char": "竟",
       "tabooForm": "",
       "ids": "㇯竟乚",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋翼祖趙敬（嫌名）",
       "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
@@ -645,11 +656,31 @@
       "omissionEn": "Omits the final stroke 乚 (㇯竟乚)",
       "related": [
         "敬",
-        "境",
         "鏡"
       ],
-      "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋翼祖趙敬嫌名，宋槧本「竟」缺末筆作「㇯竟乚」。"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「竟」字頭缺末筆作「㇯竟乚」，與同小韻「敬」同音。IRG N3010R #17/#18（2026）另引《論衡校釋》p. 1298：宋槧本《論衡》「竟」亦缺末筆。",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-end.webp"
+    },
+    {
+      "id": "song-jing-mirror",
+      "char": "鏡",
+      "tabooForm": "",
+      "ids": "㇯鏡乚",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「竟」缺末筆豎彎鉤「乚」（㇯鏡乚）",
+      "omissionEn": "Omits the final stroke 乚 of the right-hand component 竟 (㇯鏡乚)",
+      "related": [
+        "敬",
+        "竟"
+      ],
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「鏡」字頭缺末筆作「㇯鏡乚」，與同小韻「敬」同音。注文中「鏡」字亦同。",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-mirror.webp"
     },
     {
       "id": "song-hong",
