@@ -74,8 +74,8 @@
     },
     {
       "id": "dou-2013",
-      "title": "竇懷永《敦煌文獻避諱研究》（甘肅教育出版社，2013）",
-      "titleEn": "Dou Huaiyong, Naming Taboos in Dunhuang Manuscripts (Gansu Education Press, 2013)"
+      "title": "竇懷永《敦煌文獻避諱研究》（敦煌講座書系，蘭州：甘肅教育出版社，2013，ISBN 978-7-5423-2386-6）",
+      "titleEn": "Dou Huaiyong, Naming Taboos in Dunhuang Manuscripts (Dunhuang Wenxian Bihui Yanjiu, Lanzhou: Gansu Education Press, 2013, ISBN 978-7-5423-2386-6)"
     },
     {
       "id": "huang-benji",
@@ -89,8 +89,8 @@
     },
     {
       "id": "wang-2009",
-      "title": "王彥坤《歷代避諱字匯典》（中華書局，2009）",
-      "titleEn": "Wang Yankun, Compendium of Historical Taboo Characters (Zhonghua Book Company, 2009)"
+      "title": "王彥坤編著《歷代避諱字彙典》（北京：中華書局，2009，ISBN 978-7-101-06995-2）",
+      "titleEn": "Wang Yankun, Compendium of Historical Taboo Characters (Lidai Bihui Zihuidian, Beijing: Zhonghua Book Company, 2009, ISBN 978-7-101-06995-2)"
     },
     {
       "id": "wang-2015",
@@ -131,7 +131,7 @@
         "饕"
       ],
       "sourceId": "bian-2017",
-      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字匯典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。",
+      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字彙典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。",
       "witnessImg": "/taboo/ref-21.webp",
       "ids": "㇯虎乚"
     },
@@ -277,7 +277,7 @@
       "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Qing Kangxi Emperor",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字匯典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
     },
     {
       "id": "song-lang",
@@ -417,7 +417,7 @@
         "眶"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（匡作⿸⿾𠃍干）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（匡作⿸⿾𠃍干）。"
     },
     {
       "id": "song-25b9f",
@@ -530,7 +530,7 @@
       "omissionEn": "Omits the two inner horizontal strokes of 目 (㇯貞二)",
       "related": [],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 394（貞作㇯貞二）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。"
     },
     {
       "id": "song-shu",
@@ -774,7 +774,7 @@
       "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Song Shizu",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字匯典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
     },
     {
       "id": "qing-xuan-221b0-ivd",
@@ -867,7 +867,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字彙典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
     },
     {
       "id": "qing-yin-ref",
@@ -1706,7 +1706,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（號作㇯號乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（號作㇯號乚）。"
     },
     {
       "id": "tang-hu-xi",
@@ -1725,7 +1725,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虩作㇯虩乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虩作㇯虩乚）。"
     },
     {
       "id": "tang-hu-guo",
@@ -1744,7 +1744,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虢作㇯虢乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虢作㇯虢乚）。"
     },
     {
       "id": "tang-hu-biao-water",
@@ -1763,7 +1763,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（滮作㇯滮乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（滮作㇯滮乚）。"
     },
     {
       "id": "tang-hu-ti-bird",
@@ -1782,7 +1782,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（鷉作㇯鷉乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（鷉作㇯鷉乚）。"
     },
     {
       "id": "tang-hu-chi",
@@ -1801,7 +1801,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（篪作㇯篪乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（篪作㇯篪乚）。"
     },
     {
       "id": "tang-hu-xiao",
@@ -1820,7 +1820,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虓作㇯虓乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虓作㇯虓乚）。"
     },
     {
       "id": "tang-hu-zhan",
@@ -1839,7 +1839,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虣作㇯虣乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虣作㇯虣乚）。"
     },
     {
       "id": "tang-hu-hu-jade",
@@ -1858,7 +1858,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（琥作㇯琥乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（琥作㇯琥乚）。"
     },
     {
       "id": "tang-hu-biao",
@@ -1877,7 +1877,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（彪作㇯彪乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（彪作㇯彪乚）。"
     },
     {
       "id": "tang-hu-di",
@@ -1896,7 +1896,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（遞作㇯遞乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（遞作㇯遞乚）。"
     },
     {
       "id": "tang-hu-si-wood",
@@ -1915,7 +1915,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（榹作㇯榹乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（榹作㇯榹乚）。"
     },
     {
       "id": "tang-hu-zhan-hu",
@@ -1934,7 +1934,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虦作㇯虦乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虦作㇯虦乚）。"
     },
     {
       "id": "tang-hu-han",
@@ -1953,7 +1953,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（甝作㇯甝乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（甝作㇯甝乚）。"
     },
     {
       "id": "tang-hu-shu-hu",
@@ -1972,7 +1972,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虪作㇯虪乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虪作㇯虪乚）。"
     },
     {
       "id": "tang-hu-ti-shi",
@@ -1991,7 +1991,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（禠作㇯禠乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（禠作㇯禠乚）。"
     },
     {
       "id": "tang-hu-si-bug",
@@ -2010,7 +2010,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（螔作㇯螔乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（螔作㇯螔乚）。"
     },
     {
       "id": "tang-hu-tao",
@@ -2029,7 +2029,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（饕作㇯饕乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（饕作㇯饕乚）。"
     },
     {
       "id": "tang-hu-zan",
@@ -2048,7 +2048,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（贙作⿱⿰㇯虎乚㇯虎乚貝）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（贙作⿱⿰㇯虎乚㇯虎乚貝）。"
     },
     {
       "id": "tang-hu-si",
@@ -2067,7 +2067,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虒作㇯虒乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虒作㇯虒乚）。"
     },
     {
       "id": "tang-hu-ti-mouth",
@@ -2086,7 +2086,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（嗁作㇯嗁乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（嗁作㇯嗁乚）。"
     },
     {
       "id": "tang-yuan-yin",
@@ -2105,7 +2105,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（婣作㇯婣丨）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（婣作㇯婣丨）。"
     },
     {
       "id": "tang-shi-yi",
@@ -2124,7 +2124,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（勩作⿰⿱𠃒貝力）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（勩作⿰⿱𠃒貝力）。"
     },
     {
       "id": "tang-shi-xie",
@@ -2144,7 +2144,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（紲作⿰糹𠃒）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（紲作⿰糹𠃒）。"
     },
     {
       "id": "tang-shi-xie-ge",
@@ -2164,7 +2164,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（靾作⿰革𠃒）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（靾作⿰革𠃒）。"
     },
     {
       "id": "tang-min-water",
@@ -2183,7 +2183,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（泯作㇯泯乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（泯作㇯泯乀）。"
     },
     {
       "id": "tang-yu",
@@ -2200,7 +2200,7 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（豫作㇯㇯豫丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（豫作㇯㇯豫丿乀）。"
     },
     {
       "id": "tang-kuo",
@@ -2217,7 +2217,7 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（适作㇯适一）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（适作㇯适一）。"
     },
     {
       "id": "tang-song",
@@ -2234,7 +2234,7 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（誦作㇯誦丨）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（誦作㇯誦丨）。"
     },
     {
       "id": "tang-heng-tu",
@@ -2253,7 +2253,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（𡍷作⿰土𢘆）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（𡍷作⿰土𢘆）。"
     },
     {
       "id": "tang-zhan",
@@ -2273,7 +2273,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（湛作㇯湛⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（湛作㇯湛⿰丿乀）。"
     },
     {
       "id": "tang-zhan-shen-grass",
@@ -2293,7 +2293,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（葚作㇯葚⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（葚作㇯葚⿰丿乀）。"
     },
     {
       "id": "tang-zhan-shen-wood",
@@ -2313,7 +2313,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（椹作㇯椹⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（椹作㇯椹⿰丿乀）。"
     },
     {
       "id": "qing-xuan-fire",
@@ -2393,7 +2393,7 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 24（察省下部「小」作㇯察小）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24（察省下部「小」作㇯察小）。"
     },
     {
       "id": "song-jing-kou",
@@ -2410,7 +2410,7 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 150（敬省「口」作㇯敬口）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 150（敬省「口」作㇯敬口）。"
     },
     {
       "id": "song-kuang-yi",
@@ -2429,7 +2429,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（邼作⿰⿸⿾𠃍一阝）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（邼作⿰⿸⿾𠃍一阝）。"
     },
     {
       "id": "sage-zheng",
@@ -2448,7 +2448,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 396（徵作㇯徵一）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396（徵作㇯徵一）。"
     }
   ]
 }
