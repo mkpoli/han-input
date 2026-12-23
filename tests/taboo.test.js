@@ -219,7 +219,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds(yinRef)).toBe('⿰彳⿱幺月')
 
     const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
-    expect(idsForForm(yuan, '𱦎')).toBe('㇯淵丨')
+    expect(idsForForm(yuan, '𱦎')).toBe('⿲氵丨⿳儿一儿')
     expect(witnessIds(yuan)).toBe('')
 
     const hu = DATA.entries.find(e => e.id === 'tang-hu')
