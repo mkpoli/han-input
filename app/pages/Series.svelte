@@ -190,9 +190,9 @@
             </button>
           {/each}
           <button type="button" class="ui-button" data-size="sm"
-            onclick={() => hierarchyDraft = { part: '', parent: filters.phonetic, link: true, source: '', note: '' }}>＋ {t('phonetics.addSub')}</button>
+            onclick={() => hierarchyDraft = { part: filters.phonetic, parent: '', link: true, source: '', note: '' }}>＋ {t('phonetics.addParent')}</button>
           <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
-            onclick={() => hierarchyDraft = { part: filters.phonetic, parent: '', link: true, source: '', note: '' }}>{t('phonetics.setParent')}</button>
+            onclick={() => hierarchyDraft = { part: '', parent: filters.phonetic, link: true, source: '', note: '' }}>＋ {t('phonetics.addSub')}</button>
         </div>
       </div>
     {/if}

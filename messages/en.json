@@ -1010,7 +1010,7 @@
   "phonetics.hierarchy": "Hierarchy levels",
   "phonetics.addHierarchy": "Add level rule",
   "phonetics.addSub": "Add sub-phonophore",
-  "phonetics.setParent": "Set parent",
+  "phonetics.addParent": "Add parent phonophore",
   "phonetics.subPhonetic": "Sub-phonophore",
   "phonetics.parentPhonetic": "Parent phonetic",
   "phonetics.linkHierarchy": "Set as sub-phonophore",

@@ -1010,7 +1010,7 @@
   "phonetics.hierarchy": "声符层级",
   "phonetics.addHierarchy": "新增层级",
   "phonetics.addSub": "新增下级声符",
-  "phonetics.setParent": "指定上级声符",
+  "phonetics.addParent": "新增上级声符",
   "phonetics.subPhonetic": "下级声符",
   "phonetics.parentPhonetic": "上级声符",
   "phonetics.linkHierarchy": "设为下级声符",
