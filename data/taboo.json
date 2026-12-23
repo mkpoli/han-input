@@ -179,8 +179,14 @@
     },
     {
       "id": "irg-n2787",
-      "title": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）",
-      "titleEn": "Shieru Asakoto, IRG N2787: Glyph issues of U+25A5A 𥩚 (2025-01-20)",
+      "author": "Shieru Asakoto",
+      "authorEn": "Shieru Asakoto",
+      "work": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workEn": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workLang": "en",
+      "publisher": "Unicode IRG",
+      "publisherEn": "Unicode IRG",
+      "year": "2025-01-20",
       "url": "https://unicode.org/irg/docs/n2787-GSourceGlyphIssue.pdf"
     },
     {
@@ -1189,7 +1195,7 @@
         "玄"
       ],
       "sourceId": "irg-n2787",
-      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：WS2017-03251「⿰立玄」於 IRG #53 併入缺筆形 U+25A5A（G4K-28225，立 117.4），建議將 G 源改回正形、改筆畫 9→10 並移除 kStrange。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。"
+      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：WS2017-03251「⿰立玄」於 IRG #53 併入缺筆形 U+25A5A（G4K-28225，立 117.4），建議將 G 源改回正形、改筆畫 9→10 並移除 kStrange。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。文件未言諱主，此據 G4K（《四庫全書》）來源推定。"
     },
     {
       "id": "qing-ye",
