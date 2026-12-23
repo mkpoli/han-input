@@ -155,7 +155,7 @@
       ],
       "formIds": {
         "卋": "⿱十廿",
-        "𠃒": "㇯世一"
+        "𠃒": "⿻㇄十"
       },
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
@@ -163,16 +163,15 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "省中豎改作「卋」，或省末橫作「𠃒」",
-      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or final stroke as 𠃒 (U+200D2)",
+      "omissionZh": "省中豎改作「卋」，或減筆作「𠃒」（⿻㇄十）",
+      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or writes reduced form 𠃒 (U+200D2, ⿻㇄十)",
       "related": [
         "葉",
         "泄",
         "枻"
       ],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。",
-      "ids": "㇯世一"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。"
     },
     {
       "id": "tang-min",
