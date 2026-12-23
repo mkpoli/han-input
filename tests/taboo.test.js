@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   TABOO_CATEGORIES,
@@ -44,6 +44,18 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(entry.omissionZh.length).toBeGreaterThan(0)
       expect(entry.omissionEn.length).toBeGreaterThan(0)
     }
+  })
+
+  test('gives 竟 and 鏡 their own Guangyun entries and leaves out 境', () => {
+    for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '㇯鏡乚']]) {
+      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song')
+      expect(entries).toHaveLength(1)
+      expect(entries[0].sourceId).toBe('guangyun-shaoxing')
+      expect(entries[0].evidence).toBe('primary')
+      expect(entries[0].ids).toBe(ids)
+      expect(existsSync(join(import.meta.dir, '../app/public', entries[0].witnessImg))).toBe(true)
+    }
+    expect(DATA.entries.some(e => e.char === '境')).toBe(false)
   })
 
   test('includes 淵 and 世 attested in Xinjia Jiujing Ziyang with witness images', () => {
