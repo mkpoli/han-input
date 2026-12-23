@@ -1188,6 +1188,7 @@
   "music.system.jianzi": "减字谱",
   "music.system.suzipu": "俗字谱",
   "music.system.wuyin": "宫商字谱",
+  "music.systemAliases": "别称：{names}",
   "music.system.lulu": "律吕・井间谱",
   "music.system.hogaku": "日本邦乐谱",
   "music.subsystem.all": "全部",

@@ -1188,6 +1188,7 @@
   "music.system.jianzi": "Jianzipu",
   "music.system.suzipu": "Suzipu",
   "music.system.wuyin": "Five-tone (Gongshang)",
+  "music.systemAliases": "Also called {names}",
   "music.system.lulu": "Lülü & Jeongganbo",
   "music.system.hogaku": "Japanese Hōgaku",
   "music.subsystem.all": "All",

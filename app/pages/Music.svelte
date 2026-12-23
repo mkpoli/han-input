@@ -11,6 +11,7 @@
     countBySubsystem,
     countBySystem,
     filterMusicEntries,
+    MUSIC_SYSTEM_ALIASES,
     withJianziLetters,
   } from '../../src/music.js'
 
@@ -96,12 +97,14 @@
       {.../** @type {any} */ ({ focusgroup: 'tablist nomemory' })}
     >
       {#each TABS as tab, index (tab)}
+        {@const aliases = tab === 'all' ? undefined : MUSIC_SYSTEM_ALIASES[tab]}
         {@const count = tab === 'all' ? dataset.entries.length : (systemCounts.get(tab) ?? 0)}
         <button
           bind:this={tabRefs[tab]}
           type="button"
           role="tab"
           id={`music-tab-${tab}`}
+          title={aliases && t('music.systemAliases', { names: aliases.join('、') })}
           class="tab-btn"
           aria-selected={activeSystem === tab}
           tabindex={activeSystem === tab ? 0 : -1}

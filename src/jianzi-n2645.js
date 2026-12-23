@@ -8,7 +8,7 @@
 
 export const N2645_SOURCE = 'irg-n2645'
 
-// Traditional character, then the simplified and variant spellings the tables use for it.
+// Traditional character, then the simplified and variant spellings the tables and searches use for it.
 const SPELLINGS = [
   '應应応', '變变変', '帶带帯', '兩两両', '並并幷竝併倂', '乘乗', '亂乱', '動动', '從从従', '輪轮', '終终', '勢势',
   '許许', '滸浒', '彈弹弾', '綽绰', '即卽', '卻却', '歷历歴', '疊叠疉疂', '雙双', '齪龊𮯇', '駛驶', '後后', '過过',
@@ -17,6 +17,7 @@ const SPELLINGS = [
   '絡络', '調调', '搖摇揺', '臨临', '虛虚', '頭头', '連连', '轉转転', '闇𬮴', '隨随', '進进', '飛飞', '勁劲',
   '圓圆円', '摟搂', '遠远', '長长', '齊齐斉', '鈴铃', '滾滚', '袞衮', '開开', '泛氾', '喚唤', '換换', '渙涣', '節节',
   '擺摆', '緊紧', '蕩荡', '遊游', '夾夹', '牽牵',
+  '宮宫', '譜谱',
 ]
 
 /** @type {Map<string, string>} */
