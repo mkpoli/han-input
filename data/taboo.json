@@ -250,8 +250,14 @@
     },
     {
       "id": "guangyun-shaoxing",
-      "title": "《大宋重修廣韻》五卷（宋紹興刻本，存卷一、二、四；中國國家圖書館藏，善本書號11277）",
-      "titleEn": "Da Song chongxiu Guangyun, 5 juan (Southern Song Shaoxing-era print, juan 1, 2 and 4 extant; National Library of China, rare book 11277)",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "陳彭年等",
+      "authorEn": "Chen Pengnian et al.",
+      "work": "大宋重修廣韻",
+      "workEn": "Da Song Chongxiu Guangyun",
+      "edition": "宋紹興刻本，存卷一、二、四；中國國家圖書館藏（善本書號11277）",
+      "editionEn": "Southern Song Shaoxing-era print, juan 1, 2 and 4 extant; National Library of China (rare book 11277)",
       "url": "https://guji.nlc.cn/"
     },
     {
