@@ -24,7 +24,7 @@
     { "glyphs": ["早", "𬂛"], "refs": ["irg-n2645"], "zh": "以不同的右手指法同時撥兩弦或多弦。", "en": "Different right-hand strokes pluck two or more strings at the same time." },
     { "glyphs": ["癶"], "refs": ["irg-n2645"], "zh": "食指、中指、無名指同時向內撥兩弦或多弦，合為一聲。", "en": "The index, middle, and ring fingers pluck two or more strings inward as one sound." },
     { "glyphs": ["𰀉"], "refs": ["irg-n2645"], "zh": "食指、中指、無名指同時向外撥兩弦或多弦，合為一聲。", "en": "The index, middle, and ring fingers pluck two or more strings outward as one sound." },
-    { "glyphs": ["⿱𬺤弗"], "refs": ["wp-guqin-technique"], "zh": "食指與中指連續來回滑過各弦。", "en": "The index and middle fingers run up and down across the strings as a glissando." },
+    { "glyphs": ["⿱𬺤弗"], "refs": ["yuguzhai"], "zh": "滾與拂相連：無名指連摘各弦後，食指隨即連抹各弦，其聲不斷。", "en": "滾 joined to 拂: the ring finger runs outward across the strings and the index finger runs back inward, without a break." },
     { "glyphs": ["厶", "叒", "田", "𬺧", "⿱叒冖", "⿳叒冖厶", "⿱田厶", "⿱田𬺧"], "refs": ["irg-n2645", "taiyin-daquanji"], "zh": "蠲：食指、中指依次向內，連撥相鄰兩弦。疊蠲：抹兩弦、勾兩弦，中間兩聲相連。", "en": "蠲: the index and middle fingers pluck two adjacent strings inward in succession. 疊蠲: 抹 on two strings and 勾 on two, with the middle two sounds joined." },
     { "glyphs": ["⿱反𬺧"], "refs": ["taiyin-daquanji"], "zh": "同蠲，以打代抹，與勾相連，聲較急切。", "en": "As 蠲, with 打 in place of 抹 before 勾; the sounds follow more urgently." },
     { "glyphs": ["⿱立⿰厶亅"], "refs": ["taiyin-daquanji"], "zh": "倚蠲：第一聲後稍停，其後三聲相續。", "en": "倚蠲: a slight pause after the first sound, then three in succession." },
