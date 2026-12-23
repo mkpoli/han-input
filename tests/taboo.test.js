@@ -83,6 +83,8 @@ describe('taboo-character reference dataset and helpers', () => {
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
     expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd', 'qing-xuan-221b0-ivd'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
+    expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
+    expect(hasIvdForm({ tabooForm: '' })).toBe(false)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
 

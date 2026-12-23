@@ -199,13 +199,17 @@ export function codePointHex(ch) {
 }
 
 /**
- * Whether `entry` has an IVD / SVS variation sequence (either in `ivd` metadata or in any encoded form).
- * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ivd'>} entry
+ * Whether `entry` has an encoded Ideographic Variation Selector (IVS, U+E0100..U+E01EF) sequence.
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms'>} entry
  * @returns {boolean}
  */
 export function hasIvdForm(entry) {
-  if (entry.ivd) return true
-  return allTabooForms(entry).some(f => [...f].some(c => isVariationSelector(c.codePointAt(0) ?? 0)))
+  return allTabooForms(entry).some(f =>
+    [...f].some(c => {
+      const cp = c.codePointAt(0) ?? 0
+      return cp >= 0xe0100 && cp <= 0xe01ef
+    }),
+  )
 }
 
 /**
