@@ -294,6 +294,18 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
   })
 
+  test('lists the Qing substitute characters of Huang 2024, table 12.1', () => {
+    const table = {
+      玄: '元', 燁: '煜華曄曅', 胤: '允印廕蔭應引育', 礽: '仍', 禛: '禎真正貞', 弘: '宏', 璉: '連漣槤蓮廉聯',
+      顒: '禺容', 琰: '炎琬', 奕: '亦', 淳: '純澂', 湉: '恬', 儀: '怡宜輿禮典威',
+    }
+    for (const [char, forms] of Object.entries(table)) {
+      const entry = DATA.entries.find(e => e.char === char && e.sourceId === 'huang-2024' && e.kind === 'substitution')
+      expect(allTabooForms(entry).join('')).toBe(forms)
+      expect(entry.citation).toContain('圖表12.1')
+    }
+  })
+
   test('pairs per-glyph IDS with each form and keeps distinct witness IDS separate', () => {
     const shi = DATA.entries.find(e => e.id === 'tang-shi')
     expect(idsForForm(shi, '卋')).toBe('⿱十廿')
