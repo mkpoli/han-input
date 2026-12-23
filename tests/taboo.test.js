@@ -118,6 +118,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(qingSub.every(e => e.dynasty === 'qing' && e.kind === 'substitution')).toBe(true)
   })
 
+  test('describes taboo forms by the G-source shape where regional glyphs differ', () => {
+    const silk = DATA.entries.find(e => e.id === 'qing-25fac')
+    expect(silk?.tabooForm).toBe('𥾬')
+    expect(silk?.ids).toBe('⿰糹⿱一⿸𠃋𠃋')
+    expect(DATA.entries.find(e => e.id === 'song-kuang')?.ids).toBe('⿸⿾𠃍王')
+  })
+
   test('counts entries per dynasty and covers sage, Goryeo, Vietnam, and Japan traditions', () => {
     const counts = countByDynasty(DATA.entries)
     expect(counts.get('tang')).toBeGreaterThanOrEqual(7)
