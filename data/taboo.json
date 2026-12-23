@@ -288,13 +288,13 @@
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱",
-      "omissionEn": "Stroke-omitted (specific omitted stroke not specified in the cited note)",
+      "omissionZh": "缺右旁「月」內二橫作「⿰良⺆」",
+      "omissionEn": "Omits the two inner horizontal strokes of right-side 月 (⿰良⺆)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱；向熹《漢語避諱研究》（2016）p. 21 附書影（朗作㇯㇯朗一一）。",
+      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱；向熹《漢語避諱研究》（2016）p. 21 附書影（朗作⿰良⺆）。",
       "witnessImg": "/taboo/ref-58.webp",
-      "ids": "㇯㇯朗一一"
+      "ids": "⿰良⺆"
     },
     {
       "id": "song-lang-moe",
@@ -401,21 +401,21 @@
       "id": "song-kuang-ref",
       "char": "匡",
       "tabooForm": "",
-      "ids": "㇯㇯匡一一",
+      "ids": "⿸⿾𠃍干",
       "witnessImg": "/taboo/ref-63.webp",
       "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺「匚」與「王」底橫兩筆（㇯㇯匡一一）",
-      "omissionEn": "Omits both bottom horizontal strokes of 匚 and 王 (㇯㇯匡一一)",
+      "omissionZh": "缺「匚」與「王」底橫兩筆（⿸⿾𠃍干）",
+      "omissionEn": "Omits both bottom horizontal strokes of 匚 and 王 (⿸⿾𠃍干)",
       "related": [
         "筐",
         "眶"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（匡作㇯㇯匡一一）。"
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（匡作⿸⿾𠃍干）。"
     },
     {
       "id": "song-25b9f",
@@ -986,18 +986,18 @@
       "id": "qing-yan-omit",
       "char": "琰",
       "tabooForm": "",
-      "ids": "㇯琰乀",
+      "ids": "⿰王⿱火㇯火乀",
       "witnessImg": "/taboo/ref-12.webp",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫（㇯琰乀）",
-      "omissionEn": "Omits the final right-falling stroke (㇯琰乀)",
+      "omissionZh": "缺右旁下部「火」末筆捺畫（⿰王⿱火㇯火乀）",
+      "omissionEn": "Omits the final right-falling stroke of the lower 火 component (⿰王⿱火㇯火乀)",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（琰作㇯琰乀）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（琰作⿰王⿱火㇯火乀）。"
     },
     {
       "id": "qing-min",
@@ -2033,20 +2033,20 @@
       "id": "tang-hu-zan",
       "char": "贙",
       "tabooForm": "",
-      "ids": "㇯㇯贙乚乚",
+      "ids": "⿱⿰㇯虎乚㇯虎乚貝",
       "witnessImg": "/taboo/ref-40.webp",
       "dynasty": "tang",
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯㇯贙乚乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯㇯贙乚乚)",
+      "omissionZh": "避太祖「虎」諱，上部左右二「虎」皆缺末筆「乚」（⿱⿰㇯虎乚㇯虎乚貝）",
+      "omissionEn": "Omits the final 乚 stroke in both upper 虎 components (⿱⿰㇯虎乚㇯虎乚貝)",
       "related": [
         "虎"
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（贙作㇯㇯贙乚乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（贙作⿱⿰㇯虎乚㇯虎乚貝）。"
     },
     {
       "id": "tang-hu-si",
@@ -2414,20 +2414,20 @@
       "id": "song-kuang-yi",
       "char": "邼",
       "tabooForm": "",
-      "ids": "㇯㇯邼土一",
+      "ids": "⿰⿸⿾𠃍一阝",
       "witnessImg": "/taboo/ref-64.webp",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤（從「匡」字）",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「匡」諱，左旁「匡」缺筆（㇯㇯邼土一）",
-      "omissionEn": "Omits strokes in the 匡 component (㇯㇯邼土一)",
+      "omissionZh": "避太祖「匡」諱，左旁「匡」省內部「土」與「匚」底橫（⿰⿸⿾𠃍一阝）",
+      "omissionEn": "Omits inner 土 and the bottom horizontal stroke of 匚 in left-side 匡 (⿰⿸⿾𠃍一阝)",
       "related": [
         "匡"
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（邼作㇯㇯邼土一）。"
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（邼作⿰⿸⿾𠃍一阝）。"
     },
     {
       "id": "sage-zheng",
