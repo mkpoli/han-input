@@ -1188,6 +1188,7 @@
   "music.system.jianzi": "減字譜",
   "music.system.suzipu": "俗字譜",
   "music.system.wuyin": "宮商字譜",
+  "music.systemAliases.wuyin": "別稱：宮商譜、五音譜",
   "music.system.lulu": "律呂・井間譜",
   "music.system.hogaku": "日本邦樂譜",
   "music.subsystem.all": "全部",

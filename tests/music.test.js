@@ -107,6 +107,14 @@ describe('music notation dataset', () => {
     expect(filterMusicEntries(dataset.entries, { system: 'wuyin' })).toHaveLength(16)
   })
 
+  test('finds 宮商字譜 by its other names', () => {
+    for (const query of ['宮商譜', '宫商谱', '五音譜', '五音谱']) {
+      const found = filterMusicEntries(dataset.entries, { query })
+      expect(found.length, query).toBe(16)
+      expect(found.every(entry => entry.system === 'wuyin'), query).toBe(true)
+    }
+  })
+
   test('records the Yuljabo signs of each octave in pitch order', () => {
     const octaves = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'yuljabo' })
     const octave = (/** @type {string} */ mark) => octaves.filter(e => e.pitch.endsWith(mark)).map(e => e.char).join('')

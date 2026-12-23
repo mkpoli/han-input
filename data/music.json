@@ -73,6 +73,12 @@
       "url": "https://zh.wikipedia.org/wiki/%E4%BF%97%E5%AD%97%E8%AD%9C"
     },
     {
+      "id": "qingshigao-304",
+      "shortLabel": "清史稿・卷304",
+      "label": "《清史稿》卷304・「壇廟朝會樂章，考定宮商字譜，備載於篇」",
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7304"
+    },
+    {
       "id": "shiji-lushu",
       "shortLabel": "史記・律書",
       "label": "司馬遷《史記・律書》・五聲三分損益法",
@@ -983,7 +989,8 @@
       "pitch": "1 (do)",
       "roleZh": "五聲第一音（正宮），宮調式之主音",
       "roleEn": "1st degree of the pentatonic scale (do); tonic of the 宮 mode",
-      "sourceId": "shiji-lushu"
+      "sourceId": "shiji-lushu",
+      "refs": ["qingshigao-304"]
     },
     {
       "id": "wy-shang",
@@ -994,7 +1001,8 @@
       "pitch": "2 (re)",
       "roleZh": "五聲第二音（正商）",
       "roleEn": "2nd degree of the pentatonic scale (re)",
-      "sourceId": "shiji-lushu"
+      "sourceId": "shiji-lushu",
+      "refs": ["qingshigao-304"]
     },
     {
       "id": "wy-jue",
@@ -1005,7 +1013,8 @@
       "pitch": "3 (mi)",
       "roleZh": "五聲第三音（正角），音樂音名讀作jué",
       "roleEn": "3rd degree of the pentatonic scale (mi); read jué in music theory",
-      "sourceId": "shiji-lushu"
+      "sourceId": "shiji-lushu",
+      "refs": ["qingshigao-304"]
     },
     {
       "id": "wy-zhi",
@@ -1016,7 +1025,8 @@
       "pitch": "5 (sol)",
       "roleZh": "五聲第四音（正徵），音樂音名讀作zhǐ",
       "roleEn": "4th degree of the pentatonic scale (sol); read zhǐ in music theory",
-      "sourceId": "shiji-lushu"
+      "sourceId": "shiji-lushu",
+      "refs": ["qingshigao-304"]
     },
     {
       "id": "wy-yu",
@@ -1027,7 +1037,8 @@
       "pitch": "6 (la)",
       "roleZh": "五聲第五音（正羽）",
       "roleEn": "5th degree of the pentatonic scale (la)",
-      "sourceId": "shiji-lushu"
+      "sourceId": "shiji-lushu",
+      "refs": ["qingshigao-304"]
     },
     {
       "id": "wy-biangong",

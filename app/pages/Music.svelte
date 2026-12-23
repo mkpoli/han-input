@@ -11,6 +11,7 @@
     countBySubsystem,
     countBySystem,
     filterMusicEntries,
+    MUSIC_SYSTEM_ALIASES,
     withJianziLetters,
   } from '../../src/music.js'
 
@@ -102,6 +103,7 @@
           type="button"
           role="tab"
           id={`music-tab-${tab}`}
+          title={tab !== 'all' && MUSIC_SYSTEM_ALIASES[tab] ? t(`music.systemAliases.${tab}`) : undefined}
           class="tab-btn"
           aria-selected={activeSystem === tab}
           tabindex={activeSystem === tab ? 0 : -1}

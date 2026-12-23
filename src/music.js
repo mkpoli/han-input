@@ -35,7 +35,7 @@ import { traditionalName } from './jianzi-n2645.js'
 
 /** @typedef {{ sources: MusicSource[], entries: MusicEntry[] }} MusicDataset */
 
-// `wuyin` is labelled 宮商字譜, the name in 《清史稿》卷304 (「壇廟朝會樂章，考定宮商字譜，備載於篇」).
+// `wuyin` is labelled 宮商字譜, the name in 《清史稿》卷304 (source `qingshigao-304`).
 export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'gongche',
   'nanguan',
@@ -45,6 +45,11 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'lulu',
   'hogaku',
 ])
+
+/** Other names matched by search; the tab shows them through `music.systemAliases.*`. @type {Partial<Record<MusicSystem, readonly string[]>>} */
+export const MUSIC_SYSTEM_ALIASES = {
+  wuyin: ['宮商譜', '五音譜'],
+}
 
 /** @type {Record<MusicSystem, readonly string[]>} */
 export const MUSIC_SUBSYSTEMS = {
@@ -120,6 +125,7 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
       entry.roleZh,
       entry.roleEn,
       entry.system,
+      ...(MUSIC_SYSTEM_ALIASES[entry.system] ?? []),
       entry.subsystem,
     ]
       .join(' ')
