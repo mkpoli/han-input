@@ -2,6 +2,7 @@
   import Wiki from '../ui/Wiki.svelte'
   import PhoneticRuleEditor from '../ui/PhoneticRuleEditor.svelte'
   import PhoneticHierarchyEditor from '../ui/PhoneticHierarchyEditor.svelte'
+  import PhoneticPedigree from '../ui/PhoneticPedigree.svelte'
   import QieyunSelector from '../ui/QieyunSelector.svelte'
   import NomIpaSelector from '../ui/NomIpaSelector.svelte'
   import QieyunTip from '../ui/QieyunTip.svelte'
@@ -19,6 +20,7 @@
   import { hierarchyRuleRows, hierarchyRules, mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
   import { currentMerges, editorialSources, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
   import { applyHierarchyRules, buildBaseHierarchy, isHierarchyRuleInForce } from '../lib/phonetic-hierarchy.js'
+  import { buildPedigree } from '../lib/phonetic-pedigree.js'
 
   /** @typedef {import('../lib/merge-rules.svelte.js').RuleDraft} RuleDraft */
   /** @typedef {import('../lib/merge-rules.svelte.js').HierarchyDraft} HierarchyDraft */
@@ -130,11 +132,35 @@
     return out
   })
 
+  let view = $state(/** @type {'pedigree' | 'grid'} */ ('pedigree'))
   let search = $state('')
   let limit = $state(PAGE)
+  let familyLimit = $state(24)
+  let singleLimit = $state(120)
+  const effectiveHierarchy = $derived((mergeRules(), hierarchyRules(), applyHierarchyRules(buildBaseHierarchy(data.entries))))
+  const pedigreeMetrics = $derived(
+    qieyun.scheme?.kind === 'han' ? { nodeWidth: 92, nodeHeight: 78 }
+      : qieyun.scheme?.kind === 'latin' ? { nodeWidth: 82, nodeHeight: 78 }
+      : { nodeWidth: 72, nodeHeight: 68 }
+  )
+  const pedigree = $derived(buildPedigree(groups, effectiveHierarchy, pedigreeMetrics))
   const shown = $derived(search ? groups.filter(group => group.part === search || absorbed.get(group.part)?.has(search)) : groups)
-  $effect(() => { void filters; void search; limit = PAGE })
-  $effect(() => { void loadGlyphs(shown.slice(0, limit).flatMap(group => [group.part, ...absorbed.get(group.part)?.keys() ?? []])) })
+  const shownFamilies = $derived(search
+    ? pedigree.families.filter(f => f.nodes.some(n => n.part === search || absorbed.get(n.part)?.has(search)))
+    : pedigree.families)
+  const shownSingles = $derived(search
+    ? pedigree.singles.filter(group => group.part === search || absorbed.get(group.part)?.has(search))
+    : pedigree.singles)
+  $effect(() => { void filters; void search; limit = PAGE; familyLimit = 24; singleLimit = 120 })
+  $effect(() => {
+    if (view === 'pedigree') {
+      const famChars = shownFamilies.slice(0, familyLimit).flatMap(f => f.nodes.flatMap(n => [n.part, ...absorbed.get(n.part)?.keys() ?? []]))
+      const singleChars = shownSingles.slice(0, singleLimit).flatMap(group => [group.part, ...absorbed.get(group.part)?.keys() ?? []])
+      void loadGlyphs([...famChars, ...singleChars])
+    } else {
+      void loadGlyphs(shown.slice(0, limit).flatMap(group => [group.part, ...absorbed.get(group.part)?.keys() ?? []]))
+    }
+  })
 
   /** Every pair a rule touches: editorial pairs and published decisions, newest decision first. */
   const rules = $derived.by(() => {
@@ -171,9 +197,7 @@
   $effect(() => { void search; ruleLimit = 60 })
 
   const hierarchyList = $derived.by(() => {
-    mergeRules()
-    hierarchyRules()
-    const edges = applyHierarchyRules(buildBaseHierarchy(data.entries))
+    const edges = effectiveHierarchy
     return hierarchyRuleRows()
       .flatMap(row => row.data.kind === 'hierarchy' ? [{...row.data, rev: row.rev}] : [])
       .map(rule => ({...rule, inForce: isHierarchyRuleInForce(edges, rule)}))
@@ -253,29 +277,91 @@
   {:else if data.loading || data.rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
 
   <section class="ui-section" aria-labelledby="components-title">
-    <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
-    <ul class="ui-tiles components" data-qieyun={qieyun.scheme?.kind}>
-      {#each shown.slice(0, limit) as group (group.part)}
-        {@const merged = absorbed.get(group.part)}
-        {@const partReading = qieyunOf(group.part)}
-        {@const mergedNote = merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}
-        <li>
-          <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
-            aria-describedby={tip?.char === group.part ? 'phonetics-qieyun-tip' : undefined}
-            title={!qieyun.scheme ? mergedNote : undefined}
-            onpointerenter={event => showTip(event, group.part, mergedNote)}
-            onpointerleave={leaveTip}
-            onfocus={event => showTip(event, group.part, mergedNote)}
-            onblur={hideTip}>
-            <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
-            {#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}
-            <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
-          </a>
-        </li>
-      {/each}
-    </ul>
-    {#if shown.length > limit}
-      <button type="button" class="ui-button" onclick={() => limit += PAGE}>＋ {Math.min(PAGE, shown.length - limit)}</button>
+    <div class="section-head">
+      <h2 class="ui-label" id="components-title">{t('phonetics.components')} <span class="ui-count">{shown.length.toLocaleString(i18n.locale)}</span></h2>
+      <div class="ui-chip-row" role="group" aria-label={t('phonetics.components')}>
+        <button type="button" class="ui-chip" aria-pressed={view === 'pedigree'} onclick={() => view = 'pedigree'}>{t('phonetics.viewPedigree')}</button>
+        <button type="button" class="ui-chip" aria-pressed={view === 'grid'} onclick={() => view = 'grid'}>{t('phonetics.viewGrid')}</button>
+      </div>
+    </div>
+    {#if view === 'pedigree'}
+      {#if shownFamilies.length}
+        <h3 class="ui-hint subhead">{t('phonetics.families')} <span class="ui-count">{shownFamilies.length.toLocaleString(i18n.locale)}</span></h3>
+        <div class="pedigree-list">
+          {#each shownFamilies.slice(0, familyLimit) as family (family.id)}
+            <PhoneticPedigree
+              {family}
+              {absorbed}
+              {qieyunOf}
+              qieyunKind={qieyun.scheme?.kind}
+              {qieyunLang}
+              highlight={search}
+              tipChar={tip?.char}
+              {seriesLink}
+              onedit={next => hierarchyDraft = next}
+              onshowtip={showTip}
+              onleavetip={leaveTip}
+              onhidetip={hideTip}
+            />
+          {/each}
+        </div>
+        {#if shownFamilies.length > familyLimit}
+          <button type="button" class="ui-button" onclick={() => familyLimit += 24}>＋ {Math.min(24, shownFamilies.length - familyLimit)}</button>
+        {/if}
+      {/if}
+      {#if shownSingles.length}
+        <h3 class="ui-hint subhead">{t('phonetics.isolated')} <span class="ui-count">{shownSingles.length.toLocaleString(i18n.locale)}</span></h3>
+        <ul class="ui-tiles components" data-qieyun={qieyun.scheme?.kind}>
+          {#each shownSingles.slice(0, singleLimit) as group (group.part)}
+            {@const merged = absorbed.get(group.part)}
+            {@const partReading = qieyunOf(group.part)}
+            {@const mergedNote = merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}
+            <li class="tile-wrap">
+              <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
+                aria-describedby={tip?.char === group.part ? 'phonetics-qieyun-tip' : undefined}
+                title={!qieyun.scheme ? mergedNote : undefined}
+                onpointerenter={event => showTip(event, group.part, mergedNote)}
+                onpointerleave={leaveTip}
+                onfocus={event => showTip(event, group.part, mergedNote)}
+                onblur={hideTip}>
+                <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
+                {#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}
+                <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
+              </a>
+              <button type="button" class="tile-edit" title={`${group.part} · ${t('phonetics.hierarchy')}`}
+                aria-label={`${group.part} · ${t('phonetics.hierarchy')}`}
+                onclick={() => editHierarchy(group.part, '', true)}>＋</button>
+            </li>
+          {/each}
+        </ul>
+        {#if shownSingles.length > singleLimit}
+          <button type="button" class="ui-button" onclick={() => singleLimit += 120}>＋ {Math.min(120, shownSingles.length - singleLimit)}</button>
+        {/if}
+      {/if}
+    {:else}
+      <ul class="ui-tiles components" data-qieyun={qieyun.scheme?.kind}>
+        {#each shown.slice(0, limit) as group (group.part)}
+          {@const merged = absorbed.get(group.part)}
+          {@const partReading = qieyunOf(group.part)}
+          {@const mergedNote = merged ? `${t('phonetics.merged')}: ${[...merged].map(([part, chars]) => `${part} ${chars.size}`).join(' · ')}` : undefined}
+          <li>
+            <a class="ui-tile" data-merged={merged ? '' : undefined} {...seriesLink(group.part)}
+              aria-describedby={tip?.char === group.part ? 'phonetics-qieyun-tip' : undefined}
+              title={!qieyun.scheme ? mergedNote : undefined}
+              onpointerenter={event => showTip(event, group.part, mergedNote)}
+              onpointerleave={leaveTip}
+              onfocus={event => showTip(event, group.part, mergedNote)}
+              onblur={hideTip}>
+              <span class="ui-tile-glyph" lang="und-Hani">{group.part}</span>
+              {#if partReading}<span class="qieyun" lang={qieyunLang}>{partReading.text}</span>{/if}
+              <span class="ui-tile-note">{#if merged}<span class="absorbed" lang="und-Hani">{[...merged.keys()].join(' ')}</span>{' '}{/if}{group.count}</span>
+            </a>
+          </li>
+        {/each}
+      </ul>
+      {#if shown.length > limit}
+        <button type="button" class="ui-button" onclick={() => limit += PAGE}>＋ {Math.min(PAGE, shown.length - limit)}</button>
+      {/if}
     {/if}
   </section>
 
@@ -408,6 +494,14 @@
   [aria-pressed=true] .check::after{content:'';width:.28em;height:.52em;border:solid currentColor;border-width:0 .12em .12em 0;transform:translateY(-.06em) rotate(45deg)}
   input[type=search]{width:100%;min-width:0;max-width:16rem}
   .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ui-space-sm)}
+  .subhead{margin:var(--ui-space-sm) 0 0;font-weight:500}
+  .pedigree-list{display:flex;flex-wrap:wrap;gap:var(--ui-space-md);align-items:start}
+  .pedigree-list > :global(.pedigree-card){flex:1 1 auto;max-width:100%}
+  .tile-wrap{position:relative}
+  .tile-edit{position:absolute;top:2px;right:2px;width:18px;height:18px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .12s,color .12s,border-color .12s}
+  .tile-wrap:hover .tile-edit,.tile-wrap:focus-within .tile-edit{opacity:1}
+  .tile-edit:hover,.tile-edit:focus-visible{color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
+  @media(hover:none){.tile-edit{opacity:.75}}
   .components{--ui-tile-size:72px;list-style:none;margin:0;padding:0}
   .components[data-qieyun=latin]{--ui-tile-size:84px}
   .components[data-qieyun=han]{--ui-tile-size:96px}
