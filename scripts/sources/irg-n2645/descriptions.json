@@ -114,6 +114,23 @@
     { "glyphs": ["单", "單"], "refs": ["wuzhizhai"], "zh": "大指扣住中指，彈出如剌。", "en": "The thumb holds back the middle finger, which flicks outward like 剌." },
     { "glyphs": ["仂", "⿰不力"], "refs": ["wuzhizhai"], "zh": "得聲後左指停留不動。", "en": "The left finger stays still after the note sounds." },
     { "glyphs": ["⿱业巳"], "refs": ["wuzhizhai"], "zh": "右手彈後，按弦的左手掐起。", "en": "After the right hand plucks, the stopping left hand plucks with 掐起." },
-    { "glyphs": ["㡀", "敝"], "refs": ["wuzhizhai"], "zh": "按弦得聲後，手指引上，撇弦而起得聲。", "en": "After the note sounds, the left finger draws up and flicks off the string for another sound." }
+    { "glyphs": ["㡀", "敝"], "refs": ["wuzhizhai"], "zh": "按弦得聲後，手指引上，撇弦而起得聲。", "en": "After the note sounds, the left finger draws up and flicks off the string for another sound." },
+
+    { "glyphs": ["㐌"], "refs": ["yuguzhai"], "zh": "掐起得音之際，無名指隨即帶著餘音上移一位。", "en": "As 掐起 sounds, the ring finger carries the note up one position." },
+    { "glyphs": ["隹"], "refs": ["yuguzhai"], "zh": "進：按彈得聲後，左指隨即上移一位得聲。", "en": "進: after the note sounds, the left finger moves up one position for another sound." },
+    { "glyphs": ["尙", "淌"], "refs": ["yuguzhai"], "zh": "乘上一位之音未定，隨即帶音拖下。", "en": "Before the note one position above has settled, the left finger drags it downward." },
+    { "glyphs": ["史", "使"], "refs": ["yuguzhai"], "zh": "左手作逗而右手不彈。", "en": "The left hand makes 逗 while the right hand does not pluck." },
+    { "glyphs": ["⿱⺈𫩏"], "refs": ["yuguzhai"], "zh": "喚：乘下移之音而上，隨即疾下，得兩聲，如反向的撞。", "en": "喚: from a slight dip the finger moves up, then quickly down, for two sounds; a reversed 撞." },
+    { "glyphs": ["重", "⿱丿𬺿"], "refs": ["yuguzhai"], "zh": "彈得重。", "en": "Play heavily." },
+    { "glyphs": ["爰", "⿱爫干"], "refs": ["yuguzhai"], "zh": "彈得緩。", "en": "Play slowly." },
+    { "glyphs": ["次"], "refs": ["yuguzhai"], "zh": "同一位中的第二，稱為「次」。", "en": "The second within the same position." },
+    { "glyphs": ["再", "𠕅", "𰀃"], "refs": ["yuguzhai"], "zh": "與「作」合用，表示照上文再彈一遍。", "en": "With 作, repeat the preceding passage." },
+    { "glyphs": ["巳", "起"], "refs": ["yuguzhai"], "zh": "用於帶起、掐起、同起、泛起等指法名。", "en": "Part of fingering names such as 帶起, 掐起, 同起 and 泛起." },
+    { "glyphs": ["𲷲", "⿱曲冬"], "refs": ["yuguzhai"], "zh": "全曲完畢。", "en": "The end of the piece." },
+    { "glyphs": ["⿱木勹"], "refs": ["yuguzhai"], "zh": "先抹後勾，兩聲相連，為疊涓的簡寫。", "en": "抹 then 勾 in quick succession; a short form of 疊涓." },
+    { "glyphs": ["易"], "refs": ["yuguzhai"], "zh": "與「宕」合用：踢宕，前後句中緊慢不勻而仍合節拍。", "en": "With 宕: uneven, now tight and now slack, yet keeping the beat." },
+    { "glyphs": ["宕"], "refs": ["yuguzhai"], "zh": "與「踢」合用：踢宕，前後句中緊慢不勻而仍合節拍。", "en": "With 踢: uneven, now tight and now slack, yet keeping the beat." },
+    { "glyphs": ["少"], "refs": ["yuguzhai"], "zh": "與「息」合用：少息，略作停歇。", "en": "With 息, a brief rest." },
+    { "glyphs": ["息"], "refs": ["yuguzhai"], "zh": "停歇；少息為略停，大息為稍久。", "en": "Rest; 少息 is brief, 大息 somewhat longer." }
   ]
 }
