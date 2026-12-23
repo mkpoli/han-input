@@ -104,7 +104,7 @@ bun run deploy --dry-run    # build any checkout and check the upload without ma
 checks, empties `app/public/data/` and builds the data and the readings into it, builds the site and
 uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. The data comes from files that are not in the repository,
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
-fresh worktree of `main` build.
+fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,

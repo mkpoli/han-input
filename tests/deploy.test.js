@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, optionsOf } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -151,4 +151,25 @@ test('linkOrCopyTree links nested files and skips .complete markers', () => {
     expect(existsSync(join(dest, 'methods.json'))).toBe(true)
     expect(existsSync(join(dest, 's', 'a.tsv.gz'))).toBe(true)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('keeps the recently used data builds and the staging of running deploys', () => {
+  const cache = mkdtempSync(join(tmpdir(), 'han-input-prune-'))
+  try {
+    expect(pruneBuilds(cache, 'aa')).toEqual([])
+    // Marks run from the oldest, aa, to the newest, ee.
+    for (const [index, name] of ['aa', 'bb', 'cc', 'dd', 'ee'].entries()) {
+      const mark = join(cache, '.built-data', name, '.complete')
+      mkdirSync(join(cache, '.built-data', name), { recursive: true })
+      writeFileSync(mark, name)
+      utimesSync(mark, 1000 + index, 1000 + index)
+    }
+    for (const dir of ['.built-data/ff.tmp-11', '.built-data/ff.tmp-22', 'scratch/r2-stage-11', 'scratch/r2-stage-22', 'scratch/other']) mkdirSync(join(cache, dir), { recursive: true })
+    const removed = pruneBuilds(cache, 'aa', { keep: 3, running: pid => pid === 22 })
+    expect(removed.sort()).toEqual(['.built-data/bb', '.built-data/cc', '.built-data/ff.tmp-11', 'scratch/r2-stage-11'])
+    expect(readdirSync(join(cache, '.built-data')).sort()).toEqual(['aa', 'dd', 'ee', 'ff.tmp-22'])
+    expect(readdirSync(join(cache, 'scratch')).sort()).toEqual(['other', 'r2-stage-22'])
+  } finally {
+    rmSync(cache, { recursive: true, force: true })
+  }
 })
