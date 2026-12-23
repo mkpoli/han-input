@@ -1,8 +1,9 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'tang' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'vietnam' | 'japan'} TabooDynasty
+ * @typedef {'jin' | 'tang' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
+ * @typedef {'kaishu' | 'lishu' | 'zhuanshu'} TabooScript
  *
  * @typedef {{
  *   id: string,
@@ -18,6 +19,7 @@
  *   altForms?: string[],
  *   ivd?: string,
  *   evidence?: TabooEvidenceTier,
+ *   script?: TabooScript,
  *   witnessImg?: string,
  *   dynasty: TabooDynasty,
  *   ruler: string,
@@ -37,6 +39,16 @@
  */
 
 export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
+export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
+
+export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
+  { id: 'china', dynasties: ['jin', 'tang', 'song', 'liao', 'qing'] },
+  { id: 'sage', dynasties: ['sage'] },
+  { id: 'korea', dynasties: ['goryeo', 'joseon'] },
+  { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
+  { id: 'japan', dynasties: ['japan-edo', 'japan-meiji'] },
+  { id: 'ryukyu', dynasties: ['ryukyu-sho2'] },
+])
 
 export const TABOO_DYNASTIES = /** @type {const} */ ([
   'jin',
@@ -46,8 +58,15 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'qing',
   'sage',
   'goryeo',
-  'vietnam',
-  'japan',
+  'joseon',
+  'vietnam-tran',
+  'vietnam-le',
+  'vietnam-mac',
+  'vietnam-nguyen',
+  'vietnam-new-nguyen',
+  'japan-edo',
+  'japan-meiji',
+  'ryukyu-sho2',
 ])
 
 /**

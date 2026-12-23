@@ -4,7 +4,7 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
+  import { TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_SCRIPTS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
   /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
@@ -38,6 +38,7 @@
   let relatedText = $state((entry?.related ?? []).join(' '))
   let source = $state(entry?.citation ?? '')
   let evidence = $state(/** @type {import('../../src/taboo.js').TabooEvidenceTier | ''} */ (entry?.evidence ?? ''))
+  let script = $state(/** @type {import('../../src/taboo.js').TabooScript | ''} */ (entry?.script ?? ''))
   let currentBase = $state(base)
 
   const recordId = $derived(entry ? 'taboo-' + entry.id : '')
@@ -102,6 +103,7 @@
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
           ...(evidence ? { evidence } : {}),
+          ...(script ? { script } : {}),
           dynasty,
           ruler: ruler.trim(),
           rulerEn: rulerEn.trim(),
@@ -168,8 +170,12 @@
       <label>
         <span>{t('taboo.dynastyLabel')} *</span>
         <select disabled={busy} class="ui-select" bind:value={dynasty}>
-          {#each TABOO_DYNASTIES as d (d)}
-            <option value={d}>{t(`taboo.dynasty.${d}`)}</option>
+          {#each TABOO_DYNASTY_GROUPS as group (group.id)}
+            <optgroup label={t(`taboo.group.${group.id}`)}>
+              {#each group.dynasties as d (d)}
+                <option value={d}>{t(`taboo.dynasty.${d}`)}</option>
+              {/each}
+            </optgroup>
           {/each}
         </select>
       </label>
@@ -200,15 +206,26 @@
       <span>{t('taboo.omissionEnLabel')}</span>
       <textarea readonly={busy} class="ui-textarea" rows="2" maxlength="500" bind:value={omissionEn}></textarea>
     </label>
-    <label>
-      <span>{t('taboo.evidenceLabel')}</span>
-      <select disabled={busy} class="ui-select" bind:value={evidence}>
-        <option value="">—</option>
-        {#each TABOO_EVIDENCE_TIERS as tier (tier)}
-          <option value={tier}>{t(`taboo.evidence.${tier}`)}</option>
-        {/each}
-      </select>
-    </label>
+    <div class="row-2">
+      <label>
+        <span>{t('taboo.evidenceLabel')}</span>
+        <select disabled={busy} class="ui-select" bind:value={evidence}>
+          <option value="">—</option>
+          {#each TABOO_EVIDENCE_TIERS as tier (tier)}
+            <option value={tier}>{t(`taboo.evidence.${tier}`)}</option>
+          {/each}
+        </select>
+      </label>
+      <label>
+        <span>{t('taboo.scriptLabel')}</span>
+        <select disabled={busy} class="ui-select" bind:value={script}>
+          <option value="">—</option>
+          {#each TABOO_SCRIPTS as sc (sc)}
+            <option value={sc}>{t(`taboo.script.${sc}`)}</option>
+          {/each}
+        </select>
+      </label>
+    </div>
     <label>
       <span>{t('taboo.col.source')} *</span>
       <textarea readonly={busy} class="ui-textarea" required rows="2" maxlength="500" bind:value={source}></textarea>

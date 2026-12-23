@@ -6,7 +6,7 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { pageRoom } from '../lib/wiki.svelte.js'
   import {
-    TABOO_DYNASTIES,
+    TABOO_DYNASTY_GROUPS,
     allTabooForms,
     codePointHex,
     countByDynasty,
@@ -37,6 +37,7 @@
         tabooForm: head.data.tabooForm,
         ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
         ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
+        ...(head.data.script ? { script: head.data.script } : orig?.script ? { script: orig.script } : {}),
         ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
         dynasty: head.data.dynasty,
         ruler: head.data.ruler,
@@ -96,8 +97,12 @@
         bind:value={dynasty}
       >
         <option value="all">{t('taboo.dynasty.all')} ({entries.length})</option>
-        {#each TABOO_DYNASTIES as d (d)}
-          <option value={d}>{t(`taboo.dynasty.${d}`)} ({dynastyCounts.get(d) ?? 0})</option>
+        {#each TABOO_DYNASTY_GROUPS as group (group.id)}
+          <optgroup label={t(`taboo.group.${group.id}`)}>
+            {#each group.dynasties as d (d)}
+              <option value={d}>{t(`taboo.dynasty.${d}`)} ({dynastyCounts.get(d) ?? 0})</option>
+            {/each}
+          </optgroup>
         {/each}
       </select>
       <select
@@ -212,6 +217,9 @@
             </td>
             <td class="omission-cell">
               <span class="kind-tag">{t(`taboo.kind.${entry.kind}`)}</span>
+              {#if entry.script}
+                <span class="script-tag">{t(`taboo.script.${entry.script}`)}</span>
+              {/if}
               <span lang={isEnglish ? 'en' : 'zh-Hant'}>
                 {isEnglish ? entry.omissionEn : entry.omissionZh}
               </span>
@@ -538,7 +546,8 @@
     font-size: var(--ui-text-xs);
     line-height: 1.45;
   }
-  .kind-tag {
+  .kind-tag,
+  .script-tag {
     display: inline-block;
     font-size: 0.65rem;
     color: var(--ui-color-ink-muted);
@@ -546,6 +555,9 @@
     border-radius: 4px;
     padding: 0 5px;
     margin-inline-end: 5px;
+  }
+  .script-tag {
+    color: var(--ui-color-accent);
   }
 
   .source-cell {
