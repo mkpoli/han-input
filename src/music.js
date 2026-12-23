@@ -20,6 +20,7 @@
  *   subsystem: string,
  *   char?: string,
  *   variants?: string[],
+ *   aliases?: string[],
  *   components?: string[],
  *   ids?: string,
  *   reading: string,
@@ -27,6 +28,7 @@
  *   roleZh: string,
  *   roleEn: string,
  *   sourceId: string,
+ *   refs?: string[],
  * }} MusicEntry
  */
 
@@ -47,11 +49,22 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
 export const MUSIC_SUBSYSTEMS = {
   gongche: ['core', 'cantonese', 'kunkunshi'],
   nanguan: ['low-register', 'mid-register', 'high-register'],
-  jianzi: ['right-hand', 'left-hand', 'timbre', 'compound'],
+  jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],
   lulu: ['twelve-lulu', 'yuljabo'],
   hogaku: ['sho', 'ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
+}
+
+/**
+ * The hand-kept dataset with the generated 減字譜 letters placed ahead of its 減字譜 compounds.
+ * @param {MusicDataset} dataset @param {readonly MusicEntry[]} letters @returns {MusicDataset}
+ */
+export function withJianziLetters(dataset, letters) {
+  const at = dataset.entries.findIndex(entry => entry.system === 'jianzi')
+  const entries = [...dataset.entries]
+  entries.splice(at < 0 ? entries.length : at, 0, ...letters)
+  return { ...dataset, entries }
 }
 
 /** Format the code point(s) of a glyph string as `U+XXXX`. @param {string} [glyph] */
@@ -98,6 +111,7 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
       entry.char ?? '',
       codePointHex(entry.char),
       ...(entry.variants ?? []),
+      ...(entry.aliases ?? []),
       ...(entry.components ?? []),
       entry.ids ?? '',
       entry.reading,

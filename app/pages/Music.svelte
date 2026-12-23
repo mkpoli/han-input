@@ -1,5 +1,6 @@
 <script>
   import rawData from '../../data/music.json' with { type: 'json' }
+  import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
@@ -10,9 +11,13 @@
     countBySubsystem,
     countBySystem,
     filterMusicEntries,
+    withJianziLetters,
   } from '../../src/music.js'
 
-  const dataset = /** @type {import('../../src/music.js').MusicDataset} */ (rawData)
+  const dataset = withJianziLetters(
+    /** @type {import('../../src/music.js').MusicDataset} */ (rawData),
+    /** @type {import('../../src/music.js').MusicEntry[]} */ (jianziLetters),
+  )
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const systemCounts = countBySystem(dataset.entries)
 
@@ -168,7 +173,7 @@
         </thead>
         <tbody>
           {#each filtered as entry (entry.id)}
-            {@const src = sourcesById.get(entry.sourceId)}
+            {@const role = useZhRole ? entry.roleZh : entry.roleEn}
             {@const lang = systemLang(entry.system)}
             <tr
               class:selected={!!entry.char && route.c === entry.char}
@@ -246,14 +251,13 @@
               </td>
               <td class="pitch-cell">
                 <span class="pitch-val">{entry.pitch}</span>
-                <span class="reading-val">{entry.reading}</span>
+                {#if entry.reading}<span class="reading-val">{entry.reading}</span>{/if}
               </td>
-              <td class="role-cell" lang={useZhRole ? 'zh-Hant' : 'en'}>
-                {useZhRole ? entry.roleZh : entry.roleEn}
-              </td>
+              <td class="role-cell" class:blank={!role} lang={useZhRole ? 'zh-Hant' : 'en'}>{role}</td>
               <td class="source-cell">
-                {#if src}
-                  {#if src.url}
+                {#each [entry.sourceId, ...(entry.refs ?? [])] as id (id)}
+                  {@const src = sourcesById.get(id)}
+                  {#if src?.url}
                     <a
                       class="src-link"
                       href={src.url}
@@ -262,10 +266,10 @@
                       rel="noopener noreferrer"
                       onclick={e => e.stopPropagation()}
                     >{src.shortLabel}</a>
-                  {:else}
-                    <span title={src.label}>{src.shortLabel}</span>
+                  {:else if src}
+                    <span class="src-link" title={src.label}>{src.shortLabel}</span>
                   {/if}
-                {/if}
+                {/each}
               </td>
             </tr>
           {:else}
@@ -607,6 +611,9 @@
     color: var(--ui-color-ink-muted);
   }
   .src-link {
+    display: block;
+  }
+  a.src-link {
     color: var(--ui-color-accent);
     text-decoration: none;
   }
@@ -699,6 +706,9 @@
     }
     .role-cell {
       grid-area: role;
+    }
+    .role-cell.blank {
+      display: none;
     }
     .source-cell {
       grid-area: source;
