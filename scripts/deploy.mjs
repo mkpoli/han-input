@@ -142,18 +142,23 @@ export function pruneBuilds(cache, current, { keep = KEPT_BUILDS, running = isRu
     const pid = staging.exec(name)?.[1]
     return pid !== undefined && !running(Number(pid))
   }
+  // Another deploy may remove or reuse a build meanwhile, so a mark can be gone or newer at any read.
+  const lastUsed = (/** @type {string} */ name) => statSync(join(cache, '.built-data', name, '.complete'), { throwIfNoEntry: false })?.mtimeMs
   const finished = names('.built-data')
     .filter(name => name !== current && /^[0-9a-f]+$/.test(name))
-    .map(name => ({ name, mark: join(cache, '.built-data', name, '.complete') }))
-    .filter(({ mark }) => existsSync(mark))
-    .map(({ name, mark }) => ({ name, used: statSync(mark).mtimeMs }))
+    .flatMap(name => { const used = lastUsed(name); return used === undefined ? [] : [{ name, used }] })
     .sort((a, b) => b.used - a.used)
-  const removed = [
-    ...finished.slice(Math.max(keep - 1, 0)).map(({ name }) => join('.built-data', name)),
-    ...names('.built-data').filter(name => abandoned(name, /\.tmp-(\d+)$/)).map(name => join('.built-data', name)),
-    ...names('scratch').filter(name => abandoned(name, /^r2-stage-(\d+)$/)).map(name => join('scratch', name)),
-  ]
-  for (const path of removed) rmSync(join(cache, path), { recursive: true, force: true })
+  /** @type {string[]} */
+  const removed = []
+  const remove = (/** @type {string} */ path) => {
+    rmSync(join(cache, path), { recursive: true, force: true })
+    removed.push(path)
+  }
+  for (const { name, used } of finished.slice(Math.max(keep - 1, 0))) {
+    if (lastUsed(name) === used) remove(join('.built-data', name))
+  }
+  for (const name of names('.built-data')) if (abandoned(name, /\.tmp-(\d+)$/)) remove(join('.built-data', name))
+  for (const name of names('scratch')) if (abandoned(name, /^r2-stage-(\d+)$/)) remove(join('scratch', name))
   return removed
 }
 
