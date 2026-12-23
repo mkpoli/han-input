@@ -311,14 +311,8 @@
 
   <section class="sources-box" aria-label={t('taboo.sourcesTitle')}>
     <h2 class="ui-label">{t('taboo.sourcesTitle')}</h2>
-    <div class="table-wrap sources-table-wrap">
-      <table
-        class="sources-table"
-        style:--label-2={`"${t('taboo.srcCol.work')}"`}
-        style:--label-3={`"${t('taboo.srcCol.edition')}"`}
-        style:--label-4={`"${t('taboo.srcCol.year')}"`}
-        style:--label-5={`"${t('taboo.srcCol.link')}"`}
-      >
+    <div class="sources-table-wrap">
+      <table class="sources-table">
         <thead>
           <tr>
             <th scope="col">{t('taboo.srcCol.author')}</th>
@@ -338,20 +332,24 @@
               ? [src.publisherEn ?? src.publisher, src.editionEn ?? src.edition].filter(Boolean).join('; ')
               : [src.publisher, src.edition].filter(Boolean).join('；')}
             <tr>
-              <th scope="row" class="src-author">{creator || '—'}</th>
+              <th scope="row" class="src-author">{creator}</th>
               <td class="src-work">
                 <span lang={isEnglish ? 'en' : 'zh-Hant'}>{workTitle}</span>
                 {#if src.pages}
-                  <span class="src-pages ui-mono">{src.pages}</span>
+                  <span class="src-pages">{isEnglish ? (src.pagesEn ?? src.pages) : src.pages}</span>
+                {/if}
+                {#if src.note}
+                  <span class="src-note">{isEnglish ? (src.noteEn ?? src.note) : src.note}</span>
                 {/if}
               </td>
-              <td class="src-edition">{pubEd || '—'}</td>
-              <td class="src-year ui-mono">{src.year ?? '—'}</td>
+              <td class="src-edition">
+                {pubEd}
+                {#if src.isbn}<span class="src-isbn ui-mono">ISBN {src.isbn}</span>{/if}
+              </td>
+              <td class="src-year ui-mono">{src.year ?? ''}</td>
               <td class="src-link-col">
                 {#if src.url}
-                  <a href={src.url} target="_blank" rel="noopener noreferrer">{t('taboo.viewScan')}</a>
-                {:else}
-                  —
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">{new URL(src.url).hostname}</a>
                 {/if}
               </td>
             </tr>
@@ -425,7 +423,7 @@
     overflow: auto;
     max-inline-size: 100%;
     max-block-size: min(68vh, 720px);
-    container-type: inline-size;
+    container: taboo-entries / inline-size;
     border: 1px solid var(--ui-color-border);
     border-radius: var(--ui-radius-md);
     background: var(--ui-color-surface);
@@ -740,6 +738,22 @@
   .sources-box h2 {
     margin: 0;
   }
+  .sources-table-wrap {
+    container: taboo-sources / inline-size;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface);
+    overflow: hidden;
+  }
+  .sources-table thead {
+    position: static;
+  }
+  .sources-table tbody th.src-author {
+    position: static;
+  }
+  .sources-table .src-work {
+    width: 40%;
+  }
   .sources-table {
     font-size: var(--ui-text-xs);
   }
@@ -749,15 +763,18 @@
   .sources-table tbody th.src-author {
     font-weight: 500;
     color: var(--ui-color-ink);
-    white-space: nowrap;
   }
   .sources-table .src-work {
     font-weight: 500;
     color: var(--ui-color-ink);
   }
-  .sources-table .src-pages {
-    margin-inline-start: 6px;
+  .sources-table .src-pages,
+  .sources-table .src-note,
+  .sources-table .src-isbn {
+    display: block;
+    margin-top: 2px;
     font-size: 0.72rem;
+    font-weight: 400;
     color: var(--ui-color-ink-muted);
   }
   .sources-table .src-edition {
@@ -776,7 +793,7 @@
     text-decoration: underline;
   }
 
-  @container (width < 680px) {
+  @container taboo-entries (width < 680px) {
     table, thead, tbody, tr, th, td {
       display: block;
     }
@@ -802,5 +819,35 @@
     td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
     td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
     td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+  }
+
+  @container taboo-sources (width < 560px) {
+    .sources-table,
+    .sources-table tbody,
+    .sources-table tr,
+    .sources-table th,
+    .sources-table td {
+      display: block;
+    }
+    .sources-table thead {
+      display: none;
+    }
+    .sources-table tbody tr {
+      padding-block: 8px;
+      border-bottom: 1px solid var(--ui-color-border);
+    }
+    .sources-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .sources-table tbody th,
+    .sources-table tbody td,
+    .sources-table tbody .src-work {
+      width: auto;
+      padding: 1px 10px;
+      border: 0;
+    }
+    .sources-table td:empty {
+      display: none;
+    }
   }
 </style>

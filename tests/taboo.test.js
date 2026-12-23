@@ -10,7 +10,6 @@ import {
   countByKind,
   entriesByTabooForm,
   filterTabooEntries,
-  formatTabooSource,
   hasIvdForm,
   idsForForm,
   isTabooGlyph,
@@ -28,8 +27,6 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(src.work.length).toBeGreaterThan(0)
       expect(src.workEn.length).toBeGreaterThan(0)
       expect(Boolean(src.author || src.dynasty)).toBe(true)
-      expect(formatTabooSource(src, false)).toContain(src.work)
-      expect(formatTabooSource(src, true)).toContain(src.workEn)
     }
     const ids = new Set()
     expect(DATA.entries.length).toBeGreaterThanOrEqual(30)
@@ -76,6 +73,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
     expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual([
       'song-xuan',
+      'song-xuan-bow',
+      'song-xuan-gun',
       'qing-xuan',
       'qing-xuan-fire',
       'qing-xuan-bow',
@@ -114,10 +113,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(counts.get('qing')).toBeGreaterThanOrEqual(11)
     expect(counts.get('song')).toBeGreaterThanOrEqual(17)
     expect(counts.get('sage')).toBeGreaterThanOrEqual(2)
-    expect(counts.get('goryeo')).toBeGreaterThanOrEqual(5)
-    expect(counts.get('vietnam-le')).toBeGreaterThanOrEqual(1)
-    expect(counts.get('vietnam-nguyen')).toBeGreaterThanOrEqual(5)
-    expect(counts.get('japan-edo')).toBeGreaterThanOrEqual(1)
+    expect(counts.get('goryeo')).toBeGreaterThanOrEqual(11)
+    expect(counts.get('vietnam-tran')).toBeGreaterThanOrEqual(2)
+    expect(counts.get('vietnam-le')).toBeGreaterThanOrEqual(3)
+    expect(counts.get('vietnam-nguyen')).toBeGreaterThanOrEqual(12)
+    expect(counts.get('japan-edo')).toBeGreaterThanOrEqual(4)
     expect(counts.get('japan-meiji')).toBeGreaterThanOrEqual(3)
   })
 
@@ -128,9 +128,21 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2435E' }).map(e => e.id)).toEqual(['qing-ye'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+3198E' }).map(e => e.id)).toEqual(['tang-yuan'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian', 'goryeo-jian-jun'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '金富儀' }).map(e => e.id)).toEqual(['goryeo-che'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '卓' }).map(e => e.id)).toEqual(['goryeo-zhuo'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-tran', query: '阮' }).map(e => e.id)).toEqual(['vietnam-tran-li'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-le', query: '黎利' }).map(e => e.id)).toEqual(['vietnam-le-li'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '種' }).map(e => e.id)).toEqual(['vietnam-nguyen-zhong'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'japan-edo' }).map(e => e.char)).toEqual(['遐', '英', '智', '兼'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'japan-meiji', query: '明治天皇' }).map(e => e.id)).toEqual(['japan-mu'])
+    expect(DATA.entries.find(e => e.id === 'japan-hui')?.witnessImg).toBe('/taboo/ndl-789216-hui.webp')
+    expect(DATA.entries.find(e => e.id === 'japan-hui')?.ids).toBe('⿱叀㇯心丶')
+    expect(DATA.entries.find(e => e.id === 'japan-tong')?.witnessImg).toBe('/taboo/ndl-789216-tong.webp')
+    expect(DATA.entries.find(e => e.id === 'japan-tong')?.ids).toBe('㇯統乚')
+    expect(DATA.entries.find(e => e.id === 'japan-mu')?.witnessImg).toBe('/taboo/ndl-789216-mu.webp')
+    expect(DATA.entries.find(e => e.id === 'japan-mu')?.ids).toBe('⿰目⿳土儿十')
     expect(DATA.entries.find(e => e.id === 'qing-xuan-seal')?.script).toBe('zhuanshu')
     const chun = DATA.entries.find(e => e.id === 'qing-chun')
     expect(chun?.kind).toBe('component-substitution')
@@ -213,7 +225,32 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'tang-hu-zan')?.ids).toBe('⿱⿰㇯虎乚㇯虎乚貝')
     expect(filterTabooEntries(DATA.entries, { query: 'U+25B9F' }).map(e => e.id)).toEqual(['song-25b9f'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+25FAC' }).map(e => e.id)).toEqual(['qing-25fac'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+22693' }).map(e => e.id)).toEqual(['tang-min-min'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2447B' }).map(e => e.id)).toEqual(['qing-ye-variant'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2A42A' }).map(e => e.id)).toEqual(['tang-dan-dan'])
+    const songZheng = DATA.entries.find(e => e.id === 'song-zhen-zheng')
+    expect(songZheng?.char).toBe('徵')
+    expect(songZheng?.ids).toBe('㇯徵乀')
+    expect(songZheng?.sourceId).toBe('irg-n3010r')
+    expect(songZheng?.citation).toContain('《論衡校釋》p. 1298')
+    expect(songZheng?.citation).not.toContain('郝懿行')
+    expect(DATA.entries.find(e => e.id === 'song-shen')?.ids).toBe('⿰忄㇯眞丶')
+    expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
+    expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
+    expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
+    expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
+    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('㇯讓乀')
+    expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
+    expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
+    const wang2009 = DATA.sources.find(s => s.id === 'wang-2009')
+    const dou2013 = DATA.sources.find(s => s.id === 'dou-2013')
+    expect(wang2009?.work).toBe('歷代避諱字彙典')
+    expect(wang2009?.isbn).toBe('978-7-101-06995-2')
+    expect(dou2013?.work).toBe('敦煌文獻避諱研究')
+    expect(dou2013?.isbn).toBe('978-7-5423-2386-6')
+    expect(DATA.entries.every(e => !e.citation.includes('歷代避諱字匯典'))).toBe(true)
+    expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => e.citation.includes('表3-1，《開成石經》'))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察'])

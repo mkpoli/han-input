@@ -20,6 +20,10 @@
  *   publisherEn?: string,
  *   year?: string,
  *   pages?: string,
+ *   pagesEn?: string,
+ *   isbn?: string,
+ *   note?: string,
+ *   noteEn?: string,
  *   url?: string,
  * }} TabooSource
  *
@@ -224,25 +228,6 @@ export function hasIvdForm(entry) {
 }
 
 /**
- * Format a structured `TabooSource` into a readable bibliographic string.
- * @param {TabooSource} src
- * @param {boolean} [isEnglish]
- * @returns {string}
- */
-export function formatTabooSource(src, isEnglish = false) {
-  if (isEnglish) {
-    const creator = [src.authorEn ?? src.author, src.dynastyEn ? `(${src.dynastyEn})` : ''].filter(Boolean).join(' ')
-    const details = [src.editionEn ?? src.edition, src.publisherEn ?? src.publisher, src.year, src.pages].filter(Boolean).join(', ')
-    const head = [creator, src.workEn].filter(Boolean).join(', ')
-    return details ? `${head} (${details})` : head
-  }
-  const creator = [src.dynasty, src.author].filter(Boolean).join('・')
-  const details = [src.edition, src.publisher, src.year, src.pages].filter(Boolean).join('，')
-  const head = `${creator}《${src.work}》`
-  return details ? `${head}（${details}）` : head
-}
-
-/**
  * Collect searchable lowercase text from all structured fields of a `TabooSource`.
  * @param {TabooSource | undefined} src
  * @returns {string}
@@ -262,6 +247,10 @@ function sourceSearchText(src) {
     src.publisherEn,
     src.year,
     src.pages,
+    src.pagesEn,
+    src.isbn,
+    src.note,
+    src.noteEn,
   ]
     .filter(Boolean)
     .join(' ')
