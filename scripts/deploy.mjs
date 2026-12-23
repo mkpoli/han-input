@@ -11,7 +11,7 @@
 // synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets.
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CACHE } from './lib.mjs'
 
@@ -24,6 +24,8 @@ const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+/** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
+const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
 
 /**
@@ -119,6 +121,45 @@ export function linkOrCopyTree(src, dest) {
       try { linkSync(from, to) } catch { cpSync(from, to) }
     }
   }
+}
+
+/** @param {number} pid */
+function isRunning(pid) {
+  try { process.kill(pid, 0); return true } catch (error) { return /** @type {NodeJS.ErrnoException} */ (error).code === 'EPERM' }
+}
+
+/**
+ * Removes the data builds used longest ago, beyond the newest `keep`, and the staging directories
+ * of deploys that no longer run. The build named by `current` always stays.
+ * @param {string} cache
+ * @param {string} current
+ * @param {{ keep?: number, running?: (pid: number) => boolean }} [options]
+ * @returns {string[]} the removed paths, relative to the cache
+ */
+export function pruneBuilds(cache, current, { keep = KEPT_BUILDS, running = isRunning } = {}) {
+  const names = (/** @type {string} */ dir) => existsSync(join(cache, dir)) ? readdirSync(join(cache, dir)) : []
+  const abandoned = (/** @type {string} */ name, /** @type {RegExp} */ staging) => {
+    const pid = staging.exec(name)?.[1]
+    return pid !== undefined && !running(Number(pid))
+  }
+  // Another deploy may remove or reuse a build meanwhile, so a mark can be gone or newer at any read.
+  const lastUsed = (/** @type {string} */ name) => statSync(join(cache, '.built-data', name, '.complete'), { throwIfNoEntry: false })?.mtimeMs
+  const finished = names('.built-data')
+    .filter(name => name !== current && /^[0-9a-f]+$/.test(name))
+    .flatMap(name => { const used = lastUsed(name); return used === undefined ? [] : [{ name, used }] })
+    .sort((a, b) => b.used - a.used)
+  /** @type {string[]} */
+  const removed = []
+  const remove = (/** @type {string} */ path) => {
+    rmSync(join(cache, path), { recursive: true, force: true })
+    removed.push(path)
+  }
+  for (const { name, used } of finished.slice(Math.max(keep - 1, 0))) {
+    if (lastUsed(name) === used) remove(join('.built-data', name))
+  }
+  for (const name of names('.built-data')) if (abandoned(name, /\.tmp-(\d+)$/)) remove(join('.built-data', name))
+  for (const name of names('scratch')) if (abandoned(name, /^r2-stage-(\d+)$/)) remove(join('scratch', name))
+  return removed
 }
 
 /** @param {string} dir @param {Set<string>} [skip] @returns {string[]} */
@@ -327,8 +368,12 @@ if (import.meta.main) {
     renameSync(staging, cachedData)
     rmSync(DATA, { recursive: true, force: true })
   } else {
+    // The mark's time is when the build was last used, which decides what stays in the cache.
+    utimesSync(cachedReady, new Date(), new Date())
     console.log(`\nreusing cached data build ${digest}`)
   }
+  const pruned = pruneBuilds(CACHE, digest)
+  if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
   if (syncData || rebuildData || lastSynced !== r2Digest) {
     const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
