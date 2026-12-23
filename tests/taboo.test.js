@@ -56,6 +56,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(shi.witnessImg).toBe('/taboo/jjzy-shi.webp')
   })
 
+  test('records U+25A5A as an inferred Kangxi taboo form from IRG N2787', () => {
+    const entry = DATA.entries.find(e => e.id === 'qing-25a5a')
+    expect(filterTabooEntries(DATA.entries, { query: 'U+25A5A' }).map(e => e.id)).toEqual(['qing-25a5a'])
+    expect(entry?.ids).toBe('⿰立𤣥')
+    expect(entry?.sourceId).toBe('irg-n2787')
+    expect(entry?.evidence).toBe('inferred')
+  })
+
   test('formats BMP, supplementary, and IVD sequence code points', () => {
     expect(codePointHex('淵')).toBe('U+6DF5')
     expect(codePointHex('卋')).toBe('U+534B')
@@ -76,6 +84,7 @@ describe('taboo-character reference dataset and helpers', () => {
       'song-xuan-bow',
       'song-xuan-gun',
       'qing-xuan',
+      'qing-25a5a',
       'qing-xuan-fire',
       'qing-xuan-bow',
       'qing-xuan-eye',

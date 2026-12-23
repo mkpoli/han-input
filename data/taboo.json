@@ -178,6 +178,18 @@
       "url": "https://unicode.org/irg/docs/n2958-GSourceGlyphIssues.pdf"
     },
     {
+      "id": "irg-n2787",
+      "author": "Shieru Asakoto",
+      "authorEn": "Shieru Asakoto",
+      "work": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workEn": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workLang": "en",
+      "publisher": "Unicode IRG",
+      "publisherEn": "Unicode IRG",
+      "year": "2025-01-20",
+      "url": "https://unicode.org/irg/docs/n2787-GSourceGlyphIssue.pdf"
+    },
+    {
       "id": "irg-taboo-misc",
       "author": "Unicode IRG",
       "authorEn": "Unicode IRG",
@@ -1166,6 +1178,24 @@
       ],
       "sourceId": "irg-n2958",
       "citation": "IRG N2958 pp. 3–4（《康熙字典》GKX-0919.10、《漢語大字典》v2 p. 3594 引《字彙補・糸部》）：U+25FAC（𥾬）G 源為缺筆避諱形、T 源 T5-2F59 為正形，請求將 G 源歸正。"
+    },
+    {
+      "id": "qing-25a5a",
+      "char": "𥩚",
+      "tabooForm": "𥩚",
+      "ids": "⿰立𤣥",
+      "evidence": "inferred",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "正形「⿰立玄」（WS2017-03251，IRG #53 併入 U+25A5A）右旁「玄」缺末筆點畫作「𤣥」（⿰立𤣥，G4K-28225）；IRG N2787 建議將 G 源改回正形「⿰立玄」並移除 kStrange",
+      "omissionEn": "Right-side 玄 omits its final dot as 𤣥 (⿰立𤣥, G4K-28225 at U+25A5A); normal form ⿰立玄 (WS2017-03251) was unified into U+25A5A at IRG #53, and IRG N2787 proposes restoring the G-source glyph to ⿰立玄; the Kangxi attribution is inferred from the Siku Quanshu (G4K) source",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n2787",
+      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：WS2017-03251「⿰立玄」於 IRG #53 併入缺筆形 U+25A5A（G4K-28225，立 117.4），建議將 G 源改回正形、改筆畫 9→10 並移除 kStrange。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。文件未言諱主，此據 G4K（《四庫全書》）來源推定。"
     },
     {
       "id": "qing-ye",
