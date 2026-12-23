@@ -67,6 +67,19 @@ describe('music notation dataset', () => {
     expect(bianzhi?.char).toBe('𲐓')
     expect(codePointHex(bianzhi?.char)).toBe('U+32413')
     expect(bianzhi?.ids).toBe('⿱亠徵')
+
+    const ligatures = filterMusicEntries(dataset.entries, { system: 'wuyin', subsystem: 'bianyin' })
+      .filter(e => e.ids)
+      .map(e => [e.char, e.ids, e.pitch])
+    expect(ligatures).toEqual([
+      ['𲐐', '⿱亠宮', '7 (ti)'],
+      ['𲐓', '⿱亠徵', '♯4 (fi)'],
+      ['滳', '⿰氵商', '♯2 (ri)'],
+      ['𱦨', '⿰氵角', '4 (fa)'],
+      ['瀓', '⿰氵徵', '♯5 (si)'],
+      ['𣴆', '⿰氵羽', '♯6 (li)'],
+    ])
+    expect(filterMusicEntries(dataset.entries, { system: 'wuyin' })).toHaveLength(16)
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
