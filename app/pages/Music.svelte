@@ -463,10 +463,17 @@
     min-width: 92px;
   }
 
+  /* Rare signs need large fonts, so a cell far from view stays unrendered and asks for none. The
+     fixed width keeps the columns still as cells fill in. */
   .char-cell {
     display: grid;
     gap: 4px;
+    align-content: start;
     justify-items: start;
+    inline-size: 7.75rem;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 104px;
+    overflow-clip-margin: 4px;
   }
   .glyph-btn {
     display: grid;
@@ -560,7 +567,8 @@
     background: var(--ui-color-canvas);
     color: var(--ui-color-accent);
     text-decoration: none;
-    white-space: nowrap;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
   .ids-chip:hover {
     border-color: var(--ui-color-accent);
@@ -729,9 +737,10 @@
     .empty-msg {
       grid-column: 1 / -1;
     }
-    .ids-chip {
-      white-space: normal;
-      overflow-wrap: anywhere;
+    /* The whole row is skipped here. */
+    .char-cell {
+      inline-size: auto;
+      content-visibility: visible;
     }
   }
 </style>
