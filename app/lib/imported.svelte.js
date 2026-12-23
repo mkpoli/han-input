@@ -1,8 +1,12 @@
 import { dialectSource } from './dialects.svelte.js'
 import { hun } from './hun.svelte.js'
 import { catalogue } from './hun-catalogue.js'
+import tabooRaw from '../../data/taboo.json' with { type: 'json' }
 
 const dictionary = $derived(new Map(hun.data?.rows.map(row => ['moe-' + row.id, row])))
+const tabooEntries = new Map(
+  /** @type {import('../../src/taboo.js').TabooDataset} */ (tabooRaw).entries.map(row => [row.id, row]),
+)
 
 /** @param {string} id @returns {import('../../src/wiki.js').Content | undefined} */
 export function importedRevision(id) {
@@ -10,6 +14,26 @@ export function importedRevision(id) {
     const row = dialectSource(id)
     if (row) return { kind: 'dialect', key: row.char || row.ids || '', sets:row.sets,
       readings:row.readings ?? [], def:row.def ?? '', note:row.note ?? '', source:row.source ?? '' }
+  }
+  if (id.startsWith('taboo-')) {
+    const row = tabooEntries.get(id.slice(6))
+    if (row) {
+      return {
+        kind: 'taboo',
+        id: row.id,
+        char: row.char,
+        tabooForm: row.tabooForm,
+        ...(row.altForms?.length ? { altForms: row.altForms } : {}),
+        dynasty: row.dynasty,
+        ruler: row.ruler,
+        rulerEn: row.rulerEn,
+        rule: row.kind,
+        omissionZh: row.omissionZh,
+        omissionEn: row.omissionEn,
+        related: row.related,
+        source: row.citation,
+      }
+    }
   }
   if (!id.startsWith('hun-')) return
   const key = id.slice(4)

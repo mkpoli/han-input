@@ -1,0 +1,236 @@
+<script>
+  import { onMount } from 'svelte'
+  import RevisionConflict from './RevisionConflict.svelte'
+  import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
+  import { say } from '../lib/clip.svelte.js'
+  import { t } from '../lib/i18n.svelte.js'
+  import { TABOO_DYNASTIES } from '../../src/taboo.js'
+
+  /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
+  /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
+  /** @typedef {TabooEntry['kind']} TabooRule */
+
+  const RULES = /** @type {const} */ ([
+    'stroke-omission',
+    'component-omission',
+    'component-substitution',
+    'substitution',
+  ])
+
+  /** @type {{ entry: TabooEntry | null, base: number, close: () => void }} */
+  let { entry, base, close } = $props()
+
+  const room = pageRoom()
+  let dialog = $state(/** @type {HTMLDialogElement | undefined} */ (undefined))
+  let busy = $state(false)
+  let error = $state('')
+  let generatedId = ''
+
+  let char = $state(entry?.char ?? '')
+  let tabooForm = $state(entry?.tabooForm ?? '')
+  let altFormsText = $state((entry?.altForms ?? []).join(' '))
+  let dynasty = $state(/** @type {TabooDynasty} */ (entry?.dynasty ?? 'tang'))
+  let ruler = $state(entry?.ruler ?? '')
+  let rulerEn = $state(entry?.rulerEn ?? '')
+  let rule = $state(/** @type {TabooRule} */ (entry?.kind ?? 'stroke-omission'))
+  let omissionZh = $state(entry?.omissionZh ?? '')
+  let omissionEn = $state(entry?.omissionEn ?? '')
+  let relatedText = $state((entry?.related ?? []).join(' '))
+  let source = $state(entry?.citation ?? '')
+  let currentBase = $state(base)
+
+  const recordId = $derived(entry ? 'taboo-' + entry.id : '')
+  const latest = $derived(recordId ? room.current(recordId) : undefined)
+  const conflict = $derived(latest && latest.rev !== currentBase ? latest : null)
+
+  onMount(() => dialog?.showModal())
+
+  /** @param {string} raw */
+  function parseChars(raw) {
+    return [...new Set([...raw.replace(/[\s,、，;/]+/g, '')])]
+  }
+
+  /** @param {SubmitEvent} event */
+  async function submit(event) {
+    event.preventDefault()
+    if (busy || conflict) return
+    const action = event.submitter?.getAttribute('value') ?? 'suggest'
+    const cleanChar = char.trim()
+    const cleanForm = tabooForm.trim()
+    const cleanAlts = parseChars(altFormsText)
+    const cleanRel = parseChars(relatedText)
+    if (
+      [...cleanChar].length !== 1 ||
+      (cleanForm && [...cleanForm].length !== 1) ||
+      cleanAlts.length > 8 ||
+      cleanRel.length > 20 ||
+      !ruler.trim() ||
+      !omissionZh.trim() ||
+      !source.trim()
+    ) {
+      error = t('wiki.invalid')
+      return
+    }
+    const id = recordId || (generatedId ||= 'taboo-new-' + crypto.randomUUID().slice(0, 8))
+    busy = true
+    error = ''
+    try {
+      await room.write({
+        id,
+        base: currentBase,
+        action,
+        data: {
+          kind: 'taboo',
+          id: id.slice(6),
+          char: cleanChar,
+          tabooForm: cleanForm,
+          ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
+          dynasty,
+          ruler: ruler.trim(),
+          rulerEn: rulerEn.trim(),
+          rule,
+          omissionZh: omissionZh.trim(),
+          omissionEn: omissionEn.trim(),
+          related: cleanRel,
+          source: source.trim(),
+        },
+      })
+      dialog?.close()
+      say(t(action === 'suggest' ? 'wiki.sent' : 'wiki.saved'))
+    } catch (e) {
+      error = wikiError(e)
+    } finally {
+      busy = false
+    }
+  }
+
+  async function removeEntry() {
+    if (busy || conflict || !recordId || !latest || latest.action === 'remove') return
+    if (!confirm(t('wiki.confirm'))) return
+    busy = true
+    error = ''
+    try {
+      await room.write({ id: recordId, base: currentBase, action: 'remove' })
+      dialog?.close()
+      say(t('wiki.saved'))
+    } catch (e) {
+      error = wikiError(e)
+    } finally {
+      busy = false
+    }
+  }
+</script>
+
+<dialog class="wiki-dialog" bind:this={dialog} aria-labelledby="taboo-editor-title" onclose={close}>
+  <header>
+    <h2 id="taboo-editor-title">{entry ? t('taboo.editEntry') : t('taboo.addEntry')}</h2>
+    <button type="button" class="ui-button" data-variant="quiet" aria-label={t('wiki.close')} onclick={() => dialog?.close()}>✕</button>
+  </header>
+  <form novalidate onsubmit={submit}>
+    <div class="row-2">
+      <label>
+        <span>{t('taboo.col.char')} *</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" required maxlength="2" bind:value={char} />
+      </label>
+      <label>
+        <span>{t('taboo.col.form')}</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" maxlength="2" bind:value={tabooForm} />
+      </label>
+    </div>
+    <div class="row-2">
+      <label>
+        <span>{t('taboo.altFormsLabel')}</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="32" bind:value={altFormsText} />
+      </label>
+      <label>
+        <span>{t('taboo.relatedLabel')}</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" bind:value={relatedText} />
+      </label>
+    </div>
+    <div class="row-2">
+      <label>
+        <span>{t('taboo.dynastyLabel')} *</span>
+        <select disabled={busy} class="ui-select" bind:value={dynasty}>
+          {#each TABOO_DYNASTIES as d (d)}
+            <option value={d}>{t(`taboo.dynasty.${d}`)}</option>
+          {/each}
+        </select>
+      </label>
+      <label>
+        <span>{t('taboo.col.omission')} *</span>
+        <select disabled={busy} class="ui-select" bind:value={rule}>
+          {#each RULES as r (r)}
+            <option value={r}>{t(`taboo.kind.${r}`)}</option>
+          {/each}
+        </select>
+      </label>
+    </div>
+    <div class="row-2">
+      <label>
+        <span>{t('taboo.rulerZhLabel')} *</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" required maxlength="160" bind:value={ruler} />
+      </label>
+      <label>
+        <span>{t('taboo.rulerEnLabel')}</span>
+        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="160" bind:value={rulerEn} />
+      </label>
+    </div>
+    <label>
+      <span>{t('taboo.omissionZhLabel')} *</span>
+      <textarea readonly={busy} class="ui-textarea" required rows="2" maxlength="500" bind:value={omissionZh}></textarea>
+    </label>
+    <label>
+      <span>{t('taboo.omissionEnLabel')}</span>
+      <textarea readonly={busy} class="ui-textarea" rows="2" maxlength="500" bind:value={omissionEn}></textarea>
+    </label>
+    <label>
+      <span>{t('taboo.col.source')} *</span>
+      <textarea readonly={busy} class="ui-textarea" required rows="2" maxlength="500" bind:value={source}></textarea>
+    </label>
+    {#if conflict}
+      <RevisionConflict latest={conflict} apply={() => { currentBase = latest?.rev ?? 0; error = '' }} />
+    {/if}
+    {#if error}<p role="alert">{error}</p>{/if}
+    <footer>
+      {#if latest && latest.action !== 'remove'}
+        <button type="button" class="ui-button remove-btn" data-variant="quiet" disabled={busy || !!conflict} onclick={removeEntry}>{t('wiki.remove')}</button>
+      {/if}
+      <button type="submit" class="ui-button" value="suggest" disabled={busy || !!conflict}>{t('wiki.suggest')}</button>
+      <button type="submit" class="ui-button" value="publish" data-variant="primary" disabled={busy || !!conflict}>{t('wiki.publish')}</button>
+    </footer>
+  </form>
+</dialog>
+
+<style>
+  header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-sm);
+    flex-wrap: wrap;
+  }
+  footer {
+    justify-content: end;
+  }
+  .remove-btn {
+    margin-inline-end: auto;
+  }
+  form {
+    display: grid;
+    gap: var(--ui-space-sm);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ui-space-sm);
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    font-size: var(--ui-text-xs);
+  }
+  .glyph {
+    font-size: 1.25rem;
+    text-align: center;
+  }
+</style>

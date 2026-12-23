@@ -7,7 +7,11 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
+import { TABOO_DYNASTIES } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
+
+const tabooDynastySet = new Set(/** @type {readonly string[]} */ (TABOO_DYNASTIES))
+const tabooRuleSet = new Set(['stroke-omission', 'component-omission', 'component-substitution', 'substitution'])
 
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
@@ -177,6 +181,34 @@ export function content(topic, id, data) {
       || (note !== undefined && !text(note, 300, true))) return null
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
+  if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
+    const { char, tabooForm, altForms, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const cleanChar = typeof char === 'string' ? char.trim() : ''
+    const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
+    const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
+    const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
+    if ([...cleanChar].length !== 1 || (cleanForm && [...cleanForm].length !== 1)
+      || cleanAlts.length > 8 || cleanAlts.some(ch => [...ch].length !== 1)
+      || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
+      || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
+      || !text(omissionZh, 500) || !text(omissionEn ?? '', 500, true)
+      || cleanRel.length > 20 || cleanRel.some(ch => [...ch].length !== 1)) return null
+    return {
+      kind: 'taboo',
+      id: id.slice(6),
+      char: cleanChar,
+      tabooForm: cleanForm,
+      ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
+      dynasty,
+      ruler: ruler.trim(),
+      rulerEn: (rulerEn ?? '').trim(),
+      rule,
+      omissionZh: omissionZh.trim(),
+      omissionEn: (omissionEn ?? '').trim(),
+      related: [...new Set(cleanRel)],
+      source,
+    }
+  }
   if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
     if (data.original !== undefined && !text(data.original, 3000, true)) return null
     return { kind: 'post', field: data.field.trim(), text: data.text.trim(), source, original:data.original }
@@ -245,7 +277,7 @@ export class Wiki {
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
   change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
-    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy|taboo)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
     const prior = this.head(id)
     const review = action === 'accept' || action === 'dismiss'
