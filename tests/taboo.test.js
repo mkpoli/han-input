@@ -23,6 +23,11 @@ const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json')
 describe('taboo-character reference dataset and helpers', () => {
   test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
     const sourceIds = new Set(DATA.sources.map(s => s.id))
+    for (const src of DATA.sources) {
+      expect(src.work.length).toBeGreaterThan(0)
+      expect(src.workEn.length).toBeGreaterThan(0)
+      expect(Boolean(src.author || src.dynasty)).toBe(true)
+    }
     const ids = new Set()
     expect(DATA.entries.length).toBeGreaterThanOrEqual(30)
     for (const entry of DATA.entries) {
@@ -97,6 +102,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
     expect(hasIvdForm({ tabooForm: '' })).toBe(false)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
+    expect(filterTabooEntries(DATA.entries, { query: 'Bian Renhai, History', sourcesById }).length).toBeGreaterThan(0)
+    expect(filterTabooEntries(DATA.entries, { query: '卞仁海《中國避諱學史》', sourcesById }).length).toBeGreaterThan(0)
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
 
     const kindCounts = countByKind(DATA.entries)
@@ -249,10 +256,10 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
     const wang2009 = DATA.sources.find(s => s.id === 'wang-2009')
     const dou2013 = DATA.sources.find(s => s.id === 'dou-2013')
-    expect(wang2009?.title).toContain('歷代避諱字彙典')
-    expect(wang2009?.title).toContain('978-7-101-06995-2')
-    expect(dou2013?.title).toContain('敦煌文獻避諱研究')
-    expect(dou2013?.title).toContain('978-7-5423-2386-6')
+    expect(wang2009?.work).toBe('歷代避諱字彙典')
+    expect(wang2009?.isbn).toBe('978-7-101-06995-2')
+    expect(dou2013?.work).toBe('敦煌文獻避諱研究')
+    expect(dou2013?.isbn).toBe('978-7-5423-2386-6')
     expect(DATA.entries.every(e => !e.citation.includes('歷代避諱字匯典'))).toBe(true)
     expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => e.citation.includes('表3-1，《開成石經》'))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
