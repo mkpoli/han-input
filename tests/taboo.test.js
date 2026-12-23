@@ -25,6 +25,14 @@ import { content } from '../worker/wiki.js'
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
 describe('taboo-character reference dataset and helpers', () => {
+  test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
+    const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
+    expect(zhang.map(e => e.char).join('')).toBe('玄玄湚苧宁紵貯佇強')
+    for (const e of zhang) expect(e.citation).toContain('《歷代諱字譜》')
+    // Huang 2024, table 1.5–1.6 marks these as errors in the register
+    for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
+  })
+
   test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
     const sourceIds = new Set(DATA.sources.map(s => s.id))
     for (const src of DATA.sources) {
