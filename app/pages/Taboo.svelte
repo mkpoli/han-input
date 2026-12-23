@@ -334,7 +334,7 @@
             <tr>
               <th scope="row" class="src-author">{creator}</th>
               <td class="src-work">
-                <span lang={isEnglish ? 'en' : 'zh-Hant'}>{workTitle}</span>
+                <span lang={isEnglish ? (src.workEnLang ?? 'en') : (src.workLang ?? 'zh-Hant')}>{workTitle}</span>
                 {#if src.pages}
                   <span class="src-pages">{isEnglish ? (src.pagesEn ?? src.pages) : src.pages}</span>
                 {/if}

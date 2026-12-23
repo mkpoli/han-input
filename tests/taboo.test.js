@@ -93,6 +93,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
     expect(hasIvdForm({ tabooForm: '' })).toBe(false)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
+    expect(filterTabooEntries(DATA.entries, { query: 'Bian Renhai, History', sourcesById }).length).toBeGreaterThan(0)
+    expect(filterTabooEntries(DATA.entries, { query: '卞仁海《中國避諱學史》', sourcesById }).length).toBeGreaterThan(0)
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
 
     const kindCounts = countByKind(DATA.entries)

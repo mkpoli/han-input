@@ -14,6 +14,8 @@
  *   authorEn?: string,
  *   work: string,
  *   workEn: string,
+ *   workLang?: string,
+ *   workEnLang?: string,
  *   edition?: string,
  *   editionEn?: string,
  *   publisher?: string,
@@ -251,6 +253,9 @@ function sourceSearchText(src) {
     src.isbn,
     src.note,
     src.noteEn,
+    // The citation as a reader types it: “Author, Work” and 作者《書名》.
+    `${src.authorEn ?? src.author ?? src.dynastyEn ?? ''}, ${src.workEn}`,
+    `${src.author ?? src.dynasty ?? ''}《${src.work}》`,
   ]
     .filter(Boolean)
     .join(' ')
