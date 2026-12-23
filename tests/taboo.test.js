@@ -36,6 +36,24 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
   })
 
+  test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
+    const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
+    expect(dunhuang.length).toBe(62)
+    for (const e of dunhuang) {
+      const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
+      expect(page).toBeGreaterThanOrEqual(222)
+      expect(page).toBeLessThanOrEqual(249)
+      expect(e.citation).toMatch(/引(?:P|S|散|北)\.?\d/)
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+      expect(e.ids ? e.citation.includes(e.ids) : e.omissionZh.includes('字形見書影')).toBe(true)
+    }
+    const forms = { 諜: '𧨯', 牒: '𤗊', 堞: '𡍕', 喋: '𠴬', 媟: '𡝥', 殜: '𣨚', 韝: '𩏎', 褠: '𧛥', 愍: '𰑭', 暋: '𣇻' }
+    for (const [char, form] of Object.entries(forms)) expect(dunhuang.some(e => e.char === char && e.tabooForm === form)).toBe(true)
+    expect(DATA.entries.find(e => e.id === 'tang-shi-ye')?.tabooForm).toBe('𦯧')
+    expect(DATA.entries.find(e => e.id === 'tang-shi-xie-wood')?.tabooForm).toBe('㳿')
+    expect(DATA.entries.find(e => e.id === 'tang-zhi')?.ids).toBe('㇯治一')
+  })
+
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
     const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
@@ -330,7 +348,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(dou2013?.work).toBe('敦煌文獻避諱研究')
     expect(dou2013?.isbn).toBe('978-7-5423-2386-6')
     expect(DATA.entries.every(e => !e.citation.includes('歷代避諱字匯典'))).toBe(true)
-    expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => e.citation.includes('表3-1，《開成石經》'))).toBe(true)
+    expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => /表3-1，《開成石經》|第四章第三節「敦煌文獻避諱字形舉隅」引/.test(e.citation))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])

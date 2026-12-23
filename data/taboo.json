@@ -491,11 +491,13 @@
       "ruler": "唐高宗李治",
       "rulerEn": "Li Zhi (Emperor Gaozong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱（常見省末筆或「口」下橫）",
-      "omissionEn": "Omits a final stroke in Tang manuscripts",
+      "omissionZh": "缺末筆，即「口」下橫（㇯治一）",
+      "omissionEn": "Omits the final stroke, the bottom horizontal of 口 (㇯治一)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "羅振玉《敦煌古籍敘錄》（《漢字與避諱》引）：「《修文殿御覽》殘卷『虎』『民』『治』諸字缺筆，而『隆』字則否，知其繕寫之歲，尚在開、天之前。」"
+      "citation": "羅振玉《敦煌古籍敘錄》（《漢字與避諱》引）：「《修文殿御覽》殘卷『虎』『民』『治』諸字缺筆，而『隆』字則否，知其繕寫之歲，尚在開、天之前。」又竇懷永《敦煌文獻避諱研究》（2013）p. 244引P.2536、P.3742、P.2526（治作㇯治一），書影取P.2526《修文殿御覽》。",
+      "ids": "㇯治一",
+      "witnessImg": "/taboo/dou-2013-tang-zhi.webp"
     },
     {
       "id": "tang-dan",
@@ -4629,35 +4631,39 @@
     {
       "id": "tang-shi-xie-wood",
       "char": "渫",
-      "tabooForm": "",
-      "ids": null,
+      "tabooForm": "㳿",
+      "ids": "⿰氵𣏋",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，「枼」上部「世」改寫（字形見書影）",
-      "omissionEn": "Avoids 世: the 世 at the top of 枼 is reshaped (see the witness image)",
-      "related": [],
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰氵𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰氵𣏋)",
+      "related": [
+        "世"
+      ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉48上「〔字形見書影〕」：「唐太宗名世民，諱世，渫字書作〔字形見書影〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉48上「㳿」：「唐太宗名世民，諱世，渫字書作㳿」",
       "witnessImg": "/taboo/zhang-1928-tang-shi-xie-wood.webp"
     },
     {
       "id": "tang-shi-ye",
       "char": "葉",
-      "tabooForm": "",
-      "ids": null,
+      "tabooForm": "𦯧",
+      "ids": "⿱艹𣏋",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，中部「世」改寫（字形見書影）",
-      "omissionEn": "Avoids 世: the 世 in the middle is reshaped (see the witness image)",
-      "related": [],
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿱艹𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿱艹𣏋)",
+      "related": [
+        "世"
+      ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉51上「〔字形見書影〕」：「唐太宗名世民，諱世，書葉作〔字形見書影〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉51上「𦯧」：「唐太宗名世民，諱世，書葉作𦯧」。又竇懷永《敦煌文獻避諱研究》（2013）p. 228引P.3233、P.2016、P.2291、P.2578、P.2323同此形。",
       "witnessImg": "/taboo/zhang-1928-tang-shi-ye.webp"
     },
     {
@@ -4674,6 +4680,1186 @@
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉31上「棄」：「唐太宗名世民，棄字書……弃」"
+    },
+    {
+      "id": "tang-shi-xie-thread",
+      "char": "緤",
+      "tabooForm": "𦁛",
+      "ids": "⿰糹𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-thread.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰糹𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰糹𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 228，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（緤作𦁛（⿰糹𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-foot",
+      "char": "蹀",
+      "tabooForm": "𨁻",
+      "ids": "⿰𧾷𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-foot.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰𧾷𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰𧾷𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（蹀作𨁻（⿰𧾷𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-insect",
+      "char": "蝶",
+      "tabooForm": "",
+      "ids": "⿰虫𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-insect.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰虫𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰虫𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（蝶作〔⿰虫𣏋〕）。"
+    },
+    {
+      "id": "tang-shi-die-earth",
+      "char": "堞",
+      "tabooForm": "𡍕",
+      "ids": "⿰土𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-earth.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰土𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰土𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718C《唐河西清河郡張公生前寫真讚并序》（堞作𡍕（⿰土𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-hand",
+      "char": "揲",
+      "tabooForm": "𢮕",
+      "ids": "⿰扌𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-hand.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰扌𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰扌𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引P.2602《無上祕要》卷二十九（揲作𢮕（⿰扌𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-speech",
+      "char": "諜",
+      "tabooForm": "𧨯",
+      "ids": "⿰訁𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-speech.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰訁𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰訁𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（諜作𧨯（⿰訁𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-slice",
+      "char": "牒",
+      "tabooForm": "𤗊",
+      "ids": "⿰片𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-slice.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰片𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰片𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（牒作𤗊（⿰片𣏋））。"
+    },
+    {
+      "id": "tang-shi-zha-flesh",
+      "char": "䐑",
+      "tabooForm": "𦜈",
+      "ids": "⿰月𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-zha-flesh.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰月𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰月𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2578《開蒙要訓》（䐑作𦜈（⿰月𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-food",
+      "char": "䭎",
+      "tabooForm": "",
+      "ids": "⿰飠𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-food.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰飠𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰飠𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2578《開蒙要訓》（䭎作〔⿰飠𣏋〕）。"
+    },
+    {
+      "id": "tang-shi-die-wood",
+      "char": "楪",
+      "tabooForm": "𭪱",
+      "ids": "⿰木𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-wood.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰木𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰木𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引S.1774《天福七年某寺法律智定等交割常住什物點檢歷狀》（楪作𭪱（⿰木𣏋））。"
+    },
+    {
+      "id": "tang-shi-ye-wood",
+      "char": "𣜿",
+      "tabooForm": "",
+      "ids": "⿰木𦯧",
+      "witnessImg": "/taboo/dou-2013-tang-shi-ye-wood.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰木𦯧）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰木𦯧)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引S.1774《天福七年某寺法律智定等交割常住什物點檢歷狀》（𣜿作〔⿰木𦯧〕）。"
+    },
+    {
+      "id": "tang-shi-zha-fire",
+      "char": "煠",
+      "tabooForm": "𤉬",
+      "ids": "⿰火𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-zha-fire.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰火𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰火𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引P.3054《開蒙要訓》（煠作𤉬（⿰火𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-mouth",
+      "char": "喋",
+      "tabooForm": "𠴬",
+      "ids": "⿰口𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-mouth.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰口𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰口𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引P.3906B《字寶碎金》（喋作𠴬（⿰口𣏋））。"
+    },
+    {
+      "id": "tang-shi-xie-woman",
+      "char": "媟",
+      "tabooForm": "𡝥",
+      "ids": "⿰女𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-woman.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰女𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰女𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（媟作𡝥（⿰女𣏋））。"
+    },
+    {
+      "id": "tang-shi-die-death",
+      "char": "殜",
+      "tabooForm": "𣨚",
+      "ids": "⿰歹𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-death.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰歹𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰歹𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引P.3906B《字寶碎金》（殜作𣨚（⿰歹𣏋））。"
+    },
+    {
+      "id": "tang-shi-xie-shoe",
+      "char": "屟",
+      "tabooForm": "",
+      "ids": "⿸尸𣏋",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-shoe.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿸尸𣏋）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿸尸𣏋)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（屟作〔⿸尸𣏋〕）。"
+    },
+    {
+      "id": "tang-shi-shi-shell",
+      "char": "貰",
+      "tabooForm": "",
+      "ids": "⿱𠫓貝",
+      "witnessImg": "/taboo/dou-2013-tang-shi-shi-shell.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿱𠫓貝）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿱𠫓貝)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（貰作〔⿱𠫓貝〕）。"
+    },
+    {
+      "id": "tang-shi-yi-wood",
+      "char": "枻",
+      "tabooForm": "栧",
+      "ids": "⿰木曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-yi-wood.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰木曳）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰木曳)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（枻作栧（⿰木曳））。"
+    },
+    {
+      "id": "tang-shi-ye-hand",
+      "char": "抴",
+      "tabooForm": "拽",
+      "ids": "⿰扌曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-ye-hand.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰扌曳）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰扌曳)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引P.3906B《字寶碎金》（抴作拽（⿰扌曳））。"
+    },
+    {
+      "id": "tang-shi-yi-mouth",
+      "char": "呭",
+      "tabooForm": "㖂",
+      "ids": "⿰口曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-yi-mouth.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰口曳）",
+      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰口曳)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 228，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（呭作㖂（⿰口曳））。"
+    },
+    {
+      "id": "tang-shi-ti-drawer",
+      "char": "屜",
+      "tabooForm": "𡲕",
+      "ids": "⿸尸⿰彳曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-ti-drawer.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿸尸⿰彳曳）；寫卷字形已有訛變",
+      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿸尸⿰彳曳); the manuscript shape is a corruption of it",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（屜作𡲕（⿸尸⿰彳曳））。"
+    },
+    {
+      "id": "tang-shi-qi-omit",
+      "char": "棄",
+      "tabooForm": "",
+      "ids": "⿱𠫓⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-qi-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿱𠫓⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿱𠫓⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 226，第四章第三節「敦煌文獻避諱字形舉隅」引S.2999《太上道本通微妙經》卷十（棄作〔⿱𠫓⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-ye-omit",
+      "char": "葉",
+      "tabooForm": "",
+      "ids": "⿱艹⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-ye-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿱艹⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿱艹⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 228，第四章第三節「敦煌文獻避諱字形舉隅」引S.2999《太上道本通微妙經》卷十（葉作〔⿱艹⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-die-heart",
+      "char": "惵",
+      "tabooForm": "",
+      "ids": "⿰忄⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-heart.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰忄⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰忄⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引散0668D+P.2347《老子道德經》（惵作〔⿰忄⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-die-hand-omit",
+      "char": "揲",
+      "tabooForm": "",
+      "ids": "⿰扌⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-hand-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰扌⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰扌⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（揲作〔⿰扌⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-xie-water-omit",
+      "char": "渫",
+      "tabooForm": "",
+      "ids": "⿰氵⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-water-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰氵⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰氵⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（渫作〔⿰氵⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-die-slice-omit",
+      "char": "牒",
+      "tabooForm": "",
+      "ids": "⿰片⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-die-slice-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰片⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰片⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引S.76VA《長興五年正月一日陳魯修牒》（牒作〔⿰片⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-zha-flesh-omit",
+      "char": "䐑",
+      "tabooForm": "",
+      "ids": "⿰月⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-zha-flesh-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰月⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰月⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2717《字寶碎金》（䐑作〔⿰月⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-zha-fire-omit",
+      "char": "煠",
+      "tabooForm": "",
+      "ids": "⿰火⿱龷木",
+      "witnessImg": "/taboo/dou-2013-tang-shi-zha-fire-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰火⿱龷木）",
+      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰火⿱龷木)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引P.2717《字寶碎金》（煠作〔⿰火⿱龷木〕）。"
+    },
+    {
+      "id": "tang-shi-gou-walk-omit",
+      "char": "遘",
+      "tabooForm": "",
+      "ids": "⿺辶⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-walk-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿺辶⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿺辶⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（遘作〔⿺辶⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-walk",
+      "char": "遘",
+      "tabooForm": "",
+      "ids": "⿺辶⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-walk.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿺辶⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿺辶⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（遘作〔⿺辶⿱𠫓冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-water-omit",
+      "char": "溝",
+      "tabooForm": "",
+      "ids": "⿰氵⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-water-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰氵⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰氵⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（溝作〔⿰氵⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-water",
+      "char": "溝",
+      "tabooForm": "",
+      "ids": "⿰氵⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-water.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰氵⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰氵⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（溝作〔⿰氵⿱𠫓冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-speech-omit",
+      "char": "講",
+      "tabooForm": "",
+      "ids": "⿰訁⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-speech-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰訁⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰訁⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.610《啟顏錄》（講作〔⿰訁⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-speech",
+      "char": "講",
+      "tabooForm": "",
+      "ids": "⿰訁⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-speech.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰訁⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰訁⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（講作〔⿰訁⿱𠫓冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-woman-omit",
+      "char": "媾",
+      "tabooForm": "",
+      "ids": "⿰女⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-woman-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰女⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰女⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（媾作〔⿰女⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-woman",
+      "char": "媾",
+      "tabooForm": "",
+      "ids": "⿰女⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-woman.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰女⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰女⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（媾作〔⿰女⿱𠫓冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-wood-omit",
+      "char": "構",
+      "tabooForm": "",
+      "ids": "⿰木⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-wood-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰木⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰木⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（構作〔⿰木⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-wood",
+      "char": "構",
+      "tabooForm": "𣕛",
+      "ids": "⿰木⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-wood.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰木⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰木⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（構作𣕛（⿰木⿱𠫓冉））。"
+    },
+    {
+      "id": "tang-shi-gou-shell-omit",
+      "char": "購",
+      "tabooForm": "",
+      "ids": "⿰貝⿱龷冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-shell-omit.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰貝⿱龷冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰貝⿱龷冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（購作〔⿰貝⿱龷冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-wei",
+      "char": "韝",
+      "tabooForm": "𩏎",
+      "ids": "⿰韋⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-wei.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰韋⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰韋⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（韝作𩏎（⿰韋⿱𠫓冉））。"
+    },
+    {
+      "id": "tang-shi-gou-leather",
+      "char": "鞲",
+      "tabooForm": "",
+      "ids": "⿰革⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-leather.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰革⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰革⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（鞲作〔⿰革⿱𠫓冉〕）。"
+    },
+    {
+      "id": "tang-shi-gou-see",
+      "char": "覯",
+      "tabooForm": "",
+      "ids": "⿰⿱𠫓冉見",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-see.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰⿱𠫓冉見）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰⿱𠫓冉見)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（覯作〔⿰⿱𠫓冉見〕）。"
+    },
+    {
+      "id": "tang-shi-gou-strength",
+      "char": "𠢉",
+      "tabooForm": "",
+      "ids": "⿰⿱𠫓冉力",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-strength.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰⿱𠫓冉力）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰⿱𠫓冉力)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（𠢉作〔⿰⿱𠫓冉力〕）。"
+    },
+    {
+      "id": "tang-shi-gou-cloth",
+      "char": "褠",
+      "tabooForm": "𧛥",
+      "ids": "⿰衤⿱𠫓冉",
+      "witnessImg": "/taboo/dou-2013-tang-shi-gou-cloth.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰衤⿱𠫓冉）",
+      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰衤⿱𠫓冉)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（褠作𧛥（⿰衤⿱𠫓冉））。"
+    },
+    {
+      "id": "tang-min-min-shi",
+      "char": "愍",
+      "tabooForm": "𰑭",
+      "ids": "⿱⿰氏攵心",
+      "witnessImg": "/taboo/dou-2013-tang-min-min-shi.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱⿰氏攵心）",
+      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱⿰氏攵心)",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 240，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（愍作𰑭（⿱⿰氏攵心））。"
+    },
+    {
+      "id": "tang-min-hun",
+      "char": "昬",
+      "tabooForm": "昏",
+      "ids": "⿱氏日",
+      "witnessImg": "/taboo/dou-2013-tang-min-hun.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱氏日）；「昏」本有其字，竇氏謂不可單憑此形斷代",
+      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱氏日); 昏 is older than the taboo, and Dou warns against dating a manuscript by it alone",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引P.5557《古文尚書》（昬作昏（⿱氏日））。"
+    },
+    {
+      "id": "tang-min-hun-woman",
+      "char": "㛰",
+      "tabooForm": "婚",
+      "ids": "⿰女昏",
+      "witnessImg": "/taboo/dou-2013-tang-min-hun-woman.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿰女昏）",
+      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿰女昏)",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引P.2536《春秋穀梁經傳集解》（㛰作婚（⿰女昏））。"
+    },
+    {
+      "id": "tang-min-min-sun",
+      "char": "暋",
+      "tabooForm": "𣇻",
+      "ids": "⿱⿰氏攵日",
+      "witnessImg": "/taboo/dou-2013-tang-min-min-sun.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱⿰氏攵日）",
+      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱⿰氏攵日)",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.77+P.2688《南華真經》（暋作𣇻（⿱⿰氏攵日））。"
+    },
+    {
+      "id": "tang-min-mang",
+      "char": "氓",
+      "tabooForm": "",
+      "ids": "⿰亡氏",
+      "witnessImg": "/taboo/dou-2013-tang-min-mang.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿰亡氏），寫卷又贅加一點",
+      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿰亡氏); the manuscript adds a superfluous dot",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388（氓作〔⿰亡氏〕）。"
+    },
+    {
+      "id": "tang-bing",
+      "char": "丙",
+      "tabooForm": "",
+      "ids": "㇯丙丶",
+      "witnessImg": "/taboo/dou-2013-tang-bing.webp",
+      "dynasty": "tang",
+      "ruler": "唐世祖李昞",
+      "rulerEn": "Li Bing (Emperor Shizu of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "避世祖「昞」諱，缺末筆（㇯丙丶）",
+      "omissionEn": "Avoids 昞: omits the final stroke (㇯丙丶)",
+      "related": [
+        "昞"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 222，第四章第三節「敦煌文獻避諱字形舉隅」引P.2536《春秋穀梁經傳集解》（丙作〔㇯丙丶〕）。"
+    },
+    {
+      "id": "tang-bing-bing",
+      "char": "秉",
+      "tabooForm": "",
+      "ids": null,
+      "witnessImg": "/taboo/dou-2013-tang-bing-bing.webp",
+      "dynasty": "tang",
+      "ruler": "唐世祖李昞",
+      "rulerEn": "Li Bing (Emperor Shizu of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "避世祖「昞」諱，俗寫從「水」之形缺末兩筆（字形見書影）",
+      "omissionEn": "Avoids 昞: the popular form with 水 loses its last two strokes (see the witness image)",
+      "related": [
+        "昞"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 223，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（秉作〔字形見書影〕）。"
+    },
+    {
+      "id": "tang-dan-da-woman",
+      "char": "妲",
+      "tabooForm": "",
+      "ids": "⿰女𬺣",
+      "witnessImg": "/taboo/dou-2013-tang-dan-da-woman.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰女𬺣）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰女𬺣)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（妲作〔⿰女𬺣〕）。"
+    },
+    {
+      "id": "tang-dan-shan",
+      "char": "擅",
+      "tabooForm": "",
+      "ids": "⿰扌⿱㐭𬺣",
+      "witnessImg": "/taboo/dou-2013-tang-dan-shan.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰扌⿱㐭𬺣）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰扌⿱㐭𬺣)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.4660《故燉煌陰處士邈真讚并序》（擅作〔⿰扌⿱㐭𬺣〕）。"
+    },
+    {
+      "id": "tang-dan-tan-wood",
+      "char": "檀",
+      "tabooForm": "",
+      "ids": "⿰木⿱㐭𬺣",
+      "witnessImg": "/taboo/dou-2013-tang-dan-tan-wood.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰木⿱㐭𬺣）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰木⿱㐭𬺣)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（檀作〔⿰木⿱㐭𬺣〕）。"
+    },
+    {
+      "id": "tang-dan-tan-altar",
+      "char": "壇",
+      "tabooForm": "",
+      "ids": "⿰土⿱㐭𬺣",
+      "witnessImg": "/taboo/dou-2013-tang-dan-tan-altar.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰土⿱㐭𬺣）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰土⿱㐭𬺣)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（壇作〔⿰土⿱㐭𬺣〕）。"
+    },
+    {
+      "id": "tang-dan-zhan-bird",
+      "char": "鸇",
+      "tabooForm": "",
+      "ids": "⿰⿱㐭𬺣鳥",
+      "witnessImg": "/taboo/dou-2013-tang-dan-zhan-bird.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰⿱㐭𬺣鳥）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰⿱㐭𬺣鳥)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（鸇作〔⿰⿱㐭𬺣鳥〕）。"
+    },
+    {
+      "id": "tang-dan-zhou",
+      "char": "晝",
+      "tabooForm": "",
+      "ids": "⿱聿𬺣",
+      "witnessImg": "/taboo/dou-2013-tang-dan-zhou.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿱聿𬺣）",
+      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿱聿𬺣)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3371《太玄真一本際經》護國品（晝作〔⿱聿𬺣〕）。"
+    },
+    {
+      "id": "tang-dan-tan-cloth",
+      "char": "袒",
+      "tabooForm": "",
+      "ids": null,
+      "witnessImg": "/taboo/dou-2013-tang-dan-tan-cloth.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「旦」俗寫缺筆（字形見書影）",
+      "omissionEn": "Avoids 旦: the popular form of the 旦 component loses a stroke (see the witness image)",
+      "related": [
+        "旦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 245，第四章第三節「敦煌文獻避諱字形舉隅」引北6190（李071）《妙法蓮華經》（袒作〔字形見書影〕）。"
+    },
+    {
+      "id": "tang-dan-ying",
+      "char": "影",
+      "tabooForm": "",
+      "ids": "⿰⿱口亰彡",
+      "witnessImg": "/taboo/dou-2013-tang-dan-ying.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「景」上部與「旦」俗寫同形，亦缺筆（⿰⿱口亰彡）",
+      "omissionEn": "Avoids 旦: the top of 景 looks like a popular form of 旦 and also loses a stroke (⿰⿱口亰彡)",
+      "related": [
+        "旦",
+        "景"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（影作〔⿰⿱口亰彡〕）。"
+    },
+    {
+      "id": "tang-dan-hao",
+      "char": "顥",
+      "tabooForm": "",
+      "ids": "⿰⿱口亰頁",
+      "witnessImg": "/taboo/dou-2013-tang-dan-hao.webp",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，構件「景」上部與「旦」俗寫同形，亦缺筆（⿰⿱口亰頁）",
+      "omissionEn": "Avoids 旦: the top of 景 looks like a popular form of 旦 and also loses a stroke (⿰⿱口亰頁)",
+      "related": [
+        "旦",
+        "景"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（顥作〔⿰⿱口亰頁〕）。"
+    },
+    {
+      "id": "tang-ji-ji",
+      "char": "機",
+      "tabooForm": "",
+      "ids": null,
+      "witnessImg": "/taboo/dou-2013-tang-ji-ji.webp",
+      "dynasty": "tang",
+      "ruler": "唐玄宗李隆基",
+      "rulerEn": "Li Longji (Emperor Xuanzong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "避玄宗「基」諱，缺筆（字形見書影）；僅見於S.610，全卷三處同",
+      "omissionEn": "Avoids 基: written with strokes missing (see the witness image); known only from S.610, three times",
+      "related": [
+        "基"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引S.610《啟顏錄》（機作〔字形見書影〕）。"
     }
   ]
 }
