@@ -261,8 +261,10 @@ export function entryCategory(entry) {
  * @returns {TabooEntry}
  */
 export function applyTabooRevision(orig, id, data) {
-  const ids = data.ids || orig?.ids
-  const formIds = data.formIds ?? orig?.formIds
+  // A recorded structure describes the recorded form only.
+  const sameForm = orig?.char === data.char && orig.tabooForm === data.tabooForm
+  const ids = data.ids || (sameForm ? orig.ids : undefined)
+  const formIds = data.formIds ?? (sameForm ? orig.formIds : undefined)
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
   const script = data.script ?? orig?.script

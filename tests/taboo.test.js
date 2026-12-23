@@ -471,6 +471,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(entryCategory(applyTabooRevision(orig, orig.id, content('page:/taboo', 'taboo-qing-jibi-di-sub', basePayload)))).toBe('avoidance')
   })
 
+  test('a revision keeps the recorded structure only for the recorded form', () => {
+    const orig = DATA.entries.find(e => e.id === 'qing-25a5a')
+    const data = { ...orig, rule: orig.kind, source: orig.citation, ids: undefined }
+    expect(applyTabooRevision(orig, orig.id, data).ids).toBe('⿰立𤣥')
+    expect(applyTabooRevision(orig, orig.id, { ...data, char: '𥾬', tabooForm: '𥾬' }).ids).toBeUndefined()
+  })
+
   test('covers every 玄-component character on Wang 2009, p. 319', () => {
     for (const char of '弦絃眩䮄舷痃泫鉉炫衒') {
       const entry = DATA.entries.find(e => e.char === char && e.dynasty === 'qing' && e.citation.includes('p. 319'))
