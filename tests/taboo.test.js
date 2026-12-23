@@ -65,14 +65,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(counts.get('tang')).toBe(5)
     expect(counts.get('qing')).toBeGreaterThanOrEqual(10)
     expect(counts.get('song')).toBeGreaterThanOrEqual(15)
-    expect(counts.get('sage')).toBeGreaterThanOrEqual(3)
+    expect(counts.get('sage')).toBeGreaterThanOrEqual(2)
     expect(counts.get('goryeo')).toBeGreaterThanOrEqual(5)
     expect(counts.get('vietnam')).toBeGreaterThanOrEqual(5)
     expect(counts.get('japan')).toBeGreaterThanOrEqual(4)
   })
 
   test('filters new traditions and substitution forms', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '徵', '軻'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '旦'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])

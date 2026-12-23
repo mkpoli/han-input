@@ -29,8 +29,9 @@
     },
     {
       "id": "goryeo-aks",
-      "title": "韓國學中央研究院《韓國民族文化大百科事典》「避諱（피휘）」條（引《高麗史》《高麗大藏經》避諱缺畫例）",
-      "titleEn": "Academy of Korean Studies, Encyclopedia of Korean Culture ('Pihwi / Taboo'), citing Goryeosa and Tripitaka Koreana"
+      "title": "韓國學中央研究院《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）",
+      "titleEn": "Academy of Korean Studies, Encyclopedia of Korean Culture ('Pihwi / Taboo', E0060499)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0060499"
     },
     {
       "id": "ngo-1997",
@@ -600,53 +601,53 @@
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "substitution",
-      "omissionZh": "宋金刻本常見缺末筆；清雍正三年（1725）諭旨令除經書外加邑旁改作「邱」並讀如「期」",
-      "omissionEn": "Final stroke omitted in Song–Jin woodblocks; Qing Yongzheng 3 (1725) edict mandated adding 阝 to write 邱 (U+90B1) outside the Classics",
+      "omissionZh": "宋金刻本常見缺筆；清雍正三年（1725）諭旨令除四書五經外加邑旁改作「邱」並讀如「期」",
+      "omissionEn": "Stroke-omitted in Song–Jin woodblocks; Qing Yongzheng 3 (1725) edict mandated adding 阝 to write 邱 (U+90B1) outside the Classics",
       "related": [],
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷一、卷二（1928）：清雍正三年諭旨，除四書五經外凡遇「丘」字皆加邑旁作「邱」，宋金刻本亦見缺筆避聖諱。"
+      "citation": "陳垣《史諱舉例》卷一、卷二〈宋金避孔子諱例〉（1928）：清雍正三年諭旨除經書外凡遇「丘」字加邑旁作「邱」，宋金刻本亦見避聖諱缺筆。"
     },
     {
-      "id": "sage-zheng",
-      "char": "徵",
+      "id": "sage-dan",
+      "char": "旦",
       "tabooForm": "",
       "dynasty": "sage",
-      "ruler": "孔子母顏徵在（聖母諱）",
-      "rulerEn": "Yan Zhengzai (mother of Confucius)",
+      "ruler": "周公姬旦",
+      "rulerEn": "Duke of Zhou (Ji Dan)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆（右旁「攵」末筆捺畫）；宋代亦因避仁宗「禎」嫌名而缺筆或改作「證」",
-      "omissionEn": "Omits the final right-falling stroke of 攵; in Song prints also omitted or replaced by 證 as a near-homophone of Emperor Renzong's name 禎",
-      "related": ["在"],
-      "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》（1928）：避聖母顏徵在諱見缺末筆；又二名不偏諱，韓愈《諱辯》引律「言徵不稱在」，宋代亦連及仁宗嫌名而缺筆或改「證」。"
-    },
-    {
-      "id": "sage-ke",
-      "char": "軻",
-      "tabooForm": "",
-      "dynasty": "sage",
-      "ruler": "亞聖孟軻（孟子）",
-      "rulerEn": "Mencius (Meng Ke)",
-      "kind": "stroke-omission",
-      "omissionZh": "缺末筆（右旁「可」末筆豎鉤）；金明昌、泰和及明清經部刻本見避聖賢諱缺筆",
-      "omissionEn": "Omits the final stroke of the right component 可 in Jin and later Ming–Qing classical editions honoring Mencius",
+      "omissionZh": "金章宗明昌三年、泰和五年詔令與孔子諱並避，刻本及文書遇「旦」字行缺筆或改避",
+      "omissionEn": "Tabooed alongside Confucius's name under Jin Mingchang 3 (1192) and Taihe 5 (1205) edicts",
       "related": [],
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》（1928）：聖賢諱除孔子外亦及孟子名「軻」，歷代經籍刻本與士人鈔本常見缺末筆。"
+      "citation": "陳垣《史諱舉例》卷二〈宋金避孔子諱例〉（1928）：金明昌三年、泰和五年詔令迴避周公、孔子名諱。"
+    },
+    {
+      "id": "goryeo-long",
+      "char": "隆",
+      "tabooForm": "豊",
+      "dynasty": "goryeo",
+      "ruler": "高麗世祖王隆（太祖父）",
+      "rulerEn": "Wang Ryung (Sejo of Goryeo, father of Taejo)",
+      "kind": "substitution",
+      "omissionZh": "改作「豊」（如金年號「正隆」改書作「正豊」）",
+      "omissionEn": "Substituted with 豊 (e.g. Jin era name 正隆 written as 正豊)",
+      "related": [],
+      "sourceId": "goryeo-aks",
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避高麗世祖王隆諱，改金年號「正隆」為「正豊」。"
     },
     {
       "id": "goryeo-jian",
       "char": "建",
-      "tabooForm": "",
+      "tabooForm": "立",
       "dynasty": "goryeo",
       "ruler": "高麗太祖王建",
       "rulerEn": "Wang Geon (King Taejo of Goryeo)",
-      "kind": "stroke-omission",
-      "omissionZh": "缺末筆（《高麗大藏經》及高麗刻本常見缺畫避太祖諱）",
-      "omissionEn": "Omits the final stroke in Tripitaka Koreana and Goryeo woodblock prints",
+      "kind": "substitution",
+      "omissionZh": "改作「立」（如年號「建安」「建炎」改書作「立安」「立炎」）",
+      "omissionEn": "Substituted with 立 (e.g. era names 建安, 建炎 written as 立安, 立炎)",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：《高麗大藏經》及高麗文獻遇太祖王建諱「建」常作缺畫。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避高麗太祖王建諱，改「建安」「建炎」為「立安」「立炎」。"
     },
     {
       "id": "goryeo-wu",
@@ -656,11 +657,11 @@
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「虎」（如「文武兩班」改「文虎兩班」），《高麗大藏經》亦見缺筆",
-      "omissionEn": "Substituted with 虎 (e.g. 文武→文虎) in official titles; also stroke-omitted in Tripitaka Koreana",
+      "omissionZh": "改作「虎」（如明「洪武」改「洪虎」、聞慶鳳巖寺塔碑「武班」改「虎班」、《三國遺事》「武王」改「虎王」）",
+      "omissionEn": "Substituted with 虎 (e.g. 洪武→洪虎, 武班→虎班 on the Bongamsa stele, 武王→虎王 in Samguk Yusa)",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：避惠宗王武諱，改「文武」為「文虎」，《高麗大藏經》亦見缺筆。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避惠宗王武諱，改「洪武」為「洪虎」、塔碑「武班」為「虎班」。"
     },
     {
       "id": "goryeo-yao",
@@ -670,53 +671,39 @@
       "ruler": "高麗定宗王堯",
       "rulerEn": "Wang Yo (King Jeongjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「高」（如《三國遺事》改「堯舜」為「高舜」），《高麗大藏經》亦見缺筆",
-      "omissionEn": "Substituted with 高 (e.g. 堯舜→高舜 in Samguk Yusa); also stroke-omitted in Tripitaka Koreana",
+      "omissionZh": "改作「高」（如一然《三國遺事》避定宗諱改「堯」為「高」）",
+      "omissionEn": "Substituted with 高 (e.g. in Iryeon's Samguk Yusa)",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：避定宗王堯諱，《三國遺事》等史籍多改「堯」為「高」，經版亦見缺筆。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避定宗王堯諱，《三國遺事》等史籍改「堯」為「高」。"
     },
     {
-      "id": "goryeo-zhao",
-      "char": "昭",
-      "tabooForm": "",
+      "id": "goryeo-zhi",
+      "char": "治",
+      "tabooForm": "理",
       "dynasty": "goryeo",
-      "ruler": "高麗光宗王昭",
-      "rulerEn": "Wang So (King Gwangjong of Goryeo)",
-      "kind": "stroke-omission",
-      "omissionZh": "缺末筆（《高麗大藏經》及高麗文獻避光宗諱缺畫）",
-      "omissionEn": "Omits a final stroke in Tripitaka Koreana and Goryeo woodblock editions",
+      "ruler": "高麗成宗王治",
+      "rulerEn": "Wang Chi (King Seongjong of Goryeo)",
+      "kind": "substitution",
+      "omissionZh": "改作「理」（如元年號「至治」改「至理」、新羅「赫居世治六十年」作「赫居世理六十年」）",
+      "omissionEn": "Substituted with 理 (e.g. Yuan era name 至治→至理, 赫居世治六十年→赫居世理六十年)",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：高麗光宗名昭，官文書與《高麗大藏經》刻版遇「昭」字行缺畫。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避成宗王治諱，改「至治」為「至理」、改「治六十年」為「理六十年」。"
     },
     {
-      "id": "goryeo-xun",
-      "char": "詢",
+      "id": "goryeo-song",
+      "char": "誦",
       "tabooForm": "",
       "dynasty": "goryeo",
-      "ruler": "高麗顯宗王詢",
-      "rulerEn": "Wang Sun (King Hyeonjong of Goryeo)",
+      "ruler": "高麗穆宗王誦",
+      "rulerEn": "Wang Song (King Mokjong of Goryeo)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆（初雕、再雕《高麗大藏經》遇「詢」字行缺畫）",
-      "omissionEn": "Omits a final stroke in the First and Second Tripitaka Koreana woodblocks",
+      "omissionZh": "缺畫或改用他字避穆宗諱",
+      "omissionEn": "Stroke-omitted or substituted in Goryeo records",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：顯宗名詢，《高麗大藏經》雕板遇「詢」多作缺畫，為鑑別高麗板本的重要標誌。"
-    },
-    {
-      "id": "goryeo-hui",
-      "char": "徽",
-      "tabooForm": "",
-      "dynasty": "goryeo",
-      "ruler": "高麗文宗王徽",
-      "rulerEn": "Wang Hwi (King Munjong of Goryeo)",
-      "kind": "stroke-omission",
-      "omissionZh": "缺末筆（高麗刻本及《高麗大藏經》避文宗諱缺畫）",
-      "omissionEn": "Omits a final stroke in Goryeo woodblocks and Tripitaka Koreana",
-      "related": [],
-      "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱」條：文宗名徽，高麗刊刻佛典及官書遇「徽」常作缺畫。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」行缺畫或代字。"
     },
     {
       "id": "vietnam-cheng",
@@ -770,7 +757,7 @@
       "kind": "substitution",
       "omissionZh": "改作「尊」（如「宗人府」改「尊人府」），官文書亦見缺筆避諱",
       "omissionEn": "Substituted with 尊 (e.g. 宗人府→尊人府); also stroke-omitted in official texts",
-      "related": ["綿"],
+      "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，詔改「宗」為「尊」（如宗人府改稱尊人府），文書亦行缺筆。"
     },
@@ -784,7 +771,7 @@
       "kind": "substitution",
       "omissionZh": "缺筆變形或改作「花」及他字（如升華府改升平府、慕華縣改慕德縣）",
       "omissionEn": "Stroke-omitted, replaced with 花, or renamed in place names (e.g. Thăng Hoa→Thăng Bình)",
-      "related": ["實"],
+      "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，行缺筆、假形或改地名。"
     },
@@ -798,7 +785,7 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆或變形避諱（嗣德朝敕令官書、科舉試卷遇「時」須缺筆或易字）",
       "omissionEn": "Stroke-omitted or altered in court documents and civil-service examinations under Tự Đức",
-      "related": ["任", "洪"],
+      "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），朝廷明令科場與公文遇「時」須缺筆避諱。"
     },
@@ -812,7 +799,7 @@
       "kind": "stroke-omission",
       "omissionZh": "天明五年（1785）前後朝廷行避諱欠畫，公家文書遇「兼」及先帝諱「遐」「英」「智」缺筆",
       "omissionEn": "Imperial court stroke-omission (欠画) introduced around Tenmei 5 (1785) for 兼 alongside predecessors' names 遐, 英, and 智",
-      "related": ["遐", "英", "智"],
+      "related": [],
       "sourceId": "japan-kekkaku",
       "citation": "光格天皇朝避諱欠畫令（天明五年，1785前後）：朝廷始仿漢制行欠畫，兼及桃園天皇「遐」、後桃園天皇「英」、後櫻町上皇「智」。"
     },
