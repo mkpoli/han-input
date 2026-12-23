@@ -112,3 +112,10 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
     return haystack.includes(needle)
   })
 }
+
+/**
+ * The structures of signs without a code point, which are shown as drawings.
+ * @param {readonly MusicEntry[]} entries
+ */
+export const drawnSequences = entries =>
+  [...new Set(entries.flatMap(entry => (!entry.char && entry.ids ? [entry.ids] : [])))]

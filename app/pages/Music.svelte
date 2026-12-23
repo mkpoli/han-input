@@ -1,5 +1,6 @@
 <script>
   import rawData from '../../data/music.json' with { type: 'json' }
+  import glyphPaths from '../lib/music-glyphs.json' with { type: 'json' }
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
@@ -13,6 +14,8 @@
   } from '../../src/music.js'
 
   const dataset = /** @type {import('../../src/music.js').MusicDataset} */ (rawData)
+  /** @type {Record<string, string>} */
+  const drawings = glyphPaths
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const systemCounts = countBySystem(dataset.entries)
 
@@ -199,7 +202,7 @@
                       onclick={e => e.stopPropagation()}
                     >
                       <span class="composed-box">
-                        <RccGlyph ids={entry.ids} size="sm" />
+                        <RccGlyph ids={entry.ids} path={drawings[entry.ids]} size="sm" />
                       </span>
                       <span class="ids-chip">{entry.ids}</span>
                     </a>

@@ -4,8 +4,9 @@
   import { composeGlyph, glyphSequence } from '../lib/compose.js'
   import { rccMediaUrl } from '../lib/rcc-data.js'
 
-  /** @type {{ ids?: string | null, mappedChar?: string, coverKey?: string | null, size?: 'sm' | 'tile' | 'card' }} */
-  let { ids = null, mappedChar = '', coverKey = null, size = 'tile' } = $props()
+  // `path` is a stored drawing of `ids`; with it, nothing is composed.
+  /** @type {{ ids?: string | null, mappedChar?: string, coverKey?: string | null, path?: string, size?: 'sm' | 'tile' | 'card' }} */
+  let { ids = null, mappedChar = '', coverKey = null, path = '', size = 'tile' } = $props()
 
   const uid = $props.id()
   /** @type {HTMLElement | null} */
@@ -15,7 +16,7 @@
   let coverFailed = $state(false)
 
   const clean = $derived(glyphSequence(ids, mappedChar))
-  const drawn = $derived(composed?.of === clean ? composed.drawn : null)
+  const drawn = $derived(path ? { d: path, cut: null } : composed?.of === clean ? composed.drawn : null)
   // If a drawing cannot load, identify the requested form without substituting a platform glyph.
   const identifier = $derived(clean.startsWith('&') ? clean : [...clean].map(char => `U+${char.codePointAt(0)?.toString(16).toUpperCase()}`).join(' '))
   const coverUrl = $derived(rccMediaUrl(coverKey))
@@ -42,7 +43,7 @@
 
   $effect(() => {
     const seq = clean
-    if (!visible || !seq) return
+    if (path || !visible || !seq) return
     if (composed?.of === seq) return
     let active = true
     const controller = new AbortController()
