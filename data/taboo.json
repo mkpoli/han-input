@@ -378,20 +378,39 @@
       "id": "song-kuang",
       "char": "匡",
       "tabooForm": "𭅖",
+      "ids": "⿷匚干",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎折作「𭅖」（文獻亦見缺首筆橫畫）",
-      "omissionEn": "Omits the final stroke as 𭅖 (U+2D156), or omits the first horizontal stroke",
+      "omissionZh": "缺內部「王」底橫作「𭅖」（文獻亦見缺末筆豎折或首筆橫畫）",
+      "omissionEn": "Omits the bottom horizontal stroke of 王 inside 匚, encoded as 𭅖 (U+2D156)",
       "related": [
         "筐",
         "眶"
       ],
       "sourceId": "bian-2015",
-      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。",
+      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。"
+    },
+    {
+      "id": "song-kuang-ref",
+      "char": "匡",
+      "tabooForm": "",
+      "ids": "㇯㇯匡一一",
       "witnessImg": "/taboo/ref-63.webp",
-      "ids": "㇯㇯匡一一"
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺「匚」與「王」底橫兩筆（㇯㇯匡一一）",
+      "omissionEn": "Omits both bottom horizontal strokes of 匚 and 王 (㇯㇯匡一一)",
+      "related": [
+        "筐",
+        "眶"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（匡作㇯㇯匡一一）。"
     },
     {
       "id": "song-yin",
@@ -460,17 +479,33 @@
       "id": "song-zhen-variant",
       "char": "貞",
       "tabooForm": "𭾛",
+      "ids": "㇯貞丶",
       "dynasty": "song",
       "ruler": "宋仁宗趙禎（嫌名）",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𭾛」",
-      "omissionEn": "Omits the final stroke, encoded as 𭾛 (U+2DF9B)",
+      "omissionZh": "缺末筆點畫作「𭾛」",
+      "omissionEn": "Omits the final dot stroke (㇯貞丶), encoded as 𭾛 (U+2DF9B)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。",
+      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
+    },
+    {
+      "id": "song-zhen-ref",
+      "char": "貞",
+      "tabooForm": "",
+      "ids": "㇯貞二",
       "witnessImg": "/taboo/ref-69.webp",
-      "ids": "㇯貞二"
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺「目」內二橫作「㇯貞二」",
+      "omissionEn": "Omits the two inner horizontal strokes of 目 (㇯貞二)",
+      "related": [],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 394（貞作㇯貞二）。"
     },
     {
       "id": "song-shu",
@@ -737,22 +772,37 @@
       "id": "qing-ye",
       "char": "燁",
       "tabooForm": "𤍞",
-      "formIds": {
-        "𤍞": "㇯燁丨"
-      },
+      "ids": "㇯燁丨",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𤍞」（異體「爗」缺筆作「𤑻」）",
-      "omissionEn": "Omits the final stroke, encoded as 𤍞 (U+2435E)",
+      "omissionZh": "缺末筆豎畫作「𤍞」（異體「爗」缺筆作「𤑻」）",
+      "omissionEn": "Omits the final vertical stroke, encoded as 𤍞 (U+2435E)",
       "related": [
         "爗"
       ],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。",
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。"
+    },
+    {
+      "id": "qing-ye-ref",
+      "char": "燁",
+      "tabooForm": "",
+      "ids": "㇯𤍞艹",
       "witnessImg": "/taboo/ref-02.webp",
-      "ids": "㇯𤍞艹"
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "component-omission",
+      "omissionZh": "省右旁「艹」與末筆豎畫（㇯𤍞艹 / ⿰火⿱一𦫽）",
+      "omissionEn": "Omits the top 艹 component and final vertical stroke (㇯𤍞艹 / ⿰火⿱一𦫽)",
+      "related": [
+        "爗"
+      ],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（燁作㇯𤍞艹）。"
     },
     {
       "id": "qing-yin",
@@ -773,9 +823,24 @@
       "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。",
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
+    },
+    {
+      "id": "qing-yin-ref",
+      "char": "胤",
+      "tabooForm": "",
+      "ids": "⿰彳⿱幺月",
       "witnessImg": "/taboo/ref-04.webp",
-      "ids": "⿰彳⿱幺月"
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺右旁末筆「乚」作「⿰彳⿱幺月」",
+      "omissionEn": "Omits the final right stroke 乚 (⿰彳⿱幺月)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（胤作⿰彳⿱幺月）。"
     },
     {
       "id": "qing-zhen",
@@ -873,8 +938,24 @@
       "omissionEn": "Replaces the lower-right component 火 with 又 (⿰王𤆌), encoded as 𤥎 (U+2494E)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。",
-      "witnessImg": "/taboo/ref-12.webp"
+      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。"
+    },
+    {
+      "id": "qing-yan-omit",
+      "char": "琰",
+      "tabooForm": "",
+      "ids": "㇯琰乀",
+      "witnessImg": "/taboo/ref-12.webp",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清仁宗顒琰（嘉慶）",
+      "rulerEn": "Yongyan (Jiaqing Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆捺畫（㇯琰乀）",
+      "omissionEn": "Omits the final right-falling stroke (㇯琰乀)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（琰作㇯琰乀）。"
     },
     {
       "id": "qing-min",
@@ -896,26 +977,39 @@
       "tabooForm": "𡩬",
       "altForms": [
         "寜",
-        "寕",
-        "寍"
+        "寕"
       ],
       "formIds": {
         "𡩬": "㇯寧亅",
         "寜": "⿱寍亅",
-        "寕": "⿳宀⿱丆⺫丁",
-        "寍": "㇯寧丁"
+        "寕": "⿳宀⿱丆⺫丁"
       },
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱，見「𡩬」「寜」「寕」「寍」等缺畫形（嘉慶二十五年上諭、張之洞《輶軒語》）",
-      "omissionEn": "Stroke-omitted forms 𡩬 (U+21A6C), 寜 (U+5BDC), 寕 (U+5BD5), and 寍 (U+5BCD)",
+      "omissionZh": "缺末筆避諱，見「𡩬」「寜」「寕」等缺畫形（嘉慶二十五年上諭、張之洞《輶軒語》）",
+      "omissionEn": "Stroke-omitted forms 𡩬 (U+21A6C), 寜 (U+5BDC), and 寕 (U+5BD5)",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。",
       "witnessImg": "/taboo/ref-13.webp",
       "ids": "㇯寕亅"
+    },
+    {
+      "id": "qing-ning-omit-ding",
+      "char": "寧",
+      "tabooForm": "寍",
+      "ids": "㇯寧丁",
+      "dynasty": "qing",
+      "ruler": "清宣宗旻寧（道光）",
+      "rulerEn": "Minning (Daoguang Emperor)",
+      "kind": "component-omission",
+      "omissionZh": "省下部「丁」作「寍」（㇯寧丁）",
+      "omissionEn": "Omits the bottom 丁 component, encoded as 寍 (U+5BCD)",
+      "related": [],
+      "sourceId": "bian-2017",
+      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》（《中國避諱學史》引）：避清宣宗旻寧諱，省下部「丁」作「寍」（U+5BCD）。"
     },
     {
       "id": "qing-ning-sub",

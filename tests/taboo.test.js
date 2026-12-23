@@ -186,6 +186,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.evidence).toBe('inferred')
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.tabooForm).toBe('𰰔')
     expect(filterTabooEntries(DATA.entries, { query: 'U+30C14' }).map(e => e.id)).toEqual(['song-lang-moe'])
+    expect(DATA.entries.find(e => e.id === 'qing-yan')?.kind).toBe('component-substitution')
+    expect(DATA.entries.find(e => e.id === 'qing-yan')?.witnessImg).toBeUndefined()
+    expect(DATA.entries.find(e => e.id === 'qing-yan-omit')?.kind).toBe('stroke-omission')
+    expect(DATA.entries.find(e => e.id === 'qing-ning-omit-ding')?.kind).toBe('component-omission')
+    expect(DATA.entries.find(e => e.id === 'qing-ye-ref')?.kind).toBe('component-omission')
+    expect(DATA.entries.find(e => e.id === 'song-zhen-variant')?.ids).toBe('㇯貞丶')
+    expect(DATA.entries.find(e => e.id === 'song-zhen-ref')?.ids).toBe('㇯貞二')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
@@ -205,7 +212,9 @@ describe('taboo-character reference dataset and helpers', () => {
     const yin = DATA.entries.find(e => e.id === 'qing-yin')
     expect(idsForForm(yin, '𦙍')).toBe('㇯胤乚')
     expect(idsForForm(yin, '𦙌')).toBe('㇯胤丿')
-    expect(witnessIds(yin)).toBe('⿰彳⿱幺月')
+    expect(witnessIds(yin)).toBe('')
+    const yinRef = DATA.entries.find(e => e.id === 'qing-yin-ref')
+    expect(witnessIds(yinRef)).toBe('⿰彳⿱幺月')
 
     const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
     expect(idsForForm(yuan, '𱦎')).toBe('㇯淵丨')
@@ -214,10 +223,16 @@ describe('taboo-character reference dataset and helpers', () => {
     const hu = DATA.entries.find(e => e.id === 'tang-hu')
     expect(witnessIds(hu)).toBe('㇯虎乚')
 
-    // Single-form entry whose witness cutout differs from the encoded glyph keeps both IDS distinct
+    // Multi-form entry whose witness cutout differs from its encoded glyphs keeps witness IDS separate
+    const ning = DATA.entries.find(e => e.id === 'qing-ning')
+    expect(idsForForm(ning, '𡩬')).toBe('㇯寧亅')
+    expect(witnessIds(ning)).toBe('㇯寕亅')
+
     const ye = DATA.entries.find(e => e.id === 'qing-ye')
     expect(idsForForm(ye, '𤍞')).toBe('㇯燁丨')
-    expect(witnessIds(ye)).toBe('㇯𤍞艹')
+    expect(witnessIds(ye)).toBe('')
+    const yeRef = DATA.entries.find(e => e.id === 'qing-ye-ref')
+    expect(witnessIds(yeRef)).toBe('㇯𤍞艹')
 
     // Split entries keep stroke-omission, substitution, and blank-space methods separate
     const qingLi = DATA.entries.find(e => e.id === 'qing-li')
@@ -252,6 +267,6 @@ describe('taboo-character reference dataset and helpers', () => {
     // Query matches per-form IDS values
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin'])
     expect(filterTabooEntries(DATA.entries, { query: '⿱十廿' }).map(e => e.id)).toEqual(['tang-shi'])
-    expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning'])
+    expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
   })
 })
