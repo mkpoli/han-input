@@ -1283,11 +1283,11 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁末筆「乚」作「⿰彳⿱幺月」",
-      "omissionEn": "Omits the final right stroke 乚 (⿰彳⿱幺月)",
+      "omissionZh": "起筆之撇改作「彳」，並缺右側末筆豎曲鉤「乚」，作「⿰彳⿱幺月」，屬改形",
+      "omissionEn": "Modified form with an omission: the initial 丿 is rewritten as 彳, and the final right-hand stroke 乚 is dropped (⿰彳⿱幺月)",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（胤作⿰彳⿱幺月）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列為「胤」之諱改字；p. 63稱此為「缺右側」之形，又謂起筆改成「彳」等異體已見於明末至順治間方志。"
     },
     {
       "id": "qing-zhen",
