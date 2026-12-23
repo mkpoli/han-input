@@ -1,5 +1,6 @@
 <script>
   import rawData from '../../data/music.json' with { type: 'json' }
+  import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import {
@@ -189,13 +190,19 @@
                     </button>
                   {:else if entry.ids}
                     <a
-                      class="ids-main"
+                      class="composed-link"
                       href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       title={t('music.idsLabel')}
+                      aria-label={`${entry.pitch} (${entry.ids})`}
                       onclick={e => e.stopPropagation()}
-                    >{entry.ids}</a>
+                    >
+                      <span class="composed-box">
+                        <RccGlyph ids={entry.ids} size="sm" />
+                      </span>
+                      <span class="ids-chip">{entry.ids}</span>
+                    </a>
                     <span class="unencoded-tag">{t('music.unencoded')}</span>
                   {/if}
                   {#if entry.variants?.length}
@@ -478,15 +485,32 @@
     line-height: 1.1;
     color: var(--ui-color-ink);
   }
-  .ids-main {
-    font-family: var(--ui-font-script);
-    font-size: 1.05rem;
-    line-height: 1.25;
-    color: var(--ui-color-accent);
+  .composed-link {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
     text-decoration: none;
+    color: inherit;
   }
-  .ids-main:hover {
+  .composed-box {
+    display: block;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid var(--ui-color-border);
+    border-radius: 6px;
+    background: var(--ui-color-canvas);
+  }
+  .composed-link:hover .composed-box {
+    border-color: var(--ui-color-accent);
+  }
+  .composed-link:hover .ids-chip {
+    border-color: var(--ui-color-accent);
     text-decoration: underline;
+  }
+  .composed-link:focus-visible {
+    outline: 2px solid var(--ui-color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
   .unencoded-tag {
     font-size: 0.64rem;

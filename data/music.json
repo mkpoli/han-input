@@ -621,6 +621,42 @@
       "roleEn": "Unencoded upper/lower compound: left thumb at 9th hui (大九) over right-hand hook on 6th string (勾六)",
       "sourceId": "shenqi-mipu"
     },
+    {
+      "id": "jz-cmp-santiao7",
+      "system": "jianzi",
+      "subsystem": "compound",
+      "components": ["散", "挑", "七"],
+      "ids": "⿳艹乚七",
+      "reading": "sǎn tiǎo qī",
+      "pitch": "散挑七弦",
+      "roleZh": "未編碼減字複合例：艹（散）＋乚（挑）＋七（七弦）",
+      "roleEn": "Unencoded compound jianzi: 艹 (open) + 乚 (flick outward) + 七 (7th string)",
+      "sourceId": "shenqi-mipu"
+    },
+    {
+      "id": "jz-cmp-ming9tiao6",
+      "system": "jianzi",
+      "subsystem": "compound",
+      "components": ["名", "九", "挑", "六"],
+      "ids": "⿱⿰夕九⿺乚六",
+      "reading": "míng jiǔ tiǎo liù",
+      "pitch": "名指九徽挑六弦",
+      "roleZh": "上下結構完整未編碼減字例：上為左手（名指夕按九徽），下為右手（挑六弦）",
+      "roleEn": "Unencoded upper/lower compound: left ring finger at 9th hui (夕九) over right-hand flick on 6th string (挑六)",
+      "sourceId": "shenqi-mipu"
+    },
+    {
+      "id": "jz-cmp-fangou4",
+      "system": "jianzi",
+      "subsystem": "compound",
+      "components": ["泛", "勾", "四"],
+      "ids": "⿳氵勹四",
+      "reading": "fàn gōu sì",
+      "pitch": "泛音勾四弦",
+      "roleZh": "未編碼減字複合例：氵（泛）＋勹（勾）＋四（四弦）",
+      "roleEn": "Unencoded compound jianzi: 氵 (harmonic) + 勹 (hook inward) + 四 (4th string)",
+      "sourceId": "shenqi-mipu"
+    },
 
     {
       "id": "sz-dh-yi",
