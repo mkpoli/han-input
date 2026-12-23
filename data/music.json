@@ -31,6 +31,30 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%B8%9B%E5%AD%97%E8%AD%9C"
     },
     {
+      "id": "irg-n2645",
+      "shortLabel": "IRG N2645",
+      "label": "Eiso Chan et al. (2023), Updated proposal on encoding Jianzi Musical Notation and format controls to UCS and Unicode (IRG N2645)",
+      "url": "https://www.unicode.org/irg/docs/n2645-JianziMusicalNotation.pdf"
+    },
+    {
+      "id": "taiyin-daquanji",
+      "shortLabel": "太音大全集 (1413)",
+      "label": "《太音大全集》（1413）名數發端・右手指法（John Thompson錄文）",
+      "url": "https://www.silkqin.com/02qnpu/05tydq/ty6a.htm"
+    },
+    {
+      "id": "taiyin-daquanji-left",
+      "shortLabel": "太音大全集・左手 (1413)",
+      "label": "《太音大全集》（1413）左手指法（John Thompson錄文）",
+      "url": "https://www.silkqin.com/02qnpu/05tydq/ty5d.htm"
+    },
+    {
+      "id": "wp-guqin-technique",
+      "shortLabel": "Wikipedia",
+      "label": "Wikipedia, “Guqin playing technique” (revision 1364660987)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guqin_playing_technique&oldid=1364660987"
+    },
+    {
       "id": "dunhuang-p3808",
       "shortLabel": "敦煌 P.3808",
       "label": "法國國家圖書館藏敦煌琵琶譜（BnF Pelliot chinois 3808，晚唐五代）",
@@ -676,183 +700,6 @@
     },
 
     {
-      "id": "jz-mo",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "抹",
-      "variants": ["木"],
-      "reading": "mǒ",
-      "pitch": "右食指向內",
-      "roleZh": "右手八法：減字取「木」（或末），食指向內撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 木; index finger plucks inward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-tiao",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "挑",
-      "variants": ["乚"],
-      "reading": "tiǎo",
-      "pitch": "右食指向外",
-      "roleZh": "右手八法：減字取「乚」（兆之省），食指向外撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 乚; index finger plucks outward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-gou",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "勾",
-      "variants": ["勹"],
-      "reading": "gōu",
-      "pitch": "右中指向內",
-      "roleZh": "右手八法：減字取「勹」，中指向內撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 勹; middle finger plucks inward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-ti",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "剔",
-      "variants": ["易"],
-      "reading": "tī",
-      "pitch": "右中指向外",
-      "roleZh": "右手八法：減字取「易」或其省筆，中指向外撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated from 易; middle finger plucks outward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-da",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "打",
-      "variants": ["丁"],
-      "reading": "dǎ",
-      "pitch": "右名指向內",
-      "roleZh": "右手八法：減字取「丁」，無名指向內撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 丁; ring finger plucks inward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-zhai",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "摘",
-      "variants": ["扌"],
-      "reading": "zhāi",
-      "pitch": "右名指向外",
-      "roleZh": "右手八法：減字取「扌」或商省，無名指向外撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated from 摘; ring finger plucks outward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-bo",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "擘",
-      "variants": ["尸"],
-      "reading": "bò",
-      "pitch": "右大指向內",
-      "roleZh": "右手八法：減字取「尸」，大指向內撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 尸; thumb plucks inward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-tuo",
-      "system": "jianzi",
-      "subsystem": "right-hand",
-      "char": "托",
-      "variants": ["乇"],
-      "reading": "tuō",
-      "pitch": "右大指向外",
-      "roleZh": "右手八法：減字取「乇」，大指向外撥弦",
-      "roleEn": "Right-hand eight methods: abbreviated to 乇; thumb plucks outward",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-da-l",
-      "system": "jianzi",
-      "subsystem": "left-hand",
-      "char": "大",
-      "reading": "dà",
-      "pitch": "左手大指",
-      "roleZh": "左手按弦大指（拇指）減字部首，置於譜字上部",
-      "roleEn": "Left thumb; placed in the upper half of a compound jianzi glyph",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-shi-l",
-      "system": "jianzi",
-      "subsystem": "left-hand",
-      "char": "人",
-      "variants": ["食"],
-      "reading": "shí",
-      "pitch": "左手食指",
-      "roleZh": "左手食指減字取「人」（食字頭）",
-      "roleEn": "Left index finger; abbreviated to 人 from 食",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-zhong-l",
-      "system": "jianzi",
-      "subsystem": "left-hand",
-      "char": "中",
-      "reading": "zhōng",
-      "pitch": "左手中指",
-      "roleZh": "左手中指按弦減字部首",
-      "roleEn": "Left middle finger stopping component",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-ming-l",
-      "system": "jianzi",
-      "subsystem": "left-hand",
-      "char": "夕",
-      "variants": ["名"],
-      "reading": "míng",
-      "pitch": "左手名指",
-      "roleZh": "左手無名指（名指）減字取「夕」",
-      "roleEn": "Left ring finger (名指); abbreviated to 夕",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-gui-l",
-      "system": "jianzi",
-      "subsystem": "left-hand",
-      "char": "跪",
-      "reading": "guì",
-      "pitch": "跪指按弦",
-      "roleZh": "左手無名指屈節跪按高徽位之減字",
-      "roleEn": "Bent-knuckle stopping with the left ring finger in upper positions",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-san",
-      "system": "jianzi",
-      "subsystem": "timbre",
-      "char": "散",
-      "variants": ["艹"],
-      "reading": "sǎn",
-      "pitch": "散音（空弦）",
-      "roleZh": "左手不按弦之空弦音，減字取頂部「艹」",
-      "roleEn": "Open-string sound (sǎnyīn); abbreviated to 艹 at the top of a glyph",
-      "sourceId": "shenqi-mipu"
-    },
-    {
-      "id": "jz-fan",
-      "system": "jianzi",
-      "subsystem": "timbre",
-      "char": "泛",
-      "variants": ["氵"],
-      "reading": "fàn",
-      "pitch": "泛音",
-      "roleZh": "左手輕點徽位之泛音，減字取「氵」或「泛」",
-      "roleEn": "Harmonics (fànyīn); abbreviated to 氵 or 泛",
-      "sourceId": "shenqi-mipu"
-    },
-    {
       "id": "jz-cmp-sangou7",
       "system": "jianzi",
       "subsystem": "compound",
@@ -929,11 +776,11 @@
       "system": "jianzi",
       "subsystem": "compound",
       "components": ["泛", "勾", "四"],
-      "ids": "⿳氵勹四",
+      "ids": "⿱⿱丿丶⿹勹四",
       "reading": "fàn gōu sì",
       "pitch": "泛音勾四弦",
-      "roleZh": "未編碼減字複合例：氵（泛）＋勹（勾）＋四（四弦）",
-      "roleEn": "Unencoded compound jianzi: 氵 (harmonic) + 勹 (hook inward) + 四 (4th string)",
+      "roleZh": "未編碼減字複合例：⿱丿丶（泛）＋勹（勾）＋四（四弦）",
+      "roleEn": "Unencoded compound jianzi: ⿱丿丶 (harmonic) + 勹 (hook inward) + 四 (4th string)",
       "sourceId": "shenqi-mipu"
     },
 
