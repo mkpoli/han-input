@@ -91,7 +91,7 @@
   function typeStroke(token) { if (!strokeNext || strokeNext.has(token)) setCode(code + token) }
 
   const digitCodes = $derived(rows.length > 0 && /\d/.test(rows[Math.floor(rows.length / 2)]?.code ?? ''))
-  const typingDigits = $derived(digitCodes || (strokePad && /^[1-5]+$/.test(code.trim())))
+  const typingDigits = $derived(digitCodes || (strokePad && /[1-5]/.test(code)))
   const keysHint = $derived(method?.keys || (strokePad ? strokeKeysHint(route.method) : ''))
 </script>
 
