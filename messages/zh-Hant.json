@@ -295,6 +295,7 @@
   "methods.unavailableIntro": "這些方法確實存在，有了碼表就能檢索。",
   "nav.convert": "轉碼",
   "nav.composition": "構字式",
+  "nav.tools": "工具",
   "convert.title": "教育部自造字轉Unicode",
   "convert.intro": "將舊字型的自造字碼位轉為Unicode。未收錄的碼位保持原樣。",
   "convert.input": "原始文字",

@@ -2,7 +2,7 @@
   // The frame: a dark rail of pages down the side, the finder in the middle, the card of the open
   // character on the right (a sheet on a phone), and the text being written docked along the bottom.
   import { onMount, tick } from 'svelte'
-  import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
+  import { NAV_RAIL, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
   import { pageRoom, cardRoom, inDialectSet } from './lib/wiki.svelte.js'
   import { pageMetadata } from './lib/title.js'
@@ -16,6 +16,7 @@
   import Card from './ui/Card.svelte'
   import ProposalCard from './ui/ProposalCard.svelte'
   import SiteSelect from './ui/SiteSelect.svelte'
+  import NavDropdown from './ui/NavDropdown.svelte'
   import Find from './pages/Find.svelte'
   import Methods from './pages/Methods.svelte'
   import Method from './pages/Method.svelte'
@@ -186,11 +187,17 @@
     <div class="site">
       <SiteSelect home={event => nav(event, '')}><span class="seal ui-script" aria-hidden="true">字</span></SiteSelect>
     </div>
-    <div class="pages">
-      {#each NAV as entry (entry.path)}
-        <a href="/{entry.path}" class:on={current === entry.path} aria-current={current === entry.path ? 'page' : undefined} onclick={event => nav(event, entry.path)}>{t(entry.label)}</a>
+    <ul class="pages">
+      {#each NAV_RAIL as entry (entry.kind === 'group' ? entry.id : entry.path)}
+        {#if entry.kind === 'group'}
+          <NavDropdown id={entry.id} label={entry.label} items={entry.items} {current} {mobile} onnavigate={nav} />
+        {:else}
+          <li>
+            <a href="/{entry.path}" class:on={current === entry.path} aria-current={current === entry.path ? 'page' : undefined} onclick={event => nav(event, entry.path)}>{t(entry.label)}</a>
+          </li>
+        {/if}
       {/each}
-    </div>
+    </ul>
     <div class="settings">
       <button class="gear" type="button" aria-label={t('settings.label')} title={t('settings.label')} aria-expanded={settings} onclick={() => { settings = !settings }}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +258,8 @@
   .rail{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;background:var(--p-rail);color:var(--p-rail-ink);padding-block:var(--ui-space-lg)}
   .site{position:relative;display:flex;justify-content:center}
   .seal{display:grid;place-items:center;inline-size:48px;block-size:48px;border-radius:2px;background:var(--p-seal);color:#fff8f2;font-size:34px;line-height:1;text-decoration:none}
-  .pages{display:flex;flex-direction:column;gap:2px;margin-block-start:var(--ui-space-2xl)}
+  .pages{display:flex;flex-direction:column;gap:2px;margin:var(--ui-space-2xl) 0 0;padding:0;list-style:none}
+  .pages > li{display:flex;flex-direction:column}
   .pages a{padding:var(--ui-space-sm) var(--ui-space-sm);color:var(--p-rail-soft);text-decoration:none;font-size:var(--ui-text-sm);text-align:center;border-inline-start:3px solid transparent;line-height:1.25}
   .pages a:hover{color:var(--p-rail-ink);background:color-mix(in srgb,var(--p-rail-active) 55%,transparent)}
   .pages a.on{color:#fff;background:var(--p-rail-active);border-inline-start-color:var(--p-seal);font-weight:var(--ui-weight-semibold)}
@@ -278,6 +286,7 @@
     .rail{grid-column:1;grid-row:3;flex-direction:row;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-xs) calc(var(--ui-space-2xs) + env(safe-area-inset-bottom));min-inline-size:0}
     .site{display:none}
     .pages{flex-direction:row;flex:1;margin:0;overflow-x:auto;scrollbar-width:none}
+    .pages > li{flex:none;flex-direction:row}
     .pages a{flex:none;padding:var(--ui-space-xs) var(--ui-space-sm);border-inline-start:0;border-block-end:2px solid transparent;white-space:nowrap}
     .pages a.on{border-block-end-color:var(--p-seal)}
     .settings{margin:0}

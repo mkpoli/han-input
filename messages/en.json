@@ -295,6 +295,7 @@
   "methods.unavailableIntro": "These exist. A table for any of them would make it searchable.",
   "nav.convert": "Convert",
   "nav.composition": "Composition",
+  "nav.tools": "Tools",
   "convert.title": "PUA conversion",
   "convert.intro": "Convert legacy private-use codes to Unicode. Codes not listed stay unchanged.",
   "convert.input": "Original text",
