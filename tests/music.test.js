@@ -1,10 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/music.json' with { type: 'json' }
+import glyphPaths from '../app/lib/music-glyphs.json' with { type: 'json' }
 import letters from '../data/music-jianzi.json' with { type: 'json' }
 import {
   MUSIC_SUBSYSTEMS,
   MUSIC_SYSTEMS,
   codePointHex,
+  drawnSequences,
   countBySubsystem,
   countBySystem,
   filterMusicEntries,
@@ -39,6 +41,11 @@ describe('music notation dataset', () => {
       expect(entry.reading.length).toBeGreaterThan(0)
       expect(entry.roleZh.length).toBeGreaterThan(0)
     }
+  })
+
+  test('stores a drawing for every sign without a code point', () => {
+    expect(Object.keys(glyphPaths).sort()).toEqual(drawnSequences(dataset.entries).sort())
+    for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
   })
 
   test('covers every notation system and every declared subsystem', () => {

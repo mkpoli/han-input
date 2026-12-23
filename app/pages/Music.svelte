@@ -18,6 +18,10 @@
     /** @type {import('../../src/music.js').MusicDataset} */ (rawData),
     /** @type {import('../../src/music.js').MusicEntry[]} */ (jianziLetters),
   )
+  // Stored drawings of the signs without a code point: null while they load, empty if they cannot.
+  /** @type {Record<string, string> | null} */
+  let drawings = $state.raw(null)
+  import('../lib/music-glyphs.json').then(file => { drawings = file.default }, () => { drawings = {} })
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const systemCounts = countBySystem(dataset.entries)
 
@@ -203,7 +207,7 @@
                       onclick={e => e.stopPropagation()}
                     >
                       <span class="composed-box">
-                        <RccGlyph ids={entry.ids} size="sm" />
+                        <RccGlyph ids={entry.ids} path={drawings && (drawings[entry.ids] ?? '')} size="sm" />
                       </span>
                       <span class="ids-chip">{entry.ids}</span>
                     </a>
