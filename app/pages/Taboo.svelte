@@ -271,7 +271,7 @@
                     <button
                       type="button"
                       class="peer-chip"
-                      onclick={e => { e.stopPropagation(); category = 'all'; dynasty = 'all'; kind = 'all'; setQuery(forms[0] ?? peer.char) }}
+                      onclick={e => { e.stopPropagation(); category = 'all'; dynasty = 'all'; kind = 'all'; setQuery(forms.find(form => allTabooForms(peer).includes(form)) ?? peer.char) }}
                     >{t(`taboo.dynasty.${peer.dynasty}`)}・{isEnglish ? peer.rulerEn : peer.ruler}</button>
                   {/each}
                 </div>
