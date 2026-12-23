@@ -10,6 +10,7 @@ import {
   countByKind,
   entriesByTabooForm,
   filterTabooEntries,
+  formatTabooSource,
   hasIvdForm,
   idsForForm,
   isTabooGlyph,
@@ -23,6 +24,13 @@ const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json')
 describe('taboo-character reference dataset and helpers', () => {
   test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
     const sourceIds = new Set(DATA.sources.map(s => s.id))
+    for (const src of DATA.sources) {
+      expect(src.work.length).toBeGreaterThan(0)
+      expect(src.workEn.length).toBeGreaterThan(0)
+      expect(Boolean(src.author || src.dynasty)).toBe(true)
+      expect(formatTabooSource(src, false)).toContain(src.work)
+      expect(formatTabooSource(src, true)).toContain(src.workEn)
+    }
     const ids = new Set()
     expect(DATA.entries.length).toBeGreaterThanOrEqual(30)
     for (const entry of DATA.entries) {

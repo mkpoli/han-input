@@ -311,17 +311,54 @@
 
   <section class="sources-box" aria-label={t('taboo.sourcesTitle')}>
     <h2 class="ui-label">{t('taboo.sourcesTitle')}</h2>
-    <ul>
-      {#each dataset.sources as src (src.id)}
-        <li>
-          {#if src.url}
-            <a href={src.url} target="_blank" rel="noopener noreferrer">{isEnglish ? src.titleEn : src.title}</a>
-          {:else}
-            {isEnglish ? src.titleEn : src.title}
-          {/if}
-        </li>
-      {/each}
-    </ul>
+    <div class="table-wrap sources-table-wrap">
+      <table
+        class="sources-table"
+        style:--label-2={`"${t('taboo.srcCol.work')}"`}
+        style:--label-3={`"${t('taboo.srcCol.edition')}"`}
+        style:--label-4={`"${t('taboo.srcCol.year')}"`}
+        style:--label-5={`"${t('taboo.srcCol.link')}"`}
+      >
+        <thead>
+          <tr>
+            <th scope="col">{t('taboo.srcCol.author')}</th>
+            <th scope="col">{t('taboo.srcCol.work')}</th>
+            <th scope="col">{t('taboo.srcCol.edition')}</th>
+            <th scope="col">{t('taboo.srcCol.year')}</th>
+            <th scope="col">{t('taboo.srcCol.link')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each dataset.sources as src (src.id)}
+            {@const creator = isEnglish
+              ? [src.authorEn ?? src.author, src.dynastyEn ? `(${src.dynastyEn})` : ''].filter(Boolean).join(' ')
+              : [src.dynasty, src.author].filter(Boolean).join('・')}
+            {@const workTitle = isEnglish ? src.workEn : src.work}
+            {@const pubEd = isEnglish
+              ? [src.publisherEn ?? src.publisher, src.editionEn ?? src.edition].filter(Boolean).join('; ')
+              : [src.publisher, src.edition].filter(Boolean).join('；')}
+            <tr>
+              <th scope="row" class="src-author">{creator || '—'}</th>
+              <td class="src-work">
+                <span lang={isEnglish ? 'en' : 'zh-Hant'}>{workTitle}</span>
+                {#if src.pages}
+                  <span class="src-pages ui-mono">{src.pages}</span>
+                {/if}
+              </td>
+              <td class="src-edition">{pubEd || '—'}</td>
+              <td class="src-year ui-mono">{src.year ?? '—'}</td>
+              <td class="src-link-col">
+                {#if src.url}
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">{t('taboo.viewScan')}</a>
+                {:else}
+                  —
+                {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
   </section>
 
   {#if editing}
@@ -697,18 +734,38 @@
 
   .sources-box {
     display: grid;
-    gap: 6px;
+    gap: 8px;
     padding-top: var(--ui-space-xs);
   }
   .sources-box h2 {
     margin: 0;
   }
-  .sources-box ul {
-    margin: 0;
-    padding-inline-start: 18px;
-    display: grid;
-    gap: 4px;
+  .sources-table {
     font-size: var(--ui-text-xs);
+  }
+  .sources-table tbody tr {
+    cursor: default;
+  }
+  .sources-table tbody th.src-author {
+    font-weight: 500;
+    color: var(--ui-color-ink);
+    white-space: nowrap;
+  }
+  .sources-table .src-work {
+    font-weight: 500;
+    color: var(--ui-color-ink);
+  }
+  .sources-table .src-pages {
+    margin-inline-start: 6px;
+    font-size: 0.72rem;
+    color: var(--ui-color-ink-muted);
+  }
+  .sources-table .src-edition {
+    color: var(--ui-color-ink-muted);
+  }
+  .sources-table .src-year,
+  .sources-table .src-link-col {
+    white-space: nowrap;
     color: var(--ui-color-ink-muted);
   }
   .sources-box a {
