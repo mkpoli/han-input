@@ -4,7 +4,7 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_DYNASTIES, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
+  import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
   /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
@@ -37,6 +37,7 @@
   let omissionEn = $state(entry?.omissionEn ?? '')
   let relatedText = $state((entry?.related ?? []).join(' '))
   let source = $state(entry?.citation ?? '')
+  let evidence = $state(/** @type {import('../../src/taboo.js').TabooEvidenceTier | ''} */ (entry?.evidence ?? ''))
   let currentBase = $state(base)
 
   const recordId = $derived(entry ? 'taboo-' + entry.id : '')
@@ -100,6 +101,7 @@
           char: cleanChar,
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
+          ...(evidence ? { evidence } : {}),
           dynasty,
           ruler: ruler.trim(),
           rulerEn: rulerEn.trim(),
@@ -197,6 +199,15 @@
     <label>
       <span>{t('taboo.omissionEnLabel')}</span>
       <textarea readonly={busy} class="ui-textarea" rows="2" maxlength="500" bind:value={omissionEn}></textarea>
+    </label>
+    <label>
+      <span>{t('taboo.evidenceLabel')}</span>
+      <select disabled={busy} class="ui-select" bind:value={evidence}>
+        <option value="">—</option>
+        {#each TABOO_EVIDENCE_TIERS as tier (tier)}
+          <option value={tier}>{t(`taboo.evidence.${tier}`)}</option>
+        {/each}
+      </select>
     </label>
     <label>
       <span>{t('taboo.col.source')} *</span>
