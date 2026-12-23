@@ -68,6 +68,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
     expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual([
       'song-xuan',
+      'song-xuan-bow',
+      'song-xuan-gun',
       'qing-xuan',
       'qing-xuan-fire',
       'qing-xuan-bow',
@@ -205,6 +207,23 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'tang-hu-zan')?.ids).toBe('⿱⿰㇯虎乚㇯虎乚貝')
     expect(filterTabooEntries(DATA.entries, { query: 'U+25B9F' }).map(e => e.id)).toEqual(['song-25b9f'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+25FAC' }).map(e => e.id)).toEqual(['qing-25fac'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+22693' }).map(e => e.id)).toEqual(['tang-min-min'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2447B' }).map(e => e.id)).toEqual(['qing-ye-variant'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2A42A' }).map(e => e.id)).toEqual(['tang-dan-dan'])
+    const songZheng = DATA.entries.find(e => e.id === 'song-zhen-zheng')
+    expect(songZheng?.char).toBe('徵')
+    expect(songZheng?.ids).toBe('㇯徵乀')
+    expect(songZheng?.sourceId).toBe('irg-n3010r')
+    expect(songZheng?.citation).toContain('《論衡校釋》p. 1298')
+    expect(songZheng?.citation).not.toContain('郝懿行')
+    expect(DATA.entries.find(e => e.id === 'song-shen')?.ids).toBe('⿰忄㇯眞丶')
+    expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
+    expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
+    expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
+    expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
+    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('㇯讓乀')
+    expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
+    expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
     const wang2009 = DATA.sources.find(s => s.id === 'wang-2009')
     const dou2013 = DATA.sources.find(s => s.id === 'dou-2013')
