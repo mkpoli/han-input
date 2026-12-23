@@ -7,6 +7,7 @@
   import {
     KANGXI_RADICALS,
     SPLIT_RADICALS,
+    formatRadicalQuery,
     groupByResidualStrokes,
     hasSplitRadicals,
     parseRadicalQuery,
@@ -31,20 +32,37 @@
   const parsed = $derived(parseRadicalQuery(route.q))
   const chosen = $derived(parsed.radical)
   const activeSplit = $derived(parsed.split)
+  const activeFilter = $derived(parsed.filter)
   const activeSplits = $derived(splitsForRadical(chosen))
+
+  /** @param {string} part */
+  function ensurePart(part) {
+    if (!part || part in partSets || inflight.has(part)) return
+    inflight.add(part)
+    findPart(part)
+      .then(chars => { partSets = { ...partSets, [part]: new Set(chars) } })
+      .catch(() => { partSets = { ...partSets, [part]: new Set() } })
+      .finally(() => { inflight.delete(part) })
+  }
 
   $effect(() => {
     for (const entry of activeSplits) {
-      for (const part of entry.parts) {
-        if (part in partSets || inflight.has(part)) continue
-        inflight.add(part)
-        findPart(part)
-          .then(chars => { partSets = { ...partSets, [part]: new Set(chars) } })
-          .catch(() => { partSets = { ...partSets, [part]: new Set() } })
-          .finally(() => { inflight.delete(part) })
-      }
+      for (const part of entry.parts) ensurePart(part)
     }
+    if (activeFilter) ensurePart(activeFilter)
   })
+
+  /** @param {string} value */
+  function updateFilter(value) {
+    const next = formatRadicalQuery({
+      radical: chosen,
+      split: activeSplit,
+      remainder: parsed.remainder,
+      allRadicals: parsed.allRadicals,
+      filter: value,
+    })
+    setQuery(next)
+  }
 
   /** @param {import('../../src/radicals.js').SplitRadical} entry */
   function memberSetOf(entry) {
@@ -114,18 +132,22 @@
     return count
   })
 
+  const filterReady = $derived(!activeFilter || activeFilter in partSets)
+  const filterSet = $derived(activeFilter ? (partSets[activeFilter] ?? null) : null)
+
   const groups = $derived.by(() => {
-    if (!chosen) return []
+    if (!chosen || !filterReady) return []
+    const filterOpts = activeFilter ? { filterGlyph: activeFilter, filterSet } : {}
     if (activeSplit) {
       const memberSet = memberSetOf(activeSplit)
       if (!memberSet) return []
-      return groupByResidualStrokes(rows, chosen, { split: activeSplit, memberSet, allRadicals: parsed.allRadicals })
+      return groupByResidualStrokes(rows, chosen, { split: activeSplit, memberSet, allRadicals: parsed.allRadicals, ...filterOpts })
     }
     if (parsed.remainder) {
       if (!excludeSet) return []
-      return groupByResidualStrokes(rows, chosen, { excludeSet })
+      return groupByResidualStrokes(rows, chosen, { excludeSet, ...filterOpts })
     }
-    return groupByResidualStrokes(rows, chosen)
+    return groupByResidualStrokes(rows, chosen, filterOpts)
   })
 
   const activeAllRadicalCount = $derived.by(() => {
@@ -261,7 +283,7 @@
             type="button"
             class="ui-chip"
             aria-pressed={!parsed.allRadicals}
-            onclick={() => setQuery(activeSplit.id, { push: true })}
+            onclick={() => setQuery(formatRadicalQuery({ radical: chosen, split: activeSplit, filter: activeFilter }), { push: true })}
           >
             {t('radicals.fromParent', { parent: parentGlyph })}
             {#if splitCounts.has(activeSplit.id)}<span class="ui-count">{splitCounts.get(activeSplit.id)}</span>{/if}
@@ -270,7 +292,7 @@
             type="button"
             class="ui-chip"
             aria-pressed={parsed.allRadicals}
-            onclick={() => setQuery(`${activeSplit.id}:all`, { push: true })}
+            onclick={() => setQuery(formatRadicalQuery({ radical: chosen, split: activeSplit, allRadicals: true, filter: activeFilter }), { push: true })}
           >
             {t('radicals.allRadicals')}
             {#if activeAllRadicalCount !== null}<span class="ui-count">{activeAllRadicalCount}</span>{/if}
@@ -289,7 +311,31 @@
       {:else if totalShown > 0}
         <span class="ui-count">{totalShown}</span>
       {/if}
+      <div class="filter-box">
+        <input
+          class="ui-input filter-input ui-script"
+          type="search"
+          lang="und-Hani"
+          value={activeFilter}
+          placeholder={t('radicals.filterPlaceholder')}
+          aria-label={t('radicals.filterPlaceholder')}
+          oninput={event => updateFilter(event.currentTarget.value)}
+        />
+        {#if activeFilter}
+          {#if activeSplit?.kind === 'compound'}<span class="ui-count">{totalShown}</span>{/if}
+          <button
+            type="button"
+            class="ui-chip filter-clear"
+            aria-label={t('radicals.clearFilter')}
+            onclick={() => updateFilter('')}
+          >×</button>
+        {/if}
+      </div>
     </div>
+  {/if}
+
+  {#if chosen && activeFilter && filterReady && !groups.length}
+    <p class="empty-note">{t('radicals.none')}</p>
   {/if}
 
   {#each groups as [rest, chars] (rest)}
@@ -318,6 +364,10 @@
   .sub-row{margin-block-start:var(--ui-space-lg)}
   .active-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-lg)}
   .scope-row{margin:0}
+  .filter-box{display:flex;align-items:center;gap:var(--ui-space-xs);margin-inline-start:auto}
+  .filter-input{inline-size:11rem;min-block-size:2rem;padding-block:0.2rem;font-size:var(--ui-text-sm)}
+  .filter-clear{min-inline-size:1.75rem;padding-inline:0.45rem}
+  .empty-note{margin-block-start:var(--ui-space-md);color:var(--ui-color-muted);font-size:var(--ui-text-sm)}
   .active-glyph{font-size:28px;line-height:1}
   .active-meta{color:var(--ui-color-muted);font-size:var(--ui-text-sm)}
 </style>
