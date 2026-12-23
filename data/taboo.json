@@ -155,7 +155,7 @@
       ],
       "formIds": {
         "卋": "⿱十廿",
-        "𠃒": "㇯世一"
+        "𠃒": "⿻㇄十"
       },
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
@@ -163,16 +163,15 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "省中豎改作「卋」，或省末橫作「𠃒」",
-      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or final stroke as 𠃒 (U+200D2)",
+      "omissionZh": "省中豎改作「卋」，或減筆作「𠃒」（⿻㇄十）",
+      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or writes reduced form 𠃒 (U+200D2, ⿻㇄十)",
       "related": [
         "葉",
         "泄",
         "枻"
       ],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。",
-      "ids": "㇯世一"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。"
     },
     {
       "id": "tang-min",
@@ -495,13 +494,13 @@
       "id": "song-shu-shu",
       "char": "戍",
       "tabooForm": "𭚠",
-      "ids": "㇯戍丶",
+      "ids": "㇯戍㇒",
       "dynasty": "song",
       "ruler": "宋英宗趙曙（嫌名）",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫作「𭚠」",
-      "omissionEn": "Omits the final dot stroke, encoded as 𭚠 (U+2D6A0)",
+      "omissionZh": "缺內部「丿」筆作「𭚠」",
+      "omissionEn": "Omits the inner left-falling stroke 丿 (㇯戍㇒ / ⿵⿰丿弋丶), encoded as 𭚠 (U+2D6A0)",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #17（2026）引《論衡校釋》p. 1298：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
@@ -1067,13 +1066,13 @@
       "id": "goryeo-wu-omit",
       "char": "武",
       "tabooForm": "㱐",
-      "ids": "㇯武丶",
+      "ids": "㇯武㇂",
       "dynasty": "goryeo",
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫作「㱐」",
-      "omissionEn": "Omits the final dot stroke, encoded as 㱐 (U+3C50)",
+      "omissionZh": "缺斜鉤「㇂」作「㱐」",
+      "omissionEn": "Omits the diagonal hook ㇂ (㇯武㇂ / ⿱⿰一丶正), encoded as 㱐 (U+3C50)",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #1（2026）引《順菴集》卷十二 p. 34：高麗惠宗王武諱，「武」缺末筆作「㱐」（U+3C50）。"
