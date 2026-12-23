@@ -50,6 +50,12 @@
       "url": "https://unicode.org/irg/docs/n3010r-EvidenceTabooIdeographs.pdf"
     },
     {
+      "id": "irg-n2958",
+      "title": "IRG N2958《G-Source Glyph Issues》（pp. 3–4：U+25B9F、U+25FAC 避諱形歸正案）",
+      "titleEn": "IRG N2958: G-Source Glyph Issues (pp. 3–4, U+25B9F and U+25FAC taboo-form normalization)",
+      "url": "https://unicode.org/irg/docs/n2958-GSourceGlyphIssues.pdf"
+    },
+    {
       "id": "irg-taboo-misc",
       "title": "Unicode IRG「Taboo Ideographs」",
       "titleEn": "Unicode IRG Taboo Ideographs",
@@ -412,6 +418,24 @@
       "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（匡作㇯㇯匡一一）。"
     },
     {
+      "id": "song-25b9f",
+      "char": "筐",
+      "tabooForm": "𥮟",
+      "ids": "⿱𥫗⿸厂㞷",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "正形「⿱𥫗匩」（筐異體，未編碼）省「匚」底橫作「𥮟」（U+25B9F 的 G 源 GKX-0889.11 為缺筆避諱形；IRG N2958 pp. 3–4 建議歸回正形）",
+      "omissionEn": "Taboo form of unencoded normal glyph ⿱𥫗匩 (variant of 筐), omitting the bottom stroke of 匚; G-source GKX-0889.11 at U+25B9F is the taboo form and IRG N2958 pp. 3–4 proposes normalizing it to the normal form",
+      "related": [
+        "匡"
+      ],
+      "sourceId": "irg-n2958",
+      "citation": "IRG N2958 pp. 3–4（GKX-0889.11，附明崇禎四年《說文長箋》卷二十三 p. 19 書影）：U+25B9F（𥮟）G 源字形為缺筆避諱形，正形「⿱𥫗匩」尚未編碼，請求歸正。"
+    },
+    {
       "id": "song-yin",
       "char": "胤",
       "tabooForm": "𦙍",
@@ -766,6 +790,25 @@
       "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。",
       "witnessImg": "/taboo/ref-01.webp",
       "ids": "㇯𢆰丶"
+    },
+    {
+      "id": "qing-25fac",
+      "char": "𥾬",
+      "tabooForm": "",
+      "ids": "㇯𥾬丶",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「𢆰」缺末筆點畫（U+25FAC 的 G 源 GKX-0919.10 為缺筆避諱形 ⿰糹⿱一⿸𠃋𠃋、T 源 T5-2F59 為正形 ⿰糹𢆰；IRG N2958 pp. 3–4 建議將 G 源歸回正形）",
+      "omissionEn": "Omits the final dot stroke of right-side 𢆰 (G-source GKX-0919.10 at U+25FAC is the taboo form ⿰糹⿱一⿸𠃋𠃋 while T-source T5-2F59 is the normal form ⿰糹𢆰; IRG N2958 pp. 3–4 proposes normalizing G-source to the normal form)",
+      "related": [
+        "𢆰",
+        "玄"
+      ],
+      "sourceId": "irg-n2958",
+      "citation": "IRG N2958 pp. 3–4（《康熙字典》GKX-0919.10、《漢語大字典》v2 p. 3594 引《字彙補・糸部》）：U+25FAC（𥾬）G 源為缺筆避諱形、T 源 T5-2F59 為正形，請求將 G 源歸正。"
     },
     {
       "id": "qing-ye",
