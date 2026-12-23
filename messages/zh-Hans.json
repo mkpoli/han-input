@@ -436,6 +436,7 @@
   "variant.source.hdic": "古辞书（宋本玉篇・新撰字镜・新修玉篇）",
   "variant.source.kip-sutian": "教育部《台湾台语常用词辞典》",
   "variant.source.classical-dicts": "古典字书・韵书（康熙字典・洪武正韵・广韵・说文等）",
+  "variant.source.koryo-tripitaka": "《高丽大藏经异体字典》（李圭甲，2000）",
   "variant.source.ids-input": "IDS Input",
   "variant.source.glyph-atlas": "Glyph Atlas",
   "variant.source.cursive-glyphs": "草书字形库",
