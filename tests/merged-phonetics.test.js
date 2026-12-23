@@ -103,6 +103,8 @@ test('each editorial pair cites the request it came from', () => {
   expect(seriesHead('𡆫')).toBe('圍')
   expect(seriesHead('𤰞')).toBe('卑')
   expect(editorialSources.get('𤰞')).toMatch(/2026-12-22$/)
+  expect(seriesHead('𥝢')).toBe('利')
+  expect(editorialSources.get('𥝢')).toMatch(/2026-12-23$/)
   expect(editorialSources.get('対')).toMatch(/2026-12-19$/)
   expect(editorialSources.get('𪟽')).toMatch(/2026-12-18$/)
   expect(editorialSources.get('车')).toMatch(/Unihan 18\.0\.0 kTraditionalVariant$/)
