@@ -131,6 +131,15 @@ export function idsForForm(entry, form) {
 }
 
 /**
+ * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it.
+ * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
+ * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
+ * @param {string} form
+ * @returns {string}
+ */
+export const drawnFormIds = (entry, form) => ([...form][0] === entry.char ? idsForForm(entry, form) : '')
+
+/**
  * Return the entry-level / witness-image IDS when not already displayed on an encoded form.
  * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @returns {string}

@@ -1,7 +1,9 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import TabooEditor from '../ui/TabooEditor.svelte'
+  import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
+  import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { pageRoom } from '../lib/wiki.svelte.js'
@@ -18,6 +20,7 @@
     entriesByTabooForm,
     entryCategory,
     filterTabooEntries,
+    drawnFormIds,
     idsForForm,
     sharedFormPeers,
     witnessIds,
@@ -52,6 +55,8 @@
   let category = $state(/** @type {'all' | import('../../src/taboo.js').TabooCategory} */ ('all'))
   let dynasty = $state('all')
   let kind = $state('all')
+  /** @type {Record<string, string>} */
+  const drawings = glyphPaths
   let filter = $state(/** @type {'all' | 'encoded' | 'ivd' | 'witness'} */ ('all'))
   let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
@@ -216,13 +221,18 @@
                   <div class="form-list">
                     {#each forms as form (form)}
                       {@const fIds = idsForForm(entry, form)}
+                      {@const drawnIds = drawnFormIds(entry, form)}
                       <div class="form-item">
                         <button
                           type="button"
                           class="form-btn"
                           onclick={e => { e.stopPropagation(); open([...form][0] ?? form) }}
                         >
-                          <span class="glyph-form" lang="zh-Hant">{form}</span>
+                          {#if drawnIds}
+                            <span class="glyph-form drawn" role="img" aria-label={form}><RccGlyph ids={drawnIds} path={drawings[drawnIds] ?? ''} size="sm" /></span>
+                          {:else}
+                            <span class="glyph-form" lang="zh-Hant">{form}</span>
+                          {/if}
                           <span class="cp ui-mono">{codePointHex(form)}</span>
                           {#if entry.ivd && form === entry.tabooForm}
                             <span class="ivd-tag ui-mono">{entry.ivd}</span>
@@ -628,6 +638,10 @@
     font-family: var(--ui-font-script);
     font-size: 1.4rem;
     line-height: 1.15;
+  }
+  .glyph-form.drawn {
+    inline-size: 1.15em;
+    block-size: 1.15em;
   }
   .ivd-tag {
     font-size: 0.62rem;
