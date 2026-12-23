@@ -97,14 +97,13 @@
       {.../** @type {any} */ ({ focusgroup: 'tablist nomemory' })}
     >
       {#each TABS as tab, index (tab)}
-        {@const aliases = tab === 'all' ? undefined : MUSIC_SYSTEM_ALIASES[tab]}
         {@const count = tab === 'all' ? dataset.entries.length : (systemCounts.get(tab) ?? 0)}
         <button
           bind:this={tabRefs[tab]}
           type="button"
           role="tab"
           id={`music-tab-${tab}`}
-          title={aliases && t('music.systemAliases', { names: aliases.join('、') })}
+          title={tab !== 'all' && MUSIC_SYSTEM_ALIASES[tab] ? t(`music.systemAliases.${tab}`) : undefined}
           class="tab-btn"
           aria-selected={activeSystem === tab}
           tabindex={activeSystem === tab ? 0 : -1}

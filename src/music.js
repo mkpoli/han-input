@@ -46,7 +46,7 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'hogaku',
 ])
 
-/** Other names in use for a system: shown on its tab and matched by search. @type {Partial<Record<MusicSystem, readonly string[]>>} */
+/** Other names matched by search; the tab shows them through `music.systemAliases.*`. @type {Partial<Record<MusicSystem, readonly string[]>>} */
 export const MUSIC_SYSTEM_ALIASES = {
   wuyin: ['宮商譜', '五音譜'],
 }

@@ -1188,7 +1188,7 @@
   "music.system.jianzi": "감자보",
   "music.system.suzipu": "속자보",
   "music.system.wuyin": "궁상자보",
-  "music.systemAliases": "다른 이름: {names}",
+  "music.systemAliases.wuyin": "다른 이름: 궁상보(宮商譜), 오음보(五音譜)",
   "music.system.lulu": "율려·정간보",
   "music.system.hogaku": "일본 방악보",
   "music.subsystem.all": "전체",
