@@ -65,7 +65,7 @@
 
   let dynasty = $state('all')
   let kind = $state('all')
-  let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
+  let filter = $state(/** @type {'all' | 'encoded' | 'ivd' | 'witness'} */ ('all'))
   let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
   const query = $derived(route.page === 'taboo' ? route.q : '')
@@ -130,6 +130,7 @@
       >
         <option value="all">{t('taboo.filter.all')}</option>
         <option value="encoded">{t('taboo.filter.encoded')}</option>
+        <option value="ivd">{t('taboo.filter.ivd')}</option>
         <option value="witness">{t('taboo.filter.witness')}</option>
       </select>
     </div>
@@ -237,7 +238,7 @@
                     {/each}
                   </div>
                 {:else if !entry.witnessImg}
-                  <span class="unencoded-tag">{t('taboo.unencoded')}</span>
+                  <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
                 {/if}
                 {#if !entry.witnessImg && wIds}
                   <a
@@ -458,6 +459,7 @@
     gap: 2px;
   }
   .glyph-main {
+    font-family: var(--ui-font-script);
     font-size: 1.55rem;
     line-height: 1.15;
     font-weight: 600;
@@ -571,6 +573,7 @@
     border-color: var(--ui-color-accent);
   }
   .glyph-form {
+    font-family: var(--ui-font-script);
     font-size: 1.4rem;
     line-height: 1.15;
   }
@@ -584,6 +587,7 @@
   }
   .ids-chip {
     display: inline-block;
+    font-family: var(--ui-font-script);
     font-size: 0.78rem;
     line-height: 1.25;
     padding: 1px 6px;
