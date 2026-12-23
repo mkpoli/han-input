@@ -687,6 +687,7 @@
   "taboo.filterLabel": "字形種別で絞り込み",
   "taboo.filter.all": "すべて",
   "taboo.filter.encoded": "Unicode字形あり",
+  "taboo.filter.ivd": "IVDシーケンスあり",
   "taboo.filter.witness": "原刻書影あり",
   "taboo.col.char": "本字",
   "taboo.col.form": "避諱字形",

@@ -10,6 +10,7 @@ import {
   countByKind,
   entriesByTabooForm,
   filterTabooEntries,
+  hasIvdForm,
   idsForForm,
   isTabooGlyph,
   sharedFormPeers,
@@ -79,6 +80,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds).toContain('tang-shi')
     expect(witnessIds.length).toBeGreaterThanOrEqual(70)
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
+    const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
+    expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd', 'qing-xuan-221b0-ivd'])
+    expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
+    expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
+    expect(hasIvdForm({ tabooForm: '' })).toBe(false)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
 

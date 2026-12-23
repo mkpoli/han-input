@@ -65,7 +65,7 @@
 
   let dynasty = $state('all')
   let kind = $state('all')
-  let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
+  let filter = $state(/** @type {'all' | 'encoded' | 'ivd' | 'witness'} */ ('all'))
   let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
   const query = $derived(route.page === 'taboo' ? route.q : '')
@@ -130,6 +130,7 @@
       >
         <option value="all">{t('taboo.filter.all')}</option>
         <option value="encoded">{t('taboo.filter.encoded')}</option>
+        <option value="ivd">{t('taboo.filter.ivd')}</option>
         <option value="witness">{t('taboo.filter.witness')}</option>
       </select>
     </div>
