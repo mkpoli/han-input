@@ -19,6 +19,7 @@ import {
   idsForForm,
   isTabooGlyph,
   sharedFormPeers,
+  unencodedIds,
   witnessIds,
 } from '../src/taboo.js'
 import { content } from '../worker/wiki.js'
@@ -27,10 +28,13 @@ import glyphPaths from '../app/lib/taboo-glyphs.json' with { type: 'json' }
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
 describe('taboo-character reference dataset and helpers', () => {
-  test('stores a drawing for every taboo form unified with its regular character', () => {
+  test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
-    expect(Object.keys(glyphPaths).sort()).toEqual([...new Set(unified)].sort())
+    // The composer cannot take these strokes away cleanly.
+    const undrawn = ['㇯徵乀', '㇯讓乀', '⿰忄㇯眞丶']
+    const unencoded = DATA.entries.map(unencodedIds).filter(ids => ids && !undrawn.includes(ids))
+    expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
     for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')

@@ -1,9 +1,9 @@
 // Run with bun scripts/build_taboo_glyphs.mjs after changing data/taboo.json or bumping han-compose.
-// Stores serif drawings of the taboo forms that share a code point with their regular character.
+// Stores serif drawings of the taboo forms that share a code point with their regular character or have none.
 import { writeFile } from 'node:fs/promises'
 import data from '../data/taboo.json' with { type: 'json' }
 import { composeGlyph } from '../app/lib/compose.js'
-import { allTabooForms, drawnFormIds } from '../src/taboo.js'
+import { allTabooForms, drawnFormIds, unencodedIds } from '../src/taboo.js'
 
 // The composer sets ⿸𠃋𠃋 as two parallel strokes and cuts ㇯ unevenly. These forms are drawn from a
 // character that differs only by a dot, which is the outline at the given index.
@@ -50,6 +50,13 @@ for (const ids of wanted) {
   const drawing = await composeGlyph(edit?.from ?? ids, { timeoutMs: 120_000 })
   if (!drawing?.d || drawing.cut) throw new Error(`Expected a single path for ${ids}`)
   paths[ids] = edit ? withoutDot(drawing.d, edit.dot) : drawing.d
+}
+// A cut leaves broken strokes, so an unencoded form that needs one keeps its IDS alone.
+for (const ids of new Set(entries.map(unencodedIds).filter(Boolean))) {
+  const drawing = await composeGlyph(ids, { timeoutMs: 120_000 })
+  if (!drawing?.d) throw new Error(`Expected a drawing for ${ids}`)
+  if (drawing.cut) console.log(`left undrawn: ${ids}`)
+  else paths[ids] = drawing.d
 }
 const sorted = Object.fromEntries(Object.entries(paths).sort(([a], [b]) => (a < b ? -1 : 1)))
 await writeFile(new URL('../app/lib/taboo-glyphs.json', import.meta.url), JSON.stringify(sorted, null, 2) + '\n')

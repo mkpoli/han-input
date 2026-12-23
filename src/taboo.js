@@ -148,6 +148,13 @@ export const drawnFormIds = (entry, form) =>
   [...form][0] === entry.char || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
 
 /**
+ * Return the IDS of a taboo form that has neither a code point nor a witness image.
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'witnessImg'>} entry
+ * @returns {string}
+ */
+export const unencodedIds = entry => (allTabooForms(entry).length || entry.witnessImg ? '' : (entry.ids ?? ''))
+
+/**
  * Return the entry-level / witness-image IDS when not already displayed on an encoded form.
  * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @returns {string}
