@@ -1168,7 +1168,7 @@
       "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Song Shizu",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-221b0-ivd",
@@ -2951,7 +2951,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-bow",
@@ -2972,7 +2972,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-eye",
@@ -2993,7 +2993,115 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+    },
+    {
+      "id": "qing-xuan-horse",
+      "char": "䮄",
+      "tabooForm": "",
+      "ids": "⿰馬𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰馬𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰馬𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-boat",
+      "char": "舷",
+      "tabooForm": "",
+      "ids": "⿰舟𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰舟𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰舟𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-ill",
+      "char": "痃",
+      "tabooForm": "",
+      "ids": "⿸疒𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "內部「玄」缺末點作「𤣥」（⿸疒𤣥）",
+      "omissionEn": "Omits the final dot of the inner 玄 component (⿸疒𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-water",
+      "char": "泫",
+      "tabooForm": "",
+      "ids": "⿰氵𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰氵𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰氵𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-metal",
+      "char": "鉉",
+      "tabooForm": "",
+      "ids": "⿰釒𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰釒𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰釒𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-go",
+      "char": "衒",
+      "tabooForm": "",
+      "ids": "⿴行𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "中間「玄」缺末點作「𤣥」（⿴行𤣥）",
+      "omissionEn": "Omits the final dot of the middle 玄 component (⿴行𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
     },
     {
       "id": "five-dynasties-cha",
