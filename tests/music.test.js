@@ -34,7 +34,7 @@ describe('music notation dataset', () => {
     }
   })
 
-  test('covers all five notation systems and every declared subsystem', () => {
+  test('covers every notation system and every declared subsystem', () => {
     const counts = countBySystem(dataset.entries)
     for (const system of MUSIC_SYSTEMS) {
       expect(counts.get(system) ?? 0, `empty system ${system}`).toBeGreaterThan(0)
@@ -45,11 +45,52 @@ describe('music notation dataset', () => {
     }
   })
 
-  test('formats BMP and CJK Ext-A code points accurately', () => {
+  test('formats BMP, CJK Ext-A, and CJK Ext-J code points accurately', () => {
     expect(codePointHex('潢')).toBe('U+6F62')
     expect(codePointHex('㣴')).toBe('U+38F4')
     expect(codePointHex('凢')).toBe('U+51E2')
+    expect(codePointHex('𲐐')).toBe('U+32410')
+    expect(codePointHex('𲐓')).toBe('U+32413')
     expect(codePointHex('')).toBe('')
+  })
+
+  test('records the 23 Nanguan signs of Yang 2015 fig. 1 in pitch order', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+    expect(signs.map(e => e.char ?? e.ids)).toEqual([
+      '⿱艹工', '𦬩', '⿰乂𦬩', '⿰貝⿻日乚', '⿻日乚', '下', '⿰貝乂',
+      '乂', '⿰方乂', '工', '六', '⿱罒六', '⿰貝士', '士', '一', '⿺毛一', '𪜧',
+      '⿱罒𪜧', '仜', '𠆾', '仕', '𫢅', '⿰彳乂',
+    ])
+    expect(signs.find(e => e.char === '乂')?.pitch).toBe('1 (do)')
+    expect(filterMusicEntries(dataset.entries, { system: 'gongche', query: '乂' })).toEqual([])
+  })
+
+  test('records attested five-tone signs and Tianwenge Qinpu Ext-J ligatures', () => {
+    const core = filterMusicEntries(dataset.entries, { system: 'wuyin', subsystem: 'five-tones' })
+    expect(core.map(e => e.char).join('')).toBe('宮商角徵羽')
+
+    const biangong = dataset.entries.find(e => e.id === 'wy-biangong')
+    expect(biangong?.char).toBe('𲐐')
+    expect(codePointHex(biangong?.char)).toBe('U+32410')
+    expect(biangong?.ids).toBe('⿱亠宮')
+
+    const bianzhi = dataset.entries.find(e => e.id === 'wy-bianzhi')
+    expect(bianzhi?.char).toBe('𲐓')
+    expect(codePointHex(bianzhi?.char)).toBe('U+32413')
+    expect(bianzhi?.ids).toBe('⿱亠徵')
+
+    const ligatures = filterMusicEntries(dataset.entries, { system: 'wuyin', subsystem: 'bianyin' })
+      .filter(e => e.ids)
+      .map(e => [e.char, e.ids, e.pitch])
+    expect(ligatures).toEqual([
+      ['𲐐', '⿱亠宮', '7 (ti)'],
+      ['𲐓', '⿱亠徵', '♯4 (fi)'],
+      ['滳', '⿰氵商', '♯2 (ri)'],
+      ['𱦨', '⿰氵角', '4 (fa)'],
+      ['瀓', '⿰氵徵', '♯5 (si)'],
+      ['𣴆', '⿰氵羽', '♯6 (li)'],
+    ])
+    expect(filterMusicEntries(dataset.entries, { system: 'wuyin' })).toHaveLength(16)
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
@@ -75,5 +116,8 @@ describe('music notation dataset', () => {
 
     const byIds = filterMusicEntries(dataset.entries, { system: 'jianzi', query: '艹勹七' })
     expect(byIds.some(e => e.id === 'jz-cmp-sangou7')).toBe(true)
+
+    const byExtJ = filterMusicEntries(dataset.entries, { system: 'wuyin', query: 'U+32410' })
+    expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
   })
 })
