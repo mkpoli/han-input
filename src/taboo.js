@@ -2,7 +2,7 @@
 
 /**
  * @typedef {'jin' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
- * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution'} TabooKind
+ * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
  * @typedef {'kaishu' | 'lishu' | 'zhuanshu'} TabooScript
  *
@@ -46,6 +46,7 @@ export const TABOO_KINDS = /** @type {const} */ ([
   'component-omission',
   'component-substitution',
   'substitution',
+  'blank',
 ])
 export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])

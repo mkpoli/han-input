@@ -108,7 +108,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '旦', '徵'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '旦', '徵'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+20009' }).map(e => e.id)).toEqual(['sage-qiu-omit'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
@@ -120,7 +120,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'qing-xuan-seal')?.script).toBe('zhuanshu')
     const chun = DATA.entries.find(e => e.id === 'qing-chun')
     expect(chun?.kind).toBe('component-substitution')
-    const validKinds = new Set(['stroke-omission', 'component-omission', 'component-substitution', 'substitution'])
+    const validKinds = new Set(TABOO_KINDS)
     expect(DATA.entries.every(e => validKinds.has(e.kind))).toBe(true)
 
     const byForm = entriesByTabooForm(DATA.entries)
@@ -210,6 +210,26 @@ describe('taboo-character reference dataset and helpers', () => {
     const ye = DATA.entries.find(e => e.id === 'qing-ye')
     expect(idsForForm(ye, '𤍞')).toBe('㇯燁丨')
     expect(witnessIds(ye)).toBe('㇯𤍞艹')
+
+    // Split entries keep stroke-omission, substitution, and blank-space methods separate
+    const qingLi = DATA.entries.find(e => e.id === 'qing-li')
+    const qingLiOmit = DATA.entries.find(e => e.id === 'qing-li-omit')
+    expect(qingLi?.kind).toBe('substitution')
+    expect(qingLi?.witnessImg).toBeUndefined()
+    expect(qingLiOmit?.kind).toBe('stroke-omission')
+    expect(qingLiOmit?.witnessImg).toBe('/taboo/ref-08.webp')
+
+    const qiuOmit = DATA.entries.find(e => e.id === 'sage-qiu-omit')
+    const qiuRef = DATA.entries.find(e => e.id === 'sage-qiu-ref')
+    expect(qiuOmit?.witnessImg).toBeUndefined()
+    expect(qiuOmit?.ids).toBe('㇯丘丨')
+    expect(qiuOmit?.omissionZh).not.toContain('宋金刻本')
+    expect(qiuRef?.witnessImg).toBe('/taboo/ref-09.webp')
+    expect(qiuRef?.ids).toBe('㇯丘一')
+
+    expect(DATA.entries.find(e => e.id === 'vietnam-cheng-blank')?.kind).toBe('blank')
+    const mixedRe = /缺[筆畫].*(改[字形避用]|空字|代字|易字)|改[字形作].*缺[筆畫]/
+    expect(DATA.entries.filter(e => mixedRe.test(e.omissionZh))).toEqual([])
 
     // Every multi-form entry with IDS has explicit per-form mappings
     for (const entry of DATA.entries) {

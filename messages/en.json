@@ -699,6 +699,7 @@
   "taboo.kind.component-omission": "Component omission",
   "taboo.kind.component-substitution": "Component substitution",
   "taboo.kind.substitution": "Substitution",
+  "taboo.kind.blank": "Blank space",
   "taboo.sharedWith": "Also used for:",
   "taboo.addEntry": "Add entry",
   "taboo.editEntry": "Edit taboo entry",
