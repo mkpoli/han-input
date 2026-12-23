@@ -34,6 +34,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(chars('song')).toBe('敦泓紭驚勾溝朓㬎叡眘佶佶')
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
+    // Song entries from other works whose altered form is taken from the register
+    const forms = { 'song-jiong': '㇯炅乀', 'song-zhen': '㇯禎丶', 'song-xu': '㇯頊丶', 'song-dun': '㇯惇一', 'song-kuo': '㇯擴丶', 'song-shu': '', 'song-xu-zhezong': '', 'song-gou': '' }
+    for (const [id, ids] of Object.entries(forms)) {
+      const entry = DATA.entries.find(e => e.id === id)
+      expect(entry.ids ?? '').toBe(ids)
+      expect(entry.citation).toContain('《歷代諱字譜》')
+      expect(existsSync(join(import.meta.dir, '../app/public', entry.witnessImg))).toBe(true)
+    }
     // A form that cannot be described by an IDS is shown by its printed image
     for (const e of zhang) {
       if (!e.tabooForm && !e.ids) expect(e.witnessImg).toBeTruthy()

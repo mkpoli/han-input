@@ -855,11 +855,13 @@
       "ruler": "宋太宗趙炅",
       "rulerEn": "Zhao Jiong (Emperor Taizong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆（下部「火」省筆）",
-      "omissionEn": "Omits the final stroke of the bottom 火",
+      "omissionZh": "缺末筆，即下部「火」之捺（㇯炅乀）",
+      "omissionEn": "Omits the final stroke, the 乀 of 火 (㇯炅乀)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 55。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 55。又張惟驤《歷代諱字譜》（自序1928）卷上葉27上「炅」：「宋太宗名炅，缺筆作〔㇯炅乀〕」，書影取自卷下葉32上。",
+      "ids": "㇯炅乀",
+      "witnessImg": "/taboo/zhang-1928-song-jiong.webp"
     },
     {
       "id": "song-heng",
@@ -886,15 +888,17 @@
       "ruler": "宋仁宗趙禎",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；嫌名「貞」「楨」「徵」同例",
-      "omissionEn": "Stroke-omitted; extends to homophones/near-homophones 貞, 楨, 徵",
+      "omissionZh": "缺末筆之點（㇯禎丶）；嫌名「貞」「楨」「徵」同例",
+      "omissionEn": "Omits the final dot (㇯禎丶); extends to homophones/near-homophones 貞, 楨, 徵",
       "related": [
         "貞",
         "楨",
         "徵"
       ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」；又張惟驤《歷代諱字譜》（自序1928）卷下葉11下「〔㇯禎丶〕」：「宋仁宗名禎，缺筆作〔㇯禎丶〕」。",
+      "ids": "㇯禎丶",
+      "witnessImg": "/taboo/zhang-1928-song-zhen.webp"
     },
     {
       "id": "song-zhen-variant",
@@ -956,8 +960,8 @@
       "ruler": "宋英宗趙曙",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；嫌名「署」「樹」「豎」「戍」同例",
-      "omissionEn": "Stroke-omitted; extends to 署, 樹, 豎, 戍",
+      "omissionZh": "缺筆（字形見書影）；嫌名「署」「樹」「豎」「戍」同例",
+      "omissionEn": "Written with strokes missing (see the witness image); extends to 署, 樹, 豎, 戍",
       "related": [
         "署",
         "樹",
@@ -965,7 +969,8 @@
         "戍"
       ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉34上「曙」：「宋英宗名曙，缺筆作〔字形見書影〕」。",
+      "witnessImg": "/taboo/zhang-1928-song-shu.webp"
     },
     {
       "id": "song-shu-shu",
@@ -1006,11 +1011,13 @@
       "ruler": "宋神宗趙頊",
       "rulerEn": "Zhao Xu (Emperor Shenzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱",
-      "omissionEn": "Stroke-omitted",
+      "omissionZh": "缺末筆之點（㇯頊丶）",
+      "omissionEn": "Omits the final dot (㇯頊丶)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112。又張惟驤《歷代諱字譜》（自序1928）卷上葉44上「頊」：「宋神宗名頊，缺筆作〔㇯頊丶〕」。",
+      "ids": "㇯頊丶",
+      "witnessImg": "/taboo/zhang-1928-song-xu.webp"
     },
     {
       "id": "song-xu-zhezong",
@@ -1020,11 +1027,12 @@
       "ruler": "宋哲宗趙煦",
       "rulerEn": "Zhao Xu (Emperor Zhezong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱",
-      "omissionEn": "Stroke-omitted",
+      "omissionZh": "省去下部「灬」（字形見書影）",
+      "omissionEn": "Omits the 灬 at the bottom (see the witness image)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）。"
+      "citation": "卞仁海《中國避諱學史》（2017）。又張惟驤《歷代諱字譜》（自序1928）卷上葉23下「煦」：「宋哲宗名煦，缺筆作〔字形見書影〕」。",
+      "witnessImg": "/taboo/zhang-1928-song-xu-zhezong.webp"
     },
     {
       "id": "song-huan",
@@ -1105,15 +1113,16 @@
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；嫌名「勾」「購」「拘」同例",
-      "omissionEn": "Stroke-omitted; extends to 勾, 購, 拘",
+      "omissionZh": "缺筆（字形見書影）；嫌名「勾」「購」「拘」同例",
+      "omissionEn": "Written with strokes missing (see the witness image); extends to 勾, 購, 拘",
       "related": [
         "勾",
         "購",
         "拘"
       ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因構字連及勾、購、拘。」"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔字形見書影〕」；譜列兩形，書影為後一形。",
+      "witnessImg": "/taboo/zhang-1928-song-gou.webp"
     },
     {
       "id": "song-shen",
@@ -1140,13 +1149,15 @@
       "ruler": "宋光宗趙惇",
       "rulerEn": "Zhao Dun (Emperor Guangzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；嫌名「敦」同例",
-      "omissionEn": "Stroke-omitted; extends to near-homophone 敦",
+      "omissionZh": "缺末筆橫畫（㇯惇一）；嫌名「敦」同例",
+      "omissionEn": "Omits the final horizontal 一 (㇯惇一); extends to near-homophone 敦",
       "related": [
         "敦"
       ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：南宋光宗名惇，避嫌名「敦」缺筆。"
+      "citation": "卞仁海《中國避諱學史》（2017）：南宋光宗名惇，避嫌名「敦」缺筆。又張惟驤《歷代諱字譜》（自序1928）卷上葉5下「惇」：「宋光宗名惇，缺筆作〔㇯惇一〕」，書影取自卷下葉11上。",
+      "ids": "㇯惇一",
+      "witnessImg": "/taboo/zhang-1928-song-dun.webp"
     },
     {
       "id": "song-kuo",
@@ -1156,13 +1167,15 @@
       "ruler": "宋寧宗趙擴",
       "rulerEn": "Zhao Kuo (Emperor Ningzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；嫌名「廓」同例",
-      "omissionEn": "Stroke-omitted; extends to near-homophone 廓",
+      "omissionZh": "缺末筆之點（㇯擴丶）；嫌名「廓」同例",
+      "omissionEn": "Omits the final dot (㇯擴丶); extends to near-homophone 廓",
       "related": [
         "廓"
       ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：南宋寧宗名擴，避嫌名「廓」缺筆。"
+      "citation": "卞仁海《中國避諱學史》（2017）：南宋寧宗名擴，避嫌名「廓」缺筆。又張惟驤《歷代諱字譜》（自序1928）卷上葉45下「擴」：「宋寧宗名擴，缺筆作〔㇯擴丶〕」，書影取自卷下葉48下。",
+      "ids": "㇯擴丶",
+      "witnessImg": "/taboo/zhang-1928-song-kuo.webp"
     },
     {
       "id": "song-yun",
