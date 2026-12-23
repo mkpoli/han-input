@@ -76,6 +76,59 @@ export function findHierarchyCycle(edges, child, parent) {
   return null
 }
 
+/** Deduplicate hierarchy rules by canonical `(seriesHead(part), seriesHead(parent))`,
+ * keeping the latest decision for each pair.
+ * @param {readonly HierarchyRule[]} rules oldest first
+ * @returns {Array<{child:string, parent:string, rule:HierarchyRule}>} */
+function latestCanonicalRules(rules) {
+  /** @type {Map<string, {child:string, parent:string, rule:HierarchyRule}>} */
+  const map = new Map()
+  for (const rule of rules) {
+    const child = seriesHead(rule.part)
+    const parent = seriesHead(rule.parent)
+    if (!child || !parent || child === parent) continue
+    map.set(child + ' ' + parent, { child, parent, rule })
+  }
+  return [...map.values()]
+}
+
+/** Whether the latest community hierarchy rule explicitly unlinks `part -> parent`.
+ * @param {string | undefined} part
+ * @param {string | undefined} parent
+ * @param {readonly HierarchyRule[]} [rules] */
+export function isHierarchyUnlinked(part, parent, rules = communityRules) {
+  if (!part || !parent || !rules.length) return false
+  const child = seriesHead(part)
+  const target = seriesHead(parent)
+  if (!child || !target || child === target) return false
+  let unlinked = false
+  for (const rule of rules) {
+    if (seriesHead(rule.part) === child && seriesHead(rule.parent) === target) {
+      unlinked = !rule.link
+    }
+  }
+  return unlinked
+}
+
+/** Canonical parent phonophores explicitly linked to `part` by community hierarchy rules.
+ * @param {string | undefined} part
+ * @param {readonly HierarchyRule[]} [rules]
+ * @returns {string[]} */
+export function communityHierarchyParents(part, rules = communityRules) {
+  if (!part || !rules.length) return []
+  const child = seriesHead(part)
+  if (!child) return []
+  /** @type {Map<string, boolean>} */
+  const state = new Map()
+  for (const rule of rules) {
+    if (seriesHead(rule.part) !== child) continue
+    const parent = seriesHead(rule.parent)
+    if (!parent || parent === child) continue
+    state.set(parent, rule.link)
+  }
+  return [...state.entries()].filter(([, linked]) => linked).map(([parent]) => parent)
+}
+
 /** Apply community hierarchy rules (oldest first) onto a base hierarchy graph.
  * Unlinks run first so replacing an existing parent never trips a false cycle;
  * links that would still close a loop are set aside.
@@ -86,26 +139,20 @@ export function applyHierarchyRules(base, rules = communityRules) {
   /** @type {HierarchyGraph} */
   const edges = new Map()
   for (const [child, parents] of base) edges.set(child, new Map(parents))
-  const latest = [...new Map(rules.map(rule => [rule.part + ' ' + rule.parent, rule])).values()]
-  for (const { part, parent: rawParent, link } of latest) {
-    if (link) continue
-    const child = seriesHead(part)
-    const parent = seriesHead(rawParent)
-    if (!child || !parent) continue
+  const latest = latestCanonicalRules(rules)
+  for (const { child, parent, rule } of latest) {
+    if (rule.link) continue
     const targets = edges.get(child)
     if (!targets) continue
     targets.delete(parent)
     if (!targets.size) edges.delete(child)
   }
-  for (const { part, parent: rawParent, link, source, note } of latest) {
-    if (!link) continue
-    const child = seriesHead(part)
-    const parent = seriesHead(rawParent)
-    if (!child || !parent || child === parent) continue
+  for (const { child, parent, rule } of latest) {
+    if (!rule.link) continue
     if (findHierarchyCycle(edges, child, parent)) continue
     let targets = edges.get(child)
     if (!targets) edges.set(child, targets = new Map())
-    targets.set(parent, { inferred: false, sourceId: 'community', community: true, source, note })
+    targets.set(parent, { inferred: false, sourceId: 'community', community: true, source: rule.source, note: rule.note })
   }
   return edges
 }

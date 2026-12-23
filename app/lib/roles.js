@@ -1,6 +1,7 @@
 import { isHan } from '../../src/fold.js'
 import { explicitRoles } from '../../src/role-source.js'
 import { seriesHead } from './merged-phonetics.js'
+import { communityHierarchyParents, isHierarchyUnlinked } from './phonetic-hierarchy.js'
 import { cleanIds } from './rcc.js'
 
 // The catalogue aligns roles and optional functions with its own ordered parts.
@@ -146,9 +147,19 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
   // already in the Unicode results. The series page always counts characters.
   const mapped = byCharacter ? null : new Set(entries.filter(e => typeof e.id === 'string').map(e => e.mappedChar))
   for (const entry of entries) {
-    const parts = entry.composition?.parts
-    if (!parts || !clues.length) continue
-    const matches = clues.map(c => parts.filter(p => p.role === c.role && (
+    const baseParts = entry.composition?.parts ?? []
+    const extraParents = communityHierarchyParents(entry.mappedChar)
+    if ((!baseParts.length && !extraParents.length) || !clues.length) continue
+    const effectiveParts = extraParents.length || baseParts.some(p => p.role === 'phonetic' && isHierarchyUnlinked(entry.mappedChar, p.part))
+      ? [
+        ...baseParts.filter(p => p.role !== 'phonetic' || !isHierarchyUnlinked(entry.mappedChar, p.part)),
+        ...extraParents
+          .filter(parent => !baseParts.some(p => p.role === 'phonetic' && head('phonetic', p.part) === parent))
+          .map(parent => ({ part: parent, role: /** @type {const} */ ('phonetic'), label: 'phonetic', note: '', inferred: false })),
+      ]
+      : baseParts
+    if (!effectiveParts.length) continue
+    const matches = clues.map(c => effectiveParts.filter(p => p.role === c.role && (
       c.role === 'phonetic' && phoneticLevels?.size
         ? phoneticLevels.has(head('phonetic', p.part))
         : (!c.part || head(c.role, c.part) === head(p.role, p.part))

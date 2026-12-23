@@ -8,15 +8,16 @@
   import { formatQieyun } from '../lib/qieyun.js'
   import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
   import { DEFAULT_NOM_IPA_VARIETY, NOM_IPA_VARIETIES, nomReadingIpas } from '../../src/vietnamese-ipa.js'
-  import { followRules, mergeRules } from '../lib/merge-rules.svelte.js'
+  import { followRules, hierarchyRules, mergeRules } from '../lib/merge-rules.svelte.js'
+  import { isHan } from '../../src/fold.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
   import QieyunTip from './QieyunTip.svelte'
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, nomIpa?:import('../../src/vietnamese-ipa.js').NomIpaVariety, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, nomIpa = DEFAULT_NOM_IPA_VARIETY, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, onedit?:(draft: import('../lib/merge-rules.svelte.js').HierarchyDraft) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, nomIpa?:import('../../src/vietnamese-ipa.js').NomIpaVariety, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, onedit, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, nomIpa = DEFAULT_NOM_IPA_VARIETY, phoneticLevels, onfocuspart, onevidence } = $props()
   /** @param {string | undefined} char @param {number} max */
   const qieyunOf = (char, max) => char && qieyunKind && qieyunReadings?.size ? formatQieyun(qieyunReadings.get(char), { max, kind: qieyunKind }) : null
   const qieyunLang = $derived(qieyunKind === 'han' ? 'zh-Hant' : undefined)
@@ -85,7 +86,7 @@
   const role = $derived(clues[0].role)
   const options = /** @type {const} */ (['all','listed','inferred'])
   $effect(followRules)
-  const result = $derived((mergeRules(), roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings, phoneticLevels})))
+  const result = $derived((mergeRules(), hierarchyRules(), roleGroups(entries, clues, evidence, {comparison, traditions, byCharacter:route.page === 'series', kunReadings, phoneticLevels})))
   const size = $derived(onfocuspart ? 6 : 12)
   const chunk = $derived(onfocuspart && !clues[0].part ? 8 : 48)
   let expanded = $state(new Map())
@@ -170,23 +171,38 @@
             {@const tipKey = entry.mappedChar || entry.ids || entry.code}
             {@const memberReading = qieyunOf(entry.mappedChar, 2)}
             {@const ipaInfo = readingIpas(bucket.tradition || bucket.language, member.values)}
-            <button type="button" class="ui-tile member" class:tentative={member.inferred}
-              aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined}
-              aria-describedby={tipKey && tip?.char === tipKey ? 'series-qieyun-tip' : undefined}
-              onpointerenter={event => showTip(event, tipKey, ipaInfo.pairs)}
-              onpointerleave={leaveTip}
-              onfocus={event => showTip(event, tipKey, ipaInfo.pairs)}
-              onblur={hideTip}
-              onclick={() => { hideTip(); onselect(entry) }} title={!qieyunKind && !ipaInfo.inline ? (entry.ids || entry.code) : undefined}>
-              <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
-              <span class="details">
-                <span class="ui-mono">{entry.code}</span>
-                <span class="ui-hint">{evidenceLabel(entry.composition?.evidence, member.inferred)}</span>
-                {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
-                {#if ipaInfo.inline}<span class="tradition-ipa" lang="und-fonipa">{ipaInfo.inline}</span>{/if}
-                {#if memberReading}<span class="qieyun member-qieyun" lang={qieyunLang}>{memberReading.text}</span>{/if}
-              </span>
-            </button>
+            {@const editableChar = role === 'phonetic' && onedit && entry.mappedChar && [...entry.mappedChar].length === 1 && isHan(entry.mappedChar) && entry.mappedChar !== group.part ? entry.mappedChar : ''}
+            <div class="member-wrap">
+              <button type="button" class="ui-tile member" class:tentative={member.inferred}
+                aria-current={('allIds' in entry ? ui.record?.record.rcc?.id === entry.id : !ui.record && route.c === entry.mappedChar) ? 'true' : undefined}
+                aria-describedby={tipKey && tip?.char === tipKey ? 'series-qieyun-tip' : undefined}
+                onpointerenter={event => showTip(event, tipKey, ipaInfo.pairs)}
+                onpointerleave={leaveTip}
+                onfocus={event => showTip(event, tipKey, ipaInfo.pairs)}
+                onblur={hideTip}
+                onclick={() => { hideTip(); onselect(entry) }} title={!qieyunKind && !ipaInfo.inline ? (entry.ids || entry.code) : undefined}>
+                <span class="glyph"><RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} coverKey={'coverKey' in entry ? entry.coverKey : null} size="sm" /></span>
+                <span class="details">
+                  <span class="ui-mono">{entry.code}</span>
+                  <span class="ui-hint">{evidenceLabel(entry.composition?.evidence, member.inferred)}</span>
+                  {#if member.values.size}<span>{[...member.values].join(' · ')}</span>{/if}
+                  {#if ipaInfo.inline}<span class="tradition-ipa" lang="und-fonipa">{ipaInfo.inline}</span>{/if}
+                  {#if memberReading}<span class="qieyun member-qieyun" lang={qieyunLang}>{memberReading.text}</span>{/if}
+                </span>
+              </button>
+              {#if editableChar && onedit}
+                <span class="member-actions">
+                  <button type="button" class="member-action"
+                    title={`${t('wiki.edit')}: ${editableChar} → ${group.part}`}
+                    aria-label={`${t('wiki.edit')}: ${editableChar} → ${group.part}`}
+                    onclick={() => onedit({ part: editableChar, parent: group.part, previousParent: group.part, link: true, source: '', note: '' })}>✎</button>
+                  <button type="button" class="member-action"
+                    title={`${t('phonetics.unlink')}: ${editableChar} → ${group.part}`}
+                    aria-label={`${t('phonetics.unlink')}: ${editableChar} → ${group.part}`}
+                    onclick={() => onedit({ part: editableChar, parent: group.part, link: false, source: '', note: '' })}>✕</button>
+                </span>
+              {/if}
+            </div>
           {/each}
         </div>
         {#if bucket.members.size > limit}
@@ -211,7 +227,13 @@
   .members + button{margin-top:var(--ui-space-xs)}
   .tradition{color:var(--ui-color-accent-ink)}
   .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));gap:var(--ui-space-xs);margin-top:var(--ui-space-sm)}
-  .member{display:flex;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .member-wrap{position:relative}
+  .member{display:flex;width:100%;height:100%;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .member-actions{position:absolute;top:2px;right:2px;display:flex;gap:2px;opacity:0;transition:opacity .12s}
+  .member-wrap:hover .member-actions,.member-wrap:focus-within .member-actions{opacity:1}
+  .member-action{width:18px;height:18px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .member-action:hover,.member-action:focus-visible{color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
+  @media(hover:none){.member-actions{opacity:.75}}
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
   .details .ui-hint{text-wrap:balance}

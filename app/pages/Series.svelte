@@ -238,7 +238,7 @@
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} qieyunReadings={qieyun.readings} qieyunAll={qieyun.all} qieyunKind={qieyun.scheme?.kind} onqieyunmore={() => qieyun.loadMore()} nomIpa={filters.nomIpa} onselect={select}
+    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} qieyunReadings={qieyun.readings} qieyunAll={qieyun.all} qieyunKind={qieyun.scheme?.kind} onqieyunmore={() => qieyun.loadMore()} nomIpa={filters.nomIpa} onselect={select} onedit={next => hierarchyDraft = next}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       {#snippet extraFilters()}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={filters.excludeTableInferences}
