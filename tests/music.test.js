@@ -34,7 +34,7 @@ describe('music notation dataset', () => {
     }
   })
 
-  test('covers all five notation systems and every declared subsystem', () => {
+  test('covers every notation system and every declared subsystem', () => {
     const counts = countBySystem(dataset.entries)
     for (const system of MUSIC_SYSTEMS) {
       expect(counts.get(system) ?? 0, `empty system ${system}`).toBeGreaterThan(0)
@@ -50,6 +50,17 @@ describe('music notation dataset', () => {
     expect(codePointHex('㣴')).toBe('U+38F4')
     expect(codePointHex('凢')).toBe('U+51E2')
     expect(codePointHex('')).toBe('')
+  })
+
+  test('records the 23 Nanguan signs of Yang 2015 fig. 1 in pitch order', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+    expect(signs.map(e => e.char ?? e.ids)).toEqual([
+      '⿱艹工', '𦬩', '⿰乂𦬩', '⿰貝⿻日乚', '⿻日乚', '下', '⿰貝乂',
+      '乂', '⿰方乂', '工', '六', '⿱罒六', '⿰貝士', '士', '一', '⿺毛一', '𪜧',
+      '⿱罒𪜧', '仜', '𠆾', '仕', '𫢅', '⿰彳乂',
+    ])
+    expect(signs.find(e => e.char === '乂')?.pitch).toBe('1 (do)')
+    expect(filterMusicEntries(dataset.entries, { system: 'gongche', query: '乂' })).toEqual([])
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {

@@ -1,8 +1,8 @@
-// Hanzi-based East Asian musical notation catalogue: Gongche (Kunqu, Cantonese, Nanguan,
-// Ryukyuan Kunkunshi), Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Twelve-Pitch Lülü &
+// Hanzi-based East Asian musical notation catalogue: Gongche (Kunqu, Cantonese,
+// Ryukyuan Kunkunshi), Nanguan Gongyi, Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Twelve-Pitch Lülü &
 // Korean Jeongganbo/Yuljabo, and Japanese Hōgaku (Gagaku, Koto, Shakuhachi).
 
-/** @typedef {'gongche' | 'jianzi' | 'suzipu' | 'lulu' | 'hogaku'} MusicSystem */
+/** @typedef {'gongche' | 'nanguan' | 'jianzi' | 'suzipu' | 'lulu' | 'hogaku'} MusicSystem */
 
 /**
  * @typedef {{
@@ -34,6 +34,7 @@
 
 export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'gongche',
+  'nanguan',
   'jianzi',
   'suzipu',
   'lulu',
@@ -42,7 +43,8 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
 
 /** @type {Record<MusicSystem, readonly string[]>} */
 export const MUSIC_SUBSYSTEMS = {
-  gongche: ['core', 'cantonese', 'nanguan', 'kunkunshi'],
+  gongche: ['core', 'cantonese', 'kunkunshi'],
+  nanguan: ['low-register', 'mid-register', 'high-register'],
   jianzi: ['right-hand', 'left-hand', 'timbre', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   lulu: ['twelve-lulu', 'yuljabo'],
