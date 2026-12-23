@@ -109,6 +109,12 @@
       "url": "https://www.gugak.go.kr/ency/topic/view/2089"
     },
     {
+      "id": "gugak-takseong",
+      "shortLabel": "國立國樂院・濁聲",
+      "label": "남상숙, 「탁성」, 국립국악원 국악사전 (National Gugak Center — 표 1, 倍聲·倍濁聲 율명)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/1586"
+    },
+    {
       "id": "meiji-gagaku",
       "shortLabel": "明治撰定譜 (1876)",
       "label": "宮内省雅楽課（1876）《明治撰定譜》・雅楽（笙・篳篥）",
@@ -1595,7 +1601,7 @@
       "pitch": "倍黃鐘 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：加亻表低一八度（倍聲／濁聲，20世紀擴展記法）",
       "roleEn": "Modern Korean Yuljabo (20th c. expansion): 亻 radical marks one octave lower (takseong)",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-da",
@@ -1607,7 +1613,7 @@
       "pitch": "倍大呂 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度大呂",
       "roleEn": "Modern Korean Yuljabo: one octave below Dalü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-tai",
@@ -1619,7 +1625,7 @@
       "pitch": "倍太簇 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度太簇",
       "roleEn": "Modern Korean Yuljabo: one octave below Taicu",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-jia",
@@ -1631,7 +1637,7 @@
       "pitch": "倍夾鐘 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度夾鐘",
       "roleEn": "Modern Korean Yuljabo: one octave below Jiazhong",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-gu",
@@ -1643,7 +1649,7 @@
       "pitch": "倍姑洗 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度姑洗",
       "roleEn": "Modern Korean Yuljabo: one octave below Guxian",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-zhong",
@@ -1655,7 +1661,7 @@
       "pitch": "倍仲呂 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度仲呂",
       "roleEn": "Modern Korean Yuljabo: one octave below Zhonglü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-rui",
@@ -1667,7 +1673,7 @@
       "pitch": "倍蕤賓 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度蕤賓；「蕤」寫作「㽔」",
       "roleEn": "Modern Korean Yuljabo: one octave below Ruibin; 蕤 is written 㽔",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-lin",
@@ -1679,7 +1685,7 @@
       "pitch": "倍林鐘 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度林鐘",
       "roleEn": "Modern Korean Yuljabo: one octave below Linzhong",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-yi",
@@ -1691,7 +1697,7 @@
       "pitch": "倍夷則 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度夷則",
       "roleEn": "Modern Korean Yuljabo: one octave below Yize",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-nan",
@@ -1703,7 +1709,7 @@
       "pitch": "倍南呂 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度南呂",
       "roleEn": "Modern Korean Yuljabo: one octave below Nanlü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-wu",
@@ -1715,7 +1721,7 @@
       "pitch": "倍無射 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度無射",
       "roleEn": "Modern Korean Yuljabo: one octave below Wuyi",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-bei-ying",
@@ -1727,7 +1733,7 @@
       "pitch": "倍應鐘 (−1 oct)",
       "roleZh": "近代朝鮮律字譜：低一八度應鐘",
       "roleEn": "Modern Korean Yuljabo: one octave below Yingzhong",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-huang",
@@ -1739,7 +1745,7 @@
       "pitch": "下倍黃鐘 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：加彳表低兩八度（下倍聲，20世紀擴展記法）",
       "roleEn": "Modern Korean Yuljabo (20th c. expansion): 彳 radical marks two octaves lower (baetakseong)",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-da",
@@ -1751,7 +1757,7 @@
       "pitch": "下倍大呂 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度大呂",
       "roleEn": "Modern Korean Yuljabo: two octaves below Dalü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-tai",
@@ -1763,7 +1769,19 @@
       "pitch": "下倍太簇 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度太簇",
       "roleEn": "Modern Korean Yuljabo: two octaves below Taicu",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
+    },
+    {
+      "id": "ll-yj-xiabei-jia",
+      "system": "lulu",
+      "subsystem": "yuljabo",
+      "char": "㣣",
+      "ids": "⿰彳㚒",
+      "reading": "baetak-hyeop (배탁협)",
+      "pitch": "下倍夾鐘 (−2 oct)",
+      "roleZh": "近代朝鮮律字譜：低兩八度夾鐘；「夾」寫作「㚒」",
+      "roleEn": "Modern Korean Yuljabo: two octaves below Jiazhong; 夾 is written 㚒",
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-gu",
@@ -1775,7 +1793,7 @@
       "pitch": "下倍姑洗 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度姑洗",
       "roleEn": "Modern Korean Yuljabo: two octaves below Guxian",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-zhong",
@@ -1787,7 +1805,7 @@
       "pitch": "下倍仲呂 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度仲呂",
       "roleEn": "Modern Korean Yuljabo: two octaves below Zhonglü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-rui",
@@ -1799,7 +1817,7 @@
       "pitch": "下倍蕤賓 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度蕤賓；「蕤」寫作「㽔」",
       "roleEn": "Modern Korean Yuljabo: two octaves below Ruibin; 蕤 is written 㽔",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-lin",
@@ -1811,7 +1829,7 @@
       "pitch": "下倍林鐘 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度林鐘",
       "roleEn": "Modern Korean Yuljabo: two octaves below Linzhong",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-yi",
@@ -1823,7 +1841,7 @@
       "pitch": "下倍夷則 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度夷則",
       "roleEn": "Modern Korean Yuljabo: two octaves below Yize",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-nan",
@@ -1835,7 +1853,7 @@
       "pitch": "下倍南呂 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度南呂",
       "roleEn": "Modern Korean Yuljabo: two octaves below Nanlü",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-wu",
@@ -1847,7 +1865,7 @@
       "pitch": "下倍無射 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度無射",
       "roleEn": "Modern Korean Yuljabo: two octaves below Wuyi",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
     {
       "id": "ll-yj-xiabei-ying",
@@ -1859,7 +1877,7 @@
       "pitch": "下倍應鐘 (−2 oct)",
       "roleZh": "近代朝鮮律字譜：低兩八度應鐘",
       "roleEn": "Modern Korean Yuljabo: two octaves below Yingzhong",
-      "sourceId": "gugak-yuljabo"
+      "sourceId": "gugak-takseong"
     },
 
     {
