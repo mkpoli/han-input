@@ -82,6 +82,12 @@
       error = t('wiki.invalid')
       return
     }
+    const keptForms = new Set([cleanForm, ...cleanAlts].filter(Boolean))
+    /** @type {Record<string, string>} */
+    const preservedFormIds = {}
+    for (const [k, v] of Object.entries(entry?.formIds ?? {})) {
+      if (keptForms.has(k) && v) preservedFormIds[k] = v
+    }
     const id = recordId || (generatedId ||= 'taboo-new-' + crypto.randomUUID().slice(0, 8))
     busy = true
     error = ''
@@ -97,6 +103,7 @@
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
           ...(ids.trim() ? { ids: ids.trim() } : {}),
+          ...(Object.keys(preservedFormIds).length ? { formIds: preservedFormIds } : {}),
           ...(evidence ? { evidence } : {}),
           ...(script ? { script } : {}),
           dynasty,
