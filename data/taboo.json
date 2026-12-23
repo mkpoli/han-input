@@ -736,6 +736,9 @@
       "id": "qing-ye",
       "char": "燁",
       "tabooForm": "𤍞",
+      "formIds": {
+        "𤍞": "㇯燁丨"
+      },
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",

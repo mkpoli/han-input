@@ -193,6 +193,11 @@ describe('taboo-character reference dataset and helpers', () => {
     const hu = DATA.entries.find(e => e.id === 'tang-hu')
     expect(witnessIds(hu)).toBe('㇯虎乚')
 
+    // Single-form entry whose witness cutout differs from the encoded glyph keeps both IDS distinct
+    const ye = DATA.entries.find(e => e.id === 'qing-ye')
+    expect(idsForForm(ye, '𤍞')).toBe('㇯燁丨')
+    expect(witnessIds(ye)).toBe('㇯𤍞艹')
+
     // Every multi-form entry with IDS has explicit per-form mappings
     for (const entry of DATA.entries) {
       const forms = allTabooForms(entry)
