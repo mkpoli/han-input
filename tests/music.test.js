@@ -54,7 +54,7 @@ describe('music notation dataset', () => {
     expect(codePointHex('')).toBe('')
   })
 
-  test('records attested Wuyinpu tones and Tianwenge Qinpu Ext-J ligatures', () => {
+  test('records attested five-tone signs and Tianwenge Qinpu Ext-J ligatures', () => {
     const core = filterMusicEntries(dataset.entries, { system: 'wuyin', subsystem: 'five-tones' })
     expect(core.map(e => e.char).join('')).toBe('宮商角徵羽')
 

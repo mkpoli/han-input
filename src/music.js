@@ -1,5 +1,5 @@
 // Hanzi-based East Asian musical notation catalogue: Gongche (Kunqu, Cantonese, Nanguan,
-// Ryukyuan Kunkunshi), Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone (Wuyinpu),
+// Ryukyuan Kunkunshi), Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone,
 // Twelve-Pitch Lülü & Korean Jeongganbo/Yuljabo, and Japanese Hōgaku (Gagaku, Koto, Shakuhachi).
 
 /** @typedef {'gongche' | 'jianzi' | 'suzipu' | 'wuyin' | 'lulu' | 'hogaku'} MusicSystem */
@@ -32,6 +32,7 @@
 
 /** @typedef {{ sources: MusicSource[], entries: MusicEntry[] }} MusicDataset */
 
+// `wuyin` is labelled 宮商字譜, the name in 《清史稿》卷304 (「壇廟朝會樂章，考定宮商字譜，備載於篇」).
 export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'gongche',
   'jianzi',
