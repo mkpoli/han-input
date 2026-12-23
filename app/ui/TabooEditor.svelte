@@ -106,7 +106,7 @@
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
           ...(ids.trim() ? { ids: ids.trim() } : {}),
           ...(Object.keys(preservedFormIds).length ? { formIds: preservedFormIds } : {}),
-          ...(category === 'avoidance' ? { category } : {}),
+          category,
           ...(evidence ? { evidence } : {}),
           ...(script ? { script } : {}),
           dynasty,

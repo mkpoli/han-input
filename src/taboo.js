@@ -227,6 +227,42 @@ export function entryCategory(entry) {
 }
 
 /**
+ * Build the displayed entry for a wiki revision. Fields the revision omits fall back to the dataset entry.
+ * @param {TabooEntry | undefined} orig
+ * @param {string} id
+ * @param {import('./wiki.js').Taboo} data
+ * @returns {TabooEntry}
+ */
+export function applyTabooRevision(orig, id, data) {
+  const ids = data.ids || orig?.ids
+  const formIds = data.formIds ?? orig?.formIds
+  const category = data.category ?? orig?.category
+  const evidence = data.evidence ?? orig?.evidence
+  const script = data.script ?? orig?.script
+  return {
+    id,
+    char: data.char,
+    tabooForm: data.tabooForm,
+    ...(data.altForms?.length ? { altForms: data.altForms } : {}),
+    ...(ids ? { ids } : {}),
+    ...(formIds ? { formIds } : {}),
+    ...(category ? { category } : {}),
+    ...(evidence ? { evidence } : {}),
+    ...(script ? { script } : {}),
+    ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
+    dynasty: data.dynasty,
+    ruler: data.ruler,
+    rulerEn: data.rulerEn || data.ruler,
+    kind: data.rule,
+    omissionZh: data.omissionZh,
+    omissionEn: data.omissionEn || data.omissionZh,
+    related: data.related,
+    sourceId: orig?.sourceId ?? '',
+    citation: data.source,
+  }
+}
+
+/**
  * Filter taboo-character entries by search query, category, dynasty, taboo method, and witness/form filter.
  * @param {readonly TabooEntry[]} entries
  * @param {{ query?: string, category?: 'all' | TabooCategory, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'ivd' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]

@@ -10,6 +10,7 @@
     TABOO_DYNASTY_GROUPS,
     TABOO_KINDS,
     allTabooForms,
+    applyTabooRevision,
     codePointHex,
     countByCategory,
     countByDynasty,
@@ -38,27 +39,7 @@
       }
       if (head.data.kind !== 'taboo') continue
       const orig = map.get(key)
-      map.set(key, {
-        id: key,
-        char: head.data.char,
-        tabooForm: head.data.tabooForm,
-        ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
-        ...(head.data.ids ? { ids: head.data.ids } : orig?.ids ? { ids: orig.ids } : {}),
-        ...(head.data.formIds ? { formIds: head.data.formIds } : orig?.formIds ? { formIds: orig.formIds } : {}),
-        ...(head.data.category ? { category: head.data.category } : orig?.category ? { category: orig.category } : {}),
-        ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
-        ...(head.data.script ? { script: head.data.script } : orig?.script ? { script: orig.script } : {}),
-        ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
-        dynasty: head.data.dynasty,
-        ruler: head.data.ruler,
-        rulerEn: head.data.rulerEn || head.data.ruler,
-        kind: head.data.rule,
-        omissionZh: head.data.omissionZh,
-        omissionEn: head.data.omissionEn || head.data.omissionZh,
-        related: head.data.related,
-        sourceId: orig?.sourceId ?? '',
-        citation: head.data.source,
-      })
+      map.set(key, applyTabooRevision(orig, key, head.data))
     }
     return [...map.values()]
   })
