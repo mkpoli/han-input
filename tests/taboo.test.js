@@ -104,6 +104,12 @@ describe('taboo-character reference dataset and helpers', () => {
       'qing-xuan-fire',
       'qing-xuan-bow',
       'qing-xuan-eye',
+      'qing-xuan-horse',
+      'qing-xuan-boat',
+      'qing-xuan-ill',
+      'qing-xuan-water',
+      'qing-xuan-metal',
+      'qing-xuan-go',
     ])
     expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu', 'tang-hu-guo'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
@@ -431,5 +437,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(toNaming?.category).toBe('naming')
     expect(entryCategory(applyTabooRevision(orig, orig.id, toNaming))).toBe('naming')
     expect(entryCategory(applyTabooRevision(orig, orig.id, content('page:/taboo', 'taboo-qing-jibi-di-sub', basePayload)))).toBe('avoidance')
+  })
+
+  test('covers every 玄-component character on Wang 2009, p. 319', () => {
+    for (const char of '弦絃眩䮄舷痃泫鉉炫衒') {
+      const entry = DATA.entries.find(e => e.char === char && e.dynasty === 'qing' && e.citation.includes('p. 319'))
+      expect(entry?.kind).toBe('stroke-omission')
+      if (!entry.ivd) expect(entry.ids).toContain('𤣥')
+    }
   })
 })
