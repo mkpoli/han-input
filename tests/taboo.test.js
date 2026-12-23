@@ -8,8 +8,10 @@ import {
   countByDynasty,
   entriesByTabooForm,
   filterTabooEntries,
+  idsForForm,
   isTabooGlyph,
   sharedFormPeers,
+  witnessIds,
 } from '../src/taboo.js'
 import { content } from '../worker/wiki.js'
 
@@ -171,5 +173,39 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
     const byForm = entriesByTabooForm(DATA.entries)
     expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+  })
+
+  test('pairs per-glyph IDS with each form and keeps distinct witness IDS separate', () => {
+    const shi = DATA.entries.find(e => e.id === 'tang-shi')
+    expect(idsForForm(shi, '卋')).toBe('⿱十廿')
+    expect(idsForForm(shi, '𠃒')).toBe('㇯世一')
+    expect(witnessIds(shi)).toBe('')
+
+    const yin = DATA.entries.find(e => e.id === 'qing-yin')
+    expect(idsForForm(yin, '𦙍')).toBe('㇯胤乚')
+    expect(idsForForm(yin, '𦙌')).toBe('㇯胤丿')
+    expect(witnessIds(yin)).toBe('⿰彳⿱幺月')
+
+    const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
+    expect(idsForForm(yuan, '𱦎')).toBe('㇯淵丨')
+    expect(witnessIds(yuan)).toBe('')
+
+    const hu = DATA.entries.find(e => e.id === 'tang-hu')
+    expect(witnessIds(hu)).toBe('㇯虎乚')
+
+    // Every multi-form entry with IDS has explicit per-form mappings
+    for (const entry of DATA.entries) {
+      const forms = allTabooForms(entry)
+      if (forms.length > 1 && entry.ids) {
+        for (const f of forms) {
+          expect(idsForForm(entry, f).length).toBeGreaterThan(0)
+        }
+      }
+    }
+
+    // Query matches per-form IDS values
+    expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin'])
+    expect(filterTabooEntries(DATA.entries, { query: '⿱十廿' }).map(e => e.id)).toEqual(['tang-shi'])
+    expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning'])
   })
 })

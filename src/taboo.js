@@ -18,6 +18,7 @@
  *   tabooForm: string,
  *   altForms?: string[],
  *   ids?: string,
+ *   formIds?: Record<string, string>,
  *   ivd?: string,
  *   evidence?: TabooEvidenceTier,
  *   script?: TabooScript,
@@ -83,6 +84,33 @@ export function allTabooForms(entry) {
     if (form && !out.includes(form)) out.push(form)
   }
   return out
+}
+
+/**
+ * Return the IDS formula paired with a specific encoded taboo form, if any.
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
+ * @param {string} form
+ * @returns {string}
+ */
+export function idsForForm(entry, form) {
+  const mapped = entry.formIds?.[form]
+  if (mapped) return mapped
+  const forms = allTabooForms(entry)
+  if (forms.length === 1 && form === forms[0] && entry.ids) return entry.ids
+  return ''
+}
+
+/**
+ * Return the entry-level / witness-image IDS when not already displayed on an encoded form.
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
+ * @returns {string}
+ */
+export function witnessIds(entry) {
+  if (!entry.ids) return ''
+  const forms = allTabooForms(entry)
+  if (forms.length === 0) return entry.ids
+  if (forms.some(f => idsForForm(entry, f) === entry.ids)) return ''
+  return entry.ids
 }
 
 /**
@@ -187,6 +215,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', filte
       entry.char.includes(query.trim()) ||
       forms.some(f => f.includes(query.trim())) ||
       (entry.ids?.includes(query.trim()) ?? false) ||
+      Object.values(entry.formIds ?? {}).some(v => v.includes(query.trim())) ||
       (entry.ivd?.toLowerCase().includes(q) ?? false) ||
       entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||

@@ -12,7 +12,9 @@
     countByDynasty,
     entriesByTabooForm,
     filterTabooEntries,
+    idsForForm,
     sharedFormPeers,
+    witnessIds,
   } from '../../src/taboo.js'
 
   const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
@@ -37,6 +39,7 @@
         tabooForm: head.data.tabooForm,
         ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
         ...(head.data.ids ? { ids: head.data.ids } : orig?.ids ? { ids: orig.ids } : {}),
+        ...(head.data.formIds ? { formIds: head.data.formIds } : orig?.formIds ? { formIds: orig.formIds } : {}),
         ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
         ...(head.data.script ? { script: head.data.script } : orig?.script ? { script: orig.script } : {}),
         ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
@@ -141,6 +144,7 @@
         {#each filtered as entry (entry.id)}
           {@const src = sourcesById.get(entry.sourceId)}
           {@const forms = allTabooForms(entry)}
+          {@const wIds = witnessIds(entry)}
           {@const peers = sharedFormPeers(entry, byForm)}
           <tr
             class:selected={route.c === entry.char}
@@ -167,44 +171,69 @@
             <td class="form-cell">
               <div class="form-stack">
                 {#if entry.witnessImg}
-                  <img
-                    class="witness-img"
-                    src={entry.witnessImg}
-                    alt={`${entry.char} ${t('taboo.witnessAlt')}`}
-                    width="56"
-                    height="56"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <div class="witness-item">
+                    <img
+                      class="witness-img"
+                      src={entry.witnessImg}
+                      alt={`${entry.char} ${t('taboo.witnessAlt')}`}
+                      width="56"
+                      height="56"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {#if wIds}
+                      <a
+                        class="ids-chip"
+                        href={`https://ids.mkpo.li/${encodeURIComponent(wIds)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={t('taboo.idsLabel')}
+                        onclick={e => e.stopPropagation()}
+                      >{wIds}</a>
+                    {/if}
+                  </div>
                 {/if}
                 {#if forms.length}
                   <div class="form-list">
                     {#each forms as form (form)}
-                      <button
-                        type="button"
-                        class="form-btn"
-                        onclick={e => { e.stopPropagation(); open([...form][0] ?? form) }}
-                      >
-                        <span class="glyph-form" lang="zh-Hant">{form}</span>
-                        <span class="cp ui-mono">{codePointHex(form)}</span>
-                        {#if entry.ivd && form === entry.tabooForm}
-                          <span class="ivd-tag ui-mono">{entry.ivd}</span>
+                      {@const fIds = idsForForm(entry, form)}
+                      <div class="form-item">
+                        <button
+                          type="button"
+                          class="form-btn"
+                          onclick={e => { e.stopPropagation(); open([...form][0] ?? form) }}
+                        >
+                          <span class="glyph-form" lang="zh-Hant">{form}</span>
+                          <span class="cp ui-mono">{codePointHex(form)}</span>
+                          {#if entry.ivd && form === entry.tabooForm}
+                            <span class="ivd-tag ui-mono">{entry.ivd}</span>
+                          {/if}
+                        </button>
+                        {#if fIds}
+                          <a
+                            class="ids-chip"
+                            href={`https://ids.mkpo.li/${encodeURIComponent(fIds)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={t('taboo.idsLabel')}
+                            onclick={e => e.stopPropagation()}
+                          >{fIds}</a>
                         {/if}
-                      </button>
+                      </div>
                     {/each}
                   </div>
                 {:else if !entry.witnessImg}
                   <span class="unencoded-tag">{t('taboo.unencoded')}</span>
                 {/if}
-                {#if entry.ids}
+                {#if !entry.witnessImg && wIds}
                   <a
                     class="ids-chip"
-                    href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
+                    href={`https://ids.mkpo.li/${encodeURIComponent(wIds)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={t('taboo.idsLabel')}
                     onclick={e => e.stopPropagation()}
-                  >{entry.ids}</a>
+                  >{wIds}</a>
                 {/if}
               </div>
             </td>
@@ -444,7 +473,7 @@
   }
 
   .form-cell {
-    min-width: 112px;
+    min-width: 152px;
   }
   .form-stack {
     display: flex;
@@ -455,7 +484,15 @@
   .form-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .form-item,
+  .witness-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
   .shared-peers {
     display: flex;

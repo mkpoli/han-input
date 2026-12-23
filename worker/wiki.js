@@ -184,10 +184,20 @@ export function content(topic, id, data) {
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, ids, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, formIds, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanIds = typeof ids === 'string' ? ids.trim() : ''
+    /** @type {Record<string, string>} */
+    const cleanFormIds = {}
+    if (formIds !== undefined) {
+      if (!formIds || typeof formIds !== 'object' || Array.isArray(formIds)) return null
+      for (const [k, v] of Object.entries(formIds)) {
+        if (!isTabooGlyph(k) || !text(v, 64)) return null
+        cleanFormIds[k] = v.trim()
+      }
+      if (Object.keys(cleanFormIds).length > 9) return null
+    }
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
@@ -206,6 +216,7 @@ export function content(topic, id, data) {
       tabooForm: cleanForm,
       ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
       ...(cleanIds ? { ids: cleanIds } : {}),
+      ...(Object.keys(cleanFormIds).length ? { formIds: cleanFormIds } : {}),
       ...(evidence ? { evidence } : {}),
       ...(script ? { script } : {}),
       dynasty,

@@ -153,6 +153,10 @@
       "altForms": [
         "𠃒"
       ],
+      "formIds": {
+        "卋": "⿱十廿",
+        "𠃒": "㇯世一"
+      },
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
       "dynasty": "tang",
@@ -753,6 +757,10 @@
       "altForms": [
         "𦙌"
       ],
+      "formIds": {
+        "𦙍": "㇯胤乚",
+        "𦙌": "㇯胤丿"
+      },
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
@@ -801,6 +809,10 @@
       "altForms": [
         "歷"
       ],
+      "formIds": {
+        "厤": "⿸厂秝",
+        "歷": "⿸厤止"
+      },
       "dynasty": "qing",
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
@@ -869,6 +881,12 @@
         "寕",
         "寍"
       ],
+      "formIds": {
+        "𡩬": "㇯寧亅",
+        "寜": "⿱寍亅",
+        "寕": "⿳宀⿱丆⺫丁",
+        "寍": "㇯寧丁"
+      },
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
