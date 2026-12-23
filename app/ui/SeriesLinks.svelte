@@ -2,7 +2,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { seriesLinks } from '../lib/series-links.js'
-  import { hierarchyRules, mergeRules } from '../lib/merge-rules.svelte.js'
+  import { hierarchyRules, mergeRules, quickUnlinkHierarchy } from '../lib/merge-rules.svelte.js'
   import { seriesQuery } from '../lib/series.js'
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
@@ -62,7 +62,7 @@
                 <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
                   onclick={() => onedit({ part: row.second, parent: row.first, previousParent: row.first, link: true, source: row.source ?? '', note: row.note ?? '' })}>{t('wiki.edit')}</button>
                 <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
-                  onclick={() => onedit({ part: row.second, parent: row.first, link: false, source: '', note: '' })}>{t('phonetics.unlink')}</button>
+                  onclick={async () => { if (!await quickUnlinkHierarchy(row.second, row.first)) onedit({ part: row.second, parent: row.first, link: false, source: '', note: '' }) }}>{t('phonetics.unlink')}</button>
               </td>
             {/if}
           </tr>

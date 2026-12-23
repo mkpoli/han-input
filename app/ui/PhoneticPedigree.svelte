@@ -1,5 +1,6 @@
 <script>
   import { t } from '../lib/i18n.svelte.js'
+  import { quickUnlinkHierarchy } from '../lib/merge-rules.svelte.js'
 
   /** @typedef {import('../lib/phonetic-pedigree.js').PedigreeFamily} PedigreeFamily */
   /** @typedef {import('../lib/merge-rules.svelte.js').HierarchyDraft} HierarchyDraft */
@@ -33,6 +34,16 @@
   } = $props()
 
   const markerId = $derived(`pedigree-arrow-${family.id.replace(/[^a-zA-Z0-9_-]/g, ch => ch.codePointAt(0)?.toString(16) ?? '')}`)
+  const parentsByNode = $derived.by(() => {
+    /** @type {Map<string, string[]>} */
+    const map = new Map()
+    for (const edge of family.edges) {
+      let list = map.get(edge.to)
+      if (!list) map.set(edge.to, list = [])
+      list.push(edge.from)
+    }
+    return map
+  })
   /** @type {HTMLDivElement | undefined} */
   let wrap
   $effect(() => {
@@ -85,10 +96,10 @@
                 class="wire-hit"
                 role="button"
                 tabindex="0"
-                aria-label={`${t('wiki.edit')}: ${edge.to} → ${edge.from}`}
+                aria-label={`${t('wiki.edit')} / ${t('phonetics.unlink')}: ${edge.to} → ${edge.from}`}
                 onclick={() => onedit({ part: edge.to, parent: edge.from, previousParent: edge.from, link: true, source: edge.source ?? '', note: edge.note ?? '' })}
                 onkeydown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onedit({ part: edge.to, parent: edge.from, previousParent: edge.from, link: true, source: edge.source ?? '', note: edge.note ?? '' }) } }}
-              ><title>{edge.to} → {edge.from} · {t('wiki.edit')}</title></path>
+              ><title>{edge.to} → {edge.from} · {t('wiki.edit')} / {t('phonetics.unlink')}</title></path>
             {/if}
           </g>
         {/each}
@@ -125,13 +136,23 @@
             </span>
           </a>
           {#if onedit}
+            {@const nodeParents = parentsByNode.get(node.part)}
             <button
               type="button"
-              class="node-edit"
+              class="node-edit node-add"
               title={`${node.part} · ${t('phonetics.hierarchy')}`}
               aria-label={`${node.part} · ${t('phonetics.hierarchy')}`}
               onclick={() => onedit({ part: node.part, parent: '', link: true, source: '', note: '' })}
             >＋</button>
+            {#if nodeParents?.length}
+              <button
+                type="button"
+                class="node-edit node-unlink"
+                title={`${t('phonetics.unlink')}: ${node.part} → ${nodeParents[0]}`}
+                aria-label={`${t('phonetics.unlink')}: ${node.part} → ${nodeParents[0]}`}
+                onclick={async () => { if (!await quickUnlinkHierarchy(node.part, nodeParents[0])) onedit({ part: node.part, parent: nodeParents[0], link: false, source: '', note: '' }) }}
+              >✕</button>
+            {/if}
           {/if}
         </div>
       {/each}
@@ -160,10 +181,12 @@
   .node[data-merged]{border-color:var(--ui-color-accent)}
   .node[data-ancestor]{border-style:dashed;opacity:.82}
   .node[data-match]{border-color:var(--ui-color-accent);box-shadow:0 0 0 2px color-mix(in srgb, var(--ui-color-accent) 35%, transparent)}
-  .node-edit{position:absolute;top:2px;right:2px;width:18px;height:18px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .12s,color .12s,border-color .12s}
+  .node-edit{position:absolute;top:2px;width:16px;height:16px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:10px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .12s,color .12s,border-color .12s}
+  .node-add{left:2px}
+  .node-unlink{right:2px}
   .node-wrap:hover .node-edit,.node-wrap:focus-within .node-edit{opacity:1}
   .node-edit:hover,.node-edit:focus-visible{color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
-  @media(hover:none){.node-edit{opacity:.75}}
+  @media(hover:none){.node-edit{opacity:.85}}
   .absorbed{font-family:var(--ui-font-script);font-size:var(--ui-text-sm);color:var(--ui-color-accent-ink)}
   .qieyun{font-family:var(--ui-font-sans);font-size:var(--ui-text-xs);line-height:1.2;color:var(--ui-color-ink-soft);max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>

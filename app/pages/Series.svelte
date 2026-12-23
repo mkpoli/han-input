@@ -193,6 +193,8 @@
             onclick={() => hierarchyDraft = { part: filters.phonetic, parent: '', link: true, source: '', note: '' }}>＋ {t('phonetics.addParent')}</button>
           <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
             onclick={() => hierarchyDraft = { part: '', parent: filters.phonetic, link: true, source: '', note: '' }}>＋ {t('phonetics.addSub')}</button>
+          <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
+            onclick={() => hierarchyDraft = { part: '', parent: filters.phonetic, link: false, source: '', note: '' }}>✕ {t('phonetics.unlink')}</button>
         </div>
       </div>
     {/if}

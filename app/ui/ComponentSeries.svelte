@@ -8,7 +8,7 @@
   import { formatQieyun } from '../lib/qieyun.js'
   import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
   import { DEFAULT_NOM_IPA_VARIETY, NOM_IPA_VARIETIES, nomReadingIpas } from '../../src/vietnamese-ipa.js'
-  import { followRules, hierarchyRules, mergeRules } from '../lib/merge-rules.svelte.js'
+  import { followRules, hierarchyRules, mergeRules, quickUnlinkHierarchy } from '../lib/merge-rules.svelte.js'
   import { isHan } from '../../src/fold.js'
   import RccGlyph from './RccGlyph.svelte'
   import Pager from './Pager.svelte'
@@ -199,7 +199,7 @@
                   <button type="button" class="member-action"
                     title={`${t('phonetics.unlink')}: ${editableChar} → ${group.part}`}
                     aria-label={`${t('phonetics.unlink')}: ${editableChar} → ${group.part}`}
-                    onclick={() => onedit({ part: editableChar, parent: group.part, link: false, source: '', note: '' })}>✕</button>
+                    onclick={async () => { if (!await quickUnlinkHierarchy(editableChar, group.part)) onedit({ part: editableChar, parent: group.part, link: false, source: '', note: '' }) }}>✕</button>
                 </span>
               {/if}
             </div>
@@ -229,11 +229,11 @@
   .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));gap:var(--ui-space-xs);margin-top:var(--ui-space-sm)}
   .member-wrap{position:relative}
   .member{display:flex;width:100%;height:100%;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
-  .member-actions{position:absolute;top:2px;right:2px;display:flex;gap:2px;opacity:0;transition:opacity .12s}
+  .member-actions{position:absolute;top:2px;right:2px;display:flex;gap:2px;opacity:.55;transition:opacity .12s}
   .member-wrap:hover .member-actions,.member-wrap:focus-within .member-actions{opacity:1}
   .member-action{width:18px;height:18px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer}
   .member-action:hover,.member-action:focus-visible{color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
-  @media(hover:none){.member-actions{opacity:.75}}
+  @media(hover:none){.member-actions{opacity:.85}}
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
   .details .ui-hint{text-wrap:balance}

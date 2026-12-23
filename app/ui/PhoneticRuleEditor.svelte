@@ -23,6 +23,20 @@
   const conflict = $derived(latest && latest.rev !== base ? latest : null)
   onMount(() => dialog.showModal())
 
+  async function removeRule() {
+    if (busy || conflict || !latest || latest.action === 'remove') return
+    if (!confirm(t('wiki.confirm'))) return
+    busy = true
+    error = ''
+    try {
+      await room.write({ id, base, action: 'remove' })
+      if (!dialog?.open) return
+      dialog.close()
+      say(t('wiki.saved'))
+    } catch (e) { error = wikiError(e) }
+    finally { busy = false }
+  }
+
   /** @param {SubmitEvent} event */
   async function submit(event) {
     event.preventDefault()
@@ -57,9 +71,11 @@
       <span class="arrow" aria-hidden="true">→</span>
       <label>{t('phonetics.head')} *<input onkeydown={explicitSubmit} readonly={busy} class="ui-input glyph" lang="und-Hani" required maxlength="2" bind:value={draft.head} /></label>
     </div>
-    <div class="ui-chip-row">
+    <div class="ui-chip-row" role="group" aria-label={t('phonetics.status')}>
       <button type="button" class="ui-chip" aria-pressed={draft.merge} disabled={busy}
-        onclick={() => draft.merge = !draft.merge}><span class="check" aria-hidden="true"></span>{t('phonetics.merge')}</button>
+        onclick={() => draft.merge = true}>{t('phonetics.merge')}</button>
+      <button type="button" class="ui-chip" aria-pressed={!draft.merge} disabled={busy}
+        onclick={() => draft.merge = false}>{t('phonetics.keepApart')}</button>
     </div>
     <label>{t('hun.sourceLabel')}<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="300" placeholder={t('phonetics.sourceExample')} bind:value={draft.source} /></label>
     <label>{t('wiki.note')}<input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="300" bind:value={draft.note} /></label>
@@ -67,6 +83,9 @@
       <RevisionConflict latest={conflict} apply={() => { if (latest) base = latest.rev; error = '' }} />
     {:else if error}<p role="alert">{error}</p>{/if}
     <footer>
+      {#if latest && latest.action !== 'remove'}
+        <button class="ui-button remove-btn" type="button" data-variant="quiet" disabled={busy || !!conflict} onclick={removeRule}>{t('wiki.remove')}</button>
+      {/if}
       <button class="ui-button" type="submit" value="suggest" disabled={busy || !!conflict}>{t('wiki.suggest')}</button>
       <button class="ui-button" data-variant="primary" type="submit" value="publish" disabled={busy || !!conflict}>{t('wiki.publish')}</button>
     </footer>
@@ -79,8 +98,7 @@
   .pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:var(--ui-space-sm)}
   .arrow{padding-block-end:var(--ui-space-sm);color:var(--ui-color-ink-muted)}
   .glyph{font:1.6rem var(--ui-font-script);text-align:center}
-  .check{display:inline-grid;place-items:center;width:.85em;height:.85em;border:1px solid currentColor;border-radius:2px}
-  [aria-pressed=true] .check::after{content:'';width:.28em;height:.52em;border:solid currentColor;border-width:0 .12em .12em 0;transform:translateY(-.06em) rotate(45deg)}
   footer,header{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ui-space-sm);justify-content:space-between}
   footer{justify-content:end}
+  .remove-btn{margin-inline-end:auto}
 </style>
