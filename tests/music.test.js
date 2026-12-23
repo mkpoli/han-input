@@ -1,0 +1,79 @@
+import { describe, expect, test } from 'bun:test'
+import rawData from '../data/music.json' with { type: 'json' }
+import {
+  MUSIC_SUBSYSTEMS,
+  MUSIC_SYSTEMS,
+  codePointHex,
+  countBySubsystem,
+  countBySystem,
+  filterMusicEntries,
+} from '../src/music.js'
+
+const dataset = /** @type {import('../src/music.js').MusicDataset} */ (rawData)
+
+describe('music notation dataset', () => {
+  test('every entry has a unique id, valid system/subsystem, and known source', () => {
+    const ids = new Set()
+    const sources = new Set(dataset.sources.map(s => s.id))
+    const validSystems = new Set(MUSIC_SYSTEMS)
+
+    for (const entry of dataset.entries) {
+      expect(ids.has(entry.id), `duplicate id ${entry.id}`).toBe(false)
+      ids.add(entry.id)
+      expect(validSystems.has(entry.system), `invalid system ${entry.system}`).toBe(true)
+      expect(
+        MUSIC_SUBSYSTEMS[entry.system].includes(entry.subsystem),
+        `invalid subsystem ${entry.subsystem} for ${entry.system}`,
+      ).toBe(true)
+      expect(sources.has(entry.sourceId), `unknown source ${entry.sourceId}`).toBe(true)
+      expect(Boolean(entry.char || entry.ids), `missing char and ids on ${entry.id}`).toBe(true)
+      expect(entry.reading.length).toBeGreaterThan(0)
+      expect(entry.pitch.length).toBeGreaterThan(0)
+      expect(entry.roleZh.length).toBeGreaterThan(0)
+      expect(entry.roleEn.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('covers all five notation systems and every declared subsystem', () => {
+    const counts = countBySystem(dataset.entries)
+    for (const system of MUSIC_SYSTEMS) {
+      expect(counts.get(system) ?? 0, `empty system ${system}`).toBeGreaterThan(0)
+      const subCounts = countBySubsystem(dataset.entries, system)
+      for (const sub of MUSIC_SUBSYSTEMS[system]) {
+        expect(subCounts.get(sub) ?? 0, `empty subsystem ${system}/${sub}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  test('formats BMP and CJK Ext-A code points accurately', () => {
+    expect(codePointHex('潢')).toBe('U+6F62')
+    expect(codePointHex('㣴')).toBe('U+38F4')
+    expect(codePointHex('凢')).toBe('U+51E2')
+    expect(codePointHex('')).toBe('')
+  })
+
+  test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
+    const sen = dataset.entries.find(e => e.id === 'hg-sho-sen')
+    expect(sen?.pitch).toContain('F♯6')
+    const seki = dataset.entries.find(e => e.id === 'hg-ryu-seki')
+    expect(seki?.reading).toContain('shaku')
+    const cmp = dataset.entries.find(e => e.id === 'jz-cmp-sangou7')
+    expect(cmp?.char).toBeUndefined()
+    expect(cmp?.ids).toBe('⿳艹勹七')
+  })
+
+  test('filters by system, subsystem, character, reading, and code point', () => {
+    const kunkunshi = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'kunkunshi' })
+    expect(kunkunshi.length).toBe(13)
+    expect(kunkunshi.map(e => e.char).join('')).toBe('合乙老四上中尺工五六七八九')
+
+    const byChar = filterMusicEntries(dataset.entries, { query: '㣴' })
+    expect(byChar.some(e => e.id === 'll-yj-xiabei-huang')).toBe(true)
+
+    const byHex = filterMusicEntries(dataset.entries, { query: 'U+6F62' })
+    expect(byHex.some(e => e.char === '潢')).toBe(true)
+
+    const byIds = filterMusicEntries(dataset.entries, { system: 'jianzi', query: '艹勹七' })
+    expect(byIds.some(e => e.id === 'jz-cmp-sangou7')).toBe(true)
+  })
+})
