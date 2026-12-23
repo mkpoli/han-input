@@ -137,3 +137,38 @@ test('merged components resolve through seriesHead and ignore collapsed self-lin
   expect(edges.size).toBe(0)
   expect(isHierarchyRuleInForce(edges, collapsed)).toBe(false)
 })
+
+test('unlinking removes a character from its parent level-1 series and linking adds it to a new parent series', () => {
+  const rows = unicodeCandidates([
+    ['速', '辶', '束', 'makemeahanzi', '⿺辶束'],
+    ['辣', '辛', '束', 'makemeahanzi', '⿰辛束'],
+  ], [])
+
+  // Before unlinking, both 速 and 辣 appear in 束's series.
+  const before = roleGroups(rows, [{ role: 'phonetic', part: '束' }], 'all', { byCharacter: true })
+  expect(before.series[0].buckets.flatMap(b => [...b.members.keys()]).sort()).toEqual(['辣', '速'])
+
+  // Unlink 辣 -> 束 and link 辣 -> 𣏮.
+  setCommunityHierarchy([
+    hRule('辣', '束', false),
+    hRule('辣', '𣏮', true),
+  ])
+
+  const afterShu = roleGroups(rows, [{ role: 'phonetic', part: '束' }], 'all', { byCharacter: true })
+  expect(afterShu.series[0].buckets.flatMap(b => [...b.members.keys()])).toEqual(['速'])
+
+  const afterChuci = roleGroups(rows, [{ role: 'phonetic', part: '𣏮' }], 'all', { byCharacter: true })
+  expect(afterChuci.series[0].buckets.flatMap(b => [...b.members.keys()])).toEqual(['辣'])
+})
+
+test('canonical rule deduplication lets a newer unlink override an older link across merged heads', () => {
+  setCommunityRules([{ part: '乔', head: '喬', merge: true, source: 'fixture' }])
+  const rows = unicodeCandidates([
+    ['矯', '矢', '喬', 'makemeahanzi', '⿰矢喬'],
+  ], [])
+  const edges = applyHierarchyRules(buildBaseHierarchy(rows), [
+    hRule('矯', '喬', true),
+    hRule('矯', '乔', false),
+  ])
+  expect(edges.get('矯')?.has('喬')).toBeFalsy()
+})
