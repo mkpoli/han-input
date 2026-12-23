@@ -238,7 +238,7 @@
                     {/each}
                   </div>
                 {:else if !entry.witnessImg}
-                  <span class="unencoded-tag">{t('taboo.unencoded')}</span>
+                  <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
                 {/if}
                 {#if !entry.witnessImg && wIds}
                   <a

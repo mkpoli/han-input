@@ -700,6 +700,7 @@
   "taboo.kind.component-omission": "省旁",
   "taboo.kind.component-substitution": "改旁",
   "taboo.kind.substitution": "改字",
+  "taboo.kind.blank": "空字",
   "taboo.sharedWith": "共用：",
   "taboo.addEntry": "項目を追加",
   "taboo.editEntry": "避諱項目を編集",

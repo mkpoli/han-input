@@ -824,9 +824,23 @@
       "omissionEn": "Substituted with 厤 (U+53A4) or 歷 (U+6B77)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 144。",
+      "citation": "卞仁海《漢字與避諱》（2015）p. 144。"
+    },
+    {
+      "id": "qing-li-omit",
+      "char": "曆",
+      "tabooForm": "",
+      "ids": "㇯曆一",
       "witnessImg": "/taboo/ref-08.webp",
-      "ids": "㇯曆一"
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆）",
+      "rulerEn": "Hongli (Qianlong Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺筆（省下部「日」底橫）",
+      "omissionEn": "Omits the bottom horizontal stroke of 日",
+      "related": [],
+      "sourceId": "irg-taboo-misc",
+      "citation": "歷代避諱字例書影（清高宗弘曆諱「曆」缺筆書影）。"
     },
     {
       "id": "qing-yong",
@@ -965,17 +979,32 @@
       "id": "sage-qiu-omit",
       "char": "丘",
       "tabooForm": "𠀉",
-      "ids": "㇯丘一",
+      "ids": "㇯丘丨",
       "dynasty": "sage",
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "stroke-omission",
-      "omissionZh": "宋金刻本缺末筆底橫作「𠀉」",
-      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𠀉 (U+20009)",
+      "omissionZh": "缺末筆作「𠀉」",
+      "omissionEn": "Omits the final stroke, encoded as 𠀉 (U+20009)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。",
-      "witnessImg": "/taboo/ref-09.webp"
+      "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。"
+    },
+    {
+      "id": "sage-qiu-ref",
+      "char": "丘",
+      "tabooForm": "",
+      "ids": "㇯丘一",
+      "witnessImg": "/taboo/ref-09.webp",
+      "dynasty": "sage",
+      "ruler": "至聖先師孔丘（孔子）",
+      "rulerEn": "Confucius (Kong Qiu)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆底橫",
+      "omissionEn": "Omits the bottom horizontal stroke",
+      "related": [],
+      "sourceId": "irg-taboo-misc",
+      "citation": "歷代避諱字例書影（孔子諱「丘」缺末筆書影）。"
     },
     {
       "id": "sage-dan",
@@ -985,8 +1014,8 @@
       "ruler": "周公姬旦",
       "rulerEn": "Duke of Zhou (Ji Dan)",
       "kind": "stroke-omission",
-      "omissionZh": "金章宗明昌三年、泰和五年詔令與孔子諱並避，刻本及文書遇「旦」字行缺筆或改避",
-      "omissionEn": "Tabooed alongside Confucius's name under Jin Mingchang 3 (1192) and Taihe 5 (1205) edicts",
+      "omissionZh": "金章宗明昌三年、泰和五年詔令與孔子諱並避，遇「旦」字行缺筆避諱",
+      "omissionEn": "Stroke-omitted alongside Confucius's name under Jin Mingchang 3 (1192) and Taihe 5 (1205) edicts",
       "related": [],
       "sourceId": "chen-1928",
       "citation": "陳垣《史諱舉例》卷二〈宋金避孔子諱例〉（1928）：金明昌三年、泰和五年詔令迴避周公、孔子名諱。"
@@ -1084,11 +1113,25 @@
       "ruler": "高麗穆宗王誦",
       "rulerEn": "Wang Song (King Mokjong of Goryeo)",
       "kind": "stroke-omission",
-      "omissionZh": "缺畫或改用他字避穆宗諱",
-      "omissionEn": "Stroke-omitted or substituted in Goryeo records",
+      "omissionZh": "缺畫避穆宗諱",
+      "omissionEn": "Stroke-omitted in Goryeo records",
       "related": [],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」行缺畫或代字。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」行缺畫。"
+    },
+    {
+      "id": "goryeo-song-sub",
+      "char": "誦",
+      "tabooForm": "",
+      "dynasty": "goryeo",
+      "ruler": "高麗穆宗王誦",
+      "rulerEn": "Wang Song (King Mokjong of Goryeo)",
+      "kind": "substitution",
+      "omissionZh": "改用他字避穆宗諱",
+      "omissionEn": "Substituted with another character in Goryeo records",
+      "related": [],
+      "sourceId": "goryeo-aks",
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」亦行代字。"
     },
     {
       "id": "vietnam-cheng",
@@ -1098,11 +1141,25 @@
       "ruler": "後黎聖宗黎思誠",
       "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆或空字（如景統二年《藍山昭陵碑》「諱思□」留空，官書亦見缺筆）",
-      "omissionEn": "Stroke-omitted or left blank (e.g. 諱思□ on the 1499 Lam Sơn Chiêu Lăng stele)",
+      "omissionZh": "黎朝官書行缺筆避諱",
+      "omissionEn": "Stroke-omitted in Later Lê official texts",
       "related": [],
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，景統二年（1499）《藍山昭陵碑》作空字，黎朝文獻亦行缺筆。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，黎朝文獻行缺筆。"
+    },
+    {
+      "id": "vietnam-cheng-blank",
+      "char": "誠",
+      "tabooForm": "",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎聖宗黎思誠",
+      "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
+      "kind": "blank",
+      "omissionZh": "空字避諱（如景統二年《藍山昭陵碑》「諱思□」留空）",
+      "omissionEn": "Left blank (e.g. 諱思□ on the 1499 Lam Sơn Chiêu Lăng stele)",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，景統二年（1499）《藍山昭陵碑》作空字。"
     },
     {
       "id": "vietnam-ying",
@@ -1112,11 +1169,25 @@
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆或改字變形（阮朝內閣頒行避諱字例，敕封與文書遇「映」行缺筆或假形）",
-      "omissionEn": "Stroke-omitted or graphically altered under Nguyễn court taboo edicts",
+      "omissionZh": "阮朝敕封、碑刻及官書遇「映」行缺筆避諱",
+      "omissionEn": "Stroke-omitted in Nguyễn edicts, steles, and official documents",
       "related": [],
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書均須缺筆或變形避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書行缺筆避諱。"
+    },
+    {
+      "id": "vietnam-ying-sub",
+      "char": "映",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世祖阮福映（嘉隆帝）",
+      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
+      "kind": "substitution",
+      "omissionZh": "阮朝敕封與文書遇「映」亦行改字假形避諱",
+      "omissionEn": "Substituted or graphically altered in Nguyễn edicts and documents",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封與文書亦行變形改字避諱。"
     },
     {
       "id": "vietnam-dan",
@@ -1126,11 +1197,25 @@
       "ruler": "阮聖祖阮福膽（明命帝）",
       "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆或改形避諱（阮朝明命帝御名，文書與漢喃刻本行缺筆）",
-      "omissionEn": "Stroke-omitted or altered in Nguyễn official documents and Hán-Nôm woodblocks",
+      "omissionZh": "阮朝官私文書與漢喃刻本行缺筆避諱",
+      "omissionEn": "Stroke-omitted in Nguyễn official documents and Hán-Nôm woodblocks",
       "related": [],
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，官私文書須缺筆或改寫。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，文書與漢喃刻本行缺筆。"
+    },
+    {
+      "id": "vietnam-dan-sub",
+      "char": "膽",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮聖祖阮福膽（明命帝）",
+      "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
+      "kind": "substitution",
+      "omissionZh": "阮朝官私文書亦行改寫避諱",
+      "omissionEn": "Rewritten or substituted in Nguyễn documents",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，官私文書亦行改寫。"
     },
     {
       "id": "vietnam-zong",
@@ -1140,11 +1225,25 @@
       "ruler": "阮憲祖阮福綿宗（紹治帝）",
       "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
       "kind": "substitution",
-      "omissionZh": "改作「尊」（如「宗人府」改「尊人府」），官文書亦見缺筆避諱",
-      "omissionEn": "Substituted with 尊 (e.g. 宗人府→尊人府); also stroke-omitted in official texts",
+      "omissionZh": "改作「尊」（如「宗人府」改「尊人府」）",
+      "omissionEn": "Substituted with 尊 (e.g. 宗人府→尊人府)",
       "related": [],
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，詔改「宗」為「尊」（如宗人府改稱尊人府），文書亦行缺筆。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，詔改「宗」為「尊」（如宗人府改稱尊人府）。"
+    },
+    {
+      "id": "vietnam-zong-omit",
+      "char": "宗",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮憲祖阮福綿宗（紹治帝）",
+      "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
+      "kind": "stroke-omission",
+      "omissionZh": "官文書行缺筆避諱",
+      "omissionEn": "Stroke-omitted in official texts",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，官文書亦行缺筆。"
     },
     {
       "id": "vietnam-hua",
@@ -1154,11 +1253,25 @@
       "ruler": "阮紹治帝母佐天仁皇后胡氏華",
       "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
       "kind": "substitution",
-      "omissionZh": "缺筆變形或改作「花」及他字（如升華府改升平府、慕華縣改慕德縣）",
-      "omissionEn": "Stroke-omitted, replaced with 花, or renamed in place names (e.g. Thăng Hoa→Thăng Bình)",
+      "omissionZh": "改作「花」及他字（如升華府改升平府、慕華縣改慕德縣）",
+      "omissionEn": "Substituted with 花 or renamed in place names (e.g. Thăng Hoa→Thăng Bình)",
       "related": [],
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，行缺筆、假形或改地名。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，改作「花」或改地名。"
+    },
+    {
+      "id": "vietnam-hua-omit",
+      "char": "華",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮紹治帝母佐天仁皇后胡氏華",
+      "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
+      "kind": "stroke-omission",
+      "omissionZh": "行缺筆避諱",
+      "omissionEn": "Stroke-omitted in court and official texts",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，亦行缺筆。"
     },
     {
       "id": "vietnam-shi",
@@ -1168,11 +1281,25 @@
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆或變形避諱（嗣德朝敕令官書、科舉試卷遇「時」須缺筆或易字）",
-      "omissionEn": "Stroke-omitted or altered in court documents and civil-service examinations under Tự Đức",
+      "omissionZh": "嗣德朝明令科場與公文遇「時」行缺筆避諱",
+      "omissionEn": "Stroke-omitted in court documents and civil-service examinations under Tự Đức",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），朝廷明令科場與公文遇「時」須缺筆避諱。"
+    },
+    {
+      "id": "vietnam-shi-sub",
+      "char": "時",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗阮福時（嗣德帝）",
+      "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
+      "kind": "substitution",
+      "omissionZh": "官書與科舉試卷亦見易字避諱",
+      "omissionEn": "Substituted in court documents and civil-service examinations under Tự Đức",
+      "related": [],
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱。"
     },
     {
       "id": "japan-jian",
