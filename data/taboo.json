@@ -385,13 +385,13 @@
       "id": "song-kuang",
       "char": "匡",
       "tabooForm": "𭅖",
-      "ids": "⿷匚干",
+      "ids": "⿸⿾𠃍王",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺內部「王」底橫作「𭅖」（文獻亦見缺末筆豎折或首筆橫畫）",
-      "omissionEn": "Omits the bottom horizontal stroke of 王 inside 匚, encoded as 𭅖 (U+2D156)",
+      "omissionZh": "G 源 GKJ-00102 缺「匚」底橫作「⿸⿾𠃍王」（注意 U+2D156 的 SAT S 源 SAT-60036 作「⿷匚干」，S/G 兩源不同；真正避諱形見 G 源與 IRG N3010R #20）",
+      "omissionEn": "G-source GKJ-00102 omits the bottom horizontal stroke of 匚 (⿸⿾𠃍王, per IRG N3010R #20; note that SAT S-source SAT-60036 at U+2D156 uses ⿷匚干 instead)",
       "related": [
         "筐",
         "眶"
@@ -796,8 +796,8 @@
     {
       "id": "qing-25fac",
       "char": "𥾬",
-      "tabooForm": "",
-      "ids": "㇯𥾬丶",
+      "tabooForm": "𥾬",
+      "ids": "⿰糹⿱一⿸𠃋𠃋",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
