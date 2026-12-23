@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   TABOO_DYNASTIES,
+  TABOO_KINDS,
   allTabooForms,
   codePointHex,
   countByDynasty,
+  countByKind,
   entriesByTabooForm,
   filterTabooEntries,
   isTabooGlyph,
@@ -77,6 +79,17 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
+
+    const kindCounts = countByKind(DATA.entries)
+    expect([...TABOO_KINDS].reduce((sum, k) => sum + (kindCounts.get(k) ?? 0), 0)).toBe(DATA.entries.length)
+    for (const k of TABOO_KINDS) {
+      const byKind = filterTabooEntries(DATA.entries, { kind: k })
+      expect(byKind.length).toBe(kindCounts.get(k) ?? 0)
+      expect(byKind.every(e => e.kind === k)).toBe(true)
+    }
+    const qingSub = filterTabooEntries(DATA.entries, { dynasty: 'qing', kind: 'substitution' })
+    expect(qingSub.length).toBeGreaterThan(0)
+    expect(qingSub.every(e => e.dynasty === 'qing' && e.kind === 'substitution')).toBe(true)
   })
 
   test('counts entries per dynasty and covers sage, Goryeo, Vietnam, and Japan traditions', () => {

@@ -693,6 +693,8 @@
   "taboo.col.ruler": "Tradition & tabooed name",
   "taboo.col.omission": "Taboo rule",
   "taboo.col.source": "Source",
+  "taboo.kindLabel": "Filter by taboo method",
+  "taboo.kind.all": "All methods",
   "taboo.kind.stroke-omission": "Stroke omission",
   "taboo.kind.component-omission": "Component omission",
   "taboo.kind.component-substitution": "Component substitution",

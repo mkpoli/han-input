@@ -693,6 +693,8 @@
   "taboo.col.ruler": "傳統・所諱",
   "taboo.col.omission": "避諱方式",
   "taboo.col.source": "出處",
+  "taboo.kindLabel": "按避諱方式篩選",
+  "taboo.kind.all": "全部方式",
   "taboo.kind.stroke-omission": "缺筆",
   "taboo.kind.component-omission": "省旁",
   "taboo.kind.component-substitution": "改旁",

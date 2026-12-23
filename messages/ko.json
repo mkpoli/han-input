@@ -693,6 +693,8 @@
   "taboo.col.ruler": "시대·피휘 대상",
   "taboo.col.omission": "피휘 방식",
   "taboo.col.source": "출처",
+  "taboo.kindLabel": "피휘 방식별 필터",
+  "taboo.kind.all": "전체 방식",
   "taboo.kind.stroke-omission": "결획",
   "taboo.kind.component-omission": "생방",
   "taboo.kind.component-substitution": "개방",

@@ -7,11 +7,11 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
-import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
+import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
 const tabooDynastySet = new Set(/** @type {readonly string[]} */ (TABOO_DYNASTIES))
-const tabooRuleSet = new Set(['stroke-omission', 'component-omission', 'component-substitution', 'substitution'])
+const tabooRuleSet = new Set(/** @type {readonly string[]} */ (TABOO_KINDS))
 const tabooEvidenceSet = new Set(/** @type {readonly string[]} */ (TABOO_EVIDENCE_TIERS))
 const tabooScriptSet = new Set(/** @type {readonly string[]} */ (TABOO_SCRIPTS))
 
