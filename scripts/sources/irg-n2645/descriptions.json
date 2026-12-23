@@ -19,7 +19,7 @@
     { "glyphs": ["⿱⿹丅⿱亠丷𠃌"], "refs": ["irg-n2645"], "zh": "無名指在同一弦上先向內、後向外撥。", "en": "The ring finger plucks one string inward, then outward." },
     { "glyphs": ["⿱三吅", "⿱三单"], "refs": ["irg-n2645"], "zh": "無名指、中指、食指依次連續向外撥弦。", "en": "The ring, middle, and index fingers pluck outward in immediate succession." },
     { "glyphs": ["⿺乚尸"], "refs": ["irg-n2645"], "zh": "食指向外、大指向內，急速連撥。", "en": "The index finger plucks outward and the thumb inward, quickly and without a break." },
-    { "glyphs": ["侖", "⿱亼冂"], "refs": ["wp-guqin-technique"], "zh": "無名指、中指、食指依次快速向外撥同一弦。", "en": "The ring, middle, and index fingers pluck one string outward in quick succession." },
+    { "glyphs": ["侖", "⿱亼冂"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "無名指、中指、食指依次向外撥弦，作摘、剔、挑，急得三聲。", "en": "The ring, middle and index fingers pluck outward in turn (摘, 剔, 挑) for three quick sounds." },
     { "glyphs": ["巛"], "refs": ["irg-n2645"], "zh": "食指向內、向外，中指向內、向外，在同一弦上緊接撥四次。", "en": "Four close plucks on one string: index inward, index outward, middle inward, middle outward." },
     { "glyphs": ["早", "𬂛"], "refs": ["irg-n2645"], "zh": "以不同的右手指法同時撥兩弦或多弦。", "en": "Different right-hand strokes pluck two or more strings at the same time." },
     { "glyphs": ["癶"], "refs": ["irg-n2645"], "zh": "食指、中指、無名指同時向內撥兩弦或多弦，合為一聲。", "en": "The index, middle, and ring fingers pluck two or more strings inward as one sound." },
@@ -38,9 +38,10 @@
     { "glyphs": ["⿱大氵"], "refs": ["irg-n2645"], "zh": "近於「注」，滑動幅度較大。", "en": "As 注, with a wider slide." },
     { "glyphs": ["卜", "⿱⺊日"], "refs": ["irg-n2645"], "zh": "左手由低音滑至指定音位。", "en": "Slide from a lower pitch up to the given position." },
     { "glyphs": ["𫜵"], "refs": ["irg-n2645"], "zh": "左手中指或無名指按弦，大指向掌心輕撥該弦，得一聲。", "en": "The left middle or ring finger stops the string while the thumb plucks it softly toward the palm for one sound." },
-    { "glyphs": ["电", "𠔿", "⿱𠔿大"], "refs": ["wp-guqin-technique"], "zh": "左手大指擊弦出聲。", "en": "The left thumb hammers onto the string." },
-    { "glyphs": ["安", "女", "宀"], "refs": ["wp-guqin-technique"], "zh": "按：左手指將弦按至琴面。", "en": "按: a left-hand finger presses the string to the surface board." },
-    { "glyphs": ["今", "𬼽", "犭"], "refs": ["wp-guqin-technique"], "zh": "左手搖動而生的顫音，吟與猱各為一類。", "en": "Vibrato made by swaying the left hand; 吟 and 猱 are its two named kinds." },
+    { "glyphs": ["电", "𠔿", "⿱𠔿大"], "refs": ["wuzhizhai", "yuguzhai"], "zh": "左指叩按弦上得聲，右手不彈。", "en": "A left-hand finger strikes down on the string to sound it; the right hand does not pluck." },
+    { "glyphs": ["安", "女", "宀"], "refs": ["yuguzhai"], "zh": "按：左手指在徽位上平正按弦。", "en": "按: a left-hand finger presses the string squarely at the position." },
+    { "glyphs": ["今", "𬼽"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "左指在所按之位往來搖動，幅度小，先大後小，末歸本位。", "en": "Vibrato: the left finger sways narrowly around the stopped position, wide at first and then smaller, and ends on it." },
+    { "glyphs": ["犭"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "左指在所按之位往來搖動，幅度大於吟，音較蒼老。", "en": "Vibrato wider than 吟, with a rougher tone." },
     { "glyphs": ["卬"], "refs": ["taiyin-daquanji-left"], "zh": "抑：左手無名指屈節按弦。", "en": "抑: the bent left ring finger presses the string." },
 
     { "glyphs": ["上"], "refs": ["irg-n2645", "taiyin-daquanji"], "zh": "按弦向岳山移動；作徽分時為兩徽間的約略位置；與「同」合用表示同前。", "en": "Move the stopped string toward the bridge. As a sub-marker, an approximate point between two studs; with 同, ditto." },
@@ -131,6 +132,12 @@
     { "glyphs": ["易"], "refs": ["yuguzhai"], "zh": "與「宕」合用：踢宕，前後句中緊慢不勻而仍合節拍。", "en": "With 宕: uneven, now tight and now slack, yet keeping the beat." },
     { "glyphs": ["宕"], "refs": ["yuguzhai"], "zh": "與「踢」合用：踢宕，前後句中緊慢不勻而仍合節拍。", "en": "With 踢: uneven, now tight and now slack, yet keeping the beat." },
     { "glyphs": ["少"], "refs": ["yuguzhai"], "zh": "與「息」合用：少息，略作停歇。", "en": "With 息, a brief rest." },
-    { "glyphs": ["息"], "refs": ["yuguzhai"], "zh": "停歇；少息為略停，大息為稍久。", "en": "Rest; 少息 is brief, 大息 somewhat longer." }
+    { "glyphs": ["息"], "refs": ["yuguzhai"], "zh": "停歇；少息為略停，大息為稍久。", "en": "Rest; 少息 is brief, 大息 somewhat longer." },
+
+    { "glyphs": ["𲟁"], "refs": ["yuguzhai", "qinpu-zhifa"], "zh": "即歷：食指連挑兩弦或數弦。", "en": "The same as 歷: the index finger plucks outward across two or more strings." },
+    { "glyphs": ["广"], "refs": ["yuguzhai", "qinpu-zhifa"], "zh": "作「度」時即歷，食指連挑兩弦或數弦；又作「應」。", "en": "As 度, the same as 歷, the index finger plucking outward across two or more strings; also written for 應." },
+    { "glyphs": ["𣅈", "各"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟、猱合用：得音後隨即吟或猱。", "en": "With 吟 or 猱: begin the vibrato as soon as the note sounds." },
+    { "glyphs": ["飞"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟合用：飛吟，得音後左指上下往復，或一上二下，或二上二下。", "en": "With 吟: after the note sounds, the left finger moves up and down, once up and twice down or twice each way." },
+    { "glyphs": ["双"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟、撞合用：雙吟為一弦兩彈皆吟，雙撞為連撞兩聲。", "en": "With 吟, vibrato on both of two plucks on one string; with 撞, two 撞 in succession." }
   ]
 }
