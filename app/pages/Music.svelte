@@ -1,5 +1,6 @@
 <script>
   import rawData from '../../data/music.json' with { type: 'json' }
+  import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
@@ -10,9 +11,13 @@
     countBySubsystem,
     countBySystem,
     filterMusicEntries,
+    withJianziLetters,
   } from '../../src/music.js'
 
-  const dataset = /** @type {import('../../src/music.js').MusicDataset} */ (rawData)
+  const dataset = withJianziLetters(
+    /** @type {import('../../src/music.js').MusicDataset} */ (rawData),
+    /** @type {import('../../src/music.js').MusicEntry[]} */ (jianziLetters),
+  )
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const systemCounts = countBySystem(dataset.entries)
 
@@ -154,7 +159,6 @@
       role="region"
       aria-labelledby="music-table-caption"
       class="table-wrapper"
-      style={`--label-2:${JSON.stringify(t('music.col.system'))};--label-3:${JSON.stringify(t('music.col.pitch'))};--label-4:${JSON.stringify(t('music.col.role'))};--label-5:${JSON.stringify(t('music.col.source'))}`}
     >
       <table>
         <caption id="music-table-caption" class="sr-only">{t('music.title')}</caption>
@@ -169,7 +173,7 @@
         </thead>
         <tbody>
           {#each filtered as entry (entry.id)}
-            {@const src = sourcesById.get(entry.sourceId)}
+            {@const role = useZhRole ? entry.roleZh : entry.roleEn}
             {@const lang = systemLang(entry.system)}
             <tr
               class:selected={!!entry.char && route.c === entry.char}
@@ -247,14 +251,13 @@
               </td>
               <td class="pitch-cell">
                 <span class="pitch-val">{entry.pitch}</span>
-                <span class="reading-val">{entry.reading}</span>
+                {#if entry.reading}<span class="reading-val">{entry.reading}</span>{/if}
               </td>
-              <td class="role-cell" lang={useZhRole ? 'zh-Hant' : 'en'}>
-                {useZhRole ? entry.roleZh : entry.roleEn}
-              </td>
+              <td class="role-cell" class:blank={!role} lang={useZhRole ? 'zh-Hant' : 'en'}>{role}</td>
               <td class="source-cell">
-                {#if src}
-                  {#if src.url}
+                {#each [entry.sourceId, ...(entry.refs ?? [])] as id (id)}
+                  {@const src = sourcesById.get(id)}
+                  {#if src?.url}
                     <a
                       class="src-link"
                       href={src.url}
@@ -263,10 +266,10 @@
                       rel="noopener noreferrer"
                       onclick={e => e.stopPropagation()}
                     >{src.shortLabel}</a>
-                  {:else}
-                    <span title={src.label}>{src.shortLabel}</span>
+                  {:else if src}
+                    <span class="src-link" title={src.label}>{src.shortLabel}</span>
                   {/if}
-                {/if}
+                {/each}
               </td>
             </tr>
           {:else}
@@ -608,6 +611,9 @@
     color: var(--ui-color-ink-muted);
   }
   .src-link {
+    display: block;
+  }
+  a.src-link {
     color: var(--ui-color-accent);
     text-decoration: none;
   }
@@ -654,30 +660,72 @@
   }
 
   @container (width < 680px) {
-    table, thead, tbody, tr, th, td {
+    table, tbody {
       display: block;
     }
     thead {
       display: none;
     }
     tbody tr {
-      border-bottom: 2px solid var(--ui-color-border);
-      padding-bottom: 6px;
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      grid-template-areas: 'glyph names system' 'glyph role role' 'glyph source source';
+      grid-template-rows: auto auto 1fr;
+      gap: 4px 12px;
+      padding: 10px;
+      border-bottom: 1px solid var(--ui-color-border);
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 96px;
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--ui-color-accent) 6%, transparent);
+    }
+    tbody tr.selected {
+      background: color-mix(in srgb, var(--ui-color-accent) 12%, transparent);
+    }
+    tbody tr th,
+    tbody tr td,
+    tbody tr:hover th,
+    tbody tr:hover td,
+    tbody tr.selected th,
+    tbody tr.selected td {
+      position: static;
+      min-width: 0;
+      padding: 0;
+      border-bottom: 0;
+      background: none;
     }
     tbody th {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 2;
-      background: var(--ui-color-canvas);
-      border-bottom: 1px solid var(--ui-color-border);
+      grid-area: glyph;
     }
-    tbody td {
-      border-bottom: 0;
-      padding: 5px 10px;
+    .pitch-cell {
+      grid-area: names;
     }
-    td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
-    td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
-    td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
-    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
+    .role-cell {
+      grid-area: role;
+    }
+    .role-cell.blank {
+      display: none;
+    }
+    .source-cell {
+      grid-area: source;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 10px;
+    }
+    .sys-cell {
+      grid-area: system;
+      text-align: end;
+    }
+    .empty-msg {
+      grid-column: 1 / -1;
+    }
+    .ids-chip {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 </style>
