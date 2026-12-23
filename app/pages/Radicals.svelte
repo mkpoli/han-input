@@ -119,13 +119,25 @@
     if (activeSplit) {
       const memberSet = memberSetOf(activeSplit)
       if (!memberSet) return []
-      return groupByResidualStrokes(rows, chosen, { split: activeSplit, memberSet })
+      return groupByResidualStrokes(rows, chosen, { split: activeSplit, memberSet, allRadicals: parsed.allRadicals })
     }
     if (parsed.remainder) {
       if (!excludeSet) return []
       return groupByResidualStrokes(rows, chosen, { excludeSet })
     }
     return groupByResidualStrokes(rows, chosen)
+  })
+
+  const activeAllRadicalCount = $derived.by(() => {
+    if (!activeSplit || activeSplit.kind !== 'compound') return null
+    const memberSet = memberSetOf(activeSplit)
+    if (!memberSet) return null
+    let count = 0
+    for (const [char, row] of rows) {
+      if (!row.radical) continue
+      if (char === activeSplit.glyph || memberSet.has(char)) count++
+    }
+    return count
   })
 
   const totalShown = $derived(groups.reduce((sum, [, chars]) => sum + chars.length, 0))
@@ -243,12 +255,38 @@
   {#if chosen}
     <div class="active-head">
       <span class="active-glyph ui-script" lang="und-Hani">{activeSplit ? activeSplit.glyph : parentGlyph}</span>
-      {#if activeSplit}
+      {#if activeSplit?.kind === 'compound'}
+        <div class="ui-chip-row scope-row" role="group" aria-label={t('radicals.scope')}>
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={!parsed.allRadicals}
+            onclick={() => setQuery(activeSplit.id, { push: true })}
+          >
+            {t('radicals.fromParent', { parent: parentGlyph })}
+            {#if splitCounts.has(activeSplit.id)}<span class="ui-count">{splitCounts.get(activeSplit.id)}</span>{/if}
+          </button>
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={parsed.allRadicals}
+            onclick={() => setQuery(`${activeSplit.id}:all`, { push: true })}
+          >
+            {t('radicals.allRadicals')}
+            {#if activeAllRadicalCount !== null}<span class="ui-count">{activeAllRadicalCount}</span>{/if}
+          </button>
+        </div>
+      {:else if activeSplit}
         <span class="active-meta">{t('radicals.fromParent', { parent: parentGlyph })}</span>
+        {#if totalShown > 0}
+          <span class="ui-count">{totalShown}</span>
+        {/if}
       {:else if parsed.remainder}
         <span class="active-meta">{t('radicals.remainder')}</span>
-      {/if}
-      {#if totalShown > 0}
+        {#if totalShown > 0}
+          <span class="ui-count">{totalShown}</span>
+        {/if}
+      {:else if totalShown > 0}
         <span class="ui-count">{totalShown}</span>
       {/if}
     </div>
@@ -278,7 +316,8 @@
   .split-rad .parent{position:absolute;inset-block-end:3px;inset-inline-end:4px;font-size:11px;line-height:1;opacity:.6}
   .split-rad.on .parent{opacity:.85}
   .sub-row{margin-block-start:var(--ui-space-lg)}
-  .active-head{display:flex;align-items:baseline;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-lg)}
+  .active-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-lg)}
+  .scope-row{margin:0}
   .active-glyph{font-size:28px;line-height:1}
   .active-meta{color:var(--ui-color-muted);font-size:var(--ui-text-sm)}
 </style>

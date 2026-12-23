@@ -197,6 +197,8 @@
   "radicals.all": "All",
   "radicals.remainder": "Base",
   "radicals.fromParent": "from {parent}",
+  "radicals.scope": "Scope",
+  "radicals.allRadicals": "All radicals",
   "radicals.kind.compound": "Compound",
   "radicals.kind.allograph": "Allograph",
   "dialects.title": "Dialect characters",
