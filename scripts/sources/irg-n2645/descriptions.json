@@ -149,6 +149,20 @@
     { "glyphs": ["反"], "refs": ["yuguzhai"], "zh": "與「撮」合用：反撮，以抹、剔或擘、剔代替勾、挑或勾、托。", "en": "With 撮: the reversed 撮, played with 抹 and 剔, or 擘 and 剔, in place of 勾 with 挑 or 托." },
     { "glyphs": ["虍"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "用於虛罨、虛按等指法名：虛罨為右手不彈而罨，虛按為左指浮於弦上以止其聲。", "en": "Part of fingering names: 虛罨 is 罨 without a right-hand pluck, and 虛按 a light touch on the string that damps it." },
     { "glyphs": ["夂"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "作「落指」時，得音後隨即吟或猱；作「復」時，退下後回到本位。", "en": "As 落指, begin the vibrato as soon as the note sounds; as 復, return to the original position after moving down." },
-    { "glyphs": ["𪵩"], "refs": ["wuzhizhai"], "zh": "按彈得音後，左指隨即連下至下一徽位。", "en": "After the note sounds, the left finger slides straight down to the next position." }
+    { "glyphs": ["𪵩"], "refs": ["wuzhizhai"], "zh": "按彈得音後，左指隨即連下至下一徽位。", "en": "After the note sounds, the left finger slides straight down to the next position." },
+    { "glyphs": ["雷"], "refs": ["taiyin-daquanji-3"], "zh": "擂：從第七弦歷至第一弦，連成一聲；也寫作「袞」。", "en": "擂: run from the seventh string to the first as one continuous sound; also written 袞." },
+    { "glyphs": ["取", "最", "足"], "refs": ["taiyin-daquanji-3", "taiyin-daquanji-5"], "zh": "齪：兩指分撥兩弦，齊響如一聲，用法與撮相同。", "en": "齪: two fingers pluck two strings together as one sound; used the same way as 撮." },
+    { "glyphs": ["⿱亠足", "⿱亠最"], "refs": ["taiyin-daquanji-5"], "zh": "無名指打、食指挑，兩弦同時出聲，如打三弦、挑五弦；又名順齪。", "en": "The ring finger’s 打 and the index finger’s 挑 sound two strings together, such as the third and fifth; also called 順齪." },
+    { "glyphs": ["⿱小巛"], "refs": ["taiyin-daquanji-5"], "zh": "食指在一弦上連作挑、抹、挑，共三聲。", "en": "The index finger plays 挑, 抹, 挑 on one string for three sounds." },
+    { "glyphs": ["⿱大巛"], "refs": ["taiyin-daquanji-5"], "zh": "食指在一弦上抹、挑四聲，稍停，再急作三聲，共七聲。", "en": "The index finger plays four sounds of 抹 and 挑 on one string, pauses briefly, then adds three quick ones: seven in all." },
+    { "glyphs": ["⿰女寸"], "refs": ["taiyin-daquanji-3", "taiyin-daquanji-5"], "zh": "大指按上一徽位得聲後，無名指按住下一徽位，大指掐起再得一聲；也指兩指同時按弦。", "en": "After the thumb’s note sounds, the ring finger stops the next position down and the thumb plucks up for a second sound; also, both fingers stopping together." },
+    { "glyphs": ["⿳亼冂厂", "⿱侖厂"], "refs": ["taiyin-daquanji-3", "taiyin-daquanji-5"], "zh": "先在一弦上作輪，隨即歷另一弦，如輪七歷六。", "en": "輪 on one string, then 歷 on another, such as 輪 on the seventh and 歷 on the sixth." },
+    { "glyphs": ["⿱北𬺧"], "refs": ["taiyin-daquanji-5"], "zh": "中指在一弦上先勾後剔，食指隨即急抹同一弦。", "en": "The middle finger plays 勾 then 剔 on one string, and the index finger quickly follows with 抹 on the same string." },
+    { "glyphs": ["吅", "弹", "彈"], "refs": ["taiyin-daquanji-3"], "zh": "大指勾住食指，向外彈出弦。", "en": "The thumb holds back the index finger, which flicks outward across the string." },
+    { "glyphs": ["弓"], "refs": ["taiyin-daquanji-3", "taiyin-daquanji-5"], "zh": "作「彈」時，大指勾住食指，向外彈出弦；作「引」時，得聲後按弦的左指向上移。", "en": "As 彈, the index finger flicks outward from behind the thumb; as 引, the stopping left finger moves up after the note sounds." },
+    { "glyphs": ["引"], "refs": ["taiyin-daquanji-5"], "zh": "得聲後，按弦的左指向上移少許。", "en": "After the note sounds, the stopping left finger moves up a little." },
+    { "glyphs": ["⿱木乚", "⿱末乚"], "refs": ["taiyin-daquanji-5"], "zh": "食指在一弦上先抹後挑。", "en": "The index finger plays 抹 then 挑 on one string." },
+    { "glyphs": ["⿳亠丷⿳𠃌冂⿱勹乚"], "refs": ["taiyin-daquanji-5"], "zh": "無名指摘、中指剔、食指挑，依次撥一弦，即輪的三個動作。", "en": "The ring, middle and index fingers pluck one string outward in turn, 摘, 剔, 挑: the three strokes that make up 輪." },
+    { "glyphs": ["稍", "歇"], "refs": ["taiyin-daquanji-5"], "zh": "用於「稍歇」，即少息：稍停片刻。", "en": "Used in 稍歇, the same as 少息: a short pause." }
   ]
 }
