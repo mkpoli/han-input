@@ -44,6 +44,28 @@
       "titleEn": "Japan, Dajōkan / Gyōseikan Proclamation No. 821 (1868, rescinded by Proclamation No. 24, 1872) and Kōkaku-era imperial stroke-omission edicts"
     },
     {
+      "id": "ndl-zushoryo-1887",
+      "title": "宮内省図書寮《図書寮記録》巻三「平闕書式」（明治20年，1887；NDL pid/789216/1/8）",
+      "titleEn": "Imperial Household Ministry Zushoryō, Zushoryō Kiroku Vol. 3 ('Heiketsu Shoshiki', 1887; NDL pid/789216/1/8, Public Domain)",
+      "url": "https://dl.ndl.go.jp/pid/789216/1/8"
+    },
+    {
+      "id": "sanjo-1848",
+      "title": "三條實萬《三條實萬日記》（嘉永元年八月二日條，1848，述光格天皇朝避諱欠畫令）",
+      "titleEn": "Sanjō Sanetsumu, Diary of Sanjō Sanetsumu (Kaei 1.8.2, 1848, recording the Kōkaku-era imperial stroke-omission order)"
+    },
+    {
+      "id": "dvsktt",
+      "title": "後黎・吳士連等《大越史記全書》（本紀卷之五、卷之六、卷之十）",
+      "titleEn": "Ngô Sĩ Liên et al., Đại Việt sử ký toàn thư (Complete Annals of Đại Việt, Annals vols. 5, 6, 10)",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A7%E8%B6%8A%E5%8F%B2%E8%A8%98%E5%85%A8%E6%9B%B8"
+    },
+    {
+      "id": "dn-hoidien",
+      "title": "阮朝內閣《欽定大南會典事例》（卷一百二十一〈禮部・禁條・敬避諱字〉）",
+      "titleEn": "Nguyễn Imperial Cabinet, Khâm định Đại Nam hội điển sự lệ (Vol. 121, Ministry of Rites: Taboo Characters)"
+    },
+    {
       "id": "irg-n3010r",
       "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026-12-18）",
       "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026-12-18)",
@@ -200,6 +222,24 @@
       "witnessImg": "/taboo/ref-20.webp"
     },
     {
+      "id": "tang-min-min",
+      "char": "愍",
+      "tabooForm": "𢚓",
+      "ids": "⿱攺心",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「民」諱，上部「民」缺筆作「𢚓」（又見中古俗寫）",
+      "omissionEn": "Omits a stroke in upper 民 for Emperor Taizong's taboo, encoded as 𢚓 (U+22693; also attested as a medieval vulgar variant)",
+      "related": [
+        "民"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #7（2026）引竇懷永《敦煌文獻避諱研究》p. 185（P.2630《尚書》卷十）：唐太宗李世民諱，「愍」缺筆作「𢚓」（U+22693）。"
+    },
+    {
       "id": "tang-zhi",
       "char": "治",
       "tabooForm": "",
@@ -227,6 +267,24 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺「日」中橫作「𬺣」（U+2CEA3）。"
+    },
+    {
+      "id": "tang-dan-dan",
+      "char": "䵣",
+      "tabooForm": "𪐪",
+      "ids": "⿰黑𬺣",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，右旁「旦」缺「日」中橫作「𪐪」",
+      "omissionEn": "Omits the middle horizontal stroke of 日 in right-side 旦, encoded as 𪐪 (U+2A42A)",
+      "related": [
+        "旦"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉（引《龍龕手鏡・黑部》）：唐睿宗李旦諱，「䵣」缺「日」中橫作「𪐪」（U+2A42A）。"
     },
     {
       "id": "tang-heng",
@@ -278,6 +336,42 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+    },
+    {
+      "id": "song-xuan-bow",
+      "char": "弦",
+      "tabooForm": "",
+      "ids": "⿰弓𤣥",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰弓𤣥」",
+      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰弓𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋始祖趙玄朗諱，宋槧本「弦」缺末點作「⿰弓𤣥」。"
+    },
+    {
+      "id": "song-xuan-gun",
+      "char": "鮌",
+      "tabooForm": "",
+      "ids": "⿰魚𤣥",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰魚𤣥」",
+      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰魚𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋始祖趙玄朗諱，宋槧本「鮌」缺末點作「⿰魚𤣥」。"
     },
     {
       "id": "song-lang",
@@ -349,6 +443,26 @@
       "citation": "向熹《漢語避諱研究》（2016）p. 21 附書影（敬作㇯敬乀）；《金石萃編》卷四十二（《中國避諱學史》引）載連及「竟」「境」「鏡」。",
       "witnessImg": "/taboo/ref-59.webp",
       "ids": "㇯敬乀"
+    },
+    {
+      "id": "song-jing-jing",
+      "char": "竟",
+      "tabooForm": "",
+      "ids": "㇯竟乚",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆豎彎鉤「乚」（㇯竟乚）",
+      "omissionEn": "Omits the final stroke 乚 (㇯竟乚)",
+      "related": [
+        "敬",
+        "境",
+        "鏡"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋翼祖趙敬嫌名，宋槧本「竟」缺末筆作「㇯竟乚」。"
     },
     {
       "id": "song-hong",
@@ -436,6 +550,24 @@
       ],
       "sourceId": "irg-n2958",
       "citation": "IRG N2958 pp. 3–4（GKX-0889.11，附明崇禎四年《說文長箋》卷二十三 p. 19 書影）：U+25B9F（𥮟）G 源字形為缺筆避諱形，正形「⿱𥫗匩」尚未編碼，請求歸正。"
+    },
+    {
+      "id": "song-kuang-kuang",
+      "char": "筐",
+      "tabooForm": "",
+      "ids": "⿱𥫗⿸⿾𠃍王",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「匡」諱，下部「匡」缺「匚」底橫（⿱𥫗⿸⿾𠃍王）",
+      "omissionEn": "Omits the bottom horizontal stroke of 匚 in lower 匡 (⿱𥫗⿸⿾𠃍王)",
+      "related": [
+        "匡"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋太祖趙匡胤諱，宋槧本「筐」缺「匚」底橫作「⿱𥫗⿸⿾𠃍王」。"
     },
     {
       "id": "song-yin",
@@ -533,6 +665,26 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。"
     },
     {
+      "id": "song-zhen-zheng",
+      "char": "徵",
+      "tabooForm": "",
+      "ids": "㇯徵乀",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆捺畫「乀」（㇯徵乀）",
+      "omissionEn": "Omits the final right-falling stroke 乀 (㇯徵乀)",
+      "related": [
+        "禎",
+        "貞",
+        "楨"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋仁宗趙禎嫌名，宋槧本「徵」缺末筆作「㇯徵乀」。"
+    },
+    {
       "id": "song-shu",
       "char": "曙",
       "tabooForm": "",
@@ -565,6 +717,22 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #17（2026）引《論衡校釋》p. 1298：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
+    },
+    {
+      "id": "song-rang",
+      "char": "讓",
+      "tabooForm": "",
+      "ids": "㇯讓乀",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "濮安懿王趙允讓（宋英宗生父）",
+      "rulerEn": "Zhao Yunrang, Prince An'yi of Pu (birth father of Emperor Yingzong of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆捺畫「乀」（㇯讓乀）",
+      "omissionEn": "Omits the final right-falling stroke 乀 (㇯讓乀)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避濮安懿王趙允讓諱，宋槧本「讓」缺末筆作「㇯讓乀」。"
     },
     {
       "id": "song-xu",
@@ -613,6 +781,44 @@
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「紹興二年禮官言今定淵聖御名，若姓氏之類，去木為亘。」"
     },
     {
+      "id": "song-huan-omit",
+      "char": "桓",
+      "tabooForm": "",
+      "ids": "⿰木⿱一日",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺右旁「亘」底橫作「⿰木⿱一日」",
+      "omissionEn": "Omits the bottom horizontal stroke of right-side 亘 (⿰木⿱一日)",
+      "related": [
+        "完",
+        "丸"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋欽宗趙桓諱，宋槧本「桓」缺末筆作「⿰木⿱一日」。"
+    },
+    {
+      "id": "song-huan-wan",
+      "char": "完",
+      "tabooForm": "",
+      "ids": "㇯完乚",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓（嫌名）",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆豎彎鉤「乚」（㇯完乚）",
+      "omissionEn": "Omits the final stroke 乚 (㇯完乚)",
+      "related": [
+        "桓",
+        "丸"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋欽宗趙桓嫌名，宋槧本「完」缺末筆作「㇯完乚」。"
+    },
+    {
       "id": "song-wan",
       "char": "丸",
       "tabooForm": "九",
@@ -649,17 +855,18 @@
       "id": "song-shen",
       "char": "慎",
       "tabooForm": "",
+      "ids": "⿰忄㇯眞丶",
       "dynasty": "song",
       "ruler": "宋孝宗趙昚",
       "rulerEn": "Zhao Shen (Emperor Xiaozong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "避正諱「昚」之異體「慎」，缺筆避諱",
-      "omissionEn": "Stroke-omitted form of 慎 (variant of 昚)",
+      "omissionZh": "避正諱「昚」之異體「慎」，缺右旁「眞」末筆點畫（⿰忄㇯眞丶）",
+      "omissionEn": "Omits the final dot stroke of right-side 眞 in 慎, variant of 昚 (⿰忄㇯眞丶)",
       "related": [
         "昚"
       ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）。"
+      "citation": "卞仁海《中國避諱學史》（2017）：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298載宋槧本「慎」缺末點作「⿰忄㇯眞丶」。"
     },
     {
       "id": "song-dun",
@@ -828,6 +1035,24 @@
       ],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。"
+    },
+    {
+      "id": "qing-ye-variant",
+      "char": "爗",
+      "tabooForm": "𤑻",
+      "ids": "⿰火⿱日㇯華丨",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「燁」之異體「爗」，右旁下部「華」缺末筆豎畫作「𤑻」",
+      "omissionEn": "Variant 爗 of 燁, omitting the final vertical stroke of lower 華, encoded as 𤑻 (U+2447B)",
+      "related": [
+        "燁"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #10（2026）引清・黃本驥《黃本驥集》p. 320（《避諱錄》卷一）：「又从火从曅之字，《詩》『□□震電』，《字典》作𤑻。」著錄「𤑻」（U+2447B）。"
     },
     {
       "id": "qing-ye-ref",
@@ -1188,6 +1413,23 @@
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避高麗太祖王建諱，改「建安」「建炎」為「立安」「立炎」。"
     },
     {
+      "id": "goryeo-jian-jun",
+      "char": "建",
+      "tabooForm": "峻",
+      "dynasty": "goryeo",
+      "ruler": "高麗太祖王建",
+      "rulerEn": "Wang Geon (King Taejo of Goryeo)",
+      "kind": "substitution",
+      "omissionZh": "改作「峻」（如宋太祖年號「建隆」併避太祖與世祖諱改書作「峻豊」）",
+      "omissionEn": "Substituted with 峻 (e.g. Song era name 建隆 written as 峻豊, jointly avoiding 建 and 隆)",
+      "related": [
+        "隆"
+      ],
+      "evidence": "secondary",
+      "sourceId": "goryeo-aks",
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避太祖王建與世祖王隆諱，改宋年號「建隆」為「峻豊」。"
+    },
+    {
       "id": "goryeo-wu",
       "char": "武",
       "tabooForm": "虎",
@@ -1271,6 +1513,85 @@
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」亦行代字。"
+    },
+    {
+      "id": "goryeo-che",
+      "char": "轍",
+      "tabooForm": "儀",
+      "dynasty": "goryeo",
+      "ruler": "高麗毅宗王徹（冊封太子時）",
+      "rulerEn": "Wang Cheol (Crown Prince, later King Uijong of Goryeo)",
+      "kind": "substitution",
+      "omissionZh": "仁宗十一年（1133）冊封元子「徹」為太子，文臣金富轍避嫌名改名金富儀",
+      "omissionEn": "In 1133, upon the investiture of Crown Prince 徹, official Kim Bu-cheol (金富轍) renamed himself Kim Bu-ui (金富儀) to avoid the homophonous character",
+      "related": [
+        "徹"
+      ],
+      "evidence": "secondary",
+      "sourceId": "goryeo-aks",
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：1133年（仁宗11年）2月冊封元子「徹」（毅宗）為太子，文臣金富轍改名金富儀。"
+    },
+    {
+      "id": "goryeo-zhuo",
+      "char": "晫",
+      "tabooForm": "",
+      "dynasty": "goryeo",
+      "ruler": "高麗神宗王晫",
+      "rulerEn": "Wang Tak (King Sinjong of Goryeo)",
+      "kind": "substitution",
+      "omissionZh": "神宗元年（1198）詔與王諱「晫」同音之「卓」姓改從外家姓（內外家同姓則從內外祖母姓）",
+      "omissionEn": "In 1198 (Sinjong year 1), bearers of the homophonous surname 卓 were ordered to adopt their maternal family surname",
+      "related": [
+        "卓"
+      ],
+      "evidence": "secondary",
+      "sourceId": "goryeo-aks",
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：1198年（神宗元年）詔與王諱「晫」同音之「卓」姓改從外家姓。"
+    },
+    {
+      "id": "vietnam-tran-li",
+      "char": "李",
+      "tabooForm": "阮",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳元祖陳李",
+      "rulerEn": "Trần Lý (Ancestor of the Trần dynasty)",
+      "kind": "substitution",
+      "omissionZh": "改作「阮」（建中八年1232頒國諱廟諱，避元祖「李」諱，強令李姓改姓阮、史書改李朝為阮朝）",
+      "omissionEn": "Substituted with 阮 (1232 edict promulgating state taboos required the Lý surname to change to Nguyễn and renamed the Lý dynasty to Nguyễn in histories)",
+      "related": [],
+      "evidence": "primary",
+      "sourceId": "dvsktt",
+      "citation": "《大越史記全書・本紀卷之五》建中八年（1232）夏六月：「頒國諱、廟諱。元祖諱李，因改李朝為阮朝，且絶民之望李氏也。」"
+    },
+    {
+      "id": "vietnam-tran-jiong",
+      "char": "煚",
+      "tabooForm": "",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳太宗陳煚",
+      "rulerEn": "Trần Cảnh (Emperor Trần Thái Tông)",
+      "kind": "stroke-omission",
+      "omissionZh": "陳朝國諱，碑刻與官文書行缺筆避諱",
+      "omissionEn": "Promulgated as a Trần state taboo; stroke-omitted in steles and official texts",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "《大越史記全書・本紀卷之六》興隆二年（1294）春二月七日頒國諱列「太宗煚」；吳德壽《越南歷代避諱之研究及字例》（1997）著錄陳朝碑刻缺筆例。"
+    },
+    {
+      "id": "vietnam-le-li",
+      "char": "利",
+      "tabooForm": "頼",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "substitution",
+      "omissionZh": "順天元年（1428）頒御名諱「利」，正字臨文不獲用，封號「廣利大王」改作「廣頼大王」（越語讀音亦改讀lợi）",
+      "omissionEn": "Promulgated as imperial taboo in 1428 (正字臨文並不獲用); titles such as 廣利大王 were altered to 廣頼大王 and the reading shifted to lợi",
+      "related": [],
+      "evidence": "primary",
+      "sourceId": "dvsktt",
+      "citation": "《大越史記全書・本紀卷之十》順天元年（1428）：「分廟諱御名。凡正字臨文並不獲用……御名諱利」；吳德壽（1997）載「廣利大王」改「廣頼大王」。"
     },
     {
       "id": "vietnam-cheng",
@@ -1441,6 +1762,87 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱。"
     },
     {
+      "id": "vietnam-nguyen-zhong",
+      "char": "種",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世祖阮福映（嘉隆帝，幼名種）",
+      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long, childhood name Chủng)",
+      "kind": "substitution",
+      "omissionZh": "嘉隆六年（1807）詔列御名諱字「映」「暖」「種」，臨讀避音、臨文改用",
+      "omissionEn": "Listed alongside 映 and 暖 in the 1807 Gia Long edict requiring altered pronunciation in speech and character substitution in writing",
+      "related": [
+        "映",
+        "暖"
+      ],
+      "evidence": "primary",
+      "sourceId": "dn-hoidien",
+      "citation": "《欽定大南會典事例》卷一百二十一〈禮部・禁條・敬避諱字〉：嘉隆六年（1807）定世祖御名「映」「暖」「種」等字「臨讀避音、臨文改用」。"
+    },
+    {
+      "id": "vietnam-nguyen-ren",
+      "char": "任",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗阮福洪任（嗣德帝）",
+      "rulerEn": "Nguyễn Phúc Hồng Nhậm (Emperor Tự Đức)",
+      "kind": "substitution",
+      "omissionZh": "嗣德帝小字洪任，阮朝官書與科場避「任」諱（如吳時任之名避改讀音作Ngô Thời Nhiệm，由nhậm改讀nhiệm）",
+      "omissionEn": "Avoided in Nguyễn official texts and examinations for Tự Đức's given name Hồng Nhậm (e.g. Ngô Thì Nhậm's name shifted in reading from nhậm to nhiệm)",
+      "related": [
+        "時",
+        "洪"
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝小字洪任，阮朝遇「任」字避諱改讀或易字。"
+    },
+    {
+      "id": "japan-xia",
+      "char": "遐",
+      "tabooForm": "",
+      "dynasty": "japan-edo",
+      "ruler": "桃園天皇（遐仁）",
+      "rulerEn": "Emperor Momozono (Tohohito, 遐仁)",
+      "kind": "stroke-omission",
+      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇先帝諱「遐」缺筆",
+      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "related": [],
+      "evidence": "primary",
+      "sourceId": "sanjo-1848",
+      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+    },
+    {
+      "id": "japan-ying",
+      "char": "英",
+      "tabooForm": "",
+      "dynasty": "japan-edo",
+      "ruler": "後桃園天皇（英仁）",
+      "rulerEn": "Emperor Go-Momozono (Hidehito, 英仁)",
+      "kind": "stroke-omission",
+      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇先帝諱「英」缺筆",
+      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "related": [],
+      "evidence": "primary",
+      "sourceId": "sanjo-1848",
+      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+    },
+    {
+      "id": "japan-zhi",
+      "char": "智",
+      "tabooForm": "",
+      "dynasty": "japan-edo",
+      "ruler": "後櫻町上皇（智子）",
+      "rulerEn": "Empress Go-Sakuramachi (Toshiko, 智子)",
+      "kind": "stroke-omission",
+      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇上皇諱「智」缺筆",
+      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "related": [],
+      "evidence": "primary",
+      "sourceId": "sanjo-1848",
+      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+    },
+    {
       "id": "japan-jian",
       "char": "兼",
       "tabooForm": "",
@@ -1448,55 +1850,65 @@
       "ruler": "光格天皇（兼仁）",
       "rulerEn": "Emperor Kōkaku (Tomohito, 兼仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後朝廷行避諱欠畫，公家文書遇「兼」及先帝諱「遐」「英」「智」缺筆",
-      "omissionEn": "Imperial court stroke-omission (欠画) introduced around Tenmei 5 (1785) for 兼 alongside predecessors' names 遐, 英, and 智",
+      "omissionZh": "天明五年（1785）前後朝廷行避諱欠畫，公家文書遇御諱「兼」缺筆",
+      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
       "related": [],
-      "sourceId": "japan-kekkaku",
-      "citation": "光格天皇朝避諱欠畫令（天明五年，1785前後）：朝廷始仿漢制行欠畫，兼及桃園天皇「遐」、後桃園天皇「英」、後櫻町上皇「智」。"
+      "evidence": "primary",
+      "sourceId": "sanjo-1848",
+      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始仿漢制行「遐」「英」「智」「兼」四字避諱欠畫。"
     },
     {
       "id": "japan-hui",
       "char": "惠",
       "tabooForm": "",
+      "ids": "⿱叀㇯心丶",
+      "witnessImg": "/taboo/ndl-789216-hui.webp",
+      "evidence": "primary",
       "dynasty": "japan-meiji",
       "ruler": "仁孝天皇（惠仁）",
       "rulerEn": "Emperor Ninkō (Ayahito, 恵仁)",
       "kind": "stroke-omission",
-      "omissionZh": "欠畫（明治元年行政官布告第821號命全國公私文書與出版物遇「惠／恵」闕畫，明治五年廢止）",
-      "omissionEn": "Stroke-omitted nationwide under Gyōseikan Proclamation No. 821 (1868) for 惠/恵 until rescinded in 1872",
+      "omissionZh": "缺下部「心」末筆右點（⿱叀㇯心丶）；明治元年行政官布告第821號命全國公私文書與刻本遇「惠／恵」闕畫，明治五年廢止",
+      "omissionEn": "Omits the final right dot of lower 心 (⿱叀㇯心丶); mandated nationwide under Gyōseikan Proclamation No. 821 (1868) until rescinded in 1872",
       "related": [
         "恵"
       ],
-      "sourceId": "japan-kekkaku",
-      "citation": "《太政類典》明治元年十月九日行政官布告第821號「御諱恵統睦ノ三字ハ闕画セシム」（1868）；明治五年太政官布告第24號（1872）廢止。"
+      "sourceId": "ndl-zushoryo-1887",
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。"
     },
     {
       "id": "japan-tong",
       "char": "統",
       "tabooForm": "",
+      "ids": "㇯統乚",
+      "witnessImg": "/taboo/ndl-789216-tong.webp",
+      "evidence": "primary",
       "dynasty": "japan-meiji",
       "ruler": "孝明天皇（統仁）",
       "rulerEn": "Emperor Kōmei (Osahito, 統仁)",
       "kind": "stroke-omission",
-      "omissionZh": "欠畫（嘉永元年納入欠畫，明治元年布告第821號定為全國闕畫三字之一，明治五年廢止）",
-      "omissionEn": "Stroke-omitted from Kaei 1 (1848) and mandated nationwide in 1868 (Proclamation No. 821) until 1872",
+      "omissionZh": "缺右旁「充」末筆「乚」（㇯統乚）；嘉永元年納入欠畫，明治元年布告第821號定為全國闕畫三字之一，明治五年廢止",
+      "omissionEn": "Omits the final 乚 stroke of right-side 充 (㇯統乚); stroke-omitted from 1848 and mandated nationwide under 1868 Proclamation No. 821 until 1872",
       "related": [],
-      "sourceId": "japan-kekkaku",
-      "citation": "《太政類典》明治元年十月九日行政官布告第821號「御諱恵統睦ノ三字ハ闕画セシム」（1868）；明治五年太政官布告第24號（1872）廢止。"
+      "sourceId": "ndl-zushoryo-1887",
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作㇯統乚），並錄明治五年正月廿七日廢止令。"
     },
     {
       "id": "japan-mu",
       "char": "睦",
       "tabooForm": "",
+      "ids": "⿰目⿳土儿十",
+      "witnessImg": "/taboo/ndl-789216-mu.webp",
+      "evidence": "primary",
       "dynasty": "japan-meiji",
       "ruler": "明治天皇（睦仁）",
       "rulerEn": "Emperor Meiji (Mutsuhito, 睦仁)",
       "kind": "stroke-omission",
-      "omissionZh": "欠畫（明治元年布告第821號命全國文書與刊本遇「睦」闕畫，明治五年布告第24號廢止）",
-      "omissionEn": "Stroke-omitted nationwide in documents and prints under 1868 Proclamation No. 821 until rescinded in 1872",
+      "omissionZh": "缺右旁「坴」下部「土」末橫作「十」（⿰目⿳土儿十）；明治元年布告第821號命全國文書與刻本遇「睦」闕畫，明治五年廢止",
+      "omissionEn": "Omits the bottom horizontal stroke of lower 土 in right-side 坴, yielding 十 (⿰目⿳土儿十); mandated nationwide under 1868 Proclamation No. 821 until 1872",
       "related": [],
-      "sourceId": "japan-kekkaku",
-      "citation": "《太政類典》明治元年十月九日行政官布告第821號「御諱恵統睦ノ三字ハ闕画セシム」（1868）；明治五年太政官布告第24號（1872）廢止。"
+      "sourceId": "ndl-zushoryo-1887",
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（睦作⿰目⿳土儿十），並錄明治五年正月廿七日廢止令。"
     },
     {
       "id": "qing-ye-ri",
