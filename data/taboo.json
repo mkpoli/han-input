@@ -160,11 +160,11 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫作「𬺣」",
-      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𬺣 (U+2CEA3)",
+      "omissionZh": "缺筆（省上部「日」中橫，即第三畫，作「𬺣」⿱口一）",
+      "omissionEn": "Omits the middle horizontal stroke of 日 (third stroke), encoded as 𬺣 (U+2CEA3, ⿱口一)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺末筆作「𬺣」（U+2CEA3）。"
+      "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺「日」中橫作「𬺣」（U+2CEA3）。"
     },
     {
       "id": "tang-heng",
