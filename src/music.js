@@ -1,8 +1,8 @@
-// Hanzi-based East Asian musical notation catalogue: Gongche (Kunqu, Cantonese, Nanguan,
-// Ryukyuan Kunkunshi), Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone,
+// Hanzi-based East Asian musical notation catalogue: Gongche (Kunqu, Cantonese,
+// Ryukyuan Kunkunshi), Nanguan Gongyi, Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone,
 // Twelve-Pitch Lülü & Korean Jeongganbo/Yuljabo, and Japanese Hōgaku (Gagaku, Koto, Shakuhachi).
 
-/** @typedef {'gongche' | 'jianzi' | 'suzipu' | 'wuyin' | 'lulu' | 'hogaku'} MusicSystem */
+/** @typedef {'gongche' | 'nanguan' | 'jianzi' | 'suzipu' | 'wuyin' | 'lulu' | 'hogaku'} MusicSystem */
 
 /**
  * @typedef {{
@@ -35,6 +35,7 @@
 // `wuyin` is labelled 宮商字譜, the name in 《清史稿》卷304 (「壇廟朝會樂章，考定宮商字譜，備載於篇」).
 export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'gongche',
+  'nanguan',
   'jianzi',
   'suzipu',
   'wuyin',
@@ -44,7 +45,8 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
 
 /** @type {Record<MusicSystem, readonly string[]>} */
 export const MUSIC_SUBSYSTEMS = {
-  gongche: ['core', 'cantonese', 'nanguan', 'kunkunshi'],
+  gongche: ['core', 'cantonese', 'kunkunshi'],
+  nanguan: ['low-register', 'mid-register', 'high-register'],
   jianzi: ['right-hand', 'left-hand', 'timbre', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],
