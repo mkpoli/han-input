@@ -687,6 +687,7 @@
   "taboo.filterLabel": "Filter by form attestation",
   "taboo.filter.all": "All forms",
   "taboo.filter.encoded": "Has Unicode taboo form",
+  "taboo.filter.ivd": "Has IVD sequence",
   "taboo.filter.witness": "Has woodblock witness",
   "taboo.col.char": "Character",
   "taboo.col.form": "Taboo form",

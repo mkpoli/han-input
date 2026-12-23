@@ -687,6 +687,7 @@
   "taboo.filterLabel": "按字形收錄篩選",
   "taboo.filter.all": "全部條目",
   "taboo.filter.encoded": "已有Unicode字形",
+  "taboo.filter.ivd": "含IVD序列",
   "taboo.filter.witness": "附原刻書影",
   "taboo.col.char": "本字",
   "taboo.col.form": "避諱字形",

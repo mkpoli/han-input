@@ -687,6 +687,7 @@
   "taboo.filterLabel": "자형 수록별 필터",
   "taboo.filter.all": "전체 항목",
   "taboo.filter.encoded": "Unicode 자형 있음",
+  "taboo.filter.ivd": "IVD 시퀀스 있음",
   "taboo.filter.witness": "원판 도판 있음",
   "taboo.col.char": "본자",
   "taboo.col.form": "피휘 자형",

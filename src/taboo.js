@@ -199,9 +199,19 @@ export function codePointHex(ch) {
 }
 
 /**
+ * Whether `entry` has an IVD / SVS variation sequence (either in `ivd` metadata or in any encoded form).
+ * @param {Pick<TabooEntry, 'tabooForm' | 'altForms' | 'ivd'>} entry
+ * @returns {boolean}
+ */
+export function hasIvdForm(entry) {
+  if (entry.ivd) return true
+  return allTabooForms(entry).some(f => [...f].some(c => isVariationSelector(c.codePointAt(0) ?? 0)))
+}
+
+/**
  * Filter taboo-character entries by search query, dynasty, taboo method, and witness/form filter.
  * @param {readonly TabooEntry[]} entries
- * @param {{ query?: string, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
+ * @param {{ query?: string, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'ivd' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
  * @returns {TabooEntry[]}
  */
 export function filterTabooEntries(entries, { query = '', dynasty = 'all', kind = 'all', filter = 'all', sourcesById } = {}) {
@@ -212,6 +222,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', kind 
     if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
     if (kind !== 'all' && entry.kind !== kind) return false
     if (filter === 'encoded' && !forms.length) return false
+    if (filter === 'ivd' && !hasIvdForm(entry)) return false
     if (filter === 'witness' && !entry.witnessImg) return false
     if (!q) return true
     const charHex = codePointHex(entry.char).slice(2).toLowerCase()
