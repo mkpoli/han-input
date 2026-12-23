@@ -52,7 +52,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: '淵' })[0]?.id).toBe('tang-yuan')
     expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
     expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
-    expect(filterTabooEntries(DATA.entries, { query: '號' }).map(e => e.id)).toEqual(['tang-hu'])
+    expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
@@ -60,10 +60,24 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'Xinjia Jiujing Ziyang', sourcesById }).map(e => e.id)).toEqual(['tang-yuan', 'tang-shi'])
   })
 
-  test('counts entries per dynasty', () => {
+  test('counts entries per dynasty and covers sage, Goryeo, Vietnam, and Japan traditions', () => {
     const counts = countByDynasty(DATA.entries)
     expect(counts.get('tang')).toBe(5)
     expect(counts.get('qing')).toBeGreaterThanOrEqual(10)
     expect(counts.get('song')).toBeGreaterThanOrEqual(15)
+    expect(counts.get('sage')).toBeGreaterThanOrEqual(3)
+    expect(counts.get('goryeo')).toBeGreaterThanOrEqual(5)
+    expect(counts.get('vietnam')).toBeGreaterThanOrEqual(5)
+    expect(counts.get('japan')).toBeGreaterThanOrEqual(4)
+  })
+
+  test('filters new traditions and substitution forms', () => {
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '徵', '軻'])
+    expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'japan', query: '明治天皇' }).map(e => e.id)).toEqual(['japan-mu'])
+    const validKinds = new Set(['stroke-omission', 'component-omission', 'substitution'])
+    expect(DATA.entries.every(e => validKinds.has(e.kind))).toBe(true)
   })
 })

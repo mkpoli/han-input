@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'tang' | 'song' | 'liao' | 'qing'} TabooDynasty
+ * @typedef {'jin' | 'tang' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'vietnam' | 'japan'} TabooDynasty
  *
  * @typedef {{
  *   id: string,
@@ -18,7 +18,7 @@
  *   dynasty: TabooDynasty,
  *   ruler: string,
  *   rulerEn: string,
- *   kind: 'stroke-omission' | 'component-omission',
+ *   kind: 'stroke-omission' | 'component-omission' | 'substitution',
  *   omissionZh: string,
  *   omissionEn: string,
  *   related: string[],
@@ -32,7 +32,17 @@
  * }} TabooDataset
  */
 
-export const TABOO_DYNASTIES = /** @type {const} */ (['jin', 'tang', 'song', 'liao', 'qing'])
+export const TABOO_DYNASTIES = /** @type {const} */ ([
+  'jin',
+  'tang',
+  'song',
+  'liao',
+  'qing',
+  'sage',
+  'goryeo',
+  'vietnam',
+  'japan',
+])
 
 /**
  * Format a single character's Unicode scalar value as `U+XXXX`.
