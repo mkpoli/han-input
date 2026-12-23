@@ -3,6 +3,10 @@ import { Room, pageRoom } from './wiki.svelte.js'
 import { route } from './route.svelte.js'
 import { setCommunityRules } from './merged-phonetics.js'
 import { setCommunityHierarchy } from './phonetic-hierarchy.js'
+import { hierarchyId } from '../../src/wiki.js'
+import { isHan } from '../../src/fold.js'
+import { say } from './clip.svelte.js'
+import { t } from './i18n.svelte.js'
 
 /** @typedef {import('../../src/wiki.js').Merge} Merge */
 /** @typedef {import('../../src/wiki.js').Hierarchy} Hierarchy */
@@ -62,4 +66,64 @@ export function followRules() {
   if (route.page === 'phonetics') return
   if (followers++ === 0) stop = shared.connect()
   return () => { if (--followers === 0) { stop?.(); stop = undefined } }
+}
+
+/** @type {Set<string>} */
+const pendingUnlinks = new Set()
+
+/** Publish a hierarchy unlink immediately without opening the modal editor.
+ * Returns true if published (or already in flight), false if the write failed
+ * so the caller can fall back to the modal editor.
+ * @param {string} part
+ * @param {string} parent
+ * @returns {Promise<boolean>} */
+export async function quickUnlinkHierarchy(part, parent) {
+  const child = part.trim(), target = parent.trim()
+  if ([...child].length !== 1 || [...target].length !== 1 || !isHan(child) || !isHan(target) || child === target) return false
+  const id = hierarchyId(child, target)
+  if (pendingUnlinks.has(id)) return true
+  pendingUnlinks.add(id)
+  const room = rulesRoom()
+  const payload = /** @type {const} */ ({ kind: 'hierarchy', part: child, parent: target, link: false, source: '' })
+  try {
+    try {
+      await room.write({ id, base: room.current(id)?.rev ?? 0, action: 'publish', data: payload })
+    } catch (e) {
+      if (!(e instanceof Error && e.message === 'wiki.conflict')) return false
+      const latest = room.current(id)
+      if (!latest) return false
+      if (latest.data.kind === 'hierarchy' && !latest.data.link) {
+        say(`${child} ✕ ${target} · ${t('phonetics.unlinked')}`)
+        return true
+      }
+      await room.write({ id, base: latest.rev, action: 'publish', data: payload })
+    }
+    say(`${child} ✕ ${target} · ${t('phonetics.unlinked')}`)
+    return true
+  } catch {
+    return false
+  } finally {
+    pendingUnlinks.delete(id)
+  }
+}
+
+/** Remove an existing community merge or hierarchy rule (reverts to the base data;
+ * revision history is preserved in the wiki log).
+ * @param {string} id
+ * @returns {Promise<boolean>} */
+export async function removeCommunityRule(id) {
+  if (!id || pendingUnlinks.has(id)) return false
+  const room = rulesRoom()
+  const current = room.current(id)
+  if (!current || current.action === 'remove') return false
+  pendingUnlinks.add(id)
+  try {
+    await room.write({ id, base: current.rev, action: 'remove' })
+    say(t('wiki.saved'))
+    return true
+  } catch {
+    return false
+  } finally {
+    pendingUnlinks.delete(id)
+  }
 }

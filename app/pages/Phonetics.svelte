@@ -17,7 +17,8 @@
   import { roleGroups } from '../lib/roles.js'
   import { seriesEntries, seriesFilters, seriesQuery, traditions } from '../lib/series.js'
   import { SeriesSource } from '../lib/series-source.svelte.js'
-  import { hierarchyRuleRows, hierarchyRules, mergeRules, ruleRows } from '../lib/merge-rules.svelte.js'
+  import { hierarchyRuleRows, hierarchyRules, mergeRules, quickUnlinkHierarchy, removeCommunityRule, ruleRows } from '../lib/merge-rules.svelte.js'
+  import { hierarchyId, mergeId } from '../../src/wiki.js'
   import { currentMerges, editorialSources, mergedPhonetics, seriesHead } from '../lib/merged-phonetics.js'
   import { applyHierarchyRules, buildBaseHierarchy, isHierarchyRuleInForce } from '../lib/phonetic-hierarchy.js'
   import { buildPedigree } from '../lib/phonetic-pedigree.js'
@@ -387,8 +388,14 @@
             <td><span class="status">{t(rule.merge ? 'phonetics.merged' : 'phonetics.apart')}</span>
               <span class="ui-hint">{t(rule.community ? 'phonetics.community' : 'phonetics.editorial')}{#if !rule.inForce} · {t('phonetics.idle')}{/if}</span></td>
             <td class="source">{rule.source}{#if rule.note}<span class="ui-hint">{rule.source ? ' · ' : ''}{rule.note}</span>{/if}</td>
-            <td class="action"><button type="button" class="ui-button" data-size="sm"
-              onclick={() => edit(rule.part, rule.head, !rule.merge)}>{t(rule.merge ? 'phonetics.keepApart' : 'phonetics.merge')}</button></td>
+            <td class="action">
+              <button type="button" class="ui-button" data-size="sm"
+                onclick={() => edit(rule.part, rule.head, !rule.merge)}>{t(rule.merge ? 'phonetics.keepApart' : 'phonetics.merge')}</button>
+              {#if rule.community}
+                <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
+                  onclick={() => confirm(t('wiki.confirm')) && removeCommunityRule(mergeId(rule.part, rule.head))}>{t('wiki.remove')}</button>
+              {/if}
+            </td>
           </tr>
         {/each}
       </tbody>
@@ -425,7 +432,15 @@
                 <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
                   onclick={() => editHierarchy(rule.part, rule.parent, true, rule.source, rule.note ?? '', rule.link ? rule.parent : undefined)}>{t('wiki.edit')}</button>
                 <button type="button" class="ui-button" data-size="sm"
-                  onclick={() => editHierarchy(rule.part, rule.parent, !rule.link)}>{t(rule.link ? 'phonetics.unlink' : 'phonetics.linkHierarchy')}</button>
+                  onclick={async () => {
+                    if (rule.link) {
+                      if (!await quickUnlinkHierarchy(rule.part, rule.parent)) editHierarchy(rule.part, rule.parent, false)
+                    } else {
+                      editHierarchy(rule.part, rule.parent, true)
+                    }
+                  }}>{t(rule.link ? 'phonetics.unlink' : 'phonetics.linkHierarchy')}</button>
+                <button type="button" class="ui-button" data-size="sm" data-variant="quiet"
+                  onclick={() => confirm(t('wiki.confirm')) && removeCommunityRule(hierarchyId(rule.part, rule.parent))}>{t('wiki.remove')}</button>
               </td>
             </tr>
           {/each}
