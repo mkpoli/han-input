@@ -222,6 +222,24 @@
       "witnessImg": "/taboo/ref-20.webp"
     },
     {
+      "id": "tang-min-min",
+      "char": "愍",
+      "tabooForm": "𢚓",
+      "ids": "⿱攺心",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「民」諱，上部「民」缺筆作「𢚓」（又見中古俗寫）",
+      "omissionEn": "Omits a stroke in upper 民 for Emperor Taizong's taboo, encoded as 𢚓 (U+22693; also attested as a medieval vulgar variant)",
+      "related": [
+        "民"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #7（2026）引竇懷永《敦煌文獻避諱研究》p. 185（P.2630《尚書》卷十）：唐太宗李世民諱，「愍」缺筆作「𢚓」（U+22693）。"
+    },
+    {
       "id": "tang-zhi",
       "char": "治",
       "tabooForm": "",
@@ -249,6 +267,24 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺「日」中橫作「𬺣」（U+2CEA3）。"
+    },
+    {
+      "id": "tang-dan-dan",
+      "char": "䵣",
+      "tabooForm": "𪐪",
+      "ids": "⿰黑𬺣",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避睿宗「旦」諱，右旁「旦」缺「日」中橫作「𪐪」",
+      "omissionEn": "Omits the middle horizontal stroke of 日 in right-side 旦, encoded as 𪐪 (U+2A42A)",
+      "related": [
+        "旦"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉（引《龍龕手鏡・黑部》）：唐睿宗李旦諱，「䵣」缺「日」中橫作「𪐪」（U+2A42A）。"
     },
     {
       "id": "tang-heng",
@@ -300,6 +336,42 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+    },
+    {
+      "id": "song-xuan-bow",
+      "char": "弦",
+      "tabooForm": "",
+      "ids": "⿰弓𤣥",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰弓𤣥」",
+      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰弓𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋始祖趙玄朗諱，宋槧本「弦」缺末點作「⿰弓𤣥」。"
+    },
+    {
+      "id": "song-xuan-gun",
+      "char": "鮌",
+      "tabooForm": "",
+      "ids": "⿰魚𤣥",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰魚𤣥」",
+      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰魚𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋始祖趙玄朗諱，宋槧本「鮌」缺末點作「⿰魚𤣥」。"
     },
     {
       "id": "song-lang",
@@ -371,6 +443,26 @@
       "citation": "向熹《漢語避諱研究》（2016）p. 21 附書影（敬作㇯敬乀）；《金石萃編》卷四十二（《中國避諱學史》引）載連及「竟」「境」「鏡」。",
       "witnessImg": "/taboo/ref-59.webp",
       "ids": "㇯敬乀"
+    },
+    {
+      "id": "song-jing-jing",
+      "char": "竟",
+      "tabooForm": "",
+      "ids": "㇯竟乚",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆豎彎鉤「乚」（㇯竟乚）",
+      "omissionEn": "Omits the final stroke 乚 (㇯竟乚)",
+      "related": [
+        "敬",
+        "境",
+        "鏡"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋翼祖趙敬嫌名，宋槧本「竟」缺末筆作「㇯竟乚」。"
     },
     {
       "id": "song-hong",
@@ -458,6 +550,24 @@
       ],
       "sourceId": "irg-n2958",
       "citation": "IRG N2958 pp. 3–4（GKX-0889.11，附明崇禎四年《說文長箋》卷二十三 p. 19 書影）：U+25B9F（𥮟）G 源字形為缺筆避諱形，正形「⿱𥫗匩」尚未編碼，請求歸正。"
+    },
+    {
+      "id": "song-kuang-kuang",
+      "char": "筐",
+      "tabooForm": "",
+      "ids": "⿱𥫗⿸⿾𠃍王",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「匡」諱，下部「匡」缺「匚」底橫（⿱𥫗⿸⿾𠃍王）",
+      "omissionEn": "Omits the bottom horizontal stroke of 匚 in lower 匡 (⿱𥫗⿸⿾𠃍王)",
+      "related": [
+        "匡"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋太祖趙匡胤諱，宋槧本「筐」缺「匚」底橫作「⿱𥫗⿸⿾𠃍王」。"
     },
     {
       "id": "song-yin",
@@ -555,6 +665,26 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。"
     },
     {
+      "id": "song-zhen-zheng",
+      "char": "徵",
+      "tabooForm": "",
+      "ids": "㇯徵乀",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆捺畫「乀」（㇯徵乀）",
+      "omissionEn": "Omits the final right-falling stroke 乀 (㇯徵乀)",
+      "related": [
+        "禎",
+        "貞",
+        "楨"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋仁宗趙禎嫌名，宋槧本「徵」缺末筆作「㇯徵乀」。"
+    },
+    {
       "id": "song-shu",
       "char": "曙",
       "tabooForm": "",
@@ -587,6 +717,22 @@
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #17（2026）引《論衡校釋》p. 1298：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
+    },
+    {
+      "id": "song-rang",
+      "char": "讓",
+      "tabooForm": "",
+      "ids": "㇯讓乀",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "濮安懿王趙允讓（宋英宗生父）",
+      "rulerEn": "Zhao Yunrang, Prince An'yi of Pu (birth father of Emperor Yingzong of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆捺畫「乀」（㇯讓乀）",
+      "omissionEn": "Omits the final right-falling stroke 乀 (㇯讓乀)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避濮安懿王趙允讓諱，宋槧本「讓」缺末筆作「㇯讓乀」。"
     },
     {
       "id": "song-xu",
@@ -635,6 +781,44 @@
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「紹興二年禮官言今定淵聖御名，若姓氏之類，去木為亘。」"
     },
     {
+      "id": "song-huan-omit",
+      "char": "桓",
+      "tabooForm": "",
+      "ids": "⿰木⿱一日",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺右旁「亘」底橫作「⿰木⿱一日」",
+      "omissionEn": "Omits the bottom horizontal stroke of right-side 亘 (⿰木⿱一日)",
+      "related": [
+        "完",
+        "丸"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋欽宗趙桓諱，宋槧本「桓」缺末筆作「⿰木⿱一日」。"
+    },
+    {
+      "id": "song-huan-wan",
+      "char": "完",
+      "tabooForm": "",
+      "ids": "㇯完乚",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓（嫌名）",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆豎彎鉤「乚」（㇯完乚）",
+      "omissionEn": "Omits the final stroke 乚 (㇯完乚)",
+      "related": [
+        "桓",
+        "丸"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋欽宗趙桓嫌名，宋槧本「完」缺末筆作「㇯完乚」。"
+    },
+    {
       "id": "song-wan",
       "char": "丸",
       "tabooForm": "九",
@@ -671,17 +855,18 @@
       "id": "song-shen",
       "char": "慎",
       "tabooForm": "",
+      "ids": "⿰忄㇯眞丶",
       "dynasty": "song",
       "ruler": "宋孝宗趙昚",
       "rulerEn": "Zhao Shen (Emperor Xiaozong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "避正諱「昚」之異體「慎」，缺筆避諱",
-      "omissionEn": "Stroke-omitted form of 慎 (variant of 昚)",
+      "omissionZh": "避正諱「昚」之異體「慎」，缺右旁「眞」末筆點畫（⿰忄㇯眞丶）",
+      "omissionEn": "Omits the final dot stroke of right-side 眞 in 慎, variant of 昚 (⿰忄㇯眞丶)",
       "related": [
         "昚"
       ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）。"
+      "citation": "卞仁海《中國避諱學史》（2017）：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298載宋槧本「慎」缺末點作「⿰忄㇯眞丶」。"
     },
     {
       "id": "song-dun",
@@ -850,6 +1035,24 @@
       ],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。"
+    },
+    {
+      "id": "qing-ye-variant",
+      "char": "爗",
+      "tabooForm": "𤑻",
+      "ids": "⿰火⿱日㇯華丨",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「燁」之異體「爗」，右旁下部「華」缺末筆豎畫作「𤑻」",
+      "omissionEn": "Variant 爗 of 燁, omitting the final vertical stroke of lower 華, encoded as 𤑻 (U+2447B)",
+      "related": [
+        "燁"
+      ],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #10（2026）引清・黃本驥《黃本驥集》p. 320（《避諱錄》卷一）：「又从火从曅之字，《詩》『□□震電』，《字典》作𤑻。」著錄「𤑻」（U+2447B）。"
     },
     {
       "id": "qing-ye-ref",
