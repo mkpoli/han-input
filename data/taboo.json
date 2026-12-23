@@ -60,6 +60,36 @@
       "title": "臺灣教育部《異體字字典》（正式七版，2024）",
       "titleEn": "Taiwan MOE Dictionary of Chinese Character Variants (7th ed., 2024)",
       "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20507"
+    },
+    {
+      "id": "huang-2024",
+      "title": "黃一農《清代避諱研究：e考據的學術實踐》（國立清華大學出版社，2024）",
+      "titleEn": "Huang Yi-Long, Qing Dynasty Naming Taboo Studies: Academic Practice of e-Kaoju (National Tsing Hua University Press, 2024)"
+    },
+    {
+      "id": "dou-2013",
+      "title": "竇懷永《敦煌文獻避諱研究》（甘肅教育出版社，2013）",
+      "titleEn": "Dou Huaiyong, Naming Taboos in Dunhuang Manuscripts (Gansu Education Press, 2013)"
+    },
+    {
+      "id": "huang-benji",
+      "title": "清・黃本驥《黃本驥集》（收《避諱錄》，岳麓書社，2009）",
+      "titleEn": "Huang Benji (Qing), Collected Works of Huang Benji (incl. Bihuilu; Yuelu Press, 2009)"
+    },
+    {
+      "id": "xiang-2016",
+      "title": "向熹《漢語避諱研究》（商務印書館，2016）",
+      "titleEn": "Xiang Xi, Studies on Chinese Naming Taboos (Commercial Press, 2016)"
+    },
+    {
+      "id": "wang-2009",
+      "title": "王彥坤《歷代避諱字匯典》（中華書局，2009）",
+      "titleEn": "Wang Yankun, Compendium of Historical Taboo Characters (Zhonghua Book Company, 2009)"
+    },
+    {
+      "id": "wang-2015",
+      "title": "王建《中國古代避諱小史》（中國長安出版社，2015）",
+      "titleEn": "Wang Jian, A Brief History of Naming Taboos in Ancient China (Zhongguo Chang'an Press, 2015)"
     }
   ],
   "entries": [
@@ -88,9 +118,16 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆（原刻字形未編碼）；偏旁從「虎」者同例",
       "omissionEn": "Omits the final stroke (unencoded in Unicode); applied to characters with the 虎 component",
-      "related": ["虓", "號", "虢", "饕"],
+      "related": [
+        "虓",
+        "號",
+        "虢",
+        "饕"
+      ],
       "sourceId": "bian-2017",
-      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字匯典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。"
+      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字匯典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。",
+      "witnessImg": "/taboo/ref-21.webp",
+      "ids": "㇯虎乚"
     },
     {
       "id": "tang-yuan",
@@ -113,7 +150,9 @@
       "id": "tang-shi",
       "char": "世",
       "tabooForm": "卋",
-      "altForms": ["𠃒"],
+      "altForms": [
+        "𠃒"
+      ],
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
       "dynasty": "tang",
@@ -122,24 +161,34 @@
       "kind": "stroke-omission",
       "omissionZh": "省中豎改作「卋」，或省末橫作「𠃒」",
       "omissionEn": "Omits inner stroke to write 卋 (U+534B) or final stroke as 𠃒 (U+200D2)",
-      "related": ["葉", "泄", "枻"],
+      "related": [
+        "葉",
+        "泄",
+        "枻"
+      ],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。",
+      "ids": "㇯世一"
     },
     {
       "id": "tang-min",
       "char": "民",
       "tabooForm": "",
-      "ids": "㇯民乚",
+      "ids": "㇯民乀",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
       "omissionZh": "闕斜鉤（或省末筆斜鉤「乚」）；偏旁如「泯」同例",
       "omissionEn": "Omits the oblique hook stroke (乚); also applied to compounds such as 泯",
-      "related": ["泯", "眠", "珉"],
+      "related": [
+        "泯",
+        "眠",
+        "珉"
+      ],
       "sourceId": "bian-2017",
-      "citation": "《刊正九經三傳沿革例》（《中國避諱學史》引）：「唐太宗諱世民，若單言民，則闕斜鉤。」亦見《開成石經》、敦煌《春秋左氏抄》。"
+      "citation": "《刊正九經三傳沿革例》（《中國避諱學史》引）：「唐太宗諱世民，若單言民，則闕斜鉤。」亦見《開成石經》、敦煌《春秋左氏抄》。",
+      "witnessImg": "/taboo/ref-20.webp"
     },
     {
       "id": "tang-zhi",
@@ -181,7 +230,9 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆底橫作「𢘆」（宋真宗趙恒亦同形）",
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Song Emperor Zhenzong",
-      "related": ["恆"],
+      "related": [
+        "恆"
+      ],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #6（2026）引《敦煌文獻避諱研究》p. 136：唐穆宗李恒、宋真宗趙恒並諱「恒」，缺末筆作「𢘆」（U+22606）。"
     },
@@ -196,7 +247,11 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆點畫「丶」作「𤣥」",
       "omissionEn": "Omits the final dot stroke (丶), written as 𤣥 (U+248E5)",
-      "related": ["弦", "舷", "眩"],
+      "related": [
+        "弦",
+        "舷",
+        "眩"
+      ],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 141（清聖祖玄燁亦沿此缺末筆作「𤣥」）。"
     },
@@ -228,7 +283,9 @@
       "omissionEn": "Stroke-omitted (specific omitted stroke not specified in the cited note)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱。"
+      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱。",
+      "witnessImg": "/taboo/ref-58.webp",
+      "ids": "㇯㇯朗一一"
     },
     {
       "id": "song-lang-moe",
@@ -257,7 +314,9 @@
       "omissionEn": "Stroke-omitted",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）附錄 p. 141：「曾祖趙珽，珽缺筆。」"
+      "citation": "卞仁海《漢字與避諱》（2015）附錄 p. 141：「曾祖趙珽，珽缺筆。」",
+      "witnessImg": "/taboo/ref-66.webp",
+      "ids": "㇯珽乀"
     },
     {
       "id": "song-jing",
@@ -269,9 +328,15 @@
       "kind": "stroke-omission",
       "omissionZh": "缺左下角「口」或末筆；連及「竟」「境」「鏡」等字",
       "omissionEn": "Omits the lower-left 口 or final stroke; extends to 竟, 境, 鏡",
-      "related": ["竟", "境", "鏡"],
+      "related": [
+        "竟",
+        "境",
+        "鏡"
+      ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：宋高宗御書石經中「敬」字皆缺左下角之口；《金石萃編》卷四十二載連及「竟」「境」「鏡」。"
+      "citation": "卞仁海《中國避諱學史》（2017）：宋高宗御書石經中「敬」字皆缺左下角之口；《金石萃編》卷四十二載連及「竟」「境」「鏡」。",
+      "witnessImg": "/taboo/ref-59.webp",
+      "ids": "㇯敬乀"
     },
     {
       "id": "song-hong",
@@ -300,7 +365,9 @@
       "omissionEn": "Omits the final right-falling stroke",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）。"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）。",
+      "witnessImg": "/taboo/ref-60.webp",
+      "ids": "㇯殷乀"
     },
     {
       "id": "song-kuang",
@@ -312,9 +379,14 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆豎折作「𭅖」（文獻亦見缺首筆橫畫）",
       "omissionEn": "Omits the final stroke as 𭅖 (U+2D156), or omits the first horizontal stroke",
-      "related": ["筐", "眶"],
+      "related": [
+        "筐",
+        "眶"
+      ],
       "sourceId": "bian-2015",
-      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。"
+      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。",
+      "witnessImg": "/taboo/ref-63.webp",
+      "ids": "㇯㇯匡一一"
     },
     {
       "id": "song-yin",
@@ -355,7 +427,9 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆底橫作「𢘆」（唐穆宗李恒亦同形）",
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Tang Emperor Muzong",
-      "related": ["恆"],
+      "related": [
+        "恆"
+      ],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112；IRG N3010R #6 著錄「𢘆」（U+22606）。"
     },
@@ -369,7 +443,11 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；嫌名「貞」「楨」「徵」同例",
       "omissionEn": "Stroke-omitted; extends to homophones/near-homophones 貞, 楨, 徵",
-      "related": ["貞", "楨", "徵"],
+      "related": [
+        "貞",
+        "楨",
+        "徵"
+      ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」"
     },
@@ -385,7 +463,9 @@
       "omissionEn": "Omits the final stroke, encoded as 𭾛 (U+2DF9B)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
+      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。",
+      "witnessImg": "/taboo/ref-69.webp",
+      "ids": "㇯貞二"
     },
     {
       "id": "song-shu",
@@ -397,7 +477,12 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；嫌名「署」「樹」「豎」「戍」同例",
       "omissionEn": "Stroke-omitted; extends to 署, 樹, 豎, 戍",
-      "related": ["署", "樹", "豎", "戍"],
+      "related": [
+        "署",
+        "樹",
+        "豎",
+        "戍"
+      ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」"
     },
@@ -455,7 +540,10 @@
       "kind": "component-omission",
       "omissionZh": "去左旁「木」省作「亘」",
       "omissionEn": "Drops the left radical 木 to write 亘 (U+4E98)",
-      "related": ["完", "丸"],
+      "related": [
+        "完",
+        "丸"
+      ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「紹興二年禮官言今定淵聖御名，若姓氏之類，去木為亘。」"
     },
@@ -484,7 +572,11 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；嫌名「勾」「購」「拘」同例",
       "omissionEn": "Stroke-omitted; extends to 勾, 購, 拘",
-      "related": ["勾", "購", "拘"],
+      "related": [
+        "勾",
+        "購",
+        "拘"
+      ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因構字連及勾、購、拘。」"
     },
@@ -498,7 +590,9 @@
       "kind": "stroke-omission",
       "omissionZh": "避正諱「昚」之異體「慎」，缺筆避諱",
       "omissionEn": "Stroke-omitted form of 慎 (variant of 昚)",
-      "related": ["昚"],
+      "related": [
+        "昚"
+      ],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）。"
     },
@@ -512,7 +606,9 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；嫌名「敦」同例",
       "omissionEn": "Stroke-omitted; extends to near-homophone 敦",
-      "related": ["敦"],
+      "related": [
+        "敦"
+      ],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）：南宋光宗名惇，避嫌名「敦」缺筆。"
     },
@@ -526,7 +622,9 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；嫌名「廓」同例",
       "omissionEn": "Stroke-omitted; extends to near-homophone 廓",
-      "related": ["廓"],
+      "related": [
+        "廓"
+      ],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）：南宋寧宗名擴，避嫌名「廓」缺筆。"
     },
@@ -540,9 +638,14 @@
       "kind": "stroke-omission",
       "omissionZh": "缺筆；舊名偏諱「誠」亦缺筆",
       "omissionEn": "Stroke-omitted; former name 誠 is also stroke-omitted",
-      "related": ["誠", "筠"],
+      "related": [
+        "誠",
+        "筠"
+      ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：沈德符見《新唐書》「誠」字缺筆斷為南宋刊本；錢大昕見「筠」缺筆斷為理宗朝鈔本。"
+      "citation": "卞仁海《中國避諱學史》（2017）：沈德符見《新唐書》「誠」字缺筆斷為南宋刊本；錢大昕見「筠」缺筆斷為理宗朝鈔本。",
+      "witnessImg": "/taboo/ref-68.webp",
+      "ids": "⿰日勹"
     },
     {
       "id": "liao-ming",
@@ -569,7 +672,11 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆點畫「丶」作「𤣥」",
       "omissionEn": "Omits the final dot stroke (丶), written as 𤣥 (U+248E5)",
-      "related": ["弦", "牽", "率"],
+      "related": [
+        "弦",
+        "牽",
+        "率"
+      ],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）、卞仁海《漢字與避諱》（2015）p. 55、p. 92。"
     },
@@ -617,7 +724,9 @@
       "omissionEn": "Omits the final dot stroke of the 玄 component, registered as IVD sequence <U+221B0, U+E0101> (Moji_Joho MJ056823)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。"
+      "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。",
+      "witnessImg": "/taboo/ref-01.webp",
+      "ids": "㇯𢆰丶"
     },
     {
       "id": "qing-ye",
@@ -629,15 +738,21 @@
       "kind": "stroke-omission",
       "omissionZh": "缺末筆作「𤍞」（異體「爗」缺筆作「𤑻」）",
       "omissionEn": "Omits the final stroke, encoded as 𤍞 (U+2435E)",
-      "related": ["爗"],
+      "related": [
+        "爗"
+      ],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。",
+      "witnessImg": "/taboo/ref-02.webp",
+      "ids": "㇯𤍞艹"
     },
     {
       "id": "qing-yin",
       "char": "胤",
       "tabooForm": "𦙍",
-      "altForms": ["𦙌"],
+      "altForms": [
+        "𦙌"
+      ],
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
@@ -646,7 +761,9 @@
       "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。",
+      "witnessImg": "/taboo/ref-04.webp",
+      "ids": "⿰彳⿱幺月"
     },
     {
       "id": "qing-zhen",
@@ -681,7 +798,9 @@
       "id": "qing-li",
       "char": "曆",
       "tabooForm": "厤",
-      "altForms": ["歷"],
+      "altForms": [
+        "歷"
+      ],
       "dynasty": "qing",
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
@@ -690,7 +809,9 @@
       "omissionEn": "Substituted with 厤 (U+53A4) or 歷 (U+6B77)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 144。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 144。",
+      "witnessImg": "/taboo/ref-08.webp",
+      "ids": "㇯曆一"
     },
     {
       "id": "qing-yong",
@@ -704,7 +825,9 @@
       "omissionEn": "Omits two strokes at the bottom of the right component 頁",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「睿廟之諱，上一字右旁之下敬缺二筆。」"
+      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「睿廟之諱，上一字右旁之下敬缺二筆。」",
+      "witnessImg": "/taboo/ref-10.webp",
+      "ids": "㇯顒⿰丿丶"
     },
     {
       "id": "qing-yan",
@@ -720,7 +843,8 @@
       "omissionEn": "Replaces the lower-right component 火 with 又 (⿰王𤆌), encoded as 𤥎 (U+2494E)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。"
+      "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……只須敬就本字缺筆。」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。",
+      "witnessImg": "/taboo/ref-12.webp"
     },
     {
       "id": "qing-min",
@@ -740,7 +864,11 @@
       "id": "qing-ning",
       "char": "寧",
       "tabooForm": "𡩬",
-      "altForms": ["寜", "寕", "寍"],
+      "altForms": [
+        "寜",
+        "寕",
+        "寍"
+      ],
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
@@ -749,7 +877,9 @@
       "omissionEn": "Stroke-omitted forms 𡩬 (U+21A6C), 寜 (U+5BDC), 寕 (U+5BD5), and 寍 (U+5BCD)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。"
+      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。",
+      "witnessImg": "/taboo/ref-13.webp",
+      "ids": "㇯寕亅"
     },
     {
       "id": "qing-ning-sub",
@@ -792,7 +922,9 @@
       "omissionEn": "Omits the final stroke per imperial edict (first character 載 not tabooed)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "清光緒朝諭旨（《中國避諱學史》引）：「將御名上一字仍舊書寫，毋庸改避，下一字著缺寫末一筆。」"
+      "citation": "清光緒朝諭旨（《中國避諱學史》引）：「將御名上一字仍舊書寫，毋庸改避，下一字著缺寫末一筆。」",
+      "witnessImg": "/taboo/ref-18.webp",
+      "ids": "㇯湉一"
     },
     {
       "id": "sage-qiu",
@@ -821,7 +953,8 @@
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𠀉 (U+20009)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。"
+      "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。",
+      "witnessImg": "/taboo/ref-09.webp"
     },
     {
       "id": "sage-dan",
@@ -1044,7 +1177,9 @@
       "kind": "stroke-omission",
       "omissionZh": "欠畫（明治元年行政官布告第821號命全國公私文書與出版物遇「惠／恵」闕畫，明治五年廢止）",
       "omissionEn": "Stroke-omitted nationwide under Gyōseikan Proclamation No. 821 (1868) for 惠/恵 until rescinded in 1872",
-      "related": ["恵"],
+      "related": [
+        "恵"
+      ],
       "sourceId": "japan-kekkaku",
       "citation": "《太政類典》明治元年十月九日行政官布告第821號「御諱恵統睦ノ三字ハ闕画セシム」（1868）；明治五年太政官布告第24號（1872）廢止。"
     },
@@ -1075,6 +1210,958 @@
       "related": [],
       "sourceId": "japan-kekkaku",
       "citation": "《太政類典》明治元年十月九日行政官布告第821號「御諱恵統睦ノ三字ハ闕画セシム」（1868）；明治五年太政官布告第24號（1872）廢止。"
+    },
+    {
+      "id": "qing-ye-ri",
+      "char": "曄",
+      "tabooForm": "",
+      "ids": "㇯曄丨",
+      "witnessImg": "/taboo/ref-03.webp",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，嫌名）",
+      "rulerEn": "Xuanye (Kangxi Emperor, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺筆避諱（㇯曄丨，省下部豎畫）",
+      "omissionEn": "Stroke-omitted taboo form (㇯曄丨, omitting the vertical stroke)",
+      "related": [
+        "燁"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（曄作㇯曄丨）。"
+    },
+    {
+      "id": "qing-zhen-alt",
+      "char": "真",
+      "tabooForm": "",
+      "ids": "⿱直丿",
+      "witnessImg": "/taboo/ref-05.webp",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正，嫌名）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末點避諱（作⿱直丿）",
+      "omissionEn": "Omits the final dot (written as ⿱直丿)",
+      "related": [
+        "禛",
+        "禎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（真作⿱直丿）。"
+    },
+    {
+      "id": "qing-zhen-shizong",
+      "char": "禎",
+      "tabooForm": "",
+      "ids": "㇯禎丶",
+      "witnessImg": "/taboo/ref-06.webp",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正，嫌名）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末點避諱（㇯禎丶／⿰示𭾛）",
+      "omissionEn": "Omits the final dot (㇯禎丶 / ⿰示𭾛)",
+      "related": [
+        "禛",
+        "真"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（禎作㇯禎丶）。"
+    },
+    {
+      "id": "qing-hong-dai",
+      "char": "宏",
+      "tabooForm": "",
+      "ids": "㇯宏丶",
+      "witnessImg": "/taboo/ref-07.webp",
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆，嫌名）",
+      "rulerEn": "Hongli (Qianlong Emperor, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末點避諱（㇯宏丶）",
+      "omissionEn": "Omits the final dot (㇯宏丶)",
+      "related": [
+        "弘"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（宏作㇯宏丶）。"
+    },
+    {
+      "id": "qing-yong-dot",
+      "char": "顒",
+      "tabooForm": "",
+      "ids": "㇯顒丶",
+      "witnessImg": "/taboo/ref-11.webp",
+      "dynasty": "qing",
+      "ruler": "清仁宗顒琰（嘉慶）",
+      "rulerEn": "Yongyan (Jiaqing Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末點避諱（㇯顒丶，僅缺頁部末點之別形）",
+      "omissionEn": "Omits the final dot (㇯顒丶, variant omitting only the final dot of 頁)",
+      "related": [
+        "琰"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（顒作㇯顒丶）。"
+    },
+    {
+      "id": "qing-ning-ding",
+      "char": "寕",
+      "tabooForm": "",
+      "ids": "㇯寕丁",
+      "witnessImg": "/taboo/ref-14.webp",
+      "dynasty": "qing",
+      "ruler": "清宣宗旻寧（道光）",
+      "rulerEn": "Minning (Daoguang Emperor)",
+      "kind": "component-omission",
+      "omissionZh": "省下部「丁」作「⿳宀丆罒」（㇯寕丁）",
+      "omissionEn": "Omits the bottom 丁 component (㇯寕丁 / ⿳宀丆罒)",
+      "related": [
+        "寧",
+        "甯"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（寕省「丁」作㇯寕丁）。"
+    },
+    {
+      "id": "qing-yi",
+      "char": "奕",
+      "tabooForm": "",
+      "ids": "㇯奕乀",
+      "witnessImg": "/taboo/ref-15.webp",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末捺避諱（㇯奕乀）",
+      "omissionEn": "Omits the final right-falling stroke (㇯奕乀)",
+      "related": [
+        "詝"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（奕作㇯奕乀）。"
+    },
+    {
+      "id": "qing-zhu",
+      "char": "詝",
+      "tabooForm": "",
+      "ids": "⿰言㝉",
+      "witnessImg": "/taboo/ref-16.webp",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "省右旁「丁」末豎鉤作「⿰言㝉」",
+      "omissionEn": "Omits the vertical hook in the right component (written as ⿰言㝉)",
+      "related": [
+        "奕"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（詝作⿰言㝉）。"
+    },
+    {
+      "id": "qing-tian-xin",
+      "char": "恬",
+      "tabooForm": "",
+      "ids": "㇯恬一",
+      "witnessImg": "/taboo/ref-17.webp",
+      "dynasty": "qing",
+      "ruler": "清德宗載湉（光緒，嫌名）",
+      "rulerEn": "Zaitian (Guangxu Emperor, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末橫避諱（㇯恬一）",
+      "omissionEn": "Omits the final horizontal stroke (㇯恬一)",
+      "related": [
+        "湉"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（恬作㇯恬一）。"
+    },
+    {
+      "id": "qing-yi-puyi",
+      "char": "儀",
+      "tabooForm": "",
+      "ids": "㇯儀丿",
+      "witnessImg": "/taboo/ref-19.webp",
+      "dynasty": "qing",
+      "ruler": "清末帝溥儀（宣統）",
+      "rulerEn": "Puyi (Xuantong Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺筆避諱（㇯儀丿）",
+      "omissionEn": "Stroke-omitted taboo form (㇯儀丿)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（儀作㇯儀丿）。"
+    },
+    {
+      "id": "tang-hu-hao",
+      "char": "號",
+      "tabooForm": "",
+      "ids": "㇯號乚",
+      "witnessImg": "/taboo/ref-22.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯號乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯號乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（號作㇯號乚）。"
+    },
+    {
+      "id": "tang-hu-xi",
+      "char": "虩",
+      "tabooForm": "",
+      "ids": "㇯虩乚",
+      "witnessImg": "/taboo/ref-23.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虩乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虩乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虩作㇯虩乚）。"
+    },
+    {
+      "id": "tang-hu-guo",
+      "char": "虢",
+      "tabooForm": "",
+      "ids": "㇯虢乚",
+      "witnessImg": "/taboo/ref-24.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虢乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虢乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虢作㇯虢乚）。"
+    },
+    {
+      "id": "tang-hu-biao-water",
+      "char": "滮",
+      "tabooForm": "",
+      "ids": "㇯滮乚",
+      "witnessImg": "/taboo/ref-25.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯滮乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯滮乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（滮作㇯滮乚）。"
+    },
+    {
+      "id": "tang-hu-ti-bird",
+      "char": "鷉",
+      "tabooForm": "",
+      "ids": "㇯鷉乚",
+      "witnessImg": "/taboo/ref-26.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯鷉乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯鷉乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（鷉作㇯鷉乚）。"
+    },
+    {
+      "id": "tang-hu-chi",
+      "char": "篪",
+      "tabooForm": "",
+      "ids": "㇯篪乚",
+      "witnessImg": "/taboo/ref-27.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯篪乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯篪乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（篪作㇯篪乚）。"
+    },
+    {
+      "id": "tang-hu-xiao",
+      "char": "虓",
+      "tabooForm": "",
+      "ids": "㇯虓乚",
+      "witnessImg": "/taboo/ref-28.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虓乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虓乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虓作㇯虓乚）。"
+    },
+    {
+      "id": "tang-hu-zhan",
+      "char": "虣",
+      "tabooForm": "",
+      "ids": "㇯虣乚",
+      "witnessImg": "/taboo/ref-29.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虣乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虣乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虣作㇯虣乚）。"
+    },
+    {
+      "id": "tang-hu-hu-jade",
+      "char": "琥",
+      "tabooForm": "",
+      "ids": "㇯琥乚",
+      "witnessImg": "/taboo/ref-30.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯琥乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯琥乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（琥作㇯琥乚）。"
+    },
+    {
+      "id": "tang-hu-biao",
+      "char": "彪",
+      "tabooForm": "",
+      "ids": "㇯彪乚",
+      "witnessImg": "/taboo/ref-31.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯彪乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯彪乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（彪作㇯彪乚）。"
+    },
+    {
+      "id": "tang-hu-di",
+      "char": "遞",
+      "tabooForm": "",
+      "ids": "㇯遞乚",
+      "witnessImg": "/taboo/ref-32.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯遞乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯遞乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（遞作㇯遞乚）。"
+    },
+    {
+      "id": "tang-hu-si-wood",
+      "char": "榹",
+      "tabooForm": "",
+      "ids": "㇯榹乚",
+      "witnessImg": "/taboo/ref-33.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯榹乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯榹乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（榹作㇯榹乚）。"
+    },
+    {
+      "id": "tang-hu-zhan-hu",
+      "char": "虦",
+      "tabooForm": "",
+      "ids": "㇯虦乚",
+      "witnessImg": "/taboo/ref-34.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虦乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虦乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虦作㇯虦乚）。"
+    },
+    {
+      "id": "tang-hu-han",
+      "char": "甝",
+      "tabooForm": "",
+      "ids": "㇯甝乚",
+      "witnessImg": "/taboo/ref-35.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯甝乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯甝乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（甝作㇯甝乚）。"
+    },
+    {
+      "id": "tang-hu-shu-hu",
+      "char": "虪",
+      "tabooForm": "",
+      "ids": "㇯虪乚",
+      "witnessImg": "/taboo/ref-36.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虪乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虪乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虪作㇯虪乚）。"
+    },
+    {
+      "id": "tang-hu-ti-shi",
+      "char": "禠",
+      "tabooForm": "",
+      "ids": "㇯禠乚",
+      "witnessImg": "/taboo/ref-37.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯禠乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯禠乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（禠作㇯禠乚）。"
+    },
+    {
+      "id": "tang-hu-si-bug",
+      "char": "螔",
+      "tabooForm": "",
+      "ids": "㇯螔乚",
+      "witnessImg": "/taboo/ref-38.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯螔乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯螔乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（螔作㇯螔乚）。"
+    },
+    {
+      "id": "tang-hu-tao",
+      "char": "饕",
+      "tabooForm": "",
+      "ids": "㇯饕乚",
+      "witnessImg": "/taboo/ref-39.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯饕乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯饕乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（饕作㇯饕乚）。"
+    },
+    {
+      "id": "tang-hu-zan",
+      "char": "贙",
+      "tabooForm": "",
+      "ids": "㇯㇯贙乚乚",
+      "witnessImg": "/taboo/ref-40.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯㇯贙乚乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯㇯贙乚乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（贙作㇯㇯贙乚乚）。"
+    },
+    {
+      "id": "tang-hu-si",
+      "char": "虒",
+      "tabooForm": "",
+      "ids": "㇯虒乚",
+      "witnessImg": "/taboo/ref-41.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯虒乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯虒乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（虒作㇯虒乚）。"
+    },
+    {
+      "id": "tang-hu-ti-mouth",
+      "char": "嗁",
+      "tabooForm": "",
+      "ids": "㇯嗁乚",
+      "witnessImg": "/taboo/ref-42.webp",
+      "dynasty": "tang",
+      "ruler": "唐太祖李虎（從「虎」字）",
+      "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（㇯嗁乚）",
+      "omissionEn": "Omits the final stroke 乚 in the 虎 component (㇯嗁乚)",
+      "related": [
+        "虎"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（嗁作㇯嗁乚）。"
+    },
+    {
+      "id": "tang-yuan-yin",
+      "char": "婣",
+      "tabooForm": "",
+      "ids": "㇯婣丨",
+      "witnessImg": "/taboo/ref-43.webp",
+      "dynasty": "tang",
+      "ruler": "唐高祖李淵（從「淵」字）",
+      "rulerEn": "Li Yuan (Emperor Gaozu of Tang, 淵 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避高祖「淵」諱，右旁「淵」缺豎畫（㇯婣丨）",
+      "omissionEn": "Omits the vertical stroke in the 淵 component (㇯婣丨)",
+      "related": [
+        "淵"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（婣作㇯婣丨）。"
+    },
+    {
+      "id": "tang-shi-yi",
+      "char": "勩",
+      "tabooForm": "",
+      "ids": "⿰⿱𠃒貝力",
+      "witnessImg": "/taboo/ref-44.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，上部「世」缺筆作「𠃒」（⿰⿱𠃒貝力）",
+      "omissionEn": "Omits a stroke in the 世 component (written as ⿰⿱𠃒貝力)",
+      "related": [
+        "世"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（勩作⿰⿱𠃒貝力）。"
+    },
+    {
+      "id": "tang-shi-xie",
+      "char": "紲",
+      "tabooForm": "",
+      "ids": "⿰糹𠃒",
+      "witnessImg": "/taboo/ref-45.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，右旁「世」缺筆作「𠃒」（⿰糹𠃒）",
+      "omissionEn": "Omits a stroke in the 世 component (written as ⿰糹𠃒)",
+      "related": [
+        "世",
+        "靾"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（紲作⿰糹𠃒）。"
+    },
+    {
+      "id": "tang-shi-xie-ge",
+      "char": "靾",
+      "tabooForm": "",
+      "ids": "⿰革𠃒",
+      "witnessImg": "/taboo/ref-46.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「世」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「世」諱，右旁「世」缺筆作「𠃒」（⿰革𠃒）",
+      "omissionEn": "Omits a stroke in the 世 component (written as ⿰革𠃒)",
+      "related": [
+        "世",
+        "紲"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（靾作⿰革𠃒）。"
+    },
+    {
+      "id": "tang-min-water",
+      "char": "泯",
+      "tabooForm": "",
+      "ids": "㇯泯乀",
+      "witnessImg": "/taboo/ref-47.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太宗「民」諱，右旁「民」缺末筆（㇯泯乀）",
+      "omissionEn": "Omits the final stroke of the 民 component (㇯泯乀)",
+      "related": [
+        "民"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（泯作㇯泯乀）。"
+    },
+    {
+      "id": "tang-yu",
+      "char": "豫",
+      "tabooForm": "",
+      "ids": "㇯㇯豫丿乀",
+      "witnessImg": "/taboo/ref-48.webp",
+      "dynasty": "tang",
+      "ruler": "唐代宗李豫",
+      "rulerEn": "Li Yu (Emperor Daizong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末二筆避諱（㇯㇯豫丿乀）",
+      "omissionEn": "Omits the final two strokes (㇯㇯豫丿乀)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（豫作㇯㇯豫丿乀）。"
+    },
+    {
+      "id": "tang-kuo",
+      "char": "适",
+      "tabooForm": "",
+      "ids": "㇯适一",
+      "witnessImg": "/taboo/ref-49.webp",
+      "dynasty": "tang",
+      "ruler": "唐德宗李适",
+      "rulerEn": "Li Kuo (Emperor Dezong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺筆避諱（㇯适一）",
+      "omissionEn": "Stroke-omitted taboo form (㇯适一)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（适作㇯适一）。"
+    },
+    {
+      "id": "tang-song",
+      "char": "誦",
+      "tabooForm": "",
+      "ids": "㇯誦丨",
+      "witnessImg": "/taboo/ref-50.webp",
+      "dynasty": "tang",
+      "ruler": "唐順宗李誦",
+      "rulerEn": "Li Song (Emperor Shunzong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末豎避諱（㇯誦丨）",
+      "omissionEn": "Omits the final vertical stroke (㇯誦丨)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（誦作㇯誦丨）。"
+    },
+    {
+      "id": "tang-heng-tu",
+      "char": "𡍷",
+      "tabooForm": "",
+      "ids": "⿰土𢘆",
+      "witnessImg": "/taboo/ref-51.webp",
+      "dynasty": "tang",
+      "ruler": "唐穆宗李恒（從「恒」字）",
+      "rulerEn": "Li Heng (Emperor Muzong of Tang, 恒 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避穆宗「恒」諱，右旁「恒」缺末橫作「𢘆」（⿰土𢘆）",
+      "omissionEn": "Omits the final horizontal stroke in the 恒 component (⿰土𢘆)",
+      "related": [
+        "恒"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（𡍷作⿰土𢘆）。"
+    },
+    {
+      "id": "tang-zhan",
+      "char": "湛",
+      "tabooForm": "",
+      "ids": "㇯湛⿰丿乀",
+      "witnessImg": "/taboo/ref-52.webp",
+      "dynasty": "tang",
+      "ruler": "唐敬宗李湛",
+      "rulerEn": "Li Zhan (Emperor Jingzong of Tang)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺「甚」部內撇捺避諱（㇯湛⿰丿乀）",
+      "omissionEn": "Omits the inner strokes of 甚 (㇯湛⿰丿乀)",
+      "related": [
+        "葚",
+        "椹"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（湛作㇯湛⿰丿乀）。"
+    },
+    {
+      "id": "tang-zhan-shen-grass",
+      "char": "葚",
+      "tabooForm": "",
+      "ids": "㇯葚⿰丿乀",
+      "witnessImg": "/taboo/ref-53.webp",
+      "dynasty": "tang",
+      "ruler": "唐敬宗李湛（從「甚」字）",
+      "rulerEn": "Li Zhan (Emperor Jingzong of Tang, 甚 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避敬宗「湛」諱，從「甚」缺撇捺（㇯葚⿰丿乀）",
+      "omissionEn": "Omits the inner strokes of 甚 (㇯葚⿰丿乀)",
+      "related": [
+        "湛",
+        "椹"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（葚作㇯葚⿰丿乀）。"
+    },
+    {
+      "id": "tang-zhan-shen-wood",
+      "char": "椹",
+      "tabooForm": "",
+      "ids": "㇯椹⿰丿乀",
+      "witnessImg": "/taboo/ref-54.webp",
+      "dynasty": "tang",
+      "ruler": "唐敬宗李湛（從「甚」字）",
+      "rulerEn": "Li Zhan (Emperor Jingzong of Tang, 甚 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避敬宗「湛」諱，從「甚」缺撇捺（㇯椹⿰丿乀）",
+      "omissionEn": "Omits the inner strokes of 甚 (㇯椹⿰丿乀)",
+      "related": [
+        "湛",
+        "葚"
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136，敦煌寫本唐代避諱缺筆字例（椹作㇯椹⿰丿乀）。"
+    },
+    {
+      "id": "qing-xuan-fire",
+      "char": "炫",
+      "tabooForm": "",
+      "ids": "⿰火𤣥",
+      "witnessImg": "/taboo/ref-55.webp",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰火𤣥）",
+      "omissionEn": "Omits the final dot of the 玄 component (⿰火𤣥)",
+      "related": [
+        "玄",
+        "弦",
+        "眩"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-benji",
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。"
+    },
+    {
+      "id": "qing-xuan-bow",
+      "char": "弦",
+      "tabooForm": "",
+      "ids": "⿰弓𤣥",
+      "witnessImg": "/taboo/ref-56.webp",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰弓𤣥）",
+      "omissionEn": "Omits the final dot of the 玄 component (⿰弓𤣥)",
+      "related": [
+        "玄",
+        "炫",
+        "眩"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-benji",
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。"
+    },
+    {
+      "id": "qing-xuan-eye",
+      "char": "眩",
+      "tabooForm": "",
+      "ids": "⿰目𤣥",
+      "witnessImg": "/taboo/ref-57.webp",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰目𤣥）",
+      "omissionEn": "Omits the final dot of the 玄 component (⿰目𤣥)",
+      "related": [
+        "玄",
+        "炫",
+        "弦"
+      ],
+      "evidence": "secondary",
+      "sourceId": "huang-benji",
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。"
+    },
+    {
+      "id": "five-dynasties-cha",
+      "char": "察",
+      "tabooForm": "",
+      "ids": "㇯察小",
+      "witnessImg": "/taboo/ref-61.webp",
+      "dynasty": "five-dynasties",
+      "ruler": "後蜀世祖孟察",
+      "rulerEn": "Meng Cha (Shizu of Later Shu)",
+      "kind": "component-omission",
+      "omissionZh": "省下部「小」避諱（㇯察小）",
+      "omissionEn": "Omits the bottom 小 component (㇯察小)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 24（察省下部「小」作㇯察小）。"
+    },
+    {
+      "id": "song-jing-kou",
+      "char": "敬",
+      "tabooForm": "",
+      "ids": "㇯敬口",
+      "witnessImg": "/taboo/ref-62.webp",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬",
+      "rulerEn": "Zhao Jing (Emperor Yizu of Song)",
+      "kind": "component-omission",
+      "omissionZh": "省左旁「口」避諱（㇯敬口／⿰𬜠攵）",
+      "omissionEn": "Omits the 口 component on the left (㇯敬口 / ⿰𬜠攵)",
+      "related": [],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 150（敬省「口」作㇯敬口）。"
+    },
+    {
+      "id": "song-kuang-yi",
+      "char": "邼",
+      "tabooForm": "",
+      "ids": "㇯㇯邼土一",
+      "witnessImg": "/taboo/ref-64.webp",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "避太祖「匡」諱，左旁「匡」缺筆（㇯㇯邼土一）",
+      "omissionEn": "Omits strokes in the 匡 component (㇯㇯邼土一)",
+      "related": [
+        "匡"
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 162（邼作㇯㇯邼土一）。"
+    },
+    {
+      "id": "sage-zheng",
+      "char": "徵",
+      "tabooForm": "",
+      "ids": "㇯徵一",
+      "witnessImg": "/taboo/ref-70.webp",
+      "dynasty": "sage",
+      "ruler": "孔子母顏徵在",
+      "rulerEn": "Yan Zhengzai (mother of Confucius)",
+      "kind": "stroke-omission",
+      "omissionZh": "避聖人母諱，缺筆避諱（㇯徵一）",
+      "omissionEn": "Stroke-omitted taboo form for the mother of Confucius (㇯徵一)",
+      "related": [
+        "丘"
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字匯典》（2009）p. 396（徵作㇯徵一）。"
     }
   ]
 }
