@@ -108,6 +108,22 @@ describe('curated component analyses', () => {
     expect(zhuChars).toEqual(['苧', '貯'])
   })
 
+  test('file 剌, 辣, and 利 under 𣏮 and 賴 under 剌, separating them from 束', () => {
+    const sample = [
+      ['速','辶','束','makemeahanzi','⿺辶束','cmn','sù'],
+      ['剌','刂','束','makemeahanzi','⿰束刂','cmn','là'],
+      ['辣','辛','束','makemeahanzi','⿰辛束','cmn','là'],
+      ['賴','負','束','makemeahanzi','⿰束負','cmn','lài'],
+    ]
+    const rows = unicodeCandidates(withCuratedRoles(sample), [])
+    const shu = roleGroups(rows, [{role:'phonetic', part:'束'}], 'all', {byCharacter:true})
+    expect(shu.series.flatMap(g => g.buckets.flatMap(b => [...b.members.keys()]))).toEqual(['速'])
+
+    const levels = seriesDescendants(rows, seriesFilters('all levels:3 phonophore:𣏮'))
+    expect(levels).toEqual(new Map([['𣏮', 1], ['剌', 2], ['辣', 2], ['利', 2], ['賴', 3]]))
+    expect(seriesDescendants(rows, seriesFilters('all levels:3 phonophore:束'))).toEqual(new Map([['束', 1], ['速', 2]]))
+  })
+
   test('give the card an inferred analysis', () => {
     const composition = unicodeComposition(curatedCardRoles('𲵗') ?? [])
     expect(composition?.evidence).toBe(CURATED)

@@ -40,6 +40,11 @@ export const curatedRoles = [
   ['𣌆','日','諸',CURATED,'⿱日諸','vi','trưa'],
   ['𫧬','午','諸',CURATED,'⿰午諸','vi','trưa'],
   ['𬁑','日','猪',CURATED,'⿱日猪','vi','trưa'],
+  // 𣏮 (U+233EE) phonetic series separated from 束; 賴 derives through 剌 (NGWU YOH, 2026-12-23).
+  ['剌','刂','𣏮',CURATED,'⿰束刂','cmn','là'],
+  ['辣','辛','𣏮',CURATED,'⿰辛束','cmn','là'],
+  ['利','禾','𣏮',CURATED,'⿰禾刂','cmn','lì'],
+  ['賴','負','剌',CURATED,'⿰束負','cmn','lài'],
 ]
 
 const byChar = new Map(curatedRoles.map(row => [row[0], row]))
