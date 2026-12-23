@@ -138,6 +138,17 @@
     { "glyphs": ["广"], "refs": ["yuguzhai", "qinpu-zhifa"], "zh": "作「度」時即歷，食指連挑兩弦或數弦；又作「應」。", "en": "As 度, the same as 歷, the index finger plucking outward across two or more strings; also written for 應." },
     { "glyphs": ["𣅈", "各"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟、猱合用：得音後隨即吟或猱。", "en": "With 吟 or 猱: begin the vibrato as soon as the note sounds." },
     { "glyphs": ["飞"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟合用：飛吟，得音後左指上下往復，或一上二下，或二上二下。", "en": "With 吟: after the note sounds, the left finger moves up and down, once up and twice down or twice each way." },
-    { "glyphs": ["双"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟、撞合用：雙吟為一弦兩彈皆吟，雙撞為連撞兩聲。", "en": "With 吟, vibrato on both of two plucks on one string; with 撞, two 撞 in succession." }
+    { "glyphs": ["双"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與吟、撞合用：雙吟為一弦兩彈皆吟，雙撞為連撞兩聲。", "en": "With 吟, vibrato on both of two plucks on one string; with 撞, two 撞 in succession." },
+
+    { "glyphs": ["入"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與「慢」合用：入慢，曲中由此放慢。", "en": "With 慢: from here the piece slows down." },
+    { "glyphs": ["曼", "⿱冃罒"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "與「入」合用：入慢，曲中由此放慢。", "en": "With 入: from here the piece slows down." },
+    { "glyphs": ["止"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "與「泛」合用：泛止，泛音到此為止。", "en": "With 泛: the harmonics end here." },
+    { "glyphs": ["乍"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "與「再」合用：再作，照上文再彈一遍。", "en": "With 再: repeat the preceding passage." },
+    { "glyphs": ["推"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "與「出」合用：推出，左手中指按弦，將弦向外推出得聲。", "en": "With 出: the left middle finger pushes the stopped string outward to sound it." },
+    { "glyphs": ["出"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "與「推」合用：推出，左手中指按弦，將弦向外推出得聲。", "en": "With 推: the left middle finger pushes the stopped string outward to sound it." },
+    { "glyphs": ["反"], "refs": ["yuguzhai"], "zh": "與「撮」合用：反撮，以抹、剔或擘、剔代替勾、挑或勾、托。", "en": "With 撮: the reversed 撮, played with 抹 and 剔, or 擘 and 剔, in place of 勾 with 挑 or 托." },
+    { "glyphs": ["虍"], "refs": ["wuzhizhai", "qinpu-zhifa", "yuguzhai"], "zh": "用於虛罨、虛按等指法名：虛罨為右手不彈而罨，虛按為左指浮於弦上以止其聲。", "en": "Part of fingering names: 虛罨 is 罨 without a right-hand pluck, and 虛按 a light touch on the string that damps it." },
+    { "glyphs": ["夂"], "refs": ["wuzhizhai", "qinpu-zhifa"], "zh": "作「落指」時，得音後隨即吟或猱；作「復」時，退下後回到本位。", "en": "As 落指, begin the vibrato as soon as the note sounds; as 復, return to the original position after moving down." },
+    { "glyphs": ["𪵩"], "refs": ["wuzhizhai"], "zh": "按彈得音後，左指隨即連下至下一徽位。", "en": "After the note sounds, the left finger slides straight down to the next position." }
   ]
 }
