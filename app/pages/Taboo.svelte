@@ -5,14 +5,18 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import {
     TABOO_DYNASTIES,
+    allTabooForms,
     codePointHex,
     countByDynasty,
+    entriesByTabooForm,
     filterTabooEntries,
+    sharedFormPeers,
   } from '../../src/taboo.js'
 
   const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const dynastyCounts = countByDynasty(dataset.entries)
+  const byForm = entriesByTabooForm(dataset.entries)
 
   let dynasty = $state('all')
   let filter = $state(/** @type {'all' | 'encoded' | 'witness'} */ ('all'))
@@ -85,6 +89,8 @@
       <tbody>
         {#each filtered as entry (entry.id)}
           {@const src = sourcesById.get(entry.sourceId)}
+          {@const forms = allTabooForms(entry)}
+          {@const peers = sharedFormPeers(entry, byForm)}
           <tr
             class:selected={route.c === entry.char}
             onclick={() => open(entry.char)}
@@ -120,15 +126,19 @@
                     decoding="async"
                   />
                 {/if}
-                {#if entry.tabooForm}
-                  <button
-                    type="button"
-                    class="form-btn"
-                    onclick={e => { e.stopPropagation(); open(entry.tabooForm) }}
-                  >
-                    <span class="glyph-form" lang="zh-Hant">{entry.tabooForm}</span>
-                    <span class="cp ui-mono">{codePointHex(entry.tabooForm)}</span>
-                  </button>
+                {#if forms.length}
+                  <div class="form-list">
+                    {#each forms as form (form)}
+                      <button
+                        type="button"
+                        class="form-btn"
+                        onclick={e => { e.stopPropagation(); open(form) }}
+                      >
+                        <span class="glyph-form" lang="zh-Hant">{form}</span>
+                        <span class="cp ui-mono">{codePointHex(form)}</span>
+                      </button>
+                    {/each}
+                  </div>
                 {:else if !entry.witnessImg}
                   <span class="unencoded-tag">{t('taboo.unencoded')}</span>
                 {/if}
@@ -139,6 +149,18 @@
               <span class="ruler-name" lang={isEnglish ? 'en' : 'zh-Hant'}>
                 {isEnglish ? entry.rulerEn : entry.ruler}
               </span>
+              {#if peers.length}
+                <div class="shared-peers">
+                  <span class="shared-label">{t('taboo.sharedWith')}</span>
+                  {#each peers as peer (peer.id)}
+                    <button
+                      type="button"
+                      class="peer-chip"
+                      onclick={e => { e.stopPropagation(); dynasty = 'all'; setQuery(forms[0] ?? peer.char) }}
+                    >{t(`taboo.dynasty.${peer.dynasty}`)}・{isEnglish ? peer.rulerEn : peer.ruler}</button>
+                  {/each}
+                </div>
+              {/if}
             </td>
             <td class="omission-cell">
               <span class="kind-tag">{t(`taboo.kind.${entry.kind}`)}</span>
@@ -350,6 +372,37 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+  .form-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .shared-peers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .shared-label {
+    font-size: 0.65rem;
+    color: var(--ui-color-ink-muted);
+  }
+  .peer-chip {
+    border: 1px solid var(--ui-color-border);
+    border-radius: 4px;
+    background: var(--ui-color-canvas);
+    color: var(--ui-color-ink-muted);
+    font-size: 0.68rem;
+    line-height: 1.25;
+    padding: 1px 5px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .peer-chip:hover {
+    border-color: var(--ui-color-accent);
+    color: var(--ui-color-ink);
   }
   .witness-img {
     display: block;

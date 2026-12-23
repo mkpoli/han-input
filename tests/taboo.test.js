@@ -3,9 +3,12 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   TABOO_DYNASTIES,
+  allTabooForms,
   codePointHex,
   countByDynasty,
+  entriesByTabooForm,
   filterTabooEntries,
+  sharedFormPeers,
 } from '../src/taboo.js'
 
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
@@ -62,22 +65,37 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('counts entries per dynasty and covers sage, Goryeo, Vietnam, and Japan traditions', () => {
     const counts = countByDynasty(DATA.entries)
-    expect(counts.get('tang')).toBe(5)
-    expect(counts.get('qing')).toBeGreaterThanOrEqual(10)
-    expect(counts.get('song')).toBeGreaterThanOrEqual(15)
+    expect(counts.get('tang')).toBeGreaterThanOrEqual(7)
+    expect(counts.get('qing')).toBeGreaterThanOrEqual(11)
+    expect(counts.get('song')).toBeGreaterThanOrEqual(17)
     expect(counts.get('sage')).toBeGreaterThanOrEqual(2)
     expect(counts.get('goryeo')).toBeGreaterThanOrEqual(5)
     expect(counts.get('vietnam')).toBeGreaterThanOrEqual(5)
     expect(counts.get('japan')).toBeGreaterThanOrEqual(4)
   })
 
-  test('filters new traditions and substitution forms', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '旦'])
+  test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '旦'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+20009' }).map(e => e.id)).toEqual(['sage-qiu-omit'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+2435E' }).map(e => e.id)).toEqual(['qing-ye'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+3198E' }).map(e => e.id)).toEqual(['tang-yuan'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'japan', query: '明治天皇' }).map(e => e.id)).toEqual(['japan-mu'])
-    const validKinds = new Set(['stroke-omission', 'component-omission', 'substitution'])
+    const chun = DATA.entries.find(e => e.id === 'qing-chun')
+    expect(chun?.kind).toBe('component-substitution')
+    const validKinds = new Set(['stroke-omission', 'component-omission', 'component-substitution', 'substitution'])
     expect(DATA.entries.every(e => validKinds.has(e.kind))).toBe(true)
+
+    const byForm = entriesByTabooForm(DATA.entries)
+    expect(byForm.get('𤣥')?.map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
+    expect(byForm.get('𦙍')?.map(e => e.id)).toEqual(['song-yin', 'qing-yin'])
+    expect(byForm.get('𢘆')?.map(e => e.id)).toEqual(['tang-heng', 'song-heng'])
+    expect(byForm.get('𢎞')?.map(e => e.id)).toEqual(['song-hong', 'qing-hong'])
+    const songXuan = DATA.entries.find(e => e.id === 'song-xuan')
+    expect(sharedFormPeers(songXuan, byForm).map(e => e.id)).toEqual(['qing-xuan'])
+    expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin'))).toEqual(['𦙍', '𦙌'])
   })
 })
