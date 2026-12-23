@@ -35,6 +35,10 @@ describe('radicals', () => {
     expect(hasSplitRadicals(102)).toBe(true)
     expect(hasSplitRadicals(1)).toBe(false)
     expect(splitsForRadical(102).map(s => s.glyph)).toContain('男')
+    const ji = findSplitRadical(30, '㗊')
+    expect(ji).not.toBeNull()
+    expect(ji?.kind).toBe('compound')
+    expect(ji?.strokes).toBe(12)
   })
 
   test('parseRadicalQuery handles Kangxi, split, cross-radical, remainder, and invalid queries', () => {
