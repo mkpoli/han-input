@@ -287,7 +287,7 @@
       "omissionEn": "Stroke-omitted (specific omitted stroke not specified in the cited note)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱。",
+      "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱；向熹《漢語避諱研究》（2016）p. 21 附書影（朗作㇯㇯朗一一）。",
       "witnessImg": "/taboo/ref-58.webp",
       "ids": "㇯㇯朗一一"
     },
@@ -331,15 +331,15 @@
       "ruler": "宋翼祖趙敬",
       "rulerEn": "Zhao Jing (Song Yizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺左下角「口」或末筆；連及「竟」「境」「鏡」等字",
-      "omissionEn": "Omits the lower-left 口 or final stroke; extends to 竟, 境, 鏡",
+      "omissionZh": "缺末筆捺畫；連及「竟」「境」「鏡」等字",
+      "omissionEn": "Omits the final right-falling stroke; extends to 竟, 境, 鏡",
       "related": [
         "竟",
         "境",
         "鏡"
       ],
-      "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）：宋高宗御書石經中「敬」字皆缺左下角之口；《金石萃編》卷四十二載連及「竟」「境」「鏡」。",
+      "sourceId": "xiang-2016",
+      "citation": "向熹《漢語避諱研究》（2016）p. 21 附書影（敬作㇯敬乀）；《金石萃編》卷四十二（《中國避諱學史》引）載連及「竟」「境」「鏡」。",
       "witnessImg": "/taboo/ref-59.webp",
       "ids": "㇯敬乀"
     },
@@ -370,7 +370,7 @@
       "omissionEn": "Omits the final right-falling stroke",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）。",
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作㇯殷乀）。",
       "witnessImg": "/taboo/ref-60.webp",
       "ids": "㇯殷乀"
     },
@@ -840,8 +840,8 @@
       "omissionZh": "缺筆（省下部「日」底橫）",
       "omissionEn": "Omits the bottom horizontal stroke of 日",
       "related": [],
-      "sourceId": "irg-taboo-misc",
-      "citation": "歷代避諱字例書影（清高宗弘曆諱「曆」缺筆書影）。"
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（曆作㇯曆一）。"
     },
     {
       "id": "qing-yong",
@@ -1004,8 +1004,8 @@
       "omissionZh": "缺末筆底橫",
       "omissionEn": "Omits the bottom horizontal stroke",
       "related": [],
-      "sourceId": "irg-taboo-misc",
-      "citation": "歷代避諱字例書影（孔子諱「丘」缺末筆書影）。"
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（丘作㇯丘一）。"
     },
     {
       "id": "sage-dan",
