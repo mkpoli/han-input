@@ -188,6 +188,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.tabooForm).toBe('𰰔')
     expect(filterTabooEntries(DATA.entries, { query: 'U+30C14' }).map(e => e.id)).toEqual(['song-lang-moe'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+6716' }).map(e => e.id)).toEqual(['song-lang-moe'])
+    expect(filterTabooEntries(DATA.entries, { query: '朗' }).map(e => e.id)).toContain('song-lang-moe')
     expect(DATA.entries.find(e => e.id === 'song-shu-shu')?.ids).toBe('㇯戍㇒')
     expect(DATA.entries.find(e => e.id === 'goryeo-wu-omit')?.ids).toBe('㇯武㇂')
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.kind).toBe('component-substitution')
