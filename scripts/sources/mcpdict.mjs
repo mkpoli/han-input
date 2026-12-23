@@ -12,9 +12,9 @@ const SOURCE = (/** @type {string} */ file, /** @type {string} */ upstream) => (
 const WUBI = 'https://github.com/CNMan/UnicodeCJK-WuBi'
 const MCPDICT = 'https://github.com/osfans/MCPDict'
 
-/** @type {[string, string, string, string, string, string][]} id, column, English, 漢字 name, file, upstream */
+/** @type {[string, string, string, string, string, string, string?][]} id, column, English, 漢字 name, file, upstream, keys */
 const COLUMNS = [
-  ['wubihua', 'c13', 'Five-stroke order', '五筆畫', 'wb.csv', WUBI],
+  ['wubihua', 'c13', 'Five-stroke order', '五筆畫', 'wb.csv', WUBI, '1–5'],
   ['wubi98', 'c15', 'Wubi 98', '五筆字型 98', 'wb.csv', WUBI],
   ['wubi06', 'c16', 'Wubi 06', '五筆字型 06', 'wb.csv', WUBI],
   ['cangjie3', 'c17', 'Cangjie 3', '倉頡三代', 'cj3.txt', MCPDICT],
@@ -26,8 +26,8 @@ const COLUMNS = [
 /** @returns {import('../lib.mjs').Method[]} */
 export function mcpdictMethods() {
   const db = new Database(join(CACHE, 'mcpdict/x/assets/databases/mcpdict.db'), { readonly: true })
-  return COLUMNS.map(([id, column, en, zh, file, upstream]) => ({
-    id, family: /** @type {const} */ ('shape'), names: { en, zh }, source: SOURCE(file, upstream),
+  return COLUMNS.map(([id, column, en, zh, file, upstream, keys]) => ({
+    id, family: /** @type {const} */ ('shape'), ...(keys ? { keys } : {}), names: { en, zh }, source: SOURCE(file, upstream),
     entries: /** @type {{ c0: string, code: string | null }[]} */ (db.query(`select c0, ${column} as code from mcpdict_content where ${column} is not null`).all())
       .flatMap(row => (row.code ?? '').split(/\s+/).filter(Boolean).map(code => /** @type {[string, string]} */ ([code, row.c0]))),
   }))

@@ -16,12 +16,12 @@ import { mojikyoMethod } from './mojikyo.mjs'
 import { yuhaoMethods } from './yuhao.mjs'
 import { xiaoheLiangfenMethods } from './xiaohe-liangfen.mjs'
 
-/** @type {[string, string, string, string, string, import('../lib.mjs').Family, string?][]} repo, file, id, English, 漢字 name, family, licence */
+/** @type {[string, string, string, string, string, import('../lib.mjs').Family, string?, string?][]} repo, file, id, English, 漢字 name, family, licence, keys */
 const RIME = [
   ['rime/rime-scj', 'scj6.dict.yaml', 'scj6', 'Fast Cangjie 6', '快速倉頡六代', 'shape', 'GPL-3.0'],
   ['lotem/rime-zhengma', 'zhengma.dict.yaml', 'zhengma', 'Zhengma', '鄭碼', 'shape', 'GPL-3.0'],
   ['rime/rime-array', 'array30_main.dict.yaml', 'array30', 'Array 30', '行列三〇', 'shape', 'GPL-3.0'],
-  ['rime/rime-stroke', 'stroke.dict.yaml', 'stroke', 'Five strokes', '五筆畫', 'shape', 'LGPL-3.0'],
+  ['rime/rime-stroke', 'stroke.dict.yaml', 'stroke', 'Five strokes', '五筆畫', 'shape', 'LGPL-3.0', 'h, s, p, n, z / 1–5'],
   ['rimeinn/rime-c42', 'c42.dict.yaml', 'c42', 'C42', 'C輸入', 'shape', 'GPL-3.0'],
   ['KyleBing/rime-wubi86-jidian', 'wubi86_jidian.dict.yaml', 'wubi86-jidian', 'Wubi 86 Jidian', '五筆 86 極點', 'shape', 'MIT'],
   ['xkinput/Rime_JD', 'rime/keytao-cx.dict.yaml', 'keytao', 'Keytao', '星空鍵道', 'shape', 'None stated'],
@@ -80,8 +80,8 @@ export async function allMethods() {
     ...await openStrokeMethods(),
     ...xiaoheLiangfenMethods(),
   ]
-  for (const [repo, file, id, en, zh, family, licence] of RIME) {
-    out.push(...await attempt(id, async () => [await rimeMethod({ repo, file, id, en, zh, family, licence: licence ?? '' })]))
+  for (const [repo, file, id, en, zh, family, licence, keys] of RIME) {
+    out.push(...await attempt(id, async () => [await rimeMethod({ repo, file, id, en, zh, family, licence: licence ?? '', keys })]))
   }
   for (const [schema, id, en, zh] of SPELLINGS) {
     out.push(...await attempt(id, async () => [await algebraMethod({ repo: 'rime/rime-double-pinyin', schema, id, en, zh, table, licence: 'GPL-3.0', tableName: 'Luna Pinyin' })]))

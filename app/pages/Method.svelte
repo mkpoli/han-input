@@ -8,7 +8,7 @@
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { gSourceOf, noteOf } from '../lib/sources.js'
   import { fold } from '../../src/fold.js'
-  import { STROKE_KEYS, STROKE_METHODS, nextKeys } from '../../src/strokes.js'
+  import { STROKE_KEYS, STROKE_METHODS, nextKeys, normalizeStrokeQuery, strokeKeyOf, strokeKeysHint } from '../../src/strokes.js'
 
   // A variety's readings type the same way as a method's codes, so one page serves both.
   /** @type {{ title: string, family: string, intro: string, keys?: string, source: { name: string, url: string, licence: string, attribution?: string, note?: string } } | undefined} */
@@ -50,7 +50,8 @@
     }
   })
 
-  const query = $derived(fold(code))
+  const strokePad = $derived(route.page !== 'v' && STROKE_METHODS.has(route.method))
+  const query = $derived(normalizeStrokeQuery(route.page === 'v' ? '' : route.method, fold(code)))
   const matches = $derived(query
     ? rows.filter(row => row.folded.startsWith(query) || row.digits.startsWith(query)).slice(0, 400)
     : [])
@@ -72,7 +73,7 @@
     if (event.isComposing || event.keyCode === 229) return
     const number = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : -1
     // A digit picks a candidate only where digits are not part of the codes being typed.
-    if (number >= 0 && !digitCodes && shown[number]) { event.preventDefault(); take(shown[number].char); return }
+    if (number >= 0 && !typingDigits && shown[number]) { event.preventDefault(); take(shown[number].char); return }
     if (event.key === ' ' && shown[0]) { event.preventDefault(); take(shown[0].char); return }
     if (event.key === 'Enter' && shown[0]) { event.preventDefault(); take(shown[0].char); return }
     if (event.key === 'Backspace' && !code) { backspace(); return }
@@ -81,16 +82,17 @@
   }
 
   // A stroke-order method is typed from keys that show the strokes; a key no code goes on with is off.
-  const strokePad = $derived(route.page !== 'v' && STROKE_METHODS.has(route.method))
   const strokeNext = $derived(strokePad && rows.length ? nextKeys(rows, query) : null)
   /** @param {string} next */
   function setCode(next) { code = next; setQuery(next) }
   /** A pressed key leaves the focus in the code box, so Space and Enter still take a candidate. @param {PointerEvent} event */
   const keepFocus = event => event.preventDefault()
-  /** @param {string} digit */
-  function typeStroke(digit) { if (!strokeNext || strokeNext.has(digit)) setCode(code + digit) }
+  /** @param {string} token */
+  function typeStroke(token) { if (!strokeNext || strokeNext.has(token)) setCode(code + token) }
 
   const digitCodes = $derived(rows.length > 0 && /\d/.test(rows[Math.floor(rows.length / 2)]?.code ?? ''))
+  const typingDigits = $derived(digitCodes || (strokePad && /^[1-5]+$/.test(code.trim())))
+  const keysHint = $derived(method?.keys || (strokePad ? strokeKeysHint(route.method) : ''))
 </script>
 
 <div class="ui-page">
@@ -104,15 +106,16 @@
       <p class="ui-page-intro">{method.intro}</p>
     </header>
     <input class="ui-input box" data-primary lang="und-Hani" use:autofocus bind:value={code} oninput={() => setQuery(code)} onkeydown={keys}
-      placeholder={method.keys ? t('method.keys', { keys: method.keys }) : t('method.type')} aria-label={t('method.type')}
+      placeholder={keysHint ? t('method.keys', { keys: keysHint }) : t('method.type')} aria-label={t('method.type')}
       spellcheck="false" autocomplete="off" autocapitalize="off">
     {#if strokePad}
       <div class="strokes" role="group" aria-label={t('method.strokes')}>
         {#each STROKE_KEYS as key (key.digit)}
-          {@const label = `${t(`method.stroke.${key.digit}`)} (${key.digit})`}
-          <button class="ui-button stroke" type="button" data-stroke={key.digit} title={label} aria-label={label}
-            aria-disabled={Boolean(strokeNext && !strokeNext.has(key.digit)) || undefined} onpointerdown={keepFocus} onclick={() => typeStroke(key.digit)}>
-            <span class="ui-script" lang="und-Hani">{key.stroke}</span><span class="num">{key.digit}</span>
+          {@const token = strokeKeyOf(route.method, key)}
+          {@const label = `${t(`method.stroke.${key.digit}`)} (${token})`}
+          <button class="ui-button stroke" type="button" data-stroke={token} title={label} aria-label={label}
+            aria-disabled={Boolean(strokeNext && !strokeNext.has(token)) || undefined} onpointerdown={keepFocus} onclick={() => typeStroke(token)}>
+            <span class="ui-script" lang="und-Hani">{key.stroke}</span><span class="num">{token}</span>
           </button>
         {/each}
         <button class="ui-button" type="button" data-stroke="back" title={t('method.backspace')} aria-label={t('method.backspace')}

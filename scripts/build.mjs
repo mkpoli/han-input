@@ -21,6 +21,7 @@ import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSyn
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { NEST_BUCKETS, charBucket, codeBucket, fold, inScope, isHan, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../src/fold.js'
+import { disambiguateMethodNames } from '../src/method-names.js'
 import { readUnihan, unihanMethods, rankChars } from './sources/unihan.mjs'
 import { FREQUENCY_SOURCE, readFrequency } from './sources/frequency.mjs'
 import { IDS_SOURCES, components, nestedRuns, partsOf, readDescriptions, runsOf, wholeRun } from './sources/ids.mjs'
@@ -236,15 +237,7 @@ if (existsSync(join(hanVariantDataDir, 'components.tsv')) && existsSync(join(han
 const derivedRows = [...derived].map(char => [char, (/[\u3040-\u30FF]/.test(char) ? 5 : 70) * 1e7, 0, ''])
 writeFileSync(join(OUT, 'chars.tsv.gz'), gz([...ranked, ...derivedRows].map(row => row.join('\t')).join('\n')))
 writeFileSync(join(OUT, 'rhymes.json.gz'), gz(JSON.stringify(rhymeTable())))
-// Two tables of one method keep the same name, so where they come from tells them apart.
-const uses = new Map()
-for (const { names } of manifest) uses.set(names.en, (uses.get(names.en) ?? 0) + 1)
-for (const entry of manifest) {
-  if (uses.get(entry.names.en) < 2) continue
-  const from = entry.source.name.split(',')[0].replace(/^rime\//, '').replace(/^Unihan.*/, 'Unihan')
-  const names = /** @type {Record<string, string | undefined>} */ (entry.names)
-  for (const key of Object.keys(names)) if (names[key]) names[key] += ` · ${from}`
-}
+disambiguateMethodNames(manifest)
 writeFileSync(join(OUT, 'methods.json'), JSON.stringify(manifest))
 rmSync(SPOOL, { recursive: true, force: true })
 console.log(`${manifest.length} methods`)
