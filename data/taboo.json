@@ -68,16 +68,16 @@
     {
       "id": "tang-hu",
       "char": "虎",
-      "tabooForm": "虍",
+      "tabooForm": "",
       "dynasty": "tang",
       "ruler": "唐太祖李虎",
       "rulerEn": "Li Hu (Emperor Taizu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「虍」；偏旁從「虎」者同例",
-      "omissionEn": "Omits the final stroke as 虍 (U+864D); applied to characters with the 虎 component",
-      "related": ["虓", "號", "虢", "饕", "淲", "篪", "褫"],
+      "omissionZh": "缺末筆（原刻字形未編碼）；偏旁從「虎」者同例",
+      "omissionEn": "Omits the final stroke (unencoded in Unicode); applied to characters with the 虎 component",
+      "related": ["虓", "號", "虢", "饕"],
       "sourceId": "bian-2017",
-      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字匯典》p. 115）：「唐國子學石經，凡經中『虎』字皆缺末筆作『虍』，『虓』『號』『虢』『饕』『淲』『篪』『褫』字皆同，避太祖諱。」"
+      "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字匯典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。"
     },
     {
       "id": "tang-yuan",
