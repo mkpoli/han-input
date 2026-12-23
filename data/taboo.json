@@ -278,6 +278,33 @@
       "publisher": "中國長安出版社",
       "publisherEn": "Zhongguo Chang'an Press",
       "year": "2015"
+    },
+    {
+      "id": "siku-zongmu",
+      "dynasty": "清",
+      "dynastyEn": "Qing",
+      "author": "永瑢、紀昀等",
+      "authorEn": "Yongrong, Ji Yun et al.",
+      "work": "欽定四庫全書總目",
+      "workEn": "Imperially Commissioned General Catalogue of the Complete Library of the Four Treasuries (Qinding Siku Quanshu Zongmu)",
+      "year": "1777",
+      "pages": "卷首〈聖諭〉",
+      "pagesEn": "Front matter, imperial edicts",
+      "note": "乾隆四十二年十一月十四日上諭",
+      "noteEn": "Edict of Qianlong 42, 11th month, 14th day",
+      "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE"
+    },
+    {
+      "id": "sanchao-siku",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "徐夢莘",
+      "authorEn": "Xu Mengxin",
+      "work": "三朝北盟會編",
+      "workEn": "Sanchao Beimeng Huibian",
+      "edition": "清文淵閣《四庫全書》本；維基文庫錄文",
+      "editionEn": "Wenyuange Siku Quanshu copy; Wikisource transcription",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E6%9C%9D%E5%8C%97%E7%9B%9F%E6%9C%83%E7%B7%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)"
     }
   ],
   "entries": [
@@ -3039,6 +3066,179 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396（徵作㇯徵一）。"
+    },
+    {
+      "id": "qing-jibi-yi-sub",
+      "char": "夷",
+      "tabooForm": "彞",
+      "altForms": [
+        "彝"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刊寫書籍避「夷」字，以同音字改作「彞」「彝」",
+      "omissionEn": "Substituted with homophonous 彞 (U+5F5E) or 彝 (U+5F5D) in early Qing imprints",
+      "related": [
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「凡遇胡虜夷狄等字，每作空白，又或改易形聲，如以夷為彞，以虜為鹵之類。」《欽定四庫全書總目》卷首乾隆四十二年十一月十四日上諭：康熙年間所刻《宗澤集》《楊繼盛集》「將夷字改寫彝字」。"
+    },
+    {
+      "id": "qing-jibi-yi-blank",
+      "char": "夷",
+      "tabooForm": "",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "blank",
+      "omissionZh": "清初刊寫書籍遇「夷」等胡虜夷狄字每作空白不書",
+      "omissionEn": "Left blank (omitted space) in early Qing printed and manuscript books",
+      "related": [
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「朕覽本朝人刊寫書籍，凡遇胡虜夷狄等字，每作空白。」"
+    },
+    {
+      "id": "qing-jibi-lu-sub",
+      "char": "虜",
+      "tabooForm": "鹵",
+      "altForms": [
+        "敵",
+        "金"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清代忌避（胡虜夷狄字）",
+      "rulerEn": "Qing ethnonym avoidance (胡虜夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刊寫書籍以同音字「鹵」代「虜」；《四庫全書》本改作「敵」「金」等",
+      "omissionEn": "Substituted with homophonous 鹵 (U+9E75) in early Qing imprints; altered to 敵 (U+6575) or 金 (U+91D1) in Siku Quanshu copies",
+      "related": [
+        "胡",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「以虜為鹵」。四庫本《三朝北盟會編》卷二十「虜中」作「敵中」、「虜庭」作「金庭」（據維基文庫錄文與另本對校）。"
+    },
+    {
+      "id": "qing-jibi-di-sub",
+      "char": "狄",
+      "tabooForm": "敵",
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清初書籍及四庫全書忌避（夷狄字）",
+      "rulerEn": "Early Qing and Siku Quanshu avoidance (夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刻本避「狄」字改作「敵」，《四庫全書》本亦見",
+      "omissionEn": "Replaced with 敵 (U+6575) in early Qing imprints, and also in Siku Quanshu copies",
+      "related": [
+        "夷",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "siku-zongmu",
+      "citation": "《欽定四庫全書總目》卷首乾隆四十二年十一月十四日上諭：「《宗澤集》內，將夷字改寫彝字，狄字改寫敵字。昨閱《楊繼盛集》內改寫亦然。」並稱二書刻於康熙年間，已改者皆原本所改。四庫本《三朝北盟會編》卷二百三十二「卻狄」作「却敵」（據維基文庫錄文與另本對校）。"
+    },
+    {
+      "id": "qing-jibi-hu-sub",
+      "char": "胡",
+      "tabooForm": "北",
+      "altForms": [
+        "世"
+      ],
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清代四庫全書忌避（胡字）",
+      "rulerEn": "Qing Siku Quanshu avoidance (胡)",
+      "kind": "substitution",
+      "omissionZh": "《四庫全書》本避「胡」字，隨文改易，如「胡地」作「北地」、「胡運」作「世運」",
+      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 胡地 to 北地 and 胡運 to 世運",
+      "related": [
+        "虜",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "sanchao-siku",
+      "citation": "四庫本《三朝北盟會編》卷二百三十二「胡地之煙塵」作「北地之烟塵」（據維基文庫錄文與另本對校）；四庫本宋・陳亮《龍川詞》〈水調歌頭・送章德茂大卿使虜〉「胡運」作「世運」。"
+    },
+    {
+      "id": "qing-jibi-hu-blank",
+      "char": "胡",
+      "tabooForm": "",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "blank",
+      "omissionZh": "清初刊寫書籍遇「胡」字每作空白",
+      "omissionEn": "Left blank in early Qing imprints and manuscripts",
+      "related": [
+        "虜",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「凡遇胡虜夷狄等字，每作空白。」"
+    },
+    {
+      "id": "qing-jibi-rong-sub",
+      "char": "戎",
+      "tabooForm": "敵",
+      "altForms": [
+        "侮"
+      ],
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清代四庫全書忌避（戎字）",
+      "rulerEn": "Qing Siku Quanshu avoidance (戎)",
+      "kind": "substitution",
+      "omissionZh": "《四庫全書》本避「戎」字，隨文改易，如「戎心」作「敵心」、「禦戎」作「禦侮」",
+      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 戎心 to 敵心 and 禦戎 to 禦侮",
+      "related": [
+        "夷",
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "sanchao-siku",
+      "citation": "四庫本《三朝北盟會編》卷三十「啟戎心」作「啟敵心」、卷二百二十五「禦戎之策」作「禦侮之策」（據維基文庫錄文與另本對校）。四庫本宋・陳亮《龍川詞》〈水調歌頭〉「恥臣戎」作「挽琱弓」，《龍川集》作「仗孤忠」，則為易句。"
+    },
+    {
+      "id": "tang-jibi-an",
+      "char": "安",
+      "tabooForm": "保",
+      "altForms": [
+        "順"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐肅宗惡意避諱（惡安祿山）",
+      "rulerEn": "Tang Suzong hostile taboo (An Lushan)",
+      "kind": "substitution",
+      "omissionZh": "至德元載因惡安祿山，郡縣名有「安」字者多改，如安定郡改保定、安化郡改順化、安靜縣改保靜",
+      "omissionEn": "In 756 CE, out of hostility toward rebel An Lushan, prefectures and counties containing 安 were renamed with 保 or 順 (e.g. Anding → Baoding, Anhua → Shunhua)",
+      "related": [],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十一〈惡意避諱例〉據《新唐書・地理志》：「唐肅宗惡安祿山，凡郡縣名有安字者多易之。」安定郡改保定，安化郡改順化，安靜縣改保靜，右至德元載改。"
     }
   ]
 }

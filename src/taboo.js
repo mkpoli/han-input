@@ -2,6 +2,7 @@
 
 /**
  * @typedef {'jin' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'qing' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
  * @typedef {'kaishu' | 'lishu' | 'zhuanshu'} TabooScript
@@ -37,6 +38,7 @@
  *   ids?: string,
  *   formIds?: Record<string, string>,
  *   ivd?: string,
+ *   category?: TabooCategory,
  *   evidence?: TabooEvidenceTier,
  *   script?: TabooScript,
  *   witnessImg?: string,
@@ -56,6 +58,8 @@
  *   entries: TabooEntry[],
  * }} TabooDataset
  */
+
+export const TABOO_CATEGORIES = /** @type {const} */ (['naming', 'avoidance'])
 
 export const TABOO_KINDS = /** @type {const} */ ([
   'stroke-omission',
@@ -230,6 +234,51 @@ export function hasIvdForm(entry) {
 }
 
 /**
+ * Return the taboo category for an entry, defaulting to `'naming'` (名諱避諱).
+ * @param {Pick<TabooEntry, 'category'>} entry
+ * @returns {TabooCategory}
+ */
+export function entryCategory(entry) {
+  return entry.category === 'avoidance' ? 'avoidance' : 'naming'
+}
+
+/**
+ * Build the displayed entry for a wiki revision. Fields the revision omits fall back to the dataset entry.
+ * @param {TabooEntry | undefined} orig
+ * @param {string} id
+ * @param {import('./wiki.js').Taboo} data
+ * @returns {TabooEntry}
+ */
+export function applyTabooRevision(orig, id, data) {
+  const ids = data.ids || orig?.ids
+  const formIds = data.formIds ?? orig?.formIds
+  const category = data.category ?? orig?.category
+  const evidence = data.evidence ?? orig?.evidence
+  const script = data.script ?? orig?.script
+  return {
+    id,
+    char: data.char,
+    tabooForm: data.tabooForm,
+    ...(data.altForms?.length ? { altForms: data.altForms } : {}),
+    ...(ids ? { ids } : {}),
+    ...(formIds ? { formIds } : {}),
+    ...(category ? { category } : {}),
+    ...(evidence ? { evidence } : {}),
+    ...(script ? { script } : {}),
+    ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
+    dynasty: data.dynasty,
+    ruler: data.ruler,
+    rulerEn: data.rulerEn || data.ruler,
+    kind: data.rule,
+    omissionZh: data.omissionZh,
+    omissionEn: data.omissionEn || data.omissionZh,
+    related: data.related,
+    sourceId: orig?.sourceId ?? '',
+    citation: data.source,
+  }
+}
+
+/**
  * Collect searchable lowercase text from all structured fields of a `TabooSource`.
  * @param {TabooSource | undefined} src
  * @returns {string}
@@ -263,16 +312,17 @@ function sourceSearchText(src) {
 }
 
 /**
- * Filter taboo-character entries by search query, dynasty, taboo method, and witness/form filter.
+ * Filter taboo-character entries by search query, category, dynasty, taboo method, and witness/form filter.
  * @param {readonly TabooEntry[]} entries
- * @param {{ query?: string, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'ivd' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
+ * @param {{ query?: string, category?: 'all' | TabooCategory, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'ivd' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
  * @returns {TabooEntry[]}
  */
-export function filterTabooEntries(entries, { query = '', dynasty = 'all', kind = 'all', filter = 'all', sourcesById } = {}) {
+export function filterTabooEntries(entries, { query = '', category = 'all', dynasty = 'all', kind = 'all', filter = 'all', sourcesById } = {}) {
   const q = query.trim().toLowerCase()
   const qHex = q.replace(/^u\+/, '')
   return entries.filter(entry => {
     const forms = allTabooForms(entry)
+    if (category !== 'all' && entryCategory(entry) !== category) return false
     if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
     if (kind !== 'all' && entry.kind !== kind) return false
     if (filter === 'encoded' && !forms.length) return false
@@ -312,6 +362,24 @@ export function countByDynasty(entries) {
   const counts = new Map()
   for (const entry of entries) {
     counts.set(entry.dynasty, (counts.get(entry.dynasty) ?? 0) + 1)
+  }
+  return counts
+}
+
+/**
+ * Count entries per taboo category (`naming` vs. `avoidance`).
+ * @param {readonly TabooEntry[]} entries
+ * @returns {Map<TabooCategory, number>}
+ */
+export function countByCategory(entries) {
+  /** @type {Map<TabooCategory, number>} */
+  const counts = new Map([
+    ['naming', 0],
+    ['avoidance', 0],
+  ])
+  for (const entry of entries) {
+    const cat = entryCategory(entry)
+    counts.set(cat, (counts.get(cat) ?? 0) + 1)
   }
   return counts
 }
