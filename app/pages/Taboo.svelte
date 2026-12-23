@@ -458,6 +458,7 @@
     gap: 2px;
   }
   .glyph-main {
+    font-family: var(--ui-font-script);
     font-size: 1.55rem;
     line-height: 1.15;
     font-weight: 600;
@@ -571,6 +572,7 @@
     border-color: var(--ui-color-accent);
   }
   .glyph-form {
+    font-family: var(--ui-font-script);
     font-size: 1.4rem;
     line-height: 1.15;
   }
@@ -584,6 +586,7 @@
   }
   .ids-chip {
     display: inline-block;
+    font-family: var(--ui-font-script);
     font-size: 0.78rem;
     line-height: 1.25;
     padding: 1px 6px;
