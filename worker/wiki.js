@@ -7,9 +7,10 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
-import { TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
+import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
+const tabooCategorySet = new Set(/** @type {readonly string[]} */ (TABOO_CATEGORIES))
 const tabooDynastySet = new Set(/** @type {readonly string[]} */ (TABOO_DYNASTIES))
 const tabooRuleSet = new Set(/** @type {readonly string[]} */ (TABOO_KINDS))
 const tabooEvidenceSet = new Set(/** @type {readonly string[]} */ (TABOO_EVIDENCE_TIERS))
@@ -184,7 +185,7 @@ export function content(topic, id, data) {
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, ids, formIds, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanIds = typeof ids === 'string' ? ids.trim() : ''
@@ -203,6 +204,7 @@ export function content(topic, id, data) {
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
       || (cleanIds && !text(cleanIds, 64))
       || cleanAlts.length > 8 || cleanAlts.some(ch => !isTabooGlyph(ch))
+      || (category !== undefined && !tabooCategorySet.has(category))
       || (evidence !== undefined && !tabooEvidenceSet.has(evidence))
       || (script !== undefined && !tabooScriptSet.has(script))
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
@@ -217,6 +219,7 @@ export function content(topic, id, data) {
       ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
       ...(cleanIds ? { ids: cleanIds } : {}),
       ...(Object.keys(cleanFormIds).length ? { formIds: cleanFormIds } : {}),
+      ...(category ? { category } : {}),
       ...(evidence ? { evidence } : {}),
       ...(script ? { script } : {}),
       dynasty,

@@ -2,13 +2,16 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  TABOO_CATEGORIES,
   TABOO_DYNASTIES,
   TABOO_KINDS,
   allTabooForms,
   codePointHex,
+  countByCategory,
   countByDynasty,
   countByKind,
   entriesByTabooForm,
+  entryCategory,
   filterTabooEntries,
   hasIvdForm,
   idsForForm,
@@ -280,5 +283,56 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin'])
     expect(filterTabooEntries(DATA.entries, { query: '⿱十廿' }).map(e => e.id)).toEqual(['tang-shi'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
+  })
+
+  test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
+    expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
+    const catCounts = countByCategory(DATA.entries)
+    const naming = filterTabooEntries(DATA.entries, { category: 'naming' })
+    const avoidance = filterTabooEntries(DATA.entries, { category: 'avoidance' })
+
+    expect(naming.length).toBe(catCounts.get('naming'))
+    expect(avoidance.length).toBe(catCounts.get('avoidance'))
+    expect(naming.length + avoidance.length).toBe(DATA.entries.length)
+    expect(avoidance.length).toBeGreaterThanOrEqual(8)
+    expect(avoidance.every(e => entryCategory(e) === 'avoidance')).toBe(true)
+    expect(naming.every(e => entryCategory(e) === 'naming')).toBe(true)
+
+    expect(DATA.sources.some(s => s.id === 'siku-zongmu')).toBe(true)
+    expect(avoidance.map(e => e.id)).toEqual(
+      expect.arrayContaining([
+        'qing-jibi-yi-sub',
+        'qing-jibi-yi-blank',
+        'qing-jibi-lu-sub',
+        'qing-jibi-di-sub',
+        'qing-jibi-hu-sub',
+        'qing-jibi-hu-blank',
+        'qing-jibi-rong-sub',
+        'tang-jibi-an',
+      ]),
+    )
+    expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-jibi-yi-sub'))).toEqual(['彞', '彝'])
+    expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-jibi-lu-sub'))).toEqual(['鹵', '敵'])
+    expect(filterTabooEntries(DATA.entries, { category: 'avoidance', dynasty: 'qing', kind: 'blank' }).map(e => e.char)).toEqual([
+      '夷',
+      '胡',
+    ])
+
+    const basePayload = {
+      kind: 'taboo',
+      id: 'qing-jibi-di-sub',
+      char: '狄',
+      tabooForm: '敵',
+      dynasty: 'qing',
+      ruler: '清代四庫全書忌避（夷狄字）',
+      rulerEn: 'Qing Siku Quanshu avoidance (夷狄)',
+      rule: 'substitution',
+      omissionZh: '改作「敵」',
+      omissionEn: 'Replaced with 敵',
+      related: [],
+      source: '《欽定四庫全書總目》卷首乾隆四十二年上諭',
+    }
+    expect(content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'avoidance' })?.category).toBe('avoidance')
+    expect(content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'invalid' })).toBeNull()
   })
 })

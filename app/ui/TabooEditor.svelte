@@ -4,9 +4,10 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
+  import { TABOO_CATEGORIES, TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, entryCategory, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
+  /** @typedef {import('../../src/taboo.js').TabooCategory} TabooCategory */
   /** @typedef {import('../../src/taboo.js').TabooDynasty} TabooDynasty */
   /** @typedef {TabooEntry['kind']} TabooRule */
 
@@ -23,6 +24,7 @@
   let tabooForm = $state(entry?.tabooForm ?? '')
   let altFormsText = $state((entry?.altForms ?? []).join(' '))
   let ids = $state(entry?.ids ?? '')
+  let category = $state(/** @type {TabooCategory} */ (entry ? entryCategory(entry) : 'naming'))
   let dynasty = $state(/** @type {TabooDynasty} */ (entry?.dynasty ?? 'tang'))
   let ruler = $state(entry?.ruler ?? '')
   let rulerEn = $state(entry?.rulerEn ?? '')
@@ -104,6 +106,7 @@
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
           ...(ids.trim() ? { ids: ids.trim() } : {}),
           ...(Object.keys(preservedFormIds).length ? { formIds: preservedFormIds } : {}),
+          ...(category === 'avoidance' ? { category } : {}),
           ...(evidence ? { evidence } : {}),
           ...(script ? { script } : {}),
           dynasty,
@@ -171,6 +174,14 @@
     <label>
       <span>{t('taboo.relatedLabel')}</span>
       <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" bind:value={relatedText} />
+    </label>
+    <label>
+      <span>{t('taboo.categoryLabel')} *</span>
+      <select disabled={busy} class="ui-select" bind:value={category}>
+        {#each TABOO_CATEGORIES as cat (cat)}
+          <option value={cat}>{t(`taboo.category.${cat}`)}</option>
+        {/each}
+      </select>
     </label>
     <div class="row-2">
       <label>

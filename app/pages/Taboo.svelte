@@ -6,13 +6,16 @@
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import { pageRoom } from '../lib/wiki.svelte.js'
   import {
+    TABOO_CATEGORIES,
     TABOO_DYNASTY_GROUPS,
     TABOO_KINDS,
     allTabooForms,
     codePointHex,
+    countByCategory,
     countByDynasty,
     countByKind,
     entriesByTabooForm,
+    entryCategory,
     filterTabooEntries,
     idsForForm,
     sharedFormPeers,
@@ -42,6 +45,7 @@
         ...(head.data.altForms?.length ? { altForms: head.data.altForms } : {}),
         ...(head.data.ids ? { ids: head.data.ids } : orig?.ids ? { ids: orig.ids } : {}),
         ...(head.data.formIds ? { formIds: head.data.formIds } : orig?.formIds ? { formIds: orig.formIds } : {}),
+        ...(head.data.category ? { category: head.data.category } : orig?.category ? { category: orig.category } : {}),
         ...(head.data.evidence ? { evidence: head.data.evidence } : orig?.evidence ? { evidence: orig.evidence } : {}),
         ...(head.data.script ? { script: head.data.script } : orig?.script ? { script: orig.script } : {}),
         ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
@@ -59,17 +63,19 @@
     return [...map.values()]
   })
 
+  const categoryCounts = $derived(countByCategory(entries))
   const dynastyCounts = $derived(countByDynasty(entries))
   const kindCounts = $derived(countByKind(entries))
   const byForm = $derived(entriesByTabooForm(entries))
 
+  let category = $state(/** @type {'all' | import('../../src/taboo.js').TabooCategory} */ ('all'))
   let dynasty = $state('all')
   let kind = $state('all')
   let filter = $state(/** @type {'all' | 'encoded' | 'ivd' | 'witness'} */ ('all'))
   let editing = $state(/** @type {{ entry: import('../../src/taboo.js').TabooEntry | null, base: number } | null} */ (null))
 
   const query = $derived(route.page === 'taboo' ? route.q : '')
-  const filtered = $derived(filterTabooEntries(entries, { query, dynasty, kind, filter, sourcesById }))
+  const filtered = $derived(filterTabooEntries(entries, { query, category, dynasty, kind, filter, sourcesById }))
   const isEnglish = $derived(i18n.locale === 'en')
 
   /** @param {import('../../src/taboo.js').TabooEntry | null} entry */
@@ -88,6 +94,23 @@
       <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
     </div>
     <p class="intro">{t('taboo.intro')}</p>
+
+    <div class="ui-chip-row category-row" role="group" aria-label={t('taboo.categoryLabel')}>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={category === 'all'}
+        onclick={() => { category = 'all' }}
+      >{t('taboo.category.all')} <span class="ui-count">{entries.length}</span></button>
+      {#each TABOO_CATEGORIES as cat (cat)}
+        <button
+          type="button"
+          class="ui-chip"
+          aria-pressed={category === cat}
+          onclick={() => { category = cat }}
+        >{t(`taboo.category.${cat}`)} <span class="ui-count">{categoryCounts.get(cat) ?? 0}</span></button>
+      {/each}
+    </div>
 
     <div class="toolbar">
       <input
@@ -254,6 +277,9 @@
             </td>
             <td class="ruler-cell">
               <span class="dynasty-badge" data-dynasty={entry.dynasty}>{t(`taboo.dynasty.${entry.dynasty}`)}</span>
+              {#if entryCategory(entry) === 'avoidance'}
+                <span class="category-badge">{t('taboo.category.avoidanceShort')}</span>
+              {/if}
               <span class="ruler-name" lang={isEnglish ? 'en' : 'zh-Hant'}>
                 {isEnglish ? entry.rulerEn : entry.ruler}
               </span>
@@ -264,7 +290,7 @@
                     <button
                       type="button"
                       class="peer-chip"
-                      onclick={e => { e.stopPropagation(); dynasty = 'all'; kind = 'all'; setQuery(forms[0] ?? peer.char) }}
+                      onclick={e => { e.stopPropagation(); category = 'all'; dynasty = 'all'; kind = 'all'; setQuery(forms[0] ?? peer.char) }}
                     >{t(`taboo.dynasty.${peer.dynasty}`)}・{isEnglish ? peer.rulerEn : peer.ruler}</button>
                   {/each}
                 </div>
@@ -369,6 +395,16 @@
   .count-pill {
     margin-inline-start: auto;
     font-variant-numeric: tabular-nums;
+  }
+  .category-row {
+    gap: 6px;
+  }
+  .category-row .ui-chip {
+    min-block-size: 28px;
+  }
+  .category-row .ui-chip[aria-pressed='true'] {
+    border-color: var(--ui-color-accent);
+    box-shadow: inset 0 0 0 1px var(--ui-color-accent);
   }
   .toolbar {
     display: flex;
@@ -614,6 +650,18 @@
     border-radius: 4px;
     border: 1px solid var(--ui-color-border);
     background: var(--ui-color-canvas);
+    margin-inline-end: 6px;
+    margin-bottom: 2px;
+  }
+  .category-badge {
+    display: inline-block;
+    font-size: var(--ui-text-2xs);
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--ui-color-accent);
+    background: var(--ui-color-accent-soft);
+    color: var(--ui-color-accent-ink);
     margin-inline-end: 6px;
     margin-bottom: 2px;
   }
