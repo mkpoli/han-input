@@ -34,7 +34,7 @@ describe('music notation dataset', () => {
     }
   })
 
-  test('covers all five notation systems and every declared subsystem', () => {
+  test('covers all six notation systems and every declared subsystem', () => {
     const counts = countBySystem(dataset.entries)
     for (const system of MUSIC_SYSTEMS) {
       expect(counts.get(system) ?? 0, `empty system ${system}`).toBeGreaterThan(0)
@@ -45,11 +45,28 @@ describe('music notation dataset', () => {
     }
   })
 
-  test('formats BMP and CJK Ext-A code points accurately', () => {
+  test('formats BMP, CJK Ext-A, and CJK Ext-J code points accurately', () => {
     expect(codePointHex('潢')).toBe('U+6F62')
     expect(codePointHex('㣴')).toBe('U+38F4')
     expect(codePointHex('凢')).toBe('U+51E2')
+    expect(codePointHex('𲐐')).toBe('U+32410')
+    expect(codePointHex('𲐓')).toBe('U+32413')
     expect(codePointHex('')).toBe('')
+  })
+
+  test('records attested Wuyinpu tones and Tianwenge Qinpu Ext-J ligatures', () => {
+    const core = filterMusicEntries(dataset.entries, { system: 'wuyin', subsystem: 'five-tones' })
+    expect(core.map(e => e.char).join('')).toBe('宮商角徵羽')
+
+    const biangong = dataset.entries.find(e => e.id === 'wy-biangong')
+    expect(biangong?.char).toBe('𲐐')
+    expect(codePointHex(biangong?.char)).toBe('U+32410')
+    expect(biangong?.ids).toBe('⿱亠宮')
+
+    const bianzhi = dataset.entries.find(e => e.id === 'wy-bianzhi')
+    expect(bianzhi?.char).toBe('𲐓')
+    expect(codePointHex(bianzhi?.char)).toBe('U+32413')
+    expect(bianzhi?.ids).toBe('⿱亠徵')
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
@@ -75,5 +92,8 @@ describe('music notation dataset', () => {
 
     const byIds = filterMusicEntries(dataset.entries, { system: 'jianzi', query: '艹勹七' })
     expect(byIds.some(e => e.id === 'jz-cmp-sangou7')).toBe(true)
+
+    const byExtJ = filterMusicEntries(dataset.entries, { system: 'wuyin', query: 'U+32410' })
+    expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
   })
 })
