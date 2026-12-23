@@ -1,31 +1,135 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
-  // The 214 Kangxi radicals, then a radical's characters by the strokes beyond it.
-  import { loadChars } from '../lib/data.js'
+  // Kangxi 214 radicals plus curated independent split radicals (allographs and compound sub-radicals).
+  import { findPart, loadChars } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
+  import {
+    KANGXI_RADICALS,
+    SPLIT_RADICALS,
+    groupByResidualStrokes,
+    hasSplitRadicals,
+    parseRadicalQuery,
+    splitsForRadical,
+  } from '../../src/radicals.js'
   import Tiles from '../ui/Tiles.svelte'
 
-  const RADICALS = Array.from({ length: 214 }, (_, i) => String.fromCodePoint(0x2F00 + i))
+  const COMPOUND_SPLITS = SPLIT_RADICALS.filter(entry => entry.kind === 'compound')
+  const ALLOGRAPH_SPLITS = SPLIT_RADICALS.filter(entry => entry.kind === 'allograph')
+
   /** @type {Map<string, import('../lib/data.js').CharRow>} */
   let rows = $state(new Map())
   loadChars().then(map => { rows = map })
 
-  const chosen = $derived(/^\d+$/.test(route.q) ? Number(route.q) : 0)
+  /** @type {'kangxi' | 'split'} */
+  let view = $state('kangxi')
+  /** Cached IDS part membership sets keyed by component glyph. @type {Record<string, ReadonlySet<string>>} */
+  let partSets = $state({})
+  /** @type {Set<string>} */
+  const inflight = new Set()
+
+  const parsed = $derived(parseRadicalQuery(route.q))
+  const chosen = $derived(parsed.radical)
+  const activeSplit = $derived(parsed.split)
+  const activeSplits = $derived(splitsForRadical(chosen))
+
+  $effect(() => {
+    for (const entry of activeSplits) {
+      for (const part of entry.parts) {
+        if (part in partSets || inflight.has(part)) continue
+        inflight.add(part)
+        findPart(part)
+          .then(chars => { partSets = { ...partSets, [part]: new Set(chars) } })
+          .catch(() => { partSets = { ...partSets, [part]: new Set() } })
+          .finally(() => { inflight.delete(part) })
+      }
+    }
+  })
+
+  /** @param {import('../../src/radicals.js').SplitRadical} entry */
+  function memberSetOf(entry) {
+    if (entry.parts.length === 1) return partSets[entry.parts[0]] ?? null
+    /** @type {Set<string>} */
+    const union = new Set()
+    let ready = false
+    for (const part of entry.parts) {
+      const set = partSets[part]
+      if (!set) continue
+      ready = true
+      for (const ch of set) union.add(ch)
+    }
+    return ready ? union : null
+  }
+
+  const partsReady = $derived(
+    activeSplits.every(entry => entry.parts.every(part => part in partSets))
+  )
+
+  const excludeSet = $derived.by(() => {
+    if (!activeSplits.length || !partsReady) return null
+    /** @type {Set<string>} */
+    const all = new Set()
+    for (const entry of activeSplits) {
+      all.add(entry.glyph)
+      for (const part of entry.parts) {
+        const set = partSets[part]
+        if (set) for (const ch of set) all.add(ch)
+      }
+    }
+    return all
+  })
+
+  const parentChars = $derived.by(() => {
+    if (!chosen) return []
+    /** @type {string[]} */
+    const list = []
+    for (const [char, row] of rows) {
+      if (!row.radical) continue
+      if (parseInt(row.radical.split('.')[0], 10) === chosen) list.push(char)
+    }
+    return list
+  })
+
+  const splitCounts = $derived.by(() => {
+    /** @type {Map<string, number>} */
+    const counts = new Map()
+    if (!chosen || !activeSplits.length || !partsReady) return counts
+    for (const entry of activeSplits) {
+      const set = memberSetOf(entry)
+      let count = 0
+      for (const char of parentChars) {
+        if (char === entry.glyph || set?.has(char)) count++
+      }
+      counts.set(entry.id, count)
+    }
+    return counts
+  })
+
+  const remainderCount = $derived.by(() => {
+    if (!excludeSet) return 0
+    let count = 0
+    for (const char of parentChars) {
+      if (!excludeSet.has(char)) count++
+    }
+    return count
+  })
+
   const groups = $derived.by(() => {
     if (!chosen) return []
-    /** @type {Map<number, string[]>} */
-    const byRest = new Map()
-    for (const [char, row] of rows) {
-      const [radical, rest] = row.radical.split('.')
-      if (parseInt(radical, 10) !== chosen) continue
-      const key = parseInt(rest, 10) || 0
-      const list = byRest.get(key)
-      if (list) list.push(char)
-      else byRest.set(key, [char])
+    if (activeSplit) {
+      const memberSet = memberSetOf(activeSplit)
+      if (!memberSet) return []
+      return groupByResidualStrokes(rows, chosen, { split: activeSplit, memberSet })
     }
-    return [...byRest].sort((a, b) => a[0] - b[0])
+    if (parsed.remainder) {
+      if (!excludeSet) return []
+      return groupByResidualStrokes(rows, chosen, { excludeSet })
+    }
+    return groupByResidualStrokes(rows, chosen)
   })
+
+  const totalShown = $derived(groups.reduce((sum, [, chars]) => sum + chars.length, 0))
+  const parentGlyph = $derived(chosen ? KANGXI_RADICALS[chosen - 1] : '')
 </script>
 
 <div class="ui-page" data-width="wide">
@@ -35,12 +139,121 @@
       <Wiki />
     </div>
     <p class="ui-page-intro">{t('radicals.intro')}</p>
+    <div class="ui-chip-row mode-row" role="group" aria-label={t('radicals.title')}>
+      <button type="button" class="ui-chip" aria-pressed={view === 'kangxi'} onclick={() => { view = 'kangxi' }}>
+        {t('radicals.kangxi')} <span class="ui-count">214</span>
+      </button>
+      <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => { view = 'split' }}>
+        {t('radicals.split')} <span class="ui-count">{SPLIT_RADICALS.length}</span>
+      </button>
+    </div>
   </header>
-  <div class="grid">
-    {#each RADICALS as radical, i (radical)}
-      <button class="rad ui-script" class:on={chosen === i + 1} type="button" lang="und-Hani" title={String(i + 1)} onclick={() => setQuery(String(i + 1), { push: true })}>{radical}</button>
-    {/each}
-  </div>
+
+  {#if view === 'kangxi'}
+    <div class="grid">
+      {#each KANGXI_RADICALS as radical, i (radical)}
+        {@const num = i + 1}
+        <button
+          class="rad ui-script"
+          class:on={chosen === num}
+          class:splittable={hasSplitRadicals(num)}
+          type="button"
+          lang="und-Hani"
+          title={String(num)}
+          onclick={() => setQuery(String(num), { push: true })}
+        >{radical}</button>
+      {/each}
+    </div>
+  {:else}
+    <section class="split-group">
+      <h2 class="ui-label">{t('radicals.kind.compound')} <span class="ui-count">{COMPOUND_SPLITS.length}</span></h2>
+      <div class="split-grid">
+        {#each COMPOUND_SPLITS as entry (entry.id)}
+          <button
+            class="rad split-rad ui-script"
+            class:on={activeSplit?.id === entry.id}
+            type="button"
+            lang="und-Hani"
+            title={t('radicals.fromParent', { parent: KANGXI_RADICALS[entry.parent - 1] })}
+            onclick={() => setQuery(entry.id, { push: true })}
+          >
+            <span class="glyph">{entry.glyph}</span>
+            <span class="parent">{KANGXI_RADICALS[entry.parent - 1]}</span>
+          </button>
+        {/each}
+      </div>
+    </section>
+
+    <section class="split-group">
+      <h2 class="ui-label">{t('radicals.kind.allograph')} <span class="ui-count">{ALLOGRAPH_SPLITS.length}</span></h2>
+      <div class="split-grid">
+        {#each ALLOGRAPH_SPLITS as entry (entry.id)}
+          <button
+            class="rad split-rad ui-script"
+            class:on={activeSplit?.id === entry.id}
+            type="button"
+            lang="und-Hani"
+            title={t('radicals.fromParent', { parent: KANGXI_RADICALS[entry.parent - 1] })}
+            onclick={() => setQuery(entry.id, { push: true })}
+          >
+            <span class="glyph">{entry.glyph}</span>
+            <span class="parent">{KANGXI_RADICALS[entry.parent - 1]}</span>
+          </button>
+        {/each}
+      </div>
+    </section>
+  {/if}
+
+  {#if chosen && activeSplits.length}
+    <div class="ui-chip-row sub-row" role="group" aria-label={t('radicals.subradicals')}>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={!activeSplit && !parsed.remainder}
+        onclick={() => setQuery(String(chosen), { push: true })}
+      >
+        <span class="ui-script" lang="und-Hani">{parentGlyph}</span>
+        {t('radicals.all')}
+        {#if parentChars.length}<span class="ui-count">{parentChars.length}</span>{/if}
+      </button>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={parsed.remainder}
+        onclick={() => setQuery(`${chosen}.-`, { push: true })}
+      >
+        <span class="ui-script" lang="und-Hani">{parentGlyph}</span>
+        {t('radicals.remainder')}
+        {#if partsReady}<span class="ui-count">{remainderCount}</span>{/if}
+      </button>
+      {#each activeSplits as entry (entry.id)}
+        <button
+          type="button"
+          class="ui-chip"
+          aria-pressed={activeSplit?.id === entry.id}
+          onclick={() => setQuery(entry.id, { push: true })}
+        >
+          <span class="ui-script" lang="und-Hani">{entry.glyph}</span>
+          {#if splitCounts.has(entry.id)}<span class="ui-count">{splitCounts.get(entry.id)}</span>{/if}
+        </button>
+      {/each}
+    </div>
+  {/if}
+
+  {#if chosen}
+    <div class="active-head">
+      <span class="active-glyph ui-script" lang="und-Hani">{activeSplit ? activeSplit.glyph : parentGlyph}</span>
+      {#if activeSplit}
+        <span class="active-meta">{t('radicals.fromParent', { parent: parentGlyph })}</span>
+      {:else if parsed.remainder}
+        <span class="active-meta">{t('radicals.remainder')}</span>
+      {/if}
+      {#if totalShown > 0}
+        <span class="ui-count">{totalShown}</span>
+      {/if}
+    </div>
+  {/if}
+
   {#each groups as [rest, chars] (rest)}
     <section class="ui-section">
       <h2 class="ui-label">{t('radicals.rest', { count: rest })} <span class="ui-count">{chars.length}</span></h2>
@@ -50,8 +263,22 @@
 </div>
 
 <style>
+  .mode-row{margin-block-start:var(--ui-space-md)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px}
-  .rad{block-size:38px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:22px;cursor:pointer;line-height:1}
+  .split-group{margin-block-start:var(--ui-space-md)}
+  .split-group + .split-group{margin-block-start:var(--ui-space-lg)}
+  .split-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;margin-block-start:var(--ui-space-sm)}
+  .rad{position:relative;block-size:38px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:22px;cursor:pointer;line-height:1}
   .rad:hover{background:var(--ui-color-surface-hover)}
   .rad.on{background:var(--ui-color-accent);color:var(--ui-color-on-accent);border-color:var(--ui-color-accent)}
+  .rad.splittable::after{content:'';position:absolute;inset-block-start:4px;inset-inline-end:4px;inline-size:5px;block-size:5px;border-radius:50%;background:var(--ui-color-accent);opacity:.7}
+  .rad.splittable.on::after{background:var(--ui-color-on-accent);opacity:.9}
+  .split-rad{block-size:48px;display:flex;align-items:center;justify-content:center;padding:0}
+  .split-rad .glyph{font-size:24px;line-height:1}
+  .split-rad .parent{position:absolute;inset-block-end:3px;inset-inline-end:4px;font-size:11px;line-height:1;opacity:.6}
+  .split-rad.on .parent{opacity:.85}
+  .sub-row{margin-block-start:var(--ui-space-lg)}
+  .active-head{display:flex;align-items:baseline;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-lg)}
+  .active-glyph{font-size:28px;line-height:1}
+  .active-meta{color:var(--ui-color-muted);font-size:var(--ui-text-sm)}
 </style>
