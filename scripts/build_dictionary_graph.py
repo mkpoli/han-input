@@ -541,6 +541,14 @@ SOURCES = [
         "note": "朝鮮世宗三十年（1448）申叔舟等奉命參照《洪武正韻》《古今韻會舉要》頒行《東國正韻》；中宗三十一年（1536）崔世珍據《古今韻會舉要》編《韻會玉篇》為部首檢字索引；正祖二十年（1796）奎章閣奉敕編刊《奎章全韻》及其二百一十四部首配套字典《全韻玉篇》。",
     },
     {
+        "id": "jiaguwen-zidian-fanli",
+        "title": "《甲骨文字典》序言・凡例",
+        "author": "徐中舒",
+        "year": 1989,
+        "url": "https://zh.wikipedia.org/wiki/%E7%94%B2%E9%AA%A8%E6%96%87%E5%AD%97%E5%85%B8",
+        "note": "四川辭書出版社（1989）徐中舒主編（常正光・伍仕謙副主編，四川大學歷史系自1979年10月起歷時八年三個月完稿）。凡例明言「各字均按《說文解字》分部別居，並冠《說文》篆文於每字之首」「所引《說文》內容……引書以大徐本為主，但段注本有顯著可取者則據段注本」，序言述借鑑孫海波《甲骨文編》與李孝定《甲骨文字集釋》並按五期斷代法分期著錄。",
+    },
+    {
         "id": "kokuji-jiten-bib",
         "title": "《國字の字典》凡例・參考文獻",
         "author": "菅原義三・飛田良文",
@@ -550,11 +558,11 @@ SOURCES = [
     },
     {
         "id": "goryeo-tripitaka-bib",
-        "title": "《高麗大藏經異體字典》凡例・解題",
+        "title": "《高麗大藏經異體字典》序文・凡例",
         "author": "李圭甲",
         "year": 2000,
         "url": "https://kabc.dongguk.edu/",
-        "note": "韓國高麗大藏經研究所（2000）李圭甲編著，系統輯錄高麗大藏經刻板異體字形，並以《慧琳音義》《續一切經音義》《龍龕手鏡》等佛典音義字書比勘字形異同。",
+        "note": "韓國高麗大藏經研究所（2000）李圭甲編，據海印寺《高麗大藏經》經板（東國譯經院1976年影印本）輯錄正字7,486個、異體字29,478個。凡例（頁18–19）明言依《康熙字典》214部首排字並以《康熙字典》為正字第一標本，反切古音與漢語釋義據《漢語大字典》（1993）。",
     },
     {
         "id": "tu-dien-chu-nom-bib",
@@ -839,12 +847,13 @@ BOOKS = [
     {"id": "cihai", "title": "辭海", "year": 1936, "period": "Modern", "family": "modern", "author": "舒新城等"},
     {"id": "dai-kanwa", "title": "大漢和辞典", "alt": ["大漢和辭典", "諸橋大漢和"], "year": 1955, "period": "Modern", "family": "modern", "author": "諸橋轍次"},
     {"id": "zhongwen-dacidian", "title": "中文大辭典", "year": 1962, "period": "Modern", "family": "modern", "author": "林尹・高明等"},
+    {"id": "jiaguwen-zidian", "title": "甲骨文字典", "year": 1989, "period": "Modern", "family": "modern", "author": "徐中舒等"},
     {"id": "hydzd", "title": "漢語大字典", "year": 1990, "period": "Modern", "family": "modern", "entries": 54678},
     {"id": "kokuji-jiten", "title": "國字の字典", "alt": ["国字の字典", "國字字典", "国字字典"], "year": 1990, "period": "Modern", "family": "japan", "author": "菅原義三"},
     {"id": "hydcd", "title": "漢語大詞典", "year": 1993, "period": "Modern", "family": "modern", "author": "羅竹風等"},
     {"id": "zhonghua-zihai", "title": "中華字海", "year": 1994, "period": "Modern", "family": "modern", "author": "冷玉龍・韋一心", "entries": 85568},
     {"id": "moe-variants", "title": "異體字字典", "alt": ["教育部異體字字典", "臺灣異體字字典"], "year": 2000, "period": "Modern", "family": "modern", "author": "教育部國語推行委員會"},
-    {"id": "goryeo-tripitaka-variants", "title": "高麗大藏經異體字典", "alt": ["고려대장경 이체자전"], "year": 2000, "period": "Korea", "family": "modern", "author": "李圭甲"},
+    {"id": "goryeo-tripitaka-variants", "title": "高麗大藏經異體字典", "alt": ["고려대장경 이체자전"], "year": 2000, "period": "Korea", "family": "modern", "author": "李圭甲", "entries": 29478},
     {"id": "dunhuang-suzidian", "title": "敦煌俗字典", "year": 2005, "period": "Modern", "family": "modern", "author": "黃征"},
     {"id": "tu-dien-chu-nom-2006", "title": "喃字字典", "alt": ["Từ điển chữ Nôm", "越南喃字字典"], "year": 2006, "period": "Vietnam", "family": "modern", "author": "阮光紅"},
     {"id": "hanhan-daesajeon", "title": "韓漢大辭典", "alt": ["한한대사전"], "year": 2008, "period": "Korea", "family": "modern", "author": "檀國大學東洋學研究所"},
@@ -1021,6 +1030,11 @@ BIBLIOGRAPHIC_EDGES = [
     {"citing": "cihai", "cited": "ciyuan", "kind": "derived", "sourceId": "ciyuan-cihai-bib", "note": "參酌《辭源》體例並補強百科詞目與出處核證。Draws upon Ciyuan's modern word-dictionary format while expanding encyclopedic entries and source verification."},
     {"citing": "cihai", "cited": "kangxi", "kind": "derived", "sourceId": "ciyuan-cihai-bib", "note": "初版沿用《康熙字典》二百一十四部首排列單字。First edition (1936) retains the 214-radical Kangxi ordering."},
 
+    # Jiaguwen Zidian (1989)
+    {"citing": "jiaguwen-zidian", "cited": "shuowen", "kind": "derived", "sourceId": "jiaguwen-zidian-fanli", "page": "p. 1", "note": "凡例四：「各字均按《說文解字》分部別居，並冠《說文》篆文於每字之首，以資醒目。」Arranges oracle-bone entries by Shuowen Jiezi's 540 radicals and prefixes each entry with its Shuowen seal form (Editorial Notes, p. 1)."},
+    {"citing": "jiaguwen-zidian", "cited": "shuowen-daxu", "kind": "quotes", "sourceId": "jiaguwen-zidian-fanli", "page": "p. 2", "note": "凡例十：「所引《說文》內容，或只摘引有關部分……引書以大徐本為主。」Uses Xu Xuan's Da-Xu recension as the primary text when citing Shuowen Jiezi (Editorial Notes, p. 2)."},
+    {"citing": "jiaguwen-zidian", "cited": "shuowen-duanzhu", "kind": "quotes", "sourceId": "jiaguwen-zidian-fanli", "page": "p. 2", "note": "凡例十：「但段注本有顯著可取者則據段注本。」Adopts Duan Yucai's Shuowen Jiezi Zhu where its textual or exegetical readings are preferable (Editorial Notes, p. 2)."},
+
     # Hanyu Da Zidian (1986–1990)
     {"citing": "hydzd", "cited": "shuowen", "kind": "quotes", "sourceId": "hydzd-fanli"},
     {"citing": "hydzd", "cited": "syp", "kind": "quotes", "sourceId": "hydzd-fanli"},
@@ -1075,8 +1089,8 @@ BIBLIOGRAPHIC_EDGES = [
     # Sinosphere modern lexica (Kokuji no Jiten 1990, Goryeo Tripitaka Variants 2000, Tu dien chu Nom 2006, Hanhan Daesajeon 2008)
     {"citing": "kokuji-jiten", "cited": "dai-kanwa", "kind": "quotes", "sourceId": "kokuji-jiten-bib", "note": "系統對照諸橋《大漢和辞典》所收國字條目與解說。Cross-references kokuji headwords and glosses from Dai Kan-Wa Jiten."},
     {"citing": "kokuji-jiten", "cited": "wagokuhen", "kind": "quotes", "sourceId": "kokuji-jiten-bib", "note": "追溯《倭玉篇》等室町・江戶字書之國字書證。Traces historical kokuji attestations to Wagokuhen and Edo lexica."},
-    {"citing": "goryeo-tripitaka-variants", "cited": "huilin-yinyi", "kind": "quotes", "sourceId": "goryeo-tripitaka-bib", "note": "以高麗藏所收《慧琳音義》比勘佛典異體字。Compares Tripitaka variant forms against Huilin's Yiqiejing Yinyi."},
-    {"citing": "goryeo-tripitaka-variants", "cited": "longkan", "kind": "quotes", "sourceId": "goryeo-tripitaka-bib", "note": "與高麗本《龍龕手鏡》佛經俗字互參。Cross-references Buddhist vernacular graphs with the Goryeo edition of Longkan Shoujing."},
+    {"citing": "goryeo-tripitaka-variants", "cited": "kangxi", "kind": "derived", "sourceId": "goryeo-tripitaka-bib", "page": "p. 18", "note": "凡例三・四明言依《康熙字典》214部首歸部排列，並以《康熙字典》字形為判別正字之第一標本。Organizes headwords by the 214 Kangxi radicals and takes Kangxi Dictionary forms as the primary orthodox standard (Editorial Notes, p. 18)."},
+    {"citing": "goryeo-tripitaka-variants", "cited": "hydzd", "kind": "quotes", "sourceId": "goryeo-tripitaka-bib", "page": "p. 19", "note": "凡例四明言為反映古音參考《漢語大字典》（1993）追加反切，並據《漢語大字典》編定漢語釋義與韓國語釋義來源之一。Draws fanqie readings and Chinese glosses directly from Hanyu Da Zidian (Editorial Notes, p. 19)."},
     {"citing": "tu-dien-chu-nom-2006", "cited": "kangxi", "kind": "derived", "sourceId": "tu-dien-chu-nom-bib", "note": "沿用《康熙字典》二百一十四部首檢索體系並對照漢越字形。Uses the 214-radical Kangxi lookup system alongside Sino-Vietnamese character forms."},
     {"citing": "hanhan-daesajeon", "cited": "kangxi", "kind": "derived", "sourceId": "hanhan-daesajeon-bib", "note": "沿用《康熙字典》二百一十四部首排列體系。Follows the 214-radical Kangxi ordering."},
     {"citing": "hanhan-daesajeon", "cited": "jeonun-okpyeon", "kind": "derived", "sourceId": "hanhan-daesajeon-bib", "note": "承繼朝鮮《全韻玉篇》韓國漢字音訓與玉篇編纂傳統。Continues the Joseon Jeonun Okpyeon tradition of Korean hanja lexicography."},
