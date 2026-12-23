@@ -145,9 +145,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(content('page:/taboo', 'taboo-bad', { ...valid, char: '匡胤' })).toBeNull()
     expect(content('page:/taboo', 'taboo-bad', { ...valid, source: '' })).toBeNull()
 
-    // Finds IRG N3010R #19 IVD sequence by selector hex, IVD collection ID, and shared peer
+    // Finds IRG N3010R #19 and Moji_Joho IVD sequences by selector hex, IVD collection ID, and shared peer
     expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'CAAPH' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-221b0-ivd'])
+    expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
     const byForm = entriesByTabooForm(DATA.entries)
     expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
   })

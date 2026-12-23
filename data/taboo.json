@@ -547,6 +547,21 @@
       "citation": "IRG N3010R #19（2026）引《歷代避諱字匯典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
     },
     {
+      "id": "qing-xuan-221b0-ivd",
+      "char": "𢆰",
+      "tabooForm": "𢆰󠄁",
+      "ivd": "Moji_Joho MJ056823",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "含「玄」部件缺末筆點畫，收錄於IVD序列 ⟨U+221B0, U+E0101⟩（Moji_Joho MJ056823）",
+      "omissionEn": "Omits the final dot stroke of the 玄 component, registered as IVD sequence <U+221B0, U+E0101> (Moji_Joho MJ056823)",
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。"
+    },
+    {
       "id": "qing-ye",
       "char": "燁",
       "tabooForm": "𤍞",
