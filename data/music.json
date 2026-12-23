@@ -43,6 +43,30 @@
       "url": "https://zh.wikipedia.org/wiki/%E4%BF%97%E5%AD%97%E8%AD%9C"
     },
     {
+      "id": "shiji-lushu",
+      "shortLabel": "史記・律書",
+      "label": "司馬遷《史記・律書》・五聲三分損益法",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7025"
+    },
+    {
+      "id": "tianwenge-1876",
+      "shortLabel": "天聞閣琴譜 (1876)",
+      "label": "《天聞閣琴譜》（1876）卷一葉二「雅樂十二調」；《二香琴譜》（1833）卷五葉十六「正調泛音圖」。書影見陳永聰・姜兆勤（2019）Proposal to add 4 music-used ideographs to UAX #45（UTC L2/19-089）",
+      "url": "https://www.unicode.org/L2/L2019/19089-uax45music.pdf"
+    },
+    {
+      "id": "songshi-yuezhi",
+      "shortLabel": "宋史・樂志",
+      "label": "《宋史》卷142〈樂志十七〉・燕樂七聲與七絃琴散聲",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7142"
+    },
+    {
+      "id": "qinzhi-wangtan",
+      "shortLabel": "琴旨",
+      "label": "王坦（清）《琴旨》卷上・七絃倍徵倍羽",
+      "url": "https://zh.wikisource.org/wiki/%E7%90%B4%E6%97%A8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7%E4%B8%8A"
+    },
+    {
       "id": "sejong-1454",
       "shortLabel": "世宗實錄 (1454)",
       "label": "《世宗實錄》樂譜（1454）・朝鮮律呂與井間譜",
@@ -1089,6 +1113,195 @@
       "roleZh": "南宋俗字譜高八度四字（分下五、高五）",
       "roleEn": "Song Suzipu upper-octave 四 (distinguishing low/high 五)",
       "sourceId": "baishi-1202"
+    },
+
+    {
+      "id": "wy-gong",
+      "system": "wuyin",
+      "subsystem": "five-tones",
+      "char": "宮",
+      "reading": "gōng",
+      "pitch": "1 (do)",
+      "roleZh": "五聲第一音（正宮），宮調式之主音",
+      "roleEn": "1st degree of the pentatonic scale (do); tonic of the 宮 mode",
+      "sourceId": "shiji-lushu"
+    },
+    {
+      "id": "wy-shang",
+      "system": "wuyin",
+      "subsystem": "five-tones",
+      "char": "商",
+      "reading": "shāng",
+      "pitch": "2 (re)",
+      "roleZh": "五聲第二音（正商）",
+      "roleEn": "2nd degree of the pentatonic scale (re)",
+      "sourceId": "shiji-lushu"
+    },
+    {
+      "id": "wy-jue",
+      "system": "wuyin",
+      "subsystem": "five-tones",
+      "char": "角",
+      "reading": "jué",
+      "pitch": "3 (mi)",
+      "roleZh": "五聲第三音（正角），音樂音名讀作jué",
+      "roleEn": "3rd degree of the pentatonic scale (mi); read jué in music theory",
+      "sourceId": "shiji-lushu"
+    },
+    {
+      "id": "wy-zhi",
+      "system": "wuyin",
+      "subsystem": "five-tones",
+      "char": "徵",
+      "reading": "zhǐ",
+      "pitch": "5 (sol)",
+      "roleZh": "五聲第四音（正徵），音樂音名讀作zhǐ",
+      "roleEn": "4th degree of the pentatonic scale (sol); read zhǐ in music theory",
+      "sourceId": "shiji-lushu"
+    },
+    {
+      "id": "wy-yu",
+      "system": "wuyin",
+      "subsystem": "five-tones",
+      "char": "羽",
+      "reading": "yǔ",
+      "pitch": "6 (la)",
+      "roleZh": "五聲第五音（正羽）",
+      "roleEn": "5th degree of the pentatonic scale (la)",
+      "sourceId": "shiji-lushu"
+    },
+    {
+      "id": "wy-biangong",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "𲐐",
+      "components": ["變", "宮"],
+      "ids": "⿱亠宮",
+      "reading": "biàngōng",
+      "pitch": "7 (ti)",
+      "roleZh": "變宮合字（U+32410，CJK擴展J區）：上省「變」字頭「亠」，下為「宮」，見於清光緒二年《天聞閣琴譜》卷一及道光十三年《二香琴譜》卷五",
+      "roleEn": "Biàngōng (7 / ti) ligature (U+32410, CJK Ext J): abbreviated 變 (亠) over 宮; attested in Tianwenge Qinpu (1876) vol. 1 and Erxiang Qinpu (1833) vol. 5",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-bianzhi",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "𲐓",
+      "components": ["變", "徵"],
+      "ids": "⿱亠徵",
+      "reading": "biànzhǐ",
+      "pitch": "♯4 (fi)",
+      "roleZh": "變徵合字（U+32413，CJK擴展J區）：上省「變」字頭「亠」，下為「徵」，見於《天聞閣琴譜》卷一及《二香琴譜》卷五",
+      "roleEn": "Biànzhǐ (♯4 / fi) ligature (U+32413, CJK Ext J): abbreviated 變 (亠) over 徵; attested in Tianwenge Qinpu (1876) vol. 1 and Erxiang Qinpu (1833) vol. 5",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-qingshang",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "滳",
+      "components": ["清", "商"],
+      "ids": "⿰氵商",
+      "reading": "qīngshāng",
+      "pitch": "♯2 (ri)",
+      "roleZh": "清商合字：左省「清」為「氵」，右為「商」，配夾鐘，見於《天聞閣琴譜》卷一「雅樂十二調」",
+      "roleEn": "清商 ligature: abbreviated 清 (氵) beside 商, paired with 夾鐘; attested in Tianwenge Qinpu (1876) vol. 1, table of the twelve ritual-music modes",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-qingjue",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "𱦨",
+      "components": ["清", "角"],
+      "ids": "⿰氵角",
+      "reading": "qīngjué",
+      "pitch": "4 (fa)",
+      "roleZh": "清角合字：左省「清」為「氵」，右為「角」，配仲呂，見於《天聞閣琴譜》卷一「雅樂十二調」",
+      "roleEn": "清角 ligature: abbreviated 清 (氵) beside 角, paired with 仲呂; attested in Tianwenge Qinpu (1876) vol. 1, table of the twelve ritual-music modes",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-qingzhi",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "瀓",
+      "components": ["清", "徵"],
+      "ids": "⿰氵徵",
+      "reading": "qīngzhǐ",
+      "pitch": "♯5 (si)",
+      "roleZh": "清徵合字：左省「清」為「氵」，右為「徵」，配夷則，見於《天聞閣琴譜》卷一「雅樂十二調」",
+      "roleEn": "清徵 ligature: abbreviated 清 (氵) beside 徵, paired with 夷則; attested in Tianwenge Qinpu (1876) vol. 1, table of the twelve ritual-music modes",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-qingyu",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "𣴆",
+      "components": ["清", "羽"],
+      "ids": "⿰氵羽",
+      "reading": "qīngyǔ",
+      "pitch": "♯6 (li)",
+      "roleZh": "清羽合字：左省「清」為「氵」，右為「羽」，配無射，見於《天聞閣琴譜》卷一「雅樂十二調」",
+      "roleEn": "清羽 ligature: abbreviated 清 (氵) beside 羽, paired with 無射; attested in Tianwenge Qinpu (1876) vol. 1, table of the twelve ritual-music modes",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-run",
+      "system": "wuyin",
+      "subsystem": "bianyin",
+      "char": "閏",
+      "reading": "rùn",
+      "pitch": "7 (ti)",
+      "roleZh": "燕樂七聲之第七聲。《宋史・樂志》：「變宮以七聲所不及，取閏餘之義，故謂之閏」",
+      "roleEn": "7th tone of the Yanyue seven-tone scale: the name Songshi gives to 變宮 in Yanyue usage",
+      "sourceId": "songshi-yuezhi"
+    },
+    {
+      "id": "wy-mod-bian",
+      "system": "wuyin",
+      "subsystem": "register",
+      "char": "變",
+      "reading": "biàn",
+      "pitch": "−½ step (二變)",
+      "roleZh": "偏音前置字：加於宮、徵前作變宮（7）、變徵（♯4）；琴譜中省為頂部「亠」構成合字𲐐、𲐓",
+      "roleEn": "Alteration prefix lowering 宮 or 徵 by a semitone (變宮 7, 變徵 ♯4); abbreviated to top 亠 in ligatures 𲐐 and 𲐓",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-mod-qing",
+      "system": "wuyin",
+      "subsystem": "register",
+      "char": "清",
+      "reading": "qīng",
+      "pitch": "+½ step / +1 oct (清聲)",
+      "roleZh": "前置字：《天聞閣琴譜》以清商、清角、清徵、清羽表本音高半音，省作「氵」構成合字；雅樂「四清聲」則表高八度之律",
+      "roleEn": "Prefix raising a tone by a semitone in Tianwenge Qinpu (清商, 清角, 清徵, 清羽), abbreviated to 氵 in ligatures; in court music the 四清聲 are upper-octave pitches",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "wy-mod-bei",
+      "system": "wuyin",
+      "subsystem": "register",
+      "char": "倍",
+      "reading": "bèi",
+      "pitch": "−1 oct (倍聲)",
+      "roleZh": "低八度前置字：《琴旨》以三絃為宮，一絃為倍徵、二絃為倍羽",
+      "roleEn": "Lower-octave prefix: with the 3rd guqin string as 宮, the 1st and 2nd strings are 倍徵 and 倍羽 (Qinzhi)",
+      "sourceId": "qinzhi-wangtan"
+    },
+    {
+      "id": "wy-mod-shao",
+      "system": "wuyin",
+      "subsystem": "register",
+      "char": "少",
+      "reading": "shào",
+      "pitch": "+1 oct (少聲)",
+      "roleZh": "高八度前置字：七絃琴以一絃為宮時，六絃為少宮、七絃為少商",
+      "roleEn": "Upper-octave prefix: with the 1st guqin string as 宮, the 6th and 7th strings are 少宮 and 少商",
+      "sourceId": "songshi-yuezhi"
     },
 
     {
