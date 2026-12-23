@@ -1,6 +1,6 @@
 // Turns the fingering-letter tables of IRG N2645 (Appendices A, B, C) into 減字譜 entries.
 // Spellings of one name in simplified, traditional, or variant characters become one traditional
-// name, and the other spellings stay searchable. Different names of a fingering are all kept.
+// name, and search folds a query the same way. Different names of a fingering are all kept.
 
 /** @typedef {import('./music.js').MusicEntry} MusicEntry */
 /** @typedef {{ glyphs: string[], refs: string[], zh: string, en: string }} DescriptionGroup */
@@ -28,12 +28,8 @@ const TRADITIONAL = new Map(SPELLINGS.flatMap(row => {
 /** @param {string} name */
 export const traditionalName = name => [...name].map(ch => TRADITIONAL.get(ch) ?? ch).join('')
 
-/** Names of one P.I cell: distinct names in order, and the spellings folded into them. @param {string} cell */
-export function foldNames(cell) {
-  const spellings = cell.split(/\s+/u).filter(Boolean)
-  const names = [...new Set(spellings.map(traditionalName))]
-  return { names, aliases: [...new Set(spellings)].filter(name => !names.includes(name)) }
-}
+/** Distinct names of one P.I cell, in order. @param {string} cell */
+export const foldNames = cell => [...new Set(cell.split(/\s+/u).filter(Boolean).map(traditionalName))]
 
 /** RFC 4180 rows keyed by the header line. @param {string} text @returns {Row[]} */
 export function parseCsv(text) {
@@ -98,7 +94,6 @@ export function buildJianziEntries(tables, groups) {
     const glyph = row['Char.'] ?? row.Glyph
     if (entries.has(glyph)) throw new Error(`${glyph} is listed twice`)
     const encoded = [...glyph].length === 1
-    const { names, aliases } = foldNames(row['P.I'])
     const note = described.get(glyph)
     const refs = (note?.refs ?? []).filter(id => id !== N2645_SOURCE)
     const serial = encoded ? `u${glyph.codePointAt(0)?.toString(16)}` : `c${row.SN.padStart(3, '0')}`
@@ -108,8 +103,7 @@ export function buildJianziEntries(tables, groups) {
       subsystem: subsystemOf(row.Big),
       ...(encoded ? { char: glyph } : { ids: glyph }),
       reading: row['P.III'].split(/\s+/u).filter(Boolean).join(' '),
-      pitch: names.join('／'),
-      ...(aliases.length ? { aliases } : {}),
+      pitch: foldNames(row['P.I']).join('／'),
       roleZh: note?.zh ?? '',
       roleEn: note?.en ?? '',
       sourceId: N2645_SOURCE,

@@ -2,6 +2,8 @@
 // Ryukyuan Kunkunshi), Nanguan Gongyi, Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone,
 // Twelve-Pitch Lülü & Korean Jeongganbo/Yuljabo, and Japanese Hōgaku (Gagaku, Koto, Shakuhachi).
 
+import { traditionalName } from './jianzi-n2645.js'
+
 /** @typedef {'gongche' | 'nanguan' | 'jianzi' | 'suzipu' | 'wuyin' | 'lulu' | 'hogaku'} MusicSystem */
 
 /**
@@ -20,7 +22,6 @@
  *   subsystem: string,
  *   char?: string,
  *   variants?: string[],
- *   aliases?: string[],
  *   components?: string[],
  *   ids?: string,
  *   reading: string,
@@ -103,6 +104,7 @@ export function countBySubsystem(entries, system) {
  */
 export function filterMusicEntries(entries, { system = 'all', subsystem = 'all', query = '' } = {}) {
   const needle = query.trim().toLowerCase()
+  const traditional = traditionalName(needle)
   return entries.filter(entry => {
     if (system !== 'all' && entry.system !== system) return false
     if (subsystem !== 'all' && entry.subsystem !== subsystem) return false
@@ -111,7 +113,6 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
       entry.char ?? '',
       codePointHex(entry.char),
       ...(entry.variants ?? []),
-      ...(entry.aliases ?? []),
       ...(entry.components ?? []),
       entry.ids ?? '',
       entry.reading,
@@ -123,6 +124,6 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
     ]
       .join(' ')
       .toLowerCase()
-    return haystack.includes(needle)
+    return haystack.includes(needle) || haystack.includes(traditional)
   })
 }

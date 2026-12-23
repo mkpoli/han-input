@@ -29,9 +29,9 @@ describe('IRG N2645 fingering letters', () => {
   })
 
   test('spellings of one name fold and different names stay', () => {
-    expect(foldNames('弹 彈 弾')).toEqual({ names: ['彈'], aliases: ['弹', '弾'] })
-    expect(foldNames('勾 拘').names).toEqual(['勾', '拘'])
-    expect(foldNames('锁 琐 鎖 瑣 鏁 𬭲').names).toEqual(['鎖', '瑣'])
+    expect(foldNames('弹 彈 弾')).toEqual(['彈'])
+    expect(foldNames('勾 拘')).toEqual(['勾', '拘'])
+    expect(foldNames('锁 琐 鎖 瑣 鏁 𬭲')).toEqual(['鎖', '瑣'])
     expect(letter('厶')?.pitch).toBe('蠲／涓／捐／疊蠲／疊涓／疊捐')
     expect(letter('一')?.pitch).toBe('一徽／一分／一弦／一次／一')
   })
@@ -45,5 +45,6 @@ describe('IRG N2645 fingering letters', () => {
   test('folded spellings still find the letter', () => {
     const found = filterMusicEntries(entries, { query: '弹' }).map(entry => entry.char)
     expect(found).toContain('單')
+    expect(filterMusicEntries(entries, { query: '夹弹' }).map(entry => entry.ids)).toEqual(['⿺乚尸'])
   })
 })
