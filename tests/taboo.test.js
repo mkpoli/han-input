@@ -1,14 +1,18 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  TABOO_CATEGORIES,
   TABOO_DYNASTIES,
   TABOO_KINDS,
   allTabooForms,
+  applyTabooRevision,
   codePointHex,
+  countByCategory,
   countByDynasty,
   countByKind,
   entriesByTabooForm,
+  entryCategory,
   filterTabooEntries,
   hasIvdForm,
   idsForForm,
@@ -21,6 +25,14 @@ import { content } from '../worker/wiki.js'
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
 describe('taboo-character reference dataset and helpers', () => {
+  test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
+    const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
+    expect(zhang.map(e => e.char).join('')).toBe('玄玄湚苧宁紵貯佇強')
+    for (const e of zhang) expect(e.citation).toContain('《歷代諱字譜》')
+    // Huang 2024, table 1.5–1.6 marks these as errors in the register
+    for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
+  })
+
   test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
     const sourceIds = new Set(DATA.sources.map(s => s.id))
     for (const src of DATA.sources) {
@@ -42,6 +54,18 @@ describe('taboo-character reference dataset and helpers', () => {
     }
   })
 
+  test('gives 竟 and 鏡 their own Guangyun entries and leaves out 境', () => {
+    for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '㇯鏡乚']]) {
+      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song')
+      expect(entries).toHaveLength(1)
+      expect(entries[0].sourceId).toBe('guangyun-shaoxing')
+      expect(entries[0].evidence).toBe('primary')
+      expect(entries[0].ids).toBe(ids)
+      expect(existsSync(join(import.meta.dir, '../app/public', entries[0].witnessImg))).toBe(true)
+    }
+    expect(DATA.entries.some(e => e.char === '境')).toBe(false)
+  })
+
   test('includes 淵 and 世 attested in Xinjia Jiujing Ziyang with witness images', () => {
     const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
     expect(yuan).toBeDefined()
@@ -54,6 +78,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(shi.char).toBe('世')
     expect(shi.tabooForm).toBe('卋')
     expect(shi.witnessImg).toBe('/taboo/jjzy-shi.webp')
+  })
+
+  test('records U+25A5A as an inferred Kangxi taboo form from IRG N2787', () => {
+    const entry = DATA.entries.find(e => e.id === 'qing-25a5a')
+    expect(filterTabooEntries(DATA.entries, { query: 'U+25A5A' }).map(e => e.id)).toEqual(['qing-25a5a'])
+    expect(entry?.ids).toBe('⿰立𤣥')
+    expect(entry?.sourceId).toBe('irg-n2787')
+    expect(entry?.evidence).toBe('inferred')
   })
 
   test('formats BMP, supplementary, and IVD sequence code points', () => {
@@ -76,9 +108,16 @@ describe('taboo-character reference dataset and helpers', () => {
       'song-xuan-bow',
       'song-xuan-gun',
       'qing-xuan',
+      'qing-25a5a',
       'qing-xuan-fire',
       'qing-xuan-bow',
       'qing-xuan-eye',
+      'qing-xuan-horse',
+      'qing-xuan-boat',
+      'qing-xuan-ill',
+      'qing-xuan-water',
+      'qing-xuan-metal',
+      'qing-xuan-go',
     ])
     expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu', 'tang-hu-guo'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
@@ -107,6 +146,13 @@ describe('taboo-character reference dataset and helpers', () => {
     const qingSub = filterTabooEntries(DATA.entries, { dynasty: 'qing', kind: 'substitution' })
     expect(qingSub.length).toBeGreaterThan(0)
     expect(qingSub.every(e => e.dynasty === 'qing' && e.kind === 'substitution')).toBe(true)
+  })
+
+  test('describes taboo forms by the G-source shape where regional glyphs differ', () => {
+    const silk = DATA.entries.find(e => e.id === 'qing-25fac')
+    expect(silk?.tabooForm).toBe('𥾬')
+    expect(silk?.ids).toBe('⿰糹⿱一⿸𠃋𠃋')
+    expect(DATA.entries.find(e => e.id === 'song-kuang')?.ids).toBe('⿸⿾𠃍王')
   })
 
   test('counts entries per dynasty and covers sage, Goryeo, Vietnam, and Japan traditions', () => {
@@ -262,6 +308,18 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(byForm.get('絃\u{E0102}')?.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
   })
 
+  test('lists the Qing substitute characters of Huang 2024, table 12.1', () => {
+    const table = {
+      玄: '元', 燁: '煜華曄曅', 胤: '允印廕蔭應引育', 礽: '仍', 禛: '禎真正貞', 弘: '宏', 璉: '連漣槤蓮廉聯',
+      顒: '禺容', 琰: '炎琬', 奕: '亦', 淳: '純澂', 湉: '恬', 儀: '怡宜輿禮典威',
+    }
+    for (const [char, forms] of Object.entries(table)) {
+      const entry = DATA.entries.find(e => e.char === char && e.sourceId === 'huang-2024' && e.kind === 'substitution')
+      expect(allTabooForms(entry).join('')).toBe(forms)
+      expect(entry.citation).toContain('圖表12.1')
+    }
+  })
+
   test('pairs per-glyph IDS with each form and keeps distinct witness IDS separate', () => {
     const shi = DATA.entries.find(e => e.id === 'tang-shi')
     expect(idsForForm(shi, '卋')).toBe('⿱十廿')
@@ -274,6 +332,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds(yin)).toBe('')
     const yinRef = DATA.entries.find(e => e.id === 'qing-yin-ref')
     expect(witnessIds(yinRef)).toBe('⿰彳⿱幺月')
+    expect(yinRef?.omissionZh).toContain('起筆之撇改作「彳」')
+    expect(yinRef?.omissionZh).toContain('缺右側末筆')
 
     const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
     expect(idsForForm(yuan, '𱦎')).toBe('⿲氵丨⿳儿一儿')
@@ -327,5 +387,71 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin'])
     expect(filterTabooEntries(DATA.entries, { query: '⿱十廿' }).map(e => e.id)).toEqual(['tang-shi'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
+  })
+
+  test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
+    expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
+    const catCounts = countByCategory(DATA.entries)
+    const naming = filterTabooEntries(DATA.entries, { category: 'naming' })
+    const avoidance = filterTabooEntries(DATA.entries, { category: 'avoidance' })
+
+    expect(naming.length).toBe(catCounts.get('naming'))
+    expect(avoidance.length).toBe(catCounts.get('avoidance'))
+    expect(naming.length + avoidance.length).toBe(DATA.entries.length)
+    expect(avoidance.length).toBeGreaterThanOrEqual(8)
+    expect(avoidance.every(e => entryCategory(e) === 'avoidance')).toBe(true)
+    expect(naming.every(e => entryCategory(e) === 'naming')).toBe(true)
+
+    expect(DATA.sources.some(s => s.id === 'siku-zongmu')).toBe(true)
+    expect(avoidance.map(e => e.id)).toEqual(
+      expect.arrayContaining([
+        'qing-jibi-yi-sub',
+        'qing-jibi-yi-blank',
+        'qing-jibi-lu-sub',
+        'qing-jibi-di-sub',
+        'qing-jibi-hu-sub',
+        'qing-jibi-hu-blank',
+        'qing-jibi-rong-sub',
+        'tang-jibi-an',
+      ]),
+    )
+    expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-jibi-yi-sub'))).toEqual(['彞', '彝'])
+    expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-jibi-lu-sub'))).toEqual(['鹵', '敵', '金'])
+    expect(filterTabooEntries(DATA.entries, { category: 'avoidance', dynasty: 'qing', kind: 'blank' }).map(e => e.char)).toEqual([
+      '夷',
+      '胡',
+    ])
+
+    const basePayload = {
+      kind: 'taboo',
+      id: 'qing-jibi-di-sub',
+      char: '狄',
+      tabooForm: '敵',
+      dynasty: 'qing',
+      ruler: '清代四庫全書忌避（夷狄字）',
+      rulerEn: 'Qing Siku Quanshu avoidance (夷狄)',
+      rule: 'substitution',
+      omissionZh: '改作「敵」',
+      omissionEn: 'Replaced with 敵',
+      related: [],
+      source: '《欽定四庫全書總目》卷首乾隆四十二年上諭',
+    }
+    expect(content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'avoidance' })?.category).toBe('avoidance')
+    expect(content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'invalid' })).toBeNull()
+
+    // Switching an avoidance entry back to naming must override the dataset category; older revisions without one inherit it.
+    const orig = DATA.entries.find(e => e.id === 'qing-jibi-di-sub')
+    const toNaming = content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'naming' })
+    expect(toNaming?.category).toBe('naming')
+    expect(entryCategory(applyTabooRevision(orig, orig.id, toNaming))).toBe('naming')
+    expect(entryCategory(applyTabooRevision(orig, orig.id, content('page:/taboo', 'taboo-qing-jibi-di-sub', basePayload)))).toBe('avoidance')
+  })
+
+  test('covers every 玄-component character on Wang 2009, p. 319', () => {
+    for (const char of '弦絃眩䮄舷痃泫鉉炫衒') {
+      const entry = DATA.entries.find(e => e.char === char && e.dynasty === 'qing' && e.citation.includes('p. 319'))
+      expect(entry?.kind).toBe('stroke-omission')
+      if (!entry.ivd) expect(entry.ids).toContain('𤣥')
+    }
   })
 })

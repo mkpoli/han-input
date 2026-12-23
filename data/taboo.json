@@ -178,6 +178,18 @@
       "url": "https://unicode.org/irg/docs/n2958-GSourceGlyphIssues.pdf"
     },
     {
+      "id": "irg-n2787",
+      "author": "Shieru Asakoto",
+      "authorEn": "Shieru Asakoto",
+      "work": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workEn": "IRG N2787: Glyph issues of U+25A5A 𥩚",
+      "workLang": "en",
+      "publisher": "Unicode IRG",
+      "publisherEn": "Unicode IRG",
+      "year": "2025-01-20",
+      "url": "https://unicode.org/irg/docs/n2787-GSourceGlyphIssue.pdf"
+    },
+    {
       "id": "irg-taboo-misc",
       "author": "Unicode IRG",
       "authorEn": "Unicode IRG",
@@ -204,7 +216,7 @@
       "author": "黃一農",
       "authorEn": "Huang Yi-Long",
       "work": "清代避諱研究：e考據的學術實踐",
-      "workEn": "Qing Dynasty Naming Taboo Studies: Academic Practice of e-Kaoju",
+      "workEn": "Redefining Qing Dynasty Naming Taboo: E-Textual Research as a Sinological Method",
       "publisher": "國立清華大學出版社",
       "publisherEn": "National Tsing Hua University Press",
       "year": "2024"
@@ -237,6 +249,17 @@
       "noteEn": "Includes the Bihuilu"
     },
     {
+      "id": "guangyun-shaoxing",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "陳彭年等",
+      "authorEn": "Chen Pengnian et al.",
+      "work": "大宋重修廣韻",
+      "workEn": "Da Song Chongxiu Guangyun",
+      "edition": "宋紹興刻本，存卷一、二、四；中國國家圖書館藏（善本書號11277）",
+      "editionEn": "Southern Song Shaoxing-era print, juan 1, 2 and 4 extant; National Library of China (rare book 11277)"
+    },
+    {
       "id": "xiang-2016",
       "author": "向熹",
       "authorEn": "Xiang Xi",
@@ -266,6 +289,47 @@
       "publisher": "中國長安出版社",
       "publisherEn": "Zhongguo Chang'an Press",
       "year": "2015"
+    },
+    {
+      "id": "siku-zongmu",
+      "dynasty": "清",
+      "dynastyEn": "Qing",
+      "author": "永瑢、紀昀等",
+      "authorEn": "Yongrong, Ji Yun et al.",
+      "work": "欽定四庫全書總目",
+      "workEn": "Imperially Commissioned General Catalogue of the Complete Library of the Four Treasuries (Qinding Siku Quanshu Zongmu)",
+      "year": "1777",
+      "pages": "卷首〈聖諭〉",
+      "pagesEn": "Front matter, imperial edicts",
+      "note": "乾隆四十二年十一月十四日上諭",
+      "noteEn": "Edict of Qianlong 42, 11th month, 14th day",
+      "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E7%B8%BD%E7%9B%AE"
+    },
+    {
+      "id": "sanchao-siku",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "徐夢莘",
+      "authorEn": "Xu Mengxin",
+      "work": "三朝北盟會編",
+      "workEn": "Sanchao Beimeng Huibian",
+      "edition": "清文淵閣《四庫全書》本；維基文庫錄文",
+      "editionEn": "Wenyuange Siku Quanshu copy; Wikisource transcription",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E6%9C%9D%E5%8C%97%E7%9B%9F%E6%9C%83%E7%B7%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)"
+    },
+    {
+      "id": "zhang-1928",
+      "dynasty": "民國",
+      "dynastyEn": "Republic of China",
+      "author": "張惟驤",
+      "authorEn": "Zhang Weixiang",
+      "work": "歷代諱字譜",
+      "workEn": "Lidai Huizi Pu [Register of Taboo Characters through the Dynasties]",
+      "edition": "武進張氏《小雙寂庵叢書》之九，二卷",
+      "editionEn": "Xiaoshuangji'an Congshu 9, 2 juan",
+      "year": "1928",
+      "note": "年份據戊辰孟春自序，刊年未見著錄",
+      "noteEn": "Year from the author's preface (early 1928); the printing date is not stated"
     }
   ],
   "entries": [
@@ -597,7 +661,7 @@
       "char": "竟",
       "tabooForm": "",
       "ids": "㇯竟乚",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋翼祖趙敬（嫌名）",
       "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
@@ -606,11 +670,31 @@
       "omissionEn": "Omits the final stroke 乚 (㇯竟乚)",
       "related": [
         "敬",
-        "境",
         "鏡"
       ],
-      "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避宋翼祖趙敬嫌名，宋槧本「竟」缺末筆作「㇯竟乚」。"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「竟」字頭缺末筆作「㇯竟乚」，與同小韻「敬」同音。IRG N3010R #17/#18（2026）另引《論衡校釋》p. 1298：宋槧本《論衡》「竟」亦缺末筆。",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-end.webp"
+    },
+    {
+      "id": "song-jing-mirror",
+      "char": "鏡",
+      "tabooForm": "",
+      "ids": "㇯鏡乚",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「竟」缺末筆豎彎鉤「乚」（㇯鏡乚）",
+      "omissionEn": "Omits the final stroke 乚 of the right-hand component 竟 (㇯鏡乚)",
+      "related": [
+        "敬",
+        "竟"
+      ],
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「鏡」字頭缺末筆作「㇯鏡乚」，與同小韻「敬」同音。注文中「鏡」字亦同。",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-mirror.webp"
     },
     {
       "id": "song-hong",
@@ -647,13 +731,13 @@
       "id": "song-kuang",
       "char": "匡",
       "tabooForm": "𭅖",
-      "ids": "⿷匚干",
+      "ids": "⿸⿾𠃍王",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺內部「王」底橫作「𭅖」（文獻亦見缺末筆豎折或首筆橫畫）",
-      "omissionEn": "Omits the bottom horizontal stroke of 王 inside 匚, encoded as 𭅖 (U+2D156)",
+      "omissionZh": "缺「匚」底橫作「⿸⿾𠃍王」（U+2D156 的 G 源 GKJ-00102 即此形；同碼位 SAT 源 SAT-60036 作「⿷匚干」）",
+      "omissionEn": "Omits the bottom horizontal stroke of 匚 (⿸⿾𠃍王), as in G-source GKJ-00102 at U+2D156; SAT-60036 at the same code point is ⿷匚干",
       "related": [
         "筐",
         "眶"
@@ -1098,7 +1182,7 @@
         "率"
       ],
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）、卞仁海《漢字與避諱》（2015）p. 55、p. 92。"
+      "citation": "王建《史諱辭典》（2011）、卞仁海《漢字與避諱》（2015）p. 55、p. 92。張惟驤《歷代諱字譜》（自序1928）卷上葉十二上亦載「缺末筆」之例。"
     },
     {
       "id": "qing-xuan-seal",
@@ -1129,7 +1213,7 @@
       "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Song Shizu",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-221b0-ivd",
@@ -1151,8 +1235,8 @@
     {
       "id": "qing-25fac",
       "char": "𥾬",
-      "tabooForm": "",
-      "ids": "㇯𥾬丶",
+      "tabooForm": "𥾬",
+      "ids": "⿰糹⿱一⿸𠃋𠃋",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
@@ -1166,6 +1250,24 @@
       ],
       "sourceId": "irg-n2958",
       "citation": "IRG N2958 pp. 3–4（《康熙字典》GKX-0919.10、《漢語大字典》v2 p. 3594 引《字彙補・糸部》）：U+25FAC（𥾬）G 源為缺筆避諱形、T 源 T5-2F59 為正形，請求將 G 源歸正。"
+    },
+    {
+      "id": "qing-25a5a",
+      "char": "𥩚",
+      "tabooForm": "𥩚",
+      "ids": "⿰立𤣥",
+      "evidence": "inferred",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "正形「⿰立玄」（WS2017-03251，IRG #53 併入 U+25A5A）右旁「玄」缺末筆點畫作「𤣥」（⿰立𤣥，G4K-28225）；IRG N2787 建議將 G 源改回正形「⿰立玄」並移除 kStrange",
+      "omissionEn": "Right-side 玄 omits its final dot as 𤣥 (⿰立𤣥, G4K-28225 at U+25A5A); normal form ⿰立玄 (WS2017-03251) was unified into U+25A5A at IRG #53, and IRG N2787 proposes restoring the G-source glyph to ⿰立玄; the Kangxi attribution is inferred from the Siku Quanshu (G4K) source",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "irg-n2787",
+      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：WS2017-03251「⿰立玄」於 IRG #53 併入缺筆形 U+25A5A（G4K-28225，立 117.4），建議將 G 源改回正形、改筆畫 9→10 並移除 kStrange。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。文件未言諱主，此據 G4K（《四庫全書》）來源推定。"
     },
     {
       "id": "qing-ye",
@@ -1219,7 +1321,7 @@
         "爗"
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（燁作㇯𤍞艹）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（燁作㇯𤍞艹）。"
     },
     {
       "id": "qing-yin",
@@ -1253,11 +1355,11 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁末筆「乚」作「⿰彳⿱幺月」",
-      "omissionEn": "Omits the final right stroke 乚 (⿰彳⿱幺月)",
+      "omissionZh": "起筆之撇改作「彳」，並缺右側末筆豎曲鉤「乚」，作「⿰彳⿱幺月」，屬改形",
+      "omissionEn": "Modified form with an omission: the initial 丿 is rewritten as 彳, and the final right-hand stroke 乚 is dropped (⿰彳⿱幺月)",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（胤作⿰彳⿱幺月）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列為「胤」之諱改字；p. 63稱此為「缺右側」之形，又謂起筆改成「彳」等異體已見於明末至順治間方志。"
     },
     {
       "id": "qing-zhen",
@@ -1323,7 +1425,7 @@
       "omissionEn": "Omits the bottom horizontal stroke of 日",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（曆作㇯曆一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作㇯曆一）。"
     },
     {
       "id": "qing-yong",
@@ -1372,7 +1474,7 @@
       "omissionEn": "Omits the final right-falling stroke of the lower 火 component (⿰王⿱火㇯火乀)",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（琰作⿰王⿱火㇯火乀）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（琰作⿰王⿱火㇯火乀）。"
     },
     {
       "id": "qing-min",
@@ -1441,6 +1543,171 @@
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338 代字（諱例）：「寧改甯。」"
+    },
+    {
+      "id": "qing-xuan-old",
+      "char": "玄",
+      "tabooForm": "𢆯",
+      "altForms": [
+        "𬺤"
+      ],
+      "formIds": {
+        "𢆯": "⿱幺丨",
+        "𬺤": "⿱亠公"
+      },
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "component-substitution",
+      "omissionZh": "舊本改寫字形作「𢆯」或「𬺤」",
+      "omissionEn": "Reshaped in older books as 𢆯 (U+221AF) or 𬺤 (U+2CEA4)",
+      "related": [],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」"
+    },
+    {
+      "id": "qing-xuan-old-kou",
+      "char": "玄",
+      "tabooForm": "",
+      "ids": "⿳亠口厶",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "component-substitution",
+      "omissionZh": "舊本改寫中部為「口」，作「⿳亠口厶」",
+      "omissionEn": "Reshaped in older books with 口 in the middle (⿳亠口厶)",
+      "related": [],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」",
+      "witnessImg": "/taboo/zhang-1928-xuan-kou.webp"
+    },
+    {
+      "id": "qing-yin-water",
+      "char": "湚",
+      "tabooForm": "",
+      "ids": "⿰氵𦙍",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「胤」缺末筆「乚」作「𦙍」（⿰氵𦙍）",
+      "omissionEn": "Omits the final 乚 of the right component 胤 (⿰氵𦙍)",
+      "related": [
+        "胤"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉三十七上：「清世宗名胤禛，諱胤，兼避湚，缺筆作⿰氵𦙍。」",
+      "witnessImg": "/taboo/zhang-1928-yin-water.webp"
+    },
+    {
+      "id": "qing-zhu-ramie",
+      "char": "苧",
+      "tabooForm": "",
+      "ids": "㇯苧亅",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯苧亅）",
+      "omissionEn": "Omits the final hooked vertical 亅 (㇯苧亅)",
+      "related": [
+        "詝"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉二十二上至下「苧、宁、紵、貯、佇」：「清文宗名奕詝，諱詝，此五字皆缺末筆。」原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-zhu-zhu",
+      "char": "宁",
+      "tabooForm": "",
+      "ids": "㇯宁亅",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "缺末筆豎鉤「亅」（㇯宁亅）",
+      "omissionEn": "Omits the final hooked vertical 亅 (㇯宁亅)",
+      "related": [
+        "詝"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉二十二上至下「苧、宁、紵、貯、佇」：「清文宗名奕詝，諱詝，此五字皆缺末筆。」原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-zhu-linen",
+      "char": "紵",
+      "tabooForm": "",
+      "ids": "㇯紵亅",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯紵亅）",
+      "omissionEn": "Omits the final hooked vertical 亅 (㇯紵亅)",
+      "related": [
+        "詝"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉二十二上至下「苧、宁、紵、貯、佇」：「清文宗名奕詝，諱詝，此五字皆缺末筆。」原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-zhu-store",
+      "char": "貯",
+      "tabooForm": "",
+      "ids": "㇯貯亅",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯貯亅）",
+      "omissionEn": "Omits the final hooked vertical 亅 (㇯貯亅)",
+      "related": [
+        "詝"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉二十二上至下「苧、宁、紵、貯、佇」：「清文宗名奕詝，諱詝，此五字皆缺末筆。」原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-zhu-stand",
+      "char": "佇",
+      "tabooForm": "",
+      "ids": "㇯佇亅",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "stroke-omission",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯佇亅）",
+      "omissionEn": "Omits the final hooked vertical 亅 (㇯佇亅)",
+      "related": [
+        "詝"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉二十二上至下「苧、宁、紵、貯、佇」：「清文宗名奕詝，諱詝，此五字皆缺末筆。」原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-hong-strong",
+      "char": "強",
+      "tabooForm": "强",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆）",
+      "rulerEn": "Hongli (Qianlong Emperor)",
+      "kind": "component-substitution",
+      "omissionZh": "「弘」旁之「厶」改作「口」，作「强」",
+      "omissionEn": "Replaces the 厶 of the 弘 element with 口, written as 强 (U+5F3A)",
+      "related": [
+        "弘"
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十九下：「清高宗名弘曆，諱弘，強字上本厶，避作口。」"
     },
     {
       "id": "qing-chun",
@@ -1516,7 +1783,7 @@
       "omissionEn": "Omits the bottom horizontal stroke",
       "related": [],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（丘作㇯丘一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㇯丘一）。"
     },
     {
       "id": "sage-dan",
@@ -2075,7 +2342,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（曄作㇯曄丨）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曄作㇯曄丨）。"
     },
     {
       "id": "qing-zhen-alt",
@@ -2095,7 +2362,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（真作⿱直丿）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（真作⿱直丿）。"
     },
     {
       "id": "qing-zhen-shizong",
@@ -2115,7 +2382,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（禎作㇯禎丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（禎作㇯禎丶）。"
     },
     {
       "id": "qing-hong-dai",
@@ -2134,7 +2401,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（宏作㇯宏丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（宏作㇯宏丶）。"
     },
     {
       "id": "qing-yong-dot",
@@ -2153,7 +2420,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（顒作㇯顒丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（顒作㇯顒丶）。"
     },
     {
       "id": "qing-ning-ding",
@@ -2173,7 +2440,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（寕省「丁」作㇯寕丁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寕省「丁」作㇯寕丁）。"
     },
     {
       "id": "qing-yi",
@@ -2192,7 +2459,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（奕作㇯奕乀）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（奕作㇯奕乀）。"
     },
     {
       "id": "qing-zhu",
@@ -2211,7 +2478,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（詝作⿰言㝉）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（詝作⿰言㝉）。"
     },
     {
       "id": "qing-tian-xin",
@@ -2230,7 +2497,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（恬作㇯恬一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（恬作㇯恬一）。"
     },
     {
       "id": "qing-yi-puyi",
@@ -2247,7 +2514,243 @@
       "related": [],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，附錄清代避諱缺筆字例（儀作㇯儀丿）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（儀作㇯儀丿）。"
+    },
+    {
+      "id": "qing-xuan-yuan",
+      "char": "玄",
+      "tabooForm": "元",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「元」代字避諱",
+      "omissionEn": "Substituted with 元 (U+5143)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「元」為「玄」之諱改字。"
+    },
+    {
+      "id": "qing-ye-sub",
+      "char": "燁",
+      "tabooForm": "煜",
+      "altForms": [
+        "華",
+        "曄",
+        "曅"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙）",
+      "rulerEn": "Xuanye (Kangxi Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「煜」、「華」、「曄」、「曅」代字避諱",
+      "omissionEn": "Substituted with 煜 (U+715C), 華 (U+83EF), 曄 (U+66C4), 曅 (U+66C5)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「煜」、「華」、「曄」、「曅」為「燁」之諱改字。"
+    },
+    {
+      "id": "qing-yin-sub",
+      "char": "胤",
+      "tabooForm": "允",
+      "altForms": [
+        "印",
+        "廕",
+        "蔭",
+        "應",
+        "引",
+        "育"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「允」、「印」、「廕」、「蔭」、「應」、「引」、「育」代字避諱",
+      "omissionEn": "Substituted with 允 (U+5141), 印 (U+5370), 廕 (U+5ED5), 蔭 (U+852D), 應 (U+61C9), 引 (U+5F15), 育 (U+80B2)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「允」、「印」、「廕」、「蔭」、「應」、「引」、「育」為「胤」之諱改字。"
+    },
+    {
+      "id": "qing-reng-sub",
+      "char": "礽",
+      "tabooForm": "仍",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清皇太子胤礽（康熙朝）",
+      "rulerEn": "Yinreng (Crown Prince, Kangxi reign)",
+      "kind": "substitution",
+      "omissionZh": "改用「仍」代字避諱",
+      "omissionEn": "Substituted with 仍 (U+4ECD)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「仍」為「礽」之諱改字。"
+    },
+    {
+      "id": "qing-zhen-sub",
+      "char": "禛",
+      "tabooForm": "禎",
+      "altForms": [
+        "真",
+        "正",
+        "貞"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「禎」、「真」、「正」、「貞」代字避諱",
+      "omissionEn": "Substituted with 禎 (U+798E), 真 (U+771F), 正 (U+6B63), 貞 (U+8C9E)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「禎」、「真」、「正」、「貞」為「禛」之諱改字。"
+    },
+    {
+      "id": "qing-hong-sub",
+      "char": "弘",
+      "tabooForm": "宏",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆）",
+      "rulerEn": "Hongli (Qianlong Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「宏」代字避諱",
+      "omissionEn": "Substituted with 宏 (U+5B8F)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「宏」為「弘」之諱改字。"
+    },
+    {
+      "id": "qing-lian-sub",
+      "char": "璉",
+      "tabooForm": "連",
+      "altForms": [
+        "漣",
+        "槤",
+        "蓮",
+        "廉",
+        "聯"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清端慧皇太子永璉（乾隆朝）",
+      "rulerEn": "Yonglian (posthumous Crown Prince Duanhui, Qianlong reign)",
+      "kind": "substitution",
+      "omissionZh": "改用「連」、「漣」、「槤」、「蓮」、「廉」、「聯」代字避諱",
+      "omissionEn": "Substituted with 連 (U+9023), 漣 (U+6F23), 槤 (U+69E4), 蓮 (U+84EE), 廉 (U+5EC9), 聯 (U+806F)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「連」、「漣」、「槤」、「蓮」、「廉」、「聯」為「璉」之諱改字。"
+    },
+    {
+      "id": "qing-yong-sub",
+      "char": "顒",
+      "tabooForm": "禺",
+      "altForms": [
+        "容"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清仁宗顒琰（嘉慶）",
+      "rulerEn": "Yongyan (Jiaqing Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「禺」、「容」代字避諱",
+      "omissionEn": "Substituted with 禺 (U+79BA), 容 (U+5BB9)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「禺」、「容」為「顒」之諱改字。"
+    },
+    {
+      "id": "qing-yan-sub",
+      "char": "琰",
+      "tabooForm": "炎",
+      "altForms": [
+        "琬"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清仁宗顒琰（嘉慶）",
+      "rulerEn": "Yongyan (Jiaqing Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「炎」、「琬」代字避諱",
+      "omissionEn": "Substituted with 炎 (U+708E), 琬 (U+742C)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「炎」、「琬」為「琰」之諱改字。"
+    },
+    {
+      "id": "qing-yi-sub",
+      "char": "奕",
+      "tabooForm": "亦",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清文宗奕詝（咸豐）",
+      "rulerEn": "Yizhu (Xianfeng Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「亦」代字避諱",
+      "omissionEn": "Substituted with 亦 (U+4EA6)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「亦」為「奕」之諱改字。"
+    },
+    {
+      "id": "qing-chun-sub",
+      "char": "淳",
+      "tabooForm": "純",
+      "altForms": [
+        "澂"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清穆宗載淳（同治）",
+      "rulerEn": "Zaichun (Tongzhi Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「純」、「澂」代字避諱",
+      "omissionEn": "Substituted with 純 (U+7D14), 澂 (U+6F82)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「純」、「澂」為「淳」之諱改字。"
+    },
+    {
+      "id": "qing-tian-sub",
+      "char": "湉",
+      "tabooForm": "恬",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清德宗載湉（光緒）",
+      "rulerEn": "Zaitian (Guangxu Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「恬」代字避諱",
+      "omissionEn": "Substituted with 恬 (U+606C)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「恬」為「湉」之諱改字。"
+    },
+    {
+      "id": "qing-yi-puyi-sub",
+      "char": "儀",
+      "tabooForm": "怡",
+      "altForms": [
+        "宜",
+        "輿",
+        "禮",
+        "典",
+        "威"
+      ],
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清末帝溥儀（宣統）",
+      "rulerEn": "Puyi (Xuantong Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用「怡」、「宜」、「輿」、「禮」、「典」、「威」代字避諱",
+      "omissionEn": "Substituted with 怡 (U+6021), 宜 (U+5B9C), 輿 (U+8F3F), 禮 (U+79AE), 典 (U+5178), 威 (U+5A01)",
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「怡」、「宜」、「輿」、「禮」、「典」、「威」為「儀」之諱改字。"
     },
     {
       "id": "tang-hu-hao",
@@ -2894,7 +3397,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-bow",
@@ -2915,7 +3418,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
     },
     {
       "id": "qing-xuan-eye",
@@ -2936,7 +3439,115 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+    },
+    {
+      "id": "qing-xuan-horse",
+      "char": "䮄",
+      "tabooForm": "",
+      "ids": "⿰馬𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰馬𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰馬𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-boat",
+      "char": "舷",
+      "tabooForm": "",
+      "ids": "⿰舟𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰舟𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰舟𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-ill",
+      "char": "痃",
+      "tabooForm": "",
+      "ids": "⿸疒𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "內部「玄」缺末點作「𤣥」（⿸疒𤣥）",
+      "omissionEn": "Omits the final dot of the inner 玄 component (⿸疒𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-water",
+      "char": "泫",
+      "tabooForm": "",
+      "ids": "⿰氵𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰氵𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰氵𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-metal",
+      "char": "鉉",
+      "tabooForm": "",
+      "ids": "⿰釒𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰釒𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰釒𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "qing-xuan-go",
+      "char": "衒",
+      "tabooForm": "",
+      "ids": "⿴行𤣥",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "中間「玄」缺末點作「𤣥」（⿴行𤣥）",
+      "omissionEn": "Omits the final dot of the middle 玄 component (⿴行𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
     },
     {
       "id": "five-dynasties-cha",
@@ -3009,6 +3620,179 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396（徵作㇯徵一）。"
+    },
+    {
+      "id": "qing-jibi-yi-sub",
+      "char": "夷",
+      "tabooForm": "彞",
+      "altForms": [
+        "彝"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刊寫書籍避「夷」字，以同音字改作「彞」「彝」",
+      "omissionEn": "Substituted with homophonous 彞 (U+5F5E) or 彝 (U+5F5D) in early Qing imprints",
+      "related": [
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「凡遇胡虜夷狄等字，每作空白，又或改易形聲，如以夷為彞，以虜為鹵之類。」《欽定四庫全書總目》卷首乾隆四十二年十一月十四日上諭：康熙年間所刻《宗澤集》《楊繼盛集》「將夷字改寫彝字」。"
+    },
+    {
+      "id": "qing-jibi-yi-blank",
+      "char": "夷",
+      "tabooForm": "",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "blank",
+      "omissionZh": "清初刊寫書籍遇「夷」等胡虜夷狄字每作空白不書",
+      "omissionEn": "Left blank (omitted space) in early Qing printed and manuscript books",
+      "related": [
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「朕覽本朝人刊寫書籍，凡遇胡虜夷狄等字，每作空白。」"
+    },
+    {
+      "id": "qing-jibi-lu-sub",
+      "char": "虜",
+      "tabooForm": "鹵",
+      "altForms": [
+        "敵",
+        "金"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清代忌避（胡虜夷狄字）",
+      "rulerEn": "Qing ethnonym avoidance (胡虜夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刊寫書籍以同音字「鹵」代「虜」；《四庫全書》本改作「敵」「金」等",
+      "omissionEn": "Substituted with homophonous 鹵 (U+9E75) in early Qing imprints; altered to 敵 (U+6575) or 金 (U+91D1) in Siku Quanshu copies",
+      "related": [
+        "胡",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「以虜為鹵」。四庫本《三朝北盟會編》卷二十「虜中」作「敵中」、「虜庭」作「金庭」（據維基文庫錄文與另本對校）。"
+    },
+    {
+      "id": "qing-jibi-di-sub",
+      "char": "狄",
+      "tabooForm": "敵",
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清初書籍及四庫全書忌避（夷狄字）",
+      "rulerEn": "Early Qing and Siku Quanshu avoidance (夷狄)",
+      "kind": "substitution",
+      "omissionZh": "清初刻本避「狄」字改作「敵」，《四庫全書》本亦見",
+      "omissionEn": "Replaced with 敵 (U+6575) in early Qing imprints, and also in Siku Quanshu copies",
+      "related": [
+        "夷",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "siku-zongmu",
+      "citation": "《欽定四庫全書總目》卷首乾隆四十二年十一月十四日上諭：「《宗澤集》內，將夷字改寫彝字，狄字改寫敵字。昨閱《楊繼盛集》內改寫亦然。」並稱二書刻於康熙年間，已改者皆原本所改。四庫本《三朝北盟會編》卷二百三十二「卻狄」作「却敵」（據維基文庫錄文與另本對校）。"
+    },
+    {
+      "id": "qing-jibi-hu-sub",
+      "char": "胡",
+      "tabooForm": "北",
+      "altForms": [
+        "世"
+      ],
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清代四庫全書忌避（胡字）",
+      "rulerEn": "Qing Siku Quanshu avoidance (胡)",
+      "kind": "substitution",
+      "omissionZh": "《四庫全書》本避「胡」字，隨文改易，如「胡地」作「北地」、「胡運」作「世運」",
+      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 胡地 to 北地 and 胡運 to 世運",
+      "related": [
+        "虜",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "sanchao-siku",
+      "citation": "四庫本《三朝北盟會編》卷二百三十二「胡地之煙塵」作「北地之烟塵」（據維基文庫錄文與另本對校）；四庫本宋・陳亮《龍川詞》〈水調歌頭・送章德茂大卿使虜〉「胡運」作「世運」。"
+    },
+    {
+      "id": "qing-jibi-hu-blank",
+      "char": "胡",
+      "tabooForm": "",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qing",
+      "ruler": "清初書籍忌避（胡虜夷狄字）",
+      "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
+      "kind": "blank",
+      "omissionZh": "清初刊寫書籍遇「胡」字每作空白",
+      "omissionEn": "Left blank in early Qing imprints and manuscripts",
+      "related": [
+        "虜",
+        "夷",
+        "狄"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十〈清初書籍避胡虜夷狄字例〉引雍正十一年四月己卯諭內閣：「凡遇胡虜夷狄等字，每作空白。」"
+    },
+    {
+      "id": "qing-jibi-rong-sub",
+      "char": "戎",
+      "tabooForm": "敵",
+      "altForms": [
+        "侮"
+      ],
+      "category": "avoidance",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清代四庫全書忌避（戎字）",
+      "rulerEn": "Qing Siku Quanshu avoidance (戎)",
+      "kind": "substitution",
+      "omissionZh": "《四庫全書》本避「戎」字，隨文改易，如「戎心」作「敵心」、「禦戎」作「禦侮」",
+      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 戎心 to 敵心 and 禦戎 to 禦侮",
+      "related": [
+        "夷",
+        "狄",
+        "胡",
+        "虜"
+      ],
+      "sourceId": "sanchao-siku",
+      "citation": "四庫本《三朝北盟會編》卷三十「啟戎心」作「啟敵心」、卷二百二十五「禦戎之策」作「禦侮之策」（據維基文庫錄文與另本對校）。四庫本宋・陳亮《龍川詞》〈水調歌頭〉「恥臣戎」作「挽琱弓」，《龍川集》作「仗孤忠」，則為易句。"
+    },
+    {
+      "id": "tang-jibi-an",
+      "char": "安",
+      "tabooForm": "保",
+      "altForms": [
+        "順"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐肅宗惡意避諱（惡安祿山）",
+      "rulerEn": "Tang Suzong hostile taboo (An Lushan)",
+      "kind": "substitution",
+      "omissionZh": "至德元載因惡安祿山，郡縣名有「安」字者多改，如安定郡改保定、安化郡改順化、安靜縣改保靜",
+      "omissionEn": "In 756 CE, out of hostility toward rebel An Lushan, prefectures and counties containing 安 were renamed with 保 or 順 (e.g. Anding → Baoding, Anhua → Shunhua)",
+      "related": [],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷二第二十一〈惡意避諱例〉據《新唐書・地理志》：「唐肅宗惡安祿山，凡郡縣名有安字者多易之。」安定郡改保定，安化郡改順化，安靜縣改保靜，右至德元載改。"
     }
   ]
 }

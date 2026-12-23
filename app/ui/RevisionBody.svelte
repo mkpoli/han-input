@@ -26,7 +26,7 @@
     {#if data.note}<p>{data.note}</p>{/if}
   {:else if data.kind === 'taboo'}
     {@const forms = [data.tabooForm, ...(data.altForms ?? [])].filter(Boolean)}
-    <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${data.dynasty}`)} · {data.ruler}</b>
+    <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${data.dynasty}`)}{#if data.category} · {t(data.category === 'avoidance' ? 'taboo.category.avoidanceShort' : 'taboo.category.naming')}{/if} · {data.ruler}</b>
     <p>{t(`taboo.kind.${data.rule}`)} · {data.omissionZh}</p>
     {#if data.omissionEn}<p>{data.omissionEn}</p>{/if}
   {:else}
