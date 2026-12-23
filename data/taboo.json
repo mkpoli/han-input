@@ -298,7 +298,7 @@
     },
     {
       "id": "song-lang-moe",
-      "char": "朗",
+      "char": "朖",
       "tabooForm": "𰰔",
       "ids": "⿰⺆良",
       "evidence": "inferred",
@@ -306,9 +306,11 @@
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
       "kind": "component-omission",
-      "omissionZh": "省筆異體（教育部《異體字字典》A01847-008研訂者推斷「蓋因避宋太祖始祖玄朗諱而省」，待補原典避諱明言）",
-      "omissionEn": "Reduced variant in MOE Dictionary of Chinese Character Variants (A01847-008, citing Jiyun); taboo attribution is editorial inference pending primary witness",
-      "related": [],
+      "omissionZh": "本字為「朖」（U+6716，⿰月良；「朗」為左右部件易位形），省左旁「月」內二橫作「𰰔」（⿰⺆良）；避諱亦常施於部件層面（省筆、易位等）。教育部《異體字字典》A01847-008研訂者推斷「蓋因避宋太祖始祖玄朗諱而省」，待補原典避諱明言",
+      "omissionEn": "Base form 朖 (U+6716, ⿰月良; 朗 is the component-swapped form), omitting the two inner horizontal strokes of 月 as 𰰔 (U+30C14, ⿰⺆良) — illustrating component-level avoidance and position swapping in MOE Variants A01847-008 (taboo attribution is editorial inference pending primary witness)",
+      "related": [
+        "朗"
+      ],
       "sourceId": "moe-variants",
       "citation": "教育部《異體字字典》A01847-008（2024）〔關鍵文獻〕《集韻・上聲・蕩韻》；研訂按語推斷「此形為避宋太祖始祖玄朗諱而省」。"
     },
