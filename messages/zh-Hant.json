@@ -996,7 +996,7 @@
   "phonetics.hierarchy": "聲符層級",
   "phonetics.addHierarchy": "新增層級",
   "phonetics.addSub": "新增下級聲符",
-  "phonetics.setParent": "指定上級聲符",
+  "phonetics.addParent": "新增上級聲符",
   "phonetics.subPhonetic": "下級聲符",
   "phonetics.parentPhonetic": "上級聲符",
   "phonetics.linkHierarchy": "設為下級聲符",

@@ -996,7 +996,7 @@
   "phonetics.hierarchy": "성부 계층",
   "phonetics.addHierarchy": "계층 추가",
   "phonetics.addSub": "하위 성부 추가",
-  "phonetics.setParent": "상위 성부 지정",
+  "phonetics.addParent": "상위 성부 추가",
   "phonetics.subPhonetic": "하위 성부",
   "phonetics.parentPhonetic": "상위 성부",
   "phonetics.linkHierarchy": "하위 성부로 연결",

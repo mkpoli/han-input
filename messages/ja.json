@@ -996,7 +996,7 @@
   "phonetics.hierarchy": "声符の階層",
   "phonetics.addHierarchy": "階層を追加",
   "phonetics.addSub": "下位声符を追加",
-  "phonetics.setParent": "上位声符を指定",
+  "phonetics.addParent": "上位声符を追加",
   "phonetics.subPhonetic": "下位声符",
   "phonetics.parentPhonetic": "上位声符",
   "phonetics.linkHierarchy": "下位声符として設定",
