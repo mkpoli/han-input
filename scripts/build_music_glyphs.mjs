@@ -2,12 +2,16 @@
 // Stores their serif drawings, so the page needs no composer requests.
 import { writeFile } from 'node:fs/promises'
 import data from '../data/music.json' with { type: 'json' }
+import letters from '../data/music-jianzi.json' with { type: 'json' }
 import { composeGlyph } from '../app/lib/compose.js'
-import { drawnSequences } from '../src/music.js'
+import { drawnSequences, withJianziLetters } from '../src/music.js'
 
 /** @type {Record<string, string>} */
 const paths = {}
-const dataset = /** @type {import('../src/music.js').MusicDataset} */ (data)
+const dataset = withJianziLetters(
+  /** @type {import('../src/music.js').MusicDataset} */ (data),
+  /** @type {import('../src/music.js').MusicEntry[]} */ (letters),
+)
 await Promise.all(drawnSequences(dataset.entries).map(async ids => {
   const drawing = await composeGlyph(ids, { timeoutMs: 120_000 })
   if (!drawing?.d || drawing.cut) throw new Error(`Expected a single path for ${ids}`)

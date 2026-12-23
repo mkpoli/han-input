@@ -4,8 +4,8 @@
   import { composeGlyph, glyphSequence } from '../lib/compose.js'
   import { rccMediaUrl } from '../lib/rcc-data.js'
 
-  // `path` is a stored drawing of `ids`; with it, nothing is composed.
-  /** @type {{ ids?: string | null, mappedChar?: string, coverKey?: string | null, path?: string, size?: 'sm' | 'tile' | 'card' }} */
+  // `path` is a stored drawing of `ids`, or null while it loads; nothing is composed unless it is empty.
+  /** @type {{ ids?: string | null, mappedChar?: string, coverKey?: string | null, path?: string | null, size?: 'sm' | 'tile' | 'card' }} */
   let { ids = null, mappedChar = '', coverKey = null, path = '', size = 'tile' } = $props()
 
   const uid = $props.id()
@@ -43,7 +43,7 @@
 
   $effect(() => {
     const seq = clean
-    if (path || !visible || !seq) return
+    if (path !== '' || !visible || !seq) return
     if (composed?.of === seq) return
     let active = true
     const controller = new AbortController()

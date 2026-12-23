@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/music.json' with { type: 'json' }
 import glyphPaths from '../app/lib/music-glyphs.json' with { type: 'json' }
+import letters from '../data/music-jianzi.json' with { type: 'json' }
 import {
   MUSIC_SUBSYSTEMS,
   MUSIC_SYSTEMS,
@@ -9,9 +10,13 @@ import {
   countBySubsystem,
   countBySystem,
   filterMusicEntries,
+  withJianziLetters,
 } from '../src/music.js'
 
-const dataset = /** @type {import('../src/music.js').MusicDataset} */ (rawData)
+const dataset = withJianziLetters(
+  /** @type {import('../src/music.js').MusicDataset} */ (rawData),
+  /** @type {import('../src/music.js').MusicEntry[]} */ (letters),
+)
 
 describe('music notation dataset', () => {
   test('every entry has a unique id, valid system/subsystem, and known source', () => {
@@ -29,10 +34,12 @@ describe('music notation dataset', () => {
       ).toBe(true)
       expect(sources.has(entry.sourceId), `unknown source ${entry.sourceId}`).toBe(true)
       expect(Boolean(entry.char || entry.ids), `missing char and ids on ${entry.id}`).toBe(true)
-      expect(entry.reading.length).toBeGreaterThan(0)
+      for (const ref of entry.refs ?? []) expect(sources.has(ref), `unknown source ${ref}`).toBe(true)
       expect(entry.pitch.length).toBeGreaterThan(0)
+      expect(Boolean(entry.roleZh), `one-sided description on ${entry.id}`).toBe(Boolean(entry.roleEn))
+      if (entry.sourceId === 'irg-n2645') continue
+      expect(entry.reading.length).toBeGreaterThan(0)
       expect(entry.roleZh.length).toBeGreaterThan(0)
-      expect(entry.roleEn.length).toBeGreaterThan(0)
     }
   })
 

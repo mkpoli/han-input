@@ -2,6 +2,8 @@
 // Ryukyuan Kunkunshi), Nanguan Gongyi, Guqin Jianzipu, Dunhuang Pipa & Song Suzipu, Five-Tone,
 // Twelve-Pitch Lülü & Korean Jeongganbo/Yuljabo, and Japanese Hōgaku (Gagaku, Koto, Shakuhachi).
 
+import { traditionalName } from './jianzi-n2645.js'
+
 /** @typedef {'gongche' | 'nanguan' | 'jianzi' | 'suzipu' | 'wuyin' | 'lulu' | 'hogaku'} MusicSystem */
 
 /**
@@ -27,6 +29,7 @@
  *   roleZh: string,
  *   roleEn: string,
  *   sourceId: string,
+ *   refs?: string[],
  * }} MusicEntry
  */
 
@@ -47,11 +50,22 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
 export const MUSIC_SUBSYSTEMS = {
   gongche: ['core', 'cantonese', 'kunkunshi'],
   nanguan: ['low-register', 'mid-register', 'high-register'],
-  jianzi: ['right-hand', 'left-hand', 'timbre', 'compound'],
+  jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],
   lulu: ['twelve-lulu', 'yuljabo'],
   hogaku: ['sho', 'ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
+}
+
+/**
+ * The hand-kept dataset with the generated 減字譜 letters placed ahead of its 減字譜 compounds.
+ * @param {MusicDataset} dataset @param {readonly MusicEntry[]} letters @returns {MusicDataset}
+ */
+export function withJianziLetters(dataset, letters) {
+  const at = dataset.entries.findIndex(entry => entry.system === 'jianzi')
+  const entries = [...dataset.entries]
+  entries.splice(at < 0 ? entries.length : at, 0, ...letters)
+  return { ...dataset, entries }
 }
 
 /** Format the code point(s) of a glyph string as `U+XXXX`. @param {string} [glyph] */
@@ -90,6 +104,7 @@ export function countBySubsystem(entries, system) {
  */
 export function filterMusicEntries(entries, { system = 'all', subsystem = 'all', query = '' } = {}) {
   const needle = query.trim().toLowerCase()
+  const traditional = traditionalName(needle)
   return entries.filter(entry => {
     if (system !== 'all' && entry.system !== system) return false
     if (subsystem !== 'all' && entry.subsystem !== subsystem) return false
@@ -109,7 +124,7 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
     ]
       .join(' ')
       .toLowerCase()
-    return haystack.includes(needle)
+    return haystack.includes(needle) || haystack.includes(traditional)
   })
 }
 

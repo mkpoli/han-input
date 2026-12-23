@@ -8,8 +8,24 @@
  *
  * @typedef {{
  *   id: string,
- *   title: string,
- *   titleEn: string,
+ *   dynasty?: string,
+ *   dynastyEn?: string,
+ *   author?: string,
+ *   authorEn?: string,
+ *   work: string,
+ *   workEn: string,
+ *   workLang?: string,
+ *   workEnLang?: string,
+ *   edition?: string,
+ *   editionEn?: string,
+ *   publisher?: string,
+ *   publisherEn?: string,
+ *   year?: string,
+ *   pages?: string,
+ *   pagesEn?: string,
+ *   isbn?: string,
+ *   note?: string,
+ *   noteEn?: string,
  *   url?: string,
  * }} TabooSource
  *
@@ -214,6 +230,39 @@ export function hasIvdForm(entry) {
 }
 
 /**
+ * Collect searchable lowercase text from all structured fields of a `TabooSource`.
+ * @param {TabooSource | undefined} src
+ * @returns {string}
+ */
+function sourceSearchText(src) {
+  if (!src) return ''
+  return [
+    src.dynasty,
+    src.dynastyEn,
+    src.author,
+    src.authorEn,
+    src.work,
+    src.workEn,
+    src.edition,
+    src.editionEn,
+    src.publisher,
+    src.publisherEn,
+    src.year,
+    src.pages,
+    src.pagesEn,
+    src.isbn,
+    src.note,
+    src.noteEn,
+    // The citation as a reader types it: “Author, Work” and 作者《書名》.
+    `${src.authorEn ?? src.author ?? src.dynastyEn ?? ''}, ${src.workEn}`,
+    `${src.author ?? src.dynasty ?? ''}《${src.work}》`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+}
+
+/**
  * Filter taboo-character entries by search query, dynasty, taboo method, and witness/form filter.
  * @param {readonly TabooEntry[]} entries
  * @param {{ query?: string, dynasty?: string, kind?: string, filter?: 'all' | 'encoded' | 'ivd' | 'witness', sourcesById?: ReadonlyMap<string, TabooSource> }} [opts]
@@ -234,7 +283,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', kind 
     const formHexes = forms.flatMap(f =>
       [...f].map(c => (c.codePointAt(0)?.toString(16).padStart(4, '0') ?? '').toLowerCase()),
     )
-    const src = sourcesById?.get(entry.sourceId)
+    const srcText = sourceSearchText(sourcesById?.get(entry.sourceId))
     return (
       entry.char.includes(query.trim()) ||
       forms.some(f => f.includes(query.trim())) ||
@@ -247,8 +296,7 @@ export function filterTabooEntries(entries, { query = '', dynasty = 'all', kind 
       entry.omissionZh.toLowerCase().includes(q) ||
       entry.omissionEn.toLowerCase().includes(q) ||
       entry.citation.toLowerCase().includes(q) ||
-      (src?.title.toLowerCase().includes(q) ?? false) ||
-      (src?.titleEn.toLowerCase().includes(q) ?? false) ||
+      srcText.includes(q) ||
       (qHex && (charHex.includes(qHex) || formHexes.some(h => h && h.includes(qHex))))
     )
   })
