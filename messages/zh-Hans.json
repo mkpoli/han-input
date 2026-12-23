@@ -1195,5 +1195,6 @@
   "music.subsystem.ryuteki": "雅乐・龙笛",
   "music.subsystem.hichiriki": "雅乐・筚篥",
   "music.subsystem.koto": "筝十三弦",
-  "music.subsystem.shakuhachi": "尺八"
+  "music.subsystem.shakuhachi": "尺八",
+  "music.unencoded": "未编码复合字"
 }

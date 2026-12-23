@@ -45,14 +45,26 @@
     {
       "id": "sejong-1454",
       "shortLabel": "世宗實錄 (1454)",
-      "label": "《世宗實錄》樂譜（1454）・朝鮮律字譜・井間譜",
+      "label": "《世宗實錄》樂譜（1454）・朝鮮律呂與井間譜",
       "url": "https://sillok.history.go.kr/"
+    },
+    {
+      "id": "gugak-yuljabo",
+      "shortLabel": "國立國樂院・律字譜",
+      "label": "국립국악원 국악사전 · 율자보 (National Gugak Center — modern expanded Yuljabo octave signs)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/2089"
     },
     {
       "id": "meiji-gagaku",
       "shortLabel": "明治撰定譜 (1876)",
-      "label": "宮内省雅楽課（1876）《明治撰定譜》・雅楽（笙・龍笛・篳篥）",
+      "label": "宮内省雅楽課（1876）《明治撰定譜》・雅楽（笙・篳篥）",
       "url": "https://ja.wikipedia.org/wiki/%E7%AC%99"
+    },
+    {
+      "id": "kobe-ryuteki",
+      "shortLabel": "龍笛運指表 (Kobe U.)",
+      "label": "雅楽龍笛運指表（神戸大学学術成果リポジトリ）",
+      "url": "https://da.lib.kobe-u.ac.jp/da/kernel/81002554/81002554.pdf#page=20"
     },
     {
       "id": "koto-shakuhachi",
@@ -565,48 +577,48 @@
       "id": "jz-cmp-sangou7",
       "system": "jianzi",
       "subsystem": "compound",
-      "char": "勾",
+      "components": ["散", "勾", "七"],
       "ids": "⿳艹勹七",
       "reading": "sǎn gōu qī",
       "pitch": "散勾七弦",
-      "roleZh": "減字複合例：艹（散）＋勹（勾）＋七（七弦）",
-      "roleEn": "Compound jianzi example: 艹 (open) + 勹 (hook inward) + 七 (7th string)",
+      "roleZh": "未編碼減字複合例：艹（散）＋勹（勾）＋七（七弦）",
+      "roleEn": "Unencoded compound jianzi: 艹 (open) + 勹 (hook inward) + 七 (7th string)",
       "sourceId": "shenqi-mipu"
     },
     {
       "id": "jz-cmp-tiao6",
       "system": "jianzi",
       "subsystem": "compound",
-      "char": "挑",
+      "components": ["挑", "六"],
       "ids": "⿺乚六",
       "reading": "tiǎo liù",
       "pitch": "挑六弦",
-      "roleZh": "減字複合例：乚（挑）包六（六弦）",
-      "roleEn": "Compound jianzi example: 乚 (flick outward) enclosing 六 (6th string)",
+      "roleZh": "未編碼減字複合例：乚（挑）包六（六弦）",
+      "roleEn": "Unencoded compound jianzi: 乚 (flick outward) enclosing 六 (6th string)",
       "sourceId": "shenqi-mipu"
     },
     {
       "id": "jz-cmp-mo5",
       "system": "jianzi",
       "subsystem": "compound",
-      "char": "抹",
+      "components": ["抹", "五"],
       "ids": "⿱木五",
       "reading": "mǒ wǔ",
       "pitch": "抹五弦",
-      "roleZh": "減字複合例：木（抹）＋五（五弦）",
-      "roleEn": "Compound jianzi example: 木 (pluck inward) over 五 (5th string)",
+      "roleZh": "未編碼減字複合例：木（抹）＋五（五弦）",
+      "roleEn": "Unencoded compound jianzi: 木 (pluck inward) over 五 (5th string)",
       "sourceId": "shenqi-mipu"
     },
     {
       "id": "jz-cmp-da9gou6",
       "system": "jianzi",
       "subsystem": "compound",
-      "char": "大",
+      "components": ["大", "九", "勾", "六"],
       "ids": "⿱⿰大九⿹勹六",
       "reading": "dà jiǔ gōu liù",
       "pitch": "大指九徽勾六弦",
-      "roleZh": "上下結構完整減字例：上為左手（大指按九徽），下為右手（勾六弦）",
-      "roleEn": "Full upper/lower compound: left thumb at 9th hui (大九) over right-hand hook on 6th string (勾六)",
+      "roleZh": "上下結構完整未編碼減字例：上為左手（大指按九徽），下為右手（勾六弦）",
+      "roleEn": "Unencoded upper/lower compound: left thumb at 9th hui (大九) over right-hand hook on 6th string (勾六)",
       "sourceId": "shenqi-mipu"
     },
 
@@ -795,9 +807,9 @@
       "char": "黃",
       "variants": ["潢", "僙", "㣴"],
       "reading": "huáng / hwang (황)",
-      "pitch": "黃鐘 (C)",
-      "roleZh": "十二律第一律（陽律）；清聲作「潢」，倍聲作「僙」，下倍聲作「㣴」",
-      "roleEn": "1st pitch (Huangzhong, yang); octave forms 潢 (+1), 僙 (−1), 㣴 (−2)",
+      "pitch": "黃鐘 (雅樂 C / 鄉樂 E♭)",
+      "roleZh": "十二律第一律（陽律）；朝鮮雅樂・唐樂以黃鐘為C，鄉樂為E♭。清聲「潢」，倍聲「僙」，下倍聲「㣴」",
+      "roleEn": "1st pitch (Huangzhong, yang; C in aak/dangak, E♭ in hyangak); modern octave forms 潢 (+1), 僙 (−1), 㣴 (−2)",
       "sourceId": "sejong-1454"
     },
     {
@@ -807,9 +819,9 @@
       "char": "大",
       "variants": ["㣕"],
       "reading": "dà / dae (대)",
-      "pitch": "大呂 (C♯)",
+      "pitch": "大呂 (+1 semitone)",
       "roleZh": "十二律第二律（陰呂）；下倍聲作「㣕」",
-      "roleEn": "2nd pitch (Dalü, yin); double-low octave form 㣕",
+      "roleEn": "2nd pitch (Dalü, yin; +1 semitone from Huangzhong); double-low octave form 㣕",
       "sourceId": "sejong-1454"
     },
     {
@@ -819,9 +831,9 @@
       "char": "太",
       "variants": ["汰", "㑀", "㣖"],
       "reading": "tài / tae (태)",
-      "pitch": "太簇 (D)",
+      "pitch": "太簇 (+2 semitones)",
       "roleZh": "十二律第三律（陽律）；清聲「汰」，倍聲「㑀」，下倍聲「㣖」",
-      "roleEn": "3rd pitch (Taicu, yang); octave forms 汰 (+1), 㑀 (−1), 㣖 (−2)",
+      "roleEn": "3rd pitch (Taicu, yang; +2 semitones); octave forms 汰 (+1), 㑀 (−1), 㣖 (−2)",
       "sourceId": "sejong-1454"
     },
     {
@@ -831,9 +843,9 @@
       "char": "夾",
       "variants": ["浹"],
       "reading": "jiā / hyeop (협)",
-      "pitch": "夾鐘 (D♯)",
+      "pitch": "夾鐘 (+3 semitones)",
       "roleZh": "十二律第四律（陰呂）；清聲作「浹」",
-      "roleEn": "4th pitch (Jiazhong, yin); upper-octave form 浹",
+      "roleEn": "4th pitch (Jiazhong, yin; +3 semitones); upper-octave form 浹",
       "sourceId": "sejong-1454"
     },
     {
@@ -842,9 +854,9 @@
       "subsystem": "twelve-lulu",
       "char": "姑",
       "reading": "gū / go (고)",
-      "pitch": "姑洗 (E)",
+      "pitch": "姑洗 (+4 semitones)",
       "roleZh": "十二律第五律（陽律）",
-      "roleEn": "5th pitch (Guxian, yang)",
+      "roleEn": "5th pitch (Guxian, yang; +4 semitones)",
       "sourceId": "sejong-1454"
     },
     {
@@ -853,9 +865,9 @@
       "subsystem": "twelve-lulu",
       "char": "仲",
       "reading": "zhòng / jung (중)",
-      "pitch": "仲呂 (F)",
+      "pitch": "仲呂 (+5 semitones)",
       "roleZh": "十二律第六律（陰呂）",
-      "roleEn": "6th pitch (Zhonglü, yin)",
+      "roleEn": "6th pitch (Zhonglü, yin; +5 semitones)",
       "sourceId": "sejong-1454"
     },
     {
@@ -864,9 +876,9 @@
       "subsystem": "twelve-lulu",
       "char": "蕤",
       "reading": "ruí / yu (유)",
-      "pitch": "蕤賓 (F♯)",
+      "pitch": "蕤賓 (+6 semitones)",
       "roleZh": "十二律第七律（陽律）",
-      "roleEn": "7th pitch (Ruibin, yang)",
+      "roleEn": "7th pitch (Ruibin, yang; +6 semitones)",
       "sourceId": "sejong-1454"
     },
     {
@@ -876,9 +888,9 @@
       "char": "林",
       "variants": ["淋", "㑣", "㣩"],
       "reading": "lín / im (임)",
-      "pitch": "林鐘 (G)",
+      "pitch": "林鐘 (+7 semitones)",
       "roleZh": "十二律第八律（陰呂）；清聲「淋」，倍聲「㑣」，下倍聲「㣩」",
-      "roleEn": "8th pitch (Linzhong, yin); octave forms 淋 (+1), 㑣 (−1), 㣩 (−2)",
+      "roleEn": "8th pitch (Linzhong, yin; +7 semitones); octave forms 淋 (+1), 㑣 (−1), 㣩 (−2)",
       "sourceId": "sejong-1454"
     },
     {
@@ -888,9 +900,9 @@
       "char": "夷",
       "variants": ["洟"],
       "reading": "yí / i (이)",
-      "pitch": "夷則 (G♯)",
+      "pitch": "夷則 (+8 semitones)",
       "roleZh": "十二律第九律（陽律）；清聲作「洟」",
-      "roleEn": "9th pitch (Yize, yang); upper-octave form 洟",
+      "roleEn": "9th pitch (Yize, yang; +8 semitones); upper-octave form 洟",
       "sourceId": "sejong-1454"
     },
     {
@@ -900,9 +912,9 @@
       "char": "南",
       "variants": ["湳"],
       "reading": "nán / nam (남)",
-      "pitch": "南呂 (A)",
+      "pitch": "南呂 (+9 semitones)",
       "roleZh": "十二律第十律（陰呂）；清聲作「湳」",
-      "roleEn": "10th pitch (Nanlü, yin); upper-octave form 湳",
+      "roleEn": "10th pitch (Nanlü, yin; +9 semitones); upper-octave form 湳",
       "sourceId": "sejong-1454"
     },
     {
@@ -912,9 +924,9 @@
       "char": "無",
       "variants": ["潕"],
       "reading": "wú / mu (무)",
-      "pitch": "無射 (A♯)",
+      "pitch": "無射 (+10 semitones)",
       "roleZh": "十二律第十一律（陽律）；清聲作「潕」",
-      "roleEn": "11th pitch (Wuyi, yang); upper-octave form 潕",
+      "roleEn": "11th pitch (Wuyi, yang; +10 semitones); upper-octave form 潕",
       "sourceId": "sejong-1454"
     },
     {
@@ -923,9 +935,9 @@
       "subsystem": "twelve-lulu",
       "char": "應",
       "reading": "yìng / eung (응)",
-      "pitch": "應鐘 (B)",
+      "pitch": "應鐘 (+11 semitones)",
       "roleZh": "十二律第十二律（陰呂）",
-      "roleEn": "12th pitch (Yingzhong, yin)",
+      "roleEn": "12th pitch (Yingzhong, yin; +11 semitones)",
       "sourceId": "sejong-1454"
     },
     {
@@ -936,9 +948,9 @@
       "ids": "⿰氵黃",
       "reading": "cheong-hwang (청황)",
       "pitch": "清黃鐘 (+1 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：加氵表高一八度（清聲）",
-      "roleEn": "Korean Yuljabo/Jeongganbo: 氵 radical marks one octave higher (cheongseong)",
-      "sourceId": "sejong-1454"
+      "roleZh": "朝鮮律字譜：加氵表高一八度（清聲）",
+      "roleEn": "Korean Yuljabo: 氵 radical marks one octave higher (cheongseong)",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-qing-tai",
@@ -948,9 +960,9 @@
       "ids": "⿰氵太",
       "reading": "cheong-tae (청태)",
       "pitch": "清太簇 (+1 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：高一八度太簇",
-      "roleEn": "Korean Yuljabo/Jeongganbo: upper-octave Taicu",
-      "sourceId": "sejong-1454"
+      "roleZh": "朝鮮律字譜：高一八度太簇",
+      "roleEn": "Korean Yuljabo: upper-octave Taicu",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-bei-huang",
@@ -960,9 +972,9 @@
       "ids": "⿰亻黃",
       "reading": "tak-hwang (탁황)",
       "pitch": "倍黃鐘 (−1 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：加亻表低一八度（倍聲／濁聲）",
-      "roleEn": "Korean Yuljabo/Jeongganbo: 亻 radical marks one octave lower (takseong)",
-      "sourceId": "sejong-1454"
+      "roleZh": "近代朝鮮律字譜：加亻表低一八度（倍聲／濁聲，20世紀擴展記法）",
+      "roleEn": "Modern Korean Yuljabo (20th c. expansion): 亻 radical marks one octave lower (takseong)",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-xiabei-huang",
@@ -972,9 +984,9 @@
       "ids": "⿰彳黃",
       "reading": "baetak-hwang (배탁황)",
       "pitch": "下倍黃鐘 (−2 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：加彳表低兩八度（下倍聲）",
-      "roleEn": "Korean Yuljabo/Jeongganbo: 彳 radical marks two octaves lower (baetakseong)",
-      "sourceId": "sejong-1454"
+      "roleZh": "近代朝鮮律字譜：加彳表低兩八度（下倍聲，20世紀擴展記法）",
+      "roleEn": "Modern Korean Yuljabo (20th c. expansion): 彳 radical marks two octaves lower (baetakseong)",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-xiabei-da",
@@ -984,9 +996,9 @@
       "ids": "⿰彳大",
       "reading": "baetak-dae (배탁대)",
       "pitch": "下倍大呂 (−2 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：低兩八度大呂",
-      "roleEn": "Korean Yuljabo/Jeongganbo: two octaves below Dalü",
-      "sourceId": "sejong-1454"
+      "roleZh": "近代朝鮮律字譜：低兩八度大呂",
+      "roleEn": "Modern Korean Yuljabo: two octaves below Dalü",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-xiabei-tai",
@@ -996,9 +1008,9 @@
       "ids": "⿰彳太",
       "reading": "baetak-tae (배탁태)",
       "pitch": "下倍太簇 (−2 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：低兩八度太簇",
-      "roleEn": "Korean Yuljabo/Jeongganbo: two octaves below Taicu",
-      "sourceId": "sejong-1454"
+      "roleZh": "近代朝鮮律字譜：低兩八度太簇",
+      "roleEn": "Modern Korean Yuljabo: two octaves below Taicu",
+      "sourceId": "gugak-yuljabo"
     },
     {
       "id": "ll-yj-xiabei-lin",
@@ -1008,9 +1020,9 @@
       "ids": "⿰彳林",
       "reading": "baetak-im (배탁임)",
       "pitch": "下倍林鐘 (−2 oct)",
-      "roleZh": "朝鮮律字譜・井間譜：低兩八度林鐘",
-      "roleEn": "Korean Yuljabo/Jeongganbo: two octaves below Linzhong",
-      "sourceId": "sejong-1454"
+      "roleZh": "近代朝鮮律字譜：低兩八度林鐘",
+      "roleEn": "Modern Korean Yuljabo: two octaves below Linzhong",
+      "sourceId": "gugak-yuljabo"
     },
 
     {
@@ -1019,9 +1031,9 @@
       "subsystem": "sho",
       "char": "千",
       "reading": "sen (せん)",
-      "pitch": "F♯5 (盤渉・鳧鐘)",
-      "roleZh": "雅楽・笙十七管譜字（一竹・合竹名）",
-      "roleEn": "Gagaku shō pipe (of 17 pipes); names both single pipe and aitake chord",
+      "pitch": "F♯6 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字（一竹・合竹名）",
+      "roleEn": "Gagaku shō pipe (F♯6, Shimomu); names both single pipe and aitake chord",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1030,9 +1042,9 @@
       "subsystem": "sho",
       "char": "十",
       "reading": "jū (じゅう)",
-      "pitch": "G5 (神仙)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G5)",
+      "pitch": "G5 (双調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G5, Sōjō)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1041,9 +1053,9 @@
       "subsystem": "sho",
       "char": "下",
       "reading": "ge (げ)",
-      "pitch": "F♯4 (下無)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (F♯4)",
+      "pitch": "F♯5 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (F♯5, Shimomu)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1053,8 +1065,8 @@
       "char": "乙",
       "reading": "otsu (おつ)",
       "pitch": "E5 (平調)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E5)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E5, Hyōjō)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1063,9 +1075,9 @@
       "subsystem": "sho",
       "char": "工",
       "reading": "ku (く)",
-      "pitch": "C♯5 (鸞鏡)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C♯5)",
+      "pitch": "C♯5 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯5, Kamimu)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1074,9 +1086,9 @@
       "subsystem": "sho",
       "char": "美",
       "reading": "bi (び)",
-      "pitch": "G♯5 (上無)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G♯5)",
+      "pitch": "G♯5 (鳧鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G♯5, Fushō)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1086,8 +1098,8 @@
       "char": "一",
       "reading": "ichi (いち)",
       "pitch": "B4 (盤渉)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B4)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B4, Banshiki)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1096,9 +1108,9 @@
       "subsystem": "sho",
       "char": "八",
       "reading": "hachi (はち)",
-      "pitch": "E6 (高平調)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E6)",
+      "pitch": "E6 (平調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E6, Hyōjō)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1108,7 +1120,7 @@
       "char": "也",
       "reading": "ya (や)",
       "pitch": "無簧管",
-      "roleZh": "雅楽・笙十七管の無音管（装飾・音響均衡用）",
+      "roleZh": "日本雅樂笙十七管無音管（無簧，結構與聲學平衡用）",
       "roleEn": "Gagaku shō silent pipe (no reed; structural/acoustic balance)",
       "sourceId": "meiji-gagaku"
     },
@@ -1118,9 +1130,9 @@
       "subsystem": "sho",
       "char": "言",
       "reading": "gon (ごん)",
-      "pitch": "C5 (神仙)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C5)",
+      "pitch": "C♯6 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯6, Kamimu)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1129,9 +1141,9 @@
       "subsystem": "sho",
       "char": "七",
       "reading": "shichi (しち)",
-      "pitch": "B5 (高盤渉)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B5)",
+      "pitch": "B5 (盤渉)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B5, Banshiki)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1140,9 +1152,9 @@
       "subsystem": "sho",
       "char": "行",
       "reading": "gyō (ぎょう)",
-      "pitch": "A4 (黄鐘)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A4)",
+      "pitch": "A5 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A5, Ōshiki)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1151,9 +1163,9 @@
       "subsystem": "sho",
       "char": "上",
       "reading": "jō (じょう)",
-      "pitch": "D5 (壱越)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (D5)",
+      "pitch": "D6 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (D6, Ichikotsu)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1163,9 +1175,9 @@
       "char": "凢",
       "variants": ["凡"],
       "reading": "bō (ぼう)",
-      "pitch": "D6 (高壱越)",
-      "roleZh": "雅楽・笙十七管譜字（「凡」異体「凢」を用いる）",
-      "roleEn": "Gagaku shō pipe (D6; traditionally written 凢, variant of 凡)",
+      "pitch": "D5 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字（傳統以「凡」之異體「凢」書寫）",
+      "roleEn": "Gagaku shō pipe (D5, Ichikotsu; traditionally written 凢, variant of 凡)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1174,9 +1186,9 @@
       "subsystem": "sho",
       "char": "乞",
       "reading": "kotsu (こつ)",
-      "pitch": "A5 (高黄鐘)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A5)",
+      "pitch": "A4 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A4, Ōshiki)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1186,7 +1198,7 @@
       "char": "毛",
       "reading": "mō (もう)",
       "pitch": "無簧管",
-      "roleZh": "雅楽・笙十七管の無音管（也と対をなす）",
+      "roleZh": "日本雅樂笙十七管無音管（與「也」成對）",
       "roleEn": "Gagaku shō silent pipe (no reed; paired with 也)",
       "sourceId": "meiji-gagaku"
     },
@@ -1196,9 +1208,9 @@
       "subsystem": "sho",
       "char": "比",
       "reading": "hi (ひ)",
-      "pitch": "C6 (高神仙)",
-      "roleZh": "雅楽・笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C6)",
+      "pitch": "C6 (神仙)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C6, Shinsen)",
       "sourceId": "meiji-gagaku"
     },
     {
@@ -1208,9 +1220,9 @@
       "char": "六",
       "reading": "roku (ろく)",
       "pitch": "第一孔",
-      "roleZh": "雅楽・龍笛指孔譜字（六・中・夕・上・五・丁・干）",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第一指孔）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (1st hole)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-ryu-chu",
@@ -1219,20 +1231,20 @@
       "char": "中",
       "reading": "chū (ちゅう)",
       "pitch": "第二孔",
-      "roleZh": "雅楽・龍笛指孔譜字",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第二指孔）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (2nd hole)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-ryu-seki",
       "system": "hogaku",
       "subsystem": "ryuteki",
       "char": "夕",
-      "reading": "seki (せき)",
+      "reading": "shaku (しゃく)",
       "pitch": "第三孔",
-      "roleZh": "雅楽・龍笛指孔譜字",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第三指孔，讀作しゃく）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (3rd hole, read shaku)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-ryu-jo",
@@ -1241,9 +1253,9 @@
       "char": "上",
       "reading": "jō (じょう)",
       "pitch": "第四孔",
-      "roleZh": "雅楽・龍笛指孔譜字",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第四指孔）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (4th hole)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-ryu-go",
@@ -1252,31 +1264,43 @@
       "char": "五",
       "reading": "go (ご)",
       "pitch": "第五孔",
-      "roleZh": "雅楽・龍笛指孔譜字",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-ryu-tei",
-      "system": "hogaku",
-      "subsystem": "ryuteki",
-      "char": "丁",
-      "reading": "tei (てい)",
-      "pitch": "第六孔",
-      "roleZh": "雅楽・龍笛指孔譜字",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第五指孔）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (5th hole)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-ryu-kan",
       "system": "hogaku",
       "subsystem": "ryuteki",
       "char": "干",
+      "variants": ["〒"],
       "reading": "kan (かん)",
+      "pitch": "第六孔",
+      "roleZh": "日本雅樂龍笛指孔譜字（第六指孔，譜面常作〒）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (6th hole; conventionally written 〒)",
+      "sourceId": "kobe-ryuteki"
+    },
+    {
+      "id": "hg-ryu-ji",
+      "system": "hogaku",
+      "subsystem": "ryuteki",
+      "char": "ン",
+      "reading": "ji (じ)",
       "pitch": "第七孔",
-      "roleZh": "雅楽・龍笛指孔譜字（最下孔）",
-      "roleEn": "Gagaku ryūteki finger-hole notation sign (lowest hole)",
-      "sourceId": "meiji-gagaku"
+      "roleZh": "日本雅樂龍笛指孔譜字（第七指孔，最下孔）",
+      "roleEn": "Gagaku ryūteki finger-hole sign (7th / lowest hole)",
+      "sourceId": "kobe-ryuteki"
+    },
+    {
+      "id": "hg-ryu-ge",
+      "system": "hogaku",
+      "subsystem": "ryuteki",
+      "char": "丁",
+      "reading": "ge (げ)",
+      "pitch": "運指譜字",
+      "roleZh": "日本雅樂龍笛譜字（讀作げ，表特定運指音位）",
+      "roleEn": "Gagaku ryūteki fingering sign (read ge)",
+      "sourceId": "kobe-ryuteki"
     },
     {
       "id": "hg-hichi-zetsu",
@@ -1285,7 +1309,7 @@
       "char": "舌",
       "reading": "zetsu (ぜつ)",
       "pitch": "全閉（筒音）",
-      "roleZh": "雅楽・篳篥譜字：全孔閉塞の最低音（表孔は丁・一・四・六・凡・工・五、裏孔は上・ム）",
+      "roleZh": "日本雅樂篳篥譜字：全孔閉塞最低音（表孔為丁・一・四・六・凡・工・五，裏孔為上・ム）",
       "roleEn": "Gagaku hichiriki lowest note (all holes closed); front holes use 丁一四六凡工五, back holes 上・ム",
       "sourceId": "meiji-gagaku"
     },
@@ -1296,7 +1320,7 @@
       "char": "斗",
       "reading": "to (と)",
       "pitch": "第十一絃",
-      "roleZh": "箏（十三絃）譜字：一〜十に続く第十一絃",
+      "roleZh": "日本箏（十三絃）譜字：一至十之後第十一絃",
       "roleEn": "13-string koto notation: 11th string (following 一 through 十)",
       "sourceId": "koto-shakuhachi"
     },
@@ -1308,7 +1332,7 @@
       "variants": ["爲"],
       "reading": "i (い)",
       "pitch": "第十二絃",
-      "roleZh": "箏（十三絃）譜字：第十二絃",
+      "roleZh": "日本箏（十三絃）譜字：第十二絃",
       "roleEn": "13-string koto notation: 12th string",
       "sourceId": "koto-shakuhachi"
     },
@@ -1319,7 +1343,7 @@
       "char": "巾",
       "reading": "kin (きん)",
       "pitch": "第十三絃",
-      "roleZh": "箏（十三絃）譜字：第十三絃（最高音絃）",
+      "roleZh": "日本箏（十三絃）譜字：第十三絃（最高音絃）",
       "roleEn": "13-string koto notation: 13th (highest) string",
       "sourceId": "koto-shakuhachi"
     },
@@ -1331,7 +1355,7 @@
       "variants": ["ロ"],
       "reading": "ro (ロ)",
       "pitch": "D4 (全閉)",
-      "roleZh": "尺八（琴古流・都山流）基本五音：ロの字源漢字",
+      "roleZh": "日本尺八（琴古流・都山流）基本五音：ロ之字源漢字",
       "roleEn": "Shakuhachi (Kinko & Tozan) lowest note ロ, derived from kanji 呂",
       "sourceId": "koto-shakuhachi"
     },
@@ -1343,7 +1367,7 @@
       "variants": ["ツ"],
       "reading": "tsu (ツ)",
       "pitch": "F4 (一孔開)",
-      "roleZh": "尺八（琴古流・都山流）基本五音：ツの字源漢字",
+      "roleZh": "日本尺八（琴古流・都山流）基本五音：ツ之字源漢字",
       "roleEn": "Shakuhachi (Kinko & Tozan) note ツ, derived from kanji 筒",
       "sourceId": "koto-shakuhachi"
     },
@@ -1355,7 +1379,7 @@
       "variants": ["レ"],
       "reading": "re (レ)",
       "pitch": "G4 (二孔開)",
-      "roleZh": "尺八（琴古流・都山流）基本五音：レの字源漢字",
+      "roleZh": "日本尺八（琴古流・都山流）基本五音：レ之字源漢字",
       "roleEn": "Shakuhachi (Kinko & Tozan) note レ, derived from kanji 礼",
       "sourceId": "koto-shakuhachi"
     },
@@ -1367,7 +1391,7 @@
       "variants": ["チ"],
       "reading": "chi (チ)",
       "pitch": "A4 (三孔開)",
-      "roleZh": "尺八（琴古流・都山流）基本五音：チの字源漢字",
+      "roleZh": "日本尺八（琴古流・都山流）基本五音：チ之字源漢字",
       "roleEn": "Shakuhachi (Kinko & Tozan) note チ, derived from kanji 智",
       "sourceId": "koto-shakuhachi"
     },
@@ -1379,7 +1403,7 @@
       "variants": ["リ", "破", "ハ"],
       "reading": "ri (リ) / ha (ハ)",
       "pitch": "C5 (四孔開)",
-      "roleZh": "尺八基本五音：琴古流はリ（利）、都山流はハ（破）を用いる",
+      "roleZh": "日本尺八基本五音：琴古流作リ（利），都山流作ハ（破）",
       "roleEn": "Shakuhachi 5th basic note: Kinko-ryū uses リ (利), Tozan-ryū uses ハ (破)",
       "sourceId": "koto-shakuhachi"
     }

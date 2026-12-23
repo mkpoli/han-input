@@ -25,7 +25,7 @@
   let tabRefs = {}
 
   const query = $derived(route.page === 'music' ? route.q : '')
-  const isEnglish = $derived(i18n.locale === 'en')
+  const useZhRole = $derived(i18n.locale === 'zh-Hant' || i18n.locale === 'zh-Hans')
 
   const subsystems = $derived(
     /** @type {readonly string[]} */ (activeSystem === 'all' ? [] : MUSIC_SUBSYSTEMS[activeSystem]),
@@ -171,13 +171,33 @@
             {@const src = sourcesById.get(entry.sourceId)}
             {@const lang = systemLang(entry.system)}
             <tr
-              class:selected={route.c === entry.char}
-              onclick={() => open(entry.char)}
+              class:selected={!!entry.char && route.c === entry.char}
+              class:clickable={!!entry.char}
+              onclick={() => { if (entry.char) open(entry.char) }}
             >
               <th scope="row">
                 <div class="char-cell">
-                  <span class="glyph-main" {lang}>{entry.char}</span>
-                  <span class="cp ui-mono">{codePointHex(entry.char)}</span>
+                  {#if entry.char}
+                    <button
+                      type="button"
+                      class="glyph-btn"
+                      {lang}
+                      onclick={e => { e.stopPropagation(); if (entry.char) open(entry.char) }}
+                    >
+                      <span class="glyph-main">{entry.char}</span>
+                      <span class="cp ui-mono">{codePointHex(entry.char)}</span>
+                    </button>
+                  {:else if entry.ids}
+                    <a
+                      class="ids-main"
+                      href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={t('music.idsLabel')}
+                      onclick={e => e.stopPropagation()}
+                    >{entry.ids}</a>
+                    <span class="unencoded-tag">{t('music.unencoded')}</span>
+                  {/if}
                   {#if entry.variants?.length}
                     <div class="variant-row">
                       {#each entry.variants as v (v)}
@@ -190,7 +210,19 @@
                       {/each}
                     </div>
                   {/if}
-                  {#if entry.ids}
+                  {#if entry.components?.length}
+                    <div class="variant-row">
+                      {#each entry.components as comp (comp)}
+                        <button
+                          type="button"
+                          class="var-chip"
+                          {lang}
+                          onclick={e => { e.stopPropagation(); open(comp) }}
+                        >{comp}</button>
+                      {/each}
+                    </div>
+                  {/if}
+                  {#if entry.char && entry.ids}
                     <a
                       class="ids-chip"
                       href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
@@ -210,8 +242,8 @@
                 <span class="pitch-val">{entry.pitch}</span>
                 <span class="reading-val">{entry.reading}</span>
               </td>
-              <td class="role-cell" lang={isEnglish ? 'en' : lang}>
-                {isEnglish ? entry.roleEn : entry.roleZh}
+              <td class="role-cell" lang={useZhRole ? 'zh-Hant' : 'en'}>
+                {useZhRole ? entry.roleZh : entry.roleEn}
               </td>
               <td class="source-cell">
                 {#if src}
@@ -386,7 +418,7 @@
     border-bottom: 1px solid var(--ui-color-border);
     white-space: nowrap;
   }
-  tbody tr {
+  tbody tr.clickable {
     cursor: pointer;
   }
   tbody tr:hover td,
@@ -420,11 +452,45 @@
     gap: 4px;
     justify-items: start;
   }
+  .glyph-btn {
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .glyph-btn:hover .glyph-main {
+    color: var(--ui-color-accent);
+  }
+  .glyph-btn:focus-visible {
+    outline: 2px solid var(--ui-color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
   .glyph-main {
     font-family: var(--ui-font-script);
     font-size: 2rem;
     line-height: 1.1;
     color: var(--ui-color-ink);
+  }
+  .ids-main {
+    font-family: var(--ui-font-script);
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: var(--ui-color-accent);
+    text-decoration: none;
+  }
+  .ids-main:hover {
+    text-decoration: underline;
+  }
+  .unencoded-tag {
+    font-size: 0.64rem;
+    color: var(--ui-color-ink-muted);
   }
   .cp {
     font-size: 0.66rem;

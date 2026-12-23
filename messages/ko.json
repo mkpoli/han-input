@@ -1195,5 +1195,6 @@
   "music.subsystem.ryuteki": "아악·용적",
   "music.subsystem.hichiriki": "아악·필률",
   "music.subsystem.koto": "쟁 13현",
-  "music.subsystem.shakuhachi": "척팔"
+  "music.subsystem.shakuhachi": "척팔",
+  "music.unencoded": "미부호화 합성자"
 }

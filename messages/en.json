@@ -1195,5 +1195,6 @@
   "music.subsystem.ryuteki": "Ryūteki",
   "music.subsystem.hichiriki": "Hichiriki",
   "music.subsystem.koto": "Koto",
-  "music.subsystem.shakuhachi": "Shakuhachi"
+  "music.subsystem.shakuhachi": "Shakuhachi",
+  "music.unencoded": "Unencoded compound"
 }

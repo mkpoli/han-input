@@ -26,7 +26,7 @@ describe('music notation dataset', () => {
         `invalid subsystem ${entry.subsystem} for ${entry.system}`,
       ).toBe(true)
       expect(sources.has(entry.sourceId), `unknown source ${entry.sourceId}`).toBe(true)
-      expect([...entry.char].length).toBeGreaterThanOrEqual(1)
+      expect(Boolean(entry.char || entry.ids), `missing char and ids on ${entry.id}`).toBe(true)
       expect(entry.reading.length).toBeGreaterThan(0)
       expect(entry.pitch.length).toBeGreaterThan(0)
       expect(entry.roleZh.length).toBeGreaterThan(0)
@@ -49,6 +49,17 @@ describe('music notation dataset', () => {
     expect(codePointHex('潢')).toBe('U+6F62')
     expect(codePointHex('㣴')).toBe('U+38F4')
     expect(codePointHex('凢')).toBe('U+51E2')
+    expect(codePointHex('')).toBe('')
+  })
+
+  test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
+    const sen = dataset.entries.find(e => e.id === 'hg-sho-sen')
+    expect(sen?.pitch).toContain('F♯6')
+    const seki = dataset.entries.find(e => e.id === 'hg-ryu-seki')
+    expect(seki?.reading).toContain('shaku')
+    const cmp = dataset.entries.find(e => e.id === 'jz-cmp-sangou7')
+    expect(cmp?.char).toBeUndefined()
+    expect(cmp?.ids).toBe('⿳艹勹七')
   })
 
   test('filters by system, subsystem, character, reading, and code point', () => {

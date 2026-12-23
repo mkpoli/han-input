@@ -18,8 +18,9 @@
  *   id: string,
  *   system: MusicSystem,
  *   subsystem: string,
- *   char: string,
+ *   char?: string,
  *   variants?: string[],
+ *   components?: string[],
  *   ids?: string,
  *   reading: string,
  *   pitch: string,
@@ -48,8 +49,9 @@ export const MUSIC_SUBSYSTEMS = {
   hogaku: ['sho', 'ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
 }
 
-/** Format the code point(s) of a glyph string as `U+XXXX`. @param {string} glyph */
+/** Format the code point(s) of a glyph string as `U+XXXX`. @param {string} [glyph] */
 export function codePointHex(glyph) {
+  if (!glyph) return ''
   return [...glyph]
     .map(ch => 'U+' + (ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0'))
     .join(' ')
@@ -88,9 +90,10 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
     if (subsystem !== 'all' && entry.subsystem !== subsystem) return false
     if (!needle) return true
     const haystack = [
-      entry.char,
+      entry.char ?? '',
       codePointHex(entry.char),
       ...(entry.variants ?? []),
+      ...(entry.components ?? []),
       entry.ids ?? '',
       entry.reading,
       entry.pitch,
