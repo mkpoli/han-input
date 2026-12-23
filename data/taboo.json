@@ -294,7 +294,8 @@
     {
       "id": "song-lang-moe",
       "char": "朗",
-      "tabooForm": "",
+      "tabooForm": "𰰔",
+      "ids": "⿰⺆良",
       "evidence": "inferred",
       "dynasty": "song",
       "ruler": "宋始祖趙玄朗",
