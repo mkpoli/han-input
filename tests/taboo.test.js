@@ -27,7 +27,18 @@ const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json')
 describe('taboo-character reference dataset and helpers', () => {
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
-    expect(zhang.map(e => e.char).join('')).toBe('玄玄湚苧宁紵貯佇強')
+    const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
+    expect(chars('qing')).toBe('玄玄湚苧宁紵貯佇強')
+    expect(chars('liu-song')).toBe('準騧')
+    expect(chars('five-dynasties')).toBe('成城戊夫')
+    expect(chars('song')).toBe('敦泓紭驚勾溝朓㬎叡眘佶佶')
+    expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
+    expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
+    // A form that cannot be described by an IDS is shown by its printed image
+    for (const e of zhang) {
+      if (!e.tabooForm && !e.ids) expect(e.witnessImg).toBeTruthy()
+      if (e.witnessImg) expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+    }
     for (const e of zhang) expect(e.citation).toContain('《歷代諱字譜》')
     // Huang 2024, table 1.5–1.6 marks these as errors in the register
     for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
@@ -301,7 +312,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => e.citation.includes('表3-1，《開成石經》'))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).length).toBeGreaterThanOrEqual(70)
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
     const byForm = entriesByTabooForm(DATA.entries)
