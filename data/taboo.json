@@ -45,9 +45,9 @@
     },
     {
       "id": "irg-n3010r",
-      "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026）；Unicode IRG「Taboo Ideographs」",
-      "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026); Unicode IRG Taboo Ideographs",
-      "url": "https://unicode.org/irg/misc.html#Taboo"
+      "title": "Roy Wang（王睿安）《IRG N3010R: Evidence for Taboo Ideographs》（2026-12-18）；Unicode IRG「Taboo Ideographs」",
+      "titleEn": "Roy Wang, IRG N3010R: Evidence for Taboo Ideographs (2026-12-18); Unicode IRG Taboo Ideographs",
+      "url": "https://unicode.org/irg/docs/n3010r-EvidenceTabooIdeographs.pdf"
     }
   ],
   "entries": [
@@ -92,7 +92,7 @@
       "omissionEn": "Omits the final right vertical stroke (丨), encoded as 𱦎 (U+3198E)",
       "related": [],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》水部（早大本 22a）：「廟諱闕右畫。」亦見《開成石經》、孟蜀石經、IRG N3010R #21。"
+      "citation": "唐玄度《新加九經字樣》水部（早大本 22a）：「廟諱闕右畫。」亦見《開成石經》、孟蜀石經；IRG N3010R #21 引《敦煌文獻避諱研究》p. 136 著錄「𱦎」（U+3198E）。"
     },
     {
       "id": "tang-shi",
@@ -108,7 +108,7 @@
       "omissionEn": "Omits inner stroke to write 卋 (U+534B) or final stroke as 𠃒 (U+200D2)",
       "related": ["葉", "泄", "枻"],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》、IRG N3010R #3。"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。"
     },
     {
       "id": "tang-min",
@@ -150,7 +150,7 @@
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𬺣 (U+2CEA3)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #16（2026）：唐睿宗李旦諱，「旦」缺末筆作「𬺣」（U+2CEA3）。"
+      "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺末筆作「𬺣」（U+2CEA3）。"
     },
     {
       "id": "tang-heng",
@@ -164,7 +164,7 @@
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Song Emperor Zhenzong",
       "related": ["恆"],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #6（2026）：唐穆宗李恒、宋真宗趙恒並諱「恒」，缺末筆作「𢘆」（U+22606）。"
+      "citation": "IRG N3010R #6（2026）引《敦煌文獻避諱研究》p. 136：唐穆宗李恒、宋真宗趙恒並諱「恒」，缺末筆作「𢘆」（U+22606）。"
     },
     {
       "id": "song-xuan",
@@ -234,7 +234,7 @@
       "omissionEn": "Omits the final dot stroke (丶) of 厶, encoded as 𢎞 (U+2239E)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 著錄缺筆形「𢎞」（U+2239E）。"
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𢎞」（U+2239E）。"
     },
     {
       "id": "song-yin-xuanzu",
@@ -262,7 +262,7 @@
       "omissionEn": "Omits the final stroke as 𭅖 (U+2D156), or omits the first horizontal stroke",
       "related": ["筐", "眶"],
       "sourceId": "bian-2015",
-      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 著錄缺末筆形「𭅖」（U+2D156）。"
+      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。"
     },
     {
       "id": "song-yin",
@@ -276,7 +276,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D); shared with Qing Yongzheng Emperor",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）；IRG N3010R #14 著錄缺末筆形「𦙍」（U+2664D）。"
+      "citation": "卞仁海《中國避諱學史》（2017）；IRG N3010R #14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
     },
     {
       "id": "song-jiong",
@@ -332,7 +332,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𭾛 (U+2DF9B)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #18（2026）：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
+      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
     },
     {
       "id": "song-shu",
@@ -360,7 +360,7 @@
       "omissionEn": "Omits the final dot stroke, encoded as 𭚠 (U+2D6A0)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #17（2026）：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
+      "citation": "IRG N3010R #17（2026）引《論衡校釋》p. 1298：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
     },
     {
       "id": "song-xu",
@@ -528,7 +528,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𤍞 (U+2435E)",
       "related": ["爗"],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 著錄「𤍞」（U+2435E）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #9 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𤍞」（U+2435E）。"
     },
     {
       "id": "qing-yin",
@@ -543,7 +543,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13–#14 著錄「𦙌」（U+2664C）、「𦙍」（U+2664D）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字匯典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
     },
     {
       "id": "qing-zhen",
@@ -557,7 +557,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𥛄 (U+256C4)",
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #12 著錄「𥛄」（U+256C4）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #12 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𥛄」（U+256C4）。"
     },
     {
       "id": "qing-hong",
@@ -628,7 +628,7 @@
       "omissionEn": "Omits the final stroke, encoded as 𣅐 (U+23150)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #8（2026）：清宣宗旻寧諱，「旻」缺筆作「𣅐」（U+23150）。"
+      "citation": "IRG N3010R #8（2026）引《清代避諱研究：e考據的學術實踐》p. 465：清宣宗旻寧諱，「旻」缺筆作「𣅐」（U+23150）。"
     },
     {
       "id": "qing-ning",
@@ -643,7 +643,7 @@
       "omissionEn": "Stroke-omitted forms 𡩬 (U+21A6C), 寜 (U+5BDC), 寕 (U+5BD5), and 寍 (U+5BCD)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；Unicode IRG N3010R #4 著錄「𡩬」（U+21A6C）。"
+      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。"
     },
     {
       "id": "qing-ning-sub",
@@ -713,7 +713,7 @@
       "omissionEn": "Omits the bottom horizontal stroke, encoded as 𠀉 (U+20009)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #2（2026）；宋金刻本避孔子諱缺末筆作「𠀉」（U+20009）。"
+      "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。"
     },
     {
       "id": "sage-dan",
@@ -783,7 +783,7 @@
       "omissionEn": "Omits the final dot stroke, encoded as 㱐 (U+3C50)",
       "related": [],
       "sourceId": "irg-n3010r",
-      "citation": "Unicode IRG Taboo Ideographs / IRG N3010R #1（2026）：高麗惠宗王武諱，「武」缺末筆作「㱐」（U+3C50）。"
+      "citation": "IRG N3010R #1（2026）引《順菴集》卷十二 p. 34：高麗惠宗王武諱，「武」缺末筆作「㱐」（U+3C50）。"
     },
     {
       "id": "goryeo-yao",
