@@ -100,11 +100,14 @@ describe('music notation dataset', () => {
     expect(filterMusicEntries(dataset.entries, { system: 'wuyin' })).toHaveLength(16)
   })
 
-  test('records the twelve Yuljabo signs of each upper octave in pitch order', () => {
-    const upper = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'yuljabo' })
-    const octave = (/** @type {string} */ mark) => upper.filter(e => e.pitch.endsWith(mark)).map(e => e.char).join('')
+  test('records the Yuljabo signs of each octave in pitch order', () => {
+    const octaves = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'yuljabo' })
+    const octave = (/** @type {string} */ mark) => octaves.filter(e => e.pitch.endsWith(mark)).map(e => e.char).join('')
     expect(octave('(+1 oct)')).toBe('潢汏汰浹㴌㳞㶋淋洟湳潕㶐')
     expect(octave('(+2 oct)')).toBe('㶂𣴘㳲㴺㵈㴢㶙㵉㴣㵜㶃㶝')
+    expect(octave('(−1 oct)')).toBe('僙㐲㑀俠㑬㑖𠐭㑣侇㑲㒇㒣')
+    // The IDS corpus has no character for ⿰彳夾, so 下倍夾鐘 is absent.
+    expect(octave('(−2 oct)')).toBe('㣴㣕㣖㣨㣡㣸㣩𢓡㣮㣳㣹')
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
