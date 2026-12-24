@@ -125,6 +125,7 @@ describe('partRun', () => {
     expect(run('竹口口口人小丶')).toBe('竹口口口人小丶')
     expect(run('竹 口口口 人 小 丶')).toBe('竹口口口人小丶')
     expect(run('𥫗品人⺗')).toBe('𥫗品人⺗')
+    expect(run('木㇒')).toBe('木㇒')
   })
   test('leaves one part, a description and any other clue alone', () => {
     for (const query of ['竹', '⿰氵青', '竹 12畫', '竹 river', 'か竹', '']) expect(run(query)).toBeNull()

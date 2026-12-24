@@ -289,7 +289,6 @@ const RUN_PARTS = 16
  * @param {Clue[]} clues @returns {string | null}
  */
 export function partRun(clues) {
-  if (!clues.length || !clues.every(clue => clue.kind === 'text' || clue.kind === 'part')) return null
   const parts = clues.flatMap(clue => [...clue.text])
   return parts.length >= 2 && parts.length <= RUN_PARTS && parts.every(isPart) ? parts.join('') : null
 }
