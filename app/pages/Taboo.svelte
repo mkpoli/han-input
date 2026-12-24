@@ -25,11 +25,14 @@
     idsForForm,
     relatedChars,
     sharedFormPeers,
+    sortTabooEntries,
+    sortTabooSources,
     unencodedIds,
     witnessIds,
   } from '../../src/taboo.js'
 
   const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
+  const sources = sortTabooSources(dataset.sources)
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const room = pageRoom()
 
@@ -47,7 +50,7 @@
       const orig = map.get(key)
       map.set(key, applyTabooRevision(orig, key, head.data))
     }
-    return [...map.values()]
+    return sortTabooEntries([...map.values()])
   })
 
   const categoryCounts = $derived(countByCategory(entries))
@@ -173,7 +176,7 @@
         <tr>
           <th scope="col">{t('taboo.col.char')}</th>
           <th scope="col">{t('taboo.col.form')}</th>
-          <th scope="col">{t('taboo.col.ruler')}</th>
+          <th scope="col" aria-sort="ascending" title={t('taboo.order')}>{t('taboo.col.ruler')} <span aria-hidden="true">↑</span></th>
           <th scope="col">{t('taboo.col.omission')}</th>
           <th scope="col">{t('taboo.col.source')}</th>
         </tr>
@@ -374,12 +377,12 @@
             <th scope="col">{t('taboo.srcCol.author')}</th>
             <th scope="col">{t('taboo.srcCol.work')}</th>
             <th scope="col">{t('taboo.srcCol.edition')}</th>
-            <th scope="col">{t('taboo.srcCol.year')}</th>
+            <th scope="col" aria-sort="ascending" title={t('taboo.srcOrder')}>{t('taboo.srcCol.year')} <span aria-hidden="true">↑</span></th>
             <th scope="col">{t('taboo.srcCol.link')}</th>
           </tr>
         </thead>
         <tbody>
-          {#each dataset.sources as src (src.id)}
+          {#each sources as src (src.id)}
             {@const creator = isEnglish
               ? [src.authorEn ?? src.author, src.dynastyEn ? `(${src.dynastyEn})` : ''].filter(Boolean).join(' ')
               : [src.dynasty, src.author].filter(Boolean).join('・')}

@@ -766,6 +766,8 @@
   "taboo.idsLabel": "IDS（㇯減画など）",
   "taboo.wordingLabel": "拆字の表記",
   "taboo.relatedLabel": "この字に連なって避ける字",
+  "taboo.order": "王朝・世代・避けた字の順",
+  "taboo.srcOrder": "成立年順、年代未詳は末尾",
   "taboo.witnessAlt": "原刻書影",
   "taboo.unencoded": "未符号化",
   "taboo.unrecorded": "字形未詳",

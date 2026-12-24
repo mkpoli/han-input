@@ -21,6 +21,8 @@ import {
   isTabooGlyph,
   relatedChars,
   sharedFormPeers,
+  sortTabooEntries,
+  sortTabooSources,
   unencodedIds,
   witnessIds,
 } from '../src/taboo.js'
@@ -57,6 +59,31 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(cleanTabooChange([{ to: '氏' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', at: 'somewhere' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', to: '一' }])).toBeNull()
+  })
+
+  test('orders entries by tradition, ruler and character avoided', () => {
+    const sorted = sortTabooEntries(DATA.entries)
+    expect(sorted).toHaveLength(DATA.entries.length)
+    const dynasties = sorted.map(e => TABOO_DYNASTIES.indexOf(e.dynasty))
+    expect(dynasties).toEqual([...dynasties].sort((a, b) => a - b))
+    const taizong = sorted.filter(e => e.ruler.startsWith('唐太宗')).map(e => e.avoids ?? e.char)
+    expect(taizong.join('').replace(/(.)\1+/gu, '$1')).toBe('世民')
+    const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
+    expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
+    expect(sorted.filter(e => e.ruler.startsWith('宋英宗')).map(e => e.char).join('')).toBe('曙戍樹署署豎')
+    expect(sorted.filter(e => e.dynasty === 'japan-edo').map(e => e.char).join('')).toBe('遐智英兼')
+    // The order holds whatever order the entries come in.
+    const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
+    const naming = DATA.entries.filter(e => entryCategory(e) === 'naming' && !['jin', 'liu-song'].includes(e.dynasty))
+    const byName = rulers(sortTabooEntries(naming)).filter(r => !/昚|眘|福時|洪任/u.test(r))
+    expect(rulers(sortTabooEntries([...naming].reverse())).filter(r => !/昚|眘|福時|洪任/u.test(r))).toEqual(byName)
+  })
+
+  test('orders sources by year with undated ones last', () => {
+    const years = sortTabooSources(DATA.sources).map(s => parseInt(s.year ?? '0', 10))
+    const dated = years.filter(Boolean)
+    expect(years.slice(0, dated.length)).toEqual([...dated].sort((a, b) => a - b))
+    expect(years[0]).toBe(837)
   })
 
   test('derives related characters from the character each entry avoids', () => {
