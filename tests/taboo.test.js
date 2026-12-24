@@ -182,6 +182,7 @@ describe('taboo-character reference dataset and helpers', () => {
       'qing-xuan-ill',
       'qing-xuan-water',
       'qing-xuan-metal',
+      'qing-xuan-gun',
       'qing-xuan-go',
     ])
     expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu', 'tang-hu-guo'])
@@ -522,6 +523,15 @@ describe('taboo-character reference dataset and helpers', () => {
   test('records the code point of taboo forms that are encoded', () => {
     const forms = { 'qing-zhu-ramie': '苎', 'qing-zhu-zhu': '㝉', 'qing-zhu-store': '𫎓', 'qing-zhu-stand': '伫', 'song-xu-zhezong': '昫', 'sage-zheng': '徴', 'song-dun': '悙', 'song-gou-gou': '勹', 'tang-dan-liang': '𨤥', 'tang-dan-dan-mian': '𮧊', 'jurchen-jin-dan': '𮧊' }
     for (const [id, form] of Object.entries(forms)) expect(DATA.entries.find(e => e.id === id)?.tabooForm).toBe(form)
+  })
+
+  test('shows the Kangxi Dictionary headwords that omit the last dot of 玄', () => {
+    const shown = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/kangxi-1716-'))
+    expect(shown.map(e => e.char).join('')).toBe('䮄舷痃鉉鮌衒')
+    for (const e of shown) {
+      expect(e.citation).toContain('《康熙字典》')
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+    }
   })
 
   test('covers every 玄-component character on Wang 2009, p. 319', () => {
