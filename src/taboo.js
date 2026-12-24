@@ -311,7 +311,9 @@ export function applyTabooRevision(orig, id, data) {
     kind: data.rule,
     ...(change?.length ? { change } : {}),
     ...(avoids ? { avoids } : {}),
-    ...(data.omissionZh ? { omissionZh: data.omissionZh, omissionEn: data.omissionEn || data.omissionZh } : {}),
+    ...(data.omissionZh || data.omissionEn
+      ? { omissionZh: data.omissionZh || data.omissionEn, omissionEn: data.omissionEn || data.omissionZh }
+      : {}),
     related: data.related,
     sourceId: orig?.sourceId ?? '',
     citation: data.source,
@@ -411,6 +413,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||
       (entry.avoids?.includes(query.trim()) ?? false) ||
+      (entry.change?.some(step => [step.part, step.lost, step.to].some(v => v?.includes(query.trim()))) ?? false) ||
       (entry.omissionZh?.toLowerCase().includes(q) ?? false) ||
       (entry.omissionEn?.toLowerCase().includes(q) ?? false) ||
       entry.citation.toLowerCase().includes(q) ||

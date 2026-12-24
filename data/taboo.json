@@ -471,26 +471,9 @@
     {
       "id": "tang-shi",
       "char": "世",
-      "tabooForm": "卋",
+      "tabooForm": "𠃒",
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
-      "dynasty": "tang",
-      "ruler": "唐太宗李世民",
-      "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
-      "kind": "substitution",
-      "related": [
-        "葉",
-        "泄",
-        "枻"
-      ],
-      "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》。",
-      "ids": "⿱十廿"
-    },
-    {
-      "id": "tang-shi-omit",
-      "char": "世",
-      "tabooForm": "𠃒",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
@@ -500,8 +483,8 @@
         "泄",
         "枻"
       ],
-      "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #3（2026）引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。",
+      "sourceId": "jiujing-ziyang-wul",
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一𠃒，从卅而曳長之，今廟諱作𠃒。」IRG N3010R #3（2026）引《敦煌文獻避諱研究》p. 139 亦著錄「𠃒」（U+200D2）。",
       "ids": "⿻㇄十",
       "change": [
         {
@@ -509,6 +492,29 @@
           "at": "inner"
         }
       ]
+    },
+    {
+      "id": "tang-shi-middle",
+      "char": "世",
+      "tabooForm": "",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
+      "kind": "stroke-omission",
+      "related": [
+        "葉",
+        "泄",
+        "枻"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。",
+      "change": [
+        {
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "evidence": "secondary"
     },
     {
       "id": "tang-min",
@@ -4870,7 +4876,8 @@
       "change": [
         {
           "part": "絲",
-          "lost": "小小"
+          "lost": "灬",
+          "at": "lower"
         }
       ],
       "related": [],

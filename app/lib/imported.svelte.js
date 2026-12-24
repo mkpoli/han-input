@@ -27,6 +27,7 @@ export function importedRevision(id) {
         dynasty: row.dynasty,
         ruler: row.ruler,
         rulerEn: row.rulerEn,
+        ...(row.wording ? { wording: row.wording } : {}),
         rule: row.kind,
         change: row.change,
         avoids: row.avoids,

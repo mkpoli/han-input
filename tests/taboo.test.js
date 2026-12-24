@@ -70,6 +70,10 @@ describe('taboo-character reference dataset and helpers', () => {
     ])
   })
 
+  test('finds an entry by the parts its method names', () => {
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'qing', query: '火' }).map(e => e.id)).toContain('qing-yan')
+  })
+
   test('a revision without steps keeps the recorded ones while form and method stay the same', () => {
     const jing = DATA.entries.find(e => e.id === 'song-jing-mirror')
     const data = { ...jing, rule: jing.kind, source: jing.citation, change: undefined, avoids: undefined }
@@ -77,6 +81,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(applyTabooRevision(jing, jing.id, data).avoids).toBe('敬')
     expect(applyTabooRevision(jing, jing.id, { ...data, rule: 'blank' }).change).toBeUndefined()
     expect(applyTabooRevision(jing, jing.id, { ...data, change: [], avoids: '' }).avoids).toBeUndefined()
+    const english = applyTabooRevision(jing, jing.id, { ...data, omissionZh: '', omissionEn: 'On steles' })
+    expect(english.omissionZh).toBe('On steles')
   })
 
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
@@ -193,7 +199,8 @@ describe('taboo-character reference dataset and helpers', () => {
     const shi = DATA.entries.find(e => e.id === 'tang-shi')
     expect(shi).toBeDefined()
     expect(shi.char).toBe('世')
-    expect(shi.tabooForm).toBe('卋')
+    expect(shi.tabooForm).toBe('𠃒')
+    expect(shi.citation).toContain('今廟諱作𠃒')
     expect(shi.witnessImg).toBe('/taboo/jjzy-shi.webp')
   })
 
@@ -443,8 +450,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('pairs per-glyph IDS with each form and keeps distinct witness IDS separate', () => {
     const shi = DATA.entries.find(e => e.id === 'tang-shi')
-    expect(idsForForm(shi, '卋')).toBe('⿱十廿')
-    expect(idsForForm(DATA.entries.find(e => e.id === 'tang-shi-omit'), '𠃒')).toBe('⿻㇄十')
+    expect(idsForForm(shi, '𠃒')).toBe('⿻㇄十')
     expect(witnessIds(shi)).toBe('')
 
     const yin = DATA.entries.find(e => e.id === 'qing-yin')
@@ -504,7 +510,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
     // Query matches per-form IDS values
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin-first'])
-    expect(filterTabooEntries(DATA.entries, { query: '⿱十廿' }).map(e => e.id)).toEqual(['tang-shi'])
+    expect(filterTabooEntries(DATA.entries, { query: '⿻㇄十' }).map(e => e.id)).toEqual(['tang-shi'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
   })
 
