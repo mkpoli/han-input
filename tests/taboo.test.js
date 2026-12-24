@@ -44,6 +44,7 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(page).toBeGreaterThanOrEqual(222)
       expect(page).toBeLessThanOrEqual(249)
       expect(e.citation).toMatch(/引(?:P|S|散|北)\.?\d/)
+      expect(e.witnessImg).toMatch(/^\/?taboo\/dou-2013-.+\.webp$/)
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
       expect(e.ids ? e.citation.includes(e.ids) : e.omissionZh.includes('字形見書影')).toBe(true)
     }
