@@ -368,8 +368,13 @@
       "ruler": "晉景帝司馬師",
       "rulerEn": "Sima Shi (Emperor Jing of Jin)",
       "kind": "stroke-omission",
-      "omissionZh": "省右旁「帀」首橫畫作「巾」，全字寫作「帥」",
-      "omissionEn": "Omits the top horizontal stroke of the right component 帀 (yielding 巾), written as 帥",
+      "change": [
+        {
+          "part": "帀",
+          "lost": "一",
+          "at": "first"
+        }
+      ],
       "related": [],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）凡例：「避司馬師之諱，『師』字缺筆寫作『帥』。」"
@@ -383,8 +388,13 @@
       "ruler": "劉宋順帝劉準",
       "rulerEn": "Liu Zhun (Emperor Shun of Liu Song)",
       "kind": "component-omission",
-      "omissionZh": "寫作「准」；譜引漢《桐柏廟碑》已有此形",
-      "omissionEn": "Written 准; the register notes that the form already occurs on the Han Tongbai Temple stele",
+      "change": [
+        {
+          "lost": "十"
+        }
+      ],
+      "omissionZh": "「氵」又作「冫」；漢《桐柏廟碑》已有此形",
+      "omissionEn": "氵 is also written 冫; the form already occurs on the Han Tongbai Temple stele",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「準」：「宋順帝名準，諱作准，……漢桐柏廟碑已有之」"
@@ -399,8 +409,14 @@
       "ruler": "劉宋明帝劉彧",
       "rulerEn": "Liu Yu (Emperor Ming of Liu Song)",
       "kind": "component-substitution",
-      "omissionZh": "以「騧」字類「禍」，右旁改從「瓜」作「𩢍」",
-      "omissionEn": "騧 resembles 禍 (“misfortune”), so 瓜 replaces the right side: 𩢍",
+      "change": [
+        {
+          "part": "咼",
+          "to": "瓜"
+        }
+      ],
+      "omissionZh": "「騧」與「禍」形近而忌",
+      "omissionEn": "騧 was shunned for its likeness to 禍 (“misfortune”)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉14下「騧」：「宋明帝多忌諱，以騧類禍，改作𩢍」",
@@ -414,8 +430,12 @@
       "ruler": "唐太祖李虎",
       "rulerEn": "Li Hu (Emperor Taizu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆（原刻字形未編碼）；偏旁從「虎」者同例",
-      "omissionEn": "Omits the final stroke (unencoded in Unicode); applied to characters with the 虎 component",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
       "related": [
         "虓",
         "號",
@@ -438,8 +458,12 @@
       "ruler": "唐高祖李淵",
       "rulerEn": "Li Yuan (Emperor Gaozu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "闕右畫（省右旁末筆豎畫「丨」）作「𱦎」",
-      "omissionEn": "Omits the final right vertical stroke (丨), encoded as 𱦎 (U+3198E)",
+      "change": [
+        {
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "jiujing-ziyang-wul",
       "citation": "唐玄度《新加九經字樣》水部（早大本 22a）：「廟諱闕右畫。」亦見《開成石經》、孟蜀石經；IRG N3010R #21 引《敦煌文獻避諱研究》p. 136 著錄「𱦎」（U+3198E）。"
@@ -447,29 +471,50 @@
     {
       "id": "tang-shi",
       "char": "世",
-      "tabooForm": "卋",
-      "altForms": [
-        "𠃒"
-      ],
-      "formIds": {
-        "卋": "⿱十廿",
-        "𠃒": "⿻㇄十"
-      },
+      "tabooForm": "𠃒",
       "evidence": "primary",
       "witnessImg": "/taboo/jjzy-shi.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "省中豎改作「卋」，或減筆作「𠃒」（⿻㇄十）",
-      "omissionEn": "Omits inner stroke to write 卋 (U+534B) or writes reduced form 𠃒 (U+200D2, ⿻㇄十)",
       "related": [
         "葉",
         "泄",
         "枻"
       ],
       "sourceId": "jiujing-ziyang-wul",
-      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一世，從卅而曳長之，今廟諱作卋。」亦見儀鳳二年《李勣碑》；IRG N3010R #3 引《敦煌文獻避諱研究》p. 139 著錄「𠃒」（U+200D2）。"
+      "citation": "唐玄度《新加九經字樣》十部（早大本 16a）：「卅年為一𠃒，从卅而曳長之，今廟諱作𠃒。」IRG N3010R #3（2026）引《敦煌文獻避諱研究》p. 139 亦著錄「𠃒」（U+200D2）。",
+      "ids": "⿻㇄十",
+      "change": [
+        {
+          "lost": "丨一",
+          "at": "inner"
+        }
+      ]
+    },
+    {
+      "id": "tang-shi-middle",
+      "char": "世",
+      "tabooForm": "",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
+      "kind": "stroke-omission",
+      "related": [
+        "葉",
+        "泄",
+        "枻"
+      ],
+      "sourceId": "chen-1928",
+      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。",
+      "change": [
+        {
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "evidence": "secondary"
     },
     {
       "id": "tang-min",
@@ -480,8 +525,12 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "闕斜鉤（或省末筆斜鉤「乚」）；偏旁如「泯」同例",
-      "omissionEn": "Omits the oblique hook stroke (乚); also applied to compounds such as 泯",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [
         "泯",
         "眠",
@@ -501,8 +550,16 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「民」諱，上部「民」缺末兩筆「𫠠」作「𢚓」（㇯愍𫠠，據G源G4K-10006；J源JMJ-036111左上作「巳」，字形不同；又見中古俗寫）",
-      "omissionEn": "Omits the last two strokes 𫠠 of the upper 民 for Emperor Taizong's taboo, encoded as 𢚓 (㇯愍𫠠, following the G-source glyph G4K-10006; the J-source glyph JMJ-036111 has 巳 at the upper left; also attested as a medieval vulgar variant)",
+      "change": [
+        {
+          "part": "民",
+          "lost": "𫠠",
+          "at": "last2"
+        }
+      ],
+      "avoids": "民",
+      "omissionZh": "字形據G源G4K-10006；J源JMJ-036111左上作「巳」",
+      "omissionEn": "Shape after the G-source glyph G4K-10006; the J-source glyph JMJ-036111 has 巳 at the upper left",
       "related": [
         "民"
       ],
@@ -517,8 +574,13 @@
       "ruler": "唐高宗李治",
       "rulerEn": "Li Zhi (Emperor Gaozong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆，即「口」下橫（⿰氵㇯台一）",
-      "omissionEn": "Omits the final stroke, the bottom horizontal of 口 (⿰氵㇯台一)",
+      "change": [
+        {
+          "part": "口",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "羅振玉《敦煌古籍敘錄》（《漢字與避諱》引）：「《修文殿御覽》殘卷『虎』『民』『治』諸字缺筆，而『隆』字則否，知其繕寫之歲，尚在開、天之前。」又竇懷永《敦煌文獻避諱研究》（2013）p. 244引P.2536、P.3742、P.2526（治作⿰氵㇯台一），書影取P.2526《修文殿御覽》。",
@@ -534,8 +596,13 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆（省上部「日」中橫，即第三畫，作「𬺣」⿱口一）",
-      "omissionEn": "Omits the middle horizontal stroke of 日 (third stroke), encoded as 𬺣 (U+2CEA3, ⿱口一)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #16（2026）引《敦煌經部文獻合集》p. 2904：唐睿宗李旦諱，「旦」缺「日」中橫作「𬺣」（U+2CEA3）。"
@@ -550,8 +617,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，右旁「旦」缺「日」中橫作「𪐪」",
-      "omissionEn": "Omits the middle horizontal stroke of 日 in right-side 旦, encoded as 𪐪 (U+2A42A)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -567,8 +640,12 @@
       "ruler": "唐穆宗李恒",
       "rulerEn": "Li Heng (Emperor Muzong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫作「𢘆」（宋真宗趙恒亦同形）",
-      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Song Emperor Zhenzong",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [
         "恆"
       ],
@@ -584,8 +661,12 @@
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」作「𤣥」",
-      "omissionEn": "Omits the final dot stroke (丶), written as 𤣥 (U+248E5)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [
         "弦",
         "舷",
@@ -604,8 +685,14 @@
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末筆點畫，收錄於IVD序列 ⟨U+7D43, U+E0102⟩（CAAPH J8084；清聖祖玄燁亦同形）",
-      "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Qing Kangxi Emperor",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
@@ -620,8 +707,14 @@
       "ruler": "宋始祖趙玄朗（從「玄」字）",
       "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰弓𤣥」",
-      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰弓𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -638,8 +731,14 @@
       "ruler": "宋始祖趙玄朗（從「玄」字）",
       "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避始祖「玄」諱，右旁「玄」缺末點作「⿰魚𤣥」",
-      "omissionEn": "Omits the final dot stroke of right-side 玄 (⿰魚𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -655,8 +754,13 @@
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「月」內二橫作「⿰良⺆」",
-      "omissionEn": "Omits the two inner horizontal strokes of right-side 月 (⿰良⺆)",
+      "change": [
+        {
+          "part": "月",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱；向熹《漢語避諱研究》（2016）p. 21 附書影（朗作⿰良⺆）。",
@@ -672,9 +776,17 @@
       "dynasty": "song",
       "ruler": "宋始祖趙玄朗",
       "rulerEn": "Zhao Xuanlang (Song Shizu)",
-      "kind": "component-omission",
-      "omissionZh": "本字為「朖」（U+6716，⿰月良；「朗」為左右部件易位形），省左旁「月」內二橫作「𰰔」（⿰⺆良）；避諱除缺筆外亦常見於部件層面（省改、易位等）。教育部《異體字字典》A01847-008 研訂者推斷「蓋因避宋太祖始祖玄朗諱而闕筆」，待補原典避諱明言",
-      "omissionEn": "Base form 朖 (U+6716, ⿰月良; 朗 is the component-swapped form), omitting the two inner horizontal strokes of 月 as 𰰔 (U+30C14, ⿰⺆良). Taboo avoidance also operates at the component level (altering or swapping components). MOE Variants A01847-008 editorially infers stroke omission for Zhao Xuanlang (pending primary witness)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "月",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
+      "avoids": "朗",
+      "omissionZh": "「朖」為「朗」之部件易位異體",
+      "omissionEn": "朖 is a variant of 朗 with its components swapped",
       "related": [
         "朗"
       ],
@@ -689,8 +801,13 @@
       "ruler": "宋順祖趙珽",
       "rulerEn": "Zhao Ting (Song Shunzu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱",
-      "omissionEn": "Stroke-omitted",
+      "change": [
+        {
+          "part": "廴",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）附錄 p. 141：「曾祖趙珽，珽缺筆。」",
@@ -705,8 +822,13 @@
       "ruler": "宋翼祖趙敬",
       "rulerEn": "Zhao Jing (Song Yizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫；連及「竟」「境」「鏡」等字",
-      "omissionEn": "Omits the final right-falling stroke; extends to 竟, 境, 鏡",
+      "change": [
+        {
+          "part": "攵",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [
         "竟",
         "境",
@@ -727,8 +849,13 @@
       "ruler": "宋翼祖趙敬（嫌名）",
       "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎彎鉤「乚」（㇯竟乚）",
-      "omissionEn": "Omits the final stroke 乚 (㇯竟乚)",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
       "related": [
         "敬",
         "鏡"
@@ -747,8 +874,14 @@
       "ruler": "宋翼祖趙敬（嫌名）",
       "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「竟」缺末筆豎彎鉤「乚」（⿰釒㇯竟乚）",
-      "omissionEn": "Omits the final stroke 乚 of the right-hand component 竟 (⿰釒㇯竟乚)",
+      "change": [
+        {
+          "part": "竟",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
       "related": [
         "敬",
         "竟"
@@ -766,8 +899,12 @@
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (Song Xuanzu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」作「𢎞」（清高宗弘曆亦同形）",
-      "omissionEn": "Omits the final dot stroke (丶) of 厶, encoded as 𢎞 (U+2239E)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𢎞」（U+2239E）。"
@@ -780,8 +917,13 @@
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (Song Xuanzu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫",
-      "omissionEn": "Omits the final right-falling stroke",
+      "change": [
+        {
+          "part": "殳",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。",
@@ -797,8 +939,15 @@
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺「匚」底橫作「⿸⿾𠃍王」（U+2D156 的 G 源 GKJ-00102 即此形；同碼位 SAT 源 SAT-60036 作「⿷匚干」）",
-      "omissionEn": "Omits the bottom horizontal stroke of 匚 (⿸⿾𠃍王), as in G-source GKJ-00102 at U+2D156; SAT-60036 at the same code point is ⿷匚干",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
+      "omissionZh": "字形據G源GKJ-00102；同碼位SAT-60036作⿷匚干",
+      "omissionEn": "Shape after the G-source glyph GKJ-00102; SAT-60036 at the same code point is ⿷匚干",
       "related": [
         "筐",
         "眶"
@@ -817,8 +966,18 @@
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺「匚」與「王」底橫兩筆（⿸⿾𠃍干）",
-      "omissionEn": "Omits both bottom horizontal strokes of 匚 and 王 (⿸⿾𠃍干)",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "lower"
+        },
+        {
+          "part": "王",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
       "related": [
         "筐",
         "眶"
@@ -836,8 +995,16 @@
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "正形「⿱𥫗匩」（筐異體，未編碼）省「匚」底橫作「𥮟」（U+25B9F 的 G 源 GKX-0889.11 為缺筆避諱形；IRG N2958 pp. 3–4 建議歸回正形）",
-      "omissionEn": "Taboo form of unencoded normal glyph ⿱𥫗匩 (variant of 筐), omitting the bottom stroke of 匚; G-source GKX-0889.11 at U+25B9F is the taboo form and IRG N2958 pp. 3–4 proposes normalizing it to the normal form",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
+      "avoids": "匡",
+      "omissionZh": "正形為「⿱𥫗匩」（「筐」之異體）；IRG N2958建議將G源GKX-0889.11歸回正形",
+      "omissionEn": "The regular form is ⿱𥫗匩, a variant of 筐; IRG N2958 proposes restoring it in the G-source glyph GKX-0889.11",
       "related": [
         "匡"
       ],
@@ -854,8 +1021,14 @@
       "ruler": "宋太祖趙匡胤（從「匡」字）",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「匡」諱，下部「匡」缺「匚」底橫（⿱𥫗⿸⿾𠃍王）",
-      "omissionEn": "Omits the bottom horizontal stroke of 匚 in lower 匡 (⿱𥫗⿸⿾𠃍王)",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
+      "avoids": "匡",
       "related": [
         "匡"
       ],
@@ -870,8 +1043,12 @@
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𦙍」（清世宗胤禛亦同形）",
-      "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D); shared with Qing Yongzheng Emperor",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）；IRG N3010R #14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
@@ -884,8 +1061,13 @@
       "ruler": "宋太宗趙炅",
       "rulerEn": "Zhao Jiong (Emperor Taizong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆，即下部「火」之捺（⿱日㇯火乀）",
-      "omissionEn": "Omits the final stroke, the 乀 of 火 (⿱日㇯火乀)",
+      "change": [
+        {
+          "part": "火",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 55。又張惟驤《歷代諱字譜》（自序1928）卷上葉27上「炅」：「宋太宗名炅，缺筆作〔⿱日㇯火乀〕」，書影取自卷下葉32上。",
@@ -901,8 +1083,12 @@
       "ruler": "宋真宗趙恒",
       "rulerEn": "Zhao Heng (Emperor Zhenzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫作「𢘆」（唐穆宗李恒亦同形）",
-      "omissionEn": "Omits the bottom horizontal stroke, encoded as 𢘆 (U+22606); shared with Tang Emperor Muzong",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [
         "恆"
       ],
@@ -917,8 +1103,13 @@
       "ruler": "宋仁宗趙禎",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆之點（⿰礻㇯貞丶）；嫌名「貞」「楨」「徵」同例",
-      "omissionEn": "Omits the final dot (⿰礻㇯貞丶); extends to homophones/near-homophones 貞, 楨, 徵",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [
         "貞",
         "楨",
@@ -938,8 +1129,13 @@
       "ruler": "宋仁宗趙禎（嫌名）",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫作「𭾛」",
-      "omissionEn": "Omits the final dot stroke (㇯貞丶), encoded as 𭾛 (U+2DF9B)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
@@ -955,8 +1151,14 @@
       "ruler": "宋仁宗趙禎（嫌名）",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺「目」內二橫作「㇯貞二」",
-      "omissionEn": "Omits the two inner horizontal strokes of 目 (㇯貞二)",
+      "change": [
+        {
+          "part": "目",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
+      "avoids": "禎",
       "related": [],
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。"
@@ -971,8 +1173,14 @@
       "ruler": "宋仁宗趙禎（嫌名）",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫「乀」（⿲彳⿳山一王㇯攵乀）",
-      "omissionEn": "Omits the final right-falling stroke 乀 (⿲彳⿳山一王㇯攵乀)",
+      "change": [
+        {
+          "part": "攵",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
       "related": [
         "禎",
         "貞",
@@ -989,8 +1197,6 @@
       "ruler": "宋英宗趙曙",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆（字形見書影）；嫌名「署」「樹」「豎」「戍」同例",
-      "omissionEn": "Written with strokes missing (see the witness image); extends to 署, 樹, 豎, 戍",
       "related": [
         "署",
         "樹",
@@ -1010,8 +1216,13 @@
       "ruler": "宋英宗趙曙（嫌名）",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺內部「丿」筆作「𭚠」",
-      "omissionEn": "Omits the inner left-falling stroke 丿 (㇯戍㇒ / ⿵⿰丿弋丶), encoded as 𭚠 (U+2D6A0)",
+      "change": [
+        {
+          "lost": "㇒",
+          "at": "inner"
+        }
+      ],
+      "avoids": "曙",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #17（2026）引《論衡校釋》p. 1298：避宋英宗趙曙嫌名，「戍」缺筆作「𭚠」（U+2D6A0）。"
@@ -1026,8 +1237,13 @@
       "ruler": "濮安懿王趙允讓（宋英宗生父）",
       "rulerEn": "Zhao Yunrang, Prince An'yi of Pu (birth father of Emperor Yingzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫「乀」（⿰言㇯襄乀）",
-      "omissionEn": "Omits the final right-falling stroke 乀 (⿰言㇯襄乀)",
+      "change": [
+        {
+          "part": "襄",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避濮安懿王趙允讓諱，宋槧本「讓」缺末筆作「⿰言㇯襄乀」。"
@@ -1040,8 +1256,13 @@
       "ruler": "宋神宗趙頊",
       "rulerEn": "Zhao Xu (Emperor Shenzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆之點（⿰王㇯頁丶）",
-      "omissionEn": "Omits the final dot (⿰王㇯頁丶)",
+      "change": [
+        {
+          "part": "頁",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 112。又張惟驤《歷代諱字譜》（自序1928）卷上葉44上「頊」：「宋神宗名頊，缺筆作〔⿰王㇯頁丶〕」。",
@@ -1056,9 +1277,12 @@
       "dynasty": "song",
       "ruler": "宋哲宗趙煦",
       "rulerEn": "Zhao Xu (Emperor Zhezong of Song)",
-      "kind": "stroke-omission",
-      "omissionZh": "省去下部「灬」作「昫」（⿰日句）",
-      "omissionEn": "Omits the 灬 at the bottom, giving the shape encoded as 昫 (U+662B, ⿰日句)",
+      "kind": "component-omission",
+      "change": [
+        {
+          "lost": "灬"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）。又張惟驤《歷代諱字譜》（自序1928）卷上葉23下「煦」：「宋哲宗名煦，缺筆作昫」。",
@@ -1073,8 +1297,11 @@
       "ruler": "宋欽宗趙桓",
       "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
       "kind": "component-omission",
-      "omissionZh": "去左旁「木」省作「亘」",
-      "omissionEn": "Drops the left radical 木 to write 亘 (U+4E98)",
+      "change": [
+        {
+          "lost": "木"
+        }
+      ],
       "related": [
         "完",
         "丸"
@@ -1092,8 +1319,13 @@
       "ruler": "宋欽宗趙桓",
       "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「亘」底橫作「⿰木⿱一日」",
-      "omissionEn": "Omits the bottom horizontal stroke of right-side 亘 (⿰木⿱一日)",
+      "change": [
+        {
+          "part": "亘",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
       "related": [
         "完",
         "丸"
@@ -1111,8 +1343,13 @@
       "ruler": "宋欽宗趙桓（嫌名）",
       "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎彎鉤「乚」（㇯完乚）",
-      "omissionEn": "Omits the final stroke 乚 (㇯完乚)",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "桓",
       "related": [
         "桓",
         "丸"
@@ -1129,8 +1366,13 @@
       "ruler": "宋欽宗趙桓（嫌名）",
       "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "省點畫「丶」作「九」",
-      "omissionEn": "Omits the dot stroke (丶), yielding 九",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "桓",
       "related": [],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）凡例：「避趙桓嫌名，『丸』缺筆寫作『九』。」"
@@ -1143,8 +1385,6 @@
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆（字形見書影）；嫌名「勾」「購」「拘」同例",
-      "omissionEn": "Written with strokes missing (see the witness image); extends to 勾, 購, 拘",
       "related": [
         "勾",
         "購",
@@ -1163,8 +1403,14 @@
       "ruler": "宋孝宗趙昚",
       "rulerEn": "Zhao Shen (Emperor Xiaozong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "避正諱「昚」之異體「慎」，缺右旁「眞」末筆點畫（⿰忄㇯眞丶）",
-      "omissionEn": "Omits the final dot stroke of right-side 眞 in 慎, variant of 昚 (⿰忄㇯眞丶)",
+      "change": [
+        {
+          "part": "眞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "昚",
       "related": [
         "昚"
       ],
@@ -1180,8 +1426,12 @@
       "ruler": "宋光宗趙惇",
       "rulerEn": "Zhao Dun (Emperor Guangzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆橫畫作「悙」（⿰忄亨）；嫌名「敦」同例",
-      "omissionEn": "Omits the final horizontal 一, giving the shape encoded as 悙 (U+6099, ⿰忄亨); extends to near-homophone 敦",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [
         "敦"
       ],
@@ -1197,8 +1447,13 @@
       "ruler": "宋寧宗趙擴",
       "rulerEn": "Zhao Kuo (Emperor Ningzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆之點（⿰扌㇯廣丶）；嫌名「廓」同例",
-      "omissionEn": "Omits the final dot (⿰扌㇯廣丶); extends to near-homophone 廓",
+      "change": [
+        {
+          "part": "廣",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [
         "廓"
       ],
@@ -1215,8 +1470,13 @@
       "ruler": "宋理宗趙昀（舊名貴誠）",
       "rulerEn": "Zhao Yun (Emperor Lizong of Song, formerly Guicheng)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆；舊名偏諱「誠」亦缺筆",
-      "omissionEn": "Stroke-omitted; former name 誠 is also stroke-omitted",
+      "change": [
+        {
+          "part": "勻",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
       "related": [
         "誠",
         "筠"
@@ -1234,8 +1494,6 @@
       "ruler": "遼穆宗耶律璟（小字明）",
       "rulerEn": "Yelü Jing (Emperor Muzong of Liao, courtesy name Ming)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱",
-      "omissionEn": "Stroke-omitted",
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 336：「穆宗耶律璟（明），明缺筆。」"
@@ -1250,8 +1508,13 @@
       "ruler": "金顯宗完顏允恭",
       "rulerEn": "Wanyan Yungong (temple name Xianzong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺上部「厶」之點（㇯允丶）",
-      "omissionEn": "Omits the dot of 厶 at the top (㇯允丶)",
+      "change": [
+        {
+          "part": "厶",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔㇯允丶〕」：「金世宗太子顯宗名允恭，諱允作〔㇯允丶〕」",
@@ -1267,8 +1530,14 @@
       "ruler": "金顯宗完顏允恭",
       "rulerEn": "Wanyan Yungong (temple name Xianzong)",
       "kind": "stroke-omission",
-      "omissionZh": "避「允」諱，缺中部「厶」之點（㇯充丶）",
-      "omissionEn": "Written to avoid 允; omits the dot of 厶 in the middle (㇯充丶)",
+      "change": [
+        {
+          "part": "厶",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "允",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉4下「充」：「金世宗太子顯宗名允恭，充作〔㇯充丶〕」",
@@ -1284,8 +1553,14 @@
       "ruler": "金顯宗完顏允恭",
       "rulerEn": "Wanyan Yungong (temple name Xianzong)",
       "kind": "stroke-omission",
-      "omissionZh": "避「允」諱，右旁「充」缺「厶」之點（⿰糹㇯充丶）",
-      "omissionEn": "Written to avoid 允; omits the dot of 厶 in 充 (⿰糹㇯充丶)",
+      "change": [
+        {
+          "part": "厶",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "允",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉31上「統」：「金世宗太子顯宗名允恭，統作〔⿰糹㇯充丶〕」",
@@ -1301,8 +1576,13 @@
       "ruler": "金顯宗完顏允恭",
       "rulerEn": "Wanyan Yungong (temple name Xianzong)",
       "kind": "component-substitution",
-      "omissionZh": "避「允」諱，右旁「允」改從「兌」作「涗」",
-      "omissionEn": "Avoids 允 by writing 兌 on the right: 涗",
+      "change": [
+        {
+          "part": "允",
+          "to": "兌"
+        }
+      ],
+      "avoids": "允",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉25下「沇」：「金世宗太子顯宗名允恭，沇作涗」",
@@ -1318,8 +1598,13 @@
       "ruler": "金顯宗完顏允恭",
       "rulerEn": "Wanyan Yungong (temple name Xianzong)",
       "kind": "component-substitution",
-      "omissionZh": "避「允」諱，右旁「允」改從「兌」作「銳」",
-      "omissionEn": "Avoids 允 by writing 兌 on the right: 銳",
+      "change": [
+        {
+          "part": "允",
+          "to": "兌"
+        }
+      ],
+      "avoids": "允",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉25下「鈗」：「金世宗太子顯宗名允恭，鈗作銳」",
@@ -1335,8 +1620,16 @@
       "ruler": "金熙宗完顏亶",
       "rulerEn": "Wanyan Dan (Emperor Xizong)",
       "kind": "component-substitution",
-      "omissionZh": "上部作「面」、下部作「且」，即「𮧊」（⿱面且）",
-      "omissionEn": "Written with 面 above and 且 below (𮧊 U+2E9CA, ⿱面且)",
+      "change": [
+        {
+          "part": "㐭",
+          "to": "面"
+        },
+        {
+          "part": "旦",
+          "to": "且"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「金熙宗名亶，改亶字上從面下從且作〔⿱面且〕，與唐人避睿宗諱同，不可從」書影取自卷下葉30下。",
@@ -1351,8 +1644,12 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」作「𤣥」",
-      "omissionEn": "Omits the final dot stroke (丶), written as 𤣥 (U+248E5)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [
         "弦",
         "牽",
@@ -1371,8 +1668,6 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "清刻本《說文解字》小篆「玄」字亦依廟諱缺筆避諱",
-      "omissionEn": "Small-seal (小篆) form of 玄 in Qing-era woodblock editions of Shuowen Jiezi omits a stroke for Emperor Kangxi's taboo",
       "related": [],
       "sourceId": "bian-2017",
       "citation": "清代刻本《說文解字》（如孫星衍仿宋本、段玉裁《說文解字注》清刻本）篆文遇清帝廟諱亦行缺筆避諱。"
@@ -1387,8 +1682,14 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末筆點畫，收錄於IVD序列 ⟨U+7D43, U+E0102⟩（CAAPH J8084；宋始祖趙玄朗亦同形）",
-      "omissionEn": "Omits the final dot stroke of the right component 玄, registered as IVD sequence <U+7D43, U+E0102> (CAAPH J8084); shared with Song Shizu",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
@@ -1402,8 +1703,14 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "含「玄」部件缺末筆點畫，收錄於IVD序列 ⟨U+221B0, U+E0101⟩（Moji_Joho MJ056823）",
-      "omissionEn": "Omits the final dot stroke of the 玄 component, registered as IVD sequence <U+221B0, U+E0101> (Moji_Joho MJ056823)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。",
@@ -1420,8 +1727,16 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「𢆰」缺末筆點畫（U+25FAC 的 G 源 GKX-0919.10 為缺筆避諱形 ⿰糹⿱一⿸𠃋𠃋、T 源 T5-2F59 為正形 ⿰糹𢆰；IRG N2958 pp. 3–4 建議將 G 源歸回正形）",
-      "omissionEn": "Omits the final dot stroke of right-side 𢆰 (G-source GKX-0919.10 at U+25FAC is the taboo form ⿰糹⿱一⿸𠃋𠃋 while T-source T5-2F59 is the normal form ⿰糹𢆰; IRG N2958 pp. 3–4 proposes normalizing G-source to the normal form)",
+      "change": [
+        {
+          "part": "𢆰",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "omissionZh": "字形據G源GKX-0919.10；IRG N2958建議歸回正形⿰糹𢆰",
+      "omissionEn": "Shape after the G-source glyph GKX-0919.10; IRG N2958 proposes restoring the regular form ⿰糹𢆰",
       "related": [
         "𢆰",
         "玄"
@@ -1439,8 +1754,16 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "正形「⿰立玄」（WS2017-03251，IRG #53 併入 U+25A5A）右旁「玄」缺末筆點畫作「𤣥」（⿰立𤣥，G4K-28225）；IRG N2787 建議將 G 源改回正形「⿰立玄」並移除 kStrange",
-      "omissionEn": "Right-side 玄 omits its final dot as 𤣥 (⿰立𤣥, G4K-28225 at U+25A5A); normal form ⿰立玄 (WS2017-03251) was unified into U+25A5A at IRG #53, and IRG N2787 proposes restoring the G-source glyph to ⿰立玄; the Kangxi attribution is inferred from the Siku Quanshu (G4K) source",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "omissionZh": "字形據G源G4K-28225；IRG N2787建議改回正形⿰立玄",
+      "omissionEn": "Shape after the G-source glyph G4K-28225; IRG N2787 proposes restoring the regular form ⿰立玄",
       "related": [
         "玄"
       ],
@@ -1456,8 +1779,13 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎畫作「𤍞」（異體「爗」缺筆作「𤑻」）",
-      "omissionEn": "Omits the final vertical stroke, encoded as 𤍞 (U+2435E)",
+      "change": [
+        {
+          "part": "華",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
       "related": [
         "爗"
       ],
@@ -1474,8 +1802,16 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「燁」之異體「爗」，右旁下部「華」缺末筆豎畫作「𤑻」",
-      "omissionEn": "Variant 爗 of 燁, omitting the final vertical stroke of lower 華, encoded as 𤑻 (U+2447B)",
+      "change": [
+        {
+          "part": "華",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "燁",
+      "omissionZh": "「爗」為「燁」之異體",
+      "omissionEn": "爗 is a variant of 燁",
       "related": [
         "燁"
       ],
@@ -1493,8 +1829,16 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "component-omission",
-      "omissionZh": "省右旁「艹」與末筆豎畫（㇯𤍞艹 / ⿰火⿱一𦫽）",
-      "omissionEn": "Omits the top 艹 component and final vertical stroke (㇯𤍞艹 / ⿰火⿱一𦫽)",
+      "change": [
+        {
+          "lost": "艹"
+        },
+        {
+          "part": "華",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
       "related": [
         "爗"
       ],
@@ -1505,22 +1849,39 @@
       "id": "qing-yin",
       "char": "胤",
       "tabooForm": "𦙍",
-      "altForms": [
-        "𦙌"
-      ],
-      "formIds": {
-        "𦙍": "㇯胤乚",
-        "𦙌": "㇯胤丿"
-      },
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𦙍」或「𦙌」（「𦙍」亦見宋太祖趙匡胤諱）",
-      "omissionEn": "Omits the final stroke, encoded as 𦙍 (U+2664D) or 𦙌 (U+2664C)",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #13 引《歷代避諱字彙典》p. 344 著錄「𦙌」（U+2664C），#14 引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。"
+      "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #14（2026）引《郝懿行集》p. 952 著錄「𦙍」（U+2664D）。",
+      "ids": "㇯胤乚"
+    },
+    {
+      "id": "qing-yin-first",
+      "char": "胤",
+      "tabooForm": "𦙌",
+      "dynasty": "qing",
+      "ruler": "清世宗胤禛（雍正）",
+      "rulerEn": "Yinzhen (Yongzheng Emperor)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "丿",
+          "at": "first"
+        }
+      ],
+      "related": [],
+      "sourceId": "irg-n3010r",
+      "citation": "IRG N3010R #13（2026）引《歷代避諱字彙典》p. 344 著錄「𦙌」（U+2664C）。",
+      "ids": "㇯胤丿"
     },
     {
       "id": "qing-yin-ref",
@@ -1533,8 +1894,16 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "起筆之撇改作「彳」，右側末筆豎曲鉤「乚」亦省去，作「⿰彳⿱幺月」",
-      "omissionEn": "The initial 丿 is rewritten as 彳, and the final right-hand stroke 乚 is also dropped (⿰彳⿱幺月)",
+      "change": [
+        {
+          "part": "丿",
+          "to": "彳"
+        },
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列為「胤」之諱改字；p. 63稱此為「缺右側」之形，又謂起筆改成「彳」等異體已見於明末至順治間方志。"
@@ -1547,8 +1916,13 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𥛄」",
-      "omissionEn": "Omits the final stroke, encoded as 𥛄 (U+256C4)",
+      "change": [
+        {
+          "part": "真",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #12 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𥛄」（U+256C4）。"
@@ -1562,8 +1936,12 @@
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆點畫「丶」作「𢎞」（宋宣祖趙弘殷亦同形）",
-      "omissionEn": "Omits the final dot stroke (丶) of 厶, encoded as 𢎞 (U+2239E)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 92；IRG N3010R #5 著錄「𢎞」（U+2239E）。"
@@ -1583,8 +1961,6 @@
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "substitution",
-      "omissionZh": "改作「厤」或「歷」代字避諱",
-      "omissionEn": "Substituted with 厤 (U+53A4) or 歷 (U+6B77)",
       "related": [],
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 144。"
@@ -1599,8 +1975,13 @@
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆（省下部「日」底橫）",
-      "omissionEn": "Omits the bottom horizontal stroke of 日",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作⿸厤㇯日一）。"
@@ -1613,8 +1994,13 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁之下「頁」缺二筆",
-      "omissionEn": "Omits two strokes at the bottom of the right component 頁",
+      "change": [
+        {
+          "part": "頁",
+          "lost": "丿丶",
+          "at": "last2"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「睿廟之諱，上一字右旁之下敬缺二筆。」",
@@ -1631,8 +2017,12 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "右旁之下「火」改作「又」（⿰王𤆌）作「𤥎」",
-      "omissionEn": "Replaces the lower-right component 火 with 又 (⿰王𤆌), encoded as 𤥎 (U+2494E)",
+      "change": [
+        {
+          "part": "火",
+          "to": "又"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "《南省公餘錄》卷四（《中國避諱學史》引）：「下一字右旁之下作『又』字……」Unicode 3.1 擴展B區編碼為「𤥎」（U+2494E）。"
@@ -1648,8 +2038,13 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁下部「火」末筆捺畫（⿰王⿱火㇯火乀）",
-      "omissionEn": "Omits the final right-falling stroke of the lower 火 component (⿰王⿱火㇯火乀)",
+      "change": [
+        {
+          "part": "火",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（琰作⿰王⿱火㇯火乀）。"
@@ -1662,8 +2057,13 @@
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𣅐」",
-      "omissionEn": "Omits the final stroke, encoded as 𣅐 (U+23150)",
+      "change": [
+        {
+          "part": "文",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #8（2026）引《清代避諱研究：e考據的學術實踐》p. 465：清宣宗旻寧諱，「旻」缺筆作「𣅐」（U+23150）。"
@@ -1672,26 +2072,66 @@
       "id": "qing-ning",
       "char": "寧",
       "tabooForm": "𡩬",
-      "altForms": [
-        "寜",
-        "寕"
-      ],
-      "formIds": {
-        "𡩬": "㇯寧亅",
-        "寜": "⿱寍亅",
-        "寕": "⿳宀⿱丆⺫丁"
-      },
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆避諱，見「𡩬」「寜」「寕」等缺畫形（嘉慶二十五年上諭、張之洞《輶軒語》）",
-      "omissionEn": "Stroke-omitted forms 𡩬 (U+21A6C), 寜 (U+5BDC), and 寕 (U+5BD5)",
+      "change": [
+        {
+          "part": "丁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。",
+      "ids": "㇯寧亅"
+    },
+    {
+      "id": "qing-ning-ref",
+      "char": "寧",
+      "tabooForm": "",
+      "dynasty": "qing",
+      "ruler": "清宣宗旻寧（道光）",
+      "rulerEn": "Minning (Daoguang Emperor)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "心",
+          "to": "丆"
+        },
+        {
+          "part": "丁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "related": [],
+      "sourceId": "huang-2024",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴亅）。",
+      "ids": "㇯𡨴亅",
       "witnessImg": "/taboo/ref-13.webp",
-      "ids": "㇯寕亅"
+      "evidence": "secondary"
+    },
+    {
+      "id": "qing-ning-xin",
+      "char": "寧",
+      "tabooForm": "𡨴",
+      "dynasty": "qing",
+      "ruler": "清宣宗旻寧（道光）",
+      "rulerEn": "Minning (Daoguang Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "心",
+          "to": "丆"
+        }
+      ],
+      "related": [],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」",
+      "evidence": "secondary"
     },
     {
       "id": "qing-ning-omit-ding",
@@ -1702,8 +2142,11 @@
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "component-omission",
-      "omissionZh": "省下部「丁」作「寍」（㇯寧丁）",
-      "omissionEn": "Omits the bottom 丁 component, encoded as 寍 (U+5BCD)",
+      "change": [
+        {
+          "lost": "丁"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "嘉慶二十五年上諭、張之洞《輶軒語》（《中國避諱學史》引）：避清宣宗旻寧諱，省下部「丁」作「寍」（U+5BCD）。"
@@ -1716,8 +2159,8 @@
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "substitution",
-      "omissionZh": "章奏常用字以「甯」代字避諱（咸豐四年上諭分場景：常文作「甯」，內廷抬寫仍缺筆）",
-      "omissionEn": "Substituted with 甯 (U+752F) in ordinary documents per Xianfeng 4 (1854) edict",
+      "omissionZh": "咸豐四年上諭：常文作「甯」，內廷抬寫仍缺筆",
+      "omissionEn": "An edict of 1854 sets 甯 for ordinary documents and keeps the stroke omission for raised lines in palace papers",
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338 代字（諱例）：「寧改甯。」"
@@ -1738,8 +2181,8 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "substitution",
-      "omissionZh": "舊本以異體「𢆯」或「𬺤」代「玄」",
-      "omissionEn": "Older books use the variant characters 𢆯 (U+221AF) or 𬺤 (U+2CEA4) in place of 玄",
+      "omissionZh": "見於舊本",
+      "omissionEn": "In older books",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」"
@@ -1754,8 +2197,14 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "舊本改寫中部為「口」，作「⿳亠口厶」",
-      "omissionEn": "Reshaped in older books with 口 in the middle (⿳亠口厶)",
+      "change": [
+        {
+          "part": "幺",
+          "to": "⿱口厶"
+        }
+      ],
+      "omissionZh": "見於舊本",
+      "omissionEn": "In older books",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」",
@@ -1771,8 +2220,14 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「胤」缺末筆「乚」作「𦙍」（⿰氵𦙍）",
-      "omissionEn": "Omits the final 乚 of the right component 胤 (⿰氵𦙍)",
+      "change": [
+        {
+          "part": "胤",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "胤",
       "related": [
         "胤"
       ],
@@ -1790,8 +2245,14 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「苎」（⿱艹㝉）",
-      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 苎 (U+82CE, ⿱艹㝉)",
+      "change": [
+        {
+          "part": "宁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "avoids": "詝",
       "related": [
         "詝"
       ],
@@ -1808,8 +2269,13 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎鉤「亅」作「㝉」（⿱宀一）",
-      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 㝉 (U+3749, ⿱宀一)",
+      "change": [
+        {
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "avoids": "詝",
       "related": [
         "詝"
       ],
@@ -1826,8 +2292,14 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作⿰糹㝉",
-      "omissionEn": "Omits the final hooked vertical 亅 (⿰糹㝉)",
+      "change": [
+        {
+          "part": "宁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "avoids": "詝",
       "related": [
         "詝"
       ],
@@ -1844,8 +2316,14 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「𫎓」（⿰貝㝉）",
-      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 𫎓 (U+2B393, ⿰貝㝉)",
+      "change": [
+        {
+          "part": "宁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "avoids": "詝",
       "related": [
         "詝"
       ],
@@ -1862,8 +2340,14 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「伫」（⿰亻㝉）",
-      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 伫 (U+4F2B, ⿰亻㝉)",
+      "change": [
+        {
+          "part": "宁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
+      "avoids": "詝",
       "related": [
         "詝"
       ],
@@ -1879,8 +2363,13 @@
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "「弘」旁之「厶」改作「口」，作「强」",
-      "omissionEn": "Replaces the 厶 of the 弘 element with 口, written as 强 (U+5F3A)",
+      "change": [
+        {
+          "part": "厶",
+          "to": "口"
+        }
+      ],
+      "avoids": "弘",
       "related": [
         "弘"
       ],
@@ -1896,8 +2385,12 @@
       "ruler": "清穆宗載淳（同治）",
       "rulerEn": "Zaichun (Tongzhi Emperor)",
       "kind": "component-substitution",
-      "omissionZh": "將右旁聲旁「享」改換為「亯」（⿰氵享 → ⿰氵亯）作「湻」",
-      "omissionEn": "Replaces the phonetic component 享 with 亯 (⿰氵享 → ⿰氵亯), written as 湻 (U+6E7B)",
+      "change": [
+        {
+          "part": "享",
+          "to": "亯"
+        }
+      ],
       "related": [],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338（改換聲旁「享」作「亯」為「湻」）。"
@@ -1910,8 +2403,15 @@
       "ruler": "清德宗載湉（光緒）",
       "rulerEn": "Zaitian (Guangxu Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺寫末一筆（二名不偏諱，上一字「載」不避）",
-      "omissionEn": "Omits the final stroke per imperial edict (first character 載 not tabooed)",
+      "change": [
+        {
+          "part": "舌",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "二名不偏諱，上一字「載」不避",
+      "omissionEn": "The first character of the name, 載, is not avoided",
       "related": [],
       "sourceId": "bian-2017",
       "citation": "清光緒朝諭旨（《中國避諱學史》引）：「將御名上一字仍舊書寫，毋庸改避，下一字著缺寫末一筆。」",
@@ -1926,8 +2426,8 @@
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "substitution",
-      "omissionZh": "清雍正三年（1725）諭旨令除四書五經外加邑旁改作「邱」並讀如「期」",
-      "omissionEn": "Qing Yongzheng 3 (1725) edict mandated adding 阝 to write 邱 (U+90B1) outside the Classics",
+      "omissionZh": "清雍正三年諭：除四書五經外加邑旁作「邱」，讀如「期」",
+      "omissionEn": "A Qing edict of 1725 adds 阝 everywhere outside the Four Books and Five Classics and reads the character as 期",
       "related": [],
       "sourceId": "chen-1928",
       "citation": "陳垣《史諱舉例》卷一、卷二〈宋金避孔子諱例〉（1928）：清雍正三年諭旨除經書外凡遇「丘」字加邑旁作「邱」。"
@@ -1941,8 +2441,11 @@
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆作「𠀉」",
-      "omissionEn": "Omits the final stroke, encoded as 𠀉 (U+20009)",
+      "change": [
+        {
+          "lost": "丨"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #2（2026）引《中國古代避諱小史》p. 347：避孔子諱「丘」缺末筆作「𠀉」（U+20009）。"
@@ -1957,8 +2460,14 @@
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫，字形與「斤」（U+65A4）相近，或可認同",
-      "omissionEn": "Omits the bottom horizontal stroke; the shape resembles 斤 (U+65A4) and may be unifiable with it",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "字形近「斤」（U+65A4），或可認同",
+      "omissionEn": "The shape resembles 斤 (U+65A4) and may be unifiable with it",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㇯丘一）。"
@@ -1971,8 +2480,8 @@
       "ruler": "周公姬旦",
       "rulerEn": "Duke of Zhou (Ji Dan)",
       "kind": "stroke-omission",
-      "omissionZh": "金章宗明昌三年、泰和五年詔令與孔子諱並避，遇「旦」字行缺筆避諱",
-      "omissionEn": "Stroke-omitted alongside Confucius's name under Jin Mingchang 3 (1192) and Taihe 5 (1205) edicts",
+      "omissionZh": "金明昌三年、泰和五年詔令與孔子諱並避",
+      "omissionEn": "Avoided with the name of Confucius under Jin edicts of 1192 and 1205",
       "related": [],
       "sourceId": "chen-1928",
       "citation": "陳垣《史諱舉例》卷二〈宋金避孔子諱例〉（1928）：金明昌三年、泰和五年詔令迴避周公、孔子名諱。"
@@ -1985,8 +2494,8 @@
       "ruler": "高麗世祖王隆（太祖父）",
       "rulerEn": "Wang Ryung (Sejo of Goryeo, father of Taejo)",
       "kind": "substitution",
-      "omissionZh": "改作「豊」（如金年號「正隆」改書作「正豊」）",
-      "omissionEn": "Substituted with 豊 (e.g. Jin era name 正隆 written as 正豊)",
+      "omissionZh": "年號「正隆」作「正豊」",
+      "omissionEn": "The era name 正隆 is written 正豊",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避高麗世祖王隆諱，改金年號「正隆」為「正豊」。"
@@ -1999,8 +2508,8 @@
       "ruler": "高麗太祖王建",
       "rulerEn": "Wang Geon (King Taejo of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「立」（如年號「建安」「建炎」改書作「立安」「立炎」）",
-      "omissionEn": "Substituted with 立 (e.g. era names 建安, 建炎 written as 立安, 立炎)",
+      "omissionZh": "年號「建安」「建炎」作「立安」「立炎」",
+      "omissionEn": "The era names 建安 and 建炎 are written 立安 and 立炎",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避高麗太祖王建諱，改「建安」「建炎」為「立安」「立炎」。"
@@ -2013,8 +2522,8 @@
       "ruler": "高麗太祖王建",
       "rulerEn": "Wang Geon (King Taejo of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「峻」（如宋太祖年號「建隆」併避太祖與世祖諱改書作「峻豊」）",
-      "omissionEn": "Substituted with 峻 (e.g. Song era name 建隆 written as 峻豊, jointly avoiding 建 and 隆)",
+      "omissionZh": "宋年號「建隆」作「峻豊」，並避世祖「隆」諱",
+      "omissionEn": "The Song era name 建隆 is written 峻豊, which also avoids 隆",
       "related": [
         "隆"
       ],
@@ -2030,8 +2539,8 @@
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「虎」（如明「洪武」改「洪虎」、聞慶鳳巖寺塔碑「武班」改「虎班」、《三國遺事》「武王」改「虎王」）",
-      "omissionEn": "Substituted with 虎 (e.g. 洪武→洪虎, 武班→虎班 on the Bongamsa stele, 武王→虎王 in Samguk Yusa)",
+      "omissionZh": "「洪武」作「洪虎」、「武班」作「虎班」、「武王」作「虎王」",
+      "omissionEn": "洪武 is written 洪虎, 武班 is written 虎班, and 武王 is written 虎王",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避惠宗王武諱，改「洪武」為「洪虎」、塔碑「武班」為「虎班」。"
@@ -2045,8 +2554,11 @@
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "stroke-omission",
-      "omissionZh": "缺斜鉤「㇂」作「㱐」",
-      "omissionEn": "Omits the diagonal hook ㇂ (㇯武㇂ / ⿱⿰一丶正), encoded as 㱐 (U+3C50)",
+      "change": [
+        {
+          "lost": "㇂"
+        }
+      ],
       "related": [],
       "sourceId": "irg-n3010r",
       "citation": "IRG N3010R #1（2026）引《順菴集》卷十二 p. 34：高麗惠宗王武諱，「武」缺末筆作「㱐」（U+3C50）。"
@@ -2059,8 +2571,8 @@
       "ruler": "高麗定宗王堯",
       "rulerEn": "Wang Yo (King Jeongjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「高」（如一然《三國遺事》避定宗諱改「堯」為「高」）",
-      "omissionEn": "Substituted with 高 (e.g. in Iryeon's Samguk Yusa)",
+      "omissionZh": "見《三國遺事》",
+      "omissionEn": "In Samguk Yusa",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避定宗王堯諱，《三國遺事》等史籍改「堯」為「高」。"
@@ -2073,8 +2585,8 @@
       "ruler": "高麗成宗王治",
       "rulerEn": "Wang Chi (King Seongjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改作「理」（如元年號「至治」改「至理」、新羅「赫居世治六十年」作「赫居世理六十年」）",
-      "omissionEn": "Substituted with 理 (e.g. Yuan era name 至治→至理, 赫居世治六十年→赫居世理六十年)",
+      "omissionZh": "年號「至治」作「至理」、「赫居世治六十年」作「赫居世理六十年」",
+      "omissionEn": "The era name 至治 is written 至理, and 赫居世治六十年 is written 赫居世理六十年",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避成宗王治諱，改「至治」為「至理」、改「治六十年」為「理六十年」。"
@@ -2087,8 +2599,6 @@
       "ruler": "高麗穆宗王誦",
       "rulerEn": "Wang Song (King Mokjong of Goryeo)",
       "kind": "stroke-omission",
-      "omissionZh": "缺畫避穆宗諱",
-      "omissionEn": "Stroke-omitted in Goryeo records",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」行缺畫。"
@@ -2101,8 +2611,6 @@
       "ruler": "高麗穆宗王誦",
       "rulerEn": "Wang Song (King Mokjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "改用他字避穆宗諱",
-      "omissionEn": "Substituted with another character in Goryeo records",
       "related": [],
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」亦行代字。"
@@ -2115,8 +2623,9 @@
       "ruler": "高麗毅宗王徹（冊封太子時）",
       "rulerEn": "Wang Cheol (Crown Prince, later King Uijong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "仁宗十一年（1133）冊封元子「徹」為太子，文臣金富轍避嫌名改名金富儀",
-      "omissionEn": "In 1133, upon the investiture of Crown Prince 徹, official Kim Bu-cheol (金富轍) renamed himself Kim Bu-ui (金富儀) to avoid the homophonous character",
+      "avoids": "徹",
+      "omissionZh": "1133年文臣金富轍改名金富儀",
+      "omissionEn": "In 1133 the official Kim Bu-cheol (金富轍) took the name Kim Bu-ui (金富儀)",
       "related": [
         "徹"
       ],
@@ -2126,14 +2635,15 @@
     },
     {
       "id": "goryeo-zhuo",
-      "char": "晫",
+      "char": "卓",
       "tabooForm": "",
       "dynasty": "goryeo",
       "ruler": "高麗神宗王晫",
       "rulerEn": "Wang Tak (King Sinjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "神宗元年（1198）詔與王諱「晫」同音之「卓」姓改從外家姓（內外家同姓則從內外祖母姓）",
-      "omissionEn": "In 1198 (Sinjong year 1), bearers of the homophonous surname 卓 were ordered to adopt their maternal family surname",
+      "avoids": "晫",
+      "omissionZh": "1198年詔卓姓改從外家姓",
+      "omissionEn": "In 1198 bearers of the surname 卓 were ordered to take their maternal family's surname",
       "related": [
         "卓"
       ],
@@ -2149,8 +2659,8 @@
       "ruler": "陳元祖陳李",
       "rulerEn": "Trần Lý (Ancestor of the Trần dynasty)",
       "kind": "substitution",
-      "omissionZh": "改作「阮」（建中八年1232頒國諱廟諱，避元祖「李」諱，強令李姓改姓阮、史書改李朝為阮朝）",
-      "omissionEn": "Substituted with 阮 (1232 edict promulgating state taboos required the Lý surname to change to Nguyễn and renamed the Lý dynasty to Nguyễn in histories)",
+      "omissionZh": "1232年令李姓改姓阮，史書改稱李朝為阮朝",
+      "omissionEn": "In 1232 the surname Lý was changed to Nguyễn, and histories renamed the Lý dynasty accordingly",
       "related": [],
       "evidence": "primary",
       "sourceId": "dvsktt",
@@ -2164,8 +2674,8 @@
       "ruler": "陳太宗陳煚",
       "rulerEn": "Trần Cảnh (Emperor Trần Thái Tông)",
       "kind": "stroke-omission",
-      "omissionZh": "陳朝國諱，碑刻與官文書行缺筆避諱",
-      "omissionEn": "Promulgated as a Trần state taboo; stroke-omitted in steles and official texts",
+      "omissionZh": "見於碑刻與官文書",
+      "omissionEn": "In steles and official documents",
       "related": [],
       "evidence": "secondary",
       "sourceId": "ngo-1997",
@@ -2179,8 +2689,8 @@
       "ruler": "後黎太祖黎利",
       "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
       "kind": "substitution",
-      "omissionZh": "順天元年（1428）頒御名諱「利」，正字臨文不獲用，封號「廣利大王」改作「廣頼大王」（越語讀音亦改讀lợi）",
-      "omissionEn": "Promulgated as imperial taboo in 1428 (正字臨文並不獲用); titles such as 廣利大王 were altered to 廣頼大王 and the reading shifted to lợi",
+      "omissionZh": "1428年頒諱，「廣利大王」作「廣頼大王」，讀音亦改為lợi",
+      "omissionEn": "Promulgated in 1428; 廣利大王 is written 廣頼大王, and the reading shifts to lợi",
       "related": [],
       "evidence": "primary",
       "sourceId": "dvsktt",
@@ -2194,8 +2704,8 @@
       "ruler": "後黎聖宗黎思誠",
       "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
       "kind": "stroke-omission",
-      "omissionZh": "黎朝官書行缺筆避諱",
-      "omissionEn": "Stroke-omitted in Later Lê official texts",
+      "omissionZh": "見於黎朝官書",
+      "omissionEn": "In official texts of the Later Lê",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，黎朝文獻行缺筆。"
@@ -2208,8 +2718,8 @@
       "ruler": "後黎聖宗黎思誠",
       "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
       "kind": "blank",
-      "omissionZh": "空字避諱（如景統二年《藍山昭陵碑》「諱思□」留空）",
-      "omissionEn": "Left blank (e.g. 諱思□ on the 1499 Lam Sơn Chiêu Lăng stele)",
+      "omissionZh": "景統二年《藍山昭陵碑》作「諱思□」",
+      "omissionEn": "The Lam Sơn Chiêu Lăng stele of 1499 has 諱思□",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，景統二年（1499）《藍山昭陵碑》作空字。"
@@ -2222,8 +2732,8 @@
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
       "kind": "stroke-omission",
-      "omissionZh": "阮朝敕封、碑刻及官書遇「映」行缺筆避諱",
-      "omissionEn": "Stroke-omitted in Nguyễn edicts, steles, and official documents",
+      "omissionZh": "見於敕封、碑刻及官書",
+      "omissionEn": "In edicts, steles and official documents",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書行缺筆避諱。"
@@ -2236,8 +2746,8 @@
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
       "kind": "substitution",
-      "omissionZh": "阮朝敕封與文書遇「映」亦行改字假形避諱",
-      "omissionEn": "Substituted or graphically altered in Nguyễn edicts and documents",
+      "omissionZh": "見於敕封與文書",
+      "omissionEn": "In edicts and documents",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封與文書亦行變形改字避諱。"
@@ -2250,8 +2760,8 @@
       "ruler": "阮聖祖阮福膽（明命帝）",
       "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
       "kind": "stroke-omission",
-      "omissionZh": "阮朝官私文書與漢喃刻本行缺筆避諱",
-      "omissionEn": "Stroke-omitted in Nguyễn official documents and Hán-Nôm woodblocks",
+      "omissionZh": "見於官私文書與漢喃刻本",
+      "omissionEn": "In documents and Hán-Nôm woodblock prints",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，文書與漢喃刻本行缺筆。"
@@ -2264,8 +2774,8 @@
       "ruler": "阮聖祖阮福膽（明命帝）",
       "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
       "kind": "substitution",
-      "omissionZh": "阮朝官私文書亦行改寫避諱",
-      "omissionEn": "Rewritten or substituted in Nguyễn documents",
+      "omissionZh": "見於官私文書",
+      "omissionEn": "In official and private documents",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，官私文書亦行改寫。"
@@ -2278,8 +2788,8 @@
       "ruler": "阮憲祖阮福綿宗（紹治帝）",
       "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
       "kind": "substitution",
-      "omissionZh": "改作「尊」（如「宗人府」改「尊人府」）",
-      "omissionEn": "Substituted with 尊 (e.g. 宗人府→尊人府)",
+      "omissionZh": "「宗人府」作「尊人府」",
+      "omissionEn": "宗人府 is written 尊人府",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，詔改「宗」為「尊」（如宗人府改稱尊人府）。"
@@ -2292,8 +2802,8 @@
       "ruler": "阮憲祖阮福綿宗（紹治帝）",
       "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
       "kind": "stroke-omission",
-      "omissionZh": "官文書行缺筆避諱",
-      "omissionEn": "Stroke-omitted in official texts",
+      "omissionZh": "見於官文書",
+      "omissionEn": "In official documents",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，官文書亦行缺筆。"
@@ -2306,8 +2816,8 @@
       "ruler": "阮紹治帝母佐天仁皇后胡氏華",
       "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
       "kind": "substitution",
-      "omissionZh": "改作「花」及他字（如升華府改升平府、慕華縣改慕德縣）",
-      "omissionEn": "Substituted with 花 or renamed in place names (e.g. Thăng Hoa→Thăng Bình)",
+      "omissionZh": "地名或改用他字，如升華府作升平府、慕華縣作慕德縣",
+      "omissionEn": "Some place names take another character, e.g. 升華府 becomes 升平府 and 慕華縣 becomes 慕德縣",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，改作「花」或改地名。"
@@ -2320,8 +2830,6 @@
       "ruler": "阮紹治帝母佐天仁皇后胡氏華",
       "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
       "kind": "stroke-omission",
-      "omissionZh": "行缺筆避諱",
-      "omissionEn": "Stroke-omitted in court and official texts",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，亦行缺筆。"
@@ -2334,8 +2842,8 @@
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "stroke-omission",
-      "omissionZh": "嗣德朝明令科場與公文遇「時」行缺筆避諱",
-      "omissionEn": "Stroke-omitted in court documents and civil-service examinations under Tự Đức",
+      "omissionZh": "嗣德朝令行於科場與公文",
+      "omissionEn": "Ordered for examinations and official documents under Tự Đức",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），朝廷明令科場與公文遇「時」須缺筆避諱。"
@@ -2348,8 +2856,8 @@
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "substitution",
-      "omissionZh": "官書與科舉試卷亦見易字避諱",
-      "omissionEn": "Substituted in court documents and civil-service examinations under Tự Đức",
+      "omissionZh": "見於官書與科舉試卷",
+      "omissionEn": "In official books and examination papers",
       "related": [],
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱。"
@@ -2362,8 +2870,8 @@
       "ruler": "阮世祖阮福映（嘉隆帝，幼名種）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long, childhood name Chủng)",
       "kind": "substitution",
-      "omissionZh": "嘉隆六年（1807）詔列御名諱字「映」「暖」「種」，臨讀避音、臨文改用",
-      "omissionEn": "Listed alongside 映 and 暖 in the 1807 Gia Long edict requiring altered pronunciation in speech and character substitution in writing",
+      "omissionZh": "1807年詔：臨讀避音、臨文改用",
+      "omissionEn": "An order of 1807 changes the reading aloud and the character in writing",
       "related": [
         "映",
         "暖"
@@ -2380,8 +2888,8 @@
       "ruler": "阮翼宗阮福洪任（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Hồng Nhậm (Emperor Tự Đức)",
       "kind": "substitution",
-      "omissionZh": "嗣德帝小字洪任，阮朝官書與科場避「任」諱（如吳時任之名避改讀音作Ngô Thời Nhiệm，由nhậm改讀nhiệm）",
-      "omissionEn": "Avoided in Nguyễn official texts and examinations for Tự Đức's given name Hồng Nhậm (e.g. Ngô Thì Nhậm's name shifted in reading from nhậm to nhiệm)",
+      "omissionZh": "或只改讀，如吳時任之名由nhậm改讀nhiệm",
+      "omissionEn": "Sometimes only the reading changes: the name of Ngô Thì Nhậm (吳時任) shifts from nhậm to nhiệm",
       "related": [
         "時",
         "洪"
@@ -2398,8 +2906,8 @@
       "ruler": "桃園天皇（遐仁）",
       "rulerEn": "Emperor Momozono (Tohohito, 遐仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇先帝諱「遐」缺筆",
-      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "omissionZh": "天明五年（1785）前後公家文書",
+      "omissionEn": "Court documents from about 1785",
       "related": [],
       "evidence": "primary",
       "sourceId": "sanjo-1848",
@@ -2413,8 +2921,8 @@
       "ruler": "後桃園天皇（英仁）",
       "rulerEn": "Emperor Go-Momozono (Hidehito, 英仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇先帝諱「英」缺筆",
-      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "omissionZh": "天明五年（1785）前後公家文書",
+      "omissionEn": "Court documents from about 1785",
       "related": [],
       "evidence": "primary",
       "sourceId": "sanjo-1848",
@@ -2428,8 +2936,8 @@
       "ruler": "後櫻町上皇（智子）",
       "rulerEn": "Empress Go-Sakuramachi (Toshiko, 智子)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後光格天皇朝行避諱欠畫，公家文書遇上皇諱「智」缺筆",
-      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "omissionZh": "天明五年（1785）前後公家文書",
+      "omissionEn": "Court documents from about 1785",
       "related": [],
       "evidence": "primary",
       "sourceId": "sanjo-1848",
@@ -2443,8 +2951,8 @@
       "ruler": "光格天皇（兼仁）",
       "rulerEn": "Emperor Kōkaku (Tomohito, 兼仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後朝廷行避諱欠畫，公家文書遇御諱「兼」缺筆",
-      "omissionEn": "Stroke-omitted in imperial court documents under the Tenmei 5 (1785) Kōkaku-era stroke-omission order",
+      "omissionZh": "天明五年（1785）前後公家文書",
+      "omissionEn": "Court documents from about 1785",
       "related": [],
       "evidence": "primary",
       "sourceId": "sanjo-1848",
@@ -2461,8 +2969,15 @@
       "ruler": "仁孝天皇（惠仁）",
       "rulerEn": "Emperor Ninkō (Ayahito, 恵仁)",
       "kind": "stroke-omission",
-      "omissionZh": "缺下部「心」末筆右點（⿱叀㇯心丶）；明治元年行政官布告第821號命全國公私文書與刻本遇「惠／恵」闕畫，明治五年廢止",
-      "omissionEn": "Omits the final right dot of lower 心 (⿱叀㇯心丶); mandated nationwide under Gyōseikan Proclamation No. 821 (1868) until rescinded in 1872",
+      "change": [
+        {
+          "part": "心",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "明治元年布告第821號行於全國，明治五年廢止",
+      "omissionEn": "Ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "related": [
         "恵"
       ],
@@ -2480,8 +2995,15 @@
       "ruler": "孝明天皇（統仁）",
       "rulerEn": "Emperor Kōmei (Osahito, 統仁)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「充」末筆「乚」（⿰糹㇯充乚）；嘉永元年納入欠畫，明治元年布告第821號定為全國闕畫三字之一，明治五年廢止",
-      "omissionEn": "Omits the final 乚 stroke of right-side 充 (⿰糹㇯充乚); stroke-omitted from 1848 and mandated nationwide under 1868 Proclamation No. 821 until 1872",
+      "change": [
+        {
+          "part": "充",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "嘉永元年始缺畫；明治元年布告第821號行於全國，明治五年廢止",
+      "omissionEn": "Omitted from 1848, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "related": [],
       "sourceId": "ndl-zushoryo-1887",
       "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作⿰糹㇯充乚），並錄明治五年正月廿七日廢止令。"
@@ -2497,8 +3019,15 @@
       "ruler": "明治天皇（睦仁）",
       "rulerEn": "Emperor Meiji (Mutsuhito, 睦仁)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「坴」下部「土」末橫作「十」（⿰目⿳土儿十）；明治元年布告第821號命全國文書與刻本遇「睦」闕畫，明治五年廢止",
-      "omissionEn": "Omits the bottom horizontal stroke of lower 土 in right-side 坴, yielding 十 (⿰目⿳土儿十); mandated nationwide under 1868 Proclamation No. 821 until 1872",
+      "change": [
+        {
+          "part": "土",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "明治元年布告第821號行於全國，明治五年廢止",
+      "omissionEn": "Ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "related": [],
       "sourceId": "ndl-zushoryo-1887",
       "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（睦作⿰目⿳土儿十），並錄明治五年正月廿七日廢止令。"
@@ -2513,8 +3042,14 @@
       "ruler": "清聖祖玄燁（康熙，嫌名）",
       "rulerEn": "Xuanye (Kangxi Emperor, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱（⿰日㇯華丨，省下部豎畫）",
-      "omissionEn": "Stroke-omitted taboo form (⿰日㇯華丨, omitting the vertical stroke)",
+      "change": [
+        {
+          "part": "華",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "燁",
       "related": [
         "燁"
       ],
@@ -2532,8 +3067,13 @@
       "ruler": "清世宗胤禛（雍正，嫌名）",
       "rulerEn": "Yinzhen (Yongzheng Emperor, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末點避諱（作⿱直丿）",
-      "omissionEn": "Omits the final dot (written as ⿱直丿)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禛",
       "related": [
         "禛",
         "禎"
@@ -2552,8 +3092,14 @@
       "ruler": "清世宗胤禛（雍正，嫌名）",
       "rulerEn": "Yinzhen (Yongzheng Emperor, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末點避諱（⿰礻㇯貞丶／⿰示𭾛）",
-      "omissionEn": "Omits the final dot (⿰礻㇯貞丶 / ⿰示𭾛)",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禛",
       "related": [
         "禛",
         "真"
@@ -2572,8 +3118,14 @@
       "ruler": "清高宗弘曆（乾隆，嫌名）",
       "rulerEn": "Hongli (Qianlong Emperor, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末點避諱（⿱宀㇯厷丶）",
-      "omissionEn": "Omits the final dot (⿱宀㇯厷丶)",
+      "change": [
+        {
+          "part": "厷",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "弘",
       "related": [
         "弘"
       ],
@@ -2591,8 +3143,13 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末點避諱（⿰禺㇯頁丶，僅缺頁部末點之別形）",
-      "omissionEn": "Omits the final dot (⿰禺㇯頁丶, variant omitting only the final dot of 頁)",
+      "change": [
+        {
+          "part": "頁",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
       "related": [
         "琰"
       ],
@@ -2602,23 +3159,30 @@
     },
     {
       "id": "qing-ning-ding",
-      "char": "寕",
+      "char": "寧",
       "tabooForm": "",
-      "ids": "㇯寕丁",
+      "ids": "㇯𡨴丁",
       "witnessImg": "/taboo/ref-14.webp",
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
       "kind": "component-omission",
-      "omissionZh": "省下部「丁」作「⿳宀丆罒」（㇯寕丁）",
-      "omissionEn": "Omits the bottom 丁 component (㇯寕丁 / ⿳宀丆罒)",
+      "change": [
+        {
+          "part": "心",
+          "to": "丆"
+        },
+        {
+          "lost": "丁"
+        }
+      ],
       "related": [
         "寧",
         "甯"
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寕省「丁」作㇯寕丁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）。"
     },
     {
       "id": "qing-yi",
@@ -2630,8 +3194,13 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末捺避諱（⿱亦㇯大乀）",
-      "omissionEn": "Omits the final right-falling stroke (⿱亦㇯大乀)",
+      "change": [
+        {
+          "part": "大",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [
         "詝"
       ],
@@ -2649,8 +3218,13 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "省右旁「丁」末豎鉤作「⿰言㝉」",
-      "omissionEn": "Omits the vertical hook in the right component (written as ⿰言㝉)",
+      "change": [
+        {
+          "part": "宁",
+          "lost": "亅",
+          "at": "last"
+        }
+      ],
       "related": [
         "奕"
       ],
@@ -2668,8 +3242,14 @@
       "ruler": "清德宗載湉（光緒，嫌名）",
       "rulerEn": "Zaitian (Guangxu Emperor, near-homophone)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末橫避諱（⿰忄㇯舌一）",
-      "omissionEn": "Omits the final horizontal stroke (⿰忄㇯舌一)",
+      "change": [
+        {
+          "part": "舌",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "湉",
       "related": [
         "湉"
       ],
@@ -2687,8 +3267,12 @@
       "ruler": "清末帝溥儀（宣統）",
       "rulerEn": "Puyi (Xuantong Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱（⿰亻㇯義丿）",
-      "omissionEn": "Stroke-omitted taboo form (⿰亻㇯義丿)",
+      "change": [
+        {
+          "part": "義",
+          "lost": "丿"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "huang-2024",
@@ -2703,8 +3287,6 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「元」代字避諱",
-      "omissionEn": "Substituted with 元 (U+5143)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「元」為「玄」之諱改字。"
@@ -2723,8 +3305,6 @@
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「煜」、「華」、「曄」、「曅」代字避諱",
-      "omissionEn": "Substituted with 煜 (U+715C), 華 (U+83EF), 曄 (U+66C4), 曅 (U+66C5)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「煜」、「華」、「曄」、「曅」為「燁」之諱改字。"
@@ -2746,8 +3326,6 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「允」、「印」、「廕」、「蔭」、「應」、「引」、「育」代字避諱",
-      "omissionEn": "Substituted with 允 (U+5141), 印 (U+5370), 廕 (U+5ED5), 蔭 (U+852D), 應 (U+61C9), 引 (U+5F15), 育 (U+80B2)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「允」、「印」、「廕」、「蔭」、「應」、「引」、「育」為「胤」之諱改字。"
@@ -2761,8 +3339,6 @@
       "ruler": "清皇太子胤礽（康熙朝）",
       "rulerEn": "Yinreng (Crown Prince, Kangxi reign)",
       "kind": "substitution",
-      "omissionZh": "改用「仍」代字避諱",
-      "omissionEn": "Substituted with 仍 (U+4ECD)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「仍」為「礽」之諱改字。"
@@ -2781,8 +3357,6 @@
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「禎」、「真」、「正」、「貞」代字避諱",
-      "omissionEn": "Substituted with 禎 (U+798E), 真 (U+771F), 正 (U+6B63), 貞 (U+8C9E)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「禎」、「真」、「正」、「貞」為「禛」之諱改字。"
@@ -2796,8 +3370,6 @@
       "ruler": "清高宗弘曆（乾隆）",
       "rulerEn": "Hongli (Qianlong Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「宏」代字避諱",
-      "omissionEn": "Substituted with 宏 (U+5B8F)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「宏」為「弘」之諱改字。"
@@ -2818,8 +3390,6 @@
       "ruler": "清端慧皇太子永璉（乾隆朝）",
       "rulerEn": "Yonglian (posthumous Crown Prince Duanhui, Qianlong reign)",
       "kind": "substitution",
-      "omissionZh": "改用「連」、「漣」、「槤」、「蓮」、「廉」、「聯」代字避諱",
-      "omissionEn": "Substituted with 連 (U+9023), 漣 (U+6F23), 槤 (U+69E4), 蓮 (U+84EE), 廉 (U+5EC9), 聯 (U+806F)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「連」、「漣」、「槤」、「蓮」、「廉」、「聯」為「璉」之諱改字。"
@@ -2836,8 +3406,6 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「禺」、「容」代字避諱",
-      "omissionEn": "Substituted with 禺 (U+79BA), 容 (U+5BB9)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「禺」、「容」為「顒」之諱改字。"
@@ -2854,8 +3422,6 @@
       "ruler": "清仁宗顒琰（嘉慶）",
       "rulerEn": "Yongyan (Jiaqing Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「炎」、「琬」代字避諱",
-      "omissionEn": "Substituted with 炎 (U+708E), 琬 (U+742C)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「炎」、「琬」為「琰」之諱改字。"
@@ -2869,8 +3435,6 @@
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「亦」代字避諱",
-      "omissionEn": "Substituted with 亦 (U+4EA6)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「亦」為「奕」之諱改字。"
@@ -2887,8 +3451,6 @@
       "ruler": "清穆宗載淳（同治）",
       "rulerEn": "Zaichun (Tongzhi Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「純」、「澂」代字避諱",
-      "omissionEn": "Substituted with 純 (U+7D14), 澂 (U+6F82)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「純」、「澂」為「淳」之諱改字。"
@@ -2902,8 +3464,6 @@
       "ruler": "清德宗載湉（光緒）",
       "rulerEn": "Zaitian (Guangxu Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「恬」代字避諱",
-      "omissionEn": "Substituted with 恬 (U+606C)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「恬」為「湉」之諱改字。"
@@ -2924,8 +3484,6 @@
       "ruler": "清末帝溥儀（宣統）",
       "rulerEn": "Puyi (Xuantong Emperor)",
       "kind": "substitution",
-      "omissionZh": "改用「怡」、「宜」、「輿」、「禮」、「典」、「威」代字避諱",
-      "omissionEn": "Substituted with 怡 (U+6021), 宜 (U+5B9C), 輿 (U+8F3F), 禮 (U+79AE), 典 (U+5178), 威 (U+5A01)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列「怡」、「宜」、「輿」、「禮」、「典」、「威」為「儀」之諱改字。"
@@ -2940,8 +3498,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰号㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰号㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -2959,8 +3523,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰𡭴㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰𡭴㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -2978,8 +3548,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰寽㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰寽㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -2997,8 +3573,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰氵⿺㇯虎乚彡）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰氵⿺㇯虎乚彡)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3016,8 +3598,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰⿸𠂆㇯虎乚鳥）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰⿸𠂆㇯虎乚鳥)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3035,8 +3623,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿱𥫗⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿱𥫗⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3054,8 +3648,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰九㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰九㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3073,8 +3673,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰武㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰武㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3092,8 +3698,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰王㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰王㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3111,8 +3723,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿺㇯虎乚彡）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿺㇯虎乚彡)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3130,8 +3748,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿺辶⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿺辶⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3149,8 +3773,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰木⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰木⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3168,8 +3798,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰戔㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰戔㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3187,8 +3823,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿺㇯虎乚甘）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿺㇯虎乚甘)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3206,8 +3848,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰㇯虎乚儵）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰㇯虎乚儵)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3225,8 +3873,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰示⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰示⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3244,8 +3898,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰虫⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰虫⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3263,8 +3923,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿱⿰号㇯虎乚食）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿱⿰号㇯虎乚食)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3282,8 +3948,16 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，上部左右二「虎」皆缺末筆「乚」（⿱⿰㇯虎乚㇯虎乚貝）",
-      "omissionEn": "Omits the final 乚 stroke in both upper 虎 components (⿱⿰㇯虎乚㇯虎乚貝)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
+      "omissionZh": "左右兩「虎」皆缺",
+      "omissionEn": "In both 虎",
       "related": [
         "虎"
       ],
@@ -3301,8 +3975,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3320,8 +4000,14 @@
       "ruler": "唐太祖李虎（從「虎」字）",
       "rulerEn": "Li Hu (Emperor Taizu of Tang, 虎 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「虎」諱，從「虎」偏旁缺末筆「乚」（⿰口⿸𠂆㇯虎乚）",
-      "omissionEn": "Omits the final stroke 乚 in the 虎 component (⿰口⿸𠂆㇯虎乚)",
+      "change": [
+        {
+          "part": "虎",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "虎",
       "related": [
         "虎"
       ],
@@ -3339,8 +4025,14 @@
       "ruler": "唐高祖李淵（從「淵」字）",
       "rulerEn": "Li Yuan (Emperor Gaozu of Tang, 淵 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避高祖「淵」諱，右旁「淵」缺豎畫（⿰女㇯𣶒丨）",
-      "omissionEn": "Omits the vertical stroke in the 淵 component (⿰女㇯𣶒丨)",
+      "change": [
+        {
+          "part": "𣶒",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "淵",
       "related": [
         "淵"
       ],
@@ -3358,8 +4050,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，上部「世」缺筆作「𠃒」（⿰⿱𠃒貝力）",
-      "omissionEn": "Omits a stroke in the 世 component (written as ⿰⿱𠃒貝力)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨一",
+          "at": "inner"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -3377,8 +4075,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，右旁「世」缺筆作「𠃒」（⿰糹𠃒）",
-      "omissionEn": "Omits a stroke in the 世 component (written as ⿰糹𠃒)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨一",
+          "at": "inner"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世",
         "靾"
@@ -3397,8 +4101,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，右旁「世」缺筆作「𠃒」（⿰革𠃒）",
-      "omissionEn": "Omits a stroke in the 世 component (written as ⿰革𠃒)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨一",
+          "at": "inner"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世",
         "紲"
@@ -3417,8 +4127,14 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「民」諱，右旁「民」缺末筆（⿰氵㇯民乀）",
-      "omissionEn": "Omits the final stroke of the 民 component (⿰氵㇯民乀)",
+      "change": [
+        {
+          "part": "民",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "民",
       "related": [
         "民"
       ],
@@ -3436,8 +4152,13 @@
       "ruler": "唐代宗李豫",
       "rulerEn": "Li Yu (Emperor Daizong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末二筆避諱（⿰予㇯㇯象丿乀）",
-      "omissionEn": "Omits the final two strokes (⿰予㇯㇯象丿乀)",
+      "change": [
+        {
+          "part": "象",
+          "lost": "丿乀",
+          "at": "last2"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
@@ -3453,8 +4174,13 @@
       "ruler": "唐德宗李适",
       "rulerEn": "Li Kuo (Emperor Dezong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆避諱（⿺辶㇯舌一）",
-      "omissionEn": "Stroke-omitted taboo form (⿺辶㇯舌一)",
+      "change": [
+        {
+          "part": "舌",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
@@ -3470,8 +4196,13 @@
       "ruler": "唐順宗李誦",
       "rulerEn": "Li Song (Emperor Shunzong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末豎避諱（⿰訁㇯甬丨）",
-      "omissionEn": "Omits the final vertical stroke (⿰訁㇯甬丨)",
+      "change": [
+        {
+          "part": "甬",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "dou-2013",
@@ -3487,8 +4218,14 @@
       "ruler": "唐穆宗李恒（從「恒」字）",
       "rulerEn": "Li Heng (Emperor Muzong of Tang, 恒 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避穆宗「恒」諱，右旁「恒」缺末橫作「𢘆」（⿰土𢘆）",
-      "omissionEn": "Omits the final horizontal stroke in the 恒 component (⿰土𢘆)",
+      "change": [
+        {
+          "part": "恒",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "恒",
       "related": [
         "恒"
       ],
@@ -3506,8 +4243,13 @@
       "ruler": "唐敬宗李湛",
       "rulerEn": "Li Zhan (Emperor Jingzong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "缺「甚」部內撇捺避諱（⿰氵㇯甚⿰丿乀）",
-      "omissionEn": "Omits the inner strokes of 甚 (⿰氵㇯甚⿰丿乀)",
+      "change": [
+        {
+          "part": "甚",
+          "lost": "丿乀",
+          "at": "inner"
+        }
+      ],
       "related": [
         "葚",
         "椹"
@@ -3526,8 +4268,14 @@
       "ruler": "唐敬宗李湛（從「甚」字）",
       "rulerEn": "Li Zhan (Emperor Jingzong of Tang, 甚 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避敬宗「湛」諱，從「甚」缺撇捺（⿱艹㇯甚⿰丿乀）",
-      "omissionEn": "Omits the inner strokes of 甚 (⿱艹㇯甚⿰丿乀)",
+      "change": [
+        {
+          "part": "甚",
+          "lost": "丿乀",
+          "at": "inner"
+        }
+      ],
+      "avoids": "湛",
       "related": [
         "湛",
         "椹"
@@ -3546,8 +4294,14 @@
       "ruler": "唐敬宗李湛（從「甚」字）",
       "rulerEn": "Li Zhan (Emperor Jingzong of Tang, 甚 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避敬宗「湛」諱，從「甚」缺撇捺（⿰木㇯甚⿰丿乀）",
-      "omissionEn": "Omits the inner strokes of 甚 (⿰木㇯甚⿰丿乀)",
+      "change": [
+        {
+          "part": "甚",
+          "lost": "丿乀",
+          "at": "inner"
+        }
+      ],
+      "avoids": "湛",
       "related": [
         "湛",
         "葚"
@@ -3566,8 +4320,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰火𤣥）",
-      "omissionEn": "Omits the final dot of the 玄 component (⿰火𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄",
         "弦",
@@ -3587,8 +4347,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰弓𤣥）",
-      "omissionEn": "Omits the final dot of the 玄 component (⿰弓𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄",
         "炫",
@@ -3608,8 +4374,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰目𤣥）",
-      "omissionEn": "Omits the final dot of the 玄 component (⿰目𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄",
         "炫",
@@ -3629,8 +4401,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰馬𤣥）",
-      "omissionEn": "Omits the final dot of the right 玄 component (⿰馬𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3648,8 +4426,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰舟𤣥）",
-      "omissionEn": "Omits the final dot of the right 玄 component (⿰舟𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3667,8 +4451,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "內部「玄」缺末點作「𤣥」（⿸疒𤣥）",
-      "omissionEn": "Omits the final dot of the inner 玄 component (⿸疒𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3686,8 +4476,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰氵𤣥）",
-      "omissionEn": "Omits the final dot of the right 玄 component (⿰氵𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3704,8 +4500,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰釒𤣥）",
-      "omissionEn": "Omits the final dot of the right 玄 component (⿰釒𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3724,8 +4526,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰魚𤣥）",
-      "omissionEn": "Omits the final dot of the right 玄 component (⿰魚𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3742,8 +4550,14 @@
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
       "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
       "kind": "stroke-omission",
-      "omissionZh": "中間「玄」缺末點作「𤣥」（⿴行𤣥）",
-      "omissionEn": "Omits the final dot of the middle 玄 component (⿴行𤣥)",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
       "related": [
         "玄"
       ],
@@ -3761,8 +4575,12 @@
       "ruler": "後蜀世祖孟察",
       "rulerEn": "Meng Cha (Shizu of Later Shu)",
       "kind": "component-omission",
-      "omissionZh": "省下部「小」避諱（⿱宀㇯祭小）",
-      "omissionEn": "Omits the bottom 小 component (⿱宀㇯祭小)",
+      "change": [
+        {
+          "part": "示",
+          "lost": "小"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "wang-2009",
@@ -3778,8 +4596,13 @@
       "ruler": "後梁烈祖朱誠",
       "rulerEn": "Zhu Cheng (Later Liang, temple name Liezu)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「誠」，缺「戈」之撇筆（㇯成丿）",
-      "omissionEn": "Avoids the near-homophone 誠; omits the 丿 of 戈 (㇯成丿)",
+      "change": [
+        {
+          "part": "戈",
+          "lost": "丿"
+        }
+      ],
+      "avoids": "誠",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15上「成」：「後梁烈祖名誠，兼避成，以完字代，經典缺筆作〔㇯成丿〕」",
@@ -3795,8 +4618,13 @@
       "ruler": "後梁烈祖朱誠",
       "rulerEn": "Zhu Cheng (Later Liang, temple name Liezu)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「誠」，右旁「成」缺「戈」之撇筆（⿰土㇯成丿）",
-      "omissionEn": "Avoids the near-homophone 誠; omits the 丿 of 戈 in 成 (⿰土㇯成丿)",
+      "change": [
+        {
+          "part": "戈",
+          "lost": "丿"
+        }
+      ],
+      "avoids": "誠",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉17下「城」：「後梁烈祖名誠，兼避城，以墻字、垣字代，經典缺筆作〔⿰土㇯成丿〕」",
@@ -3812,8 +4640,13 @@
       "ruler": "後梁敬祖朱茂琳",
       "rulerEn": "Zhu Maolin (Later Liang, temple name Jingzu)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「茂」，缺「戈」之撇筆（㇯戊丿）",
-      "omissionEn": "Avoids the near-homophone 茂; omits the 丿 of 戈 (㇯戊丿)",
+      "change": [
+        {
+          "part": "戈",
+          "lost": "丿"
+        }
+      ],
+      "avoids": "茂",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41上「戊」：「後梁敬祖名茂，兼避戊，諱戊曰武，又缺筆作〔㇯戊丿〕」",
@@ -3829,8 +4662,13 @@
       "ruler": "吳楊行密父楊怤",
       "rulerEn": "Yang Fu, father of Yang Xingmi (Wu)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「怤」，缺末筆捺畫「乀」（㇯夫乀）",
-      "omissionEn": "Avoids the near-homophone 怤; omits the final 乀 (㇯夫乀)",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "怤",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉5上「夫」：「……或稱光祿大、御史大，或缺筆作〔㇯夫乀〕」",
@@ -3846,8 +4684,11 @@
       "ruler": "宋翼祖趙敬",
       "rulerEn": "Zhao Jing (Emperor Yizu of Song)",
       "kind": "component-omission",
-      "omissionZh": "省左旁「口」避諱（㇯敬口／⿰𬜠攵）",
-      "omissionEn": "Omits the 口 component on the left (㇯敬口 / ⿰𬜠攵)",
+      "change": [
+        {
+          "lost": "口"
+        }
+      ],
       "related": [],
       "evidence": "secondary",
       "sourceId": "wang-2009",
@@ -3863,8 +4704,19 @@
       "ruler": "宋太祖趙匡胤（從「匡」字）",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太祖「匡」諱，左旁「匡」省內部「土」與「匚」底橫（⿰⿸⿾𠃍一阝）",
-      "omissionEn": "Omits inner 土 and the bottom horizontal stroke of 匚 in left-side 匡 (⿰⿸⿾𠃍一阝)",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "lower"
+        },
+        {
+          "part": "王",
+          "lost": "土",
+          "at": "lower"
+        }
+      ],
+      "avoids": "匡",
       "related": [
         "匡"
       ],
@@ -3882,8 +4734,14 @@
       "ruler": "宋光宗趙惇",
       "rulerEn": "Zhao Dun (Emperor Guangzong)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「惇」，缺末筆捺畫「乀」（⿰享㇯攵乀）",
-      "omissionEn": "Avoids the near-homophone 惇; omits the final 乀 (⿰享㇯攵乀)",
+      "change": [
+        {
+          "part": "攵",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "惇",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉5下「敦」：「宋光宗名惇，兼避敦，缺筆作〔⿰享㇯攵乀〕」書影取自卷下葉11上。",
@@ -3899,8 +4757,13 @@
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
       "kind": "component-substitution",
-      "omissionZh": "避嫌名「弘」，右旁「弘」作「𢎪」（⿰氵𢎪）",
-      "omissionEn": "Avoids the near-homophone 弘; 弘 on the right is written 𢎪 (⿰氵𢎪)",
+      "change": [
+        {
+          "part": "弘",
+          "to": "𢎪"
+        }
+      ],
+      "avoids": "弘",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15下「泓」：「宋宣祖名弘殷，諱弘，泓字書作〔⿰氵𢎪〕」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
@@ -3916,8 +4779,13 @@
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
       "kind": "component-substitution",
-      "omissionZh": "避嫌名「弘」，右旁「弘」作「𢎪」（⿰糹𢎪）",
-      "omissionEn": "Avoids the near-homophone 弘; 弘 on the right is written 𢎪 (⿰糹𢎪)",
+      "change": [
+        {
+          "part": "弘",
+          "to": "𢎪"
+        }
+      ],
+      "avoids": "弘",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉18下「紭」：「宋宣祖名弘殷，諱弘，書紭作〔⿰糹𢎪〕」",
@@ -3933,8 +4801,14 @@
       "ruler": "宋翼祖趙敬",
       "rulerEn": "Zhao Jing (temple name Yizu)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「敬」，缺上部「攵」末筆「乀」（⿱⿰苟㇯攵乀馬）",
-      "omissionEn": "Avoids the near-homophone 敬; omits the final 乀 of 攵 at the top (⿱⿰苟㇯攵乀馬)",
+      "change": [
+        {
+          "part": "攵",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉19上「驚」：「宋翼祖名敬，驚字缺筆作〔⿱⿰苟㇯攵乀馬〕」",
@@ -3950,8 +4824,12 @@
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong)",
       "kind": "component-omission",
-      "omissionZh": "避嫌名「構」，省去「厶」作「勹」（㇯勾厶）",
-      "omissionEn": "Avoids the near-homophone 構; omits 厶, giving the shape encoded as 勹 (U+52F9, ㇯勾厶)",
+      "change": [
+        {
+          "lost": "厶"
+        }
+      ],
+      "avoids": "構",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉20下「勾」：「宋高宗名構，兼避勾，缺筆作〔㇯勾厶〕」",
@@ -3967,8 +4845,7 @@
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong)",
       "kind": "stroke-omission",
-      "omissionZh": "避嫌名「構」，右旁「冓」缺筆（字形見書影）",
-      "omissionEn": "Avoids the near-homophone 構; 冓 on the right is written with strokes missing (see the witness image)",
+      "avoids": "構",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉21上「溝」：「宋高宗名構，兼避溝，缺筆作〔字形見書影〕」",
@@ -3984,8 +4861,13 @@
       "ruler": "宋僖祖趙朓",
       "rulerEn": "Zhao Tiao (temple name Xizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺左旁「月」內兩橫，右旁「兆」筆畫完整（⿰㇯月二兆）",
-      "omissionEn": "Omits the two inner strokes of 月 on the left; 兆 on the right is complete (⿰㇯月二兆)",
+      "change": [
+        {
+          "part": "月",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉31下「朓」：「宋僖祖名朓，缺筆作〔字形見書影〕」",
@@ -4001,8 +4883,13 @@
       "ruler": "宋恭宗趙㬎",
       "rulerEn": "Zhao Xian (Emperor Gongzong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺下部各點（⿱日⿰幺幺）",
-      "omissionEn": "Omits the dots at the bottom (⿱日⿰幺幺)",
+      "change": [
+        {
+          "part": "絲",
+          "lost": "灬",
+          "at": "lower"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉27上「㬎」：「宋恭宗名㬎，缺筆作〔⿱日⿰幺幺〕」書影取自卷下葉31下。",
@@ -4018,8 +4905,13 @@
       "ruler": "宋度宗趙禥（譜作「叡」）",
       "rulerEn": "Zhao Qi (Emperor Duzong; the register gives his name as 叡)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆捺畫「乀」（⿰睿㇯又乀）",
-      "omissionEn": "Omits the final 乀 (⿰睿㇯又乀)",
+      "change": [
+        {
+          "part": "又",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉33下「叡」：「宋度宗名叡，缺筆作〔⿰睿㇯又乀〕」",
@@ -4035,8 +4927,6 @@
       "ruler": "宋孝宗趙眘",
       "rulerEn": "Zhao Shen (Emperor Xiaozong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺筆（字形見書影）",
-      "omissionEn": "Written with strokes missing (see the witness image)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉37上「眘」：「宋孝宗名眘，諱曰謹，又缺筆作〔字形見書影〕」",
@@ -4052,8 +4942,13 @@
       "ruler": "宋徽宗趙佶",
       "rulerEn": "Zhao Ji (Emperor Huizong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆，即「口」之底橫（⿰亻⿱士冂）",
-      "omissionEn": "Omits the last stroke, the bottom of 口 (⿰亻⿱士冂)",
+      "change": [
+        {
+          "part": "口",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」",
@@ -4068,8 +4963,11 @@
       "ruler": "宋徽宗趙佶",
       "rulerEn": "Zhao Ji (Emperor Huizong)",
       "kind": "component-omission",
-      "omissionZh": "省去「口」作「仕」",
-      "omissionEn": "Omits 口, giving 仕",
+      "change": [
+        {
+          "lost": "口"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」"
@@ -4084,8 +4982,12 @@
       "ruler": "孔子母顏徵在",
       "rulerEn": "Yan Zhengzai (mother of Confucius)",
       "kind": "stroke-omission",
-      "omissionZh": "避聖人母諱，缺中部一橫作「徴」（⿲彳⿱山王攵）",
-      "omissionEn": "Stroke-omitted taboo form for the mother of Confucius: drops the middle 一, giving the shape encoded as 徴 (U+5FB4)",
+      "change": [
+        {
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
       "related": [
         "丘"
       ],
@@ -4106,8 +5008,6 @@
       "ruler": "清初書籍忌避（胡虜夷狄字）",
       "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
       "kind": "substitution",
-      "omissionZh": "清初刊寫書籍避「夷」字，以同音字改作「彞」「彝」",
-      "omissionEn": "Substituted with homophonous 彞 (U+5F5E) or 彝 (U+5F5D) in early Qing imprints",
       "related": [
         "狄",
         "胡",
@@ -4126,8 +5026,6 @@
       "ruler": "清初書籍忌避（胡虜夷狄字）",
       "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
       "kind": "blank",
-      "omissionZh": "清初刊寫書籍遇「夷」等胡虜夷狄字每作空白不書",
-      "omissionEn": "Left blank (omitted space) in early Qing printed and manuscript books",
       "related": [
         "狄",
         "胡",
@@ -4150,8 +5048,8 @@
       "ruler": "清代忌避（胡虜夷狄字）",
       "rulerEn": "Qing ethnonym avoidance (胡虜夷狄)",
       "kind": "substitution",
-      "omissionZh": "清初刊寫書籍以同音字「鹵」代「虜」；《四庫全書》本改作「敵」「金」等",
-      "omissionEn": "Substituted with homophonous 鹵 (U+9E75) in early Qing imprints; altered to 敵 (U+6575) or 金 (U+91D1) in Siku Quanshu copies",
+      "omissionZh": "「敵」「金」見《四庫全書》本",
+      "omissionEn": "敵 and 金 are in Siku Quanshu copies",
       "related": [
         "胡",
         "夷",
@@ -4170,8 +5068,8 @@
       "ruler": "清初書籍及四庫全書忌避（夷狄字）",
       "rulerEn": "Early Qing and Siku Quanshu avoidance (夷狄)",
       "kind": "substitution",
-      "omissionZh": "清初刻本避「狄」字改作「敵」，《四庫全書》本亦見",
-      "omissionEn": "Replaced with 敵 (U+6575) in early Qing imprints, and also in Siku Quanshu copies",
+      "omissionZh": "《四庫全書》本亦見",
+      "omissionEn": "Also in Siku Quanshu copies",
       "related": [
         "夷",
         "胡",
@@ -4193,8 +5091,8 @@
       "ruler": "清代四庫全書忌避（胡字）",
       "rulerEn": "Qing Siku Quanshu avoidance (胡)",
       "kind": "substitution",
-      "omissionZh": "《四庫全書》本避「胡」字，隨文改易，如「胡地」作「北地」、「胡運」作「世運」",
-      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 胡地 to 北地 and 胡運 to 世運",
+      "omissionZh": "《四庫全書》本隨文改易，如「胡地」作「北地」、「胡運」作「世運」",
+      "omissionEn": "Siku Quanshu copies reword by context, e.g. 胡地 as 北地 and 胡運 as 世運",
       "related": [
         "虜",
         "夷",
@@ -4213,8 +5111,6 @@
       "ruler": "清初書籍忌避（胡虜夷狄字）",
       "rulerEn": "Early Qing book avoidance (胡虜夷狄)",
       "kind": "blank",
-      "omissionZh": "清初刊寫書籍遇「胡」字每作空白",
-      "omissionEn": "Left blank in early Qing imprints and manuscripts",
       "related": [
         "虜",
         "夷",
@@ -4236,8 +5132,8 @@
       "ruler": "清代四庫全書忌避（戎字）",
       "rulerEn": "Qing Siku Quanshu avoidance (戎)",
       "kind": "substitution",
-      "omissionZh": "《四庫全書》本避「戎」字，隨文改易，如「戎心」作「敵心」、「禦戎」作「禦侮」",
-      "omissionEn": "Reworded by context in Siku Quanshu copies, e.g. 戎心 to 敵心 and 禦戎 to 禦侮",
+      "omissionZh": "《四庫全書》本隨文改易，如「戎心」作「敵心」、「禦戎」作「禦侮」",
+      "omissionEn": "Siku Quanshu copies reword by context, e.g. 戎心 as 敵心 and 禦戎 as 禦侮",
       "related": [
         "夷",
         "狄",
@@ -4260,8 +5156,8 @@
       "ruler": "唐肅宗惡意避諱（惡安祿山）",
       "rulerEn": "Tang Suzong hostile taboo (An Lushan)",
       "kind": "substitution",
-      "omissionZh": "至德元載因惡安祿山，郡縣名有「安」字者多改，如安定郡改保定、安化郡改順化、安靜縣改保靜",
-      "omissionEn": "In 756 CE, out of hostility toward rebel An Lushan, prefectures and counties containing 安 were renamed with 保 or 順 (e.g. Anding → Baoding, Anhua → Shunhua)",
+      "omissionZh": "至德元載改郡縣名，如安定郡作保定、安化郡作順化",
+      "omissionEn": "Place names were changed in 756, e.g. 安定郡 to 保定 and 安化郡 to 順化",
       "related": [],
       "sourceId": "chen-1928",
       "citation": "陳垣《史諱舉例》卷二第二十一〈惡意避諱例〉據《新唐書・地理志》：「唐肅宗惡安祿山，凡郡縣名有安字者多易之。」安定郡改保定，安化郡改順化，安靜縣改保靜，右至德元載改。"
@@ -4276,8 +5172,12 @@
       "ruler": "唐玄宗李隆基",
       "rulerEn": "Li Longji (Emperor Xuanzong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫（⿱其十）",
-      "omissionEn": "Omits the final bottom horizontal 一 (⿱其十)",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉1下「基」：「唐玄宗名隆基，諱基曰本，或曰根，又缺筆作〔⿱其十〕，或省作其」",
@@ -4293,8 +5193,12 @@
       "ruler": "唐玄宗李隆基",
       "rulerEn": "Li Longji (Emperor Xuanzong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右下部「生」之豎筆（⿰阝⿳夂一㇯生丨）",
-      "omissionEn": "Omits the vertical 丨 of the lower-right 生 (⿰阝⿳夂一㇯生丨)",
+      "change": [
+        {
+          "part": "生",
+          "lost": "丨"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉1下「隆」：「唐玄宗名隆基，諱隆曰盛，又缺筆作〔⿰阝⿳夂一㇯生丨〕」",
@@ -4310,8 +5214,13 @@
       "ruler": "唐憲宗李純",
       "rulerEn": "Li Chun (Emperor Xianzong)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「屯」末筆豎彎鉤「乚」（⿰糹㇯屯乚）",
-      "omissionEn": "Omits the final hook 乚 of 屯 on the right (⿰糹㇯屯乚)",
+      "change": [
+        {
+          "part": "屯",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉7上「純」：「唐憲宗名純，經籍缺筆作〔⿰糹㇯屯乚〕」書影取自卷下葉11上。",
@@ -4327,8 +5236,13 @@
       "ruler": "唐憲宗李純",
       "rulerEn": "Li Chun (Emperor Xianzong)",
       "kind": "component-substitution",
-      "omissionZh": "「屯」中部「凵」省作一橫（⿻二乚）",
-      "omissionEn": "The 凵 of 屯 is reduced to one horizontal (⿻二乚)",
+      "change": [
+        {
+          "part": "凵",
+          "to": "一"
+        }
+      ],
+      "avoids": "純",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9下「屯」：「唐憲宗名純，屯省作〔⿻二乚〕」書影取自卷下葉11上。",
@@ -4344,8 +5258,13 @@
       "ruler": "唐憲宗李純",
       "rulerEn": "Li Chun (Emperor Xianzong)",
       "kind": "stroke-omission",
-      "omissionZh": "右旁「屯」末筆省去彎鉤，作直豎（⿰月⿻⿱一凵丨）",
-      "omissionEn": "The final stroke of 屯 loses its hook and is a plain vertical (⿰月⿻⿱一凵丨)",
+      "change": [
+        {
+          "part": "乚",
+          "to": "丨"
+        }
+      ],
+      "avoids": "純",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9下「肫」：「唐憲宗名純，肫缺筆作〔⿰月⿻⿱一凵丨〕」書影取自卷下葉11上。",
@@ -4361,8 +5280,12 @@
       "ruler": "唐武宗（初名李瀍）",
       "rulerEn": "Emperor Wuzong (initial name Li Chan)",
       "kind": "component-substitution",
-      "omissionZh": "右旁「廛」改從「厘」作「湹」",
-      "omissionEn": "厘 replaces 廛 on the right: 湹",
+      "change": [
+        {
+          "part": "廛",
+          "to": "厘"
+        }
+      ],
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉13下「瀍」：「唐武宗初名瀍，書瀍作湹」"
@@ -4376,8 +5299,7 @@
       "ruler": "唐武宗（初名李瀍）",
       "rulerEn": "Emperor Wuzong (initial name Li Chan)",
       "kind": "substitution",
-      "omissionZh": "避初名「瀍」諱，「廛」寫作「厘」",
-      "omissionEn": "Avoids the initial name 瀍 by writing 厘 for 廛",
+      "avoids": "瀍",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉14上「纏」：「唐武宗初名瀍，廛字書作厘，纏字書作緾」"
@@ -4392,8 +5314,13 @@
       "ruler": "唐武宗（初名李瀍）",
       "rulerEn": "Emperor Wuzong (initial name Li Chan)",
       "kind": "component-substitution",
-      "omissionZh": "避初名「瀍」諱，右旁「廛」改從「厘」作「緾」",
-      "omissionEn": "Avoids the initial name 瀍; 厘 replaces 廛 on the right: 緾",
+      "change": [
+        {
+          "part": "廛",
+          "to": "厘"
+        }
+      ],
+      "avoids": "瀍",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉14上「纏」：「唐武宗初名瀍，廛字書作厘，纏字書作緾」"
@@ -4407,8 +5334,6 @@
       "ruler": "唐肅宗李亨",
       "rulerEn": "Li Heng (Emperor Suzong)",
       "kind": "substitution",
-      "omissionZh": "經籍寫作「享」",
-      "omissionEn": "Written 享 in the classics",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉14下「亨」：「唐肅宗名亨，諱曰通，經籍作享」"
@@ -4421,9 +5346,8 @@
       "dynasty": "tang",
       "ruler": "唐文宗（初名李涵）",
       "rulerEn": "Emperor Wenzong (initial name Li Han)",
-      "kind": "component-substitution",
-      "omissionZh": "避初名「涵」諱，「函」作「圅」",
-      "omissionEn": "Avoids the initial name 涵; 函 is written 圅 (U+5705)",
+      "kind": "substitution",
+      "avoids": "涵",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉19下「函」：「唐文宗初名涵，書函作圅」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
@@ -4437,9 +5361,8 @@
       "dynasty": "tang",
       "ruler": "唐代宗（初名李俶）",
       "rulerEn": "Emperor Daizong (initial name Li Chu)",
-      "kind": "component-substitution",
-      "omissionZh": "避初名「俶」諱，「叔」作「𠦑」",
-      "omissionEn": "Avoids the initial name 俶; 叔 is written 𠦑 (U+20991)",
+      "kind": "substitution",
+      "avoids": "俶",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「叔」：「唐代宗初名俶，書叔作𠦑」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
@@ -4455,8 +5378,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」，全字作「𨤥」（⿱𬺣里）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣, giving 𨤥 (U+28925, ⿱𬺣里)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉16上「量」：「唐睿宗名旦，量字書作〔⿱𬺣里〕」",
@@ -4472,8 +5401,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，上部「日」缺中橫（⿱口京）",
-      "omissionEn": "Avoids 旦; the 日 at the top loses its middle stroke (⿱口京)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉28上「景」：「唐睿宗名旦，書景作〔⿱口京〕」",
@@ -4489,8 +5424,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿱既𬺣）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿱既𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉30下「暨」：「唐睿宗名旦，書暨作〔⿱既𬺣〕」",
@@ -4506,8 +5447,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿰亻𬺣）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿰亻𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰亻𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
@@ -4523,8 +5470,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿰土𬺣）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿰土𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰土𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
@@ -4540,8 +5493,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿰忄𬺣）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿰忄𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉48上「〔⿰忄𬺣〕」：「唐睿宗名旦，怛字書作〔⿰忄𬺣〕」",
@@ -4557,8 +5516,14 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿱㐭𬺣）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿱㐭𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「唐睿宗名旦，亶避嫌書作〔⿱㐭𬺣〕，又作〔⿱面且〕」書影取自卷下葉30下。",
@@ -4574,8 +5539,17 @@
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "component-substitution",
-      "omissionZh": "避睿宗「旦」諱，上部作「面」、下部作「且」，即「𮧊」（⿱面且）",
-      "omissionEn": "Avoids 旦 by writing 面 above and 且 below (𮧊 U+2E9CA, ⿱面且)",
+      "change": [
+        {
+          "part": "㐭",
+          "to": "面"
+        },
+        {
+          "part": "旦",
+          "to": "且"
+        }
+      ],
+      "avoids": "旦",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「唐睿宗名旦，亶避嫌書作〔⿱㐭𬺣〕，又作〔⿱面且〕」書影取自卷下葉30下。",
@@ -4591,8 +5565,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，「民」改從「氏」作「涽」",
-      "omissionEn": "Avoids 民 by writing 氏 in its place: 涽",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「緡」：「唐太宗名世民，湣、泯、緡書作涽、汦、緍」"
@@ -4607,8 +5586,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，「民」改從「氏」作「緍」",
-      "omissionEn": "Avoids 民 by writing 氏 in its place: 緍",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「緡」：「唐太宗名世民，湣、泯、緡書作涽、汦、緍」"
@@ -4623,8 +5607,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，「民」改從「氏」作「汦」",
-      "omissionEn": "Avoids 民 by writing 氏 in its place: 汦",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「緡」：「唐太宗名世民，湣、泯、緡書作涽、汦、緍」"
@@ -4639,8 +5628,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，「民」改從「氏」作「㞴」",
-      "omissionEn": "Avoids 民 by writing 氏 in its place: 㞴",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「岷」：「唐太宗名世民，岷書作㞴」"
@@ -4655,8 +5649,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，右旁「世」改從「曳」作「洩」",
-      "omissionEn": "Avoids 世 by writing 曳 in its place: 洩",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉45下「泄」：「唐太宗名世民，諱世，泄字作洩」"
@@ -4671,8 +5670,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，右旁「世」改從「曳」作「絏」",
-      "omissionEn": "Avoids 世 by writing 曳 in its place: 絏",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉46上「紲」：「唐太宗名世民，諱世，紲字作絏」"
@@ -4687,8 +5691,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰氵𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰氵𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4706,8 +5715,13 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿱艹𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿱艹𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4724,8 +5738,7 @@
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong)",
       "kind": "substitution",
-      "omissionZh": "避太宗「世」諱，寫作「弃」",
-      "omissionEn": "Avoids 世 by writing 弃",
+      "avoids": "世",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉31上「棄」：「唐太宗名世民，棄字書……弃」"
@@ -4740,8 +5753,7 @@
       "ruler": "宋太祖趙匡胤",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
       "kind": "decomposition",
-      "omissionZh": "太祖諱下字「胤」的諱字，不直書其字，拆作「從木從勻」",
-      "omissionEn": "Hong Mai does not write 枃, a character avoided for 胤, the second character of Taizu's name, and describes its components instead: 從木從勻",
+      "avoids": "胤",
       "related": [
         "胤"
       ],
@@ -4758,8 +5770,7 @@
       "ruler": "宋太宗趙炅",
       "rulerEn": "Zhao Jiong (Emperor Taizong of Song)",
       "kind": "decomposition",
-      "omissionZh": "太宗諱「炅」的諱字，不直書其字，拆作「從耳從火」",
-      "omissionEn": "Hong Mai does not write 耿, a character avoided for 炅, and describes its components instead: 從耳從火",
+      "avoids": "炅",
       "related": [
         "炅"
       ],
@@ -4776,8 +5787,7 @@
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
       "kind": "decomposition",
-      "omissionZh": "高宗諱「構」的諱字，不直書其字，拆作「從勹從口」",
-      "omissionEn": "Hong Mai does not write 句, a character avoided for 構, and describes its components instead: 從勹從口",
+      "avoids": "構",
       "related": [
         "構"
       ],
@@ -4794,8 +5804,6 @@
       "ruler": "宋真宗趙恒",
       "rulerEn": "Zhao Heng (Emperor Zhenzong of Song)",
       "kind": "decomposition",
-      "omissionZh": "真宗諱，不直書其字，拆作「從心從亙」",
-      "omissionEn": "Hong Mai does not write 恒, the personal name of Zhenzong, and describes its components instead: 從心從亙",
       "related": [],
       "sourceId": "hong-rongzhai",
       "citation": "洪邁《容齋三筆》卷十一〈帝王諱名〉：「真宗諱從心從亙，音胡登切。」據《古今圖書集成·明倫彙編·人事典》卷44引文，維基文庫本「心」「亙」二字誤作「𢠰亘」。"
@@ -4810,8 +5818,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰糹𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰糹𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4829,8 +5842,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰𧾷𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰𧾷𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4848,8 +5866,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰虫𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰虫𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4867,8 +5890,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰土𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰土𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4886,8 +5914,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰扌𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰扌𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4905,8 +5938,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰訁𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰訁𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4924,8 +5962,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰片𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰片𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4943,8 +5986,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰月𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰月𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4962,8 +6010,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰飠𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰飠𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -4981,8 +6034,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰木𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰木𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5000,8 +6058,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰木𦯧）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰木𦯧)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5019,8 +6082,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰火𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰火𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5038,8 +6106,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰口𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰口𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5057,8 +6130,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰女𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰女𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5076,8 +6154,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿰歹𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿰歹𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5095,8 +6178,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿸尸𣏋）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿸尸𣏋)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5114,8 +6202,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「𠫓」（⿱𠫓貝）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 𠫓 (⿱𠫓貝)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5133,8 +6226,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰木曳）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰木曳)",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5152,8 +6250,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰扌曳）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰扌曳)",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5171,8 +6274,13 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿰口曳）",
-      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿰口曳)",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5190,8 +6298,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「世」改作「曳」（⿸尸⿰彳曳）；寫卷字形已有訛變",
-      "omissionEn": "Avoids 世: the 世 component is changed to 曳 (⿸尸⿰彳曳); the manuscript shape is a corruption of it",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "寫卷字形已有訛變",
+      "omissionEn": "The manuscript shape is already corrupted",
       "related": [
         "世"
       ],
@@ -5209,8 +6324,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿱𠫓⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿱𠫓⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5228,8 +6349,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿱艹⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿱艹⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5247,8 +6374,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰忄⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰忄⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5266,8 +6399,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰扌⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰扌⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5285,8 +6424,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰氵⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰氵⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5304,8 +6449,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰片⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰片⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5323,8 +6474,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰月⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰月⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5342,8 +6499,14 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「世」省中豎作「龷」（⿰火⿱龷木）",
-      "omissionEn": "Avoids 世: the 世 component loses its middle vertical and becomes 龷 (⿰火⿱龷木)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
       "related": [
         "世"
       ],
@@ -5361,8 +6524,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿺辶⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿺辶⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5380,8 +6551,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿺辶⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿺辶⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5399,8 +6577,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰氵⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰氵⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5418,8 +6604,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰氵⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰氵⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5437,8 +6630,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰訁⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰訁⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5456,8 +6657,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰訁⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰訁⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5475,8 +6683,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰女⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰女⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5494,8 +6710,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰女⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰女⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5513,8 +6736,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰木⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰木⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5532,8 +6763,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰木⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰木⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5551,8 +6789,16 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，省筆作「龷」（⿰貝⿱龷冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, loses a stroke and becomes 龷 (⿰貝⿱龷冉)",
+      "change": [
+        {
+          "part": "世",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5570,8 +6816,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰韋⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰韋⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5589,8 +6842,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰革⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰革⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5608,8 +6868,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰⿱𠫓冉見）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰⿱𠫓冉見)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5627,8 +6894,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰⿱𠫓冉力）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰⿱𠫓冉力)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5646,8 +6920,15 @@
       "ruler": "唐太宗李世民（從「世」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 世 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「世」諱，構件「冓」上部俗寫作「世」，改作「𠫓」（⿰衤⿱𠫓冉）",
-      "omissionEn": "Avoids 世: the top of 冓, popularly written 世, is changed to 𠫓 (⿰衤⿱𠫓冉)",
+      "change": [
+        {
+          "part": "世",
+          "to": "𠫓"
+        }
+      ],
+      "avoids": "世",
+      "omissionZh": "「冓」上部俗寫作「世」",
+      "omissionEn": "The top of 冓 is written 世 in the popular form",
       "related": [
         "世"
       ],
@@ -5665,8 +6946,13 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱⿰氏攵心）",
-      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱⿰氏攵心)",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [
         "民"
       ],
@@ -5684,8 +6970,15 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱氏日）；「昏」本有其字，竇氏謂不可單憑此形斷代",
-      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱氏日); 昏 is older than the taboo, and Dou warns against dating a manuscript by it alone",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
+      "omissionZh": "「昏」本有其字，竇懷永謂不可單憑此形斷代",
+      "omissionEn": "昏 is a character in its own right, and Dou Huaiyong warns against dating by this form alone",
       "related": [
         "民"
       ],
@@ -5703,8 +6996,13 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿰女昏）",
-      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿰女昏)",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [
         "民"
       ],
@@ -5722,8 +7020,13 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿱⿰氏攵日）",
-      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿱⿰氏攵日)",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
       "related": [
         "民"
       ],
@@ -5741,8 +7044,15 @@
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "component-substitution",
-      "omissionZh": "避太宗「民」諱，構件「民」改作「氏」（⿰亡氏），寫卷又贅加一點",
-      "omissionEn": "Avoids 民: the 民 component is changed to 氏 (⿰亡氏); the manuscript adds a superfluous dot",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
+      "omissionZh": "寫卷又贅加一點",
+      "omissionEn": "The manuscript adds a superfluous dot",
       "related": [
         "民"
       ],
@@ -5760,8 +7070,13 @@
       "ruler": "唐世祖李昞",
       "rulerEn": "Li Bing (Emperor Shizu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "避世祖「昞」諱，缺末筆（㇯丙丶）",
-      "omissionEn": "Avoids 昞: omits the final stroke (㇯丙丶)",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "昞",
       "related": [
         "昞"
       ],
@@ -5779,8 +7094,9 @@
       "ruler": "唐世祖李昞",
       "rulerEn": "Li Bing (Emperor Shizu of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "避世祖「昞」諱，俗寫從「水」之形缺末兩筆（字形見書影）",
-      "omissionEn": "Avoids 昞: the popular form with 水 loses its last two strokes (see the witness image)",
+      "avoids": "昞",
+      "omissionZh": "俗寫從「水」，缺末兩筆",
+      "omissionEn": "Written with 水 in the popular form, which loses its last two strokes",
       "related": [
         "昞"
       ],
@@ -5798,8 +7114,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰女𬺣）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰女𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5817,8 +7139,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰扌⿱㐭𬺣）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰扌⿱㐭𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5836,8 +7164,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰木⿱㐭𬺣）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰木⿱㐭𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5855,8 +7189,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰土⿱㐭𬺣）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰土⿱㐭𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5874,8 +7214,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿰⿱㐭𬺣鳥）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿰⿱㐭𬺣鳥)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5893,8 +7239,14 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」缺筆作「𬺣」（⿱聿𬺣）",
-      "omissionEn": "Avoids 旦: the 旦 component loses a stroke and becomes 𬺣 (⿱聿𬺣)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5912,8 +7264,7 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「旦」俗寫缺筆（字形見書影）",
-      "omissionEn": "Avoids 旦: the popular form of the 旦 component loses a stroke (see the witness image)",
+      "avoids": "旦",
       "related": [
         "旦"
       ],
@@ -5931,8 +7282,16 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「景」上部與「旦」俗寫同形，亦缺筆（⿰⿱口亰彡）",
-      "omissionEn": "Avoids 旦: the top of 景 looks like a popular form of 旦 and also loses a stroke (⿰⿱口亰彡)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
+      "omissionZh": "「景」上部俗寫與「旦」同形",
+      "omissionEn": "The top of 景 has the same popular shape as 旦",
       "related": [
         "旦",
         "景"
@@ -5951,8 +7310,16 @@
       "ruler": "唐睿宗李旦（從「旦」字）",
       "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，構件「景」上部與「旦」俗寫同形，亦缺筆（⿰⿱口亰頁）",
-      "omissionEn": "Avoids 旦: the top of 景 looks like a popular form of 旦 and also loses a stroke (⿰⿱口亰頁)",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
+      "omissionZh": "「景」上部俗寫與「旦」同形",
+      "omissionEn": "The top of 景 has the same popular shape as 旦",
       "related": [
         "旦",
         "景"
@@ -5971,8 +7338,9 @@
       "ruler": "唐玄宗李隆基",
       "rulerEn": "Li Longji (Emperor Xuanzong of Tang)",
       "kind": "stroke-omission",
-      "omissionZh": "避玄宗「基」諱，缺筆（字形見書影）；僅見於S.610，全卷三處同",
-      "omissionEn": "Avoids 基: written with strokes missing (see the witness image); known only from S.610, three times",
+      "avoids": "基",
+      "omissionZh": "S.610全卷三處同",
+      "omissionEn": "The same in all three places in S.610",
       "related": [
         "基"
       ],

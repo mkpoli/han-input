@@ -31,6 +31,11 @@
  *   scan?: boolean,
  * }} TabooSource
  *
+ * One step of a taboo method: strokes or a component taken from a part (`lost`), or a part written as another (`to`).
+ * Without a part, the step applies to the whole character. Every character of `lost` is one stroke or component.
+ * @typedef {{ part?: string, lost?: string, at?: TabooPlace, to?: string }} TabooChange
+ * @typedef {'last' | 'last2' | 'first' | 'middle' | 'inner' | 'lower'} TabooPlace
+ *
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -48,8 +53,10 @@
  *   ruler: string,
  *   rulerEn: string,
  *   kind: TabooKind,
- *   omissionZh: string,
- *   omissionEn: string,
+ *   change?: TabooChange[],
+ *   avoids?: string,
+ *   omissionZh?: string,
+ *   omissionEn?: string,
  *   related: string[],
  *   sourceId: string,
  *   citation: string,
@@ -71,6 +78,7 @@ export const TABOO_KINDS = /** @type {const} */ ([
   'decomposition',
   'blank',
 ])
+export const TABOO_PLACES = /** @type {const} */ (['last', 'last2', 'first', 'middle', 'inner', 'lower'])
 export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
@@ -283,6 +291,8 @@ export function applyTabooRevision(orig, id, data) {
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
   const script = data.script ?? orig?.script
+  const change = data.change ?? (sameForm && orig.kind === data.rule ? orig.change : undefined)
+  const avoids = data.avoids ?? (orig?.char === data.char ? orig.avoids : undefined)
   return {
     id,
     char: data.char,
@@ -299,12 +309,42 @@ export function applyTabooRevision(orig, id, data) {
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
     kind: data.rule,
-    omissionZh: data.omissionZh,
-    omissionEn: data.omissionEn || data.omissionZh,
+    ...(change?.length ? { change } : {}),
+    ...(avoids ? { avoids } : {}),
+    ...(data.omissionZh || data.omissionEn
+      ? { omissionZh: data.omissionZh || data.omissionEn, omissionEn: data.omissionEn || data.omissionZh }
+      : {}),
     related: data.related,
     sourceId: orig?.sourceId ?? '',
     citation: data.source,
   }
+}
+
+/**
+ * Validate the steps of a taboo method.
+ * @param {unknown} value
+ * @returns {TabooChange[] | null}
+ */
+export function cleanTabooChange(value) {
+  if (!Array.isArray(value) || value.length > 4) return null
+  /** @type {TabooChange[]} */
+  const out = []
+  for (const step of value) {
+    if (!step || typeof step !== 'object') return null
+    /** @type {Record<string, string>} */
+    const clean = {}
+    for (const name of ['part', 'lost', 'at', 'to']) {
+      const raw = step[name]
+      if (raw === undefined || raw === '') continue
+      if (typeof raw !== 'string' || [...raw.trim()].length > 12) return null
+      if (raw.trim()) clean[name] = raw.trim()
+    }
+    if (Boolean(clean.lost) === Boolean(clean.to)) return null
+    if (clean.to && (!clean.part || clean.at)) return null
+    if (clean.at && !(/** @type {readonly string[]} */ (TABOO_PLACES)).includes(clean.at)) return null
+    out.push(clean)
+  }
+  return out
 }
 
 /**
@@ -372,8 +412,10 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
       entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||
-      entry.omissionZh.toLowerCase().includes(q) ||
-      entry.omissionEn.toLowerCase().includes(q) ||
+      (entry.avoids?.includes(query.trim()) ?? false) ||
+      (entry.change?.some(step => [step.part, step.lost, step.to].some(v => v?.includes(query.trim()))) ?? false) ||
+      (entry.omissionZh?.toLowerCase().includes(q) ?? false) ||
+      (entry.omissionEn?.toLowerCase().includes(q) ?? false) ||
       entry.citation.toLowerCase().includes(q) ||
       srcText.includes(q) ||
       (qHex && (charHex.includes(qHex) || formHexes.some(h => h && h.includes(qHex))))
