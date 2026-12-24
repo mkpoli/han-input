@@ -57,7 +57,6 @@
  *   avoids?: string,
  *   omissionZh?: string,
  *   omissionEn?: string,
- *   related: string[],
  *   sourceId: string,
  *   citation: string,
  * }} TabooEntry
@@ -314,10 +313,30 @@ export function applyTabooRevision(orig, id, data) {
     ...(data.omissionZh || data.omissionEn
       ? { omissionZh: data.omissionZh || data.omissionEn, omissionEn: data.omissionEn || data.omissionZh }
       : {}),
-    related: data.related,
     sourceId: orig?.sourceId ?? '',
     citation: data.source,
   }
+}
+
+/**
+ * List the characters avoided along with each entry's character: those whose entries name it as the character
+ * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there.
+ * @param {readonly TabooEntry[]} entries
+ * @returns {(entry: TabooEntry) => string[]}
+ */
+export function relatedChars(entries) {
+  /** @param {TabooEntry} entry @param {string | undefined} char */
+  const key = (entry, char) => `${entry.dynasty} ${entryCategory(entry) === 'avoidance' ? '' : char}`
+  /** @type {Map<string, Set<string>>} */
+  const groups = new Map()
+  for (const entry of entries) {
+    const shunned = entryCategory(entry) === 'avoidance'
+    if (!entry.avoids && !shunned) continue
+    const group = key(entry, entry.avoids)
+    if (!groups.has(group)) groups.set(group, new Set())
+    groups.get(group)?.add(entry.char)
+  }
+  return entry => [...(groups.get(key(entry, entry.char)) ?? [])].filter(char => char !== entry.char)
 }
 
 /**
@@ -409,7 +428,6 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
       (entry.ids?.includes(query.trim()) ?? false) ||
       Object.values(entry.formIds ?? {}).some(v => v.includes(query.trim())) ||
       (entry.ivd?.toLowerCase().includes(q) ?? false) ||
-      entry.related.some(ch => ch.includes(query.trim())) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||
       (entry.avoids?.includes(query.trim()) ?? false) ||

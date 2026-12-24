@@ -33,7 +33,6 @@ export function importedRevision(id) {
         avoids: row.avoids,
         omissionZh: row.omissionZh ?? '',
         omissionEn: row.omissionEn ?? '',
-        related: row.related,
         ...(row.category ? { category: row.category } : {}),
         source: row.citation,
       }

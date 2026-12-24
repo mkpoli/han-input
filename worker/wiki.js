@@ -196,7 +196,7 @@ export function content(topic, id, data) {
     return { kind: 'radical', parent, glyph, split, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, wording, dynasty, ruler, rulerEn, rule, change, avoids, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, wording, dynasty, ruler, rulerEn, rule, change, avoids, omissionZh, omissionEn } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanIds = typeof ids === 'string' ? ids.trim() : ''
@@ -213,7 +213,6 @@ export function content(topic, id, data) {
     const cleanChange = change === undefined ? undefined : cleanTabooChange(change)
     const cleanAvoids = typeof avoids === 'string' ? avoids.trim() : ''
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
-    const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
       || (cleanIds && !text(cleanIds, 64))
       || cleanAlts.length > 8 || cleanAlts.some(ch => !isTabooGlyph(ch))
@@ -224,8 +223,7 @@ export function content(topic, id, data) {
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
       || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
       || cleanChange === null || (avoids !== undefined && typeof avoids !== 'string') || [...cleanAvoids].length > 1
-      || !text(omissionZh ?? '', 500, true) || !text(omissionEn ?? '', 500, true)
-      || cleanRel.length > 20 || cleanRel.some(ch => [...ch].length !== 1)) return null
+      || !text(omissionZh ?? '', 500, true) || !text(omissionEn ?? '', 500, true)) return null
     return {
       kind: 'taboo',
       id: id.slice(6),
@@ -246,7 +244,6 @@ export function content(topic, id, data) {
       ...(avoids === undefined ? {} : { avoids: cleanAvoids }),
       omissionZh: (omissionZh ?? '').trim(),
       omissionEn: (omissionEn ?? '').trim(),
-      related: [...new Set(cleanRel)],
       source,
     }
   }

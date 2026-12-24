@@ -23,6 +23,7 @@
     filterTabooEntries,
     drawnFormIds,
     idsForForm,
+    relatedChars,
     sharedFormPeers,
     unencodedIds,
     witnessIds,
@@ -53,6 +54,8 @@
   const dynastyCounts = $derived(countByDynasty(entries))
   const kindCounts = $derived(countByKind(entries))
   const byForm = $derived(entriesByTabooForm(entries))
+  const relatedOf = $derived(relatedChars(entries))
+  const RELATED_SHOWN = 6
 
   let category = $state(/** @type {'all' | import('../../src/taboo.js').TabooCategory} */ ('all'))
   let dynasty = $state('all')
@@ -65,6 +68,15 @@
   const query = $derived(route.page === 'taboo' ? route.q : '')
   const filtered = $derived(filterTabooEntries(entries, { query, category, dynasty, kind, filter, sourcesById }))
   const isEnglish = $derived(i18n.locale === 'en')
+
+  /** Lists the entries on a character within one tradition. @param {string} char @param {string} inDynasty */
+  function showChar(char, inDynasty) {
+    category = 'all'
+    dynasty = inDynasty
+    kind = 'all'
+    filter = 'all'
+    setQuery(char)
+  }
 
   /** @param {import('../../src/taboo.js').TabooEntry | null} entry */
   function openEditor(entry) {
@@ -171,6 +183,7 @@
           {@const src = sourcesById.get(entry.sourceId)}
           {@const forms = allTabooForms(entry)}
           {@const wIds = witnessIds(entry)}
+          {@const related = relatedOf(entry)}
           {@const peers = sharedFormPeers(entry, byForm)}
           <tr
             class:selected={route.c === entry.char}
@@ -180,16 +193,24 @@
               <div class="char-cell">
                 <span class="glyph-main" lang="zh-Hant">{entry.char}</span>
                 <span class="cp ui-mono">{codePointHex(entry.char)}</span>
-                {#if entry.related.length}
+                {#if related.length}
                   <span class="related" title={t('taboo.relatedLabel')}>
-                    {#each entry.related as rel (rel)}
+                    {#each related.slice(0, RELATED_SHOWN) as rel (rel)}
                       <button
                         type="button"
                         class="rel-chip"
                         lang="zh-Hant"
-                        onclick={e => { e.stopPropagation(); open(rel) }}
+                        onclick={e => { e.stopPropagation(); showChar(rel, entry.dynasty) }}
                       >{rel}</button>
                     {/each}
+                    {#if related.length > RELATED_SHOWN}
+                      <button
+                        type="button"
+                        class="rel-chip more"
+                        title={related.slice(RELATED_SHOWN).join('')}
+                        onclick={e => { e.stopPropagation(); showChar(entry.char, entry.dynasty) }}
+                      >+{related.length - RELATED_SHOWN}</button>
+                    {/if}
                   </span>
                 {/if}
               </div>
@@ -285,7 +306,11 @@
                 {isEnglish ? entry.rulerEn : entry.ruler}
               </span>
               {#if entry.avoids}
-                <span class="avoids">{t('taboo.avoids', { char: `「${entry.avoids}」` })}</span>
+                <button
+                  type="button"
+                  class="avoids"
+                  onclick={e => { e.stopPropagation(); showChar(entry.avoids ?? '', entry.dynasty) }}
+                >{t('taboo.avoids', { char: `「${entry.avoids}」` })}</button>
               {/if}
               {#if peers.length}
                 <div class="shared-peers">
@@ -736,8 +761,17 @@
   }
   .avoids {
     display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
+  }
+  .avoids:hover {
+    color: var(--ui-color-accent);
+    text-decoration: underline;
   }
   .kind-tag,
   .script-tag {
