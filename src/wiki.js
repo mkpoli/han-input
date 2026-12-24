@@ -8,7 +8,7 @@ export const pdfLimit = 2 * 1024 * 1024
  * @typedef {{kind:'hun', pdf?:number} & import('../app/lib/hun.js').Reading} Hun
  * @typedef {{kind:'merge', part:string, head:string, merge:boolean, source:string, note?:string}} Merge
  * @typedef {{kind:'hierarchy', part:string, parent:string, link:boolean, source:string, note?:string}} Hierarchy
- * @typedef {{kind:'taboo', id:string, char:string, tabooForm:string, altForms?:string[], ids?:string, formIds?:Record<string, string>, category?:import('./taboo.js').TabooCategory, evidence?:import('./taboo.js').TabooEvidenceTier, script?:import('./taboo.js').TabooScript, wording?:string, dynasty:import('./taboo.js').TabooDynasty, ruler:string, rulerEn:string, rule:import('./taboo.js').TabooEntry['kind'], omissionZh:string, omissionEn:string, related:string[], source:string}} Taboo
+ * @typedef {{kind:'taboo', id:string, char:string, tabooForm:string, altForms?:string[], ids?:string, formIds?:Record<string, string>, category?:import('./taboo.js').TabooCategory, evidence?:import('./taboo.js').TabooEvidenceTier, script?:import('./taboo.js').TabooScript, wording?:string, dynasty:import('./taboo.js').TabooDynasty, ruler:string, rulerEn:string, rule:import('./taboo.js').TabooEntry['kind'], change?:import('./taboo.js').TabooChange[], avoids?:string, omissionZh:string, omissionEn:string, related:string[], source:string}} Taboo
  * @typedef {{kind:'radical', parent:number, glyph:string, split:boolean, source:string, note?:string}} Radical
  * @typedef {Post | Usage | Hun | Merge | Hierarchy | Taboo | Radical} Content
  * @typedef {{id:string, rev:number, base:number, action:string, actor:string, author?:string, time:number, data:Content, suggestion:number}} Revision

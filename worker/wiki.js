@@ -8,7 +8,7 @@ import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId, radicalId } from '../src/wiki.js'
-import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
+import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, cleanTabooChange, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
 const tabooCategorySet = new Set(/** @type {readonly string[]} */ (TABOO_CATEGORIES))
@@ -196,7 +196,7 @@ export function content(topic, id, data) {
     return { kind: 'radical', parent, glyph, split, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, wording, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, wording, dynasty, ruler, rulerEn, rule, change, avoids, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanIds = typeof ids === 'string' ? ids.trim() : ''
@@ -210,6 +210,8 @@ export function content(topic, id, data) {
       }
       if (Object.keys(cleanFormIds).length > 9) return null
     }
+    const cleanChange = change === undefined ? undefined : cleanTabooChange(change)
+    const cleanAvoids = typeof avoids === 'string' ? avoids.trim() : ''
     const cleanAlts = Array.isArray(altForms) ? altForms.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     const cleanRel = Array.isArray(related) ? related.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean) : []
     if ([...cleanChar].length !== 1 || (cleanForm && !isTabooGlyph(cleanForm))
@@ -221,7 +223,8 @@ export function content(topic, id, data) {
       || (wording !== undefined && !text(wording, 64))
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
       || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
-      || !text(omissionZh, 500) || !text(omissionEn ?? '', 500, true)
+      || cleanChange === null || (avoids !== undefined && typeof avoids !== 'string') || [...cleanAvoids].length > 1
+      || !text(omissionZh ?? '', 500, true) || !text(omissionEn ?? '', 500, true)
       || cleanRel.length > 20 || cleanRel.some(ch => [...ch].length !== 1)) return null
     return {
       kind: 'taboo',
@@ -239,7 +242,9 @@ export function content(topic, id, data) {
       ruler: ruler.trim(),
       rulerEn: (rulerEn ?? '').trim(),
       rule,
-      omissionZh: omissionZh.trim(),
+      ...(cleanChange ? { change: cleanChange } : {}),
+      ...(avoids === undefined ? {} : { avoids: cleanAvoids }),
+      omissionZh: (omissionZh ?? '').trim(),
       omissionEn: (omissionEn ?? '').trim(),
       related: [...new Set(cleanRel)],
       source,

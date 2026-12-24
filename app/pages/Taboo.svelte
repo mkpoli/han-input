@@ -1,6 +1,7 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import TabooEditor from '../ui/TabooEditor.svelte'
+  import { tabooMethod } from '../lib/taboo-method.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
@@ -261,7 +262,7 @@
                   {#if drawing}
                     <span class="glyph-form drawn" role="img" aria-label={entry.ids}><RccGlyph ids={entry.ids} path={drawing} size="sm" /></span>
                   {/if}
-                  <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
+                  <span class="unencoded-tag">{t(entry.kind === 'blank' ? 'taboo.kind.blank' : entry.ids ? 'taboo.unencoded' : 'taboo.unrecorded')}</span>
                 {/if}
                 {#if !entry.witnessImg && wIds}
                   <a
@@ -283,6 +284,9 @@
               <span class="ruler-name" lang={isEnglish ? 'en' : 'zh-Hant'}>
                 {isEnglish ? entry.rulerEn : entry.ruler}
               </span>
+              {#if entry.avoids}
+                <span class="avoids">{t('taboo.avoids', { char: `「${entry.avoids}」` })}</span>
+              {/if}
               {#if peers.length}
                 <div class="shared-peers">
                   <span class="shared-label">{t('taboo.sharedWith')}</span>
@@ -301,9 +305,10 @@
               {#if entry.script}
                 <span class="script-tag">{t(`taboo.script.${entry.script}`)}</span>
               {/if}
-              <span lang={isEnglish ? 'en' : 'zh-Hant'}>
-                {isEnglish ? entry.omissionEn : entry.omissionZh}
-              </span>
+              {#if tabooMethod(entry)}<span class="method">{tabooMethod(entry)}</span>{/if}
+              {#if entry.omissionZh}
+                <p class="method-note" lang={isEnglish ? 'en' : 'zh-Hant'}>{isEnglish ? entry.omissionEn : entry.omissionZh}</p>
+              {/if}
             </td>
             <td class="source-cell">
               {#if entry.evidence}
@@ -719,6 +724,20 @@
     min-width: 180px;
     font-size: var(--ui-text-xs);
     line-height: 1.45;
+  }
+  .method {
+    display: block;
+    margin-block-start: 3px;
+    font-size: var(--ui-text-sm);
+  }
+  .method-note {
+    margin: 4px 0 0;
+    color: var(--ui-color-ink-muted);
+  }
+  .avoids {
+    display: block;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-color-ink-muted);
   }
   .kind-tag,
   .script-tag {

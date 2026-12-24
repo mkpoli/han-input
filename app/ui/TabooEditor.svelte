@@ -4,7 +4,7 @@
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
   import { say } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { TABOO_CATEGORIES, TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, entryCategory, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
+  import { TABOO_CATEGORIES, TABOO_DYNASTY_GROUPS, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_PLACES, TABOO_SCRIPTS, cleanTabooChange, entryCategory, isTabooGlyph, isVariationSelector } from '../../src/taboo.js'
 
   /** @typedef {import('../../src/taboo.js').TabooEntry} TabooEntry */
   /** @typedef {import('../../src/taboo.js').TabooCategory} TabooCategory */
@@ -30,6 +30,8 @@
   let ruler = $state(entry?.ruler ?? '')
   let rulerEn = $state(entry?.rulerEn ?? '')
   let rule = $state(/** @type {TabooRule} */ (entry?.kind ?? 'stroke-omission'))
+  let change = $state((entry?.change ?? []).map(({ part = '', lost = '', at = '', to = '' }) => ({ part, lost, at, to })))
+  let avoids = $state(entry?.avoids ?? '')
   let omissionZh = $state(entry?.omissionZh ?? '')
   let omissionEn = $state(entry?.omissionEn ?? '')
   let relatedText = $state((entry?.related ?? []).join(' '))
@@ -72,6 +74,7 @@
     const cleanForm = tabooForm.trim()
     const cleanAlts = parseChars(altFormsText)
     const cleanRel = parseChars(relatedText)
+    const cleanChange = cleanTabooChange(change.filter(step => step.part || step.lost || step.to))
     if (
       [...cleanChar].length !== 1 ||
       (cleanForm && !isTabooGlyph(cleanForm)) ||
@@ -79,7 +82,8 @@
       cleanAlts.some(ch => !isTabooGlyph(ch)) ||
       cleanRel.length > 20 ||
       !ruler.trim() ||
-      !omissionZh.trim() ||
+      !cleanChange ||
+      [...avoids.trim()].length > 1 ||
       !source.trim()
     ) {
       error = t('wiki.invalid')
@@ -115,6 +119,8 @@
           ruler: ruler.trim(),
           rulerEn: rulerEn.trim(),
           rule,
+          change: cleanChange,
+          avoids: avoids.trim(),
           omissionZh: omissionZh.trim(),
           omissionEn: omissionEn.trim(),
           related: cleanRel,
@@ -221,9 +227,45 @@
         <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="160" bind:value={rulerEn} />
       </label>
     </div>
+    <fieldset>
+      <legend>{t('taboo.changeLabel')}</legend>
+      {#each change as step, i (i)}
+        <div class="step">
+          <label>
+            <span>{t('taboo.partLabel')}</span>
+            <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="12" bind:value={step.part} />
+          </label>
+          <label>
+            <span>{t('taboo.lostLabel')}</span>
+            <input onkeydown={explicitSubmit} readonly={busy || !!step.to} class="ui-input" maxlength="12" bind:value={step.lost} />
+          </label>
+          <label>
+            <span>{t('taboo.placeLabel')}</span>
+            <select disabled={busy || !!step.to} class="ui-select" bind:value={step.at}>
+              <option value="">—</option>
+              {#each TABOO_PLACES as place (place)}
+                <option value={place}>{t(`taboo.place.${place}`)}</option>
+              {/each}
+            </select>
+          </label>
+          <label>
+            <span>{t('taboo.toLabel')}</span>
+            <input onkeydown={explicitSubmit} readonly={busy || !!step.lost} class="ui-input" maxlength="12" bind:value={step.to} />
+          </label>
+          <button type="button" class="ui-button" data-variant="quiet" disabled={busy} aria-label={t('taboo.removeChange')} title={t('taboo.removeChange')} onclick={() => { change = change.filter((_, j) => j !== i) }}>✕</button>
+        </div>
+      {/each}
+      {#if change.length < 4}
+        <button type="button" class="ui-button" data-size="sm" disabled={busy} onclick={() => { change = [...change, { part: '', lost: '', at: '', to: '' }] }}>＋ {t('taboo.addChange')}</button>
+      {/if}
+    </fieldset>
     <label>
-      <span>{t('taboo.omissionZhLabel')} *</span>
-      <textarea readonly={busy} class="ui-textarea" required rows="2" maxlength="500" bind:value={omissionZh}></textarea>
+      <span>{t('taboo.avoidsLabel')}</span>
+      <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="2" bind:value={avoids} />
+    </label>
+    <label>
+      <span>{t('taboo.omissionZhLabel')}</span>
+      <textarea readonly={busy} class="ui-textarea" rows="2" maxlength="500" bind:value={omissionZh}></textarea>
     </label>
     <label>
       <span>{t('taboo.omissionEnLabel')}</span>
@@ -294,6 +336,33 @@
     display: grid;
     gap: 4px;
     font-size: var(--ui-text-xs);
+  }
+  fieldset {
+    display: grid;
+    gap: var(--ui-space-sm);
+    justify-items: start;
+    margin: 0;
+    padding: var(--ui-space-sm);
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+  }
+  legend {
+    font-size: var(--ui-text-xs);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 6px;
+    inline-size: 100%;
+  }
+  .step > label {
+    align-self: end;
+  }
+  @media (max-width: 480px) {
+    .step {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .glyph {
     font-size: 1.25rem;
