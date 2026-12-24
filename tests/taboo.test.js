@@ -71,11 +71,12 @@ describe('taboo-character reference dataset and helpers', () => {
     const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
     expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
     expect(sorted.filter(e => e.ruler.startsWith('宋英宗')).map(e => e.char).join('')).toBe('曙戍樹署署豎')
+    expect(sorted.filter(e => e.dynasty === 'japan-edo').map(e => e.char).join('')).toBe('遐智英兼')
     // The order holds whatever order the entries come in.
-    const chinese = e => ['tang', 'song', 'qing'].includes(e.dynasty) && entryCategory(e) === 'naming'
-    const ruler = e => e.ruler.split('（')[0]
-    expect([...new Set(sortTabooEntries([...DATA.entries].reverse()).filter(chinese).map(ruler))].length).toBe(
-      [...new Set(sorted.filter(chinese).map(ruler))].length)
+    const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
+    const naming = DATA.entries.filter(e => entryCategory(e) === 'naming' && !['jin', 'liu-song'].includes(e.dynasty))
+    const byName = rulers(sortTabooEntries(naming)).filter(r => !/昚|眘|福時|洪任/u.test(r))
+    expect(rulers(sortTabooEntries([...naming].reverse())).filter(r => !/昚|眘|福時|洪任/u.test(r))).toEqual(byName)
   })
 
   test('orders sources by year with undated ones last', () => {

@@ -113,8 +113,8 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
 ])
 
 /**
- * Rulers of the Chinese dynasties in order of succession, honoured ancestors first and heirs under their fathers,
- * each by the opening of the `ruler` field. Other traditions keep the order of the dataset.
+ * Rulers in order of succession, honoured ancestors first and heirs under their fathers, each by the opening of the
+ * `ruler` field. Rulers not listed follow in the order of the dataset.
  * @type {Partial<Record<TabooDynasty, string[]>>}
  */
 const SUCCESSION = {
@@ -124,6 +124,12 @@ const SUCCESSION = {
   'jurchen-jin': ['金熙宗', '金顯宗'],
   qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
   sage: ['周公', '至聖', '孔子母'],
+  goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
+  'vietnam-tran': ['陳元祖', '陳太宗'],
+  'vietnam-le': ['後黎太祖', '後黎聖宗'],
+  'vietnam-nguyen': ['阮世祖', '阮聖祖', '阮憲祖', '阮紹治帝母', '阮翼宗'],
+  'japan-edo': ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇'],
+  'japan-meiji': ['仁孝天皇', '孝明天皇', '明治天皇'],
 }
 
 /**
