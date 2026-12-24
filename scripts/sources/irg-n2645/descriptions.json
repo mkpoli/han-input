@@ -178,6 +178,18 @@
     { "glyphs": ["徐"], "refs": ["qinshu-daquan"], "zh": "彈得舒緩，但不拖沓。", "en": "Play slowly, without dragging." },
     { "glyphs": ["⿱⿴北白巳"], "refs": ["qinshu-daquan"], "zh": "左手食指在七徽處勾弦而起，得一聲。", "en": "The left index finger hooks the string up at the seventh stud to sound it." },
     { "glyphs": ["⿱弗厂"], "refs": ["qinshu-daquan"], "zh": "食指、中指、名指向細弦拂過得聲，隨即屈指，依名、中、食的次序放開，向外挑出。", "en": "The index, middle and ring fingers sweep toward the thin strings, curl, then flick outward in turn: ring, middle, index." },
-    { "glyphs": ["𡊮"], "refs": ["qinshu-daquan"], "zh": "用於「遠注」：左指從較遠的徽位注下，如從六、七徽起。", "en": "Used in 遠注: the left finger slides down from farther away, such as the sixth or seventh stud." }
+    { "glyphs": ["𡊮"], "refs": ["qinshu-daquan"], "zh": "用於「遠注」：左指從較遠的徽位注下，如從六、七徽起。", "en": "Used in 遠注: the left finger slides down from farther away, such as the sixth or seventh stud." },
+    { "glyphs": ["⿱龰尸"], "refs": ["qinxue-lianyao"], "zh": "右手大指肚提起七弦，一放得聲。", "en": "The right thumb lifts the seventh string with its pad and lets it go to sound it." },
+    { "glyphs": ["⿱半巛"], "refs": ["qinxue-lianyao"], "zh": "同一弦上中指剔，食指隨即急抹。", "en": "On one string the middle finger plays 剔 and the index finger follows at once with a quick 抹." },
+    { "glyphs": ["夲", "⿱大早"], "refs": ["qinxue-lianyao"], "zh": "中指勾、大指擘，兩弦同時出聲，如一弦與六弦、二弦與七弦。", "en": "勾 with the middle finger and 擘 with the thumb, sounding two strings together, such as 1 and 6 or 2 and 7." },
+    { "glyphs": ["⿳凵勹乚"], "refs": ["qinxue-lianyao"], "zh": "同一弦上先剔後挑，得二聲。", "en": "剔 then 挑 on one string for two sounds." },
+    { "glyphs": ["⿱反口"], "refs": ["qinxue-lianyao"], "zh": "反合：左指按弦下移，右手空弦勾另一弦，兩音相合，如六弦由八徽下九徽，勾三弦。", "en": "反合: the left finger slides down a stopped string while the right hand plays 勾 on another open string to match it, such as string 6 from stud 8 to 9 with string 3." },
+    { "glyphs": ["䜌", "變", "変"], "refs": ["qinxue-lianyao"], "zh": "大曲將終時的變音，如移商換羽。", "en": "The altered notes near the end of a long piece, as when 商 and 羽 are exchanged." },
+    { "glyphs": ["⿰𡿪寸"], "refs": ["qinxue-xinsheng"], "zh": "大指按弦得聲後移至另一徽，名指仍按原徽，再由大指掐起，如十徽至九徽。", "en": "After the note sounds, the thumb moves to another stud, the ring finger stops the original one, and the thumb plucks up, such as from stud 10 to 9." },
+    { "glyphs": ["𡿪"], "refs": ["qinxue-xinsheng"], "zh": "用於「拶對」：大指移開後，名指按住原徽，再由大指掐起。", "en": "Used in 拶對: once the thumb has moved, the ring finger stops the original stud and the thumb plucks up." },
+    { "glyphs": ["漸"], "refs": ["qinxue-xinsheng"], "zh": "用於「漸慢」：如緊彈打圓之後，漸漸放慢。", "en": "Used in 漸慢: slow down little by little, as after a fast 打圓." },
+    { "glyphs": ["乱"], "refs": ["qinxue-xinsheng"], "zh": "用於「入亂」：忽緊忽慢，取音蒼古。", "en": "Used in 入亂: now fast, now slow, for an austere, ancient tone." },
+    { "glyphs": ["滑", "骨"], "refs": ["qinxue-lianyao"], "zh": "用於「滑復」：如在冰上一滑，取其急速。", "en": "Used in 滑復: a quick movement, like a single slip on ice." },
+    { "glyphs": ["旨", "𣅀"], "refs": ["qinxue-xinsheng"], "zh": "標示用大指，或換用名指。", "en": "Marks the use of the thumb, or a change to the ring finger." }
   ]
 }
