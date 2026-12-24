@@ -2,6 +2,7 @@
   import Wiki from '../ui/Wiki.svelte'
   import TabooEditor from '../ui/TabooEditor.svelte'
   import { tabooMethod } from '../lib/taboo-method.js'
+  import { citationParts } from '../../src/taboo-citation.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
@@ -339,24 +340,42 @@
               {/if}
             </td>
             <td class="source-cell">
-              {#if entry.evidence}
-                <span class="evidence-tag" data-tier={entry.evidence}>{t(`taboo.evidence.${entry.evidence}`)}</span>
-              {/if}
-              <span lang="zh-Hant">{entry.citation}</span>
-              {#if src?.url}
-                <a
-                  class="src-link"
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick={e => e.stopPropagation()}
-                >{t(src.scan ? 'taboo.viewScan' : 'taboo.srcCol.link')}</a>
-              {/if}
-              <button
-                type="button"
-                class="edit-row-btn"
-                onclick={e => { e.stopPropagation(); openEditor(entry) }}
-              >{t('wiki.edit')}</button>
+              <div class="source-grid">
+                <div class="citation" lang="zh-Hant">
+                  {#each citationParts(entry.citation) as part, i (i)}
+                    <div class="cite-part">
+                      <p class="cite-ref"><cite>{part.work}</cite></p>
+                      {#if part.locus}<p class="locus">{part.locus}</p>{/if}
+                      {#each part.body as line, j (j)}
+                        {#if line.quote}
+                          <blockquote>{line.text}</blockquote>
+                        {:else}
+                          <p class="remark">{line.text}</p>
+                        {/if}
+                      {/each}
+                    </div>
+                  {/each}
+                </div>
+                <div class="source-actions">
+                  {#if entry.evidence}
+                    <span class="evidence-tag" data-tier={entry.evidence}>{t(`taboo.evidence.${entry.evidence}`)}</span>
+                  {/if}
+                  {#if src?.url}
+                    <a
+                      class="src-link"
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onclick={e => e.stopPropagation()}
+                    >{t(src.scan ? 'taboo.viewScan' : 'taboo.srcCol.link')}</a>
+                  {/if}
+                  <button
+                    type="button"
+                    class="edit-row-btn"
+                    onclick={e => { e.stopPropagation(); openEditor(entry) }}
+                  >{t('wiki.edit')}</button>
+                </div>
+              </div>
             </td>
           </tr>
         {:else}
@@ -521,7 +540,7 @@
     text-align: left;
     font-size: var(--ui-text-xs);
     font-weight: 600;
-    white-space: nowrap;
+    vertical-align: bottom;
   }
   tbody tr {
     cursor: pointer;
@@ -717,7 +736,7 @@
   }
 
   .ruler-cell {
-    min-width: 140px;
+    min-width: 128px;
   }
   .dynasty-badge {
     display: inline-block;
@@ -794,25 +813,58 @@
     min-width: 220px;
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
-    line-height: 1.45;
+    line-height: 1.5;
+  }
+  .source-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .citation {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .cite-ref,
+  .locus,
+  .remark,
+  .citation blockquote {
+    margin: 0;
+  }
+  .cite-ref cite {
+    font-style: normal;
+    color: var(--ui-color-ink);
+  }
+  .remark {
+    margin-block-start: 4px;
+  }
+  .citation blockquote {
+    margin-block-start: 4px;
+    padding-inline-start: 8px;
+    border-inline-start: 2px solid var(--ui-color-border);
+  }
+  .source-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
   }
   .evidence-tag {
+    margin-inline-end: auto;
     display: inline-block;
     font-size: 0.65rem;
     border: 1px solid var(--ui-color-border);
     border-radius: 4px;
     padding: 0 5px;
-    margin-inline-end: 5px;
     color: var(--ui-color-ink-muted);
     background: var(--ui-color-canvas);
+    white-space: nowrap;
   }
   .evidence-tag[data-tier='inferred'] {
     border-style: dashed;
     color: var(--ui-color-accent);
   }
   .src-link {
-    display: inline-block;
-    margin-inline-start: 6px;
     color: var(--ui-color-accent);
     text-decoration: none;
     white-space: nowrap;
@@ -821,8 +873,6 @@
     text-decoration: underline;
   }
   .edit-row-btn {
-    display: inline-block;
-    margin-inline-start: 6px;
     padding: 0 5px;
     border: 1px solid var(--ui-color-border);
     border-radius: 4px;
