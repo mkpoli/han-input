@@ -766,6 +766,8 @@
   "taboo.idsLabel": "IDS (e.g. ㇯)",
   "taboo.wordingLabel": "Wording",
   "taboo.relatedLabel": "Also avoided for this character",
+  "taboo.order": "By dynasty, ruler, and character avoided",
+  "taboo.srcOrder": "By year of the work, undated last",
   "taboo.witnessAlt": "woodblock witness",
   "taboo.unencoded": "Unencoded",
   "taboo.unrecorded": "Shape not recorded",

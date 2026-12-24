@@ -113,6 +113,76 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
 ])
 
 /**
+ * Rulers of the Chinese dynasties in order of succession, honoured ancestors first and heirs under their fathers,
+ * each by the opening of the `ruler` field. Other traditions keep the order of the dataset.
+ * @type {Partial<Record<TabooDynasty, string[]>>}
+ */
+const SUCCESSION = {
+  tang: ['唐太祖', '唐世祖', '唐高祖', '唐太宗', '唐高宗', '唐睿宗', '唐玄宗', '唐肅宗', '唐代宗', '唐德宗', '唐順宗', '唐憲宗', '唐穆宗', '唐敬宗', '唐文宗', '唐武宗'],
+  'five-dynasties': ['後梁敬祖', '後梁烈祖', '吳', '後蜀'],
+  song: ['宋始祖', '宋僖祖', '宋順祖', '宋翼祖', '宋宣祖', '宋太祖', '宋太宗', '宋真宗', '宋仁宗', '濮', '宋英宗', '宋神宗', '宋哲宗', '宋徽宗', '宋欽宗', '宋高宗', '宋孝宗', '宋光宗', '宋寧宗', '宋理宗', '宋度宗', '宋恭宗'],
+  'jurchen-jin': ['金熙宗', '金顯宗'],
+  qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
+  sage: ['周公', '至聖', '孔子母'],
+}
+
+/**
+ * Order entries by tradition, then ruler, then the character avoided. The entries on that character itself come
+ * first, followed by the characters avoided along with it in code point order; words shunned in the texts of a
+ * period follow its rulers.
+ * @param {readonly TabooEntry[]} entries
+ * @returns {TabooEntry[]}
+ */
+export function sortTabooEntries(entries) {
+  /** @type {Map<string, number>} */
+  const seen = new Map()
+  /** The place of a value among those met so far. @param {string} value */
+  const nth = value => {
+    if (!seen.has(value)) seen.set(value, seen.size)
+    return seen.get(value) ?? 0
+  }
+  const keyed = entries.map(entry => {
+    const reign = entry.ruler.split('（')[0]
+    const list = SUCCESSION[entry.dynasty] ?? []
+    const place = list.findIndex(name => reign.startsWith(name))
+    const avoided = entry.avoids ?? entry.char
+    const inName = entry.ruler.indexOf(avoided)
+    return {
+      entry,
+      key: [
+        TABOO_DYNASTIES.indexOf(entry.dynasty),
+        entryCategory(entry) === 'avoidance' ? 1 : 0,
+        place < 0 ? list.length : place,
+        place < 0 ? nth(`${entry.dynasty} ${reign}`) : 0,
+        inName < 0 ? entry.ruler.length : inName,
+        avoided.codePointAt(0) ?? 0,
+        entry.char === avoided ? 0 : 1,
+        entry.char.codePointAt(0) ?? 0,
+      ],
+    }
+  })
+  return keyed
+    .sort((a, b) => {
+      const i = a.key.findIndex((value, n) => value !== b.key[n])
+      return i < 0 ? 0 : a.key[i] - b.key[i]
+    })
+    .map(({ entry }) => entry)
+}
+
+/**
+ * Order sources by the year of the work, undated ones last by title.
+ * @template {{ year?: string, work: string }} T
+ * @param {readonly T[]} sources
+ * @returns {T[]}
+ */
+export function sortTabooSources(sources) {
+  return [...sources].sort((a, b) => {
+    if (!a.year !== !b.year) return a.year ? -1 : 1
+    return parseInt(a.year ?? '0', 10) - parseInt(b.year ?? '0', 10) || (a.year ?? '').localeCompare(b.year ?? '') || a.work.localeCompare(b.work, 'zh-Hant')
+  })
+}
+
+/**
  * Return all encoded Unicode taboo forms for an entry, deduplicated in order.
  * @param {Pick<TabooEntry, 'tabooForm' | 'altForms'>} entry
  * @returns {string[]}

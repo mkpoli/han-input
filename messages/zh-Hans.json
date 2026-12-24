@@ -766,6 +766,8 @@
   "taboo.idsLabel": "构字式（IDS／㇯减笔）",
   "taboo.wordingLabel": "拆字写法",
   "taboo.relatedLabel": "连带避讳之字",
+  "taboo.order": "按朝代、世次、所避之字排列",
+  "taboo.srcOrder": "按成书年代排列，年代不详者列后",
   "taboo.witnessAlt": "原刻书影",
   "taboo.unencoded": "未编码",
   "taboo.unrecorded": "字形未详",
