@@ -1,11 +1,14 @@
 import { afterEach, expect, test } from 'bun:test'
 import { roleGroups, unicodeCandidates } from '../app/lib/roles.js'
-import { seriesDescendants, seriesLinks } from '../app/lib/series-links.js'
+import { seriesLinks } from '../app/lib/series-links.js'
+import { ownLevels } from './own-levels.js'
 import { seriesEntries, seriesFilters } from '../app/lib/series.js'
+import { jiyunSeries } from '../app/lib/jiyun-series.js'
 import { setCommunityRules } from '../app/lib/merged-phonetics.js'
 import {
   applyHierarchyRules,
   buildBaseHierarchy,
+  JIYUN,
   findHierarchyCycle,
   isHierarchyRuleInForce,
   setCommunityHierarchy,
@@ -19,38 +22,39 @@ afterEach(() => {
 
 const hRule = (part, parent, link = true, source = 'fixture', note = undefined) => ({ part, parent, link, source, note })
 
-test('linking 亭 under 丁 adds a 2nd-level sub-phonophore and recomputes 2nd and 3rd levels', () => {
+// 凹 and 凸 stand in for phonetics that 《集韻聲系》 does not link.
+test('linking 凸 under 凹 adds a 2nd-level sub-phonophore and recomputes 2nd and 3rd levels', () => {
   const rows = unicodeCandidates([
-    ['頂', '頁', '丁', 'makemeahanzi', '⿰丁頁'],
-    ['停', '亻', '亭', 'makemeahanzi', '⿰亻亭'],
-    ['渟', '氵', '亭', 'makemeahanzi', '⿰氵亭'],
+    ['頂', '頁', '凹', 'makemeahanzi', '⿰凹頁'],
+    ['停', '亻', '凸', 'makemeahanzi', '⿰亻凸'],
+    ['渟', '氵', '凸', 'makemeahanzi', '⿰氵凸'],
     ['𠼱', '口', '停', 'cns-zhuyin', '⿰口停'],
   ], [])
 
-  // Without community hierarchy rule, 亭 is not under 丁 (only 頂 is).
-  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:丁'))).toEqual(new Map([['丁', 1], ['頂', 2]]))
-  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:丁'))).toEqual([])
+  // Without community hierarchy rule, 凸 is not under 凹 (only 頂 is).
+  expect(ownLevels(rows, seriesFilters('all levels:3 聲旁:凹'))).toEqual(new Map([['凹', 1], ['頂', 2]]))
+  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:凹'))).toEqual([])
 
-  // Link 亭 -> 丁 as a 2nd-level sub-phonophore.
-  setCommunityHierarchy([hRule('亭', '丁', true, 'NGWU YOH, Matrix #zh, 2026-12-22')])
+  // Link 凸 -> 凹 as a 2nd-level sub-phonophore.
+  setCommunityHierarchy([hRule('凸', '凹', true, 'NGWU YOH, Matrix #zh, 2026-12-22')])
 
-  const f2 = seriesFilters('all levels:2 聲旁:丁')
-  expect(seriesDescendants(rows, f2)).toEqual(new Map([['丁', 1], ['頂', 2], ['亭', 2]]))
+  const f2 = seriesFilters('all levels:2 聲旁:凹')
+  expect(ownLevels(rows, f2)).toEqual(new Map([['凹', 1], ['頂', 2], ['凸', 2]]))
 
-  const f3 = seriesFilters('all levels:3 聲旁:丁')
-  const levels = seriesDescendants(rows, f3)
-  expect(levels).toEqual(new Map([['丁', 1], ['頂', 2], ['亭', 2], ['停', 3], ['渟', 3]]))
+  const f3 = seriesFilters('all levels:3 聲旁:凹')
+  const levels = ownLevels(rows, f3)
+  expect(levels).toEqual(new Map([['凹', 1], ['頂', 2], ['凸', 2], ['停', 3], ['渟', 3]]))
 
-  const grouped = roleGroups(rows, [{ role: 'phonetic', part: '丁' }], 'all', { byCharacter: true, phoneticLevels: levels })
-  expect(grouped.series.map(g => [g.part, g.count])).toEqual([['丁', 1], ['亭', 2], ['停', 1]])
+  const grouped = roleGroups(rows, [{ role: 'phonetic', part: '凹' }], 'all', { byCharacter: true, phoneticLevels: levels })
+  expect(grouped.series.map(g => [g.part, g.count])).toEqual([['凹', 1], ['凸', 2], ['停', 1]])
 
-  // Both 丁 and 亭 views see the community link.
-  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:丁'))).toEqual([
-    { first: '丁', second: '亭', inferred: false, sourceId: 'community', community: true, source: 'NGWU YOH, Matrix #zh, 2026-12-22', note: undefined, count: 2 },
+  // Both 凹 and 凸 views see the community link.
+  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:凹'))).toEqual([
+    { first: '凹', second: '凸', inferred: false, sourceId: 'community', community: true, source: 'NGWU YOH, Matrix #zh, 2026-12-22', note: undefined, count: 2 },
   ])
-  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:亭')).map(r => [r.second, r.first, r.count, !!r.community])).toEqual([
-    ['亭', '丁', 2, true],
-    ['停', '亭', 1, false],
+  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:凸')).map(r => [r.second, r.first, r.count, !!r.community])).toEqual([
+    ['凸', '凹', 2, true],
+    ['停', '凸', 1, false],
   ])
 })
 
@@ -60,26 +64,26 @@ test('unlinking suppresses a base parent-child edge and removes descendants from
     ['湖', '氵', '胡', 'makemeahanzi', '⿰氵胡'],
     ['𫉣', '艹', '湖', 'cns-zhuyin', '⿱艹湖'],
   ], [])
-  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:古'))).toEqual(new Map([['古', 1], ['胡', 2], ['湖', 3]]))
+  expect(ownLevels(rows, seriesFilters('all levels:3 聲旁:古'))).toEqual(new Map([['古', 1], ['胡', 2], ['湖', 3]]))
 
   setCommunityHierarchy([hRule('胡', '古', false)])
-  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:古'))).toEqual(new Map([['古', 1]]))
+  expect(ownLevels(rows, seriesFilters('all levels:3 聲旁:古'))).toEqual(new Map([['古', 1]]))
   expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:古'))).toEqual([])
 })
 
 test('reparenting moves a sub-phonophore from its old parent to a new parent', () => {
   const rows = unicodeCandidates([
-    ['亭', '亠', '高', 'makemeahanzi', '⿱高丁'],
-    ['停', '亻', '亭', 'makemeahanzi', '⿰亻亭'],
+    ['凸', '亠', '高', 'makemeahanzi', '⿱高凹'],
+    ['停', '亻', '凸', 'makemeahanzi', '⿰亻凸'],
   ], [])
-  expect(seriesDescendants(rows, seriesFilters('all levels:2 聲旁:高'))).toEqual(new Map([['高', 1], ['亭', 2]]))
+  expect(ownLevels(rows, seriesFilters('all levels:2 聲旁:高'))).toEqual(new Map([['高', 1], ['凸', 2]]))
 
   setCommunityHierarchy([
-    hRule('亭', '高', false),
-    hRule('亭', '丁', true),
+    hRule('凸', '高', false),
+    hRule('凸', '凹', true),
   ])
-  expect(seriesDescendants(rows, seriesFilters('all levels:2 聲旁:高'))).toEqual(new Map([['高', 1]]))
-  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:丁'))).toEqual(new Map([['丁', 1], ['亭', 2], ['停', 3]]))
+  expect(ownLevels(rows, seriesFilters('all levels:2 聲旁:高'))).toEqual(new Map([['高', 1]]))
+  expect(ownLevels(rows, seriesFilters('all levels:3 聲旁:凹'))).toEqual(new Map([['凹', 1], ['凸', 2], ['停', 3]]))
 })
 
 test('cycle detection catches direct, transitive, and self loops while ignoring replaced edge on reparent', () => {
@@ -134,7 +138,8 @@ test('merged components resolve through seriesHead and ignore collapsed self-lin
   setCommunityRules([{ part: '甲', head: '乙', merge: true, source: 'fixture' }])
   const collapsed = hRule('甲', '乙', true)
   const edges = applyHierarchyRules(new Map(), [collapsed])
-  expect(edges.size).toBe(0)
+  expect(edges.has('甲')).toBe(false)
+  expect(edges.get('乙')?.has('乙') ?? false).toBe(false)
   expect(isHierarchyRuleInForce(edges, collapsed)).toBe(false)
 })
 
@@ -171,4 +176,58 @@ test('canonical rule deduplication lets a newer unlink override an older link ac
     hRule('矯', '乔', false),
   ])
   expect(edges.get('矯')?.has('喬')).toBeFalsy()
+})
+
+test('《集韻聲系》 links each phonetic to the one directly above it', () => {
+  const rows = unicodeCandidates([
+    ['檀', '木', '亶', 'makemeahanzi', '⿰木亶'],
+    ['灗', '氵', '蟺', 'cns-zhuyin', '⿰氵蟺'],
+  ], [])
+  const graph = applyHierarchyRules(buildBaseHierarchy(rows))
+  expect([...graph.get('蟺').keys()]).toEqual(['亶'])
+  expect([...graph.get('亶').keys()]).toEqual(['旦'])
+  expect(graph.get('旦').get('丁')).toEqual({ inferred: false, sourceId: JIYUN })
+  expect(seriesLinks(rows, rows, seriesFilters('all 聲旁:亶')).map(r => [r.second, r.first, r.sourceId])).toEqual([
+    ['亶', '旦', JIYUN], ['蟺', '亶', JIYUN],
+  ])
+})
+
+test('a 《集韻聲系》 link gives way to an analysis it would close a loop with, and to community decisions', () => {
+  const reversed = unicodeCandidates([['丁', '一', '亭', 'makemeahanzi', '⿱一亭']], [])
+  const graph = applyHierarchyRules(buildBaseHierarchy(reversed))
+  expect(graph.get('丁').has('亭')).toBe(true)
+  expect(graph.get('亭')?.has('丁') ?? false).toBe(false)
+
+  // Unlinking the analysis removes the loop, so the 《集韻聲系》 link returns.
+  const freed = applyHierarchyRules(buildBaseHierarchy(reversed), [hRule('丁', '亭', false)])
+  expect(freed.get('亭').has('丁')).toBe(true)
+
+  // A reader's link in the other direction wins.
+  const linked = applyHierarchyRules(buildBaseHierarchy([]), [hRule('丁', '旦')])
+  expect(linked.get('丁').get('旦').community).toBe(true)
+  expect(linked.get('旦')?.has('丁') ?? false).toBe(false)
+
+  const edges = applyHierarchyRules(buildBaseHierarchy([]), [hRule('旦', '丁', false)])
+  expect(edges.get('旦')?.has('丁') ?? false).toBe(false)
+  expect(edges.get('亶').has('旦')).toBe(true)
+})
+
+test('《集韻聲系》 files every phonetic under one parent without loops', () => {
+  const children = jiyunSeries.flatMap(([, list]) => [...list])
+  expect(new Set(children).size).toBe(children.length)
+  const parent = new Map(jiyunSeries.flatMap(([head, list]) => [...list].map(part => [part, head])))
+  for (const part of children) {
+    const seen = new Set()
+    for (let at = part; at; at = parent.get(at)) {
+      expect(seen.has(at)).toBe(false)
+      seen.add(at)
+    }
+  }
+})
+
+test('a curated analysis keeps its phonetic apart from the 《集韻聲系》 series', () => {
+  expect(jiyunSeries.find(([head]) => head === '剌')[1]).toContain('賴')
+  const graph = applyHierarchyRules(buildBaseHierarchy([]))
+  expect(graph.get('賴')?.has('剌') ?? false).toBe(false)
+  expect(graph.get('溂').has('剌')).toBe(true)
 })

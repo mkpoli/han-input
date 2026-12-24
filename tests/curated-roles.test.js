@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { CURATED, curatedCardRoles, withCuratedRoles } from '../app/lib/curated-roles.js'
 import { roleGroups, unicodeCandidates, unicodeComposition } from '../app/lib/roles.js'
 import { seriesDescendants, seriesLinks } from '../app/lib/series-links.js'
+import { ownLevels } from './own-levels.js'
 import { seriesEntries, seriesFilters, traditionReadings } from '../app/lib/series.js'
 import { isHan } from '../src/fold.js'
 import { binaryParts } from '../src/role-source.js'
@@ -119,9 +120,9 @@ describe('curated component analyses', () => {
     const shu = roleGroups(rows, [{role:'phonetic', part:'束'}], 'all', {byCharacter:true})
     expect(shu.series.flatMap(g => g.buckets.flatMap(b => [...b.members.keys()]))).toEqual(['速'])
 
-    const levels = seriesDescendants(rows, seriesFilters('all levels:3 phonophore:𣏮'))
+    const levels = ownLevels(rows, seriesFilters('all levels:3 phonophore:𣏮'))
     expect(levels).toEqual(new Map([['𣏮', 1], ['剌', 2], ['辣', 2], ['利', 2], ['賴', 3]]))
-    expect(seriesDescendants(rows, seriesFilters('all levels:3 phonophore:束'))).toEqual(new Map([['束', 1], ['速', 2]]))
+    expect(ownLevels(rows, seriesFilters('all levels:3 phonophore:束'))).toEqual(new Map([['束', 1], ['速', 2]]))
   })
 
   test('give the card an inferred analysis', () => {

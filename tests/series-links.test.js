@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { roleGroups, unicodeCandidates } from '../app/lib/roles.js'
 import { seriesDescendants, seriesLinks, seriesVariantLinks } from '../app/lib/series-links.js'
+import { ownLevels } from './own-levels.js'
 import { seriesFilters, seriesEntries, seriesQuery, indexReadings } from '../app/lib/series.js'
 
 const source = unicodeCandidates([
@@ -118,11 +119,11 @@ test('seriesDescendants collects 1st, 2nd, and 3rd-level phonetic heads and role
   const f2 = seriesFilters('all levels:2 聲旁:古')
   expect(f2.levels).toBe(2)
   expect(seriesQuery(f2)).toContain('levels:2')
-  expect(seriesDescendants(rows, f2)).toEqual(new Map([['古', 1], ['胡', 2], ['姑', 2]]))
+  expect(ownLevels(rows, f2)).toEqual(new Map([['古', 1], ['胡', 2], ['姑', 2]]))
 
   const f3 = seriesFilters('all levels:3 聲旁:古')
   expect(f3.levels).toBe(3)
-  const levels = seriesDescendants(rows, f3)
+  const levels = ownLevels(rows, f3)
   expect(levels).toEqual(new Map([['古', 1], ['胡', 2], ['姑', 2], ['湖', 3], ['糊', 3]]))
   expect(levels.has('𫉣')).toBe(false)
 
@@ -141,6 +142,6 @@ test('seriesDescendants respects excludeTableInferences and stops on cycles', ()
     ['𠴑','口','𦬑','kVietnamese','⿰口𦬑'],
     ['女','亻','𠴑','makemeahanzi','⿰亻𠴑'],
   ],[])
-  expect(seriesDescendants(rows, seriesFilters('all levels:3 聲旁:女'))).toEqual(new Map([['女', 1], ['𦬑', 2], ['𠴑', 3]]))
-  expect(seriesDescendants(rows, seriesFilters('all no-table-inference levels:3 聲旁:女'))).toEqual(new Map([['女', 1]]))
+  expect(ownLevels(rows, seriesFilters('all levels:3 聲旁:女'))).toEqual(new Map([['女', 1], ['𦬑', 2], ['𠴑', 3]]))
+  expect(ownLevels(rows, seriesFilters('all no-table-inference levels:3 聲旁:女'))).toEqual(new Map([['女', 1]]))
 })

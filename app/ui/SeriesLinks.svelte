@@ -2,6 +2,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { seriesLinks } from '../lib/series-links.js'
+  import { JIYUN } from '../lib/phonetic-hierarchy.js'
   import { hierarchyRules, mergeRules, quickUnlinkHierarchy } from '../lib/merge-rules.svelte.js'
   import { seriesQuery } from '../lib/series.js'
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
@@ -48,6 +49,8 @@
             <td>
               {#if row.community}
                 <span class="edge community" title={row.source || undefined}>{label}</span>
+              {:else if row.sourceId === JIYUN}
+                <a class="edge" href="http://www.kaom.net/sgy_jiyunshengxi88.php" target="_blank" rel="noopener" lang="zh-Hant">集韻聲系</a>
               {:else if typeof row.sourceId === 'number'}
                 <a class="edge" class:inferred={row.inferred} href={rccEntryUrl(row.sourceId,i18n.locale)}>{label}</a>
               {:else}
