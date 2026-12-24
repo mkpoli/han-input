@@ -1196,6 +1196,8 @@
   "music.subsystem.all": "All",
   "music.subsystem.core": "Core / Kunqu",
   "music.subsystem.cantonese": "Cantonese",
+  "music.subsystem.beat": "Flute-score beat signs",
+  "music.subsystem.guqin": "Guqin pitch",
   "music.subsystem.low-register": "Low register",
   "music.subsystem.mid-register": "Middle register",
   "music.subsystem.high-register": "High register",

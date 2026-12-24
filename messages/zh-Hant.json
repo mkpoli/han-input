@@ -1196,6 +1196,8 @@
   "music.subsystem.all": "全部",
   "music.subsystem.core": "崑曲・通俗",
   "music.subsystem.cantonese": "粵劇",
+  "music.subsystem.beat": "笛字譜拍字",
+  "music.subsystem.guqin": "古琴定音",
   "music.subsystem.low-register": "低音",
   "music.subsystem.mid-register": "中音",
   "music.subsystem.high-register": "高音",

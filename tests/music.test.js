@@ -134,6 +134,16 @@ describe('music notation dataset', () => {
     expect(cmp?.ids).toBe('⿳艹勹七')
   })
 
+  test('records the four beat signs of 桂華曲 and the octave series of 琴學備要', () => {
+    const beat = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'beat' })
+    expect(beat.map(e => e.ids)).toEqual(['⿰上才', '⿰尺才', '⿰工才', '⿰六才'])
+    const guqin = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'guqin' })
+    expect(guqin.map(e => e.char ?? e.ids)).toEqual([
+      '仩', '伬', '仜', '⿰亻凢', '𠆩', '𠆾', '伍', '𫢅', '亿',
+      '𱝫', '鿈', '𢓁', '⿰彳凢', '𱝬', '𢓌', '鿉', '⿰彳一', '𢒼',
+      ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 18 ? sign : `⿰⿱丿彳${sign}`)))
+  })
+
   test('filters by system, subsystem, character, reading, and code point', () => {
     const kunkunshi = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'kunkunshi' })
     expect(kunkunshi.length).toBe(13)

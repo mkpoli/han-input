@@ -25,6 +25,30 @@
       "url": "https://ja.wikipedia.org/wiki/%E5%B7%A5%E5%B7%A5%E5%9B%9B"
     },
     {
+      "id": "huangyan-dingsheng",
+      "shortLabel": "皇言定聲錄・卷七",
+      "label": "毛奇齡《皇言定聲錄》卷七「唐桂華曲笛字譜」，文淵閣《四庫全書》本，葉三十一",
+      "url": "https://zh.wikisource.org/wiki/Page:%E6%96%87%E6%B7%B5%E9%96%A3%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8_0220%E5%86%8A.djvu/283"
+    },
+    {
+      "id": "akseo-gojon",
+      "shortLabel": "樂書孤存・卷四",
+      "label": "丁若鏞《樂書孤存》卷四「訂五聲不限字數或一字而轉數聲」（《與猶堂全書》，韓國古典綜合DB；錄文以同一字形代四個拍字）",
+      "url": "https://db.itkc.or.kr/dir/item?itemId=GO#/dir/node?dataId=ITKC_MP_0597A_1050_000_0160"
+    },
+    {
+      "id": "qinxue-beiyao",
+      "shortLabel": "琴學備要 (2004)",
+      "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）徽位音高表。書影與字表見陳永聰（2022）Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45（UTC L2/22-206）表2.2.2、圖2.2.3–2.2.8",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=8"
+    },
+    {
+      "id": "irg-ws2024",
+      "shortLabel": "IRG WS2024",
+      "label": "IRG Working Set 2024 v5.0，UTC-03299、UTC-03310–03320",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/?id=01388"
+    },
+    {
       "id": "shenqi-mipu",
       "shortLabel": "神奇秘譜 (1425)",
       "label": "朱權（1425）《神奇秘譜》・古琴減字譜",
@@ -313,6 +337,498 @@
       "roleZh": "粵劇工尺譜「凡」字通用寫法",
       "roleEn": "Standard Cantonese opera spelling for 凡 (fa, 4)",
       "sourceId": "wang2019"
+    },
+    {
+      "id": "gc-beat-shang",
+      "system": "gongche",
+      "subsystem": "beat",
+      "components": [
+        "上",
+        "才"
+      ],
+      "ids": "⿰上才",
+      "reading": "上",
+      "pitch": "上 + 拍",
+      "roleZh": "「上」旁加「才」，表此音當拍；見〈桂華曲〉「問」「無」二字下",
+      "roleEn": "上 with 才 at its side, marking a note on the beat (拍); under 問 and 無 in 桂華曲",
+      "sourceId": "huangyan-dingsheng",
+      "refs": [
+        "akseo-gojon"
+      ]
+    },
+    {
+      "id": "gc-beat-che",
+      "system": "gongche",
+      "subsystem": "beat",
+      "components": [
+        "尺",
+        "才"
+      ],
+      "ids": "⿰尺才",
+      "reading": "尺",
+      "pitch": "尺 + 拍",
+      "roleZh": "「尺」旁加「才」，表此音當拍；見〈桂華曲〉「肯」「無」二字下",
+      "roleEn": "尺 with 才 at its side, marking a note on the beat (拍); under 肯 and 無 in 桂華曲",
+      "sourceId": "huangyan-dingsheng",
+      "refs": [
+        "akseo-gojon"
+      ]
+    },
+    {
+      "id": "gc-beat-gong",
+      "system": "gongche",
+      "subsystem": "beat",
+      "components": [
+        "工",
+        "才"
+      ],
+      "ids": "⿰工才",
+      "reading": "工",
+      "pitch": "工 + 拍",
+      "roleZh": "「工」旁加「才」，表此音當拍；見〈桂華曲〉「問」「嫦」「娥」三字下",
+      "roleEn": "工 with 才 at its side, marking a note on the beat (拍); under 問, 嫦 and 娥 in 桂華曲",
+      "sourceId": "huangyan-dingsheng",
+      "refs": [
+        "akseo-gojon"
+      ]
+    },
+    {
+      "id": "gc-beat-liu",
+      "system": "gongche",
+      "subsystem": "beat",
+      "components": [
+        "六",
+        "才"
+      ],
+      "ids": "⿰六才",
+      "reading": "六",
+      "pitch": "六 + 拍",
+      "roleZh": "「六」旁加「才」，表此音當拍；見〈桂華曲〉「要」字下",
+      "roleEn": "六 with 才 at its side, marking a note on the beat (拍); under 要 in 桂華曲",
+      "sourceId": "huangyan-dingsheng",
+      "refs": [
+        "akseo-gojon"
+      ]
+    },
+    {
+      "id": "gc-qin-shang-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "仩",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "ids": "⿰亻上",
+      "reading": "上",
+      "pitch": "1 (do) +1 oct",
+      "roleZh": "「上」旁加「亻」，高一個八度",
+      "roleEn": "上 with 亻 at its side: an octave higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-che-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "伬",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "ids": "⿰亻尺",
+      "reading": "尺",
+      "pitch": "2 (re) +1 oct",
+      "roleZh": "「尺」旁加「亻」，高一個八度",
+      "roleEn": "尺 with 亻 at its side: an octave higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-gong-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "仜",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "ids": "⿰亻工",
+      "reading": "工",
+      "pitch": "3 (mi) +1 oct",
+      "roleZh": "「工」旁加「亻」，高一個八度",
+      "roleEn": "工 with 亻 at its side: an octave higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-natural-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "components": [
+        "亻",
+        "凢"
+      ],
+      "ids": "⿰亻凢",
+      "reading": "凢",
+      "pitch": "4 (fa) +1 oct",
+      "roleZh": "「凢」旁加「亻」，高一個八度；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "凢 with 亻 at its side: an octave higher; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-fan-sharp-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𠆩",
+      "components": [
+        "亻",
+        "凡"
+      ],
+      "ids": "⿰亻凡",
+      "reading": "凡",
+      "pitch": "♯4 (fi) +1 oct",
+      "roleZh": "「凡」旁加「亻」，高一個八度；此表以「凡」為變徵，與清角「凢」有別",
+      "roleEn": "凡 with 亻 at its side: an octave higher; here 凡 is ♯fa and 凢 is fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-liu-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𠆾",
+      "components": [
+        "亻",
+        "六"
+      ],
+      "ids": "⿰亻六",
+      "reading": "六",
+      "pitch": "5 (sol) +1 oct",
+      "roleZh": "「六」旁加「亻」，高一個八度",
+      "roleEn": "六 with 亻 at its side: an octave higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-wu-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "伍",
+      "components": [
+        "亻",
+        "五"
+      ],
+      "ids": "⿰亻五",
+      "reading": "五",
+      "pitch": "6 (la) +1 oct",
+      "roleZh": "「五」旁加「亻」，高一個八度",
+      "roleEn": "五 with 亻 at its side: an octave higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-flat-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𫢅",
+      "components": [
+        "亻",
+        "一"
+      ],
+      "ids": "⿰亻一",
+      "reading": "一",
+      "pitch": "♭7 (te) +1 oct",
+      "roleZh": "「一」旁加「亻」，高一個八度；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "一 with 亻 at its side: an octave higher; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-1",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "亿",
+      "components": [
+        "亻",
+        "乙"
+      ],
+      "ids": "⿰亻乙",
+      "reading": "乙",
+      "pitch": "7 (ti) +1 oct",
+      "roleZh": "「乙」旁加「亻」，高一個八度；此表以「乙」為變宮，與清羽「一」有別",
+      "roleEn": "乙 with 亻 at its side: an octave higher; here 乙 is ti and 一 is ♭ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-shang-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𱝫",
+      "components": [
+        "彳",
+        "上"
+      ],
+      "ids": "⿰彳上",
+      "reading": "上",
+      "pitch": "1 (do) +2 oct",
+      "roleZh": "「上」旁加「彳」，高兩個八度",
+      "roleEn": "上 with 彳 at its side: two octaves higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-che-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "鿈",
+      "components": [
+        "彳",
+        "尺"
+      ],
+      "ids": "⿰彳尺",
+      "reading": "尺",
+      "pitch": "2 (re) +2 oct",
+      "roleZh": "「尺」旁加「彳」，高兩個八度",
+      "roleEn": "尺 with 彳 at its side: two octaves higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-gong-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𢓁",
+      "components": [
+        "彳",
+        "工"
+      ],
+      "ids": "⿰彳工",
+      "reading": "工",
+      "pitch": "3 (mi) +2 oct",
+      "roleZh": "「工」旁加「彳」，高兩個八度",
+      "roleEn": "工 with 彳 at its side: two octaves higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-natural-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "components": [
+        "彳",
+        "凢"
+      ],
+      "ids": "⿰彳凢",
+      "reading": "凢",
+      "pitch": "4 (fa) +2 oct",
+      "roleZh": "「凢」旁加「彳」，高兩個八度；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "凢 with 彳 at its side: two octaves higher; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-fan-sharp-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𱝬",
+      "components": [
+        "彳",
+        "凡"
+      ],
+      "ids": "⿰彳凡",
+      "reading": "凡",
+      "pitch": "♯4 (fi) +2 oct",
+      "roleZh": "「凡」旁加「彳」，高兩個八度；此表以「凡」為變徵，與清角「凢」有別",
+      "roleEn": "凡 with 彳 at its side: two octaves higher; here 凡 is ♯fa and 凢 is fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-liu-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𢓌",
+      "components": [
+        "彳",
+        "六"
+      ],
+      "ids": "⿰彳六",
+      "reading": "六",
+      "pitch": "5 (sol) +2 oct",
+      "roleZh": "「六」旁加「彳」，高兩個八度",
+      "roleEn": "六 with 彳 at its side: two octaves higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-wu-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "鿉",
+      "components": [
+        "彳",
+        "五"
+      ],
+      "ids": "⿰彳五",
+      "reading": "五",
+      "pitch": "6 (la) +2 oct",
+      "roleZh": "「五」旁加「彳」，高兩個八度",
+      "roleEn": "五 with 彳 at its side: two octaves higher",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-flat-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "components": [
+        "彳",
+        "一"
+      ],
+      "ids": "⿰彳一",
+      "reading": "一",
+      "pitch": "♭7 (te) +2 oct",
+      "roleZh": "「一」旁加「彳」，高兩個八度；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "一 with 彳 at its side: two octaves higher; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-yi-2",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "𢒼",
+      "components": [
+        "彳",
+        "乙"
+      ],
+      "ids": "⿰彳乙",
+      "reading": "乙",
+      "pitch": "7 (ti) +2 oct",
+      "roleZh": "「乙」旁加「彳」，高兩個八度；此表以「乙」為變宮，與清羽「一」有別",
+      "roleEn": "乙 with 彳 at its side: two octaves higher; here 乙 is ti and 一 is ♭ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-shang-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳上",
+      "reading": "上",
+      "pitch": "1 (do) +3 oct",
+      "roleZh": "「上」旁加「彳」，上再添一撇，高三個八度",
+      "roleEn": "上 with 彳 and one more stroke at its side: three octaves higher",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-che-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳尺",
+      "reading": "尺",
+      "pitch": "2 (re) +3 oct",
+      "roleZh": "「尺」旁加「彳」，上再添一撇，高三個八度",
+      "roleEn": "尺 with 彳 and one more stroke at its side: three octaves higher",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-gong-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳工",
+      "reading": "工",
+      "pitch": "3 (mi) +3 oct",
+      "roleZh": "「工」旁加「彳」，上再添一撇，高三個八度",
+      "roleEn": "工 with 彳 and one more stroke at its side: three octaves higher",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-fan-natural-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳凢",
+      "reading": "凢",
+      "pitch": "4 (fa) +3 oct",
+      "roleZh": "「凢」旁加「彳」，上再添一撇，高三個八度；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "凢 with 彳 and one more stroke at its side: three octaves higher; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-fan-sharp-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳凡",
+      "reading": "凡",
+      "pitch": "♯4 (fi) +3 oct",
+      "roleZh": "「凡」旁加「彳」，上再添一撇，高三個八度；此表以「凡」為變徵，與清角「凢」有別",
+      "roleEn": "凡 with 彳 and one more stroke at its side: three octaves higher; here 凡 is ♯fa and 凢 is fa",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-liu-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳六",
+      "reading": "六",
+      "pitch": "5 (sol) +3 oct",
+      "roleZh": "「六」旁加「彳」，上再添一撇，高三個八度",
+      "roleEn": "六 with 彳 and one more stroke at its side: three octaves higher",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-wu-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳五",
+      "reading": "五",
+      "pitch": "6 (la) +3 oct",
+      "roleZh": "「五」旁加「彳」，上再添一撇，高三個八度",
+      "roleEn": "五 with 彳 and one more stroke at its side: three octaves higher",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-yi-flat-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳一",
+      "reading": "一",
+      "pitch": "♭7 (te) +3 oct",
+      "roleZh": "「一」旁加「彳」，上再添一撇，高三個八度；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "一 with 彳 and one more stroke at its side: three octaves higher; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
+    },
+    {
+      "id": "gc-qin-yi-3",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "ids": "⿰⿱丿彳乙",
+      "reading": "乙",
+      "pitch": "7 (ti) +3 oct",
+      "roleZh": "「乙」旁加「彳」，上再添一撇，高三個八度；此表以「乙」為變宮，與清羽「一」有別",
+      "roleEn": "乙 with 彳 and one more stroke at its side: three octaves higher; here 乙 is ti and 一 is ♭ti",
+      "sourceId": "qinxue-beiyao",
+      "refs": [
+        "irg-ws2024"
+      ]
     },
     {
       "id": "gc-kk-he",
