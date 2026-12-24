@@ -24,6 +24,7 @@
   let tabooForm = $state(entry?.tabooForm ?? '')
   let altFormsText = $state((entry?.altForms ?? []).join(' '))
   let ids = $state(entry?.ids ?? '')
+  let wording = $state(entry?.wording ?? '')
   let category = $state(/** @type {TabooCategory} */ (entry ? entryCategory(entry) : 'naming'))
   let dynasty = $state(/** @type {TabooDynasty} */ (entry?.dynasty ?? 'tang'))
   let ruler = $state(entry?.ruler ?? '')
@@ -105,6 +106,7 @@
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
           ...(ids.trim() ? { ids: ids.trim() } : {}),
+          ...(rule === 'decomposition' && wording.trim() ? { wording: wording.trim() } : {}),
           ...(Object.keys(preservedFormIds).length ? { formIds: preservedFormIds } : {}),
           category,
           ...(evidence ? { evidence } : {}),
@@ -167,8 +169,12 @@
         <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="32" bind:value={altFormsText} />
       </label>
       <label>
-        <span>{t('taboo.idsLabel')}</span>
-        <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" placeholder="㇯玄丶" bind:value={ids} />
+        <span>{t(rule === 'decomposition' ? 'taboo.wordingLabel' : 'taboo.idsLabel')}</span>
+        {#if rule === 'decomposition'}
+          <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" placeholder="從耳從火" bind:value={wording} />
+        {:else}
+          <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" placeholder="㇯玄丶" bind:value={ids} />
+        {/if}
       </label>
     </div>
     <label>

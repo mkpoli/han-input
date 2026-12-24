@@ -196,7 +196,7 @@ export function content(topic, id, data) {
     return { kind: 'radical', parent, glyph, split, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
-    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
+    const { char, tabooForm, altForms, ids, formIds, category, evidence, script, wording, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
     const cleanChar = typeof char === 'string' ? char.trim() : ''
     const cleanForm = typeof tabooForm === 'string' ? tabooForm.trim() : ''
     const cleanIds = typeof ids === 'string' ? ids.trim() : ''
@@ -218,6 +218,7 @@ export function content(topic, id, data) {
       || (category !== undefined && !tabooCategorySet.has(category))
       || (evidence !== undefined && !tabooEvidenceSet.has(evidence))
       || (script !== undefined && !tabooScriptSet.has(script))
+      || (wording !== undefined && !text(wording, 64))
       || !tabooDynastySet.has(dynasty) || !tabooRuleSet.has(rule)
       || !text(ruler, 160) || !text(rulerEn ?? '', 160, true)
       || !text(omissionZh, 500) || !text(omissionEn ?? '', 500, true)
@@ -233,6 +234,7 @@ export function content(topic, id, data) {
       ...(category ? { category } : {}),
       ...(evidence ? { evidence } : {}),
       ...(script ? { script } : {}),
+      ...(rule === 'decomposition' && wording ? { wording: wording.trim() } : {}),
       dynasty,
       ruler: ruler.trim(),
       rulerEn: (rulerEn ?? '').trim(),

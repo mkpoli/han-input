@@ -336,6 +336,16 @@
       "url": "https://zh.wikisource.org/wiki/%E6%AD%B7%E4%BB%A3%E8%AB%B1%E5%AD%97%E8%AD%9C"
     },
     {
+      "id": "hong-rongzhai",
+      "dynasty": "宋",
+      "dynastyEn": "Song",
+      "author": "洪邁",
+      "authorEn": "Hong Mai",
+      "work": "容齋三筆",
+      "workEn": "Rongzhai Sanbi (Third Notes from the Rong Studio)",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%B9%E9%BD%8B%E4%B8%89%E7%AD%86/%E5%8D%B7%E5%8D%81%E4%B8%80"
+    },
+    {
       "id": "kangxi-1716",
       "dynasty": "清",
       "dynastyEn": "Qing",
@@ -4719,6 +4729,76 @@
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉31上「棄」：「唐太宗名世民，棄字書……弃」"
+    },
+    {
+      "id": "song-chai-taizu",
+      "char": "枃",
+      "tabooForm": "",
+      "wording": "從木從勻",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
+      "kind": "decomposition",
+      "omissionZh": "太祖諱下字「胤」的諱字，不直書其字，拆作「從木從勻」",
+      "omissionEn": "Hong Mai does not write 枃, a character avoided for 胤, the second character of Taizu's name, and describes its components instead: 從木從勻",
+      "related": [
+        "胤"
+      ],
+      "sourceId": "hong-rongzhai",
+      "citation": "洪邁《容齋三筆》卷十一〈帝王諱名〉：「太祖諱下字內有從木從勻者，《廣韻》於進字中亦收。」"
+    },
+    {
+      "id": "song-chai-taizong",
+      "char": "耿",
+      "tabooForm": "",
+      "wording": "從耳從火",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太宗趙炅",
+      "rulerEn": "Zhao Jiong (Emperor Taizong of Song)",
+      "kind": "decomposition",
+      "omissionZh": "太宗諱「炅」的諱字，不直書其字，拆作「從耳從火」",
+      "omissionEn": "Hong Mai does not write 耿, a character avoided for 炅, and describes its components instead: 從耳從火",
+      "related": [
+        "炅"
+      ],
+      "sourceId": "hong-rongzhai",
+      "citation": "洪邁《容齋三筆》卷十一〈帝王諱名〉：「太宗諱字內有從耳從火者，又有梗音，今為人姓如故。」"
+    },
+    {
+      "id": "song-chai-gaozong",
+      "char": "句",
+      "tabooForm": "",
+      "wording": "從勹從口",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋高宗趙構",
+      "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
+      "kind": "decomposition",
+      "omissionZh": "高宗諱「構」的諱字，不直書其字，拆作「從勹從口」",
+      "omissionEn": "Hong Mai does not write 句, a character avoided for 構, and describes its components instead: 從勹從口",
+      "related": [
+        "構"
+      ],
+      "sourceId": "hong-rongzhai",
+      "citation": "洪邁《容齋三筆》卷十一〈帝王諱名〉：「高宗諱內從勹從口者亦然。」"
+    },
+    {
+      "id": "song-chai-zhenzong",
+      "char": "恒",
+      "tabooForm": "",
+      "wording": "從心從亙",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋真宗趙恒",
+      "rulerEn": "Zhao Heng (Emperor Zhenzong of Song)",
+      "kind": "decomposition",
+      "omissionZh": "真宗諱，不直書其字，拆作「從心從亙」",
+      "omissionEn": "Hong Mai does not write 恒, the personal name of Zhenzong, and describes its components instead: 從心從亙",
+      "related": [],
+      "sourceId": "hong-rongzhai",
+      "citation": "洪邁《容齋三筆》卷十一〈帝王諱名〉：「真宗諱從心從亙，音胡登切。」據《古今圖書集成·明倫彙編·人事典》卷44引文，維基文庫本「心」「亙」二字誤作「𢠰亘」。"
     },
     {
       "id": "tang-shi-xie-thread",

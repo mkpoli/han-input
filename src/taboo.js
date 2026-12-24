@@ -3,7 +3,7 @@
 /**
  * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'qing' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
- * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'blank'} TabooKind
+ * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
  * @typedef {'kaishu' | 'lishu' | 'zhuanshu'} TabooScript
  *
@@ -43,6 +43,7 @@
  *   evidence?: TabooEvidenceTier,
  *   script?: TabooScript,
  *   witnessImg?: string,
+ *   wording?: string,
  *   dynasty: TabooDynasty,
  *   ruler: string,
  *   rulerEn: string,
@@ -67,6 +68,7 @@ export const TABOO_KINDS = /** @type {const} */ ([
   'component-omission',
   'component-substitution',
   'substitution',
+  'decomposition',
   'blank',
 ])
 export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
@@ -285,6 +287,7 @@ export function applyTabooRevision(orig, id, data) {
     ...(evidence ? { evidence } : {}),
     ...(script ? { script } : {}),
     ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
+    ...(data.rule === 'decomposition' && data.wording ? { wording: data.wording } : {}),
     dynasty: data.dynasty,
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,

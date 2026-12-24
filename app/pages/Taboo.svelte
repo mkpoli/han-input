@@ -251,6 +251,10 @@
                       </div>
                     {/each}
                   </div>
+                {:else if entry.wording}
+                  <span class="wording" lang="zh-Hant">{entry.wording}</span>
+                {:else if entry.kind === 'decomposition'}
+                  <span class="unencoded-tag">{t('taboo.kind.decomposition')}</span>
                 {:else if !entry.witnessImg}
                   <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
                 {/if}
@@ -646,6 +650,11 @@
   .ivd-tag {
     font-size: 0.62rem;
     color: var(--ui-color-accent);
+  }
+  .wording {
+    font-family: var(--ui-font-script);
+    font-size: 1.05rem;
+    line-height: 1.3;
   }
   .unencoded-tag {
     font-size: var(--ui-text-2xs);
