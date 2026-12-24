@@ -131,14 +131,19 @@ export function idsForForm(entry, form) {
   return ''
 }
 
+/** Forms whose taboo shape is the G-source glyph, while fonts draw the J-source one. */
+const G_SOURCE_FORMS = ['𢚓']
+
 /**
- * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it.
+ * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it,
+ * or whose fonts follow another source.
  * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
  * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @param {string} form
  * @returns {string}
  */
-export const drawnFormIds = (entry, form) => ([...form][0] === entry.char ? idsForForm(entry, form) : '')
+export const drawnFormIds = (entry, form) => 
+  [...form][0] === entry.char || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
 
 /**
  * Return the entry-level / witness-image IDS when not already displayed on an encoded form.
