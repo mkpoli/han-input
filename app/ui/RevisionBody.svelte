@@ -3,6 +3,7 @@
   import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
   import { attributedReading } from '../lib/hun.js'
+  import { KANGXI_RADICALS } from '../../src/radicals.js'
   import { dialectView } from '../lib/dialects.svelte.js'
 
   /** @type {{ data:import('../../src/wiki.js').Content }} */
@@ -23,6 +24,9 @@
     {#if data.note}<p>{data.note}</p>{/if}
   {:else if data.kind === 'hierarchy'}
     <b><span class="ui-script" lang="und-Hani">{data.part}</span> → <span class="ui-script" lang="und-Hani">{data.parent}</span> · {t(data.link ? 'phonetics.linked' : 'phonetics.unlinked')}</b>
+    {#if data.note}<p>{data.note}</p>{/if}
+  {:else if data.kind === 'radical'}
+    <b><span class="ui-script" lang="und-Hani">{data.glyph}</span> · {t(data.split ? 'radicals.fromParent' : 'radicals.keptUnder', { parent: KANGXI_RADICALS[data.parent - 1] })}</b>
     {#if data.note}<p>{data.note}</p>{/if}
   {:else if data.kind === 'taboo'}
     {@const forms = [data.tabooForm, ...(data.altForms ?? [])].filter(Boolean)}

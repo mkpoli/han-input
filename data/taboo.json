@@ -334,6 +334,18 @@
       "note": "年份據戊辰孟春自序，刊年未見著錄",
       "noteEn": "Year from the author's preface (early 1928); the printing date is not stated",
       "url": "https://zh.wikisource.org/wiki/%E6%AD%B7%E4%BB%A3%E8%AB%B1%E5%AD%97%E8%AD%9C"
+    },
+    {
+      "id": "kangxi-1716",
+      "dynasty": "清",
+      "dynastyEn": "Qing",
+      "author": "張玉書等",
+      "authorEn": "Zhang Yushu et al.",
+      "work": "康熙字典",
+      "workEn": "Kangxi Dictionary",
+      "year": "1716",
+      "note": "書影所據版本未詳",
+      "noteEn": "The edition behind the images is not identified"
     }
   ],
   "entries": [
@@ -473,14 +485,14 @@
       "id": "tang-min-min",
       "char": "愍",
       "tabooForm": "𢚓",
-      "ids": "⿱攺心",
+      "ids": "㇯愍𫠠",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐太宗李世民（從「民」字）",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
       "kind": "stroke-omission",
-      "omissionZh": "避太宗「民」諱，上部「民」缺筆作「𢚓」（又見中古俗寫）",
-      "omissionEn": "Omits a stroke in upper 民 for Emperor Taizong's taboo, encoded as 𢚓 (U+22693; also attested as a medieval vulgar variant)",
+      "omissionZh": "避太宗「民」諱，上部「民」缺末兩筆「𫠠」作「𢚓」（㇯愍𫠠，據G源G4K-10006；J源JMJ-036111左上作「巳」，字形不同；又見中古俗寫）",
+      "omissionEn": "Omits the last two strokes 𫠠 of the upper 民 for Emperor Taizong's taboo, encoded as 𢚓 (㇯愍𫠠, following the G-source glyph G4K-10006; the J-source glyph JMJ-036111 has 巳 at the upper left; also attested as a medieval vulgar variant)",
       "related": [
         "民"
       ],
@@ -1029,16 +1041,17 @@
     {
       "id": "song-xu-zhezong",
       "char": "煦",
-      "tabooForm": "",
+      "tabooForm": "昫",
+      "ids": "⿰日句",
       "dynasty": "song",
       "ruler": "宋哲宗趙煦",
       "rulerEn": "Zhao Xu (Emperor Zhezong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "省去下部「灬」（字形見書影）",
-      "omissionEn": "Omits the 灬 at the bottom (see the witness image)",
+      "omissionZh": "省去下部「灬」作「昫」（⿰日句）",
+      "omissionEn": "Omits the 灬 at the bottom, giving the shape encoded as 昫 (U+662B, ⿰日句)",
       "related": [],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）。又張惟驤《歷代諱字譜》（自序1928）卷上葉23下「煦」：「宋哲宗名煦，缺筆作〔字形見書影〕」。",
+      "citation": "卞仁海《中國避諱學史》（2017）。又張惟驤《歷代諱字譜》（自序1928）卷上葉23下「煦」：「宋哲宗名煦，缺筆作昫」。",
       "witnessImg": "/taboo/zhang-1928-song-xu-zhezong.webp"
     },
     {
@@ -1151,19 +1164,19 @@
     {
       "id": "song-dun",
       "char": "惇",
-      "tabooForm": "",
+      "tabooForm": "悙",
+      "ids": "⿰忄亨",
       "dynasty": "song",
       "ruler": "宋光宗趙惇",
       "rulerEn": "Zhao Dun (Emperor Guangzong of Song)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆橫畫（㇯惇一）；嫌名「敦」同例",
-      "omissionEn": "Omits the final horizontal 一 (㇯惇一); extends to near-homophone 敦",
+      "omissionZh": "缺末筆橫畫作「悙」（⿰忄亨）；嫌名「敦」同例",
+      "omissionEn": "Omits the final horizontal 一, giving the shape encoded as 悙 (U+6099, ⿰忄亨); extends to near-homophone 敦",
       "related": [
         "敦"
       ],
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）：南宋光宗名惇，避嫌名「敦」缺筆。又張惟驤《歷代諱字譜》（自序1928）卷上葉5下「惇」：「宋光宗名惇，缺筆作〔㇯惇一〕」，書影取自卷下葉11上。",
-      "ids": "㇯惇一",
       "witnessImg": "/taboo/zhang-1928-song-dun.webp"
     },
     {
@@ -1305,15 +1318,15 @@
     {
       "id": "jurchen-jin-dan",
       "char": "亶",
-      "tabooForm": "",
+      "tabooForm": "𮧊",
       "ids": "⿱面且",
       "evidence": "secondary",
       "dynasty": "jurchen-jin",
       "ruler": "金熙宗完顏亶",
       "rulerEn": "Wanyan Dan (Emperor Xizong)",
       "kind": "component-substitution",
-      "omissionZh": "上部作「面」、下部作「且」（⿱面且）",
-      "omissionEn": "Written with 面 above and 且 below (⿱面且)",
+      "omissionZh": "上部作「面」、下部作「且」，即「𮧊」（⿱面且）",
+      "omissionEn": "Written with 面 above and 且 below (𮧊 U+2E9CA, ⿱面且)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「金熙宗名亶，改亶字上從面下從且作〔⿱面且〕，與唐人避睿宗諱同，不可從」書影取自卷下葉30下。",
@@ -1509,9 +1522,9 @@
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
-      "kind": "stroke-omission",
-      "omissionZh": "起筆之撇改作「彳」，並缺右側末筆豎曲鉤「乚」，作「⿰彳⿱幺月」，屬改形",
-      "omissionEn": "Modified form with an omission: the initial 丿 is rewritten as 彳, and the final right-hand stroke 乚 is dropped (⿰彳⿱幺月)",
+      "kind": "component-substitution",
+      "omissionZh": "起筆之撇改作「彳」，右側末筆豎曲鉤「乚」亦省去，作「⿰彳⿱幺月」",
+      "omissionEn": "The initial 丿 is rewritten as 彳, and the final right-hand stroke 乚 is also dropped (⿰彳⿱幺月)",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列為「胤」之諱改字；p. 63稱此為「缺右側」之形，又謂起筆改成「彳」等異體已見於明末至順治間方志。"
@@ -1714,9 +1727,9 @@
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
-      "kind": "component-substitution",
-      "omissionZh": "舊本改寫字形作「𢆯」或「𬺤」",
-      "omissionEn": "Reshaped in older books as 𢆯 (U+221AF) or 𬺤 (U+2CEA4)",
+      "kind": "substitution",
+      "omissionZh": "舊本以異體「𢆯」或「𬺤」代「玄」",
+      "omissionEn": "Older books use the variant characters 𢆯 (U+221AF) or 𬺤 (U+2CEA4) in place of 玄",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」"
@@ -1760,15 +1773,15 @@
     {
       "id": "qing-zhu-ramie",
       "char": "苧",
-      "tabooForm": "",
-      "ids": "㇯苧亅",
+      "tabooForm": "苎",
+      "ids": "⿱艹㝉",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯苧亅）",
-      "omissionEn": "Omits the final hooked vertical 亅 (㇯苧亅)",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「苎」（⿱艹㝉）",
+      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 苎 (U+82CE, ⿱艹㝉)",
       "related": [
         "詝"
       ],
@@ -1778,15 +1791,15 @@
     {
       "id": "qing-zhu-zhu",
       "char": "宁",
-      "tabooForm": "",
-      "ids": "㇯宁亅",
+      "tabooForm": "㝉",
+      "ids": "⿱宀一",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆豎鉤「亅」（㇯宁亅）",
-      "omissionEn": "Omits the final hooked vertical 亅 (㇯宁亅)",
+      "omissionZh": "缺末筆豎鉤「亅」作「㝉」（⿱宀一）",
+      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 㝉 (U+3749, ⿱宀一)",
       "related": [
         "詝"
       ],
@@ -1797,14 +1810,14 @@
       "id": "qing-zhu-linen",
       "char": "紵",
       "tabooForm": "",
-      "ids": "㇯紵亅",
+      "ids": "⿰糹㝉",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯紵亅）",
-      "omissionEn": "Omits the final hooked vertical 亅 (㇯紵亅)",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作⿰糹㝉",
+      "omissionEn": "Omits the final hooked vertical 亅 (⿰糹㝉)",
       "related": [
         "詝"
       ],
@@ -1814,15 +1827,15 @@
     {
       "id": "qing-zhu-store",
       "char": "貯",
-      "tabooForm": "",
-      "ids": "㇯貯亅",
+      "tabooForm": "𫎓",
+      "ids": "⿰貝㝉",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯貯亅）",
-      "omissionEn": "Omits the final hooked vertical 亅 (㇯貯亅)",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「𫎓」（⿰貝㝉）",
+      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 𫎓 (U+2B393, ⿰貝㝉)",
       "related": [
         "詝"
       ],
@@ -1832,15 +1845,15 @@
     {
       "id": "qing-zhu-stand",
       "char": "佇",
-      "tabooForm": "",
-      "ids": "㇯佇亅",
+      "tabooForm": "伫",
+      "ids": "⿰亻㝉",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清文宗奕詝（咸豐）",
       "rulerEn": "Yizhu (Xianfeng Emperor)",
       "kind": "stroke-omission",
-      "omissionZh": "「宁」旁缺末筆豎鉤「亅」（㇯佇亅）",
-      "omissionEn": "Omits the final hooked vertical 亅 (㇯佇亅)",
+      "omissionZh": "「宁」旁缺末筆豎鉤「亅」作「伫」（⿰亻㝉）",
+      "omissionEn": "Omits the final hooked vertical 亅, giving the shape encoded as 伫 (U+4F2B, ⿰亻㝉)",
       "related": [
         "詝"
       ],
@@ -1934,8 +1947,8 @@
       "ruler": "至聖先師孔丘（孔子）",
       "rulerEn": "Confucius (Kong Qiu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺末筆底橫",
-      "omissionEn": "Omits the bottom horizontal stroke",
+      "omissionZh": "缺末筆底橫，字形與「斤」（U+65A4）相近，或可認同",
+      "omissionEn": "Omits the bottom horizontal stroke; the shape resembles 斤 (U+65A4) and may be unifiable with it",
       "related": [],
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㇯丘一）。"
@@ -3573,7 +3586,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。《康熙字典》字頭亦作⿰弓𤣥。"
     },
     {
       "id": "qing-xuan-eye",
@@ -3612,7 +3625,8 @@
         "玄"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自《康熙字典》。",
+      "witnessImg": "/taboo/kangxi-1716-horse.webp"
     },
     {
       "id": "qing-xuan-boat",
@@ -3630,7 +3644,8 @@
         "玄"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自《康熙字典》。",
+      "witnessImg": "/taboo/kangxi-1716-boat.webp"
     },
     {
       "id": "qing-xuan-ill",
@@ -3648,7 +3663,8 @@
         "玄"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自《康熙字典》。",
+      "witnessImg": "/taboo/kangxi-1716-ill.webp"
     },
     {
       "id": "qing-xuan-water",
@@ -3684,7 +3700,27 @@
         "玄"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自《康熙字典》。",
+      "witnessImg": "/taboo/kangxi-1716-metal.webp"
+    },
+    {
+      "id": "qing-xuan-gun",
+      "char": "鮌",
+      "tabooForm": "",
+      "ids": "⿰魚𤣥",
+      "witnessImg": "/taboo/kangxi-1716-gun.webp",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "omissionZh": "右旁「玄」缺末點作「𤣥」（⿰魚𤣥）",
+      "omissionEn": "Omits the final dot of the right 玄 component (⿰魚𤣥)",
+      "related": [
+        "玄"
+      ],
+      "sourceId": "kangxi-1716",
+      "citation": "《康熙字典》（1716）字頭「鮌」缺「玄」字末點作⿰魚𤣥。"
     },
     {
       "id": "qing-xuan-go",
@@ -3702,7 +3738,8 @@
         "玄"
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，IDS據此說明寫出。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自《康熙字典》。",
+      "witnessImg": "/taboo/kangxi-1716-go.webp"
     },
     {
       "id": "five-dynasties-cha",
@@ -3846,34 +3883,34 @@
       "id": "song-hong-hong",
       "char": "泓",
       "tabooForm": "",
-      "ids": "㇯泓丶",
+      "ids": "⿰氵𢎪",
       "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
-      "kind": "stroke-omission",
-      "omissionZh": "避嫌名「弘」，缺右旁「厶」之點（㇯泓丶）",
-      "omissionEn": "Avoids the near-homophone 弘; omits the dot of 厶 on the right (㇯泓丶)",
+      "kind": "component-substitution",
+      "omissionZh": "避嫌名「弘」，右旁「弘」作「𢎪」（⿰氵𢎪）",
+      "omissionEn": "Avoids the near-homophone 弘; 弘 on the right is written 𢎪 (⿰氵𢎪)",
       "related": [],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15下「泓」：「宋宣祖名弘殷，諱弘，泓字書作〔㇯泓丶〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15下「泓」：「宋宣祖名弘殷，諱弘，泓字書作〔⿰氵𢎪〕」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
       "witnessImg": "/taboo/zhang-1928-song-hong-hong.webp"
     },
     {
       "id": "song-hong-silk",
       "char": "紭",
       "tabooForm": "",
-      "ids": "㇯紭丶",
+      "ids": "⿰糹𢎪",
       "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋宣祖趙弘殷",
       "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
-      "kind": "stroke-omission",
-      "omissionZh": "避嫌名「弘」，缺右旁「厶」之點（㇯紭丶）",
-      "omissionEn": "Avoids the near-homophone 弘; omits the dot of 厶 on the right (㇯紭丶)",
+      "kind": "component-substitution",
+      "omissionZh": "避嫌名「弘」，右旁「弘」作「𢎪」（⿰糹𢎪）",
+      "omissionEn": "Avoids the near-homophone 弘; 弘 on the right is written 𢎪 (⿰糹𢎪)",
       "related": [],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉18下「紭」：「宋宣祖名弘殷，諱弘，書紭作〔㇯紭丶〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉18下「紭」：「宋宣祖名弘殷，諱弘，書紭作〔⿰糹𢎪〕」",
       "witnessImg": "/taboo/zhang-1928-song-hong-silk.webp"
     },
     {
@@ -3896,15 +3933,15 @@
     {
       "id": "song-gou-gou",
       "char": "勾",
-      "tabooForm": "",
+      "tabooForm": "勹",
       "ids": "㇯勾厶",
       "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong)",
       "kind": "component-omission",
-      "omissionZh": "避嫌名「構」，省去「厶」（㇯勾厶）",
-      "omissionEn": "Avoids the near-homophone 構; omits 厶 (㇯勾厶)",
+      "omissionZh": "避嫌名「構」，省去「厶」作「勹」（㇯勾厶）",
+      "omissionEn": "Avoids the near-homophone 構; omits 厶, giving the shape encoded as 勹 (U+52F9, ㇯勾厶)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉20下「勾」：「宋高宗名構，兼避勾，缺筆作〔㇯勾厶〕」",
@@ -3937,8 +3974,8 @@
       "ruler": "宋僖祖趙朓",
       "rulerEn": "Zhao Tiao (temple name Xizu)",
       "kind": "stroke-omission",
-      "omissionZh": "缺右旁「兆」筆畫（字形見書影）",
-      "omissionEn": "Omits part of 兆 on the right (see the witness image)",
+      "omissionZh": "缺左旁「月」內兩橫，右旁「兆」筆畫完整（字形見書影）",
+      "omissionEn": "Omits the two inner strokes of 月 on the left; 兆 on the right is complete (see the witness image)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉31下「朓」：「宋僖祖名朓，缺筆作〔字形見書影〕」",
@@ -4030,15 +4067,15 @@
     {
       "id": "sage-zheng",
       "char": "徵",
-      "tabooForm": "",
-      "ids": "㇯徵一",
+      "tabooForm": "徴",
+      "ids": "⿲彳⿱山王攵",
       "witnessImg": "/taboo/ref-70.webp",
       "dynasty": "sage",
       "ruler": "孔子母顏徵在",
       "rulerEn": "Yan Zhengzai (mother of Confucius)",
       "kind": "stroke-omission",
-      "omissionZh": "避聖人母諱，缺筆避諱（㇯徵一）",
-      "omissionEn": "Stroke-omitted taboo form for the mother of Confucius (㇯徵一)",
+      "omissionZh": "避聖人母諱，缺中部一橫作「徴」（⿲彳⿱山王攵）",
+      "omissionEn": "Stroke-omitted taboo form for the mother of Confucius: drops the middle 一, giving the shape encoded as 徴 (U+5FB4)",
       "related": [
         "丘"
       ],
@@ -4369,49 +4406,47 @@
     {
       "id": "tang-han-han",
       "char": "函",
-      "tabooForm": "",
-      "ids": null,
+      "tabooForm": "圅",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐文宗（初名李涵）",
       "rulerEn": "Emperor Wenzong (initial name Li Han)",
       "kind": "component-substitution",
-      "omissionZh": "避初名「涵」諱，「函」內部改寫（字形見書影）",
-      "omissionEn": "Avoids the initial name 涵; the inside of 函 is reshaped (see the witness image)",
+      "omissionZh": "避初名「涵」諱，「函」作「圅」",
+      "omissionEn": "Avoids the initial name 涵; 函 is written 圅 (U+5705)",
       "related": [],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉19下「函」：「唐文宗初名涵，書函作〔字形見書影〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉19下「函」：「唐文宗初名涵，書函作圅」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
       "witnessImg": "/taboo/zhang-1928-tang-han-han.webp"
     },
     {
       "id": "tang-shu",
       "char": "叔",
-      "tabooForm": "",
-      "ids": null,
+      "tabooForm": "𠦑",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐代宗（初名李俶）",
       "rulerEn": "Emperor Daizong (initial name Li Chu)",
       "kind": "component-substitution",
-      "omissionZh": "避初名「俶」諱，「叔」改寫（字形見書影）",
-      "omissionEn": "Avoids the initial name 俶; 叔 is reshaped (see the witness image)",
+      "omissionZh": "避初名「俶」諱，「叔」作「𠦑」",
+      "omissionEn": "Avoids the initial name 俶; 叔 is written 𠦑 (U+20991)",
       "related": [],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「叔」：「唐代宗初名俶，書叔作〔字形見書影〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「叔」：「唐代宗初名俶，書叔作𠦑」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
       "witnessImg": "/taboo/zhang-1928-tang-shu.webp"
     },
     {
       "id": "tang-dan-liang",
       "char": "量",
-      "tabooForm": "",
+      "tabooForm": "𨤥",
       "ids": "⿱𬺣里",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "stroke-omission",
-      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」（⿱𬺣里）",
-      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣 (⿱𬺣里)",
+      "omissionZh": "避睿宗「旦」諱，「旦」缺「日」中橫作「𬺣」，全字作「𨤥」（⿱𬺣里）",
+      "omissionEn": "The 旦 component loses the middle stroke of 日 and becomes 𬺣, giving 𨤥 (U+28925, ⿱𬺣里)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉16上「量」：「唐睿宗名旦，量字書作〔⿱𬺣里〕」",
@@ -4522,15 +4557,15 @@
     {
       "id": "tang-dan-dan-mian",
       "char": "亶",
-      "tabooForm": "",
+      "tabooForm": "𮧊",
       "ids": "⿱面且",
       "evidence": "secondary",
       "dynasty": "tang",
       "ruler": "唐睿宗李旦",
       "rulerEn": "Li Dan (Emperor Ruizong)",
       "kind": "component-substitution",
-      "omissionZh": "避睿宗「旦」諱，上部作「面」、下部作「且」（⿱面且）",
-      "omissionEn": "Avoids 旦 by writing 面 above and 且 below (⿱面且)",
+      "omissionZh": "避睿宗「旦」諱，上部作「面」、下部作「且」，即「𮧊」（⿱面且）",
+      "omissionEn": "Avoids 旦 by writing 面 above and 且 below (𮧊 U+2E9CA, ⿱面且)",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「唐睿宗名旦，亶避嫌書作〔⿱㐭𬺣〕，又作〔⿱面且〕」書影取自卷下葉30下。",

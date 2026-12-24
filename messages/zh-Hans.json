@@ -197,6 +197,7 @@
   "radicals.all": "全部",
   "radicals.remainder": "其余",
   "radicals.fromParent": "分自{parent}部",
+  "radicals.keptUnder": "归入{parent}部",
   "radicals.scope": "范围",
   "radicals.allRadicals": "跨部首全部",
   "radicals.kind.compound": "合体独立",

@@ -28,7 +28,7 @@ const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json')
 
 describe('taboo-character reference dataset and helpers', () => {
   test('stores a drawing for every taboo form unified with its regular character', () => {
-    const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char).map(f => drawnFormIds(e, f)))
+    const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set(unified)].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
@@ -55,6 +55,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'tang-zhi')?.ids).toBe('㇯治一')
   })
 
+  test('attaches the change in 泓 and 紭 to the component 弘', () => {
+    const get = id => DATA.entries.find(e => e.id === id)
+    expect(get('song-hong-hong').ids).toBe('⿰氵𢎪')
+    expect(get('song-hong-silk').ids).toBe('⿰糹𢎪')
+    expect(get('tang-shu').tabooForm).toBe('𠦑')
+    expect(get('tang-han-han').tabooForm).toBe('圅')
+  })
+
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
     const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
@@ -65,7 +73,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
     // Song entries from other works whose altered form is taken from the register
-    const forms = { 'song-jiong': '㇯炅乀', 'song-zhen': '㇯禎丶', 'song-xu': '㇯頊丶', 'song-dun': '㇯惇一', 'song-kuo': '㇯擴丶', 'song-shu': '', 'song-xu-zhezong': '', 'song-gou': '' }
+    const forms = { 'song-jiong': '㇯炅乀', 'song-zhen': '㇯禎丶', 'song-xu': '㇯頊丶', 'song-dun': '⿰忄亨', 'song-kuo': '㇯擴丶', 'song-shu': '', 'song-xu-zhezong': '⿰日句', 'song-gou': '' }
     for (const [id, ids] of Object.entries(forms)) {
       const entry = DATA.entries.find(e => e.id === id)
       expect(entry.ids ?? '').toBe(ids)
@@ -174,6 +182,7 @@ describe('taboo-character reference dataset and helpers', () => {
       'qing-xuan-ill',
       'qing-xuan-water',
       'qing-xuan-metal',
+      'qing-xuan-gun',
       'qing-xuan-go',
     ])
     expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu', 'tang-hu-guo'])
@@ -390,7 +399,7 @@ describe('taboo-character reference dataset and helpers', () => {
     const yinRef = DATA.entries.find(e => e.id === 'qing-yin-ref')
     expect(witnessIds(yinRef)).toBe('⿰彳⿱幺月')
     expect(yinRef?.omissionZh).toContain('起筆之撇改作「彳」')
-    expect(yinRef?.omissionZh).toContain('缺右側末筆')
+    expect(yinRef?.omissionZh).toContain('右側末筆豎曲鉤「乚」亦省去')
 
     const yuan = DATA.entries.find(e => e.id === 'tang-yuan')
     expect(idsForForm(yuan, '𱦎')).toBe('⿲氵丨⿳儿一儿')
@@ -509,6 +518,20 @@ describe('taboo-character reference dataset and helpers', () => {
     const data = { ...orig, rule: orig.kind, source: orig.citation, ids: undefined }
     expect(applyTabooRevision(orig, orig.id, data).ids).toBe('⿰立𤣥')
     expect(applyTabooRevision(orig, orig.id, { ...data, char: '𥾬', tabooForm: '𥾬' }).ids).toBeUndefined()
+  })
+
+  test('records the code point of taboo forms that are encoded', () => {
+    const forms = { 'qing-zhu-ramie': '苎', 'qing-zhu-zhu': '㝉', 'qing-zhu-store': '𫎓', 'qing-zhu-stand': '伫', 'song-xu-zhezong': '昫', 'sage-zheng': '徴', 'song-dun': '悙', 'song-gou-gou': '勹', 'tang-dan-liang': '𨤥', 'tang-dan-dan-mian': '𮧊', 'jurchen-jin-dan': '𮧊' }
+    for (const [id, form] of Object.entries(forms)) expect(DATA.entries.find(e => e.id === id)?.tabooForm).toBe(form)
+  })
+
+  test('shows the Kangxi Dictionary headwords that omit the last dot of 玄', () => {
+    const shown = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/kangxi-1716-'))
+    expect(shown.map(e => e.char).join('')).toBe('䮄舷痃鉉鮌衒')
+    for (const e of shown) {
+      expect(e.citation).toContain('《康熙字典》')
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+    }
   })
 
   test('covers every 玄-component character on Wang 2009, p. 319', () => {

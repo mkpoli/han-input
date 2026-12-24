@@ -13,6 +13,18 @@ const WITHOUT_DOT = {
   '㇯𢆰丶': { from: '𤣥', dot: 0 },
 }
 
+// The composer has no part for 民 without its last two strokes. GlyphWiki glyphs are free to reuse.
+/** @type {Record<string, string>} */
+const GLYPHWIKI = { '㇯愍𫠠': 'u22693-g' }
+
+/** @param {string} name */
+async function glyphWikiPath(name) {
+  const svg = await (await fetch(`https://glyphwiki.org/glyph/${name}.svg`)).text()
+  const outlines = [...svg.matchAll(/ d="([^"]+)"/g)].map(match => match[1])
+  if (!outlines.length || !svg.includes('viewBox="0 0 200 200"')) throw new Error(`Expected a 200-unit drawing for ${name}`)
+  return outlines.join(' ').replace(/-?[\d.]+/g, n => String(Math.round(Number(n) * 5)))
+}
+
 /** @param {string} d @param {number} index */
 function withoutDot(d, index) {
   const outlines = d.split(/(?=M)/)
@@ -30,6 +42,10 @@ const paths = {}
 const entries = /** @type {import('../src/taboo.js').TabooEntry[]} */ (data.entries)
 const wanted = new Set(entries.flatMap(entry => allTabooForms(entry).map(form => drawnFormIds(entry, form))).filter(Boolean))
 for (const ids of wanted) {
+  if (ids in GLYPHWIKI) {
+    paths[ids] = await glyphWikiPath(GLYPHWIKI[ids])
+    continue
+  }
   const edit = WITHOUT_DOT[ids]
   const drawing = await composeGlyph(edit?.from ?? ids, { timeoutMs: 120_000 })
   if (!drawing?.d || drawing.cut) throw new Error(`Expected a single path for ${ids}`)
