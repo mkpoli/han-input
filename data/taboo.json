@@ -1715,9 +1715,9 @@
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
       "rulerEn": "Xuanye (Kangxi Emperor)",
-      "kind": "component-substitution",
-      "omissionZh": "舊本改寫字形作「𢆯」或「𬺤」",
-      "omissionEn": "Reshaped in older books as 𢆯 (U+221AF) or 𬺤 (U+2CEA4)",
+      "kind": "substitution",
+      "omissionZh": "舊本以異體「𢆯」或「𬺤」代「玄」",
+      "omissionEn": "Older books use the variant characters 𢆯 (U+221AF) or 𬺤 (U+2CEA4) in place of 玄",
       "related": [],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」"
