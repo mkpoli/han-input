@@ -23,6 +23,7 @@
     drawnFormIds,
     idsForForm,
     sharedFormPeers,
+    unencodedIds,
     witnessIds,
   } from '../../src/taboo.js'
 
@@ -251,7 +252,15 @@
                       </div>
                     {/each}
                   </div>
+                {:else if entry.wording}
+                  <span class="wording" lang="zh-Hant">{entry.wording}</span>
+                {:else if entry.kind === 'decomposition'}
+                  <span class="unencoded-tag">{t('taboo.kind.decomposition')}</span>
                 {:else if !entry.witnessImg}
+                  {@const drawing = drawings[unencodedIds(entry)]}
+                  {#if drawing}
+                    <span class="glyph-form drawn" role="img" aria-label={entry.ids}><RccGlyph ids={entry.ids} path={drawing} size="sm" /></span>
+                  {/if}
                   <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
                 {/if}
                 {#if !entry.witnessImg && wIds}
@@ -646,6 +655,11 @@
   .ivd-tag {
     font-size: 0.62rem;
     color: var(--ui-color-accent);
+  }
+  .wording {
+    font-family: var(--ui-font-script);
+    font-size: 1.05rem;
+    line-height: 1.3;
   }
   .unencoded-tag {
     font-size: var(--ui-text-2xs);
