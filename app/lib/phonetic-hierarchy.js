@@ -28,9 +28,7 @@ export const JIYUN = 'jiyun'
 /** Characters whose phonetic an editor has set. */
 const curated = new Set(curatedRoles.map(([char]) => char))
 
-/** Build base parent-child phonetic edges (child -> parent) from character analyses
- * and the levels of 《集韻聲系》. A 《集韻聲系》 link is left out when an editor
- * has set the phonetic of the character, or when it would close a loop with the analyses.
+/** Build base parent-child phonetic edges (child -> parent) from character analyses.
  * @param {readonly Entry[]} source
  * @param {boolean} [excludeTableInferences]
  * @returns {HierarchyGraph} */
@@ -49,19 +47,6 @@ export function buildBaseHierarchy(source, excludeTableInferences = false) {
       if (!targets) edges.set(child, targets = new Map())
       const prior = targets.get(parent)
       if (!prior || (prior.inferred && !inferred)) targets.set(parent, { inferred, sourceId: id })
-    }
-  }
-  for (const [head, children] of jiyunSeries) {
-    const parent = seriesHead(head)
-    for (const part of children) {
-      const child = seriesHead(part)
-      if (child === parent || curated.has(part)) continue
-      const prior = edges.get(child)?.get(parent)
-      if (prior && !prior.inferred) continue
-      if (!prior && findHierarchyCycle(edges, child, parent)) continue
-      let targets = edges.get(child)
-      if (!targets) edges.set(child, targets = new Map())
-      targets.set(parent, { inferred: false, sourceId: JIYUN })
     }
   }
   return edges
@@ -152,9 +137,31 @@ export function communityHierarchyParents(part, rules = communityRules) {
   return [...state.entries()].filter(([, linked]) => linked).map(([parent]) => parent)
 }
 
-/** Apply community hierarchy rules (oldest first) onto a base hierarchy graph.
+/** Add the levels of 《集韻聲系》. A link is left out when an editor has set the phonetic
+ * of the character, when readers unlinked the pair, or when it would close a loop.
+ * @param {HierarchyGraph} edges changed in place
+ * @param {ReadonlySet<string>} unlinked `child parent` pairs */
+function addJiyunLinks(edges, unlinked) {
+  for (const [head, children] of jiyunSeries) {
+    const parent = seriesHead(head)
+    for (const part of children) {
+      const child = seriesHead(part)
+      if (child === parent || curated.has(part) || unlinked.has(child + ' ' + parent)) continue
+      const prior = edges.get(child)?.get(parent)
+      if (prior && !prior.inferred) continue
+      if (!prior && findHierarchyCycle(edges, child, parent)) continue
+      let targets = edges.get(child)
+      if (!targets) edges.set(child, targets = new Map())
+      targets.set(parent, { inferred: false, sourceId: JIYUN })
+    }
+  }
+}
+
+/** Complete a base hierarchy graph with the community hierarchy rules (oldest first)
+ * and the 《集韻聲系》 levels.
  * Unlinks run first so replacing an existing parent never trips a false cycle;
- * links that would still close a loop are set aside.
+ * links that would still close a loop are set aside. 《集韻聲系》 comes last, so a
+ * reader's decision wins over it.
  * @param {ReadonlyMap<string, ReadonlyMap<string, HierarchyEdge>>} base
  * @param {readonly HierarchyRule[]} [rules]
  * @returns {HierarchyGraph} */
@@ -177,6 +184,7 @@ export function applyHierarchyRules(base, rules = communityRules) {
     if (!targets) edges.set(child, targets = new Map())
     targets.set(parent, { inferred: false, sourceId: 'community', community: true, source: rule.source, note: rule.note })
   }
+  addJiyunLinks(edges, new Set(latest.filter(({ rule }) => !rule.link).map(({ child, parent }) => child + ' ' + parent)))
   return edges
 }
 

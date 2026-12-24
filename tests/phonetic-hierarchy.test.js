@@ -138,7 +138,8 @@ test('merged components resolve through seriesHead and ignore collapsed self-lin
   setCommunityRules([{ part: '甲', head: '乙', merge: true, source: 'fixture' }])
   const collapsed = hRule('甲', '乙', true)
   const edges = applyHierarchyRules(new Map(), [collapsed])
-  expect(edges.size).toBe(0)
+  expect(edges.has('甲')).toBe(false)
+  expect(edges.get('乙')?.has('乙') ?? false).toBe(false)
   expect(isHierarchyRuleInForce(edges, collapsed)).toBe(false)
 })
 
@@ -182,7 +183,7 @@ test('《集韻聲系》 links each phonetic to the one directly above it', () =
     ['檀', '木', '亶', 'makemeahanzi', '⿰木亶'],
     ['灗', '氵', '蟺', 'cns-zhuyin', '⿰氵蟺'],
   ], [])
-  const graph = buildBaseHierarchy(rows)
+  const graph = applyHierarchyRules(buildBaseHierarchy(rows))
   expect([...graph.get('蟺').keys()]).toEqual(['亶'])
   expect([...graph.get('亶').keys()]).toEqual(['旦'])
   expect(graph.get('旦').get('丁')).toEqual({ inferred: false, sourceId: JIYUN })
@@ -191,11 +192,20 @@ test('《集韻聲系》 links each phonetic to the one directly above it', () =
   ])
 })
 
-test('a 《集韻聲系》 link gives way to an analysis it would close a loop with, and to a community unlink', () => {
+test('a 《集韻聲系》 link gives way to an analysis it would close a loop with, and to community decisions', () => {
   const reversed = unicodeCandidates([['丁', '一', '亭', 'makemeahanzi', '⿱一亭']], [])
-  const graph = buildBaseHierarchy(reversed)
+  const graph = applyHierarchyRules(buildBaseHierarchy(reversed))
   expect(graph.get('丁').has('亭')).toBe(true)
   expect(graph.get('亭')?.has('丁') ?? false).toBe(false)
+
+  // Unlinking the analysis removes the loop, so the 《集韻聲系》 link returns.
+  const freed = applyHierarchyRules(buildBaseHierarchy(reversed), [hRule('丁', '亭', false)])
+  expect(freed.get('亭').has('丁')).toBe(true)
+
+  // A reader's link in the other direction wins.
+  const linked = applyHierarchyRules(buildBaseHierarchy([]), [hRule('丁', '旦')])
+  expect(linked.get('丁').get('旦').community).toBe(true)
+  expect(linked.get('旦')?.has('丁') ?? false).toBe(false)
 
   const edges = applyHierarchyRules(buildBaseHierarchy([]), [hRule('旦', '丁', false)])
   expect(edges.get('旦')?.has('丁') ?? false).toBe(false)
@@ -217,7 +227,7 @@ test('《集韻聲系》 files every phonetic under one parent without loops', (
 
 test('a curated analysis keeps its phonetic apart from the 《集韻聲系》 series', () => {
   expect(jiyunSeries.find(([head]) => head === '剌')[1]).toContain('賴')
-  const graph = buildBaseHierarchy([])
+  const graph = applyHierarchyRules(buildBaseHierarchy([]))
   expect(graph.get('賴')?.has('剌') ?? false).toBe(false)
   expect(graph.get('溂').has('剌')).toBe(true)
 })
