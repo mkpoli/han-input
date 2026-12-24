@@ -70,6 +70,12 @@ describe('taboo-character reference dataset and helpers', () => {
     ])
   })
 
+  test('names the character avoided wherever it is another character of the name', () => {
+    for (const e of DATA.entries) {
+      if (/從「.」字/u.test(e.ruler)) expect([e.id, !!e.avoids && e.ruler.includes(e.avoids)]).toEqual([e.id, true])
+    }
+  })
+
   test('finds an entry by the parts its method names', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'qing', query: '火' }).map(e => e.id)).toContain('qing-yan')
   })
