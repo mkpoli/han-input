@@ -2,6 +2,8 @@
 // (e.g. 亭 -> 丁 as a 2nd-level sub-phonophore under 丁).
 import { isTableInference } from './series.js'
 import { seriesHead } from './merged-phonetics.js'
+import { curatedRoles } from './curated-roles.js'
+import { jiyunSeries } from './jiyun-series.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
 /** @typedef {{part:string, parent:string, link:boolean, source:string, note?:string}} HierarchyRule */
@@ -20,7 +22,15 @@ export function setCommunityHierarchy(rules) {
 /** Community hierarchy rules currently loaded, oldest first. */
 export const currentHierarchyRules = () => communityRules
 
-/** Build base parent-child phonetic edges (child -> parent) from character analyses.
+/** `sourceId` of the links read from 《集韻聲系》. */
+export const JIYUN = 'jiyun'
+
+/** Characters whose phonetic an editor has set. */
+const curated = new Set(curatedRoles.map(([char]) => char))
+
+/** Build base parent-child phonetic edges (child -> parent) from character analyses
+ * and the levels of 《集韻聲系》. A 《集韻聲系》 link is left out when an editor
+ * has set the phonetic of the character, or when it would close a loop with the analyses.
  * @param {readonly Entry[]} source
  * @param {boolean} [excludeTableInferences]
  * @returns {HierarchyGraph} */
@@ -39,6 +49,19 @@ export function buildBaseHierarchy(source, excludeTableInferences = false) {
       if (!targets) edges.set(child, targets = new Map())
       const prior = targets.get(parent)
       if (!prior || (prior.inferred && !inferred)) targets.set(parent, { inferred, sourceId: id })
+    }
+  }
+  for (const [head, children] of jiyunSeries) {
+    const parent = seriesHead(head)
+    for (const part of children) {
+      const child = seriesHead(part)
+      if (child === parent || curated.has(part)) continue
+      const prior = edges.get(child)?.get(parent)
+      if (prior && !prior.inferred) continue
+      if (!prior && findHierarchyCycle(edges, child, parent)) continue
+      let targets = edges.get(child)
+      if (!targets) edges.set(child, targets = new Map())
+      targets.set(parent, { inferred: false, sourceId: JIYUN })
     }
   }
   return edges
