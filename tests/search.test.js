@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, partLevels, readClue } from '../app/lib/search.js'
+import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, partLevels, partRun, readClue, readQuery } from '../app/lib/search.js'
 
 describe('readClue', () => {
   test('reads a private-use code point as its slot, whatever scheme it belongs to', () => {
@@ -116,5 +116,17 @@ describe('partLevels', () => {
   test('stops on a loop in the data', () => {
     const levels = partLevels(['甲', '乙'], new Map([['甲', '乙'], ['乙', '甲']]))
     expect(levels.flatMap(group => group.chars).sort()).toEqual(['乙', '甲'])
+  })
+})
+
+describe('partRun', () => {
+  const run = (/** @type {string} */ query) => partRun(readQuery(query))
+  test('joins the parts a query lists, spaced or not', () => {
+    expect(run('竹口口口人小丶')).toBe('竹口口口人小丶')
+    expect(run('竹 口口口 人 小 丶')).toBe('竹口口口人小丶')
+    expect(run('𥫗品人⺗')).toBe('𥫗品人⺗')
+  })
+  test('leaves one part, a description and any other clue alone', () => {
+    for (const query of ['竹', '⿰氵青', '竹 12畫', '竹 river', 'か竹', '']) expect(run(query)).toBeNull()
   })
 })

@@ -280,6 +280,33 @@ export async function recombineClue(clue, shown) {
   return found
 }
 
+/** The most parts typed one after another that are looked for together. */
+const RUN_PARTS = 16
+
+/**
+ * The parts a query lists, in one run: 竹口口口人小丶, or 竹 口口口 人 小丶. Null when it has fewer than two, or
+ * anything else beside them.
+ * @param {Clue[]} clues @returns {string | null}
+ */
+export function partRun(clues) {
+  if (!clues.length || !clues.every(clue => clue.kind === 'text' || clue.kind === 'part')) return null
+  const parts = clues.flatMap(clue => [...clue.text])
+  return parts.length >= 2 && parts.length <= RUN_PARTS && parts.every(isPart) ? parts.join('') : null
+}
+
+/** An ideograph, a radical or a stroke. @param {string} char */
+const isPart = char => isHan(char) || /^[\u2E80-\u2FD5\u31C0-\u31E5]$/u.test(char)
+
+/**
+ * The characters that hold every part of a run, each opened as far as it goes: 𥶟 (⿳𥫗品𠇍) for 竹口口口人小丶.
+ * The descriptions are a download of their own, so the page asks for it after the rest of the answer is shown.
+ * @param {string} run @param {{ signal?: AbortSignal }} [options] @returns {Promise<string[]>}
+ */
+export async function holdingRun(run, options) {
+  const { findByDescription } = await import('./ids.js')
+  return (await findByDescription(run, options)).contains
+}
+
 /** Above this many elements, triples are not tried: twelve elements would make 1,320 of them. */
 const TRIPLE_ELEMENTS = 6
 

@@ -9,7 +9,7 @@
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setPage, pageHref, link, go } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
-  import { answer, groupHits, intersect, partLevels, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
+  import { answer, groupHits, holdingRun, intersect, partLevels, partRun, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
   import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
@@ -267,6 +267,7 @@
         // `kept` is a grid only when several clues remain; one clue renders its hits instead.
         if (filtered.length > 1) await loadGlyphs(kept.slice(0, GRID_LIMIT))
         if (!active) return
+        within = membership
         answers = filtered
         common = kept
       } catch {
@@ -302,6 +303,27 @@
       .then(found => { if (active) recombination = found })
       .catch(() => {})
     return () => { active = false }
+  })
+  // The characters holding every part typed, whichever way the parts are spaced.
+  let held = $state.raw(/** @type {{ run: string, chars: string[] } | null} */ (null))
+  let holding = $state(false)
+  /** The character set the answers were narrowed to. */
+  let within = $state.raw(/** @type {Set<string> | null} */ (null))
+  $effect(() => {
+    const run = partRun(answers.map(item => item.clue))
+    held = null
+    holding = !!run
+    if (!run) return
+    const controller = new AbortController()
+    holdingRun(run, { signal: controller.signal })
+      .then(chars => { if (!controller.signal.aborted) held = { run, chars } })
+      .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) holding = false })
+    return () => controller.abort()
+  })
+  const heldChars = $derived.by(() => {
+    const shown = new Set(many ? common : single?.shapes.flatMap(shape => shape.chars))
+    return held ? held.chars.filter(char => !shown.has(char) && (!within || within.has(char))) : []
   })
   const recombinedChars = $derived(recombination ? recombination.recombined.map(row => row.char) : [])
   const recombinedNotes = $derived(new Map(recombination ? recombination.recombined.map(row => [row.char, row.ids]) : []))
@@ -404,8 +426,8 @@
       }).catch(() => {})
     }
   }
-  const hasLocalHits = $derived(common.length > 0 || groups.length > 0 || !!single?.pua.length || !!single?.described.length || !!single?.contains.length || recordHits.length > 0)
-  const empty = $derived(!busy && !rccBusy && answers.length > 0 && !hasLocalHits && !rccCode && !rccHits.length)
+  const hasLocalHits = $derived(common.length > 0 || groups.length > 0 || !!single?.pua.length || !!single?.described.length || !!single?.contains.length || heldChars.length > 0 || recordHits.length > 0)
+  const empty = $derived(!busy && !rccBusy && !holding && answers.length > 0 && !hasLocalHits && !rccCode && !rccHits.length)
   const rccFallbackQuery = $derived.by(() => {
     if (!empty || route.set || !single) return ''
     if (rccQueryIds.length) return rccQueryIds[0]
@@ -466,6 +488,16 @@
     await loadGlyphs(arranged.slice(0, GRID_LIMIT))
   }
 </script>
+
+{#snippet heldSection()}
+  {#if held && heldChars.length}
+    {@const title = t('find.parts', { part: held.run })}
+    <section class="ui-section">
+      <h2 class="ui-label">{title} <span class="ui-count">{heldChars.length}</span></h2>
+      <PaginatedTiles chars={heldChars} label={title} />
+    </section>
+  {/if}
+{/snippet}
 
 {#snippet recordSection()}
   {#if recordHits.length}
@@ -598,6 +630,7 @@
       </p>
       <PaginatedTiles chars={common} perPage={GRID_LIMIT} label={t('find.common', { count: common.length })} />
     </section>{/if}
+    {@render heldSection()}
     {@render recordSection()}
   {:else if single}
     {#if rccCode}
@@ -648,6 +681,7 @@
         <PaginatedTiles chars={shape.chars} label={title} />
       </section>
     {/each}
+    {@render heldSection()}
     {#if recombination && (recombination.recombined.length || recombination.contained.length)}
       <section class="ui-section">
         <h2 class="ui-label">{t('find.recombined')} <span class="ui-count">{recombination.recombined.length}</span></h2>
