@@ -32,6 +32,12 @@ export const traditionalName = name => [...name].map(ch => TRADITIONAL.get(ch) ?
 /** Distinct names of one P.I cell, in order. @param {string} cell */
 export const foldNames = cell => [...new Set(cell.split(/\s+/u).filter(Boolean).map(traditionalName))]
 
+// Letters the tables spell as sequences, with the characters Unicode 17.0 encodes them as.
+/** @type {Record<string, string>} */
+export const ENCODED = {
+  '⿱一八': '𬺢', '⿱口一': '𬺣', '⿱亠早': '𬺥', '⿱亠品': '𬺦', '⿱⺈𫩏': '𬺨', '⿱⺊日': '𬺩', '⿰犭罢': '𬺪',
+}
+
 /** RFC 4180 rows keyed by the header line. @param {string} text @returns {Row[]} */
 export function parseCsv(text) {
   /** @type {string[][]} */
@@ -92,7 +98,8 @@ export function buildJianziEntries(tables, groups) {
   /** @type {Map<string, MusicEntry>} */
   const entries = new Map()
   for (const row of [tables.a, tables.b, tables.c].flatMap(parseCsv)) {
-    const glyph = row['Char.'] ?? row.Glyph
+    const listed = row['Char.'] ?? row.Glyph
+    const glyph = ENCODED[listed] ?? listed
     if (entries.has(glyph)) throw new Error(`${glyph} is listed twice`)
     const encoded = [...glyph].length === 1
     const note = described.get(glyph)

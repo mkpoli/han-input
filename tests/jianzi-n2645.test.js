@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import letters from '../data/music-jianzi.json' with { type: 'json' }
 import rawData from '../data/music.json' with { type: 'json' }
-import { buildJianziEntries, foldNames, parseCsv, subsystemOf } from '../src/jianzi-n2645.js'
+import { buildJianziEntries, ENCODED, foldNames, parseCsv, subsystemOf } from '../src/jianzi-n2645.js'
 import { filterMusicEntries } from '../src/music.js'
 
 const TABLES = join(import.meta.dir, '../scripts/sources/irg-n2645')
@@ -26,6 +26,17 @@ describe('IRG N2645 fingering letters', () => {
     const glyphs = [...entries, ...compounds].map(entry => entry.char ?? entry.ids)
     expect(glyphs.length).toBe(417 + compounds.length)
     expect(new Set(glyphs).size).toBe(glyphs.length)
+  })
+
+  test('sequences encoded in Unicode 17.0 are listed by their character', () => {
+    const table = parseCsv(tables.c)
+    for (const [sequence, char] of Object.entries(ENCODED)) {
+      expect(table.some(row => row.Glyph === sequence)).toBe(true)
+      expect(letter(char)?.id).toBe(`jz-u${char.codePointAt(0)?.toString(16)}`)
+      expect(letter(sequence)).toBeUndefined()
+    }
+    expect(letter('𬺪')?.pitch).toBe('擺猱')
+    expect(letter('𬺥')?.pitch).toBe('齊撮')
   })
 
   test('spellings of one name fold and different names stay', () => {
