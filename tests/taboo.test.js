@@ -538,7 +538,8 @@ describe('taboo-character reference dataset and helpers', () => {
     const split = DATA.entries.filter(e => e.kind === 'decomposition')
     expect(split.map(e => e.char + e.wording)).toEqual(['枃從木從勻', '耿從耳從火', '句從勹從口', '恒從心從亙'])
     for (const e of split) expect(e.tabooForm).toBe('')
-    const data = { ...split[0], rule: 'decomposition', source: split[0].citation }
+    const { id, char, tabooForm, wording, dynasty, ruler, rulerEn, omissionZh, omissionEn, related, citation } = split[0]
+    const data = content('page:/taboo', `taboo-${id}`, { kind: 'taboo', char, tabooForm, wording, dynasty, ruler, rulerEn, rule: 'decomposition', omissionZh, omissionEn, related, source: citation })
     expect(applyTabooRevision(split[0], split[0].id, data).wording).toBe('從木從勻')
     expect(applyTabooRevision(split[0], split[0].id, { ...data, rule: 'blank' }).wording).toBeUndefined()
   })

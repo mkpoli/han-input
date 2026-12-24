@@ -287,7 +287,7 @@ export function applyTabooRevision(orig, id, data) {
     ...(evidence ? { evidence } : {}),
     ...(script ? { script } : {}),
     ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
-    ...(orig?.wording && orig.char === data.char && data.rule === 'decomposition' ? { wording: orig.wording } : {}),
+    ...(data.rule === 'decomposition' && data.wording ? { wording: data.wording } : {}),
     dynasty: data.dynasty,
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
