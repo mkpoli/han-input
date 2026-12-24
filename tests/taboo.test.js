@@ -19,6 +19,7 @@ import {
   hasIvdForm,
   idsForForm,
   isTabooGlyph,
+  relatedChars,
   sharedFormPeers,
   unencodedIds,
   witnessIds,
@@ -56,6 +57,21 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(cleanTabooChange([{ to: '氏' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', at: 'somewhere' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', to: '一' }])).toBeNull()
+  })
+
+  test('derives related characters from the character each entry avoids', () => {
+    const relatedOf = relatedChars(DATA.entries)
+    const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
+    expect(of('song-shu')).toBe('戍署樹豎')
+    expect(of('song-gou')).toBe('購拘勾溝句')
+    expect(of('song-huan')).toBe(of('song-huan-omit'))
+    expect(of('qing-xuan')).toContain('牽')
+    expect(of('song-shu-tree')).toBe('')
+    expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎')
+    // Every character listed has its own entry in the same tradition.
+    for (const e of DATA.entries) {
+      for (const char of relatedOf(e)) expect(DATA.entries.some(x => x.char === char && x.dynasty === e.dynasty)).toBe(true)
+    }
   })
 
   test('lists the forms of 寧 one per entry', () => {
@@ -133,10 +149,10 @@ describe('taboo-character reference dataset and helpers', () => {
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
     const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
-    expect(chars('qing')).toBe('寧玄玄湚苧宁紵貯佇強')
+    expect(chars('qing')).toBe('寧玄玄湚苧宁紵貯佇強牽')
     expect(chars('liu-song')).toBe('準騧')
     expect(chars('five-dynasties')).toBe('成城戊夫')
-    expect(chars('song')).toBe('敦泓紭驚勾溝朓㬎叡眘佶佶')
+    expect(chars('song')).toBe('署筠敦泓紭驚勾溝朓㬎叡眘佶佶')
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
     // Song entries from other works whose altered form is taken from the register
@@ -183,7 +199,7 @@ describe('taboo-character reference dataset and helpers', () => {
     }
   })
 
-  test('gives 竟 and 鏡 their own Guangyun entries and leaves out 境', () => {
+  test('gives 竟 and 鏡 their own Guangyun entries and none for 境', () => {
     for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '⿰釒㇯竟乚']]) {
       const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song')
       expect(entries).toHaveLength(1)
@@ -192,7 +208,7 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(entries[0].ids).toBe(ids)
       expect(existsSync(join(import.meta.dir, '../app/public', entries[0].witnessImg))).toBe(true)
     }
-    expect(DATA.entries.some(e => e.char === '境')).toBe(false)
+    expect(DATA.entries.filter(e => e.char === '境').map(e => e.sourceId)).toEqual(['bian-2017'])
   })
 
   test('includes 淵 and 世 attested in Xinjia Jiujing Ziyang with witness images', () => {
@@ -315,7 +331,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-tran', query: '阮' }).map(e => e.id)).toEqual(['vietnam-tran-li'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-le', query: '黎利' }).map(e => e.id)).toEqual(['vietnam-le-li'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '種' }).map(e => e.id)).toEqual(['vietnam-nguyen-zhong'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '種' }).map(e => e.id)).toEqual(['vietnam-nguyen-zhong', 'vietnam-nguyen-nuan'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'japan-edo' }).map(e => e.char)).toEqual(['遐', '英', '智', '兼'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'japan-meiji', query: '明治天皇' }).map(e => e.id)).toEqual(['japan-mu'])
     expect(DATA.entries.find(e => e.id === 'japan-hui')?.witnessImg).toBe('/taboo/ndl-789216-hui.webp')
@@ -354,7 +370,6 @@ describe('taboo-character reference dataset and helpers', () => {
       rule: 'stroke-omission',
       omissionZh: '缺末筆作「𭅖」',
       omissionEn: 'Omits final stroke as 𭅖',
-      related: ['筐', '眶'],
       source: 'IRG N3010R #20',
     })
     expect(valid).toEqual({
@@ -369,7 +384,6 @@ describe('taboo-character reference dataset and helpers', () => {
       rule: 'stroke-omission',
       omissionZh: '缺末筆作「𭅖」',
       omissionEn: 'Omits final stroke as 𭅖',
-      related: ['筐', '眶'],
       source: 'IRG N3010R #20',
     })
     // Accepts IVD sequence in tabooForm
@@ -564,7 +578,6 @@ describe('taboo-character reference dataset and helpers', () => {
       rule: 'substitution',
       omissionZh: '改作「敵」',
       omissionEn: 'Replaced with 敵',
-      related: [],
       source: '《欽定四庫全書總目》卷首乾隆四十二年上諭',
     }
     expect(content('page:/taboo', 'taboo-qing-jibi-di-sub', { ...basePayload, category: 'avoidance' })?.category).toBe('avoidance')
@@ -603,8 +616,8 @@ describe('taboo-character reference dataset and helpers', () => {
     const split = DATA.entries.filter(e => e.kind === 'decomposition')
     expect(split.map(e => e.char + e.wording)).toEqual(['枃從木從勻', '耿從耳從火', '句從勹從口', '恒從心從亙'])
     for (const e of split) expect(e.tabooForm).toBe('')
-    const { id, char, tabooForm, wording, dynasty, ruler, rulerEn, omissionZh, omissionEn, related, citation } = split[0]
-    const data = content('page:/taboo', `taboo-${id}`, { kind: 'taboo', char, tabooForm, wording, dynasty, ruler, rulerEn, rule: 'decomposition', omissionZh, omissionEn, related, source: citation })
+    const { id, char, tabooForm, wording, dynasty, ruler, rulerEn, omissionZh, omissionEn, citation } = split[0]
+    const data = content('page:/taboo', `taboo-${id}`, { kind: 'taboo', char, tabooForm, wording, dynasty, ruler, rulerEn, rule: 'decomposition', omissionZh, omissionEn, source: citation })
     expect(applyTabooRevision(split[0], split[0].id, data).wording).toBe('從木從勻')
     expect(applyTabooRevision(split[0], split[0].id, { ...data, rule: 'blank' }).wording).toBeUndefined()
   })

@@ -34,7 +34,6 @@
   let avoids = $state(entry?.avoids ?? '')
   let omissionZh = $state(entry?.omissionZh ?? '')
   let omissionEn = $state(entry?.omissionEn ?? '')
-  let relatedText = $state((entry?.related ?? []).join(' '))
   let source = $state(entry?.citation ?? '')
   let evidence = $state(/** @type {import('../../src/taboo.js').TabooEvidenceTier | ''} */ (entry?.evidence ?? ''))
   let script = $state(/** @type {import('../../src/taboo.js').TabooScript | ''} */ (entry?.script ?? ''))
@@ -73,14 +72,12 @@
     const cleanChar = char.trim()
     const cleanForm = tabooForm.trim()
     const cleanAlts = parseChars(altFormsText)
-    const cleanRel = parseChars(relatedText)
     const cleanChange = cleanTabooChange(change.filter(step => step.part || step.lost || step.to))
     if (
       [...cleanChar].length !== 1 ||
       (cleanForm && !isTabooGlyph(cleanForm)) ||
       cleanAlts.length > 8 ||
       cleanAlts.some(ch => !isTabooGlyph(ch)) ||
-      cleanRel.length > 20 ||
       !ruler.trim() ||
       !cleanChange ||
       [...avoids.trim()].length > 1 ||
@@ -123,7 +120,6 @@
           avoids: avoids.trim(),
           omissionZh: omissionZh.trim(),
           omissionEn: omissionEn.trim(),
-          related: cleanRel,
           source: source.trim(),
         },
       })
@@ -183,10 +179,6 @@
         {/if}
       </label>
     </div>
-    <label>
-      <span>{t('taboo.relatedLabel')}</span>
-      <input onkeydown={explicitSubmit} readonly={busy} class="ui-input" maxlength="64" bind:value={relatedText} />
-    </label>
     <label>
       <span>{t('taboo.categoryLabel')} *</span>
       <select disabled={busy} class="ui-select" bind:value={category}>

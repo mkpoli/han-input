@@ -765,7 +765,7 @@
   "taboo.script.zhuanshu": "篆書",
   "taboo.idsLabel": "IDS（㇯減画など）",
   "taboo.wordingLabel": "拆字の表記",
-  "taboo.relatedLabel": "波及する偏旁・嫌名",
+  "taboo.relatedLabel": "この字に連なって避ける字",
   "taboo.witnessAlt": "原刻書影",
   "taboo.unencoded": "未符号化",
   "taboo.unrecorded": "字形未詳",
