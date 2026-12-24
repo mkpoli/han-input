@@ -7,6 +7,18 @@
       "url": "https://www.unicode.org/L2/L2019/19346-gongche-policy.pdf"
     },
     {
+      "id": "chan-2017",
+      "shortLabel": "L2/17-079 (Chan 2017)",
+      "label": "陳永聰（2017）Proposal to add two ideographs for Gongche Notation to UAX #45（UTC L2/17-079），表1粵劇工尺譜字",
+      "url": "https://www.unicode.org/L2/L2017/17079-gongche-notation-uax45.pdf#page=2"
+    },
+    {
+      "id": "chan-zhuoying",
+      "shortLabel": "陳卓瑩粵曲寫唱研究",
+      "label": "《陳卓瑩粵曲寫唱研究》（國際增訂版）頁77「什麼是工尺譜」。書影見陳永聰（2022）UTC L2/22-206圖2.1.2",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=5"
+    },
+    {
       "id": "moe-sutian",
       "shortLabel": "臺灣台語常用詞辭典",
       "label": "教育部《臺灣台語常用詞辭典》「上尺工」",
@@ -204,11 +216,13 @@
       "system": "gongche",
       "subsystem": "core",
       "char": "四",
-      "variants": ["士", "仕"],
+      "variants": [
+        "士"
+      ],
       "reading": "sì / si6",
       "pitch": "6̣ (low la)",
-      "roleZh": "低音羽；粵劇多寫作「士」或「仕」",
-      "roleEn": "Lower-octave la (6̣); written 士 or 仕 in Cantonese opera",
+      "roleZh": "低音羽；粵劇寫作「士」",
+      "roleEn": "Lower-octave la (6̣); written 士 in Cantonese opera",
       "sourceId": "wang2019"
     },
     {
@@ -313,36 +327,409 @@
       "system": "gongche",
       "subsystem": "cantonese",
       "char": "生",
-      "variants": ["仩"],
       "reading": "saang1",
       "pitch": "1̇ (high do)",
-      "roleZh": "粵劇特有高八度「上」字，替代「仩」",
-      "roleEn": "Cantonese opera upper-octave do (1̇), replacing 仩",
-      "sourceId": "wang2019"
+      "roleZh": "粵劇高八度「上」字；「仩」在粵劇為低八度",
+      "roleEn": "Cantonese opera upper-octave do (1̇); 仩 is the lower octave there",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
     },
     {
       "id": "gc-shi-cant",
       "system": "gongche",
       "subsystem": "cantonese",
       "char": "士",
-      "variants": ["仕", "四"],
+      "variants": [
+        "四"
+      ],
       "reading": "si6",
       "pitch": "6̣ (low la)",
       "roleZh": "粵劇工尺譜「四」字通用寫法",
       "roleEn": "Standard Cantonese opera spelling for 四 (low la, 6̣)",
-      "sourceId": "wang2019"
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
     },
     {
       "id": "gc-fan-cant",
       "system": "gongche",
       "subsystem": "cantonese",
       "char": "反",
-      "variants": ["凡"],
+      "variants": [
+        "凡"
+      ],
       "reading": "faan2",
       "pitch": "4 (fa)",
       "roleZh": "粵劇工尺譜「凡」字通用寫法",
       "roleEn": "Standard Cantonese opera spelling for 凡 (fa, 4)",
-      "sourceId": "wang2019"
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-low-he",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "佮",
+      "components": [
+        "亻",
+        "合"
+      ],
+      "ids": "⿰亻合",
+      "reading": "合",
+      "pitch": "5̤ (double-low sol)",
+      "roleZh": "粵劇「合」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 合 with 亻, an octave lower",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-low-shi",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "仕",
+      "components": [
+        "亻",
+        "士"
+      ],
+      "ids": "⿰亻士",
+      "reading": "士",
+      "pitch": "6̤ (double-low la)",
+      "roleZh": "粵劇「士」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 士 with 亻, an octave lower",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-low-yi",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "亿",
+      "components": [
+        "亻",
+        "乙"
+      ],
+      "ids": "⿰亻乙",
+      "reading": "乙",
+      "pitch": "7̤ (double-low ti)",
+      "roleZh": "粵劇「乙」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 乙 with 亻, an octave lower",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-low-shang",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "仩",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "ids": "⿰亻上",
+      "reading": "上",
+      "pitch": "1̣ (low do)",
+      "roleZh": "粵劇「上」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 上 with 亻, an octave lower",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-low-che",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "伬",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "ids": "⿰亻尺",
+      "reading": "尺",
+      "pitch": "2̣ (low re)",
+      "roleZh": "粵劇「尺」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 尺 with 亻, an octave lower",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-low-gong",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "仜",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "ids": "⿰亻工",
+      "reading": "工",
+      "pitch": "3̣ (low mi)",
+      "roleZh": "粵劇「工」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 工 with 亻, an octave lower",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-low-fan",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "仮",
+      "components": [
+        "亻",
+        "反"
+      ],
+      "ids": "⿰亻反",
+      "reading": "反",
+      "pitch": "4̣ (low fa)",
+      "roleZh": "粵劇「反」加「亻」旁，低一個八度",
+      "roleEn": "Cantonese opera: 反 with 亻, an octave lower",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-yi",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "𢒼",
+      "components": [
+        "彳",
+        "乙"
+      ],
+      "ids": "⿰彳乙",
+      "reading": "乙",
+      "pitch": "7 (ti)",
+      "roleZh": "粵劇「乙」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 乙 with 彳, an octave higher",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-che",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "鿈",
+      "components": [
+        "彳",
+        "尺"
+      ],
+      "ids": "⿰彳尺",
+      "reading": "尺",
+      "pitch": "2̇ (high re)",
+      "roleZh": "粵劇「尺」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 尺 with 彳, an octave higher",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-gong",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "𢓁",
+      "components": [
+        "彳",
+        "工"
+      ],
+      "ids": "⿰彳工",
+      "reading": "工",
+      "pitch": "3̇ (high mi)",
+      "roleZh": "粵劇「工」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 工 with 彳, an octave higher",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-fan",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "𢓉",
+      "components": [
+        "彳",
+        "反"
+      ],
+      "ids": "⿰彳反",
+      "reading": "反",
+      "pitch": "4̇ (high fa)",
+      "roleZh": "粵劇「反」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 反 with 彳, an octave higher",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-liu",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "𢓌",
+      "components": [
+        "彳",
+        "六"
+      ],
+      "ids": "⿰彳六",
+      "reading": "六",
+      "pitch": "5̇ (high sol)",
+      "roleZh": "粵劇「六」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 六 with 彳, an octave higher",
+      "sourceId": "chan-2017",
+      "refs": [
+        "chan-zhuoying"
+      ]
+    },
+    {
+      "id": "gc-cant-high-wu",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "鿉",
+      "components": [
+        "彳",
+        "五"
+      ],
+      "ids": "⿰彳五",
+      "reading": "五",
+      "pitch": "6̇ (high la)",
+      "roleZh": "粵劇「五」加「彳」旁，高一個八度",
+      "roleEn": "Cantonese opera: 五 with 彳, an octave higher",
+      "sourceId": "chan-2017"
+    },
+    {
+      "id": "gc-cant-dun-he",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "洽",
+      "components": [
+        "氵",
+        "合"
+      ],
+      "ids": "⿰氵合",
+      "reading": "合",
+      "pitch": "5̣ (low sol), staccato",
+      "roleZh": "粵劇「合」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 合 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-shi",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "components": [
+        "氵",
+        "士"
+      ],
+      "ids": "⿰氵士",
+      "reading": "士",
+      "pitch": "6̣ (low la), staccato",
+      "roleZh": "粵劇「士」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 士 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-yi",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "㲸",
+      "components": [
+        "氵",
+        "乙"
+      ],
+      "ids": "⿰氵乙",
+      "reading": "乙",
+      "pitch": "7̣ (low ti), staccato",
+      "roleZh": "粵劇「乙」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 乙 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-shang",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "𰛈",
+      "components": [
+        "氵",
+        "上"
+      ],
+      "ids": "⿰氵上",
+      "reading": "上",
+      "pitch": "1 (do), staccato",
+      "roleZh": "粵劇「上」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 上 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-che",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "沢",
+      "components": [
+        "氵",
+        "尺"
+      ],
+      "ids": "⿰氵尺",
+      "reading": "尺",
+      "pitch": "2 (re), staccato",
+      "roleZh": "粵劇「尺」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 尺 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-gong",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "江",
+      "components": [
+        "氵",
+        "工"
+      ],
+      "ids": "⿰氵工",
+      "reading": "工",
+      "pitch": "3 (mi), staccato",
+      "roleZh": "粵劇「工」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 工 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-fan",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "char": "汳",
+      "components": [
+        "氵",
+        "反"
+      ],
+      "ids": "⿰氵反",
+      "reading": "反",
+      "pitch": "4 (fa), staccato",
+      "roleZh": "粵劇「反」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 反 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
+    },
+    {
+      "id": "gc-cant-dun-liu",
+      "system": "gongche",
+      "subsystem": "cantonese",
+      "components": [
+        "氵",
+        "六"
+      ],
+      "ids": "⿰氵六",
+      "reading": "六",
+      "pitch": "5 (sol), staccato",
+      "roleZh": "粵劇「六」加「氵」旁，表頓音",
+      "roleEn": "Cantonese opera: 六 with 氵, a staccato note (頓音)",
+      "sourceId": "chan-zhuoying"
     },
     {
       "id": "gc-beat-shang",

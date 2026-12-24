@@ -144,6 +144,15 @@ describe('music notation dataset', () => {
       ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 18 ? sign : `⿰⿱丿彳${sign}`)))
   })
 
+  test('records Cantonese signs with 亻 as the lower and 彳 as the upper octave', () => {
+    const cantonese = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'cantonese' })
+    const signs = (/** @type {string} */ kind) => cantonese.filter(e => e.id.startsWith(`gc-cant-${kind}-`)).map(e => e.char ?? e.ids)
+    expect(signs('low')).toEqual(['佮', '仕', '亿', '仩', '伬', '仜', '仮'])
+    expect(signs('high')).toEqual(['𢒼', '鿈', '𢓁', '𢓉', '𢓌', '鿉'])
+    expect(signs('dun')).toEqual(['洽', '⿰氵士', '㲸', '𰛈', '沢', '江', '汳', '⿰氵六'])
+    expect(cantonese.find(e => e.char === '仩')?.pitch).toBe('1̣ (low do)')
+  })
+
   test('filters by system, subsystem, character, reading, and code point', () => {
     const kunkunshi = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'kunkunshi' })
     expect(kunkunshi.length).toBe(13)
