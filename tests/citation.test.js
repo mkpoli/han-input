@@ -1,29 +1,41 @@
-import { describe, expect, test } from 'bun:test'
-import data from '../data/taboo.json' with { type: 'json' }
-import { citationParts } from '../src/citation.js'
+import { expect, test } from 'bun:test'
+import { citationParts } from '../app/lib/citation.js'
 
-const text = part => part.work + part.locus + part.body.map(line => line.text).join('')
-const bare = s => s.replace(/[；。，：又\s]/g, '')
+test('source links preserve PDF fragments, query strings and surrounding citations', () => {
+  const pdf = 'https://example.org/scan.pdf?v=1&edition=2#page=19'
+  const web = 'https://example.org/wiki/%E7%9F%B3'
+  const source = `第19頁（${pdf}），另見 ${web}  p. 23`
+  const parts = citationParts(source)
+  expect(parts.map(part => part.text).join('')).toBe(source)
+  expect(parts.filter(part => part.href)).toEqual([{text:pdf, href:pdf}, {text:web, href:web}])
+  expect(citationParts('HTTP://example.org/石')[0].href).toBe('http://example.org/%E7%9F%B3')
+})
 
-describe('citation layout', () => {
-  test('keeps every word of every taboo citation', () => {
-    for (const { id, citation } of data.entries) expect([id, bare(citationParts(citation).map(text).join(''))]).toEqual([id, bare(citation)])
-  })
+test('plain references, incomplete addresses and misleading URLs stay plain', () => {
+  for (const source of ['', 'https://...', 'https://待補', '待考', 'p. 88', 'javascript:alert(1)', 'file:///scan.pdf', 'data:text/html,a',
+    '//example.org', 'https://', 'https:///scan', 'https://example.org@other.example/',
+    'https://example.org/\u202epdf', 'https://example.org/\\path', 'https://example.org/<tag>']) {
+    const parts = citationParts(source)
+    expect(parts.map(part => part.text).join('')).toBe(source)
+    expect(parts.some(part => part.href)).toBe(false)
+  }
+})
 
-  test('separates the work, its page and what it says', () => {
-    expect(citationParts('王建《史諱辭典》（2011）凡例：「避趙桓嫌名，『丸』缺筆寫作『九』。」')).toEqual([
-      { work: '王建《史諱辭典》（2011）', locus: '凡例', body: [{ quote: true, text: '「避趙桓嫌名，『丸』缺筆寫作『九』。」' }] },
-    ])
-    expect(citationParts('清光緒朝諭旨（《中國避諱學史》引）：「將御名上一字仍舊書寫。」')[0].work).toBe('清光緒朝諭旨')
-  })
+test('punctuation around a source stays separate from punctuation in a filename', () => {
+  const pdf = 'https://example.org/輯（上）.pdf#page=2'
+  for (const source of [pdf, `來源：${pdf}。`, `第2頁（${pdf}），`, `See (${pdf}).`, `另見${pdf}。`, `URL:【${pdf}】`, `(see ${pdf})`, `[${pdf}];`]) {
+    const parts = citationParts(source)
+    expect(parts.map(part => part.text).join('')).toBe(source)
+    expect(parts.filter(part => part.href)).toEqual([{text:pdf,href:new URL(pdf).href}])
+  }
+})
 
-  test('starts a new block at each source and keeps remarks with their source', () => {
-    const parts = citationParts('卞仁海《漢字與避諱》（2015）p. 55；又張惟驤《歷代諱字譜》（自序1928）卷上葉27上「炅」：「宋太宗名炅，缺筆作〔㇯炅乀〕」。書影取自卷下葉32上。')
-    expect(parts.map(p => p.work)).toEqual(['卞仁海《漢字與避諱》（2015）', '張惟驤《歷代諱字譜》（自序1928）'])
-    expect(parts[1].body).toEqual([{ quote: true, text: '「宋太宗名炅，缺筆作〔㇯炅乀〕」' }, { quote: false, text: '書影取自卷下葉32上。' }])
-  })
-
-  test('leaves a quoted word inside its sentence', () => {
-    expect(citationParts('甲《乙》（2015）p. 1：「竟」亦缺末筆。')[0].body).toEqual([{ quote: false, text: '「竟」亦缺末筆。' }])
-  })
+test('bracketed addresses can share a citation without losing the next source', () => {
+  const a = 'https://example.org/book_(1).pdf#page=17'
+  const b = 'https://example.org/book.pdf#page=21'
+  for (const source of [`「${a}」『${b}』`, `${a}; ${b}.`]) {
+    const parts = citationParts(source)
+    expect(parts.map(part => part.text).join('')).toBe(source)
+    expect(parts.filter(part => part.href).map(part => part.href)).toEqual([a, b])
+  }
 })

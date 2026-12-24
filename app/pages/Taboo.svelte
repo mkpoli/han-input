@@ -3,6 +3,7 @@
   import TabooEditor from '../ui/TabooEditor.svelte'
   import { tabooMethod } from '../lib/taboo-method.js'
   import { citationParts } from '../../src/citation.js'
+  import { citationParts } from '../../src/taboo-citation.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
