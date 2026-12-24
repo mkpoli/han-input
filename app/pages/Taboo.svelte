@@ -23,6 +23,7 @@
     drawnFormIds,
     idsForForm,
     sharedFormPeers,
+    unencodedIds,
     witnessIds,
   } from '../../src/taboo.js'
 
@@ -256,6 +257,10 @@
                 {:else if entry.kind === 'decomposition'}
                   <span class="unencoded-tag">{t('taboo.kind.decomposition')}</span>
                 {:else if !entry.witnessImg}
+                  {@const drawing = drawings[unencodedIds(entry)]}
+                  {#if drawing}
+                    <span class="glyph-form drawn" role="img" aria-label={entry.ids}><RccGlyph ids={entry.ids} path={drawing} size="sm" /></span>
+                  {/if}
                   <span class="unencoded-tag">{entry.kind === 'blank' ? t('taboo.kind.blank') : t('taboo.unencoded')}</span>
                 {/if}
                 {#if !entry.witnessImg && wIds}
