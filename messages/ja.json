@@ -197,6 +197,7 @@
   "radicals.all": "すべて",
   "radicals.remainder": "その他",
   "radicals.fromParent": "{parent}部より分立",
+  "radicals.keptUnder": "{parent}部に戻す",
   "radicals.scope": "範囲",
   "radicals.allRadicals": "全部首横断",
   "radicals.kind.compound": "合体分立",

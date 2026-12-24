@@ -197,6 +197,7 @@
   "radicals.all": "All",
   "radicals.remainder": "Base",
   "radicals.fromParent": "from {parent}",
+  "radicals.keptUnder": "Kept under {parent}",
   "radicals.scope": "Scope",
   "radicals.allRadicals": "All radicals",
   "radicals.kind.compound": "Compound",

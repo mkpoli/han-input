@@ -74,20 +74,47 @@ for (const entry of SPLIT_RADICALS) {
   else splitsByParent.set(entry.parent, [entry])
 }
 
-/** @param {number} radical 1-based Kangxi radical index @returns {readonly SplitRadical[]} */
-export function splitsForRadical(radical) {
-  return splitsByParent.get(radical) ?? []
+/**
+ * The split radicals with the wiki's decisions applied: a published character joins the compound
+ * splits, or a listed one goes back under its Kangxi radical.
+ * @param {readonly import('./wiki.js').Revision[]} heads
+ * @param {(glyph: string) => number} strokesOf
+ * @returns {readonly SplitRadical[]}
+ */
+export function withRadicalRevisions(heads, strokesOf) {
+  const list = [...SPLIT_RADICALS]
+  for (const { action, data } of heads) {
+    if (action === 'suggest' || action === 'remove' || data?.kind !== 'radical') continue
+    const { parent, glyph, split } = data
+    const id = `${parent}.${glyph}`
+    const at = list.findIndex(entry => entry.id === id)
+    if (!split) {
+      if (at >= 0) list.splice(at, 1)
+    } else if (at < 0) {
+      list.push({ id, parent, glyph, parts: [glyph], strokes: strokesOf(glyph), kind: 'compound' })
+    }
+  }
+  return list
 }
 
-/** @param {number} radical @returns {boolean} */
-export function hasSplitRadicals(radical) {
-  return splitsByParent.has(radical)
+/**
+ * @param {number} radical 1-based Kangxi radical index
+ * @param {readonly SplitRadical[]} [splits]
+ * @returns {readonly SplitRadical[]}
+ */
+export function splitsForRadical(radical, splits) {
+  return splits ? splits.filter(entry => entry.parent === radical) : splitsByParent.get(radical) ?? []
 }
 
-/** @param {number} radical @param {string} glyph @returns {SplitRadical | null} */
-export function findSplitRadical(radical, glyph) {
+/** @param {number} radical @param {readonly SplitRadical[]} [splits] @returns {boolean} */
+export function hasSplitRadicals(radical, splits) {
+  return splitsForRadical(radical, splits).length > 0
+}
+
+/** @param {number} radical @param {string} glyph @param {readonly SplitRadical[]} [splits] @returns {SplitRadical | null} */
+export function findSplitRadical(radical, glyph, splits) {
   if (!glyph) return null
-  return splitsForRadical(radical).find(entry => entry.glyph === glyph) ?? null
+  return splitsForRadical(radical, splits).find(entry => entry.glyph === glyph) ?? null
 }
 
 /**
@@ -99,9 +126,10 @@ export function findSplitRadical(radical, glyph) {
  * - optional `+<component>` suffix to filter by a secondary IDS component (e.g. `"85.氵+木"`, `"140+日"`)
  *
  * @param {string} q
+ * @param {readonly SplitRadical[]} [splits]
  * @returns {{ radical: number, split: SplitRadical | null, remainder: boolean, allRadicals: boolean, filter: string }}
  */
-export function parseRadicalQuery(q) {
+export function parseRadicalQuery(q, splits) {
   if (!q) return { radical: 0, split: null, remainder: false, allRadicals: false, filter: '' }
   const trimmed = q.trim()
   const plusIdx = trimmed.indexOf('+')
@@ -117,10 +145,10 @@ export function parseRadicalQuery(q) {
   }
   const suffix = match[2] ?? ''
   if (!suffix) return { radical, split: null, remainder: false, allRadicals: false, filter }
-  if (suffix === '-') return { radical, split: null, remainder: hasSplitRadicals(radical), allRadicals: false, filter }
+  if (suffix === '-') return { radical, split: null, remainder: hasSplitRadicals(radical, splits), allRadicals: false, filter }
   const wantsAll = suffix.endsWith(':all')
   const glyph = wantsAll ? suffix.slice(0, -4) : suffix
-  const split = findSplitRadical(radical, glyph)
+  const split = findSplitRadical(radical, glyph, splits)
   return {
     radical,
     split,
@@ -133,15 +161,16 @@ export function parseRadicalQuery(q) {
 /**
  * Format a parsed radical selection back into a `/radicals?q=` string.
  * @param {{ radical: number, split?: SplitRadical | null, remainder?: boolean, allRadicals?: boolean, filter?: string }} state
+ * @param {readonly SplitRadical[]} [splits]
  * @returns {string}
  */
-export function formatRadicalQuery({ radical, split = null, remainder = false, allRadicals = false, filter = '' }) {
+export function formatRadicalQuery({ radical, split = null, remainder = false, allRadicals = false, filter = '' }, splits) {
   if (!radical || radical < 1 || radical > 214) return ''
   let base = String(radical)
   if (split) {
     base = split.id
     if (allRadicals && split.kind === 'compound') base += ':all'
-  } else if (remainder && hasSplitRadicals(radical)) {
+  } else if (remainder && hasSplitRadicals(radical, splits)) {
     base += '.-'
   }
   const cleanFilter = filter ? ([...filter.trim()][0] ?? '') : ''

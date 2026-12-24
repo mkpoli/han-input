@@ -1,12 +1,13 @@
 import { downloadPdf, filterPdfs, jsonLimit, purgePdfs, readUpload, storePdf, uploadLimit } from './evidence.js'
 import { cookie, personOf } from './auth.js'
+import { botOf } from './bot.js'
 import { accountActor, actorClaimed, actorOf, claimActor, expiredLegacyCookie, legacyActorOf, legacyCookieName } from './actors.js'
 import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
-import { dialectKey, hierarchyId, mergeId } from '../src/wiki.js'
+import { dialectKey, hierarchyId, mergeId, radicalId } from '../src/wiki.js'
 import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, isTabooGlyph } from '../src/taboo.js'
 import { isHan } from '../src/fold.js'
 
@@ -19,7 +20,7 @@ const tabooScriptSet = new Set(/** @type {readonly string[]} */ (TABOO_SCRIPTS))
 /** @typedef {import('../src/wiki.js').Revision} Revision */
 /** @typedef {import('../src/wiki.js').Content} Content */
 /** @typedef {import('@cloudflare/workers-types').DurableObjectState} State */
-/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, WIKI_PURGE_PDFS?:Record<string,string> | string, PDF_READS: import('@cloudflare/workers-types').RateLimit, PDF_WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string, DB?: import('@cloudflare/workers-types').D1Database}} Bindings */
+/** @typedef {{WIKI: { getByName: (topic:string) => { fetch: typeof fetch } }, WRITES: import('@cloudflare/workers-types').RateLimit, WIKI_PURGE_PDFS?:Record<string,string> | string, PDF_READS: import('@cloudflare/workers-types').RateLimit, PDF_WRITES: import('@cloudflare/workers-types').RateLimit, READS: import('@cloudflare/workers-types').RateLimit, WIKI_LOCKED?:string[] | string, WIKI_HIDDEN?:Record<string,string[]> | string, WIKI_BOT_TOKEN?:string, DB?: import('@cloudflare/workers-types').D1Database}} Bindings */
 
 const setIds = new Set([...sets.map(set => set.id), 'rcc'])
 const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
@@ -74,7 +75,10 @@ export async function wikiRequest(request, env) {
   const write = request.method === 'POST'
   const socket = request.headers.get('upgrade')?.toLowerCase() === 'websocket'
   if (request.method !== 'GET' && !write || (write && socket)) return invalid()
-  if ((write || socket) && request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
+  const bot = write ? await botOf(request, env) : null
+  if (bot === 'refused') return new Response(null, { status: 401 })
+  if (bot === 'error') return new Response(null, { status: 503, headers })
+  if ((write || socket) && !bot && request.headers.get('origin') !== url.origin) return new Response(null, { status: 403 })
   const { success } = await (write ? env.WRITES : env.READS).limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })
   if (!success) return new Response(null, { status: 429 })
   if (url.searchParams.has('pdf') && (topic !== 'page:/hun' || write || socket)) return invalid()
@@ -84,7 +88,7 @@ export async function wikiRequest(request, env) {
   const room = env.WIKI.getByName(topic)
   if (!write) return room.fetch(request)
   const legacy = await legacyActorOf(cookie(request, legacyCookieName(url)))
-  const person = await personOf(request, env)
+  const person = bot ?? await personOf(request, env)
   let clearLegacy = false
   if (person && legacy) {
     const claimed = await claimActor(env, legacy, person.sub)
@@ -183,6 +187,13 @@ export function content(topic, id, data) {
       || !isHan(part) || !isHan(parent) || part === parent || id !== hierarchyId(part, parent) || typeof link !== 'boolean'
       || (note !== undefined && !text(note, 300, true))) return null
     return { kind: 'hierarchy', part, parent, link, source, note: note?.trim() || undefined }
+  }
+  if (data.kind === 'radical' && topic === 'page:/radicals') {
+    const { parent, glyph, split, note } = data
+    if (source.length > 300 || !Number.isInteger(parent) || parent < 1 || parent > 214 || typeof glyph !== 'string'
+      || [...glyph].length !== 1 || !isHan(glyph) || id !== radicalId(parent, glyph) || typeof split !== 'boolean'
+      || (note !== undefined && !text(note, 300, true))) return null
+    return { kind: 'radical', parent, glyph, split, source, note: note?.trim() || undefined }
   }
   if (data.kind === 'taboo' && topic === 'page:/taboo' && /^taboo-[\w-]{1,100}$/.test(id)) {
     const { char, tabooForm, altForms, ids, formIds, category, evidence, script, dynasty, ruler, rulerEn, rule, omissionZh, omissionEn, related } = data
@@ -300,7 +311,7 @@ export class Wiki {
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
   change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
-    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy|taboo)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy|taboo|radical)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
     const prior = this.head(id)
     const review = action === 'accept' || action === 'dismiss'

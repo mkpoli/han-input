@@ -197,6 +197,7 @@
   "radicals.all": "전체",
   "radicals.remainder": "기타",
   "radicals.fromParent": "{parent}부에서 분리",
+  "radicals.keptUnder": "{parent}부에 둠",
   "radicals.scope": "범위",
   "radicals.allRadicals": "전체 부수",
   "radicals.kind.compound": "합체 분리",
