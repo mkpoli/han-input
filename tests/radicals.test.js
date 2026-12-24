@@ -45,6 +45,8 @@ describe('radicals', () => {
       ['先', 'compound', 6],
       ['克', 'compound', 7],
     ])
+    expect(splitsForRadical(40).map(s => [s.glyph, s.kind, s.strokes])).toEqual([['𪧇', 'compound', 7]])
+    expect(splitsForRadical(44).map(s => [s.glyph, s.kind, s.strokes])).toEqual([['尾', 'compound', 7]])
   })
 
   test('parseRadicalQuery handles Kangxi, split, cross-radical, remainder, component filter, and invalid queries', () => {
