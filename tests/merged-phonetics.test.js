@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 import { applyRules, currentMerges, editorialSources, mergedPhonetics, seriesHead, setCommunityRules } from '../app/lib/merged-phonetics.js'
+import { curatedRoles } from '../app/lib/curated-roles.js'
 import { deriveShinjitaiPhonetics, deriveSimplifiedPhonetics } from '../scripts/build_simplified_phonetics.mjs'
 
 afterEach(() => setCommunityRules([]))
@@ -103,6 +104,9 @@ test('variant forms join the series the 集韻聲系 heads with the other form',
     expect(seriesHead(part)).toBe(head)
     expect(editorialSources.get(part)).toContain('集韻聲系')
   }
+  // 户 abbreviates 盧 in these, so the 戶 series leaves them out.
+  const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
+  for (const char of ['芦','驴','馿']) expect(curated.get(char)).toBe('盧')
   // 龹 also stands for the phonetic of 謄 in 誊 and of 養 in 鲞, so it keeps its own series.
   expect(seriesHead('龹')).toBe('龹')
   // Forms that are also phonetics in their own right stay separate.
