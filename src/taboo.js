@@ -28,6 +28,7 @@
  *   note?: string,
  *   noteEn?: string,
  *   url?: string,
+ *   scan?: boolean,
  * }} TabooSource
  *
  * @typedef {{
