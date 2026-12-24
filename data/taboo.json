@@ -13,7 +13,8 @@
       "year": "837",
       "note": "開成二年成書",
       "noteEn": "Completed in Kaicheng 2",
-      "url": "https://commons.wikimedia.org/wiki/File:WUL-i04_01919_0805_%E6%96%B0%E5%8A%A0%E4%B9%9D%E7%B6%93%E5%AD%97%E6%A8%A3.pdf"
+      "url": "https://commons.wikimedia.org/wiki/File:WUL-i04_01919_0805_%E6%96%B0%E5%8A%A0%E4%B9%9D%E7%B6%93%E5%AD%97%E6%A8%A3.pdf",
+      "scan": true
     },
     {
       "id": "bian-2017",
@@ -58,7 +59,8 @@
       "publisher": "燕京大學燕京學報編輯會",
       "publisherEn": "Yenching Journal of Chinese Studies",
       "year": "1928",
-      "url": "https://commons.wikimedia.org/wiki/File:NLC416-17jh007891-103815_%E5%8F%B2%E8%AB%B1%E8%88%89%E4%BE%8B.pdf"
+      "url": "https://commons.wikimedia.org/wiki/File:NLC416-17jh007891-103815_%E5%8F%B2%E8%AB%B1%E8%88%89%E4%BE%8B.pdf",
+      "scan": true
     },
     {
       "id": "goryeo-aks",
@@ -108,7 +110,8 @@
       "year": "1887",
       "pages": "巻三「平闕書式」",
       "pagesEn": "Vol. 3, 'Heiketsu Shoshiki'",
-      "url": "https://dl.ndl.go.jp/pid/789216/1/8"
+      "url": "https://dl.ndl.go.jp/pid/789216/1/8",
+      "scan": true
     },
     {
       "id": "sanjo-1848",
@@ -329,7 +332,8 @@
       "editionEn": "Xiaoshuangji'an Congshu 9, 2 juan",
       "year": "1928",
       "note": "年份據戊辰孟春自序，刊年未見著錄",
-      "noteEn": "Year from the author's preface (early 1928); the printing date is not stated"
+      "noteEn": "Year from the author's preface (early 1928); the printing date is not stated",
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%B7%E4%BB%A3%E8%AB%B1%E5%AD%97%E8%AD%9C"
     }
   ],
   "entries": [

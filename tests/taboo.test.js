@@ -82,6 +82,12 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
   })
 
+  test('only links to page images are labelled as scans', () => {
+    expect(DATA.sources.filter(s => s.scan).map(s => s.id)).toEqual(['jiujing-ziyang-wul', 'chen-1928', 'ndl-zushoryo-1887'])
+    for (const src of DATA.sources.filter(s => s.scan)) expect(src.url).toMatch(/^https:/)
+    expect(new URL(DATA.sources.find(s => s.id === 'zhang-1928').url).hostname).toBe('zh.wikisource.org')
+  })
+
   test('every entry has a valid dynasty, source reference, and non-empty citation', () => {
     const sourceIds = new Set(DATA.sources.map(s => s.id))
     for (const src of DATA.sources) {

@@ -308,7 +308,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   onclick={e => e.stopPropagation()}
-                >{t('taboo.viewScan')}</a>
+                >{t(src.scan ? 'taboo.viewScan' : 'taboo.srcCol.link')}</a>
               {/if}
               <button
                 type="button"
