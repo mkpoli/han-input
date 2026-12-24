@@ -2,7 +2,6 @@
   import Wiki from '../ui/Wiki.svelte'
   import TabooEditor from '../ui/TabooEditor.svelte'
   import { tabooMethod } from '../lib/taboo-method.js'
-  import { citationParts } from '../../src/citation.js'
   import { citationParts } from '../../src/taboo-citation.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
@@ -541,7 +540,7 @@
     text-align: left;
     font-size: var(--ui-text-xs);
     font-weight: 600;
-    white-space: nowrap;
+    vertical-align: bottom;
   }
   tbody tr {
     cursor: pointer;
@@ -845,6 +844,7 @@
   }
   .source-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
