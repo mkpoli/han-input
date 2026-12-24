@@ -175,6 +175,18 @@
       "url": "https://zh.wikisource.org/wiki/%E7%90%B4%E6%97%A8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7%E4%B8%8A"
     },
     {
+      "id": "huazhou-zhi",
+      "shortLabel": "化州志・卷六",
+      "label": "《化州志》（清光緒刊本）卷六「四仲月律旋宮配聲字圖」，葉五十一。書影見IRG WS2021第00215號（UK-20799）",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00215"
+    },
+    {
+      "id": "wuqiao-xianzhi",
+      "shortLabel": "吳橋縣志・卷二",
+      "label": "《吳橋縣志》卷二建置志上・學校「鐘磬排簫譜」，葉七十五。書影見IRG WS2021第00237號（UK-20203，該處題作《灤州志》，此據版心）",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00237"
+    },
+    {
       "id": "sejong-1454",
       "shortLabel": "世宗實錄 (1454)",
       "label": "《世宗實錄》樂譜（1454）・朝鮮律呂與井間譜",
@@ -2252,6 +2264,41 @@
       "roleZh": "十二律第十二律（陰呂）",
       "roleEn": "12th pitch (Yingzhong, yin; +11 semitones)",
       "sourceId": "sejong-1454"
+    },
+    {
+      "id": "ll-bei-yi",
+      "system": "lulu",
+      "subsystem": "twelve-lulu",
+      "char": "𲑚",
+      "ids": "⿱倍夷",
+      "components": [
+        "倍",
+        "夷"
+      ],
+      "reading": "bèi yí",
+      "pitch": "倍夷則 (−1 oct)",
+      "roleZh": "方志樂譜用字，「倍」「夷」合書，即倍夷則，比夷則低一個八度",
+      "roleEn": "Local gazetteer scores: 倍 over 夷, an octave below Yize",
+      "sourceId": "huazhou-zhi"
+    },
+    {
+      "id": "ll-bei-ying",
+      "system": "lulu",
+      "subsystem": "twelve-lulu",
+      "char": "𲑫",
+      "ids": "⿱倍應",
+      "components": [
+        "倍",
+        "應"
+      ],
+      "reading": "bèi yìng",
+      "pitch": "倍應鐘 (−1 oct)",
+      "roleZh": "方志樂譜用字，「倍」「應」合書，即倍應鐘，比應鐘低一個八度",
+      "roleEn": "Local gazetteer scores: 倍 over 應, an octave below Yingzhong",
+      "sourceId": "huazhou-zhi",
+      "refs": [
+        "wuqiao-xianzhi"
+      ]
     },
     {
       "id": "ll-yj-qing-huang",

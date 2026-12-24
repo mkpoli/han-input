@@ -153,6 +153,13 @@ describe('music notation dataset', () => {
     expect(cantonese.find(e => e.char === '仩')?.pitch).toBe('1̣ (low do)')
   })
 
+  test('records the gazetteer signs for the lower octave of 夷則 and 應鐘', () => {
+    const low = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'twelve-lulu' }).filter(e => e.char && e.ids)
+    expect(low.map(e => [e.char?.codePointAt(0)?.toString(16), e.ids, e.pitch])).toEqual([
+      ['3245a', '⿱倍夷', '倍夷則 (−1 oct)'], ['3246b', '⿱倍應', '倍應鐘 (−1 oct)'],
+    ])
+  })
+
   test('filters by system, subsystem, character, reading, and code point', () => {
     const kunkunshi = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'kunkunshi' })
     expect(kunkunshi.length).toBe(13)
