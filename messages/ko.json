@@ -722,6 +722,7 @@
   "taboo.kind.component-omission": "생방",
   "taboo.kind.component-substitution": "개방",
   "taboo.kind.substitution": "개자",
+  "taboo.kind.decomposition": "파자",
   "taboo.kind.blank": "공자",
   "taboo.sharedWith": "공용:",
   "taboo.addEntry": "항목 추가",

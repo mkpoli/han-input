@@ -534,6 +534,15 @@ describe('taboo-character reference dataset and helpers', () => {
     }
   })
 
+  test('records the split wording of characters described by their components', () => {
+    const split = DATA.entries.filter(e => e.kind === 'decomposition')
+    expect(split.map(e => e.char + e.wording)).toEqual(['枃從木從勻', '耿從耳從火', '句從勹從口', '恒從心從亙'])
+    for (const e of split) expect(e.tabooForm).toBe('')
+    const data = { ...split[0], rule: 'decomposition', source: split[0].citation }
+    expect(applyTabooRevision(split[0], split[0].id, data).wording).toBe('從木從勻')
+    expect(applyTabooRevision(split[0], split[0].id, { ...data, rule: 'blank' }).wording).toBeUndefined()
+  })
+
   test('covers every 玄-component character on Wang 2009, p. 319', () => {
     for (const char of '弦絃眩䮄舷痃泫鉉炫衒') {
       const entry = DATA.entries.find(e => e.char === char && e.dynasty === 'qing' && e.citation.includes('p. 319'))

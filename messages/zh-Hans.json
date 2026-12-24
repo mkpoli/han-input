@@ -722,6 +722,7 @@
   "taboo.kind.component-omission": "省旁",
   "taboo.kind.component-substitution": "改旁",
   "taboo.kind.substitution": "改字",
+  "taboo.kind.decomposition": "拆字",
   "taboo.kind.blank": "空字",
   "taboo.sharedWith": "亦避：",
   "taboo.addEntry": "新增条目",
