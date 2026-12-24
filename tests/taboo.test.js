@@ -55,6 +55,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'tang-zhi')?.ids).toBe('㇯治一')
   })
 
+  test('attaches the change in 泓 and 紭 to the component 弘', () => {
+    const get = id => DATA.entries.find(e => e.id === id)
+    expect(get('song-hong-hong').ids).toBe('⿰氵𢎪')
+    expect(get('song-hong-silk').ids).toBe('⿰糹𢎪')
+    expect(get('tang-shu').tabooForm).toBe('𠦑')
+    expect(get('tang-han-han').tabooForm).toBe('圅')
+  })
+
   test('records the forms read from Zhang Weixiang, Lidai huizi pu', () => {
     const zhang = DATA.entries.filter(e => e.sourceId === 'zhang-1928')
     const chars = dynasty => zhang.filter(e => e.dynasty === dynasty).map(e => e.char).join('')
