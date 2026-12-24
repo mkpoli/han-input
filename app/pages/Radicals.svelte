@@ -3,24 +3,28 @@
   // Kangxi 214 radicals plus curated independent split radicals (allographs and compound sub-radicals).
   import { findPart, loadChars } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
+  import { pageRoom } from '../lib/wiki.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import {
     KANGXI_RADICALS,
-    SPLIT_RADICALS,
     formatRadicalQuery,
     groupByResidualStrokes,
     hasSplitRadicals,
     parseRadicalQuery,
     splitsForRadical,
+    withRadicalRevisions,
   } from '../../src/radicals.js'
   import Tiles from '../ui/Tiles.svelte'
 
-  const COMPOUND_SPLITS = SPLIT_RADICALS.filter(entry => entry.kind === 'compound')
-  const ALLOGRAPH_SPLITS = SPLIT_RADICALS.filter(entry => entry.kind === 'allograph')
+  const room = pageRoom()
 
   /** @type {Map<string, import('../lib/data.js').CharRow>} */
   let rows = $state(new Map())
   loadChars().then(map => { rows = map })
+
+  const splits = $derived(withRadicalRevisions(room.heads, glyph => rows.get(glyph)?.strokes ?? 0))
+  const compoundSplits = $derived(splits.filter(entry => entry.kind === 'compound'))
+  const allographSplits = $derived(splits.filter(entry => entry.kind === 'allograph'))
 
   /** @type {'kangxi' | 'split'} */
   let view = $state('kangxi')
@@ -29,11 +33,11 @@
   /** @type {Set<string>} */
   const inflight = new Set()
 
-  const parsed = $derived(parseRadicalQuery(route.q))
+  const parsed = $derived(parseRadicalQuery(route.q, splits))
   const chosen = $derived(parsed.radical)
   const activeSplit = $derived(parsed.split)
   const activeFilter = $derived(parsed.filter)
-  const activeSplits = $derived(splitsForRadical(chosen))
+  const activeSplits = $derived(splitsForRadical(chosen, splits))
 
   /** @param {string} part */
   function ensurePart(part) {
@@ -60,7 +64,7 @@
       remainder: parsed.remainder,
       allRadicals: parsed.allRadicals,
       filter: value,
-    })
+    }, splits)
     setQuery(next)
   }
 
@@ -178,7 +182,7 @@
         {t('radicals.kangxi')} <span class="ui-count">214</span>
       </button>
       <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => { view = 'split' }}>
-        {t('radicals.split')} <span class="ui-count">{SPLIT_RADICALS.length}</span>
+        {t('radicals.split')} <span class="ui-count">{splits.length}</span>
       </button>
     </div>
   </header>
@@ -190,7 +194,7 @@
         <button
           class="rad ui-script"
           class:on={chosen === num}
-          class:splittable={hasSplitRadicals(num)}
+          class:splittable={hasSplitRadicals(num, splits)}
           type="button"
           lang="und-Hani"
           title={String(num)}
@@ -200,9 +204,9 @@
     </div>
   {:else}
     <section class="split-group">
-      <h2 class="ui-label">{t('radicals.kind.compound')} <span class="ui-count">{COMPOUND_SPLITS.length}</span></h2>
+      <h2 class="ui-label">{t('radicals.kind.compound')} <span class="ui-count">{compoundSplits.length}</span></h2>
       <div class="split-grid">
-        {#each COMPOUND_SPLITS as entry (entry.id)}
+        {#each compoundSplits as entry (entry.id)}
           <button
             class="rad split-rad ui-script"
             class:on={activeSplit?.id === entry.id}
@@ -219,9 +223,9 @@
     </section>
 
     <section class="split-group">
-      <h2 class="ui-label">{t('radicals.kind.allograph')} <span class="ui-count">{ALLOGRAPH_SPLITS.length}</span></h2>
+      <h2 class="ui-label">{t('radicals.kind.allograph')} <span class="ui-count">{allographSplits.length}</span></h2>
       <div class="split-grid">
-        {#each ALLOGRAPH_SPLITS as entry (entry.id)}
+        {#each allographSplits as entry (entry.id)}
           <button
             class="rad split-rad ui-script"
             class:on={activeSplit?.id === entry.id}

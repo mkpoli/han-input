@@ -9,7 +9,8 @@ export const pdfLimit = 2 * 1024 * 1024
  * @typedef {{kind:'merge', part:string, head:string, merge:boolean, source:string, note?:string}} Merge
  * @typedef {{kind:'hierarchy', part:string, parent:string, link:boolean, source:string, note?:string}} Hierarchy
  * @typedef {{kind:'taboo', id:string, char:string, tabooForm:string, altForms?:string[], ids?:string, formIds?:Record<string, string>, category?:import('./taboo.js').TabooCategory, evidence?:import('./taboo.js').TabooEvidenceTier, script?:import('./taboo.js').TabooScript, dynasty:import('./taboo.js').TabooDynasty, ruler:string, rulerEn:string, rule:import('./taboo.js').TabooEntry['kind'], omissionZh:string, omissionEn:string, related:string[], source:string}} Taboo
- * @typedef {Post | Usage | Hun | Merge | Hierarchy | Taboo} Content
+ * @typedef {{kind:'radical', parent:number, glyph:string, split:boolean, source:string, note?:string}} Radical
+ * @typedef {Post | Usage | Hun | Merge | Hierarchy | Taboo | Radical} Content
  * @typedef {{id:string, rev:number, base:number, action:string, actor:string, author?:string, time:number, data:Content, suggestion:number}} Revision
  * @typedef {{id:string, base:number, action:string, data?:Content, target?:number, removePdf?:boolean}} Change
  */
@@ -42,6 +43,10 @@ export const mergeId = (part, head) => 'merge-' + [part, head].map(char => (char
 /** The record id of a decision on filing one phonetic component as a sub-phonophore under a parent.
  * @param {string} part @param {string} parent */
 export const hierarchyId = (part, parent) => 'hierarchy-' + [part, parent].map(char => (char.codePointAt(0) ?? 0).toString(16)).join('-')
+
+/** The record id of a decision on browsing a character as a radical apart from its Kangxi radical.
+ * @param {number} parent @param {string} glyph */
+export const radicalId = (parent, glyph) => `radical-${parent}-${(glyph.codePointAt(0) ?? 0).toString(16)}`
 
 /** @param {Revision[]} existing @param {Revision[]} incoming */
 export function mergeHistory(existing, incoming) {
