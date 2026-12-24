@@ -28,11 +28,19 @@ import glyphPaths from '../app/lib/taboo-glyphs.json' with { type: 'json' }
 const DATA = JSON.parse(readFileSync(join(import.meta.dir, '../data/taboo.json'), 'utf8'))
 
 describe('taboo-character reference dataset and helpers', () => {
+  test('marks an omission on the part that lost the stroke', () => {
+    const get = id => DATA.entries.find(e => e.id === id).ids
+    expect(get('tang-hu-hao')).toBe('⿰号㇯虎乚')
+    expect(get('tang-min-water')).toBe('⿰氵㇯民乀')
+    expect(get('song-jing')).toBe('⿰苟㇯攵乀')
+    expect(get('tang-ji')).toBe('⿱其十')
+  })
+
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
     // The composer cannot take these strokes away cleanly.
-    const undrawn = ['㇯徵乀', '㇯讓乀', '⿰忄㇯眞丶']
+    const undrawn = ['⿲彳⿳山一王㇯攵乀', '⿰言㇯襄乀', '⿰忄㇯眞丶']
     const unencoded = DATA.entries.map(unencodedIds).filter(ids => ids && !undrawn.includes(ids))
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
@@ -56,7 +64,7 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const [char, form] of Object.entries(forms)) expect(dunhuang.some(e => e.char === char && e.tabooForm === form)).toBe(true)
     expect(DATA.entries.find(e => e.id === 'tang-shi-ye')?.tabooForm).toBe('𦯧')
     expect(DATA.entries.find(e => e.id === 'tang-shi-xie-wood')?.tabooForm).toBe('㳿')
-    expect(DATA.entries.find(e => e.id === 'tang-zhi')?.ids).toBe('㇯治一')
+    expect(DATA.entries.find(e => e.id === 'tang-zhi')?.ids).toBe('⿰氵㇯台一')
   })
 
   test('attaches the change in 泓 and 紭 to the component 弘', () => {
@@ -77,7 +85,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
     // Song entries from other works whose altered form is taken from the register
-    const forms = { 'song-jiong': '㇯炅乀', 'song-zhen': '㇯禎丶', 'song-xu': '㇯頊丶', 'song-dun': '⿰忄亨', 'song-kuo': '㇯擴丶', 'song-shu': '', 'song-xu-zhezong': '⿰日句', 'song-gou': '' }
+    const forms = { 'song-jiong': '⿱日㇯火乀', 'song-zhen': '⿰礻㇯貞丶', 'song-xu': '⿰王㇯頁丶', 'song-dun': '⿰忄亨', 'song-kuo': '⿰扌㇯廣丶', 'song-shu': '', 'song-xu-zhezong': '⿰日句', 'song-gou': '' }
     for (const [id, ids] of Object.entries(forms)) {
       const entry = DATA.entries.find(e => e.id === id)
       expect(entry.ids ?? '').toBe(ids)
@@ -122,7 +130,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('gives 竟 and 鏡 their own Guangyun entries and leaves out 境', () => {
-    for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '㇯鏡乚']]) {
+    for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '⿰釒㇯竟乚']]) {
       const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song')
       expect(entries).toHaveLength(1)
       expect(entries[0].sourceId).toBe('guangyun-shaoxing')
@@ -258,7 +266,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'japan-hui')?.witnessImg).toBe('/taboo/ndl-789216-hui.webp')
     expect(DATA.entries.find(e => e.id === 'japan-hui')?.ids).toBe('⿱叀㇯心丶')
     expect(DATA.entries.find(e => e.id === 'japan-tong')?.witnessImg).toBe('/taboo/ndl-789216-tong.webp')
-    expect(DATA.entries.find(e => e.id === 'japan-tong')?.ids).toBe('㇯統乚')
+    expect(DATA.entries.find(e => e.id === 'japan-tong')?.ids).toBe('⿰糹㇯充乚')
     expect(DATA.entries.find(e => e.id === 'japan-mu')?.witnessImg).toBe('/taboo/ndl-789216-mu.webp')
     expect(DATA.entries.find(e => e.id === 'japan-mu')?.ids).toBe('⿰目⿳土儿十')
     expect(DATA.entries.find(e => e.id === 'qing-xuan-seal')?.script).toBe('zhuanshu')
@@ -348,7 +356,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+2A42A' }).map(e => e.id)).toEqual(['tang-dan-dan'])
     const songZheng = DATA.entries.find(e => e.id === 'song-zhen-zheng')
     expect(songZheng?.char).toBe('徵')
-    expect(songZheng?.ids).toBe('㇯徵乀')
+    expect(songZheng?.ids).toBe('⿲彳⿳山一王㇯攵乀')
     expect(songZheng?.sourceId).toBe('irg-n3010r')
     expect(songZheng?.citation).toContain('《論衡校釋》p. 1298')
     expect(songZheng?.citation).not.toContain('郝懿行')
@@ -357,7 +365,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
     expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
     expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
-    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('㇯讓乀')
+    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄乀')
     expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
     expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
@@ -370,7 +378,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.every(e => !e.citation.includes('歷代避諱字匯典'))).toBe(true)
     expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => /表3-1，《開成石經》|第四章第三節「敦煌文獻避諱字形舉隅」引/.test(e.citation))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
-    expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min'])
+    expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min', 'tang-min-water'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).length).toBeGreaterThanOrEqual(70)
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
@@ -418,7 +426,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds(ning)).toBe('㇯寕亅')
 
     const ye = DATA.entries.find(e => e.id === 'qing-ye')
-    expect(idsForForm(ye, '𤍞')).toBe('㇯燁丨')
+    expect(idsForForm(ye, '𤍞')).toBe('⿰火㇯華丨')
     expect(witnessIds(ye)).toBe('')
     const yeRef = DATA.entries.find(e => e.id === 'qing-ye-ref')
     expect(witnessIds(yeRef)).toBe('㇯𤍞艹')
