@@ -36,6 +36,7 @@
  * @typedef {{ part?: string, lost?: string, at?: TabooPlace, to?: string }} TabooChange
  * @typedef {'last' | 'last2' | 'first' | 'middle' | 'inner' | 'lower'} TabooPlace
  *
+ * `alsoKinds` holds further methods the source reports for the same character without giving their forms.
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -53,6 +54,7 @@
  *   ruler: string,
  *   rulerEn: string,
  *   kind: TabooKind,
+ *   alsoKinds?: TabooKind[],
  *   change?: TabooChange[],
  *   avoids?: string,
  *   omissionZh?: string,
@@ -66,6 +68,9 @@
  *   entries: TabooEntry[],
  * }} TabooDataset
  */
+
+/** Every method of an entry, the main one first. @param {TabooEntry} entry @returns {TabooKind[]} */
+export const entryKinds = entry => [entry.kind, ...(entry.alsoKinds ?? [])]
 
 export const TABOO_CATEGORIES = /** @type {const} */ (['naming', 'avoidance'])
 
@@ -399,6 +404,7 @@ export function applyTabooRevision(orig, id, data) {
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
     kind: data.rule,
+    ...(orig?.alsoKinds && orig.kind === data.rule ? { alsoKinds: orig.alsoKinds } : {}),
     ...(change?.length ? { change } : {}),
     ...(avoids ? { avoids } : {}),
     ...(data.omissionZh || data.omissionEn
@@ -518,7 +524,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
     const forms = allTabooForms(entry)
     if (category !== 'all' && entryCategory(entry) !== category) return false
     if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
-    if (kind !== 'all' && entry.kind !== kind) return false
+    if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
     if (filter === 'encoded' && !forms.length) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
     if (filter === 'witness' && !entry.witnessImg) return false
@@ -580,15 +586,13 @@ export function countByCategory(entries) {
 }
 
 /**
- * Count entries per taboo method.
+ * Count entries per taboo method. An entry with several methods counts under each.
  * @param {readonly TabooEntry[]} entries
  * @returns {Map<string, number>}
  */
 export function countByKind(entries) {
   /** @type {Map<string, number>} */
   const counts = new Map()
-  for (const entry of entries) {
-    counts.set(entry.kind, (counts.get(entry.kind) ?? 0) + 1)
-  }
+  for (const entry of entries) for (const kind of entryKinds(entry)) counts.set(kind, (counts.get(kind) ?? 0) + 1)
   return counts
 }
