@@ -211,6 +211,12 @@
       "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00237"
     },
     {
+      "id": "l2-22-206",
+      "shortLabel": "L2/22-206 (2022)",
+      "label": "Eiso Chan（陳永聰）(2022) “Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45”, UTC L2/22-206, §2.4, Table 2.4。所據為明・李之藻《頖宮禮樂疏》（四庫全書本）卷六瑟譜；所附書影見⿰古南、僙、𮲬、⿰南太，未見橫",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=16"
+    },
+    {
       "id": "sejong-1454",
       "shortLabel": "世宗實錄 (1454)",
       "label": "《世宗實錄》樂譜（1454）・朝鮮律呂與井間譜",
@@ -3000,6 +3006,84 @@
       "roleZh": "近代朝鮮律字譜：低兩八度應鐘",
       "roleEn": "Modern Korean Yuljabo: two octaves below Yingzhong",
       "sourceId": "gugak-takseong"
+    },
+    {
+      "id": "ll-se-gu-nan",
+      "system": "lulu",
+      "subsystem": "se",
+      "ids": "⿰古南",
+      "components": [
+        "姑",
+        "南"
+      ],
+      "reading": "gū nán",
+      "pitch": "姑洗＋南呂",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「姑」省作「古」，與「南」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 姑, reduced to 古, and 南 joined, Guxian and Nanlü plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
+    },
+    {
+      "id": "ll-se-zhong-huang",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "僙",
+      "ids": "⿰亻黃",
+      "components": [
+        "仲",
+        "潢"
+      ],
+      "reading": "zhòng huáng",
+      "pitch": "仲呂＋黃鐘",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「仲」「潢」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 仲 and 潢 joined, Zhonglü and Huangzhong plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
+    },
+    {
+      "id": "ll-se-lin-huang",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "橫",
+      "ids": "⿰木黃",
+      "components": [
+        "林",
+        "黃"
+      ],
+      "reading": "lín huáng",
+      "pitch": "林鐘＋黃鐘",
+      "roleZh": "L2/22-206字表所列《頖宮禮樂疏》瑟譜用字，所附書影未見；「林」「黃」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Listed for the Pangong liyue shu in the table of L2/22-206, not on the pages it reproduces: 林 and 黃 joined, Linzhong and Huangzhong plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
+    },
+    {
+      "id": "ll-se-lin-tai",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "𮲬",
+      "ids": "⿰木太",
+      "components": [
+        "林",
+        "太"
+      ],
+      "reading": "lín tài",
+      "pitch": "林鐘＋太簇",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「林」「太」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 林 and 太 joined, Linzhong and Taicu plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
+    },
+    {
+      "id": "ll-se-nan-tai",
+      "system": "lulu",
+      "subsystem": "se",
+      "ids": "⿰南太",
+      "components": [
+        "南",
+        "太"
+      ],
+      "reading": "nán tài",
+      "pitch": "南呂＋太簇",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「南」「太」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 南 and 太 joined, Nanlü and Taicu plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
 
     {
