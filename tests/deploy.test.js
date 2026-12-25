@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, takeLock } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, runLocked, sinceStands } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -181,12 +181,27 @@ test('keeps the recently used data builds and the staging of running deploys', (
   }
 })
 
-test('lets one deploy use the cache at a time and takes over from one that stopped', () => {
+test('lets one deploy hold the cache at a time and frees it when the holder is gone', async () => {
   const cache = mkdtempSync(join(tmpdir(), 'han-input-lock-'))
   try {
-    expect(takeLock(cache, { pid: 11, running: () => true })).toBe(null)
-    expect(takeLock(cache, { pid: 22, running: pid => pid === 11 })).toBe(11)
-    expect(takeLock(cache, { pid: 22, running: () => false })).toBe(null)
-    expect(takeLock(cache, { pid: 33, running: pid => pid === 22 })).toBe(22)
+    expect(runLocked(cache, ['true'])).toBe(0)
+    expect(runLocked(cache, ['sh', '-c', 'exit 3'])).toBe(3)
+    const holder = Bun.spawn(['flock', '--no-fork', join(cache, '.deploy-lock'), 'sh', '-c', 'echo held; exec sleep 30'], { stdout: 'pipe' })
+    await holder.stdout.getReader().read()
+    expect(runLocked(cache, ['true'])).toBe(null)
+    // A deploy that is killed leaves the file, and the lock with it is gone.
+    holder.kill('SIGKILL')
+    await holder.exited
+    expect(existsSync(join(cache, '.deploy-lock'))).toBe(true)
+    expect(runLocked(cache, ['true'])).toBe(0)
   } finally { rmSync(cache, { recursive: true, force: true }) }
+})
+
+test('stops a deploy that hung after it dated its image list', () => {
+  const started = Date.parse('2026-12-26T00:00:00Z'), hour = 60 * 60_000
+  const own = '2026-12-26T00:05:00Z'
+  expect(sinceStands(own, started, started + hour)).toBe(true)
+  expect(sinceStands(own, started, started + 5 * hour)).toBe(false)
+  // The time of an unchanged list comes from an earlier deploy and stands.
+  expect(sinceStands('2026-12-01T00:00:00Z', started, started + 5 * hour)).toBe(true)
 })

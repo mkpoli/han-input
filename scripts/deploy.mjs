@@ -24,6 +24,11 @@ const REPO = 'mkpoli/han-input'
 const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
+/** The exit status that says another deploy holds the lock. */
+const LOCK_HELD = 75
+/** How long after the list was dated the site may still go up, and how long that upload may take. */
+const LIST_TIME_MAX_MS = 2 * 60 * 60_000
+const UPLOAD_MAX_MS = 60 * 60_000
 const DATA = join(ROOT, 'app', 'public', 'data')
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
@@ -164,18 +169,26 @@ export function pruneBuilds(cache, current, { keep = KEPT_BUILDS, running = isRu
 }
 
 /**
- * Takes the cache for one deploy, or returns the pid of the running deploy that holds it: two at once
- * would leave the data of one beside the list of the other. The lock of a deploy that no longer runs is taken over.
- * @param {string} cache @param {{ pid?: number, running?: (pid: number) => boolean }} [options]
+ * Runs a command that holds the cache to itself, or returns null when another deploy holds it: two at
+ * once would leave the data of one beside the list of the other. The system keeps the lock for as long as
+ * the command or anything it started runs, and drops it when they end, however they end.
+ * @param {string} cache @param {string[]} command @param {NodeJS.ProcessEnv} [env]
+ * @returns {number | null} the exit status
  */
-export function takeLock(cache, { pid = process.pid, running = isRunning } = {}) {
-  const lock = join(cache, '.deploy-lock')
-  for (;;) {
-    try { writeFileSync(lock, `${pid}\n`, { flag: 'wx' }); return null } catch (error) { if (/** @type {NodeJS.ErrnoException} */ (error).code !== 'EEXIST') throw error }
-    const holder = existsSync(lock) ? Number(readFileSync(lock, 'utf8')) : 0
-    if (holder && holder !== pid && running(holder)) return holder
-    rmSync(lock, { force: true })
-  }
+export function runLocked(cache, command, env = process.env) {
+  mkdirSync(cache, { recursive: true })
+  const { status, error } = spawnSync('flock', ['--nonblock', '--conflict-exit-code', String(LOCK_HELD), join(cache, '.deploy-lock'), ...command], { stdio: 'inherit', env })
+  if (error) throw error
+  return status === LOCK_HELD ? null : status ?? 1
+}
+
+/**
+ * Whether the time a list counts from still stands when the site goes up. A deploy that hung for long
+ * would give Glyph Atlas a time long before the list was live.
+ * @param {string} since @param {number} started when this deploy began @param {number} now
+ */
+export function sinceStands(since, started, now) {
+  return Date.parse(since) < started || now - Date.parse(since) <= LIST_TIME_MAX_MS
 }
 
 /** @param {string} dir @param {Set<string>} [skip] @returns {string[]} */
@@ -302,10 +315,10 @@ export function migrationsWait(listing) {
   return !listing.includes('No migrations to apply')
 }
 
-/** @param {string} command @param {string[]} args */
-function run(command, args) {
+/** @param {string} command @param {string[]} args @param {number} [timeout] */
+function run(command, args, timeout) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
-  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' })
+  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', timeout })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
 
@@ -332,6 +345,12 @@ const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
   if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, and --local-checks are the only ones`); process.exit(2) }
+  if (process.env.HAN_INPUT_DEPLOY_LOCKED !== '1') {
+    const status = runLocked(CACHE, [process.execPath, ...process.argv.slice(1)], { ...process.env, HAN_INPUT_DEPLOY_LOCKED: '1' })
+    if (status === null) console.error('deploy refused: another deploy is running; run this again when it has ended')
+    process.exit(status ?? 1)
+  }
+  const started = Date.now()
   const dry = options.dry
   const rebuildData = Boolean(options.rebuildData)
   run('git', ['fetch', '--quiet', 'origin', 'main'])
@@ -352,10 +371,6 @@ if (import.meta.main) {
   } else {
     await requireCi(head)
   }
-
-  const holder = takeLock(CACHE)
-  if (holder) { console.error(`\ndeploy refused: another deploy is running (pid ${holder})`); process.exit(1) }
-  process.on('exit', () => rmSync(join(CACHE, '.deploy-lock'), { force: true }))
 
   // Build static data once per input digest.
   const digest = dataInputDigest(ROOT, CACHE)
@@ -425,14 +440,15 @@ if (import.meta.main) {
   process.stdout.write(listed.stdout ?? '')
   if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
   if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
-  run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
+  if (!sinceStands(images.since, started, Date.now())) { console.error('\ndeploy stopped: it took too long for the time in its image list; run it again'); process.exit(1) }
+  run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])], UPLOAD_MAX_MS)
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
-  // The upload is live when the site serves this commit's mark.
+  // The upload is live when the site serves this deploy's mark: the commit, and the list as it was named here.
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
-    if (live?.commit === head) {
+    if (live?.commit === head && live.atlas_images?.path === images.path && live.atlas_images.sha256 === images.sha256) {
       const list = await fetch(`${SITE}/data/${images.path}`).catch(() => null)
       const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images) : `${images.path} is not served`
       if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
