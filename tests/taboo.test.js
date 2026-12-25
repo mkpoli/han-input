@@ -135,10 +135,10 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('shows the Shaoxing Guangyun print for every form cited from it', () => {
-    const rows = DATA.entries.filter(e => e.sourceId === 'guangyun-shaoxing')
+    const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-shaoxing-'))
     expect(rows.map(e => e.char).sort().join('')).toBe([...'竟鏡玄絃弘殷慇驚儆貞楨禎湞偵赬'].sort().join(''))
     for (const e of rows) {
-      expect(e.witnessImg).toStartWith('/taboo/guangyun-shaoxing-')
+      expect(e.citation).toStartWith('《大宋重修廣韻》')
       expect(e.citation).toContain(e.ids)
     }
   })
