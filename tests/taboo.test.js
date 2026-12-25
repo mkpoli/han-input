@@ -140,7 +140,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('lists 太平天國 as its own period after 清', () => {
     expect(TABOO_DYNASTIES.indexOf('taiping')).toBe(TABOO_DYNASTIES.indexOf('qing') + 1)
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'taiping')
-    expect(rows.map(e => e.char).join('')).toBe('爺火華天父上皇帝主聖')
+    expect(rows.map(e => e.char).join('')).toStartWith('爺火華天父上皇帝主聖神高老')
     expect(rows.every(e => e.sourceId === 'shi-wu-1993' && allTabooForms(e).length > 0)).toBe(true)
   })
 

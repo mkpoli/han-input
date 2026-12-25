@@ -7621,6 +7621,606 @@
       "kind": "substitution",
       "sourceId": "shi-wu-1993",
       "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 556：《欽定敬避字樣》規定「聖」字於天父、天兄、天王、幼主、代代幼主之外不得泛用。多用同音的「勝」字代，或依文義用「代」、「動」。清人又記改「盛」、「正」，錄以備考。"
+    },
+    {
+      "id": "taiping-shen",
+      "char": "神",
+      "tabooForm": "辰",
+      "altForms": [
+        "誠",
+        "人",
+        "情",
+        "伸",
+        "申",
+        "聖",
+        "靈",
+        "智",
+        "體",
+        "繪"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "稱號「獨一真神」（上帝）",
+      "rulerEn": "Title 獨一真神, the one true God (God)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 557–558：《欽定敬避字樣》「神，崇稱上帝，不准偶像假稱，餘以辰字代」。諧音又作「誠」、「人」、「情」，減筆作「伸」、「申」，或依文義以「聖」、「靈」、「智」、「體」、「繪」代。"
+    },
+    {
+      "id": "taiping-gao",
+      "char": "高",
+      "tabooForm": "交",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "尊稱「高老」（上帝）",
+      "rulerEn": "Title 高老 (God)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 558：以粵、客方言音近的「交」字代，如石鎮高作「石鎮交」。"
+    },
+    {
+      "id": "taiping-lao",
+      "char": "老",
+      "tabooForm": "考",
+      "altForms": [
+        "邁"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "尊稱「高老」（上帝）",
+      "rulerEn": "Title 高老 (God)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 558：《欽定敬避字樣》「老，惟崇稱上帝，餘俱以考字、邁字代」。"
+    },
+    {
+      "id": "taiping-ye-jesus",
+      "char": "耶",
+      "tabooForm": "也",
+      "altForms": [
+        "哉",
+        "乎",
+        "雅"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄名諱「耶穌」",
+      "rulerEn": "Name of the Heavenly Elder Brother, Jesus (耶穌)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 558–559：《萬國來朝及敬避字樣詔》「耶避稱也乎哉字」，譯名或以「雅」代，如「耶哥伯」改「雅哥伯」。清人又記改「耳」、「釾」，錄以備考。"
+    },
+    {
+      "id": "taiping-su",
+      "char": "穌",
+      "tabooForm": "蘇",
+      "altForms": [
+        "甦",
+        "思"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄名諱「耶穌」",
+      "rulerEn": "Name of the Heavenly Elder Brother, Jesus (耶穌)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 559–560：《萬國來朝及敬避字樣詔》「穌避稱蘇甦亦佳」，譯名或改「思」。《乙丙日記》又記代以「酥」，錄以備考。"
+    },
+    {
+      "id": "taiping-ji",
+      "char": "基",
+      "tabooForm": "居",
+      "altForms": [
+        "機",
+        "其"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄尊號「基督」",
+      "rulerEn": "Title of the Heavenly Elder Brother, Christ (基督)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 560：《欽定敬避字樣》「基，凡用以居字代」，又以同音的「機」代，或減筆作「其」。"
+    },
+    {
+      "id": "taiping-du",
+      "char": "督",
+      "tabooForm": "總",
+      "altForms": [
+        "統",
+        "掌",
+        "率",
+        "管",
+        "提",
+        "理",
+        "典",
+        "司",
+        "長",
+        "制",
+        "迫",
+        "篤"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄尊號「基督」",
+      "rulerEn": "Title of the Heavenly Elder Brother, Christ (基督)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 560–562：《欽定敬避字樣》「督，凡用以總、統字代」，同義字還有「掌」、「率」、「管」、「提」、「理」、「典」、「司」、「長」、「制」、「迫」，譯名多改「篤」。"
+    },
+    {
+      "id": "taiping-shi",
+      "char": "師",
+      "tabooForm": "司",
+      "altForms": [
+        "士",
+        "長"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄稱「先師」、東王稱「後師」",
+      "rulerEn": "Jesus as 先師 and the East King as 後師",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 562：《欽定敬避字樣》「師，先師、後師、軍師可用此字，餘用司帥、司長、司傅、出司，俱不得泛用師字也」，又以「士」、「長」代。"
+    },
+    {
+      "id": "taiping-ge",
+      "char": "哥",
+      "tabooForm": "兄",
+      "altForms": [
+        "萼"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄稱「大哥」",
+      "rulerEn": "Jesus as 大哥, the Eldest Brother",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 562–563：「哥」為天兄耶穌專稱，通常稱「兄」，幼主稱其堂兄為「萼」，如「和元萼」。"
+    },
+    {
+      "id": "taiping-die",
+      "char": "爹",
+      "tabooForm": "侈",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天兄稱「天爹」、天王稱「爹」",
+      "rulerEn": "Jesus as 天爹 and the Heavenly King as 爹 (by the Young Lord)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 563：譯名或改「侈」，如「猶阿爹」改「猶阿侈」。"
+    },
+    {
+      "id": "taiping-zi",
+      "char": "子",
+      "tabooForm": "弟",
+      "altForms": [
+        "良"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "救世主、天王、幼主稱「子」",
+      "rulerEn": "The Saviour, the Heavenly King and the Young Lord as 子",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 563：使徒呼信徒為「子」，欽定本改「弟」；《欽定敬避字樣》「子民」改「良民」。"
+    },
+    {
+      "id": "taiping-er",
+      "char": "兒",
+      "tabooForm": "弟",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天父呼教徒為「兒」",
+      "rulerEn": "The Heavenly Father calling believers 兒",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 563：《舊遺詔聖書・創世傳》「願上帝恩澤我兒」，欽定本改「兒」為「弟」。"
+    },
+    {
+      "id": "taiping-jin",
+      "char": "覲",
+      "tabooForm": "會",
+      "altForms": [
+        "見"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "朝見天朝之主稱「覲」",
+      "rulerEn": "覲, audience with the lords of the Heavenly Court",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 564：前代、外國朝覲君主改「會」、「見」，如「覲王」改「見侯」。"
+    },
+    {
+      "id": "taiping-hong",
+      "char": "洪",
+      "tabooForm": "鴻",
+      "altForms": [
+        "宏",
+        "紅",
+        "童"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王洪秀全（國姓）",
+      "rulerEn": "Hong Xiuquan, the Heavenly King (surname)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 564：《欽定敬避字樣》「洪，凡用以鴻、宏字代」，又代以同音的「紅」，洪姓則改「童」。"
+    },
+    {
+      "id": "taiping-xiu",
+      "char": "秀",
+      "tabooForm": "綉",
+      "altForms": [
+        "繡",
+        "琇",
+        "莠",
+        "美",
+        "麗"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王洪秀全、東王楊秀清",
+      "rulerEn": "Hong Xiuquan, the Heavenly King, and Yang Xiuqing, the East King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 565–566：《欽定敬避字樣》「秀，凡用以綉、繡字代，或意近似者可代以美、麗等字」，或加筆作「莠」、「琇」。又拆字為「禾」、「乃」。"
+    },
+    {
+      "id": "taiping-quan",
+      "char": "全",
+      "tabooForm": "銓",
+      "altForms": [
+        "詮",
+        "荃",
+        "泉",
+        "完",
+        "備",
+        "純",
+        "周",
+        "普",
+        "遍",
+        "廣",
+        "大",
+        "合",
+        "通",
+        "週",
+        "渾",
+        "闔"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王洪秀全",
+      "rulerEn": "Hong Xiuquan, the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 566–567：《欽定敬避字樣》「全，凡用以銓、詮等字代，凡意近似者可代以完、備、純、周、普、遍、廣、大、合、通等字」，又代以「泉」、「渾」、「闔」、「週」，或加筆作「荃」。"
+    },
+    {
+      "id": "taiping-jing",
+      "char": "鏡",
+      "tabooForm": "鑑",
+      "altForms": [
+        "境",
+        "覲"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "君王父洪鏡揚",
+      "rulerEn": "Hong Jingyang, father of the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 567：《欽定敬避字樣》「鏡，君王父聖諱，不准用，凡用可以鑑字代」。羅鏡墟書作「羅境墟」；《乙丙日記》記洪鏡揚作「洪覲揚」。"
+    },
+    {
+      "id": "taiping-gui",
+      "char": "貴",
+      "tabooForm": "桂",
+      "altForms": [
+        "癸",
+        "尊",
+        "榮",
+        "恩",
+        "寵",
+        "隆",
+        "重"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "幼主洪天貴福、西王蕭朝貴",
+      "rulerEn": "Hong Tianguifu, the Young Lord, and Xiao Chaogui, the West King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 567–568：《欽定敬避字樣》「貴，改用桂字，或意近者代以尊、榮、恩、寵、隆、重等字」，人名也有改「癸」者。"
+    },
+    {
+      "id": "taiping-fu-bless",
+      "char": "福",
+      "tabooForm": "褔",
+      "altForms": [
+        "復",
+        "複",
+        "馥",
+        "稪",
+        "恩",
+        "寵"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "幼主洪天貴福",
+      "rulerEn": "Hong Tianguifu, the Young Lord",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 568–569：《欽定敬避字樣》「福，代用衣旁，或用復、複、馥等字，或意近似者代以恩、寵等好字義」，亦有用「稪」者。"
+    },
+    {
+      "id": "taiping-guang",
+      "char": "光",
+      "tabooForm": "洸",
+      "altForms": [
+        "晄",
+        "江"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "光王洪天光（洪秀全第三子）",
+      "rulerEn": "Hong Tianguang, Prince Guang (third son of Hong Xiuquan)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 569：《欽定敬避字樣》「光、明，惟光王、明王可用，其餘若取名字，加水旁」作「洸」，亦作「晄」。《太平天日》含光作「函江」。"
+    },
+    {
+      "id": "taiping-ming",
+      "char": "明",
+      "tabooForm": "𣷠",
+      "altForms": [
+        "銘",
+        "鳴"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "明王洪天明（洪秀全第四子）",
+      "rulerEn": "Hong Tianming, Prince Ming (fourth son of Hong Xiuquan)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 569–570：加水旁作「𣷠」，為太平天國新造字；或諧音作「銘」、「鳴」。原件又有加兩點水者。清人又記改「名」、「民」，錄以備考。"
+    },
+    {
+      "id": "taiping-you",
+      "char": "祐",
+      "tabooForm": "佑",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王之子",
+      "rulerEn": "A son of the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 570：太平天國前期印書大都不用「保祐」而用「保佑」。《賊情彙纂》記「祐，改宥」、《乙丙日記》又記「右」，錄以備考。"
+    },
+    {
+      "id": "taiping-zeng",
+      "char": "曾",
+      "tabooForm": "永",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王之子",
+      "rulerEn": "A son of the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 570：《賊情彙纂》「曾，改永，乃洪逆有子名曾者，已死，現不復諱」。"
+    },
+    {
+      "id": "taiping-de",
+      "char": "德",
+      "tabooForm": "得",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王之子",
+      "rulerEn": "A son of the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 570–571：《賊情彙纂》「德」改「得」，列入「偽王子孫名諱改諸字」。吳氏疑天王有子名「德」，早死。"
+    },
+    {
+      "id": "taiping-rong",
+      "char": "榮",
+      "tabooForm": "容",
+      "altForms": [
+        "濚"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王之子",
+      "rulerEn": "A son of the Heavenly King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 571：《賊情彙纂》「榮改容」，歸入「偽王子孫名諱改諸字」。陳仕榮改名「陳仕容」，又作「陳仕濚」。"
+    },
+    {
+      "id": "taiping-qing-east",
+      "char": "清",
+      "tabooForm": "菁",
+      "altForms": [
+        "蔳",
+        "靖",
+        "青"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "東王楊秀清",
+      "rulerEn": "Yang Xiuqing, the East King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 571–572：大都改用「菁」，亦作「蔳」、「靖」，或減筆為「青」。"
+    },
+    {
+      "id": "taiping-qing-dynasty",
+      "char": "清",
+      "tabooForm": "蔳",
+      "altForms": [
+        "胡",
+        "偽",
+        "妖",
+        "奴"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 571–572：以清為勝國，避其惡諱，或作「蔳」，或改「胡」，或貶斥為「偽」、「妖」、「奴」。"
+    },
+    {
+      "id": "taiping-chao",
+      "char": "朝",
+      "tabooForm": "潮",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "西王蕭朝貴",
+      "rulerEn": "Xiao Chaogui, the West King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 572：人名地名多改「潮」，如張朝爵改「張潮爵」。"
+    },
+    {
+      "id": "taiping-chao-court",
+      "char": "朝",
+      "tabooForm": "邦",
+      "altForms": [
+        "衙",
+        "會"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "國號「天朝」",
+      "rulerEn": "天朝, the Heavenly Court",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 572–573：《欽定敬避字樣》「別邦別代別省不得僭稱朝堂字樣」，對代之字有「邦」、「衙」；朝見改「會見」。"
+    },
+    {
+      "id": "taiping-yun",
+      "char": "雲",
+      "tabooForm": "芸",
+      "altForms": [
+        "永",
+        "澐",
+        "宣"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "南王馮雲山",
+      "rulerEn": "Feng Yunshan, the South King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 573：《欽定敬避字樣》「雲，凡用以芸字代」，諧音又作「永」，加筆作「澐」；楊雲嬌改「楊宣嬌」。"
+    },
+    {
+      "id": "taiping-shan",
+      "char": "山",
+      "tabooForm": "珊",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "南王馮雲山",
+      "rulerEn": "Feng Yunshan, the South King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 573：《欽定敬避字樣》「山，凡用以珊字代」。"
+    },
+    {
+      "id": "taiping-zheng",
+      "char": "正",
+      "tabooForm": "政",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "北王韋昌輝（又名韋正）",
+      "rulerEn": "Wei Changhui, the North King (also named Wei Zheng)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 573：《賊情彙纂》「正改政」。韋正被誅削爵後不復避，後期也有習用不改回的。"
+    },
+    {
+      "id": "taiping-chang",
+      "char": "昌",
+      "tabooForm": "瑲",
+      "altForms": [
+        "菖",
+        "閶",
+        "倡"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "北王韋昌輝（又名韋正）",
+      "rulerEn": "Wei Changhui, the North King (also named Wei Zheng)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 573–574：改同音字「瑲」，如武昌改「武瑲」，或增筆作「菖」、「閶」、「倡」。韋昌輝被誅後不諱。"
+    },
+    {
+      "id": "taiping-hui",
+      "char": "輝",
+      "tabooForm": "暉",
+      "altForms": [
+        "煇"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "北王韋昌輝（又名韋正）",
+      "rulerEn": "Wei Changhui, the North King (also named Wei Zheng)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 574：作「暉」或「煇」，韋昌輝受誅削爵後不復避。"
+    },
+    {
+      "id": "taiping-da",
+      "char": "達",
+      "tabooForm": "闥",
+      "altForms": [
+        "拔"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "翼王石達開",
+      "rulerEn": "Shi Dakai, the Wing King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 574：《賊情彙纂》「達改闥」，或諧音作「拔」，如盧賢達改「盧賢拔」。"
+    },
+    {
+      "id": "taiping-kai",
+      "char": "開",
+      "tabooForm": "來",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "翼王石達開",
+      "rulerEn": "Shi Dakai, the Wing King",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 574–575：《賊情彙纂》李來芳本傳「來芳本名開芳，因避石賊諱，故改之」。又記「開改階」，錄以備考。"
+    },
+    {
+      "id": "taiping-jun",
+      "char": "君",
+      "tabooForm": "侯",
+      "altForms": [
+        "相",
+        "長",
+        "上",
+        "指",
+        "父",
+        "鈞"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝、基督、天王、幼主等稱「君王」",
+      "rulerEn": "God, Christ, the Heavenly King, the Young Lord and others as 君王",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 575：《欽定敬避字樣》「君王，前侯皆不得妄稱此二字」。義近者有「侯」、「相」、「長」、「上」、「指」、「父」，音諧者有「鈞」。"
     }
   ]
 }
