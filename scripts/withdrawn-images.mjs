@@ -1,27 +1,34 @@
 // Scans that Glyph Atlas took away while the dictionary pages here still show them. Each of its publishes
 // adds a line for every image it withdraws (`scripts/atlas3/withdrawn_images.py` there):
 //   v3/withdrawn-images/images.jsonl.gz  {"key", "book", "at", "publish", "shown_by": ["han-input"] | null}
-// An image can come back to its address, so a line only says which addresses to ask; a 404 decides.
+// An image can come back, so a line only says which images to look up. The image map there decides; the
+// address itself may go on answering from a cache long after the image is withdrawn:
+//   v3/media/<first 3 digits of the key>.json.gz  {"keys": {"<other 61 digits>": …}, …}
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
-import { glyphAtlasMediaUrl } from '../src/dictionary-trace.js'
 
 /** @typedef {import('../src/dictionary-trace.js').RawCharPayload} RawCharPayload */
 /** @typedef {import('../src/dictionary-trace.js').RawGlyphCut} RawGlyphCut */
 /** @typedef {{ scans: number, contexts: number, bare: number }} Dropped */
 
-const LIST = 'r2:glyph-atlas/v3/withdrawn-images/images.jsonl.gz'
+const BUCKET = 'r2:glyph-atlas'
+const LIST = `${BUCKET}/v3/withdrawn-images/images.jsonl.gz`
+const MAPS = 'v3/media'
+/** All 4,096 maps take about six minutes. */
+const COPY_MAX_MS = 15 * 60_000
 const KEY = /^[0-9a-f]{64}$/
-const ASKED_AT_ONCE = 24
 
-/** The keys named in the list, which may arrive packed or already unpacked. @param {Uint8Array} raw */
+/** @param {Uint8Array} raw a file that may arrive packed or already unpacked */
+const textOf = raw => Buffer.from(raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw).toString('utf8')
+
+/** The keys named in the list. @param {Uint8Array} raw */
 export function withdrawnKeys(raw) {
-  const text = Buffer.from(raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw).toString('utf8')
   /** @type {Set<string>} */
   const keys = new Set()
-  for (const line of text.split('\n')) {
+  for (const line of textOf(raw).split('\n')) {
     if (!line.trim()) continue
     const { key } = JSON.parse(line)
     if (typeof key !== 'string' || !KEY.test(key)) throw new Error('a line names no image key')
@@ -38,21 +45,42 @@ export function readWithdrawn() {
   return withdrawnKeys(stdout)
 }
 
+/** Copies the image maps of these prefixes into `dir`; one that did not arrive counts as unknown. @param {string[]} prefixes @param {string} dir */
+function copyMaps(prefixes, dir) {
+  const names = join(dir, 'names')
+  writeFileSync(names, prefixes.map(prefix => `${prefix}.json.gz\n`).join(''))
+  spawnSync('rclone', ['copy', `${BUCKET}/${MAPS}`, dir, '--files-from-raw', names, '--no-traverse', '--transfers', '32', '--checkers', '32', '--quiet'], { stdio: 'inherit', timeout: COPY_MAX_MS })
+}
+
 /**
- * The keys whose address answers 404. Any other answer, or none, leaves the image in place.
- * @param {string[]} keys @param {typeof fetch} [read]
+ * The keys that the image maps no longer hold, and how many could not be looked up because their map is
+ * missing, damaged or empty. Those images stay in place.
+ * @param {string[]} keys @param {(prefixes: string[], dir: string) => void} [copy]
  */
-export async function goneImages(keys, read = fetch) {
+export function goneImages(keys, copy = copyMaps) {
   /** @type {Set<string>} */
   const gone = new Set()
-  const queue = [...keys]
-  await Promise.all(Array.from({ length: Math.min(ASKED_AT_ONCE, queue.length) }, async () => {
-    for (let key = queue.pop(); key; key = queue.pop()) {
-      const response = await read(glyphAtlasMediaUrl(key), { method: 'HEAD', signal: AbortSignal.timeout(20_000) }).catch(() => null)
-      if (response?.status === 404) gone.add(key)
+  let unknown = 0
+  if (!keys.length) return { gone, unknown }
+  /** @type {Map<string, string[]>} */
+  const byPrefix = new Map()
+  for (const key of keys) {
+    const prefix = key.slice(0, 3), group = byPrefix.get(prefix)
+    if (group) group.push(key)
+    else byPrefix.set(prefix, [key])
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'han-input-atlas-maps-'))
+  try {
+    copy([...byPrefix.keys()], dir)
+    for (const [prefix, group] of byPrefix) {
+      /** @type {Record<string, unknown> | null} */
+      let mapped = null
+      try { mapped = JSON.parse(textOf(readFileSync(join(dir, `${prefix}.json.gz`)))).keys } catch { /* counted below */ }
+      if (!mapped || typeof mapped !== 'object' || !Object.keys(mapped).length) { unknown += group.length; continue }
+      for (const key of group) if (!Object.hasOwn(mapped, key.slice(3))) gone.add(key)
     }
-  }))
-  return gone
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+  return { gone, unknown }
 }
 
 /**
@@ -85,14 +113,15 @@ export function dropImages(shard, gone, dropped) {
 
 /**
  * Takes withdrawn images out of the dictionary shards staged under `dataDir`. A changed shard is written
- * as a new file, since the staged one shares its contents with the cache.
- * @param {string} dataDir @param {Set<string>} withdrawn @param {typeof fetch} [read]
- * @returns {Promise<Dropped & { asked: number }>}
+ * as a new file and moved into place: the staged one shares its contents with the cache, and a shard that
+ * went missing here would be deleted from the live site.
+ * @param {string} dataDir @param {Set<string>} withdrawn @param {typeof goneImages} [lookUp]
+ * @returns {Dropped & { named: number, unknown: number }}
  */
-export async function dropWithdrawn(dataDir, withdrawn, read = fetch) {
+export function dropWithdrawn(dataDir, withdrawn, lookUp = goneImages) {
   const dropped = { scans: 0, contexts: 0, bare: 0 }
   const dir = join(dataDir, 'q')
-  if (!withdrawn.size || !existsSync(dir)) return { ...dropped, asked: 0 }
+  if (!withdrawn.size || !existsSync(dir)) return { ...dropped, named: 0, unknown: 0 }
   /** @type {Map<string, string[]>} */
   const shown = new Map()
   for (const name of readdirSync(dir)) {
@@ -101,15 +130,15 @@ export async function dropWithdrawn(dataDir, withdrawn, read = fetch) {
     const keys = [...new Set(text.match(/\b[0-9a-f]{64}\b/g))].filter(key => withdrawn.has(key))
     if (keys.length) shown.set(name, keys)
   }
-  const asked = [...new Set([...shown.values()].flat())]
-  const gone = await goneImages(asked, read)
+  const named = [...new Set([...shown.values()].flat())]
+  const { gone, unknown } = lookUp(named)
   for (const [name, keys] of shown) {
     if (!keys.some(key => gone.has(key))) continue
     const file = join(dir, name)
     const shard = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'))
     if (!dropImages(shard, gone, dropped)) continue
-    rmSync(file)
-    writeFileSync(file, gzipSync(JSON.stringify(shard), { level: 9 }))
+    writeFileSync(`${file}.new`, gzipSync(JSON.stringify(shard), { level: 9 }))
+    renameSync(`${file}.new`, file)
   }
-  return { ...dropped, asked: asked.length }
+  return { ...dropped, named: named.length, unknown }
 }
