@@ -2758,6 +2758,109 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，亦行缺筆。"
     },
     {
+      "id": "vietnam-le-li-nghi",
+      "char": "利",
+      "tabooForm": "宜",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62引范廷琥《參考雜記》：黎初改「利」為「宜」。"
+    },
+    {
+      "id": "vietnam-le-li-dao",
+      "char": "利",
+      "tabooForm": "",
+      "ids": "⿰禾刀",
+      "witnessImg": "/taboo/ngo-1997-vietnam-le-li-dao.webp",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "刂",
+          "to": "刀"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》「假使有人手執利刀」句，「利」作⿰禾刀。"
+    },
+    {
+      "id": "vietnam-le-li-luc",
+      "char": "利",
+      "tabooForm": "",
+      "ids": "⿰禾力",
+      "witnessImg": "/taboo/ngo-1997-vietnam-le-li-luc.webp",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "刂",
+          "to": "力"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》喃譯，「刀」筆畫出頭成「力」，「利」作⿰禾力。"
+    },
+    {
+      "id": "vietnam-le-tran",
+      "char": "陳",
+      "tabooForm": "程",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 57引《大越史記全書》：紹平二年（1435）頒國諱，「陳」改作「程」。"
+    },
+    {
+      "id": "vietnam-tran-nguyet",
+      "char": "月",
+      "tabooForm": "",
+      "ids": "⿵⺆一",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳英宗母系李氏月",
+      "rulerEn": "Lý Thị Nguyệt (maternal kin of Emperor Trần Anh Tông)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "一",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 48引《三寶田碑》（1327）：「月」字內部只留一橫。"
+    },
+    {
+      "id": "vietnam-tran-nam",
+      "char": "南",
+      "tabooForm": "",
+      "ids": "㇯南丨",
+      "witnessImg": "/taboo/ngo-1997-vietnam-tran-nam.webp",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳英宗母系名南者（其人未詳）",
+      "rulerEn": "Maternal kin of Emperor Trần Anh Tông named Nam (unidentified)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "丨",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 52引白鶴通聖觀鐘銘「同流附舶，乘興入南」，「南」字內部缺短豎。"
+    },
+    {
       "id": "vietnam-shi",
       "char": "時",
       "tabooForm": "",
@@ -2773,7 +2876,7 @@
     {
       "id": "vietnam-shi-sub",
       "char": "時",
-      "tabooForm": "",
+      "tabooForm": "辰",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
@@ -2781,7 +2884,7 @@
       "omissionZh": "見於官書與科舉試卷",
       "omissionEn": "In official books and examination papers",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱；p. 171引「紹治辰仍用明命年間試法」，「時」改作「辰」。"
     },
     {
       "id": "vietnam-nguyen-zhong",
