@@ -72,6 +72,20 @@ export const curatedRoles = [
   ['姡','女','𠯑',CURATED,'⿰女舌','cmn','huá'],
   ['鴰','鳥','𠯑',CURATED,'⿰舌鳥','cmn','guā'],
   ['鸹','鸟','𠯑',CURATED,'⿰舌鸟','cmn','guā'],
+  ['爾','㸚','尒',CURATED,'⿻丅⿱八⿵冂㸚','cmn','ěr'],
+  ['軋','車','乙',CURATED,'⿰車乚','cmn','yà'],
+  ['轧','车','乙',CURATED,'⿰车乚','cmn','yà'],
+  // Simplified forms of 邇, 禰, 璽 and 獮, filed with them.
+  ['迩','辶','爾',CURATED,'⿺辶尔','cmn','ěr'],
+  ['祢','礻','爾',CURATED,'⿰礻尔','cmn','mí'],
+  ['玺','玉','爾',CURATED,'⿱尔玉','cmn','xǐ'],
+  ['狝','犭','爾',CURATED,'⿰犭尔','cmn','xiǎn'],
+  // Forms in which 尔 stands for 㐱 and 龹 for 朕 or 養, outside the 尒 and 𢍏 series.
+  ['珎','𤣩','㐱',CURATED,'⿰𤣩尔','cmn','zhēn'],
+  ['䟢','𧾷','㐱',CURATED,'⿰𧾷尔','cmn','chén'],
+  ['𥅘','目','㐱',CURATED,'⿰目尔','cmn','zhěn'],
+  ['誊','言','朕',CURATED,'⿱龹言','cmn','téng'],
+  ['鲞','鱼','養',CURATED,'⿱龹鱼','cmn','xiǎng'],
 ]
 
 const byChar = new Map(curatedRoles.map(row => [row[0], row]))
