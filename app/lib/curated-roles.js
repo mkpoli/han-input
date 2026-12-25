@@ -22,6 +22,10 @@ export const curatedRoles = [
   ['𫛢','鸟','寧',CURATED,'⿰宁鸟','cmn','níng'],
   ['𬬾','钅','寧',CURATED,'⿰钅宁','cmn','níng'],
   ['𰣩','疒','寧',CURATED,'⿸疒宁','cmn','níng'],
+  // Written forms of 蘆 and 驢 in which 户 abbreviates 盧, outside the 戶 (hù) series.
+  ['芦','艹','盧',CURATED,'⿱艹户','cmn','lú'],
+  ['驴','马','盧',CURATED,'⿰马户','cmn','lǘ'],
+  ['馿','馬','盧',CURATED,'⿰馬户','cmn','lǘ'],
   ['𢄂','市','助',CURATED,'⿱助市','vi','chợ'],
   ['𦝄','月','夌',CURATED,'⿰月夌','vi','giăng lưng trăng'],
   ['𨦥','釒','池',CURATED,'⿰釒池','vi','chì'],

@@ -251,7 +251,17 @@ export function witnessIds(entry) {
 }
 
 /**
- * Group entries by encoded taboo form to surface many-to-many reuse across dynasties/rulers.
+ * Return what identifies an entry's glyphs: its encoded forms, or its IDS when no form is encoded.
+ * @param {TabooEntry} entry
+ * @returns {string[]}
+ */
+const glyphKeys = entry => {
+  const forms = allTabooForms(entry)
+  return forms.length || !entry.ids ? forms : [entry.ids]
+}
+
+/**
+ * Group entries by taboo form (encoded, or by IDS when unencoded) to surface many-to-many reuse across dynasties/rulers.
  * @param {readonly TabooEntry[]} entries
  * @returns {Map<string, TabooEntry[]>}
  */
@@ -259,7 +269,7 @@ export function entriesByTabooForm(entries) {
   /** @type {Map<string, TabooEntry[]>} */
   const map = new Map()
   for (const entry of entries) {
-    for (const form of allTabooForms(entry)) {
+    for (const form of glyphKeys(entry)) {
       const list = map.get(form)
       if (list) list.push(entry)
       else map.set(form, [entry])
@@ -269,7 +279,7 @@ export function entriesByTabooForm(entries) {
 }
 
 /**
- * Return other entries that share at least one encoded taboo form with `entry`.
+ * Return other entries that share at least one taboo form with `entry`.
  * @param {TabooEntry} entry
  * @param {ReadonlyMap<string, TabooEntry[]>} byForm
  * @returns {TabooEntry[]}
@@ -278,7 +288,7 @@ export function sharedFormPeers(entry, byForm) {
   /** @type {TabooEntry[]} */
   const peers = []
   const seen = new Set([entry.id])
-  for (const form of allTabooForms(entry)) {
+  for (const form of glyphKeys(entry)) {
     for (const other of byForm.get(form) ?? []) {
       if (!seen.has(other.id)) {
         seen.add(other.id)
