@@ -157,9 +157,13 @@
           <div class="metadata ui-hint">
             {#if bucket.tradition}<strong class="tradition">{traditionLabel(bucket.tradition)} <span class="ui-count">{bucket.members.size}</span></strong>{/if}
             {#if bucket.tradition && bucket.hasReading}
-              {#each readingSources?.(bucket.tradition) ?? [] as source (source.id)}
-                <a href={link('m',{method:source.id})} title={source.full}>{source.title}</a>
-              {/each}
+              {@const listed = [...bucket.members.values()].map(m => m.entry)}
+              {#if listed.some(e => !('allIds' in e) || e.mappedChar)}
+                {#each readingSources?.(bucket.tradition) ?? [] as source (source.id)}
+                  <a href={link('m',{method:source.id})} title={source.full}>{source.title}</a>
+                {/each}
+              {/if}
+              {#if readingSources && listed.some(e => 'allIds' in e)}<a href="https://rare.glyphatlas.org/">{t('rcc.name')}</a>{/if}
             {/if}
             {#if !bucket.hasReading}
               {t('roles.unread')}
