@@ -6,7 +6,7 @@
   import { link, route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
   import { formatQieyun } from '../lib/qieyun.js'
-  import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
+  import { readingIpa } from '../lib/tay-ipa.js'
   import { DEFAULT_NOM_IPA_VARIETY, NOM_IPA_VARIETIES, nomReadingIpas } from '../../src/vietnamese-ipa.js'
   import { followRules, hierarchyRules, mergeRules, quickUnlinkHierarchy } from '../lib/merge-rules.svelte.js'
   import { isHan } from '../../src/fold.js'
@@ -46,7 +46,7 @@
           unique.push(active)
         }
       } else {
-        const ipa = traditionReadingIpa(tradition, reading)
+        const ipa = readingIpa(tradition, reading)
         pairs.push({ reading, ipa })
         if (ipa && !seen.has(ipa)) {
           seen.add(ipa)

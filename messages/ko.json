@@ -1137,7 +1137,7 @@
   "qieyun.tupa": "切韻拼音",
   "qieyun.baxter": "白一平 轉寫",
   "qieyun.sourceNote": "《廣韻》 音韻地位·反切 및 切韻 轉寫는 tshet-uinh-data와 tshet-uinh-examples(TshetUinh.js)를 따릅니다.",
-  "series.ipaNote": "壯字와 布依文 國際音聲記號는 1982年 標準 壯文(武鳴音)과 1985年 標準 布依文(望謨音) 正字法 規則에 따라 轉寫하며, 非正規 方言 表記와 漢語 借用語 韻母는 省略합니다.",
+  "series.ipaNote": "壯字와 布依文 國際音聲記號는 1982年 標準 壯文(武鳴音)과 1985年 標準 布依文(望謨音) 正字法 規則에 따라 轉寫하며, 非正規 方言 表記와 漢語 借用語 韻母는 省略합니다. 따이어는 1961年 따이·눙 文字 規則을 따르며, hỏi 符號는 두 聲調를 나타내므로 둘 다 적습니다.",
   "nomIpa.label": "쯔놈 IPA",
   "nomIpa.off": "숨김",
   "nomIpa.hanoi": "北部音(하노이)",
