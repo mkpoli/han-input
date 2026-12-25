@@ -2,9 +2,12 @@
   import rawData from '../../data/music.json' with { type: 'json' }
   import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
   import PitchTables from '../ui/PitchTables.svelte'
+  import Wiki from '../ui/Wiki.svelte'
+  import Citation from '../ui/Citation.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import TuningTable from '../ui/TuningTable.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
+  import { pageRoom } from '../lib/wiki.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { choose, showMusic, ui } from '../lib/ui.svelte.js'
   import {
@@ -17,6 +20,7 @@
     MUSIC_SYSTEM_ALIASES,
     systemsOf,
     withJianziLetters,
+    withMusicRevisions,
   } from '../../src/music.js'
 
   const dataset = withJianziLetters(
@@ -28,7 +32,9 @@
   let drawings = $state.raw(null)
   import('../lib/music-glyphs.json').then(file => { drawings = file.default }, () => { drawings = {} })
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
-  const systemCounts = countBySystem(dataset.entries)
+  const room = pageRoom()
+  const entries = $derived(withMusicRevisions(dataset.entries, room.heads))
+  const systemCounts = $derived(countBySystem(entries))
 
   /** @typedef {'all' | import('../../src/music.js').MusicGroup} TabId */
   const TABS = /** @type {readonly TabId[]} */ (['all', ...MUSIC_GROUPS])
@@ -54,11 +60,11 @@
     MUSIC_SUBSYSTEMS[/** @type {import('../../src/music.js').MusicSystem} */ (activeSystem)] ?? [],
   )
   const subsystemCounts = $derived(
-    countBySubsystem(dataset.entries, /** @type {import('../../src/music.js').MusicSystem} */ (activeSystem)),
+    activeSystem === 'all' ? new Map() : countBySubsystem(entries, /** @type {import('../../src/music.js').MusicSystem} */ (activeSystem)),
   )
 
   const filtered = $derived(
-    filterMusicEntries(dataset.entries, {
+    filterMusicEntries(entries, {
       system: activeSystem,
       subsystem: activeSubsystem,
       query,
@@ -116,7 +122,8 @@
   <header class="page-head">
     <div class="title-row">
       <h1>{t('music.title')}</h1>
-      <span class="ui-count count-pill">{filtered.length} / {dataset.entries.length}</span>
+      <Wiki />
+      <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
     </div>
     <p class="intro">{t('music.intro')}</p>
 
@@ -127,7 +134,7 @@
       {.../** @type {any} */ ({ focusgroup: 'tablist nomemory' })}
     >
       {#each TABS as tab, index (tab)}
-        {@const count = tab === 'all' ? dataset.entries.length : countOf(tab)}
+        {@const count = tab === 'all' ? entries.length : countOf(tab)}
         <button
           bind:this={tabRefs[tab]}
           type="button"
@@ -314,6 +321,7 @@
               </td>
               <td class="role-cell" class:blank={!role} lang={useZhRole ? 'zh-Hant' : 'en'}>{role}</td>
               <td class="source-cell">
+                {#if entry.citation}<span class="src-link"><Citation source={entry.citation} /></span>{/if}
                 {#each [entry.sourceId, ...(entry.refs ?? [])] as id (id)}
                   {@const src = sourcesById.get(id)}
                   {#if src?.url}
