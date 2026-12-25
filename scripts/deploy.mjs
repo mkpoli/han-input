@@ -57,6 +57,14 @@ export function optionsOf(args) {
 }
 
 /**
+ * Whether `wrangler d1 migrations list` reported nothing to apply. Any other wording counts as pending.
+ * @param {string} listing
+ */
+export function noMigrations(listing) {
+  return /^\W*No migrations to apply!?\s*$/m.test(listing)
+}
+
+/**
  * CI's verdict on a commit from its GitHub check runs: `success`, `failure`, `pending`, or
  * `missing` when the workflow has not reported yet.
  * Only runs from GitHub Actions count, so another app's check of the same name cannot stand in.
@@ -404,8 +412,12 @@ if (import.meta.main) {
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
-  // The schema goes first, so the new worker never meets a table it does not know.
-  run('bunx', [WRANGLER, 'd1', 'migrations', dry ? 'list' : 'apply', 'DB', '--remote'])
+  // The schema goes first, so the new worker never meets a table it does not know. Listing only reads,
+  // so a deploy without migrations sends the database no write command.
+  const listed = spawnSync('bunx', [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote'], { cwd: ROOT, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] })
+  process.stdout.write(listed.stdout ?? '')
+  if (listed.status !== 0) { console.error('\ndeploy stopped: the database migrations could not be listed'); process.exit(1) }
+  if (!dry && !noMigrations(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
   run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 

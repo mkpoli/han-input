@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, noMigrations, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -172,4 +172,10 @@ test('keeps the recently used data builds and the staging of running deploys', (
   } finally {
     rmSync(cache, { recursive: true, force: true })
   }
+})
+
+test('sends no migration command when wrangler lists nothing to apply', () => {
+  expect(noMigrations('\nResource location: remote \n\n✅ No migrations to apply!\n')).toBe(true)
+  expect(noMigrations('Migrations to be applied:\n┌──────────────────┐\n│ 0009_example.sql │\n└──────────────────┘\n')).toBe(false)
+  expect(noMigrations('')).toBe(false)
 })
