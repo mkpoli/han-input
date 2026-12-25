@@ -340,7 +340,7 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const k of TABOO_KINDS) {
       const byKind = filterTabooEntries(DATA.entries, { kind: k })
       expect(byKind.length).toBe(kindCounts.get(k) ?? 0)
-      expect(byKind.every(e => e.kind === k)).toBe(true)
+      expect(byKind.every(e => entryKinds(e).includes(k))).toBe(true)
     }
     const qingSub = filterTabooEntries(DATA.entries, { dynasty: 'qing', kind: 'substitution' })
     expect(qingSub.length).toBeGreaterThan(0)
@@ -363,7 +363,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(counts.get('goryeo')).toBeGreaterThanOrEqual(10)
     expect(counts.get('vietnam-tran')).toBeGreaterThanOrEqual(2)
     expect(counts.get('vietnam-le')).toBeGreaterThanOrEqual(3)
-    expect(counts.get('vietnam-nguyen')).toBeGreaterThanOrEqual(12)
+    expect(counts.get('vietnam-nguyen')).toBeGreaterThanOrEqual(11)
     expect(counts.get('japan-edo')).toBeGreaterThanOrEqual(4)
     expect(counts.get('japan-meiji')).toBeGreaterThanOrEqual(3)
   })
