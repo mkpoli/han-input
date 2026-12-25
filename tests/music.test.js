@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import rawData from '../data/music.json' with { type: 'json' }
 import glyphPaths from '../app/lib/music-glyphs.json' with { type: 'json' }
 import letters from '../data/music-jianzi.json' with { type: 'json' }
+import { content } from '../worker/wiki.js'
 import {
   MUSIC_SUBSYSTEMS,
   MUSIC_SYSTEMS,
@@ -10,7 +11,9 @@ import {
   countBySubsystem,
   countBySystem,
   filterMusicEntries,
+  musicEntryOf,
   withJianziLetters,
+  withMusicRevisions,
 } from '../src/music.js'
 
 const dataset = withJianziLetters(
@@ -184,5 +187,70 @@ describe('music notation dataset', () => {
 
     const byExtJ = filterMusicEntries(dataset.entries, { system: 'wuyin', query: 'U+32410' })
     expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
+  })
+})
+
+describe('music entries kept on the wiki', () => {
+  const sourceIds = new Set(dataset.sources.map(source => source.id))
+  /** @type {import('../src/wiki.js').Music} */
+  const record = { kind: 'music', system: 'lulu', subsystem: 'twelve-lulu', ids: '⿰彳夾', reading: 'jiá', pitch: '夾鐘',
+    roleZh: '瑟譜', roleEn: '', source: '《某書》頁3' }
+  /** @param {string} id @param {string} action @param {any} data */
+  const head = (id, action, data) => /** @type {any} */ ({ id, rev: 1, base: 0, action, data })
+
+  test('every shipped entry can be stored as a record and reads back the same', () => {
+    const labels = new Map(dataset.sources.map(source => [source.id, source.label]))
+    for (const entry of dataset.entries) {
+      const { id, ...fields } = entry
+      const saved = content('page:/music', `music-${id}`, /** @type {any} */ ({ ...fields, kind: 'music', source: labels.get(entry.sourceId) }))
+      expect(saved, `refused ${id}`).not.toBeNull()
+      expect(musicEntryOf(id, /** @type {any} */ (saved), sourceIds)).toEqual(entry)
+    }
+  })
+
+  test('refuses records the page could not show', () => {
+    expect(content('page:/music', 'music-x', record)).toEqual(record)
+    expect(content('page:/taboo', 'music-x', record)).toBeNull()
+    for (const wrong of [{ system: 'flute' }, { system: 'constructor' }, { subsystem: 'core' }, { ids: undefined }, { ids: '彳夾' }, { char: '夾鐘' },
+      { pitch: ' ' }, { source: '' }, { refs: 'n4967' }, { sourceId: '../x' }, { variants: ['a b'] }, { roleZh: undefined }]) {
+      expect(content('page:/music', 'music-x', /** @type {any} */ ({ ...record, ...wrong })), JSON.stringify(wrong)).toBeNull()
+    }
+  })
+
+  test('refuses half a surrogate pair and takes whole ones', () => {
+    for (const edit of [{ ids: '⿰木\ud800' }, { char: '\ud800' }, { char: '橫', ids: '⿰木\udc00' }, { source: '\ud800' }, { variants: ['\ud800', '\udc00'] }]) {
+      expect(content('page:/music', 'music-x', { ...record, ...edit })).toBeNull()
+    }
+    expect(content('page:/music', 'music-x', { ...record, char: '𮲬', ids: '⿰木太' })).toMatchObject({ char: '𮲬' })
+  })
+
+  test('takes one system by name and source ids alone as references', () => {
+    expect(content('page:/music', 'music-x', { ...record, system: [record.system] })).toBeNull()
+    expect(content('page:/music', 'music-x', { ...record, refs: ['../x'] })).toBeNull()
+  })
+
+  test('shows the citation of a record whose source is not listed', () => {
+    const saved = /** @type {any} */ (content('page:/music', 'music-x', { ...record, sourceId: 'gone', source: '《某書》頁3' }))
+    expect(musicEntryOf('x', saved, new Set(['n4967']))).toMatchObject({ sourceId: '', citation: '《某書》頁3' })
+  })
+
+  test('stores each source, variant and component once', () => {
+    const saved = content('page:/music', 'music-x', { ...record, sourceId: 'n4967', refs: ['n4967', 'wang2019', 'wang2019'], variants: ['仩', '仩'], components: ['南', '南'] })
+    expect(saved).toMatchObject({ refs: ['wang2019'], variants: ['仩'], components: ['南'] })
+    expect(content('page:/music', 'music-x', { ...record, sourceId: 'n4967', refs: ['n4967'] })).not.toHaveProperty('refs')
+  })
+
+  test('lays edits over the shipped entries, in their place', () => {
+    const first = dataset.entries[0]
+    const last = dataset.entries.findLastIndex(entry => entry.subsystem === 'twelve-lulu')
+    const shown = withMusicRevisions(dataset, [
+      head(`music-${first.id}`, 'publish', { ...record, pitch: '改' }), head('music-se-jia', 'publish', record),
+      head('music-other', 'suggest', record), head(`music-${dataset.entries[1].id}`, 'remove', record), head('post-1', 'publish', { kind: 'post' }),
+    ])
+    expect(shown.length).toBe(dataset.entries.length + 1)
+    expect(shown[0]).toMatchObject({ id: first.id, pitch: '改', sourceId: '', citation: '《某書》頁3' })
+    expect(shown[1]).toEqual(dataset.entries[1])
+    expect(shown[last + 1].id).toBe('se-jia')
+    expect(filterMusicEntries(shown, { query: '某書' }).length).toBe(2)
   })
 })
