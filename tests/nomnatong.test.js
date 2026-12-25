@@ -35,6 +35,7 @@ describe('the Nom Na Tong scheme', () => {
   test('describes an unencoded slot, and writes the IDS when asked', () => {
     expect(ids['\u{F0004}']).toBe('⿺冘下')
     expect(ids['\u{F061A}']).toBe('〾𩈘')
+    expect(ids['\u{F04F6}']).toBe('⿱艹⿵冂⿲纟丨虫') // 5.19 notes, after the chart
     expect(pua.convert('\u{F0004}', 'nomnatong', names)).toEqual({ text: '\u{F0004}', converted: 0, unmapped: 1, ambiguous: 0, conflicts: [] })
     expect(pua.convert('\u{F1634}\u{F0004}\u{F0761}', 'nomnatong', names, { writeIds: true }))
       .toEqual({ text: '\u{31357}⿺冘下\u{F0761}', converted: 1, unmapped: 1, ambiguous: 0, described: 1, conflicts: [] })

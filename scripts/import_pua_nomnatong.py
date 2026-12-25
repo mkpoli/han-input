@@ -5,7 +5,8 @@
 # The Nom Na Tong font's plane 15 private-use slots, named from what is published about them:
 #   - Unicode characters: Unihan's kIRG_VSource (a VN- code is the font's code point), the Nôm
 #     Foundation's 5.01 table, its release notes, and the road map it posted in issue 57;
-#   - IDS: the chart of IRG Working Set 2024, then the release notes; a variant the road map assigns to a
+#   - IDS: the release notes since 5.16, whose changes the font keeps, then the chart of IRG Working Set
+#     2024, then the older notes; a variant the road map assigns to a
 #     variation sequence, and that neither describes, is written 〾 and its base character.
 # A slot none of them maps, whose outline in the font is the same as an encoded character's, is mapped to
 # that character and listed under `derived`.
@@ -92,7 +93,7 @@ CODE = r'(?:U\+|V-|VN-)?'
 
 def release_notes():
     """The code moves and the IDS the release notes give, the newest note standing."""
-    moves, ids = {}, {}
+    moves, ids, recent = {}, {}, {}
     for name in (name for name in PINNED if 'otes_' in name):
         for line in notes_text(name).splitlines():
             pairs = [
@@ -113,9 +114,11 @@ def release_notes():
                 described = leading_ids(changed[1] if changed else cell)
                 if described:
                     ids[int(row[1], 16)] = described
+                    if tuple(map(int, re.search(r'(\d)\.(\d+)', name).groups())) >= (5, 16):
+                        recent[int(row[1], 16)] = described
     # 5.17 sets this one out over two lines.
     moves[0xF007E] = '\U00020C99'
-    return moves, ids
+    return moves, ids, recent
 
 
 def road_map():
@@ -134,6 +137,7 @@ def road_map():
                 moves[point] = ''.join(map(chr, target))
             elif section.startswith(('IVS', 'Future IVS')):
                 variants[point] = chr(target[0])
+    # U+F0423 is drawn ⿰木篻 since 5.18, and the reply calls it unified with U+23813, drawn ⿱竹標.
     # The reply the file is attached to, 2026-11-16, and the one of 2026-11-20 with its correction. U+2FB44
     # and U+2FB45 are planned components, so their two slots stay unmapped.
     moves |= {0xF0423: '\U00023813', 0xF040A: '\u6ED7', 0xF094E: '\U00031F00', 0xF0195: '\U00031020', 0xF0CC3: '\U00027FD2',
@@ -191,7 +195,7 @@ def font_slots():
 
 if __name__ == '__main__':
     slots, twins = font_slots()
-    moves, noted = release_notes()
+    moves, noted, recent = release_notes()
     planned, variants = road_map()
     irg, table = unihan(), conversion_table()
     chart = working_set()
@@ -206,7 +210,7 @@ if __name__ == '__main__':
     mappings = published | derived
     ids = {}
     for point in sorted((slots | noted.keys() | chart.keys() | variants.keys()) - mappings.keys()):
-        ids[point] = chart.get(point) or noted.get(point) or ''
+        ids[point] = recent.get(point) or chart.get(point) or noted.get(point) or ''
     for point, base in variants.items():
         if point in ids and not ids[point]:
             shape = base if not private(ord(base)) else mappings.get(ord(base)) or ids.get(ord(base), '')
