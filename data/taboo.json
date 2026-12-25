@@ -2246,10 +2246,10 @@
         }
       ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 386–387：引嘉慶二十五年八月初十日上諭「下一字將『心』字改寫一畫一撇」；據圖表9.3，此形已見於乾隆《三希堂法帖》，乾隆五十四年《安縣志》十五個「寧」字全作此形。",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 386–389：引嘉慶二十五年八月初十日上諭「下一字將『心』字改寫一畫一撇」；據圖表9.3，《三希堂法帖》所收黃庭堅〈伏承帖〉、曾肇〈奉別帖〉已見此形，乾隆五十四年《安縣志》十五個「寧」字全作此形。",
       "evidence": "secondary",
-      "omissionZh": "嘉慶二十五年上諭定用；此形乾隆年間已見",
-      "omissionEn": "Prescribed by an edict of 1820; the form is already found in the Qianlong period"
+      "omissionZh": "嘉慶二十五年上諭定用；此形北宋書跡已見",
+      "omissionEn": "Prescribed by an edict of 1820; the form is already found in Northern Song calligraphy"
     },
     {
       "id": "qing-ning-omit-ding",
@@ -2486,7 +2486,7 @@
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338（改換聲旁「享」作「亯」為「湻」）。黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 424–425：引咸豐十一年七月十八日上諭「凡臣工奏章內遇有此字，著用『湻』字改避」；據圖表10.5，崇禎間刊本《新刻瑞樟軒訂正字韻合璧》已收「湻」字。",
       "omissionZh": "咸豐十一年上諭定用；「湻」為舊有異體，明末字書已收",
-      "omissionEn": "Prescribed by an edict of 1861; 湻 is an older variant, already in late Ming dictionaries"
+      "omissionEn": "Prescribed by an edict of 1861; 湻 is an older variant, already in a late Ming dictionary"
     },
     {
       "id": "qing-tian",
