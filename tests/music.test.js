@@ -191,6 +191,7 @@ describe('music notation dataset', () => {
 })
 
 describe('music entries kept on the wiki', () => {
+  const sourceIds = new Set(dataset.sources.map(source => source.id))
   /** @type {import('../src/wiki.js').Music} */
   const record = { kind: 'music', system: 'lulu', subsystem: 'twelve-lulu', ids: '⿰彳夾', reading: 'jiá', pitch: '夾鐘',
     roleZh: '瑟譜', roleEn: '', source: '《某書》頁3' }
@@ -203,7 +204,7 @@ describe('music entries kept on the wiki', () => {
       const { id, ...fields } = entry
       const saved = content('page:/music', `music-${id}`, /** @type {any} */ ({ ...fields, kind: 'music', source: labels.get(entry.sourceId) }))
       expect(saved, `refused ${id}`).not.toBeNull()
-      expect(musicEntryOf(id, /** @type {any} */ (saved))).toEqual(entry)
+      expect(musicEntryOf(id, /** @type {any} */ (saved), sourceIds)).toEqual(entry)
     }
   })
 
@@ -216,6 +217,16 @@ describe('music entries kept on the wiki', () => {
     }
   })
 
+  test('takes one system by name and source ids alone as references', () => {
+    expect(content('page:/music', 'music-x', { ...record, system: [record.system] })).toBeNull()
+    expect(content('page:/music', 'music-x', { ...record, refs: ['../x'] })).toBeNull()
+  })
+
+  test('shows the citation of a record whose source is not listed', () => {
+    const saved = /** @type {any} */ (content('page:/music', 'music-x', { ...record, sourceId: 'gone', source: '《某書》頁3' }))
+    expect(musicEntryOf('x', saved, new Set(['n4967']))).toMatchObject({ sourceId: '', citation: '《某書》頁3' })
+  })
+
   test('stores each source, variant and component once', () => {
     const saved = content('page:/music', 'music-x', { ...record, sourceId: 'n4967', refs: ['n4967', 'wang2019', 'wang2019'], variants: ['仩', '仩'], components: ['南', '南'] })
     expect(saved).toMatchObject({ refs: ['wang2019'], variants: ['仩'], components: ['南'] })
@@ -225,7 +236,7 @@ describe('music entries kept on the wiki', () => {
   test('lays edits over the shipped entries, in their place', () => {
     const first = dataset.entries[0]
     const last = dataset.entries.findLastIndex(entry => entry.subsystem === 'twelve-lulu')
-    const shown = withMusicRevisions(dataset.entries, [
+    const shown = withMusicRevisions(dataset, [
       head(`music-${first.id}`, 'publish', { ...record, pitch: '改' }), head('music-se-jia', 'publish', record),
       head('music-other', 'suggest', record), head(`music-${dataset.entries[1].id}`, 'remove', record), head('post-1', 'publish', { kind: 'post' }),
     ])

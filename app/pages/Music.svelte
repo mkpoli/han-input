@@ -29,7 +29,7 @@
   import('../lib/music-glyphs.json').then(file => { drawings = file.default }, () => { drawings = {} })
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const room = pageRoom()
-  const entries = $derived(withMusicRevisions(dataset.entries, room.heads))
+  const entries = $derived(withMusicRevisions(dataset, room.heads))
   const systemCounts = $derived(countBySystem(entries))
 
   /** @typedef {'all' | import('../../src/music.js').MusicSystem} TabId */

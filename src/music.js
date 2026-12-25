@@ -144,25 +144,27 @@ export const drawnSequences = entries =>
   [...new Set(entries.flatMap(entry => (!entry.char && entry.ids ? [entry.ids] : [])))]
 
 /**
- * An entry as a wiki record describes it. A record names either a listed source or a citation of its own.
- * @param {string} id @param {import('./wiki.js').Music} data @returns {MusicEntry}
+ * An entry as a wiki record describes it. A record names either a listed source or a citation of its own, and
+ * keeps its citation when the page no longer lists its source.
+ * @param {string} id @param {import('./wiki.js').Music} data @param {ReadonlySet<string>} sourceIds @returns {MusicEntry}
  */
-export function musicEntryOf(id, data) {
+export function musicEntryOf(id, data, sourceIds) {
   const { kind: _, source, sourceId = '', ...fields } = data
-  return { ...fields, id, sourceId, ...(sourceId ? {} : { citation: source }) }
+  return sourceIds.has(sourceId) ? { ...fields, id, sourceId } : { ...fields, id, sourceId: '', citation: source }
 }
 
 /**
  * The entries with the wiki's current records laid over them. An edited entry keeps its place and an added one
  * follows its group. A removed record shows the shipped entry again.
- * @param {readonly MusicEntry[]} entries @param {readonly import('./wiki.js').Revision[]} heads @returns {MusicEntry[]}
+ * @param {MusicDataset} dataset @param {readonly import('./wiki.js').Revision[]} heads @returns {MusicEntry[]}
  */
-export function withMusicRevisions(entries, heads) {
+export function withMusicRevisions({ entries, sources }, heads) {
+  const sourceIds = new Set(sources.map(source => source.id))
   /** @type {Map<string, MusicEntry>} */
   const edits = new Map()
   for (const { id, action, data } of heads) {
     if (!id.startsWith('music-') || action === 'suggest' || action === 'remove' || data?.kind !== 'music') continue
-    edits.set(id.slice(6), musicEntryOf(id.slice(6), data))
+    edits.set(id.slice(6), musicEntryOf(id.slice(6), data, sourceIds))
   }
   if (!edits.size) return [...entries]
   const shown = entries.map(entry => edits.get(entry.id) ?? entry)
