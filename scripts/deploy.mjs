@@ -12,7 +12,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -265,6 +265,23 @@ export function copySealCuts(cacheDir, dataDir) {
 }
 
 /**
+ * Copies the data files every visit reads (`data/*` and `data/variants-meta/*`) into the built site. Cloudflare
+ * answers a file of the site itself without running the worker, which is billed for each request; the
+ * shards stay in R2, since there are too many of them for the site's file limit.
+ * @param {string} dataDir @param {string} distData @returns {string[]} the paths copied
+ */
+export function copySharedData(dataDir, distData) {
+  const files = ['', 'variants-meta'].flatMap(dir => !existsSync(join(dataDir, dir)) ? [] : readdirSync(join(dataDir, dir), { withFileTypes: true })
+    .filter(entry => entry.isFile() && !entry.name.startsWith('.'))
+    .map(entry => join(dir, entry.name)))
+  for (const file of files) {
+    mkdirSync(dirname(join(distData, file)), { recursive: true })
+    cpSync(join(dataDir, file), join(distData, file))
+  }
+  return files
+}
+
+/**
  * What is wrong with a staged `/data` directory for R2, or null when methods, varieties,
  * dictionary shards, and Small Seal cuts are all present.
  * @param {string} dataDir
@@ -358,7 +375,6 @@ if (import.meta.main) {
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
   const syncedFile = join(CACHE, '.r2-synced-digest')
-  const lastSynced = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim() : ''
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -371,6 +387,8 @@ if (import.meta.main) {
     writeFileSync(join(staging, '.complete'), `${digest}\n`)
     rmSync(cachedData, { recursive: true, force: true })
     renameSync(staging, cachedData)
+    // A rebuild may differ under the same digest, so the shards go up again with the shared files made beside them.
+    rmSync(syncedFile, { force: true })
     rmSync(DATA, { recursive: true, force: true })
   } else {
     // The mark's time is when the build was last used, which decides what stays in the cache.
@@ -380,6 +398,22 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
+  run('bun', ['run', 'build'])
+  const distData = join(ROOT, 'dist', 'data')
+  mkdirSync(distData, { recursive: true })
+  console.log(`\n${copySharedData(cachedData, distData).length} shared data files go with the site`)
+  writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
+  const broken = distProblem(join(ROOT, 'dist'), head)
+  if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
+  // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
+  const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
+  console.log(`\n$ bunx ${listing.join(' ')}`)
+  const listed = spawnSync('bunx', listing, { cwd: ROOT, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] })
+  process.stdout.write(listed.stdout ?? '')
+  if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
+  if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
+  // The shards go up once everything else is ready: the site's shared files number the shards' rows, so the two must change together.
+  const lastSynced = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim() : ''
   if (syncData || rebuildData || lastSynced !== r2Digest) {
     const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
     rmSync(r2Stage, { recursive: true, force: true })
@@ -402,20 +436,6 @@ if (import.meta.main) {
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
   }
-
-  run('bun', ['run', 'build'])
-  const distData = join(ROOT, 'dist', 'data')
-  mkdirSync(distData, { recursive: true })
-  writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
-  const broken = distProblem(join(ROOT, 'dist'), head)
-  if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
-  // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
-  const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
-  console.log(`\n$ bunx ${listing.join(' ')}`)
-  const listed = spawnSync('bunx', listing, { cwd: ROOT, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] })
-  process.stdout.write(listed.stdout ?? '')
-  if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
-  if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
   run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
