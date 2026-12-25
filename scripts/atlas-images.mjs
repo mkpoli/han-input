@@ -1,7 +1,7 @@
 // The Glyph Atlas images this site shows from their addresses there, handed over with every release.
 // Glyph Atlas reads the list before it removes an image (`scripts/atlas3/outside_uses.py` there):
 //   /data/build.json                 {"commit": …, "atlas_images": {"path": …, "sha256": …, "count": …, "since": …}}
-//   /data/atlas-images-<hash>.txt.gz one 64-digit image key a line
+//   /data/atlas-images-<hash>-<since>.txt.gz  one 64-digit image key a line
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,7 +11,10 @@ import { parseRawCuts } from '../src/dictionary-trace.js'
 // `since` is when this list replaced another. Cached pages of the release before show its images for up
 // to 25 hours more (`cache-control` of `/data/*` in `worker/index.js`), so an image may go only after that.
 
-/** @typedef {{ path: string, sha256: string, count: number }} AtlasImages */
+// The file name carries the time too: a list once withdrawn never returns under its old name, so no older
+// mark becomes valid again.
+
+/** @typedef {{ path: string, sha256: string, count: number, since: string }} AtlasImages */
 
 const ADDRESS = /\/atlas\/media\/([0-9a-f]{64})\.webp/g
 const TEXT = /\.(?:html|js|mjs|css|json|tsv|txt|svg|xml|webmanifest)(?:\.gz)?$/
@@ -62,16 +65,14 @@ export function atlasImageKeys(roots) {
 }
 
 /**
- * The list as it is served, and its entry in the release mark. The name carries the hash, so no
- * cache can answer with the list of another release.
+ * The list as it is served, with its hash and length.
  * @param {string[]} keys
- * @returns {{ body: Uint8Array, mark: AtlasImages }}
  */
 export function atlasImageList(keys) {
   if (!keys.length) throw new Error('the list of Glyph Atlas images is empty')
   const body = gzipSync(`${keys.join('\n')}\n`, { level: 9 })
   const sha256 = createHash('sha256').update(body).digest('hex')
-  return { body, mark: { path: `atlas-images-${sha256.slice(0, 16)}.txt.gz`, sha256, count: keys.length } }
+  return { body, sha256, count: keys.length }
 }
 
 /**
@@ -86,16 +87,20 @@ export function servedListProblem({ headers, bytes }, mark) {
 }
 
 /**
- * When the site began to show exactly this list: the time its live mark gives when the mark names the
- * same list and still serves it, and now otherwise. A deploy that stopped halfway has withdrawn the list
- * and may have shown other data, so the time starts anew.
- * @param {string} base the site's `/data/` address @param {AtlasImages} mark
+ * The entry of a list in the release mark. It is the live one unchanged when the live mark names the same
+ * list and still serves it; otherwise the list counts from now, under a new name. A deploy that stopped
+ * halfway has withdrawn the live list and may have shown other data, so the time starts anew after it.
+ * @param {string} base the site's `/data/` address @param {{ sha256: string, count: number }} list
  * @param {{ now?: Date, read?: typeof fetch }} [options]
+ * @returns {Promise<AtlasImages>}
  */
-export async function firstShown(base, mark, { now = new Date(), read = fetch } = {}) {
+export async function releaseMark(base, { sha256, count }, { now = new Date(), read = fetch } = {}) {
   const live = await read(`${base}build.json?${now.getTime()}`).then(response => response.ok ? response.json() : null).catch(() => null)
   const shown = live?.atlas_images
-  if (shown?.sha256 !== mark.sha256 || !(Date.parse(shown.since) <= now.getTime())) return now.toISOString()
-  const list = await read(`${base}${mark.path}`, { method: 'HEAD' }).catch(() => null)
-  return list?.ok ? shown.since : now.toISOString()
+  if (shown?.sha256 === sha256 && Date.parse(shown.since) <= now.getTime()) {
+    const served = await read(`${base}${shown.path}`, { method: 'HEAD' }).catch(() => null)
+    if (served?.ok) return { path: shown.path, sha256, count, since: shown.since }
+  }
+  const since = now.toISOString()
+  return { path: `atlas-images-${sha256.slice(0, 16)}-${since.replace(/\D/g, '')}.txt.gz`, sha256, count, since }
 }

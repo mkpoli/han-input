@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
-import { atlasImageKeys, atlasImageList, firstShown, servedListProblem } from '../scripts/atlas-images.mjs'
+import { atlasImageKeys, atlasImageList, releaseMark, servedListProblem } from '../scripts/atlas-images.mjs'
 
 const key = (/** @type {string} */ digit) => digit.repeat(64)
 
@@ -32,32 +32,49 @@ test('lists the images of dictionary cuts and every address written out, once an
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('names the list by the hash of the file served and refuses an empty one', () => {
-  const { body, mark } = atlasImageList([key('a'), key('b')])
-  expect(gunzipSync(body).toString()).toBe(`${key('a')}\n${key('b')}\n`)
-  expect(mark).toEqual({ path: `atlas-images-${mark.sha256.slice(0, 16)}.txt.gz`, sha256: createHash('sha256').update(body).digest('hex'), count: 2 })
-  expect(atlasImageList([key('a'), key('b')]).mark).toEqual(mark)
-  expect(atlasImageList([key('a')]).mark.path).not.toBe(mark.path)
+test('hashes the list as the file served and refuses an empty one', () => {
+  const list = atlasImageList([key('a'), key('b')])
+  expect(gunzipSync(list.body).toString()).toBe(`${key('a')}\n${key('b')}\n`)
+  expect(list.sha256).toBe(createHash('sha256').update(list.body).digest('hex'))
+  expect(list.count).toBe(2)
+  expect(atlasImageList([key('a'), key('b')]).sha256).toBe(list.sha256)
   expect(() => atlasImageList([])).toThrow('empty')
 })
 
 test('accepts the served list only as the raw file its mark names', () => {
-  const { body, mark } = atlasImageList([key('a')])
+  const { body, sha256, count } = atlasImageList([key('a')])
+  const mark = { path: 'atlas-images-0.txt.gz', sha256, count, since: '' }
   expect(servedListProblem({ headers: new Headers(), bytes: body }, mark)).toBe(null)
   expect(servedListProblem({ headers: new Headers({ 'content-encoding': 'gzip' }), bytes: body }, mark)).toContain('Content-Encoding gzip')
   expect(servedListProblem({ headers: new Headers(), bytes: gunzipSync(body) }, mark)).toContain('other contents')
 })
 
-test('keeps the time a list went live while the site still shows exactly that list', async () => {
-  const { mark } = atlasImageList([key('a')])
-  const now = new Date('2026-12-26T12:00:00Z'), since = '2026-12-20T08:00:00.000Z'
-  const shown = (/** @type {unknown} */ build, listStatus = 200) => firstShown('https://site/data/', mark, {
-    now, read: /** @type {any} */ (async (/** @type {string} */ url) => url.includes('build.json') ? Response.json(build) : new Response(null, { status: listStatus })),
-  })
-  expect(await shown({ commit: 'x', atlas_images: { ...mark, since } })).toBe(since)
-  // Another list, a mark without a list, or a list withdrawn by a deploy that stopped starts the time anew.
-  expect(await shown({ commit: 'x', atlas_images: { ...mark, sha256: 'other', since } })).toBe(now.toISOString())
-  expect(await shown({ commit: 'x' })).toBe(now.toISOString())
-  expect(await shown({ commit: 'x', atlas_images: { ...mark, since } }, 404)).toBe(now.toISOString())
-  expect(await firstShown('https://site/data/', mark, { now, read: /** @type {any} */ (async () => { throw new Error('offline') }) })).toBe(now.toISOString())
+test('keeps the mark of an unchanged list and never revives a withdrawn one', async () => {
+  const first = atlasImageList([key('a')]), second = atlasImageList([key('b')])
+  /** @type {{ mark: import('../scripts/atlas-images.mjs').AtlasImages | null, lists: Set<string> }} */
+  const site = { mark: null, lists: new Set() }
+  const read = /** @type {any} */ (async (/** @type {string} */ url) => url.includes('build.json')
+    ? Response.json({ commit: 'x', ...(site.mark ? { atlas_images: site.mark } : {}) })
+    : new Response(null, { status: site.lists.has(url.slice('https://site/data/'.length)) ? 200 : 404 }))
+  // One deploy: the new list replaces the old, and the mark follows unless the deploy stops before that.
+  const deploy = async (/** @type {typeof first} */ list, /** @type {string} */ time, stops = false) => {
+    const mark = await releaseMark('https://site/data/', list, { now: new Date(time), read })
+    site.lists = new Set([mark.path])
+    const oldMarkValid = !!site.mark && site.mark.path !== mark.path && site.lists.has(site.mark.path)
+    if (!stops) site.mark = mark
+    return { mark, oldMarkValid }
+  }
+  const { mark } = await deploy(first, '2026-12-01T00:00:00Z')
+  expect(mark).toEqual({ path: `atlas-images-${first.sha256.slice(0, 16)}-20261201000000000.txt.gz`, sha256: first.sha256, count: 1, since: '2026-12-01T00:00:00.000Z' })
+  expect((await deploy(first, '2026-12-02T00:00:00Z')).mark).toEqual(mark)
+  // Other data goes up halfway, then the first data returns, once stopping short as well.
+  await deploy(second, '2026-12-03T00:00:00Z', true)
+  for (const [time, stops] of /** @type {const} */ ([['2026-12-04T00:00:00Z', true], ['2026-12-05T00:00:00Z', false]])) {
+    const again = await deploy(first, time, stops)
+    expect(again.mark.since).toBe(new Date(time).toISOString())
+    expect(again.mark.path).not.toBe(mark.path)
+    expect(again.oldMarkValid).toBe(false)
+  }
+  const offline = /** @type {any} */ (async () => { throw new Error('offline') })
+  expect((await releaseMark('https://site/data/', first, { now: new Date('2026-12-06T00:00:00Z'), read: offline })).since).toBe('2026-12-06T00:00:00.000Z')
 })

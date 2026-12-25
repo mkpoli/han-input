@@ -14,7 +14,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { atlasImageKeys, atlasImageList, firstShown, servedListProblem } from './atlas-images.mjs'
+import { atlasImageKeys, atlasImageList, releaseMark, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -394,8 +394,8 @@ if (import.meta.main) {
   // Read from the very files the bucket is made to hold, so the list and the data are of one release.
   const imageKeys = atlasImageKeys([r2Stage, dist])
   if (!imageKeys.length) { console.error('deploy stopped: the list of Glyph Atlas images is empty'); process.exit(1) }
-  const { body: imageList, mark: imageMark } = atlasImageList(imageKeys)
-  const images = { ...imageMark, since: await firstShown(`${SITE}/data/`, imageMark) }
+  const imageList = atlasImageList(imageKeys)
+  const images = await releaseMark(`${SITE}/data/`, imageList)
   mkdirSync(join(dist, 'data'), { recursive: true })
   writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: head, atlas_images: images }))
   const broken = distProblem(dist, head)
@@ -405,7 +405,7 @@ if (import.meta.main) {
     // The list of the previous release goes before its data does: until the new mark is live, Glyph Atlas
     // finds no list and removes nothing.
     const listFile = join(CACHE, 'scratch', `atlas-images-${process.pid}.txt.gz`)
-    writeFileSync(listFile, imageList)
+    writeFileSync(listFile, imageList.body)
     run('rclone', ['copyto', listFile, `${R2_REMOTE}/${images.path}`, '--checksum'])
     rmSync(listFile, { force: true })
     run('rclone', ['delete', R2_REMOTE, '--max-depth', '1', '--filter', `- /${images.path}`, '--filter', '+ /atlas-images-*.txt.gz', '--filter', '- *'])

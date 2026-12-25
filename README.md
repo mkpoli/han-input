@@ -103,7 +103,7 @@ bun run deploy --dry-run    # build any checkout and check the upload without ma
 `bun run deploy` uploads only a checkout that is `origin/main` with nothing uncommitted. It runs the
 checks, empties `app/public/data/` and builds the data and the readings into it, builds the site and
 uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. That mark also
-names the list of every Glyph Atlas image the release shows (`/data/atlas-images-<hash>.txt.gz`), which
+names the list of every Glyph Atlas image the release shows (`/data/atlas-images-<hash>-<time>.txt.gz`), which
 Glyph Atlas reads before it removes an image; `scripts/atlas-images.mjs` builds it at every deploy. The data comes from files that are not in the repository,
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
