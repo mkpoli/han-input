@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { seriesQuery, seriesFilters, seriesEntries, indexReadings, traditionReadings, isSpecialPhonetic, specialPhonetics } from '../app/lib/series.js'
 import { roleGroups, semanticReadingLayer, unicodeCandidates } from '../app/lib/roles.js'
+import { readingIpa } from '../app/lib/tay-ipa.js'
 import { parseRccExport } from '../app/lib/rcc-data.js'
 
 const rows = unicodeCandidates([
@@ -407,6 +408,14 @@ describe('Tày readings beside Zhuang ones', () => {
     const {index} = await traditionReadings('tay', async id => { asked.push(id); return [{code:'đao',chars:['刀']}] })
     expect(asked).toEqual(['tay-nom'])
     expect(index.get('刀')).toEqual(new Set(['đao']))
+  })
+
+  test('IPA follows the 1961 rules, and hỏi gives both tones it is printed for', () => {
+    expect(readingIpa('tay', 'hò')).toBe('hɔː˧˨')
+    expect(readingIpa('tay', 'nả')).toBe('naː˨˩˧/˩')
+    expect(readingIpa('tay', 'nạ')).toBe('naː˧˨ˀ')
+    for (const raw of ['bảc', 'gia', 'chuyển', 'mã']) expect(readingIpa('tay', raw)).toBeNull()
+    expect(readingIpa('zhuang', 'goj')).toBe('koː˥')
   })
 })
 

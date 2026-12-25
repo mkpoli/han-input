@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
@@ -36,6 +36,7 @@
  * @typedef {{ part?: string, lost?: string, at?: TabooPlace, to?: string }} TabooChange
  * @typedef {'last' | 'last2' | 'first' | 'middle' | 'inner' | 'lower'} TabooPlace
  *
+ * `alsoKinds` holds further methods the source reports for the same character without giving their forms.
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -53,6 +54,7 @@
  *   ruler: string,
  *   rulerEn: string,
  *   kind: TabooKind,
+ *   alsoKinds?: TabooKind[],
  *   change?: TabooChange[],
  *   avoids?: string,
  *   omissionZh?: string,
@@ -66,6 +68,9 @@
  *   entries: TabooEntry[],
  * }} TabooDataset
  */
+
+/** Every method of an entry, the main one first. @param {TabooEntry} entry @returns {TabooKind[]} */
+export const entryKinds = entry => [entry.kind, ...(entry.alsoKinds ?? [])]
 
 export const TABOO_CATEGORIES = /** @type {const} */ (['naming', 'avoidance'])
 
@@ -82,7 +87,7 @@ export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing'] },
+  { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
@@ -100,6 +105,7 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'jurchen-jin',
   'ming',
   'qing',
+  'taiping',
   'sage',
   'goryeo',
   'joseon',
@@ -125,6 +131,7 @@ const SUCCESSION = {
   'jurchen-jin': ['金熙宗', '金海陵王', '金世宗', '金顯宗'],
   ming: ['明成祖', '明熹宗'],
   qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
+  taiping: ['聖諱「爺火華」', '尊號「天父上主皇上帝」', '「五主」', '天父、天兄', '稱號「獨一真神」', '尊稱「高老」', '天兄名諱', '天兄尊號', '天兄稱「先師」', '天兄稱「大哥」', '天兄稱「天爹」', '救世主', '天父呼', '上帝、基督', '國號', '朝見', '天王洪秀全', '君王父', '幼主', '光王', '明王', '天王之子', '東王', '西王', '南王', '北王', '翼王', '天王后宮', '天王稱「日」', '天王后妃', '因「日」', '因「帝」', '官爵', '上帝、天王', '《聖經》', '東王、西王', '清文宗', '清朝', '嫌忌', '避俗', '吉凶', '軍中'],
   sage: ['周公', '至聖', '孔子母'],
   goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
   'vietnam-tran': ['陳元祖', '陳太宗', '陳英宗'],
@@ -281,7 +288,8 @@ export function entriesByTabooForm(entries) {
 }
 
 /**
- * Return other entries that share at least one taboo form with `entry`.
+ * Return other entries that write the same character of `entry` in at least one of its taboo forms.
+ * A form that replaces two different characters (宜 for 利 and for 儀) does not relate them.
  * @param {TabooEntry} entry
  * @param {ReadonlyMap<string, TabooEntry[]>} byForm
  * @returns {TabooEntry[]}
@@ -292,7 +300,7 @@ export function sharedFormPeers(entry, byForm) {
   const seen = new Set([entry.id])
   for (const form of glyphKeys(entry)) {
     for (const other of byForm.get(form) ?? []) {
-      if (!seen.has(other.id)) {
+      if (other.char === entry.char && !seen.has(other.id)) {
         seen.add(other.id)
         peers.push(other)
       }
@@ -396,6 +404,7 @@ export function applyTabooRevision(orig, id, data) {
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
     kind: data.rule,
+    ...(orig?.alsoKinds && orig.kind === data.rule ? { alsoKinds: orig.alsoKinds } : {}),
     ...(change?.length ? { change } : {}),
     ...(avoids ? { avoids } : {}),
     ...(data.omissionZh || data.omissionEn
@@ -406,15 +415,19 @@ export function applyTabooRevision(orig, id, data) {
   }
 }
 
+/** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
+const SHUNNED_BY_REASON = new Set(['taiping'])
+
 /**
  * List the characters avoided along with each entry's character: those whose entries name it as the character
- * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there.
+ * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there for the same reason.
  * @param {readonly TabooEntry[]} entries
  * @returns {(entry: TabooEntry) => string[]}
  */
 export function relatedChars(entries) {
   /** @param {TabooEntry} entry @param {string | undefined} char */
-  const key = (entry, char) => `${entry.dynasty} ${entryCategory(entry) === 'avoidance' ? '' : char}`
+  const key = (entry, char) =>
+    `${entry.dynasty} ${entryCategory(entry) !== 'avoidance' ? char : SHUNNED_BY_REASON.has(entry.dynasty) ? entry.ruler : ''}`
   /** @type {Map<string, Set<string>>} */
   const groups = new Map()
   for (const entry of entries) {
@@ -511,7 +524,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
     const forms = allTabooForms(entry)
     if (category !== 'all' && entryCategory(entry) !== category) return false
     if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
-    if (kind !== 'all' && entry.kind !== kind) return false
+    if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
     if (filter === 'encoded' && !forms.length) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
     if (filter === 'witness' && !entry.witnessImg) return false
@@ -573,15 +586,13 @@ export function countByCategory(entries) {
 }
 
 /**
- * Count entries per taboo method.
+ * Count entries per taboo method. An entry with several methods counts under each.
  * @param {readonly TabooEntry[]} entries
  * @returns {Map<string, number>}
  */
 export function countByKind(entries) {
   /** @type {Map<string, number>} */
   const counts = new Map()
-  for (const entry of entries) {
-    counts.set(entry.kind, (counts.get(entry.kind) ?? 0) + 1)
-  }
+  for (const entry of entries) for (const kind of entryKinds(entry)) counts.set(kind, (counts.get(kind) ?? 0) + 1)
   return counts
 }

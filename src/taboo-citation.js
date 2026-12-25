@@ -52,7 +52,7 @@ const opensSource = text => /^(?!字形|書影)又?(?:[^，。：「]{0,24}《|I
  */
 export function citationParts(citation) {
   const cuts = outside(citation, '；。').filter(i => opensSource(citation.slice(i + 1))).map(i => [i, i + 1])
-  for (const { index } of citation.matchAll(/(?<=。」)(?=又|《)/g)) if (outside(citation.slice(0, index) + '|', '|').length && opensSource(citation.slice(index))) cuts.push([index, index])
+  for (const { index } of citation.matchAll(/(?<=。」)(?=又|(?![亦據])[^，。：；「」》]{0,8}《)/g)) if (outside(citation.slice(0, index) + '|', '|').length && opensSource(citation.slice(index))) cuts.push([index, index])
   cuts.sort((a, b) => a[0] - b[0])
   const starts = [0, ...cuts.map(cut => cut[1])]
   return starts.map((start, n) => {

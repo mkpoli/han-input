@@ -26,4 +26,10 @@ describe('citation layout', () => {
   test('leaves a quoted word inside its sentence', () => {
     expect(citationParts('甲《乙》（2015）p. 1：「竟」亦缺末筆。')[0].body).toEqual([{ quote: false, text: '「竟」亦缺末筆。' }])
   })
+
+  test('an author named after a quoted sentence opens a new source', () => {
+    const works = id => citationParts(data.entries.find(e => e.id === id).citation).map(p => p.work)
+    expect(works('qing-hong-strong')).toEqual(['張惟驤《歷代諱字譜》（自序1928）', '黃一農《清代避諱研究：e考據的學術實踐》（2024）', '《京都大學人文科學研究所所藏石刻拓本資料》'])
+    expect(works('song-shu')).toHaveLength(2)
+  })
 })
