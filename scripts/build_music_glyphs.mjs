@@ -13,7 +13,8 @@ const dataset = withJianziLetters(
   /** @type {import('../src/music.js').MusicEntry[]} */ (letters),
 )
 await Promise.all(drawnSequences(dataset.entries).map(async ids => {
-  const drawing = await composeGlyph(ids, { timeoutMs: 120_000 })
+  // The composer has no 〥; ɤ has the open top and lower loop of the printed sign.
+  const drawing = await composeGlyph(ids.replace('〥', 'ɤ'), { timeoutMs: 120_000 })
   if (!drawing?.d || drawing.cut) throw new Error(`Expected a single path for ${ids}`)
   paths[ids] = drawing.d
 }))

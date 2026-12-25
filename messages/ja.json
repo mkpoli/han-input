@@ -1236,6 +1236,8 @@
   "music.subsystem.cantonese": "粤劇",
   "music.subsystem.beat": "笛字譜の拍字",
   "music.subsystem.guqin": "古琴の音高",
+  "music.subsystem.qinlu-yide": "琴律一得",
+  "music.subsystem.twelve-modes": "雅楽十二調",
   "music.subsystem.low-register": "低音",
   "music.subsystem.mid-register": "中音",
   "music.subsystem.high-register": "高音",

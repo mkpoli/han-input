@@ -68,8 +68,13 @@ describe('music notation dataset', () => {
     expect(codePointHex('')).toBe('')
   })
 
-  test('records the 23 Nanguan signs of Yang 2015 fig. 1 in pitch order', () => {
-    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+  test('records the Nanguan signs of Yang 2015: 23 of fig. 1 in pitch order, and six of fig. 5 and table 7', () => {
+    const added = ['⿹丶乂', '⿰〥六', '⿰乂六', '⿹丶六', '⿱丿⿻日乚', '⿺毛六']
+    const all = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+    expect(all.filter(e => added.includes(e.ids ?? '')).map(e => [e.ids, e.pitch])).toEqual([
+      ['⿹丶乂', '♯1 (di)'], ['⿰〥六', '3 (mi)'], ['⿰乂六', '4 (fa)'], ['⿹丶六', '4 (fa)'], ['⿱丿⿻日乚', '♯4 (fi)'], ['⿺毛六', '♭7 (te)'],
+    ])
+    const signs = all.filter(e => !added.includes(e.ids ?? ''))
     expect(signs.map(e => e.char ?? e.ids)).toEqual([
       '⿱艹工', '𦬩', '⿰乂𦬩', '⿰貝⿻日乚', '⿻日乚', '下', '⿰貝乂',
       '乂', '⿰方乂', '工', '六', '⿱罒六', '⿰貝士', '士', '一', '⿺毛一', '𪜧',
@@ -139,9 +144,23 @@ describe('music notation dataset', () => {
     expect(beat.map(e => e.ids)).toEqual(['⿰上才', '⿰尺才', '⿰工才', '⿰六才'])
     const guqin = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'guqin' })
     expect(guqin.map(e => e.char ?? e.ids)).toEqual([
+      ...'上尺工凢凡六五一乙',
       '仩', '伬', '仜', '⿰亻凢', '𠆩', '𠆾', '伍', '𫢅', '亿',
       '𱝫', '鿈', '𢓁', '⿰彳凢', '𱝬', '𢓌', '鿉', '⿰彳一', '𢒼',
-      ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 18 ? sign : `⿰⿱丿彳${sign}`)))
+      ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 27 ? sign : `⿰⿱丿彳${sign}`)))
+  })
+
+  test('records the 琴律一得 signs from 彳 up to 冫, the top two of a row sounding with the first two of the next', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'qinlu-yide' })
+    expect(signs.map(e => e.char ?? e.ids).join(' ')).toBe('㣛 ⿰彳四 𱝫 鿈 𢓁 𢓌 鿉 佮 伵 仩 伬 仜 𠆾 伍 洽 泗 𰛈 沢 江 ⿰氵六 ⿰氵五 冾 ⿰冫四 ⿰冫上 𪞚 冮 ⿰冫六 ⿰冫五')
+    for (const row of [0, 7, 14]) expect(signs.slice(row + 5, row + 7).map(e => e.pitch)).toEqual(signs.slice(row + 7, row + 9).map(e => e.pitch))
+  })
+
+  test('records one sign per semitone from 夾鐘 in 天聞閣琴譜', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'twelve-modes' })
+    expect(signs.map(e => e.char).join('')).toBe('一乙上勾尺丅工几凡六𲎰五𫢅亿仩𪜩伬𲐕仜儿')
+    expect(signs.find(e => e.char === '勾')?.pitch).toBe('蕤賓')
+    expect(signs.find(e => e.char === '𲐕')?.pitch).toBe('夷則 (+1 oct)')
   })
 
   test('records Cantonese signs with 亻 as the lower and 彳 as the upper octave', () => {
