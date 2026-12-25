@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, runLocked, sinceStands } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -12,12 +12,11 @@ test('uploads only merged main as it stands', () => {
   expect(deployProblem({ head: main, main, dirty: [' M src/strokes.js', '?? notes.txt'] })).toBe('the checkout has uncommitted changes:  M src/strokes.js, ?? notes.txt')
 })
 
-test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refuses anything else', () => {
+test('takes --dry-run, --rebuild-data, and --local-checks and refuses anything else', () => {
   expect(optionsOf([])).toEqual({ dry: false })
   expect(optionsOf(['--dry-run'])).toEqual({ dry: true })
   expect(optionsOf(['--rebuild-data'])).toEqual({ dry: false, rebuildData: true })
-  expect(optionsOf(['--sync-data'])).toEqual({ dry: false, syncData: true })
-  expect(optionsOf(['--dry-run', '--rebuild-data', '--sync-data'])).toEqual({ dry: true, rebuildData: true, syncData: true })
+  expect(optionsOf(['--dry-run', '--rebuild-data'])).toEqual({ dry: true, rebuildData: true })
   expect(optionsOf(['--local-checks'])).toEqual({ dry: false, localChecks: true })
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
@@ -76,6 +75,8 @@ test('refuses a built site without its page or the mark of its commit', () => {
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
     expect(distProblem(dist, main)).toBe('dist/data/build.json names another commit')
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main }))
+    expect(distProblem(dist, main)).toBe('dist/data/build.json names no list of Glyph Atlas images')
+    writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main, atlas_images: { path: 'atlas-images-0.txt.gz', sha256: '0', count: 2 } }))
     expect(distProblem(dist, main)).toBe(null)
   } finally { rmSync(dist, { recursive: true, force: true }) }
 })
@@ -130,11 +131,11 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'data', 'variants.json'), '{}')
     writeFileSync(join(cache, 'Unihan.zip'), 'abc')
     const base = dataInputDigest(repo, cache)
-    // Font, built-data, R2 sync marker caches, and Vite-only data/dictionary-graph.json
+    // Font, built-data, deploy lock, and Vite-only data/dictionary-graph.json
     // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
-    writeFileSync(join(cache, '.r2-synced-digest'), 'abc')
+    writeFileSync(join(cache, '.deploy-lock'), '1')
     writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
     expect(dataInputDigest(repo, cache)).toBe(base)
     // Editing a build script or cache input invalidates the digest.
@@ -178,4 +179,29 @@ test('keeps the recently used data builds and the staging of running deploys', (
   } finally {
     rmSync(cache, { recursive: true, force: true })
   }
+})
+
+test('lets one deploy hold the cache at a time and frees it when the holder is gone', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'han-input-lock-'))
+  try {
+    expect(runLocked(cache, ['true'])).toBe(0)
+    expect(runLocked(cache, ['sh', '-c', 'exit 3'])).toBe(3)
+    const holder = Bun.spawn(['flock', '--no-fork', join(cache, '.deploy-lock'), 'sh', '-c', 'echo held; exec sleep 30'], { stdout: 'pipe' })
+    await holder.stdout.getReader().read()
+    expect(runLocked(cache, ['true'])).toBe(null)
+    // A deploy that is killed leaves the file, and the lock with it is gone.
+    holder.kill('SIGKILL')
+    await holder.exited
+    expect(existsSync(join(cache, '.deploy-lock'))).toBe(true)
+    expect(runLocked(cache, ['true'])).toBe(0)
+  } finally { rmSync(cache, { recursive: true, force: true }) }
+})
+
+test('stops a deploy that hung after it dated its image list', () => {
+  const started = Date.parse('2026-12-26T00:00:00Z'), hour = 60 * 60_000
+  const own = '2026-12-26T00:05:00Z'
+  expect(sinceStands(own, started, started + hour)).toBe(true)
+  expect(sinceStands(own, started, started + 5 * hour)).toBe(false)
+  // The time of an unchanged list comes from an earlier deploy and stands.
+  expect(sinceStands('2026-12-01T00:00:00Z', started, started + 5 * hour)).toBe(true)
 })

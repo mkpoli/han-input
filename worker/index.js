@@ -100,6 +100,7 @@ function matchesIfNoneMatch(header, etag) {
 /**
  * Serve static `/data/*` shards from R2 (`env.DATA`) with Cloudflare edge caching.
  * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
+ * The list of Glyph Atlas images is never cached: a deploy withdraws it before it changes the data.
  * @param {Request} request
  * @param {{ DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
  * @param {{ waitUntil?: (promise: Promise<unknown>) => void } | undefined} ctx
@@ -110,7 +111,8 @@ async function serveR2Data(request, env, ctx, url) {
   if (!key || key.includes('..') || key.startsWith('/')) {
     return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
   }
-  const cache = typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
+  const uncached = key.startsWith('atlas-images-')
+  const cache = !uncached && typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
   const cacheKey = request.method === 'GET' ? new Request(url.origin + url.pathname, { method: 'GET' }) : null
   if (cache && cacheKey) {
     const cached = await cache.match(cacheKey)
@@ -125,7 +127,7 @@ async function serveR2Data(request, env, ctx, url) {
   if (!object) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
   const headers = new Headers({
     'content-type': object.httpMetadata?.contentType ?? contentTypeOf(key),
-    'cache-control': 'public, max-age=3600, stale-while-revalidate=86400',
+    'cache-control': uncached ? 'no-store' : 'public, max-age=3600, stale-while-revalidate=86400',
   })
   if (object.httpEtag) headers.set('etag', object.httpEtag)
   if (typeof object.size === 'number') headers.set('content-length', String(object.size))
