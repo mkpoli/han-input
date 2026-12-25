@@ -2167,15 +2167,10 @@
       "system": "gongche",
       "subsystem": "twelve-modes",
       "char": "儿",
-      "ids": "⿰亻几",
-      "components": [
-        "亻",
-        "几"
-      ],
-      "reading": "几",
+      "reading": "儿",
       "pitch": "無射 (+1 oct)",
-      "roleZh": "「雅樂十二調」每半音一字；「几」旁加「亻」，高一個八度",
-      "roleEn": "One sign for each semitone. 几 with 亻 at its side: an octave higher",
+      "roleZh": "「雅樂十二調」每半音一字；接在「仜」之後，原書印作「儿」，依次為高一個八度的無射",
+      "roleEn": "One sign for each semitone. Next in the series after 仜, printed 儿: Wuyi an octave up",
       "sourceId": "tianwenge-1876"
     },
     {
@@ -2546,8 +2541,8 @@
       "ids": "⿱丿⿻日乚",
       "reading": "思",
       "pitch": "♯4 (fi)",
-      "roleZh": "中國古樂十二平均律對照表用字；「思」左加一撇，低半音",
-      "roleEn": "Sign in a chart of the twelve equal semitones: a stroke to the left of 思 lowers it a semitone",
+      "roleZh": "中國古樂十二平均律對照表用字；「思」（簡寫⿻日乚）左加一撇，低半音",
+      "roleEn": "Sign in a chart of the twelve equal semitones: a stroke to the left of 思, in its short form ⿻日乚, lowers it a semitone",
       "sourceId": "yang-2015"
     },
     {
