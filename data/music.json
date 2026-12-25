@@ -33,7 +33,7 @@
     {
       "id": "yang-2015",
       "shortLabel": "楊金峯 (2015)",
-      "label": "楊金峯（2015）〈釋南管工乂譜字〉，《南藝學報》11：29–55，圖一・圖二・圖四・表四（譜字據劉鴻溝《閩南音樂指譜全集》），圖五（中國古樂十二平均律與西樂南管對照表），表七（《文煥堂指譜》譜字，據李寄萍〈清刊孤本工乂譜字研究〉）",
+      "label": "楊金峯（2015）〈釋南管工乂譜字〉，《南藝學報》11：29–55，圖一・圖二・圖四・表四（譜字據劉鴻溝《閩南音樂指譜全集》）",
       "url": "https://libap.nhu.edu.tw:8081/Ejournal/AR01001103.pdf"
     },
     {
@@ -2425,21 +2425,6 @@
       "sourceId": "yang-2015"
     },
     {
-      "id": "ng-pie-yi",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "丶",
-        "乂"
-      ],
-      "ids": "⿹丶乂",
-      "reading": "乂",
-      "pitch": "♯1 (di)",
-      "roleZh": "中國古樂十二平均律對照表用字；「乂」右加一撇，高半音",
-      "roleEn": "Sign in a chart of the twelve equal semitones: a stroke to the right of 乂 raises it a semitone",
-      "sourceId": "yang-2015"
-    },
-    {
       "id": "ng-gong",
       "system": "nanguan",
       "subsystem": "mid-register",
@@ -2462,21 +2447,6 @@
       "sourceId": "yang-2015"
     },
     {
-      "id": "ng-liu-loop",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "〥",
-        "六"
-      ],
-      "ids": "⿰〥六",
-      "reading": "六",
-      "pitch": "3 (mi)",
-      "roleZh": "《文煥堂指譜》琵琶、洞簫音位用字，即「六」",
-      "roleEn": "Pipa and dongxiao position sign of the Wenhuantang score, for 六",
-      "sourceId": "yang-2015"
-    },
-    {
       "id": "ng-sikong-liu",
       "system": "nanguan",
       "subsystem": "mid-register",
@@ -2489,36 +2459,6 @@
       "sourceId": "yang-2015"
     },
     {
-      "id": "ng-liu-cross",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "乂",
-        "六"
-      ],
-      "ids": "⿰乂六",
-      "reading": "六",
-      "pitch": "4 (fa)",
-      "roleZh": "《文煥堂指譜》琵琶、洞簫音位用字，比「六」高半音",
-      "roleEn": "Pipa and dongxiao position sign of the Wenhuantang score, a semitone above 六",
-      "sourceId": "yang-2015"
-    },
-    {
-      "id": "ng-pie-liu",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "丶",
-        "六"
-      ],
-      "ids": "⿹丶六",
-      "reading": "六",
-      "pitch": "4 (fa)",
-      "roleZh": "中國古樂十二平均律對照表用字；「六」右加一撇，高半音",
-      "roleEn": "Sign in a chart of the twelve equal semitones: a stroke to the right of 六 raises it a semitone",
-      "sourceId": "yang-2015"
-    },
-    {
       "id": "ng-bei-shi",
       "system": "nanguan",
       "subsystem": "mid-register",
@@ -2528,21 +2468,6 @@
       "pitch": "♯4 (fi)",
       "roleZh": "「士」加「貝」旁，低半音；貝士管專用",
       "roleEn": "士 with 貝: a semitone lower; used only in 貝士管",
-      "sourceId": "yang-2015"
-    },
-    {
-      "id": "ng-pie-si",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "丿",
-        "思"
-      ],
-      "ids": "⿱丿⿻日乚",
-      "reading": "思",
-      "pitch": "♯4 (fi)",
-      "roleZh": "中國古樂十二平均律對照表用字；「思」（簡寫⿻日乚）左加一撇，低半音",
-      "roleEn": "Sign in a chart of the twelve equal semitones: a stroke to the left of 思, in its short form ⿻日乚, lowers it a semitone",
       "sourceId": "yang-2015"
     },
     {
@@ -2577,21 +2502,6 @@
       "pitch": "♭7 (te)",
       "roleZh": "比「一」高半音；又名毛𪜧、半月𪜧",
       "roleEn": "A semitone above 一; also called 毛𪜧 or 半月𪜧",
-      "sourceId": "yang-2015"
-    },
-    {
-      "id": "ng-mao-liu",
-      "system": "nanguan",
-      "subsystem": "mid-register",
-      "components": [
-        "毛",
-        "六"
-      ],
-      "ids": "⿺毛六",
-      "reading": "六",
-      "pitch": "♭7 (te)",
-      "roleZh": "《文煥堂指譜》專用、偶用譜字，音位名「毛延𪜧」",
-      "roleEn": "Rare sign of the Wenhuantang score, at the position called 毛延𪜧",
       "sourceId": "yang-2015"
     },
     {
