@@ -409,15 +409,19 @@ export function applyTabooRevision(orig, id, data) {
   }
 }
 
+/** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
+const SHUNNED_BY_REASON = new Set(['taiping'])
+
 /**
  * List the characters avoided along with each entry's character: those whose entries name it as the character
- * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there.
+ * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there for the same reason.
  * @param {readonly TabooEntry[]} entries
  * @returns {(entry: TabooEntry) => string[]}
  */
 export function relatedChars(entries) {
   /** @param {TabooEntry} entry @param {string | undefined} char */
-  const key = (entry, char) => `${entry.dynasty} ${entryCategory(entry) === 'avoidance' ? '' : char}`
+  const key = (entry, char) =>
+    `${entry.dynasty} ${entryCategory(entry) !== 'avoidance' ? char : SHUNNED_BY_REASON.has(entry.dynasty) ? entry.ruler : ''}`
   /** @type {Map<string, Set<string>>} */
   const groups = new Map()
   for (const entry of entries) {

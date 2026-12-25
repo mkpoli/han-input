@@ -98,6 +98,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
     expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎')
+    expect(of('taiping-hun')).toBe('鬼魁魏魄愧媿塊槐')
     // Every character listed has its own entry in the same tradition.
     for (const e of DATA.entries) {
       for (const char of relatedOf(e)) expect(DATA.entries.some(x => x.char === char && x.dynasty === e.dynasty)).toBe(true)
