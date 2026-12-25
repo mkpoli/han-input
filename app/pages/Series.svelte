@@ -30,6 +30,12 @@
     const method = methods.find(m => m.id === id)
     return method ? nameOf(method.names) : id
   }
+  /** The works behind a tradition's reading tables, by the title that opens each source name.
+   * @param {import('../lib/series.js').Tradition} key */
+  const readingSources = key => tables[key].flatMap(id => {
+    const source = methods.find(m => m.id === id)?.source
+    return source ? [{ id, title:source.name.split(',')[0], full:source.name }] : []
+  })
   const components = /** @type {const} */ (['phonetic','semantic'])
   const comparisons = /** @type {const} */ (['all','shared','shared-chars'])
   const encodings = /** @type {const} */ (['all','encoded','unencoded'])
@@ -240,7 +246,7 @@
   {/if}
   {#if loading || rolesLoading}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
   {#if !loading || (entries.length && filters.traditions.every(key => readings[key]))}
-    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} kunReadings={readings['ja-kun']} qieyunReadings={qieyun.readings} qieyunAll={qieyun.all} qieyunKind={qieyun.scheme?.kind} onqieyunmore={() => qieyun.loadMore()} nomIpa={filters.nomIpa} onselect={select} onedit={next => hierarchyDraft = next}
+    <ComponentSeries {entries} {clues} {phoneticLevels} evidence={filters.evidence} comparison={filters.comparison} traditions={filters.traditions} {readingSources} kunReadings={readings['ja-kun']} qieyunReadings={qieyun.readings} qieyunAll={qieyun.all} qieyunKind={qieyun.scheme?.kind} onqieyunmore={() => qieyun.loadMore()} nomIpa={filters.nomIpa} onselect={select} onedit={next => hierarchyDraft = next}
       onfocuspart={phonetic => setQuery(seriesQuery({...filters,phonetic}),{push:true,reset:true})} onevidence={evidence => update({evidence})}>
       {#snippet extraFilters()}
         <button type="button" class="ui-button" data-size="sm" aria-pressed={filters.excludeTableInferences}

@@ -216,6 +216,19 @@
       "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20507"
     },
     {
+      "id": "moe-taboo-table",
+      "author": "臺灣教育部",
+      "authorEn": "Taiwan Ministry of Education",
+      "work": "異體字字典・避諱字參考表",
+      "workEn": "Dictionary of Chinese Character Variants: Reference Table of Taboo Characters",
+      "edition": "正式七版",
+      "editionEn": "7th ed.",
+      "year": "2024",
+      "note": "唐以後帝王避諱名表，僅列字，未載避諱字形",
+      "noteEn": "Rulers from the Tang onward; lists characters without altered forms",
+      "url": "https://dict.variants.moe.edu.tw/appendix.jsp?ID=15"
+    },
+    {
       "id": "huang-2024",
       "author": "黃一農",
       "authorEn": "Huang Yi-Long",
@@ -487,12 +500,14 @@
       "id": "tang-shi-middle",
       "char": "世",
       "tabooForm": "",
+      "ids": "㇯世丨",
+      "witnessImg": "/taboo/dou-2013-tang-shi-middle.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。",
+      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。又竇懷永《敦煌文獻避諱研究》（2013）pp. 225–226：「世」字俗寫唐時缺中間豎畫，後刻於《開成石經》，書影取自p. 225，例見P.2486。",
       "change": [
         {
           "lost": "丨",
@@ -2859,6 +2874,109 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，亦行缺筆。"
     },
     {
+      "id": "vietnam-le-li-nghi",
+      "char": "利",
+      "tabooForm": "宜",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62引范廷琥《參考雜記》：黎初改「利」為「宜」。"
+    },
+    {
+      "id": "vietnam-le-li-dao",
+      "char": "利",
+      "tabooForm": "",
+      "ids": "⿰禾刀",
+      "witnessImg": "/taboo/ngo-1997-vietnam-le-li-dao.webp",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "刂",
+          "to": "刀"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》「假使有人手執利刀」句，「利」作⿰禾刀。"
+    },
+    {
+      "id": "vietnam-le-li-luc",
+      "char": "利",
+      "tabooForm": "",
+      "ids": "⿰禾力",
+      "witnessImg": "/taboo/ngo-1997-vietnam-le-li-luc.webp",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "刂",
+          "to": "力"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》喃譯，「刀」筆畫出頭成「力」，「利」作⿰禾力。"
+    },
+    {
+      "id": "vietnam-le-tran",
+      "char": "陳",
+      "tabooForm": "程",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 57引《大越史記全書》：紹平二年（1435）頒國諱，「陳」改作「程」。"
+    },
+    {
+      "id": "vietnam-tran-nguyet",
+      "char": "月",
+      "tabooForm": "",
+      "ids": "⿵⺆一",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳英宗母系李氏月",
+      "rulerEn": "Lý Thị Nguyệt (maternal kin of Emperor Trần Anh Tông)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "一",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 48引《三寶田碑》（1327）：「月」字內部只留一橫。"
+    },
+    {
+      "id": "vietnam-tran-nam",
+      "char": "南",
+      "tabooForm": "",
+      "ids": "㇯南丨",
+      "witnessImg": "/taboo/ngo-1997-vietnam-tran-nam.webp",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳英宗母系名南者（其人未詳）",
+      "rulerEn": "Maternal kin of Emperor Trần Anh Tông named Nam (unidentified)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "丨",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 52引白鶴通聖觀鐘銘「同流附舶，乘興入南」，「南」字內部缺短豎。"
+    },
+    {
       "id": "vietnam-shi",
       "char": "時",
       "tabooForm": "",
@@ -2874,7 +2992,7 @@
     {
       "id": "vietnam-shi-sub",
       "char": "時",
-      "tabooForm": "",
+      "tabooForm": "辰",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
@@ -2882,7 +3000,7 @@
       "omissionZh": "見於官書與科舉試卷",
       "omissionEn": "In official books and examination papers",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱；p. 171引「紹治辰仍用明命年間試法」，「時」改作「辰」。"
     },
     {
       "id": "vietnam-nguyen-zhong",
@@ -4432,8 +4550,8 @@
       "ids": "⿱宀㇯祭小",
       "witnessImg": "/taboo/ref-61.webp",
       "dynasty": "five-dynasties",
-      "ruler": "後蜀世祖孟察",
-      "rulerEn": "Meng Cha (Shizu of Later Shu)",
+      "ruler": "孟察（後蜀高祖孟知祥之祖）",
+      "rulerEn": "Meng Cha (grandfather of Meng Zhixiang, Gaozu of Later Shu)",
       "kind": "component-omission",
       "change": [
         {
@@ -4443,7 +4561,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24（察省下部「小」作⿱宀㇯祭小）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24引《十駕齋養新錄》卷一五：後蜀石刻《詩經》殘本，「察」字皆缺下部「小」，「蓋避知祥祖諱」。"
     },
     {
       "id": "five-dynasties-cheng",
@@ -4782,6 +4900,252 @@
       "witnessImg": "/taboo/zhang-1928-song-rui.webp"
     },
     {
+      "id": "song-kuang-top",
+      "char": "匡",
+      "tabooForm": "",
+      "ids": "⿺𠃊王",
+      "witnessImg": "/taboo/wang-2009-song-kuang-top.webp",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "first"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162引《經史避名匯考》卷一九：荀洵《上宣公奏議劄子》，「匡」字缺首筆。"
+    },
+    {
+      "id": "song-yin-left",
+      "char": "殷",
+      "tabooForm": "",
+      "ids": "⿰㇯㐆𠃌殳",
+      "witnessImg": "/taboo/wang-2009-song-yin-left.webp",
+      "dynasty": "song",
+      "ruler": "宋宣祖趙弘殷",
+      "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "㐆",
+          "lost": "𠃌",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。"
+    },
+    {
+      "id": "song-shen-two",
+      "char": "慎",
+      "tabooForm": "",
+      "ids": "⿰忄㇯真八",
+      "witnessImg": "/taboo/wang-2009-song-shen-two.webp",
+      "dynasty": "song",
+      "ruler": "宋孝宗趙昚",
+      "rulerEn": "Zhao Shen (Emperor Xiaozong of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "真",
+          "lost": "八",
+          "at": "last2"
+        }
+      ],
+      "avoids": "昚",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 233：《夢溪筆談》卷五「海州士人李慎言」、卷一一「廬州慎縣」，「慎」字並缺末兩筆。"
+    },
+    {
+      "id": "song-zhen-two",
+      "char": "禎",
+      "tabooForm": "",
+      "ids": "⿰礻⿱占八",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 390引《經史避名匯考》卷二〇：宋石經《詩》「維周之禎」、《中庸》「必有禎祥」，「並闕中二畫」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-ji-jie",
+      "char": "姞",
+      "tabooForm": "",
+      "ids": "⿰女士",
+      "dynasty": "song",
+      "ruler": "宋徽宗趙佶（嫌名）",
+      "rulerEn": "Zhao Ji (Emperor Huizong of Song, near-homophone)",
+      "kind": "component-omission",
+      "change": [
+        {
+          "part": "吉",
+          "lost": "口"
+        }
+      ],
+      "avoids": "佶",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 133：《左傳・宣公三年》「吾聞姬姞耦」，宋高宗御書石經「姞」字缺下「口」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-xu-chu",
+      "char": "畜",
+      "tabooForm": "",
+      "ids": "⿱𤣥田",
+      "dynasty": "song",
+      "ruler": "宋神宗趙頊（嫌名）",
+      "rulerEn": "Zhao Xu (Emperor Shenzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "頊",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 310引《經史避名匯考》卷二〇：宋高宗石經，《易》「大畜」「小畜」「畜衆」，「字上半皆缺末一點」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-xuan-eye",
+      "char": "眩",
+      "tabooForm": "",
+      "ids": "⿰目𤣥",
+      "witnessImg": "/taboo/wang-2009-song-xuan-eye.webp",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 317引《經史避名匯考》卷一九：宋高宗石經《中庸》「敬大臣則不眩」，「亦缺末筆，宋版並然」。"
+    },
+    {
+      "id": "tang-yan-variant",
+      "char": "炎",
+      "tabooForm": "炏",
+      "ids": "⿰火火",
+      "witnessImg": "/taboo/wang-2009-tang-yan-variant.webp",
+      "dynasty": "tang",
+      "ruler": "唐武宗李炎",
+      "rulerEn": "Li Yan (Emperor Wuzong of Tang)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "⿱火火",
+          "to": "⿰火火"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 323引《經史避名匯考》卷一六：「唐時『炎』字有變體為『炏』者。」"
+    },
+    {
+      "id": "jurchen-jin-liang",
+      "char": "亮",
+      "tabooForm": "",
+      "ids": "㇯亮乚",
+      "dynasty": "jurchen-jin",
+      "ruler": "金海陵王完顏亮",
+      "rulerEn": "Wanyan Liang (Prince of Hailing)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 174引《南村輟耕錄》卷一五：《絳帖》「後避金主亮諱，但庾亮帖內『亮』字，皆去右邊轉筆，謂之亮字不全本」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "jurchen-jin-yong",
+      "char": "雍",
+      "tabooForm": "",
+      "ids": "⿱亠⿰糸隹",
+      "witnessImg": "/taboo/wang-2009-jurchen-jin-yong.webp",
+      "dynasty": "jurchen-jin",
+      "ruler": "金世宗完顏雍",
+      "rulerEn": "Wanyan Yong (Emperor Shizong of Jin)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "乡",
+          "to": "糸"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 347引《金史・孫即康傳》：「世宗廟諱從糸。」又《癸巳存稿》卷八：改「乡」為「糸」。"
+    },
+    {
+      "id": "ming-di",
+      "char": "棣",
+      "tabooForm": "捸",
+      "ids": "⿰扌隶",
+      "witnessImg": "/taboo/wang-2009-ming-di.webp",
+      "dynasty": "ming",
+      "ruler": "明成祖朱棣",
+      "rulerEn": "Zhu Di (Yongle Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 53引《經史避名匯考》卷二三所引《六書正義》：「成祖諱棣，省作『捸』。」"
+    },
+    {
+      "id": "ming-xiao",
+      "char": "校",
+      "tabooForm": "挍",
+      "ids": "⿰扌交",
+      "witnessImg": "/taboo/wang-2009-ming-xiao.webp",
+      "dynasty": "ming",
+      "ruler": "明熹宗朱由校",
+      "rulerEn": "Zhu Youjiao (Tianqi Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 303引《正字通・手部》：「明避御諱，『校』省作『挍』。」又《經史避名匯考》卷二三：明末汲古閣刻本亦多作「挍」。王氏附注引錢大昕說，漢碑已多作「挍」。"
+    },
+    {
       "id": "song-shen-shen",
       "char": "眘",
       "tabooForm": "",
@@ -4834,24 +5198,26 @@
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」"
     },
     {
-      "id": "sage-zheng",
+      "id": "song-zheng-ref",
       "char": "徵",
-      "tabooForm": "徴",
-      "ids": "⿲彳⿱山王攵",
+      "tabooForm": "",
+      "ids": "⿲彳⿳山一干攵",
       "witnessImg": "/taboo/ref-70.webp",
-      "dynasty": "sage",
-      "ruler": "孔子母顏徵在",
-      "rulerEn": "Yan Zhengzai (mother of Confucius)",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
       "change": [
         {
+          "part": "王",
           "lost": "一",
-          "at": "middle"
+          "at": "lower"
         }
       ],
+      "avoids": "禎",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396（徵作㇯徵一）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396引《經史避名匯考》卷二〇：宋石經《禮記・中庸》「久則徵」「杞不足徵也」，「諸『徵』字俱缺中下筆」。"
     },
     {
       "id": "qing-jibi-yi-sub",
@@ -6623,6 +6989,137 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引P.5557《古文尚書》（昬作昏（⿱氏日））。"
+    },
+    {
+      "id": "tang-shi-xie-ice",
+      "char": "泄",
+      "tabooForm": "",
+      "ids": "⿰冫曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-ice.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        },
+        {
+          "part": "氵",
+          "to": "冫"
+        }
+      ],
+      "avoids": "世",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》等（泄作⿰冫曳）。竇氏謂俗寫「氵」旁與「冫」旁混用。"
+    },
+    {
+      "id": "tang-min-di-dot",
+      "char": "泯",
+      "tabooForm": "",
+      "ids": "⿰氵⿻氏丶",
+      "witnessImg": "/taboo/dou-2013-tang-min-di-dot.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "民",
+          "to": "⿻氏丶"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引S.2832《文樣》等（泯作⿰氵⿻氏丶）。原書與「汦」並列，此形「氏」旁多一點。"
+    },
+    {
+      "id": "tang-min-hun-upper",
+      "char": "㛰",
+      "tabooForm": "",
+      "ids": "⿱⿰女氏日",
+      "witnessImg": "/taboo/dou-2013-tang-min-hun-upper.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引上圖119《佛說父母恩重經》（㛰作⿱⿰女氏日）。竇氏謂「婚」又有上下異構字形，故亦相應避諱改形。"
+    },
+    {
+      "id": "tang-min-nong",
+      "char": "農",
+      "tabooForm": "",
+      "ids": "⿱田㇯民乀",
+      "witnessImg": "/taboo/dou-2013-tang-min-nong.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "民",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（農作⿱田㇯民乀）。「農」俗寫作⿱田民，下部「民」缺筆。"
+    },
+    {
+      "id": "tang-zhi-ice",
+      "char": "治",
+      "tabooForm": "",
+      "ids": "⿰冫㇯台一",
+      "witnessImg": "/taboo/dou-2013-tang-zhi-ice.webp",
+      "dynasty": "tang",
+      "ruler": "唐高宗李治",
+      "rulerEn": "Li Zhi (Emperor Gaozong of Tang)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "口",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 244，第四章第三節「敦煌文獻避諱字形舉隅」引P.3742《二教論》（治作⿰冫㇯台一）。竇氏謂俗寫「氵」旁與「冫」旁常混用。"
+    },
+    {
+      "id": "tang-ji-two",
+      "char": "基",
+      "tabooForm": "",
+      "ids": "⿱其二",
+      "witnessImg": "/taboo/dou-2013-tang-ji-two.webp",
+      "dynasty": "tang",
+      "ruler": "唐玄宗李隆基",
+      "rulerEn": "Li Longji (Emperor Xuanzong)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "土",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引P.2607（基作⿱其二）。"
     },
     {
       "id": "tang-min-hun-woman",
