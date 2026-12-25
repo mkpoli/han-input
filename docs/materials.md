@@ -118,7 +118,7 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 
 | | Rows | Words | Characters | Etymons |
 | --- | --- | --- | --- | --- |
-| Chữ Nôm | 528 | 509 | 1,229 | 475 |
+| Chữ Nôm | 528 | 509 | 1,228 | 475 |
 | Sawndip | 155 | 134 | 409 | 154 |
 
 | Source | Gives | Terms |

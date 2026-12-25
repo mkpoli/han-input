@@ -46,6 +46,10 @@
     aria-current={route.c === char ? 'true' : undefined} onclick={event => follow(event, () => choose(char))}>{char}</a>
 {/snippet}
 
+{#snippet note(/** @type {string} */ id, /** @type {string} */ label, /** @type {string} */ text, /** @type {boolean} */ tag)}
+  <button type="button" class="note" class:ui-tag={tag} popovertarget={id}>{label}</button><span {id} class="tip" popover="auto">{text}</span>
+{/snippet}
+
 <div class="ui-page" data-width="wide">
   <header class="ui-page-head">
     <h1 class="ui-page-title">{t('etymons.title')}</h1>
@@ -76,13 +80,13 @@
     <!-- svelte-ignore a11y_no_redundant_roles -->
     <table role="table" aria-label={t('etymons.title')}>
       <thead role="rowgroup"><tr role="row">
-        <th scope="col">{t('etymons.word')}</th>
-        <th scope="col">{t('etymons.characters')}</th>
-        <th scope="col">{t('etymons.etymon')}</th>
-        <th scope="col">{t('hun.sourceLabel')}</th>
+        <th scope="col" role="columnheader">{t('etymons.word')}</th>
+        <th scope="col" role="columnheader">{t('etymons.characters')}</th>
+        <th scope="col" role="columnheader">{t('etymons.etymon')}</th>
+        <th scope="col" role="columnheader">{t('hun.sourceLabel')}</th>
       </tr></thead>
       <tbody role="rowgroup">
-        {#each shown as row (`${row.lang}\t${row.word}\t${row.etymon}\t${row.text ?? ''}`)}
+        {#each shown as row, index (`${row.lang}\t${row.word}\t${row.etymon}\t${row.text ?? ''}`)}
           <tr role="row">
             <th scope="row" role="rowheader">
               <span class="word" lang={row.lang}>{row.word}</span>
@@ -91,15 +95,15 @@
             <td class="chars" role="cell">{#each row.chars as char (char)}{@render glyph(char, false)}{/each}</td>
             <td class="etymon" role="cell">
               {@render glyph(row.etymon, true)}
-              {#if row.unsettled}<button type="button" class="ui-tag note" popovertarget="etymons-unsettled">{t('etymons.unsettled')}</button>{/if}
-              {#if row.pinghua}<span class="ui-hint"><button type="button" class="note" popovertarget="etymons-pinghua">{t('etymons.pinghua')}</button> <span lang="und-Latn">{row.pinghua.join(' · ')}</span></span>{/if}
+              {#if row.unsettled}{@render note(`etymon-unsettled-${index}`, t('etymons.unsettled'), t('etymons.unsettledNote'), true)}{/if}
+              {#if row.pinghua}<span class="ui-hint">{@render note(`etymon-pinghua-${index}`, t('etymons.pinghua'), t('etymons.pinghuaNote'), false)} <span lang="und-Latn">{row.pinghua.join(' · ')}</span></span>{/if}
             </td>
             <td class="source" role="cell"><div>
               {#if row.wold}
-                <span><a href={woldUrl(row.wold.id)} aria-label={`WOLD: ${row.word}`} target="_blank" rel="noopener noreferrer">WOLD</a>{#if AGES[row.wold.age]}<span class="ui-tag">{t(AGES[row.wold.age])}</span>{/if}{#if row.wold.reference}<span class="ui-hint" lang="en">{row.wold.reference}</span>{/if}</span>
+                <span><a href={woldUrl(row.wold.id)} aria-label={`WOLD: ${row.word} ${row.etymon}`} target="_blank" rel="noopener noreferrer">WOLD</a>{#if AGES[row.wold.age]}<span class="ui-tag">{t(AGES[row.wold.age])}</span>{/if}{#if row.wold.reference}<span class="ui-hint" lang="en">{row.wold.reference}</span>{/if}</span>
               {/if}
               {#if row.text}
-                <button type="button" class="quote-toggle" aria-label={`Wiktionary: ${row.word}`} aria-expanded={quoted === row} onclick={() => { quoted = quoted === row ? null : row }}>Wiktionary<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                <button type="button" class="quote-toggle" aria-label={`Wiktionary: ${row.word} ${row.etymon}`} aria-expanded={quoted === row} onclick={() => { quoted = quoted === row ? null : row }}>Wiktionary<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
               {/if}
             </div></td>
           </tr>
@@ -114,8 +118,6 @@
     </table>
     {#if list.length > limit}<button class="ui-button more" type="button" onclick={() => { limit += PAGE }}>{t('etymons.more', { count: Math.min(PAGE, list.length - limit) })}</button>{/if}
   {/if}
-  <div id="etymons-unsettled" class="tip" popover="auto">{t('etymons.unsettledNote')}</div>
-  <div id="etymons-pinghua" class="tip" popover="auto">{t('etymons.pinghuaNote')}</div>
   <p class="ui-hint credits">
     <a href="https://en.wiktionary.org/">Wiktionary</a> (CC BY-SA 4.0) ·
     <a href="https://wold.clld.org/vocabulary/24">Mark J. Alves, WOLD</a> (CC BY 4.0) ·
@@ -146,7 +148,7 @@
   .note{border:0;font:inherit;font-size:inherit;cursor:pointer}
   .note:not(.ui-tag){padding:0;background:none;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
   .ui-tag.note{font-size:var(--ui-text-xs)}
-  .tip{max-inline-size:min(18rem,calc(100vw - 2rem));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:var(--ui-text-sm)}
+  .tip{text-align:start;max-inline-size:min(18rem,calc(100vw - 2rem));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:var(--ui-text-sm)}
   @supports(position-area:block-end){.tip{margin:var(--ui-space-xs) 0;inset:auto;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block}}
   .quote-toggle{min-block-size:1.5rem;justify-self:start;display:inline-flex;align-items:center;gap:var(--ui-space-xs);padding:0;border:0;background:none;color:var(--ui-color-accent-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .quote-toggle svg{transition:rotate 120ms}

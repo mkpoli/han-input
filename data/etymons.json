@@ -16,7 +16,7 @@
 {"lang":"vi","word":"beo","etymon":"豹","gloss":"leopard, jaguar or cheetah","chars":["𤣄","𧴋"],"text":"From Late Proto-Vietic *pɛːw (“leopard”), from Middle Chinese 豹 (MC paewH, “leopard”), probably through a Tai language. Doublet of báo."},
 {"lang":"vi","word":"bẹt","etymon":"癟","alt":"瘪","gloss":"flat; flattened","chars":["𪺤"],"text":"Non-Sino-Vietnamese reading of Chinese 癟 (SV: biết)."},
 {"lang":"vi","word":"bệch","etymon":"白","gloss":"chalky; sickly white","chars":["壁","璧","胉"],"text":"Non-Sino-Vietnamese reading of Chinese 白 (SV: bạch)."},
-{"lang":"vi","word":"bện","etymon":"編","alt":"编","gloss":"to plait, to twist (rope, hair, etc.)","chars":["絆","辮","𥾽"],"text":"Non-Sino-Vietnamese reading of Chinese 辮/編 (SV: biện).","unsettled":true},
+{"lang":"vi","word":"bện","etymon":"編","alt":"编","gloss":"to plait, to twist (rope, hair, etc.)","chars":["絆","𥾽"],"text":"Non-Sino-Vietnamese reading of Chinese 辮/編 (SV: biện).","unsettled":true},
 {"lang":"vi","word":"bện","etymon":"辮","alt":"辫","gloss":"to plait, to twist (rope, hair, etc.)","chars":["絆","𥾽"],"text":"Non-Sino-Vietnamese reading of Chinese 辮/編 (SV: biện).","unsettled":true},
 {"lang":"vi","word":"bìa","etymon":"皮","gloss":"book cover","chars":["牌"],"text":"Non-Sino-Vietnamese reading of Chinese 皮 (“cover”, SV: bì)."},
 {"lang":"vi","word":"bịa","etymon":"詖","alt":"诐","gloss":"to make up (a story, claim, etc.)","chars":["𡀠","𫫢","𬣈"],"text":"Non-Sino-Vietnamese reading of Chinese 詖 (SV: bí)."},

@@ -49,7 +49,7 @@ describe('reading an etymology section', () => {
     const entry = (word, etymon, forms, gloss) => ({ lang: /** @type {const} */ ('vi'), word, text: `Non-Sino-Vietnamese reading of Chinese ${etymon}.`, forms, glosses: [gloss] })
     const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']]]), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
       entries: [...RIVALS.map(([word,, ours]) => entry(word, ours, ['𠀀'], 'x')),
-        entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆'], 'to plait'),
+        entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆', '辮'], 'to plait'),
         entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] }] })
     expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'] })
     /** @param {string} word */

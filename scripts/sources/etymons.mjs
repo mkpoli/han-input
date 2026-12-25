@@ -170,7 +170,7 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
       ? [{ etymon, unsettled: true }, { etymon: second, unsettled: true }] : [{ etymon, unsettled }])
     if (!stated.length) skipped.push(entry)
     for (const { etymon, unsettled } of stated) {
-      const chars = written.filter(char => !same(char, etymon))
+      const chars = written.filter(char => !stated.some(item => same(char, item.etymon)))
       if (!chars.length) continue
       const word = entry.word.normalize('NFC')
       const key = [entry.lang, word, etymon, entry.text].join('\t')
