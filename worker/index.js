@@ -99,7 +99,8 @@ function matchesIfNoneMatch(header, etag) {
 
 /**
  * Serve static `/data/*` shards from R2 (`env.DATA`) with Cloudflare edge caching.
- * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
+ * The files every visit reads are part of the site (`copySharedData` in `scripts/deploy.mjs`) and are answered
+ * before this worker runs, `/data/build.json` among them.
  * @param {Request} request
  * @param {{ DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
  * @param {{ waitUntil?: (promise: Promise<unknown>) => void } | undefined} ctx

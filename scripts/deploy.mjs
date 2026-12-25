@@ -12,7 +12,7 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -265,6 +265,23 @@ export function copySealCuts(cacheDir, dataDir) {
 }
 
 /**
+ * Copies the data files every visit reads (`data/*` and `data/variants-meta/*`) into the built site. Cloudflare
+ * answers a file of the site itself without running the worker, which is billed for each request; the
+ * shards stay in R2, since there are too many of them for the site's file limit.
+ * @param {string} dataDir @param {string} distData @returns {string[]} the paths copied
+ */
+export function copySharedData(dataDir, distData) {
+  const files = ['', 'variants-meta'].flatMap(dir => !existsSync(join(dataDir, dir)) ? [] : readdirSync(join(dataDir, dir), { withFileTypes: true })
+    .filter(entry => entry.isFile() && !entry.name.startsWith('.'))
+    .map(entry => join(dir, entry.name)))
+  for (const file of files) {
+    mkdirSync(dirname(join(distData, file)), { recursive: true })
+    cpSync(join(dataDir, file), join(distData, file))
+  }
+  return files
+}
+
+/**
  * What is wrong with a staged `/data` directory for R2, or null when methods, varieties,
  * dictionary shards, and Small Seal cuts are all present.
  * @param {string} dataDir
@@ -406,6 +423,7 @@ if (import.meta.main) {
   run('bun', ['run', 'build'])
   const distData = join(ROOT, 'dist', 'data')
   mkdirSync(distData, { recursive: true })
+  console.log(`\n${copySharedData(cachedData, distData).length} shared data files go with the site`)
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }

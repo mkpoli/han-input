@@ -106,6 +106,9 @@ uploads it with wrangler, then waits until the site's `/data/build.json` names t
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 
+The data files every visit reads (`/data/*` and `/data/variants-meta/*`) are uploaded with the site, so Cloudflare serves
+them without running the worker. The shards in the other folders are read from R2 through it.
+
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,
 and writes `app/public/charsets/glyphs/` plus one records file per set.
