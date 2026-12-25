@@ -113,7 +113,7 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 
 ## Tày, Zhuang and Bouyei
 
-The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (3,262 pairs over 1,988 characters). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
+The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
 
 ## Variant spellings
 
@@ -297,8 +297,11 @@ and unencoded forms by catalogue record, preserving the readings of each traditi
 | Zhuang | [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables) (2026-01-11), Wiktionary (za) | 古壯字, sawndip |
 | Chữ Nôm | [valestanov, ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) (consulted 2026-12-16; pipe alternatives and aligned compounds), Wiktionary (vi), Unihan 18.0 `kVietnamese` (Nôm V-sources `V0`/`V2`/`V3`/`V4`/`VN`, excluding `V1` Sino-Vietnamese) | nom |
 | Bouyei | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D) ([romanization table](https://zi.tools/api/ma/ma/bouyei.json), consulted 2026-12-16; Libo 《布依方塊古文字》) | 布依字, 布依方塊字, bouyei |
+| Tày | [Từ điển chữ Nôm Tày](https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en), Hoàng Triều Ân (ed.), 2003 (`tay-nom`) | none |
 | Cantonese | Unihan 18.0 `kCantonese` (`cantonese`), [Rime Cantonese](https://github.com/rime/rime-cantonese) (`jyutping`) | yue, 粵語, 粵語字 |
 | Japanese kun | [Unihan 18.0 `kJapaneseKun`](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip) (`japanese-kun`, 5,171 readings over 11,296 characters) | 日本, kokuji, 假名聲旁字 |
+
+Tày readings (requested by NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-25; `mkpoli/glyph-atlas#3417`) keep the dictionary's Quốc Ngữ spelling and stay apart from the Zhuang readings of the same character. They carry no IPA, because the dictionary uses spellings such as *gi-* and *-uyên* that the 1961 Tày–Nùng rules do not cover. The series list a character only when a source analyses its phonetic component, which holds for 1,067 of the 1,988 characters; 1,292 of them also have a Zhuang reading. Component roles are not inferred from Tày readings.
 
 The Bouyei table (`bouyei`) currently comes exclusively from Libo 《布依方塊古文字》 (via 字統網 `G布依`). If 《望謨布依字典》 is ingested in the future, it must be stored and cited as a distinct source table rather than merged into Libo 《布依方塊古文字》.
 
