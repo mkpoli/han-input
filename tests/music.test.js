@@ -117,11 +117,11 @@ describe('music notation dataset', () => {
 
   test('records the Yuljabo signs of each octave in pitch order', () => {
     const octaves = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'yuljabo' })
-    const octave = (/** @type {string} */ mark) => octaves.filter(e => e.pitch.endsWith(mark)).map(e => e.char).join('')
+    const octave = (/** @type {string} */ mark) => octaves.filter(e => e.pitch.endsWith(mark)).map(e => e.char ?? e.ids).join('')
     expect(octave('(+1 oct)')).toBe('潢汏汰浹㴌㳞㶋淋洟湳潕㶐')
     expect(octave('(+2 oct)')).toBe('㶂𣴘㳲㴺㵈㴢㶙㵉㴣㵜㶃㶝')
     expect(octave('(−1 oct)')).toBe('僙㐲㑀俠㑬㑖𠐭㑣侇㑲㒇㒣')
-    expect(octave('(−2 oct)')).toBe('㣴㣕㣖㣣㣨㣡㣸㣩𢓡㣮㣳㣹')
+    expect(octave('(−2 oct)')).toBe('㣴㣕㣖⿰彳夾㣨㣡㣸㣩𢓡㣮㣳㣹')
   })
 
   test('records verified Gagaku shō and ryūteki readings and unencoded jianzi compounds', () => {
