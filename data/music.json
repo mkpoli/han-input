@@ -2897,12 +2897,11 @@
       "id": "ll-yj-xiabei-jia",
       "system": "lulu",
       "subsystem": "yuljabo",
-      "char": "㣣",
-      "ids": "⿰彳㚒",
+      "ids": "⿰彳夾",
       "reading": "baetak-hyeop (배탁협)",
       "pitch": "下倍夾鐘 (−2 oct)",
-      "roleZh": "近代朝鮮律字譜：低兩八度夾鐘",
-      "roleEn": "Modern Korean Yuljabo: two octaves below Jiazhong",
+      "roleZh": "近代朝鮮律字譜：低兩八度夾鐘；出處的表排作「㣣」（⿰彳㚒）",
+      "roleEn": "Modern Korean Yuljabo: two octaves below Jiazhong; the table in the source is set with 㣣 (⿰彳㚒)",
       "sourceId": "gugak-takseong"
     },
     {
