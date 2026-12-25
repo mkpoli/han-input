@@ -19,6 +19,7 @@ import {
   hasIvdForm,
   idsForForm,
   isTabooGlyph,
+  moeListing,
   relatedChars,
   sharedFormPeers,
   sortTabooEntries,
@@ -26,6 +27,8 @@ import {
   unencodedIds,
   witnessIds,
 } from '../src/taboo.js'
+import { parseMoeTaboo } from '../scripts/import_moe_taboo.mjs'
+import MOE from '../data/moe-taboo.json' with { type: 'json' }
 import { content } from '../worker/wiki.js'
 import glyphPaths from '../app/lib/taboo-glyphs.json' with { type: 'json' }
 
@@ -667,5 +670,22 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(entry?.kind).toBe('stroke-omission')
       if (!entry.ivd) expect(entry.ids).toContain('𤣥')
     }
+  })
+
+  test('finds rows whose character the Ministry of Education lists under the same ruler', () => {
+    const listed = moeListing(MOE.rulers)
+    const of = id => listed(DATA.entries.find(e => e.id === id))
+    expect(of('song-rang')).toBeUndefined()
+    expect(of('song-zhen-zheng')).toMatchObject({ page: 2, names: ['趙禎'] })
+    expect(of('five-dynasties-cha')).toMatchObject({ names: ['孟察'] })
+    expect(listed({ char: '函', ruler: '唐太宗李世民' })).toBeUndefined()
+    expect(listed({ char: '瀍', ruler: '唐武宗（初名李瀍）' })).toMatchObject({ page: 1 })
+  })
+
+  test('reads rulers and characters from a page of the Ministry of Education list', () => {
+    const row = (id, who, chars) => `<tr id=av${id}><td>宋</td><td>x</td><td><div class='' style='a'>${who}</div><div class='' style='b'>${chars}</div><div class='' style='c'>　</div></td></tr>`
+    const page = `${row(1, '趙眘（太祖七世孫）<br/>字元永', "慎、蜃、<img src='w1.png'>、慎、章（僅見於劉漢章易字）、洮等從兆之字")}${row(2, '鐵木真', ' ')}<span>[2/3]</span>`
+    expect(parseMoeTaboo(page)).toEqual([{ page: 2, names: ['趙眘', '趙昚'], chars: '慎蜃章洮' }])
+    expect(() => parseMoeTaboo('<html></html>')).toThrow()
   })
 })

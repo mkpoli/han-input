@@ -778,6 +778,8 @@
   "taboo.unencoded": "미부호화",
   "taboo.unrecorded": "자형 미상",
   "taboo.viewScan": "원본 보기",
+  "taboo.moeListed": "타이완 교육부 표에도 실림: ",
+  "taboo.moeNote": "글자만 싣고 피휘 자형은 싣지 않음",
   "taboo.empty": "일치하는 피휘자 항목이 없습니다.",
   "taboo.sourcesTitle": "참고 문헌",
   "taboo.srcCol.author": "시대·저자",
