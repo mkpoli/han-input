@@ -137,6 +137,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(english.omissionZh).toBe('On steles')
   })
 
+  test('lists 太平天國 as its own period after 清', () => {
+    expect(TABOO_DYNASTIES.indexOf('taiping')).toBe(TABOO_DYNASTIES.indexOf('qing') + 1)
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'taiping')
+    expect(rows.map(e => e.char).join('')).toStartWith('爺火華天父上皇帝主聖神高老')
+    expect(rows.every(e => e.sourceId === 'shi-wu-1993' && allTabooForms(e).length > 0)).toBe(true)
+  })
+
   test('shows the Shaoxing Guangyun print for every form cited from it', () => {
     const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-shaoxing-'))
     expect(rows.map(e => e.char).sort().join('')).toBe([...'竟鏡玄絃弘殷慇驚儆貞楨禎湞偵赬'].sort().join(''))
