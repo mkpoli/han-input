@@ -100,13 +100,15 @@ test('a merge that would close a loop is set aside, so every member keeps one he
 })
 
 test('variant forms join the series the 集韻聲系 heads with the other form', () => {
-  for (const [part, head] of ['匀勻','啇啻','术朮','户戶','𠔉𢍏','旉尃','臱𦤝'].map(pair => [...pair])) {
+  for (const [part, head] of ['匀勻','啇啻','术朮','户戶','𠔉𢍏','旉尃','臱𦤝','間閒','臯皋','𪏯黎','𫝹念','𢦏𢦒','𠩵厤'].map(pair => [...pair])) {
     expect(seriesHead(part)).toBe(head)
     expect(editorialSources.get(part)).toContain('集韻聲系')
   }
   // 户 abbreviates 盧 in these, so the 戶 series leaves them out.
   const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
   for (const char of ['芦','驴','馿']) expect(curated.get(char)).toBe('盧')
+  // A simplified form follows its traditional form to the same head.
+  expect(seriesHead('间')).toBe('閒')
   // 龹 also stands for the phonetic of 謄 in 誊 and of 養 in 鲞, so it keeps its own series.
   expect(seriesHead('龹')).toBe('龹')
   // Forms that are also phonetics in their own right stay separate.
