@@ -60,7 +60,7 @@ test('keeps the mark of an unchanged list and never revives a withdrawn one', as
   const deploy = async (/** @type {typeof first} */ list, /** @type {string} */ time, stops = false) => {
     const mark = await releaseMark('https://site/data/', list, { now: new Date(time), read })
     site.lists = new Set([mark.path])
-    const oldMarkValid = !!site.mark && site.mark.path !== mark.path && site.lists.has(site.mark.path)
+    const oldMarkValid = !!site.mark && site.lists.has(site.mark.path)
     if (!stops) site.mark = mark
     return { mark, oldMarkValid }
   }
