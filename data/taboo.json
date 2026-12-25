@@ -4717,6 +4717,7 @@
           "at": "last2"
         }
       ],
+      "avoids": "昚",
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 233：《夢溪筆談》卷五「海州士人李慎言」、卷一一「廬州慎縣」，「慎」字並缺末兩筆。"
@@ -4842,25 +4843,6 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 174引《南村輟耕錄》卷一五：《絳帖》「後避金主亮諱，但庾亮帖內『亮』字，皆去右邊轉筆，謂之亮字不全本」。原書未附缺筆字形，IDS據此說明寫出。"
-    },
-    {
-      "id": "jurchen-jin-zong",
-      "char": "宗",
-      "tabooForm": "",
-      "ids": "⿱宀未",
-      "dynasty": "jurchen-jin",
-      "ruler": "金睿宗完顏宗堯",
-      "rulerEn": "Wanyan Zongyao (temple name Ruizong)",
-      "kind": "component-substitution",
-      "change": [
-        {
-          "part": "示",
-          "to": "未"
-        }
-      ],
-      "evidence": "secondary",
-      "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 432引《金史・孫即康傳》：章宗朝定「睿宗廟諱上字從『未』」。原書未附改形字，IDS據此說明寫出。"
     },
     {
       "id": "jurchen-jin-yong",
