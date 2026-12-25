@@ -295,6 +295,11 @@ export function distProblem(dist, commit) {
   return null
 }
 
+/** Whether wrangler's listing leaves a migration to apply; any answer but its plain "none" counts as one. @param {string} listing */
+export function migrationsWait(listing) {
+  return !listing.includes('No migrations to apply')
+}
+
 /** @param {string} command @param {string[]} args */
 function run(command, args) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
@@ -404,8 +409,13 @@ if (import.meta.main) {
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
-  // The schema goes first, so the new worker never meets a table it does not know.
-  run('bunx', [WRANGLER, 'd1', 'migrations', dry ? 'list' : 'apply', 'DB', '--remote'])
+  // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
+  const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
+  console.log(`\n$ bunx ${listing.join(' ')}`)
+  const listed = spawnSync('bunx', listing, { cwd: ROOT, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] })
+  process.stdout.write(listed.stdout ?? '')
+  if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
+  if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
   run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
