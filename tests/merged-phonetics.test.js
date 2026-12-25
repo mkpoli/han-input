@@ -118,6 +118,14 @@ test('variant forms join the series the 集韻聲系 heads with the other form',
   expect(seriesHead('术')).toBe('术')
 })
 
+test('characters whose shape hides the 說文 phonetic are filed under that phonetic', () => {
+  const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
+  for (const [head, chars] of [['𠂤','追歸'],['㕚','蚤'],['𧮫','卻綌𢂲'],['萈','寬寛宽'],['小','肖'],['蟲','融赨痋'],['𠯑','活刮括适髺佸姡鴰鸹']])
+    for (const char of chars) expect(curated.get(char)).toBe(head)
+  // 《說文解字》 gives 銛 as 舌聲.
+  expect(curated.has('銛')).toBe(false)
+})
+
 test('each editorial pair cites its source', () => {
   expect([...mergedPhonetics.keys()].every(part => /^(NGWU YOH|han-variants)/.test(editorialSources.get(part) ?? ''))).toBe(true)
   expect(seriesHead('𡆫')).toBe('圍')
