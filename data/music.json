@@ -56,9 +56,15 @@
     },
     {
       "id": "qinxue-beiyao",
-      "shortLabel": "琴學備要 (2004)",
+      "shortLabel": "琴學備要 (2004)，據L2/22-206",
       "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）徽位音高表。書影與字表見陳永聰（2022）Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45（UTC L2/22-206）表2.2.2、圖2.2.3–2.2.8",
       "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=8"
+    },
+    {
+      "id": "qinlu-yide",
+      "shortLabel": "琴律一得 (1896)，據L2/22-206",
+      "label": "劉沃森《琴律一得》（光緒二十二年，1896）琴面音位圖。書影與字表見陳永聰（2022）UTC L2/22-206表2.2.1、圖2.2.1–2.2.2",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=7"
     },
     {
       "id": "irg-ws2024",
@@ -182,7 +188,7 @@
     },
     {
       "id": "tianwenge-1876",
-      "shortLabel": "天聞閣琴譜 (1876)",
+      "shortLabel": "天聞閣琴譜 (1876)，據L2/19-089",
       "label": "《天聞閣琴譜》（1876）卷一葉二「雅樂十二調」；《二香琴譜》（1833）卷五葉十六「正調泛音圖」。書影見陳永聰・姜兆勤（2019）Proposal to add 4 music-used ideographs to UAX #45（UTC L2/19-089）",
       "url": "https://www.unicode.org/L2/L2019/19089-uax45music.pdf"
     },
@@ -953,6 +959,105 @@
       ]
     },
     {
+      "id": "gc-qin-shang-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "上",
+      "reading": "上",
+      "pitch": "1 (do)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-che-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "尺",
+      "reading": "尺",
+      "pitch": "2 (re)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-gong-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "工",
+      "reading": "工",
+      "pitch": "3 (mi)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-natural-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "凢",
+      "reading": "凢",
+      "pitch": "4 (fa)",
+      "roleZh": "不加偏旁，最低的一組；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "No side component: the lowest octave; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-sharp-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "凡",
+      "reading": "凡",
+      "pitch": "♯4 (fi)",
+      "roleZh": "不加偏旁，最低的一組；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "No side component: the lowest octave; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-liu-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "六",
+      "reading": "六",
+      "pitch": "5 (sol)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-wu-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "五",
+      "reading": "五",
+      "pitch": "6 (la)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-flat-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "一",
+      "reading": "一",
+      "pitch": "♭7 (te)",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "乙",
+      "reading": "乙",
+      "pitch": "7 (ti)",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
       "id": "gc-qin-shang-1",
       "system": "gongche",
       "subsystem": "guqin",
@@ -1371,6 +1476,702 @@
       "refs": [
         "irg-ws2024"
       ]
+    },
+    {
+      "id": "gc-yide-he-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "㣛",
+      "ids": "⿰彳合",
+      "components": [
+        "彳",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) −1 oct",
+      "roleZh": "「合」旁加「彳」，最低的一組",
+      "roleEn": "合 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰彳四",
+      "components": [
+        "彳",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) −1 oct",
+      "roleZh": "「四」旁加「彳」，最低的一組",
+      "roleEn": "四 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𱝫",
+      "ids": "⿰彳上",
+      "components": [
+        "彳",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do)",
+      "roleZh": "「上」旁加「彳」，最低的一組",
+      "roleEn": "上 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "鿈",
+      "ids": "⿰彳尺",
+      "components": [
+        "彳",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re)",
+      "roleZh": "「尺」旁加「彳」，最低的一組",
+      "roleEn": "尺 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𢓁",
+      "ids": "⿰彳工",
+      "components": [
+        "彳",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi)",
+      "roleZh": "「工」旁加「彳」，最低的一組",
+      "roleEn": "工 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𢓌",
+      "ids": "⿰彳六",
+      "components": [
+        "彳",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol)",
+      "roleZh": "「六」旁加「彳」，最低的一組",
+      "roleEn": "六 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "鿉",
+      "ids": "⿰彳五",
+      "components": [
+        "彳",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la)",
+      "roleZh": "「五」旁加「彳」，最低的一組",
+      "roleEn": "五 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "佮",
+      "ids": "⿰亻合",
+      "components": [
+        "亻",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol)",
+      "roleZh": "「合」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "合 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伵",
+      "ids": "⿰亻四",
+      "components": [
+        "亻",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la)",
+      "roleZh": "「四」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "四 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "仩",
+      "ids": "⿰亻上",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +1 oct",
+      "roleZh": "「上」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "上 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伬",
+      "ids": "⿰亻尺",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +1 oct",
+      "roleZh": "「尺」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "尺 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "仜",
+      "ids": "⿰亻工",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +1 oct",
+      "roleZh": "「工」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "工 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𠆾",
+      "ids": "⿰亻六",
+      "components": [
+        "亻",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +1 oct",
+      "roleZh": "「六」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "六 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伍",
+      "ids": "⿰亻五",
+      "components": [
+        "亻",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +1 oct",
+      "roleZh": "「五」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "五 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "洽",
+      "ids": "⿰氵合",
+      "components": [
+        "氵",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) +1 oct",
+      "roleZh": "「合」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "合 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "泗",
+      "ids": "⿰氵四",
+      "components": [
+        "氵",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) +1 oct",
+      "roleZh": "「四」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "四 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𰛈",
+      "ids": "⿰氵上",
+      "components": [
+        "氵",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +2 oct",
+      "roleZh": "「上」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "上 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "沢",
+      "ids": "⿰氵尺",
+      "components": [
+        "氵",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +2 oct",
+      "roleZh": "「尺」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "尺 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "江",
+      "ids": "⿰氵工",
+      "components": [
+        "氵",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +2 oct",
+      "roleZh": "「工」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "工 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰氵六",
+      "components": [
+        "氵",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +2 oct",
+      "roleZh": "「六」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "六 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰氵五",
+      "components": [
+        "氵",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +2 oct",
+      "roleZh": "「五」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "五 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "冾",
+      "ids": "⿰冫合",
+      "components": [
+        "冫",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) +2 oct",
+      "roleZh": "「合」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "合 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫四",
+      "components": [
+        "冫",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) +2 oct",
+      "roleZh": "「四」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "四 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫上",
+      "components": [
+        "冫",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +3 oct",
+      "roleZh": "「上」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "上 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𪞚",
+      "ids": "⿰冫尺",
+      "components": [
+        "冫",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +3 oct",
+      "roleZh": "「尺」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "尺 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "冮",
+      "ids": "⿰冫工",
+      "components": [
+        "冫",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +3 oct",
+      "roleZh": "「工」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "工 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫六",
+      "components": [
+        "冫",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +3 oct",
+      "roleZh": "「六」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "六 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫五",
+      "components": [
+        "冫",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +3 oct",
+      "roleZh": "「五」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "五 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-twelve-yi1",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "一",
+      "reading": "一",
+      "pitch": "夾鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配夾鐘",
+      "roleEn": "One sign for each semitone. Paired with Jiazhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "乙",
+      "reading": "乙",
+      "pitch": "姑洗",
+      "roleZh": "「雅樂十二調」每半音一字；配姑洗",
+      "roleEn": "One sign for each semitone. Paired with Guxian",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-shang",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "上",
+      "reading": "上",
+      "pitch": "仲呂",
+      "roleZh": "「雅樂十二調」每半音一字；配仲呂",
+      "roleEn": "One sign for each semitone. Paired with Zhonglü",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gou",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "勾",
+      "reading": "勾",
+      "pitch": "蕤賓",
+      "roleZh": "「雅樂十二調」每半音一字；配蕤賓",
+      "roleEn": "One sign for each semitone. Paired with Ruibin",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-che",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "尺",
+      "reading": "尺",
+      "pitch": "林鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配林鐘",
+      "roleEn": "One sign for each semitone. Paired with Linzhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ding",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "丅",
+      "reading": "丅",
+      "pitch": "夷則",
+      "roleZh": "「雅樂十二調」每半音一字；配夷則",
+      "roleEn": "One sign for each semitone. Paired with Yize",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gong",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "工",
+      "reading": "工",
+      "pitch": "南呂",
+      "roleZh": "「雅樂十二調」每半音一字；配南呂",
+      "roleEn": "One sign for each semitone. Paired with Nanlü",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ji",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "几",
+      "reading": "几",
+      "pitch": "無射",
+      "roleZh": "「雅樂十二調」每半音一字；配無射",
+      "roleEn": "One sign for each semitone. Paired with Wuyi",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-fan",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "凡",
+      "reading": "凡",
+      "pitch": "應鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配應鐘",
+      "roleEn": "One sign for each semitone. Paired with Yingzhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-liu",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "六",
+      "reading": "六",
+      "pitch": "黃鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「凡」之後，依次為高一個八度的黃鐘",
+      "roleEn": "One sign for each semitone. Next in the series after 凡: Huangzhong an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-wu-flat",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𲎰",
+      "reading": "𲎰",
+      "pitch": "大呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「六」之後，依次為高一個八度的大呂",
+      "roleEn": "One sign for each semitone. Next in the series after 六: Dalü an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-wu",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "五",
+      "reading": "五",
+      "pitch": "太簇 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「𲎰」之後，依次為高一個八度的太簇",
+      "roleEn": "One sign for each semitone. Next in the series after 𲎰: Taicu an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi1-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𫢅",
+      "ids": "⿰亻一",
+      "components": [
+        "亻",
+        "一"
+      ],
+      "reading": "一",
+      "pitch": "夾鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「一」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 一 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "亿",
+      "ids": "⿰亻乙",
+      "components": [
+        "亻",
+        "乙"
+      ],
+      "reading": "乙",
+      "pitch": "姑洗 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「乙」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 乙 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-shang-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "仩",
+      "ids": "⿰亻上",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "仲呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「上」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 上 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gou-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𪜩",
+      "ids": "⿰亻勾",
+      "components": [
+        "亻",
+        "勾"
+      ],
+      "reading": "勾",
+      "pitch": "蕤賓 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「勾」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 勾 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-che-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "伬",
+      "ids": "⿰亻尺",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "林鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「尺」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 尺 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ding-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𲐕",
+      "ids": "⿰亻丅",
+      "components": [
+        "亻",
+        "丅"
+      ],
+      "reading": "丅",
+      "pitch": "夷則 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「丅」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 丅 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gong-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "仜",
+      "ids": "⿰亻工",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "南呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「工」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 工 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ji-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "儿",
+      "reading": "儿",
+      "pitch": "無射 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「仜」之後，原書印作「儿」，依次為高一個八度的無射",
+      "roleEn": "One sign for each semitone. Next in the series after 仜, printed 儿: Wuyi an octave up",
+      "sourceId": "tianwenge-1876"
     },
     {
       "id": "gc-kk-he",

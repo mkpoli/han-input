@@ -1236,6 +1236,8 @@
   "music.subsystem.cantonese": "월극",
   "music.subsystem.beat": "적자보 박 표시",
   "music.subsystem.guqin": "고금 음고",
+  "music.subsystem.qinlu-yide": "금률일득",
+  "music.subsystem.twelve-modes": "아악 십이조",
   "music.subsystem.low-register": "저음",
   "music.subsystem.mid-register": "중음",
   "music.subsystem.high-register": "고음",
