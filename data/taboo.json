@@ -374,6 +374,19 @@
       "note": "書影取自字統網「字形演化」，未載底本",
       "noteEn": "Images from the glyph evolution (字形演化) section of zi.tools, which does not state the edition",
       "url": "https://zi.tools/"
+    },
+    {
+      "id": "shi-wu-1993",
+      "author": "史式、吳良祚",
+      "authorEn": "Shi Shi and Wu Liangzuo",
+      "work": "太平天國詞語、避諱研究",
+      "workEn": "Studies on the Vocabulary and Taboos of the Taiping Heavenly Kingdom (Taiping Tianguo Ciyu, Bihui Yanjiu)",
+      "edition": "太平天國史叢書",
+      "editionEn": "Taiping Tianguo Shi Congshu series",
+      "publisher": "南寧：廣西人民出版社",
+      "publisherEn": "Nanning: Guangxi People's Publishing House",
+      "year": "1993",
+      "isbn": "7-219-02418-5"
     }
   ],
   "entries": [
@@ -7436,6 +7449,178 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引S.610《啟顏錄》（機作〔字形見書影〕）。"
+    },
+    {
+      "id": "taiping-ye",
+      "char": "爺",
+      "tabooForm": "爹",
+      "altForms": [
+        "牙"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（爺火華）",
+      "rulerEn": "God (Jehovah, 爺火華)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 549–550：《欽定敬避字樣》「爺，此字唯可崇稱天父，不得別用」，凡用避改「爹」，或以音近的「牙」代。汪士鐸《乙丙日記》又記代以「𥯘」、「葉」，錄以備考。"
+    },
+    {
+      "id": "taiping-huo",
+      "char": "火",
+      "tabooForm": "煷",
+      "altForms": [
+        "伙",
+        "夥",
+        "炎",
+        "亮",
+        "烈"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（爺火華）",
+      "rulerEn": "God (Jehovah, 爺火華)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 550：《欽定敬避字樣》「火，凡用以煷，伙、夥、炎等字代」，近義字還有「亮」、「烈」。「煷」為太平天國新造字，音義同「亮」。"
+    },
+    {
+      "id": "taiping-hua",
+      "char": "華",
+      "tabooForm": "譁",
+      "altForms": [
+        "花",
+        "中",
+        "夏",
+        "化",
+        "伍"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（爺火華）",
+      "rulerEn": "God (Jehovah, 爺火華)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 550–551：或加筆作「譁」，或以音義相近的「花」代，或依文義改「中」、「夏」，或以方言音近代以「化」、「伍」。"
+    },
+    {
+      "id": "taiping-tian",
+      "char": "天",
+      "tabooForm": "添",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（尊號「天父上主皇上帝」）",
+      "rulerEn": "God (title 天父上主皇上帝)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 551–552：人名或臨文避改「添」，如曾天養改「曾添養」。"
+    },
+    {
+      "id": "taiping-fu",
+      "char": "父",
+      "tabooForm": "天",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（尊號「天父上主皇上帝」）",
+      "rulerEn": "God (title 天父上主皇上帝)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 552：初以「父」字為崇稱上帝專用，後不復避。《武略》改「父子之兵」為「天子之兵」。"
+    },
+    {
+      "id": "taiping-shang",
+      "char": "上",
+      "tabooForm": "尚",
+      "altForms": [
+        "主",
+        "侯"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（尊號「天父上主皇上帝」）",
+      "rulerEn": "God (title 天父上主皇上帝)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 552：《欽定敬避字樣》「上，惟尊崇天父可用，餘以尚字代」，近義者有「主」、「侯」。《乙丙日記》又記代以「享」，錄以備考。"
+    },
+    {
+      "id": "taiping-zhu",
+      "char": "主",
+      "tabooForm": "司",
+      "altForms": [
+        "專",
+        "柱",
+        "土",
+        "掌",
+        "長",
+        "首",
+        "侯",
+        "相",
+        "士",
+        "父",
+        "女",
+        "貴",
+        "道",
+        "狂"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "「五主」（上主皇上帝、救世主、真主、幼主、贖病主）",
+      "rulerEn": "The Five Lords (God, the Saviour, the True Lord, the Young Lord and the Redeemer from Sickness)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 552–554：《欽定敬避字樣》規定五主以外「俱以司字、專字、柱字代」，又有減筆作「土」，依文義代以「掌」、「長」、「首」、「侯」、「相」、「士」、「父」、「女」、「貴」、「道」，貶改為「狂」。"
+    },
+    {
+      "id": "taiping-huang",
+      "char": "皇",
+      "tabooForm": "煌",
+      "altForms": [
+        "方",
+        "氏",
+        "君",
+        "侯",
+        "大"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（尊號「天父上主皇上帝」）",
+      "rulerEn": "God (title 天父上主皇上帝)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 554–555：《欽定敬避字樣》「皇，惟崇稱天父可用，不得別用」，或加筆作「煌」，或諧音作「方」，或依文義改「氏」、「君」、「侯」、「大」。《賊情彙纂》又記「皇改黃」，錄以備考。"
+    },
+    {
+      "id": "taiping-di",
+      "char": "帝",
+      "tabooForm": "氏",
+      "altForms": [
+        "侯",
+        "長"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝（尊號「天父上主皇上帝」）",
+      "rulerEn": "God (title 天父上主皇上帝)",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 555–556：《欽定敬避字樣》「帝，唯崇稱天父可用，不得別用」，依文義以「氏」、「侯」、「長」代。《賊情彙纂》「帝改諦」、《乙丙日記》「帝（第）」，錄以備考。"
+    },
+    {
+      "id": "taiping-sheng",
+      "char": "聖",
+      "tabooForm": "勝",
+      "altForms": [
+        "代",
+        "動"
+      ],
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天父、天兄，後及「五主」",
+      "rulerEn": "The Heavenly Father and Heavenly Elder Brother, later the Five Lords",
+      "kind": "substitution",
+      "sourceId": "shi-wu-1993",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 556：《欽定敬避字樣》規定「聖」字於天父、天兄、天王、幼主、代代幼主之外不得泛用。多用同音的「勝」字代，或依文義用「代」、「動」。清人又記改「盛」、「正」，錄以備考。"
     }
   ]
 }
