@@ -651,8 +651,9 @@
           "at": "last"
         }
       ],
-      "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 55、p. 141（清聖祖玄燁亦沿此缺末筆作「𤣥」）。"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲一先，葉三下：胡涓切小韻「玄」字頭缺末筆作「㇯玄丶」。卞仁海《漢字與避諱》（2015）p. 55、p. 141（清聖祖玄燁亦沿此缺末筆作「𤣥」）。",
+      "witnessImg": "/taboo/guangyun-shaoxing-xuan.webp"
     },
     {
       "id": "song-xian-ivd",
@@ -673,7 +674,8 @@
       ],
       "avoids": "玄",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。"
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲三十二霰，葉三十四下：許縣切小韻「絢」下注「上同」之「絃」字頭缺末筆作「⿰糹𤣥」。IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。",
+      "witnessImg": "/taboo/guangyun-shaoxing-xian.webp"
     },
     {
       "id": "song-xuan-bow",
@@ -872,8 +874,9 @@
           "at": "last"
         }
       ],
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𢎞」（U+2239E）。"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十七登，葉三十六上：胡肱切小韻「弘」字頭缺末筆作「㇯弘丶」。《金石萃編》卷四十二（《中國避諱學史》引）；IRG N3010R #5 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𢎞」（U+2239E）。",
+      "witnessImg": "/taboo/guangyun-shaoxing-hong.webp"
     },
     {
       "id": "song-yin-xuanzu",
@@ -890,10 +893,32 @@
           "at": "last"
         }
       ],
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。",
-      "witnessImg": "/taboo/ref-60.webp",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。",
+      "witnessImg": "/taboo/guangyun-shaoxing-yin.webp",
       "ids": "⿰㐆㇯殳乀"
+    },
+    {
+      "id": "song-yin-heart",
+      "char": "慇",
+      "tabooForm": "",
+      "ids": "⿱⿰㐆㇯殳乀心",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋宣祖趙弘殷（從「殷」字）",
+      "rulerEn": "Zhao Hongyin (Song Xuanzu, 殷 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "殳",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "殷",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「慇」字頭所從「殷」缺末筆，作「⿱⿰㐆㇯殳乀心」。",
+      "witnessImg": "/taboo/guangyun-shaoxing-yin-heart.webp"
     },
     {
       "id": "song-kuang",
@@ -1056,10 +1081,10 @@
           "at": "last"
         }
       ],
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」；又張惟驤《歷代諱字譜》（自序1928）卷下葉11下「〔⿰礻㇯貞丶〕」：「宋仁宗名禎，缺筆作〔⿰礻㇯貞丶〕」。",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「禎」字頭缺末筆作「⿰礻㇯貞丶」。《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」；又張惟驤《歷代諱字譜》（自序1928）卷下葉11下「〔⿰礻㇯貞丶〕」：「宋仁宗名禎，缺筆作〔⿰礻㇯貞丶〕」。",
       "ids": "⿰礻㇯貞丶",
-      "witnessImg": "/taboo/zhang-1928-song-zhen.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-altar.webp"
     },
     {
       "id": "song-zhen-variant",
@@ -1078,7 +1103,8 @@
       ],
       "avoids": "禎",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。"
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「貞」字頭缺末筆作「㇯貞丶」。IRG N3010R #18（2026）引《論衡校釋》p. 1298：避宋仁宗趙禎嫌名，「貞」缺末筆作「𭾛」（U+2DF9B）。",
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-upright.webp"
     },
     {
       "id": "song-zhen-ref",
@@ -1128,14 +1154,89 @@
       "id": "song-zhen-post",
       "char": "楨",
       "tabooForm": "",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋仁宗趙禎",
       "rulerEn": "Zhao Zhen (Emperor Renzong of Song)",
       "kind": "stroke-omission",
       "avoids": "禎",
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「楨」字頭缺末筆作「⿰木㇯貞丶」。《金石萃編》卷四十二（《中國避諱學史》引）：「因禎字連及貞、楨、徵。」",
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-wood.webp",
+      "ids": "⿰木㇯貞丶",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ]
+    },
+    {
+      "id": "song-zhen-water",
+      "char": "湞",
+      "tabooForm": "",
+      "ids": "⿰氵㇯貞丶",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「湞」字頭缺末筆作「⿰氵㇯貞丶」。",
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-water.webp"
+    },
+    {
+      "id": "song-zhen-person",
+      "char": "偵",
+      "tabooForm": "",
+      "ids": "⿰亻㇯貞丶",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：丑貞切小韻「偵」字頭缺末筆作「⿰亻㇯貞丶」。",
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-person.webp"
+    },
+    {
+      "id": "song-zhen-red",
+      "char": "赬",
+      "tabooForm": "",
+      "ids": "⿰赤㇯貞丶",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：丑貞切小韻「赬」字頭缺末筆作「⿰赤㇯貞丶」。",
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-red.webp"
     },
     {
       "id": "song-shu",
@@ -4661,7 +4762,7 @@
       "char": "驚",
       "tabooForm": "",
       "ids": "⿱⿰苟㇯攵乀馬",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋翼祖趙敬",
       "rulerEn": "Zhao Jing (temple name Yizu)",
@@ -4674,9 +4775,31 @@
         }
       ],
       "avoids": "敬",
-      "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉19上「驚」：「宋翼祖名敬，驚字缺筆作〔⿱⿰苟㇯攵乀馬〕」",
-      "witnessImg": "/taboo/zhang-1928-song-jing-jing-horse.webp"
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十二庚，葉二十八下：舉卿切小韻「驚」字頭缺末筆作「⿱⿰苟㇯攵乀馬」。張惟驤《歷代諱字譜》（自序1928）卷上葉19上「驚」：「宋翼祖名敬，驚字缺筆作〔⿱⿰苟㇯攵乀馬〕」",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-horse.webp"
+    },
+    {
+      "id": "song-jing-person",
+      "char": "儆",
+      "tabooForm": "",
+      "ids": "⿰亻⿰苟㇯攵乀",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（從「敬」字）",
+      "rulerEn": "Zhao Jing (Song Yizu, 敬 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "攵",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
+      "sourceId": "guangyun-shaoxing",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：渠敬切小韻「儆」字頭缺末筆作「⿰亻⿰苟㇯攵乀」。",
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-person.webp"
     },
     {
       "id": "song-gou-gou",

@@ -137,6 +137,15 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(english.omissionZh).toBe('On steles')
   })
 
+  test('shows the Shaoxing Guangyun print for every form cited from it', () => {
+    const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-shaoxing-'))
+    expect(rows.map(e => e.char).sort().join('')).toBe([...'竟鏡玄絃弘殷慇驚儆貞楨禎湞偵赬'].sort().join(''))
+    for (const e of rows) {
+      expect(e.citation).toStartWith('《大宋重修廣韻》')
+      expect(e.citation).toContain(e.ids)
+    }
+  })
+
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
@@ -182,7 +191,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(chars('qing')).toBe('寧玄玄湚苧宁紵貯佇強牽')
     expect(chars('liu-song')).toBe('準騧')
     expect(chars('five-dynasties')).toBe('成城戊夫')
-    expect(chars('song')).toBe('署筠敦泓紭驚勾溝朓㬎叡眘佶佶')
+    expect(chars('song')).toBe('署筠敦泓紭勾溝朓㬎叡眘佶佶')
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
     // Song entries from other works whose altered form is taken from the register
