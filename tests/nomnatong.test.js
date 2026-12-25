@@ -1,0 +1,52 @@
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { isPuaChar, loadPua, loadPuaCodes, readingsOf } from '../src/pua.js'
+
+const pua = await loadPua()
+const names = await loadPuaCodes()
+const scheme = pua.scheme('nomnatong')
+const ids = names.get('nomnatong').ids
+
+describe('the Nom Na Tong scheme', () => {
+  test('maps slots to encoded characters only, and names the rest apart from them', () => {
+    expect(Object.keys(scheme.mappings)).toHaveLength(2362)
+    for (const [slot, text] of Object.entries(scheme.mappings)) {
+      expect(isPuaChar(slot)).toBe(true)
+      expect(text).toMatch(/^\p{Script=Han}[\u{16FF0}\u{16FF1}]?$/u)
+      expect(ids[slot]).toBeUndefined()
+    }
+    expect(Object.values(ids).filter(Boolean)).toHaveLength(2449)
+  })
+  test('follows each published source', () => {
+    /** @param {string} text */
+    const convert = text => pua.convert(text, 'nomnatong', names).text
+    expect(convert('\u{F1634}')).toBe('\u{31357}') // 5.01 table
+    expect(convert('\u{F168F}')).toBe('\u{323B4}') // 5.15 notes
+    expect(convert('\u{F0302}')).toBe('\u{3065C}') // 5.06 notes
+    expect(convert('\u{F178C}')).toBe('\u{3158D}') // 5.09 notes
+    expect(convert('\u{F0016}')).toBe('\u{4E99}\u{16FF0}') // road map, cá
+    expect(convert('\u{F07F5}')).toBe('\u{793C}\u{16FF1}') // issue 57, corrected to nháy
+  })
+  test('marks the mappings no source publishes', () => {
+    expect([...scheme.derived].map(slot => scheme.mappings[slot])).toEqual(['\u{2CA32}', '\u{304BA}', '\u{32BB9}'])
+    expect(readingsOf(pua, names, '\u{F05A2}').find(reading => reading.source === 'nomnatong')?.derived).toBe(true)
+    expect(readingsOf(pua, names, '\u{F1634}').find(reading => reading.source === 'nomnatong')?.derived).toBeUndefined()
+  })
+  test('describes an unencoded slot, and writes the IDS when asked', () => {
+    expect(ids['\u{F0004}']).toBe('⿺冘下')
+    expect(ids['\u{F061A}']).toBe('〾𩈘')
+    expect(pua.convert('\u{F0004}', 'nomnatong', names)).toEqual({ text: '\u{F0004}', converted: 0, unmapped: 1, ambiguous: 0, conflicts: [] })
+    expect(pua.convert('\u{F1634}\u{F0004}\u{F0761}', 'nomnatong', names, { writeIds: true }))
+      .toEqual({ text: '\u{31357}⿺冘下\u{F0761}', converted: 1, unmapped: 1, ambiguous: 0, described: 1, conflicts: [] })
+  })
+  test('lists described and derived slots in the table', () => {
+    const rows = pua.table('nomnatong', names)
+    expect(rows).toHaveLength(2362 + 2449)
+    expect(rows.find(row => row.legacy === '\u{F0004}')).toEqual({ legacy: '\u{F0004}', standard: '', source: 'nomnatong', ids: '⿺冘下' })
+    expect(rows.filter(row => row.derived)).toHaveLength(3)
+  })
+  test('bundles the marked characters under the font’s licence', () => {
+    expect(readFileSync(new URL('../LICENSE-NomNaTong.txt', import.meta.url), 'utf8')).toContain('MIT License')
+    expect(readFileSync(new URL('../app/public/fonts/nom-marks.woff2', import.meta.url)).subarray(0, 4).toString()).toBe('wOF2')
+  })
+})
