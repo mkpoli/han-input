@@ -2019,19 +2019,17 @@
       "dynasty": "qing",
       "ruler": "清世宗胤禛（雍正）",
       "rulerEn": "Yinzhen (Yongzheng Emperor)",
-      "kind": "component-substitution",
+      "kind": "stroke-omission",
       "change": [
-        {
-          "part": "丿",
-          "to": "彳"
-        },
         {
           "lost": "乚",
           "at": "last"
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉列為「胤」之諱改字；p. 63稱此為「缺右側」之形，又謂起筆改成「彳」等異體已見於明末至順治間方志。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉；pp. 63–65：此為「缺右側」之形，缺筆疑至康熙朝始見；起筆作「彳」等異體已見於明萬曆至清順治間方志。《京都大學人文科學研究所所藏石刻拓本資料》：北魏寇臻墓誌（506，NAN0080X）、皇甫驎墓誌（515，NAN0153X）「胤」字左已作「彳」，右「乚」不缺。異體之源由森林里的愚人指出（2026-12-25）。",
+      "omissionZh": "「彳」旁為舊有異體，北魏已見",
+      "omissionEn": "The 彳 at the left is an older variant, found since the Northern Wei"
     },
     {
       "id": "qing-zhen",
@@ -2463,7 +2461,9 @@
       ],
       "avoids": "弘",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十九下：「清高宗名弘曆，諱弘，強字上本厶，避作口。」"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十九下：「清高宗名弘曆，諱弘，強字上本厶，避作口。」《京都大學人文科學研究所所藏石刻拓本資料》：北魏元遙墓誌（517，NAN0172X）、穆纂墓誌（521，NAN0212X）及明宣聖五十六代墓誌（1454，MIN0099X）「強」字已作「强」。",
+      "omissionZh": "「强」為舊有異體，北魏已見",
+      "omissionEn": "强 is an older variant, found since the Northern Wei"
     },
     {
       "id": "qing-chun",
