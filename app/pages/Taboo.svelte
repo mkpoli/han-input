@@ -22,6 +22,7 @@
     countByKind,
     entriesByTabooForm,
     entryCategory,
+    entryKinds,
     filterTabooEntries,
     drawnFormIds,
     idsForForm,
@@ -334,7 +335,7 @@
               {/if}
             </td>
             <td class="omission-cell">
-              <span class="kind-tag">{t(`taboo.kind.${entry.kind}`)}</span>
+              {#each entryKinds(entry) as k (k)}<span class="kind-tag">{t(`taboo.kind.${k}`)}</span>{/each}
               {#if entry.script}
                 <span class="script-tag">{t(`taboo.script.${entry.script}`)}</span>
               {/if}

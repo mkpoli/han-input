@@ -2673,19 +2673,11 @@
       "ruler": "高麗穆宗王誦",
       "rulerEn": "Wang Song (King Mokjong of Goryeo)",
       "kind": "stroke-omission",
+      "alsoKinds": [
+        "substitution"
+      ],
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」行缺畫。"
-    },
-    {
-      "id": "goryeo-song-sub",
-      "char": "誦",
-      "tabooForm": "",
-      "dynasty": "goryeo",
-      "ruler": "高麗穆宗王誦",
-      "rulerEn": "Wang Song (King Mokjong of Goryeo)",
-      "kind": "substitution",
-      "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」亦行代字。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：高麗穆宗名誦，文獻遇「誦」或缺畫，或以他字代。"
     },
     {
       "id": "goryeo-che",
@@ -2767,23 +2759,13 @@
       "ruler": "後黎聖宗黎思誠",
       "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
       "kind": "stroke-omission",
-      "omissionZh": "見於黎朝官書",
-      "omissionEn": "In official texts of the Later Lê",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "黎朝官書缺筆；景統二年《藍山昭陵碑》作「諱思□」",
+      "omissionEn": "Strokes omitted in official texts of the Later Lê; the Lam Sơn Chiêu Lăng stele of 1499 has 諱思□",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，黎朝文獻行缺筆。"
-    },
-    {
-      "id": "vietnam-cheng-blank",
-      "char": "誠",
-      "tabooForm": "",
-      "dynasty": "vietnam-le",
-      "ruler": "後黎聖宗黎思誠",
-      "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
-      "kind": "blank",
-      "omissionZh": "景統二年《藍山昭陵碑》作「諱思□」",
-      "omissionEn": "The Lam Sơn Chiêu Lăng stele of 1499 has 諱思□",
-      "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，景統二年（1499）《藍山昭陵碑》作空字。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，黎朝文獻行缺筆；景統二年（1499）《藍山昭陵碑》作空字。"
     },
     {
       "id": "vietnam-ying",
@@ -2793,23 +2775,13 @@
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
       "kind": "stroke-omission",
-      "omissionZh": "見於敕封、碑刻及官書",
+      "alsoKinds": [
+        "substitution"
+      ],
+      "omissionZh": "見於敕封、碑刻、官書及文書",
       "omissionEn": "In edicts, steles and official documents",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書行缺筆避諱。"
-    },
-    {
-      "id": "vietnam-ying-sub",
-      "char": "映",
-      "tabooForm": "",
-      "dynasty": "vietnam-nguyen",
-      "ruler": "阮世祖阮福映（嘉隆帝）",
-      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
-      "kind": "substitution",
-      "omissionZh": "見於敕封與文書",
-      "omissionEn": "In edicts and documents",
-      "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封與文書亦行變形改字避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書行缺筆避諱，敕封與文書亦行變形改字。"
     },
     {
       "id": "vietnam-dan",
@@ -2819,23 +2791,13 @@
       "ruler": "阮聖祖阮福膽（明命帝）",
       "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
       "kind": "stroke-omission",
+      "alsoKinds": [
+        "substitution"
+      ],
       "omissionZh": "見於官私文書與漢喃刻本",
       "omissionEn": "In documents and Hán-Nôm woodblock prints",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，文書與漢喃刻本行缺筆。"
-    },
-    {
-      "id": "vietnam-dan-sub",
-      "char": "膽",
-      "tabooForm": "",
-      "dynasty": "vietnam-nguyen",
-      "ruler": "阮聖祖阮福膽（明命帝）",
-      "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
-      "kind": "substitution",
-      "omissionZh": "見於官私文書",
-      "omissionEn": "In official and private documents",
-      "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，官私文書亦行改寫。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，文書與漢喃刻本行缺筆，官私文書亦行改寫。"
     },
     {
       "id": "vietnam-zong",
