@@ -1,5 +1,5 @@
 import { isHan } from '../../src/fold.js'
-import { tables as roleTables, languages as roleLanguages, readingLanguages, traditions as roleTraditions } from '../../src/role-source.js'
+import { tables as roleTables, languages as roleLanguages, readingLanguages } from '../../src/role-source.js'
 import { DEFAULT_QIEYUN_SCHEME, isQieyunScheme } from './qieyun.js'
 import { DEFAULT_NOM_IPA_VARIETY, isNomIpaVariety } from '../../src/vietnamese-ipa.js'
 import { seriesHead } from './merged-phonetics.js'
@@ -9,10 +9,11 @@ import { roleGroups, roleSearch, splitRoleQuery } from './roles.js'
 import { traditionTags } from './traditions.js'
 
 const defaultTraditions = /** @type {const} */ (['zhuang','nom'])
-export const tables = { ...roleTables, 'ja-kun': ['japanese-kun'] }
-export const languages = { ...roleLanguages, 'ja-kun': 'ja' }
-export const traditions = /** @type {const} */ ([...roleTraditions, 'ja-kun'])
-const seriesTags = { ...traditionTags, yue: ['yue', '粵語', '粵語字'], 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
+// Tày and kun readings are displayed only. The build does not infer component roles from them.
+export const tables = { ...roleTables, tay: ['tay-nom'], 'ja-kun': ['japanese-kun'] }
+export const languages = { ...roleLanguages, tay: 'tyz', 'ja-kun': 'ja' }
+export const traditions = /** @type {const} */ (['zhuang','nom','bouyei','tay','yue','ja-kun'])
+const seriesTags = { ...traditionTags, tay: /** @type {string[]} */ ([]), yue: ['yue', '粵語', '粵語字'], 'ja-kun': ['日本', 'kokuji', '假名聲旁字'] }
 
 /** @typedef {typeof traditions[number]} Tradition */
 /** @typedef {1 | 2 | 3} PhoneticDepth */
