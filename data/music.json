@@ -25,6 +25,12 @@
       "url": "https://sutian.moe.edu.tw/zh-hant/siannuntiau/un/iang/_/siang7/%E4%B8%8A/"
     },
     {
+      "id": "zhwiki-gongche-min",
+      "shortLabel": "維基百科〈閩劇工尺譜〉表",
+      "label": "中文維基百科〈工尺譜〉，「閩劇工尺譜」表，2026-11-04版（條目標明缺少來源）",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95397922"
+    },
+    {
       "id": "yang-2015",
       "shortLabel": "楊金峯 (2015)",
       "label": "楊金峯（2015）〈釋南管工乂譜字〉，《南藝學報》11：29–55，圖一・圖二・圖四・表四（譜字據劉鴻溝《閩南音樂指譜全集》）",
@@ -261,6 +267,17 @@
       "roleZh": "中音宮；高八度加亻作「仩」，粵劇作「生」",
       "roleEn": "Middle do (1); upper octave adds 亻 (仩), or 生 in Cantonese opera",
       "sourceId": "moe-sutian"
+    },
+    {
+      "id": "gc-min-gou",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "勾",
+      "reading": "gōu",
+      "pitch": "♯1 (♯do)",
+      "roleZh": "閩劇、福州茶亭十番用字，音在上、尺之間；所據之表未註出處",
+      "roleEn": "Min opera and Fuzhou Chating shifan: the note between 上 and 尺; the table giving this pitch cites no source",
+      "sourceId": "zhwiki-gongche-min"
     },
     {
       "id": "gc-che",

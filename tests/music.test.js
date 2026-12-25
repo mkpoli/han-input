@@ -107,6 +107,12 @@ describe('music notation dataset', () => {
     expect(filterMusicEntries(dataset.entries, { system: 'wuyin' })).toHaveLength(16)
   })
 
+  test('places 勾 of Min opera between 上 and 尺, apart from the Song sign', () => {
+    const core = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'core' }).map(e => e.char)
+    expect(core.slice(core.indexOf('上'), core.indexOf('尺') + 1)).toEqual(['上', '勾', '尺'])
+    expect(filterMusicEntries(dataset.entries, { query: '勾' }).filter(e => e.char === '勾').map(e => e.pitch)).toEqual(['♯1 (♯do)', '蕤賓'])
+  })
+
   test('finds 宮商字譜 by its other names', () => {
     for (const query of ['宮商譜', '宫商谱', '五音譜', '五音谱']) {
       const found = filterMusicEntries(dataset.entries, { query })
