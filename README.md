@@ -31,7 +31,7 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
 - **Radicals**: the 214 Kangxi radicals by residual strokes.
 - **Dialects**: every character in the [dialect-character sets](docs/character-sets.md#dialect-characters) on one grid, filtered by variety. Shapes that several varieties use can be shown alone; on this page the card adds the source's rows, with their readings by place and gloss.
 - **[Hun readings](docs/materials.md)** group dialect readings under the character used for its meaning. The Ministry dictionary’s remaining 替 entries appear separately. Readers can save a private draft, publish a reading or suggest a correction.
-- **PUA conversion**: convert private-use text from one of seven schemes (MOE fonts, HKSCS, Hanyang, CNS, GB 18030, CBETA, the 中华书局宋 font) to Unicode and browse the mappings. Find reads a private-use character, its code point, a CB code or a CNS code in every scheme that has the slot, so a slot two schemes share shows both. Each character's card lists its own PUA codes and those of its Unihan variants.
+- **PUA conversion**: convert private-use text from one of eight schemes (MOE fonts, HKSCS, Hanyang, CNS, GB 18030, CBETA, the 中华书局宋 font, the Nom Na Tong font) to Unicode, or to an IDS where the scheme describes a slot without a character, and browse the mappings. Find reads a private-use character, its code point, a CB code or a CNS code in every scheme that has the slot, so a slot two schemes share shows both. Each character's card lists its own PUA codes and those of its Unihan variants.
 - **Composition**: convert the 構字式 of Taiwan's 漢字構形資料庫 (Big5 8DF1–8DFD) and arithmetic composition to IDS. The thirteen symbols and the arithmetic signs are palettes; the Korean History Database and CBETA assign those signs differently.
 
 ## Community contributions
@@ -125,9 +125,13 @@ U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after tab
 [CDP handout](https://cdp.sinica.edu.tw/service/documents/T960419.pdf) and writes
 `app/public/fonts/cdp-composition.woff2`.
 
+`bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
+into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
+
 The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only when a page needs them;
-CNS, CBETA and 中华书局宋 also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
+CNS, CBETA, 中华书局宋 and Nom Na Tong also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
 imports the checksum-pinned MOE source, `bun scripts/import_pua_cns.mjs` the CNS bulk release's plane 15
-table, `uv run scripts/import_cbeta_gaiji.py` the CBETA codes and `uv run scripts/import_pua_zhonghua.py` the 中华书局宋 slots;
+table, `uv run scripts/import_cbeta_gaiji.py` the CBETA codes `uv run scripts/import_pua_zhonghua.py` the 中华书局宋 slots and `uv run scripts/import_pua_nomnatong.py` the Nom Na Tong slots,
+whose marked characters `uv run scripts/build_nom_marks_font.py` cuts into `app/public/fonts/nom-marks.woff2`;
 `bun scripts/import_moe_pua_variants.mjs [Unihan_Variants.txt]` rebuilds the Unihan variant index from
 Unihan 18.0; `SITE_URL=http://127.0.0.1:5317 bun scripts/check_pua.mjs` checks a running preview in Chromium.
