@@ -16,10 +16,11 @@
   Promise.all([loadPua(), loadPuaCodes()]).then(([loaded, named]) => { codes = named; pua = loaded }).catch(() => {})
   const schemes = $derived(pua?.schemes ?? [])
   let filter = $state('')
-  const result = $derived(pua ? pua.convert(input, sourceId, codes) : { text: input, converted: 0, unmapped: 0, ambiguous: 0, conflicts: [] })
+  let writeIds = $state(true)
+  const result = $derived(pua ? pua.convert(input, sourceId, codes, { writeIds }) : { text: input, converted: 0, unmapped: 0, ambiguous: 0, described: 0, conflicts: [] })
   const needle = $derived(filter.trim().toLowerCase())
-  const matches = $derived((pua?.table(sourceId) ?? []).filter(({ legacy, standard, source }) =>
-    !needle || codePoint(legacy).toLowerCase().includes(needle) || codePoint(standard).toLowerCase().includes(needle) || standard.includes(needle) || source.includes(needle)))
+  const matches = $derived((pua?.table(sourceId, codes) ?? []).filter(({ legacy, standard, source, ids }) =>
+    !needle || codePoint(legacy).toLowerCase().includes(needle) || (standard && codePoints(standard).toLowerCase().includes(needle)) || standard.includes(needle) || ids?.includes(needle) || source.includes(needle)))
   const rows = $derived(matches.slice(0, 100))
   /** @type {HTMLDivElement | null} */
   let editor = null
@@ -160,6 +161,7 @@
       <div class="field-head">
         <label class="ui-label" for="convert-output">{t('convert.output')}</label>
         <span class="field-tools">
+          <label class="ui-check-row"><input class="ui-checkbox" type="checkbox" bind:checked={writeIds}><span class="ui-check-text">{t('convert.write-ids')}</span></label>
           <select id="convert-source" class="ui-input" aria-label={t('convert.source')} bind:value={sourceId}>
             <option value="all">{t('pua.source.all')}</option>
             {#each PUA_SCHEME_IDS as id (id)}<option value={id}>{t(`pua.source.${id}`)}</option>{/each}
@@ -173,6 +175,7 @@
 
   <div class="ui-toolbar counts" role="status" aria-live="polite" aria-atomic="true">
     <span>{t('convert.converted', { count: result.converted })}</span>
+    {#if result.described}<span>{t('convert.described', { count: result.described })}</span>{/if}
     <span>{t('convert.remaining', { count: result.unmapped })}</span>
     {#if result.ambiguous}<span>{t('convert.ambiguous', { count: result.ambiguous })}</span>{/if}
   </div>
@@ -205,9 +208,9 @@
           {#each rows as row (row.legacy + row.source)}
             <tr>
               <td class="ui-mono">{codePoint(row.legacy)}</td>
-              <td class="ui-mono">{codePoints(row.standard)}</td>
-              <td>{#if [...row.standard].length === 1}<a class="glyph ui-script" lang="und-Hani" href={link('convert', { c: row.standard })} title={codePoint(row.standard)} onclick={event => show(event, row.standard)}>{row.standard}</a>{:else}<span class="ui-mono">{row.standard}</span>{/if}</td>
-              <td><span class="tag">{t(`pua.source.${row.source}`)}</span></td>
+              <td class="ui-mono">{row.standard ? codePoints(row.standard) : '—'}</td>
+              <td>{#if row.ids}<span lang="und-Hani">{row.ids}</span>{:else if [...row.standard].length === 1}<a class="glyph ui-script" lang="und-Hani" href={link('convert', { c: row.standard })} title={codePoint(row.standard)} onclick={event => show(event, row.standard)}>{row.standard}</a>{:else}<span class={/[\u{16FF0}\u{16FF1}]/u.test(row.standard) ? 'ui-script marked' : 'ui-mono'}>{row.standard}</span>{/if}</td>
+              <td><span class="tag">{t(`pua.source.${row.source}`)}</span>{#if row.derived} <span class="tag" title={t('pua.derived.note')}>{t('pua.derived')}</span>{/if}</td>
             </tr>
           {/each}
         </tbody>
@@ -226,7 +229,7 @@
 <style>
   .editors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--ui-space-lg)}
   .field-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ui-space-sm);flex-wrap:wrap}
-  .editor{font-size:var(--ui-text-lg);min-block-size:180px;max-block-size:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;cursor:text}
+  .editor{font-family:var(--ui-font-sans),var(--ui-font-script);font-size:var(--ui-text-lg);min-block-size:180px;max-block-size:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;cursor:text}
   .editor:focus-visible{outline:2px solid var(--ui-color-accent);outline-offset:1px}
   .output{cursor:default;background:var(--ui-color-surface-sunken)}
   .editor:empty::before{content:attr(data-placeholder);color:var(--ui-color-ink-muted);pointer-events:none}
@@ -241,6 +244,7 @@
   .mapping .ui-table-wrap{margin-block-start:0}
   .glyph{display:inline-grid;place-items:center;min-inline-size:44px;min-block-size:44px;text-decoration:none}
   .glyph:hover{background:var(--ui-color-accent-soft)}
+  .marked{padding-inline-start:14px}
   .ui-table td{vertical-align:middle}
   .conflicts ul{list-style:none;display:grid;gap:4px;margin:var(--ui-space-xs) 0 0;padding:0}
   .conflicts li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}

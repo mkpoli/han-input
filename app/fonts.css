@@ -91,3 +91,5 @@
 @font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fd.woff2') format('woff2'); font-display: swap; unicode-range: U+FD000-FDFFF; }
 @font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fe.woff2') format('woff2'); font-display: swap; unicode-range: U+FE000-FEFFF; }
 @font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-ff.woff2') format('woff2'); font-display: swap; unicode-range: U+FF000-FFFFF; }
+/* Characters with the Nôm reading marks U+16FF0 and U+16FF1, cut from Nom Na Tong (MIT). */
+@font-face { font-family: 'Nom Marks'; src: url('/fonts/nom-marks.woff2') format('woff2'); font-display: swap; }

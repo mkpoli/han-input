@@ -54,6 +54,7 @@
       {/if}
       <span class="facts">
         <span class="tag">{t(`pua.source.${reading.source}`)}</span>
+        {#if reading.derived}<span class="tag" title={t('pua.derived.note')}>{t('pua.derived')}</span>{/if}
         {#if reading.code}<span class="ui-mono">{reading.code}</span>{/if}
         <span class="ui-mono ui-hint">{codePoint(reading.slot)}{reading.char ? ` → ${codePoints(reading.char)}` : ''}</span>
       </span>
