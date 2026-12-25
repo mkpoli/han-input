@@ -259,7 +259,9 @@ export function content(topic, id, data) {
       || !texts(variants, 24, 8) || !texts(components, 24, 8) || !texts(refs, 12, 60) || refs?.some((/** @type {string} */ ref) => !/^[\w-]+$/.test(ref))
       || (sourceId !== undefined && (!text(sourceId, 60) || !/^[\w-]+$/.test(sourceId)))
       || !text(reading, 80, true) || !text(pitch, 80)
-      || !text(roleZh, 500, true) || !text(roleEn, 500, true)) return null
+      || !text(roleZh, 500, true) || !text(roleEn, 500, true)
+      // Half a surrogate pair cannot be written into the links of the page.
+      || /\p{Surrogate}/u.test([char, ids, reading, pitch, roleZh, roleEn, source, ...(variants ?? []), ...(components ?? [])].join(' '))) return null
     const otherRefs = [...new Set(refs)].filter(ref => ref !== sourceId)
     return {
       kind: 'music', system, subsystem,

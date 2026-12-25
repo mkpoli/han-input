@@ -217,6 +217,13 @@ describe('music entries kept on the wiki', () => {
     }
   })
 
+  test('refuses half a surrogate pair and takes whole ones', () => {
+    for (const edit of [{ ids: '⿰木\ud800' }, { char: '\ud800' }, { char: '橫', ids: '⿰木\udc00' }, { source: '\ud800' }, { variants: ['\ud800', '\udc00'] }]) {
+      expect(content('page:/music', 'music-x', { ...record, ...edit })).toBeNull()
+    }
+    expect(content('page:/music', 'music-x', { ...record, char: '𮲬', ids: '⿰木太' })).toMatchObject({ char: '𮲬' })
+  })
+
   test('takes one system by name and source ids alone as references', () => {
     expect(content('page:/music', 'music-x', { ...record, system: [record.system] })).toBeNull()
     expect(content('page:/music', 'music-x', { ...record, refs: ['../x'] })).toBeNull()
