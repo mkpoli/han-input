@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, takeLock } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -12,12 +12,11 @@ test('uploads only merged main as it stands', () => {
   expect(deployProblem({ head: main, main, dirty: [' M src/strokes.js', '?? notes.txt'] })).toBe('the checkout has uncommitted changes:  M src/strokes.js, ?? notes.txt')
 })
 
-test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refuses anything else', () => {
+test('takes --dry-run, --rebuild-data, and --local-checks and refuses anything else', () => {
   expect(optionsOf([])).toEqual({ dry: false })
   expect(optionsOf(['--dry-run'])).toEqual({ dry: true })
   expect(optionsOf(['--rebuild-data'])).toEqual({ dry: false, rebuildData: true })
-  expect(optionsOf(['--sync-data'])).toEqual({ dry: false, syncData: true })
-  expect(optionsOf(['--dry-run', '--rebuild-data', '--sync-data'])).toEqual({ dry: true, rebuildData: true, syncData: true })
+  expect(optionsOf(['--dry-run', '--rebuild-data'])).toEqual({ dry: true, rebuildData: true })
   expect(optionsOf(['--local-checks'])).toEqual({ dry: false, localChecks: true })
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
@@ -132,11 +131,11 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'data', 'variants.json'), '{}')
     writeFileSync(join(cache, 'Unihan.zip'), 'abc')
     const base = dataInputDigest(repo, cache)
-    // Font, built-data, R2 sync marker caches, and Vite-only data/dictionary-graph.json
+    // Font, built-data, deploy lock, and Vite-only data/dictionary-graph.json
     // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
-    writeFileSync(join(cache, '.r2-synced-digest'), 'abc')
+    writeFileSync(join(cache, '.deploy-lock'), '1')
     writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
     expect(dataInputDigest(repo, cache)).toBe(base)
     // Editing a build script or cache input invalidates the digest.
@@ -180,4 +179,14 @@ test('keeps the recently used data builds and the staging of running deploys', (
   } finally {
     rmSync(cache, { recursive: true, force: true })
   }
+})
+
+test('lets one deploy use the cache at a time and takes over from one that stopped', () => {
+  const cache = mkdtempSync(join(tmpdir(), 'han-input-lock-'))
+  try {
+    expect(takeLock(cache, { pid: 11, running: () => true })).toBe(null)
+    expect(takeLock(cache, { pid: 22, running: pid => pid === 11 })).toBe(11)
+    expect(takeLock(cache, { pid: 22, running: () => false })).toBe(null)
+    expect(takeLock(cache, { pid: 33, running: pid => pid === 22 })).toBe(22)
+  } finally { rmSync(cache, { recursive: true, force: true }) }
 })
