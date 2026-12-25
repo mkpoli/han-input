@@ -281,7 +281,8 @@ export function entriesByTabooForm(entries) {
 }
 
 /**
- * Return other entries that share at least one taboo form with `entry`.
+ * Return other entries that write the same character of `entry` in at least one of its taboo forms.
+ * A form that replaces two different characters (宜 for 利 and for 儀) does not relate them.
  * @param {TabooEntry} entry
  * @param {ReadonlyMap<string, TabooEntry[]>} byForm
  * @returns {TabooEntry[]}
@@ -292,7 +293,7 @@ export function sharedFormPeers(entry, byForm) {
   const seen = new Set([entry.id])
   for (const form of glyphKeys(entry)) {
     for (const other of byForm.get(form) ?? []) {
-      if (!seen.has(other.id)) {
+      if (other.char === entry.char && !seen.has(other.id)) {
         seen.add(other.id)
         peers.push(other)
       }
