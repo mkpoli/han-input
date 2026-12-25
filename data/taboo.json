@@ -2199,8 +2199,10 @@
         }
       ],
       "sourceId": "irg-n3010r",
-      "citation": "張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 387：清人方志有將「寧」缺末筆者，此類寫法在旻寧即位前已行用。",
-      "ids": "㇯寧亅"
+      "citation": "張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 387：謂「𡩬」為「寍」之異體，與諱例之缺筆無關；又稱清人方志亦有將「寧」缺末筆以避諱者，然旻寧即位前已有此類寫法。",
+      "ids": "㇯寧亅",
+      "omissionZh": "「𡩬」為舊有異體，旻寧即位前已見",
+      "omissionEn": "𡩬 is an older variant, found before the reign"
     },
     {
       "id": "qing-ning-ref",
@@ -2222,10 +2224,12 @@
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴亅）。",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴亅）；p. 387，注6：引《黑圖檔・咸豐朝》咸豐四年三月初四日諭旨「如遇內廷、宮殿名目，事關典禮，應行擡寫之處，均着缺筆」寫作此形。",
       "ids": "㇯𡨴亅",
       "witnessImg": "/taboo/ref-13.webp",
-      "evidence": "secondary"
+      "evidence": "secondary",
+      "omissionZh": "咸豐四年上諭：內廷、宮殿名目等抬寫之處用此形",
+      "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces"
     },
     {
       "id": "qing-ning-xin",
@@ -3275,9 +3279,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）；p. 387，注6：引《黑圖檔・咸豐朝》咸豐四年三月初四日諭旨「如遇內廷、宮殿名目，事關典禮，應行擡寫之處，均着缺筆」寫作此形。",
-      "omissionZh": "咸豐四年上諭：內廷、宮殿名目等抬寫之處用此形",
-      "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）。"
     },
     {
       "id": "qing-yi",
