@@ -382,6 +382,34 @@ describe('special phonetic components hint bar', () => {
   })
 })
 
+describe('Tày readings beside Zhuang ones', () => {
+  test('one character keeps a separate reading group for each tradition', () => {
+    const tables = {
+      zhuang:indexReadings([{code:'moiz',chars:['梅']},{code:'hai',chars:['海']}]),
+      tay:indexReadings([{code:'mòi',chars:['梅']}]),
+    }
+    const run = (/** @type {string} */ q) => {
+      const filters = seriesFilters(q)
+      return roleGroups(seriesEntries(rows, filters, tables), [{role:'phonetic',part:filters.phonetic}], 'all', {comparison:filters.comparison, traditions:filters.traditions, byCharacter:true})
+    }
+    expect(seriesQuery(seriesFilters('tay zhuang shared-chars 聲旁:每'))).toBe('zhuang tay shared-chars phonophore:每')
+    const [group] = run('zhuang tay 聲旁:每').series
+    expect(group.buckets.map(b => [b.tradition, b.language, [...b.members].map(([char, m]) => [char, [...m.values]])])).toEqual([
+      ['zhuang', 'za', [['海', ['hai']], ['梅', ['moiz']]]],
+      ['tay', 'tyz', [['梅', ['mòi']]]],
+    ])
+    expect(run('zhuang tay shared-chars').count).toBe(1)
+  })
+
+  test('the Tày table is read from the dictionary alone', async () => {
+    /** @type {string[]} */
+    const asked = []
+    const {index} = await traditionReadings('tay', async id => { asked.push(id); return [{code:'đao',chars:['刀']}] })
+    expect(asked).toEqual(['tay-nom'])
+    expect(index.get('刀')).toEqual(new Set(['đao']))
+  })
+})
+
 describe('Japanese kun-reading phonetic series (ja-kun)', () => {
   const entries = unicodeCandidates([
     ['柾','木','正','kKorean','⿰木正','ko','KWU CENG'],

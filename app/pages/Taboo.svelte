@@ -5,6 +5,7 @@
   import { citationParts } from '../../src/taboo-citation.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import rawData from '../../data/taboo.json' with { type: 'json' }
+  import moeTaboo from '../../data/moe-taboo.json' with { type: 'json' }
   import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
@@ -24,6 +25,7 @@
     filterTabooEntries,
     drawnFormIds,
     idsForForm,
+    moeListing,
     relatedChars,
     sharedFormPeers,
     sortTabooEntries,
@@ -35,6 +37,7 @@
   const dataset = /** @type {import('../../src/taboo.js').TabooDataset} */ (rawData)
   const sources = sortTabooSources(dataset.sources)
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
+  const listedByMoe = moeListing(moeTaboo.rulers)
   const room = pageRoom()
 
   const entries = $derived.by(() => {
@@ -188,6 +191,7 @@
           {@const forms = allTabooForms(entry)}
           {@const wIds = witnessIds(entry)}
           {@const related = relatedOf(entry)}
+          {@const moe = listedByMoe(entry)}
           {@const peers = sharedFormPeers(entry, byForm)}
           <tr
             class:selected={route.c === entry.char}
@@ -355,6 +359,17 @@
                       {/each}
                     </div>
                   {/each}
+                  {#if moe}
+                    <p class="also-listed" lang={i18n.locale} title={t('taboo.moeNote')}>
+                      {t('taboo.moeListed')}<a
+                        lang="zh-Hant"
+                        href={`${moeTaboo.source.url}&page=${moe.page}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick={e => e.stopPropagation()}
+                      >避諱字參考表</a>
+                    </p>
+                  {/if}
                 </div>
                 <div class="source-actions">
                   {#if entry.evidence}
@@ -827,6 +842,7 @@
   .cite-ref,
   .locus,
   .remark,
+  .also-listed,
   .citation blockquote {
     margin: 0;
   }
@@ -841,6 +857,20 @@
     margin-block-start: 4px;
     padding-inline-start: 8px;
     border-inline-start: 2px solid var(--ui-color-border);
+  }
+  .also-listed {
+    font-size: 0.72rem;
+  }
+  .also-listed a {
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ui-color-border);
+    text-underline-offset: 3px;
+  }
+  .also-listed a:hover {
+    color: var(--ui-color-accent);
+    text-decoration-color: currentColor;
   }
   .source-actions {
     display: flex;

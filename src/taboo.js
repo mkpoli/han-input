@@ -428,6 +428,17 @@ export function relatedChars(entries) {
 }
 
 /**
+ * Find the ruler in the Ministry of Education's list (data/moe-taboo.json) under whom an entry's character stands.
+ * The list names characters without their altered forms, so it never supports a form.
+ * @template {{ names: string[], chars: string }} T
+ * @param {readonly T[]} rulers
+ * @returns {(entry: Pick<TabooEntry, 'char' | 'ruler'>) => T | undefined}
+ */
+export function moeListing(rulers) {
+  return entry => rulers.find(({ names, chars }) => [...chars].includes(entry.char) && names.some(name => entry.ruler.includes(name)))
+}
+
+/**
  * Validate the steps of a taboo method.
  * @param {unknown} value
  * @returns {TabooChange[] | null}
