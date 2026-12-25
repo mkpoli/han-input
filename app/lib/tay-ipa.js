@@ -4,7 +4,7 @@ const THOI = '˨˩˧'
 const LUNG = '˩'
 
 /** IPA of a Từ điển chữ Nôm Tày reading. The 1961 orthography has no sign for the
- * low-rising lửng tone and prints it as hỏi, so a hỏi reading gives both tones.
+ * low lửng tone, which print writes as hỏi, so a hỏi reading gives both tones.
  * docs/materials.md cites the source.
  * @param {string} raw */
 export function tayReadingIpa(raw) {
