@@ -487,12 +487,14 @@
       "id": "tang-shi-middle",
       "char": "世",
       "tabooForm": "",
+      "ids": "㇯世丨",
+      "witnessImg": "/taboo/dou-2013-tang-shi-middle.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。",
+      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。又竇懷永《敦煌文獻避諱研究》（2013）pp. 225–226：「世」字俗寫唐時缺中間豎畫，後刻於《開成石經》，書影取自p. 225，例見P.2486。",
       "change": [
         {
           "lost": "丨",
@@ -6500,6 +6502,137 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引P.5557《古文尚書》（昬作昏（⿱氏日））。"
+    },
+    {
+      "id": "tang-shi-xie-ice",
+      "char": "泄",
+      "tabooForm": "",
+      "ids": "⿰冫曳",
+      "witnessImg": "/taboo/dou-2013-tang-shi-xie-ice.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "世",
+          "to": "曳"
+        },
+        {
+          "part": "氵",
+          "to": "冫"
+        }
+      ],
+      "avoids": "世",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》等（泄作⿰冫曳）。竇氏謂俗寫「氵」旁與「冫」旁混用。"
+    },
+    {
+      "id": "tang-min-di-dot",
+      "char": "泯",
+      "tabooForm": "",
+      "ids": "⿰氵⿻氏丶",
+      "witnessImg": "/taboo/dou-2013-tang-min-di-dot.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民",
+      "rulerEn": "Li Shimin (Emperor Taizong)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "民",
+          "to": "⿻氏丶"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引S.2832《文樣》等（泯作⿰氵⿻氏丶）。原書與「汦」並列，此形「氏」旁多一點。"
+    },
+    {
+      "id": "tang-min-hun-upper",
+      "char": "㛰",
+      "tabooForm": "",
+      "ids": "⿱⿰女氏日",
+      "witnessImg": "/taboo/dou-2013-tang-min-hun-upper.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "民",
+          "to": "氏"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引上圖119《佛說父母恩重經》（㛰作⿱⿰女氏日）。竇氏謂「婚」又有上下異構字形，故亦相應避諱改形。"
+    },
+    {
+      "id": "tang-min-nong",
+      "char": "農",
+      "tabooForm": "",
+      "ids": "⿱田㇯民乀",
+      "witnessImg": "/taboo/dou-2013-tang-min-nong.webp",
+      "dynasty": "tang",
+      "ruler": "唐太宗李世民（從「民」字）",
+      "rulerEn": "Li Shimin (Emperor Taizong of Tang, 民 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "民",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "avoids": "民",
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（農作⿱田㇯民乀）。「農」俗寫作⿱田民，下部「民」缺筆。"
+    },
+    {
+      "id": "tang-zhi-ice",
+      "char": "治",
+      "tabooForm": "",
+      "ids": "⿰冫㇯台一",
+      "witnessImg": "/taboo/dou-2013-tang-zhi-ice.webp",
+      "dynasty": "tang",
+      "ruler": "唐高宗李治",
+      "rulerEn": "Li Zhi (Emperor Gaozong of Tang)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "口",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 244，第四章第三節「敦煌文獻避諱字形舉隅」引P.3742《二教論》（治作⿰冫㇯台一）。竇氏謂俗寫「氵」旁與「冫」旁常混用。"
+    },
+    {
+      "id": "tang-ji-two",
+      "char": "基",
+      "tabooForm": "",
+      "ids": "⿱其二",
+      "witnessImg": "/taboo/dou-2013-tang-ji-two.webp",
+      "dynasty": "tang",
+      "ruler": "唐玄宗李隆基",
+      "rulerEn": "Li Longji (Emperor Xuanzong)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "土",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引P.2607（基作⿱其二）。"
     },
     {
       "id": "tang-min-hun-woman",
