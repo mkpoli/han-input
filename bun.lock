@@ -7,7 +7,7 @@
       "dependencies": {
         "han-compose": "github:mkpoli/han-compose#2f77dbe389e6e6584dd5a9fd5a15186664d8f1de",
         "han-variants": "github:mkpoli/han-variants#31ec3da38533aa55bf7f7d233075e3afddb331cf",
-        "ids-input": "github:mkpoli/ids-input#57bf670f7fa3fab11c4979dcfde03acd507d5323",
+        "ids-input": "github:mkpoli/ids-input#e810c69d8ff96a7a3439efcc6d51bebee55a6028",
       },
       "devDependencies": {
         "@cloudflare/workers-types": "5.20260819.1",
@@ -93,7 +93,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@han-compose/composer": ["han-compose@github:mkpoli/han-compose#deb863e", { "dependencies": { "clipper-lib": "6.4.2", "d3-contour": "4.0.2" }, "bin": { "han-compose-typst": "bin/han-compose-typst.js" } }, "mkpoli-han-compose-deb863e", "sha512-qdjJb5g0fJODjW8hp6EuUNRZ4noKvMmXxR9lqC2X1OtANudUWlPYHUBWsz+fnYeE8lWJxyBQUN2u2LDs98uJVA=="],
+    "@han-compose/composer": ["han-compose@github:mkpoli/han-compose#eb05169", { "dependencies": { "clipper-lib": "6.4.2", "d3-contour": "4.0.2" }, "bin": { "han-compose-typst": "bin/han-compose-typst.js" } }, "mkpoli-han-compose-eb05169", "sha512-Hp4cfVpVmExvOLrhS9ZdpBqasEmHS88HhvaRlihkGonAQRxTlSiaIa4JD8UM9sM1Debn1pPQGlsXqh8S8iiMjA=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -313,7 +313,7 @@
 
     "han-variants": ["han-variants@github:mkpoli/han-variants#31ec3da", {}, "mkpoli-han-variants-31ec3da", "sha512-ePBleHGG2AbrNJjEdYkBAOqTrHQkz5JqKZs/WXX+z8w1Ya38xtOFlvAZzXnKmXiXtqoaAiwDx0P9Royw045wKQ=="],
 
-    "ids-input": ["ids-input@github:mkpoli/ids-input#57bf670", { "dependencies": { "@cf-wasm/resvg": "^0.4.0", "@han-compose/composer": "github:mkpoli/han-compose#deb863e4c76bf2920b8e67d9308e6902b2492c70" }, "peerDependencies": { "svelte": "^5.20.0" }, "optionalPeers": ["svelte"] }, "mkpoli-ids-input-57bf670", "sha512-tjRoGeURks4R4ssjba4VYeJXDVlntea7nVwcNbkgo/wj7eWqAtt/S0a/H5Jpu3ERw8dn+CQ9dGhEYZnKC8w3TA=="],
+    "ids-input": ["ids-input@github:mkpoli/ids-input#e810c69", { "dependencies": { "@cf-wasm/resvg": "^0.4.0", "@han-compose/composer": "github:mkpoli/han-compose#eb051690186dd98bbe3c97936e3200c49a4ccc26" }, "peerDependencies": { "svelte": "^5.20.0" }, "optionalPeers": ["svelte"] }, "mkpoli-ids-input-e810c69", "sha512-8k6JHyf9UDMqExwHuhV2/rU1EZZePMyC6U6Q7/vgKafoudqsrObmkeX3TZi2nEM7shSJ28XcEgfIu270DU/qlA=="],
 
     "ignore": ["ignore@7.0.14", "", {}, "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ=="],
 

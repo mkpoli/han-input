@@ -190,6 +190,17 @@
     { "glyphs": ["漸"], "refs": ["qinxue-xinsheng"], "zh": "用於「漸慢」：如緊彈打圓之後，漸漸放慢。", "en": "Used in 漸慢: slow down little by little, as after a fast 打圓." },
     { "glyphs": ["乱"], "refs": ["qinxue-xinsheng"], "zh": "用於「入亂」：忽緊忽慢，取音蒼古。", "en": "Used in 入亂: now fast, now slow, for an austere, ancient tone." },
     { "glyphs": ["滑", "骨"], "refs": ["qinxue-lianyao"], "zh": "用於「滑復」：如在冰上一滑，取其急速。", "en": "Used in 滑復: a quick movement, like a single slip on ice." },
-    { "glyphs": ["旨", "𣅀"], "refs": ["qinxue-xinsheng"], "zh": "標示用大指，或換用名指。", "en": "Marks the use of the thumb, or a change to the ring finger." }
+    { "glyphs": ["旨", "𣅀"], "refs": ["qinxue-xinsheng"], "zh": "標示用大指，或換用名指。", "en": "Marks the use of the thumb, or a change to the ring finger." },
+    { "glyphs": ["⿱品冬", "繰", "𢫝", "⿰糸品"], "refs": ["taigu-zhengyin"], "zh": "琴曲「操」終了；憂愁而作的曲稱為操。", "en": "The end of a 操, a piece written out of sorrow." },
+    { "glyphs": ["⿰糸犭"], "refs": ["taigu-zhengyin"], "zh": "按指乘著聲音，輕輕直往上猱。", "en": "A light 猱 in which the finger moves straight up on the sounding note." },
+    { "glyphs": ["𰁢"], "refs": ["wanfengge"], "zh": "大指仰起擘弦；《萬峯閣指法閟箋》認為這樣彈聲音粗濁，不宜採用。", "en": "擘 with the thumb turned upward. 萬峯閣指法閟箋 advises against it, calling the sound coarse and muddy." },
+    { "glyphs": ["冬"], "refs": ["chuncaotang"], "zh": "全曲完畢。", "en": "The end of the piece." },
+    { "glyphs": ["欠", "軟"], "refs": ["chuncaotang"], "zh": "用於「軟撞」：比撞稍緩而柔。", "en": "Used in 軟撞: a 撞 that is a little slower and softer." },
+    { "glyphs": ["小"], "refs": ["chuncaotang"], "zh": "用於「小分開」：同一弦彈兩聲，第一聲後左指只略略上移，再歸本位。", "en": "Used in 小分開: two plucks on one string, the left finger moving up only slightly after the first and then back." },
+    { "glyphs": ["⿱⿸厂二一"], "refs": ["chuncaotang"], "zh": "用於「長鎖」：同一弦上連作抹、挑、勾、剔等，共七聲。", "en": "Used in 長鎖: a run of seven sounds on one string, made of 抹, 挑, 勾 and 剔." },
+    { "glyphs": ["乗", "乘"], "refs": ["taigu-zhengyin"], "zh": "用於「乘聲」：按指趁弦上有聲時移動，如猱、帶起。", "en": "Used in 乘聲: the stopping finger moves while the string is still sounding, as in 猱 and 帶起." },
+    { "glyphs": ["不"], "refs": ["chuncaotang"], "zh": "用於「不動」：左指按徽，停留不動。", "en": "Used in 不動: the left finger holds the string at its position without moving." },
+    { "glyphs": ["声"], "refs": ["taigu-zhengyin"], "zh": "聲音。", "en": "Sound." },
+    { "glyphs": ["隨"], "refs": ["qinshu-daquan"], "zh": "用於「隨聲」：得聲後，左指隨即急上或急下。", "en": "Used in 隨聲: after the note sounds, the left finger at once moves quickly up or down." }
   ]
 }

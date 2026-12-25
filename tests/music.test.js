@@ -160,6 +160,14 @@ describe('music notation dataset', () => {
     ])
   })
 
+  test('records the Kunqu low signs an octave below their letters', () => {
+    const low = dataset.entries.filter(e => e.id.startsWith('gc-low-'))
+    expect(low.map(e => [e.char?.codePointAt(0)?.toString(16), e.components?.join(''), e.pitch])).toEqual([
+      ['2a6d7', '合', '5̤ (double-low sol)'], ['2a6d8', '四', '6̤ (double-low la)'], ['2a6d9', '一', '7̤ (double-low ti)'],
+      ['2a6da', '上', '1̣ (low do)'], ['2a6db', '尺', '2̣ (low re)'], ['2a6dc', '工', '3̣ (low mi)'], ['2a6dd', '凡', '4̣ (low fa)'],
+    ])
+  })
+
   test('filters by system, subsystem, character, reading, and code point', () => {
     const kunkunshi = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'kunkunshi' })
     expect(kunkunshi.length).toBe(13)

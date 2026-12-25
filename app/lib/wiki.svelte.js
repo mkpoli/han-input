@@ -1,6 +1,7 @@
 import { route } from './route.svelte.js'
 import { currentHeads, mergeHistory, dialectHues } from '../../src/wiki.js'
 import { t } from './i18n.svelte.js'
+import { retrier } from './retry.js'
 import { ui } from './ui.svelte.js'
 
 /** @typedef {import('../../src/wiki.js').Revision} Revision */
@@ -118,11 +119,8 @@ export class Room {
 
   connect() {
     let stopped = false
-    let delay = 1000
     /** @type {WebSocket | undefined} */
     let socket
-    /** @type {ReturnType<typeof setTimeout>} */
-    let timer
     const controller = new AbortController()
     const start = () => {
       if (stopped) return
@@ -133,6 +131,7 @@ export class Room {
       const queued = []
       this.buffer = queued
       let started = false
+      let opened = false
       const peer = socket
       peer.onmessage = event => {
         if (!stopped && socket === peer) this.apply(JSON.parse(event.data))
@@ -163,25 +162,25 @@ export class Room {
           this.failed = false
           this.ready = true
           this.live = peer.readyState === WebSocket.OPEN
-          if (this.live) delay = 1000
+          if (this.live) retry.worked()
           if (this.historyOpen) void this.older(true)
         } catch {
           if (!stopped && socket === peer) { this.failed = true; peer.close() }
         }
       }
-      peer.onopen = sync
+      peer.onopen = () => { opened = true; void sync() }
       peer.onclose = () => {
         this.live = false
         if (stopped) return
         if (!started) void sync()
-        timer = setTimeout(start, delay + Math.random() * 500)
-        delay = Math.min(30000, delay * 2)
+        retry.again(opened)
       }
     }
-    timer = setTimeout(start, 160)
+    const retry = retrier(start)
+    retry.first(160)
     return () => {
       stopped = true
-      clearTimeout(timer)
+      retry.stop()
       this.buffer = null
       controller.abort()
       socket?.close()
