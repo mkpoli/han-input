@@ -565,7 +565,13 @@ if (import.meta.main) {
 
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   const r2Layout = `${r2Stage}-layout`
-  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version))
+  // Scans that Glyph Atlas withdrew leave the pages here. Without its list they only show as missing, so
+  // that is a warning; a shard that cannot be rewritten stops the deploy.
+  /** @type {Set<string>} */
+  let withdrawn = new Set()
+  try { withdrawn = readWithdrawn() } catch (error) { console.error(`\nwarning: the images Glyph Atlas withdrew are not known: ${error instanceof Error ? error.message : error}`) }
+  const hasWithdrawn = withdrawn.size > 0 && existsSync(keysFile(version)) && readKeys(keysFile(version)).some(key => withdrawn.has(key))
+  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version)) || hasWithdrawn
   if (sync) {
     const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
     clear()
@@ -579,11 +585,9 @@ if (import.meta.main) {
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
-    // Scans that Glyph Atlas withdrew leave the pages here. A list that cannot be read only means that they show as missing.
-    try {
-      const { asked, scans, contexts, bare } = await dropWithdrawn(r2Stage, readWithdrawn())
-      console.log(`\nwithdrawn Glyph Atlas images: ${asked} still named here, ${scans} scans and ${contexts} contexts dropped, ${bare} dictionary entries left without a scan`)
-    } catch (error) { console.error(`\nwarning: the images Glyph Atlas withdrew could not be checked: ${error instanceof Error ? error.message : error}`) }
+    const { named, unknown, scans, contexts, bare } = dropWithdrawn(r2Stage, withdrawn)
+    console.log(`\nwithdrawn Glyph Atlas images: ${named} still named here, ${scans} scans and ${contexts} contexts dropped, ${bare} dictionary entries left without a scan`)
+    if (unknown) console.error(`warning: ${unknown} of them could not be looked up and stay`)
     version = layOutData(r2Stage, r2Layout)
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
