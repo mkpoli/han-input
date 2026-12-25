@@ -1042,7 +1042,7 @@
       "char": "一",
       "reading": "一",
       "pitch": "♭7 (te)",
-      "roleZh": "不加偏旁，最低的一組；此表以「一」為閏，與變宮「乙」有別",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
       "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
       "sourceId": "qinxue-beiyao"
     },
@@ -1053,7 +1053,7 @@
       "char": "乙",
       "reading": "乙",
       "pitch": "7 (ti)",
-      "roleZh": "不加偏旁，最低的一組；此表以「一」為閏，與變宮「乙」有別",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
       "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
       "sourceId": "qinxue-beiyao"
     },
@@ -1490,7 +1490,7 @@
       "reading": "合",
       "pitch": "5 (sol) −1 oct",
       "roleZh": "「合」旁加「彳」，最低的一組",
-      "roleEn": "合 with 彳 at its side: the lowest octave",
+      "roleEn": "合 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1505,7 +1505,7 @@
       "reading": "四",
       "pitch": "6 (la) −1 oct",
       "roleZh": "「四」旁加「彳」，最低的一組",
-      "roleEn": "四 with 彳 at its side: the lowest octave",
+      "roleEn": "四 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1521,7 +1521,7 @@
       "reading": "上",
       "pitch": "1 (do)",
       "roleZh": "「上」旁加「彳」，最低的一組",
-      "roleEn": "上 with 彳 at its side: the lowest octave",
+      "roleEn": "上 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1537,7 +1537,7 @@
       "reading": "尺",
       "pitch": "2 (re)",
       "roleZh": "「尺」旁加「彳」，最低的一組",
-      "roleEn": "尺 with 彳 at its side: the lowest octave",
+      "roleEn": "尺 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1553,7 +1553,7 @@
       "reading": "工",
       "pitch": "3 (mi)",
       "roleZh": "「工」旁加「彳」，最低的一組",
-      "roleEn": "工 with 彳 at its side: the lowest octave",
+      "roleEn": "工 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1569,7 +1569,7 @@
       "reading": "六",
       "pitch": "5 (sol)",
       "roleZh": "「六」旁加「彳」，最低的一組",
-      "roleEn": "六 with 彳 at its side: the lowest octave",
+      "roleEn": "六 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
@@ -1585,7 +1585,7 @@
       "reading": "五",
       "pitch": "6 (la)",
       "roleZh": "「五」旁加「彳」，最低的一組",
-      "roleEn": "五 with 彳 at its side: the lowest octave",
+      "roleEn": "五 with 彳 at its side: the lowest set",
       "sourceId": "qinlu-yide"
     },
     {
