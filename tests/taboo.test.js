@@ -158,8 +158,8 @@ describe('taboo-character reference dataset and helpers', () => {
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
-    // The composer cannot take this stroke away cleanly.
-    const undrawn = ['⿰忄㇯眞丶']
+    // The composer cannot take these strokes away cleanly.
+    const undrawn = ['⿰忄㇯眞丶', '⿺㇯廴乀聿']
     const unencoded = DATA.entries.map(unencodedIds).filter(ids => ids && !undrawn.includes(ids))
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
@@ -375,7 +375,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2435E' }).map(e => e.id)).toEqual(['qing-ye'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+3198E' }).map(e => e.id)).toEqual(['tang-yuan'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian', 'goryeo-jian-jun'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '王建' }).map(e => e.id)).toEqual(['goryeo-jian', 'goryeo-jian-jun', 'goryeo-jian-omit', 'goryeo-jian-qian'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '金富儀' }).map(e => e.id)).toEqual(['goryeo-che'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'goryeo', query: '卓' }).map(e => e.id)).toEqual(['goryeo-zhuo'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-tran', query: '阮' }).map(e => e.id)).toEqual(['vietnam-tran-li'])

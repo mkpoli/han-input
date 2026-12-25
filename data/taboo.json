@@ -49,6 +49,17 @@
       "year": "2011"
     },
     {
+      "id": "song-2011",
+      "author": "宋日基（송일기）",
+      "authorEn": "Song Il-Gie",
+      "work": "靈光 佛甲寺 腹藏本 妙法蓮華經 卷3의 刊年 問題",
+      "workEn": "A Bibliographic Study of the Lotus Sutra at the Bulgapsa in Youngkwang",
+      "edition": "書誌學硏究 48",
+      "editionEn": "Journal of Studies in Bibliography 48",
+      "year": "2011",
+      "url": "https://journal.kci.go.kr/korbiblio/archive/articleView?artiId=ART001567008"
+    },
+    {
       "id": "chen-1928",
       "author": "陳垣",
       "authorEn": "Chen Yuan",
@@ -2613,6 +2624,43 @@
       "evidence": "secondary",
       "sourceId": "goryeo-aks",
       "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避太祖王建與世祖王隆諱，改宋年號「建隆」為「峻豊」。"
+    },
+    {
+      "id": "goryeo-jian-omit",
+      "char": "建",
+      "tabooForm": "",
+      "ids": "⿺㇯廴乀聿",
+      "evidence": "secondary",
+      "dynasty": "goryeo",
+      "ruler": "高麗太祖王建",
+      "rulerEn": "Wang Geon (King Taejo of Goryeo)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "廴",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "見於肅宗藏書印（1101）與教藏朝鮮重修本",
+      "omissionEn": "On the library seal of King Sukjong (1101) and in a Joseon recut of the Gyojang",
+      "sourceId": "song-2011",
+      "citation": "宋日基《靈光 佛甲寺 腹藏本 妙法蓮華經 卷3의 刊年 問題》（2011）pp. 116–118：肅宗藏書印「大宋建中靖國」之「建」缺末筆；朝鮮重修本《大乘阿毗達磨雜集論疏》卷十三（底本原刊於1093年）張九兩見「建」字缺劃，未言所缺之筆。"
+    },
+    {
+      "id": "goryeo-jian-qian",
+      "char": "揵",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "goryeo",
+      "ruler": "高麗太祖王建",
+      "rulerEn": "Wang Geon (King Taejo of Goryeo)",
+      "kind": "stroke-omission",
+      "avoids": "建",
+      "omissionZh": "與「建」同音兼避",
+      "omissionEn": "Avoided along with 建, which has the same sound",
+      "sourceId": "song-2011",
+      "citation": "宋日基《靈光 佛甲寺 腹藏本 妙法蓮華經 卷3의 刊年 問題》（2011）pp. 116–117：佛甲寺腹藏本《妙法蓮華經》卷三張六第五行「揵」字缺劃，同卷另兩處不缺；光宗十六年（965）鳳巖寺靜眞大師圓悟塔碑亦避「揵」字。"
     },
     {
       "id": "goryeo-wu",
