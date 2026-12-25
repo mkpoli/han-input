@@ -4659,6 +4659,270 @@
       "witnessImg": "/taboo/zhang-1928-song-rui.webp"
     },
     {
+      "id": "song-kuang-top",
+      "char": "匡",
+      "tabooForm": "",
+      "ids": "⿺𠃊王",
+      "witnessImg": "/taboo/wang-2009-song-kuang-top.webp",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匚",
+          "lost": "一",
+          "at": "first"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162引《經史避名匯考》卷一九：荀洵《上宣公奏議劄子》，「匡」字缺首筆。"
+    },
+    {
+      "id": "song-yin-left",
+      "char": "殷",
+      "tabooForm": "",
+      "ids": "⿰㇯㐆𠃌殳",
+      "witnessImg": "/taboo/wang-2009-song-yin-left.webp",
+      "dynasty": "song",
+      "ruler": "宋宣祖趙弘殷",
+      "rulerEn": "Zhao Hongyin (temple name Xuanzu)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "㐆",
+          "lost": "𠃌",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。"
+    },
+    {
+      "id": "song-shen-two",
+      "char": "慎",
+      "tabooForm": "",
+      "ids": "⿰忄㇯真八",
+      "witnessImg": "/taboo/wang-2009-song-shen-two.webp",
+      "dynasty": "song",
+      "ruler": "宋孝宗趙昚",
+      "rulerEn": "Zhao Shen (Emperor Xiaozong of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "真",
+          "lost": "八",
+          "at": "last2"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 233：《夢溪筆談》卷五「海州士人李慎言」、卷一一「廬州慎縣」，「慎」字並缺末兩筆。"
+    },
+    {
+      "id": "song-zhen-two",
+      "char": "禎",
+      "tabooForm": "",
+      "ids": "⿰礻⿱占八",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 390引《經史避名匯考》卷二〇：宋石經《詩》「維周之禎」、《中庸》「必有禎祥」，「並闕中二畫」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-ji-jie",
+      "char": "姞",
+      "tabooForm": "",
+      "ids": "⿰女士",
+      "dynasty": "song",
+      "ruler": "宋徽宗趙佶（嫌名）",
+      "rulerEn": "Zhao Ji (Emperor Huizong of Song, near-homophone)",
+      "kind": "component-omission",
+      "change": [
+        {
+          "part": "吉",
+          "lost": "口"
+        }
+      ],
+      "avoids": "佶",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 133：《左傳・宣公三年》「吾聞姬姞耦」，宋高宗御書石經「姞」字缺下「口」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-xu-chu",
+      "char": "畜",
+      "tabooForm": "",
+      "ids": "⿱𤣥田",
+      "dynasty": "song",
+      "ruler": "宋神宗趙頊（嫌名）",
+      "rulerEn": "Zhao Xu (Emperor Shenzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "頊",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 310引《經史避名匯考》卷二〇：宋高宗石經，《易》「大畜」「小畜」「畜眾」，「字上半皆缺末一點」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "song-xuan-eye",
+      "char": "眩",
+      "tabooForm": "",
+      "ids": "⿰目𤣥",
+      "witnessImg": "/taboo/wang-2009-song-xuan-eye.webp",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 317引《經史避名匯考》卷一九：宋高宗石經《中庸》「敬大臣則不眩」，「亦缺末筆，宋版並然」。"
+    },
+    {
+      "id": "tang-yan-variant",
+      "char": "炎",
+      "tabooForm": "炏",
+      "ids": "⿰火火",
+      "witnessImg": "/taboo/wang-2009-tang-yan-variant.webp",
+      "dynasty": "tang",
+      "ruler": "唐武宗李炎",
+      "rulerEn": "Li Yan (Emperor Wuzong of Tang)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "⿱火火",
+          "to": "⿰火火"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 323引《經史避名匯考》卷一六：「唐時『炎』字有變體為『炏』者。」"
+    },
+    {
+      "id": "jurchen-jin-liang",
+      "char": "亮",
+      "tabooForm": "",
+      "ids": "㇯亮乚",
+      "dynasty": "jurchen-jin",
+      "ruler": "金海陵王完顏亮",
+      "rulerEn": "Wanyan Liang (Prince of Hailing)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 174引《南村輟耕錄》卷一五：《絳帖》「後避金主亮諱，但庾亮帖內『亮』字，皆去右邊轉筆，謂之亮字不全本」。原書未附缺筆字形，IDS據此說明寫出。"
+    },
+    {
+      "id": "jurchen-jin-zong",
+      "char": "宗",
+      "tabooForm": "",
+      "ids": "⿱宀未",
+      "dynasty": "jurchen-jin",
+      "ruler": "金睿宗完顏宗堯",
+      "rulerEn": "Wanyan Zongyao (temple name Ruizong)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "示",
+          "to": "未"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 432引《金史・孫即康傳》：章宗朝定「睿宗廟諱上字從『未』」。原書未附改形字，IDS據此說明寫出。"
+    },
+    {
+      "id": "jurchen-jin-yong",
+      "char": "雍",
+      "tabooForm": "",
+      "ids": "⿱亠⿰糸隹",
+      "witnessImg": "/taboo/wang-2009-jurchen-jin-yong.webp",
+      "dynasty": "jurchen-jin",
+      "ruler": "金世宗完顏雍",
+      "rulerEn": "Wanyan Yong (Emperor Shizong of Jin)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "乡",
+          "to": "糸"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 347引《金史・孫即康傳》：「世宗廟諱從糸。」又《癸巳存稿》卷八：改「乡」為「糸」。"
+    },
+    {
+      "id": "ming-di",
+      "char": "棣",
+      "tabooForm": "捸",
+      "ids": "⿰扌隶",
+      "witnessImg": "/taboo/wang-2009-ming-di.webp",
+      "dynasty": "ming",
+      "ruler": "明成祖朱棣",
+      "rulerEn": "Zhu Di (Yongle Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 53引《經史避名匯考》卷二三所引《六書正義》：「成祖諱棣，省作『捸』。」"
+    },
+    {
+      "id": "ming-xiao",
+      "char": "校",
+      "tabooForm": "挍",
+      "ids": "⿰扌交",
+      "witnessImg": "/taboo/wang-2009-ming-xiao.webp",
+      "dynasty": "ming",
+      "ruler": "明熹宗朱由校",
+      "rulerEn": "Zhu Youjiao (Tianqi Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 303引《正字通・手部》：「明避御諱，『校』省作『挍』。」又《經史避名匯考》卷二三：明末汲古閣刻本亦多作「挍」。王氏附注引錢大昕說，漢碑已多作「挍」。"
+    },
+    {
       "id": "song-shen-shen",
       "char": "眘",
       "tabooForm": "",
