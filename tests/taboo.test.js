@@ -297,6 +297,8 @@ describe('taboo-character reference dataset and helpers', () => {
       'qing-xuan-metal',
       'qing-xuan-gun',
       'qing-xuan-go',
+      'song-xu-chu',
+      'song-xuan-eye',
     ])
     expect(filterTabooEntries(DATA.entries, { query: '虢' }).map(e => e.id)).toEqual(['tang-hu', 'tang-hu-guo'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'tang' }).every(e => e.dynasty === 'tang')).toBe(true)
