@@ -296,7 +296,7 @@
   "methods.unavailableIntro": "これらは実在します。表が手に入れば検索できるようになります。",
   "nav.convert": "変換",
   "nav.composition": "構字式",
-  "convert.title": "教育部の外字をUnicodeに変換",
+  "convert.title": "外字コードの変換",
   "convert.intro": "旧字体の外字コードをUnicodeに変換します。対応表にないコードはそのまま残ります。",
   "convert.input": "元のテキスト",
   "convert.output": "変換後のテキスト",
