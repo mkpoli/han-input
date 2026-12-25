@@ -56,10 +56,11 @@ describe('the 中华书局宋 scheme', () => {
     expect(readingsOf(pua, codes, '\u{F0B4F}').find(reading => reading.source === 'zhonghua')).toEqual({ source: 'zhonghua', slot: '\u{F0B4F}', code: '', char: '', set: 'gzhs' })
     expect(pua.convert('\u{F0000}', 'zhonghua', codes).text).toBe('𬉲')
     expect(pua.convert('\u{F9BE2}', 'zhonghua', codes).text).toBe('鸞')
-    // In every scheme at once, plane 15 is ambiguous: CBETA's 頴 and the 中华书局宋 slot both claim U+F0002.
+    // In every scheme at once, plane 15 is ambiguous: CBETA's 頴, the 中华书局宋 slot and the Nom Na Tong slot all claim U+F0002.
     expect(pua.convert('\u{F0002}', 'all', codes).conflicts[0].options).toEqual([
       { char: '頴', source: 'cbeta' },
       { char: '\u{F0002}', source: 'zhonghua', ids: '⿰日求' },
+      { char: '\u{F0002}', source: 'nomnatong' },
     ])
   })
 })

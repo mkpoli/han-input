@@ -7,6 +7,12 @@
       "url": "https://www.unicode.org/L2/L2019/19346-gongche-policy.pdf"
     },
     {
+      "id": "n4967",
+      "shortLabel": "WG2 N4967 (2018)",
+      "label": "陳永聰・游程宇・王曉磊・侯樂（2018）Updated proposal on Gongche characters for Kunqu Opera（WG2 N4967，UTC L2/18-245），表1・圖3（趙曉楠《工尺譜常識與視唱》頁3）・圖4（陳根方2011，頁6）",
+      "url": "https://www.unicode.org/L2/L2018/18245-n4967-gongche.pdf#page=3"
+    },
+    {
       "id": "chan-2017",
       "shortLabel": "L2/17-079 (Chan 2017)",
       "label": "陳永聰（2017）Proposal to add two ideographs for Gongche Notation to UAX #45（UTC L2/17-079），表1粵劇工尺譜字",
@@ -115,6 +121,24 @@
       "url": "https://archive.org/details/02095076.cn"
     },
     {
+      "id": "taigu-zhengyin",
+      "shortLabel": "太古正音琴譜 (1609)",
+      "label": "張大命輯《太古正音琴譜》卷一・左右手指法，萬曆三十七年（1609）董其昌序（北京大學圖書館藏本，CADAL掃描）",
+      "url": "https://archive.org/details/02095045.cn"
+    },
+    {
+      "id": "wanfengge",
+      "shortLabel": "萬峯閣指法閟箋",
+      "label": "徐谼撰《萬峯閣指法閟箋》・右手指法「擘」（北京大學圖書館藏本，CADAL掃描）",
+      "url": "https://archive.org/details/02095061.cn"
+    },
+    {
+      "id": "chuncaotang",
+      "shortLabel": "春草堂琴譜 (1744)",
+      "label": "曹尚絅、蘇璟、戴源訂《琴譜新聲》（春草堂琴譜）・左右手指法，乾隆九年（1744）（北京大學圖書館藏本，CADAL掃描）",
+      "url": "https://archive.org/details/02095081.cn"
+    },
+    {
       "id": "wuzhizhai",
       "shortLabel": "五知齋琴譜 (1722)",
       "label": "徐祺輯、周魯封刊（1722）《五知齋琴譜》卷一・指法，葉一至二十二（北京大學圖書館藏本，CADAL掃描）",
@@ -175,6 +199,18 @@
       "url": "https://zh.wikisource.org/wiki/%E7%90%B4%E6%97%A8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7%E4%B8%8A"
     },
     {
+      "id": "huazhou-zhi",
+      "shortLabel": "化州志・卷六",
+      "label": "《化州志》（清光緒刊本）卷六「四仲月律旋宮配聲字圖」，葉五十一。書影見IRG WS2021第00215號（UK-20799）",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00215"
+    },
+    {
+      "id": "wuqiao-xianzhi",
+      "shortLabel": "吳橋縣志・卷二",
+      "label": "《吳橋縣志》卷二建置志上・學校「鐘磬排簫譜」，葉七十五。書影見IRG WS2021第00237號（UK-20203，該處題作《灤州志》，此據版心）",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00237"
+    },
+    {
       "id": "sejong-1454",
       "shortLabel": "世宗實錄 (1454)",
       "label": "《世宗實錄》樂譜（1454）・朝鮮律呂與井間譜",
@@ -213,6 +249,104 @@
   ],
   "entries": [
     {
+      "id": "gc-low-he",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛗",
+      "components": [
+        "合"
+      ],
+      "reading": "hé",
+      "pitch": "5̤ (double-low sol)",
+      "roleZh": "崑曲譜「合」字末筆向左下帶一撇，比「合」低一個八度",
+      "roleEn": "Kunqu: 合 with a small slash down from its last stroke, an octave below 合",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-si",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛘",
+      "components": [
+        "四"
+      ],
+      "reading": "sì",
+      "pitch": "6̤ (double-low la)",
+      "roleZh": "崑曲譜「四」字末筆向左下帶一撇，比「四」低一個八度",
+      "roleEn": "Kunqu: 四 with a small slash down from its last stroke, an octave below 四",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-yi",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛙",
+      "components": [
+        "一"
+      ],
+      "reading": "yī",
+      "pitch": "7̤ (double-low ti)",
+      "roleZh": "崑曲譜「一」字末筆向左下帶一撇，比「一」低一個八度",
+      "roleEn": "Kunqu: 一 with a small slash down from its last stroke, an octave below 一",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-shang",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛚",
+      "components": [
+        "上"
+      ],
+      "reading": "shàng",
+      "pitch": "1̣ (low do)",
+      "roleZh": "崑曲譜「上」字末筆向左下帶一撇，比「上」低一個八度",
+      "roleEn": "Kunqu: 上 with a small slash down from its last stroke, an octave below 上",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-che",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛛",
+      "components": [
+        "尺"
+      ],
+      "reading": "chě",
+      "pitch": "2̣ (low re)",
+      "roleZh": "崑曲譜「尺」字末筆向左下帶一撇，比「尺」低一個八度",
+      "roleEn": "Kunqu: 尺 with a small slash down from its last stroke, an octave below 尺",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-gong",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛜",
+      "components": [
+        "工"
+      ],
+      "reading": "gōng",
+      "pitch": "3̣ (low mi)",
+      "roleZh": "崑曲譜「工」字末筆向左下帶一撇，比「工」低一個八度",
+      "roleEn": "Kunqu: 工 with a small slash down from its last stroke, an octave below 工",
+      "sourceId": "n4967"
+    },
+    {
+      "id": "gc-low-fan",
+      "system": "gongche",
+      "subsystem": "core",
+      "char": "𪛝",
+      "components": [
+        "凡"
+      ],
+      "reading": "fán",
+      "pitch": "4̣ (low fa)",
+      "roleZh": "崑曲譜「凡」字末筆向左下帶一撇，比「凡」低一個八度",
+      "roleEn": "Kunqu: 凡 with a small slash down from its last stroke, an octave below 凡",
+      "sourceId": "n4967"
+    },
+    {
       "id": "gc-he",
       "system": "gongche",
       "subsystem": "core",
@@ -233,9 +367,12 @@
       ],
       "reading": "sì / si6",
       "pitch": "6̣ (low la)",
-      "roleZh": "低音羽；粵劇寫作「士」",
-      "roleEn": "Lower-octave la (6̣); written 士 in Cantonese opera",
-      "sourceId": "wang2019"
+      "roleZh": "低音羽；粵劇寫作「士」。崑曲譜的草寫形似「の」",
+      "roleEn": "Lower-octave la (6̣); written 士 in Cantonese opera. Its cursive form in Kunqu scores looks like の",
+      "sourceId": "wang2019",
+      "refs": [
+        "n4967"
+      ]
     },
     {
       "id": "gc-yi",
@@ -2252,6 +2389,41 @@
       "roleZh": "十二律第十二律（陰呂）",
       "roleEn": "12th pitch (Yingzhong, yin; +11 semitones)",
       "sourceId": "sejong-1454"
+    },
+    {
+      "id": "ll-bei-yi",
+      "system": "lulu",
+      "subsystem": "twelve-lulu",
+      "char": "𲑚",
+      "ids": "⿱倍夷",
+      "components": [
+        "倍",
+        "夷"
+      ],
+      "reading": "bèi yí",
+      "pitch": "倍夷則 (−1 oct)",
+      "roleZh": "方志樂譜用字，「倍」「夷」合書，即倍夷則，比夷則低一個八度",
+      "roleEn": "Local gazetteer scores: 倍 over 夷, an octave below Yize",
+      "sourceId": "huazhou-zhi"
+    },
+    {
+      "id": "ll-bei-ying",
+      "system": "lulu",
+      "subsystem": "twelve-lulu",
+      "char": "𲑫",
+      "ids": "⿱倍應",
+      "components": [
+        "倍",
+        "應"
+      ],
+      "reading": "bèi yìng",
+      "pitch": "倍應鐘 (−1 oct)",
+      "roleZh": "方志樂譜用字，「倍」「應」合書，即倍應鐘，比應鐘低一個八度",
+      "roleEn": "Local gazetteer scores: 倍 over 應, an octave below Yingzhong",
+      "sourceId": "huazhou-zhi",
+      "refs": [
+        "wuqiao-xianzhi"
+      ]
     },
     {
       "id": "ll-yj-qing-huang",

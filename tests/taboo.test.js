@@ -140,8 +140,8 @@ describe('taboo-character reference dataset and helpers', () => {
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
-    // The composer cannot take these strokes away cleanly.
-    const undrawn = ['⿲彳⿳山一王㇯攵乀', '⿰言㇯襄乀', '⿰忄㇯眞丶']
+    // The composer cannot take this stroke away cleanly.
+    const undrawn = ['⿰忄㇯眞丶']
     const unencoded = DATA.entries.map(unencodedIds).filter(ids => ids && !undrawn.includes(ids))
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
@@ -349,7 +349,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '旦', '徵'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '旦'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+20009' }).map(e => e.id)).toEqual(['sage-qiu-omit'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
@@ -383,6 +383,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(byForm.get('𢎞')?.map(e => e.id)).toEqual(['song-hong', 'qing-hong'])
     const songXuan = DATA.entries.find(e => e.id === 'song-xuan')
     expect(sharedFormPeers(songXuan, byForm).map(e => e.id)).toEqual(['qing-xuan'])
+    // Unencoded forms are shared by IDS: 弦 lacks a stroke for both 趙玄朗 and 玄燁.
+    const songBow = DATA.entries.find(e => e.id === 'song-xuan-bow')
+    expect(allTabooForms(songBow)).toEqual([])
+    expect(sharedFormPeers(songBow, byForm).map(e => e.id)).toEqual(['qing-xuan-bow'])
+    expect(sharedFormPeers(DATA.entries.find(e => e.id === 'qing-xuan-gun'), byForm).map(e => e.id)).toEqual(['song-xuan-gun'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin'))).toEqual(['𦙍'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin-first'))).toEqual(['𦙌'])
   })
@@ -629,8 +634,15 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('records the code point of taboo forms that are encoded', () => {
-    const forms = { 'qing-zhu-ramie': '苎', 'qing-zhu-zhu': '㝉', 'qing-zhu-store': '𫎓', 'qing-zhu-stand': '伫', 'song-xu-zhezong': '昫', 'sage-zheng': '徴', 'song-dun': '悙', 'song-gou-gou': '勹', 'tang-dan-liang': '𨤥', 'tang-dan-dan-mian': '𮧊', 'jurchen-jin-dan': '𮧊' }
+    const forms = { 'qing-zhu-ramie': '苎', 'qing-zhu-zhu': '㝉', 'qing-zhu-store': '𫎓', 'qing-zhu-stand': '伫', 'song-xu-zhezong': '昫', 'song-dun': '悙', 'song-gou-gou': '勹', 'tang-dan-liang': '𨤥', 'tang-dan-dan-mian': '𮧊', 'jurchen-jin-dan': '𮧊' }
     for (const [id, form] of Object.entries(forms)) expect(DATA.entries.find(e => e.id === id)?.tabooForm).toBe(form)
+  })
+
+  test('files the Song stone-classics form of 徵 under 趙禎', () => {
+    // Wang 2009 p. 396 quotes it in the 禎 article; the article on 顏徵在 (p. 399) gives no altered form.
+    const entry = DATA.entries.find(e => e.witnessImg === '/taboo/ref-70.webp')
+    expect(entry).toMatchObject({ char: '徵', tabooForm: '', ids: '⿲彳⿳山一干攵', dynasty: 'song', avoids: '禎' })
+    expect(DATA.entries.some(e => e.tabooForm === '徴')).toBe(false)
   })
 
   test('shows the Kangxi Dictionary headwords that omit the last dot of 玄', () => {

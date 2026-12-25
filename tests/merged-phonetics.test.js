@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 import { applyRules, currentMerges, editorialSources, mergedPhonetics, seriesHead, setCommunityRules } from '../app/lib/merged-phonetics.js'
+import { curatedRoles } from '../app/lib/curated-roles.js'
 import { deriveShinjitaiPhonetics, deriveSimplifiedPhonetics } from '../scripts/build_simplified_phonetics.mjs'
 
 afterEach(() => setCommunityRules([]))
@@ -98,8 +99,24 @@ test('a merge that would close a loop is set aside, so every member keeps one he
   setCommunityRules([])
 })
 
-test('each editorial pair cites the request it came from', () => {
-  expect([...mergedPhonetics.keys()].every(part => editorialSources.get(part)?.startsWith('NGWU YOH'))).toBe(true)
+test('variant forms join the series the 集韻聲系 heads with the other form', () => {
+  for (const [part, head] of ['匀勻','啇啻','术朮','户戶','𠔉𢍏','旉尃','臱𦤝'].map(pair => [...pair])) {
+    expect(seriesHead(part)).toBe(head)
+    expect(editorialSources.get(part)).toContain('集韻聲系')
+  }
+  // 户 abbreviates 盧 in these, so the 戶 series leaves them out.
+  const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
+  for (const char of ['芦','驴','馿']) expect(curated.get(char)).toBe('盧')
+  // 龹 also stands for the phonetic of 謄 in 誊 and of 養 in 鲞, so it keeps its own series.
+  expect(seriesHead('龹')).toBe('龹')
+  // Forms that are also phonetics in their own right stay separate.
+  for (const part of ['谷','舌','乚','刂','於','虫']) expect(seriesHead(part)).toBe(part)
+  setCommunityRules([rule('术','朮',false)])
+  expect(seriesHead('术')).toBe('术')
+})
+
+test('each editorial pair cites its source', () => {
+  expect([...mergedPhonetics.keys()].every(part => /^(NGWU YOH|han-variants)/.test(editorialSources.get(part) ?? ''))).toBe(true)
   expect(seriesHead('𡆫')).toBe('圍')
   expect(seriesHead('𤰞')).toBe('卑')
   expect(editorialSources.get('𤰞')).toMatch(/2026-12-22$/)

@@ -3,7 +3,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { ui } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
-  import { route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
+  import { link, route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart } from '../lib/roles.js'
   import { formatQieyun } from '../lib/qieyun.js'
   import { traditionReadingIpa } from '../../src/bouyei-zhuang.js'
@@ -16,8 +16,8 @@
 
   /** @typedef {import('../lib/roles.js').Entry} Entry */
   /** @typedef {import('../lib/roles.js').Evidence} Evidence */
-  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, onedit?:(draft: import('../lib/merge-rules.svelte.js').HierarchyDraft) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, nomIpa?:import('../../src/vietnamese-ipa.js').NomIpaVariety, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
-  let { entries, clues, extraFilters, evidence = $bindable(), onselect, onedit, comparison = 'all', traditions, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, nomIpa = DEFAULT_NOM_IPA_VARIETY, phoneticLevels, onfocuspart, onevidence } = $props()
+  /** @type {{entries:Entry[], extraFilters?:import('svelte').Snippet, evidence:Evidence, clues:import('../lib/roles.js').RoleClue[], onselect:(item: Entry) => void, onedit?:(draft: import('../lib/merge-rules.svelte.js').HierarchyDraft) => void, comparison?:import('../lib/roles.js').Comparison, traditions?:import('../lib/series.js').Tradition[], readingSources?:(tradition: import('../lib/series.js').Tradition) => {id:string, title:string, full:string}[], kunReadings?:import('../lib/series.js').Readings, qieyunReadings?:import('../lib/qieyun.js').QieyunMap, qieyunAll?:import('../lib/qieyun.js').QieyunTables, qieyunKind?:'han' | 'latin', onqieyunmore?:() => void, nomIpa?:import('../../src/vietnamese-ipa.js').NomIpaVariety, phoneticLevels?:ReadonlyMap<string, number>, onfocuspart?:(part:string) => void, onevidence?:(evidence:Evidence) => void}} */
+  let { entries, clues, extraFilters, evidence = $bindable(), onselect, onedit, comparison = 'all', traditions, readingSources, kunReadings, qieyunReadings, qieyunAll = {}, qieyunKind, onqieyunmore, nomIpa = DEFAULT_NOM_IPA_VARIETY, phoneticLevels, onfocuspart, onevidence } = $props()
   /** @param {string | undefined} char @param {number} max */
   const qieyunOf = (char, max) => char && qieyunKind && qieyunReadings?.size ? formatQieyun(qieyunReadings.get(char), { max, kind: qieyunKind }) : null
   const qieyunLang = $derived(qieyunKind === 'han' ? 'zh-Hant' : undefined)
@@ -156,6 +156,15 @@
         {#if role === 'phonetic'}
           <div class="metadata ui-hint">
             {#if bucket.tradition}<strong class="tradition">{traditionLabel(bucket.tradition)} <span class="ui-count">{bucket.members.size}</span></strong>{/if}
+            {#if bucket.tradition && bucket.hasReading}
+              {@const listed = [...bucket.members.values()].map(m => m.entry)}
+              {#if listed.some(e => !('allIds' in e) || e.mappedChar)}
+                {#each readingSources?.(bucket.tradition) ?? [] as source (source.id)}
+                  <a href={link('m',{method:source.id})} title={source.full}>{source.title}</a>
+                {/each}
+              {/if}
+              {#if readingSources && listed.some(e => 'allIds' in e)}<a href="https://rare.glyphatlas.org/">{t('rcc.name')}</a>{/if}
+            {/if}
             {#if !bucket.hasReading}
               {t('roles.unread')}
             {:else}
