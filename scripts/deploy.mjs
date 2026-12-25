@@ -412,8 +412,8 @@ if (import.meta.main) {
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
   const broken = distProblem(join(ROOT, 'dist'), head)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
-  // The schema goes first, so the new worker never meets a table it does not know. Listing only reads,
-  // so a deploy without migrations sends the database no write command.
+  // The schema goes first, so the new worker never meets a table it does not know. Listing writes
+  // no rows once wrangler's own table exists, so a deploy without migrations changes nothing there.
   const listed = spawnSync('bunx', [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote'], { cwd: ROOT, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] })
   process.stdout.write(listed.stdout ?? '')
   if (listed.status !== 0) { console.error('\ndeploy stopped: the database migrations could not be listed'); process.exit(1) }
