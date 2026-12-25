@@ -50,14 +50,15 @@ describe('curated component analyses', () => {
     expect(shi.series).toEqual([])
   })
 
-  test('list each character once, with a Han description of its two parts', () => {
+  test('list each character once, with a Han description of its parts', () => {
     const chars = withCuratedRoles([]).map(row => row[0])
     expect(new Set(chars).size).toBe(chars.length)
     for (const [char,semantic,phonetic,,ids,language,readings] of withCuratedRoles([])) {
       const parts = binaryParts(ids)
-      expect(parts).toHaveLength(2)
       expect(isHan(semantic) && isHan(phonetic)).toBe(true)
-      expect(parts.includes(semantic) || parts.includes(phonetic)).toBe(true)
+      // A character with more than two parts names both of these in its description.
+      if (parts.length === 2) expect(parts.includes(semantic) || parts.includes(phonetic)).toBe(true)
+      else expect([...ids].includes(semantic) && [...ids].includes(phonetic)).toBe(true)
       expect(semantic).not.toBe(phonetic)
       expect(char).not.toBe(phonetic)
       expect(char).not.toBe(semantic)
