@@ -216,6 +216,12 @@ describe('music entries kept on the wiki', () => {
     }
   })
 
+  test('stores each source, variant and component once', () => {
+    const saved = content('page:/music', 'music-x', { ...record, sourceId: 'n4967', refs: ['n4967', 'wang2019', 'wang2019'], variants: ['仩', '仩'], components: ['南', '南'] })
+    expect(saved).toMatchObject({ refs: ['wang2019'], variants: ['仩'], components: ['南'] })
+    expect(content('page:/music', 'music-x', { ...record, sourceId: 'n4967', refs: ['n4967'] })).not.toHaveProperty('refs')
+  })
+
   test('lays edits over the shipped entries, in their place', () => {
     const first = dataset.entries[0]
     const last = dataset.entries.findLastIndex(entry => entry.subsystem === 'twelve-lulu')

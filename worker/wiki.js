@@ -260,12 +260,13 @@ export function content(topic, id, data) {
       || (sourceId !== undefined && (!text(sourceId, 60) || !/^[\w-]+$/.test(sourceId)))
       || !text(reading, 80, true) || !text(pitch, 80)
       || !text(roleZh, 500, true) || !text(roleEn, 500, true)) return null
+    const otherRefs = [...new Set(refs)].filter(ref => ref !== sourceId)
     return {
       kind: 'music', system, subsystem,
       ...(char ? { char } : {}), ...(ids ? { ids } : {}),
-      ...(variants?.length ? { variants } : {}), ...(components?.length ? { components } : {}),
+      ...(variants?.length ? { variants: [...new Set(variants)] } : {}), ...(components?.length ? { components: [...new Set(components)] } : {}),
       reading: reading.trim(), pitch: pitch.trim(), roleZh: roleZh.trim(), roleEn: roleEn.trim(),
-      ...(sourceId ? { sourceId } : {}), ...(refs?.length ? { refs } : {}),
+      ...(sourceId ? { sourceId } : {}), ...(otherRefs.length ? { refs: otherRefs } : {}),
       source,
     }
   }

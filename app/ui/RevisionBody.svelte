@@ -37,6 +37,7 @@
   {:else if data.kind === 'music'}
     <b><span class="ui-script" lang="und-Hani">{[data.char, data.ids].filter(Boolean).join(' ')}</span> · {t(`music.system.${data.system}`)} · {t(`music.subsystem.${data.subsystem}`)}</b>
     <p>{[[data.pitch, data.reading].filter(Boolean).join(' · '), data.roleZh, data.roleEn].filter(Boolean).join('\n')}</p>
+    {#if data.variants?.length || data.components?.length || data.refs?.length}<p class="ui-script" lang="und-Hani">{[data.variants, data.components, data.refs].filter(list => list?.length).map(list => list?.join(' ')).join(' · ')}</p>{/if}
   {:else}
     <b>{data.char} · {data.dialect} · {data.reading}</b>
     {@const reading = attributedReading(data)}
