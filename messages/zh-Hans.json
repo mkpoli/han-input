@@ -772,6 +772,7 @@
   "taboo.unencoded": "未编码",
   "taboo.unrecorded": "字形未详",
   "taboo.viewScan": "原书影像",
+  "taboo.moeNote": "仅列字，未载避讳字形",
   "taboo.empty": "没有符合条件的避讳字条目。",
   "taboo.sourcesTitle": "参考文献",
   "taboo.srcCol.author": "朝代・作者",

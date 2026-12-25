@@ -772,6 +772,7 @@
   "taboo.unencoded": "未符号化",
   "taboo.unrecorded": "字形未詳",
   "taboo.viewScan": "原本画像",
+  "taboo.moeNote": "字のみを挙げ、避諱字形は示さない",
   "taboo.empty": "一致する避諱字はありません。",
   "taboo.sourcesTitle": "参考文献",
   "taboo.srcCol.author": "時代・著者",

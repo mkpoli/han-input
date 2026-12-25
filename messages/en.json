@@ -772,6 +772,7 @@
   "taboo.unencoded": "Unencoded",
   "taboo.unrecorded": "Shape not recorded",
   "taboo.viewScan": "Scan",
+  "taboo.moeNote": "Lists the characters only, without their altered forms",
   "taboo.empty": "No matching taboo-character entries.",
   "taboo.sourcesTitle": "Cited sources",
   "taboo.srcCol.author": "Author / Era",

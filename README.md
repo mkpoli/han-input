@@ -125,6 +125,9 @@ U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after tab
 [CDP handout](https://cdp.sinica.edu.tw/service/documents/T960419.pdf) and writes
 `app/public/fonts/cdp-composition.woff2`.
 
+`bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
+into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
+
 The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only when a page needs them;
 CNS, CBETA and 中华书局宋 also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
 imports the checksum-pinned MOE source, `bun scripts/import_pua_cns.mjs` the CNS bulk release's plane 15

@@ -216,6 +216,19 @@
       "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20507"
     },
     {
+      "id": "moe-taboo-table",
+      "author": "臺灣教育部",
+      "authorEn": "Taiwan Ministry of Education",
+      "work": "異體字字典・避諱字參考表",
+      "workEn": "Dictionary of Chinese Character Variants: Reference Table of Taboo Characters",
+      "edition": "正式七版",
+      "editionEn": "7th ed.",
+      "year": "2024",
+      "note": "唐以後帝王避諱名表，僅列字，未載避諱字形",
+      "noteEn": "Rulers from the Tang onward; lists characters without altered forms",
+      "url": "https://dict.variants.moe.edu.tw/appendix.jsp?ID=15"
+    },
+    {
       "id": "huang-2024",
       "author": "黃一農",
       "authorEn": "Huang Yi-Long",
