@@ -17,9 +17,6 @@ const WITHOUT_DOT = {
 /** @type {Record<string, string>} */
 const GLYPHWIKI = { '㇯愍𫠠': 'u22693-g' }
 
-// The composer takes the 丿 of 攵 away instead of its last stroke.
-const MISDRAWN = ['⿲彳⿳山一王㇯攵乀']
-
 /** @param {string} name */
 async function glyphWikiPath(name) {
   const svg = await (await fetch(`https://glyphwiki.org/glyph/${name}.svg`)).text()
@@ -55,7 +52,7 @@ for (const ids of wanted) {
   paths[ids] = edit ? withoutDot(drawing.d, edit.dot) : drawing.d
 }
 // A cut leaves broken strokes, so an unencoded form that needs one keeps its IDS alone.
-for (const ids of new Set(entries.map(unencodedIds).filter(ids => ids && !MISDRAWN.includes(ids)))) {
+for (const ids of new Set(entries.map(unencodedIds).filter(Boolean))) {
   const drawing = await composeGlyph(ids, { timeoutMs: 120_000 })
   if (!drawing?.d) throw new Error(`Expected a drawing for ${ids}`)
   if (drawing.cut) console.log(`left undrawn: ${ids}`)
