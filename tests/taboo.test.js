@@ -112,7 +112,7 @@ describe('taboo-character reference dataset and helpers', () => {
       ['𡩬', '㇯寧亅', 'stroke-omission'],
       ['', '㇯𡨴亅', 'stroke-omission'],
       ['𡨴', '', 'component-substitution'],
-      ['寍', '㇯寧丁', 'component-omission'],
+      ['寍', '⿱宀⿱心皿', 'substitution'],
       ['甯', '', 'substitution'],
       ['', '㇯𡨴丁', 'component-omission'],
     ])
@@ -467,7 +467,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.kind).toBe('component-substitution')
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.witnessImg).toBeUndefined()
     expect(DATA.entries.find(e => e.id === 'qing-yan-omit')?.kind).toBe('stroke-omission')
-    expect(DATA.entries.find(e => e.id === 'qing-ning-omit-ding')?.kind).toBe('component-omission')
+    expect(DATA.entries.find(e => e.id === 'qing-ning-omit-ding')?.kind).toBe('substitution')
     expect(DATA.entries.find(e => e.id === 'qing-ye-ref')?.kind).toBe('component-omission')
     expect(DATA.entries.find(e => e.id === 'song-zhen-variant')?.ids).toBe('㇯貞丶')
     expect(DATA.entries.find(e => e.id === 'song-zhen-ref')?.ids).toBe('㇯貞二')
@@ -589,7 +589,7 @@ describe('taboo-character reference dataset and helpers', () => {
     // Query matches per-form IDS values
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin-first'])
     expect(filterTabooEntries(DATA.entries, { query: '⿻㇄十' }).map(e => e.id)).toEqual(['tang-shi'])
-    expect(filterTabooEntries(DATA.entries, { query: '㇯寧丁' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
+    expect(filterTabooEntries(DATA.entries, { query: '⿱宀⿱心皿' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {

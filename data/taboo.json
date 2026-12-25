@@ -2199,7 +2199,7 @@
         }
       ],
       "sourceId": "irg-n3010r",
-      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。",
+      "citation": "張之洞《輶軒語》；IRG N3010R #4 引《清代避諱研究：e考據的學術實踐》p. 465 著錄「𡩬」（U+21A6C）。黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 387：清人方志有將「寧」缺末筆者，此類寫法在旻寧即位前已行用。",
       "ids": "㇯寧亅"
     },
     {
@@ -2242,25 +2242,24 @@
         }
       ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」",
-      "evidence": "secondary"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 386–387：引嘉慶二十五年八月初十日上諭「下一字將『心』字改寫一畫一撇」；據圖表9.3，此形已見於乾隆《三希堂法帖》，乾隆五十四年《安縣志》十五個「寧」字全作此形。",
+      "evidence": "secondary",
+      "omissionZh": "嘉慶二十五年上諭定用；此形乾隆年間已見",
+      "omissionEn": "Prescribed by an edict of 1820; the form is already found in the Qianlong period"
     },
     {
       "id": "qing-ning-omit-ding",
       "char": "寧",
       "tabooForm": "寍",
-      "ids": "㇯寧丁",
+      "ids": "⿱宀⿱心皿",
       "dynasty": "qing",
       "ruler": "清宣宗旻寧（道光）",
       "rulerEn": "Minning (Daoguang Emperor)",
-      "kind": "component-omission",
-      "change": [
-        {
-          "lost": "丁"
-        }
-      ],
+      "kind": "substitution",
       "sourceId": "bian-2017",
-      "citation": "嘉慶二十五年上諭、張之洞《輶軒語》（《中國避諱學史》引）：避清宣宗旻寧諱，省下部「丁」作「寍」（U+5BCD）。"
+      "citation": "張之洞《輶軒語》（《中國避諱學史》引）：避清宣宗旻寧諱，「寧」作「寍」（U+5BCD）。黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 387：引《說文解字》「寍，安也」及段玉裁注「此安『寧』正字，今則『寧』行而『寍』廢矣」。",
+      "omissionZh": "「寍」為《說文》安寧之本字",
+      "omissionEn": "寍 is the original character for “peace” in the Shuowen"
     },
     {
       "id": "qing-ning-sub",
@@ -2461,9 +2460,9 @@
       ],
       "avoids": "弘",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十九下：「清高宗名弘曆，諱弘，強字上本厶，避作口。」《京都大學人文科學研究所所藏石刻拓本資料》：北魏元遙墓誌（517，NAN0172X）、穆纂墓誌（521，NAN0212X）及明宣聖五十六代墓誌（1454，MIN0099X）「強」字已作「强」。",
-      "omissionZh": "「强」為舊有異體，北魏已見",
-      "omissionEn": "强 is an older variant, found since the Northern Wei"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十九下：「清高宗名弘曆，諱弘，強字上本厶，避作口。」黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 153：張氏「其說未記出處」，乾隆朝迄未發現有改「強」為「强」的諱例，明代至清初同書屢見二字相混。《京都大學人文科學研究所所藏石刻拓本資料》：北魏元遙墓誌（517，NAN0172X）、穆纂墓誌（521，NAN0212X）及明宣聖五十六代墓誌（1454，MIN0099X）「強」字已作「强」。",
+      "omissionZh": "「强」為舊有異體，北魏已見；黃一農疑非避諱",
+      "omissionEn": "强 is an older variant, found since the Northern Wei; Huang Yi-Long doubts that it is a taboo form"
     },
     {
       "id": "qing-chun",
@@ -2481,7 +2480,9 @@
         }
       ],
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338（改換聲旁「享」作「亯」為「湻」）。"
+      "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 338（改換聲旁「享」作「亯」為「湻」）。黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 424–425：引咸豐十一年七月十八日上諭「凡臣工奏章內遇有此字，著用『湻』字改避」；據圖表10.5，崇禎間刊本《新刻瑞樟軒訂正字韻合璧》已收「湻」字。",
+      "omissionZh": "咸豐十一年上諭定用；「湻」為舊有異體，明末字書已收",
+      "omissionEn": "Prescribed by an edict of 1861; 湻 is an older variant, already in late Ming dictionaries"
     },
     {
       "id": "qing-tian",
@@ -3274,7 +3275,9 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）；p. 387，注6：引《黑圖檔・咸豐朝》咸豐四年三月初四日諭旨「如遇內廷、宮殿名目，事關典禮，應行擡寫之處，均着缺筆」寫作此形。",
+      "omissionZh": "咸豐四年上諭：內廷、宮殿名目等抬寫之處用此形",
+      "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces"
     },
     {
       "id": "qing-yi",
