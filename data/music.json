@@ -56,13 +56,13 @@
     },
     {
       "id": "qinxue-beiyao",
-      "shortLabel": "琴學備要 (2004)",
+      "shortLabel": "琴學備要 (2004)，據L2/22-206",
       "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）徽位音高表。書影與字表見陳永聰（2022）Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45（UTC L2/22-206）表2.2.2、圖2.2.3–2.2.8",
       "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=8"
     },
     {
       "id": "qinlu-yide",
-      "shortLabel": "琴律一得 (1896)",
+      "shortLabel": "琴律一得 (1896)，據L2/22-206",
       "label": "劉沃森《琴律一得》（光緒二十二年，1896）琴面音位圖。書影與字表見陳永聰（2022）UTC L2/22-206表2.2.1、圖2.2.1–2.2.2",
       "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=7"
     },
@@ -188,7 +188,7 @@
     },
     {
       "id": "tianwenge-1876",
-      "shortLabel": "天聞閣琴譜 (1876)",
+      "shortLabel": "天聞閣琴譜 (1876)，據L2/19-089",
       "label": "《天聞閣琴譜》（1876）卷一葉二「雅樂十二調」；《二香琴譜》（1833）卷五葉十六「正調泛音圖」。書影見陳永聰・姜兆勤（2019）Proposal to add 4 music-used ideographs to UAX #45（UTC L2/19-089）",
       "url": "https://www.unicode.org/L2/L2019/19089-uax45music.pdf"
     },
