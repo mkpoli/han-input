@@ -1138,7 +1138,7 @@
   "qieyun.tupa": "切韻拼音",
   "qieyun.baxter": "白一平轉寫",
   "qieyun.sourceNote": "《廣韻》音韻地位、反切與切韻轉寫取自tshet-uinh-data與tshet-uinh-examples（TshetUinh.js）。",
-  "series.ipaNote": "壯字與布依文國際音標分別依1982年標準壯文（武鳴音）與1985年標準布依文（望謨音）正字法規則轉寫；非常規方言拼法及漢語借詞韻母不予標注。",
+  "series.ipaNote": "壯字與布依文國際音標分別依1982年標準壯文（武鳴音）與1985年標準布依文（望謨音）正字法規則轉寫；非常規方言拼法及漢語借詞韻母不予標注。岱儂音依1961年岱儂文方案轉寫；hỏi符兼表兩個聲調，故兩調並列。",
   "nomIpa.label": "喃字音標",
   "nomIpa.off": "不顯示",
   "nomIpa.hanoi": "北方音（河內）",

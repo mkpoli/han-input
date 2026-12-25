@@ -1138,7 +1138,7 @@
   "qieyun.tupa": "Tshet-uinh (TUPA)",
   "qieyun.baxter": "Baxter",
   "qieyun.sourceNote": "Qieyun positions, fanqie, and transcriptions come from tshet-uinh-data and tshet-uinh-examples over TshetUinh.js.",
-  "series.ipaNote": "Sawndip and Bouyei IPA transcriptions follow the 1982 Standard Zhuang (Wuming) and 1985 Standard Bouyei (Wangmo) orthographies; irregular dialect spellings and Mandarin loanword finals are omitted.",
+  "series.ipaNote": "Sawndip and Bouyei IPA transcriptions follow the 1982 Standard Zhuang (Wuming) and 1985 Standard Bouyei (Wangmo) orthographies; irregular dialect spellings and Mandarin loanword finals are omitted. Tày follows the 1961 Tày–Nùng rules; its hỏi mark stands for two tones, so both are given.",
   "nomIpa.label": "Nôm IPA",
   "nomIpa.off": "Off",
   "nomIpa.hanoi": "Northern (Hanoi)",
