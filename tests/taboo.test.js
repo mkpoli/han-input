@@ -399,6 +399,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(allTabooForms(songBow)).toEqual([])
     expect(sharedFormPeers(songBow, byForm).map(e => e.id)).toEqual(['qing-xuan-bow'])
     expect(sharedFormPeers(DATA.entries.find(e => e.id === 'qing-xuan-gun'), byForm).map(e => e.id)).toEqual(['song-xuan-gun'])
+    // 宜 stands for 利 under 黎利 and for 儀 under 溥儀, which are separate taboos.
+    expect(sharedFormPeers(DATA.entries.find(e => e.id === 'vietnam-le-li-nghi'), byForm)).toEqual([])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin'))).toEqual(['𦙍'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin-first'))).toEqual(['𦙌'])
   })
