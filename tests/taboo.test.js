@@ -151,12 +151,12 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
-    expect(dunhuang.length).toBe(62)
+    expect(dunhuang.length).toBe(68)
     for (const e of dunhuang) {
       const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
       expect(page).toBeGreaterThanOrEqual(222)
       expect(page).toBeLessThanOrEqual(249)
-      expect(e.citation).toMatch(/引(?:P|S|散|北)\.?\d/)
+      expect(e.citation).toMatch(/引(?:P|S|散|北|上圖)\.?\d/)
       expect(e.witnessImg).toMatch(/^\/?taboo\/dou-2013-.+\.webp$/)
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
       if (e.ids) expect(e.citation).toContain(e.ids)
@@ -485,7 +485,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.every(e => !e.citation.includes('歷代避諱字匯典'))).toBe(true)
     expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => /表3-1，《開成石經》|第四章第三節「敦煌文獻避諱字形舉隅」引/.test(e.citation))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
-    expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min', 'tang-min-water'])
+    expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min', 'tang-min-water', 'tang-min-nong'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).length).toBeGreaterThanOrEqual(70)
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
