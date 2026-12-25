@@ -126,7 +126,7 @@ const SUCCESSION = {
   'jurchen-jin': ['金熙宗', '金海陵王', '金世宗', '金顯宗'],
   ming: ['明成祖', '明熹宗'],
   qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
-  taiping: ['聖諱「爺火華」', '尊號「天父上主皇上帝」', '「五主」', '天父、天兄', '稱號「獨一真神」', '尊稱「高老」', '天兄名諱', '天兄尊號', '天兄稱「先師」', '天兄稱「大哥」', '天兄稱「天爹」', '救世主', '天父呼', '上帝、基督', '國號', '朝見', '天王洪秀全', '君王父', '幼主', '光王', '明王', '天王之子', '東王', '西王', '南王', '北王', '翼王', '清朝'],
+  taiping: ['聖諱「爺火華」', '尊號「天父上主皇上帝」', '「五主」', '天父、天兄', '稱號「獨一真神」', '尊稱「高老」', '天兄名諱', '天兄尊號', '天兄稱「先師」', '天兄稱「大哥」', '天兄稱「天爹」', '救世主', '天父呼', '上帝、基督', '國號', '朝見', '天王洪秀全', '君王父', '幼主', '光王', '明王', '天王之子', '東王', '西王', '南王', '北王', '翼王', '天王后宮', '天王稱「日」', '天王后妃', '因「日」', '因「帝」', '官爵', '上帝、天王', '《聖經》', '東王、西王', '清文宗', '清朝', '嫌忌', '避俗', '吉凶', '軍中'],
   sage: ['周公', '至聖', '孔子母'],
   goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
   'vietnam-tran': ['陳元祖', '陳太宗', '陳英宗'],
@@ -409,15 +409,19 @@ export function applyTabooRevision(orig, id, data) {
   }
 }
 
+/** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
+const SHUNNED_BY_REASON = new Set(['taiping'])
+
 /**
  * List the characters avoided along with each entry's character: those whose entries name it as the character
- * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there.
+ * avoided in the same tradition or, for words shunned in the texts of one period, the others shunned there for the same reason.
  * @param {readonly TabooEntry[]} entries
  * @returns {(entry: TabooEntry) => string[]}
  */
 export function relatedChars(entries) {
   /** @param {TabooEntry} entry @param {string | undefined} char */
-  const key = (entry, char) => `${entry.dynasty} ${entryCategory(entry) === 'avoidance' ? '' : char}`
+  const key = (entry, char) =>
+    `${entry.dynasty} ${entryCategory(entry) !== 'avoidance' ? char : SHUNNED_BY_REASON.has(entry.dynasty) ? entry.ruler : ''}`
   /** @type {Map<string, Set<string>>} */
   const groups = new Map()
   for (const entry of entries) {

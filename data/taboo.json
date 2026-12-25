@@ -8221,6 +8221,1339 @@
       "kind": "substitution",
       "sourceId": "shi-wu-1993",
       "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 575：《欽定敬避字樣》「君王，前侯皆不得妄稱此二字」。義近者有「侯」、「相」、「長」、「上」、「指」、「父」，音諧者有「鈞」。"
+    },
+    {
+      "id": "taiping-wang",
+      "char": "王",
+      "tabooForm": "狂",
+      "altForms": [
+        "君",
+        "侯",
+        "相",
+        "長",
+        "土",
+        "黃",
+        "汪",
+        "珠",
+        "枉",
+        "頭",
+        "妖",
+        "𡭤"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 575–577：《欽定敬避字樣》「君王，前侯均不得妄稱此二字」，「凡王姓可添用𡭤避之」。王姓多改「黃」、「汪」，前代、外國之王改「君」、「侯」、「相」、「長」，或減筆作「土」；鬼神稱王者改「頭」、「妖」；王姓又或代以「珠」，惡諱則貶為「枉」，《金陵省難紀略》「諸偽王之王書王，餘俱作狂」。「𡭤」未見實例。《金陵省難紀略》又記王姓作「玉」，錄以備考。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝、基督、天王、幼主等稱「君王」",
+      "rulerEn": "God, Christ, the Heavenly King, the Young Lord and others as 君王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-hou",
+      "char": "后",
+      "tabooForm": "娉",
+      "altForms": [
+        "後",
+        "厚",
+        "戶"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 577–578：前代、外國帝王妻的「后」改「娉」，或減筆作「戶」；古代王侯和神明稱「后」者改同音的「後」、「厚」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王后宮",
+      "rulerEn": "The consorts of the Heavenly King",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ri",
+      "char": "日",
+      "tabooForm": "旦",
+      "altForms": [
+        "明"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 578：癸好三年（1853）八月改年月日為「歲」、「期」、「旦」，旋即改還。「旦」時人多有記載，未見實例；《武略》「日月」改「明月」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王稱「日」",
+      "rulerEn": "The Heavenly King as 日, the Sun",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-yue",
+      "char": "月",
+      "tabooForm": "期",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 578：字譜列「期」，謂「月」字加筆，未見實例。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "天王后妃稱「月宮」",
+      "rulerEn": "The consorts of the Heavenly King as 月宮",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-nian",
+      "char": "年",
+      "tabooForm": "歲",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 578：《三字經》「丁酉歲，接上天」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「日」、「月」連類而及",
+      "rulerEn": "Extended from 日 and 月",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-chen",
+      "char": "臣",
+      "tabooForm": "下",
+      "altForms": [
+        "卑",
+        "屬",
+        "僕",
+        "從",
+        "工"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 578–579：《欽定敬避字樣》「前代列侯屬下之人不得稱臣，概以下稱之」，亦以「卑」、「屬」、「僕」、「從」、「工」等字代之。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-liao",
+      "char": "僚",
+      "tabooForm": "寮",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 579：避「六部僚」崇號。《欽定敬避字樣》「僚，凡用以寮字代」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "官爵稱號",
+      "rulerEn": "Official titles",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-yu-title",
+      "char": "豫",
+      "tabooForm": "預",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 579：《欽定敬避字樣》「豫，王銜；預，官爵，雖不避，亦宜分寫」，「天豫」改「天預」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "官爵稱號",
+      "rulerEn": "Official titles",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-hou-marquis",
+      "char": "侯",
+      "tabooForm": "相",
+      "altForms": [
+        "省",
+        "敵"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 579–580：前代、外國之「侯」改「相」，「諸侯」改「各省」，敵對的諸侯改「敵」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-gong",
+      "char": "公",
+      "tabooForm": "侯",
+      "altForms": [
+        "弟"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 580：前代、外國的王公改「侯」；男子尊稱「公」者改「弟」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-yu",
+      "char": "御",
+      "tabooForm": "案",
+      "altForms": [
+        "妖"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 580：有關前代、外國君主者改「案」，稱清帝者貶斥為「妖」，如「御座」改「妖座」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝、天王、幼主言行敬稱",
+      "rulerEn": "Honorifics for the words and acts of God, the Heavenly King and the Young Lord",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zhi",
+      "char": "旨",
+      "tabooForm": "指",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 582：前代、外國的侯長不得僭用，臨文或作「指」，如「語近指遠」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝、天王、幼主言行敬稱",
+      "rulerEn": "Honorifics for the words and acts of God, the Heavenly King and the Young Lord",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-yu-edict",
+      "char": "諭",
+      "tabooForm": "示",
+      "altForms": [
+        "令",
+        "計"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 582：《欽定敬避字樣》「諭，列王與天將可稱，其餘不可僭用」，前代、外國官憲的諭飭改「示」、「令」、「計」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "上帝、天王、幼主言行敬稱",
+      "rulerEn": "Honorifics for the words and acts of God, the Heavenly King and the Young Lord",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zou",
+      "char": "奏",
+      "tabooForm": "稟",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 583：前代、外國的帝王諱改為「侯」，「奏」亦相應改「稟」，如「奏王」改「稟侯」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-gong-tribute",
+      "char": "貢",
+      "tabooForm": "納",
+      "altForms": [
+        "稅"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 583：獻給前代、外國侯長的財物不能稱「貢」，改「納」或「稅」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-jing-canon",
+      "char": "經",
+      "tabooForm": "書",
+      "altForms": [
+        "韻",
+        "略",
+        "道"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 583–584：刊刻古籍避用「經」字，《詩經》改《詩韻》，《武經》改《武略》，《孝經》改「孝道」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "《聖經》稱「經」",
+      "rulerEn": "The Bible as 經",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-guo",
+      "char": "國",
+      "tabooForm": "郭",
+      "altForms": [
+        "邦",
+        "角",
+        "地",
+        "藩",
+        "華",
+        "土"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 584–585：太平天國以「囯」為國號專用字，《欽定敬避字樣》「其餘列邦及人地各名俱以郭字代」，又改「邦」、「角」、「地」、「藩」；「中國」改「中華」、「中土」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "國號「太平天國」",
+      "rulerEn": "The state name 太平天國",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-jing-capital",
+      "char": "京",
+      "tabooForm": "城",
+      "altForms": [
+        "郡",
+        "衙",
+        "燕",
+        "穴"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 585：別國別代之「京」改「城」、「郡」、「衙」；清朝之「京」改「燕」，或貶斥為「穴」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-du-city",
+      "char": "都",
+      "tabooForm": "城",
+      "altForms": [
+        "闍"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 585–586：字譜列「城」，如「都城」改「侯城」；翻譯用字以「闍」代。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-tang",
+      "char": "堂",
+      "tabooForm": "案",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 586：「坐堂」改「坐案」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-gong-palace",
+      "char": "宮",
+      "tabooForm": "衙",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 586：前代、外國侯長之「宮」大都改「衙」，如「王宮」改「侯衙」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-dian",
+      "char": "殿",
+      "tabooForm": "衙",
+      "altForms": [
+        "室",
+        "案"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 586–587：前代、外國之稱「殿」者改「衙」、「室」、「案」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ting",
+      "char": "廷",
+      "tabooForm": "衙",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 587：前代、外國之稱「廷」者改「衙」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "東王、西王所居稱「廷」",
+      "rulerEn": "廷, the residence of the East and West Kings",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-fu-residence",
+      "char": "府",
+      "tabooForm": "郡",
+      "altForms": [
+        "衙",
+        "庫"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 587：《欽定敬避字樣》「府，王府之稱。至地名皆以郡字代」，前代、外國居所之稱「府」者改「衙」、「庫」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-xian",
+      "char": "咸",
+      "tabooForm": "㺂",
+      "altForms": [
+        "同",
+        "淡"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 587–588：「咸豐」二字俱加「犭」旁，「咸」偶有改同義字「同」或反義字「淡」者。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清文宗年號「咸豐」（惡諱）",
+      "rulerEn": "The Qing reign title Xianfeng (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-feng",
+      "char": "豐",
+      "tabooForm": "𤣖",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 588：加反犬旁作「𤣖」，見《誅妖檄文》。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清文宗年號「咸豐」（惡諱）",
+      "rulerEn": "The Qing reign title Xianfeng (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-man",
+      "char": "滿",
+      "tabooForm": "胡",
+      "altForms": [
+        "虜",
+        "韃",
+        "妖"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 588–589：後期文告「滿」字多改「胡」、「虜」、「韃」、「妖」，如「滿洲」改「胡虜」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-da-tartar",
+      "char": "韃",
+      "tabooForm": "𲯗",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 589：《欽定敬避字樣》「韃，加犬旁」，見《同天同日享永活詔》。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zhi-li",
+      "char": "直",
+      "tabooForm": "罪",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 589：惟清朝「直隸省」之「直」改「罪」，其餘不避。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ying",
+      "char": "營",
+      "tabooForm": "壠",
+      "altForms": [
+        "窟",
+        "穴"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 589–590：貶稱清軍營盤為「泥壠」、「泥窟」或「妖穴」。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-bei",
+      "char": "北",
+      "tabooForm": "背",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 600：1856年天京事變後，改「北王」、「北殿」為「背土」。「背」既是「北」字加筆，又取「背反」之義。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "北王韋昌輝（惡諱）",
+      "rulerEn": "Wei Changhui, the North King, after his execution (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-han",
+      "char": "漢",
+      "tabooForm": "華",
+      "altForms": [
+        "花"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 599：《欽定敬避字樣》「華人，宜稱天人，華人、花人，不得仍稱漢人」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（天地會自稱「漢人」）",
+      "rulerEn": "Dislike (the Heaven and Earth Society called themselves 漢人)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-gui-ghost",
+      "char": "鬼",
+      "tabooForm": "魁",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：二十八宿中的鬼宿改「魁」宿。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kui-sub",
+      "char": "魁",
+      "tabooForm": "奎",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：諧音作「奎」，如「陳鼎魁」改「陳鼎奎」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wei-sub",
+      "char": "魏",
+      "tabooForm": "委",
+      "altForms": [
+        "衛"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591：或省筆作「委」，或諧音作「衛」，如魏德潤作「委德潤」、「衛德潤」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-xian-immortal",
+      "char": "仙",
+      "tabooForm": "新",
+      "altForms": [
+        "萱",
+        "妖"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 592：地名仙回作「新回」、「萱回」；「九仙廟」作「九妖廟」。《乙丙日記》又記代以「先」，錄以備考。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zu",
+      "char": "祖",
+      "tabooForm": "侯",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 592–593：歷代帝王廟號之稱「祖」者改「侯」，如明太祖改「明太侯」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zong",
+      "char": "宗",
+      "tabooForm": "侯",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 593：歷代帝王廟號之稱「宗」者改「侯」，如唐玄宗改「唐玄侯」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-miao",
+      "char": "廟",
+      "tabooForm": "衙",
+      "altForms": [
+        "謀"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 594：《武略》「廟門」改「衙門」，「廟算」改「謀算」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-seng",
+      "char": "僧",
+      "tabooForm": "和",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 594：「和尚」省稱，以代「僧」字，《資政新篇》「庵寺和尼」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-bu",
+      "char": "卜",
+      "tabooForm": "定",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 594–595：《建天京於金陵論》「可以卜邦基之永固」，「戊午遵改」本改「卜」為「定」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wu",
+      "char": "巫",
+      "tabooForm": "誣",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 595：加筆作「誣」，「巫師」改「誣師」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-long",
+      "char": "龍",
+      "tabooForm": "隆",
+      "altForms": [
+        "籠",
+        "尨",
+        "山"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 595：斥俗信「東海龍王」和象徵封建帝王者為「妖龍」。多以「隆」代，也有加筆作「籠」，變體為「尨」，或依文義改「山」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ba",
+      "char": "霸",
+      "tabooForm": "靈",
+      "altForms": [
+        "𢺞"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 598：「王霸」或改「王靈」，「抗霸」或加「扌」旁。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "因「帝」、「王」連類而及",
+      "rulerEn": "Extended from 帝 and 王",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ru",
+      "char": "儒",
+      "tabooForm": "侍",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 598–599：地名或諧音改「侍」，如儒教鄉改「侍教鄉」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼神、祖先崇拜）",
+      "rulerEn": "Dislike of deities and ancestor worship",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-jiu",
+      "char": "酒",
+      "tabooForm": "油",
+      "altForms": [
+        "茶",
+        "湯",
+        "汁",
+        "飲",
+        "豆",
+        "麥",
+        "餅",
+        "羹",
+        "廚",
+        "丹",
+        "飽"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 596–597：太平天國嚴令禁酒，欽定本或改「油」、「茶」、「湯」、「汁」、「飲」等流質，或改「豆」、「麥」、「餅」、「羹」等食物，或依文義改為其他字詞。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（酒）",
+      "rulerEn": "Ban on wine",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-li-wine",
+      "char": "醴",
+      "tabooForm": "饌",
+      "altForms": [
+        "茶"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 597：《天條書》「牲醴」改「牲饌」；「酒醴」改「香茶」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（酒）",
+      "rulerEn": "Ban on wine",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zui",
+      "char": "醉",
+      "tabooForm": "睡",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 598：「挪亞醉醒」，欽定本改「挪亞睡醒」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（酒）",
+      "rulerEn": "Ban on wine",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-hui-meeting",
+      "char": "會",
+      "tabooForm": "覲",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 599–600：《欽定前遺詔聖書》批注「『會』字被凡情用壞，今改『覲』字」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（「會」字被凡情用壞）",
+      "rulerEn": "Dislike of 會 as debased by common use",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-shi-dung",
+      "char": "屎",
+      "tabooForm": "化",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 600：拉屎謂之「運化」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "避俗求雅",
+      "rulerEn": "Avoidance of vulgar words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-niao",
+      "char": "尿",
+      "tabooForm": "泉",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 600：撒尿謂之「潤泉」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "避俗求雅",
+      "rulerEn": "Avoidance of vulgar words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-chou",
+      "char": "丑",
+      "tabooForm": "好",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 600：因「丑」、「醜」同音而避。《欽定敬避字樣》「丑，改用好字」，「癸丑三年」改「癸好三年」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-mao",
+      "char": "卯",
+      "tabooForm": "榮",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 600–601：因粵方言「卯」、「冇」同音而避。《欽定敬避字樣》「卯，改用榮字」，「乙卯五年」改「乙榮五年」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-hai",
+      "char": "亥",
+      "tabooForm": "開",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 601：因「亥」、「害」同音而避。《欽定敬避字樣》「亥，改用開字」，「辛亥元年」改「辛開元年」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ding",
+      "char": "丁",
+      "tabooForm": "天",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 601：因客家話「丁」、「癲」同音而避，惟道光十七年（1837）「丁酉」改「天酉」，其餘不避。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wen",
+      "char": "溫",
+      "tabooForm": "吉",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 601–602：因「溫」、「瘟」同音而避。《金陵省難紀略》「姓溫者改吉」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-si",
+      "char": "死",
+      "tabooForm": "升",
+      "altForms": [
+        "忌",
+        "生"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 602：以好人死為「升天」。「死日」作「忌日」，「死前」改「生前」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wang-perish",
+      "char": "亡",
+      "tabooForm": "升",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 602：《創世傳》「就亡」，欽定本改「亡」為「升」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-zu-die",
+      "char": "卒",
+      "tabooForm": "升",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 602：《創世傳》「就卒矣」，欽定本改「卒」為「升」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-beng",
+      "char": "崩",
+      "tabooForm": "升",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 602：《戶口冊紀》「崩」，欽定本均改「升」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-xiong",
+      "char": "凶",
+      "tabooForm": "吉",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 603：民俗忌諱「凶喪」，「凶」改「吉」；粵、客方言「風」、「凶」音近，「避風」因諱稱「避吉」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-sang",
+      "char": "喪",
+      "tabooForm": "喜",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 603：喪事謂之「喜事」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-ku",
+      "char": "哭",
+      "tabooForm": "葬",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 603：《創世傳》「哀哭」，欽定本改「葬」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-bing",
+      "char": "病",
+      "tabooForm": "能",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 603：稱病人為「能人」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-shang-wound",
+      "char": "傷",
+      "tabooForm": "能",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 603–604：作戰受傷官兵尊稱為「能將」、「能人」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "軍中忌諱",
+      "rulerEn": "Avoidance of unlucky words in the army",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-bai",
+      "char": "敗",
+      "tabooForm": "勝",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 604：「敗兵」謂之「勝兵」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "軍中忌諱",
+      "rulerEn": "Avoidance of unlucky words in the army",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-tui",
+      "char": "退",
+      "tabooForm": "進",
+      "altForms": [
+        "勝"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 605：《行軍總要》「進兵」實為「退兵」；「勝守」即「退守」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "軍中忌諱",
+      "rulerEn": "Avoidance of unlucky words in the army",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-tao",
+      "char": "逃",
+      "tabooForm": "守",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 605：《武略》「少則能逃之」作「小則能守之」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "軍中忌諱",
+      "rulerEn": "Avoidance of unlucky words in the army",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-shuai",
+      "char": "衰",
+      "tabooForm": "帥",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 604：《歸里雜詩》注「衰作師」，吳氏謂「師」當作「帥」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wu-without",
+      "char": "無",
+      "tabooForm": "撫",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 604：「無」、「冇」音諧義同而避。《自怡日記》「無錫書撫錫」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wu-weeds",
+      "char": "蕪",
+      "tabooForm": "寧",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 604：「蕪湖」改「寧江」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-mao-water",
+      "char": "茆",
+      "tabooForm": "寶",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 604：因「茆」、「冇」音近而避，惟用於常熟白茆改「白寶」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-san",
+      "char": "傘",
+      "tabooForm": "遮",
+      "altForms": [
+        "浪"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 605：因「傘」、「散」諧音而避，洋傘稱「洋遮」，羅傘稱「浪」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-mai",
+      "char": "埋",
+      "tabooForm": "理",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 606：「乃埋」用於稱頌東王，以「埋」字為不祥，避改為「理」，後來新造一字代之。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-run",
+      "char": "閏",
+      "tabooForm": "又",
+      "altForms": [
+        "加"
+      ],
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 606：追求「平勻圓滿」，閏八月作「又八月」，閏年作「加年」。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-jian",
+      "char": "減",
+      "tabooForm": "斡",
+      "kind": "substitution",
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 606：曆法減年稱「斡年」，取扭轉義。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "吉凶忌諱",
+      "rulerEn": "Avoidance of unlucky words",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kui",
+      "char": "魁",
+      "tabooForm": "𰁩",
+      "ids": "⿺人斗",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：《欽定敬避字樣》「魁，凡寫魂、魄、愧、魏等字，均從人」",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-hun",
+      "char": "魂",
+      "tabooForm": "𠇌",
+      "ids": "⿰云人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：《欽定敬避字樣》「魁，凡寫魂、魄、愧、魏等字，均從人」",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-po",
+      "char": "魄",
+      "tabooForm": "𰁮",
+      "ids": "⿰白人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：《欽定敬避字樣》「魁，凡寫魂、魄、愧、魏等字，均從人」",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kui-shame",
+      "char": "愧",
+      "tabooForm": "",
+      "ids": "⿰忄人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591：《欽定敬避字樣》「魁，凡寫魂、魄、愧、魏等字，均從人」，見《欽定英傑歸真》。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-wei",
+      "char": "魏",
+      "tabooForm": "",
+      "ids": "⿰委人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591：《欽定敬避字樣》「魁，凡寫魂、魄、愧、魏等字，均從人」，見《奏章總登》。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kui-woman",
+      "char": "媿",
+      "tabooForm": "",
+      "ids": "⿰女人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591：「愧」的異體字，亦避改「鬼」旁為「人」旁。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kuai",
+      "char": "塊",
+      "tabooForm": "𡉇",
+      "ids": "⿰土人",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "人"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591：嫌惡「鬼」旁，改為「人」旁，見《記事簿》。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-kui-yuan",
+      "char": "魁",
+      "tabooForm": "㪴",
+      "ids": "⿰元斗",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "元"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：依民間俗字，見幼主《封孫魁星職詔》。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-huai-yuan",
+      "char": "槐",
+      "tabooForm": "杬",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "元"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591–592：依民間手頭字，「槐」字大都如此，與讀yuán者有別。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-huai-wu",
+      "char": "槐",
+      "tabooForm": "杌",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "兀"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 591–592：見歸王鄧光明發給石門縣的完銀串票，與讀wù者有別。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-shun-middle",
+      "char": "順",
+      "tabooForm": "",
+      "ids": "⿰㇯川丨頁",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "川",
+          "lost": "丨",
+          "at": "middle"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 599：順天府為清朝京畿重地，嫌忌「順」字。毛隆保《見聞雜記》「鋪家招牌有『順』字者，俱改去中一直」，印書、板刻均用此字體。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "taiping-shun-first",
+      "char": "順",
+      "tabooForm": "",
+      "ids": "⿰㇯川丿頁",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "川",
+          "lost": "丿",
+          "at": "first"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 599：「順」字只寫兩直，一般用於手寫體。",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "清朝（惡諱）",
+      "rulerEn": "The Qing dynasty (avoided out of hostility)",
+      "sourceId": "shi-wu-1993"
     }
   ]
 }

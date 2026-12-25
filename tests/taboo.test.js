@@ -98,6 +98,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
     expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎')
+    expect(of('taiping-hun')).toBe('鬼魁魏魄愧媿塊槐')
     // Every character listed has its own entry in the same tradition.
     for (const e of DATA.entries) {
       for (const char of relatedOf(e)) expect(DATA.entries.some(x => x.char === char && x.dynasty === e.dynasty)).toBe(true)
@@ -141,7 +142,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(TABOO_DYNASTIES.indexOf('taiping')).toBe(TABOO_DYNASTIES.indexOf('qing') + 1)
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'taiping')
     expect(rows.map(e => e.char).join('')).toStartWith('爺火華天父上皇帝主聖神高老')
-    expect(rows.every(e => e.sourceId === 'shi-wu-1993' && allTabooForms(e).length > 0)).toBe(true)
+    expect(rows.every(e => e.sourceId === 'shi-wu-1993' && (allTabooForms(e).length > 0 || e.ids))).toBe(true)
   })
 
   test('shows the Shaoxing Guangyun print for every form cited from it', () => {
