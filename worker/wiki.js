@@ -253,10 +253,10 @@ export function content(topic, id, data) {
     /** @param {unknown} value @param {number} most @param {number} length */
     const texts = (value, most, length) => value === undefined
       || (Array.isArray(value) && value.length <= most && value.every(item => text(item, length) && !/\s/.test(item)))
-    if (!Object.hasOwn(MUSIC_SUBSYSTEMS, system) || !MUSIC_SUBSYSTEMS[system].includes(subsystem)
+    if (typeof system !== 'string' || !Object.hasOwn(MUSIC_SUBSYSTEMS, system) || !MUSIC_SUBSYSTEMS[system].includes(subsystem)
       || (!char && !ids) || (char !== undefined && (!text(char, 2) || [...char].length !== 1))
       || (ids !== undefined && (!text(ids, 64) || !/^[⿰-⿿㇯]\S+$/u.test(ids)))
-      || !texts(variants, 24, 8) || !texts(components, 24, 8) || !texts(refs, 12, 60)
+      || !texts(variants, 24, 8) || !texts(components, 24, 8) || !texts(refs, 12, 60) || refs?.some((/** @type {string} */ ref) => !/^[\w-]+$/.test(ref))
       || (sourceId !== undefined && (!text(sourceId, 60) || !/^[\w-]+$/.test(sourceId)))
       || !text(reading, 80, true) || !text(pitch, 80)
       || !text(roleZh, 500, true) || !text(roleEn, 500, true)) return null
