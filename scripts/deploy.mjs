@@ -170,8 +170,8 @@ export function pruneBuilds(cache, current, { keep = KEPT_BUILDS, running = isRu
 
 /**
  * Runs a command that holds the cache to itself, or returns null when another deploy holds it: two at
- * once would leave the data of one beside the list of the other. The system keeps the lock for as long as
- * the command or anything it started runs, and drops it when they end, however they end.
+ * once would leave the data of one beside the list of the other. The system drops the lock when the
+ * command ends, however it ends; an upload it started may outlive it when the command alone is killed.
  * @param {string} cache @param {string[]} command @param {NodeJS.ProcessEnv} [env]
  * @returns {number | null} the exit status
  */
