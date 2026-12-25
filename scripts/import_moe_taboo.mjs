@@ -26,7 +26,7 @@ export function parseMoeTaboo(page) {
   if (!number) throw new Error('Unrecognized MOE appendix page')
   for (const [, row] of page.matchAll(/<tr id=av\d+>(.*?)<\/tr>/gs)) {
     const [who, listed] = [...row.matchAll(/<div class='' [^>]*>(.*?)<\/div>/gs)].map(match => match[1].replace(/<br\/?>/g, ' ').replace(/<[^>]+>/g, ''))
-    const chars = [...new Set((listed ?? '').split('、').map(char => char.trim()).filter(char => [...char].length === 1))].join('')
+    const chars = [...new Set((listed ?? '').split('、').map(char => char.trim().replace(/(?:（|等).*$/s, '')).filter(char => [...char].length === 1))].join('')
     if (!chars) continue
     const name = who.trim().split(/[（\s]|初名|本名|字|曾改名|自稱/)[0].replace(/^愛新覺羅/, '')
     rulers.push({ page: number, names: NAMES[name] ?? [name], chars })

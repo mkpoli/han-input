@@ -360,13 +360,14 @@
                     </div>
                   {/each}
                   {#if moe}
-                    <p class="also-listed" title={t('taboo.moeNote')}>
-                      教育部<a
+                    <p class="also-listed" lang={i18n.locale} title={t('taboo.moeNote')}>
+                      {t('taboo.moeListed')}<a
+                        lang="zh-Hant"
                         href={`${moeTaboo.source.url}&page=${moe.page}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onclick={e => e.stopPropagation()}
-                      >〈避諱字參考表〉</a>亦列此字
+                      >避諱字參考表</a>
                     </p>
                   {/if}
                 </div>
@@ -861,6 +862,7 @@
     font-size: 0.72rem;
   }
   .also-listed a {
+    white-space: nowrap;
     color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--ui-color-border);

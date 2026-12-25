@@ -672,8 +672,8 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('reads rulers and characters from a page of the Ministry of Education list', () => {
     const row = (id, who, chars) => `<tr id=av${id}><td>宋</td><td>x</td><td><div class='' style='a'>${who}</div><div class='' style='b'>${chars}</div><div class='' style='c'>　</div></td></tr>`
-    const page = `${row(1, '趙眘（太祖七世孫）<br/>字元永', "慎、蜃、<img src='w1.png'>、慎")}${row(2, '鐵木真', ' ')}<span>[2/3]</span>`
-    expect(parseMoeTaboo(page)).toEqual([{ page: 2, names: ['趙眘', '趙昚'], chars: '慎蜃' }])
+    const page = `${row(1, '趙眘（太祖七世孫）<br/>字元永', "慎、蜃、<img src='w1.png'>、慎、章（僅見於劉漢章易字）、洮等從兆之字")}${row(2, '鐵木真', ' ')}<span>[2/3]</span>`
+    expect(parseMoeTaboo(page)).toEqual([{ page: 2, names: ['趙眘', '趙昚'], chars: '慎蜃章洮' }])
     expect(() => parseMoeTaboo('<html></html>')).toThrow()
   })
 })
