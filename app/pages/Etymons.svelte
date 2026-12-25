@@ -32,9 +32,11 @@
   const shown = $derived(list.slice(0, limit))
   $effect(() => { void loadGlyphs(shown.flatMap(row => [...row.chars, row.etymon])) })
 
+  // A new search, typed or reached through the history, starts from a closed first page.
+  $effect.pre(() => { void route.q; limit = PAGE; quoted = null })
+
   /** @param {Partial<typeof filters>} change */
   function update(change) {
-    limit = PAGE
     setQuery(etymonQuery({ ...filters, ...change }), { push: change.text === undefined })
   }
 </script>
@@ -70,37 +72,39 @@
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
   {:else}
-    <table>
-      <thead><tr>
+    <!-- The phone layout sets display on the rows, which can take their table roles away. -->
+    <!-- svelte-ignore a11y_no_redundant_roles -->
+    <table role="table" aria-label={t('etymons.title')}>
+      <thead role="rowgroup"><tr role="row">
         <th scope="col">{t('etymons.word')}</th>
         <th scope="col">{t('etymons.characters')}</th>
-        <th scope="col">{t('etymons.title')}</th>
+        <th scope="col">{t('etymons.etymon')}</th>
         <th scope="col">{t('hun.sourceLabel')}</th>
       </tr></thead>
-      <tbody>
+      <tbody role="rowgroup">
         {#each shown as row (`${row.lang}\t${row.word}\t${row.etymon}\t${row.text ?? ''}`)}
-          <tr>
-            <th scope="row">
+          <tr role="row">
+            <th scope="row" role="rowheader">
               <span class="word" lang={row.lang}>{row.word}</span>
               <span class="ui-hint gloss" lang="en" title={row.gloss}>{row.gloss}</span>
             </th>
-            <td class="chars">{#each row.chars as char (char)}{@render glyph(char, false)}{/each}</td>
-            <td class="etymon">
+            <td class="chars" role="cell">{#each row.chars as char (char)}{@render glyph(char, false)}{/each}</td>
+            <td class="etymon" role="cell">
               {@render glyph(row.etymon, true)}
-              {#if row.unsettled}<span class="ui-tag" title={t('etymons.unsettledNote')}>{t('etymons.unsettled')}</span>{/if}
-              {#if row.pinghua}<span class="ui-hint" title={t('etymons.pinghuaNote')}>{t('etymons.pinghua')} <span lang="und-fonipa">{row.pinghua.join(' · ')}</span></span>{/if}
+              {#if row.unsettled}<button type="button" class="ui-tag note" popovertarget="etymons-unsettled">{t('etymons.unsettled')}</button>{/if}
+              {#if row.pinghua}<span class="ui-hint"><button type="button" class="note" popovertarget="etymons-pinghua">{t('etymons.pinghua')}</button> <span lang="und-Latn">{row.pinghua.join(' · ')}</span></span>{/if}
             </td>
-            <td class="source">
+            <td class="source" role="cell"><div>
               {#if row.wold}
-                <span><a href={woldUrl(row.wold.id)} target="_blank" rel="noopener noreferrer">WOLD</a>{#if AGES[row.wold.age]}<span class="ui-tag">{t(AGES[row.wold.age])}</span>{/if}{#if row.wold.reference}<span class="ui-hint" lang="en">{row.wold.reference}</span>{/if}</span>
+                <span><a href={woldUrl(row.wold.id)} aria-label={`WOLD: ${row.word}`} target="_blank" rel="noopener noreferrer">WOLD</a>{#if AGES[row.wold.age]}<span class="ui-tag">{t(AGES[row.wold.age])}</span>{/if}{#if row.wold.reference}<span class="ui-hint" lang="en">{row.wold.reference}</span>{/if}</span>
               {/if}
               {#if row.text}
-                <button type="button" class="quote-toggle" aria-expanded={quoted === row} onclick={() => { quoted = quoted === row ? null : row }}>Wiktionary<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                <button type="button" class="quote-toggle" aria-label={`Wiktionary: ${row.word}`} aria-expanded={quoted === row} onclick={() => { quoted = quoted === row ? null : row }}>Wiktionary<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
               {/if}
-            </td>
+            </div></td>
           </tr>
           {#if quoted === row && row.text}
-            <tr class="quote"><td colspan="4">
+            <tr class="quote" role="row"><td colspan="4" role="cell">
               <blockquote lang="en" cite={wiktionaryUrl(row)}>{row.text}</blockquote>
               <a href={wiktionaryUrl(row)} target="_blank" rel="noopener noreferrer">en.wiktionary.org</a>
             </td></tr>
@@ -110,11 +114,13 @@
     </table>
     {#if list.length > limit}<button class="ui-button more" type="button" onclick={() => { limit += PAGE }}>{t('etymons.more', { count: Math.min(PAGE, list.length - limit) })}</button>{/if}
   {/if}
+  <div id="etymons-unsettled" class="tip" popover="auto">{t('etymons.unsettledNote')}</div>
+  <div id="etymons-pinghua" class="tip" popover="auto">{t('etymons.pinghuaNote')}</div>
   <p class="ui-hint credits">
     <a href="https://en.wiktionary.org/">Wiktionary</a> (CC BY-SA 4.0) ·
     <a href="https://wold.clld.org/vocabulary/24">Mark J. Alves, WOLD</a> (CC BY 4.0) ·
     <a href="https://github.com/valestanov/ChuNomStandardization">ChuNomStandardization</a> (MIT) ·
-    <a href="https://github.com/osfans/MCPDict">漢字音典</a>
+    <a href="https://github.com/osfans/MCPDict">漢字音典</a> (MIT)
   </p>
 </div>
 
@@ -134,10 +140,15 @@
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .chars .glyph{margin-inline:-.4rem .4rem}
   .etymon .ui-hint{display:block}
-  .source{display:grid;gap:var(--ui-space-xs);font-size:var(--ui-text-sm)}
-  .source>span{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
+  .source>div{display:grid;gap:var(--ui-space-xs);font-size:var(--ui-text-sm)}
+  .source>div>span{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
   .gloss{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
-  .quote-toggle{justify-self:start;display:inline-flex;align-items:center;gap:var(--ui-space-xs);padding:0;border:0;background:none;color:var(--ui-color-accent-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .note{border:0;font:inherit;font-size:inherit;cursor:pointer}
+  .note:not(.ui-tag){padding:0;background:none;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+  .ui-tag.note{font-size:var(--ui-text-xs)}
+  .tip{max-inline-size:min(18rem,calc(100vw - 2rem));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:var(--ui-text-sm)}
+  @supports(position-area:block-end){.tip{margin:var(--ui-space-xs) 0;inset:auto;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block}}
+  .quote-toggle{min-block-size:1.5rem;justify-self:start;display:inline-flex;align-items:center;gap:var(--ui-space-xs);padding:0;border:0;background:none;color:var(--ui-color-accent-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .quote-toggle svg{transition:rotate 120ms}
   .quote-toggle[aria-expanded=true] svg{rotate:180deg}
   tbody tr.quote{border-block-start:0}

@@ -20,8 +20,13 @@ export const etymonQuery = ({ lang, text }) => [lang && `lang:${lang}`, text].fi
 
 /** @param {string} text */
 const plain = text => text.normalize('NFC').toLowerCase()
+/** Tone marks last in the syllable, so khỏe and khoẻ are one spelling. @param {string} text */
+const spelling = text => {
+  const parts = plain(text).normalize('NFD')
+  return parts.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '') + (parts.match(/[\u0300\u0301\u0303\u0309\u0323]/g)?.join('') ?? '')
+}
 /** Without tone and vowel marks, so an unmarked query finds every spelling. @param {string} text */
-const bare = text => plain(text).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
+const unmarked = text => plain(text).normalize('NFD').replace(/\p{M}/gu, '')
 
 /**
  * How well a row answers one search term, or 0. A Han character matches the written forms and the
@@ -34,18 +39,21 @@ function score(row, term) {
     return row.etymon === term || row.alt?.includes(term) ? 4 : 0
   }
   const asked = plain(term), word = plain(row.word)
-  if (word === asked) return 5
-  const unmarked = bare(term) === asked
-  if (unmarked && bare(word) === asked) return 4
-  if (unmarked ? bare(word).startsWith(asked) : word.startsWith(asked)) return 2
+  if (spelling(word) === spelling(asked)) return 5
+  if (unmarked(asked) === asked.normalize('NFD')) {
+    // A typed đ means đ, a typed d means either.
+    const base = asked.includes('đ') ? unmarked(word) : unmarked(word).replaceAll('đ', 'd')
+    if (base === asked) return 4
+    if (base.startsWith(asked)) return 2
+  } else if (word.startsWith(asked)) return 2
   return plain(row.gloss).split(/[^\p{L}\p{N}]+/u).includes(asked) ? 3 : 0
 }
 
 /** Rows that answer every term, best first. @param {EtymonEntry[]} rows @param {Filters} filters */
 export function findEtymons(rows, { lang, text }) {
-  const terms = text.trim().split(/\s+/).filter(Boolean)
+  const terms = text.split(/[\s,，、;；]+/u).filter(Boolean)
     // Characters typed together are separate questions of the same row.
-    .flatMap(term => /^\p{Script=Han}+$/u.test(term) ? [...term] : [term])
+    .flatMap(term => term.match(/\p{Script=Han}|\P{Script=Han}+/gu) ?? [])
   return rows.filter(row => !lang || row.lang === lang)
     .map(row => ({ row, scores: terms.map(term => score(row, term)) }))
     .filter(({ scores }) => scores.every(value => value > 0))

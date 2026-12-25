@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import data from '../data/etymons.json' with { type: 'json' }
 import { etymonFilters, etymonQuery, findEtymons, wiktionaryUrl } from '../app/lib/etymons.js'
-import { buildEtymons, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
+import { buildEtymons, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
 
 const rows = data.entries
 const etymons = text => statedEtymons(text).map(item => item.etymon)
@@ -11,7 +11,7 @@ describe('reading an etymology section', () => {
   test('takes the character a source derives the word from', () => {
     expect(statedEtymons('Non-Sino-Vietnamese reading of Chinese 房 (“room”, SV: phòng). Doublet of phòng.')).toEqual([{ etymon: '房', unsettled: false }])
     expect(etymons('From Proto-Tai *ɣoːᴬ (“neck”), from Middle Chinese 喉 (MC huw).')).toEqual(['喉'])
-    expect(statedEtymons('From Chinese 氣 /气 (SV: khí).')).toEqual([{ etymon: '氣', simplified: '气', unsettled: false }])
+    expect(statedEtymons('From Chinese 氣 /气 (SV: khí).')).toEqual([{ etymon: '氣', second: '气', unsettled: false }])
   })
   test('leaves out resemblance, denial, wider kinship and semantic loans', () => {
     for (const text of ['Compare Chinese 鴉 /鸦 (yā).', 'Not related to Chinese 代 (dài).', 'Not derived from Chinese 頷 (MC homX).',
@@ -32,13 +32,34 @@ describe('reading an etymology section', () => {
     expect(statedEtymons('Non-Sino-Vietnamese reading of Chinese 濁 (SV: trọc). Note that Phan (2013) has rejected this etymology.')[0].unsettled).toBe(true)
     expect(statedEtymons('From Chinese 腰 (SV: yêu), most likely through a Tai language.')[0].unsettled).toBe(false)
   })
+  test('reads doubt past an initial, and not from a quoted meaning', () => {
+    expect(statedEtymons('Sagart proposes a loan and hence treats V. biết as a non-Sino-Vietnamese reading of Chinese 別 (SV: biệt).')).toEqual([{ etymon: '別', unsettled: true }])
+    expect(statedEtymons('Non-Sino-Vietnamese reading of Chinese 爭 (“to contest; to dispute”, SV: tranh).')).toEqual([{ etymon: '爭', unsettled: false }])
+  })
+  test('lists both etymons of "X or Y"', () => {
+    expect(statedEtymons('Non-Sino-Vietnamese reading of Chinese 事 (“to serve”, SV: sự) or 示 (thị, “altar”).')).toEqual([{ etymon: '事', unsettled: true }, { etymon: '示', unsettled: true }])
+    expect(statedEtymons('From Old Chinese 里 (OC *(mə.)rəʔ) (B-S) (SV: lí) or 俚.').map(item => item.etymon)).toEqual(['里', '俚'])
+  })
   test('drops the etymon itself and its other forms from the characters of the word', () => {
-    const forms = 'ID,Language_ID,Form,Word_ID,Age,reference,Borrowed_score\n' + WOLD_ONLY.map(([word], at) => `v${at},Vietnamese,${word},${at},Han Dynasty,,1`).join('\n')
-    const borrowings = 'Target_Form_ID,Source_word,Source_meaning,Source_certain,Source_languoid\n' + WOLD_ONLY.map(([, etymon], at) => `v${at},${etymon},"a, b",yes,Chinese`).join('\n')
-    const { entries } = buildEtymons({ forms, borrowings, pinghua: new Map([['筆', ['pɐt7b']]]), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
-      entries: [{ lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] }] })
+    /** @type {[string, string, string?][]} */
+    const loans = [...WOLD_ONLY.map(([word, etymon]) => /** @type {[string, string]} */ ([word, etymon])), ...RIVALS.map(([word, theirs]) => /** @type {[string, string]} */ ([word, theirs])), ['mong', '望', '0.5'], ['cầu', '橋', '0.0']]
+    const forms = 'ID,Language_ID,Parameter_ID,Form,Word_ID,Age,reference,Borrowed_score\n' + loans.map(([word,, score = '1'], at) => `v${at},Vietnamese,p,${word},${at},Han Dynasty,,${score}`).join('\n')
+    const borrowings = 'Target_Form_ID,Source_word,Source_meaning,Source_certain,Source_languoid\n' + loans.map(([, etymon], at) => `v${at},${etymon},"a, b",yes,Chinese`).join('\n')
+    /** @param {string} word @param {string} etymon @param {string[]} forms @param {string} gloss */
+    const entry = (word, etymon, forms, gloss) => ({ lang: /** @type {const} */ ('vi'), word, text: `Non-Sino-Vietnamese reading of Chinese ${etymon}.`, forms, glosses: [gloss] })
+    const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']]]), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
+      entries: [...RIVALS.map(([word,, ours]) => entry(word, ours, ['𠀀'], 'x')),
+        entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆'], 'to plait'),
+        entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] }] })
     expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'] })
-    expect(entries.length).toBe(WOLD_ONLY.length + 1)
+    /** @param {string} word */
+    const of = word => entries.filter(row => row.word === word).map(row => [row.etymon, row.chars.join(''), !!row.unsettled, !!row.wold])
+    expect(of('ngói')).toEqual([['瓦', '𤬪', false, false]])
+    expect(of('bện').sort()).toEqual([['編', '絆', true, false], ['辮', '絆', true, false]])
+    expect(of('mong')).toEqual([['望', '懞', true, true]])
+    expect(of('cầu')).toEqual([['橋', '梂', false, false]])
+    expect(of('chị').sort()).toEqual([['姊', '𠀀', true, false], ['姐', '𠀀', true, true]])
+    expect(entries.find(row => row.word === 'đủ')?.gloss).toBe('the meaning')
   })
 })
 
@@ -59,6 +80,8 @@ describe('the table', () => {
     expect(of('bit')).toEqual(['筆'])
     expect(of('đổi')).toEqual([])
     expect(of('hàm')).not.toContain('頷')
+    expect(of('phở')).toEqual([])
+    expect(of('rát')).toEqual([])
   })
 })
 
@@ -76,6 +99,12 @@ describe('search', () => {
     expect(words('guong')).toContain('gương')
     expect(words('duong')).toContain('đường')
     expect(words('giếng')).toEqual(['giếng'])
+  })
+  test('accepts either place of the tone mark, and a typed đ', () => {
+    expect(words('khỏe')).toEqual(words('khoẻ'))
+    expect(words('khỏe').length).toBeGreaterThan(0)
+    expect(words('đuong')).toContain('đường')
+    expect(words('mirror鏡')).toContain('gương')
   })
   test('finds a word by its character, its etymon in either form, or its meaning', () => {
     expect(words('𠻁')).toContain('gương')
