@@ -6,13 +6,15 @@
 //   bun run deploy --local-checks  run tests, type checks, and i18n here instead of reading CI
 // Merged main has already passed CI, so the deploy reads CI's verdict for the commit rather than
 // repeating the checks; it waits for a run still in progress and refuses a failed one.
-// The built site carries the commit it was built from at /data/build.json (served from ASSETS).
+// The built site carries the commit it was built from at /data/build.json (served from ASSETS), with
+// the hash of the list of Glyph Atlas images the release shows (`atlas-images.mjs`).
 // Static `/data/*` shards (~26,000 files, ~330 MB) live in the `han-input-data` R2 bucket and are
 // synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets.
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { atlasImageKeys, atlasImageList, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -285,13 +287,16 @@ export function dataProblem(dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page and the commit mark it was built from.
+ * What is wrong with a built site, or null: the page, the commit mark it was built from, and the list
+ * of Glyph Atlas images named there.
  * @param {string} dist @param {string} commit
  */
 export function distProblem(dist, commit) {
   if (!existsSync(join(dist, 'index.html'))) return 'dist/index.html is missing'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
-  if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
+  const mark = JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8'))
+  if (mark.commit !== commit) return 'dist/data/build.json names another commit'
+  if (!mark.atlas_images?.count) return 'dist/data/build.json names no list of Glyph Atlas images'
   return null
 }
 
@@ -380,35 +385,48 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
+  // The site is built before the bucket changes, so a build that fails leaves the live data alone.
+  run('bun', ['run', 'build'])
+  const dist = join(ROOT, 'dist')
+  const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
+  rmSync(r2Stage, { recursive: true, force: true })
+  linkOrCopyTree(cachedData, r2Stage)
+  const stageProblem = copyDictionaryShards(CACHE, r2Stage) ?? copySealCuts(CACHE, r2Stage) ?? dataProblem(r2Stage)
+  if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
+
+  // Read from the data of this release at every deploy, so the list and its mark match also when nothing is synced.
+  const imageKeys = atlasImageKeys([r2Stage, dist])
+  if (!imageKeys.length) { console.error('deploy stopped: the list of Glyph Atlas images is empty'); process.exit(1) }
+  const images = atlasImageList(imageKeys)
+  mkdirSync(join(dist, 'data'), { recursive: true })
+  writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: head, atlas_images: images.mark }))
+  const broken = distProblem(dist, head)
+  if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
+  console.log(`\n${images.mark.count} Glyph Atlas images listed in ${images.mark.path}`)
+  if (!dry) {
+    // The list of the previous release goes before its data does: until the new mark is live, Glyph Atlas
+    // finds no list and removes nothing.
+    const listFile = join(CACHE, 'scratch', `atlas-images-${process.pid}.txt.gz`)
+    writeFileSync(listFile, images.body)
+    run('rclone', ['copyto', listFile, `${R2_REMOTE}/${images.mark.path}`, '--checksum'])
+    rmSync(listFile, { force: true })
+    run('rclone', ['delete', R2_REMOTE, '--max-depth', '1', '--filter', `- /${images.mark.path}`, '--filter', '+ /atlas-images-*.txt.gz', '--filter', '- *'])
+  }
+
   if (syncData || rebuildData || lastSynced !== r2Digest) {
-    const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
-    rmSync(r2Stage, { recursive: true, force: true })
-    linkOrCopyTree(cachedData, r2Stage)
-    const shardProblem = copyDictionaryShards(CACHE, r2Stage)
-    if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
-    const sealProblem = copySealCuts(CACHE, r2Stage)
-    if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
-    const stageProblem = dataProblem(r2Stage)
-    if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
     if (dry) {
       console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest})`)
     } else {
       // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
       // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
-      run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+      run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--exclude', '/atlas-images-*.txt.gz', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
       writeFileSync(syncedFile, `${r2Digest}\n`)
     }
-    rmSync(r2Stage, { recursive: true, force: true })
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
   }
+  rmSync(r2Stage, { recursive: true, force: true })
 
-  run('bun', ['run', 'build'])
-  const distData = join(ROOT, 'dist', 'data')
-  mkdirSync(distData, { recursive: true })
-  writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
-  const broken = distProblem(join(ROOT, 'dist'), head)
-  if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
   // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
   const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
   console.log(`\n$ bunx ${listing.join(' ')}`)
@@ -423,7 +441,13 @@ if (import.meta.main) {
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
-    if (live?.commit === head) { console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`); process.exit(0) }
+    if (live?.commit === head) {
+      const list = await fetch(`${SITE}/data/${images.mark.path}`).catch(() => null)
+      const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images.mark) : `${images.mark.path} is not served`
+      if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
+      console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
+      process.exit(0)
+    }
     await new Promise(resolve => setTimeout(resolve, 3000))
   }
   console.error(`\nuploaded, but ${SITE}/data/build.json does not name ${head.slice(0, 9)} yet`)

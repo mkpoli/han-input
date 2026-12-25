@@ -76,6 +76,8 @@ test('refuses a built site without its page or the mark of its commit', () => {
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
     expect(distProblem(dist, main)).toBe('dist/data/build.json names another commit')
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main }))
+    expect(distProblem(dist, main)).toBe('dist/data/build.json names no list of Glyph Atlas images')
+    writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main, atlas_images: { path: 'atlas-images-0.txt.gz', sha256: '0', count: 2 } }))
     expect(distProblem(dist, main)).toBe(null)
   } finally { rmSync(dist, { recursive: true, force: true }) }
 })
