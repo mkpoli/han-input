@@ -160,6 +160,13 @@ describe('music notation dataset', () => {
     ])
   })
 
+  test('records the se signs that join two pitches', () => {
+    const se = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'se' })
+    expect(se.map(e => [e.char ?? e.ids, e.components?.join(''), e.pitch])).toEqual([
+      ['⿰古南', '姑南', '姑洗＋南呂'], ['僙', '仲潢', '仲呂＋清黃鐘'], ['橫', '林黃', '林鐘＋黃鐘'], ['𮲬', '林太', '林鐘＋太簇'], ['⿰南太', '南太', '南呂＋太簇'],
+    ])
+  })
+
   test('records the Kunqu low signs an octave below their letters', () => {
     const low = dataset.entries.filter(e => e.id.startsWith('gc-low-'))
     expect(low.map(e => [e.char?.codePointAt(0)?.toString(16), e.components?.join(''), e.pitch])).toEqual([
