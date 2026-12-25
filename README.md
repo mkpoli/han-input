@@ -105,7 +105,8 @@ checks, empties `app/public/data/` and builds the data and the readings into it,
 uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. That mark also
 names the list of every Glyph Atlas image this release and the older data still served show
 (`/data/atlas-images-<hash>-<time>.txt.gz`), which Glyph Atlas reads before it removes an image;
-`scripts/atlas-images.mjs` builds it at every deploy. The data comes from files that are not in the repository,
+`scripts/atlas-images.mjs` builds it at every deploy. Scans that Glyph Atlas has withdrawn are
+taken off the dictionary pages in the same step (`scripts/withdrawn-images.mjs`). The data comes from files that are not in the repository,
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 

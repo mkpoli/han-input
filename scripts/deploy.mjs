@@ -17,6 +17,7 @@ import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, ren
 import { dirname, join, relative } from 'node:path'
 import { atlasImageKeys, atlasImageList, mayShowImages, readKeys, releaseMark, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
+import { dropWithdrawn, readWithdrawn } from './withdrawn-images.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
@@ -578,6 +579,11 @@ if (import.meta.main) {
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
+    // Scans that Glyph Atlas withdrew leave the pages here. A list that cannot be read only means that they show as missing.
+    try {
+      const { asked, scans, contexts, bare } = await dropWithdrawn(r2Stage, readWithdrawn())
+      console.log(`\nwithdrawn Glyph Atlas images: ${asked} still named here, ${scans} scans and ${contexts} contexts dropped, ${bare} dictionary entries left without a scan`)
+    } catch (error) { console.error(`\nwarning: the images Glyph Atlas withdrew could not be checked: ${error instanceof Error ? error.message : error}`) }
     version = layOutData(r2Stage, r2Layout)
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
