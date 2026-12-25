@@ -39,7 +39,7 @@ export function withdrawnKeys(raw) {
 
 /** Reads the list from the Glyph Atlas bucket; rclone answers a file that does not exist with nothing. */
 export function readWithdrawn() {
-  const { status, stdout, stderr, error } = spawnSync('rclone', ['cat', LIST], { maxBuffer: 1 << 30 })
+  const { status, stdout, stderr, error } = spawnSync('rclone', ['cat', LIST], { maxBuffer: 1 << 30, timeout: 5 * 60_000 })
   if (error) throw error
   if (status !== 0) throw new Error(`rclone cat failed: ${stderr.toString().trim().slice(0, 300)}`)
   return withdrawnKeys(stdout)
@@ -76,7 +76,7 @@ export function goneImages(keys, copy = copyMaps) {
       /** @type {Record<string, unknown> | null} */
       let mapped = null
       try { mapped = JSON.parse(textOf(readFileSync(join(dir, `${prefix}.json.gz`)))).keys } catch { /* counted below */ }
-      if (!mapped || typeof mapped !== 'object' || !Object.keys(mapped).length) { unknown += group.length; continue }
+      if (!mapped || typeof mapped !== 'object' || Array.isArray(mapped) || !Object.keys(mapped).length) { unknown += group.length; continue }
       for (const key of group) if (!Object.hasOwn(mapped, key.slice(3))) gone.add(key)
     }
   } finally { rmSync(dir, { recursive: true, force: true }) }

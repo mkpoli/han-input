@@ -28,7 +28,7 @@ test('reads the list packed, unpacked, or not there yet', () => {
 test('counts an image as gone only when a readable map no longer holds it', () => {
   expect(goneImages([key('a'), key('b')], maps(['b']))).toEqual({ gone: new Set([key('a')]), unknown: 0 })
   // Missing, damaged, and empty maps say nothing.
-  for (const write of [null, 'broken', '{"keys":{}}', '{}']) {
+  for (const write of [null, 'broken', '{"keys":{}}', '{"keys":["a"]}', '{}']) {
     const copy = (/** @type {string[]} */ prefixes, /** @type {string} */ dir) => { if (write !== null) writeFileSync(join(dir, `${prefixes[0]}.json.gz`), write) }
     expect(goneImages([key('a')], copy)).toEqual({ gone: new Set(), unknown: 1 })
   }
