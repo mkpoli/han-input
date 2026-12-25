@@ -1,11 +1,17 @@
 import { dialectSource } from './dialects.svelte.js'
 import { hun } from './hun.svelte.js'
 import { catalogue } from './hun-catalogue.js'
+import musicRaw from '../../data/music.json' with { type: 'json' }
+import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
 import tabooRaw from '../../data/taboo.json' with { type: 'json' }
 
 const dictionary = $derived(new Map(hun.data?.rows.map(row => ['moe-' + row.id, row])))
 const tabooEntries = new Map(
   /** @type {import('../../src/taboo.js').TabooDataset} */ (tabooRaw).entries.map(row => [row.id, row]),
+)
+const musicSources = new Map(musicRaw.sources.map(source => [source.id, source.label]))
+const musicEntries = new Map(
+  /** @type {import('../../src/music.js').MusicEntry[]} */ ([...musicRaw.entries, ...jianziLetters]).map(row => [row.id, row]),
 )
 
 /** @param {string} id @returns {import('../../src/wiki.js').Content | undefined} */
@@ -36,6 +42,13 @@ export function importedRevision(id) {
         ...(row.category ? { category: row.category } : {}),
         source: row.citation,
       }
+    }
+  }
+  if (id.startsWith('music-')) {
+    const row = musicEntries.get(id.slice(6))
+    if (row) {
+      const { id: _, ...fields } = row
+      return { ...fields, kind: 'music', source: musicSources.get(row.sourceId) ?? '' }
     }
   }
   if (!id.startsWith('hun-')) return

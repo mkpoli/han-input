@@ -9,6 +9,7 @@ import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
 import { dialectKey, hierarchyId, mergeId, radicalId } from '../src/wiki.js'
 import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, cleanTabooChange, isTabooGlyph } from '../src/taboo.js'
+import { MUSIC_SUBSYSTEMS } from '../src/music.js'
 import { isHan } from '../src/fold.js'
 
 const tabooCategorySet = new Set(/** @type {readonly string[]} */ (TABOO_CATEGORIES))
@@ -247,6 +248,27 @@ export function content(topic, id, data) {
       source,
     }
   }
+  if (data.kind === 'music' && topic === 'page:/music' && /^music-[\w-]{1,100}$/.test(id)) {
+    const { system, subsystem, char, ids, variants, components, reading, pitch, roleZh, roleEn, sourceId, refs } = data
+    /** @param {unknown} value @param {number} most @param {number} length */
+    const texts = (value, most, length) => value === undefined
+      || (Array.isArray(value) && value.length <= most && value.every(item => text(item, length) && !/\s/.test(item)))
+    if (!Object.hasOwn(MUSIC_SUBSYSTEMS, system) || !MUSIC_SUBSYSTEMS[system].includes(subsystem)
+      || (!char && !ids) || (char !== undefined && (!text(char, 2) || [...char].length !== 1))
+      || (ids !== undefined && (!text(ids, 64) || !/^[⿰-⿿㇯]\S+$/u.test(ids)))
+      || !texts(variants, 24, 8) || !texts(components, 24, 8) || !texts(refs, 12, 60)
+      || (sourceId !== undefined && (!text(sourceId, 60) || !/^[\w-]+$/.test(sourceId)))
+      || !text(reading, 80, true) || !text(pitch, 80)
+      || !text(roleZh, 500, true) || !text(roleEn, 500, true)) return null
+    return {
+      kind: 'music', system, subsystem,
+      ...(char ? { char } : {}), ...(ids ? { ids } : {}),
+      ...(variants?.length ? { variants } : {}), ...(components?.length ? { components } : {}),
+      reading: reading.trim(), pitch: pitch.trim(), roleZh: roleZh.trim(), roleEn: roleEn.trim(),
+      ...(sourceId ? { sourceId } : {}), ...(refs?.length ? { refs } : {}),
+      source,
+    }
+  }
   if (data.kind === 'post' && id.startsWith('post-') && uuid.test(id.slice(5)) && text(data.field, 160) && text(data.text, 3000)) {
     if (data.original !== undefined && !text(data.original, 3000, true)) return null
     return { kind: 'post', field: data.field.trim(), text: data.text.trim(), source, original:data.original }
@@ -315,7 +337,7 @@ export class Wiki {
   /** @param {string} topic @param {string} actor @param {import('../src/wiki.js').Change} change @param {ArrayBuffer} [pdf] */
   change(topic, actor, change, pdf) {
     const { id, base, action, target, data } = change
-    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy|taboo|radical)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
+    if (!text(id, 110) || !/^(post|new|row|hun|merge|hierarchy|taboo|radical|music)-[\w-]+$/.test(id) || !Number.isSafeInteger(base) || base < 0) return invalid()
     if (this.hidden.has(id)) return new Response(null, { status: 403 })
     const prior = this.head(id)
     const review = action === 'accept' || action === 'dismiss'

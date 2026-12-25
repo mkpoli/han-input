@@ -34,6 +34,9 @@
     <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${data.dynasty}`)}{#if data.category} · {t(data.category === 'avoidance' ? 'taboo.category.avoidanceShort' : 'taboo.category.naming')}{/if} · {data.ruler}</b>
     <p>{[t(`taboo.kind.${data.rule}`), tabooMethod({ ...data, kind: data.rule }), data.avoids ? t('taboo.avoids', { char: `「${data.avoids}」` }) : '', data.omissionZh].filter(Boolean).join(' · ')}</p>
     {#if data.omissionEn}<p>{data.omissionEn}</p>{/if}
+  {:else if data.kind === 'music'}
+    <b><span class="ui-script" lang="und-Hani">{[data.char, data.ids].filter(Boolean).join(' ')}</span> · {t(`music.system.${data.system}`)} · {t(`music.subsystem.${data.subsystem}`)}</b>
+    <p>{[[data.pitch, data.reading].filter(Boolean).join(' · '), data.roleZh, data.roleEn].filter(Boolean).join('\n')}</p>
   {:else}
     <b>{data.char} · {data.dialect} · {data.reading}</b>
     {@const reading = attributedReading(data)}

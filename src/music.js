@@ -30,6 +30,7 @@ import { traditionalName } from './jianzi-n2645.js'
  *   roleEn: string,
  *   sourceId: string,
  *   refs?: string[],
+ *   citation?: string,
  * }} MusicEntry
  */
 
@@ -124,6 +125,7 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
       entry.pitch,
       entry.roleZh,
       entry.roleEn,
+      entry.citation ?? '',
       entry.system,
       ...(MUSIC_SYSTEM_ALIASES[entry.system] ?? []),
       entry.subsystem,
@@ -140,3 +142,35 @@ export function filterMusicEntries(entries, { system = 'all', subsystem = 'all',
  */
 export const drawnSequences = entries =>
   [...new Set(entries.flatMap(entry => (!entry.char && entry.ids ? [entry.ids] : [])))]
+
+/**
+ * An entry as a wiki record describes it. A record names either a listed source or a citation of its own.
+ * @param {string} id @param {import('./wiki.js').Music} data @returns {MusicEntry}
+ */
+export function musicEntryOf(id, data) {
+  const { kind: _, source, sourceId = '', ...fields } = data
+  return { ...fields, id, sourceId, ...(sourceId ? {} : { citation: source }) }
+}
+
+/**
+ * The entries with the wiki's current records laid over them. An edited entry keeps its place and an added one
+ * follows its group. A removed record shows the shipped entry again.
+ * @param {readonly MusicEntry[]} entries @param {readonly import('./wiki.js').Revision[]} heads @returns {MusicEntry[]}
+ */
+export function withMusicRevisions(entries, heads) {
+  /** @type {Map<string, MusicEntry>} */
+  const edits = new Map()
+  for (const { id, action, data } of heads) {
+    if (!id.startsWith('music-') || action === 'suggest' || action === 'remove' || data?.kind !== 'music') continue
+    edits.set(id.slice(6), musicEntryOf(id.slice(6), data))
+  }
+  if (!edits.size) return [...entries]
+  const shown = entries.map(entry => edits.get(entry.id) ?? entry)
+  const shipped = new Set(entries.map(entry => entry.id))
+  for (const entry of [...edits.values()].filter(edit => !shipped.has(edit.id)).sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    let at = shown.findLastIndex(other => other.system === entry.system && other.subsystem === entry.subsystem)
+    if (at < 0) at = shown.findLastIndex(other => other.system === entry.system)
+    shown.splice(at < 0 ? shown.length : at + 1, 0, entry)
+  }
+  return shown
+}
