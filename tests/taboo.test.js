@@ -380,6 +380,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(byForm.get('𢎞')?.map(e => e.id)).toEqual(['song-hong', 'qing-hong'])
     const songXuan = DATA.entries.find(e => e.id === 'song-xuan')
     expect(sharedFormPeers(songXuan, byForm).map(e => e.id)).toEqual(['qing-xuan'])
+    // Unencoded forms are shared by IDS: 弦 lacks a stroke for both 趙玄朗 and 玄燁.
+    const songBow = DATA.entries.find(e => e.id === 'song-xuan-bow')
+    expect(allTabooForms(songBow)).toEqual([])
+    expect(sharedFormPeers(songBow, byForm).map(e => e.id)).toEqual(['qing-xuan-bow'])
+    expect(sharedFormPeers(DATA.entries.find(e => e.id === 'qing-xuan-gun'), byForm).map(e => e.id)).toEqual(['song-xuan-gun'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin'))).toEqual(['𦙍'])
     expect(allTabooForms(DATA.entries.find(e => e.id === 'qing-yin-first'))).toEqual(['𦙌'])
   })
