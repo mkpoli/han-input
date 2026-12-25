@@ -4328,8 +4328,8 @@
       "ids": "⿱宀㇯祭小",
       "witnessImg": "/taboo/ref-61.webp",
       "dynasty": "five-dynasties",
-      "ruler": "後蜀世祖孟察",
-      "rulerEn": "Meng Cha (Shizu of Later Shu)",
+      "ruler": "孟察（後蜀高祖孟知祥之祖）",
+      "rulerEn": "Meng Cha (grandfather of Meng Zhixiang, Gaozu of Later Shu)",
       "kind": "component-omission",
       "change": [
         {
@@ -4339,7 +4339,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24（察省下部「小」作⿱宀㇯祭小）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24引《十駕齋養新錄》卷一五：後蜀石刻《詩經》殘本，「察」字皆缺下部「小」，「蓋避知祥祖諱」。"
     },
     {
       "id": "five-dynasties-cheng",
@@ -4708,24 +4708,26 @@
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」"
     },
     {
-      "id": "sage-zheng",
+      "id": "song-zheng-ref",
       "char": "徵",
-      "tabooForm": "徴",
-      "ids": "⿲彳⿱山王攵",
+      "tabooForm": "",
+      "ids": "⿲彳⿳山一干攵",
       "witnessImg": "/taboo/ref-70.webp",
-      "dynasty": "sage",
-      "ruler": "孔子母顏徵在",
-      "rulerEn": "Yan Zhengzai (mother of Confucius)",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
       "kind": "stroke-omission",
       "change": [
         {
+          "part": "王",
           "lost": "一",
-          "at": "middle"
+          "at": "lower"
         }
       ],
+      "avoids": "禎",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396（徵作㇯徵一）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396引《經史避名匯考》卷二〇：宋石經《禮記・中庸》「久則徵」「杞不足徵也」，「諸『徵』字俱缺中下筆」。"
     },
     {
       "id": "qing-jibi-yi-sub",
