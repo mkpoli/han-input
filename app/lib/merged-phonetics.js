@@ -21,6 +21,8 @@ const editorial = [
 const variantPairs = /** @type {Array<[string, string]>} */ ([
   ['匀','勻'],['啇','啻'],['术','朮'],['户','戶'],['𠔉','𢍏'],['旉','尃'],['臱','𦤝'],
   ['間','閒'],['臯','皋'],['𪏯','黎'],['𫝹','念'],['𢦏','𢦒'],['𠩵','厤'],
+  ['𤇾','熒'],['豙','𧱏'],['亏','于'],['𣪊','㱿'],['𤰇','𤰈'],['𠳋','𨺫'],['𡱒','𡱂'],
+  ['亐','于'],['亨','亯'],['覀','襾'],['冫','仌'],['於','烏'],['昬','昏'],['𢑚','申'],
 ])
 const variantSource = 'han-variants · 《集韻聲系》 (古音小鏡), read 2026-12-24'
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
