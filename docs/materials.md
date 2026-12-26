@@ -112,6 +112,32 @@ The research behind these choices, with every candidate and what was checked, is
 [`research-extended-sinography.md`](research-extended-sinography.md). Those tables record uncertainty row
 by row and were compiled by a delegated research pass, so a row marked uncertain has not been reconfirmed.
 
+## Han etymons
+
+[/etymons](https://han.mkpo.li/etymons) lists the Han character (本字) that a source names as the origin of a word written in Chữ Nôm or Sawndip. [`scripts/import_etymons.mjs`](../scripts/import_etymons.mjs) builds [`data/etymons.json`](../data/etymons.json). Requested by NGWU YOH (Glyph Atlas chat, `#atlas`, 2026-12-25; [glyph-atlas#3431](https://github.com/mkpoli/glyph-atlas/issues/3431)).
+
+| | Rows | Words | Characters | Etymons |
+| --- | --- | --- | --- | --- |
+| Chữ Nôm | 528 | 509 | 1,228 | 475 |
+| Sawndip | 155 | 134 | 409 | 154 |
+
+| Source | Gives | Terms |
+| --- | --- | --- |
+| English Wiktionary, [wiktextract](https://kaikki.org/dictionary/rawdata.html) dump of 2026-11-04 | the etymon, quoted with its whole etymology section, and the characters listed in the same entry | CC BY-SA 4.0 and GFDL |
+| Mark J. Alves, "[Vietnamese vocabulary](https://wold.clld.org/vocabulary/24)", in Haspelmath and Tadmor (eds.), *World Loanword Database*, 2009, from [lexibank/wold](https://github.com/lexibank/wold) commit `1df62b9` | the etymon, the period of the loan and the work it cites, on 94 Chữ Nôm rows | CC BY 4.0 |
+| [ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) | the characters of the 11 rows that rest on WOLD alone | MIT |
+| 漢字音典 MCPDict 20261104, 南寧亭子平話, after [南寧話單字音表](https://github.com/leimaau/Nanning-Dialect-Manual) | the Pinghua reading beside the etymon of a Zhuang word | both repositories MIT |
+
+The works WOLD cites, such as Wang Li 1948, are given as it prints them and were not read here.
+
+**What counts as an etymon.** The section has to derive the word from one Han character ("from Chinese 筆", "non-Sino-Vietnamese reading of Chinese 房"). Comparisons, cognates, "related to", denials and semantic loans are left out. A row is marked unsettled when a source calls the etymon possible, proposed or disputed, ascribes it to one scholar, or when more than one etymon is given. WOLD's own score counts too: a loan it calls no more than "perhaps borrowed" is unsettled, and one with "no evidence for borrowing" (*cầu* ← 橋) is not cited.
+
+**What the rows do not say.** Wiktionary's "non-Sino-Vietnamese reading" covers both Old Sino-Vietnamese (古漢越) loans and Sino-Vietnamese words nativized later; only the period WOLD gives separates them. Its Zhuang entries say "from Chinese" and do not name Pinghua as the donor, so the Pinghua reading is a comparison. A character is tied to a word by the entry that lists it, since a shared reading alone would also bring in homophones. Wiktionary files some homophones under one etymology section (*ngói* "tile" and "turtle dove"), so only the first entry of a section is read. This also drops a few later senses that may be the same word, such as *vàng* "gold" beside *vàng* "yellow" ← 黃. The tree *chay* and *rát* ← 烈 are excluded by hand: the dump files the first under the wrong section, and the section of the second ends by calling the etymon unlikely.
+
+**WOLD-only rows.** WOLD lists no characters. For these 11 words the character comes from the ChuNomStandardization row with the same word and the same meaning, matched by hand.
+
+**Where the sources disagree.** Wiktionary holds that *sắt* is not directly related to 鐵, which WOLD gives. WOLD derives *chị* from 姐, *gói* from 寡, *tha* from 舍 and *thấy* from 睇, where Wiktionary has 姊, 裹, 赦 and 視. Both etymons are listed, unsettled, with the characters of the Wiktionary entry.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
