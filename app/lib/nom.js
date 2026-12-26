@@ -1,0 +1,31 @@
+import { wordScore } from './etymons.js'
+
+/** @typedef {{ id: string, title: string, year: string, place: 'image' | 'page', url: string }} NomBook */
+/** @typedef {{ char: string, n: number, head?: string, vol?: number, page?: number }} NomUse */
+/** @typedef {{ word: string, uses: Record<string, NomUse> }} NomWord */
+/** @typedef {{ books: NomBook[], words: NomWord[] }} NomTable */
+
+/** @type {Promise<NomTable> | undefined} */
+let pending
+/** The words and the dated books that write them, fetched when the page first needs them. */
+export const loadNom = () => (pending ??= import('../../data/nom-words.json')
+  .then(file => /** @type {NomTable} */ (/** @type {unknown} */ (file.default)))
+  .catch(error => { pending = undefined; throw error }))
+
+/** Words that match any typed spelling or character, best first. @param {NomWord[]} words @param {string} text */
+export function findNom(words, text) {
+  const terms = text.split(/[\s,，、;；]+/u).filter(Boolean)
+    .flatMap(term => term.match(/\p{Script=Han}|\P{Script=Han}+/gu) ?? [])
+  if (!terms.length) return words
+  /** @param {NomWord} row @param {string} term */
+  const score = (row, term) => /\p{Script=Han}/u.test(term)
+    ? Object.values(row.uses).some(use => use.char === term) ? 5 : 0
+    : wordScore(row.word, term)
+  return words.map(row => ({ row, best: Math.max(...terms.map(term => score(row, term))) }))
+    .filter(({ best }) => best > 0)
+    .sort((a, b) => b.best - a.best)
+    .map(({ row }) => row)
+}
+
+/** The page of the scan a spelling was read from. @param {NomBook} book @param {NomUse} use */
+export const scanUrl = (book, use) => book.url.replace('{vol}', String(use.vol ?? '')).replace('{n}', String(use.n))

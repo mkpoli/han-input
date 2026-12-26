@@ -18,6 +18,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   dialects: ['dialects.title', 'dialects.seo'],
   hun: ['hun.title', 'hun.seo'],
   etymons: ['etymons.title', 'etymons.seo'],
+  nom: ['nom.title', 'nom.seo'],
   convert: ['convert.title', 'convert.seo'],
   composition: ['composition.title', 'composition.seo'],
   'bouyei-zhuang': ['bouyeiZhuang.title', 'bouyeiZhuang.seo'],

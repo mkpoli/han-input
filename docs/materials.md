@@ -138,6 +138,20 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 **Where the sources disagree.** Wiktionary holds that *sắt* is not directly related to 鐵, which WOLD gives. WOLD derives *chị* from 姐, *gói* from 寡, *tha* from 舍 and *thấy* from 睇, where Wiktionary has 姊, 裹, 赦 and 視. Both etymons are listed, unsettled, with the characters of the Wiktionary entry.
 
+## Nôm spellings by dictionary
+
+[/nom](https://han.mkpo.li/nom) shows how dated dictionaries write a Vietnamese word in Chữ Nôm, oldest book first. The table is [`data/nom-words.json`](../data/nom-words.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-26; [#497](https://github.com/mkpoli/han-input/issues/497)).
+
+| Book | Date | Page number given | Text consulted |
+| --- | --- | --- | --- |
+| 日用常談 | 1851, 「嗣德四年春月新錄」 | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
+| 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895–1896 | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
+| 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
+
+**What is entered.** A word enters when its character was seen on the page image in all three books, and in 日用常談 and 大南國語 by a second, separate reading as well. Those two print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
+
+**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. For *sân* 大南國音字彙 has 𱘔, with 隣, where the other two have 𡑝.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
