@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import data from '../data/etymons.json' with { type: 'json' }
-import { etymonFilters, etymonQuery, findEtymons, wiktionaryUrl } from '../app/lib/etymons.js'
+import { etymonFilters, etymonQuery, etymonsOf, findEtymons, wiktionaryUrl } from '../app/lib/etymons.js'
+import { isHan } from '../src/fold.js'
 import { buildEtymons, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
 
 const rows = data.entries
@@ -115,5 +116,32 @@ describe('search', () => {
   })
   test('links the section of the word in its language', () => {
     expect(wiktionaryUrl({ word: 'giếng', lang: 'vi' })).toBe('https://en.wiktionary.org/wiki/gi%E1%BA%BFng#Vietnamese')
+  })
+})
+
+describe('the card', () => {
+  const of = char => etymonsOf(rows, char).map(row => [row.word, row.etymon, !!row.unsettled])
+  test('gives the etymon of the word a character writes', () => {
+    expect(of('𠻁')).toEqual([['gương', '鏡', false]])
+    expect(of('汫')).toEqual([['giếng', '井', false], ['cingj', '井', false]])
+  })
+  test('stays empty for a character no source derives, the etymon itself included', () => {
+    expect(of('鏡')).toEqual([])
+    expect(of('一')).toEqual([])
+  })
+  test('lists rival etymons, each unsettled', () => {
+    expect(of('絆')).toEqual([['bán', '販', false], ['bện', '編', true], ['bện', '辮', true]])
+  })
+  test('gives one word and etymon once, whatever its senses', () => {
+    const senses = rows.filter(row => row.word === 'thưa' && row.etymon === '疏')
+    expect(senses.length).toBe(2)
+    for (const char of new Set(senses.flatMap(row => row.chars))) {
+      expect(of(char).filter(([word, etymon]) => word === 'thưa' && etymon === '疏').length, char).toBe(1)
+    }
+    const row = { lang: 'vi', word: 'a', etymon: '甲', gloss: '', chars: ['乙'], text: '甲' }
+    expect(etymonsOf([row, { ...row, unsettled: true }], '乙')).toEqual([{ ...row, unsettled: true }])
+  })
+  test('is asked for every written character', () => {
+    for (const char of new Set(rows.flatMap(row => row.chars))) expect(isHan(char), char).toBe(true)
   })
 })

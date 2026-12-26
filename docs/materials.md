@@ -116,6 +116,8 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 
 [/etymons](https://han.mkpo.li/etymons) lists the Han character (本字) that a source names as the origin of a word written in Chữ Nôm or Sawndip. [`scripts/import_etymons.mjs`](../scripts/import_etymons.mjs) builds [`data/etymons.json`](../data/etymons.json). Requested by NGWU YOH (Glyph Atlas chat, `#atlas`, 2026-12-25; [glyph-atlas#3431](https://github.com/mkpoli/glyph-atlas/issues/3431)).
 
+A character that writes one of these words also shows the 本字 on its card, with the word and links to the sources that give it.
+
 | | Rows | Words | Characters | Etymons |
 | --- | --- | --- | --- | --- |
 | Chữ Nôm | 528 | 509 | 1,228 | 475 |

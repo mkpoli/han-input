@@ -4,7 +4,7 @@
 
 /** @type {Promise<EtymonEntry[]> | undefined} */
 let pending
-/** The etymon table, fetched when the page first needs it. */
+/** The etymon table, fetched when a page or a card first needs it. */
 export const loadEtymons = () => (pending ??= import('../../data/etymons.json')
   .then(file => /** @type {EtymonEntry[]} */ (/** @type {unknown} */ (file.default.entries)))
   .catch(error => { pending = undefined; throw error }))
@@ -60,6 +60,23 @@ export function findEtymons(rows, { lang, text }) {
     .map(({ row, scores }) => ({ row, total: scores.reduce((sum, value) => sum + value, 0) }))
     .sort((a, b) => b.total - a.total)
     .map(({ row }) => row)
+}
+
+/**
+ * The etymons given for the words a character writes, each word and etymon once.
+ * @param {EtymonEntry[]} rows @param {string} char @returns {EtymonEntry[]}
+ */
+export function etymonsOf(rows, char) {
+  /** @type {Map<string, EtymonEntry>} */
+  const found = new Map()
+  for (const row of rows) {
+    if (!row.chars.includes(char)) continue
+    const key = `${row.lang}\t${row.word}\t${row.etymon}`
+    const seen = found.get(key)
+    // Two senses of one word can share an etymon; a doubt about either stays visible.
+    found.set(key, seen ? { ...row, ...seen, ...(row.unsettled && { unsettled: row.unsettled }) } : row)
+  }
+  return [...found.values()]
 }
 
 /** The Wiktionary entry a row was read from. @param {EtymonEntry} row */
