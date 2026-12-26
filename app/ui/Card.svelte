@@ -16,6 +16,7 @@
   import { FAMILIES } from '../lib/families.js'
   import SourceCode from './SourceCode.svelte'
   import ComponentRoles from './ComponentRoles.svelte'
+  import EtymonLine from './EtymonLine.svelte'
   import { unicodeComposition } from '../lib/roles.js'
   import { curatedCardRoles } from '../lib/curated-roles.js'
   import RccTiles from './RccTiles.svelte'
@@ -312,6 +313,7 @@
         </div>
       </div>
     </header>
+    {#if isHan(char)}<EtymonLine {char} onpick={follow} />{/if}
     {#if composition}<ComponentRoles {composition} {char} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
