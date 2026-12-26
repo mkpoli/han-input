@@ -172,7 +172,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
-    expect(dunhuang.length).toBe(68)
+    expect(dunhuang.length).toBe(69)
     for (const e of dunhuang) {
       const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
       expect(page).toBeGreaterThanOrEqual(222)
