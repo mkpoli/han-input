@@ -43,6 +43,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(get('tang-min-water')).toBe('⿰氵㇯民乀')
     expect(get('song-jing')).toBe('⿰苟㇯攵乀')
     expect(get('tang-ji')).toBe('⿱其十')
+    expect(get('tang-shi-middle')).toBe('㇯𠀍丨')
   })
 
   test('describes every method by structured steps that agree with its kind and IDS', () => {
@@ -171,7 +172,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
-    expect(dunhuang.length).toBe(68)
+    expect(dunhuang.length).toBe(69)
     for (const e of dunhuang) {
       const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
       expect(page).toBeGreaterThanOrEqual(222)

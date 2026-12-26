@@ -524,16 +524,19 @@
       "id": "tang-shi-middle",
       "char": "世",
       "tabooForm": "",
-      "ids": "㇯世丨",
+      "ids": "㇯𠀍丨",
       "witnessImg": "/taboo/dou-2013-tang-shi-middle.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民",
       "rulerEn": "Li Shimin (Emperor Taizong of Tang)",
       "kind": "stroke-omission",
-      "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。又竇懷永《敦煌文獻避諱研究》（2013）pp. 225–226：「世」字俗寫唐時缺中間豎畫，後刻於《開成石經》，書影取自p. 225，例見P.2486。",
+      "omissionZh": "「𠃒」為此形之又一種寫法",
+      "omissionEn": "𠃒 is another way of writing this form",
+      "sourceId": "dou-2013",
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 225，第四章第三節「敦煌文獻避諱字形舉隅」引P.2486《春秋穀梁傳哀公》第十二（世作㇯𠀍丨）；p. 226：「世」字俗寫常作「𠀍」，唐時缺中間豎畫以避諱，後刻於《開成石經》，《新加九經字樣》已載。陳垣《史諱舉例》卷一（1928）：儀鳳二年（677）《李績碑》「王世充世字特缺中一筆，未去世字」。",
       "change": [
         {
+          "part": "𠀍",
           "lost": "丨",
           "at": "middle"
         }
