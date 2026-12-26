@@ -1,5 +1,6 @@
 <script>
   // The Han etymon (本字) a source gives for the word a character writes. Nothing shows without one.
+  import { untrack } from 'svelte'
   import { etymonsOf, loadEtymons, wiktionaryUrl, woldUrl } from '../lib/etymons.js'
   import { link, route } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -10,6 +11,9 @@
 
   let rows = $state.raw(/** @type {import('../lib/etymons.js').EtymonEntry[]} */ ([]))
   $effect(() => {
+    // The next character tries again after a failed load; a loaded table is not asked for twice.
+    void char
+    if (untrack(() => rows.length)) return
     let active = true
     // The card's own data comes first; the table waits for an idle moment.
     const run = () => { loadEtymons().then(list => { if (active) rows = list }).catch(() => {}) }
@@ -25,7 +29,7 @@
 
 {#if found.length}
   <dl class="etymons">
-    <dt class="ui-label">{t('etymons.etymon')}</dt>
+    <dt class="ui-label" style:grid-row={`1 / span ${found.length}`}>{t('etymons.etymon')}</dt>
     {#each found as row (`${row.lang}\t${row.word}\t${row.etymon}`)}
       {@const name = `${row.word} ${row.etymon}`}
       <dd>
@@ -43,7 +47,7 @@
 
 <style>
   .etymons{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--ui-space-md);margin:0}
-  dt{grid-column:1;grid-row:1;line-height:2.25rem}
+  dt{grid-column:1;line-height:2.25rem}
   dd{grid-column:2;margin:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--ui-space-sm);min-block-size:2.25rem;font-size:var(--ui-text-sm)}
   .etymon{display:grid;place-items:center;min-inline-size:2.25rem;min-block-size:2.25rem;margin-inline-start:-.3rem;border-radius:var(--ui-radius-sm);font:1.6rem/1 var(--ui-font-script);color:var(--ui-color-accent-ink);text-decoration:none}
   .etymon:hover{background:var(--ui-color-accent-soft)}
