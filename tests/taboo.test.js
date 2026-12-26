@@ -491,6 +491,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(songZheng?.citation).toContain('《論衡校釋》p. 1298')
     expect(songZheng?.citation).not.toContain('郝懿行')
     expect(DATA.entries.find(e => e.id === 'song-shen')?.ids).toBe('⿰忄㇯眞丶')
+    const lunheng = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/lunheng-'))
+    expect(lunheng.map(e => e.char).sort()).toEqual([...'弦鮌徵讓完慎'].sort())
+    for (const e of lunheng) {
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+      expect(e.citation).toContain('書影取自《論衡校釋》現代排印本')
+    }
     expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
     expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
