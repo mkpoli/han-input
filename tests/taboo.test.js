@@ -495,7 +495,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(lunheng.map(e => e.char).sort()).toEqual([...'弦鮌徵讓完慎'].sort())
     for (const e of lunheng) {
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
-      expect(e.citation).toContain('書影取自此書現代排印本')
+      expect(e.citation).toContain('書影取自《論衡校釋》現代排印本')
     }
     expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
