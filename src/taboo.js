@@ -78,12 +78,12 @@ export const stepKind = (entry, step) =>
   step.to ? 'component-substitution' : step.at || entry.kind === 'stroke-omission' ? 'stroke-omission' : 'component-omission'
 
 /**
- * Every method of an entry: those of its steps in order where it has several, then those reported without a form.
+ * Every method of an entry: those of its steps in order where it has several, its own, then those reported without a form.
  * @param {TabooEntry} entry @returns {TabooKind[]}
  */
 export const entryKinds = entry => {
   const steps = entry.change ?? []
-  return [...new Set([...(steps.length > 1 ? steps.map(step => stepKind(entry, step)) : [entry.kind]), ...(entry.alsoKinds ?? [])])]
+  return [...new Set([...(steps.length > 1 ? steps.map(step => stepKind(entry, step)) : []), entry.kind, ...(entry.alsoKinds ?? [])])]
 }
 
 export const TABOO_CATEGORIES = /** @type {const} */ (['naming', 'avoidance'])

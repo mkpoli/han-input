@@ -16,6 +16,7 @@ import {
   entriesByTabooForm,
   entryCategory,
   entryKinds,
+  stepKind,
   filterTabooEntries,
   hasIvdForm,
   idsForForm,
@@ -52,7 +53,7 @@ describe('taboo-character reference dataset and helpers', () => {
       for (const [, taken] of (e.ids ?? '').matchAll(/㇯(?:㇯..|.)(⿰..|.)/gu)) {
         for (const stroke of taken.replace('⿰', '')) expect(`${e.id} ${lost}`).toContain(stroke)
       }
-      expect(entryKinds(e)).toContain(e.kind)
+      if (steps.length > 1) expect(steps.map(s => stepKind(e, s))).toContain(e.kind)
       if (e.kind === 'component-omission') expect(lost).not.toBe('')
       if (e.kind === 'component-substitution') expect(steps.some(s => s.to)).toBe(true)
       if (['substitution', 'decomposition', 'blank'].includes(e.kind)) expect(steps).toEqual([])
@@ -718,6 +719,9 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(kinds('qing-ning-ref')).toEqual(['component-substitution', 'stroke-omission'])
     expect(kinds('qing-ning-ding')).toEqual(['component-substitution', 'component-omission'])
     expect(kinds('qing-ye-ref')).toEqual(['component-omission', 'stroke-omission'])
+    // A method chosen in an edit stays even where the steps describe another.
+    const ref = /** @type {any} */ (DATA.entries.find(e => e.id === 'qing-ning-ref'))
+    expect(entryKinds({ ...ref, kind: 'blank' })).toContain('blank')
     // Two steps of one method show it once.
     expect(kinds('song-kuang-ref')).toEqual(['stroke-omission'])
     for (const kind of ['component-substitution', 'stroke-omission'])
