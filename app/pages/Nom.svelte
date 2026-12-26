@@ -54,7 +54,7 @@
               <td role="cell">
                 {#if use}
                   <span class="book" aria-hidden="true"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span></span>
-                  <a class="glyph" lang="und-Hani" href={link('nom', { q: route.q, c: use.char })}
+                  <a class="glyph" lang="und-Hani" aria-label={`${use.char} ${row.word}, ${book.title}`} href={link('nom', { q: route.q, c: use.char })}
                     aria-current={route.c === use.char ? 'true' : undefined} onclick={event => follow(event, () => choose(use.char))}>{use.char}</a>
                   <span class="ui-hint place">{#if use.head}<span lang="zh-Hant">{use.head}</span>{/if}
                     <a href={scanUrl(book, use)} aria-label={`${book.title} ${row.word}, ${t(`nom.${book.place}`, { n: use.page ?? use.n })}`} target="_blank" rel="noopener noreferrer">{t(`nom.${book.place}`, { n: use.page ?? use.n })}</a></span>
@@ -67,7 +67,7 @@
     </table>
   {/if}
   <p class="ui-hint credits">
-    <a href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
+    <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
     <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0)
   </p>
 </div>
@@ -90,7 +90,7 @@
   @media(max-width:640px){
     table,tbody{display:block}
     thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
-    tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
+    tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));column-gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
     tbody :is(th,td){padding:0}
     tbody th{grid-column:1/-1}
     .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
