@@ -43,6 +43,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(get('tang-min-water')).toBe('⿰氵㇯民乀')
     expect(get('song-jing')).toBe('⿰苟㇯攵乀')
     expect(get('tang-ji')).toBe('⿱其十')
+    expect(get('tang-shi-middle')).toBe('㇯𠀍丨')
   })
 
   test('describes every method by structured steps that agree with its kind and IDS', () => {
