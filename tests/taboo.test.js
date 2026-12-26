@@ -16,6 +16,7 @@ import {
   entriesByTabooForm,
   entryCategory,
   entryKinds,
+  stepKind,
   filterTabooEntries,
   hasIvdForm,
   idsForForm,
@@ -52,6 +53,7 @@ describe('taboo-character reference dataset and helpers', () => {
       for (const [, taken] of (e.ids ?? '').matchAll(/㇯(?:㇯..|.)(⿰..|.)/gu)) {
         for (const stroke of taken.replace('⿰', '')) expect(`${e.id} ${lost}`).toContain(stroke)
       }
+      if (steps.length > 1) expect(steps.map(s => stepKind(e, s))).toContain(e.kind)
       if (e.kind === 'component-omission') expect(lost).not.toBe('')
       if (e.kind === 'component-substitution') expect(steps.some(s => s.to)).toBe(true)
       if (['substitution', 'decomposition', 'blank'].includes(e.kind)) expect(steps).toEqual([])
@@ -710,6 +712,20 @@ describe('taboo-character reference dataset and helpers', () => {
     const page = `${row(1, '趙眘（太祖七世孫）<br/>字元永', "慎、蜃、<img src='w1.png'>、慎、章（僅見於劉漢章易字）、洮等從兆之字")}${row(2, '鐵木真', ' ')}<span>[2/3]</span>`
     expect(parseMoeTaboo(page)).toEqual([{ page: 2, names: ['趙眘', '趙昚'], chars: '慎蜃章洮' }])
     expect(() => parseMoeTaboo('<html></html>')).toThrow()
+  })
+
+  test('a form reached in several steps shows the method of each step in order', () => {
+    const kinds = id => entryKinds(/** @type {any} */ (DATA.entries.find(e => e.id === id)))
+    expect(kinds('qing-ning-ref')).toEqual(['component-substitution', 'stroke-omission'])
+    expect(kinds('qing-ning-ding')).toEqual(['component-substitution', 'component-omission'])
+    expect(kinds('qing-ye-ref')).toEqual(['component-omission', 'stroke-omission'])
+    // A method chosen in an edit stays even where the steps describe another.
+    const ref = /** @type {any} */ (DATA.entries.find(e => e.id === 'qing-ning-ref'))
+    expect(entryKinds({ ...ref, kind: 'blank' })).toContain('blank')
+    // Two steps of one method show it once.
+    expect(kinds('song-kuang-ref')).toEqual(['stroke-omission'])
+    for (const kind of ['component-substitution', 'stroke-omission'])
+      expect(filterTabooEntries(DATA.entries, { kind, query: '寧' }).map(e => e.id)).toContain('qing-ning-ref')
   })
 
   test('an entry with several methods stands once and is found under each', () => {
