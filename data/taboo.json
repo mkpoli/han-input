@@ -1351,7 +1351,7 @@
       "id": "song-rang",
       "char": "讓",
       "tabooForm": "",
-      "ids": "⿰言㇯襄乀",
+      "ids": "⿰言㇯襄⿰丿乀",
       "evidence": "secondary",
       "witnessImg": "/taboo/lunheng-rang.webp",
       "dynasty": "song",
@@ -1361,12 +1361,14 @@
       "change": [
         {
           "part": "襄",
-          "lost": "乀",
-          "at": "last"
+          "lost": "丿乀",
+          "at": "last2"
         }
       ],
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：避濮安懿王趙允讓諱，宋槧本「讓」缺末筆作「⿰言㇯襄乀」。"
+      "omissionZh": "所缺兩筆據兩書所印字形",
+      "omissionEn": "The two missing strokes are read from the forms printed in both books",
+      "citation": "IRG N3010R #17/#18（2026）引《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉）：宋槧本缺筆諸字中有「讓」。張惟驤《歷代諱字譜》（自序1928）卷上葉39上「讓」：「宋英宗父濮安懿王名允讓，諱曰遜，又缺筆作〔⿰言㇯襄⿰丿乀〕」。"
     },
     {
       "id": "song-xu",

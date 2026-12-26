@@ -494,7 +494,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
     expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
     expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
-    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄乀')
+    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄⿰丿乀')
     expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
     expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
