@@ -16,6 +16,7 @@ import {
   entriesByTabooForm,
   entryCategory,
   entryKinds,
+  stepKind,
   filterTabooEntries,
   hasIvdForm,
   idsForForm,
@@ -42,6 +43,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(get('tang-min-water')).toBe('⿰氵㇯民乀')
     expect(get('song-jing')).toBe('⿰苟㇯攵乀')
     expect(get('tang-ji')).toBe('⿱其十')
+    expect(get('tang-shi-middle')).toBe('㇯𠀍丨')
   })
 
   test('describes every method by structured steps that agree with its kind and IDS', () => {
@@ -52,6 +54,7 @@ describe('taboo-character reference dataset and helpers', () => {
       for (const [, taken] of (e.ids ?? '').matchAll(/㇯(?:㇯..|.)(⿰..|.)/gu)) {
         for (const stroke of taken.replace('⿰', '')) expect(`${e.id} ${lost}`).toContain(stroke)
       }
+      if (steps.length > 1) expect(steps.map(s => stepKind(e, s))).toContain(e.kind)
       if (e.kind === 'component-omission') expect(lost).not.toBe('')
       if (e.kind === 'component-substitution') expect(steps.some(s => s.to)).toBe(true)
       if (['substitution', 'decomposition', 'blank'].includes(e.kind)) expect(steps).toEqual([])
@@ -169,7 +172,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
-    expect(dunhuang.length).toBe(68)
+    expect(dunhuang.length).toBe(69)
     for (const e of dunhuang) {
       const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
       expect(page).toBeGreaterThanOrEqual(222)
@@ -488,11 +491,17 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(songZheng?.citation).toContain('《論衡校釋》p. 1298')
     expect(songZheng?.citation).not.toContain('郝懿行')
     expect(DATA.entries.find(e => e.id === 'song-shen')?.ids).toBe('⿰忄㇯眞丶')
+    const lunheng = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/lunheng-'))
+    expect(lunheng.map(e => e.char).sort()).toEqual([...'弦鮌徵讓完慎'].sort())
+    for (const e of lunheng) {
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+      expect(e.citation).toContain('書影取自《論衡校釋》現代排印本')
+    }
     expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
     expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
     expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
-    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄乀')
+    expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄⿰丿乀')
     expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
     expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
     expect(DATA.sources.some(s => s.id === 'irg-taboo-misc')).toBe(true)
@@ -710,6 +719,20 @@ describe('taboo-character reference dataset and helpers', () => {
     const page = `${row(1, '趙眘（太祖七世孫）<br/>字元永', "慎、蜃、<img src='w1.png'>、慎、章（僅見於劉漢章易字）、洮等從兆之字")}${row(2, '鐵木真', ' ')}<span>[2/3]</span>`
     expect(parseMoeTaboo(page)).toEqual([{ page: 2, names: ['趙眘', '趙昚'], chars: '慎蜃章洮' }])
     expect(() => parseMoeTaboo('<html></html>')).toThrow()
+  })
+
+  test('a form reached in several steps shows the method of each step in order', () => {
+    const kinds = id => entryKinds(/** @type {any} */ (DATA.entries.find(e => e.id === id)))
+    expect(kinds('qing-ning-ref')).toEqual(['component-substitution', 'stroke-omission'])
+    expect(kinds('qing-ning-ding')).toEqual(['component-substitution', 'component-omission'])
+    expect(kinds('qing-ye-ref')).toEqual(['component-omission', 'stroke-omission'])
+    // A method chosen in an edit stays even where the steps describe another.
+    const ref = /** @type {any} */ (DATA.entries.find(e => e.id === 'qing-ning-ref'))
+    expect(entryKinds({ ...ref, kind: 'blank' })).toContain('blank')
+    // Two steps of one method show it once.
+    expect(kinds('song-kuang-ref')).toEqual(['stroke-omission'])
+    for (const kind of ['component-substitution', 'stroke-omission'])
+      expect(filterTabooEntries(DATA.entries, { kind, query: '寧' }).map(e => e.id)).toContain('qing-ning-ref')
   })
 
   test('an entry with several methods stands once and is found under each', () => {

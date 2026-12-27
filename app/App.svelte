@@ -36,6 +36,7 @@
   import Radicals from './pages/Radicals.svelte'
   import Dialects from './pages/Dialects.svelte'
   import Hun from './pages/Hun.svelte'
+  import Etymons from './pages/Etymons.svelte'
   import DialectCard from './ui/DialectCard.svelte'
   import About from './pages/About.svelte'
   import Convert from './pages/Convert.svelte'
@@ -217,6 +218,7 @@
     {:else if route.page === 'radicals'}<Radicals />
     {:else if route.page === 'dialects'}<Dialects />
     {:else if route.page === 'hun'}<Hun />
+    {:else if route.page === 'etymons'}<Etymons />
     {:else if route.page === 'convert'}<Convert />
     {:else if route.page === 'notfound'}<NotFound />
     {:else if route.page === 'composition'}<Composition />

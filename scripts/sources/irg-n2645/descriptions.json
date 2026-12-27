@@ -201,6 +201,12 @@
     { "glyphs": ["乗", "乘"], "refs": ["taigu-zhengyin"], "zh": "用於「乘聲」：按指趁弦上有聲時移動，如猱、帶起。", "en": "Used in 乘聲: the stopping finger moves while the string is still sounding, as in 猱 and 帶起." },
     { "glyphs": ["不"], "refs": ["chuncaotang"], "zh": "用於「不動」：左指按徽，停留不動。", "en": "Used in 不動: the left finger holds the string at its position without moving." },
     { "glyphs": ["声"], "refs": ["taigu-zhengyin"], "zh": "聲音。", "en": "Sound." },
-    { "glyphs": ["隨"], "refs": ["qinshu-daquan"], "zh": "用於「隨聲」：得聲後，左指隨即急上或急下。", "en": "Used in 隨聲: after the note sounds, the left finger at once moves quickly up or down." }
+    { "glyphs": ["隨"], "refs": ["qinshu-daquan"], "zh": "用於「隨聲」：得聲後，左指隨即急上或急下。", "en": "Used in 隨聲: after the note sounds, the left finger at once moves quickly up or down." },
+    { "glyphs": ["仛"], "refs": ["ziyuantang"], "zh": "仰托的簡寫，與平常的托（大指向外出弦）區別開來。", "en": "Short for 仰托, written this way to tell it from the ordinary 托 (thumb plucking outward)." },
+    { "glyphs": ["加"], "refs": ["ziyuantang"], "zh": "即「再作」：再彈一遍。", "en": "The same as 再作: play the passage again." },
+    { "glyphs": ["⿱冂⿹勹厂"], "refs": ["ziyuantang"], "zh": "剔歷的合寫：剔是中指向外出弦，歷是食指連挑兩弦。", "en": "剔 and 歷 written as one sign: 剔 is the middle finger plucking outward, 歷 the index finger flicking outward across two strings." },
+    { "glyphs": ["⿰臣⿱𠂉丶"], "refs": ["ziyuantang", "erxiang"], "zh": "緊彈。", "en": "Fast plucking." },
+    { "glyphs": ["𡵉"], "refs": ["ziyuantang"], "zh": "微吟的簡寫。", "en": "Short for 微吟, a slight 吟." },
+    { "glyphs": ["束", "賴", "頼"], "refs": ["ziyuantang", "erxiang"], "zh": "用於「懶進復」：左指一上一下，如拉上去再墜下來，滑潤而有勁。", "en": "Used in 懶進復: the left finger goes up and back down, as if pulled up and let fall, smoothly but with strength." }
   ]
 }

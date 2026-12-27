@@ -1,5 +1,5 @@
 import { t } from './i18n.svelte.js'
-import { allTabooForms } from '../../src/taboo.js'
+import { allTabooForms, stepKind } from '../../src/taboo.js'
 
 /** @param {string} text */
 const quote = text => `「${text}」`
@@ -16,7 +16,7 @@ export function tabooMethod(entry) {
   const steps = (entry.change ?? []).map(step => {
     const part = step.part ? quote(step.part) : ''
     if (step.to) return t('taboo.change.replace', { part, to: quote(step.to) })
-    const key = entry.kind === 'component-omission' && !step.at ? 'omit' : 'lost'
+    const key = stepKind(entry, step) === 'component-omission' ? 'omit' : 'lost'
     return t(`taboo.change.${key}${part ? 'In' : ''}`, {
       part,
       at: step.at ? t(`taboo.place.${step.at}`) : '',

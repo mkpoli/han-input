@@ -26,7 +26,7 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
   encoded or only unencoded members.
 - **Methods**: every input method, each usable as an input method of its own.
 - **Readings**: every variety in 漢字音典, each typed the same way.
-- **Abbreviations**: 略字 from the Rare Character Compendium, found by a part they are written with, such as `リ`, or by a part that corresponds to one in the characters they stand for. Each record lists those characters, the parts that correspond, derived from both descriptions, and its regions, and links to its evidence on the compendium. Signed-in readers add a correspondence the descriptions miss, strike a derived one or mark a record as no abbreviation, each with a source. See [abbreviations](docs/materials.md#abbreviations).
+- **Abbreviations**: 略字 from the Rare Character Compendium, found by a part they are written with, such as `リ`, or by a part that corresponds to one in the characters they stand for. The compendium's simplified characters of mainland China are a category of their own, off by default; a form filed both ways stands in both. Each record lists those characters, the parts that correspond, derived from both descriptions, and its regions, and links to its evidence on the compendium. Signed-in readers add a correspondence the descriptions miss, strike a derived one or mark a record as no abbreviation, each with a source. See [abbreviations](docs/materials.md#abbreviations).
 - **Rhyme tables**: the Guangyun by rhyme, initial, grade and tone.
 - **Radicals**: the 214 Kangxi radicals by residual strokes.
 - **Dialects**: every character in the [dialect-character sets](docs/character-sets.md#dialect-characters) on one grid, filtered by variety. Shapes that several varieties use can be shown alone; on this page the card adds the source's rows, with their readings by place and gloss.
@@ -127,6 +127,10 @@ U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after tab
 
 `bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
 into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
+
+The Han etymons are a committed snapshot, `data/etymons.json`. `bun scripts/import_etymons.mjs --read <dir>` reads
+`raw-wiktextract-data.jsonl.gz` into `cache/`, and `bun scripts/import_etymons.mjs` rebuilds the file from it, WOLD, MCPDict
+and `cache/unihan/Unihan_Variants.txt`.
 
 The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only when a page needs them;
 CNS, CBETA, 中华书局宋 and Nom Na Tong also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`

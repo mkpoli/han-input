@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import glyphs from '../app/lib/abbreviation-glyphs.json' with { type: 'json' }
+import { COMPOSER_BASE } from '../app/lib/compose.js'
+import packageJson from '../package.json' with { type: 'json' }
 import {
-  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences,
+  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, categoriesOf, correspondences, drawnForms,
   filterRows, parseIds, parseSpellings, regionsOf, writeIds,
 } from '../app/lib/abbreviations.js'
 
@@ -87,11 +90,34 @@ describe('rows', () => {
     const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
     expect(ids('リ')).toEqual([2])
     expect(ids('{49}')).toEqual([2])
-    expect(ids('佥')).toEqual([1, 4])
+    expect(ids('佥')).toEqual([])
+    expect(ids('佥 category:simplified')).toEqual([1, 4])
     expect(ids('马 kind:whole')).toEqual([])
     expect(ids('kind:whole')).toEqual([3])
     expect(ids('region:none')).toEqual([3])
     expect(ids('region:日本')).toEqual([6])
+  })
+  test('the forms to draw: descriptions and characters beyond the basic plane', () => {
+    const encoded = { ...entry(8, '⿰土𱐩', ['simplified-cn'], [{ char: '𡍮', kind: 'variant' }]), mappedChar: '𫭟' }
+    expect(drawnForms(abbreviationRows([...entries, encoded], descriptions, spellings)))
+      .toEqual(['⿰马介', '⿰リ帚', '𫜹', '⿸厂丶', '⿰马念', '⿱一介', '𫭟', '𡍮'])
+  })
+  test('simplified characters are a category of their own, off by default', () => {
+    const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
+    expect(ids('')).toEqual([2, 3, 6])
+    expect(ids('category:simplified')).toEqual([1, 4])
+    expect(ids('category:all')).toEqual([1, 2, 3, 4, 6])
+    expect(ids('region:cn')).toEqual([2])
+    expect(ids('region:cn category:all')).toEqual([1, 2, 4])
+    expect(categoriesOf(['simplified-cn-2', '大陸'])).toEqual(['simplified'])
+    expect(categoriesOf(['yakja'])).toEqual(['abbreviation'])
+    expect(categoriesOf(['大陸'])).toEqual([])
+  })
+  test('a form taken over from the abbreviations belongs to both categories', () => {
+    expect(categoriesOf(['simplified-cn', 'abbreviation'])).toEqual(['abbreviation', 'simplified'])
+    expect(categoriesOf(['ryakuji', 'simplified-cn'])).toEqual(['abbreviation', 'simplified'])
+    const both = abbreviationRows([entry(7, '广', ['simplified-cn', 'ryakuji'], [])], new Map(), spellings)
+    for (const q of ['', 'category:simplified', 'category:all']) expect(filterRows(both, abbreviationFilters(q), spellings)).toHaveLength(1)
   })
   test('the abbreviated parts and what one stands for', () => {
     const { parts, full } = correspondences(rows, spellings, '介')
@@ -103,8 +129,23 @@ describe('rows', () => {
 
 describe('query', () => {
   test('round trip', () => {
-    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', region: 'kr', kind: 'component' })
-    expect(abbreviationQuery({ part: 'リ', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
-    expect(abbreviationFilters('region:mars kind:x')).toEqual({ part: '', region: '', kind: 'all' })
+    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })
+    expect(abbreviationQuery({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
+    expect(abbreviationQuery(abbreviationFilters('リ category:simplified region:cn'))).toBe('リ category:simplified region:cn')
+    expect(abbreviationQuery(abbreviationFilters('category:all'))).toBe('category:all')
+    expect(abbreviationFilters('category:x region:mars kind:x')).toEqual({ part: '', category: 'abbreviation', region: '', kind: 'all' })
+  })
+})
+
+describe('stored drawings', () => {
+  // A new han-compose or composer export draws differently: run bun scripts/build_abbreviation_glyphs.mjs with the bump.
+  test('come from the composer in use', () => {
+    expect({ composer: glyphs.composer, package: glyphs.package }).toEqual({ composer: COMPOSER_BASE, package: packageJson.dependencies['han-compose'] })
+  })
+  test('are paths, or null where no drawing exists', () => {
+    const paths = Object.values(glyphs.paths)
+    expect(paths.length).toBeGreaterThan(300)
+    for (const path of paths) if (path !== null) expect(path).toMatch(/^M[-\d]/)
+    expect(paths.filter(path => path === null).length).toBeLessThan(10)
   })
 })

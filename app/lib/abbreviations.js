@@ -3,8 +3,13 @@
 // that character share their layout, the parts that differ are read off as a correspondence
 // (リ for 𠂤); that pairing is derived here and is not a claim of the compendium.
 
+import { glyphSequence } from './compose.js'
+
 /** The compendium's 略字・簡化字 category and its subcategories. */
 export const ABBREVIATION_TAGS = /** @type {const} */ (['abbreviation', 'shinjitai', 'shinjitai-extended', 'simplified-cn', 'simplified-cn-2', 'yakja', 'ryakuji'])
+
+/** The subcategories of the simplified characters of mainland China. */
+const SIMPLIFIED_TAGS = new Set(['simplified-cn', 'simplified-cn-2'])
 
 /** The compendium's region tags in its own order, by the id the page's query uses, and the
  * subcategories that imply one (unencoded-db migrations/0026_typed_tags.sql). */
@@ -31,7 +36,7 @@ const VARIATION_ANY = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu
 /** @typedef {{ abbr: string, full: string }} Pair */
 /** @typedef {{ kind: 'component' | 'whole' | 'same', pairs: Pair[], abbrIds: string, fullIds: string }} Alignment */
 /** @typedef {{ char: string, kind: string, evidence: string, alignment: Alignment | null }} Target */
-/** @typedef {{ entry: import('./rcc-data.js').RccEntry, regions: string[], targets: Target[] }} Row */
+/** @typedef {{ entry: import('./rcc-data.js').RccEntry, categories: ('abbreviation' | 'simplified')[], regions: string[], targets: Target[] }} Row */
 /** @typedef {Map<string, string>} Spellings a spelling of a numbered or unencoded form, to the form's id */
 
 /** Split a description into parts: operators, `{n}`, `&…;` entities and characters with their selectors. @param {string} ids */
@@ -180,6 +185,17 @@ export function abbreviationEntries(entries) {
   return entries.filter(entry => entry.tags.some(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag))))
 }
 
+/** The page's categories a record belongs to. A form the simplified characters took over from the abbreviations is filed under
+ * both, and belongs to both. @param {string[]} tags @returns {('abbreviation' | 'simplified')[]} */
+export function categoriesOf(tags) {
+  const filed = tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)))
+  /** @type {('abbreviation' | 'simplified')[]} */
+  const out = []
+  if (filed.some(tag => !SIMPLIFIED_TAGS.has(tag))) out.push('abbreviation')
+  if (filed.some(tag => SIMPLIFIED_TAGS.has(tag))) out.push('simplified')
+  return out
+}
+
 /** The characters a record stands for, once each: a relation to a description or a record code is left out.
  * @param {import('./rcc-data.js').RccEntry} entry */
 export function targetsOf(entry) {
@@ -194,20 +210,42 @@ export function targetsOf(entry) {
 export function abbreviationRows(entries, descriptions, spellings) {
   return abbreviationEntries(entries).map(entry => ({
     entry,
+    categories: categoriesOf(entry.tags),
     regions: regionsOf(entry.tags),
     targets: targetsOf(entry).map(item => ({ ...item, alignment: bestAlignment(entry.allIds, descriptions.get(item.char) ?? [], spellings) })),
   }))
 }
 
-/** @typedef {{ part: string, region: string, kind: 'all' | 'component' | 'whole' }} Filters */
+/** Whether a character lies in the supplementary ideographic planes, where a system seldom has it and the site's font is a megabyte per block. @param {string} char */
+export const inExtension = char => [...char].length === 1 && (char.codePointAt(0) ?? 0) >= 0x20000
 
-/** Read the page's query: a part, then `region:` and `kind:` tokens. @param {string} q @returns {Filters} */
+/** Every form the rows show that is drawn from outlines: descriptions, and characters beyond the basic plane.
+ * @param {Row[]} rows @returns {string[]} */
+export function drawnForms(rows) {
+  /** @type {Set<string>} */
+  const out = new Set()
+  /** @param {string} text */
+  const add = text => { if ([...text].length > 1 || inExtension(text)) out.add(text) }
+  for (const { entry, targets } of rows) {
+    add(glyphSequence(entry.ids, entry.mappedChar) || entry.mappedChar)
+    for (const { char, alignment } of targets) {
+      add(char)
+      if (alignment?.kind === 'component') for (const pair of alignment.pairs) { add(pair.abbr); add(pair.full) }
+    }
+  }
+  return [...out]
+}
+
+/** @typedef {{ part: string, category: 'abbreviation' | 'simplified' | 'all', region: string, kind: 'all' | 'component' | 'whole' }} Filters */
+
+/** Read the page's query: a part, then `category:`, `region:` and `kind:` tokens. @param {string} q @returns {Filters} */
 export function abbreviationFilters(q) {
   /** @type {Filters} */
-  const out = { part: '', region: '', kind: 'all' }
+  const out = { part: '', category: 'abbreviation', region: '', kind: 'all' }
   for (const token of q.trim().split(/\s+/u).filter(Boolean)) {
     const [name, value] = token.includes(':') ? [token.slice(0, token.indexOf(':')), token.slice(token.indexOf(':') + 1)] : ['', token]
     if (name === 'region' && (REGION_OF_TAG.has(value) || REGIONS.some(([id]) => id === value) || value === NO_REGION)) out.region = REGION_OF_TAG.get(value) ?? value
+    else if (name === 'category' && (value === 'simplified' || value === 'all')) out.category = value
     else if (name === 'kind' && (value === 'component' || value === 'whole')) out.kind = value
     else if (!name) out.part = value
   }
@@ -216,7 +254,7 @@ export function abbreviationFilters(q) {
 
 /** @param {Filters} filters */
 export function abbreviationQuery(filters) {
-  return [filters.part, filters.region && `region:${filters.region}`, filters.kind !== 'all' && `kind:${filters.kind}`].filter(Boolean).join(' ')
+  return [filters.part, filters.category !== 'abbreviation' && `category:${filters.category}`, filters.region && `region:${filters.region}`, filters.kind !== 'all' && `kind:${filters.kind}`].filter(Boolean).join(' ')
 }
 
 /** Whether two spellings name one part. @param {string} a @param {string} b @param {Spellings} spellings */
@@ -245,6 +283,7 @@ const rowKinds = row => new Set(row.targets.flatMap(item => item.alignment ? [it
 export function filterRows(rows, filters, spellings) {
   const want = filters.part ? key(parseIds(filters.part) ?? filters.part, spellings) : ''
   return rows.filter(row => {
+    if (filters.category !== 'all' && !row.categories.includes(filters.category)) return false
     if (filters.region && !(filters.region === NO_REGION ? !row.regions.length : row.regions.includes(filters.region))) return false
     if (filters.kind !== 'all' && !rowKinds(row).has(filters.kind)) return false
     if (!want) return true
