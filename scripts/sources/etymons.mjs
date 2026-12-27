@@ -5,8 +5,9 @@
 /** @typedef {{ id: string, age: string, reference?: string }} WoldNote */
 /**
  * `text` is Wiktionary's etymology section, and a row without one rests on WOLD alone. `alt` holds the
- * other written forms of the etymon, `pinghua` its readings in the Tingzi Pinghua of Nanning.
- * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[] }} EtymonEntry
+ * other written forms of the etymon, `pinghua` its readings in the Tingzi Pinghua of Nanning,
+ * `rare` set when the table may have derived them from Middle Chinese.
+ * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[], rare?: true }} EtymonEntry
  */
 
 // WOLD words whose etymon Wiktionary does not state. WOLD lists no characters, so each comes from the
@@ -141,9 +142,9 @@ export function readWold(forms, borrowings, meanings) {
 }
 
 /**
- * @param {{ entries: WiktionaryEntry[], forms: string, borrowings: string, meanings: string, variants: string, pinghua: Map<string, string[]> }} input
+ * @param {{ entries: WiktionaryEntry[], forms: string, borrowings: string, meanings: string, variants: string, pinghua: Map<string, string[]>, common: ReadonlySet<string> }} input
  */
-export function buildEtymons({ entries, forms, borrowings, meanings, variants, pinghua }) {
+export function buildEtymons({ entries, forms, borrowings, meanings, variants, pinghua, common }) {
   const others = otherForms(variants)
   /** @param {string} a @param {string} b */
   const same = (a, b) => a === b || others(a).includes(b)
@@ -179,7 +180,7 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
         lang: entry.lang, word, etymon, ...altOf(etymon), gloss: entry.glosses[0] ?? '', chars: [...new Set(chars)], text: entry.text,
         ...(unsettled || dated?.unsettled ? { unsettled: true } : {}),
         ...(dated ? { wold: noteOf(dated) } : {}),
-        ...(entry.lang === 'za' && pinghua.has(etymon) ? { pinghua: pinghua.get(etymon) } : {}),
+        ...(entry.lang === 'za' && pinghua.has(etymon) ? { pinghua: pinghua.get(etymon), ...(common.has(etymon) ? {} : { rare: /** @type {const} */ (true) }) } : {}),
       })
     }
   }
