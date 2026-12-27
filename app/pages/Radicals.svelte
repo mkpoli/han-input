@@ -14,7 +14,7 @@
     splitsForRadical,
     withRadicalRevisions,
   } from '../../src/radicals.js'
-  import { formatFormsQuery, parseFormsQuery } from '../../src/radical-forms.js'
+  import { countForms, formatFormsQuery, parseFormsQuery } from '../../src/radical-forms.js'
   import formData from '../../data/radical-forms.json' with { type: 'json' }
   import RadicalForms from '../ui/RadicalForms.svelte'
   import Tiles from '../ui/Tiles.svelte'
@@ -31,7 +31,7 @@
 
   /** What the table of shapes is filtered by; null while the radicals are open. */
   const formFilter = $derived(parseFormsQuery(route.q))
-  const formCount = formData.radicals.reduce((sum, row) => sum + row.forms.length, 0)
+  const formCount = countForms(formData.radicals)
   let index = $state(/** @type {'kangxi' | 'split'} */ ('kangxi'))
   const view = $derived(formFilter === null ? index : 'forms')
 

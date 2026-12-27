@@ -2,7 +2,7 @@
 import { KANGXI_RADICALS } from './radicals.js'
 
 /**
- * @typedef {{ char: string, glyph?: string, d?: string, simplified?: boolean, sources: string[], pairs: string[][], chars: string[] }} RadicalForm
+ * @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: boolean, sources: string[], pairs: string[][], chars: string[] }} RadicalForm
  * @typedef {{ radical: number, forms: RadicalForm[] }} RadicalFormRow
  */
 
@@ -21,6 +21,9 @@ export const formatFormsQuery = filter => filter.trim() ? `${QUERY}:${filter.tri
 
 /** The ordinary character of a radical: 虫 for ⾍. @param {number} radical */
 export const radicalChar = radical => KANGXI_RADICALS[radical - 1].normalize('NFKC')
+
+/** How many shapes the table shows, drawings of one code point counted apart. @param {readonly RadicalFormRow[]} rows */
+export const countForms = rows => rows.reduce((sum, row) => sum + row.forms.reduce((shapes, form) => shapes + (form.drawings?.length ?? 1), 0), 0)
 
 /**
  * Rows whose number, radical, shapes or examples hold any character of the filter.

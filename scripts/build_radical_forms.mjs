@@ -15,17 +15,19 @@ const FILED_UNDER = new Set([
   ...'乀乁乛𠃉𠃊𠃋𠃌𠃍𠃎𠃑𠄌', // strokes under 丿, 乙 and 亅
   ...'𠄞𠄟𠄠', // 上 and 下 under 二
   ...'刁𠚣孑孒孓𡤼已巳巜𡿦𡿨才甩由甲申甴电𤰒考𣎳𣎴夨乡毌𤓰', // 毌 is an old 貫 and 𤓰 a 瓜 without its dot
+  // Characters with a reading of their own in Unihan: 𠘧 shū, 𡕒 kuà, 𡿧 zāi, 𧮫 jué and the like.
+  ...'𠘧𡕒𡳾𢎘𢖩𣬛𣱱𤓯㸦𦓐𦓤𦘒𧥛𧥜𧮫𨐋𩡧',
 ])
 
 /** UCV groups shapes that unify in some position, look-alikes included, so its shapes are picked one by one.
  * @type {Record<number, Record<string, string>>} */
 const UCV_FORMS = {
-  25: { '⺊': '45' }, 43: { 兀: '354b', 尤: '250' }, 47: { '𡿧': '270' }, 79: { '𪠲': '220a' }, 121: { '𠙻': '295' },
+  25: { '⺊': '45' }, 43: { 兀: '354b', 尤: '250' }, 79: { '𪠲': '220a' }, 121: { '𠙻': '295' },
   122: { '𦉳': '238' }, 130: { '𠕎': '468', '𮌇': '468' }, 141: { '𭅰': '486', '𮓗': '486' }, 142: { 䖝: '275a' },
   156: { '𣥚': '423' }, 160: { '𨐌': '298s' }, 178: { '𮧯': '472' }, 193: { '𮫙': '354f' }, 195: { '𮫬': '322' },
 }
 
-/** Shapes that share one code point, drawn from the outlines of a UCV entry: radical, entry. */
+/** Shapes that share one code point, drawn side by side from the outlines of a UCV entry: radical, entry. */
 const DRAWN = /** @type {const} */ ([[124, '33', '羽'], [140, '152', '艹'], [162, '245', '辶']])
 
 /** CJKVI marks 镸 as simplified; it is the left-hand shape of 長 in traditional print. */
@@ -39,7 +41,7 @@ const zipped = name => JSON.parse(gunzipSync(readFileSync(join(IDS_DATA, name)))
 const glyphOf = radical => String.fromCodePoint(0x2EFF + radical).normalize('NFKC')
 const numberOf = new Map(Array.from({ length: 214 }, (_, i) => [glyphOf(i + 1), i + 1]))
 
-/** @typedef {{ char: string, glyph?: string, d?: string, simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
+/** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
 /** @type {Map<number, Map<string, Form>>} */
 const table = new Map()
 /** @param {number} radical @param {string} key @param {string} char @param {string} source */
@@ -78,16 +80,11 @@ for (const entry of ucv.entries) {
 }
 const outlines = zipped('ucv-forms.json.gz')
 for (const [radical, id, char] of DRAWN) {
-  const named = table.get(radical)?.get(char)?.sources ?? []
-  table.get(radical)?.delete(char)
-  for (const { glyph } of entries.get(id).forms) {
+  add(radical, char, char, `ucv:${id}`).drawings = entries.get(id).forms.map((/** @type {{ glyph: string }} */ { glyph }) => {
     if (!outlines[glyph]) throw new Error(`No outline for ${glyph}`)
     // GlyphWiki draws in a 200-unit square, the site in 1000.
-    const form = add(radical, glyph, char, `ucv:${id}`)
-    form.sources.unshift(...named.filter(source => !form.sources.includes(source)))
-    form.glyph = glyph
-    form.d = outlines[glyph].replace(/-?[\d.]+/g, (/** @type {string} */ n) => String(Math.round(Number(n) * 5)))
-  }
+    return { glyph, d: outlines[glyph].replace(/-?[\d.]+/g, (/** @type {string} */ n) => String(Math.round(Number(n) * 5))) }
+  })
 }
 
 /** @type {Map<string, Set<number>>} */
@@ -129,15 +126,56 @@ const shareText = (a, b) => [...textsOf.get(a) ?? []].some(description => textsO
 const store = createFileStore()
 /** @param {string} a @param {string} b */
 const isVariant = async (a, b) => Boolean((await store.lookup(a))?.links.some(link => link.target === b && (link.written || link.simplified)))
+
+/** School grade (Hong Kong), then the first level of 通用規範漢字表 and 常用漢字; strokes break ties. @type {Map<string, number>} */
+const commonness = new Map()
+/** @type {Map<string, number>} */
+const strokes = new Map()
+/** @param {string} file @param {(char: string, field: string, value: string) => void} read */
+function unihan(file, read) {
+  for (const line of readFileSync(join(CACHE, 'unihan', file), 'utf8').split('\n')) {
+    const [code, field, value] = line.split('\t')
+    if (code.startsWith('U+')) read(String.fromCodePoint(parseInt(code.slice(2), 16)), field, value)
+  }
+}
+/** Characters outside every list. */
+const RARE = 9
+const TGH_LEVEL_1 = 3500
+/** @param {string} char @param {number} level */
+const setCommon = (char, level) => commonness.set(char, Math.min(level, commonness.get(char) ?? RARE))
+unihan('Unihan_DictionaryLikeData.txt', (char, field, value) => { if (field === 'kGradeLevel') setCommon(char, Number(value)) })
+unihan('Unihan_OtherMappings.txt', (char, field, value) => {
+  if (field === 'kTGH' && Number(value.split(':')[1]) <= TGH_LEVEL_1) setCommon(char, 7)
+  if (field === 'kJoyoKanji' && !value.startsWith('U+')) setCommon(char, 7)
+})
+unihan('Unihan_IRGSources.txt', (char, field, value) => { if (field === 'kTotalStrokes') strokes.set(char, Number(value.split(' ')[0])) })
+/** @param {string} char */
+const levelOf = char => commonness.get(char) ?? RARE
 /** @param {string} a @param {string} b */
-const byCode = (a, b) => (a.codePointAt(0) ?? 0) - (b.codePointAt(0) ?? 0)
-/** The two parts of a plain ⿰ or ⿱, where the radical is read off without doubt. @param {string} description */
-const isPlain = description => /^[⿰⿱⿺⿸⿵⿹].{2}$/u.test(description)
+const byUse = (a, b) => levelOf(a) - levelOf(b) || (strokes.get(a) ?? 0) - (strokes.get(b) ?? 0) || (a.codePointAt(0) ?? 0) - (b.codePointAt(0) ?? 0)
+const PARTS = new Map([...'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻'].map(operator => [operator, 2]))
+PARTS.set('⿲', 3).set('⿳', 3).set('⿾', 1).set('⿿', 1).set('〾', 1)
+/** The parts of the first operator of a description, or none when it holds marks this does not read.
+ * @param {string} description */
+function topParts(description) {
+  const glyphs = [...description]
+  let at = 0
+  const read = () => {
+    const from = at
+    for (let open = 1; open > 0; open--) {
+      if (at >= glyphs.length) return ''
+      open += PARTS.get(glyphs[at++]) ?? 0
+    }
+    return glyphs.slice(from, at).join('')
+  }
+  const count = PARTS.get(glyphs[at++]) ?? 0
+  const parts = Array.from({ length: count }, read)
+  return at === glyphs.length && !/[(.[]/u.test(description) ? parts : []
+}
 
 for (const [radical, forms] of table) {
   const parent = glyphOf(radical)
   for (const form of forms.values()) {
-    if (form.d) continue
     /** @type {[string, string][]} */
     const pairs = []
     const chars = new Set()
@@ -146,7 +184,8 @@ for (const [radical, forms] of table) {
       // With the radical in the description twice, the pair would not tell which of the two changed.
       if (at.length !== 2 || description === form.char || at.some(part => part.includes(parent))) continue
       const inRadical = [...written].filter(char => radicalsOf.get(char)?.has(radical))
-      if (isPlain(description)) for (const char of inRadical) chars.add(char)
+      const parts = topParts(description)
+      if (parts[0] === form.char || parts.at(-1) === form.char) for (const char of inRadical) chars.add(char)
       for (const regular of byText.get(at.join(parent)) ?? []) {
         if (!radicalsOf.get(regular)?.has(radical)) continue
         for (const char of inRadical) if (char !== regular && !shareText(regular, char) && await isVariant(regular, char)) pairs.push([regular, char])
@@ -154,12 +193,18 @@ for (const [radical, forms] of table) {
     }
     const seen = new Set()
     form.pairs = pairs
-      .sort((a, b) => Math.max(...a.map(c => c.codePointAt(0) ?? 0)) - Math.max(...b.map(c => c.codePointAt(0) ?? 0)))
+      .sort((a, b) => levelOf(a[0]) + levelOf(a[1]) - levelOf(b[0]) - levelOf(b[1]) || byUse(a[1], b[1]))
       .filter(pair => !pair.some(char => seen.has(char)) && pair.every(char => seen.add(char)))
-      .slice(0, EXAMPLES)
-    const paired = new Set(form.pairs.flat())
-    form.chars = [...chars].filter(char => char !== form.char && char !== parent && !paired.has(char))
-      .sort(byCode).slice(0, EXAMPLES - form.pairs.length)
+    const singles = [...chars].filter(char => char !== form.char && char !== parent).sort(byUse)
+    // Common characters first; rare ones only fill what is left.
+    /** @param {string} char */
+    const isCommon = char => levelOf(char) < RARE
+    const commonPairs = pairs.filter(pair => form.pairs.includes(pair) && pair.every(isCommon)).slice(0, EXAMPLES)
+    const commonChars = singles.filter(char => isCommon(char) && !commonPairs.some(pair => pair.includes(char))).slice(0, EXAMPLES - commonPairs.length)
+    const rarePairs = form.pairs.filter(pair => !commonPairs.includes(pair) && !pair.some(char => commonChars.includes(char))).slice(0, EXAMPLES - commonPairs.length - commonChars.length)
+    form.pairs = [...commonPairs, ...rarePairs]
+    const shown = new Set([...form.pairs.flat(), ...commonChars])
+    form.chars = [...commonChars, ...singles.filter(char => !isCommon(char) && !shown.has(char)).slice(0, EXAMPLES - form.pairs.length - commonChars.length)]
   }
 }
 

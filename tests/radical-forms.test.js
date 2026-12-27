@@ -11,9 +11,9 @@ describe('radical shapes', () => {
     expect(rows.find(row => row.radical === 142)?.forms).toMatchObject([{ char: '䖝', sources: ['ucv:275a'], pairs: [['蛗', '𧋰']] }])
   })
   test('the three shapes of 辶 share a code point and are told apart by their drawings', () => {
-    const drawn = rows.find(row => row.radical === 162)?.forms.filter(form => form.char === '辶') ?? []
+    const drawn = rows.find(row => row.radical === 162)?.forms.find(form => form.char === '辶')?.drawings ?? []
     expect(drawn).toHaveLength(3)
-    expect(new Set(drawn.map(form => form.d)).size).toBe(3)
+    expect(new Set(drawn.map(drawing => drawing.d)).size).toBe(3)
   })
   test('a pair differs in the radical alone', () => {
     const pairs = rows.flatMap(row => row.forms.flatMap(form => form.pairs.map(pair => pair.join(''))))
@@ -21,16 +21,23 @@ describe('radical shapes', () => {
     // 謡 and 謠 differ on the right, 韘 and 𩏁 too.
     for (const wrong of ['謡謠', '韘𩏁']) expect(pairs).not.toContain(wrong)
   })
+  test('common characters come before rare ones', () => {
+    /** @param {number} radical @param {string} char */
+    const examples = (radical, char) => rows.find(row => row.radical === radical)?.forms.find(form => form.char === char)?.chars
+    expect(examples(9, '亻')).toContain('他')
+    expect(examples(140, '艹')).toContain('花')
+    expect(examples(162, '辶')).toHaveLength(4)
+  })
   test('a character of its own is not a shape of the radical it is filed under', () => {
     /** @param {number} radical */
     const shapes = radical => rows.find(row => row.radical === radical)?.forms.map(form => form.char) ?? []
-    for (const [radical, char] of /** @type {const} */ ([[52, '乡'], [80, '毌'], [87, '𤓰'], [102, '甲']])) expect(shapes(radical)).not.toContain(char)
+    for (const [radical, char] of /** @type {const} */ ([[52, '乡'], [34, '𡕒'], [80, '毌'], [87, '𤓰'], [102, '甲']])) expect(shapes(radical)).not.toContain(char)
   })
   test('every shape names a source, and no radical is listed as its own shape', () => {
     for (const { radical, forms } of rows) for (const form of forms) {
       expect(form.sources.length).toBeGreaterThan(0)
       for (const source of form.sources) expect(formSource(source, data.sources).href).toStartWith('https://')
-      if (!form.d) expect(form.char).not.toBe(radicalChar(radical))
+      if (!form.drawings) expect(form.char).not.toBe(radicalChar(radical))
     }
   })
   test('a filter finds a radical by number, by itself, by a shape and by an example', () => {

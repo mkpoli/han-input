@@ -48,8 +48,12 @@
                 </th>
               {/if}
               <td class="shape">
-                {#if form.d}
-                  <svg class="drawn" viewBox="0 0 1000 1000" role="img" aria-label="{form.char} {form.glyph}"><title>{form.char} · GlyphWiki {form.glyph}</title><path d={form.d} fill="currentColor" /></svg>
+                {#if form.drawings}
+                  <span class="drawings">
+                    {#each form.drawings as { glyph, d } (glyph)}
+                      <svg class="drawn" viewBox="0 0 1000 1000" role="img" aria-label="{form.char} {glyph}"><title>{form.char} · GlyphWiki {glyph}</title><path {d} fill="currentColor" /></svg>
+                    {/each}
+                  </span>
                 {:else}
                   {@render char(form.char)}
                 {/if}
@@ -93,6 +97,7 @@
   .char:focus-visible{outline:2px solid var(--ui-color-accent);outline-offset:1px}
   .head,.shape .char{font-size:30px}
   .shape{white-space:nowrap}
+  .drawings{display:grid;grid-template-columns:repeat(2,max-content);inline-size:max-content}
   .drawn{display:block;inline-size:30px;block-size:30px;margin:3px}
   .tag{color:var(--ui-color-ink-muted);font-size:var(--ui-text-2xs)}
   .examples{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--ui-space-md)}
