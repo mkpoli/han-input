@@ -443,6 +443,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗詢奭禁驁欣衎長談')
   })
 
+  test('lists the Xin taboos between the two Han periods', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'xin')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('曼延 莽均 奔賁 新心')
+    expect(TABOO_DYNASTIES.slice(1, 4)).toEqual(['western-han', 'xin', 'eastern-han'])
+  })
+
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
     expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([

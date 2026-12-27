@@ -790,6 +790,66 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 273：《史記・趙世家》「張孟同」，《索隱》：「《戰國策》作『張孟談』。談者，史遷之父名，遷例改爲『同』。」《史記・季布傳》「趙同」，《漢書》作「趙談」；《史記》「呂譚」「劉譚」，《漢書》作「呂談」「劉談」。"
     },
     {
+      "id": "xin-man",
+      "char": "曼",
+      "tabooForm": "延",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽之父王曼",
+      "rulerEn": "Wang Man, father of Wang Mang",
+      "kind": "substitution",
+      "omissionZh": "縣名「曼柏」改「延柏」，「綿曼」改「綿延」",
+      "omissionEn": "The county names 曼柏 and 綿曼 became 延柏 and 綿延",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188：《漢書・地理志下》五原郡曼柏縣：「莽曰延柏。」真定國綿曼縣：「莽曰綿延。」"
+    },
+    {
+      "id": "xin-mang",
+      "char": "莽",
+      "tabooForm": "均",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽",
+      "rulerEn": "Wang Mang",
+      "kind": "substitution",
+      "omissionZh": "人名「孔莽」改「孔均」",
+      "omissionEn": "The name 孔莽 became 孔均",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188：《漢書・孔光傳》：孔光從孫褒成侯本名莽，「後避王莽，更名均」。《漢書・王莽傳》：元始四年有司奏請「羣吏毋得與（安漢）公同名」。"
+    },
+    {
+      "id": "xin-ben",
+      "char": "奔",
+      "tabooForm": "賁",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽",
+      "rulerEn": "Wang Mang",
+      "kind": "substitution",
+      "avoids": "莽",
+      "omissionZh": "官名「虎奔」作「虎賁」；一說因「奔」「莽」形近而改，一說取古勇士孟賁之名",
+      "omissionEn": "The office 虎奔 was written 虎賁, by one account because 奔 looks like 莽, by another after Meng Ben (孟賁), a hero of old",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188–189：《經史避名匯考》卷七引蔡質《漢儀》：「虎賁舊作『虎奔』，言如虎之奔也，王莽以古有勇士孟賁，故改焉。」周廣業以爲「『奔』與『莽』字形近」，元始改制時改作「賁」以避其名。"
+    },
+    {
+      "id": "xin-xin",
+      "char": "新",
+      "tabooForm": "心",
+      "altForms": [
+        "信"
+      ],
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新朝國號「新」",
+      "rulerEn": "新, the name of the dynasty",
+      "kind": "substitution",
+      "omissionZh": "十一公封號中的「新」改「心」，後又改「信」",
+      "omissionEn": "新 in the titles of the eleven dukes became 心 and later 信",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《漢書・王莽傳中》：始建國四年「改十一公號，以『新』爲『心』，後又改『心』爲『信』」。《經史避名匯考》卷七：「蓋避其國號也。」"
+    },
+    {
       "id": "eastern-han-xiu",
       "char": "秀",
       "tabooForm": "茂",
