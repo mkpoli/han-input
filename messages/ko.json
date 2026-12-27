@@ -768,6 +768,7 @@
   "taboo.evidence.primary": "원전 명기",
   "taboo.evidence.secondary": "전인 서증",
   "taboo.evidence.inferred": "사전 추정·서증 필요",
+  "taboo.evidence.pending": "서증 필요",
   "taboo.scriptLabel": "서체",
   "taboo.script.kaishu": "해서(楷書)",
   "taboo.script.lishu": "예서(隸書)",

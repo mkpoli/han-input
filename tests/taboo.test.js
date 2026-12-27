@@ -596,6 +596,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(qingLi?.witnessImg).toBeUndefined()
     expect(qingLiOmit?.kind).toBe('stroke-omission')
     expect(qingLiOmit?.witnessImg).toBe('/taboo/ref-08.webp')
+    expect(DATA.entries.find(e => e.id === 'qing-li-ri')?.evidence).toBe('secondary')
+    expect(DATA.entries.find(e => e.id === 'qing-li-stop')?.evidence).toBe('pending')
 
     const qiuOmit = DATA.entries.find(e => e.id === 'sage-qiu-omit')
     const qiuRef = DATA.entries.find(e => e.id === 'sage-qiu-ref')

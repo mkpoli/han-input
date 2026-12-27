@@ -768,6 +768,7 @@
   "taboo.evidence.primary": "原典明言",
   "taboo.evidence.secondary": "转引书证",
   "taboo.evidence.inferred": "辞书推断・待补书证",
+  "taboo.evidence.pending": "待补书证",
   "taboo.scriptLabel": "书体",
   "taboo.script.kaishu": "楷书",
   "taboo.script.lishu": "隶书",

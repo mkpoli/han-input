@@ -768,6 +768,7 @@
   "taboo.evidence.primary": "Primary witness",
   "taboo.evidence.secondary": "Secondary citation",
   "taboo.evidence.inferred": "Dictionary inference · needs witness",
+  "taboo.evidence.pending": "Needs witness",
   "taboo.scriptLabel": "Script",
   "taboo.script.kaishu": "Regular (楷)",
   "taboo.script.lishu": "Clerical (隸)",
