@@ -1,0 +1,105 @@
+// Zhuang words with their Sawndip spellings and meanings, read from the English and the Chinese Wiktionary.
+
+/** @typedef {{ word: string, en?: string[], zh?: string[], forms?: string[], notes?: Record<string, { en: string, zh: string }> }} SawndipWord
+ * `forms` are characters, or descriptions of characters without a code. `notes` gives the meaning a
+ * source states for one form of the word. */
+
+const FORM = /^(?:\p{Script=Han}|[⿰-⿿㇯][\p{Script=Han}⿰-⿿㇯]{2,})$/u
+const LATIN = /^[a-z]+(?:[ '-][a-z]+)*$/
+/** The orthography of 1982 in lower case; other spellings and names stay out. @param {string} word */
+export const isWord = word => LATIN.test(word)
+
+/** One definition line of the Chinese Wiktionary as plain text. @param {string} line */
+export function plainDefinition(line) {
+  let text = line.replace(/<!--.*?-->|<ref[^>]*\/>|<ref.*?<\/ref>|<[^>]*>/g, '')
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+  for (let last = ''; last !== text;) {
+    last = text
+    text = text.replace(/\{\{([^{}]*)\}\}/g, (_, body) => {
+      const [name, ...args] = body.split('|').map((/** @type {string} */ part) => part.trim())
+      const plain = args.filter((/** @type {string} */ arg) => arg && !/^\w+=/.test(arg))
+      if (['lb', 'lbl', 'label'].includes(name)) return `（${plain.slice(1).join('，')}）`
+      if (name === 'zhushi') return `（${plain.at(-1)}）`
+      if (['gloss', 'gl', 'q', 'qual', 'qualifier', 'n-g', 'ngd'].includes(name)) return `（${plain.join('，')}）`
+      if (['l', 'm', 'w', 'zh-l', 'link'].includes(name)) return plain.at(-1) ?? ''
+      return ''
+    })
+  }
+  return text.replace(/==.*$/, '').replace(/^[#\s]+/, '').replace(/'{2,}|&[a-z]+;/g, '').replace(/\s+/g, ' ').replace(/^（）/, '').replace(/） /g, '）').trim()
+}
+
+/** The word a page says its character writes, with the meaning stated there.
+ * @param {string} line @returns {{ word: string, gloss: string } | null} */
+export function chineseForm(line) {
+  const found = /\{\{za-sawndip form of\|([^{}]*)\}\}/.exec(line)
+  if (!found) return null
+  const args = found[1].split('|').map(part => part.trim())
+  const named = args.find(arg => /^(?:t|4|gloss)=/.test(arg))?.replace(/^\w+=/, '')
+  const plain = args.filter(arg => !/^\w+=/.test(arg))
+  return { word: plain[0] ?? '', gloss: plainDefinition(named ?? plain[2] ?? '') }
+}
+
+/** @param {string} gloss @returns {{ word: string, gloss: string } | null} */
+export function englishForm(gloss) {
+  const found = /^Sawndip form of ([^(（]+?)(?: \(“(.+)”\))?\.?$/.exec(gloss)
+  return found && { word: found[1], gloss: found[2] ?? '' }
+}
+
+/**
+ * @param {{ word: string, senses?: { glosses?: string[] }[], forms?: { form?: string, tags?: string[] }[] }[]} english
+ * @param {[string, string[]][]} chinese a page title and the lines of its Zhuang section
+ * @param {{ za: string[], zh: string[] }[]} linked senses whose translations list both languages
+ * @returns {SawndipWord[]}
+ */
+export function buildSawndipWords(english, chinese, linked = []) {
+  /** @type {Map<string, { en: Set<string>, zh: Set<string>, forms: Set<string>, notes: Map<string, { en: string, zh: string }> }>} */
+  const words = new Map()
+  /** @param {string} word */
+  const at = word => {
+    let row = words.get(word)
+    if (!row) words.set(word, row = { en: new Set(), zh: new Set(), forms: new Set(), notes: new Map() })
+    return row
+  }
+  /** @param {string} form @param {{ word: string, gloss: string } | null} said @param {'en' | 'zh'} lang */
+  const writes = (form, said, lang) => {
+    if (!said || !isWord(said.word) || !FORM.test(form)) return
+    const row = at(said.word)
+    row.forms.add(form)
+    if (!said.gloss) return
+    const note = row.notes.get(form) ?? { en: '', zh: '' }
+    if (!note[lang]) note[lang] = said.gloss
+    row.notes.set(form, note)
+  }
+  for (const entry of english) {
+    const glosses = (entry.senses ?? []).map(sense => sense.glosses?.at(-1) ?? '').filter(Boolean)
+    if (!isWord(entry.word)) {
+      for (const gloss of glosses) writes(entry.word, englishForm(gloss), 'en')
+      continue
+    }
+    const row = at(entry.word)
+    for (const gloss of glosses) if (!/ (?:spelling|form) of /.test(gloss)) row.en.add(gloss)
+    for (const { form = '', tags } of entry.forms ?? []) if (tags?.includes('Sawndip') && FORM.test(form)) row.forms.add(form)
+  }
+  for (const [title, lines] of chinese) {
+    for (const line of lines) {
+      if (!/^#[^:*#]/.test(line)) continue
+      if (!isWord(title)) { writes(title, chineseForm(line), 'zh'); continue }
+      if (/\{\{[^{}|]*(?:form|spelling)[^{}|]* of\|/.test(line)) continue
+      const text = plainDefinition(line)
+      // A line without Han characters outside its labels only points to another word.
+      if (/\p{Script=Han}/u.test(text.replace(/（[^）]*）/g, ''))) at(title).zh.add(text)
+    }
+  }
+  // A sense of the English edition that translates into both languages explains a word the Chinese edition does not define.
+  const defined = new Set([...words].filter(([, row]) => row.zh.size).map(([word]) => word))
+  for (const { za, zh } of linked) {
+    for (const word of za) if (zh.length && isWord(word) && !defined.has(word)) at(word).zh.add(zh.join('，'))
+  }
+  return [...words].map(([word, row]) => ({
+    word,
+    ...(row.en.size && { en: [...row.en] }),
+    ...(row.zh.size && { zh: [...row.zh] }),
+    ...(row.forms.size && { forms: [...row.forms] }),
+    ...(row.notes.size && { notes: Object.fromEntries([...row.notes].map(([form, note]) => [form, note])) }),
+  })).filter(row => row.en || row.zh || row.forms).sort((a, b) => (a.word < b.word ? -1 : 1))
+}

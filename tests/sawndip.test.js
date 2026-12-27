@@ -1,0 +1,64 @@
+import { describe, expect, test } from 'bun:test'
+import words from '../data/sawndip-words.json' with { type: 'json' }
+import { findSawndip, joinSawndip } from '../app/lib/sawndip.js'
+import { buildSawndipWords, chineseForm, englishForm, plainDefinition } from '../scripts/sources/sawndip-words.mjs'
+
+const table = [
+  { code: 'raemx', chars: ['淰', '淋'] },
+  { code: 'suij', chars: ['水'] },
+  { code: 'ndaem', chars: ['黑', '坾'] },
+  { code: 'ndaemq', chars: ['𪐞'] },
+]
+const rows = joinSawndip(table, [
+  { word: 'raemx', en: ['water'], zh: ['水'], forms: ['淋', '⿰水林'] },
+  { word: 'ndaem', en: ['black', 'to plant'], zh: ['黑色的', '栽種'] },
+  { word: 'baksae', en: ['a word no source writes'] },
+])
+const found = (text, parts, simple) => findSawndip(rows, text, parts, simple).map(({ row, by }) => `${row.word} ${by}`)
+
+describe('reading Wiktionary', () => {
+  test('turns a Chinese definition line into plain text', () => {
+    expect(plainDefinition('# {{lb|za|方言}} [[母親]]')).toBe('（方言）母親')
+    expect(plainDefinition('#{{zhushi|方|方言词}} [[cuz]]；[[cuk|叔]] 叔父==壯語==')).toBe('（方言词）cuz；叔 叔父')
+  })
+  test('reads which word a character writes, with its meaning', () => {
+    expect(chineseForm('# {{za-sawndip form of|ndoeng||森林}}')).toEqual({ word: 'ndoeng', gloss: '森林' })
+    expect(chineseForm('# {{za-sawndip form of|yaet|t=泄流；瀝}}')).toEqual({ word: 'yaet', gloss: '泄流；瀝' })
+    expect(englishForm('Sawndip form of fwed (“wing”)')).toEqual({ word: 'fwed', gloss: 'wing' })
+    expect(englishForm('1957–1982 spelling of lozciz')).toBeNull()
+  })
+  test('keeps Han forms only, and skips lines that only point elsewhere', () => {
+    expect(buildSawndipWords(
+      [{ word: 'gyong', senses: [{ glosses: ['drum'] }], forms: [{ form: 'aen', tags: ['classifier'] }, { form: '皷', tags: ['Sawndip'] }, { form: '⿰鼓東', tags: ['Sawndip'] }] }],
+      [['gyong', ['# （方言词） cienghliengh；amq', '# [[鼓]]']], ['崬', ['# {{za-sawndip form of|ndoeng||森林}}']]],
+    )).toEqual([
+      { word: 'gyong', en: ['drum'], zh: ['鼓'], forms: ['皷', '⿰鼓東'] },
+      { word: 'ndoeng', forms: ['崬'], notes: { 崬: { en: '', zh: '森林' } } },
+    ])
+  })
+  test('uses a shared translation only where the Chinese edition has no definition', () => {
+    expect(buildSawndipWords([], [['raemx', ['# [[水]]']]], [{ za: ['raemx', 'dah'], zh: ['河', '江'] }]))
+      .toEqual([{ word: 'dah', zh: ['河，江'] }, { word: 'raemx', zh: ['水'] }])
+  })
+})
+
+describe('the dictionary', () => {
+  test('joins both sources, drawn forms last, and leaves out a word without characters', () => {
+    expect(rows.map(row => row.word)).toEqual(['ndaem', 'ndaemq', 'raemx', 'suij'])
+    expect(rows[2].forms).toEqual([
+      { form: '淰', sources: ['table'] }, { form: '淋', sources: ['table', 'wiktionary'] }, { form: '⿰水林', sources: ['wiktionary'] },
+    ])
+  })
+  test('finds by spelling, meaning, character and component', () => {
+    expect(found('ndaem')).toEqual(['ndaem form', 'ndaemq form'])
+    expect(found('水')).toEqual(['raemx meaning', 'suij form'])
+    expect(found('black')).toEqual(['ndaem meaning'])
+    expect(found('宁', new Map([['宁', new Set(['坾'])]]))).toEqual(['ndaem part'])
+    expect(found('种', new Map(), text => text.replaceAll('種', '种'))).toEqual(['ndaem meaning'])
+  })
+  test('every stored word has a meaning or a character', () => {
+    expect(words.length).toBeGreaterThan(900)
+    for (const row of words) expect(Boolean(row.en || row.zh || row.forms), row.word).toBe(true)
+    expect(words.flatMap(row => row.zh ?? []).filter(text => /[{}|]|==/.test(text))).toEqual([])
+  })
+})
