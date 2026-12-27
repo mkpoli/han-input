@@ -33,7 +33,7 @@ describe('page fonts', () => {
   // uv run scripts/build_page_fonts.py.
   test('the data has not outgrown them', () => {
     const covered = new Set(faces.flatMap(face => face.codes))
-    for (const name of ['taboo', 'etymons', 'music']) {
+    for (const name of ['taboo', 'etymons', 'music', 'units']) {
       const text = JSON.stringify(JSON.parse(readFileSync(join(ROOT, `data/${name}.json`), 'utf8')))
       const left = [...new Set(text)].filter(char => /** @type {number} */ (char.codePointAt(0)) >= 0x20000 && /** @type {number} */ (char.codePointAt(0)) < 0x34000 && !covered.has(/** @type {number} */ (char.codePointAt(0))))
       expect({ name, tooMany: left.length > 12 ? left.join('') : '' }).toEqual({ name, tooMany: '' })
