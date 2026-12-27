@@ -606,6 +606,7 @@
   }
   .reading-val {
     display: block;
+    font-family: var(--ui-font-sans), var(--ui-font-script);
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
     margin-top: 2px;
@@ -613,6 +614,7 @@
 
   .role-cell {
     min-width: 165px;
+    font-family: var(--ui-font-sans), var(--ui-font-script);
     font-size: var(--ui-text-xs);
     line-height: 1.5;
     color: var(--ui-color-ink);
