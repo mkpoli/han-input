@@ -82,6 +82,9 @@ def unicode_range(codes: list[int]) -> str:
     return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in runs)
 
 
+for file, *_ in SOURCES:
+    if not (ROOT / "cache/jigmo" / file).exists():
+        raise SystemExit(f"Missing cache/jigmo/{file}, see scripts/build_fonts.py")
 for old in OUT.glob("page-*.woff2"):
     old.unlink()
 lines = [
@@ -100,7 +103,7 @@ for group, body in GROUPS.items():
             continue
         name = f"page-{group}-{key}.woff2"
         options = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True, drop_tables=["FFTM"])
-        font = TTFont(source)
+        font = TTFont(source, recalcTimestamp=False)  # the same characters give the same file
         tool = subset.Subsetter(options)
         tool.populate(unicodes=chosen)
         tool.subset(font)

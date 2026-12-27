@@ -29,7 +29,7 @@ for (const { path } of NAV) {
   // Rows come and go while a page loads, and each asks for its font.
   await page.addInitScript(() => {
     const seen = /** @type {any} */ (window).__seen = new Set()
-    const watch = new MutationObserver(() => { for (const char of document.body.textContent ?? '') if (char > '\u3400') seen.add(char) })
+    const watch = new MutationObserver(() => { for (const char of document.body.textContent ?? '') if (char >= '\u3400') seen.add(char) })
     document.addEventListener('DOMContentLoaded', () => watch.observe(document.body, { subtree: true, childList: true, characterData: true }))
   })
   await page.goto(`${SITE}/${path}`, { timeout: 60_000, waitUntil: 'domcontentloaded' })

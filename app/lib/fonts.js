@@ -43,7 +43,7 @@ function extensionFaces() {
 
 /**
  * Wait until the face that draws these characters has arrived. BMP characters are left to system
- * faces — the page's own BMP face is several megabytes — and a stalled face holds the page for no
+ * faces, since the site's own slices for them are close to a megabyte each, and a stalled face holds the page for no
  * longer than the timeout.
  * @param {Iterable<string>} chars
  * @returns {Promise<void>}
@@ -56,7 +56,7 @@ export async function loadGlyphs(chars) {
   let timer
   try {
     await Promise.race([
-      Promise.all([...facesFor(extensionFaces(), text)].map(({ face }) => face.load())).catch(() => {}),
+      Promise.allSettled([...facesFor(extensionFaces(), text)].map(({ face }) => face.load())),
       new Promise(resolve => { timer = setTimeout(resolve, TIMEOUT) }),
     ])
   } finally {
