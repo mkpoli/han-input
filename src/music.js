@@ -58,7 +58,7 @@ export const MUSIC_SUBSYSTEMS = {
   jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],
-  lulu: ['twelve-lulu', 'yuljabo'],
+  lulu: ['twelve-lulu', 'yuljabo', 'se'],
   hogaku: ['sho', 'ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
 }
 
