@@ -161,9 +161,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
     const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
-    // The composer cannot take these strokes away cleanly.
-    const undrawn = ['⿰忄㇯眞丶', '⿺㇯廴乀聿']
-    const unencoded = DATA.entries.map(unencodedIds).filter(ids => ids && !undrawn.includes(ids))
+    const unencoded = DATA.entries.map(unencodedIds).filter(Boolean)
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
     for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
