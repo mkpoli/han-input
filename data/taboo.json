@@ -3222,7 +3222,7 @@
       "omissionEn": "宗人府 is written 尊人府",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 147：紹治二年（1842）禮部奏定以「尊」代「宗」，如「宗人府」改「尊人府」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 147：紹治二年（1842）禮部奏定以「尊」代「宗」，如「宗人府」改「尊人府」；p. 148：准定前代帝王廟號及尋常文字改作「尊」或別字。"
     },
     {
       "id": "vietnam-zong-omit",
@@ -3240,11 +3240,11 @@
           "at": "first"
         }
       ],
-      "omissionZh": "紹治二年（1842）議定，用於歷代帝王廟號",
-      "omissionEn": "Laid down in 1842 for the temple names of earlier rulers",
+      "omissionZh": "紹治二年（1842）准定，用於敕文、奏疏、玉牒、寔錄所書列廟徽號",
+      "omissionEn": "Laid down in 1842 for the titles of the dynasty’s temples in edicts, memorials, the imperial genealogy and the Veritable Records",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 147：紹治二年（1842）禮部奏定歷代帝王廟號「宗」字缺一筆（宗作〔⿱宀⿱一小〕）。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 148：紹治二年（1842）准定敕文、奏疏及《玉牒》《寔錄》遇列廟徽號，「宗」字敬缺一筆；字形見p. 147（宗作〔⿱宀⿱一小〕）。"
     },
     {
       "id": "vietnam-hua",
@@ -3410,8 +3410,8 @@
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "substitution",
-      "omissionZh": "詔令定作「序」，成泰間碑刻作「辰」",
-      "omissionEn": "序 by decree; 辰 on steles of the Thành Thái reign",
+      "omissionZh": "詔令定作「序」，文獻又見作「辰」",
+      "omissionEn": "序 by decree; 辰 is also found in texts",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 152–153：紹治七年（1847）定「時」字臨文改作「序」；p. 171引「紹治辰仍用明命年間試法」，「時」改作「辰」。"
