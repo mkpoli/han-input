@@ -1,6 +1,7 @@
 <script>
   import rawData from '../../data/music.json' with { type: 'json' }
   import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
+  import PitchTables from '../ui/PitchTables.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
@@ -35,6 +36,9 @@
   /** The system picked within a family; a family itself stands for all of its systems. @type {string} */
   let activeSystem = $state('all')
   let activeSubsystem = $state('all')
+  const VIEWS = /** @type {const} */ (['list', 'pitch'])
+  /** @type {typeof VIEWS[number]} */
+  let view = $state('list')
   /** @type {Record<string, HTMLButtonElement | undefined>} */
   let tabRefs = {}
 
@@ -139,6 +143,11 @@
         placeholder={t('music.searchPlaceholder')}
         aria-label={t('music.searchPlaceholder')}
       />
+      <div class="sub-pills" role="group" aria-label={t('music.view')}>
+        {#each VIEWS as item (item)}
+          <button type="button" class="ui-button" data-size="sm" aria-pressed={view === item} onclick={() => { view = item }}>{t(`music.view.${item}`)}</button>
+        {/each}
+      </div>
       {#if family.length}
         <div class="sub-pills" role="group" aria-label={t(`music.system.${activeTab}`)}>
           {#each [activeTab, ...family] as system (system)}
@@ -186,6 +195,9 @@
     aria-labelledby={`music-tab-${activeTab}`}
     class="panel-wrap"
   >
+    {#if view === 'pitch'}
+      <PitchTables entries={filtered} {drawings} langOf={systemLang} />
+    {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div
       tabindex="0"
@@ -313,6 +325,7 @@
         </tbody>
       </table>
     </div>
+    {/if}
   </div>
 
   <details class="sources-box">
