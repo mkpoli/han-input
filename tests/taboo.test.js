@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import {
   TABOO_CATEGORIES,
   TABOO_DYNASTIES,
+  TABOO_DYNASTY_GROUPS,
   TABOO_KINDS,
   allTabooForms,
   applyTabooRevision,
@@ -431,6 +432,15 @@ describe('taboo-character reference dataset and helpers', () => {
   test('opens the table with Qin, its shunned look-alike of 皇 after the names', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qin')
     expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('楚荊 正端 辠罪')
+  })
+
+  test('offers every period in the menu, in the order of the table', () => {
+    expect(TABOO_DYNASTY_GROUPS.flatMap(group => [...group.dynasties])).toEqual([...TABOO_DYNASTIES])
+  })
+
+  test('lists the Western Han names in order of succession, private names last', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'western-han')
+    expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗詢奭禁驁欣衎長談')
   })
 
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
