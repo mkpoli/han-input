@@ -5,7 +5,7 @@
 /** @typedef {import('./music.js').MusicEntry} MusicEntry */
 /** @typedef {'degree' | 'lu' | 'note'} PitchScale */
 /** @typedef {{ step: number, name: string, octave: number }} PitchPlace `step` counts semitones from 1, 黃鐘 or C. */
-/** @typedef {{ entry: MusicEntry, octave: number }} PitchSign */
+/** @typedef {{ entry: MusicEntry, name: string, octave: number }} PitchSign */
 /** @typedef {{ id: string, system: string, subsystem: string }} PitchColumn */
 /** @typedef {{ step: number, names: string[], cells: Map<string, PitchSign[]> }} PitchRow */
 /** @typedef {{ scale: PitchScale, columns: PitchColumn[], rows: PitchRow[] }} PitchTable */
@@ -86,7 +86,7 @@ export function pitchTables(entries) {
       const row = table.rows.get(step) ?? { step, names: [], cells: new Map() }
       table.rows.set(step, row)
       if (!row.names.includes(name)) row.names.push(name)
-      row.cells.set(column.id, [...row.cells.get(column.id) ?? [], { entry, octave }])
+      row.cells.set(column.id, [...row.cells.get(column.id) ?? [], { entry, name, octave }])
     }
   }
   const tables = PITCH_SCALES.flatMap(scale => {

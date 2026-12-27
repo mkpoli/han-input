@@ -59,3 +59,10 @@ describe('music signs by pitch', () => {
     expect(signs(lu, 0, 'lulu/yuljabo')).toBe('㣴僙潢㶂')
   })
 })
+
+test('a sign keeps its own note name on a row shared by two spellings', () => {
+  const [first] = entries
+  const { tables: [table] } = pitchTables([{ ...first, id: 'a', pitch: 'F♯5' }, { ...first, id: 'b', pitch: 'G♭5' }])
+  expect(table.rows.map(row => row.names)).toEqual([['F♯', 'G♭']])
+  expect([...table.rows[0].cells.values()][0].map(sign => sign.name)).toEqual(['F♯', 'G♭'])
+})

@@ -15,7 +15,7 @@
 </script>
 
 {#each view.tables as table (table.scale)}
-  <section class="scale" aria-labelledby={`pitch-${table.scale}`}>
+  <section class="scale">
     <h2 id={`pitch-${table.scale}`}>{t(`music.scale.${table.scale}`)}</h2>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="wrap" tabindex="0" role="region" aria-labelledby={`pitch-${table.scale}`}>
@@ -41,7 +41,7 @@
                   {#if signs}
                     <span class="column-name">{t(`music.system.${column.system}`)}{#if column.subsystem}・{t(`music.subsystem.${column.subsystem}`)}{/if}</span>
                     <div class="signs">
-                      {#each signs as { entry, octave } (entry.id)}
+                      {#each signs as { entry, name, octave } (`${entry.id} ${octave}`)}
                         {@const { char, ids } = entry}
                         {#snippet face()}
                           {#if table.scale !== 'note'}<span class="dots" aria-hidden="true">{octave > 0 ? dots(octave) : ''}</span>{/if}
@@ -50,7 +50,7 @@
                           {:else}
                             <span class="glyph drawn"><RccGlyph {ids} path={drawings && (drawings[ids ?? ''] ?? '')} size="sm" /></span>
                           {/if}
-                          {#if table.scale === 'note'}<span class="octave">{row.names[0]}{octave}</span>
+                          {#if table.scale === 'note'}<span class="octave">{name}{octave}</span>
                           {:else}<span class="dots" aria-hidden="true">{octave < 0 ? dots(octave) : ''}</span>{/if}
                         {/snippet}
                         {#if char}
