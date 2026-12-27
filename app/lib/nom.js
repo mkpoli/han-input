@@ -2,8 +2,10 @@ import { wordScore } from './etymons.js'
 
 /** @typedef {{ id: string, title: string, year: string, place: 'image' | 'page', url: string }} NomBook */
 /** A character without a code has its parts in `ids` instead of `char`. */
-/** @typedef {{ char?: string, ids?: string, n: number, head?: string, vol?: number, page?: number }} NomUse */
-/** @typedef {{ word: string, uses: Record<string, NomUse> }} NomWord */
+/** @typedef {{ char?: string, ids?: string, n: number, head?: string, vol?: number, page?: number,
+ *   text?: string, textAt?: { n: number, page?: number } }} NomUse
+ * `text` quotes the book's own definition; `textAt` is its place when that is another page. */
+/** @typedef {{ word: string, gloss?: Record<string, string>, uses: Record<string, NomUse> }} NomWord */
 /** @typedef {{ books: NomBook[], words: NomWord[] }} NomTable */
 
 /** @type {Promise<NomTable> | undefined} */

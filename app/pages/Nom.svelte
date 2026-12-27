@@ -1,6 +1,7 @@
 <script>
   // How dated dictionaries write a Vietnamese word in Chữ Nôm, in the order of the books.
-  import { t } from '../lib/i18n.svelte.js'
+  import { MediaQuery } from 'svelte/reactivity'
+  import { i18n, t } from '../lib/i18n.svelte.js'
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
@@ -9,6 +10,7 @@
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
   let failed = $state(false)
+  const wide = new MediaQuery('min-width: 641px')
   function load() {
     failed = false
     loadNom().then(file => { table = file }).catch(() => { failed = true })
@@ -49,7 +51,8 @@
       <tbody role="rowgroup">
         {#each list as row (row.word)}
           <tr role="row">
-            <th scope="row" role="rowheader" class="word" lang="vi">{row.word}</th>
+            <th scope="row" role="rowheader" class="word" ><span lang="vi">{row.word}</span>
+              {#if row.gloss}<span class="ui-hint gloss" lang={row.gloss[i18n.locale] ? i18n.locale : 'en'}>{row.gloss[i18n.locale] ?? row.gloss.en}</span>{/if}</th>
             {#each table.books as book (book.id)}
               {@const use = row.uses[book.id]}
               <td role="cell">
@@ -69,6 +72,20 @@
               </td>
             {/each}
           </tr>
+          {#each table.books.filter(book => row.uses[book.id]?.text) as book (book.id)}
+            {@const use = row.uses[book.id]}
+            {@const at = { ...use, ...use.textAt }}
+            <tr role="row" class="definition">
+              <td role="cell" colspan={table.books.length + 1}>
+                <details open={wide.current}>
+                  <summary class="ui-label">{t('nom.definition')}</summary>
+                  <blockquote><q lang="vi">{use.text}</q>
+                    <cite class="ui-hint"><span lang="zh-Hant">{book.title}</span>
+                      <a href={scanUrl(book, at)} aria-label={`${book.title} ${row.word}, ${t('nom.definition')}, ${t(`nom.${book.place}`, { n: at.page ?? at.n })}`} target="_blank" rel="noopener noreferrer">{t(`nom.${book.place}`, { n: at.page ?? at.n })}</a></cite></blockquote>
+                </details>
+              </td>
+            </tr>
+          {/each}
         {/each}
       </tbody>
     </table>
@@ -76,7 +93,8 @@
   <p class="ui-hint credits">
     <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
     <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
-    <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0)
+    <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0) ·
+    <a href="https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas">Wiktionary</a> (CC BY-SA 4.0)
   </p>
 </div>
 
@@ -89,6 +107,13 @@
   thead .year{display:block;font-weight:inherit}
   .year{font-variant-numeric:tabular-nums}
   tbody tr{border-block-start:1px solid var(--ui-color-border)}
+  tbody .definition{border:0}
+  .definition td{padding-block-start:0}
+  .gloss{display:block;font-size:var(--ui-text-sm)}
+  blockquote{margin:0;font-size:var(--ui-text-sm);line-height:1.6;max-inline-size:75ch}
+  q{quotes:'“' '”'}
+  cite{font-style:normal;margin-inline-start:var(--ui-space-xs);white-space:nowrap}
+  @media(min-width:641px){.definition summary{display:none}}
   tbody th{font-weight:inherit;font-size:var(--ui-text-lg)}
   .book{display:none}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
@@ -101,7 +126,9 @@
     thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
     tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
     tbody :is(th,td){padding:0}
-    tbody th{grid-column:1/-1}
+    tbody th,.definition td{grid-column:1/-1}
+    .definition{padding-block-start:0}
+    summary{inline-size:fit-content;padding-block:var(--ui-space-sm);cursor:pointer}
     td:not(:has(*)){display:none}
     .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   }

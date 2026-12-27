@@ -1169,6 +1169,7 @@
   "nom.search": "ベトナム語の単語またはチュノム",
   "nom.image": "画像{n}",
   "nom.page": "{n}頁",
+  "nom.definition": "語釈",
   "nav.bouyeiZhuang": "布依・壮文",
   "bouyeiZhuang.title": "壮文・布依文・岱儂文・IPA変換",
   "bouyeiZhuang.seo": "1957年老壮文（布壮連盟）、1985年布依文、1982年新壮文、1961年岱儂国語字とIPAの規則的な正書法対応を相互変換し、方言・借用語・未対応音節を明示します。",

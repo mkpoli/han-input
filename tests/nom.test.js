@@ -24,6 +24,13 @@ describe('the Nôm table', () => {
       expect(scanUrl(book, use)).not.toContain('{')
     }
   })
+  test('quotes a definition for every word, and gives each meaning in English at least', () => {
+    for (const row of data.words) {
+      expect(row.uses['quoc-am'].text).toMatch(/\.$/)
+      if (row.gloss) expect(row.gloss.en).toBeTruthy()
+    }
+    expect(data.words.filter(row => !row.gloss).map(row => row.word)).toEqual(['khản'])
+  })
   test('keeps the characters in which 大南國音字彙 differs', () => {
     const differs = data.words.filter(row => row.uses['quoc-ngu'].char !== row.uses['quoc-am'].char)
     expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char ?? row.uses['quoc-am'].ids])).toEqual([
