@@ -24,6 +24,7 @@
   /** @typedef {import('../lib/abbreviation-edits.js').Edit} Edit */
   /** @typedef {import('../lib/abbreviation-edits.js').Draft} Draft */
   const PAGE_SIZE = 60
+  const categories = /** @type {const} */ (['abbreviation', 'simplified', 'all'])
   const kinds = /** @type {const} */ (['all', 'component', 'whole'])
 
   const filters = $derived(abbreviationFilters(route.q))
@@ -103,12 +104,17 @@
   const pages = $derived(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)))
   const visible = $derived(shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE))
   $effect(() => { void route.q; page = 1; partLimit = 24 })
-  // The region and kind filters narrow the parts on offer; the part itself does not.
+  // The category, region and kind filters narrow the parts on offer; the part itself does not.
   const offered = $derived(rows ? correspondences(filterRows(rows, {...filters, part: ''}, spellings), spellings, filters.part) : {parts: [], full: []})
   const visibleParts = $derived.by(() => {
     const slice = offered.parts.slice(0, partLimit)
     const active = filters.part && !slice.some(item => pressed(item.part)) && offered.parts.find(item => pressed(item.part))
     return active ? [active, ...slice] : slice
+  })
+  const categoryCounts = $derived.by(() => {
+    const found = rows ? filterRows(rows, {...filters, category: 'all'}, spellings) : []
+    const count = (/** @type {'abbreviation' | 'simplified'} */ key) => found.filter(row => row.categories.includes(key)).length
+    return { abbreviation: count('abbreviation'), simplified: count('simplified'), all: found.length }
   })
   const regionCounts = $derived.by(() => {
     /** @type {Map<string, number>} */
@@ -183,6 +189,16 @@
     </div>
   </header>
   <section class="controls" aria-label={t('abbreviations.seo')}>
+    <div class="row" role="group" aria-label={t('abbreviations.category')}>
+      <span class="ui-label">{t('abbreviations.category')}</span>
+      <div class="ui-chip-row">
+        {#each categories as key}
+          <button type="button" class="ui-chip" aria-pressed={filters.category === key} onclick={() => key !== filters.category && update({category: key})}>
+            {key === 'all' ? t('roles.all') : t(`abbreviations.category.${key}`)}{#if rows} <span class="ui-count">{categoryCounts[key]}</span>{/if}
+          </button>
+        {/each}
+      </div>
+    </div>
     <div class="row" role="group" aria-label={t('abbreviations.region')}>
       <span class="ui-label">{t('abbreviations.region')}</span>
       <div class="ui-chip-row">
