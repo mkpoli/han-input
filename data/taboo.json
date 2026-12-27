@@ -1271,12 +1271,20 @@
       "id": "song-shu",
       "char": "曙",
       "tabooForm": "",
+      "ids": "⿰日⿱罒㇯者二",
       "dynasty": "song",
       "ruler": "宋英宗趙曙",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
       "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "者",
+          "lost": "二",
+          "at": "inner"
+        }
+      ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉34上「曙」：「宋英宗名曙，缺筆作〔字形見書影〕」。",
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因曙字連及署、樹、豎。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉34上「曙」：「宋英宗名曙，缺筆作〔⿰日⿱罒㇯者二〕」。",
       "witnessImg": "/taboo/zhang-1928-song-shu.webp"
     },
     {
@@ -1494,13 +1502,42 @@
       "id": "song-gou",
       "char": "構",
       "tabooForm": "",
+      "ids": "⿰木㇯冓丨",
       "dynasty": "song",
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
       "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "inner"
+        }
+      ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔字形見書影〕」；譜列兩形，書影為後一形。",
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為後一形。",
       "witnessImg": "/taboo/zhang-1928-song-gou.webp"
+    },
+    {
+      "id": "song-gou-frame",
+      "char": "構",
+      "tabooForm": "",
+      "ids": "⿰木㇯冓土",
+      "witnessImg": "/taboo/zhang-1928-song-gou-frame.webp",
+      "evidence": "secondary",
+      "dynasty": "song",
+      "ruler": "宋高宗趙構",
+      "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "土",
+          "at": "inner"
+        }
+      ],
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為前一形。"
     },
     {
       "id": "song-gou-buy",
@@ -4195,7 +4232,7 @@
       "id": "tang-yu",
       "char": "豫",
       "tabooForm": "",
-      "ids": "⿰予㇯㇯象丿乀",
+      "ids": "⿰予㇯象⿰丿乀",
       "witnessImg": "/taboo/ref-48.webp",
       "dynasty": "tang",
       "ruler": "唐代宗李豫",
@@ -4210,7 +4247,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（豫作⿰予㇯㇯象丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（豫作⿰予㇯象⿰丿乀）。"
     },
     {
       "id": "tang-kuo",
@@ -4861,15 +4898,22 @@
       "id": "song-gou-ditch",
       "char": "溝",
       "tabooForm": "",
-      "ids": null,
+      "ids": "⿰氵㇯冓丨",
       "evidence": "secondary",
       "dynasty": "song",
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong)",
       "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "inner"
+        }
+      ],
       "avoids": "構",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉21上「溝」：「宋高宗名構，兼避溝，缺筆作〔字形見書影〕」",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉21上「溝」：「宋高宗名構，兼避溝，缺筆作〔⿰氵㇯冓丨〕」",
       "witnessImg": "/taboo/zhang-1928-song-gou-ditch.webp"
     },
     {
@@ -7203,7 +7247,7 @@
       "id": "tang-min-mang",
       "char": "氓",
       "tabooForm": "",
-      "ids": "⿰亡氏",
+      "ids": "⿰亡⿻氏丶",
       "witnessImg": "/taboo/dou-2013-tang-min-mang.webp",
       "dynasty": "tang",
       "ruler": "唐太宗李世民（從「民」字）",
@@ -7212,15 +7256,13 @@
       "change": [
         {
           "part": "民",
-          "to": "氏"
+          "to": "⿻氏丶"
         }
       ],
       "avoids": "民",
-      "omissionZh": "寫卷又贅加一點",
-      "omissionEn": "The manuscript adds a superfluous dot",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（氓作〔⿰亡氏〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（氓作⿰亡⿻氏丶）。"
     },
     {
       "id": "tang-bing",

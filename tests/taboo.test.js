@@ -203,11 +203,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(chars('qing')).toBe('寧玄玄湚苧宁紵貯佇強牽')
     expect(chars('liu-song')).toBe('準騧')
     expect(chars('five-dynasties')).toBe('成城戊夫')
-    expect(chars('song')).toBe('署筠敦泓紭勾溝朓㬎叡眘佶佶')
+    expect(chars('song')).toBe('署構筠敦泓紭勾溝朓㬎叡眘佶佶')
     expect(chars('jurchen-jin')).toBe('允充統沇鈗亶')
     expect(chars('tang')).toBe('基隆純屯肫瀍廛纏亨函叔量景暨但坦怛亶亶湣緡泯岷泄紲渫葉棄')
     // Song entries from other works whose altered form is taken from the register
-    const forms = { 'song-jiong': '⿱日㇯火乀', 'song-zhen': '⿰礻㇯貞丶', 'song-xu': '⿰王㇯頁丶', 'song-dun': '⿰忄亨', 'song-kuo': '⿰扌㇯廣丶', 'song-shu': '', 'song-xu-zhezong': '⿰日句', 'song-gou': '' }
+    const forms = { 'song-jiong': '⿱日㇯火乀', 'song-zhen': '⿰礻㇯貞丶', 'song-xu': '⿰王㇯頁丶', 'song-dun': '⿰忄亨', 'song-kuo': '⿰扌㇯廣丶', 'song-shu': '⿰日⿱罒㇯者二', 'song-xu-zhezong': '⿰日句', 'song-gou': '⿰木㇯冓丨' }
     for (const [id, ids] of Object.entries(forms)) {
       const entry = DATA.entries.find(e => e.id === id)
       expect(entry.ids ?? '').toBe(ids)
