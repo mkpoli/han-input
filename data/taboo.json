@@ -767,6 +767,27 @@
       "citation": "《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷一金部上聲：字頭「𨭖」注「正」，「日」中無橫，音之展反，擊也。IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉以此字為避唐睿宗李旦諱而缺筆。"
     },
     {
+      "id": "tang-dan-tan-metal-mian",
+      "char": "𨭖",
+      "tabooForm": "",
+      "ids": "⿰金⿱面且",
+      "witnessImg": "/taboo/longkan-tan-metal-mian.webp",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "亶",
+          "to": "⿱面且"
+        }
+      ],
+      "avoids": "旦",
+      "sourceId": "longkan-goryeo-1929",
+      "citation": "《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷一金部上聲：「𨭖」第二字頭注「俗」，從「面」從「且」。張惟驤《歷代諱字譜》（自序1928）卷上葉24下謂唐睿宗諱旦，「亶」避嫌亦書作〔⿱面且〕；IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉亦以此字為避「旦」而改。"
+    },
+    {
       "id": "tang-heng",
       "char": "恒",
       "tabooForm": "𢘆",
