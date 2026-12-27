@@ -5,13 +5,14 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import {
+    MUSIC_GROUPS,
     MUSIC_SUBSYSTEMS,
-    MUSIC_SYSTEMS,
     codePointHex,
     countBySubsystem,
     countBySystem,
     filterMusicEntries,
     MUSIC_SYSTEM_ALIASES,
+    systemsOf,
     withJianziLetters,
   } from '../../src/music.js'
 
@@ -26,10 +27,12 @@
   const sourcesById = new Map(dataset.sources.map(src => [src.id, src]))
   const systemCounts = countBySystem(dataset.entries)
 
-  /** @typedef {'all' | import('../../src/music.js').MusicSystem} TabId */
-  const TABS = /** @type {readonly TabId[]} */ (['all', ...MUSIC_SYSTEMS])
+  /** @typedef {'all' | import('../../src/music.js').MusicGroup} TabId */
+  const TABS = /** @type {readonly TabId[]} */ (['all', ...MUSIC_GROUPS])
 
   /** @type {TabId} */
+  let activeTab = $state('all')
+  /** The system picked within a family; a family itself stands for all of its systems. @type {string} */
   let activeSystem = $state('all')
   let activeSubsystem = $state('all')
   /** @type {Record<string, HTMLButtonElement | undefined>} */
@@ -38,11 +41,14 @@
   const query = $derived(route.page === 'music' ? route.q : '')
   const useZhRole = $derived(i18n.locale === 'zh-Hant' || i18n.locale === 'zh-Hans')
 
+  const family = $derived(systemsOf(activeTab).length > 1 ? systemsOf(activeTab) : [])
+  const countOf = (/** @type {string} */ tab) => systemsOf(tab).reduce((sum, system) => sum + (systemCounts.get(system) ?? 0), 0)
+
   const subsystems = $derived(
-    /** @type {readonly string[]} */ (activeSystem === 'all' ? [] : MUSIC_SUBSYSTEMS[activeSystem]),
+    MUSIC_SUBSYSTEMS[/** @type {import('../../src/music.js').MusicSystem} */ (activeSystem)] ?? [],
   )
   const subsystemCounts = $derived(
-    activeSystem === 'all' ? new Map() : countBySubsystem(dataset.entries, activeSystem),
+    countBySubsystem(dataset.entries, /** @type {import('../../src/music.js').MusicSystem} */ (activeSystem)),
   )
 
   const filtered = $derived(
@@ -55,9 +61,15 @@
 
   /** @param {TabId} tab */
   function selectSystem(tab) {
-    activeSystem = tab
-    activeSubsystem = 'all'
+    activeTab = tab
+    pickSystem(tab)
     tabRefs[tab]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  /** @param {string} system */
+  function pickSystem(system) {
+    activeSystem = system
+    activeSubsystem = 'all'
   }
 
   /** @param {KeyboardEvent} event @param {number} index */
@@ -97,17 +109,17 @@
       {.../** @type {any} */ ({ focusgroup: 'tablist nomemory' })}
     >
       {#each TABS as tab, index (tab)}
-        {@const count = tab === 'all' ? dataset.entries.length : (systemCounts.get(tab) ?? 0)}
+        {@const count = tab === 'all' ? dataset.entries.length : countOf(tab)}
         <button
           bind:this={tabRefs[tab]}
           type="button"
           role="tab"
           id={`music-tab-${tab}`}
-          title={tab !== 'all' && MUSIC_SYSTEM_ALIASES[tab] ? t(`music.systemAliases.${tab}`) : undefined}
+          title={tab !== 'all' && MUSIC_SYSTEM_ALIASES[/** @type {import('../../src/music.js').MusicSystem} */ (tab)] ? t(`music.systemAliases.${tab}`) : undefined}
           class="tab-btn"
-          aria-selected={activeSystem === tab}
-          tabindex={activeSystem === tab ? 0 : -1}
-          {.../** @type {any} */ (activeSystem === tab ? { focusgroupstart: '' } : {})}
+          aria-selected={activeTab === tab}
+          tabindex={activeTab === tab ? 0 : -1}
+          {.../** @type {any} */ (activeTab === tab ? { focusgroupstart: '' } : {})}
           onclick={() => selectSystem(tab)}
           onkeydown={e => onTabKeydown(e, index)}
         >
@@ -127,6 +139,21 @@
         placeholder={t('music.searchPlaceholder')}
         aria-label={t('music.searchPlaceholder')}
       />
+      {#if family.length}
+        <div class="sub-pills" role="group" aria-label={t(`music.system.${activeTab}`)}>
+          {#each [activeTab, ...family] as system (system)}
+            <button
+              type="button"
+              class="ui-button"
+              data-size="sm"
+              aria-pressed={activeSystem === system}
+              onclick={() => pickSystem(system)}
+            >
+              {system === activeTab ? t('music.system.all') : `${t(`music.system.${system}`)} (${systemCounts.get(system) ?? 0})`}
+            </button>
+          {/each}
+        </div>
+      {/if}
       {#if subsystems.length > 1}
         <div class="sub-pills" role="group" aria-label={t('music.subsystemLabel')}>
           <button
@@ -156,7 +183,7 @@
 
   <div
     role="tabpanel"
-    aria-labelledby={`music-tab-${activeSystem}`}
+    aria-labelledby={`music-tab-${activeTab}`}
     class="panel-wrap"
   >
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
