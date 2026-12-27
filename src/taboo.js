@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
@@ -101,7 +101,7 @@ export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping'] },
+  { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
@@ -120,6 +120,7 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'ming',
   'qing',
   'taiping',
+  'regimes',
   'sage',
   'goryeo',
   'joseon',

@@ -411,6 +411,28 @@
       "publisherEn": "Nanning: Guangxi People's Publishing House",
       "year": "1993",
       "isbn": "7-219-02418-5"
+    },
+    {
+      "id": "luo-1980",
+      "author": "羅福頤",
+      "authorEn": "Luo Fuyi",
+      "work": "李闖王遺印匯考",
+      "workEn": "Li Chuangwang Yiyin Huikao [Survey of the Extant Seals of Li Zicheng]",
+      "edition": "《故宮博物院院刊》1980年第1期",
+      "editionEn": "Gugong Bowuyuan Yuankan (Palace Museum Journal), 1980, no. 1",
+      "year": "1980",
+      "url": "https://www.dpm.org.cn/Uploads/pdf/1927/T00052_00.pdf"
+    },
+    {
+      "id": "hou-jia-2018",
+      "author": "后曉榮、賈麥明",
+      "authorEn": "Hou Xiaorong and Jia Maiming",
+      "work": "新見三枚明末李自成農民軍銅印和相關史實初探",
+      "workEn": "Xinjian Sanmei Mingmo Li Zicheng Nongminjun Tongyin he Xiangguan Shishi Chutan [Three Newly Found Bronze Seals of Li Zicheng's Army]",
+      "edition": "《中國國家博物館館刊》2018年第6期；據澎湃新聞轉載，原文注釋從略",
+      "editionEn": "Zhongguo Guojia Bowuguan Guankan (Journal of National Museum of China), 2018, no. 6; read in the reprint by The Paper, without its notes",
+      "year": "2018",
+      "url": "https://news.ifeng.com/c/7fZWttQfA6f"
     }
   ],
   "entries": [
@@ -11067,6 +11089,25 @@
       "ruler": "清朝（惡諱）",
       "rulerEn": "The Qing dynasty (avoided out of hostility)",
       "sourceId": "shi-wu-1993"
+    },
+    {
+      "id": "shun-yin",
+      "char": "印",
+      "tabooForm": "契",
+      "altForms": [
+        "符",
+        "信",
+        "記"
+      ],
+      "dynasty": "regimes",
+      "ruler": "大順・李自成父（一名印）",
+      "rulerEn": "Shun: the father of Li Zicheng, also named Yin",
+      "kind": "substitution",
+      "omissionZh": "官印不用「印」字；自、成、務、光、安、定等字亦避，未載所改之字",
+      "omissionEn": "Official seals avoid the word 印. 自, 成, 務, 光, 安 and 定 were avoided too, with no replacement recorded",
+      "evidence": "secondary",
+      "sourceId": "luo-1980",
+      "citation": "羅福頤《李闖王遺印匯考》（1980）p. 52引《甲申紀事》卷四：「以前印信俱着職方司匯取繳進，改為契。凡逆闖三代祖宗名諱，以及其身，如定、光、印、務、自、成等字，俱戒勿犯。」又引《甲申傳信錄》卷六：自成父守中，一名印家；后曉榮、賈麥明《新見三枚明末李自成農民軍銅印和相關史實初探》（2018）：存世大順官印用「契」「符」「信」「記」，不用「印」；引《懷陵流寇始終錄》卷十八：「如自、印、務、光、安、定、成等字悉避。」"
     }
   ]
 }
