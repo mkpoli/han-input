@@ -37,12 +37,15 @@ function writtenOctave(pitch) {
  * @param {string} pitch @returns {{ scale: PitchScale, places: PitchPlace[] } | null}
  */
 export function placePitch(pitch) {
-  const octave = writtenOctave(pitch)
-  const parts = pitch.split(/[／＋]/).map(part => part.match(LU))
-  if (parts[0]) {
-    const places = parts.flatMap(match => match
-      ? [{ step: LU_NAMES.indexOf(match[2]), name: match[2], octave: octave ?? LU_OCTAVES[match[1] ?? ''] }]
-      : [])
+  const parts = pitch.split(/[／＋]/).map(part => ({ match: part.match(LU), octave: writtenOctave(part) }))
+  if (parts[0].match) {
+    /** @type {PitchPlace[]} */
+    const places = []
+    for (const { match, octave } of parts) {
+      if (!match) continue
+      const place = { step: LU_NAMES.indexOf(match[2]), name: match[2], octave: octave ?? LU_OCTAVES[match[1] ?? ''] }
+      if (!places.some(seen => seen.step === place.step && seen.octave === place.octave)) places.push(place)
+    }
     return { scale: 'lu', places }
   }
   const note = pitch.match(/^([A-G])([♯♭]?)(\d)/)
@@ -53,7 +56,7 @@ export function placePitch(pitch) {
   const degree = pitch.normalize('NFD').match(/^([♯♭]?)([1-7])([\u0323\u0324\u0307\u0308]?)(?=$|[\s,])/)
   if (degree) {
     const step = (DEGREE_STEPS[Number(degree[2]) - 1] + ACCIDENTALS[degree[1]] + 12) % 12
-    return { scale: 'degree', places: [{ step, name: degree[1] + degree[2], octave: octave ?? DOTS[degree[3]] ?? 0 }] }
+    return { scale: 'degree', places: [{ step, name: degree[1] + degree[2], octave: parts[0].octave ?? DOTS[degree[3]] ?? 0 }] }
   }
   return null
 }

@@ -23,6 +23,9 @@ describe('music signs by pitch', () => {
     expect(at('下倍應鐘 (−2 oct)')).toEqual([[11, -2]])
     expect(at('清太簇／清大呂')).toEqual([[2, 1], [1, 1]])
     expect(at('姑洗＋南呂')).toEqual([[4, 0], [9, 0]])
+    expect(at('太簇 (+1 oct)／大呂')).toEqual([[2, 1], [1, 0]])
+    expect(at('黃鐘／清黃鐘 (+1 oct)')).toEqual([[0, 0], [0, 1]])
+    expect(at('黃鐘／黃鐘')).toEqual([[0, 0]])
   })
 
   test('reads note names', () => {
