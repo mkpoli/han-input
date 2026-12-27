@@ -148,9 +148,18 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 | 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895–1896 | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
 | 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
 
-**What is entered.** A word enters when its character was seen on the page image in all three books, and in 日用常談 and 大南國語 by a second, separate reading as well. Those two print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
+**What is entered.** A word enters when its character was seen on the page image in all three books, and in 日用常談 and 大南國語 by at least one separate reading as well. Those two print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
 
-**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. For *sân* 大南國音字彙 has 𱘔, with 隣, where the other two have 𡑝.
+**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than the other two books for six words:
+
+| Word | 1851 and 1899 | 1895–1896 |
+| --- | --- | --- |
+| *cày* | 𦓿 | 掑 |
+| *con* | 𡥵 | 昆 |
+| *khản* | 𠸦 | 看 |
+| *người* | 𠊛 | 𠊚 |
+| *sân* | 𡑝 | 𱘔 |
+| *trong* | 𥪝 | 冲 |
 
 ## Tày, Zhuang and Bouyei
 

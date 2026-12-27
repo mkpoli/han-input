@@ -3,7 +3,6 @@ import data from '../data/nom-words.json' with { type: 'json' }
 import { findNom, scanUrl } from '../app/lib/nom.js'
 
 const words = text => findNom(data.words, text).map(row => row.word)
-const spelling = (word, book) => data.words.find(row => row.word === word).uses[book]
 
 describe('the Nôm table', () => {
   test('lists the books by date', () => {
@@ -19,9 +18,12 @@ describe('the Nôm table', () => {
       expect(scanUrl(book, use)).not.toContain('{')
     }
   })
-  test('keeps the different character of 大南國音字彙 for sân', () => {
-    expect(spelling('sân', 'quoc-am').char.codePointAt(0)).toBe(0x31614)
-    expect(spelling('sân', 'quoc-ngu').char).toBe('𡑝')
+  test('keeps the characters in which 大南國音字彙 differs', () => {
+    const differs = data.words.filter(row => new Set(Object.values(row.uses).map(use => use.char)).size > 1)
+    expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char])).toEqual([
+      ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['khản', '𠸦', '看'],
+      ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
+    ])
   })
 })
 
