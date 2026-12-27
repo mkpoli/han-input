@@ -140,7 +140,7 @@
         aria-label={t('music.searchPlaceholder')}
       />
       {#if family.length}
-        <div class="sub-pills" role="group" aria-label={t('music.systemLabel')}>
+        <div class="sub-pills" role="group" aria-label={t(`music.system.${activeTab}`)}>
           {#each [activeTab, ...family] as system (system)}
             <button
               type="button"

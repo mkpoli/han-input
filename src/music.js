@@ -66,7 +66,7 @@ export function familyOf(system) {
 }
 
 /** The systems of a class, or the system itself. @param {string} group @returns {readonly string[]} */
-export const systemsOf = group => group in MUSIC_FAMILIES ? MUSIC_FAMILIES[/** @type {keyof typeof MUSIC_FAMILIES} */ (group)] : [group]
+export const systemsOf = group => Object.hasOwn(MUSIC_FAMILIES, group) ? MUSIC_FAMILIES[/** @type {keyof typeof MUSIC_FAMILIES} */ (group)] : [group]
 
 /** Other names matched by search; the tab shows them through `music.systemAliases.*`. @type {Partial<Record<MusicSystem, readonly string[]>>} */
 export const MUSIC_SYSTEM_ALIASES = {
