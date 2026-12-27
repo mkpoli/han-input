@@ -470,7 +470,7 @@
       "year": "1900",
       "pages": "姓名部九「名中」",
       "pagesEn": "Seimei-bu 9",
-      "url": "https://ys.nichibun.ac.jp/kojiruien/iiif-viewer.html?manifest=https://iiif.nichibun.ac.jp/IIIF/manifest/KJZ/seim_1.json&canvas=761"
+      "url": "https://ys.nichibun.ac.jp/kojiruien/iiif-viewer.html?manifest=https://iiif.nichibun.ac.jp/IIIF/manifest/KJZ/seim_1.json&canvas=764"
     },
     {
       "id": "iwase-bunko-db",
@@ -642,7 +642,7 @@
         }
       ],
       "sourceId": "bian-2017",
-      "citation": "《刊正九經三傳沿革例》（《中國避諱學史》p. 141引）：「唐太宗諱世民，若單言民，則闕斜鉤。」亦見《開成石經》、敦煌《春秋左氏抄》。",
+      "citation": "《刊正九經三傳沿革例》（《中國避諱學史》p. 141引）：「唐太宗諱世民，若單言民，則闕斜鉤。」亦見《開成石經》、敦煌《春秋左氏抄》。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（印作缺斜鉤）。",
       "witnessImg": "/taboo/ref-20.webp"
     },
     {
@@ -4639,7 +4639,16 @@
       "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。字形見《古事類苑》姓名部九「名中」（1900）p. 768引《三條實萬傳奏日記》嘉永元年（1848）八月，所列「惠兼智英遐」五字皆印作缺筆。",
+      "ids": "⿺辶㇯叚乀",
+      "witnessImg": "/taboo/kojiruien-xia.webp",
+      "change": [
+        {
+          "part": "叚",
+          "lost": "乀",
+          "at": "last"
+        }
+      ]
     },
     {
       "id": "japan-ying",
@@ -4653,7 +4662,15 @@
       "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：書中「英」「兼」「統」字缺筆，「英」為後桃園天皇諱英仁。"
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：書中「英」「兼」「統」字缺筆，「英」為後桃園天皇諱英仁。字形見《古事類苑》姓名部九「名中」（1900）p. 768引《三條實萬傳奏日記》嘉永元年（1848）八月，所列「惠兼智英遐」五字皆印作缺筆。",
+      "ids": "㇯英乀",
+      "witnessImg": "/taboo/kojiruien-ying.webp",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ]
     },
     {
       "id": "japan-zhi",
@@ -4667,7 +4684,16 @@
       "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。字形見《古事類苑》姓名部九「名中」（1900）p. 768引《三條實萬傳奏日記》嘉永元年（1848）八月，所列「惠兼智英遐」五字皆印作缺筆。",
+      "ids": "⿱知㇯日一",
+      "witnessImg": "/taboo/kojiruien-zhi-emperor.webp",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "last"
+        }
+      ]
     },
     {
       "id": "japan-jian",
@@ -4681,8 +4707,16 @@
       "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785; also the 1804 print Haryōshū",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《灞陵集》（1804）備考：「「兼」字に欠画あり、光格天皇諱兼仁。」",
-      "savedRev": 21
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《灞陵集》（1804）備考：「「兼」字に欠画あり、光格天皇諱兼仁。」字形見《古事類苑》姓名部九「名中」（1900）p. 768引《三條實萬傳奏日記》嘉永元年（1848）八月，所列「惠兼智英遐」五字皆印作缺筆。",
+      "savedRev": 21,
+      "ids": "㇯兼乀",
+      "witnessImg": "/taboo/kojiruien-jian.webp",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ]
     },
     {
       "id": "japan-hui",
@@ -4705,7 +4739,7 @@
       "omissionZh": "文政元年（1818）朝廷始缺畫；明治元年布告第821號行於全國，明治五年廢止",
       "omissionEn": "Omitted at court from 1818, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。朝廷缺畫始年據林大樹〈近世後期の天皇避諱欠画令〉（2015）。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。朝廷缺畫始年據林大樹〈近世後期の天皇避諱欠画令〉（2015）。又見《古事類苑》姓名部九「名中」（1900）p. 766引《二條家番所日記》文政元年（1818）五月十九日，「惠」「兼」二字印作缺筆。"
     },
     {
       "id": "japan-tong",
@@ -4811,6 +4845,161 @@
       "savedRev": 20
     },
     {
+      "id": "japan-tokugawa-form-jia",
+      "char": "家",
+      "tabooForm": "",
+      "ids": "㇯家乀",
+      "witnessImg": "/taboo/kojiruien-jia.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川將軍家",
+      "rulerEn": "The Tokugawa shoguns",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆；「家」為歷代將軍名所通用",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings; 家 occurs in the names of most of the shoguns",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「家」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-kang",
+      "char": "康",
+      "tabooForm": "",
+      "ids": "㇯康乀",
+      "witnessImg": "/taboo/kojiruien-kang.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家康",
+      "rulerEn": "Tokugawa Ieyasu",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「康」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-ji",
+      "char": "吉",
+      "tabooForm": "",
+      "ids": "㇯吉一",
+      "witnessImg": "/taboo/kojiruien-ji.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川綱吉（並及德川吉宗）",
+      "rulerEn": "Tokugawa Tsunayoshi and Yoshimune",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「吉」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-zong",
+      "char": "宗",
+      "tabooForm": "",
+      "ids": "㇯宗丶",
+      "witnessImg": "/taboo/kojiruien-zong.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川吉宗",
+      "rulerEn": "Tokugawa Yoshimune",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「宗」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-zhong",
+      "char": "重",
+      "tabooForm": "",
+      "ids": "㇯重一",
+      "witnessImg": "/taboo/kojiruien-zhong.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家重",
+      "rulerEn": "Tokugawa Ieshige",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "一",
+          "at": "lower"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆；所缺為倒數第二橫",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings; the last horizontal but one is missing",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「重」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-zhi",
+      "char": "治",
+      "tabooForm": "",
+      "ids": "⿰氵㇯台一",
+      "witnessImg": "/taboo/kojiruien-zhi.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家治",
+      "rulerEn": "Tokugawa Ieharu",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "台",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "江戶儒者著文時缺筆",
+      "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「治」。原書未指明是哪一代將軍。"
+    },
+    {
+      "id": "japan-tokugawa-form-qi",
+      "char": "齊",
+      "tabooForm": "",
+      "ids": "㇯齊乀",
+      "witnessImg": "/taboo/kojiruien-qi.webp",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家齊",
+      "rulerEn": "Tokugawa Ienari",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "乀",
+          "at": "inner"
+        }
+      ],
+      "omissionZh": "江戶文人著文時缺筆",
+      "omissionEn": "Omitted by writers of the Edo period",
+      "evidence": "inferred",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《時文摘紕》：「今の世の人、清國の人の文に、缺畫をなせる事あるを見て、それにならひて兼齊など書く事あり」，「兼」「齊」二字印作缺筆。原書未言避何人；與同書p. 767「齊信公」之「齊」字對照，缺右側一捺。"
+    },
+    {
       "id": "qing-ye-ri",
       "char": "曄",
       "tabooForm": "",
@@ -4830,7 +5019,7 @@
       "avoids": "燁",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曄作⿰日㇯華丨）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曄作⿰日㇯華丨）。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（「曄ノ字ヲ缺畫シテ」下印缺筆字）。"
     },
     {
       "id": "qing-zhen-alt",
@@ -8317,7 +8506,8 @@
       ],
       "avoids": "民",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「緡」：「唐太宗名世民，湣、泯、緡書作涽、汦、緍」"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9上「緡」：「唐太宗名世民，湣、泯、緡書作涽、汦、緍」又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（《尚書·呂刑》「泯泯棼棼」印作「汦」，字形圖取自此頁）。",
+      "witnessImg": "/taboo/kojiruien-min.webp"
     },
     {
       "id": "tang-min-min-mountain",
@@ -9524,7 +9714,7 @@
       "omissionEn": "昏 is a character in its own right, and Dou Huaiyong warns against dating by this form alone",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引P.5557《古文尚書》（昬作昏（⿱氏日））。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引P.5557《古文尚書》（昬作昏（⿱氏日））。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（「昏」字印作從「氏」）。"
     },
     {
       "id": "tang-shi-xie-ice",
