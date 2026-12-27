@@ -162,7 +162,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(unified).not.toContain('')
     const unencoded = DATA.entries.map(unencodedIds).filter(Boolean)
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
-    expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
+    // The chart now draws U+25A5A with the full 玄, so the reduced form has no code point.
+    expect(DATA.entries.find(e => e.id === 'qing-25a5a')).toMatchObject({ tabooForm: '', ids: '⿰立𤣥' })
     for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
   })
