@@ -2723,8 +2723,8 @@
       "char": "士",
       "reading": "思",
       "pitch": "5̣ (sol)",
-      "roleZh": "此譜以「士」為低音、「思」為高音，與劉鴻溝一系相反",
-      "roleEn": "Here 士 is the low note and 思 the high one, the reverse of the usage in 劉鴻溝",
+      "roleZh": "此譜「士」比「思」低八度，與劉鴻溝一系相反",
+      "roleEn": "Here 士 is an octave below 思, the reverse of the usage in 劉鴻溝",
       "sourceId": "wu-shizhong-nanyin"
     },
     {

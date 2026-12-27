@@ -85,10 +85,40 @@ describe('music notation dataset', () => {
     const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
     expect(signs).toHaveLength(39)
     expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(39)
-    const pitchOf = (/** @type {string} */ shape) => signs.find(e => e.ids === shape || e.char === shape)?.pitch
-    // The reverse of Yang 2015, where 士 is the middle and 思 the low note.
-    expect([pitchOf('士'), pitchOf('⿻日乚')]).toEqual(['5̣ (sol)', '5 (sol)'])
-    expect([pitchOf('⿺毛𪜧'), pitchOf('⿸〥𪜧'), pitchOf('⿸〤𪜧')]).toEqual(['♭7 (te)', '7 (ti)', '1̇ (do)'])
+    expect(signs.every(e => e.sourceId === 'wu-shizhong-nanyin')).toBe(true)
+    /** @type {Map<string, string[]>} */
+    const byPitch = new Map()
+    for (const sign of signs) {
+      const pitch = sign.pitch.split(' ')[0]
+      byPitch.set(pitch, [...byPitch.get(pitch) ?? [], sign.reading])
+    }
+    expect([...byPitch].map(([pitch, names]) => [pitch, names.join(' ')])).toEqual([
+      ['2̣', '冇工'],
+      ['3̣', '冇六 冇五六'],
+      ['4̣', '冇四六'],
+      ['♯4̣', '倍士 貝士'],
+      ['5̣', '思'],
+      ['6̣', '下 三線下 母線下'],
+      ['7̣', '貝乂 三線貝乂 母線貝乂'],
+      ['1', '乂 三線乂 母線乂'],
+      ['♯1', '全乂'],
+      ['2', '工 入工 三線工'],
+      ['3', '六 五空六 入六 三線六'],
+      ['4', '四空六'],
+      ['♯4', '倍思'],
+      ['5', '思 入思'],
+      ['6', '一 入一'],
+      ['♭7', '毛𪜧'],
+      ['7', '五𪜧 入𪜧'],
+      ['1̇', '四𪜧'],
+      ['2̇', '高工'],
+      ['3̇', '極六'],
+      ['5̇', '極思'],
+      ['6̇', '極一'],
+      ['7̇', '極𪜧'],
+    ])
+    // The reverse of Yang 2015, where 士 is the middle and 思 the low note; the table reads both 思.
+    expect(signs.filter(e => e.reading === '思').map(e => e.char ?? e.ids)).toEqual(['士', '⿻日乚'])
     expect(signs.find(e => e.ids === '⿰亻⿻日乚')?.reading).toBe('極思')
   })
 
