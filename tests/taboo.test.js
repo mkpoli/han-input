@@ -249,6 +249,12 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
   })
 
+  test('the five names 說文解字 leaves unexplained are Eastern Han rows with the same mark', () => {
+    const rows = DATA.entries.filter(e => e.dynasty === 'eastern-han' && e.alsoKinds?.includes('blank'))
+    expect(rows.map(e => e.char).join('')).toBe('秀莊炟肇祜')
+    for (const e of rows) expect(e.citation).toContain('只書「上諱」')
+  })
+
   test('only links to page images are labelled as scans', () => {
     expect(DATA.sources.filter(s => s.scan).map(s => s.id)).toEqual(['jiujing-ziyang-wul', 'chen-1928', 'ndl-zushoryo-1887'])
     for (const src of DATA.sources.filter(s => s.scan)) expect(src.url).toMatch(/^https:/)

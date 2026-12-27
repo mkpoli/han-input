@@ -1,6 +1,19 @@
 {
   "sources": [
     {
+      "id": "shuowen-xu-986",
+      "dynasty": "東漢",
+      "dynastyEn": "Eastern Han",
+      "author": "許慎",
+      "authorEn": "Xu Shen",
+      "work": "說文解字",
+      "workEn": "Shuowen Jiezi",
+      "edition": "徐鉉校定本（雍熙三年，986）；據維基文庫錄文",
+      "editionEn": "Text collated by Xu Xuan (986), read in the Wikisource transcription",
+      "year": "986",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97"
+    },
+    {
       "id": "jiujing-ziyang-wul",
       "dynasty": "唐",
       "dynastyEn": "Tang",
@@ -498,6 +511,242 @@
     }
   ],
   "entries": [
+    {
+      "id": "eastern-han-xiu",
+      "char": "秀",
+      "tabooForm": "茂",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢光武帝劉秀",
+      "rulerEn": "Emperor Guangwu (Liu Xiu)",
+      "kind": "substitution",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "秀才改稱「茂才」；《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "秀才 became 茂才; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：《後漢書・光武帝紀上》注引伏侯《古今注》曰「『秀』之字曰『茂』」；《宋書・百官志下》：「後漢避光武諱，改茂才。魏復曰秀才。」許慎《說文解字》卷七上禾部「秀」字下只書「上諱」。"
+    },
+    {
+      "id": "eastern-han-liang",
+      "char": "良",
+      "tabooForm": "張",
+      "altForms": [
+        "梁"
+      ],
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢光武帝叔父趙王劉良",
+      "rulerEn": "Liu Liang, Prince of Zhao, uncle of Emperor Guangwu",
+      "kind": "substitution",
+      "omissionZh": "縣名壽良改壽張，山名良山作梁山",
+      "omissionEn": "The county 壽良 became 壽張, and the mountain 良山 was written 梁山",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 173：《續漢書・郡國志》：東平國壽張，「漢曰壽良，光武改曰壽張」；《史記・梁孝王世家》「良山」，《漢書・文三王傳》作「梁山」。"
+    },
+    {
+      "id": "eastern-han-zhuang",
+      "char": "莊",
+      "tabooForm": "嚴",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢明帝劉莊",
+      "rulerEn": "Emperor Ming (Liu Zhuang)",
+      "kind": "substitution",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "莊氏改嚴氏；《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "The surname 莊 became 嚴; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424–427：《後漢書・明帝紀》注引伏侯《古今注》曰「『莊』之字曰『嚴』」；《通志・氏族六》：「莊氏，避漢明帝諱改爲嚴氏。」許慎《說文解字》卷一下艸部「莊」字下只書「上諱」。"
+    },
+    {
+      "id": "eastern-han-zhuang-pack",
+      "char": "裝",
+      "tabooForm": "嚴",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢明帝劉莊",
+      "rulerEn": "Emperor Ming (Liu Zhuang)",
+      "kind": "substitution",
+      "avoids": "莊",
+      "omissionZh": "辦裝作「辦嚴」",
+      "omissionEn": "辦裝, to pack for a journey, was written 辦嚴",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 427：《後漢書・吳漢傳》「初無辦嚴之日」注：「嚴即裝也，避明帝諱，故改之。」陳垣以裝、妝古通作「莊」，不以爲避嫌名。"
+    },
+    {
+      "id": "eastern-han-zhuang-dress",
+      "char": "妝",
+      "tabooForm": "嚴",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢明帝劉莊",
+      "rulerEn": "Emperor Ming (Liu Zhuang)",
+      "kind": "substitution",
+      "avoids": "莊",
+      "omissionZh": "妝具作「嚴具」",
+      "omissionEn": "妝具, a toilet set, was written 嚴具",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 427：《續漢書・祭祀志下》「陳嚴具」，「嚴具」即「妝具」。陳垣以裝、妝古通作「莊」，不以爲避嫌名。"
+    },
+    {
+      "id": "eastern-han-da",
+      "char": "炟",
+      "tabooForm": "著",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢章帝劉炟",
+      "rulerEn": "Emperor Zhang (Liu Da)",
+      "kind": "substitution",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：《後漢書・章帝紀》注引伏侯《古今注》曰「『炟』之字曰『著』」。許慎《說文解字》卷十上火部「炟」字下只書「上諱」。"
+    },
+    {
+      "id": "eastern-han-zhao",
+      "char": "肇",
+      "tabooForm": "始",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢和帝劉肇",
+      "rulerEn": "Emperor He (Liu Zhao)",
+      "kind": "substitution",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 385：《後漢書・孝和帝紀》注引伏侯《古今注》曰「『肇』之字曰『始』」；p. 386：不避「兆」字。許慎《說文解字》卷十二下戈部「肈」字下只書「上諱」。"
+    },
+    {
+      "id": "eastern-han-long",
+      "char": "隆",
+      "tabooForm": "盛",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢殤帝劉隆",
+      "rulerEn": "Emperor Shang (Liu Long)",
+      "kind": "substitution",
+      "omissionZh": "人名伏隆作「伏盛」",
+      "omissionEn": "The name 伏隆 was written 伏盛",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 179：《後漢書・殤帝紀》注引伏侯《古今注》曰「『隆』之字曰『盛』」；《後漢書・伏隆傳》李賢注：「《東觀記》『隆』作『盛』。」p. 180引《史諱舉例》：隆慮縣作林慮，恐無關於避諱。"
+    },
+    {
+      "id": "eastern-han-qing",
+      "char": "慶",
+      "tabooForm": "賀",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢清河孝王劉慶（漢安帝之父）",
+      "rulerEn": "Liu Qing, Prince Xiao of Qinghe, father of Emperor An",
+      "kind": "substitution",
+      "omissionZh": "慶氏改賀氏",
+      "omissionEn": "The surname 慶 became 賀",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 214–215：《三國志・吳書・賀齊傳》注引虞預《晉書》：「賀氏本姓慶氏」，漢安帝時「避安帝父孝德皇諱，改爲賀氏」。"
+    },
+    {
+      "id": "eastern-han-hu",
+      "char": "祜",
+      "tabooForm": "福",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢安帝劉祜",
+      "rulerEn": "Emperor An (Liu Hu)",
+      "kind": "substitution",
+      "alsoKinds": [
+        "blank"
+      ],
+      "omissionZh": "人名朱祜作「朱福」；《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "The name 朱祜 was written 朱福; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 117：《後漢書・孝安帝紀》注引伏侯《古今注》曰「『祜』之字曰『福』」；朱祜，《東觀漢記》作「朱福」，李賢曰：「避安帝諱。」許慎《說文解字》卷一上示部「祜」字下只書「上諱」。"
+    },
+    {
+      "id": "eastern-han-bao",
+      "char": "保",
+      "tabooForm": "守",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢順帝劉保",
+      "rulerEn": "Emperor Shun (Liu Bao)",
+      "kind": "substitution",
+      "omissionZh": "文書用語「保舉」的「保」改作「守」",
+      "omissionEn": "保 in the wording of recommendations became 守",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 9–10：《後漢書・順帝紀》注引伏侯《古今注》曰「『保』之字曰『守』」；《通典・職官九》注：「順帝諱『保』，故稱『守』。」"
+    },
+    {
+      "id": "eastern-han-bing",
+      "char": "炳",
+      "tabooForm": "明",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢沖帝劉炳",
+      "rulerEn": "Emperor Chong (Liu Bing)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 18：《後漢書・沖帝紀》注引伏侯《古今注》曰「『炳』之字曰『明』」。"
+    },
+    {
+      "id": "eastern-han-zuan",
+      "char": "纘",
+      "tabooForm": "繼",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢質帝劉纘",
+      "rulerEn": "Emperor Zhi (Liu Zuan)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 433：《後漢書・孝質帝紀》注引《古今注》云「『纘』之字曰『繼』」。"
+    },
+    {
+      "id": "eastern-han-zhi",
+      "char": "志",
+      "tabooForm": "意",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢桓帝劉志",
+      "rulerEn": "Emperor Huan (Liu Zhi)",
+      "kind": "substitution",
+      "omissionZh": "史書的「志」稱「意」，如蔡邕「十意」",
+      "omissionEn": "The treatises (志) of a history were called 意, as in the ten 意 of Cai Yong",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 403：《後漢書・孝桓帝紀》注曰「『志』之字曰『意』」；蔡邕所撰十志稱「十意」。"
+    },
+    {
+      "id": "eastern-han-hong",
+      "char": "宏",
+      "tabooForm": "大",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢靈帝劉宏",
+      "rulerEn": "Emperor Ling (Liu Hong)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 100：《後漢書・靈帝紀》注引伏侯《古今注》曰「『宏』之字曰『大』」。"
+    },
+    {
+      "id": "eastern-han-xie",
+      "char": "協",
+      "tabooForm": "合",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢獻帝劉協",
+      "rulerEn": "Emperor Xian (Liu Xie)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《後漢書・獻帝紀》李賢注曰「『協』之字曰『合』」。"
+    },
     {
       "id": "jin-shi",
       "char": "師",
