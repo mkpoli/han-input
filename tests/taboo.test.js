@@ -433,6 +433,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('楚荊 正端 辠罪')
   })
 
+  test('lists the Western Han names in order of succession, private names last', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'western-han')
+    expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗詢奭禁驁欣衎長談')
+  })
+
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
     expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([

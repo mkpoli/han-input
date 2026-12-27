@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'qin' | 'eastern-han' | 'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'qin' | 'western-han' | 'eastern-han' | 'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
@@ -113,6 +113,7 @@ export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
 
 export const TABOO_DYNASTIES = /** @type {const} */ ([
   'qin',
+  'western-han',
   'eastern-han',
   'jin',
   'liu-song',
@@ -159,6 +160,7 @@ export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (/^japan-(edo
  */
 const SUCCESSION = {
   qin: ['秦莊襄王', '秦始皇帝'],
+  'western-han': ['漢高祖劉邦', '漢高祖皇后', '漢惠帝', '漢文帝', '漢景帝', '漢武帝', '漢昭帝', '漢宣帝', '漢元帝劉', '漢元帝皇后', '漢成帝', '漢哀帝', '漢平帝', '漢淮南', '漢太史令'],
   'eastern-han': ['漢光武帝', '漢明帝', '漢章帝', '漢和帝', '漢殤帝', '漢清河孝王', '漢安帝', '漢順帝', '漢沖帝', '漢質帝', '漢桓帝', '漢靈帝', '漢獻帝'],
   tang: ['唐太祖', '唐世祖', '唐高祖', '唐太宗', '唐高宗', '唐睿宗', '唐玄宗', '唐肅宗', '唐代宗', '唐德宗', '唐順宗', '唐憲宗', '唐穆宗', '唐敬宗', '唐文宗', '唐武宗'],
   'five-dynasties': ['後梁敬祖', '後梁烈祖', '吳', '後蜀'],
