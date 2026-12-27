@@ -81,10 +81,10 @@ describe('music notation dataset', () => {
     expect(filterMusicEntries(dataset.entries, { system: 'gongche', query: '乂' })).toEqual([])
   })
 
-  test('records the 38 signs of 吳世忠 with the pitches of his staff', () => {
+  test('records the 39 signs of 吳世忠 with the pitches of his staff', () => {
     const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
-    expect(signs).toHaveLength(38)
-    expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(38)
+    expect(signs).toHaveLength(39)
+    expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(39)
     const pitchOf = (/** @type {string} */ shape) => signs.find(e => e.ids === shape || e.char === shape)?.pitch
     // The reverse of Yang 2015, where 士 is the middle and 思 the low note.
     expect([pitchOf('士'), pitchOf('⿻日乚')]).toEqual(['5̣ (sol)', '5 (sol)'])

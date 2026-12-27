@@ -2800,6 +2800,22 @@
       "sourceId": "wu-shizhong-nanyin"
     },
     {
+      "id": "nq-yi-shell-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "贝",
+        "乂"
+      ],
+      "ids": "⿲母贝乂",
+      "reading": "母線貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「貝乂」旁加「母」，母線上的「貝乂」；見頁15正文，讀法據同組譜字推定",
+      "roleEn": "貝乂 with 母 at its side: 貝乂 on the 母 string; in the text of page 15, read after the other signs with 母",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
       "id": "nq-yi",
       "system": "nanguan",
       "subsystem": "quanzhou",
