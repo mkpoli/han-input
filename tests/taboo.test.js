@@ -167,6 +167,10 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
   })
 
+  test('gives a page for each entry taken from Ngô Đức Thọ', () => {
+    for (const e of DATA.entries.filter(e => e.sourceId === 'ngo-1997')) expect(`${e.id} ${e.citation}`).toMatch(/（1997）pp?\. \d/)
+  })
+
   test('gives a page for each citation of the two books by 卞仁海', () => {
     const books = /《(?:中國避諱學史|漢字與避諱)》(?:（201[57]）)?(?:附錄 )?/g
     for (const { id, citation } of DATA.entries) {
@@ -598,7 +602,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(qiuRef?.witnessImg).toBe('/taboo/ref-09.webp')
     expect(qiuRef?.ids).toBe('㇯丘一')
 
-    expect(DATA.entries.find(e => e.id === 'vietnam-cheng')?.alsoKinds).toEqual(['blank'])
+    expect(DATA.entries.find(e => e.id === 'vietnam-cheng')?.kind).toBe('blank')
     const mixedRe = /缺[筆畫].*(改[字形避用]|空字|代字|易字)|改[字形作].*缺[筆畫]/
     expect(DATA.entries.filter(e => mixedRe.test(e.omissionZh))).toEqual([])
 

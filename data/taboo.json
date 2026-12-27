@@ -3148,11 +3148,11 @@
       "ruler": "陳太宗陳煚",
       "rulerEn": "Trần Cảnh (Emperor Trần Thái Tông)",
       "kind": "stroke-omission",
-      "omissionZh": "見於碑刻與官文書",
-      "omissionEn": "In steles and official documents",
+      "omissionZh": "興隆十二年（1304）詔：廟諱、御名臨文減筆",
+      "omissionEn": "A decree of 1304 has temple and imperial names written with strokes left out",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "《大越史記全書・本紀卷之六》興隆二年（1294）春二月七日頒國諱列「太宗煚」；吳德壽《越南歷代避諱之研究及字例》（1997）著錄陳朝碑刻缺筆例。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 37引《大越史記全書・本紀卷之六》興隆二年（1294）春二月七日頒國諱列「太宗煚」；p. 38引同卷興隆十二年（1304）七月詔：廟諱、御名正字，臨文減筆。"
     },
     {
       "id": "vietnam-le-li",
@@ -3175,46 +3175,40 @@
       "dynasty": "vietnam-le",
       "ruler": "後黎聖宗黎思誠",
       "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
-      "kind": "stroke-omission",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "黎朝官書缺筆；景統二年《藍山昭陵碑》作「諱思□」",
-      "omissionEn": "Strokes omitted in official texts of the Later Lê; the Lam Sơn Chiêu Lăng stele of 1499 has 諱思□",
+      "kind": "blank",
+      "omissionZh": "景統二年（1499）《藍山昭陵碑》作「諱思□」",
+      "omissionEn": "The Lam Sơn Chiêu Lăng stele of 1499 has 諱思□",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：黎聖宗諱思誠，黎朝文獻行缺筆；景統二年（1499）《藍山昭陵碑》作空字。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62引《大越藍山昭陵碑》（景統二年，1499）：「帝姓黎諱思□，號天南洞主」。"
     },
     {
       "id": "vietnam-ying",
       "char": "映",
-      "tabooForm": "",
+      "tabooForm": "照",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
-      "kind": "stroke-omission",
-      "alsoKinds": [
-        "substitution"
-      ],
-      "omissionZh": "見於敕封、碑刻、官書及文書",
-      "omissionEn": "In edicts, steles, official texts and other documents",
+      "kind": "substitution",
+      "omissionZh": "1803年詔：臨讀避音、臨文改用",
+      "omissionEn": "An order of 1803 changes the reading aloud and the character in writing",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：阮朝嘉隆帝御名「映」，朝廷敕封、碑刻及官書行缺筆避諱，敕封與文書亦行變形改字。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 124：嘉隆二年（1803）三月諱令列六字改用他字，「映」改作「照」；p. 131：明命元年（1820）重申。"
     },
     {
       "id": "vietnam-dan",
       "char": "膽",
-      "tabooForm": "",
+      "tabooForm": "腑",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮聖祖阮福膽（明命帝）",
       "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
-      "kind": "stroke-omission",
-      "alsoKinds": [
-        "substitution"
-      ],
-      "omissionZh": "見於官私文書與漢喃刻本",
-      "omissionEn": "In documents and Hán-Nôm woodblock prints",
+      "kind": "substitution",
+      "omissionZh": "1817年定：臨讀避音、臨文改用",
+      "omissionEn": "A ruling of 1817 changes the reading aloud and the character in writing",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：明命帝諱「膽」，為阮朝重諱，文書與漢喃刻本行缺筆，官私文書亦行改寫。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 129：嘉隆十六年（1817）正月禮部奏准避皇太子名，「膽」改作「腑」；p. 131：明命元年（1820）重申。"
     },
     {
       "id": "vietnam-zong",
@@ -3226,45 +3220,67 @@
       "kind": "substitution",
       "omissionZh": "「宗人府」作「尊人府」",
       "omissionEn": "宗人府 is written 尊人府",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，詔改「宗」為「尊」（如宗人府改稱尊人府）。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 147：紹治二年（1842）禮部奏定以「尊」代「宗」，如「宗人府」改「尊人府」。"
     },
     {
       "id": "vietnam-zong-omit",
       "char": "宗",
       "tabooForm": "",
+      "ids": "⿱宀⿱一小",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮憲祖阮福綿宗（紹治帝）",
       "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
       "kind": "stroke-omission",
-      "omissionZh": "見於官文書",
-      "omissionEn": "In official documents",
+      "change": [
+        {
+          "part": "示",
+          "lost": "一",
+          "at": "first"
+        }
+      ],
+      "omissionZh": "紹治二年（1842）議定，用於歷代帝王廟號",
+      "omissionEn": "Laid down in 1842 for the temple names of earlier rulers",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治帝名綿宗，官文書亦行缺筆。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 147：紹治二年（1842）禮部奏定歷代帝王廟號「宗」字缺一筆（宗作〔⿱宀⿱一小〕）。"
     },
     {
       "id": "vietnam-hua",
       "char": "華",
-      "tabooForm": "花",
+      "tabooForm": "",
+      "ids": "⿱巛華",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮紹治帝母佐天仁皇后胡氏華",
       "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
-      "kind": "substitution",
-      "omissionZh": "地名或改用他字，如升華府作升平府、慕華縣作慕德縣",
-      "omissionEn": "Some place names take another character, e.g. 升華府 becomes 升平府 and 慕華縣 becomes 慕德縣",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "華",
+          "to": "⿱巛華"
+        }
+      ],
+      "omissionZh": "1841年定：諱字上加「巛」，稱「加樣」",
+      "omissionEn": "A ruling of 1841 adds 巛 above the character",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，改作「花」或改地名。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 144：紹治元年（1841）定皇后諱「華」字「加樣」（華作〔⿱巛華〕）；p. 149：紹治四年（1844）重申。"
     },
     {
       "id": "vietnam-hua-omit",
-      "char": "華",
+      "char": "花",
       "tabooForm": "",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮紹治帝母佐天仁皇后胡氏華",
       "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị)",
       "kind": "stroke-omission",
+      "avoids": "華",
+      "omissionZh": "同音字，1841年內短期行用，旋准照寫",
+      "omissionEn": "A homophone; in force for a short time in 1841, then withdrawn",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：紹治朝避佐天仁皇后胡氏華諱，「華」字列為重諱，亦行缺筆。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 145：禮部原定「花」字臨文減筆，紹治元年（1841）改定只避讀音、禁用於人名地名，不必減筆。"
     },
     {
       "id": "vietnam-le-li-nghi",
@@ -3377,28 +3393,33 @@
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "stroke-omission",
-      "omissionZh": "嗣德朝令行於科場與公文",
-      "omissionEn": "Ordered for examinations and official documents under Tự Đức",
+      "omissionZh": "見於成泰十五年（1903）刻本",
+      "omissionEn": "In a woodblock edition of 1903",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），朝廷明令科場與公文遇「時」須缺筆避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 171引《斷腸新聲》（成泰壬寅，1903年刻）序葉2上：「均列時珍和盤托出」，「時」字缺筆。"
     },
     {
       "id": "vietnam-shi-sub",
       "char": "時",
-      "tabooForm": "辰",
+      "tabooForm": "序",
+      "altForms": [
+        "辰"
+      ],
       "dynasty": "vietnam-nguyen",
       "ruler": "阮翼宗阮福時（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
       "kind": "substitution",
-      "omissionZh": "見於官書與科舉試卷",
-      "omissionEn": "In official books and examination papers",
+      "omissionZh": "詔令定作「序」，成泰間碑刻作「辰」",
+      "omissionEn": "序 by decree; 辰 on steles of the Thành Thái reign",
+      "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝諱「時」（小字洪任），官書與科舉試卷亦見易字避諱；p. 171引「紹治辰仍用明命年間試法」，「時」改作「辰」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 152–153：紹治七年（1847）定「時」字臨文改作「序」；p. 171引「紹治辰仍用明命年間試法」，「時」改作「辰」。"
     },
     {
       "id": "vietnam-nguyen-zhong",
       "char": "種",
-      "tabooForm": "",
+      "tabooForm": "植",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮世祖阮福映（嘉隆帝，幼名種）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long, childhood name Chủng)",
@@ -3407,21 +3428,21 @@
       "omissionEn": "An order of 1807 changes the reading aloud and the character in writing",
       "evidence": "primary",
       "sourceId": "dn-hoidien",
-      "citation": "《欽定大南會典事例》卷一百二十一〈禮部・禁條・敬避諱字〉：嘉隆六年（1807）定世祖御名「映」「暖」「種」等字「臨讀避音、臨文改用」。"
+      "citation": "《欽定大南會典事例》卷一百二十一〈禮部・禁條・敬避諱字〉：嘉隆六年（1807）定世祖御名「映」「暖」「種」等字「臨讀避音、臨文改用」。吳德壽《越南歷代避諱之研究及字例》（1997）p. 124據同書列「種」改作「植」，並據《大南寔錄》繫於嘉隆二年（1803）。"
     },
     {
       "id": "vietnam-nguyen-nuan",
       "char": "暖",
-      "tabooForm": "",
-      "evidence": "secondary",
+      "tabooForm": "燠",
       "dynasty": "vietnam-nguyen",
       "ruler": "阮世祖阮福映（嘉隆帝）",
       "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
       "kind": "substitution",
       "omissionZh": "1807年詔：臨讀避音、臨文改用",
       "omissionEn": "An order of 1807 changes the reading aloud and the character in writing",
+      "evidence": "secondary",
       "sourceId": "dn-hoidien",
-      "citation": "《欽定大南會典事例》卷一百二十一〈禮部・禁條・敬避諱字〉：嘉隆六年（1807）定世祖御名「映」「暖」「種」等字「臨讀避音、臨文改用」。"
+      "citation": "《欽定大南會典事例》卷一百二十一〈禮部・禁條・敬避諱字〉：嘉隆六年（1807）定世祖御名「映」「暖」「種」等字「臨讀避音、臨文改用」。吳德壽《越南歷代避諱之研究及字例》（1997）p. 124據同書列「暖」改作「燠」，並據《大南寔錄》繫於嘉隆二年（1803）。"
     },
     {
       "id": "vietnam-nguyen-ren",
@@ -3430,12 +3451,12 @@
       "dynasty": "vietnam-nguyen",
       "ruler": "阮翼宗阮福洪任（嗣德帝）",
       "rulerEn": "Nguyễn Phúc Hồng Nhậm (Emperor Tự Đức)",
-      "kind": "substitution",
-      "omissionZh": "或只改讀，如吳時任之名由nhậm改讀nhiệm",
-      "omissionEn": "Sometimes only the reading changes: the name of Ngô Thì Nhậm (吳時任) shifts from nhậm to nhiệm",
+      "kind": "stroke-omission",
+      "omissionZh": "紹治七年（1847）定；禮部原擬改作「用」，未准",
+      "omissionEn": "Laid down in 1847; the ministry had proposed 用 instead",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）：嗣德帝小字洪任，阮朝遇「任」字避諱改讀或易字。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 152：禮部擬「任」改作「用」；p. 153：紹治七年（1847）准定「洪」「任」二字不得連用，臨文缺一筆。"
     },
     {
       "id": "japan-xia",
