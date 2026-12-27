@@ -24,7 +24,7 @@ export function glyphSequence(ids, mappedChar) {
   return mappedChar === tianFamily.reference ? mappedChar : ''
 }
 
-export const COMPOSER_BASE = 'https://composer.glyphatlas.org/6290a89809fd-serif-compose-layout-v4-serif-f7'
+export const COMPOSER_BASE = 'https://composer.glyphatlas.org/bdfd736a5724-serif-compose-layout-v4-serif-f7+siblings'
 
 const CACHE_LIMIT = 1000
 const MAX_CONCURRENT = 8
