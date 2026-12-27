@@ -6,8 +6,8 @@
   import { setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
 
-  /** @type {{ filter: string }} */
-  let { filter } = $props()
+  /** @type {{ filter: string, onradical: (radical: number) => void }} */
+  let { filter, onradical } = $props()
   const all = /** @type {import('../../src/radical-forms.js').RadicalFormRow[]} */ (data.radicals)
   const rows = $derived(filterRadicalForms(all, filter))
 </script>
@@ -43,7 +43,7 @@
             <tr>
               {#if i === 0}
                 <th scope="rowgroup" rowspan={row.forms.length}>
-                  <button type="button" class="char head ui-script" lang="und-Hani" onclick={() => setQuery(String(row.radical), { push: true })}>{radicalChar(row.radical)}</button>
+                  <button type="button" class="char head ui-script" lang="und-Hani" onclick={() => onradical(row.radical)}>{radicalChar(row.radical)}</button>
                   <span class="ui-count">{row.radical}</span>
                 </th>
               {/if}

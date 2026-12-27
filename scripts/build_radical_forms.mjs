@@ -14,7 +14,7 @@ const EXAMPLES = 4
 const FILED_UNDER = new Set([
   ...'乀乁乛𠃉𠃊𠃋𠃌𠃍𠃎𠃑𠄌', // strokes under 丿, 乙 and 亅
   ...'𠄞𠄟𠄠', // 上 and 下 under 二
-  ...'刁𠚣孑孒孓𡤼已巳巜𡿦𡿨才甩由甲申甴电𤰒考𣎳𣎴夨',
+  ...'刁𠚣孑孒孓𡤼已巳巜𡿦𡿨才甩由甲申甴电𤰒考𣎳𣎴夨乡毌𤓰', // 毌 is an old 貫 and 𤓰 a 瓜 without its dot
 ])
 
 /** UCV groups shapes that unify in some position, look-alikes included, so its shapes are picked one by one.
@@ -78,11 +78,14 @@ for (const entry of ucv.entries) {
 }
 const outlines = zipped('ucv-forms.json.gz')
 for (const [radical, id, char] of DRAWN) {
+  const named = table.get(radical)?.get(char)?.sources ?? []
   table.get(radical)?.delete(char)
   for (const { glyph } of entries.get(id).forms) {
     if (!outlines[glyph]) throw new Error(`No outline for ${glyph}`)
     // GlyphWiki draws in a 200-unit square, the site in 1000.
-    add(radical, glyph, char, `ucv:${id}`).d = outlines[glyph].replace(/-?[\d.]+/g, (/** @type {string} */ n) => String(Math.round(Number(n) * 5)))
+    const form = add(radical, glyph, char, `ucv:${id}`)
+    form.sources.unshift(...named.filter(source => !form.sources.includes(source)))
+    form.d = outlines[glyph].replace(/-?[\d.]+/g, (/** @type {string} */ n) => String(Math.round(Number(n) * 5)))
   }
 }
 
@@ -94,15 +97,33 @@ for (const line of readFileSync(join(CACHE, 'unihan', 'Unihan_IRGSources.txt'), 
   radicalsOf.set(String.fromCodePoint(parseInt(code.slice(2), 16)), new Set(value.split(' ').map(item => parseInt(item, 10))))
 }
 
+for (const line of readFileSync(join(CACHE, 'unihan', 'Unihan_Variants.txt'), 'utf8').split('\n')) {
+  const [code, field, value] = line.split('\t')
+  if (!code.startsWith('U+') || field !== 'kSimplifiedVariant') continue
+  const parent = String.fromCodePoint(parseInt(code.slice(2), 16))
+  for (const item of value.split(' ')) {
+    const char = String.fromCodePoint(parseInt(item.slice(2), 16))
+    const form = char === parent ? undefined : table.get(numberOf.get(parent) ?? 0)?.get(char)
+    if (form) form.simplified = true
+  }
+}
+
 /** Characters by description. @type {Map<string, Set<string>>} */
 const byText = new Map()
+/** Descriptions by character. @type {Map<string, Set<string>>} */
+const textsOf = new Map()
 for (const [subject, description] of zipped('ids-corpus.json.gz').descriptions.rows) {
   const code = /^ucs:([0-9A-F]+)$/.exec(subject)?.[1]
   const char = code ? String.fromCodePoint(parseInt(code, 16)) : ''
   if (!radicalsOf.has(char) || char.normalize('NFKC') !== char) continue
   const chars = byText.get(description) ?? new Set()
   byText.set(description, chars.add(char))
+  textsOf.set(char, (textsOf.get(char) ?? new Set()).add(description))
 }
+
+/** Two characters that share a description differ in something it leaves out: 謡 and 謠 differ on the right.
+ * @param {string} a @param {string} b */
+const shareText = (a, b) => [...textsOf.get(a) ?? []].some(description => textsOf.get(b)?.has(description))
 
 const store = createFileStore()
 /** @param {string} a @param {string} b */
@@ -127,7 +148,7 @@ for (const [radical, forms] of table) {
       if (isPlain(description)) for (const char of inRadical) chars.add(char)
       for (const regular of byText.get(at.join(parent)) ?? []) {
         if (!radicalsOf.get(regular)?.has(radical)) continue
-        for (const char of inRadical) if (char !== regular && await isVariant(regular, char)) pairs.push([regular, char])
+        for (const char of inRadical) if (char !== regular && !shareText(regular, char) && await isVariant(regular, char)) pairs.push([regular, char])
       }
     }
     const seen = new Set()

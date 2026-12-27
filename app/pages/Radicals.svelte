@@ -51,6 +51,12 @@
   const activeFilter = $derived(parsed.filter)
   const activeSplits = $derived(splitsForRadical(chosen, splits))
 
+  /** @param {number} radical */
+  function openRadical(radical) {
+    index = 'kangxi'
+    setQuery(String(radical), { push: true })
+  }
+
   /** @param {string} part */
   function ensurePart(part) {
     if (!part || part in partSets || inflight.has(part)) return
@@ -203,7 +209,7 @@
   </header>
 
   {#if formFilter !== null}
-    <RadicalForms filter={formFilter} />
+    <RadicalForms filter={formFilter} onradical={openRadical} />
   {:else if view === 'kangxi'}
     <div class="grid">
       {#each KANGXI_RADICALS as radical, i (radical)}

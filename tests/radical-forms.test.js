@@ -15,6 +15,17 @@ describe('radical shapes', () => {
     expect(drawn).toHaveLength(3)
     expect(new Set(drawn.map(form => form.d)).size).toBe(3)
   })
+  test('a pair differs in the radical alone', () => {
+    const pairs = rows.flatMap(row => row.forms.flatMap(form => form.pairs.map(pair => pair.join(''))))
+    expect(pairs).toContain('蛗𧋰')
+    // 謡 and 謠 differ on the right, 韘 and 𩏁 too.
+    for (const wrong of ['謡謠', '韘𩏁']) expect(pairs).not.toContain(wrong)
+  })
+  test('a character of its own is not a shape of the radical it is filed under', () => {
+    /** @param {number} radical */
+    const shapes = radical => rows.find(row => row.radical === radical)?.forms.map(form => form.char) ?? []
+    for (const [radical, char] of /** @type {const} */ ([[52, '乡'], [80, '毌'], [87, '𤓰'], [102, '甲']])) expect(shapes(radical)).not.toContain(char)
+  })
   test('every shape names a source, and no radical is listed as its own shape', () => {
     for (const { radical, forms } of rows) for (const form of forms) {
       expect(form.sources.length).toBeGreaterThan(0)
