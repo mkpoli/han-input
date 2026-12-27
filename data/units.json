@@ -38,6 +38,12 @@
       "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
     },
     {
+      "id": "physics",
+      "short": "《中國物理學報》7卷5期，1950",
+      "label": "〈中國物理學會對大小數命名法及度量衡制的意見書〉，《中國物理學報》7卷5期，1950，386頁",
+      "url": "https://wulixb.iphy.ac.cn/cn/article/doi/10.7498/aps.7.83"
+    },
+    {
       "id": "zihui",
       "short": "國音常用字彙1932",
       "label": "教育部國語統一籌備委員會《國音常用字彙》附錄二，上海：商務印書館，1932，276–281頁"
@@ -1299,7 +1305,7 @@
               "page": "71",
               "cells": [
                 { "unit": "lumen", "ids": "⿰光㐬", "name": "流明" },
-                { "unit": "lux", "ids": "⿰光呂", "name": "露克" },
+                { "unit": "lux", "char": "𠒦", "name": "露克" },
                 { "unit": "phot", "ids": "⿰光畐", "name": "輻透" },
                 { "unit": "lambert", "ids": "⿰光良", "name": "朗白", "unclear": true },
                 { "unit": "candle", "ids": "⿰光蜀", "name": "燭光" }
@@ -1311,9 +1317,39 @@
               "cells": [
                 { "unit": "volt", "ids": "⿰公伏", "deduced": true },
                 { "unit": "ampere", "ids": "⿰公安", "deduced": true },
-                { "unit": "henry", "ids": "⿰公亨", "deduced": true },
                 { "unit": "abampere", "ids": "⿺辶安" },
                 { "unit": "statampere", "ids": "⿺乚安" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physicists",
+      "land": "cn",
+      "by": {
+        "zh": "中國物理學會",
+        "en": "Chinese Physical Society"
+      },
+      "when": {
+        "zh": "1950",
+        "en": "1950"
+      },
+      "source": "physics",
+      "parts": [
+        {
+          "id": "cn-1950",
+          "variantNote": {
+            "zh": "小字為並列的另一候選字",
+            "en": "Small sign: the other candidate"
+          },
+          "rows": [
+            {
+              "quantity": "fraction",
+              "page": "386",
+              "cells": [
+                { "unit": "10⁵", "char": "丰", "variant": "⿱十万" }
               ]
             }
           ]
