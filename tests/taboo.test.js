@@ -422,6 +422,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(countByDynasty(DATA.entries).get('vietnam-le')).toBe(all.length)
   })
 
+  test('lists the Tây Sơn taboos before the Nguyễn dynasty that followed', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'vietnam-new-nguyen')
+    expect(rows.map(e => e.char + (e.tabooForm || e.ids)).join(' ')).toBe('平憑 平⿱巛平 福祿 福⿱一⿰礻⿱口田')
+    expect(TABOO_DYNASTIES.indexOf('vietnam-new-nguyen')).toBe(TABOO_DYNASTIES.indexOf('vietnam-nguyen') - 1)
+  })
+
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
     expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([

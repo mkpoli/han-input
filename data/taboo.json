@@ -3688,6 +3688,81 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62引《大越藍山昭陵碑》（景統二年，1499）：「帝姓黎諱思□，號天南洞主」。"
     },
     {
+      "id": "vietnam-tayson-ping",
+      "char": "平",
+      "tabooForm": "憑",
+      "dynasty": "vietnam-new-nguyen",
+      "ruler": "西山光中帝阮惠（又名阮光平）",
+      "rulerEn": "Nguyễn Huệ (Emperor Quang Trung), also named Nguyễn Quang Bình",
+      "kind": "substitution",
+      "omissionZh": "地名「高平」改「高憑」，「祿平」改「祿憑」",
+      "omissionEn": "The place names 高平 and 祿平 became 高憑 and 祿憑",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「高平」爲「高憑」（今高平省越語仍讀Cao Bằng）、「祿平」爲「祿憑」，引《大南一統志・高平》《方亭輿地志》；嘉隆初「祿平」復舊名；p. 108：阮惠又名光平，見《皇黎一統志》，1787年致羅山夫子書自署爵號「平王」。"
+    },
+    {
+      "id": "vietnam-tayson-ping-mark",
+      "char": "平",
+      "tabooForm": "",
+      "ids": "⿱巛平",
+      "witnessImg": "/taboo/ngo-1997-vietnam-tayson-ping.webp",
+      "dynasty": "vietnam-new-nguyen",
+      "ruler": "西山光中帝阮惠（又名阮光平）",
+      "rulerEn": "Nguyễn Huệ (Emperor Quang Trung), also named Nguyễn Quang Bình",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "平",
+          "to": "⿱巛平"
+        }
+      ],
+      "omissionZh": "字上加波浪形三點；西山朝碑刻、刊本多不避",
+      "omissionEn": "Three joined dots in the shape of a wave are added above; most Tây Sơn steles and books leave the character as it is",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。"
+    },
+    {
+      "id": "vietnam-tayson-fu",
+      "char": "福",
+      "tabooForm": "祿",
+      "altForms": [
+        "富"
+      ],
+      "dynasty": "vietnam-new-nguyen",
+      "ruler": "舊阮（阮主）之姓「阮福」",
+      "rulerEn": "Nguyễn Phúc, the family name of the Nguyễn lords",
+      "kind": "substitution",
+      "omissionZh": "地名「嘉福」改「嘉祿」，「福演」改「富演」；一説避阮惠別名「福」",
+      "omissionEn": "The place names 嘉福 and 福演 became 嘉祿 and 富演; another account gives 福 as a name used by Nguyễn Huệ",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「嘉福」爲「嘉祿」、「永福」爲「永祿」、「真福」（原書漢字誤排「真富」）爲「真祿」、「福演」爲「富演」，引《大南一統志》等；p. 108–109：以爲出於憎惡阮主之姓「阮福」，與陳垣所謂「惡意避諱」同類；又引張國用《退食記聞》：「龍福」改「龍富」，因阮惠假名「福」。"
+    },
+    {
+      "id": "vietnam-tayson-fu-bell",
+      "char": "福",
+      "tabooForm": "",
+      "ids": "⿱一⿰礻⿱口田",
+      "witnessImg": "/taboo/ngo-1997-vietnam-tayson-fu.webp",
+      "dynasty": "vietnam-new-nguyen",
+      "ruler": "舊阮（阮主）之姓「阮福」",
+      "rulerEn": "Nguyễn Phúc, the family name of the Nguyễn lords",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "福",
+          "to": "⿱一⿰礻⿱口田"
+        }
+      ],
+      "omissionZh": "「畐」上不見短橫，另有一長筆覆在全字之上；西山朝碑刻、刊本多不避",
+      "omissionEn": "The short top stroke of 畐 is gone, and one long stroke covers the whole character; most Tây Sơn steles and books leave the character as it is",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 112：1800年嘉林縣富市社大楊寺鐘銘人名「楊福永」，「福」字避諱。"
+    },
+    {
       "id": "vietnam-ying",
       "char": "映",
       "tabooForm": "照",
