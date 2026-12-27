@@ -25,7 +25,7 @@ const variantPairs = /** @type {Array<[string, string]>} */ ([
   ['亐','于'],['亨','亯'],['覀','襾'],['冫','仌'],['於','烏'],['昬','昏'],['𢑚','申'],
   ['尔','尒'],['龹','𢍏'],
 ])
-const variantSource = 'han-variants · 《集韻聲系》 (古音小鏡), read 2026-12-24'
+const variantSource = 'han-variants · 梁瑞焓《集韻聲系》 2023.12.18 (古音小鏡), read 2026-12-24'
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
 const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · han-variants shinjitai (excluding Big5)'
 const handPairs = [...editorial.flatMap(([, pairs]) => pairs), ...variantPairs]
