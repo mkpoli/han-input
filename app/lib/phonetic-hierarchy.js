@@ -3,7 +3,7 @@
 import { isTableInference } from './series.js'
 import { seriesHead } from './merged-phonetics.js'
 import { curatedRoles } from './curated-roles.js'
-import { jiyunSeries } from './jiyun-series.js'
+import { shuowenSeries } from './shuowen-series.js'
 
 /** @typedef {import('./roles.js').Entry} Entry */
 /** @typedef {{part:string, parent:string, link:boolean, source:string, note?:string}} HierarchyRule */
@@ -22,8 +22,10 @@ export function setCommunityHierarchy(rules) {
 /** Community hierarchy rules currently loaded, oldest first. */
 export const currentHierarchyRules = () => communityRules
 
-/** `sourceId` of the links read from 《集韻聲系》. */
-export const JIYUN = 'jiyun'
+/** `sourceId` of the links read from 《說文解字》. */
+export const SHUOWEN = 'shuowen'
+/** @type {Record<string, string>} */
+const BOOKS = { 大徐: '《說文解字》', 段注: '《說文解字注》', 集韻: '《集韻》' }
 
 /** Characters whose phonetic an editor has set. */
 const curated = new Set(curatedRoles.map(([char]) => char))
@@ -137,30 +139,28 @@ export function communityHierarchyParents(part, rules = communityRules) {
   return [...state.entries()].filter(([, linked]) => linked).map(([parent]) => parent)
 }
 
-/** Add the levels of 《集韻聲系》. A link is left out when an editor has set the phonetic
+/** Add the levels of 《說文解字》. A link is left out when an editor has set the phonetic
  * of the character, when readers unlinked the pair, or when it would close a loop.
  * @param {HierarchyGraph} edges changed in place
  * @param {ReadonlySet<string>} unlinked `child parent` pairs */
-function addJiyunLinks(edges, unlinked) {
-  for (const [head, children] of jiyunSeries) {
+function addShuowenLinks(edges, unlinked) {
+  for (const [part, head, mark = '', text = '大徐'] of shuowenSeries) {
     const parent = seriesHead(head)
-    for (const part of children) {
-      const child = seriesHead(part)
-      if (child === parent || curated.has(part) || unlinked.has(child + ' ' + parent)) continue
-      const prior = edges.get(child)?.get(parent)
-      if (prior && !prior.inferred) continue
-      if (!prior && findHierarchyCycle(edges, child, parent)) continue
-      let targets = edges.get(child)
-      if (!targets) edges.set(child, targets = new Map())
-      targets.set(parent, { inferred: false, sourceId: JIYUN })
-    }
+    const child = seriesHead(part)
+    if (child === parent || curated.has(part) || unlinked.has(child + ' ' + parent)) continue
+    const prior = edges.get(child)?.get(parent)
+    if (prior && !prior.inferred) continue
+    if (!prior && findHierarchyCycle(edges, child, parent)) continue
+    let targets = edges.get(child)
+    if (!targets) edges.set(child, targets = new Map())
+    targets.set(parent, { inferred: false, sourceId: SHUOWEN, source: `${BOOKS[text]}「${head}${mark}聲」` })
   }
 }
 
 /** Complete a base hierarchy graph with the community hierarchy rules (oldest first)
- * and the 《集韻聲系》 levels.
+ * and the 《說文解字》 levels.
  * Unlinks run first so replacing an existing parent never trips a false cycle;
- * links that would still close a loop are set aside. 《集韻聲系》 comes last, so a
+ * links that would still close a loop are set aside. 《說文解字》 comes last, so a
  * reader's decision wins over it.
  * @param {ReadonlyMap<string, ReadonlyMap<string, HierarchyEdge>>} base
  * @param {readonly HierarchyRule[]} [rules]
@@ -184,7 +184,7 @@ export function applyHierarchyRules(base, rules = communityRules) {
     if (!targets) edges.set(child, targets = new Map())
     targets.set(parent, { inferred: false, sourceId: 'community', community: true, source: rule.source, note: rule.note })
   }
-  addJiyunLinks(edges, new Set(latest.filter(({ rule }) => !rule.link).map(({ child, parent }) => child + ' ' + parent)))
+  addShuowenLinks(edges, new Set(latest.filter(({ rule }) => !rule.link).map(({ child, parent }) => child + ' ' + parent)))
   return edges
 }
 

@@ -1,6 +1,6 @@
 import { seriesDescendants } from '../app/lib/series-links.js'
 
-/** Levels of the phonetics a fixture names, without those only 《集韻聲系》 links.
+/** Levels of the phonetics a fixture names, without those only 《說文解字》 links.
  * @param {import('../app/lib/roles.js').Entry[]} rows
  * @param {import('../app/lib/series.js').Filters} filters */
 export function ownLevels(rows, filters) {

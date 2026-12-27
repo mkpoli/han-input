@@ -1,7 +1,7 @@
 // Phonetic components filed under another component's series. Each pair is an
 // editorial grouping, a Unihan kTraditionalVariant simplified → traditional
 // mapping, a han-variants shinjitai → traditional mapping, or a han-variants
-// variant of a 《集韻聲系》 series head;
+// variant of a 《說文解字》 headword;
 // docs/materials.md cites the sources.
 // Kept out of src/ so that adding a pair does not invalidate the built data.
 import { shinjitaiPhonetics, simplifiedPhonetics } from './simplified-phonetics.js'
@@ -17,7 +17,7 @@ const editorial = [
   ['2026-12-22', [['𤰞','卑']]],
   ['2026-12-23', [['𥝢','利']]],
 ]
-/** Written variants of one component that 《集韻聲系》 heads with the second form. */
+/** Written variants of one component, under the form 《說文解字》 has as headword or names in its analyses. */
 const variantPairs = /** @type {Array<[string, string]>} */ ([
   ['匀','勻'],['啇','啻'],['术','朮'],['户','戶'],['𠔉','𢍏'],['旉','尃'],['臱','𦤝'],
   ['間','閒'],['臯','皋'],['𪏯','黎'],['𫝹','念'],['𢦏','𢦒'],['𠩵','厤'],
@@ -25,7 +25,7 @@ const variantPairs = /** @type {Array<[string, string]>} */ ([
   ['亐','于'],['亨','亯'],['覀','襾'],['冫','仌'],['於','烏'],['昬','昏'],['𢑚','申'],
   ['尔','尒'],['龹','𢍏'],
 ])
-const variantSource = 'han-variants · 梁瑞焓《集韻聲系》 2023.12.18 (古音小鏡), read 2026-12-24'
+const variantSource = 'han-variants · 《說文解字》, read in 漢字音典 MCPDict 20261104'
 const simplifiedSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · Unihan 18.0.0 kTraditionalVariant'
 const shinjitaiSource = 'NGWU YOH, Glyph Atlas chat, 中文 room, 2026-12-20 · han-variants shinjitai (excluding Big5)'
 const handPairs = [...editorial.flatMap(([, pairs]) => pairs), ...variantPairs]

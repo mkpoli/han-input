@@ -99,11 +99,11 @@ test('a merge that would close a loop is set aside, so every member keeps one he
   setCommunityRules([])
 })
 
-test('variant forms join the series the 集韻聲系 heads with the other form', () => {
+test('variant forms join the series of the form 說文解字 uses', () => {
   for (const [part, head] of ['匀勻','啇啻','术朮','户戶','𠔉𢍏','旉尃','臱𦤝','間閒','臯皋','𪏯黎','𫝹念','𢦏𢦒','𠩵厤',
     '𤇾熒','豙𧱏','亏于','亐于','𣪊㱿','𤰇𤰈','𠳋𨺫','𡱒𡱂','亨亯','覀襾','冫仌','於烏','昬昏','𢑚申','尔尒','龹𢍏'].map(pair => [...pair])) {
     expect(seriesHead(part)).toBe(head)
-    expect(editorialSources.get(part)).toContain('集韻聲系')
+    expect(editorialSources.get(part)).toContain('說文解字')
   }
   // 户 abbreviates 盧 in these, so the 戶 series leaves them out.
   const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
