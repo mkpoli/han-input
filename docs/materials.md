@@ -150,12 +150,14 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 **What is entered.** A word enters when its character was seen on the page image in all three books, and in 日用常談 and 大南國語 by at least one separate reading as well. Those two print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
 
-**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than the other two books for six words:
+**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than the other two books for eight words:
 
 | Word | 1851 and 1899 | 1895–1896 |
 | --- | --- | --- |
 | *cày* | 𦓿 | 掑 |
 | *con* | 𡥵 | 昆 |
+| *đêm* | 𣈘 | 店 |
+| *đứa* | 𠀲 | 丁 |
 | *khản* | 𠸦 | 看 |
 | *người* | 𠊛 | 𠊚 |
 | *sân* | 𡑝 | 𱘔 |

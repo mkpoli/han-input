@@ -21,8 +21,8 @@ describe('the Nôm table', () => {
   test('keeps the characters in which 大南國音字彙 differs', () => {
     const differs = data.words.filter(row => new Set(Object.values(row.uses).map(use => use.char)).size > 1)
     expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char])).toEqual([
-      ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['khản', '𠸦', '看'],
-      ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
+      ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['đêm', '𣈘', '店'],
+      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
     ])
   })
 })
