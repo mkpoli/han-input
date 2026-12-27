@@ -3,7 +3,7 @@
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open } from '../lib/route.svelte.js'
-  import { COMPARED, cellsOf, comparedRows, kanaRows, signOf } from '../../src/units.js'
+  import { COMPARED, cellsOf, comparedRows, kanaRows, notesOf, signOf } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
   /** @typedef {import('../../src/units.js').Label} Label */
@@ -22,6 +22,7 @@
   const quantities = /** @type {(keyof typeof COMPARED)[]} */ (Object.keys(COMPARED))
   const sources = new Map(dataset.sources.map(source => [source.id, source]))
   const lists = dataset.proposers.flatMap(({ parts }) => parts)
+  const byPart = new Map(dataset.proposers.flatMap(proposer => proposer.parts.map(part => [part.id, proposer])))
   const metric = lists.find(({ id }) => id === 'cn-1932')
   const other = lists.find(({ id }) => id === 'cn-1932-other')
   const toned = lists.find(({ id }) => id === 'cn-7th')
@@ -68,8 +69,13 @@
   </span>
 {/snippet}
 
-{#snippet legend()}
-  <p class="source">* {t('units.deduced')}<br />？ {t('units.unsure')}</p>
+{#snippet notes(/** @type {Parameters<typeof notesOf>[0]} */ shown, named = false)}
+  {@const found = notesOf(shown)}
+  {#if found.deduced}<p class="source">* {t('units.deduced')}</p>{/if}
+  {#if found.unsure}<p class="source">？ {t('units.unsure')}</p>{/if}
+  {#each found.variants as part (part.id)}
+    <p class="source" lang={textLang}>{#if named}{label(byPart.get(part.id)?.by ?? { zh: '', en: '' })}{textLang === 'en' ? ': ' : '：'}{/if}{part.variantNote && label(part.variantNote)}</p>
+  {/each}
 {/snippet}
 
 {#snippet source(/** @type {string} */ id)}
@@ -130,15 +136,16 @@
                   {/each}
                 </dl>
               </div>
+              {@render notes([{ part, cells: part.rows.flatMap(row => row.cells) }])}
             {/each}
             <p class="source">{@render source(proposer.source)}</p>
           </section>
         {/each}
       {/each}
-      {@render legend()}
-      <p class="source">{t('units.unchecked', { count: dataset.uncheckedCount })}</p>
+      <p class="source"><a href="https://rare.glyphatlas.org/?tag=metrology" target="_blank" rel="noopener noreferrer">{t('units.elsewhere', { count: dataset.elsewhereCount })}</a></p>
     {:else if view === 'compare'}
       {#each quantities as quantity (quantity)}
+        {@const rows = comparedRows(dataset, quantity)}
         <section>
           <h2>{t(`units.quantity.${quantity}`)}</h2>
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -146,7 +153,7 @@
             <table class="compare" class:wide={COMPARED[quantity].length > 7}>
               <thead><tr><td></td>{#each COMPARED[quantity] as unit (unit)}<th scope="col">{unit}</th>{/each}</tr></thead>
               <tbody>
-                {#each comparedRows(dataset, quantity) as { proposer, part, columns } (part.id)}
+                {#each rows as { proposer, part, columns } (part.id)}
                   <tr data-land={proposer.land}>
                     <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(part.mark)}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
                     {#each columns as cell, index (index)}
@@ -157,9 +164,9 @@
               </tbody>
             </table>
           </div>
+          {@render notes(rows.map(({ part, columns }) => ({ part, cells: columns })), true)}
         </section>
       {/each}
-      {@render legend()}
     {:else}
       <h2 class="land">{t('units.land.jp')}</h2>
       {#each kana as { quantity, books, rows } (quantity)}
@@ -204,6 +211,7 @@
           </div>
         </section>
       {/each}
+      {@render notes([metric, other].flatMap(part => part ? [{ part, cells: part.rows.flatMap(row => row.cells) }] : []).slice(0, 1))}
       <p class="source">{@render source('zihui')}</p>
       <section>
         <h3 lang={textLang}>{toned?.title && label(toned.title)}</h3>

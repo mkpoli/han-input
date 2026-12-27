@@ -11,10 +11,10 @@
  *   unsure?: boolean, deduced?: boolean }} UnitCell
  */
 /** @typedef {{ quantity: Quantity, page?: string, cells: UnitCell[] }} UnitRow */
-/** @typedef {{ id: string, title?: Label, when?: Label, mark?: string, compare?: boolean, rows: UnitRow[] }} UnitList */
+/** @typedef {{ id: string, title?: Label, when?: Label, mark?: string, compare?: boolean, variantNote?: Label, rows: UnitRow[] }} UnitList */
 /** @typedef {{ id: string, land: 'jp' | 'cn', by: Label, when: Label, source: string, parts: UnitList[] }} Proposer */
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
-/** @typedef {{ sources: UnitSource[], uncheckedCount: number, proposers: Proposer[] }} UnitDataset */
+/** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */
 
 export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity'])
 
@@ -24,6 +24,13 @@ export const COMPARED = /** @type {const} */ ({
   capacity: ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'],
   mass: ['t', '100 kg', '10 kg', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'],
   area: ['ha', 'a', 'ca'],
+})
+
+/** The marks and small signs that need a word of explanation below a table. @param {{ part: UnitList, cells: (UnitCell | undefined)[] }[]} shown */
+export const notesOf = shown => ({
+  deduced: shown.some(({ cells }) => cells.some(cell => cell?.deduced)),
+  unsure: shown.some(({ cells }) => cells.some(cell => cell?.unsure)),
+  variants: shown.flatMap(({ part, cells }) => part.variantNote && cells.some(cell => cell?.variant) ? [part] : []),
 })
 
 /** @param {UnitCell} cell */

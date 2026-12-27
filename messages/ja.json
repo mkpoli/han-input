@@ -1316,7 +1316,7 @@
   "units.blotted": "仮名が一字つぶれています。",
   "units.tone.departing": "去声",
   "units.tone.level-or-rising": "平声または上声",
-  "units.unchecked": "珍字集覧には、値を確認できていない字がほかに{count}字あります。",
+  "units.elsewhere": "珍字集覧には、このほかに単位の漢字が{count}字あります。",
   "units.sources": "出典",
   "units.modern": "現代の値",
   "units.absent": "この案にはありません"

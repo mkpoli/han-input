@@ -1316,7 +1316,7 @@
   "units.blotted": "有一个假名模糊。",
   "units.tone.departing": "去声",
   "units.tone.level-or-rising": "平声或上声",
-  "units.unchecked": "珍字集览另有{count}字，量值尚未核实。",
+  "units.elsewhere": "珍字集览另有{count}个度量衡用字。",
   "units.sources": "参考来源",
   "units.modern": "现代量值",
   "units.absent": "此案未列"

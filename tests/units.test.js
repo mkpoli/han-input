@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, notesOf, signOf } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -43,6 +43,16 @@ describe('unit signs', () => {
     expect(rows[0].cell.unit).toBe('km')
     expect(rows[0].kana.map(cell => cell?.readings?.[0])).toEqual(['キロメートル', 'キロメートル'])
     expect(rows.find(({ cell }) => cell.unit === 'hm')?.kana[1]).toBeUndefined()
+  })
+  test('names the marks and variants a table shows', () => {
+    const shown = (/** @type {string} */ id) => { const part = lists.find(list => list.id === id); if (!part) throw new Error(id); return [{ part, cells: part.rows.flatMap(({ cells }) => cells) }] }
+    expect(notesOf(shown('cn-1928-b'))).toEqual({ deduced: true, unsure: false, variants: [] })
+    expect(notesOf(shown('cn-1908')).variants.map(({ id }) => id)).toEqual(['cn-1908'])
+    for (const list of lists) if (list.rows.some(({ cells }) => cells.some(({ variant }) => variant))) expect(list.variantNote, list.id).toBeDefined()
+  })
+  test('the list of 1908 has its seven signs for each quantity', () => {
+    const list = lists.find(({ id }) => id === 'cn-1908')
+    expect(list?.rows.map(({ cells }) => cells.length)).toEqual([7, 7, 7])
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

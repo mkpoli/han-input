@@ -18,9 +18,9 @@
       "url": "https://dl.ndl.go.jp/pid/970485/1/73"
     },
     {
-      "id": "rare",
-      "short": "珍字集覽所引",
-      "label": "中國化學會歐洲支會記錄（1908），珍字集覽所引"
+      "id": "society",
+      "short": "中國化學會歐洲支會戊申年報告1908",
+      "label": "中國化學會歐洲支會〈萬國通用之度量衡譯名〉，戊申年報告（手寫本），1908，65頁；重刊於實業部全國度量衡局《大數小數命名標準研究意見書》，1934，67頁"
     },
     {
       "id": "wu",
@@ -47,7 +47,7 @@
       "modern": true
     }
   ],
-  "uncheckedCount": 193,
+  "elsewhereCount": 191,
   "proposers": [
     {
       "id": "observatory",
@@ -238,19 +238,24 @@
         "zh": "1908",
         "en": "1908"
       },
-      "source": "rare",
+      "source": "society",
       "parts": [
         {
           "id": "cn-1908",
           "compare": true,
+          "variantNote": {
+            "zh": "小字為1934年重刊本的字形",
+            "en": "Small sign: form of the reprint of 1934"
+          },
           "rows": [
             {
               "quantity": "length",
+              "page": "65",
               "cells": [
                 { "unit": "km", "ids": "⿸广千" },
-                { "unit": "hm", "ids": "⿸广百" },
-                { "unit": "dam", "ids": "⿸广十" },
-                { "unit": "m", "ids": "⿸广个" },
+                { "unit": "hm", "ids": "⿸广百", "name": "百鐸" },
+                { "unit": "dam", "ids": "⿸广十", "name": "十鐸" },
+                { "unit": "m", "ids": "⿸广个", "name": "讀曰鐸" },
                 { "unit": "dm", "ids": "⿸广分" },
                 { "unit": "cm", "ids": "⿸广厘" },
                 { "unit": "mm", "ids": "⿸广毛" }
@@ -258,24 +263,27 @@
             },
             {
               "quantity": "capacity",
+              "page": "65",
               "cells": [
                 { "unit": "kl", "ids": "⿰量千" },
                 { "unit": "hl", "ids": "⿰量百" },
-                { "unit": "dal", "ids": "⿰量十" },
-                { "unit": "l", "ids": "⿰量个" },
+                { "unit": "dal", "ids": "⿰量十", "name": "十量" },
+                { "unit": "l", "ids": "⿰量个", "name": "讀為量" },
                 { "unit": "dl", "ids": "⿰量分" },
-                { "unit": "cl", "ids": "⿰量厘", "variant": "⿰量里" },
+                { "unit": "cl", "ids": "⿰量里", "variant": "⿰量厘" },
                 { "unit": "ml", "ids": "⿰量毛" }
               ]
             },
             {
               "quantity": "mass",
+              "page": "65",
               "cells": [
+                { "unit": "kg", "char": "𧗤" },
                 { "unit": "hg", "ids": "⿴行百" },
                 { "unit": "dag", "ids": "⿴行十" },
-                { "unit": "g", "ids": "⿲彳个亍" },
+                { "unit": "g", "ids": "⿲彳个亍", "name": "讀曰衡" },
                 { "unit": "dg", "ids": "⿴行分" },
-                { "unit": "cg", "ids": "⿴行厘", "variant": "⿴行里" },
+                { "unit": "cg", "ids": "⿴行里", "variant": "⿴行厘" },
                 { "unit": "mg", "ids": "⿴行毛" }
               ]
             }
@@ -774,6 +782,10 @@
       "parts": [
         {
           "id": "cn-1932",
+          "variantNote": {
+            "zh": "小字為同條並列的異體",
+            "en": "Small sign: variant given in the same entry"
+          },
           "title": {
             "zh": "公制",
             "en": "Metric units"
@@ -823,6 +835,10 @@
         },
         {
           "id": "cn-1932-other",
+          "variantNote": {
+            "zh": "小字為同條並列的異體",
+            "en": "Small sign: variant given in the same entry"
+          },
           "title": {
             "zh": "英制、海里與匁",
             "en": "Imperial units, nautical mile and monme"

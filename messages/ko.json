@@ -1316,7 +1316,7 @@
   "units.blotted": "가나 한 글자가 뭉개져 있습니다.",
   "units.tone.departing": "거성",
   "units.tone.level-or-rising": "평성 또는 상성",
-  "units.unchecked": "진자집람에는 값을 확인하지 못한 글자가 {count}자 더 있습니다.",
+  "units.elsewhere": "진자집람에는 단위 한자가 {count}자 더 있습니다.",
   "units.sources": "출전",
   "units.modern": "현대 값",
   "units.absent": "이 안에는 없음"

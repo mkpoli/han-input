@@ -1316,7 +1316,7 @@
   "units.blotted": "One kana is blotted.",
   "units.tone.departing": "Departing tone",
   "units.tone.level-or-rising": "Level or rising tone",
-  "units.unchecked": "珍字集覽 lists {count} more signs whose values are not yet verified.",
+  "units.elsewhere": "珍字集覽 has {count} more unit characters.",
   "units.sources": "Sources",
   "units.modern": "Modern values",
   "units.absent": "Not in this list"
