@@ -46,7 +46,8 @@ describe('unit signs', () => {
   })
   test('names the marks and variants a table shows', () => {
     const shown = (/** @type {string} */ id) => { const part = lists.find(list => list.id === id); if (!part) throw new Error(id); return [{ part, cells: part.rows.flatMap(({ cells }) => cells) }] }
-    expect(notesOf(shown('cn-1928-b'))).toEqual({ deduced: true, unsure: false, variants: [] })
+    expect(notesOf(shown('cn-1928-b'))).toEqual({ deduced: true, unsure: false, unclear: false, variants: [] })
+    expect(notesOf(shown('cn-1935-xu')).unclear).toBe(true)
     expect(notesOf(shown('cn-1908')).variants.map(({ id }) => id)).toEqual(['cn-1908'])
     for (const list of lists) if (list.rows.some(({ cells }) => cells.some(({ variant }) => variant))) expect(list.variantNote, list.id).toBeDefined()
   })

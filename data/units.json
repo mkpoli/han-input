@@ -33,6 +33,11 @@
       "label": "吳承洛〈度量衡標準制法定名稱簡單化之研究〉，《工業標準與度量衡》1卷7期，1935，15–45頁"
     },
     {
+      "id": "dongfang",
+      "short": "《東方雜誌》32卷3號，1935",
+      "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
+    },
+    {
       "id": "zihui",
       "short": "國音常用字彙1932",
       "label": "教育部國語統一籌備委員會《國音常用字彙》附錄二，上海：商務印書館，1932，276–281頁"
@@ -52,7 +57,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 182,
+  "elsewhereCount": 175,
   "proposers": [
     {
       "id": "observatory",
@@ -1176,6 +1181,139 @@
               "page": "39",
               "cells": [
                 { "unit": "ca", "char": "𫮈", "tone": "level-or-rising" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dongfang",
+      "land": "cn",
+      "by": {
+        "zh": "《東方雜誌》〈度量衡問題〉專輯",
+        "en": "Eastern Miscellany, special section on units"
+      },
+      "when": {
+        "zh": "1935",
+        "en": "1935"
+      },
+      "source": "dongfang",
+      "parts": [
+        {
+          "id": "cn-1935-xu",
+          "title": {
+            "zh": "徐善祥，造字法",
+            "en": "Xu Shanxiang, coined characters"
+          },
+          "mark": "徐",
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "78",
+              "cells": [
+                { "unit": "km", "char": "粁", "name": "米千" },
+                { "unit": "hm", "char": "粨", "name": "米百" },
+                { "unit": "dam", "char": "籵", "name": "米十" },
+                { "unit": "m", "char": "粎", "name": "米突" },
+                { "unit": "dm", "char": "粉", "name": "米分" },
+                { "unit": "cm", "char": "糎", "name": "米釐" },
+                { "unit": "mm", "char": "粍", "name": "米毫" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "78",
+              "cells": [
+                { "unit": "kl", "char": "竏", "name": "立千" },
+                { "unit": "hl", "char": "竡", "name": "立百" },
+                { "unit": "dal", "char": "竍", "name": "立十" },
+                { "unit": "l", "char": "竔", "name": "立升" },
+                { "unit": "dl", "char": "竕", "name": "立分" },
+                { "unit": "cl", "char": "竰", "name": "立釐" },
+                { "unit": "ml", "char": "竓", "name": "立毫" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "78",
+              "cells": [
+                { "unit": "kg", "char": "兛", "name": "克千" },
+                { "unit": "hg", "char": "兡", "name": "克百" },
+                { "unit": "dag", "char": "兙", "name": "克十" },
+                { "unit": "g", "ids": "⿺克舌", "unclear": true },
+                { "unit": "dg", "char": "兝", "name": "克分" },
+                { "unit": "cg", "char": "兣", "name": "克釐" },
+                { "unit": "mg", "char": "兞", "name": "克毫" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1935-zhang",
+          "title": {
+            "zh": "張貽惠，造字法",
+            "en": "Zhang Yihui, coined characters"
+          },
+          "mark": "張",
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "83",
+              "cells": [
+                { "unit": "km", "char": "粁" },
+                { "unit": "hm", "char": "粨" },
+                { "unit": "dam", "char": "籵" },
+                { "unit": "m", "char": "米" },
+                { "unit": "dm", "char": "粉" },
+                { "unit": "cm", "char": "糎" },
+                { "unit": "mm", "char": "粍" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "83",
+              "cells": [
+                { "unit": "kg", "char": "兛" },
+                { "unit": "hg", "char": "兡" },
+                { "unit": "dag", "char": "兙" },
+                { "unit": "g", "char": "克" },
+                { "unit": "dg", "char": "兝" },
+                { "unit": "cg", "char": "兣" },
+                { "unit": "mg", "char": "兞" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1935-wu",
+          "title": {
+            "zh": "吳承洛，特種單位",
+            "en": "Wu Chengluo, special units"
+          },
+          "rows": [
+            {
+              "quantity": "light",
+              "page": "71",
+              "cells": [
+                { "unit": "lumen", "ids": "⿰光㐬", "name": "流明" },
+                { "unit": "lux", "ids": "⿰光呂", "name": "露克" },
+                { "unit": "phot", "ids": "⿰光畐", "name": "輻透" },
+                { "unit": "lambert", "ids": "⿰光良", "name": "朗白", "unclear": true },
+                { "unit": "candle", "ids": "⿰光蜀", "name": "燭光" }
+              ]
+            },
+            {
+              "quantity": "electricity",
+              "page": "71",
+              "cells": [
+                { "unit": "volt", "ids": "⿰公伏", "deduced": true },
+                { "unit": "ampere", "ids": "⿰公安", "deduced": true },
+                { "unit": "henry", "ids": "⿰公亨", "deduced": true },
+                { "unit": "abampere", "ids": "⿺辶安" },
+                { "unit": "statampere", "ids": "⿺乚安" }
               ]
             }
           ]

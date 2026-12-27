@@ -2,13 +2,13 @@
 // the views of /units are arrangements of it.
 
 /** @typedef {{ zh: string, en: string }} Label */
-/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity'} Quantity */
+/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light'} Quantity */
 /**
  * A sign and its unit. `readings` are as printed: the original name and the adopted name in the dictionary of 1932,
- * one kana name in the Japanese books. `deduced` marks a value that follows from the rule of its list only.
+ * one kana name in the Japanese books. `unsure` is a doubt of the source, `unclear` a blurred print. `deduced` marks a value that follows from the rule of its list only.
  * @typedef {{ unit: string, char?: string, ids?: string, variant?: string, name?: string, meaning?: Label,
  *   values?: string[], readings?: string[], readingNote?: 'sic' | 'blotted', tone?: 'departing' | 'level-or-rising',
- *   unsure?: boolean, deduced?: boolean }} UnitCell
+ *   unsure?: boolean, unclear?: boolean, deduced?: boolean }} UnitCell
  */
 /** @typedef {{ quantity: Quantity, page?: string, cells: UnitCell[] }} UnitRow */
 /** @typedef {{ id: string, title?: Label, when?: Label, mark?: string, compare?: boolean, variantNote?: Label, rows: UnitRow[] }} UnitList */
@@ -16,7 +16,7 @@
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
 /** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */
 
-export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity'])
+export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light'])
 
 /** The columns of the side-by-side view. */
 export const COMPARED = /** @type {const} */ ({
@@ -30,6 +30,7 @@ export const COMPARED = /** @type {const} */ ({
 export const notesOf = shown => ({
   deduced: shown.some(({ cells }) => cells.some(cell => cell?.deduced)),
   unsure: shown.some(({ cells }) => cells.some(cell => cell?.unsure)),
+  unclear: shown.some(({ cells }) => cells.some(cell => cell?.unclear)),
   variants: shown.flatMap(({ part, cells }) => part.variantNote && cells.some(cell => cell?.variant) ? [part] : []),
 })
 

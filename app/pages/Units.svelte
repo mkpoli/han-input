@@ -62,9 +62,9 @@
   <span class="signs">
     {@render drawn(signOf(cell), cell.unit, lang)}
     {#if cell.variant}{@render drawn(cell.variant, cell.unit, lang, true)}{/if}
-    {#if cell.unsure || cell.deduced}
-      {@const note = t(cell.unsure ? 'units.unsure' : 'units.deduced')}
-      <span class="mark" role="img" aria-label={note} title={note}>{cell.unsure ? '？' : '*'}</span>
+    {#if cell.unsure || cell.unclear || cell.deduced}
+      {@const note = t(cell.unsure ? 'units.unsure' : cell.unclear ? 'units.unclear' : 'units.deduced')}
+      <span class="mark" role="img" aria-label={note} title={note}>{cell.unsure ? '？' : cell.unclear ? '†' : '*'}</span>
     {/if}
   </span>
 {/snippet}
@@ -73,6 +73,7 @@
   {@const found = notesOf(shown)}
   {#if found.deduced}<p class="source">* {t('units.deduced')}</p>{/if}
   {#if found.unsure}<p class="source">？ {t('units.unsure')}</p>{/if}
+  {#if found.unclear}<p class="source">† {t('units.unclear')}</p>{/if}
   {#each found.variants as part (part.id)}
     <p class="source" lang={textLang}>{#if named}{label(byPart.get(part.id)?.by ?? { zh: '', en: '' })}{textLang === 'en' ? ': ' : '：'}{/if}{part.variantNote && label(part.variantNote)}</p>
   {/each}
