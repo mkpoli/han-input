@@ -876,7 +876,7 @@
     background: var(--ui-color-canvas);
     white-space: nowrap;
   }
-  .evidence-tag[data-tier='inferred'] {
+  .evidence-tag:is([data-tier='inferred'], [data-tier='pending']) {
     border-style: dashed;
     color: var(--ui-color-accent);
   }
