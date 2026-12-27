@@ -13,6 +13,7 @@
     "build:data": "bun scripts/build.mjs",
     "build:og": "bun scripts/make-og.mjs",
     "check:site": "bun scripts/check_site.mjs",
+    "check:taboo-edits": "bun scripts/check_taboo_edits.mjs",
     "deploy": "bun scripts/deploy.mjs",
     "postinstall": "node scripts/prepare-composer.mjs"
   },

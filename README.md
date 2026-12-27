@@ -128,6 +128,11 @@ U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after tab
 `bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
 into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
 
+A row in `data/taboo.json` needs a source that names the altered form and the person whose name it avoids. A report that a
+name was avoided, without the form, is not enough. `evidence: "pending"` (待補書證) marks a row whose source names both and
+lists the pair as settled, but points to no text that shows the form. A pair that its source still lists as under
+investigation stays out. The label goes once such a text is cited.
+
 The Han etymons are a committed snapshot, `data/etymons.json`. `bun scripts/import_etymons.mjs --read <dir>` reads
 `raw-wiktextract-data.jsonl.gz` into `cache/`, and `bun scripts/import_etymons.mjs` rebuilds the file from it, WOLD, MCPDict
 and `cache/unihan/Unihan_Variants.txt`.
