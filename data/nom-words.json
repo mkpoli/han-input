@@ -52,7 +52,6 @@
 {"word": "trắng", "uses": {"nhat-dung": {"char": "𤽸", "head": "白", "n": 38}, "quoc-am": {"char": "𤽸", "vol": 2, "n": 476, "page": 471}, "quoc-ngu": {"char": "𤽸", "head": "白眉", "n": 38}}},
 {"word": "trời", "uses": {"nhat-dung": {"char": "𡗶", "head": "天", "n": 4}, "quoc-am": {"char": "𡗶", "vol": 2, "n": 494, "page": 489}, "quoc-ngu": {"char": "𡗶", "head": "天", "n": 10}}},
 {"word": "trong", "uses": {"chi-nam": {"char": "中", "head": "把門", "n": 23}, "nhat-dung": {"char": "𥪝", "head": "壁", "n": 23}, "quoc-am": {"char": "冲", "vol": 2, "n": 497, "page": 492}, "quoc-ngu": {"char": "𥪝", "head": "屏門", "n": 50}}},
-{"word": "vợ", "uses": {"nhat-dung": {"char": "𡞕", "head": "妻", "n": 7}, "quoc-am": {"ids": "⿰女䓒", "vol": 2, "n": 561, "page": 556}, "quoc-ngu": {"char": "𡞕", "head": "妻", "n": 27}}},
 {"word": "xây", "uses": {"nhat-dung": {"char": "𡏦", "head": "砌墙", "n": 26}, "quoc-am": {"char": "𡏦", "vol": 2, "n": 576, "page": 571}, "quoc-ngu": {"char": "𡏦", "head": "砌牆", "n": 96}}}
 ]
 }

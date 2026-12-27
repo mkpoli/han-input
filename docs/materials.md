@@ -153,7 +153,7 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 **The oldest book.** The copy HM.2225 prints the year 1761 in its preface. Other copies print only 「歲次辛巳」, and [Ngô Đức Thọ 2005](https://tapchithoidai.diendan.org/ThoiDai5/200505_NgoDucTho.pdf) dates that printing to 1401; earlier studies put it later. Its characters are read from the image alone, because the transcription at Việt Điển often has a later character than the block. In the headword 長□ for *dài*, the second character (木 beside 竹 above 匚) is not identified. For *người* the block seems to have 㝵, which no separate reading has confirmed, so that place is empty.
 
-**Shape and character.** The page shows the encoded character. A character without a code has its parts in `ids` and is drawn from them: *vợ* in 大南國音字彙 is ⿰女䓒, read by 渚 (Glyph Atlas chat, `#zh`, 2026-12-27), who takes it as a variant of 𡢼. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than 日用常談 and 大南國語 for nine words:
+**Shape and character.** The page shows the encoded character. A character without a code has its parts in `ids` and is drawn from them; no word uses this yet. *Vợ* is left out: 大南國音字彙 (vol. 2, p. 556) prints 女 beside 艹 over 勹 with a box whose inside is unclear. 渚 reads ⿰女䓒 (Glyph Atlas chat, `#zh`, 2026-12-27); separate readings of the image disagree. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than 日用常談 and 大南國語 for eight words:
 
 | Word | 1851 and 1899 | 1895–1896 |
 | --- | --- | --- |
@@ -165,7 +165,6 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 | *người* | 𠊛 | 𠊚 |
 | *sân* | 𡑝 | 𱘔 |
 | *trong* | 𥪝 | 冲 |
-| *vợ* | 𡞕 | ⿰女䓒 |
 
 *Giữa* is 𡧲 in 日用常談 and 𡨌 in the two later books. The left part of the 1851 print is read as 宁 by eye; the separate reading there confirmed only 中.
 

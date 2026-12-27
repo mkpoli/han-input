@@ -28,7 +28,7 @@ describe('the Nôm table', () => {
     const differs = data.words.filter(row => row.uses['quoc-ngu'].char !== row.uses['quoc-am'].char)
     expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char ?? row.uses['quoc-am'].ids])).toEqual([
       ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['đêm', '𣈘', '店'],
-      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'], ['vợ', '𡞕', '⿰女䓒'],
+      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
     ])
   })
   test('keeps the characters of 1761 that no longer stand in 1851', () => {
@@ -46,7 +46,6 @@ describe('searching', () => {
   test('finds a word by any of its characters', () => {
     expect(words('𡑝')).toEqual(['sân'])
     expect(words('\u{31614}')).toEqual(['sân'])
-    expect(words('䓒')).toEqual(['vợ'])
   })
   test('shows every word asked for, and all words for an empty query', () => {
     expect(words('mây sân').sort()).toEqual(['mây', 'sân'])
