@@ -49,7 +49,7 @@
               {/if}
               <td class="shape">
                 {#if form.d}
-                  <svg class="drawn" viewBox="0 0 1000 1000" role="img" aria-label={form.char}><path d={form.d} fill="currentColor" /></svg>
+                  <svg class="drawn" viewBox="0 0 1000 1000" role="img" aria-label="{form.char} {form.glyph}"><title>{form.char} · GlyphWiki {form.glyph}</title><path d={form.d} fill="currentColor" /></svg>
                 {:else}
                   {@render char(form.char)}
                 {/if}

@@ -39,7 +39,7 @@ const zipped = name => JSON.parse(gunzipSync(readFileSync(join(IDS_DATA, name)))
 const glyphOf = radical => String.fromCodePoint(0x2EFF + radical).normalize('NFKC')
 const numberOf = new Map(Array.from({ length: 214 }, (_, i) => [glyphOf(i + 1), i + 1]))
 
-/** @typedef {{ char: string, d?: string, simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
+/** @typedef {{ char: string, glyph?: string, d?: string, simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
 /** @type {Map<number, Map<string, Form>>} */
 const table = new Map()
 /** @param {number} radical @param {string} key @param {string} char @param {string} source */
@@ -85,6 +85,7 @@ for (const [radical, id, char] of DRAWN) {
     // GlyphWiki draws in a 200-unit square, the site in 1000.
     const form = add(radical, glyph, char, `ucv:${id}`)
     form.sources.unshift(...named.filter(source => !form.sources.includes(source)))
+    form.glyph = glyph
     form.d = outlines[glyph].replace(/-?[\d.]+/g, (/** @type {string} */ n) => String(Math.round(Number(n) * 5)))
   }
 }
