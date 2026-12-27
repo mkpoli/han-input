@@ -26,6 +26,7 @@
   const other = lists.find(({ id }) => id === 'cn-1932-other')
   const toned = lists.find(({ id }) => id === 'cn-7th')
   const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) }))
+  const LANDS = /** @type {const} */ (['jp', 'cn'])
   const TONES = /** @type {const} */ (['departing', 'level-or-rising'])
 
   const zh = $derived(i18n.locale === 'en' || i18n.locale === 'ko' ? 'en' : 'zh')
@@ -96,7 +97,7 @@
 
   <div id="units-panel" class="panel" role="tabpanel" aria-labelledby={`units-tab-${view}`}>
     {#if view === 'proposer'}
-      {#each /** @type {const} */ (['jp', 'cn']) as land (land)}
+      {#each LANDS as land (land)}
         <h2 class="land">{t(`units.land.${land}`)}</h2>
         {#each dataset.proposers.filter(proposer => proposer.land === land) as proposer (proposer.id)}
           <section>
