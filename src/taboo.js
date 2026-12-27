@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
@@ -107,7 +107,7 @@ export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
-  { id: 'japan', dynasties: ['japan-edo', 'japan-meiji'] },
+  { id: 'japan', dynasties: ['japan', 'japan-tokugawa'] },
   { id: 'ryukyu', dynasties: ['ryukyu-sho2'] },
 ])
 
@@ -132,8 +132,8 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'vietnam-mac',
   'vietnam-nguyen',
   'vietnam-new-nguyen',
-  'japan-edo',
-  'japan-meiji',
+  'japan',
+  'japan-tokugawa',
   'ryukyu-sho2',
 ])
 
@@ -141,7 +141,14 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
  * Groups set apart inside another, each with the one it belongs to. The larger group also shows and counts them.
  * @type {Partial<Record<TabooDynasty, TabooDynasty>>}
  */
-export const TABOO_DYNASTY_PARENTS = { 'vietnam-le-trinh': 'vietnam-le' }
+export const TABOO_DYNASTY_PARENTS = { 'vietnam-le-trinh': 'vietnam-le', 'japan-tokugawa': 'japan' }
+
+/**
+ * The period of a saved page edit. Edits made while Edo and Meiji stood apart keep those names in the history.
+ * @param {string} dynasty
+ * @returns {TabooDynasty}
+ */
+export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (/^japan-(edo|meiji)$/.test(dynasty) ? 'japan' : dynasty)
 
 /**
  * Rulers in order of succession, honoured ancestors first and heirs under their fathers, each by the opening of the
@@ -163,8 +170,7 @@ const SUCCESSION = {
   'vietnam-le-trinh': ['鄭檢', '鄭松', '鄭根', '鄭柄', '鄭楹'],
   'vietnam-mac': ['莫福源', '阮秉謙'],
   'vietnam-nguyen': ['阮世宗', '阮睿宗', '阮興祖', '阮世祖', '阮聖祖母', '阮聖祖', '阮憲祖', '阮紹治帝母', '阮翼宗母', '阮翼宗', '育德帝', '阮簡宗', '成泰帝'],
-  'japan-edo': ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇'],
-  'japan-meiji': ['仁孝天皇', '孝明天皇', '明治天皇'],
+  japan: ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇', '仁孝天皇', '孝明天皇', '明治天皇'],
 }
 
 /**
@@ -426,7 +432,7 @@ export function applyTabooRevision(orig, id, data) {
     ...(script ? { script } : {}),
     ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
     ...(data.rule === 'decomposition' && data.wording ? { wording: data.wording } : {}),
-    dynasty: data.dynasty,
+    dynasty: savedDynasty(data.dynasty),
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
     kind: data.rule,
