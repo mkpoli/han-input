@@ -576,7 +576,8 @@
           "at": "middle"
         }
       ],
-      "evidence": "secondary"
+      "evidence": "secondary",
+      "savedRev": 11
     },
     {
       "id": "tang-min",
@@ -825,7 +826,8 @@
       "omissionZh": "「朖」為「朗」之部件易位異體",
       "omissionEn": "朖 is a variant of 朗 with its components swapped",
       "sourceId": "moe-variants",
-      "citation": "教育部《異體字字典》A01847-008（2024）〔關鍵文獻〕《集韻・上聲・蕩韻》；研訂按語推斷「此形為避宋太祖始祖玄朗諱而省」。"
+      "citation": "教育部《異體字字典》A01847-008（2024）〔關鍵文獻〕《集韻・上聲・蕩韻》；研訂按語推斷「此形為避宋太祖始祖玄朗諱而省」。",
+      "savedRev": 5
     },
     {
       "id": "song-ting",
@@ -1416,7 +1418,8 @@
       "sourceId": "irg-n3010r",
       "omissionZh": "所缺兩筆據兩書所印字形",
       "omissionEn": "The two missing strokes are read from the forms printed in both books",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「讓」；書影取自《論衡校釋》現代排印本。張惟驤《歷代諱字譜》（自序1928）卷上葉39上「讓」：「宋英宗父濮安懿王名允讓，諱曰遜，又缺筆作〔⿰言㇯襄⿰丿乀〕」。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「讓」；書影取自《論衡校釋》現代排印本。張惟驤《歷代諱字譜》（自序1928）卷上葉39上「讓」：「宋英宗父濮安懿王名允讓，諱曰遜，又缺筆作〔⿰言㇯襄⿰丿乀〕」。",
+      "savedRev": 13
     },
     {
       "id": "song-xu",
@@ -2059,7 +2062,8 @@
       "omissionZh": "U+25A5A原收此缺筆形，今字形已改回⿰立玄",
       "omissionEn": "U+25A5A once had this shape; its glyph has since been corrected to ⿰立玄",
       "sourceId": "irg-n2787",
-      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：U+25A5A 原字形（G4K-28225，立 117.4）為缺筆形，建議改回正形〔⿰立玄〕。Unicode 18.0 字表已作正形（立 117.5，10畫），缺筆形〔⿰立𤣥〕無對應碼位。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。"
+      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：U+25A5A 原字形（G4K-28225，立 117.4）為缺筆形，建議改回正形〔⿰立玄〕。Unicode 18.0 字表已作正形（立 117.5，10畫），缺筆形〔⿰立𤣥〕無對應碼位。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。",
+      "savedRev": 16
     },
     {
       "id": "qing-ye",
@@ -3658,7 +3662,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》「假使有人手執利刀」句，「利」作⿰禾刀。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》「假使有人手執利刀」句，「利」作⿰禾刀。",
+      "savedRev": 8
     },
     {
       "id": "vietnam-le-li-luc",
@@ -4462,7 +4467,8 @@
       "omissionEn": "Contains 昭; the place of 日 is left blank",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167引《國朝鄉科錄》卷二葉36上：「黎名照」，「照」不書「日」旁；p. 168：「陳光照」同。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167引《國朝鄉科錄》卷二葉36上：「黎名照」，「照」不書「日」旁；p. 168：「陳光照」同。",
+      "savedRev": 18
     },
     {
       "id": "vietnam-nguyen-zhao4-sub",
@@ -6491,7 +6497,8 @@
       "avoids": "昚",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 233：《夢溪筆談》卷五「海州士人李慎言」、卷一一「廬州慎縣」，「慎」字並缺末兩筆。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 233：《夢溪筆談》卷五「海州士人李慎言」、卷一一「廬州慎縣」，「慎」字並缺末兩筆。",
+      "savedRev": 12
     },
     {
       "id": "song-zhen-two",
@@ -7072,7 +7079,8 @@
       "avoids": "俶",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「叔」：「唐代宗初名俶，書叔作𠦑」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
-      "witnessImg": "/taboo/zhang-1928-tang-shu.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-shu.webp",
+      "savedRev": 4
     },
     {
       "id": "tang-dan-liang",
@@ -11068,7 +11076,8 @@
       "dynasty": "taiping",
       "ruler": "清朝（惡諱）",
       "rulerEn": "The Qing dynasty (avoided out of hostility)",
-      "sourceId": "shi-wu-1993"
+      "sourceId": "shi-wu-1993",
+      "savedRev": 17
     },
     {
       "id": "taiping-shun-first",

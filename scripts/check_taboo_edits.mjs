@@ -1,26 +1,28 @@
 // Run with bun scripts/check_taboo_edits.mjs [origin] after changing data/taboo.json, and before a deploy.
 // A saved page edit of /taboo replaces its table entry, so a later correction in the table stays invisible.
+// Once the entry holds the content of an edit, put the number of that edit in its `savedRev`: the page then shows the entry.
 // Lists every saved edit with the fields that differ from the table. Reads only; exits 1 when any differ.
 import data from '../data/taboo.json' with { type: 'json' }
-import { applyTabooRevision, entryCategory } from '../src/taboo.js'
+import { applyTabooRevision, entryCategory, holdsSavedEdit } from '../src/taboo.js'
 
 /** @typedef {import('../src/taboo.js').TabooEntry} TabooEntry */
 /** @typedef {{ rev: number, id: string, action: string, data: import('../src/wiki.js').Taboo }} SavedEdit */
 /** @typedef {{ field: string, table: unknown, page: unknown }} Difference */
 
 /** @param {TabooEntry} entry @returns {Record<string, unknown>} */
-const shown = entry => ({ ...entry, category: entryCategory(entry) })
+const shown = ({ savedRev, ...entry }) => ({ ...entry, category: entryCategory(entry) })
 
 /**
  * @param {readonly TabooEntry[]} entries
  * @param {readonly SavedEdit[]} edits
- * @returns {{ rev: number, id: string, state: 'same' | 'differs' | 'removed' | 'page-only', differences: Difference[] }[]}
+ * @returns {{ rev: number, id: string, state: 'held' | 'same' | 'differs' | 'removed' | 'page-only', differences: Difference[] }[]}
  */
 export function compareSavedEdits(entries, edits) {
   const byId = new Map(entries.map(entry => [entry.id, entry]))
   return edits.map(({ rev, id: key, action, data: saved }) => {
     const id = key.replace(/^taboo-/, '')
     const entry = byId.get(id)
+    if (holdsSavedEdit(entry, rev)) return { rev, id, state: 'held', differences: [] }
     if (!entry) return { rev, id, state: action === 'remove' ? 'removed' : 'page-only', differences: [] }
     if (action === 'remove') return { rev, id, state: 'removed', differences: [{ field: 'entry', table: entry.char, page: undefined }] }
     const table = shown(entry)
