@@ -5,6 +5,42 @@
 
 const TIMEOUT = 10000
 
+/** @typedef {{ unicodeRange: string, load: () => Promise<unknown> }} Face */
+
+/** @param {string} range a CSS unicode-range @returns {[number, number][]} */
+export function parseRange(range) {
+  return range.split(',').map(part => {
+    const [from, to = from] = part.trim().replace(/^u\+/iu, '').split('-')
+    return [parseInt(from.replaceAll('?', '0'), 16), parseInt(to.replaceAll('?', 'F'), 16)]
+  })
+}
+
+/**
+ * The faces that draw these characters. Where several claim a character the last one draws it, while
+ * `document.fonts.load` would fetch them all: a small page font and the megabyte slice it overrides.
+ * @template {{ ranges: [number, number][] }} T
+ * @param {readonly T[]} faces in the order of the style sheets @param {Iterable<string>} chars @returns {Set<T>}
+ */
+export function facesFor(faces, chars) {
+  /** @type {Set<T>} */
+  const out = new Set()
+  for (const char of new Set(chars)) {
+    const code = char.codePointAt(0) ?? 0
+    const face = faces.findLast(({ ranges }) => ranges.some(([from, to]) => code >= from && code <= to))
+    if (face) out.add(face)
+  }
+  return out
+}
+
+/** @type {{ face: Face, ranges: [number, number][] }[] | null} */
+let extension = null
+function extensionFaces() {
+  if (extension?.length) return extension
+  extension = [...document.fonts].filter(face => face.family.replace(/["']/gu, '') === 'Han Ext')
+    .map(face => ({ face, ranges: parseRange(face.unicodeRange) }))
+  return extension
+}
+
 /**
  * Wait until the face that draws these characters has arrived. BMP characters are left to system
  * faces — the page's own BMP face is several megabytes — and a stalled face holds the page for no
@@ -20,7 +56,7 @@ export async function loadGlyphs(chars) {
   let timer
   try {
     await Promise.race([
-      document.fonts.load('1em "Han Ext"', text).catch(() => {}),
+      Promise.all([...facesFor(extensionFaces(), text)].map(({ face }) => face.load())).catch(() => {}),
       new Promise(resolve => { timer = setTimeout(resolve, TIMEOUT) }),
     ])
   } finally {
