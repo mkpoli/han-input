@@ -2522,6 +2522,30 @@
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 464：雍正十三年（1735）九月命臣工名字與御名相重者，「下一字改書俗體之『暦』即可」；Roy Wang《L2/26-216: Proposal to add the provisional kTabooVariant property to the Unihan database》（2026）以「暦」（U+66A6）為「曆」避弘曆之諱字。"
     },
     {
+      "id": "qing-li-day-stop",
+      "char": "曆",
+      "tabooForm": "歴",
+      "ids": "⿸𠩵止",
+      "witnessImg": "/taboo/wang-2009-li-stop.webp",
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆）",
+      "rulerEn": "Hongli (Qianlong Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "秝",
+          "to": "林"
+        },
+        {
+          "part": "日",
+          "to": "止"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 172引《歷代諱字譜》：「諱曆曰『歴』」，書明萬曆、永曆年號為「萬歴」「永歴」；又引《南省公餘錄》卷四：「《會典》中載……下一字中寫作『林』，下寫作『止』字。」"
+    },
+    {
       "id": "qing-li-stop",
       "char": "歷",
       "tabooForm": "歴",
@@ -2539,6 +2563,37 @@
       "evidence": "pending",
       "sourceId": "l2-26216",
       "citation": "Roy Wang《L2/26-216: Proposal to add the provisional kTabooVariant property to the Unihan database》（2026）以「歴」（U+6B74）為「歷」避弘曆之諱字，未舉書證。"
+    },
+    {
+      "id": "qing-li-stop-heart",
+      "char": "歷",
+      "tabooForm": "厯",
+      "ids": "⿸厂⿱林㇯心丶",
+      "dynasty": "qing",
+      "ruler": "清高宗弘曆（乾隆）",
+      "rulerEn": "Hongli (Qianlong Emperor)",
+      "kind": "component-substitution",
+      "alsoKinds": [
+        "stroke-omission"
+      ],
+      "change": [
+        {
+          "part": "秝",
+          "to": "林"
+        },
+        {
+          "part": "止",
+          "to": "心"
+        },
+        {
+          "part": "心",
+          "lost": "丶",
+          "at": "first"
+        }
+      ],
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 172引《避諱錄》卷一〈本朝敬避字樣〉：曆「用『歷』字代；歷字中本從秝從止，今改從林從〔㇯心丶〕」，「心」缺左點。"
     },
     {
       "id": "qing-li-jade",
