@@ -50,7 +50,21 @@ describe('the Nom Na Tong scheme', () => {
   test('writes no code that Unicode 18 leaves unassigned', () => {
     // 5.21 moves this slot to U+2FB45.
     expect(pua.convert('\u{F0761}', 'nomnatong', names).text).toBe('\u{F0761}')
-    expect([...Object.values(scheme.mappings), ...Object.values(ids)].join('')).not.toMatch(/[\u{2FA20}-\u{2FBFF}]/u)
+    expect([...Object.values(scheme.mappings), ...Object.values(ids)].join('')).not.toMatch(/[\u{2FA20}-\u{2FFFF}]/u)
+  })
+  test('reads the codes 5.21 gives ahead of Unicode as the slots they stand for', () => {
+    const aliases = Object.entries(scheme.aliases ?? {})
+    expect(aliases).toHaveLength(20)
+    for (const [code, slot] of aliases) {
+      for (const id of ['nomnatong', 'all']) for (const writeIds of [false, true]) {
+        const result = pua.convert(code, id, names, { writeIds })
+        expect(result.converted).toBe(0)
+        expect(result.text).toBe(writeIds && ids[slot] ? ids[slot] : slot)
+      }
+    }
+    expect(pua.convert('\u{2FB45}', 'nomnatong', names)).toEqual({ text: '\u{F0761}', converted: 0, unmapped: 1, ambiguous: 0, conflicts: [] })
+    expect(pua.convert('\u{2FADC}', 'nomnatong', names, { writeIds: true }).text).toBe(ids['\u{F1F1F}'])
+    expect(pua.convert('\u{2FB45}', 'moe', names).text).toBe('\u{2FB45}')
   })
   test('lists described and derived slots in the table', () => {
     const rows = pua.table('nomnatong', names)

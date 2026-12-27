@@ -11,7 +11,7 @@
 # A slot none of them maps, whose outline in the font is the same as an encoded character's, is mapped to
 # that character and listed under `derived`.
 # Release 5.21 also places 20 slots at U+2FAB4–U+2FBFE, the components planned in IRG N2878R2. Unicode 18.0
-# does not assign those codes, so the slots keep their IDS or stay undescribed.
+# does not assign those codes, so `aliases` reads them as the slots and no slot is mapped to them.
 #   uv run scripts/import_pua_nomnatong.py
 import hashlib, html, json, os, re, subprocess, unicodedata, urllib.request
 from collections import defaultdict
@@ -25,7 +25,7 @@ REPO = 'https://github.com/nomfoundation/font'
 with open(os.path.join(ROOT, 'scripts', 'sources', 'nomnatong.json'), encoding='utf-8') as file:
     PINNED = json.load(file)
 
-PLANNED = {chr(point) for point in range(0x2FA20, 0x2FC00)}
+PLANNED = {chr(point) for point in range(0x2FA20, 0x30000)}
 ARITY = {**dict.fromkeys('⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽㇯', 2), **dict.fromkeys('⿲⿳', 3), **dict.fromkeys('⿾⿿〾', 1)}
 
 
@@ -161,6 +161,11 @@ def release_notes():
     return moves, ids, recent
 
 
+def aliases():
+    """The planned codes 5.21 gives to slots, each with its slot."""
+    return {int(new, 16): chr(int(old, 16)) for old, new in re.findall(r'U\+(F\w{4})\s+U\+(2F\w{3})\b', notes_text('NomNaTongNotes_5.21.pdf'))}
+
+
 def road_map():
     """The foundation's plan for the codes still in use: characters, reading-mark sequences, variants."""
     moves, variants = {}, {}
@@ -270,7 +275,7 @@ if __name__ == '__main__':
         return {chr(point): record[point] for point in sorted(record)}
 
     with open(os.path.join(ROOT, 'data', 'nomnatong-pua.json'), 'w', encoding='utf-8') as file:
-        json.dump({'source': source, 'mappings': ordered(mappings), 'derived': [chr(point) for point in sorted(derived)]}, file, ensure_ascii=False, indent=2)
+        json.dump({'source': source, 'mappings': ordered(mappings), 'derived': [chr(point) for point in sorted(derived)], 'aliases': ordered(aliases())}, file, ensure_ascii=False, indent=2)
         file.write('\n')
     with open(os.path.join(ROOT, 'data', 'nomnatong-pua-codes.json'), 'w', encoding='utf-8') as file:
         json.dump({'ids': ordered(ids)}, file, ensure_ascii=False, separators=(',', ':'))
