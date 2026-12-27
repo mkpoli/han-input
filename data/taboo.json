@@ -84,6 +84,18 @@
       "url": "https://encykorea.aks.ac.kr/Article/E0060499"
     },
     {
+      "id": "nikh-samguk-yusa",
+      "author": "國史編纂委員會",
+      "authorEn": "National Institute of Korean History",
+      "work": "三國遺事",
+      "workEn": "Samguk Yusa",
+      "edition": "韓國古代史料DB校註本",
+      "editionEn": "Annotated text in the Database of Ancient Korean Sources",
+      "pages": "〈紀異・古朝鮮〉註10",
+      "pagesEn": "'Old Joseon', note 10",
+      "url": "https://db.history.go.kr/ancient/level.do?levelId=sy_001r_0020_0020_0010"
+    },
+    {
       "id": "ngo-1997",
       "author": "吳德壽（Ngô Đức Thọ）",
       "authorEn": "Ngô Đức Thọ",
@@ -125,19 +137,20 @@
       "scan": true
     },
     {
-      "id": "sanjo-1848",
-      "dynasty": "日本・江戶",
-      "dynastyEn": "Japan, Edo",
-      "author": "三條實萬",
-      "authorEn": "Sanjō Sanetsumu",
-      "work": "三條實萬日記",
-      "workEn": "Diary of Sanjō Sanetsumu",
+      "id": "hayashi-2015",
+      "author": "林大樹",
+      "authorEn": "Hayashi Daiki",
+      "work": "近世後期の天皇避諱欠画令",
+      "workEn": "Orders on Stroke Omission for Imperial Names in the Late Early Modern Period",
       "workLang": "ja",
-      "year": "1848",
-      "pages": "嘉永元年八月二日條",
-      "pagesEn": "Kaei 1.8.2",
-      "note": "述光格天皇朝避諱欠畫令",
-      "noteEn": "Records the Kōkaku-era imperial stroke-omission order"
+      "edition": "《日本歴史》805號",
+      "editionEn": "Nihon Rekishi 805",
+      "year": "2015",
+      "pages": "pp. 34–49",
+      "pagesEn": "pp. 34–49",
+      "note": "所引《三條實萬日記》嘉永元年八月二日條記光格天皇朝欠畫之始",
+      "noteEn": "Cites the diary of Sanjō Sanetsumu, Kaei 1.8.2, on the start of the practice",
+      "url": "https://cir.nii.ac.jp/crid/1520572359121718272"
     },
     {
       "id": "dvsktt",
@@ -418,7 +431,7 @@
         }
       ],
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）凡例：「避司馬師之諱，『師』字缺筆寫作『帥』。」"
+      "citation": "王建《史諱辭典》（2011）凡例p. 8：「避司馬師之諱，『師』字缺筆寫作『帥』。」p. 173引《通志・氏族略六》：「師氏，避晉景帝諱，改爲帥氏。」"
     },
     {
       "id": "liu-song-zhun",
@@ -1496,7 +1509,7 @@
       ],
       "avoids": "桓",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）凡例：「避趙桓嫌名，『丸』缺筆寫作『九』。」"
+      "citation": "王建《史諱辭典》（2011）凡例p. 8：「避趙桓嫌名，『丸』缺筆寫作『九』。」p. 90引《夢溪筆談》卷七「日月之形如丸邪」胡道靜校：玉海堂本「丸」作「九」，宋避嫌名，凡「丸」缺點均作「九」。"
     },
     {
       "id": "song-gou",
@@ -1858,7 +1871,7 @@
         }
       ],
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）、卞仁海《漢字與避諱》（2015）p. 38。張惟驤《歷代諱字譜》（自序1928）卷上葉十二上亦載「缺末筆」之例。"
+      "citation": "王建《史諱辭典》（2011）凡例p. 8、卞仁海《漢字與避諱》（2015）p. 38。張惟驤《歷代諱字譜》（自序1928）卷上葉十二上亦載「缺末筆」之例。"
     },
     {
       "id": "qing-xuan-dot",
@@ -3034,10 +3047,10 @@
       "ruler": "高麗惠宗王武",
       "rulerEn": "Wang Mu (King Hyejong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "「洪武」作「洪虎」、「武班」作「虎班」、「武王」作「虎王」",
-      "omissionEn": "洪武 is written 洪虎, 武班 is written 虎班, and 武王 is written 虎王",
+      "omissionZh": "「洪武」作「洪虎」、「武帝」作「虎帝」、「武班」作「虎班」",
+      "omissionEn": "洪武 is written 洪虎, 武帝 is 虎帝, and 武班 is 虎班",
       "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避惠宗王武諱，改「洪武」為「洪虎」、塔碑「武班」為「虎班」。"
+      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避惠宗王武諱，改明太祖年號「洪武」為「洪虎」、「武帝」為「虎帝」；鳳巖寺靜眞大師圓悟塔碑「武班」作「虎班」。"
     },
     {
       "id": "goryeo-wu-omit",
@@ -3064,10 +3077,10 @@
       "ruler": "高麗定宗王堯",
       "rulerEn": "Wang Yo (King Jeongjong of Goryeo)",
       "kind": "substitution",
-      "omissionZh": "見《三國遺事》",
-      "omissionEn": "In Samguk Yusa",
-      "sourceId": "goryeo-aks",
-      "citation": "《韓國民族文化大百科事典》「避諱（피휘）」條（E0060499）：避定宗王堯諱，《三國遺事》等史籍改「堯」為「高」。"
+      "omissionZh": "見《三國遺事・古朝鮮》「與高同時」",
+      "omissionEn": "Found in the Old Joseon chapter of the Samguk Yusa, 與高同時",
+      "sourceId": "nikh-samguk-yusa",
+      "citation": "國史編纂委員會《三國遺事》校註（韓國古代史料DB）〈紀異・古朝鮮〉註10：原文作「高」，為「堯」之代字，避高麗定宗諱。"
     },
     {
       "id": "goryeo-zhi",
@@ -3466,11 +3479,11 @@
       "ruler": "桃園天皇（遐仁）",
       "rulerEn": "Emperor Momozono (Tohohito, 遐仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後公家文書",
-      "omissionEn": "Court documents from about 1785",
-      "evidence": "primary",
-      "sourceId": "sanjo-1848",
-      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）",
+      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
+      "evidence": "secondary",
+      "sourceId": "hayashi-2015",
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據《甘露寺篤長日記》「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
     },
     {
       "id": "japan-ying",
@@ -3480,11 +3493,11 @@
       "ruler": "後桃園天皇（英仁）",
       "rulerEn": "Emperor Go-Momozono (Hidehito, 英仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後公家文書",
-      "omissionEn": "Court documents from about 1785",
-      "evidence": "primary",
-      "sourceId": "sanjo-1848",
-      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）",
+      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
+      "evidence": "secondary",
+      "sourceId": "hayashi-2015",
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據《甘露寺篤長日記》「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
     },
     {
       "id": "japan-zhi",
@@ -3494,11 +3507,11 @@
       "ruler": "後櫻町上皇（智子）",
       "rulerEn": "Empress Go-Sakuramachi (Toshiko, 智子)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後公家文書",
-      "omissionEn": "Court documents from about 1785",
-      "evidence": "primary",
-      "sourceId": "sanjo-1848",
-      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始行「遐」「英」「智」「兼」四字避諱欠畫。"
+      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）",
+      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
+      "evidence": "secondary",
+      "sourceId": "hayashi-2015",
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據《甘露寺篤長日記》「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
     },
     {
       "id": "japan-jian",
@@ -3508,11 +3521,11 @@
       "ruler": "光格天皇（兼仁）",
       "rulerEn": "Emperor Kōkaku (Tomohito, 兼仁)",
       "kind": "stroke-omission",
-      "omissionZh": "天明五年（1785）前後公家文書",
-      "omissionEn": "Court documents from about 1785",
-      "evidence": "primary",
-      "sourceId": "sanjo-1848",
-      "citation": "三條實萬《三條實萬日記》嘉永元年（1848）八月二日條：記光格天皇朝天明五年（1785）前後始仿漢制行「遐」「英」「智」「兼」四字避諱欠畫。"
+      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）",
+      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
+      "evidence": "secondary",
+      "sourceId": "hayashi-2015",
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據《甘露寺篤長日記》「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
     },
     {
       "id": "japan-hui",
@@ -3532,10 +3545,10 @@
           "at": "last"
         }
       ],
-      "omissionZh": "明治元年布告第821號行於全國，明治五年廢止",
-      "omissionEn": "Ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
+      "omissionZh": "文政元年（1818）朝廷始缺畫；明治元年布告第821號行於全國，明治五年廢止",
+      "omissionEn": "Omitted at court from 1818, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。朝廷缺畫始年據林大樹〈近世後期の天皇避諱欠画令〉（2015）。"
     },
     {
       "id": "japan-tong",
@@ -5856,7 +5869,7 @@
       "omissionZh": "至德元載改郡縣名，如安定郡作保定、安化郡作順化",
       "omissionEn": "Place names were changed in 756, e.g. 安定郡 to 保定 and 安化郡 to 順化",
       "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷二第二十一〈惡意避諱例〉據《新唐書・地理志》：「唐肅宗惡安祿山，凡郡縣名有安字者多易之。」安定郡改保定，安化郡改順化，安靜縣改保靜，右至德元載改。"
+      "citation": "陳垣《史諱舉例》卷二第二十一〈惡意避諱例〉據《新唐書・地理志》：「唐肅宗惡安祿山，凡郡縣名有安字者多易之。」安定郡改保定，安化郡改順化，安靜縣改保靜，右至德元載改。王建《史諱辭典》（2011）p. 5「保城」「保定」條引陳氏同卷。"
     },
     {
       "id": "tang-ji",
