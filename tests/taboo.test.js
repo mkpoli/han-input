@@ -416,6 +416,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(countByDynasty(DATA.entries).get('vietnam-le')).toBe(all.length)
   })
 
+  test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
+    const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
+    expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual(['康保 德川家康', '吉助 德川綱吉', '吉切 德川綱吉', '斉 德川家齊'])
+    expect(DATA.entries.find(e => e.id === 'japan-qi')?.evidence).toBe('inferred')
+  })
+
   test('shows a saved edit from Edo or Meiji in the one group for Japan', () => {
     const data = /** @type {any} */ ({ char: '吉', tabooForm: '', dynasty: 'japan-edo', ruler: '德川吉宗', rule: 'stroke-omission', source: 'x' })
     expect(applyTabooRevision(undefined, 'x', data).dynasty).toBe('japan')
@@ -436,7 +442,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-le', query: '黎利' }).map(e => e.id)).toEqual(['vietnam-le-li', 'vietnam-le-li-nghi', 'vietnam-le-li-dao', 'vietnam-le-li-luc'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '尊' }).map(e => e.id)).toEqual(['vietnam-zong'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'vietnam-nguyen', query: '種' }).map(e => e.id)).toEqual(['vietnam-nguyen-zhong', 'vietnam-nguyen-nuan'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'japan' }).map(e => e.char)).toEqual(['遐', '英', '智', '兼', '惠', '統', '睦'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'japan' }).filter(e => e.dynasty === 'japan').map(e => e.char)).toEqual(['遐', '英', '智', '兼', '惠', '統', '睦'])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'japan', query: '明治天皇' }).map(e => e.id)).toEqual(['japan-mu'])
     expect(DATA.entries.find(e => e.id === 'japan-hui')?.witnessImg).toBe('/taboo/ndl-789216-hui.webp')
     expect(DATA.entries.find(e => e.id === 'japan-hui')?.ids).toBe('⿱叀㇯心丶')

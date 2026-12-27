@@ -455,6 +455,31 @@
       "noteEn": "127 forms, shared by a member of the chat on 27 December 2026, used with its maker's leave; each row cites its own source",
       "author": "製表人未署名",
       "authorEn": "Compiler not named"
+    },
+    {
+      "id": "kojiruien-seimei",
+      "dynasty": "日本・明治",
+      "dynastyEn": "Japan, Meiji",
+      "author": "神宮司廳",
+      "authorEn": "Jingū Shichō",
+      "work": "古事類苑・姓名部",
+      "workEn": "Koji Ruien, section on names",
+      "workLang": "ja",
+      "edition": "國際日本文化研究中心藏",
+      "editionEn": "International Research Center for Japanese Studies",
+      "year": "1900",
+      "pages": "姓名部九「名中」",
+      "pagesEn": "Seimei-bu 9",
+      "url": "https://ys.nichibun.ac.jp/kojiruien/iiif-viewer.html?manifest=https://iiif.nichibun.ac.jp/IIIF/manifest/KJZ/seim_1.json&canvas=761"
+    },
+    {
+      "id": "iwase-bunko-db",
+      "author": "西尾市岩瀬文庫",
+      "authorEn": "Iwase Bunko Library, Nishio",
+      "work": "古典籍書誌データベース",
+      "workEn": "Database of old books",
+      "workLang": "ja",
+      "url": "https://adeac.jp/iwasebunko/catalog/mp01056300"
     }
   ],
   "entries": [
@@ -4628,7 +4653,7 @@
       "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：書中「英」「兼」「統」字缺筆，「英」為後桃園天皇諱英仁。"
     },
     {
       "id": "japan-zhi",
@@ -4652,11 +4677,12 @@
       "ruler": "光格天皇（兼仁）",
       "rulerEn": "Emperor Kōkaku (Tomohito, 兼仁)",
       "kind": "stroke-omission",
-      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）",
-      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785",
+      "omissionZh": "光格天皇朝公家文書，推定始於天明五年（1785）；刊本《灞陵集》（1804）亦缺筆",
+      "omissionEn": "Court documents under Emperor Kōkaku, probably from 1785; also the 1804 print Haryōshū",
       "evidence": "secondary",
       "sourceId": "hayashi-2015",
-      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。"
+      "citation": "林大樹〈近世後期の天皇避諱欠画令〉（2015；收入《天皇近臣と近世の朝廷》2021年，pp. 335–337）：《三條實萬日記》嘉永元年（1848）八月二日條記光格天皇朝始以「遐」「英」「智」「兼」四字欠畫，未載起始年；林氏據甘露寺篤長日記中「兼」字自天明五年（1785）正月起欠畫，推定行於其時。此據維基百科日文版「避諱欠画令」條轉述。西尾市岩瀬文庫古典籍書誌データベース《灞陵集》（1804）備考：「「兼」字に欠画あり、光格天皇諱兼仁。」",
+      "savedRev": 21
     },
     {
       "id": "japan-hui",
@@ -4702,7 +4728,7 @@
       "omissionZh": "嘉永元年始缺畫；明治元年布告第821號行於全國，明治五年廢止",
       "omissionEn": "Omitted from 1848, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作⿰糹㇯充乚），並錄明治五年正月廿七日廢止令。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作⿰糹㇯充乚），並錄明治五年正月廿七日廢止令。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：「統」字「第１０画を欠く」，避孝明天皇諱統仁。"
     },
     {
       "id": "japan-mu",
@@ -4726,6 +4752,63 @@
       "omissionEn": "Ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
       "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（睦作⿰目⿳土儿十），並錄明治五年正月廿七日廢止令。"
+    },
+    {
+      "id": "japan-tokugawa-kang",
+      "char": "康",
+      "tabooForm": "保",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家康",
+      "rulerEn": "Tokugawa Ieyasu",
+      "kind": "substitution",
+      "omissionZh": "醫家「兼康」改寫「金保」，讀音「かねやす」不變",
+      "omissionEn": "The physicians’ name 兼康 (Kaneyasu) was written 金保 with the same reading",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 761引《雍州府志》六：「是號兼康（中略）近世避御諱稱金保」，「御諱」下注「德川家康」。"
+    },
+    {
+      "id": "japan-tokugawa-ji-zhu",
+      "char": "吉",
+      "tabooForm": "助",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川綱吉",
+      "rulerEn": "Tokugawa Tsunayoshi",
+      "kind": "substitution",
+      "omissionZh": "伊藤仁齋初名「元吉」，改「元助」",
+      "omissionEn": "Itō Jinsai changed his name from 元吉 to 元助",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 761引《人見雜記》：「伊藤元助初は元吉と字せしが、常憲廟の世になり、御名の字を避けて、助にはなりしよし」，「常憲廟」下注「德川綱吉」。"
+    },
+    {
+      "id": "japan-tokugawa-ji-qie",
+      "char": "吉",
+      "tabooForm": "切",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川綱吉",
+      "rulerEn": "Tokugawa Tsunayoshi",
+      "kind": "substitution",
+      "omissionZh": "「吉利死丹」（きりしたん）改寫「切支丹」",
+      "omissionEn": "吉利死丹 (Kirishitan, Christians) was written 切支丹",
+      "evidence": "secondary",
+      "sourceId": "kojiruien-seimei",
+      "citation": "《古事類苑》姓名部九「名中」（1900）pp. 761–762引《海錄》一：「吉利死丹の宗、如此の處、切支丹と書改之、常憲院殿御諱之字を憚て改之」，「常憲院殿」下注「德川綱吉」。"
+    },
+    {
+      "id": "japan-qi",
+      "char": "斉",
+      "tabooForm": "",
+      "dynasty": "japan-tokugawa",
+      "ruler": "德川家齊",
+      "rulerEn": "Tokugawa Ienari",
+      "kind": "stroke-omission",
+      "omissionZh": "《灞陵集》（1804）書中此字缺筆，書目未言缺哪一筆",
+      "omissionEn": "A stroke is missing in the 1804 print Haryōshū; the catalogue does not say which",
+      "evidence": "inferred",
+      "sourceId": "iwase-bunko-db",
+      "citation": "西尾市岩瀬文庫／古典籍書誌データベース《灞陵集》（飯高尚寛著、飯高正保編；函番号111-26，文化元年序）備考：「書中「斉」字に欠画あり、将軍徳川家斉か。」",
+      "savedRev": 20
     },
     {
       "id": "qing-ye-ri",
