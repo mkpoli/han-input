@@ -81,6 +81,8 @@ bunx wrangler@4.156.0 dev --local --infer-origin-from-routes=false --port 5356
 
 Open the same page in two browser profiles. Publishing in one should update the other. Local revisions live under `.wrangler/`. The Worker uses one SQLite Durable Object per topic with [hibernating WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/) and [rate limits](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) for reads and writes.
 
+Topics in `ACCOUNT_TOPICS` (`src/wiki.js`) take changes from signed-in people and the community bot only.
+
 Operators can set two optional JSON Worker variables. `WIKI_LOCKED` lists read-only topics, for example `["page:/dialects"]`. `WIKI_HIDDEN` maps topics to contribution IDs from the history response, for example `{"page:/hun":["hun-local-123"]}`. A hidden contribution stays in storage. The public API withholds its contents and prevents further edits or restoration.
 
 ### 訓讀 evidence

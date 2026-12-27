@@ -15,6 +15,7 @@ export function wikiError(error) {
     case 'wiki.invalid': return t('wiki.invalid')
     case 'wiki.conflict': return t('wiki.conflict')
     case 'wiki.locked': return t('wiki.locked')
+    case 'wiki.signIn': return t('wiki.signIn')
     case 'wiki.limited': return t('wiki.limited')
     case 'wiki.choose': return t('wiki.choose')
     default: return t('wiki.failed')
@@ -112,7 +113,7 @@ export class Room {
       if (Number.isSafeInteger(current?.rev) && current.id === change.id) this.apply(current)
       throw new Error('wiki.conflict')
     }
-    if (!result.ok) throw new Error(result.status === 403 ? 'wiki.locked' : result.status === 429 ? 'wiki.limited' : result.status === 400 ? 'wiki.invalid' : 'wiki.failed')
+    if (!result.ok) throw new Error(result.status === 401 ? 'wiki.signIn' : result.status === 403 ? 'wiki.locked' : result.status === 429 ? 'wiki.limited' : result.status === 400 ? 'wiki.invalid' : 'wiki.failed')
     const row = await result.json()
     this.apply(row)
   }

@@ -7,7 +7,7 @@ import { catalogue } from '../app/lib/hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
-import { dialectKey, hierarchyId, mergeId, radicalId } from '../src/wiki.js'
+import { ACCOUNT_TOPICS, dialectKey, hierarchyId, mergeId, radicalId } from '../src/wiki.js'
 import { TABOO_CATEGORIES, TABOO_DYNASTIES, TABOO_EVIDENCE_TIERS, TABOO_KINDS, TABOO_SCRIPTS, cleanTabooChange, isTabooGlyph } from '../src/taboo.js'
 import { MUSIC_SUBSYSTEMS } from '../src/music.js'
 import { isHan } from '../src/fold.js'
@@ -97,6 +97,7 @@ export async function wikiRequest(request, env) {
   }
   /** @param {Response} response */
   const finish = response => clearLegacy ? withSetCookies(response, [expiredLegacyCookie(url)]) : response
+  if (!person && ACCOUNT_TOPICS.has(topic)) return new Response(null, { status: 401, headers })
   const locked = env.WIKI_LOCKED
   if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return finish(new Response(null, { status: 403 }))
   const type = request.headers.get('content-type') ?? ''

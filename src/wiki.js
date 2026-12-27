@@ -2,6 +2,9 @@ import { isHan } from './fold.js'
 
 export const pdfLimit = 2 * 1024 * 1024
 
+/** Topics that take changes from signed-in people and the community bot only. Reading stays open to all. */
+export const ACCOUNT_TOPICS = new Set(['page:/music'])
+
 /**
  * @typedef {{kind:'post', field:string, text:string, source:string, original?:string}} Post
  * @typedef {{kind:'dialect', key:string, sets:string[], readings:[string,string][], def:string, note:string, source:string}} Usage

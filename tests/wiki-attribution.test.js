@@ -3,6 +3,7 @@ import { Database } from 'bun:sqlite'
 import { d1 } from './d1.js'
 import { Wiki, schema, wikiRequest } from '../worker/wiki.js'
 import { claimLegacy, session as sessionRoute } from '../worker/auth.js'
+import { ACCOUNT_TOPICS } from '../src/wiki.js'
 import { accountActor, actorClaimed, actorOf, claimActor } from '../worker/actors.js'
 
 const ORIGIN = 'https://han.mkpo.li'
@@ -174,6 +175,27 @@ describe('wiki account attribution', () => {
     expect(rev).not.toHaveProperty('author')
     expect(signedOut.headers.getSetCookie().some(line => line.startsWith('__Host-han=') && !line.startsWith('__Host-han=;'))).toBe(true)
     expect(await (await read()).json()).toMatchObject([{ actor: rev.actor }])
+  })
+
+  test('takes changes on the music page from signed-in people and the bot only', async () => {
+    const token = 't'.repeat(43)
+    const { db, env } = setup({ WIKI_BOT_TOKEN: token })
+    const session = await sessionFor(db, 'u1', '渚')
+    const address = `${ORIGIN}/api/wiki?topic=page:/music`
+    const send = (/** @type {Record<string,string>} */ extra, /** @type {string} */ action = 'publish') => {
+      const body = JSON.stringify({ id: 'post-' + crypto.randomUUID(), base: 0, action, data: sample })
+      return wikiRequest(new Request(address, { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json', 'content-length': String(body.length), ...extra }, body }), env)
+    }
+    expect([...ACCOUNT_TOPICS]).toEqual(['page:/music'])
+    expect((await send({})).status).toBe(401)
+    expect((await send({}, 'suggest')).status).toBe(401)
+    expect((await send({ cookie: '__Host-han=00000000-0000-4000-8000-000000000004' })).status).toBe(401)
+    expect((await send({ cookie: `__Host-han.session=${'b'.repeat(43)}` })).status).toBe(401)
+    expect(await (await wikiRequest(new Request(address), env)).json()).toEqual([])
+    const saved = await send({ cookie: session })
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toMatchObject({ author: '渚' })
+    expect((await send({ authorization: `Bearer ${token}` })).status).toBe(200)
   })
 
   test('does not silently store an unattributed signed-in edit when the actor cannot be claimed', async () => {
