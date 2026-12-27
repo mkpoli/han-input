@@ -1320,6 +1320,7 @@
   "units.quantity.light": "Light",
   "units.other": "Imperial units, nautical mile and monme",
   "units.page": "p. {page}",
+  "units.pages": "pp. {page}",
   "units.sign": "Sign",
   "units.unit": "Unit",
   "units.original": "Reading, original name",

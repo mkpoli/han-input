@@ -11,7 +11,7 @@
  *   unsure?: boolean, unclear?: boolean, deduced?: boolean }} UnitCell
  */
 /** @typedef {{ quantity: Quantity, page?: string, cells: UnitCell[] }} UnitRow */
-/** @typedef {{ id: string, title?: Label, when?: Label, mark?: string, compare?: boolean, variantNote?: Label, rows: UnitRow[] }} UnitList */
+/** @typedef {{ id: string, title?: Label, when?: Label, mark?: Label, compare?: boolean, variantNote?: Label, rows: UnitRow[] }} UnitList */
 /** @typedef {{ id: string, land: 'jp' | 'cn', by: Label, when: Label, source: string, parts: UnitList[] }} Proposer */
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
 /** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */

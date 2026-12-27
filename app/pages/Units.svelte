@@ -2,7 +2,7 @@
   import rawData from '../../data/units.json' with { type: 'json' }
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { open } from '../lib/route.svelte.js'
+  import { choose } from '../lib/ui.svelte.js'
   import { COMPARED, cellsOf, comparedRows, kanaRows, notesOf, signOf } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
@@ -49,7 +49,7 @@
 
 {#snippet drawn(/** @type {string} */ sign, /** @type {string} */ unit, /** @type {'ja' | 'zh-Hant'} */ lang, small = false)}
   {#if [...sign].length === 1}
-    <button type="button" class="sign" class:small {lang} aria-label={`${sign} ${unit}`} onclick={() => open(sign)}>{sign}</button>
+    <button type="button" class="sign" class:small {lang} aria-label={`${sign} ${unit}`} onclick={() => choose(sign)}>{sign}</button>
   {:else}
     <a class="sign drawn" class:small href={`https://ids.mkpo.li/${encodeURIComponent(sign)}`} target="_blank" rel="noopener noreferrer" title={sign} aria-label={`${sign} ${unit}`}>
       <RccGlyph ids={sign} path={drawings && (drawings[sign] ?? '')} size="sm" />
@@ -121,7 +121,7 @@
                 <dl>
                   {#each part.rows as row (row.quantity)}
                     <div class="row">
-                      <dt>{t(`units.quantity.${row.quantity}`)}{#if row.page}<small>{t('units.page', { page: row.page })}</small>{/if}</dt>
+                      <dt>{t(`units.quantity.${row.quantity}`)}{#if row.page}<small>{t(row.page.includes('–') ? 'units.pages' : 'units.page', { page: row.page })}</small>{/if}</dt>
                       <dd>
                         {#each row.cells as cell (cell.unit)}
                           <span class="cell">
@@ -151,12 +151,12 @@
           <h2>{t(`units.quantity.${quantity}`)}</h2>
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <div class="card scroll" tabindex="0" role="region" aria-label={t(`units.quantity.${quantity}`)}>
-            <table class="compare" class:wide={COMPARED[quantity].length > 7}>
+            <table class="compare" class:wide={COMPARED[quantity].length > 7} style:--columns={COMPARED[quantity].length}>
               <thead><tr><td></td>{#each COMPARED[quantity] as unit (unit)}<th scope="col">{unit}</th>{/each}</tr></thead>
               <tbody>
                 {#each rows as { proposer, part, columns } (part.id)}
                   <tr data-land={proposer.land}>
-                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(part.mark)}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
+                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(label(part.mark))}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
                     {#each columns as cell, index (index)}
                       <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
@@ -182,7 +182,7 @@
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
                     {#each found as entry, index (index)}
-                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none">—</span>{/if}</td>
+                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
@@ -203,8 +203,8 @@
                   <tr>
                     <th scope="row">{@render signs(cell, 'cn')}</th>
                     <td>{cell.unit}</td>
-                    <td lang="zh-Hant">{#if cell.readings?.[0]}{cell.readings[0]}{:else}<span class="none">—</span>{/if}</td>
-                    <td lang="zh-Hant">{#if cell.readings?.[1]}{cell.readings[1]}<small>{cell.name}</small>{:else}<span class="none">—</span>{/if}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[0]}{cell.readings[0]}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[1]}{cell.readings[1]}<small>{cell.name}</small>{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -212,7 +212,7 @@
           </div>
         </section>
       {/each}
-      {@render notes([metric, other].flatMap(part => part ? [{ part, cells: part.rows.flatMap(row => row.cells) }] : []).slice(0, 1))}
+      {#if metric}{@render notes([{ part: metric, cells: [metric, other].flatMap(part => part?.rows.flatMap(row => row.cells) ?? []) }])}{/if}
       <p class="source">{@render source('zihui')}</p>
       <section>
         <h3 lang={textLang}>{toned?.title && label(toned.title)}</h3>
@@ -276,6 +276,7 @@
   .signs { display: inline-flex; align-items: center; justify-content: center; }
   .signs .mark { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); cursor: help; }
   .sign { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 2rem; line-height: 1; cursor: pointer; text-decoration: none; }
+  .sign.drawn :global(.rcc-glyph) { color: inherit; }
   .sign.small { inline-size: 1.6rem; block-size: 1.6rem; font-size: 1.3rem; color: var(--ui-color-ink-muted); }
   .sign.drawn :global(svg) { inline-size: 1em; block-size: 1em; translate: 0 2px; }
   .sign:hover { color: var(--ui-color-accent); background: color-mix(in srgb, var(--ui-color-accent) 8%, transparent); }
@@ -284,10 +285,10 @@
   table { inline-size: 100%; border-collapse: separate; border-spacing: 0; }
   thead th, thead td { padding: 8px; background: var(--ui-color-canvas); font-size: var(--ui-text-xs); font-weight: 600; color: var(--ui-color-ink-muted); text-align: start; }
   tbody th, tbody td { padding: 6px 8px; border-block-start: 1px solid var(--ui-color-border); font-size: var(--ui-text-sm); font-weight: 400; text-align: start; }
-  .compare { table-layout: fixed; }
+  .compare { table-layout: fixed; min-inline-size: calc(11rem + var(--columns) * 4.3rem); }
   .compare thead td { inline-size: 11rem; }
   .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
-  .compare.wide { min-inline-size: 45rem; }
+  .compare.wide { min-inline-size: 45.5rem; }
   .compare.wide .sign { inline-size: 2.1rem; }
   .compare.wide .sign.small { inline-size: 1.1rem; font-size: 1.1rem; }
   .compare tbody th { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; background: var(--ui-color-surface); line-height: 1.35; }
@@ -296,7 +297,7 @@
   .readings { table-layout: fixed; }
   .readings :is(th, td):first-child { inline-size: 18%; }
   .readings :is(th, td):nth-child(2) { inline-size: 18%; }
-  .readings .signs { justify-content: start; }
+  .readings .signs { flex-wrap: wrap; justify-content: start; }
   .readings td small { margin-inline-start: 8px; }
   .none { color: var(--ui-color-ink-muted); }
   .source { font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-color-ink-muted); }
@@ -308,7 +309,8 @@
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     dt small { display: inline; margin-inline-start: 8px; }
     .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
-    .compare .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
+    .compare { min-inline-size: 0; }
+    .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
     .compare .signs { position: relative; flex-direction: column; }
     .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
     .compare thead td { inline-size: 6.25rem; }

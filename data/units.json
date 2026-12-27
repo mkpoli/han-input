@@ -63,7 +63,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 175,
+  "elsewhereCount": 176,
   "proposers": [
     {
       "id": "observatory",
@@ -429,7 +429,10 @@
             "zh": "假定（甲），「分」作十分之一",
             "en": "Trial A, 分 as one tenth"
           },
-          "mark": "甲",
+          "mark": {
+            "zh": "甲",
+            "en": "A"
+          },
           "compare": true,
           "rows": [
             {
@@ -470,7 +473,10 @@
             "zh": "假定（乙），「分」作百分之一",
             "en": "Trial B, 分 as one hundredth"
           },
-          "mark": "乙",
+          "mark": {
+            "zh": "乙",
+            "en": "B"
+          },
           "compare": true,
           "rows": [
             {
@@ -514,7 +520,10 @@
             "zh": "權度名稱問題之討論（1）",
             "en": "Discussion of unit names (1)"
           },
-          "mark": "1",
+          "mark": {
+            "zh": "1",
+            "en": "1"
+          },
           "compare": true,
           "rows": [
             {
@@ -576,7 +585,10 @@
             "zh": "同上（2），「分」作百分之一",
             "en": "Discussion (2), 分 as one hundredth"
           },
-          "mark": "2",
+          "mark": {
+            "zh": "2",
+            "en": "2"
+          },
           "compare": true,
           "rows": [
             {
@@ -638,7 +650,10 @@
             "zh": "同上（3），長度與容量同（2）",
             "en": "Discussion (3), length and capacity as in (2)"
           },
-          "mark": "3",
+          "mark": {
+            "zh": "3",
+            "en": "3"
+          },
           "compare": true,
           "rows": [
             {
@@ -700,7 +715,10 @@
             "zh": "同上（4），用市制名",
             "en": "Discussion (4), with market unit names"
           },
-          "mark": "4",
+          "mark": {
+            "zh": "4",
+            "en": "4"
+          },
           "compare": true,
           "rows": [
             {
@@ -762,7 +780,10 @@
             "zh": "第二原理，沿用市制名",
             "en": "Second principle, market unit names"
           },
-          "mark": "二",
+          "mark": {
+            "zh": "二",
+            "en": "second principle"
+          },
           "compare": true,
           "rows": [
             {
@@ -1212,7 +1233,10 @@
             "zh": "徐善祥，造字法",
             "en": "Xu Shanxiang, coined characters"
           },
-          "mark": "徐",
+          "mark": {
+            "zh": "徐",
+            "en": "Xu"
+          },
           "compare": true,
           "rows": [
             {
@@ -1262,7 +1286,10 @@
             "zh": "張貽惠，造字法",
             "en": "Zhang Yihui, coined characters"
           },
-          "mark": "張",
+          "mark": {
+            "zh": "張",
+            "en": "Zhang"
+          },
           "compare": true,
           "rows": [
             {
