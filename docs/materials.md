@@ -144,14 +144,16 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 | Book | Date | Page number given | Text consulted |
 | --- | --- | --- | --- |
-| 指南玉音解義, HM.2225 | printed 1761, 「皇朝景興二十二年歲次辛巳」 | image of the scan | [archive.org](https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia), public domain mark; the page links to the same images at [Việt Điển 858](https://viet-dien.com/read/858/1) |
-| 日用常談 | 1851, 「嗣德四年春月新錄」 | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
-| 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895–1896 | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
-| 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
+| 指南玉音解義, HM.2225 | 1761, 「皇朝景興二十二年次辛巳孟春穀日」 at the end of the preface; title page 「明鑑板」 | image of the scan | [archive.org](https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia), public domain mark; the page links to the same images at [Việt Điển 858](https://viet-dien.com/read/858/1) |
+| 日用常談 | 1851, 「嗣德四年春月新鐫」, 「同文齋藏板」; copy R.1726. The preface has the earlier date 「嗣德元年孟冬月吉日新刊」 (1848) | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
+| 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895 (vol. 1) and 1896 (vol. 2), Saigon, Imprimerie Rey, Curiol & Cie | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
+| 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」, 「文江多牛文山堂藏板」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
 
 **What is entered.** A word enters when its character was seen on the page image in 日用常談, 大南國音字彙 and 大南國語, and in the first and the last of them by at least one separate reading as well. 指南玉音解義 is added to a word on the same terms, and its place stays empty until then. Except for 大南國音字彙 the books print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
 
 **What the words mean.** The short meaning under a word comes from Wiktionary (CC BY-SA 4.0): in English from the Vietnamese entries of the English edition (read 2026-12-27); in Japanese, Chinese and Korean from the English edition's translation tables that list the Vietnamese word (wiktextract dump of 2026-11-04). For *chống*, *con* and *của* the Chinese is from the Chinese edition (dump of 2026-12-01). A language without a match shows the English: *chống* and *nằm* in Korean, *của* in Japanese and Korean, *đứa* in all but English. No edition explains *khản*. The quotation is the first sentence of the entry in 大南國音字彙, typed from the page image in its own spelling and compared with the Wikisource text (dump of 2026-12-02); where the two differ, the print decides. In *tiếng*, *dộng* is damaged and could be *động*. The entry *xây* opens with the sense "turn", so its line for *xây tường*, "build a wall", is quoted instead (p. 572).
+
+**Editions.** Each column is one edition, read in one copy, and says nothing about other printings of the same book (raised by NGWU YOH, Glyph Atlas chat, `#zh`, 2026-12-27). The imprints are read from the title pages.
 
 **The oldest book.** The copy HM.2225 prints the year 1761 in its preface. Other copies print only 「歲次辛巳」, and [Ngô Đức Thọ 2005](https://tapchithoidai.diendan.org/ThoiDai5/200505_NgoDucTho.pdf) dates that printing to 1401; earlier studies put it later. Its characters are read from the image alone, because the transcription at Việt Điển often has a later character than the block. In the headword 長□ for *dài*, the second character (木 beside 竹 above 匚) is not identified. For *người* the block seems to have 㝵, which no separate reading has confirmed, so that place is empty.
 

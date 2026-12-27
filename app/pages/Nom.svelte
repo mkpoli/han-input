@@ -45,7 +45,7 @@
       <thead role="rowgroup"><tr role="row">
         <th scope="col" role="columnheader">{t('etymons.word')}</th>
         {#each table.books as book (book.id)}
-          <th scope="col" role="columnheader"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span></th>
+          <th scope="col" role="columnheader"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span><span class="edition">{book.edition}</span></th>
         {/each}
       </tr></thead>
       <tbody role="rowgroup">
@@ -89,6 +89,15 @@
         {/each}
       </tbody>
     </table>
+    <section class="editions" aria-labelledby="nom-editions">
+      <h2 id="nom-editions" class="ui-label">{t('nom.editions')}</h2>
+      <dl>
+        {#each table.books as book (book.id)}
+          <dt><a lang="zh-Hant" href={scanUrl(book, { n: 1, vol: 1 })} target="_blank" rel="noopener noreferrer">{book.title}</a> <span class="year">{book.year}</span></dt>
+          <dd class="ui-hint">{#each book.imprint as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}</dd>
+        {/each}
+      </dl>
+    </section>
   {/if}
   <p class="ui-hint credits">
     <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
@@ -116,6 +125,10 @@
   @media(min-width:641px){.definition summary{display:none}}
   tbody th{font-weight:inherit;font-size:var(--ui-text-lg)}
   .book{display:none}
+  .edition{display:block;font-weight:inherit;font-size:var(--ui-text-xs)}
+  .editions{margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-sm)}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--ui-space-xs) var(--ui-space-lg);margin-block:var(--ui-space-sm) 0}
+  dd{margin:0;display:flex;flex-wrap:wrap;gap:0 var(--ui-space-md);font-size:inherit}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .drawn{display:block;inline-size:2.3rem;block-size:2.3rem}
@@ -130,6 +143,8 @@
     .definition{padding-block-start:0}
     summary{inline-size:fit-content;padding-block:var(--ui-space-sm);cursor:pointer}
     td:not(:has(*)){display:none}
+    dl{grid-template-columns:1fr}
+    dd{margin-block-end:var(--ui-space-sm)}
     .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   }
 </style>

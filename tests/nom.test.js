@@ -9,6 +9,12 @@ describe('the Nôm table', () => {
     const years = data.books.map(book => parseInt(book.year))
     expect(years).toEqual([...years].sort((a, b) => a - b))
   })
+  test('names the edition each book was read in', () => {
+    for (const book of data.books) {
+      expect(book.edition).toBeTruthy()
+      expect(book.imprint.length).toBeGreaterThan(1)
+    }
+  })
   test('gives one character, or the parts of one without a code, and a place for every book of every word, with 1761 where it was read', () => {
     for (const row of data.words) for (const book of data.books) {
       const use = row.uses[book.id]
