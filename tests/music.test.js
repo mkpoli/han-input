@@ -3,6 +3,8 @@ import rawData from '../data/music.json' with { type: 'json' }
 import glyphPaths from '../app/lib/music-glyphs.json' with { type: 'json' }
 import letters from '../data/music-jianzi.json' with { type: 'json' }
 import {
+  MUSIC_GROUPS,
+  systemsOf,
   MUSIC_SUBSYSTEMS,
   MUSIC_SYSTEMS,
   codePointHex,
@@ -193,5 +195,15 @@ describe('music notation dataset', () => {
 
     const byExtJ = filterMusicEntries(dataset.entries, { system: 'wuyin', query: 'U+32410' })
     expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
+  })
+
+  test('工尺譜, 工乂譜 and 俗字譜 stand under one class', () => {
+    expect(MUSIC_GROUPS).toEqual(['gongche-family', 'jianzi', 'wuyin', 'lulu', 'hogaku'])
+    expect(systemsOf('gongche-family')).toEqual(['gongche', 'nanguan', 'suzipu'])
+    expect(systemsOf('jianzi')).toEqual(['jianzi'])
+    const all = filterMusicEntries(dataset.entries, { system: 'gongche-family' })
+    const parts = ['gongche', 'nanguan', 'suzipu'].map(system => filterMusicEntries(dataset.entries, { system }).length)
+    expect(all.length).toBe(parts.reduce((sum, count) => sum + count, 0))
+    expect(new Set(all.map(entry => entry.system)).size).toBe(3)
   })
 })
