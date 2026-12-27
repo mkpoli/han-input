@@ -9,7 +9,7 @@ unencoded source row visible.
 
 Planes 2 and 3 go into 4096-code-point slices under one family, 'Han Ext'; Small Seal goes into 256-code-point
 slices, since its outlines are heavier, and LXGW Seal's Small Seal subset goes into one file under its own
-family, 'LXGW Seal'. The rest of Han stays in one file, used only where a system has no face for it. The CNS
+family, 'LXGW Seal'. The basic plane goes into slices under 'Jigmo', used only where a system has no face for it. The CNS
 plane-15 private-use glyphs go into 4096-code-point slices under 'CNS PUA'. Writes app/public/fonts,
 app/fonts.css and app/lib/lxgw-seal.js.
 Run after unzipping Jigmo-20250912.zip into cache/jigmo, fetching the two Noto TTFs into cache/noto,
@@ -26,7 +26,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--only", choices=("lxgw-seal", "sealie"), help="Only rebuild one face while regenerating CSS and metadata.")
+parser.add_argument("--only", choices=("basic", "lxgw-seal", "sealie"), help="Only rebuild one face while regenerating CSS and metadata.")
 args = parser.parse_args()
 rebuild_all = args.only is None
 
@@ -35,7 +35,7 @@ OUT = ROOT / "app/public/fonts"
 OUT.mkdir(parents=True, exist_ok=True)
 if rebuild_all:
     for old in OUT.glob("*.woff2"):
-        if old.name in {"IDSNumbered.woff2", "cns-composed.woff2", "cdp-composition.woff2"}:
+        if old.name in {"IDSNumbered.woff2", "cns-composed.woff2", "cdp-composition.woff2", "nom-marks.woff2"} or old.name.startswith("page-"):
             continue
         old.unlink()
 
@@ -82,10 +82,18 @@ for file in ("Jigmo2.ttf", "Jigmo3.ttf"):
             print(name, len(codes), (OUT / name).stat().st_size)
         faces.append((name, f"U+{block:x}000-{block:x}FFF"))
 
-if rebuild_all:
-    source = ROOT / "cache/jigmo/Jigmo.ttf"
-    cmap = TTFont(source, lazy=True).getBestCmap()
-    cut(source, [code for code in cmap if 0x2E80 <= code < 0x10000], "jigmo-bmp.woff2")
+# The basic plane: radicals, description characters and strokes in one small slice, the rest by 4096 code points.
+source = ROOT / "cache/jigmo/Jigmo.ttf"
+SIGNS = (*range(0x2E80, 0x3000), *range(0x31C0, 0x31F0))
+basic = sorted(code for code in TTFont(source, lazy=True).getBestCmap() if 0x2E80 <= code < 0x10000)
+basic_faces = []
+for key in ("signs", *sorted({code >> 12 for code in basic if code not in SIGNS})):
+    codes = [code for code in basic if (code in SIGNS if key == "signs" else code >> 12 == key and code not in SIGNS)]
+    name = f"jigmo-{key if key == 'signs' else f'{key:x}'}.woff2"
+    if rebuild_all or args.only == "basic":
+        cut(source, codes, name)
+        print(name, len(codes), (OUT / name).stat().st_size)
+    basic_faces.append((name, unicode_range(codes)))
 
 for family_file, name, codes in (("NotoSansNushu", "noto-nushu.woff2", "U+16FE1, U+1B170-1B2FF"), ("NotoSerifHentaigana", "noto-hentaigana.woff2", "U+1B000-1B16F")):
     if rebuild_all:
@@ -155,7 +163,7 @@ lines = [
     "   'CNS PUA' carries the unencoded CNS source rows, from TW-Sung-Plus (數位發展部, OGDL 1.0).",
     "   'CNS Composed' draws the rows han-compose can build from an IDS, in GenZui Sans. */",
     "@font-face { font-family: 'CNS Composed'; src: url('/fonts/cns-composed.woff2') format('woff2'); font-display: swap; unicode-range: U+324D6, U+FFB0E-FFB0F; }",
-    "@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-bmp.woff2') format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF; }",
+    *(f"@font-face {{ font-family: 'Jigmo'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}" for name, codes in basic_faces),
     f"@font-face {{ font-family: 'LXGW Seal'; src: url('/fonts/lxgw-seal.woff2') format('woff2'); font-display: swap; unicode-range: {lxgw_range}; }}",
 ]
 for name, codes in faces:
@@ -164,6 +172,10 @@ for name, codes in faces:
     lines.append(f"@font-face {{ font-family: 'Han Ext'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes};{size} }}")
 for name, codes in cns_faces:
     lines.append(f"@font-face {{ font-family: 'CNS PUA'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}")
+lines += [
+    "/* Characters with the Nôm reading marks U+16FF0 and U+16FF1, cut from Nom Na Tong (MIT). */",
+    "@font-face { font-family: 'Nom Marks'; src: url('/fonts/nom-marks.woff2') format('woff2'); font-display: swap; }",
+]
 (ROOT / "app/fonts.css").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 lxgw_chars = "".join(chr(code) for code in lxgw_codes)
