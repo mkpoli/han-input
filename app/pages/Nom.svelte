@@ -95,6 +95,10 @@
         {#each table.books as book (book.id)}
           <dt><a lang="zh-Hant" href={scanUrl(book, { n: 1, vol: 1 })} target="_blank" rel="noopener noreferrer">{book.title}</a> <span class="year">{book.year}</span></dt>
           <dd class="ui-hint">{#each book.imprint as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}</dd>
+          {#each book.unread ?? [] as other (other.copy.join())}
+            <dd class="ui-hint unread"><span>{t('nom.unread')}</span>{#each other.copy as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}
+              <a href={other.url} target="_blank" rel="noopener noreferrer">{other.source}</a></dd>
+          {/each}
         {/each}
       </dl>
     </section>
@@ -128,6 +132,7 @@
   .edition{display:block;font-weight:inherit;font-size:var(--ui-text-xs)}
   .editions{margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-sm)}
   dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--ui-space-xs) var(--ui-space-lg);margin-block:var(--ui-space-sm) 0}
+  .unread{grid-column:2}
   dd{margin:0;display:flex;flex-wrap:wrap;gap:0 var(--ui-space-md);font-size:inherit}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
@@ -144,6 +149,7 @@
     summary{inline-size:fit-content;padding-block:var(--ui-space-sm);cursor:pointer}
     td:not(:has(*)){display:none}
     dl{grid-template-columns:1fr}
+    .unread{grid-column:1}
     dd{margin-block-end:var(--ui-space-sm)}
     .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   }

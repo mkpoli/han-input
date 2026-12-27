@@ -1,6 +1,6 @@
 {
 "books": [
-{"id": "chi-nam", "title": "指南玉音解義", "year": "1761", "edition": "明鑑板", "imprint": ["明鑑板", "皇朝景興二十二年次辛巳孟春穀日", "HM.2225"], "place": "image", "url": "https://viet-dien.com/read/858/{n}"},
+{"id": "chi-nam", "title": "指南玉音解義", "year": "1761", "edition": "明鑑板", "imprint": ["明鑑板", "皇朝景興二十二年次辛巳孟春穀日", "HM.2225"], "unread": [{"copy": ["年次辛巳孟春榖日", "AB.372"], "source": "Ngô Đức Thọ 2005", "url": "https://tapchithoidai.diendan.org/ThoiDai5/200505_NgoDucTho.pdf"}], "place": "image", "url": "https://viet-dien.com/read/858/{n}"},
 {"id": "nhat-dung", "title": "日用常談", "year": "1851", "edition": "同文齋", "imprint": ["同文齋藏板", "嗣德四年春月新鐫", "R.1726"], "place": "image", "url": "https://viet-dien.com/read/860/{n}"},
 {"id": "quoc-am", "title": "大南國音字彙", "year": "1895–1896", "edition": "Rey, Curiol", "imprint": ["Saigon: Imprimerie Rey, Curiol & Cie", "I 1895, II 1896"], "place": "page", "url": "https://vi.wikisource.org/wiki/Trang:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_{vol}.pdf/{n}"},
 {"id": "quoc-ngu", "title": "大南國語", "year": "1899", "edition": "文山堂", "imprint": ["文江多牛文山堂藏板", "成泰己亥年孟秋鐫"], "place": "image", "url": "https://viet-dien.com/read/859/{n}"}

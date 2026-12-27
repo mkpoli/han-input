@@ -1,8 +1,10 @@
 import { wordScore } from './etymons.js'
 
 /** @typedef {{ id: string, title: string, year: string, place: 'image' | 'page', url: string,
- *   edition: string, imprint: string[] }} NomBook
- * `edition` names the edition in short; `imprint` gives its printer or block-holder, its date as printed and the copy's shelfmark. */
+ *   edition: string, imprint: string[],
+ *   unread?: { copy: string[], source: string, url: string }[] }} NomBook
+ * `edition` names the edition in short; `imprint` gives its printer or block-holder, its date as printed and the copy's shelfmark;
+ * `unread` lists other editions a source describes, whose spellings are not in the table. */
 /** A character without a code has its parts in `ids` instead of `char`. */
 /** @typedef {{ char?: string, ids?: string, n: number, head?: string, vol?: number, page?: number,
  *   text?: string, textAt?: { n: number, page?: number } }} NomUse
