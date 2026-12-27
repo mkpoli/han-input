@@ -4,7 +4,7 @@
 // in the same entry. The World Loanword Database (WOLD) dates Vietnamese loans and names their
 // source. It lists no characters, so the few words it adds are matched by meaning, by hand.
 // 漢字音典 MCPDict supplies the Pinghua reading of each etymon of a Zhuang word, for comparison. Its table
-// is by LeiMaau, whose original grades each character by how common it is.
+// is by LeiMaau, whose original puts each row at one of five levels.
 //
 //   bun scripts/import_etymons.mjs --read <dir>   read raw-wiktextract-data.jsonl.gz in <dir> into cache/wikt-etymons.jsonl
 //   bun scripts/import_etymons.mjs                write data/etymons.json from the cached files
@@ -59,7 +59,7 @@ const db = new Database(join(CACHE, 'mcpdict/x/assets/databases/mcpdict.db'), { 
 for (const row of /** @type {{ chars: string, reading: string }[]} */ (db.query('select 字組 as chars, 讀音 as reading from langs where 語言 = ?').all('南寧亭子'))) {
   for (const char of row.chars.split(' ')) pinghua.set(char, [...pinghua.get(char) ?? [], row.reading])
 }
-/** Characters with a level 1 row, the common ones whose readings the author took from literature and checked. */
+/** Characters with a level 1 row, the most common grade. The author reviewed readings of common characters against literature. */
 const common = new Set(readFileSync(await fetchOnce(TINGZI, `tingzi-${TINGZI_COMMIT}.tsv`), 'utf8').trim().split('\n').slice(1)
   .map(line => line.trimEnd().split('\t')).filter(cells => cells.at(-1) === '1').map(cells => cells[1]))
 const { entries: rows, skipped } = buildEtymons({ entries, forms, borrowings, meanings, variants, pinghua, common })

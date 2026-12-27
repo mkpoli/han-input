@@ -128,7 +128,7 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 | [ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) | the characters of the 11 rows that rest on WOLD alone | MIT |
 | LeiMaau, 南寧亭子平話單字讀音表（總表）, in [南寧話單字和詞彙讀音快速查詢手冊](https://github.com/leimaau/Nanning-Dialect-Manual), 2019, commit `1be08c3e`; readings as given in 漢字音典 MCPDict 20261104 | the Pinghua reading beside the etymon of a Zhuang word, and its grade | MIT, Copyright (c) 2019 LeiMaau |
 
-LeiMaau took the readings of common characters from literature and checked them by ear, and partly derived those of rare characters from Middle Chinese (「常用字取自文獻並經過審音，生僻字依中古音並結合文獻與實際推導」). The table names no source for a single character, only a [list of literature](https://github.com/leimaau/bookCollection). A reading of a character outside level 1 of its five levels is therefore marked as possibly derived.
+LeiMaau took the readings of common characters from literature and reviewed them, and derived those of rare characters from Middle Chinese together with literature and actual usage (「常用字取自文獻並經過審音，生僻字依中古音並結合文獻與實際推導」). The table names no source for a single character, only a [list of literature](https://github.com/leimaau/bookCollection). As a precaution, a reading of a character outside level 1 of its five levels is marked as possibly derived; the levels themselves do not say which readings are.
 
 The works WOLD cites, such as Wang Li 1948, are given as it prints them and were not read here.
 
