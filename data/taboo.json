@@ -6490,7 +6490,7 @@
     {
       "id": "tang-shi-ye-omit",
       "char": "葉",
-      "tabooForm": "",
+      "tabooForm": "𰱒",
       "ids": "⿱艹⿱龷木",
       "witnessImg": "/taboo/dou-2013-tang-shi-ye-omit.webp",
       "dynasty": "tang",
@@ -6556,7 +6556,7 @@
     {
       "id": "tang-shi-xie-water-omit",
       "char": "渫",
-      "tabooForm": "",
+      "tabooForm": "𣷞",
       "ids": "⿰氵⿱龷木",
       "witnessImg": "/taboo/dou-2013-tang-shi-xie-water-omit.webp",
       "dynasty": "tang",
@@ -6600,7 +6600,7 @@
     {
       "id": "tang-shi-zha-flesh-omit",
       "char": "䐑",
-      "tabooForm": "",
+      "tabooForm": "𦜪",
       "ids": "⿰月⿱龷木",
       "witnessImg": "/taboo/dou-2013-tang-shi-zha-flesh-omit.webp",
       "dynasty": "tang",
