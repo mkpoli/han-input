@@ -37,6 +37,7 @@
  * @typedef {'last' | 'last2' | 'first' | 'middle' | 'inner' | 'lower'} TabooPlace
  *
  * `alsoKinds` holds further methods the source reports for the same character without giving their forms.
+ * `savedRev` is the last saved page edit whose content the entry already holds; edits up to it are not applied.
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -61,6 +62,7 @@
  *   omissionEn?: string,
  *   sourceId: string,
  *   citation: string,
+ *   savedRev?: number,
  * }} TabooEntry
  *
  * @typedef {{
@@ -429,6 +431,31 @@ export function applyTabooRevision(orig, id, data) {
     sourceId: orig?.sourceId ?? '',
     citation: data.source,
   }
+}
+
+/**
+ * Whether the dataset entry already holds a saved page edit.
+ * @param {TabooEntry | undefined} entry @param {number} rev
+ */
+export const holdsSavedEdit = (entry, rev) => rev <= (entry?.savedRev ?? 0)
+
+/**
+ * The entries shown on the page: the dataset with the current saved page edits applied.
+ * @param {readonly TabooEntry[]} entries
+ * @param {readonly Pick<import('./wiki.js').Revision, 'rev' | 'id' | 'action' | 'data'>[]} heads
+ * @returns {TabooEntry[]}
+ */
+export function withSavedEdits(entries, heads) {
+  const map = new Map(entries.map(entry => [entry.id, entry]))
+  for (const head of heads) {
+    if (!head.id.startsWith('taboo-') || head.action === 'suggest') continue
+    const id = head.id.slice(6)
+    const entry = map.get(id)
+    if (holdsSavedEdit(entry, head.rev)) continue
+    if (head.action === 'remove') map.delete(id)
+    else if (head.data.kind === 'taboo') map.set(id, applyTabooRevision(entry, id, head.data))
+  }
+  return [...map.values()]
 }
 
 /** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
