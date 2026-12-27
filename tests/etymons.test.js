@@ -47,11 +47,14 @@ describe('reading an etymology section', () => {
     const borrowings = 'Target_Form_ID,Source_word,Source_meaning,Source_certain,Source_languoid\n' + loans.map(([, etymon], at) => `v${at},${etymon},"a, b",yes,Chinese`).join('\n')
     /** @param {string} word @param {string} etymon @param {string[]} forms @param {string} gloss */
     const entry = (word, etymon, forms, gloss) => ({ lang: /** @type {const} */ ('vi'), word, text: `Non-Sino-Vietnamese reading of Chinese ${etymon}.`, forms, glosses: [gloss] })
-    const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']]]), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
+    const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']], ['鷂', ['jiu6']]]), common: new Set(['筆']), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
       entries: [...RIVALS.map(([word,, ours]) => entry(word, ours, ['𠀀'], 'x')),
         entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆', '辮'], 'to plait'),
-        entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] }] })
+        entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] },
+        { lang: 'za', word: 'yiuh', text: 'From Chinese 鷂 (MC yewH).', forms: ['鷂', '𪀕'], glosses: ['hawk'] }] })
     expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'] })
+    // A character outside level 1 of the table keeps its reading, marked.
+    expect(entries.find(row => row.word === 'yiuh')).toMatchObject({ etymon: '鷂', pinghua: ['jiu6'], rare: true })
     /** @param {string} word */
     const of = word => entries.filter(row => row.word === word).map(row => [row.etymon, row.chars.join(''), !!row.unsettled, !!row.wold])
     expect(of('ngói')).toEqual([['瓦', '𤬪', false, false]])
