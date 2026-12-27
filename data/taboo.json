@@ -2860,7 +2860,7 @@
     {
       "id": "qing-chun-omit",
       "char": "淳",
-      "tabooForm": "",
+      "tabooForm": "涥",
       "ids": "⿰氵⿳亠口了",
       "witnessImg": "/taboo/huang-2024-chun-liao.webp",
       "dynasty": "qing",
@@ -4650,7 +4650,7 @@
     {
       "id": "qing-zhen-loyal",
       "char": "貞",
-      "tabooForm": "",
+      "tabooForm": "𭾛",
       "ids": "㇯貞丶",
       "witnessImg": "/taboo/huang-2024-zhen-zhen.webp",
       "dynasty": "qing",
@@ -4852,7 +4852,7 @@
     {
       "id": "qing-ye-hua",
       "char": "燁",
-      "tabooForm": "",
+      "tabooForm": "𤒫",
       "ids": "⿰火⿱日𠌶",
       "witnessImg": "/taboo/huang-2024-ye-biao.webp",
       "dynasty": "qing",
@@ -6596,7 +6596,7 @@
     {
       "id": "jurchen-jin-yong",
       "char": "雍",
-      "tabooForm": "",
+      "tabooForm": "𬽜",
       "ids": "⿱亠⿰糸隹",
       "witnessImg": "/taboo/wang-2009-jurchen-jin-yong.webp",
       "dynasty": "jurchen-jin",
@@ -11031,7 +11031,7 @@
     {
       "id": "taiping-shun-middle",
       "char": "順",
-      "tabooForm": "",
+      "tabooForm": "𩑎",
       "ids": "⿰㇯川丨頁",
       "kind": "stroke-omission",
       "change": [
