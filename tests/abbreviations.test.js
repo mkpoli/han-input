@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
   abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences,
-  filterRows, parseIds, parseSpellings, regionsOf, writeIds,
+  filterRows, parseIds, parseSpellings, regionsOf, simplifiedOnly, writeIds,
 } from '../app/lib/abbreviations.js'
 
 // The row ids-input gives for BabelStone {49}, cut to the columns the reader uses.
@@ -87,11 +87,24 @@ describe('rows', () => {
     const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
     expect(ids('リ')).toEqual([2])
     expect(ids('{49}')).toEqual([2])
-    expect(ids('佥')).toEqual([1, 4])
+    expect(ids('佥')).toEqual([])
+    expect(ids('佥 category:simplified')).toEqual([1, 4])
     expect(ids('马 kind:whole')).toEqual([])
     expect(ids('kind:whole')).toEqual([3])
     expect(ids('region:none')).toEqual([3])
     expect(ids('region:日本')).toEqual([6])
+  })
+  test('simplified characters are a category of their own, off by default', () => {
+    const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
+    expect(ids('')).toEqual([2, 3, 6])
+    expect(ids('category:simplified')).toEqual([1, 4])
+    expect(ids('category:all')).toEqual([1, 2, 3, 4, 6])
+    expect(ids('region:cn')).toEqual([2])
+    expect(simplifiedOnly(['simplified-cn-2', '大陸'])).toBe(true)
+    expect(simplifiedOnly(['simplified-cn', 'abbreviation'])).toBe(false)
+    expect(simplifiedOnly(['simplified-cn', 'ryakuji'])).toBe(false)
+    expect(simplifiedOnly(['yakja'])).toBe(false)
+    expect(simplifiedOnly(['大陸'])).toBe(false)
   })
   test('the abbreviated parts and what one stands for', () => {
     const { parts, full } = correspondences(rows, spellings, '介')
@@ -103,8 +116,10 @@ describe('rows', () => {
 
 describe('query', () => {
   test('round trip', () => {
-    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', region: 'kr', kind: 'component' })
-    expect(abbreviationQuery({ part: 'リ', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
-    expect(abbreviationFilters('region:mars kind:x')).toEqual({ part: '', region: '', kind: 'all' })
+    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })
+    expect(abbreviationQuery({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
+    expect(abbreviationQuery(abbreviationFilters('リ category:simplified region:cn'))).toBe('リ category:simplified region:cn')
+    expect(abbreviationFilters('category:all').category).toBe('all')
+    expect(abbreviationFilters('category:x region:mars kind:x')).toEqual({ part: '', category: 'abbreviation', region: '', kind: 'all' })
   })
 })
