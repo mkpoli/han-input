@@ -56,7 +56,7 @@ export function placePitch(pitch) {
   const degree = pitch.normalize('NFD').match(/^([♯♭]?)([1-7])([\u0323\u0324\u0307\u0308]?)(?=$|[\s,])/)
   if (degree) {
     const step = (DEGREE_STEPS[Number(degree[2]) - 1] + ACCIDENTALS[degree[1]] + 12) % 12
-    return { scale: 'degree', places: [{ step, name: degree[1] + degree[2], octave: parts[0].octave ?? DOTS[degree[3]] ?? 0 }] }
+    return { scale: 'degree', places: [{ step, name: degree[1] + degree[2], octave: writtenOctave(pitch) ?? DOTS[degree[3]] ?? 0 }] }
   }
   return null
 }

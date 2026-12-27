@@ -15,6 +15,7 @@ describe('music signs by pitch', () => {
     expect(at('1̇ (high do)')).toEqual([[0, 1]])
     expect(at('♭7 (te) +2 oct')).toEqual([[10, 2]])
     expect(at('5̣ (low sol), staccato')).toEqual([[7, -1]])
+    expect(at('1 (do／re) +1 oct')).toEqual([[0, 1]])
   })
 
   test('reads the twelve 律, two of them where a sign stands for two', () => {
