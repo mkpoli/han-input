@@ -71,7 +71,7 @@ describe('music notation dataset', () => {
   })
 
   test('records the 23 Nanguan signs of Yang 2015 fig. 1 in pitch order', () => {
-    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' }).filter(e => e.sourceId === 'yang-2015')
     expect(signs.map(e => e.char ?? e.ids)).toEqual([
       '⿱艹工', '𦬩', '⿰乂𦬩', '⿰貝⿻日乚', '⿻日乚', '下', '⿰貝乂',
       '乂', '⿰方乂', '工', '六', '⿱罒六', '⿰貝士', '士', '一', '⿺毛一', '𪜧',
@@ -79,6 +79,17 @@ describe('music notation dataset', () => {
     ])
     expect(signs.find(e => e.char === '乂')?.pitch).toBe('1 (do)')
     expect(filterMusicEntries(dataset.entries, { system: 'gongche', query: '乂' })).toEqual([])
+  })
+
+  test('records the 38 signs of 吳世忠 with the pitches of his staff', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
+    expect(signs).toHaveLength(38)
+    expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(38)
+    const pitchOf = (/** @type {string} */ shape) => signs.find(e => e.ids === shape || e.char === shape)?.pitch
+    // The reverse of Yang 2015, where 士 is the middle and 思 the low note.
+    expect([pitchOf('士'), pitchOf('⿻日乚')]).toEqual(['5̣ (sol)', '5 (sol)'])
+    expect([pitchOf('⿺毛𪜧'), pitchOf('⿸〥𪜧'), pitchOf('⿸〤𪜧')]).toEqual(['♭7 (te)', '7 (ti)', '1̇ (do)'])
+    expect(signs.find(e => e.ids === '⿰亻⿻日乚')?.reading).toBe('極思')
   })
 
   test('records attested five-tone signs and Tianwenge Qinpu Ext-J ligatures', () => {

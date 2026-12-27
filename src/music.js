@@ -76,7 +76,7 @@ export const MUSIC_SYSTEM_ALIASES = {
 /** @type {Record<MusicSystem, readonly string[]>} */
 export const MUSIC_SUBSYSTEMS = {
   gongche: ['core', 'cantonese', 'beat', 'guqin', 'qinlu-yide', 'twelve-modes', 'kunkunshi'],
-  nanguan: ['low-register', 'mid-register', 'high-register'],
+  nanguan: ['low-register', 'mid-register', 'high-register', 'quanzhou'],
   jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],

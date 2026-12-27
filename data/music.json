@@ -43,6 +43,12 @@
       "url": "https://libap.nhu.edu.tw:8081/Ejournal/AR01001103.pdf"
     },
     {
+      "id": "wu-shizhong-nanyin",
+      "shortLabel": "吳世忠〈南音工尺譜〉",
+      "label": "吳世忠〈南音工尺譜及其直譯五線譜識讀概說〉，所屬樂譜集頁3–20，泉州南音網掃描本，出版年未詳。譜字與讀法見頁4，音高見頁5五線譜及頁15–16",
+      "url": "http://www.qznanyin.cn/nymqx/nymqxw3.pdf#page=2"
+    },
+    {
       "id": "kunkunshi",
       "shortLabel": "屋嘉比工工四",
       "label": "屋嘉比朝寄（18世紀）《屋嘉比工工四》・琉球三線工工四",
@@ -2616,6 +2622,557 @@
       "roleZh": "五空𪜧之高八度",
       "roleEn": "An octave above 五空𪜧",
       "sourceId": "yang-2015"
+    },
+    {
+      "id": "nq-gong-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "工"
+      ],
+      "ids": "⿱艹工",
+      "reading": "冇工",
+      "pitch": "2̣ (re)",
+      "roleZh": "「工」加「艹」頭，讀「冇」，低八度",
+      "roleEn": "工 under 艹, read 冇: an octave below 工",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𦬩",
+      "components": [
+        "艹",
+        "六"
+      ],
+      "ids": "⿱艹六",
+      "reading": "冇六",
+      "pitch": "3̣ (mi)",
+      "roleZh": "「六」加「艹」頭，讀「冇」，低八度",
+      "roleEn": "六 under 艹, read 冇: an octave below 六",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-wuliu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "〥",
+        "六"
+      ],
+      "ids": "⿱艹⿸〥六",
+      "reading": "冇五六",
+      "pitch": "3̣ (mi)",
+      "roleZh": "「艹」頭下左側有「〥」（蘇州碼子五）；見頁5，印跡略糊，讀法據音高推定",
+      "roleEn": "Under 艹, 〥 (the Suzhou numeral five) at the left; on page 5 only and slightly blurred, so the reading rests on the pitch",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-siliu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "〤",
+        "六"
+      ],
+      "ids": "⿱艹⿸〤六",
+      "reading": "冇四六",
+      "pitch": "4̣ (fa)",
+      "roleZh": "「艹」頭下左側加「〤」（蘇州碼子四），「四空六」低八度",
+      "roleEn": "Under 艹, 〤 (the Suzhou numeral four) at the left: an octave below 四空六",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-beishi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "倍",
+        "士"
+      ],
+      "ids": "⿰倍士",
+      "reading": "倍士",
+      "pitch": "♯4̣ (fi)",
+      "roleZh": "「士」加「倍」旁，低半音；頁5又列於高八度的「倍思」下",
+      "roleEn": "士 with 倍: a semitone lower; page 5 also lists it under 倍思, an octave above",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-beishi-shell",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "贝",
+        "士"
+      ],
+      "ids": "⿰贝士",
+      "reading": "貝士",
+      "pitch": "♯4̣ (fi)",
+      "roleZh": "「士」加「贝」旁，在母線上按出，與「倍士」同音",
+      "roleEn": "士 with 贝: played on the 母 string, the pitch of 倍士",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-shi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "士",
+      "reading": "思",
+      "pitch": "5̣ (sol)",
+      "roleZh": "此譜以「士」為低音、「思」為高音，與劉鴻溝一系相反",
+      "roleEn": "Here 士 is the low note and 思 the high one, the reverse of the usage in 劉鴻溝",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-xia",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "下",
+      "reading": "下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「一」之低八度",
+      "roleEn": "An octave below 一",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-xia-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "下"
+      ],
+      "ids": "⿰川下",
+      "reading": "三線下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「下」旁加「川」，三線上的「下」",
+      "roleEn": "下 with 川 at its side: 下 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-xia-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "下"
+      ],
+      "ids": "⿰母下",
+      "reading": "母線下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「下」旁加「母」，母線上的「下」",
+      "roleEn": "下 with 母 at its side: 下 on the 母 string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-shell",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "贝",
+        "乂"
+      ],
+      "ids": "⿰贝乂",
+      "reading": "貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「乂」加「贝」旁，低半音",
+      "roleEn": "乂 with 贝: a semitone lower",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-shell-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "贝",
+        "乂"
+      ],
+      "ids": "⿲川贝乂",
+      "reading": "三線貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「貝乂」旁加「川」，三線上的「貝乂」",
+      "roleEn": "貝乂 with 川 at its side: 貝乂 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "乂",
+      "reading": "乂",
+      "pitch": "1 (do)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "乂"
+      ],
+      "ids": "⿰川乂",
+      "reading": "三線乂",
+      "pitch": "1 (do)",
+      "roleZh": "「乂」旁加「川」，三線上的「乂」",
+      "roleEn": "乂 with 川 at its side: 乂 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "乂"
+      ],
+      "ids": "⿰母乂",
+      "reading": "母線乂",
+      "pitch": "1 (do)",
+      "roleZh": "「乂」旁加「母」，母線上的「乂」",
+      "roleEn": "乂 with 母 at its side: 乂 on the 母 string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-quan",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "全",
+        "乂"
+      ],
+      "ids": "⿰全乂",
+      "reading": "全乂",
+      "pitch": "♯1 (di)",
+      "roleZh": "「乂」加「全」旁，高半音",
+      "roleEn": "乂 with 全: a semitone higher",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "工",
+      "reading": "工",
+      "pitch": "2 (re)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "㒰",
+      "components": [
+        "入",
+        "工"
+      ],
+      "ids": "⿱入工",
+      "reading": "入工",
+      "pitch": "2 (re)",
+      "roleZh": "「工」頂上加「入」，與「工」同音異位",
+      "roleEn": "工 under 入: the pitch of 工 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "工"
+      ],
+      "ids": "⿰川工",
+      "reading": "三線工",
+      "pitch": "2 (re)",
+      "roleZh": "「工」旁加「川」，三線上的「工」",
+      "roleEn": "工 with 川 at its side: 工 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "六",
+      "reading": "六",
+      "pitch": "3 (mi)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-5",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〥",
+        "六"
+      ],
+      "ids": "⿸〥六",
+      "reading": "五空六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」左上加「〥」（蘇州碼子五）",
+      "roleEn": "六 with 〥, the Suzhou numeral five, at the upper left",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "六"
+      ],
+      "ids": "⿱入六",
+      "reading": "入六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」頂上加「入」，與「六」同音異位",
+      "roleEn": "六 under 入: the pitch of 六 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "六"
+      ],
+      "ids": "⿰川六",
+      "reading": "三線六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」旁加「川」，三線上的「六」",
+      "roleEn": "六 with 川 at its side: 六 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-4",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〤",
+        "六"
+      ],
+      "ids": "⿸〤六",
+      "reading": "四空六",
+      "pitch": "4 (fa)",
+      "roleZh": "「六」左上加「〤」（蘇州碼子四），高半音",
+      "roleEn": "六 with 〤, the Suzhou numeral four, at the upper left: a semitone higher",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si-bei",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "倍",
+        "⿻日乚"
+      ],
+      "ids": "⿰倍⿻日乚",
+      "reading": "倍思",
+      "pitch": "♯4 (fi)",
+      "roleZh": "「思」加「倍」旁，低半音",
+      "roleEn": "思 with 倍: a semitone lower",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "ids": "⿻日乚",
+      "reading": "思",
+      "pitch": "5 (sol)",
+      "roleZh": "「思」之簡筆；五個基本譜字之一",
+      "roleEn": "A short form of 思; one of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "⿻日乚"
+      ],
+      "ids": "⿱入⿻日乚",
+      "reading": "入思",
+      "pitch": "5 (sol)",
+      "roleZh": "「思」頂上加「入」，與「思」同音異位",
+      "roleEn": "思 under 入: the pitch of 思 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi1",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "一",
+      "reading": "一",
+      "pitch": "6 (la)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi1-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𠓛",
+      "components": [
+        "入",
+        "一"
+      ],
+      "ids": "⿱入一",
+      "reading": "入一",
+      "pitch": "6 (la)",
+      "roleZh": "「一」頂上加「入」，與「一」同音異位",
+      "roleEn": "一 under 入: the pitch of 一 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-mao",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "毛",
+        "𪜧"
+      ],
+      "ids": "⿺毛𪜧",
+      "reading": "毛𪜧",
+      "pitch": "♭7 (te)",
+      "roleZh": "「𪜧」在「毛」內，比「一」高半音",
+      "roleEn": "𪜧 inside 毛: a semitone above 一",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-5",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〥",
+        "𪜧"
+      ],
+      "ids": "⿸〥𪜧",
+      "reading": "五𪜧",
+      "pitch": "7 (ti)",
+      "roleZh": "「𪜧」左上加「〥」（蘇州碼子五）",
+      "roleEn": "𪜧 with 〥, the Suzhou numeral five, at the upper left",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "𪜧"
+      ],
+      "ids": "⿱入𪜧",
+      "reading": "入𪜧",
+      "pitch": "7 (ti)",
+      "roleZh": "「𪜧」頂上加「入」；見頁5，讀法據同組譜字推定",
+      "roleEn": "𪜧 under 入; on page 5 only, read after the other signs with 入",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-4",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〤",
+        "𪜧"
+      ],
+      "ids": "⿸〤𪜧",
+      "reading": "四𪜧",
+      "pitch": "1̇ (do)",
+      "roleZh": "「𪜧」左上加「〤」（蘇州碼子四），比「五𪜧」高半音",
+      "roleEn": "𪜧 with 〤, the Suzhou numeral four, at the upper left: a semitone above 五𪜧",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "仜",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "ids": "⿰亻工",
+      "reading": "高工",
+      "pitch": "2̇ (re)",
+      "roleZh": "「工」加「亻」旁，高八度",
+      "roleEn": "工 with 亻: an octave above 工",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𠆾",
+      "components": [
+        "亻",
+        "六"
+      ],
+      "ids": "⿰亻六",
+      "reading": "極六",
+      "pitch": "3̇ (mi)",
+      "roleZh": "「六」加「亻」旁，高八度",
+      "roleEn": "六 with 亻: an octave above 六",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "亻",
+        "⿻日乚"
+      ],
+      "ids": "⿰亻⿻日乚",
+      "reading": "極思",
+      "pitch": "5̇ (sol)",
+      "roleZh": "「思」加「亻」旁，高八度",
+      "roleEn": "思 with 亻: an octave above 思",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi1-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𫢅",
+      "components": [
+        "亻",
+        "一"
+      ],
+      "ids": "⿰亻一",
+      "reading": "極一",
+      "pitch": "6̇ (la)",
+      "roleZh": "「一」加「亻」旁，高八度",
+      "roleEn": "一 with 亻: an octave above 一",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "彳",
+        "乂"
+      ],
+      "ids": "⿰彳乂",
+      "reading": "極𪜧",
+      "pitch": "7̇ (ti)",
+      "roleZh": "「乂」加「彳」旁，「五𪜧」之高八度",
+      "roleEn": "乂 with 彳: an octave above 五𪜧",
+      "sourceId": "wu-shizhong-nanyin"
     },
 
     {
