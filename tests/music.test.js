@@ -36,6 +36,7 @@ describe('music notation dataset', () => {
       ).toBe(true)
       expect(sources.has(entry.sourceId), `unknown source ${entry.sourceId}`).toBe(true)
       expect(Boolean(entry.char || entry.ids), `missing char and ids on ${entry.id}`).toBe(true)
+      for (const part of entry.components ?? []) expect([...part], `component of ${entry.id} opens no card`).toHaveLength(1)
       for (const ref of entry.refs ?? []) expect(sources.has(ref), `unknown source ${ref}`).toBe(true)
       expect(entry.pitch.length).toBeGreaterThan(0)
       expect(Boolean(entry.roleZh), `one-sided description on ${entry.id}`).toBe(Boolean(entry.roleEn))
