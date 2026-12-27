@@ -67,6 +67,7 @@
     </table>
   {/if}
   <p class="ui-hint credits">
+    <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
     <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
     <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0)
   </p>
@@ -90,9 +91,10 @@
   @media(max-width:640px){
     table,tbody{display:block}
     thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
-    tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));column-gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
+    tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
     tbody :is(th,td){padding:0}
     tbody th{grid-column:1/-1}
+    td:not(:has(*)){display:none}
     .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   }
 </style>

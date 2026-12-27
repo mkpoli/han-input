@@ -1,19 +1,20 @@
 {
 "books": [
+{"id": "chi-nam", "title": "指南玉音解義", "year": "1761", "place": "image", "url": "https://viet-dien.com/read/858/{n}"},
 {"id": "nhat-dung", "title": "日用常談", "year": "1851", "place": "image", "url": "https://viet-dien.com/read/860/{n}"},
 {"id": "quoc-am", "title": "大南國音字彙", "year": "1895–1896", "place": "page", "url": "https://vi.wikisource.org/wiki/Trang:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_{vol}.pdf/{n}"},
 {"id": "quoc-ngu", "title": "大南國語", "year": "1899", "place": "image", "url": "https://viet-dien.com/read/859/{n}"}
 ],
 "words": [
-{"word": "ăn", "uses": {"nhat-dung": {"char": "咹", "head": "菹", "n": 27}, "quoc-am": {"char": "咹", "vol": 1, "n": 22, "page": 9}, "quoc-ngu": {"char": "咹", "head": "菹", "n": 64}}},
-{"word": "ba", "uses": {"nhat-dung": {"char": "𠀧", "head": "三垣", "n": 4}, "quoc-am": {"char": "𠀧", "vol": 1, "n": 30, "page": 17}, "quoc-ngu": {"char": "𠀧", "head": "三垣", "n": 12}}},
-{"word": "bốn", "uses": {"nhat-dung": {"char": "𦊚", "head": "四配", "n": 13}, "quoc-am": {"char": "𦊚", "vol": 1, "n": 83, "page": 70}, "quoc-ngu": {"char": "𦊚", "head": "四書", "n": 97}}},
+{"word": "ăn", "uses": {"chi-nam": {"char": "咹", "head": "饕餮", "n": 23}, "nhat-dung": {"char": "咹", "head": "菹", "n": 27}, "quoc-am": {"char": "咹", "vol": 1, "n": 22, "page": 9}, "quoc-ngu": {"char": "咹", "head": "菹", "n": 64}}},
+{"word": "ba", "uses": {"chi-nam": {"char": "巴", "head": "小兒", "n": 21}, "nhat-dung": {"char": "𠀧", "head": "三垣", "n": 4}, "quoc-am": {"char": "𠀧", "vol": 1, "n": 30, "page": 17}, "quoc-ngu": {"char": "𠀧", "head": "三垣", "n": 12}}},
+{"word": "bốn", "uses": {"chi-nam": {"char": "𦊚", "head": "方池", "n": 14}, "nhat-dung": {"char": "𦊚", "head": "四配", "n": 13}, "quoc-am": {"char": "𦊚", "vol": 1, "n": 83, "page": 70}, "quoc-ngu": {"char": "𦊚", "head": "四書", "n": 97}}},
 {"word": "bước", "uses": {"nhat-dung": {"char": "𨀈", "head": "步", "n": 24}, "quoc-am": {"char": "𨀈", "vol": 1, "n": 96, "page": 83}, "quoc-ngu": {"char": "𨀈", "head": "步", "n": 93}}},
-{"word": "cày", "uses": {"nhat-dung": {"char": "𦓿", "head": "耕", "n": 25}, "quoc-am": {"char": "掑", "vol": 1, "n": 104, "page": 91}, "quoc-ngu": {"char": "𦓿", "head": "闢耕", "n": 55}}},
+{"word": "cày", "uses": {"chi-nam": {"char": "𦓿", "head": "田夫", "n": 67}, "nhat-dung": {"char": "𦓿", "head": "耕", "n": 25}, "quoc-am": {"char": "掑", "vol": 1, "n": 104, "page": 91}, "quoc-ngu": {"char": "𦓿", "head": "闢耕", "n": 55}}},
 {"word": "cháy", "uses": {"nhat-dung": {"char": "𤈜", "head": "焦", "n": 30}, "quoc-am": {"char": "𤈜", "vol": 1, "n": 129, "page": 116}, "quoc-ngu": {"char": "𤈜", "head": "焦飯", "n": 60}}},
 {"word": "chống", "uses": {"nhat-dung": {"char": "𢶢", "head": "拄杖", "n": 33}, "quoc-am": {"char": "𢶢", "vol": 1, "n": 169, "page": 156}, "quoc-ngu": {"char": "𢶢", "head": "拄杖", "n": 77}}},
-{"word": "con", "uses": {"nhat-dung": {"char": "𡥵", "head": "瞳", "n": 18}, "quoc-am": {"char": "昆", "vol": 1, "n": 198, "page": 185}, "quoc-ngu": {"char": "𡥵", "head": "瞳", "n": 38}}},
-{"word": "dài", "uses": {"nhat-dung": {"char": "𨱽", "head": "袍", "n": 32}, "quoc-am": {"char": "𨱽", "vol": 1, "n": 229, "page": 216}, "quoc-ngu": {"char": "𨱽", "head": "修眉", "n": 38}}},
+{"word": "con", "uses": {"chi-nam": {"char": "昆", "head": "小兒", "n": 21}, "nhat-dung": {"char": "𡥵", "head": "瞳", "n": 18}, "quoc-am": {"char": "昆", "vol": 1, "n": 198, "page": 185}, "quoc-ngu": {"char": "𡥵", "head": "瞳", "n": 38}}},
+{"word": "dài", "uses": {"chi-nam": {"char": "曳", "head": "長□", "n": 67}, "nhat-dung": {"char": "𨱽", "head": "袍", "n": 32}, "quoc-am": {"char": "𨱽", "vol": 1, "n": 229, "page": 216}, "quoc-ngu": {"char": "𨱽", "head": "修眉", "n": 38}}},
 {"word": "đêm", "uses": {"nhat-dung": {"char": "𣈘", "head": "夜", "n": 4}, "quoc-am": {"char": "店", "vol": 1, "n": 300, "page": 287}, "quoc-ngu": {"char": "𣈘", "head": "鋪兵", "n": 112}}},
 {"word": "đi", "uses": {"nhat-dung": {"char": "𠫾", "head": "行", "n": 24}, "quoc-am": {"char": "𠫾", "vol": 1, "n": 304, "page": 291}, "quoc-ngu": {"char": "𠫾", "head": "行", "n": 93}}},
 {"word": "đứa", "uses": {"nhat-dung": {"char": "𠀲", "head": "孩兒", "n": 46}, "quoc-am": {"char": "丁", "vol": 1, "n": 342, "page": 329}, "quoc-ngu": {"char": "𠀲", "head": "孩兒", "n": 112}}},
@@ -26,11 +27,11 @@
 {"word": "mây", "uses": {"nhat-dung": {"char": "𩄲", "head": "雲", "n": 4}, "quoc-am": {"char": "𩄲", "vol": 2, "n": 14, "page": 9}, "quoc-ngu": {"char": "𩄲", "head": "雲", "n": 15}}},
 {"word": "nằm", "uses": {"nhat-dung": {"char": "𦣰", "head": "覆卧", "n": 23}, "quoc-am": {"char": "𦣰", "vol": 2, "n": 71, "page": 66}, "quoc-ngu": {"char": "𦣰", "head": "覆卧", "n": 48}}},
 {"word": "người", "uses": {"nhat-dung": {"char": "𠊛", "head": "風漢", "n": 46}, "quoc-am": {"char": "𠊚", "vol": 2, "n": 118, "page": 113}, "quoc-ngu": {"char": "𠊛", "head": "把門", "n": 112}}},
-{"word": "nước", "uses": {"nhat-dung": {"char": "渃", "head": "尿", "n": 20}, "quoc-am": {"char": "渃", "vol": 2, "n": 170, "page": 165}, "quoc-ngu": {"char": "渃", "head": "尿", "n": 43}}},
-{"word": "rắn", "uses": {"nhat-dung": {"char": "𧋻", "head": "蛇珠", "n": 36}, "quoc-am": {"char": "𧋻", "vol": 2, "n": 250, "page": 245}, "quoc-ngu": {"char": "𧋻", "head": "蛇珠", "n": 101}}},
+{"word": "nước", "uses": {"chi-nam": {"char": "渃", "head": "清水", "n": 15}, "nhat-dung": {"char": "渃", "head": "尿", "n": 20}, "quoc-am": {"char": "渃", "vol": 2, "n": 170, "page": 165}, "quoc-ngu": {"char": "渃", "head": "尿", "n": 43}}},
+{"word": "rắn", "uses": {"chi-nam": {"char": "𧋻", "head": "烏蛇", "n": 128}, "nhat-dung": {"char": "𧋻", "head": "蛇珠", "n": 36}, "quoc-am": {"char": "𧋻", "vol": 2, "n": 250, "page": 245}, "quoc-ngu": {"char": "𧋻", "head": "蛇珠", "n": 101}}},
 {"word": "sân", "uses": {"nhat-dung": {"char": "𡑝", "head": "內庭", "n": 24}, "quoc-am": {"char": "𱘔", "vol": 2, "n": 289, "page": 284}, "quoc-ngu": {"char": "𡑝", "head": "内庭", "n": 50}}},
 {"word": "sáu", "uses": {"nhat-dung": {"char": "𦒹", "head": "南斗", "n": 4}, "quoc-am": {"char": "𦒹", "vol": 2, "n": 297, "page": 292}, "quoc-ngu": {"char": "𦒹", "head": "南斗", "n": 12}}},
 {"word": "tiếng", "uses": {"nhat-dung": {"char": "㗂", "head": "聲啞", "n": 22}, "quoc-am": {"char": "㗂", "vol": 2, "n": 443, "page": 438}, "quoc-ngu": {"char": "㗂", "head": "聲啞", "n": 47}}},
-{"word": "trong", "uses": {"nhat-dung": {"char": "𥪝", "head": "壁", "n": 23}, "quoc-am": {"char": "冲", "vol": 2, "n": 497, "page": 492}, "quoc-ngu": {"char": "𥪝", "head": "屏門", "n": 50}}}
+{"word": "trong", "uses": {"chi-nam": {"char": "中", "head": "把門", "n": 23}, "nhat-dung": {"char": "𥪝", "head": "壁", "n": 23}, "quoc-am": {"char": "冲", "vol": 2, "n": 497, "page": 492}, "quoc-ngu": {"char": "𥪝", "head": "屏門", "n": 50}}}
 ]
 }

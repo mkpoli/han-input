@@ -144,13 +144,16 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 | Book | Date | Page number given | Text consulted |
 | --- | --- | --- | --- |
+| 指南玉音解義, HM.2225 | printed 1761, 「皇朝景興二十二年歲次辛巳」 | image of the scan | [archive.org](https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia), public domain mark; the page links to the same images at [Việt Điển 858](https://viet-dien.com/read/858/1) |
 | 日用常談 | 1851, 「嗣德四年春月新錄」 | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
 | 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895–1896 | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
 | 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
 
-**What is entered.** A word enters when its character was seen on the page image in all three books, and in 日用常談 and 大南國語 by at least one separate reading as well. Those two print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
+**What is entered.** A word enters when its character was seen on the page image in 日用常談, 大南國音字彙 and 大南國語, and in the first and the last of them by at least one separate reading as well. 指南玉音解義 is added to a word on the same terms, and its place stays empty until then. Except for 大南國音字彙 the books print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
 
-**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than the other two books for eight words:
+**The oldest book.** The copy HM.2225 prints the year 1761 in its preface. Other copies print only 「歲次辛巳」, and [Ngô Đức Thọ 2005](https://tapchithoidai.diendan.org/ThoiDai5/200505_NgoDucTho.pdf) dates that printing to 1401; earlier studies put it later. Its characters are read from the image alone, because the transcription at Việt Điển often has a later character than the block. In the headword 長□ for *dài*, the second character (木 beside 竹 above 匚) is not identified. For *người* the block seems to have 㝵, which no separate reading has confirmed, so that place is empty.
+
+**Shape and character.** The page shows the encoded character. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than 日用常談 and 大南國語 for eight words:
 
 | Word | 1851 and 1899 | 1895–1896 |
 | --- | --- | --- |
