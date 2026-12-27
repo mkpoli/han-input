@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import glyphs from '../app/lib/abbreviation-glyphs.json' with { type: 'json' }
+import { COMPOSER_BASE } from '../app/lib/compose.js'
+import packageJson from '../package.json' with { type: 'json' }
 import {
-  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences,
+  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences, drawnForms,
   filterRows, parseIds, parseSpellings, regionsOf, writeIds,
 } from '../app/lib/abbreviations.js'
 
@@ -93,6 +96,11 @@ describe('rows', () => {
     expect(ids('region:none')).toEqual([3])
     expect(ids('region:日本')).toEqual([6])
   })
+  test('the forms to draw: descriptions and characters beyond the basic plane', () => {
+    const encoded = { ...entry(8, '⿰土𱐩', ['simplified-cn'], [{ char: '𡍮', kind: 'variant' }]), mappedChar: '𫭟' }
+    expect(drawnForms(abbreviationRows([...entries, encoded], descriptions, spellings)))
+      .toEqual(['⿰马介', '⿰リ帚', '𫜹', '⿸厂丶', '⿰马念', '⿱一介', '𫭟', '𡍮'])
+  })
   test('the abbreviated parts and what one stands for', () => {
     const { parts, full } = correspondences(rows, spellings, '介')
     expect(parts.map(item => item.part).sort()).toEqual(['介', '帚', '念'].sort())
@@ -106,5 +114,18 @@ describe('query', () => {
     expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', region: 'kr', kind: 'component' })
     expect(abbreviationQuery({ part: 'リ', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
     expect(abbreviationFilters('region:mars kind:x')).toEqual({ part: '', region: '', kind: 'all' })
+  })
+})
+
+describe('stored drawings', () => {
+  // A new han-compose or composer export draws differently: run bun scripts/build_abbreviation_glyphs.mjs with the bump.
+  test('come from the composer in use', () => {
+    expect({ composer: glyphs.composer, package: glyphs.package }).toEqual({ composer: COMPOSER_BASE, package: packageJson.dependencies['han-compose'] })
+  })
+  test('are paths, or null where no drawing exists', () => {
+    const paths = Object.values(glyphs.paths)
+    expect(paths.length).toBeGreaterThan(300)
+    for (const path of paths) if (path !== null) expect(path).toMatch(/^M[-\d]/)
+    expect(paths.filter(path => path === null).length).toBeLessThan(10)
   })
 })

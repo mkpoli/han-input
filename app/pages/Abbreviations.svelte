@@ -6,9 +6,10 @@
   import { descriptionsOf } from '../lib/data.js'
   import { loadRccDataset } from '../lib/rcc-data.js'
   import { rccEntryUrl } from '../lib/rcc.js'
+  import { glyphSequence } from '../lib/compose.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import {
-    NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows,
+    NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows, beyondBmp,
     correspondences, filterRows, parseSpellings, samePart, targetsOf,
   } from '../lib/abbreviations.js'
   import { generalPairs, rowEdits } from '../lib/abbreviation-edits.js'
@@ -28,6 +29,9 @@
   const filters = $derived(abbreviationFilters(route.q))
   let rows = $state.raw(/** @type {Row[] | null} */ (null))
   let spellings = $state.raw(/** @type {import('../lib/abbreviations.js').Spellings} */ (new Map()))
+  /** Stored drawings by form: null is known to have none, and a form missing here is composed in the browser. */
+  let drawings = $state.raw(/** @type {Record<string, string | null>} */ ({}))
+  const stored = (/** @type {string} */ form) => drawings[form] === undefined ? '' : drawings[form]
   let failed = $state(false)
   // Some characters' descriptions could not be read, so their correspondences are missing.
   let incomplete = $state(false)
@@ -79,13 +83,15 @@
         if (!response.ok) throw new Error(`Spellings unavailable: ${response.status}`)
         return response.text()
       }),
-    ]).then(async ([dataset, body]) => {
+      import('../lib/abbreviation-glyphs.json').then(file => /** @type {Record<string, string | null>} */ (file.default.paths), () => ({})),
+    ]).then(async ([dataset, body, paths]) => {
       const entries = abbreviationEntries(dataset.entries)
       const chars = [...new Set(entries.flatMap(entry => targetsOf(entry).map(item => item.char)))]
       const found = await Promise.all(chars.map(char => descriptionsOf(char).then(list => list.map(item => item.notation)).catch(() => null)))
       if (!active) return
       const known = parseSpellings(body)
       spellings = known
+      drawings = paths
       incomplete = found.includes(null)
       rows = abbreviationRows(entries, new Map(chars.map((char, at) => [char, found[at] ?? []])), known)
     }).catch(() => { if (active) failed = true })
@@ -113,8 +119,9 @@
     return counts
   })
   $effect(() => {
-    void loadGlyphs([...visibleParts, ...offered.full].flatMap(item => [...item.part]))
-    void loadGlyphs(visible.flatMap(row => row.targets.flatMap(item => [...item.char, ...(item.alignment?.pairs.flatMap(pair => [...pair.abbr, ...pair.full]) ?? [])])))
+    const undrawn = (/** @type {string} */ text) => drawings[text] ? [] : [...text]
+    void loadGlyphs([...visibleParts, ...offered.full].flatMap(item => undrawn(item.part)))
+    void loadGlyphs(visible.flatMap(row => row.targets.flatMap(item => [...undrawn(item.char), ...(item.alignment?.kind === 'component' ? item.alignment.pairs.flatMap(pair => [...undrawn(pair.abbr), ...undrawn(pair.full)]) : [])])))
   })
 
   /** @param {Partial<Filters>} change @param {boolean} [push] */
@@ -147,7 +154,20 @@
 {/snippet}
 
 {#snippet part(/** @type {string} */ text)}
-  {#if plain(text)}<span class="ui-script" lang="und-Hani">{text}</span>{:else}<span class="drawn" title={text}><RccGlyph ids={text} size="sm" /></span>{/if}
+  {#if plain(text)}{@render char(text)}{:else}<span class="drawn" title={text}><RccGlyph ids={text} path={stored(text)} size="sm" /></span>{/if}
+{/snippet}
+
+{#snippet char(/** @type {string} */ text)}
+  {#if beyondBmp(text) && drawings[text]}
+    <span class="drawn one" role="img" aria-label={text} title={text}><RccGlyph ids={text} path={drawings[text]} size="sm" /></span>
+  {:else}<span class="ui-script" lang="und-Hani">{text}</span>{/if}
+{/snippet}
+
+{#snippet entryGlyph(/** @type {import('../lib/rcc-data.js').RccEntry} */ entry)}
+  {@const form = glyphSequence(entry.ids, entry.mappedChar) || entry.mappedChar}
+  {#if form === entry.mappedChar && drawings[form]}
+    <span class="whole" role="img" aria-label={form}><RccGlyph ids={form} path={drawings[form]} /></span>
+  {:else}<RccGlyph ids={entry.ids} mappedChar={entry.mappedChar} path={stored(form)} />{/if}
 {/snippet}
 
 <div class="ui-page" data-width="wide">
@@ -261,7 +281,7 @@
         {@const said = rowEdits(row, edits, same)}
         <li class="item" class:excluded={!!said.excluded}>
           <a class="ui-tile tile" href={rccEntryUrl(row.entry.id, i18n.locale)} target="_blank" rel="noopener noreferrer" title={t('rcc.entryLabel', {code: row.entry.code})}>
-            <span class="glyph-box"><RccGlyph ids={row.entry.ids} mappedChar={row.entry.mappedChar} /></span>
+            <span class="glyph-box">{@render entryGlyph(row.entry)}</span>
             <span class="ui-tile-note ui-mono">{row.entry.code}<span aria-hidden="true">↗</span></span>
           </a>
           <div class="body">
@@ -269,7 +289,7 @@
               <div class="target">
                 <span class="arrow" aria-hidden="true">→</span>
                 <button type="button" class="ui-tile char" title={item.evidence || t(`abbreviations.relation.${item.kind}`)} onclick={() => choose(item.char)}>
-                  <span class="ui-script" lang="und-Hani">{item.char}</span>
+                  {@render char(item.char)}
                 </button>
                 {#if item.alignment?.kind === 'component'}
                   <span class="pairs">
@@ -329,6 +349,9 @@
   details a{margin-right:var(--ui-space-sm)}
   a.ui-chip{text-decoration:none}
   .drawn{display:inline-grid;place-items:center;inline-size:1.4em;block-size:1.4em;vertical-align:middle}
+  /* RccGlyph fills 84% of its box: these boxes give a character the size it has as text. */
+  .drawn.one{inline-size:1.19em;block-size:1.19em}
+  .whole{display:grid;place-items:center;inline-size:47.6px;block-size:47.6px}
   .total{margin-block:var(--ui-space-md) var(--ui-space-xs)}
   .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:var(--ui-space-xs);list-style:none;margin:0;padding:0}
   .item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;column-gap:var(--ui-space-sm);row-gap:var(--ui-space-2xs);padding:var(--ui-space-xs);background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-md)}
