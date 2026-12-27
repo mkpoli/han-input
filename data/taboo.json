@@ -4040,6 +4040,256 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 152：禮部擬「任」改作「用」；p. 153：紹治七年（1847）准定「洪」「任」二字不得連用，臨文缺一筆。"
     },
     {
+      "id": "vietnam-nguyen-nuan-stack",
+      "char": "暖",
+      "tabooForm": "㬊",
+      "ids": "⿱日爰",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世祖阮福映（嘉隆帝）",
+      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "暖",
+          "to": "⿱日爰"
+        }
+      ],
+      "omissionZh": "1839年刊本《欽定輯韻摘要》把左右結構改為上下結構，稱「改樣」",
+      "omissionEn": "In a rhyme book printed in 1839, which stacks the two halves",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 140引明命二十年（1839）刊本《欽定輯韻摘要》欄上注：「㬊字原左從日右從爰，恭遇廟諱，謹奉改樣，讀作緩字」。"
+    },
+    {
+      "id": "vietnam-nguyen-jiao-stack",
+      "char": "晈",
+      "tabooForm": "",
+      "ids": "⿱日交",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮聖祖阮福膽（明命帝，幼名晈）",
+      "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng, childhood name Kiểu)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "晈",
+          "to": "⿱日交"
+        }
+      ],
+      "omissionZh": "1839年刊本《欽定輯韻摘要》把左右結構改為上下結構，稱「改樣」",
+      "omissionEn": "In a rhyme book printed in 1839, which stacks the two halves",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 140引明命二十年（1839）刊本《欽定輯韻摘要》卷六葉12下欄上注：「〔⿱日交〕字原左從日，右從交，恭遇御名，謹奉改樣」。"
+    },
+    {
+      "id": "vietnam-nguyen-dan-stack",
+      "char": "膽",
+      "tabooForm": "",
+      "ids": "⿱月詹",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮聖祖阮福膽（明命帝）",
+      "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "膽",
+          "to": "⿱月詹"
+        }
+      ],
+      "omissionZh": "1839年刊本《欽定輯韻摘要》把左右結構改為上下結構，稱「改樣」",
+      "omissionEn": "In a rhyme book printed in 1839, which stacks the two halves",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 140引明命二十年（1839）刊本《欽定輯韻摘要》卷六葉64上欄上注：「〔⿱月詹〕字原左從月，右從詹，恭遇御名，謹奉改樣，讀作澹字」。"
+    },
+    {
+      "id": "vietnam-nguyen-shi-swap",
+      "char": "時",
+      "tabooForm": "𪰛",
+      "ids": "⿰寺日",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗阮福時（嗣德帝）",
+      "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "時",
+          "to": "⿰寺日"
+        }
+      ],
+      "omissionZh": "左右兩半對調",
+      "omissionEn": "The two halves trade places",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 171：「時」左右對調作「𪰛」，為避「時」字常見的寫法。"
+    },
+    {
+      "id": "vietnam-nguyen-shi-si",
+      "char": "時",
+      "tabooForm": "寺",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗阮福時（嗣德帝）",
+      "rulerEn": "Nguyễn Phúc Thì (Emperor Tự Đức)",
+      "kind": "substitution",
+      "omissionZh": "人名「武時敏」作「武寺敏」",
+      "omissionEn": "The name 武時敏 is printed 武寺敏",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 170引《國朝科榜錄》卷一葉4下：「武時敏」作「武寺敏」；葉9下：「陳時敏」作「陳寺敏」。"
+    },
+    {
+      "id": "vietnam-nguyen-ying-omit",
+      "char": "膺",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮簡宗阮福膺登（建福帝）",
+      "rulerEn": "Nguyễn Phúc Ưng Đăng (Emperor Kiến Phúc)",
+      "kind": "stroke-omission",
+      "omissionZh": "1883年定：缺一筆",
+      "omissionEn": "Ruling of 1883: the character lacks a stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 160–161：建福帝癸未年十一月（1883年12月）諱令，「膺」缺一筆書寫；「膺」為明命帝四世孫輩的排行字。"
+    },
+    {
+      "id": "vietnam-nguyen-xiang-omit",
+      "char": "香",
+      "tabooForm": "",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗學妃阮氏香（建福帝養母）",
+      "rulerEn": "Nguyễn Thị Hương (consort of Emperor Tự Đức, adoptive mother of Emperor Kiến Phúc)",
+      "kind": "stroke-omission",
+      "omissionZh": "1883年定：缺一筆",
+      "omissionEn": "Ruling of 1883: the character lacks a stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 160–161：建福帝癸未年十一月（1883年12月）諱令，「香」缺一筆書寫；p. 171：《國朝鄉科錄》刻「范芝香」「武惟香」等人名，「香」皆缺筆（此頁稱其人為同慶帝養母）。"
+    },
+    {
+      "id": "vietnam-nguyen-zhen-omit",
+      "char": "真",
+      "tabooForm": "",
+      "ids": "㇯真丶",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "育德帝阮福膺禛（成泰帝之父）",
+      "rulerEn": "Nguyễn Phúc Ưng Chân (Emperor Dục Đức, father of Emperor Thành Thái)",
+      "avoids": "禛",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "真",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "同音字，缺右下一筆",
+      "omissionEn": "A homophone; the stroke at the lower right is left out",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 168引《國朝鄉科錄》卷二葉18上：「阮廷真」，「真」缺右下一筆。"
+    },
+    {
+      "id": "vietnam-nguyen-shen-omit",
+      "char": "慎",
+      "tabooForm": "",
+      "ids": "⿰忄㇯真丶",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "育德帝阮福膺禛（成泰帝之父）",
+      "rulerEn": "Nguyễn Phúc Ưng Chân (Emperor Dục Đức, father of Emperor Thành Thái)",
+      "avoids": "禛",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "真",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "與「禛」同從「真」，缺右下一筆",
+      "omissionEn": "Shares 真 with 禛; the stroke at the lower right is left out",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 168引《國朝科榜錄》卷三葉7下：「阮文慎」「范慎」，「慎」缺右下一筆。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao-blank",
+      "char": "昭",
+      "tabooForm": "召",
+      "ids": "㇯昭日",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "kind": "component-omission",
+      "change": [
+        {
+          "lost": "日"
+        }
+      ],
+      "omissionZh": "「日」旁留空不書",
+      "omissionEn": "The place of 日 is left blank",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 166引《國朝鄉科錄》（成泰甲午，1894年刻）卷二葉61上：「阮昭」，「昭」不書「日」旁，只刻右半「召」。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao-omit",
+      "char": "昭",
+      "tabooForm": "",
+      "ids": "⿰㇯日一召",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "omissionZh": "「日」缺中間一筆",
+      "omissionEn": "日 lacks its middle stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167引北寧文廟碑（成泰五年，1893）：「阮昭訓」「阮仁昭」等人名，「昭」所從「日」皆缺中間一筆；缺筆說明見p. 166。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao4-blank",
+      "char": "照",
+      "tabooForm": "",
+      "ids": "⿱召灬",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "avoids": "昭",
+      "kind": "component-omission",
+      "change": [
+        {
+          "lost": "日"
+        }
+      ],
+      "omissionZh": "從「昭」，「日」旁留空不書",
+      "omissionEn": "Contains 昭; the place of 日 is left blank",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167引《國朝鄉科錄》卷二葉36上：「黎名照」，「照」不書「日」旁；p. 168：「陳光照」同。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao4-sub",
+      "char": "照",
+      "tabooForm": "炤",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "avoids": "昭",
+      "kind": "substitution",
+      "omissionZh": "「留照」作「留炤」，沿用至今",
+      "omissionEn": "留照 (“filed for reference”) became 留炤 and is still used",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 168引成泰八年（1896）進書表：「臣等奉炤」，「照」改作「炤」。"
+    },
+    {
       "id": "japan-xia",
       "char": "遐",
       "tabooForm": "",
