@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
-  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences,
+  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, categoriesOf, correspondences,
   filterRows, parseIds, parseSpellings, regionsOf, writeIds,
 } from '../app/lib/abbreviations.js'
 
@@ -87,11 +87,29 @@ describe('rows', () => {
     const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
     expect(ids('リ')).toEqual([2])
     expect(ids('{49}')).toEqual([2])
-    expect(ids('佥')).toEqual([1, 4])
+    expect(ids('佥')).toEqual([])
+    expect(ids('佥 category:simplified')).toEqual([1, 4])
     expect(ids('马 kind:whole')).toEqual([])
     expect(ids('kind:whole')).toEqual([3])
     expect(ids('region:none')).toEqual([3])
     expect(ids('region:日本')).toEqual([6])
+  })
+  test('simplified characters are a category of their own, off by default', () => {
+    const ids = (/** @type {string} */ q) => filterRows(rows, abbreviationFilters(q), spellings).map(row => row.entry.id)
+    expect(ids('')).toEqual([2, 3, 6])
+    expect(ids('category:simplified')).toEqual([1, 4])
+    expect(ids('category:all')).toEqual([1, 2, 3, 4, 6])
+    expect(ids('region:cn')).toEqual([2])
+    expect(ids('region:cn category:all')).toEqual([1, 2, 4])
+    expect(categoriesOf(['simplified-cn-2', '大陸'])).toEqual(['simplified'])
+    expect(categoriesOf(['yakja'])).toEqual(['abbreviation'])
+    expect(categoriesOf(['大陸'])).toEqual([])
+  })
+  test('a form taken over from the abbreviations belongs to both categories', () => {
+    expect(categoriesOf(['simplified-cn', 'abbreviation'])).toEqual(['abbreviation', 'simplified'])
+    expect(categoriesOf(['ryakuji', 'simplified-cn'])).toEqual(['abbreviation', 'simplified'])
+    const both = abbreviationRows([entry(7, '广', ['simplified-cn', 'ryakuji'], [])], new Map(), spellings)
+    for (const q of ['', 'category:simplified', 'category:all']) expect(filterRows(both, abbreviationFilters(q), spellings)).toHaveLength(1)
   })
   test('the abbreviated parts and what one stands for', () => {
     const { parts, full } = correspondences(rows, spellings, '介')
@@ -103,8 +121,10 @@ describe('rows', () => {
 
 describe('query', () => {
   test('round trip', () => {
-    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', region: 'kr', kind: 'component' })
-    expect(abbreviationQuery({ part: 'リ', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
-    expect(abbreviationFilters('region:mars kind:x')).toEqual({ part: '', region: '', kind: 'all' })
+    expect(abbreviationFilters('リ region:kr kind:component')).toEqual({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })
+    expect(abbreviationQuery({ part: 'リ', category: 'abbreviation', region: 'kr', kind: 'component' })).toBe('リ region:kr kind:component')
+    expect(abbreviationQuery(abbreviationFilters('リ category:simplified region:cn'))).toBe('リ category:simplified region:cn')
+    expect(abbreviationQuery(abbreviationFilters('category:all'))).toBe('category:all')
+    expect(abbreviationFilters('category:x region:mars kind:x')).toEqual({ part: '', category: 'abbreviation', region: '', kind: 'all' })
   })
 })
