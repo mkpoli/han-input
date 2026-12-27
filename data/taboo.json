@@ -3360,6 +3360,279 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 57引《大越史記全書》：紹平二年（1435）頒國諱，「陳」改作「程」。"
     },
     {
+      "id": "vietnam-le-stele-tran",
+      "char": "陳",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰東阝",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "陳",
+          "to": "⿱⿰巜巜⿰東阝"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「陳」作〔⿱⿰巜巜⿰東阝〕，避16例、不避19例；pp. 93–94：黎初之諱，中興時碑刻自願沿用；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-thanh",
+      "char": "誠",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰成言",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎聖宗黎思誠",
+      "rulerEn": "Lê Tư Thành (Emperor Lê Thánh Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "誠",
+          "to": "⿱⿰巜巜⿰成言"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「誠」作〔⿱⿰巜巜⿰成言〕，避9例、不避16例；p. 92：黎初之諱，中興時零星沿用；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-tru",
+      "char": "除",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰余阝",
+      "dynasty": "vietnam-le",
+      "ruler": "藍國公黎除（後黎太祖次兄）",
+      "rulerEn": "Lê Trừ, Duke of Lam (second elder brother of Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "除",
+          "to": "⿱⿰巜巜⿰余阝"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「除」作〔⿱⿰巜巜⿰余阝〕，避5例、不避26例；p. 87：1697年刊本《大越史記全書》「年深除用」句亦作此形；p. 94：始見於盛德年間（1653–1657）碑（Huệ điền bi ký）；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-bang",
+      "char": "邦",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰阝丰",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎英宗黎維邦",
+      "rulerEn": "Lê Duy Bang (Emperor Lê Anh Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "邦",
+          "to": "⿱⿰巜巜⿰阝丰"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「邦」作〔⿱⿰巜巜⿰阝丰〕，避1例、不避15例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-dam",
+      "char": "潭",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰覃水",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎世宗黎維潭",
+      "rulerEn": "Lê Duy Đàm (Emperor Lê Thế Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "潭",
+          "to": "⿱⿰巜巜⿰覃水"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「潭」作〔⿱⿰巜巜⿰覃水〕，避3例、不避14例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-tan",
+      "char": "新",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰斤亲",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎敬宗黎維新",
+      "rulerEn": "Lê Duy Tân (Emperor Lê Kính Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "新",
+          "to": "⿱⿰巜巜⿰斤亲"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「新」作〔⿱⿰巜巜⿰斤亲〕，避20例、不避51例；p. 93：弘定以後至景興碑刻多避此字；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-huu",
+      "char": "祐",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰右示",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎真宗黎維祐",
+      "rulerEn": "Lê Duy Hựu (Emperor Lê Chân Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "祐",
+          "to": "⿱⿰巜巜⿰右示"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「祐」作〔⿱⿰巜巜⿰右示〕，避2例、不避8例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-tuong",
+      "char": "祥",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰羊示",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎純宗黎維祥",
+      "rulerEn": "Lê Duy Tường (Emperor Lê Thuần Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "祥",
+          "to": "⿱⿰巜巜⿰羊示"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「祥」作〔⿱⿰巜巜⿰羊示〕，避5例、不避13例；p. 101舉「祥」為左右對調之例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-kiem",
+      "char": "檢",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰僉木",
+      "dynasty": "vietnam-le",
+      "ruler": "鄭檢（明康太王）",
+      "rulerEn": "Trịnh Kiểm (Prince Minh Khang)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "檢",
+          "to": "⿱⿰巜巜⿰僉木"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「檢」作〔⿱⿰巜巜⿰僉木〕，避1例；p. 94：1712年刊本《傳奇漫錄》亦避鄭檢諱；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-tung",
+      "char": "松",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰公木",
+      "dynasty": "vietnam-le",
+      "ruler": "鄭松（平安王）",
+      "rulerEn": "Trịnh Tùng (Prince Bình An)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "松",
+          "to": "⿱⿰巜巜⿰公木"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「松」作〔⿱⿰巜巜⿰公木〕，避1例、不避21例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-can",
+      "char": "根",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰艮木",
+      "dynasty": "vietnam-le",
+      "ruler": "鄭根（定王）",
+      "rulerEn": "Trịnh Căn (Prince Định)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "根",
+          "to": "⿱⿰巜巜⿰艮木"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「根」作〔⿱⿰巜巜⿰艮木〕，避1例、不避2例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-binh",
+      "char": "柄",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰丙木",
+      "dynasty": "vietnam-le",
+      "ruler": "鄭柄（晉光王）",
+      "rulerEn": "Trịnh Bính (Prince Tấn Quang)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "柄",
+          "to": "⿱⿰巜巜⿰丙木"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「柄」作〔⿱⿰巜巜⿰丙木〕，避1例；p. 94：1712年刊本《傳奇漫錄》亦避鄭柄諱；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-doanh",
+      "char": "楹",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰盈木",
+      "dynasty": "vietnam-le",
+      "ruler": "鄭楹（明王）",
+      "rulerEn": "Trịnh Doanh (Prince Minh)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "楹",
+          "to": "⿱⿰巜巜⿰盈木"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「楹」作〔⿱⿰巜巜⿰盈木〕，避1例、不避9例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
       "id": "vietnam-tran-nguyet",
       "char": "月",
       "tabooForm": "",
