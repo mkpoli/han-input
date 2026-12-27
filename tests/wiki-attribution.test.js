@@ -188,7 +188,7 @@ describe('wiki account attribution', () => {
     }
     expect([...ACCOUNT_TOPICS]).toEqual(['page:/music'])
     expect((await send({})).status).toBe(401)
-    expect((await send({}, 'suggest')).status).toBe(401)
+    for (const action of ['suggest', 'accept', 'dismiss', 'remove', 'restore']) expect((await send({}, action)).status, action).toBe(401)
     expect((await send({ cookie: '__Host-han=00000000-0000-4000-8000-000000000004' })).status).toBe(401)
     expect((await send({ cookie: `__Host-han.session=${'b'.repeat(43)}` })).status).toBe(401)
     expect(await (await wikiRequest(new Request(address), env)).json()).toEqual([])
@@ -196,6 +196,9 @@ describe('wiki account attribution', () => {
     expect(saved.status).toBe(200)
     expect(await saved.json()).toMatchObject({ author: '渚' })
     expect((await send({ authorization: `Bearer ${token}` })).status).toBe(200)
+    env.WIKI_LOCKED = ['page:/music']
+    expect((await send({})).status).toBe(403)
+    expect((await send({ cookie: session })).status).toBe(403)
   })
 
   test('does not silently store an unattributed signed-in edit when the actor cannot be claimed', async () => {

@@ -19,6 +19,7 @@
   let dialog = $state(/** @type {HTMLDialogElement | undefined} */ (undefined))
   let tab = $state('')
   let error = $state('')
+  let signedOut = $state(false)
   let busy = $state(false)
   let field = $state('')
   let text = $state('')
@@ -57,6 +58,7 @@
     const started = session
     busy = true
     error = ''
+    signedOut = false
     try {
       await current.write(change)
       if (started !== session || room !== current || !dialog?.open) return
@@ -66,6 +68,8 @@
       }
     } catch (e) {
       if (started === session && room === current && dialog?.open) error = wikiError(e)
+      signedOut = e instanceof Error && e.message === 'wiki.signIn'
+      if (signedOut) void loadAccount({ force: true })
     } finally { if (started === session) busy = false }
   }
 
@@ -179,7 +183,7 @@
         <button type="button" class="ui-button" onclick={() => room.older()}>{t('wiki.more')}</button>
       {/if}
     {/if}
-    {#if (error && !conflict) || room.error || room.failed}<p role="alert">{error || wikiError(room.error)}</p>{/if}
+    {#if (error && !conflict) || room.error || room.failed}<p role="alert">{error || wikiError(room.error)}{#if signedOut && error}{' '}<a href={signInHref()} target="_blank" rel="noopener">{t('account.signIn')}</a>{/if}</p>{/if}
   </dialog>
 {/key}
 

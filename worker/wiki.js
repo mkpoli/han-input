@@ -97,9 +97,9 @@ export async function wikiRequest(request, env) {
   }
   /** @param {Response} response */
   const finish = response => clearLegacy ? withSetCookies(response, [expiredLegacyCookie(url)]) : response
-  if (!person && ACCOUNT_TOPICS.has(topic)) return new Response(null, { status: 401, headers })
   const locked = env.WIKI_LOCKED
   if (list(typeof locked === 'string' ? JSON.parse(locked) : locked).includes(topic)) return finish(new Response(null, { status: 403 }))
+  if (!person && ACCOUNT_TOPICS.has(topic)) return new Response(null, { status: 401, headers })
   const type = request.headers.get('content-type') ?? ''
   const mime = type.split(';')[0].trim().toLowerCase()
   const upload = topic === 'page:/hun' && mime === 'multipart/form-data'
