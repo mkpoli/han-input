@@ -2632,12 +2632,13 @@
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴亅）；p. 387，注6：引《黑圖檔・咸豐朝》咸豐四年三月初四日諭旨「如遇內廷、宮殿名目，事關典禮，應行擡寫之處，均着缺筆」寫作此形。",
-      "ids": "㇯𡨴亅",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作⿱⿱宀⿱丆皿一）；p. 387，注6：引《黑圖檔・咸豐朝》咸豐四年三月初四日諭旨「如遇內廷、宮殿名目，事關典禮，應行擡寫之處，均着缺筆」寫作此形。",
+      "ids": "⿱⿱宀⿱丆皿一",
       "witnessImg": "/taboo/ref-13.webp",
       "evidence": "secondary",
       "omissionZh": "咸豐四年上諭：內廷、宮殿名目等抬寫之處用此形",
-      "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces"
+      "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces",
+      "savedRev": 19
     },
     {
       "id": "qing-ning-xin",

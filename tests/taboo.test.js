@@ -113,7 +113,7 @@ describe('taboo-character reference dataset and helpers', () => {
     const forms = DATA.entries.filter(e => e.char === '寧').map(e => [e.tabooForm, e.ids ?? '', e.kind])
     expect(forms).toEqual([
       ['𡩬', '㇯寧亅', 'stroke-omission'],
-      ['', '㇯𡨴亅', 'stroke-omission'],
+      ['', '⿱⿱宀⿱丆皿一', 'stroke-omission'],
       ['𡨴', '', 'component-substitution'],
       ['甯', '', 'substitution'],
       ['', '㇯𡨴丁', 'component-omission'],
