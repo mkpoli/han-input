@@ -29,8 +29,9 @@
   const LANDS = /** @type {const} */ (['jp', 'cn'])
   const TONES = /** @type {const} */ (['departing', 'level-or-rising'])
 
-  const zh = $derived(i18n.locale === 'en' || i18n.locale === 'ko' ? 'en' : 'zh')
+  const zh = $derived(i18n.locale === 'en' ? 'en' : 'zh')
   const textLang = $derived(zh === 'en' ? 'en' : 'zh-Hant')
+  const bracketed = (/** @type {string} */ text) => i18n.locale === 'en' || i18n.locale === 'ko' ? ` (${text})` : `（${text}）`
   const label = (/** @type {Label} */ text) => text[zh]
 
   /** @param {KeyboardEvent} event @param {number} index */
@@ -61,15 +62,20 @@
     {@render drawn(signOf(cell), cell.unit, lang)}
     {#if cell.variant}{@render drawn(cell.variant, cell.unit, lang, true)}{/if}
     {#if cell.unsure || cell.deduced}
-      <abbr title={t(cell.unsure ? 'units.unsure' : 'units.deduced')}>{cell.unsure ? '？' : '*'}</abbr>
+      {@const note = t(cell.unsure ? 'units.unsure' : 'units.deduced')}
+      <span class="mark" role="img" aria-label={note} title={note}>{cell.unsure ? '？' : '*'}</span>
     {/if}
   </span>
 {/snippet}
 
+{#snippet legend()}
+  <p class="source">* {t('units.deduced')}<br />？ {t('units.unsure')}</p>
+{/snippet}
+
 {#snippet source(/** @type {string} */ id)}
   {@const item = sources.get(id)}
-  {#if item?.url}<a href={item.url} title={item.label} target="_blank" rel="noopener noreferrer">{item.short}</a>
-  {:else if item}<span title={item.label}>{item.short}</span>{/if}
+  {#if item?.url}<a href={item.url} lang="zh-Hant" title={item.label} target="_blank" rel="noopener noreferrer">{item.short}</a>
+  {:else if item}<span lang="zh-Hant" title={item.label}>{item.short}</span>{/if}
 {/snippet}
 
 <div class="units-page">
@@ -129,6 +135,7 @@
           </section>
         {/each}
       {/each}
+      {@render legend()}
       <p class="source">{t('units.unchecked', { count: dataset.uncheckedCount })}</p>
     {:else if view === 'compare'}
       {#each quantities as quantity (quantity)}
@@ -141,9 +148,9 @@
               <tbody>
                 {#each comparedRows(dataset, quantity) as { proposer, part, columns } (part.id)}
                   <tr data-land={proposer.land}>
-                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}（{part.mark}）{/if}<small>{t(`units.land.${proposer.land}`)} {label(part.when ?? proposer.when)}</small></th>
+                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(part.mark)}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
                     {#each columns as cell, index (index)}
-                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" title={t('units.absent')}>—</span>{/if}</td>
+                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
@@ -152,6 +159,7 @@
           </div>
         </section>
       {/each}
+      {@render legend()}
     {:else}
       <h2 class="land">{t('units.land.jp')}</h2>
       {#each kana as { quantity, books, rows } (quantity)}
@@ -161,12 +169,12 @@
             <table class="readings">
               <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th>{#each books as book (book.id)}<th scope="col">{@render source(book.source)}</th>{/each}</tr></thead>
               <tbody>
-                {#each rows as { cell, kana: found } (signOf(cell))}
+                {#each rows as { cell, kana: found } (`${signOf(cell)} ${cell.unit}`)}
                   <tr>
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
                     {#each found as entry, index (index)}
-                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale} title={t(`units.${entry.readingNote}`)}>{entry.readingNote === 'sic' ? t('units.sic') : '？'}</small>{/if}{:else}<span class="none">—</span>{/if}</td>
+                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none">—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
@@ -218,7 +226,7 @@
     <summary class="ui-label">{t('units.sources')} ({dataset.sources.length})</summary>
     <ul>
       {#each dataset.sources as item (item.id)}
-        <li>{#if item.modern}{t('units.modern')}{i18n.locale.startsWith('zh') || i18n.locale === 'ja' ? '：' : ': '}{/if}{#if item.url}<a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}{item.label}{/if}</li>
+        <li>{#if item.modern}{t('units.modern')}{i18n.locale.startsWith('zh') || i18n.locale === 'ja' ? '：' : ': '}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
       {/each}
     </ul>
   </details>
@@ -257,7 +265,7 @@
   .unit, .note { font-size: var(--ui-text-xs); line-height: 1.35; color: var(--ui-color-ink-muted); }
 
   .signs { display: inline-flex; align-items: center; justify-content: center; }
-  .signs abbr { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); text-decoration: none; cursor: help; }
+  .signs .mark { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); cursor: help; }
   .sign { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 2rem; line-height: 1; cursor: pointer; text-decoration: none; }
   .sign.small { inline-size: 1.6rem; block-size: 1.6rem; font-size: 1.3rem; color: var(--ui-color-ink-muted); }
   .sign.drawn :global(svg) { inline-size: 1em; block-size: 1em; translate: 0 2px; }
@@ -270,6 +278,7 @@
   .compare { table-layout: fixed; }
   .compare thead td { inline-size: 11rem; }
   .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
+  .compare.wide { min-inline-size: 45rem; }
   .compare.wide .sign { inline-size: 2.1rem; }
   .compare.wide .sign.small { inline-size: 1.1rem; font-size: 1.1rem; }
   .compare tbody th { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; background: var(--ui-color-surface); line-height: 1.35; }
@@ -290,14 +299,16 @@
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     dt small { display: inline; margin-inline-start: 8px; }
     .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
-    .compare .sign.small { display: none; }
-    .compare .signs { position: relative; }
-    .compare .signs abbr { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
+    .compare .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
+    .compare .signs { position: relative; flex-direction: column; }
+    .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
     .compare thead td { inline-size: 6.25rem; }
     .compare tbody th { inline-size: 6.25rem; font-size: var(--ui-text-xs); }
     .compare.wide { min-inline-size: 36rem; }
     .readings :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
-    .readings tbody td { font-size: 0.78rem; }
+    .readings :is(th, td):first-child { inline-size: 14%; }
+    .readings :is(th, td):nth-child(2) { inline-size: 15%; }
+    .readings tbody td { font-size: 0.72rem; }
     .readings td small { display: block; margin: 0; }
   }
 </style>

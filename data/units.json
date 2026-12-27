@@ -1000,7 +1000,7 @@
               "page": "33",
               "cells": [
                 { "unit": "市分", "char": "坋" },
-                { "unit": "ca", "char": "𫮈" },
+                { "unit": "ca", "char": "𫮈", "name": "公厘、市厘" },
                 { "unit": "市毫", "char": "㘪" }
               ]
             },

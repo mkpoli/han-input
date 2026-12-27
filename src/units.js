@@ -50,7 +50,7 @@ export function comparedRows(dataset, quantity) {
 }
 
 /**
- * The signs of the Japanese books, one row for each sign, with the kana of each book.
+ * The signs of the Japanese books, one row for each sign and unit, with the kana of each book.
  * @param {UnitDataset} dataset @param {Quantity} quantity
  */
 export function kanaRows(dataset, quantity) {
@@ -59,9 +59,10 @@ export function kanaRows(dataset, quantity) {
   const rows = new Map()
   books.forEach((book, at) => {
     for (const cell of book.parts.flatMap(part => part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells))) {
-      const row = rows.get(signOf(cell)) ?? { cell, kana: books.map(() => undefined) }
+      const key = `${signOf(cell)} ${cell.unit}`
+      const row = rows.get(key) ?? { cell, kana: books.map(() => undefined) }
       row.kana[at] = cell
-      rows.set(signOf(cell), row)
+      rows.set(key, row)
     }
   })
   const order = /** @type {readonly string[]} */ (COMPARED[/** @type {keyof typeof COMPARED} */ (quantity)] ?? [])

@@ -1300,7 +1300,7 @@
   "units.quantity.length": "長度",
   "units.quantity.capacity": "容量",
   "units.quantity.mass": "重量",
-  "units.quantity.area": "地積",
+  "units.quantity.area": "面積",
   "units.quantity.fraction": "分數",
   "units.quantity.mechanics": "力學",
   "units.quantity.electricity": "電學",
@@ -1316,7 +1316,7 @@
   "units.blotted": "有一個假名模糊。",
   "units.tone.departing": "去聲",
   "units.tone.level-or-rising": "平聲或上聲",
-  "units.unchecked": "珍字集覽另有{count}字，量值尚未核出。",
+  "units.unchecked": "珍字集覽另有{count}字，量值尚未核實。",
   "units.sources": "參考來源",
   "units.modern": "現代量值",
   "units.absent": "此案未列"
