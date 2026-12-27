@@ -23,6 +23,11 @@
       "label": "中國化學會歐洲支會〈萬國通用之度量衡譯名〉，戊申年報告（手寫本），1908，65頁；重刊於實業部全國度量衡局《大數小數命名標準研究意見書》，1934，67頁"
     },
     {
+      "id": "chenhuang",
+      "short": "陳榥《中等算術教科書》1909",
+      "label": "陳榥《中等算術教科書》，教科書譯輯社，1909，104、107頁，據珍字集覽所收書影"
+    },
+    {
       "id": "wu",
       "short": "吳承洛1935",
       "label": "吳承洛〈度量衡標準制法定名稱簡單化之研究〉，《工業標準與度量衡》1卷7期，1935，15–45頁"
@@ -47,7 +52,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 191,
+  "elsewhereCount": 182,
   "proposers": [
     {
       "id": "observatory",
@@ -285,6 +290,106 @@
                 { "unit": "dg", "ids": "⿴行分" },
                 { "unit": "cg", "ids": "⿴行里", "variant": "⿴行厘" },
                 { "unit": "mg", "ids": "⿴行毛" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chenhuang",
+      "land": "cn",
+      "by": {
+        "zh": "陳榥",
+        "en": "Chen Huang"
+      },
+      "when": {
+        "zh": "1909",
+        "en": "1909"
+      },
+      "source": "chenhuang",
+      "parts": [
+        {
+          "id": "cn-1909",
+          "title": {
+            "zh": "米突法",
+            "en": "Metric system"
+          },
+          "rows": [
+            {
+              "quantity": "fraction",
+              "page": "104",
+              "cells": [
+                { "unit": "10⁴", "ids": "⿱乂萬" },
+                { "unit": "10³", "ids": "⿱乂千" },
+                { "unit": "10²", "ids": "⿱乂百" },
+                { "unit": "10", "char": "𲓞" },
+                { "unit": "10⁻¹", "char": "㤋" },
+                { "unit": "10⁻²", "ids": "⿰忄厘" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "104",
+              "cells": [
+                { "unit": "l", "char": "㐼", "deduced": true }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "104",
+              "cells": [
+                { "unit": "a", "ids": "⿰亻畝" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1909-british",
+          "title": {
+            "zh": "英制",
+            "en": "British units"
+          },
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "107",
+              "cells": [
+                { "unit": "inch", "char": "吋", "deduced": true },
+                { "unit": "foot", "char": "呎", "deduced": true },
+                { "unit": "yard", "char": "碼", "deduced": true },
+                { "unit": "mile", "char": "哩", "deduced": true }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "107",
+              "cells": [
+                { "unit": "gill", "char": "嘬", "deduced": true },
+                { "unit": "pint", "char": "𠮭", "deduced": true },
+                { "unit": "quart", "char": "哈", "deduced": true },
+                { "unit": "gallon", "char": "呏", "deduced": true },
+                { "unit": "peck", "ids": "⿰斗口", "deduced": true },
+                { "unit": "bushel", "char": "𠰴", "deduced": true }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "107",
+              "cells": [
+                { "unit": "pennyweight", "char": "扁", "deduced": true },
+                { "unit": "dram", "ids": "⿰口錢", "deduced": true },
+                { "unit": "ounce", "char": "啢", "deduced": true },
+                { "unit": "pound", "char": "磅", "deduced": true },
+                { "unit": "hundredweight", "char": "吲", "deduced": true },
+                { "unit": "ton", "char": "噸", "deduced": true }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "107",
+              "cells": [
+                { "unit": "acre", "char": "𠺖", "deduced": true }
               ]
             }
           ]

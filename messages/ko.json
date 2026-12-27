@@ -1301,7 +1301,7 @@
   "units.quantity.capacity": "들이",
   "units.quantity.mass": "무게",
   "units.quantity.area": "넓이",
-  "units.quantity.fraction": "분수",
+  "units.quantity.fraction": "배수와 분수",
   "units.quantity.mechanics": "역학",
   "units.quantity.electricity": "전기",
   "units.other": "야드파운드법, 해리, 돈쭝(匁)",
