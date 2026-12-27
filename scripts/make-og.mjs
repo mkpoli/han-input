@@ -33,7 +33,8 @@ const browser = await chromium.launch({ executablePath: browserPath() })
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
 await page.setContent(`
   <style>
-    @font-face{font-family:"Jigmo";src:url(data:font/woff2;base64,${face('jigmo-bmp.woff2')}) format("woff2")}
+    @font-face{font-family:"Jigmo";src:url(data:font/woff2;base64,${face('jigmo-9.woff2')}) format("woff2");unicode-range:U+9000-9FFF}
+    @font-face{font-family:"Jigmo";src:url(data:font/woff2;base64,${face('jigmo-3.woff2')}) format("woff2");unicode-range:U+3000-3FFF}
     @font-face{font-family:"Noto Hentaigana";src:url(data:font/woff2;base64,${face('noto-hentaigana.woff2')}) format("woff2")}
     @font-face{font-family:"Noto Nushu";src:url(data:font/woff2;base64,${face('noto-nushu.woff2')}) format("woff2")}
     body{margin:0;background:#eef3f7;color:#14233a;font-family:"DejaVu Serif",Georgia,serif;display:grid;

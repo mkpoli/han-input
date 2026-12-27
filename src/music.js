@@ -46,6 +46,28 @@ export const MUSIC_SYSTEMS = /** @type {const} */ ([
   'hogaku',
 ])
 
+/**
+ * Systems shown under one class. 《舞蹈辭典》 (source `wudao-cidian`) counts the 半字譜 of Dunhuang as of the 工尺譜 system
+ * and the Song 俗字譜 as its earlier stage; 工乂譜 uses the same names with 乂 for 尺.
+ */
+export const MUSIC_FAMILIES = /** @type {const} */ ({ 'gongche-family': ['gongche', 'nanguan', 'suzipu'] })
+
+/** @typedef {MusicSystem | keyof typeof MUSIC_FAMILIES} MusicGroup */
+
+/** The classes in display order: a family stands where its first system does. @type {readonly MusicGroup[]} */
+export const MUSIC_GROUPS = [...new Set(MUSIC_SYSTEMS.map(system => familyOf(system) ?? system))]
+
+/** The family a system belongs to. @param {MusicSystem} system @returns {keyof typeof MUSIC_FAMILIES | undefined} */
+export function familyOf(system) {
+  for (const [family, members] of Object.entries(MUSIC_FAMILIES)) {
+    if (/** @type {readonly string[]} */ (members).includes(system)) return /** @type {keyof typeof MUSIC_FAMILIES} */ (family)
+  }
+  return undefined
+}
+
+/** The systems of a class, or the system itself. @param {string} group @returns {readonly string[]} */
+export const systemsOf = group => Object.hasOwn(MUSIC_FAMILIES, group) ? MUSIC_FAMILIES[/** @type {keyof typeof MUSIC_FAMILIES} */ (group)] : [group]
+
 /** Other names matched by search; the tab shows them through `music.systemAliases.*`. @type {Partial<Record<MusicSystem, readonly string[]>>} */
 export const MUSIC_SYSTEM_ALIASES = {
   wuyin: ['宮商譜', '五音譜'],
@@ -53,7 +75,7 @@ export const MUSIC_SYSTEM_ALIASES = {
 
 /** @type {Record<MusicSystem, readonly string[]>} */
 export const MUSIC_SUBSYSTEMS = {
-  gongche: ['core', 'cantonese', 'beat', 'guqin', 'kunkunshi'],
+  gongche: ['core', 'cantonese', 'beat', 'guqin', 'qinlu-yide', 'twelve-modes', 'kunkunshi'],
   nanguan: ['low-register', 'mid-register', 'high-register'],
   jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
@@ -103,15 +125,16 @@ export function countBySubsystem(entries, system) {
 }
 
 /**
- * Filter musical notation entries by system, subsystem, and free-text query.
+ * Filter musical notation entries by system or family, subsystem, and free-text query.
  * @param {readonly MusicEntry[]} entries
  * @param {{ system?: string, subsystem?: string, query?: string }} options
  */
 export function filterMusicEntries(entries, { system = 'all', subsystem = 'all', query = '' } = {}) {
   const needle = query.trim().toLowerCase()
   const traditional = traditionalName(needle)
+  const systems = systemsOf(system)
   return entries.filter(entry => {
-    if (system !== 'all' && entry.system !== system) return false
+    if (system !== 'all' && !systems.includes(entry.system)) return false
     if (subsystem !== 'all' && entry.subsystem !== subsystem) return false
     if (!needle) return true
     const haystack = [

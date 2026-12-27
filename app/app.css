@@ -1,6 +1,7 @@
 /* The app layer: the design system, and the faces that reach the characters a system lacks. */
 @import '../design/index.css';
 @import './fonts.css';
+@import './page-fonts.css';
 @import './legacy.css';
 @font-face{font-family:'IDS Numbered';src:url('/fonts/IDSNumbered.woff2') format('woff2');font-display:swap;unicode-range:U+E000-F8FF}
 
