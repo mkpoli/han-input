@@ -408,6 +408,15 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(counts.get('japan-meiji')).toBeGreaterThanOrEqual(3)
   })
 
+  test('sets the Trịnh lords apart inside the Later Lê, which still shows and counts them', () => {
+    const lords = filterTabooEntries(DATA.entries, { dynasty: 'vietnam-le-trinh' })
+    expect(sortTabooEntries(lords).map(e => e.char).join('')).toBe('檢松根柄楹')
+    expect(DATA.entries.filter(e => e.ruler.startsWith('鄭') && e.dynasty === 'vietnam-le')).toEqual([])
+    const all = filterTabooEntries(DATA.entries, { dynasty: 'vietnam-le' })
+    expect(all.filter(e => e.dynasty === 'vietnam-le-trinh')).toHaveLength(lords.length)
+    expect(countByDynasty(DATA.entries).get('vietnam-le')).toBe(all.length)
+  })
+
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘', '旦'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
