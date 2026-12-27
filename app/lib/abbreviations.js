@@ -3,6 +3,8 @@
 // that character share their layout, the parts that differ are read off as a correspondence
 // (リ for 𠂤); that pairing is derived here and is not a claim of the compendium.
 
+import { glyphSequence } from './compose.js'
+
 /** The compendium's 略字・簡化字 category and its subcategories. */
 export const ABBREVIATION_TAGS = /** @type {const} */ (['abbreviation', 'shinjitai', 'shinjitai-extended', 'simplified-cn', 'simplified-cn-2', 'yakja', 'ryakuji'])
 
@@ -212,6 +214,26 @@ export function abbreviationRows(entries, descriptions, spellings) {
     regions: regionsOf(entry.tags),
     targets: targetsOf(entry).map(item => ({ ...item, alignment: bestAlignment(entry.allIds, descriptions.get(item.char) ?? [], spellings) })),
   }))
+}
+
+/** Whether a character lies in the supplementary ideographic planes, where a system seldom has it and the site's font is a megabyte per block. @param {string} char */
+export const inExtension = char => [...char].length === 1 && (char.codePointAt(0) ?? 0) >= 0x20000
+
+/** Every form the rows show that is drawn from outlines: descriptions, and characters beyond the basic plane.
+ * @param {Row[]} rows @returns {string[]} */
+export function drawnForms(rows) {
+  /** @type {Set<string>} */
+  const out = new Set()
+  /** @param {string} text */
+  const add = text => { if ([...text].length > 1 || inExtension(text)) out.add(text) }
+  for (const { entry, targets } of rows) {
+    add(glyphSequence(entry.ids, entry.mappedChar) || entry.mappedChar)
+    for (const { char, alignment } of targets) {
+      add(char)
+      if (alignment?.kind === 'component') for (const pair of alignment.pairs) { add(pair.abbr); add(pair.full) }
+    }
+  }
+  return [...out]
 }
 
 /** @typedef {{ part: string, category: 'abbreviation' | 'simplified' | 'all', region: string, kind: 'all' | 'component' | 'whole' }} Filters */
