@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
-  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, correspondences,
-  filterRows, parseIds, parseSpellings, regionsOf, simplifiedOnly, writeIds,
+  abbreviationFilters, abbreviationQuery, abbreviationRows, alignIds, bestAlignment, categoriesOf, correspondences,
+  filterRows, parseIds, parseSpellings, regionsOf, writeIds,
 } from '../app/lib/abbreviations.js'
 
 // The row ids-input gives for BabelStone {49}, cut to the columns the reader uses.
@@ -101,11 +101,15 @@ describe('rows', () => {
     expect(ids('category:all')).toEqual([1, 2, 3, 4, 6])
     expect(ids('region:cn')).toEqual([2])
     expect(ids('region:cn category:all')).toEqual([1, 2, 4])
-    expect(simplifiedOnly(['simplified-cn-2', '大陸'])).toBe(true)
-    expect(simplifiedOnly(['simplified-cn', 'abbreviation'])).toBe(false)
-    expect(simplifiedOnly(['simplified-cn', 'ryakuji'])).toBe(false)
-    expect(simplifiedOnly(['yakja'])).toBe(false)
-    expect(simplifiedOnly(['大陸'])).toBe(false)
+    expect(categoriesOf(['simplified-cn-2', '大陸'])).toEqual(['simplified'])
+    expect(categoriesOf(['yakja'])).toEqual(['abbreviation'])
+    expect(categoriesOf(['大陸'])).toEqual([])
+  })
+  test('a form taken over from the abbreviations belongs to both categories', () => {
+    expect(categoriesOf(['simplified-cn', 'abbreviation'])).toEqual(['abbreviation', 'simplified'])
+    expect(categoriesOf(['ryakuji', 'simplified-cn'])).toEqual(['abbreviation', 'simplified'])
+    const both = abbreviationRows([entry(7, '广', ['simplified-cn', 'ryakuji'], [])], new Map(), spellings)
+    for (const q of ['', 'category:simplified', 'category:all']) expect(filterRows(both, abbreviationFilters(q), spellings)).toHaveLength(1)
   })
   test('the abbreviated parts and what one stands for', () => {
     const { parts, full } = correspondences(rows, spellings, '介')

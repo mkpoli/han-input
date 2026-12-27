@@ -107,8 +107,8 @@
   })
   const categoryCounts = $derived.by(() => {
     const found = rows ? filterRows(rows, {...filters, category: 'all'}, spellings) : []
-    const simplified = found.filter(row => row.simplified).length
-    return { abbreviation: found.length - simplified, simplified, all: found.length }
+    const count = (/** @type {'abbreviation' | 'simplified'} */ key) => found.filter(row => row.categories.includes(key)).length
+    return { abbreviation: count('abbreviation'), simplified: count('simplified'), all: found.length }
   })
   const regionCounts = $derived.by(() => {
     /** @type {Map<string, number>} */

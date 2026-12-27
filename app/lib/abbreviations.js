@@ -34,7 +34,7 @@ const VARIATION_ANY = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu
 /** @typedef {{ abbr: string, full: string }} Pair */
 /** @typedef {{ kind: 'component' | 'whole' | 'same', pairs: Pair[], abbrIds: string, fullIds: string }} Alignment */
 /** @typedef {{ char: string, kind: string, evidence: string, alignment: Alignment | null }} Target */
-/** @typedef {{ entry: import('./rcc-data.js').RccEntry, simplified: boolean, regions: string[], targets: Target[] }} Row */
+/** @typedef {{ entry: import('./rcc-data.js').RccEntry, categories: ('abbreviation' | 'simplified')[], regions: string[], targets: Target[] }} Row */
 /** @typedef {Map<string, string>} Spellings a spelling of a numbered or unencoded form, to the form's id */
 
 /** Split a description into parts: operators, `{n}`, `&…;` entities and characters with their selectors. @param {string} ids */
@@ -183,10 +183,15 @@ export function abbreviationEntries(entries) {
   return entries.filter(entry => entry.tags.some(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag))))
 }
 
-/** Whether a record is filed only as a simplified character, under no abbreviation category as well. @param {string[]} tags */
-export function simplifiedOnly(tags) {
+/** The page's categories a record belongs to. A form the simplified characters took over from the abbreviations is filed under
+ * both, and belongs to both. @param {string[]} tags @returns {('abbreviation' | 'simplified')[]} */
+export function categoriesOf(tags) {
   const filed = tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)))
-  return filed.length > 0 && filed.every(tag => SIMPLIFIED_TAGS.has(tag))
+  /** @type {('abbreviation' | 'simplified')[]} */
+  const out = []
+  if (filed.some(tag => !SIMPLIFIED_TAGS.has(tag))) out.push('abbreviation')
+  if (filed.some(tag => SIMPLIFIED_TAGS.has(tag))) out.push('simplified')
+  return out
 }
 
 /** The characters a record stands for, once each: a relation to a description or a record code is left out.
@@ -203,7 +208,7 @@ export function targetsOf(entry) {
 export function abbreviationRows(entries, descriptions, spellings) {
   return abbreviationEntries(entries).map(entry => ({
     entry,
-    simplified: simplifiedOnly(entry.tags),
+    categories: categoriesOf(entry.tags),
     regions: regionsOf(entry.tags),
     targets: targetsOf(entry).map(item => ({ ...item, alignment: bestAlignment(entry.allIds, descriptions.get(item.char) ?? [], spellings) })),
   }))
@@ -256,7 +261,7 @@ const rowKinds = row => new Set(row.targets.flatMap(item => item.alignment ? [it
 export function filterRows(rows, filters, spellings) {
   const want = filters.part ? key(parseIds(filters.part) ?? filters.part, spellings) : ''
   return rows.filter(row => {
-    if (filters.category !== 'all' && row.simplified !== (filters.category === 'simplified')) return false
+    if (filters.category !== 'all' && !row.categories.includes(filters.category)) return false
     if (filters.region && !(filters.region === NO_REGION ? !row.regions.length : row.regions.includes(filters.region))) return false
     if (filters.kind !== 'all' && !rowKinds(row).has(filters.kind)) return false
     if (!want) return true
