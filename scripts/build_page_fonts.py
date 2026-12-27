@@ -59,6 +59,7 @@ def shown(group: str) -> str:
 # A character of several groups goes to the first, so the small groups come first.
 GROUPS = {
     "common": local("taboo.json") + local("music.json") + text(live("/data/ids-components.json")),
+    "radicals": local("radical-forms.json"),
     "dialects": text(live("/charsets/dialect_rows.json")),
     "sounds": rhyme_heads() + text(live("/data/phonetic-candidates.json")) + phonetic_parts(),
     "etymons": local("etymons.json"),

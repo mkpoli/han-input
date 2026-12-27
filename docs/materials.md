@@ -164,6 +164,12 @@ Both relations are readings of the sources, not proof that the forms are one cha
 of its groups unifiable, and a compatibility mapping only states that one code point stands for another;
 neither makes the glyphs identical in every font.
 
+## Radical shapes
+
+`scripts/build_radical_forms.mjs` writes `data/radical-forms.json` from two lists. CJKVI's `radical-variants.txt` names variants of the radicals; the strokes and separate characters it also files under a radical, such as 甲 under 田, are left out. The UCV list (IRG N2978) groups shapes of components in general, look-alikes included, so its shapes are picked one by one in the script. Shapes of 羽, 艹 and 辶 that share a code point are drawn from GlyphWiki's outlines of the UCV entries.
+
+A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` corpus that differ in the radical alone, both characters under that radical in Unihan, and a source in `han-variants` that records them as variants. Single examples only contain the shape.
+
 ## Search by meaning
 
 Dictionaries serve only as an index here: a word to the characters it describes. Sources: Unihan's

@@ -14,6 +14,9 @@
     splitsForRadical,
     withRadicalRevisions,
   } from '../../src/radicals.js'
+  import { formatFormsQuery, parseFormsQuery } from '../../src/radical-forms.js'
+  import formData from '../../data/radical-forms.json' with { type: 'json' }
+  import RadicalForms from '../ui/RadicalForms.svelte'
   import Tiles from '../ui/Tiles.svelte'
 
   const room = pageRoom()
@@ -26,8 +29,17 @@
   const compoundSplits = $derived(splits.filter(entry => entry.kind === 'compound'))
   const allographSplits = $derived(splits.filter(entry => entry.kind === 'allograph'))
 
-  /** @type {'kangxi' | 'split'} */
-  let view = $state('kangxi')
+  /** What the table of shapes is filtered by; null while the radicals are open. */
+  const formFilter = $derived(parseFormsQuery(route.q))
+  const formCount = formData.radicals.reduce((sum, row) => sum + row.forms.length, 0)
+  let index = $state(/** @type {'kangxi' | 'split'} */ ('kangxi'))
+  const view = $derived(formFilter === null ? index : 'forms')
+
+  /** @param {'kangxi' | 'split'} next */
+  function showIndex(next) {
+    index = next
+    if (formFilter !== null) setQuery('', { push: true })
+  }
   /** Cached IDS part membership sets keyed by component glyph. @type {Record<string, ReadonlySet<string>>} */
   let partSets = $state({})
   /** @type {Set<string>} */
@@ -178,16 +190,21 @@
     </div>
     <p class="ui-page-intro">{t('radicals.intro')}</p>
     <div class="ui-chip-row mode-row" role="group" aria-label={t('radicals.title')}>
-      <button type="button" class="ui-chip" aria-pressed={view === 'kangxi'} onclick={() => { view = 'kangxi' }}>
+      <button type="button" class="ui-chip" aria-pressed={view === 'kangxi'} onclick={() => showIndex('kangxi')}>
         {t('radicals.kangxi')} <span class="ui-count">214</span>
       </button>
-      <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => { view = 'split' }}>
+      <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => showIndex('split')}>
         {t('radicals.split')} <span class="ui-count">{splits.length}</span>
+      </button>
+      <button type="button" class="ui-chip" aria-pressed={view === 'forms'} onclick={() => setQuery(formatFormsQuery(''), { push: true })}>
+        {t('radicals.forms')} <span class="ui-count">{formCount}</span>
       </button>
     </div>
   </header>
 
-  {#if view === 'kangxi'}
+  {#if formFilter !== null}
+    <RadicalForms filter={formFilter} />
+  {:else if view === 'kangxi'}
     <div class="grid">
       {#each KANGXI_RADICALS as radical, i (radical)}
         {@const num = i + 1}

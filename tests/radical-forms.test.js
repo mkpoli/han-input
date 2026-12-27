@@ -1,0 +1,40 @@
+import { describe, expect, test } from 'bun:test'
+import data from '../data/radical-forms.json' with { type: 'json' }
+import { filterRadicalForms, formSource, formatFormsQuery, parseFormsQuery, radicalChar } from '../src/radical-forms.js'
+
+const rows = /** @type {import('../src/radical-forms.js').RadicalFormRow[]} */ (data.radicals)
+/** @param {string} filter */
+const found = filter => filterRadicalForms(rows, filter).map(row => radicalChar(row.radical))
+
+describe('radical shapes', () => {
+  test('䖝 is a shape of 虫, with its source and a pair that shows it', () => {
+    expect(rows.find(row => row.radical === 142)?.forms).toMatchObject([{ char: '䖝', sources: ['ucv:275a'], pairs: [['蛗', '𧋰']] }])
+  })
+  test('the three shapes of 辶 share a code point and are told apart by their drawings', () => {
+    const drawn = rows.find(row => row.radical === 162)?.forms.filter(form => form.char === '辶') ?? []
+    expect(drawn).toHaveLength(3)
+    expect(new Set(drawn.map(form => form.d)).size).toBe(3)
+  })
+  test('every shape names a source, and no radical is listed as its own shape', () => {
+    for (const { radical, forms } of rows) for (const form of forms) {
+      expect(form.sources.length).toBeGreaterThan(0)
+      for (const source of form.sources) expect(formSource(source, data.sources).href).toStartWith('https://')
+      if (!form.d) expect(form.char).not.toBe(radicalChar(radical))
+    }
+  })
+  test('a filter finds a radical by number, by itself, by a shape and by an example', () => {
+    expect(found('142')).toEqual(['虫'])
+    expect(found('虫')).toEqual(['虫'])
+    expect(found('⾍')).toEqual(['虫'])
+    expect(found('䖝')).toEqual(['虫'])
+    expect(found('蛗')).toEqual(['虫'])
+    expect(found('')).toHaveLength(rows.length)
+    expect(found('x')).toEqual([])
+  })
+  test('the address carries the filter', () => {
+    expect(parseFormsQuery('forms')).toBe('')
+    expect(parseFormsQuery(formatFormsQuery('虫'))).toBe('虫')
+    expect(parseFormsQuery('142')).toBeNull()
+    expect(formSource('ucv:275a', data.sources)).toEqual({ label: 'UCV 275a', href: 'https://ids.mkpo.li/ucv.html#ucv-275a' })
+  })
+})
