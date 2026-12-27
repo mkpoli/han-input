@@ -6,7 +6,11 @@
    "url": "https://github.com/cjkvi/cjkvi-variants/blob/e4f1da248c9737a243f9930b5dc497cef5d5ae16/radical-variants.txt"
   },
   "ucv": {
-   "name": "IRG N2978, UCV & NUCV Lists",
+   "name": "IRG N2978, UCV List",
+   "url": "https://ids.mkpo.li/ucv.html"
+  },
+  "nucv": {
+   "name": "IRG N2978, NUCV List",
    "url": "https://ids.mkpo.li/ucv.html"
   }
  },
@@ -242,11 +246,13 @@
       [
        "尪",
        "尫"
+      ],
+      [
+       "尰",
+       "𡰁"
       ]
      ],
-     "chars": [
-      "尧"
-     ]
+     "chars": []
     },
     {
      "char": "尤",
@@ -428,7 +434,7 @@
       "房",
       "扇",
       "扁",
-      "启"
+      "戻"
      ],
      "simplified": true
     },
@@ -577,24 +583,6 @@
    "radical": 78,
    "forms": [
     {
-     "char": "歺",
-     "sources": [
-      "cjkvi",
-      "ucv:397b"
-     ],
-     "pairs": [
-      [
-       "𣨨",
-       "𣨏"
-      ]
-     ],
-     "chars": [
-      "𣦷",
-      "𣦸",
-      "𣦼"
-     ]
-    },
-    {
      "char": "𣦵",
      "sources": [
       "cjkvi"
@@ -617,6 +605,24 @@
      ],
      "pairs": [],
      "chars": []
+    },
+    {
+     "char": "歺",
+     "sources": [
+      "cjkvi",
+      "ucv:397b"
+     ],
+     "pairs": [
+      [
+       "𣨨",
+       "𣨏"
+      ]
+     ],
+     "chars": [
+      "𣦷",
+      "𣦸",
+      "𣦼"
+     ]
     }
    ]
   },
@@ -702,7 +708,7 @@
      "char": "灬",
      "sources": [
       "cjkvi",
-      "ucv:403"
+      "nucv:403"
      ],
      "pairs": [],
      "chars": [
@@ -743,10 +749,10 @@
      ],
      "pairs": [],
      "chars": [
-      "妆",
-      "状",
-      "将",
-      "𭶿"
+      "𭶿",
+      "𰠗",
+      "𭷀",
+      "𭷃"
      ]
     },
     {
@@ -929,7 +935,6 @@
       ]
      ],
      "chars": [
-      "𱍐",
       "𥙳"
      ]
     }
@@ -1094,7 +1099,7 @@
      "char": "罒",
      "sources": [
       "cjkvi",
-      "ucv:402"
+      "nucv:402"
      ],
      "pairs": [],
      "chars": [
@@ -1300,6 +1305,19 @@
    "radical": 130,
    "forms": [
     {
+     "char": "月",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": [
+      "肚",
+      "腳",
+      "臉",
+      "肥"
+     ]
+    },
+    {
      "char": "𠕎",
      "sources": [
       "ucv:468"
@@ -1442,7 +1460,7 @@
      "char": "艹",
      "sources": [
       "cjkvi",
-      "ucv:404",
+      "nucv:404",
       "ucv:152"
      ],
      "pairs": [],
@@ -1524,10 +1542,10 @@
      ],
      "pairs": [],
      "chars": [
-      "初",
       "被",
       "衫",
-      "補"
+      "補",
+      "褲"
      ]
     },
     {
@@ -1871,9 +1889,7 @@
       "cjkvi"
      ],
      "pairs": [],
-     "chars": [
-      "𨑄"
-     ]
+     "chars": []
     },
     {
      "char": "𨑄",
@@ -2019,6 +2035,22 @@
      ]
     },
     {
+     "char": "𨱗",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
+     "char": "𨱘",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
      "char": "长",
      "sources": [
       "cjkvi"
@@ -2037,28 +2069,28 @@
       "𲈤"
      ],
      "simplified": true
-    },
-    {
-     "char": "𨱗",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
-    },
-    {
-     "char": "𨱘",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
   {
    "radical": 169,
    "forms": [
+    {
+     "char": "𨳇",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
+     "char": "𨳈",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
     {
      "char": "门",
      "sources": [
@@ -2084,28 +2116,25 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𨳇",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
-    },
-    {
-     "char": "𨳈",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
   {
    "radical": 170,
    "forms": [
+    {
+     "char": "阝",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": [
+      "陽",
+      "隊",
+      "防",
+      "院"
+     ]
+    },
     {
      "char": "𨸏",
      "sources": [
@@ -2209,6 +2238,14 @@
    "radical": 181,
    "forms": [
     {
+     "char": "𩑋",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
      "char": "页",
      "sources": [
       "cjkvi"
@@ -2233,14 +2270,6 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𩑋",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
@@ -2279,6 +2308,14 @@
    "radical": 183,
    "forms": [
     {
+     "char": "𩙱",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
      "char": "飞",
      "sources": [
       "cjkvi"
@@ -2287,18 +2324,9 @@
      "chars": [
       "𬲉",
       "𮨶",
-      "𩙱",
       "𫗌"
      ],
      "simplified": true
-    },
-    {
-     "char": "𩙱",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
@@ -2410,6 +2438,17 @@
    "radical": 187,
    "forms": [
     {
+     "char": "𫠉",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": [
+      "𩡧",
+      "𲋻"
+     ]
+    },
+    {
      "char": "马",
      "sources": [
       "cjkvi"
@@ -2434,17 +2473,6 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𫠉",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": [
-      "𩡧",
-      "𲋻"
-     ]
     }
    ]
   },
@@ -2513,6 +2541,29 @@
    "radical": 195,
    "forms": [
     {
+     "char": "𤋳",
+     "sources": [
+      "cjkvi",
+      "ucv:322"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
+     "char": "𩵋",
+     "sources": [
+      "cjkvi",
+      "ucv:322"
+     ],
+     "pairs": [],
+     "chars": [
+      "𩾀",
+      "𩶷",
+      "𩾉",
+      "𫙓"
+     ]
+    },
+    {
      "char": "鱼",
      "sources": [
       "cjkvi"
@@ -2537,29 +2588,6 @@
      "simplified": true
     },
     {
-     "char": "𤋳",
-     "sources": [
-      "cjkvi",
-      "ucv:322"
-     ],
-     "pairs": [],
-     "chars": []
-    },
-    {
-     "char": "𩵋",
-     "sources": [
-      "cjkvi",
-      "ucv:322"
-     ],
-     "pairs": [],
-     "chars": [
-      "𩾀",
-      "𩶷",
-      "𩾉",
-      "𫙓"
-     ]
-    },
-    {
      "char": "𮫬",
      "sources": [
       "ucv:322"
@@ -2574,6 +2602,14 @@
   {
    "radical": 196,
    "forms": [
+    {
+     "char": "𫠓",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
     {
      "char": "鸟",
      "sources": [
@@ -2599,20 +2635,20 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𫠓",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
   {
    "radical": 197,
    "forms": [
+    {
+     "char": "𠧸",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
     {
      "char": "卤",
      "sources": [
@@ -2638,14 +2674,6 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𠧸",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
@@ -2724,9 +2752,9 @@
      "pairs": [],
      "chars": [
       "墨",
-      "黙",
       "𮮕",
-      "黛"
+      "黛",
+      "𮮗"
      ]
     },
     {
@@ -2831,6 +2859,14 @@
    "radical": 210,
    "forms": [
     {
+     "char": "𪗄",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
      "char": "齐",
      "sources": [
       "cjkvi"
@@ -2847,26 +2883,28 @@
       [
        "𪗋",
        "𱌙"
+      ],
+      [
+       "齏",
+       "齑"
       ]
      ],
-     "chars": [
-      "斉"
-     ],
+     "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𪗄",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
   {
    "radical": 211,
    "forms": [
+    {
+     "char": "𣦋",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
     {
      "char": "齿",
      "sources": [
@@ -2892,14 +2930,6 @@
      ],
      "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𣦋",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   },
@@ -2938,6 +2968,22 @@
    "radical": 213,
    "forms": [
     {
+     "char": "𪚦",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
+     "char": "𪛉",
+     "sources": [
+      "cjkvi"
+     ],
+     "pairs": [],
+     "chars": []
+    },
+    {
      "char": "龟",
      "sources": [
       "cjkvi"
@@ -2954,28 +3000,14 @@
       [
        "𪚰",
        "𱍆"
+      ],
+      [
+       "䶲",
+       "𫜳"
       ]
      ],
-     "chars": [
-      "亀"
-     ],
+     "chars": [],
      "simplified": true
-    },
-    {
-     "char": "𪚦",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
-    },
-    {
-     "char": "𪛉",
-     "sources": [
-      "cjkvi"
-     ],
-     "pairs": [],
-     "chars": []
     }
    ]
   }

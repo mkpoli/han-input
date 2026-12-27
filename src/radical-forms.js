@@ -11,13 +11,12 @@ const QUERY = 'forms'
 
 /** @param {string} q @returns {string | null} what the table is filtered by, or null when the address is not the table's */
 export function parseFormsQuery(q) {
-  const trimmed = q.trim()
-  if (trimmed === QUERY) return ''
-  return trimmed.startsWith(`${QUERY}:`) ? trimmed.slice(QUERY.length + 1).trim() : null
+  if (q === QUERY) return ''
+  return q.startsWith(`${QUERY}:`) ? q.slice(QUERY.length + 1) : null
 }
 
 /** @param {string} filter */
-export const formatFormsQuery = filter => filter.trim() ? `${QUERY}:${filter.trim()}` : QUERY
+export const formatFormsQuery = filter => filter ? `${QUERY}:${filter}` : QUERY
 
 /** The ordinary character of a radical: 虫 for ⾍. @param {number} radical */
 export const radicalChar = radical => KANGXI_RADICALS[radical - 1].normalize('NFKC')
@@ -43,6 +42,6 @@ export function filterRadicalForms(rows, filter) {
 export function formSource(source, sources) {
   const [id, entry] = source.split(':')
   return entry
-    ? { label: `UCV ${entry}`, href: `${sources[id].url}#ucv-${entry}` }
+    ? { label: `${id.toUpperCase()} ${entry}`, href: `${sources[id].url}#ucv-${entry}` }
     : { label: id.toUpperCase(), href: sources[id].url }
 }

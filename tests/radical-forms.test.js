@@ -27,6 +27,10 @@ describe('radical shapes', () => {
     expect(examples(9, '亻')).toContain('他')
     expect(examples(140, '艹')).toContain('花')
     expect(examples(162, '辶')).toHaveLength(4)
+    // 阝 stands under two radicals, and 月 under 肉.
+    expect(examples(170, '阝')).toContain('防')
+    expect(examples(163, '阝')).toContain('那')
+    expect(examples(130, '月')).toHaveLength(4)
   })
   test('a character of its own is not a shape of the radical it is filed under', () => {
     /** @param {number} radical */
@@ -48,11 +52,15 @@ describe('radical shapes', () => {
     expect(found('蛗')).toEqual(['虫'])
     expect(found('')).toHaveLength(rows.length)
     expect(found('x')).toEqual([])
+    expect(found('虫 示')).toEqual(['示', '虫'])
   })
   test('the address carries the filter', () => {
     expect(parseFormsQuery('forms')).toBe('')
     expect(parseFormsQuery(formatFormsQuery('虫'))).toBe('虫')
     expect(parseFormsQuery('142')).toBeNull()
+    // A space typed before the next character stays.
+    expect(parseFormsQuery(formatFormsQuery('虫 '))).toBe('虫 ')
+    expect(formSource('nucv:404', data.sources).label).toBe('NUCV 404')
     expect(formSource('ucv:275a', data.sources)).toEqual({ label: 'UCV 275a', href: 'https://ids.mkpo.li/ucv.html#ucv-275a' })
   })
 })
