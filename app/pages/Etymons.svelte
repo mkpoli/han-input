@@ -96,7 +96,7 @@
             <td class="etymon" role="cell">
               {@render glyph(row.etymon, true)}
               {#if row.unsettled}{@render note(`etymon-unsettled-${index}`, t('etymons.unsettled'), t('etymons.unsettledNote'), true)}{/if}
-              {#if row.pinghua}<span class="ui-hint">{@render note(`etymon-pinghua-${index}`, t('etymons.pinghua'), t('etymons.pinghuaNote'), false)} <span lang="und-Latn">{row.pinghua.join(' · ')}</span></span>{/if}
+              {#if row.pinghua}<span class="ui-hint">{@render note(`etymon-pinghua-${index}`, t('etymons.pinghua'), t('etymons.pinghuaNote'), false)} <span lang="und-Latn">{row.pinghua.join(' · ')}</span>{#if row.rare}{' '}{@render note(`etymon-rare-${index}`, t('etymons.rare'), t('etymons.rareNote'), true)}{/if}</span>{/if}
             </td>
             <td class="source" role="cell"><div>
               {#if row.wold}
@@ -122,6 +122,7 @@
     <a href="https://en.wiktionary.org/">Wiktionary</a> (CC BY-SA 4.0) ·
     <a href="https://wold.clld.org/vocabulary/24">Mark J. Alves, WOLD</a> (CC BY 4.0) ·
     <a href="https://github.com/valestanov/ChuNomStandardization">ChuNomStandardization</a> (MIT) ·
+    <a href="https://github.com/leimaau/Nanning-Dialect-Manual">LeiMaau《南寧亭子平話單字讀音表》</a> (MIT) ·
     <a href="https://github.com/osfans/MCPDict">漢字音典</a> (MIT)
   </p>
 </div>
@@ -148,7 +149,7 @@
   .note{border:0;font:inherit;font-size:inherit;cursor:pointer}
   .note:not(.ui-tag){padding:0;background:none;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
   .ui-tag.note{font-size:var(--ui-text-xs)}
-  .tip{text-align:start;max-inline-size:min(18rem,calc(100vw - 2rem));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:var(--ui-text-sm)}
+  .tip{text-align:start;inline-size:max-content;max-inline-size:min(18rem,calc(100vw - 2rem));padding:var(--ui-space-sm) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink);font-size:var(--ui-text-sm)}
   @supports(position-area:block-end){.tip{margin:var(--ui-space-xs) 0;inset:auto;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block}}
   .quote-toggle{min-block-size:1.5rem;justify-self:start;display:inline-flex;align-items:center;gap:var(--ui-space-xs);padding:0;border:0;background:none;color:var(--ui-color-accent-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .quote-toggle svg{transition:rotate 120ms}
