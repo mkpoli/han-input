@@ -201,8 +201,8 @@ export function abbreviationRows(entries, descriptions, spellings) {
   }))
 }
 
-/** Whether a character lies outside the basic plane, where a system seldom has it and the site's font is a megabyte per block. @param {string} char */
-export const beyondBmp = char => [...char].length === 1 && (char.codePointAt(0) ?? 0) >= 0x20000
+/** Whether a character lies in the supplementary ideographic planes, where a system seldom has it and the site's font is a megabyte per block. @param {string} char */
+export const inExtension = char => [...char].length === 1 && (char.codePointAt(0) ?? 0) >= 0x20000
 
 /** Every form the rows show that is drawn from outlines: descriptions, and characters beyond the basic plane.
  * @param {Row[]} rows @returns {string[]} */
@@ -210,7 +210,7 @@ export function drawnForms(rows) {
   /** @type {Set<string>} */
   const out = new Set()
   /** @param {string} text */
-  const add = text => { if ([...text].length > 1 || beyondBmp(text)) out.add(text) }
+  const add = text => { if ([...text].length > 1 || inExtension(text)) out.add(text) }
   for (const { entry, targets } of rows) {
     add(glyphSequence(entry.ids, entry.mappedChar) || entry.mappedChar)
     for (const { char, alignment } of targets) {

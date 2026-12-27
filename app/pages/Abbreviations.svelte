@@ -9,7 +9,7 @@
   import { glyphSequence } from '../lib/compose.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import {
-    NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows, beyondBmp,
+    NO_REGION, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRows, inExtension,
     correspondences, filterRows, parseSpellings, samePart, targetsOf,
   } from '../lib/abbreviations.js'
   import { generalPairs, rowEdits } from '../lib/abbreviation-edits.js'
@@ -158,8 +158,8 @@
 {/snippet}
 
 {#snippet char(/** @type {string} */ text)}
-  {#if beyondBmp(text) && drawings[text]}
-    <span class="drawn one" role="img" aria-label={text} title={text}><RccGlyph ids={text} path={drawings[text]} size="sm" /></span>
+  {#if inExtension(text) && drawings[text]}
+    <span class="drawn one" role="img" aria-label={text}><RccGlyph ids={text} path={drawings[text]} size="sm" /></span>
   {:else}<span class="ui-script" lang="und-Hani">{text}</span>{/if}
 {/snippet}
 
