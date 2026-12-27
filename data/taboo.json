@@ -480,6 +480,21 @@
       "workEn": "Database of old books",
       "workLang": "ja",
       "url": "https://adeac.jp/iwasebunko/catalog/mp01056300"
+    },
+    {
+      "id": "longkan-goryeo-1929",
+      "dynasty": "遼",
+      "dynastyEn": "Liao",
+      "author": "釋行均",
+      "authorEn": "Xingjun",
+      "work": "龍龕手鏡",
+      "workEn": "Longkan Shoujing",
+      "edition": "高麗本，京城帝國大學法文學部影印；國立國會圖書館藏（pid/1194507、1194520）",
+      "editionEn": "Goryeo print, facsimile by Keijō Imperial University; National Diet Library (pid/1194507, 1194520)",
+      "year": "1929",
+      "pages": "卷一金部、卷四黑部",
+      "pagesEn": "Vol. 1, radical 金; Vol. 4, radical 黑",
+      "url": "https://dl.ndl.go.jp/pid/1194507/1/10"
     }
   ],
   "entries": [
@@ -726,7 +741,30 @@
       ],
       "avoids": "旦",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉（引《龍龕手鏡・黑部》）：唐睿宗李旦諱，「䵣」缺「日」中橫作「𪐪」（U+2A42A）。"
+      "citation": "IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉（引《龍龕手鏡・黑部》）：唐睿宗李旦諱，「䵣」缺「日」中橫作「𪐪」（U+2A42A）。《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷四黑部：「𪐪，俗；䵣，正。當割反。」前一字「日」中無橫，後一字完整。",
+      "witnessImg": "/taboo/longkan-dan-black.webp"
+    },
+    {
+      "id": "tang-dan-tan-metal",
+      "char": "𨭖",
+      "tabooForm": "",
+      "ids": "⿰金⿱㐭𬺣",
+      "witnessImg": "/taboo/longkan-tan-metal.webp",
+      "evidence": "secondary",
+      "dynasty": "tang",
+      "ruler": "唐睿宗李旦（從「旦」字）",
+      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "日",
+          "lost": "一",
+          "at": "middle"
+        }
+      ],
+      "avoids": "旦",
+      "sourceId": "longkan-goryeo-1929",
+      "citation": "《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷一金部上聲：字頭「𨭖」注「正」，「日」中無橫，音之展反，擊也。IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉以此字為避唐睿宗李旦諱而缺筆。"
     },
     {
       "id": "tang-heng",
