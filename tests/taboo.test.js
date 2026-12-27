@@ -416,6 +416,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(countByDynasty(DATA.entries).get('vietnam-le')).toBe(all.length)
   })
 
+  test('shows a saved edit from Edo or Meiji in the one group for Japan', () => {
+    const data = /** @type {any} */ ({ char: '吉', tabooForm: '', dynasty: 'japan-edo', ruler: '德川吉宗', rule: 'stroke-omission', source: 'x' })
+    expect(applyTabooRevision(undefined, 'x', data).dynasty).toBe('japan')
+    expect(applyTabooRevision(undefined, 'x', { ...data, dynasty: 'joseon' }).dynasty).toBe('joseon')
+  })
+
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘', '旦'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
