@@ -9543,6 +9543,26 @@
       "sourceId": "shi-wu-1993"
     },
     {
+      "id": "taiping-kui-wu",
+      "char": "魁",
+      "tabooForm": "",
+      "ids": "⿺兀斗",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "鬼",
+          "to": "兀"
+        }
+      ],
+      "citation": "吳良祚《太平天國避諱研究》（1993）第七章「太平天國避諱字譜」p. 590：依民間俗字，見鄧光明發給石門縣業戶的《完納漕糧執照》（1861）。",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "taiping",
+      "ruler": "嫌忌（鬼）",
+      "rulerEn": "Dislike of ghosts (鬼)",
+      "sourceId": "shi-wu-1993"
+    },
+    {
       "id": "taiping-huai-yuan",
       "char": "槐",
       "tabooForm": "杬",
