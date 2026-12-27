@@ -170,6 +170,18 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
   })
 
+  test('keeps an IDS that an edit cleared empty, and restores one that the edit left out', () => {
+    const orig = DATA.entries.find(e => e.id === 'tang-shi-middle')
+    const edit = { kind: 'taboo', char: orig.char, tabooForm: orig.tabooForm, dynasty: orig.dynasty, ruler: orig.ruler, rulerEn: orig.rulerEn, rule: orig.kind, source: orig.citation }
+    const cleared = content('page:/taboo', 'taboo-tang-shi-middle', { ...edit, ids: ' ' })
+    expect(cleared.ids).toBe('')
+    expect(applyTabooRevision(orig, orig.id, cleared).ids).toBeUndefined()
+    const untouched = content('page:/taboo', 'taboo-tang-shi-middle', edit)
+    expect(untouched).not.toHaveProperty('ids')
+    expect(orig.ids).toBeTruthy()
+    expect(applyTabooRevision(orig, orig.id, untouched).ids).toBe(orig.ids)
+  })
+
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
     expect(dunhuang.length).toBe(69)
