@@ -1332,7 +1332,7 @@
       "omissionZh": "「簽署」作「簽書」",
       "omissionEn": "簽署 is written 簽書",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜一：「宋英宗名曙，兼避署，改簽署為簽書」"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉34下「署」：「宋英宗名曙，兼避署，改簽署為簽書」"
     },
     {
       "id": "song-shu-tree",
@@ -1698,7 +1698,7 @@
       "omissionZh": "「筠州」改作「瑞州」",
       "omissionEn": "筠州 was renamed 瑞州",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜一：「宋理宗名昀，兼避筠。改筠州為瑞州。」"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9下至10上「筠」：「宋理宗名昀，兼避筠，改筠州為瑞州」"
     },
     {
       "id": "liao-ming",
@@ -2301,10 +2301,11 @@
         }
       ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜二・去聲：「清宣宗名旻寧，諱寧。改心字為一畫一撇作𡨴。」黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 386–389：引嘉慶二十五年八月初十日上諭「下一字將『心』字改寫一畫一撇」；據圖表9.3，《三希堂法帖》所收黃庭堅〈伏承帖〉、曾肇〈奉別帖〉已見此形，乾隆五十四年《安縣志》十五個「寧」字全作此形。",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉43上「甯」：「清宣宗名旻寧，諱寧，改心字為一畫一撇作𡨴，咸豐四年諭以甯字代」。黃一農《清代避諱研究：e考據的學術實踐》（2024）pp. 386–389：引嘉慶二十五年八月初十日上諭「下一字將『心』字改寫一畫一撇」；據圖表9.3，《三希堂法帖》所收黃庭堅〈伏承帖〉、曾肇〈奉別帖〉已見此形，乾隆五十四年《安縣志》十五個「寧」字全作此形。",
       "evidence": "secondary",
       "omissionZh": "嘉慶二十五年上諭定用；此形北宋書跡已見",
-      "omissionEn": "Prescribed by an edict of 1820; the form is already found in Northern Song calligraphy"
+      "omissionEn": "Prescribed by an edict of 1820; the form is already found in Northern Song calligraphy",
+      "witnessImg": "/taboo/zhang-1928-qing-ning-xin.webp"
     },
     {
       "id": "qing-ning-omit-ding",
@@ -4600,7 +4601,8 @@
     {
       "id": "qing-xuan-lead",
       "char": "牽",
-      "tabooForm": "牵",
+      "tabooForm": "",
+      "ids": "⿱⿳𠫓冖厶牛",
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙，從「玄」字）",
@@ -4609,12 +4611,13 @@
       "change": [
         {
           "part": "玄",
-          "to": "大"
+          "to": "⿱𠫓厶"
         }
       ],
       "avoids": "玄",
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）譜一：「清聖祖名玄燁，諱玄，牽字書作牵。」"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉13上「牽」：「清聖祖名玄燁，諱玄，牽字書作〔⿱⿳𠫓冖厶牛〕」。",
+      "witnessImg": "/taboo/zhang-1928-qing-xuan-lead.webp"
     },
     {
       "id": "five-dynasties-cha",
