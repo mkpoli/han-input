@@ -3281,6 +3281,301 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 144：紹治元年（1841）定皇后諱「華」字「加樣」（華作〔⿱巛華〕）；p. 149：紹治四年（1844）重申。"
     },
     {
+      "id": "vietnam-nguyen-mark-kuo",
+      "char": "濶",
+      "tabooForm": "",
+      "ids": "⿱巛濶",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世宗阮福濶",
+      "rulerEn": "Nguyễn Phúc Khoát (Thế Tông, lord of Cochinchina)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "濶",
+          "to": "⿱巛濶"
+        }
+      ],
+      "omissionZh": "1803年定：諱字上加「巛」，稱「加樣」；1825年停用",
+      "omissionEn": "Ruling of 1803: 巛 is added above the character; dropped in 1825",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 124：嘉隆二年（1803）三月諱令（《大南會典事例》繫於1807年），「濶」臨讀避音、臨文加樣，作〔⿱巛濶〕；p. 131：明命元年（1820）重申；p. 133：明命六年（1825）起不再加樣。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-chun",
+      "char": "淳",
+      "tabooForm": "",
+      "ids": "⿱巛淳",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮睿宗阮福淳",
+      "rulerEn": "Nguyễn Phúc Thuần (Duệ Tông, lord of Cochinchina)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "淳",
+          "to": "⿱巛淳"
+        }
+      ],
+      "omissionZh": "1803年定：諱字上加「巛」，稱「加樣」；1825年停用",
+      "omissionEn": "Ruling of 1803: 巛 is added above the character; dropped in 1825",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 124：嘉隆二年（1803）三月諱令（《大南會典事例》繫於1807年），「淳」臨讀避音、臨文加樣，作〔⿱巛淳〕；p. 131：明命元年（1820）重申；p. 133：明命六年（1825）起不再加樣。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-kang",
+      "char": "康",
+      "tabooForm": "",
+      "ids": "⿱巛康",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為廟號）",
+      "rulerEn": "Hiếu Khang, temple title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "康",
+          "to": "⿱巛康"
+        }
+      ],
+      "omissionZh": "1803年定：諱字上加「巛」，稱「加樣」；1825年停用",
+      "omissionEn": "Ruling of 1803: 巛 is added above the character; dropped in 1825",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 124：嘉隆二年（1803）三月諱令（《大南會典事例》繫於1807年），「康」臨讀避音、臨文加樣，作〔⿱巛康〕；p. 131：明命元年（1820）重申；p. 133：明命六年（1825）起不再加樣。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-lun",
+      "char": "㫻",
+      "tabooForm": "",
+      "ids": "⿱巛㫻",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父）",
+      "rulerEn": "Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "㫻",
+          "to": "⿱巛㫻"
+        }
+      ],
+      "omissionZh": "1825年定：諱字上加「巛」，稱「加樣」；1851年起原字再缺一筆",
+      "omissionEn": "Ruling of 1825: 巛 is added above the character; from 1851 the character also lacks a stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 132：明命六年（1825）七月諱令，「㫻」避音，臨文加樣，作〔⿱巛㫻〕；p. 155：嗣德四年（1851）定加樣外再缺一筆。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-huan",
+      "char": "環",
+      "tabooForm": "",
+      "ids": "⿱巛環",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖妃孝康皇后阮氏環（嘉隆帝之母）",
+      "rulerEn": "Nguyễn Thị Hoàn (mother of Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "環",
+          "to": "⿱巛環"
+        }
+      ],
+      "omissionZh": "1825年定：諱字上加「巛」，稱「加樣」",
+      "omissionEn": "Ruling of 1825: 巛 is added above the character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 132：明命六年（1825）七月諱令，「環」避音，臨文加樣，作〔⿱巛環〕；p. 137引同年刊本《皇越詩選》「仙家池觀水回環」句，亦作此形。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-lan",
+      "char": "蘭",
+      "tabooForm": "",
+      "ids": "⿱巛蘭",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖妃阮氏蘭",
+      "rulerEn": "Nguyễn Thị Lan (principal wife of Nguyễn Phúc Cốn)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "蘭",
+          "to": "⿱巛蘭"
+        }
+      ],
+      "omissionZh": "1825年定：諱字上加「巛」，稱「加樣」",
+      "omissionEn": "Ruling of 1825: 巛 is added above the character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 132：明命六年（1825）七月諱令，「蘭」避音，臨文加樣，作〔⿱巛蘭〕。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-dang",
+      "char": "璫",
+      "tabooForm": "",
+      "ids": "⿱巛璫",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮聖祖母順天高皇后陳氏璫",
+      "rulerEn": "Trần Thị Đang (mother of Emperor Minh Mạng)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "璫",
+          "to": "⿱巛璫"
+        }
+      ],
+      "omissionZh": "1825年定：諱字上加「巛」，稱「加樣」；1851年起原字再缺一筆",
+      "omissionEn": "Ruling of 1825: 巛 is added above the character; from 1851 the character also lacks a stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 132–133：明命六年（1825）七月諱令，「璫」避音，臨文加樣，作〔⿱巛璫〕；p. 155：嗣德四年（1851）定加樣外再缺一筆，「田」內少一筆。諱令未言所避何人，作者考定為明命帝母陳氏璫。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-nuan",
+      "char": "暖",
+      "tabooForm": "",
+      "ids": "⿱巛暖",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世祖阮福映（嘉隆帝）",
+      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "暖",
+          "to": "⿱巛暖"
+        }
+      ],
+      "omissionZh": "見於1825年刊本《皇越詩選》；諱令原定改用他字",
+      "omissionEn": "In a print of 1825; the rulings called for another character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 137引明命六年（1825）刊本《皇越詩選》「桑柘暖回春萬樂」句，「暖」作〔⿱巛暖〕；p. 139：照諱令當改作「燠」，編者保留原字而加樣。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-ying",
+      "char": "映",
+      "tabooForm": "",
+      "ids": "⿱巛映",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮世祖阮福映（嘉隆帝）",
+      "rulerEn": "Nguyễn Phúc Ánh (Emperor Gia Long)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "映",
+          "to": "⿱巛映"
+        }
+      ],
+      "omissionZh": "見於1825年刊本《皇越詩選》；諱令原定改用他字",
+      "omissionEn": "In a print of 1825; the rulings called for another character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 137引明命六年（1825）刊本《皇越詩選》「夕照溪山花掩映」句，「映」作〔⿱巛映〕。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-jiao",
+      "char": "晈",
+      "tabooForm": "",
+      "ids": "⿱巛晈",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮聖祖阮福膽（明命帝，幼名晈）",
+      "rulerEn": "Nguyễn Phúc Đảm (Emperor Minh Mạng, childhood name Kiểu)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "晈",
+          "to": "⿱巛晈"
+        }
+      ],
+      "omissionZh": "見於1825年刊本《皇越詩選》；諱令原定改用他字",
+      "omissionEn": "In a print of 1825; the rulings called for another character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 137引明命六年（1825）刊本《皇越詩選》「長空秋晈黃江月」句，「晈」作〔⿱巛晈〕。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-shi",
+      "char": "實",
+      "tabooForm": "",
+      "ids": "⿱巛實",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮紹治帝母佐天仁皇后胡氏華（賜名實）",
+      "rulerEn": "Empress Hồ Thị Hoa (mother of Emperor Thiệu Trị, given the name Thật)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "實",
+          "to": "⿱巛實"
+        }
+      ],
+      "omissionZh": "1841年定：諱字上加「巛」，稱「加樣」；1851年起原字再缺一筆",
+      "omissionEn": "Ruling of 1841: 巛 is added above the character; from 1851 the character also lacks a stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 142：紹治元年（1841）諱令，「實」加樣，作〔⿱巛實〕，讀時避音，禁用於人名地名；p. 149：紹治四年（1844）重申；p. 155：嗣德四年（1851）定加樣外再缺一筆。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-heng",
+      "char": "姮",
+      "tabooForm": "",
+      "ids": "⿱巛姮",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗母慈裕皇太后范氏姮",
+      "rulerEn": "Phạm Thị Hằng (Empress Dowager Từ Dụ, mother of Emperor Tự Đức)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "姮",
+          "to": "⿱巛姮"
+        }
+      ],
+      "omissionZh": "1847年定：諱字上加「巛」，稱「加樣」",
+      "omissionEn": "Ruling of 1847: 巛 is added above the character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 153：紹治七年（1847）准定，皇太后御名「姮」加樣，作〔⿱巛姮〕，讀時避音，禁用於人名地名。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-chang",
+      "char": "嫦",
+      "tabooForm": "",
+      "ids": "⿱巛嫦",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗母慈裕皇太后范氏姮",
+      "rulerEn": "Phạm Thị Hằng (Empress Dowager Từ Dụ, mother of Emperor Tự Đức)",
+      "avoids": "姮",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "嫦",
+          "to": "⿱巛嫦"
+        }
+      ],
+      "omissionZh": "1847年定：與「姮」同，諱字上加「巛」",
+      "omissionEn": "Ruling of 1847: treated as the same character as 姮, with 巛 above",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 153：紹治七年（1847）准定，「嫦」與「姮」同，亦加樣，作〔⿱巛嫦〕。"
+    },
+    {
+      "id": "vietnam-nguyen-mark-hao",
+      "char": "浩",
+      "tabooForm": "",
+      "ids": "⿱巛浩",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮翼宗母慈裕皇太后范氏姮（又名浩）",
+      "rulerEn": "Phạm Thị Hằng (Empress Dowager Từ Dụ, also named Hạo)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "浩",
+          "to": "⿱巛浩"
+        }
+      ],
+      "omissionZh": "1847年定：諱字上加「巛」，稱「加樣」",
+      "omissionEn": "Ruling of 1847: 巛 is added above the character",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 153：紹治七年（1847）准定，皇太后御名「浩」加樣，作〔⿱巛浩〕，讀時避音，禁用於人名地名。"
+    },
+    {
       "id": "vietnam-hua-omit",
       "char": "花",
       "tabooForm": "",
