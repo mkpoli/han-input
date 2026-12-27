@@ -25,7 +25,7 @@
     {
       "id": "chenhuang",
       "short": "陳榥《中等算術教科書》1909",
-      "label": "陳榥《中等算術教科書》，教科書譯輯社，1909，104、107頁，據珍字集覽所收書影"
+      "label": "陳榥《中等算術教科書》，教科書譯輯社，1909，104–108頁"
     },
     {
       "id": "wu",
@@ -330,9 +330,9 @@
             },
             {
               "quantity": "capacity",
-              "page": "104",
+              "page": "104–105",
               "cells": [
-                { "unit": "l", "char": "㐼", "deduced": true }
+                { "unit": "l", "char": "㐼" }
               ]
             },
             {
@@ -347,18 +347,20 @@
         {
           "id": "cn-1909-british",
           "title": {
-            "zh": "英制",
-            "en": "British units"
+            "zh": "英美二國之度量衡",
+            "en": "British and American units"
           },
           "rows": [
             {
               "quantity": "length",
-              "page": "107",
+              "page": "106",
               "cells": [
-                { "unit": "inch", "char": "吋", "deduced": true },
-                { "unit": "foot", "char": "呎", "deduced": true },
+                { "unit": "inch", "char": "吋", "name": "英寸" },
+                { "unit": "foot", "char": "呎", "name": "英呎" },
                 { "unit": "yard", "char": "碼", "deduced": true },
-                { "unit": "mile", "char": "哩", "deduced": true }
+                { "unit": "chain", "char": "鎖", "deduced": true },
+                { "unit": "mile", "char": "哩", "name": "英里" },
+                { "unit": "nautical mile", "char": "浬", "name": "海里" }
               ]
             },
             {
@@ -375,19 +377,20 @@
             },
             {
               "quantity": "mass",
-              "page": "107",
+              "page": "107–108",
               "cells": [
                 { "unit": "pennyweight", "char": "扁", "deduced": true },
+                { "unit": "scruple", "char": "司", "deduced": true },
                 { "unit": "dram", "ids": "⿰口錢", "deduced": true },
                 { "unit": "ounce", "char": "啢", "deduced": true },
-                { "unit": "pound", "char": "磅", "deduced": true },
+                { "unit": "pound", "char": "磅", "name": "英斤" },
                 { "unit": "hundredweight", "char": "吲", "deduced": true },
                 { "unit": "ton", "char": "噸", "deduced": true }
               ]
             },
             {
               "quantity": "area",
-              "page": "107",
+              "page": "106",
               "cells": [
                 { "unit": "acre", "char": "𠺖", "deduced": true }
               ]
