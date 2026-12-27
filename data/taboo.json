@@ -2019,7 +2019,7 @@
     {
       "id": "qing-25a5a",
       "char": "𥩚",
-      "tabooForm": "𥩚",
+      "tabooForm": "",
       "ids": "⿰立𤣥",
       "evidence": "inferred",
       "dynasty": "qing",
@@ -2034,10 +2034,10 @@
         }
       ],
       "avoids": "玄",
-      "omissionZh": "字形據G源G4K-28225；IRG N2787建議改回正形⿰立玄",
-      "omissionEn": "Shape after the G-source glyph G4K-28225; IRG N2787 proposes restoring the regular form ⿰立玄",
+      "omissionZh": "U+25A5A原收此缺筆形，今字形已改回⿰立玄",
+      "omissionEn": "U+25A5A once had this shape; its glyph has since been corrected to ⿰立玄",
       "sourceId": "irg-n2787",
-      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：WS2017-03251「⿰立玄」於 IRG #53 併入缺筆形 U+25A5A（G4K-28225，立 117.4），建議將 G 源改回正形、改筆畫 9→10 並移除 kStrange。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。"
+      "citation": "Shieru Asakoto《IRG N2787: Glyph issues of U+25A5A 𥩚》（2025-01-20）：U+25A5A 原字形（G4K-28225，立 117.4）為缺筆形，建議改回正形〔⿰立玄〕。Unicode 18.0 字表已作正形（立 117.5，10畫），缺筆形〔⿰立𤣥〕無對應碼位。原文只稱缺筆字，未言所避何諱；此依 G4K（四庫全書）來源推定為清聖祖諱。"
     },
     {
       "id": "qing-ye",
@@ -2383,8 +2383,8 @@
     {
       "id": "qing-li-heart",
       "char": "曆",
-      "tabooForm": "𠪾",
-      "ids": "⿸厤心",
+      "tabooForm": "",
+      "ids": "⿸厤㇯心丶",
       "witnessImg": "/taboo/huang-2024-li-xin.webp",
       "dynasty": "qing",
       "ruler": "清高宗弘曆（乾隆）",
@@ -2394,17 +2394,25 @@
         {
           "part": "日",
           "to": "心"
+        },
+        {
+          "part": "心",
+          "lost": "丶",
+          "at": "first"
         }
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作𠪾）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作〔⿸厤㇯心丶〕），「心」缺左點，同頁他字之「心」不缺。",
+      "alsoKinds": [
+        "stroke-omission"
+      ]
     },
     {
       "id": "qing-li-heart-lin",
       "char": "曆",
-      "tabooForm": "𢟍",
-      "ids": "⿸厂⿱林心",
+      "tabooForm": "",
+      "ids": "⿸厂⿱林㇯心丶",
       "witnessImg": "/taboo/huang-2024-li-xin-lin.webp",
       "dynasty": "qing",
       "ruler": "清高宗弘曆（乾隆）",
@@ -2418,11 +2426,19 @@
         {
           "part": "日",
           "to": "心"
+        },
+        {
+          "part": "心",
+          "lost": "丶",
+          "at": "first"
         }
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作𢟍）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作〔⿸厂⿱林㇯心丶〕），「心」缺左點，同頁他字之「心」不缺；p. 464：乾隆二十八年（1763）起科場文字及文移書奏凡遇「曆」俱寫此形。",
+      "alsoKinds": [
+        "stroke-omission"
+      ]
     },
     {
       "id": "qing-li-lin",
@@ -2445,7 +2461,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作𠩵）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作𠩵），原書印作半高，下半留空。"
     },
     {
       "id": "qing-li-jade",
@@ -4386,7 +4402,7 @@
     {
       "id": "vietnam-nguyen-zhao-omit",
       "char": "昭",
-      "tabooForm": "",
+      "tabooForm": "𠰉",
       "ids": "⿰㇯日一召",
       "dynasty": "vietnam-nguyen",
       "ruler": "成泰帝阮福昭",
