@@ -418,7 +418,10 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
-    expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual(['康保 德川家康', '吉助 德川綱吉', '吉切 德川綱吉', '斉 德川家齊'])
+    expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([
+      '家 德川將軍家', '康保 德川家康', '康 德川家康', '吉助 德川綱吉', '吉切 德川綱吉', '吉 德川綱吉（並及德川吉宗）',
+      '宗 德川吉宗', '重 德川家重', '治 德川家治', '齊 德川家齊', '斉 德川家齊',
+    ])
     expect(DATA.entries.find(e => e.id === 'japan-qi')?.evidence).toBe('inferred')
   })
 
