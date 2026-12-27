@@ -1,7 +1,8 @@
 import { wordScore } from './etymons.js'
 
 /** @typedef {{ id: string, title: string, year: string, place: 'image' | 'page', url: string }} NomBook */
-/** @typedef {{ char: string, n: number, head?: string, vol?: number, page?: number }} NomUse */
+/** A character without a code has its parts in `ids` instead of `char`. */
+/** @typedef {{ char?: string, ids?: string, n: number, head?: string, vol?: number, page?: number }} NomUse */
 /** @typedef {{ word: string, uses: Record<string, NomUse> }} NomWord */
 /** @typedef {{ books: NomBook[], words: NomWord[] }} NomTable */
 
@@ -19,7 +20,7 @@ export function findNom(words, text) {
   if (!terms.length) return words
   /** @param {NomWord} row @param {string} term */
   const score = (row, term) => /\p{Script=Han}/u.test(term)
-    ? Object.values(row.uses).some(use => use.char === term) ? 5 : 0
+    ? Object.values(row.uses).some(use => use.char === term || use.ids?.includes(term)) ? 5 : 0
     : wordScore(row.word, term)
   return words.map(row => ({ row, best: Math.max(...terms.map(term => score(row, term))) }))
     .filter(({ best }) => best > 0)

@@ -9,21 +9,26 @@ describe('the Nôm table', () => {
     const years = data.books.map(book => parseInt(book.year))
     expect(years).toEqual([...years].sort((a, b) => a - b))
   })
-  test('gives one character and a place for every book of every word, with 1761 where it was read', () => {
+  test('gives one character, or the parts of one without a code, and a place for every book of every word, with 1761 where it was read', () => {
     for (const row of data.words) for (const book of data.books) {
       const use = row.uses[book.id]
       if (!use && book.id === 'chi-nam') continue
-      expect([...use.char]).toHaveLength(1)
-      expect(use.char).toMatch(/\p{Script=Han}/u)
+      if (use.ids) {
+        expect(use.char).toBeUndefined()
+        expect(use.ids).toMatch(/^[⿰-⿻]\p{Script=Han}+/u)
+      } else {
+        expect([...use.char]).toHaveLength(1)
+        expect(use.char).toMatch(/\p{Script=Han}/u)
+      }
       expect(use.n).toBeGreaterThan(0)
       expect(scanUrl(book, use)).not.toContain('{')
     }
   })
   test('keeps the characters in which 大南國音字彙 differs', () => {
     const differs = data.words.filter(row => row.uses['quoc-ngu'].char !== row.uses['quoc-am'].char)
-    expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char])).toEqual([
+    expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char ?? row.uses['quoc-am'].ids])).toEqual([
       ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['đêm', '𣈘', '店'],
-      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
+      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'], ['vợ', '𡞕', '⿰女䓒'],
     ])
   })
   test('keeps the characters of 1761 that no longer stand in 1851', () => {
@@ -35,12 +40,13 @@ describe('the Nôm table', () => {
 describe('searching', () => {
   test('finds a word with or without its marks', () => {
     expect(words('rắn')).toEqual(['rắn'])
-    expect(words('ran')).toEqual(['rắn'])
+    expect(words('ran')).toEqual(['rắn', 'răng'])
     expect(words('di')).toEqual(['đi'])
   })
   test('finds a word by any of its characters', () => {
     expect(words('𡑝')).toEqual(['sân'])
     expect(words('\u{31614}')).toEqual(['sân'])
+    expect(words('䓒')).toEqual(['vợ'])
   })
   test('shows every word asked for, and all words for an empty query', () => {
     expect(words('mây sân').sort()).toEqual(['mây', 'sân'])

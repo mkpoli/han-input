@@ -4,6 +4,7 @@
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
+  import RccGlyph from '../ui/RccGlyph.svelte'
   import { findNom, loadNom, scanUrl } from '../lib/nom.js'
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
@@ -15,7 +16,7 @@
   load()
 
   const list = $derived(findNom(table?.words ?? [], route.q))
-  $effect(() => { void loadGlyphs(list.flatMap(row => Object.values(row.uses).map(use => use.char))) })
+  $effect(() => { void loadGlyphs(list.flatMap(row => Object.values(row.uses).flatMap(use => use.char ?? []))) })
 </script>
 
 <div class="ui-page" data-width="wide">
@@ -54,8 +55,14 @@
               <td role="cell">
                 {#if use}
                   <span class="book" aria-hidden="true"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span></span>
-                  <a class="glyph" lang="und-Hani" aria-label={`${use.char} ${row.word}, ${book.title}`} href={link('nom', { q: route.q, c: use.char })}
-                    aria-current={route.c === use.char ? 'true' : undefined} onclick={event => follow(event, () => choose(use.char))}>{use.char}</a>
+                  {#if use.char}
+                  {@const char = use.char}
+                  <a class="glyph" lang="und-Hani" aria-label={`${char} ${row.word}, ${book.title}`} href={link('nom', { q: route.q, c: char })}
+                    aria-current={route.c === char ? 'true' : undefined} onclick={event => follow(event, () => choose(char))}>{char}</a>
+                  {:else if use.ids}
+                  <a class="glyph" aria-label={`${use.ids} ${row.word}, ${book.title}`} title={use.ids} href={`https://ids.mkpo.li/${encodeURIComponent(use.ids)}`} target="_blank" rel="noopener noreferrer">
+                    <span class="drawn"><RccGlyph ids={use.ids} size="sm" /></span></a>
+                  {/if}
                   <span class="ui-hint place">{#if use.head}<span lang="zh-Hant">{use.head}</span>{/if}
                     <a href={scanUrl(book, use)} aria-label={`${book.title} ${row.word}, ${t(`nom.${book.place}`, { n: use.page ?? use.n })}`} target="_blank" rel="noopener noreferrer">{t(`nom.${book.place}`, { n: use.page ?? use.n })}</a></span>
                 {/if}
@@ -86,6 +93,7 @@
   .book{display:none}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
+  .drawn{display:block;inline-size:2.3rem;block-size:2.3rem}
   .place{display:flex;flex-wrap:wrap;gap:0 var(--ui-space-sm);font-size:var(--ui-text-sm)}
   .credits{margin-block-start:var(--ui-space-xl)}
   @media(max-width:640px){
