@@ -115,7 +115,6 @@ describe('taboo-character reference dataset and helpers', () => {
       ['𡩬', '㇯寧亅', 'stroke-omission'],
       ['', '㇯𡨴亅', 'stroke-omission'],
       ['𡨴', '', 'component-substitution'],
-      ['寍', '⿱宀⿱心皿', 'substitution'],
       ['甯', '', 'substitution'],
       ['', '㇯𡨴丁', 'component-omission'],
     ])
@@ -166,6 +165,15 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(drawnFormIds(DATA.entries.find(e => e.id === 'qing-25a5a'), '𥩚')).toBe('⿰立𤣥')
     for (const path of Object.values(glyphPaths)) expect(path).toMatch(/^M/)
     expect(drawnFormIds({ char: '玄', tabooForm: '𤣥', ids: '⿱亠⿸𠃋𠃋' }, '𤣥')).toBe('')
+  })
+
+  test('gives a page for each citation of the two books by 卞仁海', () => {
+    const books = /《(?:中國避諱學史|漢字與避諱)》(?:（201[57]）)?(?:附錄 )?/g
+    for (const { id, citation } of DATA.entries) {
+      for (const { 0: name, index } of citation.matchAll(books)) {
+        expect(citation.slice(index + name.length), id).toMatch(/^pp?\. \d/)
+      }
+    }
   })
 
   test('keeps an IDS that an edit cleared empty, and restores one that the edit left out', () => {
@@ -480,7 +488,6 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.kind).toBe('component-substitution')
     expect(DATA.entries.find(e => e.id === 'qing-yan')?.witnessImg).toBeUndefined()
     expect(DATA.entries.find(e => e.id === 'qing-yan-omit')?.kind).toBe('stroke-omission')
-    expect(DATA.entries.find(e => e.id === 'qing-ning-omit-ding')?.kind).toBe('substitution')
     expect(DATA.entries.find(e => e.id === 'qing-ye-ref')?.kind).toBe('component-omission')
     expect(DATA.entries.find(e => e.id === 'song-zhen-variant')?.ids).toBe('㇯貞丶')
     expect(DATA.entries.find(e => e.id === 'song-zhen-ref')?.ids).toBe('㇯貞二')
@@ -608,7 +615,6 @@ describe('taboo-character reference dataset and helpers', () => {
     // Query matches per-form IDS values
     expect(filterTabooEntries(DATA.entries, { query: '㇯胤丿' }).map(e => e.id)).toEqual(['qing-yin-first'])
     expect(filterTabooEntries(DATA.entries, { query: '⿻㇄十' }).map(e => e.id)).toEqual(['tang-shi'])
-    expect(filterTabooEntries(DATA.entries, { query: '⿱宀⿱心皿' }).map(e => e.id)).toEqual(['qing-ning-omit-ding'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
