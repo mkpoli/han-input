@@ -103,7 +103,7 @@ export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['qin', 'eastern-han', 'jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
+  { id: 'china', dynasties: ['qin', 'western-han', 'eastern-han', 'jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-new-nguyen', 'vietnam-nguyen'] },
