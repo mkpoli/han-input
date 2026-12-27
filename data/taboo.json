@@ -433,6 +433,18 @@
       "editionEn": "Zhongguo Guojia Bowuguan Guankan (Journal of National Museum of China), 2018, no. 6; read in the reprint by The Paper, without its notes",
       "year": "2018",
       "url": "https://news.ifeng.com/c/7fZWttQfA6f"
+    },
+    {
+      "id": "l2-26216",
+      "author": "Roy Wang（王睿安）",
+      "authorEn": "Roy Wang",
+      "work": "L2/26-216: Proposal to add the provisional kTabooVariant property to the Unihan database",
+      "workEn": "L2/26-216: Proposal to add the provisional kTabooVariant property to the Unihan database",
+      "workLang": "en",
+      "publisher": "Unicode Technical Committee",
+      "publisherEn": "Unicode Technical Committee",
+      "year": "2026-09-09",
+      "url": "https://www.unicode.org/L2/L2026/26216-kTabooVariant.pdf"
     }
   ],
   "entries": [
@@ -2409,7 +2421,7 @@
     {
       "id": "qing-li-heart",
       "char": "曆",
-      "tabooForm": "",
+      "tabooForm": "𠪱",
       "ids": "⿸厤㇯心丶",
       "witnessImg": "/taboo/huang-2024-li-xin.webp",
       "dynasty": "qing",
@@ -2429,7 +2441,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作〔⿸厤㇯心丶〕），「心」缺左點，同頁他字之「心」不缺。",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作𠪱），「心」缺左點，同頁他字之「心」不缺。",
       "alsoKinds": [
         "stroke-omission"
       ]
@@ -2437,7 +2449,7 @@
     {
       "id": "qing-li-heart-lin",
       "char": "曆",
-      "tabooForm": "",
+      "tabooForm": "厯",
       "ids": "⿸厂⿱林㇯心丶",
       "witnessImg": "/taboo/huang-2024-li-xin-lin.webp",
       "dynasty": "qing",
@@ -2461,7 +2473,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作〔⿸厂⿱林㇯心丶〕），「心」缺左點，同頁他字之「心」不缺；p. 464：乾隆二十八年（1763）起科場文字及文移書奏凡遇「曆」俱寫此形。",
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作厯），「心」缺左點，同頁他字之「心」不缺；p. 464：乾隆二十八年（1763）起科場文字及文移書奏凡遇「曆」俱寫此形；Roy Wang《L2/26-216: Proposal to add the provisional kTabooVariant property to the Unihan database》（2026）以「厯」（U+53AF）為「𠪱」（U+20AB1）避弘曆之諱字。",
       "alsoKinds": [
         "stroke-omission"
       ]
