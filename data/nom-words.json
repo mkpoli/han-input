@@ -5,6 +5,13 @@
 {"id": "quoc-am", "title": "大南國音字彙", "year": "1895–1896", "edition": "Rey, Curiol", "imprint": ["Saigon: Imprimerie Rey, Curiol & Cie", "I 1895, II 1896"], "place": "page", "url": "https://vi.wikisource.org/wiki/Trang:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_{vol}.pdf/{n}"},
 {"id": "quoc-ngu", "title": "大南國語", "year": "1899", "edition": "文山堂", "imprint": ["文江多牛文山堂藏板", "成泰己亥年孟秋鐫"], "place": "image", "url": "https://viet-dien.com/read/859/{n}"}
 ],
+"lookups": [
+{"title": "Bảng tra chữ Nôm", "lang": "vi", "by": "Hồ Lê, 1976", "url": "https://nomfoundation.org/nom-tools/BTCN?uiLang=vn"},
+{"title": "字喃字典", "lang": "ja", "by": "竹内与之助, 1988", "url": "https://nomfoundation.org/nom-tools/Takeuchi/Takeuchi?uiLang=vn"},
+{"title": "Giúp đọc Nôm và Hán Việt", "lang": "vi", "by": "Trần Văn Kiệm, 2004", "url": "https://nomfoundation.org/nom-tools/Giup-Doc?uiLang=vn"},
+{"title": "Tự Điển Chữ Nôm Dẫn Giải", "lang": "vi", "by": "Nguyễn Quang Hồng", "url": "https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Dan_Giai?uiLang=vn"},
+{"title": "Nguyễn Trãi Quốc Âm Từ Điển", "lang": "vi", "by": "Trần Trọng Dương", "url": "https://nomfoundation.org/nom-tools/Nguyen-Trai-Quoc-Am-Tu-Dien?uiLang=vn"}
+],
 "words": [
 {"word": "ăn", "gloss": {"en": "eat", "ja": "食べる", "zh-Hant": "吃", "zh-Hans": "吃", "ko": "먹다"}, "uses": {"chi-nam": {"char": "咹", "head": "饕餮", "n": 23}, "nhat-dung": {"char": "咹", "head": "菹", "n": 27}, "quoc-am": {"char": "咹", "vol": 1, "n": 22, "page": 9, "text": "Nhai nuốt, hưởng dùng."}, "quoc-ngu": {"char": "咹", "head": "菹", "n": 64}}},
 {"word": "ba", "gloss": {"en": "three", "ja": "三", "zh-Hant": "三", "zh-Hans": "三", "ko": "셋"}, "uses": {"chi-nam": {"char": "巴", "head": "小兒", "n": 21}, "nhat-dung": {"char": "𠀧", "head": "三垣", "n": 4}, "quoc-am": {"char": "𠀧", "vol": 1, "n": 30, "page": 17, "text": "Là số dương một, âm hai nhập lại."}, "quoc-ngu": {"char": "𠀧", "head": "三垣", "n": 12}}},

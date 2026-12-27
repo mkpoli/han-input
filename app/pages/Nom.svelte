@@ -103,6 +103,16 @@
       </dl>
     </section>
   {/if}
+  {#if table}
+    <section class="lookups" aria-labelledby="nom-lookups">
+      <h2 id="nom-lookups" class="ui-label">{t('nom.lookups')}</h2>
+      <ul>
+        {#each table.lookups as site (site.url)}
+          <li><a lang={site.lang} href={site.url} target="_blank" rel="noopener noreferrer">{site.title}</a> <span class="ui-hint" lang={site.lang}>{site.by}</span></li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
   <p class="ui-hint credits">
     <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
     <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
@@ -133,6 +143,9 @@
   .editions{margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-sm)}
   dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--ui-space-xs) var(--ui-space-lg);margin-block:var(--ui-space-sm) 0}
   .unread{grid-column:2}
+  .lookups{margin-block-start:var(--ui-space-lg);font-size:var(--ui-text-sm)}
+  ul{list-style:none;padding:0;margin-block:var(--ui-space-sm) 0;display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-lg)}
+  li .ui-hint{font-size:inherit}
   dd{margin:0;display:flex;flex-wrap:wrap;gap:0 var(--ui-space-md);font-size:inherit}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}

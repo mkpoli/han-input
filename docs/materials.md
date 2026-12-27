@@ -170,7 +170,17 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 | *sân* | 𡑝 | 𱘔 |
 | *trong* | 𥪝 | 冲 |
 
-*Giữa* is 𡧲 in 日用常談 and 𡨌 in the two later books. The left part of the 1851 print is read as 宁 by eye; the separate reading there confirmed only 中.
+*Giữa* is 𡧲 in 日用常談 and 𡨌 in the two later books. The Nôm Foundation's edition also has 𡧲.
+
+**A second reading of 日用常談.** The [Nôm Foundation's edition](https://nomfoundation.org/nom-tools/Nhat-dung-thuong-dam-Dictionary/Table-of-contents?uiLang=vn) transcribes the same copy, R.1726 (Lê Văn Cường; checked 2026-12-27), so it checks the reading and is no second witness.
+Of the 47 words, 44 were found there and 42 have the same character.
+For *trắng* it has a private-use code where the print has 𤽸 (⿱白壯).
+For *sáu* it gives 𬙞 *bảy* "seven" under 南斗; the print has 𦒹 "six" there and another character under 北斗.
+*Chống*, *gậy* (拄杖) and *rắn* (蛇珠) were not found.
+
+**Other dictionaries.** Modern lookups on nomfoundation.org are linked below the table and not copied.
+竹内与之助 1988 names Génibrel 1898 and 大南國音字彙 among its sources, so it is no independent witness beside them.
+Nguyễn Trãi Quốc Âm Từ Điển has words of the 15th century in characters from a print of 1868; its spellings date from 1868.
 
 ## Tày, Zhuang and Bouyei
 

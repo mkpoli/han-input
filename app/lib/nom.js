@@ -10,7 +10,8 @@ import { wordScore } from './etymons.js'
  *   text?: string, textAt?: { n: number, page?: number } }} NomUse
  * `text` quotes the book's own definition; `textAt` is its place when that is another page. */
 /** @typedef {{ word: string, gloss?: Record<string, string>, uses: Record<string, NomUse> }} NomWord */
-/** @typedef {{ books: NomBook[], words: NomWord[] }} NomTable */
+/** Dictionaries of modern date, linked and not copied. @typedef {{ title: string, lang: string, by: string, url: string }} NomLookup */
+/** @typedef {{ books: NomBook[], lookups: NomLookup[], words: NomWord[] }} NomTable */
 
 /** @type {Promise<NomTable> | undefined} */
 let pending

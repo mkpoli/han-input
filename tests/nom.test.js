@@ -9,6 +9,13 @@ describe('the Nôm table', () => {
     const years = data.books.map(book => parseInt(book.year))
     expect(years).toEqual([...years].sort((a, b) => a - b))
   })
+  test('links the modern dictionaries apart from the dated books', () => {
+    expect(data.lookups.length).toBeGreaterThan(0)
+    for (const site of data.lookups) {
+      expect(site.by).toBeTruthy()
+      expect(new URL(site.url).protocol).toBe('https:')
+    }
+  })
   test('names the edition each book was read in', () => {
     for (const book of data.books) {
       expect(book.edition).toBeTruthy()
