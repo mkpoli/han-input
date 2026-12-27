@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
@@ -106,7 +106,7 @@ export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
   { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
-  { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
+  { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
   { id: 'japan', dynasties: ['japan-edo', 'japan-meiji'] },
   { id: 'ryukyu', dynasties: ['ryukyu-sho2'] },
 ])
@@ -128,6 +128,7 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'joseon',
   'vietnam-tran',
   'vietnam-le',
+  'vietnam-le-trinh',
   'vietnam-mac',
   'vietnam-nguyen',
   'vietnam-new-nguyen',
@@ -135,6 +136,12 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'japan-meiji',
   'ryukyu-sho2',
 ])
+
+/**
+ * Groups set apart inside another, each with the one it belongs to. The larger group also shows and counts them.
+ * @type {Partial<Record<TabooDynasty, TabooDynasty>>}
+ */
+export const TABOO_DYNASTY_PARENTS = { 'vietnam-le-trinh': 'vietnam-le' }
 
 /**
  * Rulers in order of succession, honoured ancestors first and heirs under their fathers, each by the opening of the
@@ -152,7 +159,8 @@ const SUCCESSION = {
   sage: ['周公', '至聖', '孔子母'],
   goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
   'vietnam-tran': ['陳元祖', '陳太祖', '陳太宗', '陳英宗'],
-  'vietnam-le': ['後黎太祖', '黎學', '藍國公黎除', '後黎太宗', '後黎聖宗', '後黎英宗', '後黎世宗', '後黎敬宗', '後黎真宗', '後黎純宗', '鄭檢', '鄭松', '鄭根', '鄭柄', '鄭楹'],
+  'vietnam-le': ['後黎太祖', '黎學', '藍國公黎除', '後黎太宗', '後黎聖宗', '後黎英宗', '後黎世宗', '後黎敬宗', '後黎真宗', '後黎純宗'],
+  'vietnam-le-trinh': ['鄭檢', '鄭松', '鄭根', '鄭柄', '鄭楹'],
   'vietnam-mac': ['莫福源', '阮秉謙'],
   'vietnam-nguyen': ['阮世宗', '阮睿宗', '阮興祖', '阮世祖', '阮聖祖母', '阮聖祖', '阮憲祖', '阮紹治帝母', '阮翼宗母', '阮翼宗', '育德帝', '阮簡宗', '成泰帝'],
   'japan-edo': ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇'],
@@ -566,7 +574,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
   return entries.filter(entry => {
     const forms = allTabooForms(entry)
     if (category !== 'all' && entryCategory(entry) !== category) return false
-    if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
+    if (dynasty !== 'all' && entry.dynasty !== dynasty && TABOO_DYNASTY_PARENTS[entry.dynasty] !== dynasty) return false
     if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
     if (filter === 'encoded' && !forms.length) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
@@ -597,7 +605,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
 }
 
 /**
- * Count entries per dynasty.
+ * Count entries per dynasty, a group set apart inside another also in the larger one.
  * @param {readonly TabooEntry[]} entries
  * @returns {Map<string, number>}
  */
@@ -606,6 +614,8 @@ export function countByDynasty(entries) {
   const counts = new Map()
   for (const entry of entries) {
     counts.set(entry.dynasty, (counts.get(entry.dynasty) ?? 0) + 1)
+    const parent = TABOO_DYNASTY_PARENTS[entry.dynasty]
+    if (parent) counts.set(parent, (counts.get(parent) ?? 0) + 1)
   }
   return counts
 }
