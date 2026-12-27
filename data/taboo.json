@@ -3928,6 +3928,93 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「楹」作〔⿱⿰巜巜⿰盈木〕，避1例、不避9例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-hoc",
+      "char": "學",
+      "tabooForm": "",
+      "ids": "㇯學一",
+      "dynasty": "vietnam-le",
+      "ruler": "黎學（後黎太祖長兄）",
+      "rulerEn": "Lê Học (eldest brother of Emperor Lê Thái Tổ)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "學",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "「子」缺橫畫",
+      "omissionEn": "子 lacks its horizontal stroke",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引永陵碑：「生三子：伯曰學」，「學」缺筆。"
+    },
+    {
+      "id": "vietnam-le-tran-omit",
+      "char": "陳",
+      "tabooForm": "",
+      "ids": "⿰阝束",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "東",
+          "lost": "一",
+          "at": "inner"
+        }
+      ],
+      "omissionZh": "「東」內缺一橫",
+      "omissionEn": "東 lacks the horizontal stroke inside",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》葉35上喃譯，「陳」所從「東」中間缺一橫；文廟大寶三年（1442）壬戌科進士碑（洪德十五年，1484年立）「陳文輝」之「陳」亦缺筆。"
+    },
+    {
+      "id": "vietnam-mac-nguyen",
+      "char": "元",
+      "tabooForm": "",
+      "ids": "⿱巛兀",
+      "dynasty": "vietnam-mac",
+      "ruler": "莫福源",
+      "rulerEn": "Mạc Phúc Nguyên",
+      "avoids": "源",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "元",
+          "to": "⿱巛兀"
+        }
+      ],
+      "omissionZh": "同音字，缺上橫，其上加「巛」",
+      "omissionEn": "A homophone; the top stroke is left out and 巛 is written above",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 77引福林寺碑（興治二年，1589）：「大哉乾元」，「元」作〔⿱巛兀〕，作者推定為避「源」之同音字。"
+    },
+    {
+      "id": "vietnam-mac-am",
+      "char": "庵",
+      "tabooForm": "",
+      "ids": "⿱巛庵",
+      "dynasty": "vietnam-mac",
+      "ruler": "阮秉謙（號白雲庵）",
+      "rulerEn": "Nguyễn Bỉnh Khiêm (art name Bạch Vân Am)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "庵",
+          "to": "⿱巛庵"
+        }
+      ],
+      "omissionZh": "其上加「巛」",
+      "omissionEn": "巛 is written above",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 77引《顯洞庵碑記》（洪寧二年，1592）：「庵」作〔⿱巛庵〕，作者推測為避阮秉謙之號「白雲庵」。"
+    },
+    {
       "id": "vietnam-tran-nguyet",
       "char": "月",
       "tabooForm": "",
@@ -3965,6 +4052,71 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 52引白鶴通聖觀鐘銘「同流附舶，乘興入南」，「南」字內部缺短豎。"
+    },
+    {
+      "id": "vietnam-tran-thua-blank",
+      "char": "承",
+      "tabooForm": "",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳太祖陳承（陳太宗之父）",
+      "rulerEn": "Trần Thừa (father of Emperor Trần Thái Tông)",
+      "kind": "blank",
+      "omissionZh": "正文空一字，注「太祖諱」",
+      "omissionEn": "The place is left empty, with the note “name of the Grand Ancestor”",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 44引《禪苑集英》卷上葉30下淨力禪師偈：「自是□先諱不從」，空格處注「太祖諱」。"
+    },
+    {
+      "id": "vietnam-tran-thua-phung",
+      "char": "承",
+      "tabooForm": "奉",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳太祖陳承（陳太宗之父）",
+      "rulerEn": "Trần Thừa (father of Emperor Trần Thái Tông)",
+      "kind": "substitution",
+      "omissionZh": "人名「李承恩」之「承」作「奉」",
+      "omissionEn": "In the name 李承恩, 承 is written 奉",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 44引《大越史略》卷三葉2上：1132年使宋者「李承恩」，「承」書作「奉」，姓氏亦改。"
+    },
+    {
+      "id": "vietnam-tran-thua-tan",
+      "char": "丞",
+      "tabooForm": "贊",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳太祖陳承（陳太宗之父）",
+      "rulerEn": "Trần Thừa (father of Emperor Trần Thái Tông)",
+      "avoids": "承",
+      "kind": "substitution",
+      "omissionZh": "同音字，官名「御史中丞」改「御史中贊」",
+      "omissionEn": "A homophone; the office 御史中丞 became 御史中贊",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）pp. 44–45：1299年段汝諧任「御史中贊」，即宋制「御史中丞」，避「承」之同音字。"
+    },
+    {
+      "id": "vietnam-tran-thua-omit",
+      "char": "乘",
+      "tabooForm": "",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳太祖陳承（陳太宗之父）",
+      "rulerEn": "Trần Thừa (father of Emperor Trần Thái Tông)",
+      "avoids": "承",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "乘",
+          "lost": "乀",
+          "at": "last"
+        }
+      ],
+      "omissionZh": "同音字，缺末筆",
+      "omissionEn": "A homophone; the last stroke is left out",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 45引《通聖觀鐘記》：「同流附舶，乘興入南」，「乘」缺末筆。"
     },
     {
       "id": "vietnam-shi",
