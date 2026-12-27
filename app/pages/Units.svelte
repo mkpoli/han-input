@@ -158,7 +158,7 @@
                   <tr data-land={proposer.land}>
                     <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(label(part.mark))}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
                     {#each columns as cell, index (index)}
-                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
@@ -182,7 +182,7 @@
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
                     {#each found as entry, index (index)}
-                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
@@ -203,8 +203,8 @@
                   <tr>
                     <th scope="row">{@render signs(cell, 'cn')}</th>
                     <td>{cell.unit}</td>
-                    <td lang="zh-Hant">{#if cell.readings?.[0]}{cell.readings[0]}{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
-                    <td lang="zh-Hant">{#if cell.readings?.[1]}{cell.readings[1]}<small>{cell.name}</small>{:else}<span class="none" role="img" aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[0]}{cell.readings[0]}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[1]}{cell.readings[1]}<small>{cell.name}</small>{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -309,7 +309,7 @@
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     dt small { display: inline; margin-inline-start: 8px; }
     .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
-    .compare { min-inline-size: 0; }
+    .compare { min-inline-size: calc(6.25rem + var(--columns) * 2.2rem); }
     .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
     .compare .signs { position: relative; flex-direction: column; }
     .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
