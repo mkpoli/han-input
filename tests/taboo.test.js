@@ -310,6 +310,16 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(entry?.evidence).toBe('inferred')
   })
 
+  test('cites each form from the dictionary of variants by its number and old text', () => {
+    const rows = DATA.entries.filter(e => e.id.includes('-moe-'))
+    expect(rows).toHaveLength(38)
+    for (const e of rows) {
+      expect(`${e.id} ${e.citation}`).toMatch(/教育部《異體字字典》[ABC]\d{5}-\d{3}（2024）〔關鍵文獻〕《/)
+      expect(e.sourceId).toBe('moe-variants')
+      expect(e.ids).toMatch(/𤣥|㇯竟乚|㇯貞丶/u)
+    }
+  })
+
   test('formats BMP, supplementary, and IVD sequence code points', () => {
     expect(codePointHex('淵')).toBe('U+6DF5')
     expect(codePointHex('卋')).toBe('U+534B')
@@ -325,7 +335,9 @@ describe('taboo-character reference dataset and helpers', () => {
   test('filters by query, code point, related character, dynasty, and witness/encoded preset', () => {
     expect(filterTabooEntries(DATA.entries, { query: '淵' })[0]?.id).toBe('tang-yuan')
     expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
-    expect(filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)).toEqual([
+    const withXuan = filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)
+    expect(withXuan.filter(id => id.includes('-moe-'))).toHaveLength(33)
+    expect(withXuan.filter(id => !id.includes('-moe-'))).toEqual([
       'song-xuan',
       'song-xian-ivd',
       'song-xuan-bow',

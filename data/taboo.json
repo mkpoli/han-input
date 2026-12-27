@@ -445,6 +445,16 @@
       "publisherEn": "Unicode Technical Committee",
       "year": "2026-09-09",
       "url": "https://www.unicode.org/L2/L2026/26216-kTabooVariant.pdf"
+    },
+    {
+      "id": "member-forms-2026",
+      "work": "缺筆避諱字形表",
+      "workEn": "List of taboo forms with missing strokes",
+      "year": "2026-12-27",
+      "note": "127個字形，群友於2026年12月27日分享，經製表人同意使用；各條另引出處",
+      "noteEn": "127 forms, shared by a member of the chat on 27 December 2026, used with its maker's leave; each row cites its own source",
+      "author": "製表人未署名",
+      "authorEn": "Compiler not named"
     }
   ],
   "entries": [
@@ -6180,6 +6190,27 @@
       "witnessImg": "/taboo/zhang-1928-qing-xuan-lead.webp"
     },
     {
+      "id": "qing-xuan-moe-7386",
+      "char": "玆",
+      "tabooForm": "",
+      "ids": "⿰𤣥𤣥",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B02590-002（2024）〔關鍵文獻〕《廣韻・平聲・先韻》：「此形為避清聖祖玄燁諱而省。」《鉅宋廣韻》（1169）上海圖書館藏本此字二「玄」亦皆缺末點（glyphatlas.org/crop/81pg001t）。"
+    },
+    {
       "id": "five-dynasties-cha",
       "char": "察",
       "tabooForm": "",
@@ -6689,6 +6720,783 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 317引《經史避名匯考》卷一九：宋高宗石經《中庸》「敬大臣則不眩」，「亦缺末筆，宋版並然」。"
+    },
+    {
+      "id": "song-xuan-moe-27f0f",
+      "char": "𧼏",
+      "tabooForm": "",
+      "ids": "⿺走⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C13756-002（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本（glyphatlas.org/crop/84xg0131）及上海圖書館藏本（glyphatlas.org/crop/81p0002m）此字亦缺末點。"
+    },
+    {
+      "id": "song-xuan-moe-27ebb",
+      "char": "𧺻",
+      "tabooForm": "",
+      "ids": "⿺走𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C13756-003（2024）〔關鍵文獻〕《類篇》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-8ab8",
+      "char": "誸",
+      "tabooForm": "",
+      "ids": "⿰訁⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B04675-001（2024）〔關鍵文獻〕《集韻・平聲・先韻》：「此形為避宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-5a39",
+      "char": "娹",
+      "tabooForm": "",
+      "ids": "⿰女⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C02168-002（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-26c41",
+      "char": "𦱁",
+      "tabooForm": "",
+      "ids": "⿱艹⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C11582-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-226c6",
+      "char": "𢛆",
+      "tabooForm": "",
+      "ids": "⿱⿰弓𤣥心",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C03757-002（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本（glyphatlas.org/crop/84xg000v）及上海圖書館藏本（glyphatlas.org/crop/81p0002e）此字亦缺末點。"
+    },
+    {
+      "id": "song-xuan-moe-5a71",
+      "char": "婱",
+      "tabooForm": "",
+      "ids": "⿱⿰弓𤣥女",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C02168-003（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-75c3",
+      "char": "痃",
+      "tabooForm": "",
+      "ids": "⿸疒𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C07834-002（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-8852",
+      "char": "衒",
+      "tabooForm": "",
+      "ids": "⿴行𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B04459-003（2024）〔關鍵文獻〕《集韻・去聲・霰韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-476e",
+      "char": "䝮",
+      "tabooForm": "",
+      "ids": "⿰貝𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B04459-004（2024）〔關鍵文獻〕《廣韻・去聲・霰韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字不缺筆（glyphatlas.org/crop/86jg009d）。"
+    },
+    {
+      "id": "song-xuan-moe-26b3e",
+      "char": "𦬾",
+      "tabooForm": "",
+      "ids": "⿱艹𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C11544-003（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-29479",
+      "char": "𩑹",
+      "tabooForm": "",
+      "ids": "⿰𤣥頁",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C16088-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-7386",
+      "char": "玆",
+      "tabooForm": "",
+      "ids": "⿰𤣥玄",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B02590-005（2024）〔關鍵文獻〕《集韻・平聲・先韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-206d1",
+      "char": "𠛑",
+      "tabooForm": "",
+      "ids": "⿰𤣥刂",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C00543-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-3849",
+      "char": "㡉",
+      "tabooForm": "",
+      "ids": "⿰巾⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C03120-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-29a2c",
+      "char": "𩨬",
+      "tabooForm": "",
+      "ids": "⿰骨𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C16809-001（2024）〔關鍵文獻〕《類篇》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-4b84",
+      "char": "䮄",
+      "tabooForm": "",
+      "ids": "⿰馬𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C16610-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-4a59",
+      "char": "䩙",
+      "tabooForm": "",
+      "ids": "⿰革𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C15786-001（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋始祖趙玄朗諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字亦缺末點（glyphatlas.org/crop/85w0012m）。"
+    },
+    {
+      "id": "song-xuan-moe-9249",
+      "char": "鉉",
+      "tabooForm": "",
+      "ids": "⿰釒𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B05301-002（2024）〔關鍵文獻〕《集韻・平聲・先韻》：按語謂此形避趙玄朗諱而省。"
+    },
+    {
+      "id": "song-xuan-moe-8a43",
+      "char": "詃",
+      "tabooForm": "",
+      "ids": "⿰訁𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C13052-001（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字亦缺末點（glyphatlas.org/crop/85w0012d）。"
+    },
+    {
+      "id": "song-xuan-moe-278d9",
+      "char": "𧣙",
+      "tabooForm": "",
+      "ids": "⿰角𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B05975-004（2024）〔關鍵文獻〕《集韻・上聲・混韻》：「此形為避宋太祖始祖玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-88a8",
+      "char": "袨",
+      "tabooForm": "",
+      "ids": "⿰衤𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B04480-003（2024）〔關鍵文獻〕《集韻・去聲・霰韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-86bf",
+      "char": "蚿",
+      "tabooForm": "",
+      "ids": "⿰虫𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B04235-001（2024）〔關鍵文獻〕《集韻・平聲・先韻》：「此形為避宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-8237",
+      "char": "舷",
+      "tabooForm": "",
+      "ids": "⿰舟𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》A03417-001（2024）〔關鍵文獻〕《玉篇・舟部・字》、《廣韻・平聲・先韻》：研訂說明：「因趙宋始祖名『玄朗』，故宋代刻本或抄本多將『玄』字缺末筆以避諱」。《鉅宋廣韻》（1169）上海圖書館藏本此字亦缺末點（glyphatlas.org/crop/81p0002b）。"
+    },
+    {
+      "id": "song-xuan-moe-73b9",
+      "char": "玹",
+      "tabooForm": "",
+      "ids": "⿰王𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C07383-001（2024）〔關鍵文獻〕《集韻》：「此形為北宋太祖始祖趙玄朗避諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-70ab",
+      "char": "炫",
+      "tabooForm": "",
+      "ids": "⿰火𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》A02394-001（2024）〔關鍵文獻〕《廣韻・去聲・霰韻》、《類篇・火部》：研訂說明：「因趙宋始祖名『玄朗』，故宋代刻本或抄本多將『玄』字缺末筆以避諱」。《鉅宋廣韻》（1169）內閣文庫藏本此字不缺筆（glyphatlas.org/crop/86jg011g）。"
+    },
+    {
+      "id": "song-xuan-moe-6ceb",
+      "char": "泫",
+      "tabooForm": "",
+      "ids": "⿰氵𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B02046-001（2024）〔關鍵文獻〕《隸辨・上聲・銑韻・字》引〈桐柏廟碑〉、《集韻・平聲・先韻》：「此形為避宋太祖始祖玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-80d8",
+      "char": "胘",
+      "tabooForm": "",
+      "ids": "⿰月𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B03625-002（2024）〔關鍵文獻〕《集韻・平聲・先韻》：「此形為避宋太祖始祖玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-6621",
+      "char": "昡",
+      "tabooForm": "",
+      "ids": "⿰日𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B01533-002（2024）〔關鍵文獻〕《類篇・日部》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-59b6",
+      "char": "妶",
+      "tabooForm": "",
+      "ids": "⿰女𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C02034-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-4f2d",
+      "char": "伭",
+      "tabooForm": "",
+      "ids": "⿰亻𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C00099-001（2024）〔關鍵文獻〕《集韻》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+    },
+    {
+      "id": "song-xuan-moe-22b82",
+      "char": "𢮂",
+      "tabooForm": "",
+      "ids": "⿰扌⿰弓𤣥",
+      "dynasty": "song",
+      "ruler": "宋始祖趙玄朗（從「玄」字）",
+      "rulerEn": "Zhao Xuanlang (Song Shizu, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C04250-001（2024）〔關鍵文獻〕《集韻》：按語謂此形避「北宋太祖始祖趙玄朗諱而省」。"
+    },
+    {
+      "id": "song-jing-moe-6ef0",
+      "char": "滰",
+      "tabooForm": "",
+      "ids": "⿰氵㇯竟乚",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "竟",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C06360-001（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋太祖之祖趙敬諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字不缺筆（glyphatlas.org/crop/85zg011m）。"
+    },
+    {
+      "id": "song-jing-moe-734d",
+      "char": "獍",
+      "tabooForm": "",
+      "ids": "⿰犭㇯竟乚",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "竟",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B02560-001（2024）〔關鍵文獻〕《廣韻・去聲・映韻》：「此形為避北宋太祖祖趙敬諱而省。」"
+    },
+    {
+      "id": "song-jing-moe-7484",
+      "char": "璄",
+      "tabooForm": "",
+      "ids": "⿰王㇯竟乚",
+      "dynasty": "song",
+      "ruler": "宋翼祖趙敬（嫌名）",
+      "rulerEn": "Zhao Jing (Song Yizu, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "竟",
+          "lost": "乚",
+          "at": "last"
+        }
+      ],
+      "avoids": "敬",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》B02664-002（2024）〔關鍵文獻〕《廣韻・上聲・梗韻》：「此形為避北宋太祖祖趙敬諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字不缺筆（glyphatlas.org/crop/860g000s）。"
+    },
+    {
+      "id": "song-zhen-moe-9049",
+      "char": "遉",
+      "tabooForm": "",
+      "ids": "⿺辶㇯貞丶",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C14441-001（2024）〔關鍵文獻〕《玉篇》、《廣韻》：「此形為避北宋仁宗趙禎諱而省。」《鉅宋廣韻》（1169）內閣文庫藏本此字不缺筆（glyphatlas.org/crop/86q00165）。"
+    },
+    {
+      "id": "song-zhen-moe-28713",
+      "char": "𨜓",
+      "tabooForm": "",
+      "ids": "⿰㇯貞丶阝",
+      "dynasty": "song",
+      "ruler": "宋仁宗趙禎（嫌名）",
+      "rulerEn": "Zhao Zhen (Emperor Renzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "貞",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "禎",
+      "evidence": "secondary",
+      "sourceId": "moe-variants",
+      "citation": "教育部《異體字字典》C14617-001（2024）〔關鍵文獻〕《廣韻》：「此形為避北宋仁宗趙禎諱而省。」"
     },
     {
       "id": "tang-yan-variant",
