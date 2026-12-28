@@ -1,6 +1,7 @@
 // Zhuang words with their Sawndip spellings and meanings, read from the English and the Chinese Wiktionary.
 
-/** @typedef {{ word: string, en?: string[], zh?: string[], forms?: string[], notes?: Record<string, { en: string, zh: string }> }} SawndipWord
+/** @typedef {{ word: string, en?: string[], zh?: string[], rest?: string[], forms?: string[], notes?: Record<string, { en: string, zh: string }> }} SawndipWord
+ * `rest` lists the English meanings that a Chinese one taken from a translation table does not cover.
  * `forms` are characters, or descriptions of characters without a code. `notes` gives the meaning a
  * source states for one form of the word. */
 
@@ -8,6 +9,9 @@ const FORM = /^(?:\p{Script=Han}|[⿰-⿿㇯][\p{Script=Han}⿰-⿿㇯]{2,})$/u
 const LATIN = /^[a-z]+(?:[ '-][a-z]+)*$/
 /** The orthography of 1982 in lower case; other spellings and names stay out. @param {string} word */
 export const isWord = word => LATIN.test(word)
+
+/** English label codes that the Chinese edition shows in Chinese. @type {Record<string, string>} */
+const LABELS = { dialectal: '方言', dialect: '方言', obsolete: '廢棄', archaic: '古舊', transitive: '及物', intransitive: '不及物', figurative: '比喻', literary: '書面', colloquial: '口語', informal: '非正式', formal: '正式', polite: '敬稱' }
 
 /** One definition line of the Chinese Wiktionary as plain text. @param {string} line */
 export function plainDefinition(line) {
@@ -18,7 +22,7 @@ export function plainDefinition(line) {
     text = text.replace(/\{\{([^{}]*)\}\}/g, (_, body) => {
       const [name, ...args] = body.split('|').map((/** @type {string} */ part) => part.trim())
       const plain = args.filter((/** @type {string} */ arg) => arg && !/^\w+=/.test(arg))
-      if (['lb', 'lbl', 'label'].includes(name)) return `（${plain.slice(1).join('，')}）`
+      if (['lb', 'lbl', 'label'].includes(name)) return `（${plain.slice(1).filter((/** @type {string} */ arg) => arg !== '_').map((/** @type {string} */ arg) => LABELS[arg] ?? arg).join('，')}）`
       if (name === 'zhushi') return `（${plain.at(-1)}）`
       if (['gloss', 'gl', 'q', 'qual', 'qualifier', 'n-g', 'ngd'].includes(name)) return `（${plain.join('，')}）`
       if (['l', 'm', 'w', 'zh-l', 'link'].includes(name)) return plain.at(-1) ?? ''
@@ -84,14 +88,19 @@ export function buildSawndipWords(english, chinese, linked = []) {
     for (const { form = '', tags } of entry.forms ?? []) if (tags?.includes('Sawndip') && FORM.test(form)) row.forms.add(form)
   }
   for (const [title, lines] of chinese) {
+    // The depth of the compound whose nested definitions are being passed over.
+    let compound = 0
     for (const line of lines) {
-      if (!/^#+[^:*#]/.test(line)) continue
+      const depth = /^(#+)[^:*#]/.exec(line)?.[1].length
+      if (!depth) continue
+      if (compound && depth > compound) continue
+      compound = 0
       if (!isWord(title)) { writes(title, chineseForm(line), 'zh'); continue }
       if (/\{\{[^{}|]*(?:form|spelling)[^{}|]* of\|/.test(line)) continue
       const text = plainDefinition(line)
       // A line that opens with a longer word defines that compound.
       const opening = /^[a-z]+/.exec(text)?.[0] ?? ''
-      if (opening !== title && opening.includes(title)) continue
+      if (opening !== title && opening.includes(title)) { compound = depth; continue }
       // A line without Han characters outside its labels only points to another word.
       if (/\p{Script=Han}/u.test(text.replace(/（[^）]*）/g, ''))) at(title).zh.add(text)
     }
@@ -99,17 +108,25 @@ export function buildSawndipWords(english, chinese, linked = []) {
   // The Chinese translations of an English word explain a Zhuang word that means just that word. One English word can
   // stand for several Zhuang ones, as "brother" does for the older and the younger, so the two meanings have to agree.
   const defined = new Set([...words].filter(([, row]) => row.zh.size).map(([word]) => word))
+  /** @type {Map<string, Set<string>>} */
+  const open = new Map()
   for (const { head, za, zh } of linked) {
     for (const word of za) {
       if (!zh.length || !isWord(word) || defined.has(word)) continue
       const en = words.get(word)?.en
-      if (en?.size ? [...en].some(gloss => glossParts(gloss).includes(head.toLowerCase())) : za.length === 1) at(word).zh.add(zh.join('，'))
+      const covered = [...en ?? []].filter(gloss => glossParts(gloss).includes(head.toLowerCase()))
+      if (en?.size ? !covered.length : za.length > 1) continue
+      at(word).zh.add(zh.join('，'))
+      const rest = open.get(word) ?? new Set(en)
+      for (const gloss of covered) rest.delete(gloss)
+      open.set(word, rest)
     }
   }
   return [...words].map(([word, row]) => ({
     word,
     ...(row.en.size && { en: [...row.en] }),
     ...(row.zh.size && { zh: [...row.zh] }),
+    ...(open.get(word)?.size && { rest: [...open.get(word) ?? []] }),
     ...(row.forms.size && { forms: [...row.forms] }),
     ...(row.notes.size && { notes: Object.fromEntries([...row.notes].map(([form, note]) => [form, note])) }),
   })).filter(row => row.en || row.zh || row.forms).sort((a, b) => (a.word < b.word ? -1 : 1))

@@ -19,6 +19,7 @@ const found = (text, parts, simple) => findSawndip(rows, text, parts, simple).ma
 describe('reading Wiktionary', () => {
   test('turns a Chinese definition line into plain text', () => {
     expect(plainDefinition('# {{lb|za|方言}} [[母親]]')).toBe('（方言）母親')
+    expect(plainDefinition('# {{lb|za|dialectal|_|Longzhou}} [[天]]')).toBe('（方言，Longzhou）天')
     expect(plainDefinition('#{{zhushi|方|方言词}} [[cuz]]；[[cuk|叔]] 叔父==壯語==')).toBe('（方言词）cuz；叔 叔父')
   })
   test('reads which word a character writes, with its meaning', () => {
@@ -45,8 +46,12 @@ describe('reading Wiktionary', () => {
       [{ head: 'brother', za: ['beix', 'nuengx'], zh: ['哥哥', '弟弟'] }])
     expect(beix).toEqual({ word: 'beix', en: ['older sibling'] })
   })
+  test('keeps the English meanings that a translation does not cover', () => {
+    expect(buildSawndipWords([{ word: 'sik', senses: [{ glosses: ['tin'] }, { glosses: ['to tear'] }] }], [], [{ head: 'tin', za: ['sik'], zh: ['錫'] }]))
+      .toEqual([{ word: 'sik', en: ['tin', 'to tear'], zh: ['錫'], rest: ['to tear'] }])
+  })
   test('keeps nested definitions, and leaves a compound to its own entry', () => {
-    expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))
+    expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '#[[aenbik]]', '## 强迫', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))
       .toEqual([{ word: 'aen', zh: ['张（桌子，椅子）', '（方言词）gaiq 块'] }])
   })
 })
