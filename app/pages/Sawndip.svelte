@@ -171,6 +171,7 @@
   .other{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .forms{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) 0}
   .form{display:inline-grid;justify-items:center;align-content:start;max-inline-size:5rem}
+  .form:has(.note){margin-inline-end:var(--ui-space-sm)}
   .glyph{position:relative;display:grid;place-items:center;min-inline-size:2.5rem;min-block-size:2.75rem;font:1.75rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .drawn{display:block;inline-size:2.1rem;block-size:2.1rem}

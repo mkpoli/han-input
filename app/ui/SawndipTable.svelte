@@ -150,6 +150,7 @@
   thead th:nth-child(5){inline-size:14%}
   th,td{text-align:start;vertical-align:middle;padding:var(--ui-space-xs) var(--ui-space-sm);border:0;border-block-end:1px solid var(--ui-color-border)}
   tbody th{font-weight:inherit}
+  tr:has(>.word[scope=row])>*{vertical-align:top}
   thead th{background:var(--ui-color-surface-sunken);color:var(--ui-color-ink);font-weight:700}
   .word button{font:inherit;color:inherit;text-align:start;background:none;border:0;padding:var(--ui-space-xs) 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ui-color-accent);text-underline-offset:.3em}
   .word button:hover{color:var(--ui-color-accent-ink)}
