@@ -154,6 +154,30 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 **Where the sources disagree.** Wiktionary holds that *sắt* is not directly related to 鐵, which WOLD gives. WOLD derives *chị* from 姐, *gói* from 寡, *tha* from 舍 and *thấy* from 睇, where Wiktionary has 姊, 裹, 赦 and 視. Both etymons are listed, unsettled, with the characters of the Wiktionary entry.
 
+## Sawndip dictionary
+
+[/sawndip](https://han.mkpo.li/sawndip) lists Zhuang words in the orthography of 1982 with the characters (古壯字, Sawndip) that write them and their meanings. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-28; [#607](https://github.com/mkpoli/han-input/issues/607)).
+
+| Source | Read | Terms | Used for |
+| --- | --- | --- | --- |
+| [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables), 2026-01-11 | the table behind [/m/sawndip](https://han.mkpo.li/m/sawndip) | GPL-3.0 | characters and spellings |
+| English Wiktionary, wiktextract extract of 2026-11-04 | Zhuang entries, and senses of English entries translated into both Zhuang and Chinese | CC BY-SA 4.0 | meanings, characters |
+| Chinese Wiktionary, dump of 2026-11-01 | the 壯語 sections | CC BY-SA 4.0 | meanings in Chinese, characters |
+
+[`scripts/import_sawndip_words.mjs`](../scripts/import_sawndip_words.mjs) builds [`data/sawndip-words.json`](../data/sawndip-words.json) from Wiktionary; the page joins it to the table by the spelling of the word. The dictionary has 3,379 words and 16,574 pairs of word and character. 897 words have a meaning, 588 of them in Chinese; the others say that these sources give none.
+
+**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English word are shown if that English word is one of the meanings of the Zhuang word, or, for a word the English edition does not define, if it is the only Zhuang word listed there. Its other senses follow in English, set smaller.
+
+**Both Chinese scripts.** Wiktionary mixes traditional and simplified characters. Each meaning is stored in both, converted word by word with OpenCC ([`scripts/sources/han-scripts.mjs`](../scripts/sources/han-scripts.mjs)), and shown in the script of the page; each converted line was read through. A text already in traditional characters is kept as written, so the page for 𱍹 *doemh* reads 「用水灌乾了的田」 as Wiktionary has it.
+
+Definition lines that only point to another word, or define a compound, are left out.
+
+**Which character writes which sense.** The table gives a character and a spelling, so words that sound alike share one entry: *dou* is "we" and "door". A meaning stands under a single character only where a Wiktionary page states it for that character.
+
+**Characters without a code** are given in Wiktionary by their parts and drawn from them. The IPA is derived from the spelling and stands for the standard pronunciation, see below.
+
+**Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
@@ -234,6 +258,22 @@ The 略字 page (`/abbreviations`) lists the [Rare Character Compendium](https:/
 The corresponding parts (リ for 𠂤) are an editorial inference. The page compares each record's description with the descriptions of its character from [BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT), CHISE and zi.tools, and reads off the parts that differ under a shared layout. Spellings of one form, such as リ, `{49}` and `⿰丶丿`, are matched through the confirmed spellings in the [IDS Workshop's table of unencoded forms](https://ids.mkpo.li/unencoded) (`ids-input` `data/custom-forms.tsv`). A form that shares no part with its character counts as abbreviated whole. The compendium's relations are not always directional, so a correspondence can pair a part with a longer form of itself.
 
 Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
+
+## Characters with two phonetics
+
+[`app/lib/two-phonetics.js`](../app/lib/two-phonetics.js) lists characters in which a named source gives two parts as phonetic. Each stands in both series with the note 兩見, which links to the other series (requested by NGWU YOH, Glyph Atlas chat, 歡迎 room, 2026-12-20; [han-input#631](https://github.com/mkpoli/han-input/issues/631)). The analysis replaces any built one of the same character. The same note marks a catalogue record or a reader's correction that gives a character two phonetics.
+
+| Character | Phonetics | Source |
+| --- | --- | --- |
+| 竊 U+7ACA, 𥩓 U+25A53 | 禼, 廿 | 《說文解字》 「𥜽、廿皆聲」 (𥜽 is the 古文 form there), 段玉裁 「禼廿皆聲也」 and 「一字有以二字形聲者」. The usual form 竊 no longer shows 廿. |
+| 䪢 U+4AA2 | 次, 𠂔 | 《說文解字》 「次、𠂔皆聲」, 段玉裁 「二字皆聲」 |
+| 與 U+8207 | 舁, 与 | 段玉裁 《說文解字注》 「舁与皆亦聲」. 《說文解字》 itself has only 「从舁从与」. |
+| 啎 U+554E | 午, 吾 | 裘錫圭 《文字學概要》 (萬卷樓, 1995), p. 131, as a 兩聲字. 《說文解字》 has 「从午吾聲」. 鄭樵 《六書略》 lists it under 子母同聲. |
+| 㠱 U+3831 | 己, 其 | 裘錫圭, p. 131, as a possible case, shown as inferred. 《說文解字》 has 「从己其聲」. |
+| 耻 U+803B | 耳, 止 | 裘錫圭, p. 131. 《說文解字》 has 恥, 「从心耳聲」. |
+| 幹 U+5E79 | 倝, 干 | 裘錫圭, p. 131, as a popular form of 榦 |
+
+The text of 《說文解字》 and of 段玉裁 is the one in [MCPDict](https://github.com/osfans/MCPDict) (release of 2026-11-04). A character with the same phonetic twice (友, 比, 兢) has one series and is not listed. Analyses found only in Wiktionary, such as 青 生+井 and 靜 青+爭, are left out until a second source confirms them.
 
 ## Curated analyses
 
