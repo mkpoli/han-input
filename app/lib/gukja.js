@@ -4,7 +4,7 @@
 /** @typedef {'kai' | 'he' | 'qi' | 'cuo'} Hu */
 /** @typedef {{ final: string, vowel: string, hu: Hu }} Column */
 /** @typedef {{ place: Place, initial: string, span: number, cells: GukjaEntry[][] }} Row `span` is 0 but in the first row of a place. */
-/** @typedef {{ id: string, finals: { final: string, count: number, span: number }[], hus: { hu: Hu, span: number }[], columns: Column[], rows: Row[] }} Chart */
+/** @typedef {{ id: string, finals: { final: string, count: number, span: number }[], hus: { hu: Hu, final: string, span: number }[], columns: Column[], rows: Row[] }} Chart */
 
 const INITIALS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ']
 const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ']
@@ -50,7 +50,7 @@ export function chartsOf(entries) {
     const hus = []
     columns.forEach(({ hu, final }, i) => {
       if (i && columns[i - 1].hu === hu && columns[i - 1].final === final) hus[hus.length - 1].span++
-      else hus.push({ hu, span: 1 })
+      else hus.push({ hu, final, span: 1 })
     })
     const heads = finals.map(final => ({
       final, span: columns.filter(column => column.final === final).length,

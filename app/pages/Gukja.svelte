@@ -48,17 +48,18 @@
         <div class="wrap" role="region" aria-label={chart.finals.map(head => head.final || t('gukja.none')).join(' ')} tabindex="0">
           <table>
             <thead>
-              <tr><td class="corner" rowspan="3" colspan="2"></td>{#each chart.finals as head (head.final)}<th scope="colgroup" colspan={head.span}>{t(`gukja.tone.${toneOf(head.final)}`)} <span lang="ko">{head.final ? t('gukja.final', { final: head.final }) : t('gukja.none')}</span> <span class="ui-count">{head.count}</span></th>{/each}</tr>
-              <tr>{#each chart.hus as { hu, span }, i (i)}<th scope="colgroup" colspan={span}>{t(`gukja.hu.${hu}`)}</th>{/each}</tr>
-              <tr>{#each chart.columns as column (column.final + column.vowel)}<th scope="col" class="letter" lang="ko">{column.vowel}</th>{/each}</tr>
+              <tr><td class="corner" rowspan="3" colspan="2"></td>{#each chart.finals as head (head.final)}<th id="{chart.id}-f{head.final}" colspan={head.span}>{t(`gukja.tone.${toneOf(head.final)}`)} {head.final ? t('gukja.final', { final: head.final }) : t('gukja.none')} <span class="ui-count">{head.count}</span></th>{/each}</tr>
+              <tr>{#each chart.hus as { hu, span, final }, i (i)}<th id="{chart.id}-{hu}{final}" headers="{chart.id}-f{final}" colspan={span}>{t(`gukja.hu.${hu}`)}</th>{/each}</tr>
+              <tr>{#each chart.columns as column (column.final + column.vowel)}<th id="{chart.id}-v{column.vowel}{column.final}" headers="{chart.id}-f{column.final} {chart.id}-{column.hu}{column.final}" class="letter" lang="ko">{column.vowel}</th>{/each}</tr>
             </thead>
             <tbody>
               {#each chart.rows as row (row.initial)}
                 <tr>
-                  {#if row.span}<th scope="rowgroup" class="place" rowspan={row.span}>{t(`gukja.place.${row.place}`)}</th>{/if}
-                  <th scope="row" class="letter" lang="ko">{row.initial}</th>
+                  {#if row.span}<th id="{chart.id}-{row.place}" class="place" rowspan={row.span}>{t(`gukja.place.${row.place}`)}</th>{/if}
+                  <th id="{chart.id}-i{row.initial}" headers="{chart.id}-{row.place}" class="letter" lang="ko">{row.initial}</th>
                   {#each row.cells as cell, i (i)}
-                    <td>{#if cell.length}<span class="reading" lang="ko">{cell[0].reading}</span><span class="glyphs">{#each cell as entry (entry.ids)}{@render glyph(entry)}{/each}</span>{/if}</td>
+                    {@const { final, hu, vowel } = chart.columns[i]}
+                    <td headers={[`f${final}`, hu + final, `v${vowel}${final}`, row.place, `i${row.initial}`].map(name => `${chart.id}-${name}`).join(' ')}>{#if cell.length}<span class="reading" lang="ko">{cell[0].reading}</span><span class="glyphs">{#each cell as entry (entry.ids)}{@render glyph(entry)}{/each}</span>{/if}</td>
                   {/each}
                 </tr>
               {/each}
