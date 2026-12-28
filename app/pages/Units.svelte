@@ -150,7 +150,7 @@
                     <div class="row">
                       <dt>{t(`units.quantity.${row.quantity}`)}{#each row.lists as { part } (part.id)}
                         {@const page = part.rows.find(item => item.quantity === row.quantity)?.page}
-                        {#if page || card.lists.length > 1}{' '}<small>{#if card.lists.length > 1}<span lang={textLang}>{tag(card.lists, part)}</span>{page ? part.mark ? textLang === 'en' ? ' ' : '' : comma : ''}{/if}{#if page}{t(page.includes('–') ? 'units.pages' : 'units.page', { page })}{/if}</small>{/if}{/each}</dt>
+                        {#if page || card.lists.length > 1}{' '}<small>{#if card.lists.length > 1}<span lang={textLang}>{tag(card.lists, part)}</span>{page ? part.mark ? bracketed('').startsWith(' ') ? ' ' : '' : comma : ''}{/if}{#if page}{t(page.includes('–') ? 'units.pages' : 'units.page', { page })}{/if}</small>{/if}{/each}</dt>
                       <dd>
                         {#each row.cells as { unit, forms } (unit)}
                           {@const cell = forms[0].cell}
@@ -308,7 +308,8 @@
   .signs .mark { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); cursor: help; }
   .forms { display: inline-flex; justify-content: center; gap: 2px 6px; }
   .form { display: grid; justify-items: center; align-content: start; }
-  .tags { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 4px; font-size: 0.6875rem; line-height: 1.25; color: var(--ui-color-ink-muted); }
+  .tags { text-align: center; white-space: normal; font-size: 0.6875rem; line-height: 1.25; color: var(--ui-color-ink-muted); }
+  .tags > span { display: inline-block; white-space: nowrap; }
   .compare .forms { flex-direction: column; }
   .sign { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 2rem; line-height: 1; cursor: pointer; text-decoration: none; }
   .sign.drawn :global(.rcc-glyph) { color: inherit; }
@@ -342,7 +343,7 @@
   @media (max-width: 760px) {
     .units-page { padding: 16px 12px 32px; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    dt small { display: inline; margin-inline-start: 8px; }
+    dt small { display: inline; margin-inline-start: 4px; }
     .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
     .compare { min-inline-size: calc(6.25rem + var(--columns) * 2.2rem); }
     .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }

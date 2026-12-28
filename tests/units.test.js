@@ -60,6 +60,10 @@ describe('unit signs', () => {
     expect(named('length')).toEqual([['jp-1891', 'jp-1899', 'jp-1924'], ['cn-1928-4', 'cn-1928-ii']])
     expect(named('area')).toEqual([['jp-1899'], ['cn-1928-4']])
   })
+  test('a section names every proposer of its cards', () => {
+    const section = sectionsOf({ ...data, joins: [['cn-1932-other', 'cn-1950']] }).find(({ id }) => id === 'education')
+    expect(section?.proposers.map(({ id }) => id)).toEqual(['education', 'physicists'])
+  })
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
     expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])
