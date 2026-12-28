@@ -1,6 +1,8 @@
 // Which official tables list a character. The names load once; the membership comes in shards of
 // 1,024 code points, so a character costs one small file.
 
+import { charsetUrl } from './charset-url.js'
+
 /** @typedef {{ en: string, zh?: string, hans?: string, ja?: string, ko?: string }} Names */
 /** A table holding the character; `level` counts from 1, and 0 is a table without levels.
  * @typedef {{ id: string, group: string, names: Names, level: number, levelNames: Names | null }} CharTable */
@@ -8,7 +10,7 @@
 
 /** @param {string} path */
 async function read(path) {
-  const response = await fetch(`/charsets/tables/${path}`)
+  const response = await fetch(charsetUrl(`tables/${path}`))
   if (!response.ok || (response.headers.get('content-type') ?? '').includes('text/html')) throw new Error('Character tables unavailable')
   return response
 }

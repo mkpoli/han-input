@@ -83,7 +83,7 @@ export const KNOWN_LEVELS = {
     { names: name('一級', 'Level 1'), match: '^(?:[0-2]\\d{3}|3[0-4]\\d\\d|3500)$' },
     { names: name('二級', 'Level 2'), match: '^(?:3(?!500)[5-9]\\d\\d|[45]\\d{3}|6[0-4]\\d\\d|6500)$' },
     { names: name('三級', 'Level 3'), match: '^(?:6(?!500)[5-9]\\d\\d|[78]\\d{3})$' },
-    { names: name('對照的繁體字、異體字', 'Traditional and variant forms listed beside'), match: '[A-Z]$' }],
+    { names: name('對照的繁體字、異體字', 'Traditional and variant forms listed beside'), match: '[A-Z]\\d*$' }],
   g_cy: [{ names: name('常用字', 'Common'), match: '^常' }, { names: name('次常用字', 'Less common'), match: '^次' }],
   g_1j: [['一', '第一表', 'Table 1'], ['二', '第二表', 'Table 2'], ['三', '第三表', 'Table 3'], ['附', '附錄', 'Appendix']].map(([code, zh, en]) => ({ names: name(zh, en), match: `^${code}` })),
   g0: [{ names: name('一級漢字', 'Level 1'), match: '^(?:1[6-9]|[2-4]\\d|5[0-5])' }, { names: name('二級漢字', 'Level 2'), match: '^(?:5[6-9]|[67]\\d|8[0-7])' }],

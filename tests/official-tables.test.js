@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { guifanCodes, jinmeiCodes, KNOWN_LEVELS, OFFICIAL_SETS, officialCodes, PAGE_SETS, tableRows } from '../scripts/sources/charsets-official.mjs'
+import { roleCandidates } from '../app/lib/role-find.js'
 import { tablesOf } from '../app/lib/char-tables.js'
 
 const base = new URL('../app/public/charsets/', import.meta.url)
@@ -54,6 +55,8 @@ describe('the official tables', () => {
       g_yt: 1858, t_xz: 408, k_im: 9090, s_hl: 1655, cjk_808: 1137, cjk_common: 6387 })
     expect(counts('j_gk')).toEqual([80, 160, 200, 202, 193, 191])
     expect(counts('g_tg')?.slice(0, 3)).toEqual([3500, 3000, 1605])
+    // Every member of a set whose parts cover it has a level, 廼 (0020Y1) of 通用规范 included.
+    for (const id of ['g_tg', 'j_gk', 'g_1j', 'g_cy', 'g_yt', 'g_yy', 'g_gj', 'j_jm', 'k_gy', 'cjk_common']) expect([id, counts(id)?.reduce((a, b) => a + b, 0)]).toEqual([id, entry(id).chars])
     expect(counts('j0')).toEqual([2965, 3390])
     expect(counts('g0')).toEqual([3755, 3008])
     expect(counts('k_gy')).toEqual([900, 900])
@@ -101,6 +104,13 @@ describe('on the pages', () => {
     serve()
     const has = async (/** @type {string} */ char) => new Set((await tablesOf(char)).map(row => row.id))
     for (const char of ['貓', '海', '勒', '\uFA45', '㑇']) expect(await has(char)).toEqual(new Set(PAGE_SETS.filter(id => codes(id).has(char))))
+  })
+  test('a component search stays inside the level', async () => {
+    serve()
+    const at = (/** @type {string} */ char) => /** @type {any} */ ({ mappedChar: char })
+    const set = { ...entry('j_gk'), records: undefined }
+    const found = await roleCandidates(null, set, ['学', '水'], [], [at('河'), at('学')])
+    expect(found.map(row => row.mappedChar)).toEqual(['学'])
   })
   test('Find narrows a set to a level', async () => {
     serve()

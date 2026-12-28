@@ -206,11 +206,14 @@
           if (!entry) throw new Error('Unknown character set')
         }
         if (components) {
+          // A level holds encoded members only, so it takes the place of the whole set, records included.
+          const within = live ?? (selected && entry?.levels?.[level - 1] ? [...await levelMembers(entry, level, await loadCharset(selected))] : undefined)
+          if (!active) return
           const catalogueOnly = selected === RCC_CHARSET_ID || components.clues.some(c => c.role === 'symbol') || components.rest.some(term => parseRccCode(term) !== null)
           const pending = loadRccDataset().catch(() => null)
           const rows = catalogueOnly ? [] : await loadRoleRows().catch(() => null)
           if (!active) return
-          const local = rows?.length ? await roleCandidates(null, entry, live, components.rest, unicodeCandidates(rows, components.clues)) : []
+          const local = rows?.length ? await roleCandidates(null, entry, within, components.rest, unicodeCandidates(rows, components.clues)) : []
           if (!active) return
           if (local.length) {
             roleEntries = local
@@ -219,7 +222,7 @@
           const ds = await pending
           if (!active) return
           if (!ds && (catalogueOnly || !rows)) throw new Error('Component data unavailable')
-          const remote = ds ? await roleCandidates(ds, entry, live, components.rest) : []
+          const remote = ds ? await roleCandidates(ds, entry, within, components.rest) : []
           if (!active) return
           if (ds) rccDataset = ds
           incomplete = !ds ? 'rcc' : !rows ? 'unicode' : ''
