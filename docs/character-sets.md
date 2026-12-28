@@ -147,7 +147,7 @@ Character cards show the G source beside its code, and a printed record card doe
 
 ## Data and checks
 
-The checked-in [catalogue](../app/public/charsets/index.json), per-set text files, `.codes.tsv` files and [source digests](../app/public/charsets/sources.json) work without requests to external services. Each member file has one member per line, so a jamo sequence stays one member. Each code file has one `character<TAB>code` line for each member the source gives a code, in the set's source order; the catalogue's `codes` field points to it. A member without a source code keeps no line. `bun scripts/build_charset_codes.mjs` refreshes those files from the pinned payloads in `cache/` without refetching the catalogue. The generator checks downloaded bytes, and the digests an importer pins in its `<id>_source.json`, against recorded SHA-256 values. Source files are cached under `cache/`; changed inputs require a reviewed digest update.
+The checked-in [catalogue](../app/public/charsets/index.json), per-set text files, `.codes.tsv` files and [source digests](../app/public/charsets/sources.json) work without requests to external services. Each member file has one member per line, so a jamo sequence stays one member. Each code file has one `character<TAB>code` line for each member the source gives a code, in the set's source order; the catalogue's `codes` field points to it. A member without a source code keeps no line. The generator checks downloaded bytes, and the digests an importer pins in its `<id>_source.json`, against recorded SHA-256 values. Source files are cached under `cache/`; changed inputs require a reviewed digest update.
 
 ```sh
 bun scripts/import_irg_records.mjs
