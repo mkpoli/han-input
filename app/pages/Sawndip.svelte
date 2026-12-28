@@ -79,7 +79,7 @@
   const sourcesOf = item => [zhNote(item.note), item.note?.en, item.sources.map(id => (id === 'table' ? 'DracoLoong' : 'Wiktionary')).join(', ')].filter(Boolean).join(' · ')
   /** The characters not yet judged to go with a reading of some place. @param {SawndipEntry} row */
   function unplaced(row) {
-    const placed = new Set(row.senses?.flatMap(sense => sense.lines.flatMap(line => line.by.flatMap(item => item.forms))))
+    const placed = new Set(row.senses?.flatMap(sense => [...sense.lines.flatMap(line => line.by.flatMap(item => item.forms)), ...sense.kun ?? []]))
     return row.forms.filter(item => !placed.has(item.form))
   }
   /** @param {string} word */

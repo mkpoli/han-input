@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import places from '../data/sawndip-places.json'
-import { SENSES, buildSawndipPlaces, initialOf } from '../scripts/sources/sawndip-places.mjs'
+import { SENSES, buildSawndipPlaces, initialOf, quocNgu } from '../scripts/sources/sawndip-places.mjs'
 import { joinSawndip } from '../app/lib/sawndip.js'
 
 const row = (Language_ID, Parameter_ID, Form) => ({ Language_ID, Parameter_ID, Form })
@@ -31,4 +31,8 @@ test('a word with places keeps its characters', () => {
   const [entry] = joinSawndip([{ code: 'da', chars: ['他'] }], [], [places.find(sense => sense.word === 'da')])
   expect(entry.senses).toHaveLength(1)
   expect(entry.forms.map(item => item.form)).toEqual(['他'])
+})
+
+test('Sino-Vietnamese keystrokes become Quốc ngữ', () => {
+  expect(['phaamr', 'thoon', 'luwowng', 'lieeux', 'giowis', 'ddaij', 'gias', 'cuwur', 'truwx', 'nhaapj'].map(quocNgu)).toEqual(['phẩm', 'thôn', 'lương', 'liễu', 'giới', 'đại', 'giá', 'cửu', 'trữ', 'nhập'].map(text => text.normalize('NFC')))
 })

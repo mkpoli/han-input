@@ -48,6 +48,14 @@
           </tr>
         {/each}
       {/each}
+      {#if sense.kun}
+        <tr role="row" class="first kin">
+          <th scope="row" role="rowheader">{t('sawndip.kun')}</th>
+          <td role="cell"></td>
+          <td role="cell"><span class="verdict">{t('sawndip.anyPlace')}</span></td>
+          <td role="cell" class="chars"><div>{#each sense.kun as form (form)}{@const known = byForm.get(form)}{#if known}{@render character(known)}{/if}{/each}</div></td>
+        </tr>
+      {/if}
       {#if sense.bouyei}
         <tr role="row" class="first kin">
           <th scope="row" role="rowheader">{t('sawndip.bouyei')}</th>

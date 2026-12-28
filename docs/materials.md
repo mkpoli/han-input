@@ -167,11 +167,11 @@ Definition lines that only point to another word, or define a compound, are left
 | Source | Read | Terms | Used for |
 | --- | --- | --- | --- |
 | [Austronesian Basic Vocabulary Database](https://abvd.eva.mpg.de/austronesian/), [CLDF edition](https://github.com/lexibank/abvd), from 張均如 et al., 《壯語方言研究》, 1999 | nineteen Zhuang places and Bouyei of Wangmo | CC BY 4.0 | readings by place |
-| [漢字音典 (MCPDict)](https://github.com/osfans/MCPDict) 20261104 | Pinghua, Mandarin and Zhuang varieties of Guangxi | repository MIT; no separate terms checked for each variety | Chinese readings of the phonetic |
+| [漢字音典 (MCPDict)](https://github.com/osfans/MCPDict) 20261104 | Pinghua, Mandarin and Zhuang varieties of Guangxi, and Sino-Vietnamese | repository MIT; no separate terms checked for each variety | Chinese readings of the phonetic |
 | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D), from Libo 《布依方塊古文字》 | romanization table | no blanket licence located | Bouyei characters |
 | [Từ điển chữ Nôm Tày](https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en), Hoàng Triều Ân (ed.), 2003 | single entries, linked | © Vietnamese Nôm Preservation Foundation; non-commercial use with attribution and a link | Tày characters |
 
-**The place of a Zhuang character is inferred.** No source at hand names it. The choice in [`scripts/sources/sawndip-places.mjs`](../scripts/sources/sawndip-places.mjs) compares the initial, vowel, final and tone of the phonetic with the readings of each place, and names the part that differs. Tone is not counted for a phonetic in m-, n- or l-. Characters not judged stay in the main entry.
+**The place of a Zhuang character is inferred.** No source at hand names it. The choice in [`scripts/sources/sawndip-places.mjs`](../scripts/sources/sawndip-places.mjs) compares the initial, vowel, final and tone of the phonetic with the readings of each place, and names the part that differs. Tone is not counted for a phonetic in m-, n- or l-. Characters not judged stay in the main entry. Four readings of a phonetic are shown: Pinghua, Mandarin, the reading of Chinese characters in Zhuang, and Sino-Vietnamese (漢越辭典摘引, through 漢字音典; the last requested by NGWU YOH, same chat and day). A Chinese character read as the Zhuang word of its meaning (訓讀) says nothing about the place and has a line of its own.
 
 **Bouyei** characters are matched by spelling. The table has no meanings, so some may write another word of the same sound. **Tày** characters were chosen by the definition of their entry.
 

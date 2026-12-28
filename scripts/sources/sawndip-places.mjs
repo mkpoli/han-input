@@ -18,6 +18,7 @@ export const VARIETIES = /** @type {const} */ ([
   ['pinghua', ['武鳴永共', '隆安', '龍州上龍']],
   ['mandarin', ['武鳴城廂軍話', '宜山']],
   ['zhuang', ['貴港大黃壯語', '崇左那顔壯語']],
+  ['sinoVietnamese', ['越南']],
 ])
 
 /** @typedef {'initial' | 'vowel' | 'final' | 'tone'} Part */
@@ -26,7 +27,8 @@ export const VARIETIES = /** @type {const} */ ([
  * `off` names the parts of the syllable that do not agree. `open`: other lines cannot be ruled out. `unsure`: undecided.
  * Tone is not counted for a phonetic in m-, n- or l-: in Pinghua these mostly have the even tones, which the Zhuang words here cannot have.
  * @typedef {{ at: string[], by?: Choice[] }} Line `at` lists the initials, or the finals written with a hyphen before them
- * @typedef {{ concept: string, en: string, zh: string, hans: string, take: RegExp, lines: Line[] }} Sense
+ * @typedef {{ concept: string, en: string, zh: string, hans: string, take: RegExp, lines: Line[], kun?: string[] }} Sense
+ * `kun` lists Chinese characters of the same meaning read as the Zhuang word, which says nothing about the place.
  * `take` picks the syllable of the word out of a cell that also holds other words.
  */
 
@@ -39,7 +41,7 @@ export const SENSES = {
   gyaeuj: [{ concept: '24_head', en: 'head', zh: '頭', hans: '头', take: /^(?:(?:kr|kɣ|kj|ɣ|h?l)au|th[uo])\d/, lines: [
     { at: ['kr', 'kɣ', 'kj'], by: [by('九', '九 ⿰首九'), by('久', '⿰首久')] },
     { at: ['l', 'hl'], by: [by('柳', '柳')] },
-    { at: ['th'], by: [by('頭', '𮩠 𮛓', { unsure: true })] }] }],
+    { at: ['th'], by: [by('頭', '𮩠 𮛓', { unsure: true })] }], kun: ['首'] }],
   gyaeq: [{ concept: '98_egg', en: 'egg', zh: '蛋', hans: '蛋', take: /ai\d/, lines: [
     { at: ['kr', 'kɣ', 'kj', 'khj', 'kh', 'tɕh'], by: [by('介', '𬿷')] },
     { at: ['s'], by: [by('雖', '𮕊 𰳢', { off: ['vowel', 'tone'] })] }] }],
@@ -63,7 +65,7 @@ export const SENSES = {
     { at: ['th'], by: [by('他', '𥅂 他', open)] }] }],
   dai: [{ concept: '75_todiebedead', en: 'to die', zh: '死', hans: '死', take: /^(?:th?|h|ɣ)/, lines: [
     { at: ['t'], by: [by('殆', '殆', { off: ['tone'] })] },
-    { at: ['th'], by: [by('胎', '胎', open), by('太', '⿰歹太', { off: ['tone'], open: true }), by('台', '台 𬆗', { unsure: true })] }] }],
+    { at: ['th'], by: [by('胎', '胎', open), by('太', '⿰歹太', { off: ['tone'], open: true }), by('台', '台 𬆗', open)] }] }],
   ga: [{ concept: '4_legfoot', en: 'leg', zh: '腳', hans: '脚', take: /^(?:kh?|h)[ao]\d/, lines: [
     { at: ['k'], by: [by('加', '跏')] },
     { at: ['kh'], by: [by('卡', '𮛑 胩', { off: ['tone'], open: true })] }] }],
@@ -102,7 +104,7 @@ export const SENSES = {
       { at: ['l'], by: [by('六', '⿰骨六', open), by('樂', '⿰骨乐', open)] }] }],
   nyaen: [{ concept: '69_tohunt', en: 'wild animal', zh: '野獸', hans: '野兽', take: /^(?:ȵ|j)\S*n1/, lines: [
     { at: ['ȵ'], by: [by('忍', '𭸑', open)] },
-    { at: ['j'], by: [by('因', '𤝱'), by('印', '⿰犭印', { off: ['tone'] })] }] }],
+    { at: ['j'], by: [by('因', '𤝱', open), by('印', '⿰犭印', { off: ['tone'] })] }] }],
   nyib: [{ concept: '67_tosew', en: 'to sew', zh: '縫', hans: '缝', take: /^(?:ȵ|j)/, lines: [
     { at: ['ȵ'], by: [by('入', '𰫗', open), by('聶', '䌰', { off: ['initial'], open: true })] }] }],
   nyungz: [{ concept: '109_mosquito', en: 'mosquito', zh: '蚊子', hans: '蚊子', take: /^(?:ȵ|j)\S*ŋ2/, lines: [
@@ -128,6 +130,21 @@ export const KIN = {
 
 const VOWEL = /[aeiouyɯəɔøœɤɛɒɐ]/
 
+const TONES = /** @type {Record<string, string>} */ ({ s: '\u0301', f: '\u0300', r: '\u0309', x: '\u0303', j: '\u0323' })
+/** Quốc ngữ from the keystrokes in which 漢字音典 stores it, such as "phaamr". @param {string} keys */
+export function quocNgu(keys) {
+  const [, body, tone] = /** @type {RegExpExecArray} */ (/^(.*?)([sfrxj]?)$/.exec(keys))
+  const text = body.replace(/dd/g, 'đ').replace(/uwow/g, 'ươ').replace(/([aeo])\1/g, (_, vowel) => ({ a: 'â', e: 'ê', o: 'ô' })[/** @type {'a'} */ (vowel)]).replace(/aw/g, 'ă').replace(/ow/g, 'ơ').replace(/uw/g, 'ư')
+  if (!tone) return text
+  const start = /^(?:gi(?=[aăâeêoôơuưy])|qu)/.exec(text)?.[0].length ?? 0
+  const vowels = /[aăâeêioôơuưy]+/.exec(text.slice(start))
+  if (!vowels) return text
+  const nucleus = vowels[0], from = start + vowels.index, marked = nucleus.search(/[ăâêôơ]/)
+  const closed = from + nucleus.length < text.length
+  const at = from + (nucleus.includes('ươ') ? nucleus.indexOf('ơ') : marked >= 0 ? marked : nucleus.length === 1 ? 0 : closed || nucleus.length > 2 || /^(?:oa|oe|uy)$/.test(nucleus) ? 1 : 0)
+  return `${text.slice(0, at + 1)}${TONES[tone]}${text.slice(at + 1)}`.normalize('NFC')
+}
+
 /** The consonants before the vowel. @param {string} form */
 export const initialOf = form => form.slice(0, Math.max(form.normalize('NFD').search(VOWEL), 0))
 /** The consonant after the vowel, with a hyphen. @param {string} form */
@@ -139,7 +156,7 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
 /**
  * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
  * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
- * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[] }} PlacedSense
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[] }} PlacedSense
  */
 
 /**

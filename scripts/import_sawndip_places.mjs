@@ -5,7 +5,7 @@ import { Database } from 'bun:sqlite'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CACHE, fetchOnce } from './lib.mjs'
-import { PLACES, buildSawndipPlaces } from './sources/sawndip-places.mjs'
+import { PLACES, buildSawndipPlaces, quocNgu } from './sources/sawndip-places.mjs'
 
 const OUT = join(import.meta.dirname, '..', 'data', 'sawndip-places.json')
 const ABVD = 'https://raw.githubusercontent.com/lexibank/abvd/007d0c41ef4232cca80151a0a303d6255d952ad9/cldf/forms.csv'
@@ -24,7 +24,7 @@ const query = db.query('select 讀音 as said from langs where langs match ?1 an
 /** @param {string} char @param {string} variety */
 const read = (char, variety) => {
   const rows = /** @type {{ said: string }[]} */ (query.all(`字組:"${char}"`, variety))
-  return [...new Set(rows.map(row => row.said.replace(/(\d)[a-z]$/, '$1')))].join('/') || undefined
+  return [...new Set(rows.map(row => (variety === '越南' ? quocNgu(row.said) : row.said.replace(/(\d)[a-z]$/, '$1'))))].join('/') || undefined
 }
 const bouyei = JSON.parse(readFileSync(await fetchOnce('https://zi.tools/api/ma/ma/bouyei.json'), 'utf8'))
 const tay = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'data', 'tay-nom.json'), 'utf8'))
