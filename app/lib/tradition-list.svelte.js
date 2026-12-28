@@ -3,7 +3,7 @@ import { route } from './route.svelte.js'
 import { traditionView } from './traditions.js'
 import { indexTraditions } from './tradition-list.js'
 
-const search = indexTraditions(key => inEveryLocale('traditions.' + key))
+const search = $derived(indexTraditions(key => inEveryLocale('traditions.' + key)))
 const state = $derived(traditionView(route.q))
 const rows = $derived(search(state.filter ?? '', state.category))
 const chosen = $derived(rows.find(item => item.row.key === state.focus))

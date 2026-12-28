@@ -106,7 +106,7 @@
           char: cleanChar,
           tabooForm: cleanForm,
           ...(cleanAlts.length ? { altForms: cleanAlts } : {}),
-          ...(ids.trim() ? { ids: ids.trim() } : {}),
+          ids: ids.trim(),
           ...(rule === 'decomposition' && wording.trim() ? { wording: wording.trim() } : {}),
           ...(Object.keys(preservedFormIds).length ? { formIds: preservedFormIds } : {}),
           category,

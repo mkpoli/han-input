@@ -3,6 +3,8 @@ import rawData from '../data/music.json' with { type: 'json' }
 import glyphPaths from '../app/lib/music-glyphs.json' with { type: 'json' }
 import letters from '../data/music-jianzi.json' with { type: 'json' }
 import {
+  MUSIC_GROUPS,
+  systemsOf,
   MUSIC_SUBSYSTEMS,
   MUSIC_SYSTEMS,
   codePointHex,
@@ -138,10 +140,28 @@ describe('music notation dataset', () => {
     const beat = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'beat' })
     expect(beat.map(e => e.ids)).toEqual(['⿰上才', '⿰尺才', '⿰工才', '⿰六才'])
     const guqin = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'guqin' })
+    const degrees = ['1 (do)', '2 (re)', '3 (mi)', '4 (fa)', '♯4 (fi)', '5 (sol)', '6 (la)', '♭7 (te)', '7 (ti)']
+    expect(guqin.map(e => e.pitch)).toEqual(['', ' +1 oct', ' +2 oct', ' +3 oct'].flatMap(octave => degrees.map(degree => degree + octave)))
     expect(guqin.map(e => e.char ?? e.ids)).toEqual([
+      ...'上尺工凢凡六五一乙',
       '仩', '伬', '仜', '⿰亻凢', '𠆩', '𠆾', '伍', '𫢅', '亿',
       '𱝫', '鿈', '𢓁', '⿰彳凢', '𱝬', '𢓌', '鿉', '⿰彳一', '𢒼',
-      ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 18 ? sign : `⿰⿱丿彳${sign}`)))
+      ...'上尺工凢凡六五一乙'].map((sign, i) => (i < 27 ? sign : `⿰⿱丿彳${sign}`)))
+  })
+
+  test('records the 琴律一得 signs from 彳 up to 冫, the top two of a row sounding with the first two of the next', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'qinlu-yide' })
+    expect(signs.map(e => e.char ?? e.ids).join(' ')).toBe('㣛 ⿰彳四 𱝫 鿈 𢓁 𢓌 鿉 佮 伵 仩 伬 仜 𠆾 伍 洽 泗 𰛈 沢 江 ⿰氵六 ⿰氵五 冾 ⿰冫四 ⿰冫上 𪞚 冮 ⿰冫六 ⿰冫五')
+    expect(signs.slice(0, 7).map(e => e.pitch)).toEqual(['5 (sol) −1 oct', '6 (la) −1 oct', '1 (do)', '2 (re)', '3 (mi)', '5 (sol)', '6 (la)'])
+    expect(signs.find(e => e.char === '冾')?.pitch).toBe('5 (sol) +2 oct')
+    expect(signs.at(-1)?.pitch).toBe('6 (la) +3 oct')
+    for (const row of [0, 7, 14]) expect(signs.slice(row + 5, row + 7).map(e => e.pitch)).toEqual(signs.slice(row + 7, row + 9).map(e => e.pitch))
+  })
+
+  test('records one sign per semitone from 夾鐘 in 天聞閣琴譜', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'twelve-modes' })
+    expect(signs.map(e => e.char).join('')).toBe('一乙上勾尺丅工几凡六𲎰五𫢅亿仩𪜩伬𲐕仜儿')
+    expect(signs.map(e => e.pitch).join(' ')).toBe('夾鐘 姑洗 仲呂 蕤賓 林鐘 夷則 南呂 無射 應鐘 黃鐘 (+1 oct) 大呂 (+1 oct) 太簇 (+1 oct) 夾鐘 (+1 oct) 姑洗 (+1 oct) 仲呂 (+1 oct) 蕤賓 (+1 oct) 林鐘 (+1 oct) 夷則 (+1 oct) 南呂 (+1 oct) 無射 (+1 oct)')
   })
 
   test('records Cantonese signs with 亻 as the lower and 彳 as the upper octave', () => {
@@ -158,6 +178,15 @@ describe('music notation dataset', () => {
     expect(low.map(e => [e.char?.codePointAt(0)?.toString(16), e.ids, e.pitch])).toEqual([
       ['3245a', '⿱倍夷', '倍夷則 (−1 oct)'], ['3246b', '⿱倍應', '倍應鐘 (−1 oct)'],
     ])
+  })
+
+  test('records the se signs that join two pitches', () => {
+    const se = filterMusicEntries(dataset.entries, { system: 'lulu', subsystem: 'se' })
+    expect(se.map(e => [e.char ?? e.ids, e.components?.join(''), e.pitch])).toEqual([
+      ['⿰古南', '姑南', '姑洗＋南呂'], ['僙', '仲潢', '仲呂＋黃鐘'], ['橫', '林黃', '林鐘＋黃鐘'], ['𮲬', '林太', '林鐘＋太簇'], ['⿰南太', '南太', '南呂＋太簇'],
+    ])
+    expect(se.map(e => codePointHex(e.char ?? ''))).toEqual(['', 'U+50D9', 'U+6A6B', 'U+2ECAC', ''])
+    expect(se.map(e => e.ids)).toEqual(['⿰古南', '⿰亻黃', '⿰木黃', '⿰木太', '⿰南太'])
   })
 
   test('records the Kunqu low signs an octave below their letters', () => {
@@ -184,5 +213,24 @@ describe('music notation dataset', () => {
 
     const byExtJ = filterMusicEntries(dataset.entries, { system: 'wuyin', query: 'U+32410' })
     expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
+  })
+
+  test('the pipe names of the 笙 stand with 工尺譜, the other 雅樂 notations with 日本邦樂譜', () => {
+    const sho = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'sho' })
+    expect(sho.map(entry => entry.char).join('')).toBe('千十下乙工美一八也言七行上凢乞毛比')
+    const others = filterMusicEntries(dataset.entries, { system: 'gongche' }).filter(entry => entry.subsystem !== 'sho')
+    const shared = sho.filter(entry => others.some(other => other.char === entry.char))
+    for (const char of '乙工一上凢') expect(shared.map(entry => entry.char)).toContain(char)
+    expect(MUSIC_SUBSYSTEMS.hogaku).toEqual(['ryuteki', 'hichiriki', 'koto', 'shakuhachi'])
+  })
+
+  test('工尺譜, 工乂譜 and 俗字譜 stand under one class', () => {
+    expect(MUSIC_GROUPS).toEqual(['gongche-family', 'jianzi', 'wuyin', 'lulu', 'hogaku'])
+    expect(systemsOf('gongche-family')).toEqual(['gongche', 'nanguan', 'suzipu'])
+    expect(systemsOf('jianzi')).toEqual(['jianzi'])
+    const all = filterMusicEntries(dataset.entries, { system: 'gongche-family' })
+    const parts = ['gongche', 'nanguan', 'suzipu'].map(system => filterMusicEntries(dataset.entries, { system }).length)
+    expect(all.length).toBe(parts.reduce((sum, count) => sum + count, 0))
+    expect(new Set(all.map(entry => entry.system)).size).toBe(3)
   })
 })

@@ -1,4 +1,5 @@
 <script>
+  import { savedDynasty } from '../../src/taboo.js'
   import Evidence from './Evidence.svelte'
   import Citation from './Citation.svelte'
   import { t } from '../lib/i18n.svelte.js'
@@ -31,7 +32,7 @@
     {#if data.note}<p>{data.note}</p>{/if}
   {:else if data.kind === 'taboo'}
     {@const forms = [data.tabooForm, ...(data.altForms ?? [])].filter(Boolean)}
-    <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${data.dynasty}`)}{#if data.category} · {t(data.category === 'avoidance' ? 'taboo.category.avoidanceShort' : 'taboo.category.naming')}{/if} · {data.ruler}</b>
+    <b><span class="ui-script" lang="und-Hani">{data.char}</span>{#if forms.length} → <span class="ui-script" lang="und-Hani">{forms.join(' / ')}</span>{/if} · {t(`taboo.dynasty.${savedDynasty(data.dynasty)}`)}{#if data.category} · {t(data.category === 'avoidance' ? 'taboo.category.avoidanceShort' : 'taboo.category.naming')}{/if} · {data.ruler}</b>
     <p>{[t(`taboo.kind.${data.rule}`), tabooMethod({ ...data, kind: data.rule }), data.avoids ? t('taboo.avoids', { char: `「${data.avoids}」` }) : '', data.omissionZh].filter(Boolean).join(' · ')}</p>
     {#if data.omissionEn}<p>{data.omissionEn}</p>{/if}
   {:else}

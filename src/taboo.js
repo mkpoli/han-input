@@ -1,10 +1,10 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan-edo' | 'japan-meiji' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'qin' | 'western-han' | 'xin' | 'eastern-han' | 'three-kingdoms' | 'jin' | 'sixteen-kingdoms' | 'liu-song' | 'northern-dynasties' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
- * @typedef {'primary' | 'secondary' | 'inferred'} TabooEvidenceTier
+ * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
  * @typedef {'kaishu' | 'lishu' | 'zhuanshu'} TabooScript
  *
  * @typedef {{
@@ -37,6 +37,7 @@
  * @typedef {'last' | 'last2' | 'first' | 'middle' | 'inner' | 'lower'} TabooPlace
  *
  * `alsoKinds` holds further methods the source reports for the same character without giving their forms.
+ * `savedRev` is the last saved page edit whose content the entry already holds; edits up to it are not applied.
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -61,6 +62,7 @@
  *   omissionEn?: string,
  *   sourceId: string,
  *   citation: string,
+ *   savedRev?: number,
  * }} TabooEntry
  *
  * @typedef {{
@@ -97,21 +99,28 @@ export const TABOO_KINDS = /** @type {const} */ ([
   'blank',
 ])
 export const TABOO_PLACES = /** @type {const} */ (['last', 'last2', 'first', 'middle', 'inner', 'lower'])
-export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred'])
+export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary', 'inferred', 'pending'])
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping'] },
+  { id: 'china', dynasties: ['qin', 'western-han', 'xin', 'eastern-han', 'three-kingdoms', 'jin', 'sixteen-kingdoms', 'liu-song', 'northern-dynasties', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
-  { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-mac', 'vietnam-nguyen', 'vietnam-new-nguyen'] },
-  { id: 'japan', dynasties: ['japan-edo', 'japan-meiji'] },
+  { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-new-nguyen', 'vietnam-nguyen'] },
+  { id: 'japan', dynasties: ['japan', 'japan-tokugawa'] },
   { id: 'ryukyu', dynasties: ['ryukyu-sho2'] },
 ])
 
 export const TABOO_DYNASTIES = /** @type {const} */ ([
+  'qin',
+  'western-han',
+  'xin',
+  'eastern-han',
+  'three-kingdoms',
   'jin',
+  'sixteen-kingdoms',
   'liu-song',
+  'northern-dynasties',
   'tang',
   'five-dynasties',
   'song',
@@ -120,18 +129,33 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'ming',
   'qing',
   'taiping',
+  'regimes',
   'sage',
   'goryeo',
   'joseon',
   'vietnam-tran',
   'vietnam-le',
+  'vietnam-le-trinh',
   'vietnam-mac',
-  'vietnam-nguyen',
   'vietnam-new-nguyen',
-  'japan-edo',
-  'japan-meiji',
+  'vietnam-nguyen',
+  'japan',
+  'japan-tokugawa',
   'ryukyu-sho2',
 ])
+
+/**
+ * Groups set apart inside another, each with the one it belongs to. The larger group also shows and counts them.
+ * @type {Partial<Record<TabooDynasty, TabooDynasty>>}
+ */
+export const TABOO_DYNASTY_PARENTS = { 'vietnam-le-trinh': 'vietnam-le', 'japan-tokugawa': 'japan' }
+
+/**
+ * The period of a saved page edit. Edits made while Edo and Meiji stood apart keep those names in the history.
+ * @param {string} dynasty
+ * @returns {TabooDynasty}
+ */
+export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (/^japan-(edo|meiji)$/.test(dynasty) ? 'japan' : dynasty)
 
 /**
  * Rulers in order of succession, honoured ancestors first and heirs under their fathers, each by the opening of the
@@ -139,6 +163,13 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
  * @type {Partial<Record<TabooDynasty, string[]>>}
  */
 const SUCCESSION = {
+  qin: ['秦莊襄王', '秦始皇帝'],
+  'western-han': ['漢高祖劉邦', '漢高祖皇后', '漢惠帝', '漢文帝', '漢景帝', '漢武帝', '漢昭帝', '漢宣帝', '漢元帝劉', '漢元帝皇后', '漢成帝', '漢哀帝', '漢平帝', '漢淮南', '漢太史令'],
+  'xin': ['新帝王莽之父', '新帝王莽', '新朝'],
+  'eastern-han': ['漢光武帝', '漢明帝', '漢章帝', '漢和帝', '漢殤帝', '漢清河孝王', '漢安帝', '漢順帝', '漢沖帝', '漢質帝', '漢桓帝', '漢靈帝', '漢獻帝'],
+  'three-kingdoms': ['魏武帝', '魏明帝', '魏齊王', '蜀漢昭烈帝', '吳大帝孫權之曾祖', '吳武烈皇帝', '吳長沙桓王', '吳大帝', '吳景帝', '吳末帝'],
+  'sixteen-kingdoms': ['後趙明帝', '後趙武帝', '後燕成武帝', '後秦武昭帝', '後秦文桓帝'],
+  'northern-dynasties': ['北魏道武帝', '北魏太武帝', '北魏恭宗', '北魏獻文帝', '北魏孝文帝', '北魏宣武帝', '北魏孝明帝', '北魏孝武帝', '北齊文宣帝', '北齊神武帝', '北齊廢帝', '北周文帝', '北周武帝', '北周宣帝'],
   tang: ['唐太祖', '唐世祖', '唐高祖', '唐太宗', '唐高宗', '唐睿宗', '唐玄宗', '唐肅宗', '唐代宗', '唐德宗', '唐順宗', '唐憲宗', '唐穆宗', '唐敬宗', '唐文宗', '唐武宗'],
   'five-dynasties': ['後梁敬祖', '後梁烈祖', '吳', '後蜀'],
   song: ['宋始祖', '宋僖祖', '宋順祖', '宋翼祖', '宋宣祖', '宋太祖', '宋太宗', '宋真宗', '宋仁宗', '濮', '宋英宗', '宋神宗', '宋哲宗', '宋徽宗', '宋欽宗', '宋高宗', '宋孝宗', '宋光宗', '宋寧宗', '宋理宗', '宋度宗', '宋恭宗'],
@@ -146,13 +177,16 @@ const SUCCESSION = {
   ming: ['明成祖', '明熹宗'],
   qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
   taiping: ['聖諱「爺火華」', '尊號「天父上主皇上帝」', '「五主」', '天父、天兄', '稱號「獨一真神」', '尊稱「高老」', '天兄名諱', '天兄尊號', '天兄稱「先師」', '天兄稱「大哥」', '天兄稱「天爹」', '救世主', '天父呼', '上帝、基督', '國號', '朝見', '天王洪秀全', '君王父', '幼主', '光王', '明王', '天王之子', '東王', '西王', '南王', '北王', '翼王', '天王后宮', '天王稱「日」', '天王后妃', '因「日」', '因「帝」', '官爵', '上帝、天王', '《聖經》', '東王、西王', '清文宗', '清朝', '嫌忌', '避俗', '吉凶', '軍中'],
-  sage: ['周公', '至聖', '孔子母'],
+  sage: ['至聖', '孔子母'],
   goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
-  'vietnam-tran': ['陳元祖', '陳太宗', '陳英宗'],
-  'vietnam-le': ['後黎太祖', '後黎太宗', '後黎聖宗'],
-  'vietnam-nguyen': ['阮世祖', '阮聖祖', '阮憲祖', '阮紹治帝母', '阮翼宗'],
-  'japan-edo': ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇'],
-  'japan-meiji': ['仁孝天皇', '孝明天皇', '明治天皇'],
+  'vietnam-tran': ['陳元祖', '陳太祖', '陳太宗', '陳柳', '陳英宗'],
+  'vietnam-le': ['後黎太祖', '黎學', '藍國公黎除', '後黎太宗', '後黎聖宗', '後黎莊宗', '後黎英宗', '後黎世宗', '後黎敬宗', '後黎真宗', '後黎純宗'],
+  'vietnam-le-trinh': ['鄭檢', '鄭松', '鄭柞', '鄭根', '鄭柄', '鄭杠', '鄭楹'],
+  'vietnam-mac': ['莫太祖', '莫福源', '阮秉謙'],
+  'vietnam-new-nguyen': ['西山光中帝', '舊阮'],
+  'vietnam-nguyen': ['阮世宗', '阮睿宗', '阮興祖', '阮世祖', '阮聖祖母', '阮聖祖', '阮憲祖', '阮紹治帝母', '阮翼宗母', '阮翼宗', '育德帝', '阮簡宗', '咸宜帝', '同慶帝', '成泰帝'],
+  japan: ['桃園天皇', '後櫻町上皇', '後桃園天皇', '光格天皇', '仁孝天皇', '孝明天皇', '明治天皇'],
+  'japan-tokugawa': ['德川將軍家', '德川家康', '德川綱吉', '德川吉宗', '德川家重', '德川家治', '德川家齊'],
 }
 
 /**
@@ -243,15 +277,15 @@ export function idsForForm(entry, form) {
 const G_SOURCE_FORMS = ['𢚓']
 
 /**
- * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it,
- * or whose fonts follow another source.
+ * Return the IDS to draw for a taboo form that is the regular character itself, a variation sequence, or a code point
+ * whose fonts follow another source.
  * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
  * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @param {string} form
  * @returns {string}
  */
-export const drawnFormIds = (entry, form) => 
-  [...form][0] === entry.char || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
+export const drawnFormIds = (entry, form) =>
+  [...form][0] === entry.char || [...form].some(c => isVariationSelector(c.codePointAt(0) ?? 0)) || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
 
 /**
  * Return the IDS of a taboo form that has neither a code point nor a witness image.
@@ -395,7 +429,7 @@ export function entryCategory(entry) {
 export function applyTabooRevision(orig, id, data) {
   // A recorded structure describes the recorded form only.
   const sameForm = orig?.char === data.char && orig.tabooForm === data.tabooForm
-  const ids = data.ids || (sameForm ? orig.ids : undefined)
+  const ids = data.ids ?? (sameForm ? orig.ids : undefined)
   const formIds = data.formIds ?? (sameForm ? orig.formIds : undefined)
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
@@ -414,7 +448,7 @@ export function applyTabooRevision(orig, id, data) {
     ...(script ? { script } : {}),
     ...(orig?.witnessImg ? { witnessImg: orig.witnessImg } : {}),
     ...(data.rule === 'decomposition' && data.wording ? { wording: data.wording } : {}),
-    dynasty: data.dynasty,
+    dynasty: savedDynasty(data.dynasty),
     ruler: data.ruler,
     rulerEn: data.rulerEn || data.ruler,
     kind: data.rule,
@@ -427,6 +461,31 @@ export function applyTabooRevision(orig, id, data) {
     sourceId: orig?.sourceId ?? '',
     citation: data.source,
   }
+}
+
+/**
+ * Whether the dataset entry already holds a saved page edit.
+ * @param {TabooEntry | undefined} entry @param {number} rev
+ */
+export const holdsSavedEdit = (entry, rev) => rev <= (entry?.savedRev ?? 0)
+
+/**
+ * The entries shown on the page: the dataset with the current saved page edits applied.
+ * @param {readonly TabooEntry[]} entries
+ * @param {readonly Pick<import('./wiki.js').Revision, 'rev' | 'id' | 'action' | 'data'>[]} heads
+ * @returns {TabooEntry[]}
+ */
+export function withSavedEdits(entries, heads) {
+  const map = new Map(entries.map(entry => [entry.id, entry]))
+  for (const head of heads) {
+    if (!head.id.startsWith('taboo-') || head.action === 'suggest') continue
+    const id = head.id.slice(6)
+    const entry = map.get(id)
+    if (holdsSavedEdit(entry, head.rev)) continue
+    if (head.action === 'remove') map.delete(id)
+    else if (head.data.kind === 'taboo') map.set(id, applyTabooRevision(entry, id, head.data))
+  }
+  return [...map.values()]
 }
 
 /** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
@@ -537,7 +596,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
   return entries.filter(entry => {
     const forms = allTabooForms(entry)
     if (category !== 'all' && entryCategory(entry) !== category) return false
-    if (dynasty !== 'all' && entry.dynasty !== dynasty) return false
+    if (dynasty !== 'all' && entry.dynasty !== dynasty && TABOO_DYNASTY_PARENTS[entry.dynasty] !== dynasty) return false
     if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
     if (filter === 'encoded' && !forms.length) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
@@ -568,7 +627,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
 }
 
 /**
- * Count entries per dynasty.
+ * Count entries per dynasty, a group set apart inside another also in the larger one.
  * @param {readonly TabooEntry[]} entries
  * @returns {Map<string, number>}
  */
@@ -577,6 +636,8 @@ export function countByDynasty(entries) {
   const counts = new Map()
   for (const entry of entries) {
     counts.set(entry.dynasty, (counts.get(entry.dynasty) ?? 0) + 1)
+    const parent = TABOO_DYNASTY_PARENTS[entry.dynasty]
+    if (parent) counts.set(parent, (counts.get(parent) ?? 0) + 1)
   }
   return counts
 }

@@ -15,7 +15,6 @@
     TABOO_DYNASTY_GROUPS,
     TABOO_KINDS,
     allTabooForms,
-    applyTabooRevision,
     codePointHex,
     countByCategory,
     countByDynasty,
@@ -32,6 +31,7 @@
     sortTabooEntries,
     sortTabooSources,
     unencodedIds,
+    withSavedEdits,
     witnessIds,
   } from '../../src/taboo.js'
 
@@ -41,22 +41,7 @@
   const listedByMoe = moeListing(moeTaboo.rulers)
   const room = pageRoom()
 
-  const entries = $derived.by(() => {
-    /** @type {Map<string, import('../../src/taboo.js').TabooEntry>} */
-    const map = new Map(dataset.entries.map(e => [e.id, e]))
-    for (const head of room.heads) {
-      if (!head.id.startsWith('taboo-') || head.action === 'suggest') continue
-      const key = head.id.slice(6)
-      if (head.action === 'remove') {
-        map.delete(key)
-        continue
-      }
-      if (head.data.kind !== 'taboo') continue
-      const orig = map.get(key)
-      map.set(key, applyTabooRevision(orig, key, head.data))
-    }
-    return sortTabooEntries([...map.values()])
-  })
+  const entries = $derived(sortTabooEntries(withSavedEdits(dataset.entries, room.heads)))
 
   const categoryCounts = $derived(countByCategory(entries))
   const dynastyCounts = $derived(countByDynasty(entries))
@@ -755,6 +740,7 @@
     min-width: 128px;
   }
   .dynasty-badge {
+    text-wrap: balance;
     display: inline-block;
     font-size: var(--ui-text-2xs);
     font-weight: 600;
@@ -891,7 +877,7 @@
     background: var(--ui-color-canvas);
     white-space: nowrap;
   }
-  .evidence-tag[data-tier='inferred'] {
+  .evidence-tag:is([data-tier='inferred'], [data-tier='pending']) {
     border-style: dashed;
     color: var(--ui-color-accent);
   }

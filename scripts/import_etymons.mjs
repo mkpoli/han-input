@@ -3,7 +3,8 @@
 // English Wiktionary gives the etymon in a word's etymology section and lists the word's characters
 // in the same entry. The World Loanword Database (WOLD) dates Vietnamese loans and names their
 // source. It lists no characters, so the few words it adds are matched by meaning, by hand.
-// 漢字音典 MCPDict supplies the Pinghua reading of each etymon of a Zhuang word, for comparison.
+// 漢字音典 MCPDict supplies the Pinghua reading of each etymon of a Zhuang word, for comparison. Its table
+// is by LeiMaau, whose original puts each row at one of five levels.
 //
 //   bun scripts/import_etymons.mjs --read <dir>   read raw-wiktextract-data.jsonl.gz in <dir> into cache/wikt-etymons.jsonl
 //   bun scripts/import_etymons.mjs                write data/etymons.json from the cached files
@@ -18,6 +19,8 @@ import { buildEtymons } from './sources/etymons.mjs'
 const REDUCED = join(CACHE, 'wikt-etymons.jsonl')
 const OUT = join(import.meta.dirname, '..', 'data', 'etymons.json')
 const WOLD_COMMIT = '1df62b9bdc7292b35982aea49b4d5bd1951f6f3e'
+const TINGZI_COMMIT = '1be08c3e'
+const TINGZI = `https://raw.githubusercontent.com/leimaau/Nanning-Dialect-Manual/${TINGZI_COMMIT}/${encodeURIComponent('南寧亭子平話單字讀音表(總表).tsv')}`
 const WOLD = `https://raw.githubusercontent.com/lexibank/wold/${WOLD_COMMIT}/cldf`
 
 if (process.argv[2] === '--read') {
@@ -56,12 +59,15 @@ const db = new Database(join(CACHE, 'mcpdict/x/assets/databases/mcpdict.db'), { 
 for (const row of /** @type {{ chars: string, reading: string }[]} */ (db.query('select 字組 as chars, 讀音 as reading from langs where 語言 = ?').all('南寧亭子'))) {
   for (const char of row.chars.split(' ')) pinghua.set(char, [...pinghua.get(char) ?? [], row.reading])
 }
-const { entries: rows, skipped } = buildEtymons({ entries, forms, borrowings, meanings, variants, pinghua })
+/** Characters with a level 1 row, the most common grade. The author reviewed readings of common characters against literature. */
+const common = new Set(readFileSync(await fetchOnce(TINGZI, `tingzi-${TINGZI_COMMIT}.tsv`), 'utf8').trim().split('\n').slice(1)
+  .map(line => line.trimEnd().split('\t')).filter(cells => cells.at(-1) === '1').map(cells => cells[1]))
+const { entries: rows, skipped } = buildEtymons({ entries, forms, borrowings, meanings, variants, pinghua, common })
 const source = {
   wiktionary: 'English Wiktionary, wiktextract dump of 2026-11-04, CC BY-SA 4.0',
   wold: `World Loanword Database, lexibank/wold@${WOLD_COMMIT.slice(0, 7)}, CC BY 4.0`,
   nom: 'ChuNomStandardization, characters of the words taken from WOLD alone',
-  pinghua: '漢字音典 MCPDict 20261104, 南寧亭子平話, after 南寧話單字音表',
+  pinghua: 'LeiMaau, 南寧亭子平話單字讀音表（總表）, 2019, MIT, read in 漢字音典 MCPDict 20261104',
 }
 writeFileSync(OUT, `{"source":${JSON.stringify(source)},\n"entries":[\n${rows.map(row => JSON.stringify(row)).join(',\n')}\n]}\n`)
 for (const lang of /** @type {const} */ (['vi', 'za'])) {

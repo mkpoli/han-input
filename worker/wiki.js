@@ -230,7 +230,7 @@ export function content(topic, id, data) {
       char: cleanChar,
       tabooForm: cleanForm,
       ...(cleanAlts.length ? { altForms: [...new Set(cleanAlts)] } : {}),
-      ...(cleanIds ? { ids: cleanIds } : {}),
+      ...(typeof ids === 'string' ? { ids: cleanIds } : {}),
       ...(Object.keys(cleanFormIds).length ? { formIds: cleanFormIds } : {}),
       ...(category ? { category } : {}),
       ...(evidence ? { evidence } : {}),
