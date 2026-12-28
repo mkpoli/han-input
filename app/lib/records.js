@@ -2,7 +2,7 @@
 // IDS, their stroke count, a zhuyin reading, or a character a source relates them to. A set opts in
 // with `records.search` in the catalogue.
 import { loadCharsets, loadRecords } from './charsets.js'
-import { convertArithmetic } from '../../src/arithmetic.js'
+import { NOTATIONS, convertArithmetic } from '../../src/arithmetic.js'
 import { isHan } from '../../src/fold.js'
 import { loadVariants } from './data.js'
 
@@ -104,7 +104,7 @@ export function matchRecords(entries, clue, variants = []) {
     case 'strokes':
       return entries.filter(entry => entry.record.workbook?.strokes === clue.value)
     case 'arithmetic': {
-      const kept = /** @type {const} */ (['korean', 'general']).map(notation => keptParts(convertArithmetic(clue.text, notation).ids))
+      const kept = NOTATIONS.map(notation => keptParts(convertArithmetic(clue.text, notation).ids))
       const best = kept.sort((a, b) => b.length - a.length)[0] ?? []
       return withParts([...new Set(best)])
     }

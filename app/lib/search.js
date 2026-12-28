@@ -2,7 +2,7 @@
 // leave the characters in all of them.
 import { hanIn, inScope, isHan, isRareKana } from '../../src/fold.js'
 import { isPuaChar, loadPua, loadPuaCodes, puaSlot, readingsOf, slotsOfCode } from '../../src/pua.js'
-import { convertArithmetic, isArithmetic } from '../../src/arithmetic.js'
+import { NOTATIONS, convertArithmetic, isArithmetic } from '../../src/arithmetic.js'
 import { descriptionsOf, findCodes, findMeaning, findPart, findReadings, findRun, loadChars, loadHanVariants, loadVariants, readRun } from './data.js'
 import { fuzzyComponents, characterVariants, mergeHanVariants, spellings } from '../../src/variants.js'
 import { isIdsSequence, parseRccCode } from './rcc.js'
@@ -84,7 +84,7 @@ async function lookUp(clue) {
     return out
   }
   if (clue.kind === 'arithmetic') {
-    const formulas = /** @type {const} */ (['korean', 'general']).map(notation => convertArithmetic(clue.text, notation)).filter(formula => formula.ids && formula.parts.length)
+    const formulas = NOTATIONS.map(notation => convertArithmetic(clue.text, notation)).filter(formula => formula.ids && formula.parts.length)
     if (!formulas.length) return out
     const formula = formulas.sort((a, b) => b.parts.length - a.parts.length)[0]
     const parts = formula.parts

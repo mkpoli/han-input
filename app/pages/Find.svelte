@@ -14,7 +14,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
   import { isPuaChar } from '../../src/pua.js'
-  import { convertArithmetic } from '../../src/arithmetic.js'
+  import { NOTATIONS, convertArithmetic } from '../../src/arithmetic.js'
   import { autofocus, showRecord, choose, showDialect, ui } from '../lib/ui.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { parseRccCode, formatRccCode, isIdsSequence, matchRccByIdsList, rccSearchUrl } from '../lib/rcc.js'
@@ -359,7 +359,7 @@
     if (busy || failed || (route.set && route.set !== RCC_CHARSET_ID) || !single) return /** @type {string[]} */ ([])
     if (isIdsSequence(single.clue.text)) return [single.clue.text]
     if (single.clue.kind === 'arithmetic') {
-      return [...new Set(/** @type {const} */ (['korean', 'general']).map(notation => convertArithmetic(single.clue.text, notation).ids).filter(isIdsSequence))]
+      return [...new Set(NOTATIONS.map(notation => convertArithmetic(single.clue.text, notation).ids).filter(isIdsSequence))]
     }
     return []
   })

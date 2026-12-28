@@ -2,10 +2,11 @@ import { describe, test, expect } from 'bun:test'
 import { ARITHMETIC_SIGNS, convertArithmetic, isArithmetic } from '../src/arithmetic.js'
 
 describe('arithmetic composition', () => {
-  test('lists the signs of both notations', () => {
+  test('lists the signs of each notation', () => {
     expect(ARITHMETIC_SIGNS.map(item => [item.notation, item.signs.map(sign => `${sign.char} ${sign.relation}`)])).toEqual([
       ['korean', ['+ horizontal', '- delete', '/ vertical', '* combine']],
       ['general', ['* horizontal', '/ vertical', '@ contain', '- delete', '+ replace', '? unknown']],
+      ['vietnamese', ['+ horizontal', '/ vertical', '\\ inside', '< leftEncloses', '> rightEncloses', 'vt shortened']],
     ])
   })
 
@@ -28,6 +29,40 @@ describe('arithmetic composition', () => {
     expect(convertArithmetic('間-日+月', 'general').ids).toBe('⿻㇯間日月')
     expect(convertArithmetic('(?*匕)/月', 'general').ids).toBe('⿱⿰?匕月')
     expect(convertArithmetic('羅[目*侯]羅母耶輸陀羅', 'general').ids).toBe('⿰目侯')
+  })
+
+  // Entries of Nguyễn Quang Hồng's list of 139 characters, by number, spaced as printed.
+  test('reads the Vietnamese signs', () => {
+    /** @type {[string, string, string[]][]} */
+    const entries = [
+      ['{亻+光 }', '⿰亻光', []], // 007
+      ['* {地 /土 }', '⿱地土', []], // 029
+      ['{尾 <文 }', '⿸尾文', ['enclose']], // 051
+      ['{爲 vt}', '乄', ['shortened']], // 077
+      ['* {犭+懷 vt}', '⿰犭褱', ['shortened']], // 085
+      ['* {皮 +能 vt}', '⿰皮⿱匕匕', ['shortened']], // 088
+      ['* {米 +钱 vt }', '⿰米戋', ['shortened']], // 093
+      ['* {上 /艮 }', '⿱上艮', []], // 103
+      ['* {行 \\市 }', '⿲彳市亍', ['inside']], // 116
+      ['* {辶< 条 }', '⿺辶条', ['enclose']], // 126
+      ['* {両 <林 }', '⿴両林', ['enclose']], // 135
+      ['* {血 >飞 }', '⿹飞血', ['enclose']], // 136
+      ['* {相 >飞 }', '⿹飞相', ['enclose']], // 137
+    ]
+    for (const [text, ids, notes] of entries) {
+      expect(convertArithmetic(text, 'vietnamese')).toMatchObject({ ids, notes, problems: [] })
+      expect(isArithmetic(text, 'vietnamese')).toBe(true)
+    }
+  })
+
+  test('keeps an unknown remainder out of the search parts', () => {
+    expect(convertArithmetic('米+請vt', 'vietnamese')).toMatchObject({ ids: '⿰米〾請', parts: ['米'], operands: ['米', '請'] })
+    expect(convertArithmetic('行\\市', 'vietnamese').parts).toEqual(['彳', '市', '亍'])
+    expect(convertArithmetic('木林', 'vietnamese').problems[0]?.code).toBe('trailing')
+    expect(convertArithmetic('米＋钱ＶＴ', 'vietnamese').ids).toBe('⿰米戋')
+    expect(isArithmetic('＊｛亻＋光｝', 'vietnamese')).toBe(true)
+    expect(convertArithmetic('日>勹', 'vietnamese')).toMatchObject({ ids: '⿹勹日', parts: ['勹', '日'] })
+    for (const [text, notation] of /** @type {const} */ ([['（日/月）', 'korean'], ['［日+月］', 'korean'], ['（日*月）', 'general']])) expect(isArithmetic(text, notation)).toBe(true)
   })
 
   test('keeps the result parts and the deleted part apart', () => {
@@ -55,6 +90,12 @@ describe('arithmetic composition', () => {
     expect(general.notes).toContain('separator')
   })
 
+  test('reports a sign the notation does not have', () => {
+    for (const [text, notation] of /** @type {const} */ ([['行\\市', 'korean'], ['囗@大', 'korean'], ['米+钱vt', 'korean'], ['辶<月', 'general'], ['木*林', 'vietnamese'], ['請-言', 'vietnamese'], ['▼{日/央}', 'vietnamese'], ['日*▼', 'general']])) {
+      expect(convertArithmetic(text, notation)).toMatchObject({ ids: '', parts: [], problems: [{ code: 'foreign-sign' }] })
+    }
+  })
+
   test('reports malformed formulas', () => {
     for (const [text, notation, code] of [['', 'korean', 'empty'], ['+A', 'korean', 'expected-operand'], ['(A', 'korean', 'unclosed'], ['A)', 'korean', 'unexpected'], ['A+', 'korean', 'expected-operand'], ['A+B', 'general', 'trailing']]) {
       const result = convertArithmetic(text, /** @type {'korean' | 'general'} */ (notation))
@@ -65,8 +106,8 @@ describe('arithmetic composition', () => {
 })
 
 test('detects an arithmetic query without taking codes or dates', () => {
-  for (const text of ['氵+飛', '▼{日/央}', '日*月', '間-日+月', '囗@大']) expect(isArithmetic(text)).toBe(true)
-  for (const text of ['cangjie5:jnd', '2026-11-09', 'A+B', '漢字']) expect(isArithmetic(text)).toBe(false)
+  for (const text of ['氵+飛', '▼{日/央}', '日*月', '間-日+月', '囗@大', '行\\市', '辶<月', '米+钱vt']) expect(isArithmetic(text)).toBe(true)
+  for (const text of ['cangjie5:jnd', '2026-11-09', 'A+B', '漢字', 'vt']) expect(isArithmetic(text)).toBe(false)
   expect(isArithmetic('囗@大', 'korean')).toBe(false)
   expect(isArithmetic('囗@大', 'general')).toBe(true)
 })
