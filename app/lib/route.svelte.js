@@ -1,13 +1,13 @@
 // Where the reader is: the page in the path, the open character in `?c=` (its code points in hex,
 // hyphen-joined when a set member is a jamo sequence),
-// the page's query in `?q=`, Find's character set in `?set=`, and the page of a browsed set in `?p=`.
+// the page's query in `?q=`, Find's character set in `?set=` with one of its levels in `?level=`, and the page of a browsed set in `?p=`.
 
 import { NAV } from './paths.js'
 import { localeOf } from './seo.js'
 import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
 export { NAV }
 
-/** @typedef {{ page: string, method: string, q: string, c: string, set: string, p: number, tables: string[] }} Route */
+/** @typedef {{ page: string, method: string, q: string, c: string, set: string, level: number, p: number, tables: string[] }} Route */
 
 const hex = (/** @type {string} */ char) => [...char].map(part => (part.codePointAt(0) ?? 0).toString(16).toUpperCase()).join('-')
 
@@ -22,11 +22,12 @@ function read() {
   const points = c.split('-').map(part => /^[0-9a-f]{4,6}$/i.test(part) ? parseInt(part, 16) : NaN)
   const char = points.every(cp => cp <= 0x10FFFF && (cp < 0xD800 || cp > 0xDFFF))
     ? points.map(cp => String.fromCodePoint(cp)).join('') : ''
+  const level = Number.parseInt(params.get('level') ?? '', 10)
   const inner = pagePath.match(/^([mv])\/([\w-]+)$/)
   const known = NAV.some(entry => entry.path === pagePath)
   const page = inner ? inner[1] : known ? pagePath : pagePath ? 'notfound' : ''
   const tables = page === 'traditions' ? params.getAll('table') : []
-  return { page, tables, method: inner?.[2] ?? '', q, c: char, set: page === '' ? params.get('set') ?? '' : '', p: p > 1 ? p : 1 }
+  return { page, tables, method: inner?.[2] ?? '', q, c: char, set: page === '' ? params.get('set') ?? '' : '', level: page === '' && level > 0 ? level : 0, p: p > 1 ? p : 1 }
 }
 
 export const route = $state(read())
@@ -38,6 +39,7 @@ export function currentHref() {
   void route.q
   void route.c
   void route.set
+  void route.level
   void route.p
   void route.tables
   return location.pathname + location.search
@@ -54,6 +56,7 @@ function href(next) {
   }
   if (next.c) params.set('c', hex(next.c))
   if (next.page === '' && next.set) params.set('set', next.set)
+  if (next.page === '' && next.set && next.level) params.set('level', String(next.level))
   if ((next.page === 'series' || (next.page === '' && next.set && !next.q)) && next.p > 1) params.set('p', String(next.p))
   const search = params.toString()
   const path = next.method ? `${next.page}/${next.method}` : next.page
@@ -75,6 +78,7 @@ export function go(page, method = '') {
   route.method = method
   route.q = ''
   route.set = ''
+  route.level = 0
   route.p = 1
   pushScroll(href(route), true)
 }
@@ -86,6 +90,7 @@ export function goQuery(page, q) {
   route.method = ''
   route.q = q
   route.set = ''
+  route.level = 0
   route.p = 1
   pushScroll(href(route), true)
 }
@@ -150,6 +155,7 @@ export function goDictionaryTrace(char) {
   route.q = char
   route.c = char
   route.set = ''
+  route.level = 0
   route.p = 1
   pushScroll(href(route), true)
 }
@@ -170,17 +176,27 @@ export function backDetailOr(fallback) {
 export function setCharset(id) {
   if (route.page !== '' || route.set === id) return
   route.set = id
+  route.level = 0
   route.p = 1
   pushScroll(href(route), false)
 }
 
-/** Open Find browsed to a character set in a single history entry. @param {string} id */
-export function goCharset(id) {
-  if (route.page === '' && route.method === '' && !route.q && route.set === id && route.p === 1) return
+/** Narrow the set to one of its levels, counted from 1; 0 is the whole set. @param {number} level */
+export function setLevel(level) {
+  if (route.page !== '' || !route.set || route.level === level) return
+  route.level = level
+  route.p = 1
+  pushScroll(href(route), false)
+}
+
+/** Open Find browsed to a character set in a single history entry. @param {string} id @param {number} [level] */
+export function goCharset(id, level = 0) {
+  if (route.page === '' && route.method === '' && !route.q && route.set === id && route.level === level && route.p === 1) return
   route.page = ''
   route.method = ''
   route.q = ''
   route.set = id
+  route.level = level
   route.p = 1
   pushScroll(href(route), true)
 }
@@ -197,8 +213,8 @@ export function setPage(p, mode = {}) {
 /** A link to one page of the current browsed set, for the pager's own anchors. @param {number} p */
 export const pageHref = p => href({ ...route, p })
 
-/** A link into the site. @param {string} page @param {{ method?: string, c?: string, q?: string, set?: string, p?: number, tables?: string[] }} [at] */
-export const link = (page, at = {}) => href({ page, tables: at.tables ?? [], method: at.method ?? '', c: at.c ?? '', q: at.q ?? '', set: at.set ?? '', p: at.p ?? 1 })
+/** A link into the site. @param {string} page @param {{ method?: string, c?: string, q?: string, set?: string, level?: number, p?: number, tables?: string[] }} [at] */
+export const link = (page, at = {}) => href({ page, tables: at.tables ?? [], method: at.method ?? '', c: at.c ?? '', q: at.q ?? '', set: at.set ?? '', level: at.level ?? 0, p: at.p ?? 1 })
 
 addEventListener('popstate', () => {
   leaveScroll()

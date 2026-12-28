@@ -4,12 +4,11 @@
 export const COLUMNS = /** @type {const} */ (['old', 'person', 'guangxi', 'sound', 'self'])
 /** @typedef {typeof COLUMNS[number]} Column */
 /** @typedef {[source: string, at: string]} Citation */
-/** `unsure` marks a name whose people the source leaves open. */
-/** @typedef {{ text: string, sources: Citation[], note?: { zh: string, en: string }, unsure?: boolean }} PeopleName */
-/** @typedef {{ text: string, sound: string, source: Citation }} PeopleReading */
+/** `unsure` marks a name whose people the source leaves open; `sound` is the reading in the table of 1940. */
+/** @typedef {{ text: string, sources: Citation[], note?: { zh: string, en: string }, unsure?: boolean, sound?: string }} PeopleName */
 /** `now` holds the present names of the people; without a name the question is open among scholars. Absent: no source found. */
-/** @typedef {{ id: number, now?: { names: string[], sources: Citation[] }, readings?: PeopleReading[] } & Partial<Record<Column, PeopleName[]>>} PeopleGroup */
-/** @typedef {'cited' | 'gap' | 'part' | 'place' | 'leaf'} Lack */
+/** @typedef {{ id: number, now?: { names: string[], sources: Citation[] } } & Partial<Record<Column, PeopleName[]>>} PeopleGroup */
+/** @typedef {'gap' | 'part' | 'place' | 'leaf'} Lack */
 /** @typedef {{ group: number, column: Column, text: string, why?: Lack }} WantedName */
 /** @typedef {{ id: string, short: string, label: string, url?: string }} PeopleSource */
 /** `records` maps a structure without a code point to its entry in the Rare Character Compendium. */
