@@ -1,0 +1,169 @@
+<script>
+  // How dated dictionaries write a Vietnamese word in Chữ Nôm, in the order of the books.
+  import { MediaQuery } from 'svelte/reactivity'
+  import { i18n, t } from '../lib/i18n.svelte.js'
+  import { follow, link, route, setQuery } from '../lib/route.svelte.js'
+  import { choose } from '../lib/ui.svelte.js'
+  import { loadGlyphs } from '../lib/fonts.js'
+  import RccGlyph from '../ui/RccGlyph.svelte'
+  import { findNom, loadNom, scanUrl } from '../lib/nom.js'
+
+  let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
+  let failed = $state(false)
+  const wide = new MediaQuery('min-width: 641px')
+  function load() {
+    failed = false
+    loadNom().then(file => { table = file }).catch(() => { failed = true })
+  }
+  load()
+
+  const list = $derived(findNom(table?.words ?? [], route.q))
+  $effect(() => { void loadGlyphs(list.flatMap(row => Object.values(row.uses).flatMap(use => use.char ?? []))) })
+</script>
+
+<div class="ui-page" data-width="wide">
+  <header class="ui-page-head">
+    <h1 class="ui-page-title">{t('nom.title')}</h1>
+    <p class="ui-page-intro">{t('nom.intro')}</p>
+  </header>
+
+  <input class="ui-input" type="search" data-primary spellcheck="false" autocomplete="off" autocapitalize="off"
+    aria-label={t('nom.search')} placeholder={t('nom.search')} value={route.q}
+    oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
+    oncompositionend={event => setQuery(event.currentTarget.value)} />
+
+  {#if failed}
+    <p role="status" class="ui-hint">{t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={load}>{t('charset.retry')}</button></p>
+  {:else if !table}
+    <p role="status" class="ui-hint">{t('charset.loading')}</p>
+  {:else if !list.length}
+    <p role="status" class="ui-hint">{t('find.none')}</p>
+  {:else}
+    <!-- The phone layout sets display on the rows, which can take their table roles away. -->
+    <!-- svelte-ignore a11y_no_redundant_roles -->
+    <table role="table" aria-label={t('nom.title')}>
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader">{t('etymons.word')}</th>
+        {#each table.books as book (book.id)}
+          <th scope="col" role="columnheader"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span><span class="edition">{book.edition}</span></th>
+        {/each}
+      </tr></thead>
+      <tbody role="rowgroup">
+        {#each list as row (row.word)}
+          <tr role="row">
+            <th scope="row" role="rowheader" class="word" ><span lang="vi">{row.word}</span>
+              {#if row.gloss}<span class="ui-hint gloss" lang={row.gloss[i18n.locale] ? i18n.locale : 'en'}>{row.gloss[i18n.locale] ?? row.gloss.en}</span>{/if}</th>
+            {#each table.books as book (book.id)}
+              {@const use = row.uses[book.id]}
+              <td role="cell">
+                {#if use}
+                  <span class="book" aria-hidden="true"><span lang="zh-Hant">{book.title}</span><span class="year">{book.year}</span></span>
+                  {#if use.char}
+                  {@const char = use.char}
+                  <a class="glyph" lang="und-Hani" aria-label={`${char} ${row.word}, ${book.title}`} href={link('nom', { q: route.q, c: char })}
+                    aria-current={route.c === char ? 'true' : undefined} onclick={event => follow(event, () => choose(char))}>{char}</a>
+                  {:else if use.ids}
+                  <a class="glyph" aria-label={`${use.ids} ${row.word}, ${book.title}`} title={use.ids} href={`https://ids.mkpo.li/${encodeURIComponent(use.ids)}`} target="_blank" rel="noopener noreferrer">
+                    <span class="drawn"><RccGlyph ids={use.ids} size="sm" /></span></a>
+                  {/if}
+                  <span class="ui-hint place">{#if use.head}<span lang="zh-Hant">{use.head}</span>{/if}
+                    <a href={scanUrl(book, use)} aria-label={`${book.title} ${row.word}, ${t(`nom.${book.place}`, { n: use.page ?? use.n })}`} target="_blank" rel="noopener noreferrer">{t(`nom.${book.place}`, { n: use.page ?? use.n })}</a></span>
+                {/if}
+              </td>
+            {/each}
+          </tr>
+          {#each table.books.filter(book => row.uses[book.id]?.text) as book (book.id)}
+            {@const use = row.uses[book.id]}
+            {@const at = { ...use, ...use.textAt }}
+            <tr role="row" class="definition">
+              <td role="cell" colspan={table.books.length + 1}>
+                <details open={wide.current}>
+                  <summary class="ui-label">{t('nom.definition')}</summary>
+                  <blockquote><q lang="vi">{use.text}</q>
+                    <cite class="ui-hint"><span lang="zh-Hant">{book.title}</span>
+                      <a href={scanUrl(book, at)} aria-label={`${book.title} ${row.word}, ${t('nom.definition')}, ${t(`nom.${book.place}`, { n: at.page ?? at.n })}`} target="_blank" rel="noopener noreferrer">{t(`nom.${book.place}`, { n: at.page ?? at.n })}</a></cite></blockquote>
+                </details>
+              </td>
+            </tr>
+          {/each}
+        {/each}
+      </tbody>
+    </table>
+    <section class="editions" aria-labelledby="nom-editions">
+      <h2 id="nom-editions" class="ui-label">{t('nom.editions')}</h2>
+      <dl>
+        {#each table.books as book (book.id)}
+          <dt><a lang="zh-Hant" href={scanUrl(book, { n: 1, vol: 1 })} target="_blank" rel="noopener noreferrer">{book.title}</a> <span class="year">{book.year}</span></dt>
+          <dd class="ui-hint">{#each book.imprint as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}</dd>
+          {#each book.unread ?? [] as other (other.copy.join())}
+            <dd class="ui-hint unread"><span>{t('nom.unread')}</span>{#each other.copy as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}
+              <a href={other.url} target="_blank" rel="noopener noreferrer">{other.source}</a></dd>
+          {/each}
+        {/each}
+      </dl>
+    </section>
+  {/if}
+  {#if table}
+    <section class="lookups" aria-labelledby="nom-lookups">
+      <h2 id="nom-lookups" class="ui-label">{t('nom.lookups')}</h2>
+      <ul>
+        {#each table.lookups as site (site.url)}
+          <li><a lang={site.lang} href={site.url} target="_blank" rel="noopener noreferrer">{site.title}</a> <span class="ui-hint" lang={site.lang}>{site.by}</span></li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+  <p class="ui-hint credits">
+    <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
+    <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
+    <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0) ·
+    <a href="https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas">Wiktionary</a> (CC BY-SA 4.0)
+  </p>
+</div>
+
+<style>
+  input[type=search]{inline-size:100%;min-inline-size:0;margin-block-end:var(--ui-space-lg)}
+  table{border-collapse:collapse;inline-size:100%;table-layout:fixed}
+  th,td{text-align:start;vertical-align:top;padding:var(--ui-space-sm) var(--ui-space-sm) var(--ui-space-sm) 0;overflow-wrap:anywhere}
+  thead th{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  thead th:first-child{inline-size:22%}
+  thead .year{display:block;font-weight:inherit}
+  .year{font-variant-numeric:tabular-nums}
+  tbody tr{border-block-start:1px solid var(--ui-color-border)}
+  tbody .definition{border:0}
+  .definition td{padding-block-start:0}
+  .gloss{display:block;font-size:var(--ui-text-sm)}
+  blockquote{margin:0;font-size:var(--ui-text-sm);line-height:1.6;max-inline-size:75ch}
+  q{quotes:'“' '”'}
+  cite{font-style:normal;margin-inline-start:var(--ui-space-xs);white-space:nowrap}
+  @media(min-width:641px){.definition summary{display:none}}
+  tbody th{font-weight:inherit;font-size:var(--ui-text-lg)}
+  .book{display:none}
+  .edition{display:block;font-weight:inherit;font-size:var(--ui-text-xs)}
+  .editions{margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-sm)}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--ui-space-xs) var(--ui-space-lg);margin-block:var(--ui-space-sm) 0}
+  .unread{grid-column:2}
+  .lookups{margin-block-start:var(--ui-space-lg);font-size:var(--ui-text-sm)}
+  ul{list-style:none;padding:0;margin-block:var(--ui-space-sm) 0;display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-lg)}
+  li .ui-hint{font-size:inherit}
+  dd{margin:0;display:flex;flex-wrap:wrap;gap:0 var(--ui-space-md);font-size:inherit}
+  .glyph{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;margin-inline-start:-.4rem;font:1.9rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
+  .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
+  .drawn{display:block;inline-size:2.3rem;block-size:2.3rem}
+  .place{display:flex;flex-wrap:wrap;gap:0 var(--ui-space-sm);font-size:var(--ui-text-sm)}
+  .credits{margin-block-start:var(--ui-space-xl)}
+  @media(max-width:640px){
+    table,tbody{display:block}
+    thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
+    tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--ui-space-sm);padding-block:var(--ui-space-sm)}
+    tbody :is(th,td){padding:0}
+    tbody th,.definition td{grid-column:1/-1}
+    .definition{padding-block-start:0}
+    summary{inline-size:fit-content;padding-block:var(--ui-space-sm);cursor:pointer}
+    td:not(:has(*)){display:none}
+    dl{grid-template-columns:1fr}
+    .unread{grid-column:1}
+    dd{margin-block-end:var(--ui-space-sm)}
+    .book{display:grid;font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
+  }
+</style>

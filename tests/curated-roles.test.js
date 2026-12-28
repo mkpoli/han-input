@@ -56,8 +56,10 @@ describe('curated component analyses', () => {
     for (const [char,semantic,phonetic,,ids,language,readings] of withCuratedRoles([])) {
       const parts = binaryParts(ids)
       expect(isHan(semantic) && isHan(phonetic)).toBe(true)
+      // The regular script of 爾 keeps 㸚 and loses the outline of 尒.
+      if (char === '爾') expect([...ids].includes(semantic)).toBe(true)
       // A character with more than two parts names both of these in its description.
-      if (parts.length === 2) expect(parts.includes(semantic) || parts.includes(phonetic)).toBe(true)
+      else if (parts.length === 2) expect(parts.includes(semantic) || parts.includes(phonetic)).toBe(true)
       else expect([...ids].includes(semantic) && [...ids].includes(phonetic)).toBe(true)
       expect(semantic).not.toBe(phonetic)
       expect(char).not.toBe(phonetic)

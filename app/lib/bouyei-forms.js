@@ -1,7 +1,10 @@
 import { binaryParts } from '../../src/role-source.js'
 
+/** The query under which the series page shows the Bouyei forms. The build writes it into the head as well. */
+export const BOUYEI_FORMS = /^bouyei\s+forms(?:\s|$)/u
+
 /** @param {string} query */
-export const isBouyeiFormsQuery = query => /^bouyei\s+forms(?:\s|$)/u.test(query)
+export const isBouyeiFormsQuery = query => BOUYEI_FORMS.test(query)
 
 /** @param {string[][]} rows @param {import('./series.js').Readings} readings */
 export function compareForms(rows, readings) {

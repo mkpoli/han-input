@@ -7,6 +7,12 @@
       "url": "https://www.unicode.org/L2/L2019/19346-gongche-policy.pdf"
     },
     {
+      "id": "wudao-cidian",
+      "shortLabel": "舞蹈辭典 (2004)",
+      "label": "郭玉茹（2004）「工尺譜」，《舞蹈辭典》，國家教育研究院辭書・教育百科。敦煌寫本《唐人大曲譜》所用半字譜「即為工尺譜的體系」，經宋代俗字譜發展為明清通行的工尺譜",
+      "url": "https://pedia.cloud.edu.tw/Entry/Detail/?title=%E5%B7%A5%E5%B0%BA%E8%AD%9C"
+    },
+    {
       "id": "n4967",
       "shortLabel": "WG2 N4967 (2018)",
       "label": "陳永聰・游程宇・王曉磊・侯樂（2018）Updated proposal on Gongche characters for Kunqu Opera（WG2 N4967，UTC L2/18-245），表1・圖3（趙曉楠《工尺譜常識與視唱》頁3）・圖4（陳根方2011，頁6）",
@@ -37,6 +43,24 @@
       "url": "https://libap.nhu.edu.tw:8081/Ejournal/AR01001103.pdf"
     },
     {
+      "id": "wu-shizhong-nanyin",
+      "shortLabel": "吳世忠〈南音工尺譜〉",
+      "label": "吳世忠〈南音工尺譜及其直譯五線譜識讀概說〉，所屬樂譜集頁3–20，泉州南音網掃描本，出版年未詳。譜字與讀法見頁4，音高見頁5五線譜及頁15–16",
+      "url": "http://www.qznanyin.cn/nymqx/nymqxw3.pdf#page=2"
+    },
+    {
+      "id": "chan-2025-nanyin",
+      "shortLabel": "L2/25-275 (Chan 2025)",
+      "label": "陳永聰（2025）Proposal to add 1 character related to Chinese music ICH projects of Fujian and Taiwan Provinces to UAX #45（UTC L2/25-275），頁1南音譜字表；所附書影有陳燕婷《古樂南音》（2018）頁117、吳曉萍《工尺譜通論》（2024）頁458等",
+      "url": "https://www.unicode.org/L2/L2025/25275-nanyin-uax45.pdf"
+    },
+    {
+      "id": "lin-wu-2005",
+      "shortLabel": "林吳素霞 (2005)，據L2/25-275",
+      "label": "林吳素霞《南管音樂賞析〈一〉入門篇》（彰化縣文化局，2005）頁60「管位・音域」表。書影見陳永聰（2025）UTC L2/25-275頁15",
+      "url": "https://www.unicode.org/L2/L2025/25275-nanyin-uax45.pdf#page=15"
+    },
+    {
       "id": "kunkunshi",
       "shortLabel": "屋嘉比工工四",
       "label": "屋嘉比朝寄（18世紀）《屋嘉比工工四》・琉球三線工工四",
@@ -56,9 +80,15 @@
     },
     {
       "id": "qinxue-beiyao",
-      "shortLabel": "琴學備要 (2004)",
+      "shortLabel": "琴學備要 (2004)，據L2/22-206",
       "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）徽位音高表。書影與字表見陳永聰（2022）Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45（UTC L2/22-206）表2.2.2、圖2.2.3–2.2.8",
       "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=8"
+    },
+    {
+      "id": "qinlu-yide",
+      "shortLabel": "琴律一得 (1896)，據L2/22-206",
+      "label": "劉沃森《琴律一得》（光緒二十二年，1896）琴面音位圖。書影與字表見陳永聰（2022）UTC L2/22-206表2.2.1、圖2.2.1–2.2.2",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=7"
     },
     {
       "id": "irg-ws2024",
@@ -77,6 +107,47 @@
       "shortLabel": "IRG N2645",
       "label": "Eiso Chan et al. (2023), Updated proposal on encoding Jianzi Musical Notation and format controls to UCS and Unicode (IRG N2645)",
       "url": "https://www.unicode.org/irg/docs/n2645-JianziMusicalNotation.pdf"
+    },
+    {
+      "id": "baipingzhai",
+      "shortLabel": "百瓶齋琴譜，據N2645",
+      "label": "《百瓶齋琴譜》（百瓶齋刊）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "chengyitang",
+      "shortLabel": "誠一堂琴譜 (1705)，據N2645",
+      "label": "程允基《誠一堂琴譜》，康熙四十四年（1705）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "huiyan-mizhi-ding",
+      "shortLabel": "徽言秘旨訂 (1692)，據N2645",
+      "label": "《徽言秘旨訂》，康熙三十一年（1692）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "qinxue-congshu",
+      "shortLabel": "琴學叢書 (1911–1931)，據N2645",
+      "label": "楊宗稷《琴學叢書》，1911–1931年。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "tianwenge",
+      "shortLabel": "天聞閣琴譜 (1876)，據N2645",
+      "label": "唐彝銘、張孔山《天聞閣琴譜》，光緒二年（1876）。日本國立國會圖書館掃描本，需登入。用例據IRG N2645附錄G",
+      "url": "https://dl.ndl.go.jp/pid/2561590"
+    },
+    {
+      "id": "guqin-yanzoufa",
+      "shortLabel": "古琴演奏法 (2015)，據N2645",
+      "label": "龔一《古琴演奏法》（重慶出版社，2015）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "chongxiu-menjing",
+      "shortLabel": "重修琴學門徑 (2011)，據N2645",
+      "label": "張子盛《重修琴學門徑》（中國書店，2011）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "qinxue-beiyao-n2645",
+      "shortLabel": "琴學備要 (2004)，據N2645",
+      "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）。用例據IRG N2645附錄G"
     },
     {
       "id": "taiyin-daquanji",
@@ -139,6 +210,30 @@
       "url": "https://archive.org/details/02095081.cn"
     },
     {
+      "id": "ziyuantang",
+      "shortLabel": "自遠堂琴譜 (1801)",
+      "label": "吳灴輯《自遠堂琴譜》卷三・琴學指法及舊指法錄存，嘉慶六年（1801）（日本國立國會圖書館藏本）",
+      "url": "https://dl.ndl.go.jp/pid/2561645/1/78"
+    },
+    {
+      "id": "deyintang",
+      "shortLabel": "德音堂琴譜 (1691)",
+      "label": "汪天榮《德音堂琴譜》卷四・字母源流，康熙三十年（1691）序（CADAL掃描本）",
+      "url": "https://commons.wikimedia.org/wiki/File:CADAL02031583_%E5%BE%B7%E9%9F%B3%E5%A0%82%E7%90%B4%E8%AD%9C%EF%BC%88%E4%B8%80%EF%BC%89.djvu?page=109"
+    },
+    {
+      "id": "woyunlou",
+      "shortLabel": "臥雲樓琴譜 (1722)",
+      "label": "馬兆辰《臥雲樓琴譜》指法下卷，康熙六十一年（1722）序（中國國家圖書館掃描本）",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC892-411999029436-160948_%E8%87%A5%E9%9B%B2%E6%A8%93%E7%90%B4%E8%AD%9C_%E7%AC%AC1%E5%86%8A.pdf?page=28"
+    },
+    {
+      "id": "erxiang",
+      "shortLabel": "二香琴譜 (1833)",
+      "label": "蔣文勳輯《梅華菴二香琴譜》卷二・左右手指法，道光十三年（1833）（日本國立國會圖書館藏本）",
+      "url": "https://dl.ndl.go.jp/pid/2575288/1/46"
+    },
+    {
       "id": "wuzhizhai",
       "shortLabel": "五知齋琴譜 (1722)",
       "label": "徐祺輯、周魯封刊（1722）《五知齋琴譜》卷一・指法，葉一至二十二（北京大學圖書館藏本，CADAL掃描）",
@@ -182,7 +277,7 @@
     },
     {
       "id": "tianwenge-1876",
-      "shortLabel": "天聞閣琴譜 (1876)",
+      "shortLabel": "天聞閣琴譜 (1876)，據L2/19-089",
       "label": "《天聞閣琴譜》（1876）卷一葉二「雅樂十二調」；《二香琴譜》（1833）卷五葉十六「正調泛音圖」。書影見陳永聰・姜兆勤（2019）Proposal to add 4 music-used ideographs to UAX #45（UTC L2/19-089）",
       "url": "https://www.unicode.org/L2/L2019/19089-uax45music.pdf"
     },
@@ -209,6 +304,12 @@
       "shortLabel": "吳橋縣志・卷二",
       "label": "《吳橋縣志》卷二建置志上・學校「鐘磬排簫譜」，葉七十五。書影見IRG WS2021第00237號（UK-20203，該處題作《灤州志》，此據版心）",
       "url": "https://hc.jsecs.org/irg/ws2021/app/?id=00237"
+    },
+    {
+      "id": "l2-22-206",
+      "shortLabel": "L2/22-206 (2022)",
+      "label": "Eiso Chan（陳永聰）(2022) “Proposal to add 38 characters used for the Chinese traditional musical notation to UAX #45”, UTC L2/22-206, §2.4, Table 2.4。所據為明・李之藻《頖宮禮樂疏》（四庫全書本）卷六瑟譜；所附書影見⿰古南、僙、𮲬、⿰南太，未見橫",
+      "url": "https://www.unicode.org/L2/L2022/22206-chinese-music-uax45.pdf#page=16"
     },
     {
       "id": "sejong-1454",
@@ -953,6 +1054,105 @@
       ]
     },
     {
+      "id": "gc-qin-shang-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "上",
+      "reading": "上",
+      "pitch": "1 (do)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-che-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "尺",
+      "reading": "尺",
+      "pitch": "2 (re)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-gong-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "工",
+      "reading": "工",
+      "pitch": "3 (mi)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-natural-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "凢",
+      "reading": "凢",
+      "pitch": "4 (fa)",
+      "roleZh": "不加偏旁，最低的一組；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "No side component: the lowest octave; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-fan-sharp-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "凡",
+      "reading": "凡",
+      "pitch": "♯4 (fi)",
+      "roleZh": "不加偏旁，最低的一組；此表以「凢」為清角，與變徵「凡」有別",
+      "roleEn": "No side component: the lowest octave; here 凢 is fa and 凡 is ♯fa",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-liu-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "六",
+      "reading": "六",
+      "pitch": "5 (sol)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-wu-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "五",
+      "reading": "五",
+      "pitch": "6 (la)",
+      "roleZh": "不加偏旁，最低的一組",
+      "roleEn": "No side component: the lowest octave",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-flat-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "一",
+      "reading": "一",
+      "pitch": "♭7 (te)",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
+      "id": "gc-qin-yi-0",
+      "system": "gongche",
+      "subsystem": "guqin",
+      "char": "乙",
+      "reading": "乙",
+      "pitch": "7 (ti)",
+      "roleZh": "不加偏旁，最低的一組；此表以「一」為清羽，與變宮「乙」有別",
+      "roleEn": "No side component: the lowest octave; here 一 is ♭ti and 乙 is ti",
+      "sourceId": "qinxue-beiyao"
+    },
+    {
       "id": "gc-qin-shang-1",
       "system": "gongche",
       "subsystem": "guqin",
@@ -1373,6 +1573,702 @@
       ]
     },
     {
+      "id": "gc-yide-he-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "㣛",
+      "ids": "⿰彳合",
+      "components": [
+        "彳",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) −1 oct",
+      "roleZh": "「合」旁加「彳」，最低的一組",
+      "roleEn": "合 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰彳四",
+      "components": [
+        "彳",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) −1 oct",
+      "roleZh": "「四」旁加「彳」，最低的一組",
+      "roleEn": "四 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𱝫",
+      "ids": "⿰彳上",
+      "components": [
+        "彳",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do)",
+      "roleZh": "「上」旁加「彳」，最低的一組",
+      "roleEn": "上 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "鿈",
+      "ids": "⿰彳尺",
+      "components": [
+        "彳",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re)",
+      "roleZh": "「尺」旁加「彳」，最低的一組",
+      "roleEn": "尺 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𢓁",
+      "ids": "⿰彳工",
+      "components": [
+        "彳",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi)",
+      "roleZh": "「工」旁加「彳」，最低的一組",
+      "roleEn": "工 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𢓌",
+      "ids": "⿰彳六",
+      "components": [
+        "彳",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol)",
+      "roleZh": "「六」旁加「彳」，最低的一組",
+      "roleEn": "六 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-0",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "鿉",
+      "ids": "⿰彳五",
+      "components": [
+        "彳",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la)",
+      "roleZh": "「五」旁加「彳」，最低的一組",
+      "roleEn": "五 with 彳 at its side: the lowest set",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "佮",
+      "ids": "⿰亻合",
+      "components": [
+        "亻",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol)",
+      "roleZh": "「合」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "合 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伵",
+      "ids": "⿰亻四",
+      "components": [
+        "亻",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la)",
+      "roleZh": "「四」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "四 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "仩",
+      "ids": "⿰亻上",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +1 oct",
+      "roleZh": "「上」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "上 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伬",
+      "ids": "⿰亻尺",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +1 oct",
+      "roleZh": "「尺」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "尺 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "仜",
+      "ids": "⿰亻工",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +1 oct",
+      "roleZh": "「工」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "工 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𠆾",
+      "ids": "⿰亻六",
+      "components": [
+        "亻",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +1 oct",
+      "roleZh": "「六」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "六 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-1",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "伍",
+      "ids": "⿰亻五",
+      "components": [
+        "亻",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +1 oct",
+      "roleZh": "「五」旁加「亻」，比「彳」高一個八度",
+      "roleEn": "五 with 亻 at its side: an octave above 彳",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "洽",
+      "ids": "⿰氵合",
+      "components": [
+        "氵",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) +1 oct",
+      "roleZh": "「合」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "合 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "泗",
+      "ids": "⿰氵四",
+      "components": [
+        "氵",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) +1 oct",
+      "roleZh": "「四」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "四 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𰛈",
+      "ids": "⿰氵上",
+      "components": [
+        "氵",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +2 oct",
+      "roleZh": "「上」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "上 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "沢",
+      "ids": "⿰氵尺",
+      "components": [
+        "氵",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +2 oct",
+      "roleZh": "「尺」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "尺 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "江",
+      "ids": "⿰氵工",
+      "components": [
+        "氵",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +2 oct",
+      "roleZh": "「工」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "工 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰氵六",
+      "components": [
+        "氵",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +2 oct",
+      "roleZh": "「六」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "六 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-2",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰氵五",
+      "components": [
+        "氵",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +2 oct",
+      "roleZh": "「五」旁加「氵」，比「亻」高一個八度",
+      "roleEn": "五 with 氵 at its side: an octave above 亻",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-he-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "冾",
+      "ids": "⿰冫合",
+      "components": [
+        "冫",
+        "合"
+      ],
+      "reading": "合",
+      "pitch": "5 (sol) +2 oct",
+      "roleZh": "「合」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "合 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-si-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫四",
+      "components": [
+        "冫",
+        "四"
+      ],
+      "reading": "四",
+      "pitch": "6 (la) +2 oct",
+      "roleZh": "「四」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "四 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-shang-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫上",
+      "components": [
+        "冫",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "1 (do) +3 oct",
+      "roleZh": "「上」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "上 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-che-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "𪞚",
+      "ids": "⿰冫尺",
+      "components": [
+        "冫",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "2 (re) +3 oct",
+      "roleZh": "「尺」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "尺 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-gong-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "char": "冮",
+      "ids": "⿰冫工",
+      "components": [
+        "冫",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "3 (mi) +3 oct",
+      "roleZh": "「工」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "工 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-liu-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫六",
+      "components": [
+        "冫",
+        "六"
+      ],
+      "reading": "六",
+      "pitch": "5 (sol) +3 oct",
+      "roleZh": "「六」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "六 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-yide-wu-3",
+      "system": "gongche",
+      "subsystem": "qinlu-yide",
+      "ids": "⿰冫五",
+      "components": [
+        "冫",
+        "五"
+      ],
+      "reading": "五",
+      "pitch": "6 (la) +3 oct",
+      "roleZh": "「五」旁加「冫」，比「氵」高一個八度，最高的一組",
+      "roleEn": "五 with 冫 at its side: an octave above 氵, the highest",
+      "sourceId": "qinlu-yide"
+    },
+    {
+      "id": "gc-twelve-yi1",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "一",
+      "reading": "一",
+      "pitch": "夾鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配夾鐘",
+      "roleEn": "One sign for each semitone. Paired with Jiazhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "乙",
+      "reading": "乙",
+      "pitch": "姑洗",
+      "roleZh": "「雅樂十二調」每半音一字；配姑洗",
+      "roleEn": "One sign for each semitone. Paired with Guxian",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-shang",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "上",
+      "reading": "上",
+      "pitch": "仲呂",
+      "roleZh": "「雅樂十二調」每半音一字；配仲呂",
+      "roleEn": "One sign for each semitone. Paired with Zhonglü",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gou",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "勾",
+      "reading": "勾",
+      "pitch": "蕤賓",
+      "roleZh": "「雅樂十二調」每半音一字；配蕤賓",
+      "roleEn": "One sign for each semitone. Paired with Ruibin",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-che",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "尺",
+      "reading": "尺",
+      "pitch": "林鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配林鐘",
+      "roleEn": "One sign for each semitone. Paired with Linzhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ding",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "丅",
+      "reading": "丅",
+      "pitch": "夷則",
+      "roleZh": "「雅樂十二調」每半音一字；配夷則",
+      "roleEn": "One sign for each semitone. Paired with Yize",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gong",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "工",
+      "reading": "工",
+      "pitch": "南呂",
+      "roleZh": "「雅樂十二調」每半音一字；配南呂",
+      "roleEn": "One sign for each semitone. Paired with Nanlü",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ji",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "几",
+      "reading": "几",
+      "pitch": "無射",
+      "roleZh": "「雅樂十二調」每半音一字；配無射",
+      "roleEn": "One sign for each semitone. Paired with Wuyi",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-fan",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "凡",
+      "reading": "凡",
+      "pitch": "應鐘",
+      "roleZh": "「雅樂十二調」每半音一字；配應鐘",
+      "roleEn": "One sign for each semitone. Paired with Yingzhong",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-liu",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "六",
+      "reading": "六",
+      "pitch": "黃鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「凡」之後，依次為高一個八度的黃鐘",
+      "roleEn": "One sign for each semitone. Next in the series after 凡: Huangzhong an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-wu-flat",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𲎰",
+      "reading": "𲎰",
+      "pitch": "大呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「六」之後，依次為高一個八度的大呂",
+      "roleEn": "One sign for each semitone. Next in the series after 六: Dalü an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-wu",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "五",
+      "reading": "五",
+      "pitch": "太簇 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「𲎰」之後，依次為高一個八度的太簇",
+      "roleEn": "One sign for each semitone. Next in the series after 𲎰: Taicu an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi1-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𫢅",
+      "ids": "⿰亻一",
+      "components": [
+        "亻",
+        "一"
+      ],
+      "reading": "一",
+      "pitch": "夾鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「一」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 一 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-yi-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "亿",
+      "ids": "⿰亻乙",
+      "components": [
+        "亻",
+        "乙"
+      ],
+      "reading": "乙",
+      "pitch": "姑洗 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「乙」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 乙 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-shang-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "仩",
+      "ids": "⿰亻上",
+      "components": [
+        "亻",
+        "上"
+      ],
+      "reading": "上",
+      "pitch": "仲呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「上」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 上 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gou-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𪜩",
+      "ids": "⿰亻勾",
+      "components": [
+        "亻",
+        "勾"
+      ],
+      "reading": "勾",
+      "pitch": "蕤賓 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「勾」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 勾 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-che-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "伬",
+      "ids": "⿰亻尺",
+      "components": [
+        "亻",
+        "尺"
+      ],
+      "reading": "尺",
+      "pitch": "林鐘 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「尺」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 尺 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ding-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "𲐕",
+      "ids": "⿰亻丅",
+      "components": [
+        "亻",
+        "丅"
+      ],
+      "reading": "丅",
+      "pitch": "夷則 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「丅」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 丅 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-gong-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "仜",
+      "ids": "⿰亻工",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "reading": "工",
+      "pitch": "南呂 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；「工」旁加「亻」，高一個八度",
+      "roleEn": "One sign for each semitone. 工 with 亻 at its side: an octave higher",
+      "sourceId": "tianwenge-1876"
+    },
+    {
+      "id": "gc-twelve-ji-high",
+      "system": "gongche",
+      "subsystem": "twelve-modes",
+      "char": "儿",
+      "reading": "儿",
+      "pitch": "無射 (+1 oct)",
+      "roleZh": "「雅樂十二調」每半音一字；接在「仜」之後，原書印作「儿」，依次為高一個八度的無射",
+      "roleEn": "One sign for each semitone. Next in the series after 仜, printed 儿: Wuyi an octave up",
+      "sourceId": "tianwenge-1876"
+    },
+    {
       "id": "gc-kk-he",
       "system": "gongche",
       "subsystem": "kunkunshi",
@@ -1515,7 +2411,194 @@
       "roleEn": "Ryukyuan kunkunshi: 3rd string, highest extended position",
       "sourceId": "kunkunshi"
     },
-
+    {
+      "id": "hg-sho-sen",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "千",
+      "reading": "sen (せん)",
+      "pitch": "F♯6 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字（一竹・合竹名）",
+      "roleEn": "Gagaku shō pipe (F♯6, Shimomu); names both single pipe and aitake chord",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ju",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "十",
+      "reading": "jū (じゅう)",
+      "pitch": "G5 (双調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G5, Sōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ge",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "下",
+      "reading": "ge (げ)",
+      "pitch": "F♯5 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (F♯5, Shimomu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-otsu",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "乙",
+      "reading": "otsu (おつ)",
+      "pitch": "E5 (平調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E5, Hyōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ku",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "工",
+      "reading": "ku (く)",
+      "pitch": "C♯5 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯5, Kamimu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-bi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "美",
+      "reading": "bi (び)",
+      "pitch": "G♯5 (鳧鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G♯5, Fushō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ichi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "一",
+      "reading": "ichi (いち)",
+      "pitch": "B4 (盤渉)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B4, Banshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-hachi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "八",
+      "reading": "hachi (はち)",
+      "pitch": "E6 (平調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E6, Hyōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ya",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "也",
+      "reading": "ya (や)",
+      "pitch": "無簧管",
+      "roleZh": "日本雅樂笙十七管無音管（無簧，結構與聲學平衡用）",
+      "roleEn": "Gagaku shō silent pipe (no reed; structural/acoustic balance)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-gon",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "言",
+      "reading": "gon (ごん)",
+      "pitch": "C♯6 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯6, Kamimu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-shichi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "七",
+      "reading": "shichi (しち)",
+      "pitch": "B5 (盤渉)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B5, Banshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-gyo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "行",
+      "reading": "gyō (ぎょう)",
+      "pitch": "A5 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A5, Ōshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-jo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "上",
+      "reading": "jō (じょう)",
+      "pitch": "D6 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (D6, Ichikotsu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-bo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "凢",
+      "variants": ["凡"],
+      "reading": "bō (ぼう)",
+      "pitch": "D5 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字（傳統以「凡」之異體「凢」書寫）",
+      "roleEn": "Gagaku shō pipe (D5, Ichikotsu; traditionally written 凢, variant of 凡)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-kotsu",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "乞",
+      "reading": "kotsu (こつ)",
+      "pitch": "A4 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A4, Ōshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-mo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "毛",
+      "reading": "mō (もう)",
+      "pitch": "無簧管",
+      "roleZh": "日本雅樂笙十七管無音管（與「也」成對）",
+      "roleEn": "Gagaku shō silent pipe (no reed; paired with 也)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-hi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "比",
+      "reading": "hi (ひ)",
+      "pitch": "C6 (神仙)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C6, Shinsen)",
+      "sourceId": "meiji-gagaku"
+    },
     {
       "id": "ng-di-gong",
       "system": "nanguan",
@@ -1792,7 +2875,626 @@
       "roleEn": "An octave above 五空𪜧",
       "sourceId": "yang-2015"
     },
-
+    {
+      "id": "nq-gong-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "工"
+      ],
+      "ids": "⿱艹工",
+      "reading": "冇工",
+      "pitch": "2̣ (re)",
+      "roleZh": "「工」加「艹」頭，讀「冇」，低八度；IRG WS2024-03242",
+      "roleEn": "工 under 艹, read 冇: an octave below 工; IRG WS2024-03242",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-liu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𦬩",
+      "components": [
+        "艹",
+        "六"
+      ],
+      "ids": "⿱艹六",
+      "reading": "冇六",
+      "pitch": "3̣ (mi)",
+      "roleZh": "「六」加「艹」頭，讀「冇」，低八度",
+      "roleEn": "六 under 艹, read 冇: an octave below 六",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-wuliu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "〥",
+        "六"
+      ],
+      "ids": "⿱艹⿸〥六",
+      "reading": "冇五六",
+      "pitch": "3̣ (mi)",
+      "roleZh": "「艹」頭下左側有「〥」（蘇州碼子五）；見頁5，印跡略糊，讀法據音高推定",
+      "roleEn": "Under 艹, 〥 (the Suzhou numeral five) at the left; on page 5 only and slightly blurred, so the reading rests on the pitch",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-siliu-low",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "艹",
+        "〤",
+        "六"
+      ],
+      "ids": "⿱艹⿸〤六",
+      "reading": "冇四六",
+      "pitch": "4̣ (fa)",
+      "roleZh": "「艹」頭下左側加「〤」（蘇州碼子四），「四空六」低八度",
+      "roleEn": "Under 艹, 〤 (the Suzhou numeral four) at the left: an octave below 四空六",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-beishi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "倍",
+        "士"
+      ],
+      "ids": "⿰倍士",
+      "reading": "倍士",
+      "pitch": "♯4̣ (fi)",
+      "roleZh": "「士」加「倍」旁，低半音；頁5又列於高八度的「倍思」下",
+      "roleEn": "士 with 倍: a semitone lower; page 5 also lists it under 倍思, an octave above",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-beishi-shell",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "贝",
+        "士"
+      ],
+      "ids": "⿰贝士",
+      "reading": "貝士",
+      "pitch": "♯4̣ (fi)",
+      "roleZh": "「士」加「贝」旁，在母線上按出，與「倍士」同音",
+      "roleEn": "士 with 贝: played on the 母 string, the pitch of 倍士",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-shi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "士",
+      "reading": "思",
+      "pitch": "5̣ (sol)",
+      "roleZh": "此譜「士」比「思」低八度，與劉鴻溝一系相反",
+      "roleEn": "Here 士 is an octave below 思, the reverse of the usage in 劉鴻溝",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-xia",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "下",
+      "reading": "下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「一」之低八度",
+      "roleEn": "An octave below 一",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-xia-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "下"
+      ],
+      "ids": "⿰川下",
+      "reading": "三線下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「下」旁加「川」，三線上的「下」",
+      "roleEn": "下 with 川 at its side: 下 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-xia-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "下"
+      ],
+      "ids": "⿰母下",
+      "reading": "母線下",
+      "pitch": "6̣ (la)",
+      "roleZh": "「下」旁加「母」，母線上的「下」",
+      "roleEn": "下 with 母 at its side: 下 on the 母 string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-shell",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "贝",
+        "乂"
+      ],
+      "ids": "⿰贝乂",
+      "reading": "貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「乂」加「贝」旁，低半音",
+      "roleEn": "乂 with 贝: a semitone lower",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-shell-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "贝",
+        "乂"
+      ],
+      "ids": "⿲川贝乂",
+      "reading": "三線貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「貝乂」旁加「川」，三線上的「貝乂」",
+      "roleEn": "貝乂 with 川 at its side: 貝乂 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-shell-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "贝",
+        "乂"
+      ],
+      "ids": "⿲母贝乂",
+      "reading": "母線貝乂",
+      "pitch": "7̣ (ti)",
+      "roleZh": "「貝乂」旁加「母」，母線上的「貝乂」；見頁15正文，讀法據同組譜字推定",
+      "roleEn": "貝乂 with 母 at its side: 貝乂 on the 母 string; in the text of page 15, read after the other signs with 母",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "乂",
+      "reading": "乂",
+      "pitch": "1 (do)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-yi-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "乂"
+      ],
+      "ids": "⿰川乂",
+      "reading": "三線乂",
+      "pitch": "1 (do)",
+      "roleZh": "「乂」旁加「川」，三線上的「乂」",
+      "roleEn": "乂 with 川 at its side: 乂 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-mu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "母",
+        "乂"
+      ],
+      "ids": "⿰母乂",
+      "reading": "母線乂",
+      "pitch": "1 (do)",
+      "roleZh": "「乂」旁加「母」，母線上的「乂」",
+      "roleEn": "乂 with 母 at its side: 乂 on the 母 string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-quan",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "全",
+        "乂"
+      ],
+      "ids": "⿰全乂",
+      "reading": "全乂",
+      "pitch": "♯1 (di)",
+      "roleZh": "「乂」加「全」旁，高半音",
+      "roleEn": "乂 with 全: a semitone higher",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "工",
+      "reading": "工",
+      "pitch": "2 (re)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-gong-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "㒰",
+      "components": [
+        "入",
+        "工"
+      ],
+      "ids": "⿱入工",
+      "reading": "入工",
+      "pitch": "2 (re)",
+      "roleZh": "「工」頂上加「入」，與「工」同音異位",
+      "roleEn": "工 under 入: the pitch of 工 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "工"
+      ],
+      "ids": "⿰川工",
+      "reading": "三線工",
+      "pitch": "2 (re)",
+      "roleZh": "「工」旁加「川」，三線上的「工」",
+      "roleEn": "工 with 川 at its side: 工 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "六",
+      "reading": "六",
+      "pitch": "3 (mi)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-liu-5",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〥",
+        "六"
+      ],
+      "ids": "⿸〥六",
+      "reading": "五空六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」左上加「〥」（蘇州碼子五）",
+      "roleEn": "六 with 〥, the Suzhou numeral five, at the upper left",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "六"
+      ],
+      "ids": "⿱入六",
+      "reading": "入六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」頂上加「入」，與「六」同音異位",
+      "roleEn": "六 under 入: the pitch of 六 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-3",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "川",
+        "六"
+      ],
+      "ids": "⿰川六",
+      "reading": "三線六",
+      "pitch": "3 (mi)",
+      "roleZh": "「六」旁加「川」，三線上的「六」",
+      "roleEn": "六 with 川 at its side: 六 on the third string",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-liu-4",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〤",
+        "六"
+      ],
+      "ids": "⿸〤六",
+      "reading": "四空六",
+      "pitch": "4 (fa)",
+      "roleZh": "「六」左上加「〤」（蘇州碼子四），高半音",
+      "roleEn": "六 with 〤, the Suzhou numeral four, at the upper left: a semitone higher",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si-bei",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "倍",
+        "思"
+      ],
+      "ids": "⿰倍⿻日乚",
+      "reading": "倍思",
+      "pitch": "♯4 (fi)",
+      "roleZh": "「思」加「倍」旁，低半音",
+      "roleEn": "思 with 倍: a semitone lower",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-si",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "ids": "⿻日乚",
+      "reading": "思",
+      "pitch": "5 (sol)",
+      "roleZh": "「思」之簡筆；五個基本譜字之一",
+      "roleEn": "A short form of 思; one of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-si-full",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "思",
+      "reading": "思",
+      "pitch": "5 (sol)",
+      "roleZh": "「思」之全寫",
+      "roleEn": "The full form of 思",
+      "sourceId": "chan-2025-nanyin"
+    },
+    {
+      "id": "nq-si-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "思"
+      ],
+      "ids": "⿱入⿻日乚",
+      "reading": "入思",
+      "pitch": "5 (sol)",
+      "roleZh": "「思」頂上加「入」，與「思」同音異位",
+      "roleEn": "思 under 入: the pitch of 思 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi1",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "一",
+      "reading": "一",
+      "pitch": "6 (la)",
+      "roleZh": "五個基本譜字之一",
+      "roleEn": "One of the five basic signs",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-yi1-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𠓛",
+      "components": [
+        "入",
+        "一"
+      ],
+      "ids": "⿱入一",
+      "reading": "入一",
+      "pitch": "6 (la)",
+      "roleZh": "「一」頂上加「入」，與「一」同音異位",
+      "roleEn": "一 under 入: the pitch of 一 at another position",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-mao",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "毛",
+        "𪜧"
+      ],
+      "ids": "⿺毛𪜧",
+      "reading": "毛𪜧",
+      "pitch": "♭7 (te)",
+      "roleZh": "「𪜧」在「毛」內，比「一」高半音",
+      "roleEn": "𪜧 inside 毛: a semitone above 一",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-mid",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𪜧",
+      "components": ["亻", "乂"],
+      "ids": "⿰亻乂",
+      "reading": "𪜧",
+      "pitch": "7 (ti)",
+      "roleZh": "「乂」加「亻」旁；五空管、倍士管作7（ti），四空管、五六四𪜧管作1̇（do）",
+      "roleEn": "乂 with 亻: 7 (ti) in 五空管 and 倍士管, 1̇ (do) in 四空管 and 五六四𪜧管",
+      "sourceId": "chan-2025-nanyin",
+      "refs": ["lin-wu-2005"]
+    },
+    {
+      "id": "nq-yi-5",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〥",
+        "𪜧"
+      ],
+      "ids": "⿸〥𪜧",
+      "reading": "五𪜧",
+      "pitch": "7 (ti)",
+      "roleZh": "「𪜧」左上加「〥」（蘇州碼子五）",
+      "roleEn": "𪜧 with 〥, the Suzhou numeral five, at the upper left",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-ru",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "入",
+        "𪜧"
+      ],
+      "ids": "⿱入𪜧",
+      "reading": "入𪜧",
+      "pitch": "7 (ti)",
+      "roleZh": "「𪜧」頂上加「入」；見頁5，讀法據同組譜字推定",
+      "roleEn": "𪜧 under 入; on page 5 only, read after the other signs with 入",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-yi-4",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "〤",
+        "𪜧"
+      ],
+      "ids": "⿸〤𪜧",
+      "reading": "四𪜧",
+      "pitch": "1̇ (do)",
+      "roleZh": "「𪜧」左上加「〤」（蘇州碼子四），比「五𪜧」高半音",
+      "roleEn": "𪜧 with 〤, the Suzhou numeral four, at the upper left: a semitone above 五𪜧",
+      "sourceId": "wu-shizhong-nanyin"
+    },
+    {
+      "id": "nq-gong-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "仜",
+      "components": [
+        "亻",
+        "工"
+      ],
+      "ids": "⿰亻工",
+      "reading": "高工",
+      "pitch": "2̇ (re)",
+      "roleZh": "「工」加「亻」旁，高八度",
+      "roleEn": "工 with 亻: an octave above 工",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-liu-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𠆾",
+      "components": [
+        "亻",
+        "六"
+      ],
+      "ids": "⿰亻六",
+      "reading": "極六",
+      "pitch": "3̇ (mi)",
+      "roleZh": "「六」加「亻」旁，高八度",
+      "roleEn": "六 with 亻: an octave above 六",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-si-hi-full",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "偲",
+      "components": ["亻", "思"],
+      "ids": "⿰亻思",
+      "reading": "極思",
+      "pitch": "5̇ (sol)",
+      "roleZh": "「思」加「亻」旁，高八度；名稱從吳世忠",
+      "roleEn": "思 with 亻: an octave above 思; the name follows 吳世忠",
+      "sourceId": "chan-2025-nanyin",
+      "refs": ["wu-shizhong-nanyin"]
+    },
+    {
+      "id": "nq-si-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "亻",
+        "思"
+      ],
+      "ids": "⿰亻⿻日乚",
+      "reading": "極思",
+      "pitch": "5̇ (sol)",
+      "roleZh": "「思」加「亻」旁，高八度；提案編號UTC-03603，為「偲」之異體",
+      "roleEn": "思 with 亻: an octave above 思; proposed as UTC-03603, a variant of 偲",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-yi1-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "char": "𫢅",
+      "components": [
+        "亻",
+        "一"
+      ],
+      "ids": "⿰亻一",
+      "reading": "極一",
+      "pitch": "6̇ (la)",
+      "roleZh": "「一」加「亻」旁，高八度",
+      "roleEn": "一 with 亻: an octave above 一",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
+    {
+      "id": "nq-yi-hi",
+      "system": "nanguan",
+      "subsystem": "quanzhou",
+      "components": [
+        "彳",
+        "乂"
+      ],
+      "ids": "⿰彳乂",
+      "reading": "極𪜧",
+      "pitch": "7̇ (ti)",
+      "roleZh": "「乂」加「彳」旁，「五𪜧」之高八度；IRG WS2024-01403",
+      "roleEn": "乂 with 彳: an octave above 五𪜧; IRG WS2024-01403",
+      "sourceId": "wu-shizhong-nanyin",
+      "refs": ["chan-2025-nanyin"]
+    },
     {
       "id": "jz-cmp-sangou7",
       "system": "jianzi",
@@ -1877,7 +3579,6 @@
       "roleEn": "Unencoded compound jianzi: ⿱丿丶 (harmonic) + 勹 (hook inward) + 四 (4th string)",
       "sourceId": "shenqi-mipu"
     },
-
     {
       "id": "sz-dh-yi",
       "system": "suzipu",
@@ -2055,7 +3756,6 @@
       "roleEn": "Song Suzipu upper-octave 四 (distinguishing low/high 五)",
       "sourceId": "baishi-1202"
     },
-
     {
       "id": "wy-gong",
       "system": "wuyin",
@@ -2249,7 +3949,6 @@
       "roleEn": "Upper-octave prefix: with the 1st guqin string as 宮, the 6th and 7th strings are 少宮 and 少商",
       "sourceId": "songshi-yuezhi"
     },
-
     {
       "id": "ll-huang",
       "system": "lulu",
@@ -3000,194 +4699,83 @@
       "roleEn": "Modern Korean Yuljabo: two octaves below Yingzhong",
       "sourceId": "gugak-takseong"
     },
-
     {
-      "id": "hg-sho-sen",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "千",
-      "reading": "sen (せん)",
-      "pitch": "F♯6 (下無)",
-      "roleZh": "日本雅樂笙十七管譜字（一竹・合竹名）",
-      "roleEn": "Gagaku shō pipe (F♯6, Shimomu); names both single pipe and aitake chord",
-      "sourceId": "meiji-gagaku"
+      "id": "ll-se-gu-nan",
+      "system": "lulu",
+      "subsystem": "se",
+      "ids": "⿰古南",
+      "components": [
+        "姑",
+        "南"
+      ],
+      "reading": "gū nán",
+      "pitch": "姑洗＋南呂",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「姑」省作「古」，與「南」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 姑, reduced to 古, and 南 joined, Guxian and Nanlü plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
     {
-      "id": "hg-sho-ju",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "十",
-      "reading": "jū (じゅう)",
-      "pitch": "G5 (双調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G5, Sōjō)",
-      "sourceId": "meiji-gagaku"
+      "id": "ll-se-zhong-huang",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "僙",
+      "ids": "⿰亻黃",
+      "components": [
+        "仲",
+        "潢"
+      ],
+      "reading": "zhòng huáng",
+      "pitch": "仲呂＋黃鐘",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「仲」「潢」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 仲 and 潢 joined, Zhonglü and Huangzhong plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
     {
-      "id": "hg-sho-ge",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "下",
-      "reading": "ge (げ)",
-      "pitch": "F♯5 (下無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (F♯5, Shimomu)",
-      "sourceId": "meiji-gagaku"
+      "id": "ll-se-lin-huang",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "橫",
+      "ids": "⿰木黃",
+      "components": [
+        "林",
+        "黃"
+      ],
+      "reading": "lín huáng",
+      "pitch": "林鐘＋黃鐘",
+      "roleZh": "L2/22-206字表所列《頖宮禮樂疏》瑟譜用字，所附書影未見；「林」「黃」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Listed for the Pangong liyue shu in the table of L2/22-206, not on the pages it reproduces: 林 and 黃 joined, Linzhong and Huangzhong plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
     {
-      "id": "hg-sho-otsu",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "乙",
-      "reading": "otsu (おつ)",
-      "pitch": "E5 (平調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E5, Hyōjō)",
-      "sourceId": "meiji-gagaku"
+      "id": "ll-se-lin-tai",
+      "system": "lulu",
+      "subsystem": "se",
+      "char": "𮲬",
+      "ids": "⿰木太",
+      "components": [
+        "林",
+        "太"
+      ],
+      "reading": "lín tài",
+      "pitch": "林鐘＋太簇",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「林」「太」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 林 and 太 joined, Linzhong and Taicu plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
     {
-      "id": "hg-sho-ku",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "工",
-      "reading": "ku (く)",
-      "pitch": "C♯5 (上無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C♯5, Kamimu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-bi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "美",
-      "reading": "bi (び)",
-      "pitch": "G♯5 (鳧鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G♯5, Fushō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ichi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "一",
-      "reading": "ichi (いち)",
-      "pitch": "B4 (盤渉)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B4, Banshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-hachi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "八",
-      "reading": "hachi (はち)",
-      "pitch": "E6 (平調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E6, Hyōjō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ya",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "也",
-      "reading": "ya (や)",
-      "pitch": "無簧管",
-      "roleZh": "日本雅樂笙十七管無音管（無簧，結構與聲學平衡用）",
-      "roleEn": "Gagaku shō silent pipe (no reed; structural/acoustic balance)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-gon",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "言",
-      "reading": "gon (ごん)",
-      "pitch": "C♯6 (上無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C♯6, Kamimu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-shichi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "七",
-      "reading": "shichi (しち)",
-      "pitch": "B5 (盤渉)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B5, Banshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-gyo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "行",
-      "reading": "gyō (ぎょう)",
-      "pitch": "A5 (黄鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A5, Ōshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-jo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "上",
-      "reading": "jō (じょう)",
-      "pitch": "D6 (壱越)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (D6, Ichikotsu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-bo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "凢",
-      "variants": ["凡"],
-      "reading": "bō (ぼう)",
-      "pitch": "D5 (壱越)",
-      "roleZh": "日本雅樂笙十七管譜字（傳統以「凡」之異體「凢」書寫）",
-      "roleEn": "Gagaku shō pipe (D5, Ichikotsu; traditionally written 凢, variant of 凡)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-kotsu",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "乞",
-      "reading": "kotsu (こつ)",
-      "pitch": "A4 (黄鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A4, Ōshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-mo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "毛",
-      "reading": "mō (もう)",
-      "pitch": "無簧管",
-      "roleZh": "日本雅樂笙十七管無音管（與「也」成對）",
-      "roleEn": "Gagaku shō silent pipe (no reed; paired with 也)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-hi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "比",
-      "reading": "hi (ひ)",
-      "pitch": "C6 (神仙)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C6, Shinsen)",
-      "sourceId": "meiji-gagaku"
+      "id": "ll-se-nan-tai",
+      "system": "lulu",
+      "subsystem": "se",
+      "ids": "⿰南太",
+      "components": [
+        "南",
+        "太"
+      ],
+      "reading": "nán tài",
+      "pitch": "南呂＋太簇",
+      "roleZh": "《頖宮禮樂疏》瑟譜用字，「南」「太」合書，兩律同時彈奏，相當於琴的「撮」",
+      "roleEn": "Se scores of the Pangong liyue shu: 南 and 太 joined, Nanlü and Taicu plucked together, like cuo (撮) on the qin",
+      "sourceId": "l2-22-206"
     },
     {
       "id": "hg-ryu-roku",

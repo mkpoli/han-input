@@ -1,8 +1,8 @@
-import { expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { describe, expect, test } from 'bun:test'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, runLocked, sinceStands } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, runLocked, sinceStands } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -58,6 +58,12 @@ test('refuses a staged data directory without methods, varieties, dictionary sha
     expect(dataProblem(data)).toBe('data/seal-sheets has no sheets')
     mkdirSync(join(data, 'seal-sheets'))
     writeFileSync(join(data, 'seal-sheets', 'sheet-000.webp'), '')
+    expect(dataProblem(data)).toBe('data/vs/index.json.gz is missing')
+    mkdirSync(join(data, 'vs'))
+    writeFileSync(join(data, 'vs', 'index.json.gz'), '')
+    expect(dataProblem(data)).toBe('data/vs/f has no blocks')
+    mkdirSync(join(data, 'vs', 'f'))
+    writeFileSync(join(data, 'vs', 'f', '8f.json.gz'), '')
     expect(dataProblem(data)).toBe('data/roles.tsv.gz is missing')
     writeFileSync(join(data, 'roles.tsv.gz'), 'pairs')
     expect(dataProblem(data)).toBe(null)
@@ -204,4 +210,43 @@ test('stops a deploy that hung after it dated its image list', () => {
   expect(sinceStands(own, started, started + 5 * hour)).toBe(false)
   // The time of an unchanged list comes from an earlier deploy and stands.
   expect(sinceStands('2026-12-01T00:00:00Z', started, started + 5 * hour)).toBe(true)
+})
+
+test('the table of variation sequences is staged whole, or the deploy stops', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-vs-'))
+  const cache = join(root, 'cache'), data = join(root, 'data'), src = join(cache, 'variation-sequences')
+  const descriptions = join(root, 'variant-descriptions.tsv.gz')
+  writeFileSync(descriptions, 'new')
+  try {
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('missing from cache')
+    mkdirSync(join(src, 'f'), { recursive: true })
+    writeFileSync(join(src, 'index.json.gz'), 'index')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('has no blocks')
+    writeFileSync(join(src, 'f', '8f.json.gz'), 'block')
+    // No stamp, or the stamp of older descriptions: the table is out of date.
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('old').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
+    expect(existsSync(join(data, 'vs'))).toBe(false)
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('new').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toBe(null)
+    expect(readFileSync(join(data, 'vs', 'index.json.gz'), 'utf8')).toBe('index')
+    expect(readFileSync(join(data, 'vs', 'f', '8f.json.gz'), 'utf8')).toBe('block')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+describe('the stored list of abbreviations', () => {
+  const codes = (/** @type {number[]} */ ...given) => () => given.shift() ?? null
+  test('is renewed and checked', () => { expect(renewAbbreviations(codes(0, 0))).toBe(true) })
+  test('stays as it is while the compendium does not answer, at either step', () => {
+    expect(renewAbbreviations(codes(NO_RECORDS))).toBe(false)
+    expect(renewAbbreviations(codes(0, NO_RECORDS))).toBe(false)
+  })
+  test('stops the deploy when the records were read and it is not up to date', () => {
+    expect(() => renewAbbreviations(codes(1))).toThrow()
+    expect(() => renewAbbreviations(codes(0, 1))).toThrow()
+    expect(() => renewAbbreviations(() => null)).toThrow()
+  })
 })

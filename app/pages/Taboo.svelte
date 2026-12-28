@@ -15,7 +15,6 @@
     TABOO_DYNASTY_GROUPS,
     TABOO_KINDS,
     allTabooForms,
-    applyTabooRevision,
     codePointHex,
     countByCategory,
     countByDynasty,
@@ -32,6 +31,7 @@
     sortTabooEntries,
     sortTabooSources,
     unencodedIds,
+    withSavedEdits,
     witnessIds,
   } from '../../src/taboo.js'
 
@@ -41,22 +41,7 @@
   const listedByMoe = moeListing(moeTaboo.rulers)
   const room = pageRoom()
 
-  const entries = $derived.by(() => {
-    /** @type {Map<string, import('../../src/taboo.js').TabooEntry>} */
-    const map = new Map(dataset.entries.map(e => [e.id, e]))
-    for (const head of room.heads) {
-      if (!head.id.startsWith('taboo-') || head.action === 'suggest') continue
-      const key = head.id.slice(6)
-      if (head.action === 'remove') {
-        map.delete(key)
-        continue
-      }
-      if (head.data.kind !== 'taboo') continue
-      const orig = map.get(key)
-      map.set(key, applyTabooRevision(orig, key, head.data))
-    }
-    return sortTabooEntries([...map.values()])
-  })
+  const entries = $derived(sortTabooEntries(withSavedEdits(dataset.entries, room.heads)))
 
   const categoryCounts = $derived(countByCategory(entries))
   const dynastyCounts = $derived(countByDynasty(entries))
@@ -287,6 +272,8 @@
                   <span class="wording" lang="zh-Hant">{entry.wording}</span>
                 {:else if entry.kind === 'decomposition'}
                   <span class="unencoded-tag">{t('taboo.kind.decomposition')}</span>
+                {:else if entry.kind === 'exclusion'}
+                  <span class="unencoded-tag">—</span>
                 {:else if !entry.witnessImg}
                   {@const drawing = drawings[unencodedIds(entry)]}
                   {#if drawing}
@@ -339,9 +326,9 @@
               {#if entry.script}
                 <span class="script-tag">{t(`taboo.script.${entry.script}`)}</span>
               {/if}
-              {#if tabooMethod(entry)}<span class="method">{tabooMethod(entry)}</span>{/if}
+              {#if tabooMethod(entry)}<span class="method ui-glyph-text">{tabooMethod(entry)}</span>{/if}
               {#if entry.omissionZh}
-                <p class="method-note" lang={isEnglish ? 'en' : 'zh-Hant'}>{isEnglish ? entry.omissionEn : entry.omissionZh}</p>
+                <p class="method-note ui-glyph-text" lang={isEnglish ? 'en' : 'zh-Hant'}>{isEnglish ? entry.omissionEn : entry.omissionZh}</p>
               {/if}
             </td>
             <td class="source-cell">
@@ -355,7 +342,7 @@
                         {#if line.quote}
                           <blockquote>{line.text}</blockquote>
                         {:else}
-                          <p class="remark">{line.text}</p>
+                          <p class="remark ui-glyph-text">{line.text}</p>
                         {/if}
                       {/each}
                     </div>
@@ -755,6 +742,7 @@
     min-width: 128px;
   }
   .dynasty-badge {
+    text-wrap: balance;
     display: inline-block;
     font-size: var(--ui-text-2xs);
     font-weight: 600;
@@ -891,7 +879,7 @@
     background: var(--ui-color-canvas);
     white-space: nowrap;
   }
-  .evidence-tag[data-tier='inferred'] {
+  .evidence-tag:is([data-tier='inferred'], [data-tier='pending']) {
     border-style: dashed;
     color: var(--ui-color-accent);
   }

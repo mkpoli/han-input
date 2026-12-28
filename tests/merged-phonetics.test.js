@@ -101,7 +101,7 @@ test('a merge that would close a loop is set aside, so every member keeps one he
 
 test('variant forms join the series the 集韻聲系 heads with the other form', () => {
   for (const [part, head] of ['匀勻','啇啻','术朮','户戶','𠔉𢍏','旉尃','臱𦤝','間閒','臯皋','𪏯黎','𫝹念','𢦏𢦒','𠩵厤',
-    '𤇾熒','豙𧱏','亏于','亐于','𣪊㱿','𤰇𤰈','𠳋𨺫','𡱒𡱂','亨亯','覀襾','冫仌','於烏','昬昏','𢑚申'].map(pair => [...pair])) {
+    '𤇾熒','豙𧱏','亏于','亐于','𣪊㱿','𤰇𤰈','𠳋𨺫','𡱒𡱂','亨亯','覀襾','冫仌','於烏','昬昏','𢑚申','尔尒','龹𢍏'].map(pair => [...pair])) {
     expect(seriesHead(part)).toBe(head)
     expect(editorialSources.get(part)).toContain('集韻聲系')
   }
@@ -110,17 +110,17 @@ test('variant forms join the series the 集韻聲系 heads with the other form',
   for (const char of ['芦','驴','馿']) expect(curated.get(char)).toBe('盧')
   // A simplified form follows its traditional form to the same head.
   expect(seriesHead('间')).toBe('閒')
-  // 龹 also stands for the phonetic of 謄 in 誊 and of 養 in 鲞, so it keeps its own series.
-  expect(seriesHead('龹')).toBe('龹')
+  // 尔 and 龹 replace other phonetics in these, so the 尒 and 𢍏 series leave them out.
+  for (const [char, head] of ['珎㐱','䟢㐱','𥅘㐱','誊朕','鲞養'].map(pair => [...pair])) expect(curated.get(char)).toBe(head)
   // Forms that are also phonetics in their own right stay separate.
-  for (const part of ['谷','舌','乚','刂','虫','少','叉','㠯']) expect(seriesHead(part)).toBe(part)
+  for (const part of ['谷','舌','乚','刂','虫','少','叉','㠯','爾','累','㔾']) expect(seriesHead(part)).toBe(part)
   setCommunityRules([rule('术','朮',false)])
   expect(seriesHead('术')).toBe('术')
 })
 
 test('characters whose shape hides the 說文 phonetic are filed under that phonetic', () => {
   const curated = new Map(curatedRoles.map(([char, , phonetic]) => [char, phonetic]))
-  for (const [head, chars] of [['𠂤','追歸'],['㕚','蚤'],['𧮫','卻綌𢂲'],['萈','寬寛宽'],['小','肖'],['蟲','融赨痋'],['𠯑','活刮括适髺佸姡鴰鸹']])
+  for (const [head, chars] of [['𠂤','追歸'],['㕚','蚤'],['𧮫','卻綌𢂲'],['萈','寬寛宽'],['小','肖'],['蟲','融赨痋'],['𠯑','活刮括适髺佸姡鴰鸹'],['尒','爾'],['乙','軋轧'],['爾','迩祢玺狝']])
     for (const char of chars) expect(curated.get(char)).toBe(head)
   // 《說文解字》 gives 銛 as 舌聲.
   expect(curated.has('銛')).toBe(false)

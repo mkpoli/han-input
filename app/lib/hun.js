@@ -3,18 +3,22 @@ import { catalogue } from './hun-catalogue.js'
 
 /** @typedef {{ char: string, reading: string, benzi: string[], gloss: string, id: string, url: string }} HunRow */
 /** @typedef {{ name: string, site: string, url: string, version: string, sha256: string, licence: string, licenceUrl: string, retrieved: string, note: string }} HunSource */
-/** @typedef {{ source: HunSource, rows: HunRow[] }} Hun */
+/** @typedef {{ source: HunSource, rows: HunRow[], cited?: Reading[] }} Hun */
 
 /** @type {Promise<Hun> | null} */
 let pending = null
-/** @returns {Promise<Hun>} */
+/** @param {string} path */
+async function fetchJson(path) {
+  const response = await fetch(path)
+  if (!response.ok) throw new Error('Hun readings unavailable')
+  return response.json()
+}
+/** The dictionary list together with the readings cited from printed studies.
+ * @returns {Promise<Hun>} */
 export function loadHun() {
-  return pending ??= fetch('/hun/readings.json').then(response => {
-    if (!response.ok) throw new Error('Hun readings unavailable')
-    return response.json()
-  }).then(doc => {
-    if (!doc?.source || !Array.isArray(doc.rows)) throw new Error('Invalid hun readings')
-    return doc
+  return pending ??= Promise.all([fetchJson('/hun/readings.json'), fetchJson('/hun/cited.json')]).then(([doc, cited]) => {
+    if (!doc?.source || !Array.isArray(doc.rows) || !Array.isArray(cited)) throw new Error('Invalid hun readings')
+    return { ...doc, cited }
   }).catch(error => { pending = null; throw error })
 }
 
@@ -31,6 +35,18 @@ export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan
 const catalogueById = new Map(catalogue.map(row => [row.id, row]))
 /** @type {WeakMap<Hun, Set<string>>} */
 const dictionaryIds = new WeakMap()
+/** @type {WeakMap<Hun, Set<string>>} */
+const citedIds = new WeakMap()
+
+/** @param {Hun} data @param {string} id */
+function isCited(data, id) {
+  let ids = citedIds.get(data)
+  if (!ids) {
+    ids = new Set((data.cited ?? []).map(row => row.id))
+    citedIds.set(data, ids)
+  }
+  return ids.has(id)
+}
 
 /** Only explicit, single-character 本字 candidates can supply a historical position.
  * @param {Pick<Reading, 'original' | 'position'>} row */
@@ -62,6 +78,7 @@ export function indexHun(data, drafts, shared = []) {
   const references = new Map(data.rows.map(row => [row.id, row]))
   const assigned = new Set()
   const published = new Map(catalogueById)
+  for (const row of data.cited ?? []) published.set(row.id, row)
   const community = new Map(shared.map(row => [row.id, row]))
   for (const row of shared) published.set(row.id, attributedReading(row))
   /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
@@ -113,7 +130,10 @@ export function searchHun(rows, query, dialect, withOtherForms = false) {
     const dict = row.dictionary
     // A plain Latin query can omit tones. Accented queries stay exact.
     const readingMatch = plain && fold(row.reading).includes(needle)
-    if (needle && !readingMatch && ![...fields.map(key => row[key]), dict?.char, dict?.gloss, dict?.reading, ...(dict?.benzi ?? []), row.dictionaryName, row.proposal?.name]
+    // One character asks for the character itself: titles and notes are full of common ones.
+    const texts = isHan(needle) ? [row.char, row.original, row.loan, row.example, dict?.char, ...(dict?.benzi ?? [])]
+      : [...fields.map(key => row[key]), dict?.char, dict?.gloss, dict?.reading, ...(dict?.benzi ?? []), row.dictionaryName, row.proposal?.name]
+    if (needle && !readingMatch && !texts
       .some(s => s?.normalize().toLowerCase().includes(needle))) continue
     let entry = entries.get(row.char)
     if (!entry) entries.set(row.char, entry = { char: row.char, rows: [] })
@@ -199,7 +219,7 @@ function portableDraft(row, data) {
     || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
   const original = catalogueById.get(row.id)
   let reference = original?.reference
-  if (!original && !row.id.startsWith('local-')) {
+  if (!original && !row.id.startsWith('local-') && !isCited(data, row.id)) {
     if (!row.id.startsWith('moe-')) return null
     let ids = dictionaryIds.get(data)
     if (!ids) {

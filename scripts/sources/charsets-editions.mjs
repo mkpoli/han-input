@@ -2,7 +2,7 @@
 // character-set catalogue under the "Dictionary editions" (字書版本) group, and
 // provide pairwise edition comparison (set overlap + local reading-order inversions).
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { membersText } from '../charset-members.mjs'
 
@@ -203,4 +203,20 @@ export function writeEditionSets(catalogue, manifestPath, outDir, hans = s => s)
     added.push(entry)
   }
   return added
+}
+
+/** The edition entries already in a charsets directory. Their headword lists come from a manifest
+ * outside the repository, through `import_edition_headwords.mjs`, so a rebuild of the other sets
+ * carries them over. An entry whose member file is gone stops the build.
+ * @param {string} dir @returns {{ id: string, group: string, chars: number }[]} */
+export function keepEditions(dir) {
+  const index = join(dir, 'index.json')
+  if (!existsSync(index)) return []
+  /** @type {{ id: string, group: string, chars: number }[]} */
+  const editions = JSON.parse(readFileSync(index, 'utf8')).filter((/** @type {{ group: string }} */ row) => row.group === EDITION_GROUP)
+  for (const { id, chars } of editions) {
+    const found = readFileSync(join(dir, `${id}.txt`), 'utf8').split('\n').filter(Boolean).length
+    if (found !== chars) throw new Error(`${id} lists ${chars} characters and holds ${found}`)
+  }
+  return editions
 }

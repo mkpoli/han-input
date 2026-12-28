@@ -7,14 +7,14 @@
   // Find: one box for whatever the reader has. A clue is tried as a code in every method at once and
   // as a word of meaning. Several clues, split by spaces, leave the characters that fit them all.
   import { tick, untrack } from 'svelte'
-  import { route, setQuery, setCharset, setPage, pageHref, link, go } from '../lib/route.svelte.js'
-  import { loadCharsets, loadCharset, loadCharsetCodes, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
+  import { route, setQuery, setCharset, setLevel, setPage, pageHref, link, go } from '../lib/route.svelte.js'
+  import { loadCharsets, loadCharset, loadCharsetCodes, levelMembers, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
   import { answer, groupHits, holdingRun, intersect, partLevels, partRun, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
   import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
   import { isPuaChar } from '../../src/pua.js'
-  import { convertArithmetic } from '../../src/arithmetic.js'
+  import { NOTATIONS, convertArithmetic } from '../../src/arithmetic.js'
   import { autofocus, showRecord, choose, showDialect, ui } from '../lib/ui.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { parseRccCode, formatRccCode, isIdsSequence, matchRccByIdsList, rccSearchUrl } from '../lib/rcc.js'
@@ -30,6 +30,7 @@
   import RecordTiles from '../ui/RecordTiles.svelte'
   import { roleCandidates } from '../lib/role-find.js'
   import { splitRoleQuery, roleSearch, unicodeCandidates } from '../lib/roles.js'
+  import { followRules, hierarchyRules } from '../lib/merge-rules.svelte.js'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
@@ -166,11 +167,13 @@
     return () => { active = false }
   })
 
+  $effect(() => roleClues ? followRules() : undefined)
   $effect(() => {
     const components = roleClues
     const clues = components ? [] : readQuery(query)
     const live = members?.split('\n').filter(Boolean)
     const selected = route.set
+    const level = route.level
     retry
     let active = true
     answers = []
@@ -182,6 +185,8 @@
     failed = false
     incomplete = ''
     busy = true
+    // Readers' links decide which characters a phonetic has, and may load after the first search.
+    if (components) void hierarchyRules()
     ;(async () => {
       try {
         let entry = null
@@ -201,11 +206,15 @@
           if (!entry) throw new Error('Unknown character set')
         }
         if (components) {
+          // A level holds encoded members only, so it takes the place of the whole set, records included.
+          const part = !live && Boolean(selected && entry?.levels?.[level - 1])
+          const within = live ?? (part ? [...await levelMembers(entry, level, await loadCharset(selected))] : undefined)
+          if (!active) return
           const catalogueOnly = selected === RCC_CHARSET_ID || components.clues.some(c => c.role === 'symbol') || components.rest.some(term => parseRccCode(term) !== null)
           const pending = loadRccDataset().catch(() => null)
           const rows = catalogueOnly ? [] : await loadRoleRows().catch(() => null)
           if (!active) return
-          const local = rows?.length ? await roleCandidates(null, entry, live, components.rest, unicodeCandidates(rows, components.clues)) : []
+          const local = rows?.length ? await roleCandidates(null, entry, within, components.rest, unicodeCandidates(rows, components.clues)) : []
           if (!active) return
           if (local.length) {
             roleEntries = local
@@ -214,14 +223,14 @@
           const ds = await pending
           if (!active) return
           if (!ds && (catalogueOnly || !rows)) throw new Error('Component data unavailable')
-          const remote = ds ? await roleCandidates(ds, entry, live, components.rest) : []
+          const remote = ds ? await roleCandidates(ds, entry, within, components.rest, [], part) : []
           if (!active) return
           if (ds) rccDataset = ds
           incomplete = !ds ? 'rcc' : !rows ? 'unicode' : ''
           roleEntries = [...local, ...remote]
           return
         }
-        const membership = live ? new Set(live.filter(key => isHan(key))) : selected ? await loadCharset(selected) : null
+        const membership = live ? new Set(live.filter(key => isHan(key))) : selected ? await loadCharset(selected).then(all => levelMembers(entry, level, all)) : null
         if (!active) return
         if (!clues.length) {
           if (selected === RCC_CHARSET_ID) {
@@ -359,7 +368,7 @@
     if (busy || failed || (route.set && route.set !== RCC_CHARSET_ID) || !single) return /** @type {string[]} */ ([])
     if (isIdsSequence(single.clue.text)) return [single.clue.text]
     if (single.clue.kind === 'arithmetic') {
-      return [...new Set(/** @type {const} */ (['korean', 'general']).map(notation => convertArithmetic(single.clue.text, notation).ids).filter(isIdsSequence))]
+      return [...new Set(NOTATIONS.map(notation => convertArithmetic(single.clue.text, notation).ids).filter(isIdsSequence))]
     }
     return []
   })
@@ -549,6 +558,15 @@
   {/if}
   <CharsetFilter charsets={allCharsets} selected={route.set} onchange={id => { ui.dialect = ''; setCharset(id) }} failed={catalogueFailed && !route.set} onretry={() => retry++}
     rccOverlapCount={rccOverlap.count} rccFilterCount={rccOverlap.matchedCount} {rccOnly} onRccOnlyChange={setRccOnly} />
+
+  {#if chosen?.levels}
+    <div class="levels" role="group" aria-label={t('charset.levels')}>
+      <button class="ui-button" data-size="sm" type="button" aria-pressed={!chosen.levels[route.level - 1]} onclick={() => setLevel(0)}>{t('charset.allLevels')}</button>
+      {#each chosen.levels as level, i (level.match)}
+        <button class="ui-button" data-size="sm" type="button" aria-pressed={route.level === i + 1} onclick={() => setLevel(i + 1)}>{nameOf(level.names)} <span class="ui-count">{level.count.toLocaleString(i18n.locale)}</span></button>
+      {/each}
+    </div>
+  {/if}
 
   {#if failed}
     <div class="ui-section" role="alert">
@@ -762,8 +780,9 @@
   .clues{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
   .clue{padding:2px var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm)}
   .browse-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
+  .levels{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs);margin-block-start:var(--ui-space-sm)}
   .seg{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
-  .browse-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
+  .browse-tools button[aria-pressed='true'],.levels button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .level-toggle[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .rcc-fallback{margin:var(--ui-space-xs) 0 0}
   .rcc-search{display:inline-flex;align-items:baseline;gap:var(--ui-space-2xs);padding:4px var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);color:var(--ui-color-ink);font-size:var(--ui-text-sm);text-decoration:none;white-space:nowrap}

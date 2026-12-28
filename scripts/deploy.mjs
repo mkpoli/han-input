@@ -30,7 +30,10 @@ const LOCK_HELD = 75
 const LIST_TIME_MAX_MS = 2 * 60 * 60_000
 const UPLOAD_MAX_MS = 60 * 60_000
 const DATA = join(ROOT, 'app', 'public', 'data')
-const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+/** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
+export const NO_RECORDS = 75
+const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
@@ -277,8 +280,33 @@ export function copySealCuts(cacheDir, dataDir) {
 }
 
 /**
+ * Copies the prebuilt table of variation sequences from the cache into `app/public/data/vs`, or
+ * returns an error string when it is missing or was built from other descriptions than the installed
+ * ids-input has. `scripts/build_variation_sequences.py` builds it.
+ * @param {string} cacheDir @param {string} dataDir @param {string} descriptions path of the installed descriptions
+ */
+export function copyVariationSequences(cacheDir, dataDir, descriptions) {
+  const src = join(cacheDir, 'variation-sequences')
+  if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
+  const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
+  if (!files.length) return `table of variation sequences has no blocks: ${join(src, 'f')}`
+  const stamp = join(src, 'descriptions.sha256')
+  const built = existsSync(stamp) ? readFileSync(stamp, 'utf8').trim() : ''
+  if (built !== createHash('sha256').update(readFileSync(descriptions)).digest('hex'))
+    return 'table of variation sequences was built from another version of ids-input: run scripts/build_variation_sequences.py'
+  const dest = join(dataDir, 'vs')
+  mkdirSync(join(dest, 'f'), { recursive: true })
+  for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {
+    const from = join(src, name), to = join(dest, name)
+    rmSync(to, { force: true })
+    try { linkSync(from, to) } catch { cpSync(from, to) }
+  }
+  return null
+}
+
+/**
  * What is wrong with a staged `/data` directory for R2, or null when methods, varieties,
- * dictionary shards, and Small Seal cuts are all present.
+ * dictionary shards, Small Seal cuts, and variation sequences are all present.
  * @param {string} dataDir
  */
 export function dataProblem(dataDir) {
@@ -292,6 +320,9 @@ export function dataProblem(dataDir) {
   if (!existsSync(join(dataDir, 'seal-cuts.json.gz'))) return 'data/seal-cuts.json.gz is missing'
   const sealDir = join(dataDir, 'seal-sheets')
   if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'data/seal-sheets has no sheets'
+  if (!existsSync(join(dataDir, 'vs', 'index.json.gz'))) return 'data/vs/index.json.gz is missing'
+  const blocks = join(dataDir, 'vs', 'f')
+  if (!existsSync(blocks) || !readdirSync(blocks).some(name => name.endsWith('.gz'))) return 'data/vs/f has no blocks'
   if (!existsSync(join(dataDir, 'roles.tsv.gz'))) return 'data/roles.tsv.gz is missing'
   return null
 }
@@ -320,6 +351,20 @@ function run(command, args, timeout) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
   const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', timeout })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
+}
+
+/**
+ * Brings the stored list of /abbreviations up to the compendium's present records, and checks it. False when the compendium
+ * does not answer, so that its outage does not hold this site; any other failure stops the deploy.
+ * @param {(args: string[]) => number | null} [script] runs the build script and gives its exit code
+ */
+export function renewAbbreviations(script = args => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit' }).status) {
+  for (const args of [[], ['--check']]) {
+    const status = script(args)
+    if (status === NO_RECORDS) return false
+    if (status !== 0) throw new Error('the records were read, but the stored list of /abbreviations could not be brought up to date')
+  }
+  return true
 }
 
 /** @param {Array<[string, string[]]>} commands */
@@ -397,13 +442,29 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
+  // The site carries the compendium's records as of now, with a drawing for each new form. The checkout gets its own files back.
+  const kept = ABBREVIATION_FILES.map(file => /** @type {const} */ ([file, readFileSync(file)]))
+  const restore = () => { for (const [file, body] of kept) writeFileSync(file, body) }
+  process.on('exit', restore)
+  // A signal ends the process without an exit event unless it is handled. Only until the files are back: later a signal ends the deploy at once.
+  const SIGNALS = /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])
+  const stopped = () => process.exit(1)
+  for (const signal of SIGNALS) process.on(signal, stopped)
+  let renewed = false
+  try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
+  const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
+  if (!renewed) console.error(outage)
   // The site is built before the bucket changes, so a build that fails leaves the live data alone.
   run('bun', ['run', 'build'])
+  restore()
+  process.off('exit', restore)
+  for (const signal of SIGNALS) process.off(signal, stopped)
   const dist = join(ROOT, 'dist')
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   rmSync(r2Stage, { recursive: true, force: true })
   linkOrCopyTree(cachedData, r2Stage)
-  const stageProblem = copyDictionaryShards(CACHE, r2Stage) ?? copySealCuts(CACHE, r2Stage) ?? dataProblem(r2Stage)
+  const stageProblem = copyDictionaryShards(CACHE, r2Stage) ?? copySealCuts(CACHE, r2Stage)
+    ?? copyVariationSequences(CACHE, r2Stage, join(ROOT, 'node_modules/ids-input/data/variant-descriptions.tsv.gz')) ?? dataProblem(r2Stage)
   if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
 
   // Read from the very files the bucket is made to hold, so the list and the data are of one release.
@@ -452,6 +513,7 @@ if (import.meta.main) {
       const list = await fetch(`${SITE}/data/${images.path}`).catch(() => null)
       const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images) : `${images.path} is not served`
       if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
+      if (!renewed) console.error(outage)
       console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
       process.exit(0)
     }

@@ -17,6 +17,18 @@
       "name": "渚 and 你家胡妹, Glyph Atlas #中文 chat (mkpoli/glyph-atlas#2752)",
       "date": "2026-12-18",
       "url": "https://github.com/mkpoli/glyph-atlas/issues/2752"
+    },
+    {
+      "id": "tcs-808",
+      "name": "中日韓共用常見八百漢字表, Trilateral Cooperation Secretariat, through marmooo/kanji-tables",
+      "url": "https://cn.tcs-asia.org/data/etcData/PUB_1570754349.pdf",
+      "licence": "none stated"
+    },
+    {
+      "id": "tongyong-guifan",
+      "name": "通用規範漢字表, 規範字與繁體字、異體字對照表, through marmooo/kanji-tables",
+      "url": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8_%E4%BA%8C%E7%BA%A7%E5%AD%97.txt",
+      "licence": "official table"
     }
   ],
   "groups": [
@@ -59,6 +71,24 @@
       "sources": [
         "glyph-atlas-2752"
       ]
+    }
+  ],
+  "pairs": [
+    {
+      "chars": [
+        "丰",
+        "豊"
+      ],
+      "relation": "simplified",
+      "source": "tcs-808"
+    },
+    {
+      "chars": [
+        "谄",
+        "謟"
+      ],
+      "relation": "allograph",
+      "source": "tongyong-guifan"
     }
   ]
 }

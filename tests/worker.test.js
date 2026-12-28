@@ -126,6 +126,7 @@ describe('worker', () => {
   test('keeps a non-page miss as a plain 404', async () => {
     const response = await fetch('/nope', { headers: { accept: 'application/json' } })
     expect(response.status).toBe(404)
+    expect(response.headers.get('cache-control')).toBe('no-store')
     expect(await response.text()).toBe('missing')
   })
   test('answers HEAD for a known path and a missing page', async () => {

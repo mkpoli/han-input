@@ -26,6 +26,7 @@ A member is a string of one or more code points. GB 12052 writes 1,718 archaic H
 | Ext.C1 withdrawn · J | One J-source character dropped from the CJK C1 candidate by IRGN1198, printed as C1 no. 08772 and JMK65904 without a glyph |
 | Ext.A removed · J | One J-source ideograph, A-2360, removed from Japan's CJK A proposal revision 5 in IRGN424; the document prints no glyph |
 | UNC withdrawn · UTC | 16 UTC-source rows from IRGN1525, withdrawn from the UNC proposal; the document prints each glyph as private-use text |
+| CNS planes 3 to 7, 9 and 10 | 全字庫's mapping of 2026-08-05, with ten cells from its live site; see [CNS planes](#cns-planes) |
 | CNS11643全字庫 | All 123 exact registration-source labels from the 2026-08-05 bulk release, across Han, other scripts and symbols |
 | GB/T 12052-1989 | The standard's printed 94×94 table: 682 symbols, 3,424 first-level Hangul and 1,873 second-level rows, 94 of them 吏讀字. The set lists 5,954 distinct characters; 23 positions repeat a glyph, 1,718 archaic syllables are jamo sequences, and two 吏讀字 positions have no scalar |
 | Unihan G sources | 13 publication-level G source codes from Unicode 18.0.0 `kIRG_GSource`, each a set of assigned characters; `GZ·U` is the encoded GZ source while `gz` is 字統's broader snapshot |
@@ -33,6 +34,8 @@ A member is a string of one or more code points. GB 12052 writes 1,718 archaic H
 | CBETA缺字 | 31,935 CB codes: 31,664 from CBETA's missing-character database and 271 found only in its image archive. 16,607 map to a Unicode character and 15,328 do not; 28,388 carry CBETA's glyph image |
 | FZ oversized PUA | 633 BMP private-use slots defined by the 方正超大字符集 fonts' cmaps; the font files and glyph outlines are not kept |
 | 方言字 | Fourteen sets of characters that one doculect coined or gave its own use: twelve Chinese varieties from the 嚴式方言字 list, 日本國字 and 朝鮮國字 |
+
+| Official tables | 17 tables of China, Taiwan, Japan, Korea and Singapore and two shared ones; see [Official tables](#official-tables) |
 
 Each set has a unique character count and a source-row count. A source row joins through its assigned scalars, or through its private-use glyph slot where no scalar is assigned. A row whose only glyph is an Ideographic Description Sequence stays out of the scalar count and is kept as a record on the set. Repeated mappings, variation sequences and IDS descriptions can make the counts differ. Draft row numbers never establish Unicode assignments.
 
@@ -47,6 +50,63 @@ The panel groups every source character of the selected set by Unicode block: UR
 WS2024 carries the tag Ext. K (planned), 擴K（預定） in Traditional Chinese, in the picker, the set name, the compare list and a record card's set links; set search finds it by Ext.K, Extension K or the tag in any interface language. IRG Working Set 2024 is the repertoire the IRG is preparing for the next CJK Unified Ideographs extension, and the IRG lists its block as TBD. Ext.K is the next unused extension letter, so the tag is editorial and its tooltip says so. The 4,646 unencoded rows are 字統網 IDS descriptions without WS2024 serials; only the 28 rows already in Unicode carry a serial. Block shares and occupancy leave Ext.K out until Unicode assigns it.
 
 Sets with unencoded rows link to their records; 50 字統網 sets carry IDS descriptions this way. Proposal sets with unencoded forms link to their source rows.
+
+## CNS planes
+
+字統 lists CNS 11643 plane by plane. T3 to T7, T9 and TA take each cell's character from 全字庫's
+[MapingTables.zip](https://www.cns11643.gov.tw/opendata/MapingTables.zip) of 2026-08-05 instead, through
+`scripts/sources/charsets-cns-planes.mjs`:
+
+- 字統 prints the ordinary character for a compatibility ideograph, such as 免 at 3-2452 for U+2F80E. The official character is used.
+- 58 cells that 全字庫 no longer holds are left out. Its site shows 55 of them as 「同字形」 with another cell, and has no page for 6-2963 刻
+  and two cells of plane 9.
+- Ten cells follow the live site as read on 2026-12-29, which is newer than the file. Unihan `kIRG_TSource` agrees with eight of them and is
+  silent on 10-255C and 10-616A. At 6-334A both the file and the site have 𥘲, and Unihan has U+2F953.
+- Where 全字庫 has only a private-use code, 字統's character stays. It is an editorial identification.
+
+T1 and T2 already agreed. T11 and later planes follow 字統.
+
+## Official tables
+
+`scripts/build_official_tables.mjs` writes the tables below from [marmooo/kanji-tables](https://github.com/marmooo/kanji-tables),
+pinned in `app/public/charsets/official_source.json`. The issuing body is the source of each set, and `source.compiler` names the collection and its commit.
+
+| Set | Table | Characters | How the collection got it |
+| --- | --- | --- | --- |
+| J学年 | 学年別漢字配当表 (2017), six school years | 1,026 | Wikipedia; each year agrees with the grades of KANJIDIC2 |
+| J当用 | 当用漢字表 (1946), with the 133 original forms printed in brackets (code `X`) | 1,983 | Wikisource; agrees with the Aozora Bunko copy, which writes 劵 for 券 |
+| J当用字体 | 当用漢字字体表 (1949) | 1,850 | Aozora Bunko; the old forms the collection adds are not printed in the table and are left out |
+| G通用 | 现代汉语通用字表 (1988) | 7,000 | a university copy, corrected by the collection; its header names 国家教委 as co-issuer, which belongs to 常用字表 |
+| G独体 | 现代常用独体字表 (GF 0013-2009) | 256 | the standard's PDF |
+| G部首 | 汉字部首表 (GF 0011-2009), main radicals | 201 | Wikipedia |
+| G应用 | 汉字应用水平字表 (GF 2002-2016), lists 甲, 乙 and 丙 | 5,500 | the standard's PDF |
+| G国际中文 | 国际中文教育中文水平等级标准 (GF 0025-2021), levels 1 to 6 and 7–9 | 3,000 | OCR of the official PDF, elkmovie/hsk30 |
+| G手写 | the same standard's handwriting table, three levels | 1,200 | OCR of the official PDF, elkmovie/hsk30 |
+| G义教 | 义务教育语文课程常用字表 (2022), two lists | 3,500 | the official PDF; the same characters as level 1 of 通用规范汉字表 |
+| G基本字 | 识字、写字教学基本字表 (2022) | 300 | the official PDF; the radical forms it prints in brackets are left out |
+| G异体 | 第一批异体字整理表 (1955), kept and retired forms | 1,858 | Wikisource |
+| T新增 | 新增正字 of the MOE Dictionary of Variants | 408 | the dictionary; 57 of its 465 characters are images |
+| K人名全表 | the Supreme Court's current list for personal names | 9,090 | the court's lookup, without 405 private-use characters |
+| SG小学 | 欢乐伙伴 primary school list (2015), twelve half-years | 1,655 | the collection states no intermediate source |
+| 中日韓共用 | 中日韩共用常见八百汉字表 (2014): 808 characters with their traditional, Japanese and Korean forms (codes `T`, `J`, `K`) | 1,137 | the secretariat's PDF |
+| 五地域共通 | characters by how many of five regional tables list them | 6,387 | computed by the collection; no government issued it |
+
+A level is a rule on the code a set gives its members, stored as `levels` in the catalogue. Find narrows a set to one level through
+`?level=`, counted from 1. G通规, G常用, G一简, G0, J0, J人名 and K敎育 have levels by the codes they already carried.
+
+Five older sets changed with this import:
+
+- **J人名** now has the 864 forms of [別表第三](https://www.moj.go.jp/content/001465737.pdf) as amended on 2026-06-26, with 勒 added. The old
+  forms stand at their own code points, from Unihan `kJinmeiyoKanji`; the collection and 字統 both folded 57 of them, such as 海 for U+FA45.
+- **J3** and **J4** follow Unihan `kJIS0213`. 字統 folded the compatibility characters and had 佑 at 1-89-24, which is U+FA4F.
+- **H常用** has 媪 at 0941 and 睾 at 2772, as the Education Bureau's [lookup](https://www.edbchinese.hk/lexlist_ch/) draws them and as its notes
+  say (「亦作媼」, 「或作睪，今作睾」); 字統 has 媼 and 睪. At 0528 the lookup files the character under 告 and notes 「或作告，今作吿」; the set keeps 告, as Unihan does.
+- **G通规** gives each of the 8,105 characters its own number, also where another row names it as a variant.
+
+The character page lists the tables that hold a character. It reads `app/public/charsets/tables/index.json` and one shard of 1,024 code points.
+
+Four tables of the collection are left out. Its GBK and Johab lists come from a program's code pages and hold 20,902 and 4,256
+characters, and its TCVN 6909 is the sum of the four Vietnamese sets already here. Its `人名用漢字表`, dated 1951 in its index, holds the current table.
 
 ## CNS source categories
 
@@ -131,7 +191,7 @@ Character cards show the G source beside its code, and a printed record card doe
 
 ## Data and checks
 
-The checked-in [catalogue](../app/public/charsets/index.json), per-set text files, `.codes.tsv` files and [source digests](../app/public/charsets/sources.json) work without requests to external services. Each member file has one member per line, so a jamo sequence stays one member. Each code file has one `character<TAB>code` line for each member the source gives a code, in the set's source order; the catalogue's `codes` field points to it. A member without a source code keeps no line. `bun scripts/build_charset_codes.mjs` refreshes those files from the pinned payloads in `cache/` without refetching the catalogue. The generator checks downloaded bytes, and the digests an importer pins in its `<id>_source.json`, against recorded SHA-256 values. Source files are cached under `cache/`; changed inputs require a reviewed digest update.
+The checked-in [catalogue](../app/public/charsets/index.json), per-set text files, `.codes.tsv` files and [source digests](../app/public/charsets/sources.json) work without requests to external services. Each member file has one member per line, so a jamo sequence stays one member. Each code file has one `character<TAB>code` line for each member the source gives a code, in the set's source order; the catalogue's `codes` field points to it. A member without a source code keeps no line. The generator checks downloaded bytes, and the digests an importer pins in its `<id>_source.json`, against recorded SHA-256 values. Source files are cached under `cache/`; changed inputs require a reviewed digest update.
 
 ```sh
 bun scripts/import_irg_records.mjs

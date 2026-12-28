@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { NAV } from '../app/lib/paths.js'
-import { SEO_LOCALES, SITE, alternatesOf, applySeo, canonicalPath, localeOf, localizedUrl, seoOf } from '../app/lib/seo.js'
+import { SEO_LOCALES, SITE, alternatesOf, applySeo, canonicalPath, localeOf, localizedUrl } from '../app/lib/seo.js'
+import { seoOf } from '../app/lib/seo-text.js'
 import en from '../messages/en.json' with { type: 'json' }
 import ja from '../messages/ja.json' with { type: 'json' }
 
@@ -117,7 +118,7 @@ describe('page SEO', () => {
       expect(alts).toEqual(alternatesOf('/readings').map(a => [a.lang, a.href]))
       expect(nodes.find(n => n.attrs.rel === 'canonical')?.attrs.href).toBe('https://han.mkpo.li/readings?lang=ja')
 
-      applySeo('notfound', '/nope')
+      applySeo('notfound', '/nope', seoOf('notfound', '/nope'))
       expect(nodes.some(n => n.attrs.rel === 'alternate')).toBe(false)
       expect(nodes.find(n => n.attrs.name === 'robots')?.attrs.content).toBe('noindex, nofollow')
     } finally {

@@ -1,4 +1,4 @@
-// Turns the fingering-letter tables of IRG N2645 (Appendices A, B, C) into 減字譜 entries.
+// Turns the fingering-letter tables of IRG N2645 (Appendices A, B, C, G) into 減字譜 entries.
 // Spellings of one name in simplified, traditional, or variant characters become one traditional
 // name, and search folds a query the same way. Different names of a fingering are all kept.
 
@@ -38,6 +38,13 @@ export const ENCODED = {
   '⿱一八': '𬺢', '⿱口一': '𬺣', '⿱亠早': '𬺥', '⿱亠品': '𬺦', '⿱⺈𫩏': '𬺨', '⿱⺊日': '𬺩', '⿰犭罢': '𬺪',
 }
 
+// Source ids of the handbooks behind Appendix G's codes, as far as a letter without a description is found in them.
+/** @type {Record<string, string>} */
+const HANDBOOKS = {
+  BPZ: 'baipingzhai', CYT: 'chengyitang', HYM: 'huiyan-mizhi-ding', QXC: 'qinxue-congshu', TWG: 'tianwenge',
+  GYZ: 'guqin-yanzoufa', CMJ: 'chongxiu-menjing', QBY: 'qinxue-beiyao-n2645',
+}
+
 /** RFC 4180 rows keyed by the header line. @param {string} text @returns {Row[]} */
 export function parseCsv(text) {
   /** @type {string[][]} */
@@ -63,6 +70,27 @@ export function parseCsv(text) {
   })
 }
 
+/**
+ * The handbooks Appendix G gives as direct evidence (Map) or as a unifiable form (Unify) of each letter.
+ * @param {{ c: string, g: string }} tables @returns {Map<string, string[]>}
+ */
+export function handbooksOf(tables) {
+  const serials = new Map(parseCsv(tables.c).map(row => [Number(row.SN), row.Glyph]))
+  /** @type {Map<string, string[]>} */
+  const found = new Map()
+  for (const row of parseCsv(tables.g)) {
+    const books = Object.keys(row).filter(key => /^Src\d+$/u.test(key)).map(key => HANDBOOKS[row[key].slice(0, 3)]).filter(Boolean)
+    // "&037;" is a serial number of Appendix C; WS2021 serials are characters outside the three tables.
+    for (const [, serial, code] of `${row.Map} ${row.Unify}`.matchAll(/&(\d+);|U\+([0-9A-F]+)/gu)) {
+      const listed = serial ? serials.get(Number(serial)) : String.fromCodePoint(parseInt(code, 16))
+      if (!listed) throw new Error(`${row.SN}: no letter ${serial} in Appendix C`)
+      const glyph = ENCODED[listed] ?? listed
+      found.set(glyph, [...new Set([...(found.get(glyph) ?? []), ...books])])
+    }
+  }
+  return found
+}
+
 /** Category from the element marks of Table 2.3 (“Big” column). @param {string} marks */
 export function subsystemOf(marks) {
   if (!marks) return 'small-sign'
@@ -82,7 +110,7 @@ const LEADING = {
 }
 
 /**
- * @param {{ a: string, b: string, c: string }} tables CSV text of the three appendices
+ * @param {{ a: string, b: string, c: string, g: string }} tables CSV text of the four appendices
  * @param {readonly DescriptionGroup[]} groups
  * @returns {MusicEntry[]}
  */
@@ -95,6 +123,7 @@ export function buildJianziEntries(tables, groups) {
       described.set(glyph, group)
     }
   }
+  const handbooks = handbooksOf(tables)
   /** @type {Map<string, MusicEntry>} */
   const entries = new Map()
   for (const row of [tables.a, tables.b, tables.c].flatMap(parseCsv)) {
@@ -103,7 +132,8 @@ export function buildJianziEntries(tables, groups) {
     if (entries.has(glyph)) throw new Error(`${glyph} is listed twice`)
     const encoded = [...glyph].length === 1
     const note = described.get(glyph)
-    const refs = (note?.refs ?? []).filter(id => id !== N2645_SOURCE)
+    // A description names its own sources; without one, the handbooks show where the letter is used.
+    const refs = (note?.refs ?? handbooks.get(glyph) ?? []).filter(id => id !== N2645_SOURCE)
     const serial = encoded ? `u${glyph.codePointAt(0)?.toString(16)}` : `c${row.SN.padStart(3, '0')}`
     entries.set(glyph, {
       id: LEADING[glyph] ?? `jz-${serial}`,

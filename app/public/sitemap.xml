@@ -551,6 +551,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/variation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/variation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/variation?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/variation?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/variation?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/variation?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/variation"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/variation?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/variation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/variation?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/variation?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/variation?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/variation?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/variation"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/variation?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/variation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/variation?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/variation?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/variation?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/variation?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/variation"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/variation?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/variation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/variation?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/variation?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/variation?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/variation?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/variation"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/variation?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/variation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/variation?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/variation?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/variation?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/variation?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/variation"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/dialects</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/dialects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/dialects?lang=ja"/>
@@ -648,6 +698,256 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/hun?lang=zh-Hant"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/hun?lang=ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/hun"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/etymons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/etymons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/etymons?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/etymons?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/etymons?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/etymons?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/etymons"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/etymons?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/etymons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/etymons?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/etymons?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/etymons?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/etymons?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/etymons"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/etymons?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/etymons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/etymons?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/etymons?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/etymons?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/etymons?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/etymons"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/etymons?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/etymons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/etymons?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/etymons?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/etymons?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/etymons?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/etymons"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/etymons?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/etymons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/etymons?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/etymons?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/etymons?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/etymons?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/etymons"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/sawndip</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/sawndip"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/sawndip?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/sawndip?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/sawndip?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/sawndip?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/sawndip"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/sawndip?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/sawndip"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/sawndip?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/sawndip?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/sawndip?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/sawndip?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/sawndip"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/sawndip?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/sawndip"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/sawndip?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/sawndip?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/sawndip?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/sawndip?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/sawndip"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/sawndip?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/sawndip"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/sawndip?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/sawndip?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/sawndip?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/sawndip?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/sawndip"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/sawndip?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/sawndip"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/sawndip?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/sawndip?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/sawndip?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/sawndip?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/sawndip"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/nom</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/nom"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/nom?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/nom?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/nom?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/nom?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/nom"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/nom?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/nom"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/nom?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/nom?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/nom?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/nom?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/nom"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/nom?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/nom"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/nom?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/nom?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/nom?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/nom?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/nom"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/nom?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/nom"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/nom?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/nom?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/nom?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/nom?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/nom"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/nom?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/nom"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/nom?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/nom?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/nom?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/nom?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/nom"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/gukja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/gukja"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/gukja?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/gukja?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/gukja?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/gukja?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/gukja"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/gukja?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/gukja"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/gukja?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/gukja?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/gukja?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/gukja?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/gukja"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/gukja?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/gukja"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/gukja?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/gukja?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/gukja?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/gukja?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/gukja"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/gukja?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/gukja"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/gukja?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/gukja?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/gukja?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/gukja?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/gukja"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/gukja?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/gukja"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/gukja?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/gukja?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/gukja?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/gukja?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/gukja"/>
     <priority>0.8</priority>
   </url>
   <url>
@@ -948,6 +1248,106 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/music?lang=zh-Hant"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/music?lang=ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/music"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/units</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/units"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/units?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/units?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/units?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/units?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/units"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/units?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/units"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/units?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/units?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/units?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/units?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/units"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/units?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/units"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/units?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/units?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/units?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/units?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/units"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/units?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/units"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/units?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/units?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/units?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/units?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/units"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/units?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/units"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/units?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/units?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/units?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/units?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/units"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/peoples</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/peoples"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/peoples?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/peoples?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/peoples?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/peoples?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/peoples?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/peoples"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/peoples?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/peoples?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/peoples?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/peoples?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/peoples?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/peoples"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/peoples?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/peoples?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/peoples?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/peoples?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/peoples?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/peoples"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/peoples?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/peoples?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/peoples?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/peoples?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/peoples?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/peoples"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/peoples?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/peoples?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/peoples?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/peoples?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
     <priority>0.8</priority>
   </url>
 </urlset>

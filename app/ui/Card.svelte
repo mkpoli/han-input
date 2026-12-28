@@ -9,14 +9,16 @@
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
-  import { link, route, go, open, goDictionaryTrace } from '../lib/route.svelte.js'
+  import { link, route, go, goQuery, open, goDictionaryTrace } from '../lib/route.svelte.js'
   import { put, hideSheet } from '../lib/ui.svelte.js'
   import { copy } from '../lib/clip.svelte.js'
   import { i18n, nameOf, t } from '../lib/i18n.svelte.js'
   import { FAMILIES } from '../lib/families.js'
   import SourceCode from './SourceCode.svelte'
   import ComponentRoles from './ComponentRoles.svelte'
+  import EtymonLine from './EtymonLine.svelte'
   import { unicodeComposition } from '../lib/roles.js'
+  import { twoPhoneticComposition } from '../lib/two-phonetics.js'
   import { curatedCardRoles } from '../lib/curated-roles.js'
   import RccTiles from './RccTiles.svelte'
   import { isHan } from '../../src/fold.js'
@@ -26,6 +28,9 @@
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
   import { HUES } from '../lib/dialects.js'
+  import CharErrata from './CharErrata.svelte'
+  import CharTables from './CharTables.svelte'
+  import CardVariation from './CardVariation.svelte'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
   import { characterVariants, mergeHanIdsVariants, mergeHanVariants, variantGroupOf } from '../../src/variants.js'
@@ -101,6 +106,19 @@
     const dialog = /** @type {HTMLElement} */ (event.currentTarget).closest('dialog')
     if (dialog) hideSheet()
     go(page, method)
+    if (dialog) {
+      await tick()
+      const main = /** @type {HTMLElement | null} */ (document.querySelector('main'))
+      if (main) { main.tabIndex = -1; main.focus() }
+    }
+  }
+  /** @param {MouseEvent} event @param {string} targetChar */
+  async function openVariation(event, targetChar) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    const dialog = /** @type {HTMLElement} */ (event.currentTarget).closest('dialog')
+    if (dialog) hideSheet()
+    if (route.page !== 'variation' || route.q !== targetChar) goQuery('variation', targetChar)
     if (dialog) {
       await tick()
       const main = /** @type {HTMLElement | null} */ (document.querySelector('main'))
@@ -224,7 +242,7 @@
     }
   }
 
-  const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
+  const composition = $derived((char ? twoPhoneticComposition(char) : undefined) ?? unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
   const VARIANT_RELATION_ORDER = ['allograph', 'variant', 'borrowed', 'substitute', 'abbreviation', 'semantic', 'seal', 'compatibility']
   const variantGroups = $derived.by(() => {
@@ -312,6 +330,7 @@
         </div>
       </div>
     </header>
+    {#if isHan(char)}<EtymonLine {char} onpick={follow} />{/if}
     {#if composition}<ComponentRoles {composition} {char} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
@@ -363,6 +382,9 @@
         </dl>
       </section>
     {/if}
+
+    <CharTables {char} />
+    <CharErrata {char} onfollow={follow} />
 
     {#if variants.length || idsVariants.length}
       <section class="family">
@@ -440,6 +462,8 @@
         {/if}
       </section>
     {/if}
+
+    {#if isHan(char)}<CardVariation {char} onvisit={event => openVariation(event, char)} />{/if}
 
     {#if writings.length}
       <section class="family">
