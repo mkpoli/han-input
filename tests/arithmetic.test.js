@@ -55,8 +55,8 @@ describe('arithmetic composition', () => {
     }
   })
 
-  test('takes the enclosure usual for the part on the left of <', () => {
-    for (const [text, ids] of [['疒<丙', '⿸疒丙'], ['門<日', '⿵門日'], ['匚<斤', '⿷匚斤'], ['囗<大', '⿴囗大'], ['鬼<未', '⿺鬼未']]) {
+  test('takes the enclosure usual for the enclosing part', () => {
+    for (const [text, ids] of [['疒<丙', '⿸疒丙'], ['門<日', '⿵門日'], ['匚<斤', '⿷匚斤'], ['囗<大', '⿴囗大'], ['鬼<未', '⿺鬼未'], ['勹<日', '⿹勹日'], ['月>辶', '⿺辶月'], ['日>勹', '⿹勹日']]) {
       expect(convertArithmetic(text, 'vietnamese').ids).toBe(ids)
     }
   })
