@@ -9,7 +9,7 @@ import { filterMusicEntries } from '../src/music.js'
 const TABLES = join(import.meta.dir, '../scripts/sources/irg-n2645')
 /** @param {string} name */
 const read = name => readFileSync(join(TABLES, name), 'utf8')
-const tables = { a: read('app-a.csv'), b: read('app-b.csv'), c: read('app-c.csv') }
+const tables = { a: read('app-a.csv'), b: read('app-b.csv'), c: read('app-c.csv'), g: read('app-g.csv') }
 const entries = /** @type {import('../src/music.js').MusicEntry[]} */ (letters)
 /** @param {string} glyph */
 const letter = glyph => entries.find(entry => (entry.char ?? entry.ids) === glyph)
@@ -37,6 +37,14 @@ describe('IRG N2645 fingering letters', () => {
     }
     expect(letter('𬺪')?.pitch).toBe('擺猱')
     expect(letter('𬺥')?.pitch).toBe('齊撮')
+  })
+
+  test('a letter without a description names the handbooks of Appendix G that use it', () => {
+    expect(letter('⿴囗叀')).toMatchObject({ roleZh: '', refs: ['qinxue-congshu', 'tianwenge', 'qinxue-beiyao-n2645'] })
+    expect(letter('点')?.refs).toEqual(['chengyitang'])
+    expect(letter('𬺪')?.refs).toEqual(['qinxue-congshu']) // listed as &113;
+    expect(letter('⿰彳⿱山𠮛')?.refs).toEqual(['woyunlou']) // described
+    expect(entries.filter(entry => !entry.roleZh && entry.refs)).toHaveLength(21)
   })
 
   test('spellings of one name fold and different names stay', () => {

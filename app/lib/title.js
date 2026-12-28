@@ -14,6 +14,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   seal: ['seal.title', 'seal.seo'],
   taboo: ['taboo.title', 'taboo.seo'],
   music: ['music.title', 'music.seo'],
+  units: ['units.title', 'units.seo'],
   radicals: ['radicals.title', 'radicals.seo'],
   dialects: ['dialects.title', 'dialects.seo'],
   hun: ['hun.title', 'hun.seo'],

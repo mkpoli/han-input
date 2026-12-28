@@ -207,6 +207,8 @@
     { "glyphs": ["⿱冂⿹勹厂"], "refs": ["ziyuantang"], "zh": "剔歷的合寫：剔是中指向外出弦，歷是食指連挑兩弦。", "en": "剔 and 歷 written as one sign: 剔 is the middle finger plucking outward, 歷 the index finger flicking outward across two strings." },
     { "glyphs": ["⿰臣⿱𠂉丶"], "refs": ["ziyuantang", "erxiang"], "zh": "緊彈。", "en": "Fast plucking." },
     { "glyphs": ["𡵉"], "refs": ["ziyuantang"], "zh": "微吟的簡寫。", "en": "Short for 微吟, a slight 吟." },
-    { "glyphs": ["束", "賴", "頼"], "refs": ["ziyuantang", "erxiang"], "zh": "用於「懶進復」：左指一上一下，如拉上去再墜下來，滑潤而有勁。", "en": "Used in 懶進復: the left finger goes up and back down, as if pulled up and let fall, smoothly but with strength." }
+    { "glyphs": ["束", "賴", "頼"], "refs": ["ziyuantang", "erxiang"], "zh": "用於「懶進復」：左指一上一下，如拉上去再墜下來，滑潤而有勁。", "en": "Used in 懶進復: the left finger goes up and back down, as if pulled up and let fall, smoothly but with strength." },
+    { "glyphs": ["𬨢"], "refs": ["deyintang"], "zh": "走撞的簡寫。", "en": "Short for 走撞." },
+    { "glyphs": ["⿰彳⿱山𠮛"], "refs": ["woyunlou"], "zh": "「微」字的簡寫。", "en": "Short for the character 微." }
   ]
 }
