@@ -1,12 +1,17 @@
 import { dialectSource } from './dialects.svelte.js'
 import { hun } from './hun.svelte.js'
 import { catalogue } from './hun-catalogue.js'
-import tabooRaw from '../../data/taboo.json' with { type: 'json' }
 
 const dictionary = $derived(new Map(hun.data?.rows.map(row => ['moe-' + row.id, row])))
-const tabooEntries = new Map(
-  /** @type {import('../../src/taboo.js').TabooDataset} */ (tabooRaw).entries.map(row => [row.id, row]),
-)
+/** The taboo table, fetched when the history of one of its entries is first shown. */
+let tabooEntries = $state.raw(/** @type {Map<string, import('../../src/taboo.js').TabooEntry> | null} */ (null))
+/** @type {Promise<void> | null} */
+let tabooPending = null
+function loadTaboo() {
+  tabooPending ??= import('../../data/taboo.json').then(file => {
+    tabooEntries = new Map(/** @type {import('../../src/taboo.js').TabooDataset} */ (/** @type {unknown} */ (file.default)).entries.map(row => [row.id, row]))
+  }).catch(() => { tabooPending = null })
+}
 
 /** @param {string} id @returns {import('../../src/wiki.js').Content | undefined} */
 export function importedRevision(id) {
@@ -16,7 +21,8 @@ export function importedRevision(id) {
       readings:row.readings ?? [], def:row.def ?? '', note:row.note ?? '', source:row.source ?? '' }
   }
   if (id.startsWith('taboo-')) {
-    const row = tabooEntries.get(id.slice(6))
+    if (!tabooEntries) loadTaboo()
+    const row = tabooEntries?.get(id.slice(6))
     if (row) {
       return {
         kind: 'taboo',

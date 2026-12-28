@@ -10,7 +10,7 @@ unencoded source row visible.
 Planes 2 and 3 go into 4096-code-point slices under one family, 'Han Ext'; Small Seal goes into 256-code-point
 slices, since its outlines are heavier, and LXGW Seal's Small Seal subset goes into one file under its own
 family, 'LXGW Seal'. The basic plane goes into slices under 'Jigmo', used only where a system has no face for it. The CNS
-plane-15 private-use glyphs go into 4096-code-point slices under 'CNS PUA'. Writes app/public/fonts,
+plane-15 private-use glyphs go into 4096-code-point slices under 'CNS PUA'. Writes app/fonts,
 app/fonts.css and app/lib/lxgw-seal.js.
 Run after unzipping Jigmo-20250912.zip into cache/jigmo, fetching the two Noto TTFs into cache/noto,
 downloading Sealie-Regular.ttf from iebb/sealie v1.4.0 into cache/sealie, downloading
@@ -31,7 +31,7 @@ args = parser.parse_args()
 rebuild_all = args.only is None
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "app/public/fonts"
+OUT = ROOT / "app/fonts"
 OUT.mkdir(parents=True, exist_ok=True)
 if rebuild_all:
     for old in OUT.glob("*.woff2"):
@@ -162,19 +162,19 @@ lines = [
     "   for the Small Seal characters it covers.",
     "   'CNS PUA' carries the unencoded CNS source rows, from TW-Sung-Plus (數位發展部, OGDL 1.0).",
     "   'CNS Composed' draws the rows han-compose can build from an IDS, in GenZui Sans. */",
-    "@font-face { font-family: 'CNS Composed'; src: url('/fonts/cns-composed.woff2') format('woff2'); font-display: swap; unicode-range: U+324D6, U+FFB0E-FFB0F; }",
-    *(f"@font-face {{ font-family: 'Jigmo'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}" for name, codes in basic_faces),
-    f"@font-face {{ font-family: 'LXGW Seal'; src: url('/fonts/lxgw-seal.woff2') format('woff2'); font-display: swap; unicode-range: {lxgw_range}; }}",
+    "@font-face { font-family: 'CNS Composed'; src: url('./fonts/cns-composed.woff2') format('woff2'); font-display: swap; unicode-range: U+324D6, U+FFB0E-FFB0F; }",
+    *(f"@font-face {{ font-family: 'Jigmo'; src: url('./fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}" for name, codes in basic_faces),
+    f"@font-face {{ font-family: 'LXGW Seal'; src: url('./fonts/lxgw-seal.woff2') format('woff2'); font-display: swap; unicode-range: {lxgw_range}; }}",
 ]
 for name, codes in faces:
     # Sealie's monoline forms fill three quarters of the em, so they are scaled to stand beside Han.
     size = " size-adjust: 125%;" if name.startswith("sealie-") else ""
-    lines.append(f"@font-face {{ font-family: 'Han Ext'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes};{size} }}")
+    lines.append(f"@font-face {{ font-family: 'Han Ext'; src: url('./fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes};{size} }}")
 for name, codes in cns_faces:
-    lines.append(f"@font-face {{ font-family: 'CNS PUA'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}")
+    lines.append(f"@font-face {{ font-family: 'CNS PUA'; src: url('./fonts/{name}') format('woff2'); font-display: swap; unicode-range: {codes}; }}")
 lines += [
     "/* Characters with the Nôm reading marks U+16FF0 and U+16FF1, cut from Nom Na Tong (MIT). */",
-    "@font-face { font-family: 'Nom Marks'; src: url('/fonts/nom-marks.woff2') format('woff2'); font-display: swap; }",
+    "@font-face { font-family: 'Nom Marks'; src: url('./fonts/nom-marks.woff2') format('woff2'); font-display: swap; }",
 ]
 (ROOT / "app/fonts.css").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
