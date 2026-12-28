@@ -15,7 +15,7 @@
   const tagOf = form => [
     form.simplified ? t('radicals.forms.simplified') : '',
     form.places.map(place => t(`radicals.forms.place.${place}`)).join('\u00a0/ '),
-  ].filter(Boolean).join(' · ')
+  ].filter(Boolean).join('\u00a0· ')
 </script>
 
 {#snippet char(/** @type {string} */ value)}
@@ -117,6 +117,6 @@
     .char{font-size:21px}
     .head,.shape .char{font-size:26px}
     .examples{column-gap:var(--ui-space-xs)}
-    .tag{max-inline-size:4.5em}
+    .tag{max-inline-size:5.5em}
   }
 </style>
