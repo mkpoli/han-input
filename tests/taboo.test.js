@@ -103,7 +103,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
-    expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎')
+    expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎蕃酋寇賊僞漢羌殊')
     expect(of('taiping-hun')).toBe('鬼魁魏魄愧媿塊槐')
     // Every character listed has its own entry in the same tradition.
     for (const e of DATA.entries) {
@@ -897,6 +897,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(listed.filter((form, i) => listed.indexOf(form) !== i)).toEqual([])
     const rulers = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qing').map(e => e.ruler)
     expect(rulers.indexOf('福康安')).toBeGreaterThan(rulers.lastIndexOf('清末帝溥儀（宣統）'))
+  })
+
+  test('gives the words changed in books printed under the Qing', () => {
+    const words = DATA.entries.filter(e => e.id.startsWith('qing-word-'))
+    const forms = char => words.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['虜', '胡', '戎', '夷'].map(forms)).toEqual(['邊部重地境晉幕人塞外王釁勇北戎', '邊部虎麻人蕃符糊', '北兵方軍', '蕃裔𡰥'])
+    expect(words.every(e => e.category === 'avoidance' && e.citation.includes('王建《史諱辭典》'))).toBe(true)
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
