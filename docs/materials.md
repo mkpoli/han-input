@@ -64,6 +64,19 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [ids-input](https://github.com/mkpoli/ids-input) (the [IDS Workshop](https://ids.mkpo.li/)'s editor), commit `bef09af2`, with the tables it bundles: BabelStone IDS (2025-06-27), [Yi Bai IDS](https://github.com/yi-bai/ids) (commit `2f5edf58`), its component names, forms and palette, and its character vocabulary from Unihan 18.0.0 and KANJIDIC2 | Find's IDS search, the characters a description names and those written with it, and the **Compose IDS** editor | ids-input MIT; Yi Bai IDS MIT; BabelStone IDS public domain; the character vocabulary CC BY-SA 4.0 as a whole (KANJIDIC2, EDRDG), its Unihan rows Unicode License v3. Licences of each table are in the package's `data/README.md` |
 | [han-compose](https://github.com/mkpoli/han-compose), MIT; outlines from Noto Sans CJK JP and Plangothic (SIL OFL 1.1), with KanjiVG-assisted cuts (CC BY-SA 3.0) | draws an IDS as sans-serif outlines; the three composed CNS rows in `app/fonts/cns-composed.woff2` | MIT code; the drawn glyphs carry the fonts' OFL and, for KanjiVG cuts, CC BY-SA 3.0 |
 
+**方塊白文**
+
+`data/baiwen.json` holds 389 entries for 353 made characters from 韋韌《〈雲龍白曲殘本〉文字整理與研究》 (社會科學文獻出版社, 2017), tables 4-5 to 4-15, pp. 108–135, read from the page images. `page` is the printed page and `at` the table and row. Readings, meanings and components are as printed; the traditional form of a meaning is a conversion. `ids` describes the printed glyph, and `char` is the Unicode character with the same description in the IDS corpus of ids-input.
+
+- Left out: 4-5 nos. 10, 20 and 41, whose glyph cell is empty in the book, 4-5 no. 82, whose glyph is not clear on the scan, and 4-12 no. 18 (硬), which repeats the glyph of no. 6.
+- 4-5 no. 96 is printed `Tui` without a tone; the entry has tui.
+- 4-12 no. 19 (随) repeats the glyph of no. 7 in the table; the entry follows the example on p. 124, ⿰口隨.
+- The book prints 4-5 no. 18 (真), 4-6 no. 88 (舊) and no. 107 (廢) with strokes left out. `ids` describes these in full, `short` marks them, and no Unicode character is given.
+- 4-5 no. 12 has its two component columns exchanged in print. The entry has 得 as sound, as the remark in the same row says.
+- Components are given as the column prints them where the glyph differs: 4-5 no. 11 (glyph 木, column 束), no. 70 (湯, 客), no. 80 (髟, 髻), 4-6 no. 73 (按, 安), no. 76 (生, 牛), no. 114 (默, 墨), 4-7 no. 4 (迤, 拖), 4-8 no. 1 (冲, 春), 4-9 no. 3 (茶 beside 毒, 毒 only), 4-12 no. 32 (蕎, 喬), 4-14 no. 29 (凳, 登).
+- For 4-15 no. 30 (彪) the book puts a question mark before 假借, and the entry marks the meaning with one.
+- Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
+
 **訓讀**
 
 The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip/hanji-iongji-guantsik/) distinguishes 訓用字 from other uses of 替, including sound loans. It calls 人 *lâng* a 訓用字 and suggests 農 or 儂 as its 本字. For 田 *tshân* it gives 塍 as the original and calls 田 a substitute. The more specific classification as 訓用 remains a proposal.
@@ -75,6 +88,17 @@ The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip
 | 濁 *lô* | [Education Ministry, 濁水溪](https://sutian.moe.edu.tw/zh-hant/su/21447/) records the pronunciation. [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed its inclusion. |
 | 怹 *in* | [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed 怹 as the headword. The [Ministry entry](https://sutian.moe.edu.tw/zh-hant/su/13567/) lists 怹 as an alternative spelling of 𪜶. |
 | 廣州話 (51 characters, 56 readings) | [玄平方, 廣州話的訓讀與本讀（2022.8.12）](https://zhuanlan.zhihu.com/p/425580724) (edited 2023-01-26, consulted 2026-12-22), using Jyutping. Six original-character cells (凹, 舐 *laai2*, 泡, 跛, 瘸, 逛) and one 俗作 note under 撓 appear as U+FFFD replacement characters on Zhihu and are omitted rather than reconstructed; 彙’s two readings (*wui6* 匯 and *leoi6* 類) are stored as separate rows. |
+| 漢語方音字匯, 20 places (124 characters, 300 readings) | 北京大學中國語言文學系語言學教研室編《漢語方音字匯》第二版, 文字改革出版社, 1989. Every reading whose footnote names the character the reading belongs to. Tones are not recorded. Page 78 (lower half) and page 142 could not be read in the scan. Readings marked 俗 without a named character are left out, since the book's 俗 covers more than 訓讀. |
+| 海口話 (21 characters) | 杜依倩〈海口方言訓讀字再補〉,《語文研究》2008年第4期, 52–54. |
+| 瓊州話 (171 characters, 172 readings) | 梁猷剛〈瓊州方言的訓讀字〉 and〈（二）〉,《方言》1984年第2期, 146–154, and 第3期, 213–226; 陳鴻邁〈瓊州方言訓讀字補〉,《方言》1993年第1期, 42–52. Tone values follow the table in the first paper. |
+| 潮陽話 (66 characters) | 張盛裕〈潮陽方言的訓讀字〉,《方言》1984年第2期, 135–145. The printed tone letters are written as numbers. |
+| 潮汕話 (20 characters) | 林倫倫〈潮汕方言訓讀字研究——兼談方言字典對訓讀字的注音〉,《汕頭大學學報（人文科學版）》1986年第3期, 115–122, in the Teochew romanisation of the paper. |
+| 越南、柬埔寨、老撾潮州話 (152 characters) | 陳曉錦〈越南、柬埔寨、老撾三國潮州話訓讀現象比較〉,《廣東技術師範學院學報》2009年第4期, 79–84. |
+| 成都石板灘客家話 (49 characters, 50 readings) | 朴正俸、宋伶俐、官玉〈成都石板灘客家方言的訓讀字〉, 2025年第17期（總第390期）, 17–21, [DOI](https://doi.org/10.14014/j.cnki.cn11-2597/g2.2025.17.018). Readings follow the first table; differences in the second are noted. |
+| 雲龍白語 (64 characters, 65 readings) | 韋韌《〈雲龍白曲殘本〉文字整理與研究》, 社會科學文獻出版社, 2017: table 4-3, pp. 101–103, and 見 from p. 100. Characters of a manuscript song book in 方塊白文 collected at 寶豐, 雲龍 in 1958, which the book classes as 訓讀字; some of these readings are close to the Chinese ones, and the classing is the book's. Characters keep the form printed there (头, 审, 銕). |
+
+The rows from printed studies are in `app/public/hun/cited.json`, one reading per line with its page. A dash stands
+where a paper lists the character without a reading. Characters printed in simplified form are given in traditional form.
 
 Online entries consulted 2026-12-15 (Guangzhou article 2026-12-22). The Guangyun position belongs to the written headword. A separate position for a dialect reading requires its own evidence.
 
@@ -209,6 +233,37 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
+## Names of peoples
+
+`data/peoples.json` holds the written names of peoples shown on `/peoples`, in the groups of the table 民族稱呼 by
+NGWU YOH (Glyph Atlas chat, 2026-12-27). A name stands in a group only with a source and its page or leaf. The
+others are under `wanted`, with the reason when something was found.
+
+- `now` gives the present name of a group where a source connects one of its names with it. The profiles of the 56 peoples
+  give 罗罗 and 罗武 as self-designations of the 彝, 倮黑 as an old name of the 拉祜, 索伦 of the 鄂溫克, 百夷 of the 傣, 木佬 of the 仫佬,
+  僮 of the 壯, 莫徭 as related to the 瑤 in origin, and 傈僳 as a name of the 傈僳 in use since the Tang. 楊福泉 2013 has 麼些 and 摩梭 as the old names
+  of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
+  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯.
+  Chinese Wikipedia (revision 74614635) gives Người Mường as
+  the Vietnamese name of the 芒族, and the Chinese foreign ministry's page on Vietnam has 芒族 among the peoples. The profiles are
+  popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
+  collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
+  was found. Six groups have no `now`, since no source was found.
+- The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
+  〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
+  names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.
+- The table of 1940 is cited after its transcription on Chinese Wikipedia (revision 95697560, CC BY-SA). The file at
+  國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
+- The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
+  copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- Four names were read on pictures at the IRG review pages, named by NGWU YOH on 2026-12-28: 玀𲮌 in the 雍正 print of 《廣西通志》
+  (WS2021 02371), 玀𲯅 in the 乾隆 《大理府志》 (02443), 𲭻狫 in three verse passages (02348) and 𱎺 for Muong in an article of 1965
+  (WS2017 00130). That 玀𲯅 and 玀𲮌 are 羅婺 is the comment of Huang Junliang at 02443. The page of 02348 lists four books without
+  saying which picture is from which, so the pictures are cited by number.
+- 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
+- Own names and readings are given only from a source. The readings are those of the table of 1940
+  as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
@@ -232,6 +287,37 @@ Glyph Atlas #中文, 2026-12-18; [glyph-atlas#2752](https://github.com/mkpoli/gl
 Both relations are readings of the sources, not proof that the forms are one character. IWDS calls most
 of its groups unifiable, and a compatibility mapping only states that one code point stands for another;
 neither makes the glyphs identical in every font.
+
+## Variation sequences
+
+`scripts/build_variation_sequences.py` builds the table of every registered sequence of a base character and a variation selector:
+29,642 of the Ideographic Variation Database and 1,002 standardized ones of CJK compatibility ideographs.
+
+| Source | Version | Terms | Use |
+| --- | --- | --- | --- |
+| [Ideographic Variation Database](https://www.unicode.org/ivd/) | 2026-08-03 | [Unicode terms of use](https://www.unicode.org/copyright.html) | Sequences, collections, identifiers |
+| [StandardizedVariants.txt](https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt) | 18.0.0 | Unicode License v3 | Standardized sequences |
+| [Jigmo](https://kamichikoichi.github.io/jigmo/) | 2025-09-12 | CC0 1.0 | Outlines of the GlyphWiki glyphs |
+| [GlyphWiki](https://glyphwiki.org/) | dump of 2026-11-15 | [free to use, change and pass on](https://glyphwiki.org/wiki/GlyphWiki:データ・記事のライセンス) | The glyph of each sequence; outlines of seven that Jigmo lacks |
+| [Noto Serif CJK](https://github.com/notofonts/noto-cjk) | 2.002 | © 2017–2023 Adobe, [SIL OFL 1.1](../LICENSE-NotoSerifCJK.txt) | Outlines for Adobe-Japan1 and KRName; which sequences share a glyph |
+| [IPAmj Mincho](https://moji.or.jp/mojikiban/font/) | 006.01 | IPA Font License 1.0 | Which sequences share a glyph; no outline is copied |
+| [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
+| ids-input | the pinned commit | see its `data/README.md` | Descriptions |
+
+Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
+[charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
+
+Nom Na Tong has 1,192 sequences of its own; 898 are not in the database. The font assigns its selectors itself, so the
+other 294 can show a form other than the registered one. The table lists them apart and leaves them out of every count.
+
+Two sequences of a character are called the same on one of three grounds, each named:
+
+- **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
+- **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
+- **One description** (752 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+
+The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
+Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.
 
 ## Search by meaning
 

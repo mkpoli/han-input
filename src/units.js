@@ -5,9 +5,9 @@
 /** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light' | 'various'} Quantity */
 /**
  * A sign and its unit. `readings` are as printed: the original name and the adopted name in the dictionary of 1932,
- * one kana name in the Japanese books. `unsure` is a doubt of the source, `unclear` a blurred print. `deduced` marks a value that follows from the rule of its list only.
+ * one kana name in the Japanese books; `corrected` is the usual name where that is a misprint, `blotted` marks one unclear kana. `unsure` is a doubt of the source, `unclear` a blurred print. `deduced` marks a value that follows from the rule of its list only.
  * @typedef {{ unit: string, char?: string, ids?: string, variant?: string, name?: string, meaning?: Label,
- *   values?: string[], readings?: string[], readingNote?: 'sic' | 'blotted', tone?: 'departing' | 'level-or-rising',
+ *   values?: string[], readings?: string[], corrected?: string, blotted?: boolean, tone?: 'departing' | 'level-or-rising',
  *   unsure?: boolean, unclear?: boolean, deduced?: boolean }} UnitCell
  */
 /** @typedef {{ quantity: Quantity, page?: string, cells: UnitCell[] }} UnitRow */
@@ -119,21 +119,20 @@ export function comparedRows(dataset, quantity) {
 }
 
 /**
- * The signs of the Japanese books, one row for each sign and unit, with the kana of each book.
+ * The signs of the Japanese books with their kana, one row for each sign, unit and printed reading, with the books that have it.
  * @param {UnitDataset} dataset @param {Quantity} quantity
  */
 export function kanaRows(dataset, quantity) {
   const books = dataset.proposers.filter(({ land, parts }) => land === 'jp' && parts.some(part => part.rows.some(row => row.cells.some(cell => cell.readings))))
-  /** @type {Map<string, { cell: UnitCell, kana: (UnitCell | undefined)[] }>} */
+  /** @type {Map<string, { key: string, cell: UnitCell, books: Proposer[] }>} */
   const rows = new Map()
-  books.forEach((book, at) => {
-    for (const cell of book.parts.flatMap(part => part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells))) {
-      const key = `${signOf(cell)} ${cell.unit}`
-      const row = rows.get(key) ?? { cell, kana: books.map(() => undefined) }
-      row.kana[at] = cell
-      rows.set(key, row)
-    }
-  })
+  for (const book of books) for (const cell of book.parts.flatMap(part => part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells))) {
+    if (!cell.readings) continue
+    const key = JSON.stringify([signOf(cell), cell.unit, cell.readings[0], cell.corrected, cell.blotted])
+    const row = rows.get(key) ?? { key, cell, books: [] }
+    row.books.push(book)
+    rows.set(key, row)
+  }
   const order = /** @type {readonly string[]} */ (COMPARED[/** @type {keyof typeof COMPARED} */ (quantity)] ?? [])
   const place = (/** @type {string} */ unit) => order.includes(unit) ? order.indexOf(unit) : order.length
   return { books, rows: [...rows.values()].sort((a, b) => place(a.cell.unit) - place(b.cell.unit)) }

@@ -35,7 +35,7 @@ export function sanitizeDraft(value) {
   if (fields.some(key => (value[key]?.length ?? 0) > 300 || CONTROL_CHARS.test(value[key] ?? ''))) return null
   const original = catalogueById.get(value.id)
   let reference = original?.reference
-  if (!original && !value.id.startsWith('local-')) {
+  if (!original && !value.id.startsWith('local-') && !value.id.startsWith('cited-')) {
     if (!MOE_ID_PATTERN.test(value.id)) return null
     reference = value.id.slice(4)
   }
