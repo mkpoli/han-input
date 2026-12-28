@@ -74,7 +74,7 @@ export const MUSIC_SYSTEM_ALIASES = {
 }
 
 /**
- * The parts of each system. The pipe names of the 笙 stand with 工尺譜, which has 乙, 工, 一, 上 and 凢 among them; the
+ * The parts of each system. The pipe names of the 笙 stand with 工尺譜, which shares 乙, 工, 一, 上 and 凢 with them; the
  * other notations of 雅樂 stay with `hogaku`.
  * @type {Record<MusicSystem, readonly string[]>}
  */
