@@ -7,8 +7,8 @@ and adds Noto faces (OFL-1.1) for Nüshu and hentaigana, Sealie 1.4.0 (OFL-1.1) 
 v0.001-alpha.10.8 (OFL-1.1) for Small Seal, and the CNS private-use glyphs (OGDL 1.0) that keep an
 unencoded source row visible.
 
-Planes 2 and 3 go into 4096-code-point slices under one family, 'Han Ext'; Small Seal goes into 256-code-point
-slices, since its outlines are heavier, and LXGW Seal's Small Seal subset goes into one file under its own
+Planes 2 and 3 and Small Seal go into 256-code-point slices under one family, 'Han Ext', so one character costs some
+60 kB, and LXGW Seal's Small Seal subset goes into one file under its own
 family, 'LXGW Seal'. The basic plane goes into slices under 'Jigmo', used only where a system has no face for it. The CNS
 plane-15 private-use glyphs go into 4096-code-point slices under 'CNS PUA'. Writes app/fonts,
 app/fonts.css and app/lib/lxgw-seal.js.
@@ -26,7 +26,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--only", choices=("basic", "lxgw-seal", "sealie"), help="Only rebuild one face while regenerating CSS and metadata.")
+parser.add_argument("--only", choices=("basic", "planes", "lxgw-seal", "sealie"), help="Only rebuild one face while regenerating CSS and metadata.")
 args = parser.parse_args()
 rebuild_all = args.only is None
 
@@ -74,13 +74,13 @@ for file in ("Jigmo2.ttf", "Jigmo3.ttf"):
     source = ROOT / "cache/jigmo" / file
     cmap = TTFont(source, lazy=True).getBestCmap()
     plane = sorted(code for code in cmap if 0x20000 <= code < 0x40000)
-    for block in sorted({code >> 12 for code in plane}):
-        codes = [code for code in plane if code >> 12 == block]
+    for block in sorted({code >> 8 for code in plane}):
+        codes = [code for code in plane if code >> 8 == block]
         name = f"jigmo-{block:x}.woff2"
-        if rebuild_all:
+        if rebuild_all or args.only == "planes":
             cut(source, codes, name)
             print(name, len(codes), (OUT / name).stat().st_size)
-        faces.append((name, f"U+{block:x}000-{block:x}FFF"))
+        faces.append((name, f"U+{block:X}00-{block:X}FF"))
 
 # The basic plane: radicals, description characters and strokes in one small slice, the rest by 4096 code points.
 source = ROOT / "cache/jigmo/Jigmo.ttf"
