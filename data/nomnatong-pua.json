@@ -3,9 +3,9 @@
     "name": "Nom Na Tong (Hội Bảo tồn Di sản chữ Nôm, Vietnamese Nôm Preservation Foundation), plane 15 private-use slots",
     "url": "https://github.com/nomfoundation/font",
     "dataUrl": "https://github.com/nomfoundation/font/issues/57",
-    "retrieved": "2026-12-25",
+    "retrieved": "2026-12-27",
     "sha256": "719d4c486c38bf2f3fb744a076eabfb740a7f368e99e0cb1b30735f6645d0f1b",
-    "version": "5.20",
+    "version": "5.21",
     "licence": "MIT for the font and its release files; Unicode License v3 for Unihan. No separate terms are stated for the road map posted in issue 57 or the IRG chart; the mappings and IDS are treated as factual data."
   },
   "mappings": {
@@ -2376,5 +2376,27 @@
     "󰖢",
     "󰭔",
     "󲕁"
-  ]
+  ],
+  "aliases": {
+    "𯪴": "󰅪",
+    "𯪵": "󰗣",
+    "𯫊": "󰄎",
+    "𯫑": "󱼝",
+    "𯫒": "󰛆",
+    "𯫖": "󰙳",
+    "𯫘": "󰅡",
+    "𯫜": "󱼟",
+    "𯬬": "󰅱",
+    "𯭄": "󰜜",
+    "𯭅": "󰝡",
+    "𯭇": "󰋉",
+    "𯭕": "󱽻",
+    "𯭩": "󰃘",
+    "𯮑": "󰁧",
+    "𯮕": "󱼜",
+    "𯯚": "󰑿",
+    "𯯰": "󰛚",
+    "𯯲": "󰃥",
+    "𯯾": "󰈮"
+  }
 }

@@ -73,15 +73,19 @@ export const MUSIC_SYSTEM_ALIASES = {
   wuyin: ['宮商譜', '五音譜'],
 }
 
-/** @type {Record<MusicSystem, readonly string[]>} */
+/**
+ * The parts of each system. The pipe names of the 笙 stand with 工尺譜, which shares 乙, 工, 一, 上 and 凢 with them; the
+ * other notations of 雅樂 stay with `hogaku`.
+ * @type {Record<MusicSystem, readonly string[]>}
+ */
 export const MUSIC_SUBSYSTEMS = {
-  gongche: ['core', 'cantonese', 'beat', 'guqin', 'qinlu-yide', 'twelve-modes', 'kunkunshi'],
+  gongche: ['core', 'cantonese', 'beat', 'guqin', 'qinlu-yide', 'twelve-modes', 'kunkunshi', 'sho'],
   nanguan: ['low-register', 'mid-register', 'high-register', 'quanzhou'],
   jianzi: ['core-fingering', 'left-finger', 'auxiliary', 'initial', 'position', 'other-sign', 'small-sign', 'compound'],
   suzipu: ['dunhuang', 'song-suzipu'],
   wuyin: ['five-tones', 'bianyin', 'register'],
   lulu: ['twelve-lulu', 'yuljabo', 'se'],
-  hogaku: ['sho', 'ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
+  hogaku: ['ryuteki', 'hichiriki', 'koto', 'shakuhachi'],
 }
 
 /**

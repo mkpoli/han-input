@@ -4,7 +4,7 @@
 // is kept apart, so a slot two schemes share keeps both readings.
 
 /** @typedef {{ name: string, url: string, dataUrl?: string, retrieved?: string, sha256?: string, licence?: string, version?: string }} PuaSource */
-/** @typedef {{ id: string, source: PuaSource, mappings: Record<string, string>, records?: string, set?: string, font?: boolean, derived?: Set<string> }} PuaScheme */
+/** @typedef {{ id: string, source: PuaSource, mappings: Record<string, string>, records?: string, set?: string, font?: boolean, derived?: Set<string>, aliases?: Record<string, string> }} PuaScheme */
 /** @typedef {{ source: string, slot: string, code: string, char: string, ids?: string, records?: string, set?: string, font?: boolean, derived?: boolean }} PuaReading */
 /** What a scheme names its slots by: its own codes, and IDS for slots it describes only by shape. An
  * empty IDS still claims the slot. @typedef {Map<string, { codes: Record<string, string>, ids: Record<string, string> }>} PuaNames */
@@ -23,6 +23,7 @@ const SCHEMES = [
   { id: 'zhonghua', load: () => import('../data/zhonghua-pua.json'), codes: () => import('../data/zhonghua-pua-codes.json'), set: 'gzhs' },
   // The Nom Na Tong font's plane 15 slots. `derived` lists the slots mapped by comparing outlines, which
   // no source publishes; a slot with a reading mark maps to its base character and U+16FF0 or U+16FF1.
+  // `aliases` are codes outside the private-use areas that the font also gives to slots, ahead of Unicode.
   { id: 'nomnatong', load: () => import('../data/nomnatong-pua.json'), codes: () => import('../data/nomnatong-pua-codes.json') },
 ]
 
@@ -103,6 +104,7 @@ export function makePua(schemes, variants) {
      * Convert one scheme, or every scheme where they agree. A scheme that names a slot without a Unicode
      * character for it claims the slot as it is, so it conflicts with a scheme that converts it. With
      * `writeIds`, a slot only described by an IDS is written as that IDS, and counted in `described`.
+     * A scheme's alias is read as its slot.
      * @param {string} text @param {string} [id] @param {PuaNames} [names] @param {{ writeIds?: boolean }} [options]
      */
     convert(text, id = 'moe', names = new Map(), { writeIds = false } = {}) {
@@ -115,16 +117,20 @@ export function makePua(schemes, variants) {
       /** @type {{ code: string, options: { char: string, source: string, ids?: string }[] }[]} */
       const conflicts = []
       for (const char of text) {
-        const options = sources.flatMap(scheme => char in scheme.mappings ? [{ char: scheme.mappings[char], source: scheme.id }]
-          : claims(names, scheme.id, char) ? [{ char, source: scheme.id, ...(names.get(scheme.id)?.ids[char] ? { ids: names.get(scheme.id)?.ids[char] } : {}) }] : [])
+        const options = sources.flatMap(scheme => {
+          const slot = scheme.aliases?.[char] ?? char
+          if (slot in scheme.mappings) return [{ char: scheme.mappings[slot], source: scheme.id }]
+          const ids = names.get(scheme.id)?.ids[slot]
+          return slot !== char || claims(names, scheme.id, slot) ? [{ char: slot, source: scheme.id, ...(ids ? { ids } : {}) }] : []
+        })
         const targets = new Set(options.map(option => option.char))
         const [target] = targets
-        if (targets.size === 1 && target !== char) { output += target; converted++ }
+        if (targets.size === 1 && target !== char && !isPuaChar(target)) { output += target; converted++ }
         else if (targets.size === 1) {
           const shapes = new Set(options.map(option => 'ids' in option ? option.ids : ''))
           const [shape] = shapes
           if (writeIds && shapes.size === 1 && shape) { output += shape; described++ }
-          else { output += char; unmapped++ }
+          else { output += target; unmapped++ }
         }
         else if (targets.size === 0) {
           output += char
@@ -191,7 +197,7 @@ export function loadPua() {
   loaded ??= Promise.all([
     Promise.all(SCHEMES.map(async ({ id, load, records, set, font }) => {
       const data = json(await load())
-      return /** @type {PuaScheme} */ ({ id, source: data.source, mappings: data.mappings, ...(records ? { records } : {}), ...(set ? { set } : {}), ...(font ? { font } : {}), ...(data.derived ? { derived: new Set(data.derived) } : {}) })
+      return /** @type {PuaScheme} */ ({ id, source: data.source, mappings: data.mappings, ...(records ? { records } : {}), ...(set ? { set } : {}), ...(font ? { font } : {}), ...(data.derived ? { derived: new Set(data.derived) } : {}), ...(data.aliases ? { aliases: data.aliases } : {}) })
     })),
     import('../data/moe-pua-variants.json').then(json),
   ]).then(([schemes, variants]) => makePua(schemes, variants)).catch(error => { loaded = null; throw error })

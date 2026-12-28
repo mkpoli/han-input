@@ -257,6 +257,15 @@ describe('music notation dataset', () => {
     expect(byExtJ.some(e => e.id === 'wy-biangong')).toBe(true)
   })
 
+  test('the pipe names of the 笙 stand with 工尺譜, the other 雅樂 notations with 日本邦樂譜', () => {
+    const sho = filterMusicEntries(dataset.entries, { system: 'gongche', subsystem: 'sho' })
+    expect(sho.map(entry => entry.char).join('')).toBe('千十下乙工美一八也言七行上凢乞毛比')
+    const others = filterMusicEntries(dataset.entries, { system: 'gongche' }).filter(entry => entry.subsystem !== 'sho')
+    const shared = sho.filter(entry => others.some(other => other.char === entry.char))
+    for (const char of '乙工一上凢') expect(shared.map(entry => entry.char)).toContain(char)
+    expect(MUSIC_SUBSYSTEMS.hogaku).toEqual(['ryuteki', 'hichiriki', 'koto', 'shakuhachi'])
+  })
+
   test('工尺譜, 工乂譜 and 俗字譜 stand under one class', () => {
     expect(MUSIC_GROUPS).toEqual(['gongche-family', 'jianzi', 'wuyin', 'lulu', 'hogaku'])
     expect(systemsOf('gongche-family')).toEqual(['gongche', 'nanguan', 'suzipu'])

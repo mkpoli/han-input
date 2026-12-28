@@ -97,6 +97,47 @@
       "url": "https://www.unicode.org/irg/docs/n2645-JianziMusicalNotation.pdf"
     },
     {
+      "id": "baipingzhai",
+      "shortLabel": "百瓶齋琴譜，據N2645",
+      "label": "《百瓶齋琴譜》（百瓶齋刊）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "chengyitang",
+      "shortLabel": "誠一堂琴譜 (1705)，據N2645",
+      "label": "程允基《誠一堂琴譜》，康熙四十四年（1705）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "huiyan-mizhi-ding",
+      "shortLabel": "徽言秘旨訂 (1692)，據N2645",
+      "label": "《徽言秘旨訂》，康熙三十一年（1692）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "qinxue-congshu",
+      "shortLabel": "琴學叢書 (1911–1931)，據N2645",
+      "label": "楊宗稷《琴學叢書》，1911–1931年。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "tianwenge",
+      "shortLabel": "天聞閣琴譜 (1876)，據N2645",
+      "label": "唐彝銘、張孔山《天聞閣琴譜》，光緒二年（1876）。日本國立國會圖書館掃描本，需登入。用例據IRG N2645附錄G",
+      "url": "https://dl.ndl.go.jp/pid/2561590"
+    },
+    {
+      "id": "guqin-yanzoufa",
+      "shortLabel": "古琴演奏法 (2015)，據N2645",
+      "label": "龔一《古琴演奏法》（重慶出版社，2015）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "chongxiu-menjing",
+      "shortLabel": "重修琴學門徑 (2011)，據N2645",
+      "label": "張子盛《重修琴學門徑》（中國書店，2011）。用例據IRG N2645附錄G"
+    },
+    {
+      "id": "qinxue-beiyao-n2645",
+      "shortLabel": "琴學備要 (2004)，據N2645",
+      "label": "顧梅羹《琴學備要》（上海音樂出版社，2004）。用例據IRG N2645附錄G"
+    },
+    {
       "id": "taiyin-daquanji",
       "shortLabel": "太音大全集 (1413)",
       "label": "《太音大全集》（1413）名數發端・右手指法（John Thompson錄文）",
@@ -161,6 +202,18 @@
       "shortLabel": "自遠堂琴譜 (1801)",
       "label": "吳灴輯《自遠堂琴譜》卷三・琴學指法及舊指法錄存，嘉慶六年（1801）（日本國立國會圖書館藏本）",
       "url": "https://dl.ndl.go.jp/pid/2561645/1/78"
+    },
+    {
+      "id": "deyintang",
+      "shortLabel": "德音堂琴譜 (1691)",
+      "label": "汪天榮《德音堂琴譜》卷四・字母源流，康熙三十年（1691）序（CADAL掃描本）",
+      "url": "https://commons.wikimedia.org/wiki/File:CADAL02031583_%E5%BE%B7%E9%9F%B3%E5%A0%82%E7%90%B4%E8%AD%9C%EF%BC%88%E4%B8%80%EF%BC%89.djvu?page=109"
+    },
+    {
+      "id": "woyunlou",
+      "shortLabel": "臥雲樓琴譜 (1722)",
+      "label": "馬兆辰《臥雲樓琴譜》指法下卷，康熙六十一年（1722）序（中國國家圖書館掃描本）",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC892-411999029436-160948_%E8%87%A5%E9%9B%B2%E6%A8%93%E7%90%B4%E8%AD%9C_%E7%AC%AC1%E5%86%8A.pdf?page=28"
     },
     {
       "id": "erxiang",
@@ -2348,6 +2401,194 @@
     },
 
     {
+      "id": "hg-sho-sen",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "千",
+      "reading": "sen (せん)",
+      "pitch": "F♯6 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字（一竹・合竹名）",
+      "roleEn": "Gagaku shō pipe (F♯6, Shimomu); names both single pipe and aitake chord",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ju",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "十",
+      "reading": "jū (じゅう)",
+      "pitch": "G5 (双調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G5, Sōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ge",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "下",
+      "reading": "ge (げ)",
+      "pitch": "F♯5 (下無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (F♯5, Shimomu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-otsu",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "乙",
+      "reading": "otsu (おつ)",
+      "pitch": "E5 (平調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E5, Hyōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ku",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "工",
+      "reading": "ku (く)",
+      "pitch": "C♯5 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯5, Kamimu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-bi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "美",
+      "reading": "bi (び)",
+      "pitch": "G♯5 (鳧鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (G♯5, Fushō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ichi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "一",
+      "reading": "ichi (いち)",
+      "pitch": "B4 (盤渉)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B4, Banshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-hachi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "八",
+      "reading": "hachi (はち)",
+      "pitch": "E6 (平調)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (E6, Hyōjō)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-ya",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "也",
+      "reading": "ya (や)",
+      "pitch": "無簧管",
+      "roleZh": "日本雅樂笙十七管無音管（無簧，結構與聲學平衡用）",
+      "roleEn": "Gagaku shō silent pipe (no reed; structural/acoustic balance)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-gon",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "言",
+      "reading": "gon (ごん)",
+      "pitch": "C♯6 (上無)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C♯6, Kamimu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-shichi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "七",
+      "reading": "shichi (しち)",
+      "pitch": "B5 (盤渉)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (B5, Banshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-gyo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "行",
+      "reading": "gyō (ぎょう)",
+      "pitch": "A5 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A5, Ōshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-jo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "上",
+      "reading": "jō (じょう)",
+      "pitch": "D6 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (D6, Ichikotsu)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-bo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "凢",
+      "variants": ["凡"],
+      "reading": "bō (ぼう)",
+      "pitch": "D5 (壱越)",
+      "roleZh": "日本雅樂笙十七管譜字（傳統以「凡」之異體「凢」書寫）",
+      "roleEn": "Gagaku shō pipe (D5, Ichikotsu; traditionally written 凢, variant of 凡)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-kotsu",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "乞",
+      "reading": "kotsu (こつ)",
+      "pitch": "A4 (黄鐘)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (A4, Ōshiki)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-mo",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "毛",
+      "reading": "mō (もう)",
+      "pitch": "無簧管",
+      "roleZh": "日本雅樂笙十七管無音管（與「也」成對）",
+      "roleEn": "Gagaku shō silent pipe (no reed; paired with 也)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
+      "id": "hg-sho-hi",
+      "system": "gongche",
+      "subsystem": "sho",
+      "char": "比",
+      "reading": "hi (ひ)",
+      "pitch": "C6 (神仙)",
+      "roleZh": "日本雅樂笙十七管譜字",
+      "roleEn": "Gagaku shō pipe (C6, Shinsen)",
+      "sourceId": "meiji-gagaku"
+    },
+    {
       "id": "ng-di-gong",
       "system": "nanguan",
       "subsystem": "low-register",
@@ -4477,194 +4718,6 @@
       "sourceId": "l2-22-206"
     },
 
-    {
-      "id": "hg-sho-sen",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "千",
-      "reading": "sen (せん)",
-      "pitch": "F♯6 (下無)",
-      "roleZh": "日本雅樂笙十七管譜字（一竹・合竹名）",
-      "roleEn": "Gagaku shō pipe (F♯6, Shimomu); names both single pipe and aitake chord",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ju",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "十",
-      "reading": "jū (じゅう)",
-      "pitch": "G5 (双調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G5, Sōjō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ge",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "下",
-      "reading": "ge (げ)",
-      "pitch": "F♯5 (下無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (F♯5, Shimomu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-otsu",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "乙",
-      "reading": "otsu (おつ)",
-      "pitch": "E5 (平調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E5, Hyōjō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ku",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "工",
-      "reading": "ku (く)",
-      "pitch": "C♯5 (上無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C♯5, Kamimu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-bi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "美",
-      "reading": "bi (び)",
-      "pitch": "G♯5 (鳧鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (G♯5, Fushō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ichi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "一",
-      "reading": "ichi (いち)",
-      "pitch": "B4 (盤渉)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B4, Banshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-hachi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "八",
-      "reading": "hachi (はち)",
-      "pitch": "E6 (平調)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (E6, Hyōjō)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-ya",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "也",
-      "reading": "ya (や)",
-      "pitch": "無簧管",
-      "roleZh": "日本雅樂笙十七管無音管（無簧，結構與聲學平衡用）",
-      "roleEn": "Gagaku shō silent pipe (no reed; structural/acoustic balance)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-gon",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "言",
-      "reading": "gon (ごん)",
-      "pitch": "C♯6 (上無)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C♯6, Kamimu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-shichi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "七",
-      "reading": "shichi (しち)",
-      "pitch": "B5 (盤渉)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (B5, Banshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-gyo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "行",
-      "reading": "gyō (ぎょう)",
-      "pitch": "A5 (黄鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A5, Ōshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-jo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "上",
-      "reading": "jō (じょう)",
-      "pitch": "D6 (壱越)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (D6, Ichikotsu)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-bo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "凢",
-      "variants": ["凡"],
-      "reading": "bō (ぼう)",
-      "pitch": "D5 (壱越)",
-      "roleZh": "日本雅樂笙十七管譜字（傳統以「凡」之異體「凢」書寫）",
-      "roleEn": "Gagaku shō pipe (D5, Ichikotsu; traditionally written 凢, variant of 凡)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-kotsu",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "乞",
-      "reading": "kotsu (こつ)",
-      "pitch": "A4 (黄鐘)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (A4, Ōshiki)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-mo",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "毛",
-      "reading": "mō (もう)",
-      "pitch": "無簧管",
-      "roleZh": "日本雅樂笙十七管無音管（與「也」成對）",
-      "roleEn": "Gagaku shō silent pipe (no reed; paired with 也)",
-      "sourceId": "meiji-gagaku"
-    },
-    {
-      "id": "hg-sho-hi",
-      "system": "hogaku",
-      "subsystem": "sho",
-      "char": "比",
-      "reading": "hi (ひ)",
-      "pitch": "C6 (神仙)",
-      "roleZh": "日本雅樂笙十七管譜字",
-      "roleEn": "Gagaku shō pipe (C6, Shinsen)",
-      "sourceId": "meiji-gagaku"
-    },
     {
       "id": "hg-ryu-roku",
       "system": "hogaku",

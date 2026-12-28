@@ -15,12 +15,12 @@ describe('page fonts', () => {
   test('every font file is used by a style sheet, and every face has its file', () => {
     const slices = readFileSync(join(ROOT, 'app/fonts.css'), 'utf8')
     const used = new Set([...(slices + css + readFileSync(join(ROOT, 'app/app.css'), 'utf8')).matchAll(/\/fonts\/([\w-]+\.woff2)/gu)].map(match => match[1]))
-    for (const name of used) expect(existsSync(join(ROOT, 'app/public/fonts', name))).toBe(true)
+    for (const name of used) expect(existsSync(join(ROOT, 'app/fonts', name))).toBe(true)
     expect(used).toContain('nom-marks.woff2')
   })
   test('every face has its file, and a character is in one face only', () => {
     expect(faces.length).toBeGreaterThan(5)
-    for (const { file } of faces) expect(existsSync(join(ROOT, 'app/public', file))).toBe(true)
+    for (const { file } of faces) expect(existsSync(join(ROOT, 'app', file))).toBe(true)
     const codes = faces.flatMap(face => face.codes)
     expect(new Set(codes).size).toBe(codes.length)
   })
@@ -33,7 +33,7 @@ describe('page fonts', () => {
   // uv run scripts/build_page_fonts.py.
   test('the data has not outgrown them', () => {
     const covered = new Set(faces.flatMap(face => face.codes))
-    for (const name of ['taboo', 'etymons', 'music']) {
+    for (const name of ['taboo', 'etymons', 'music', 'units', 'peoples']) {
       const text = JSON.stringify(JSON.parse(readFileSync(join(ROOT, `data/${name}.json`), 'utf8')))
       const left = [...new Set(text)].filter(char => /** @type {number} */ (char.codePointAt(0)) >= 0x20000 && /** @type {number} */ (char.codePointAt(0)) < 0x34000 && !covered.has(/** @type {number} */ (char.codePointAt(0))))
       expect({ name, tooMany: left.length > 12 ? left.join('') : '' }).toEqual({ name, tooMany: '' })
