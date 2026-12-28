@@ -75,7 +75,7 @@
       {#each marks as { id, signs, said, spot, beside: { dx, dy, anchor }, name, area, north } (id)}{@const wide = (signs.length - 1) * APART * Math.sign(dx)}
         <g transform={`translate(${spot[0].toFixed(1)} ${spot[1].toFixed(1)})`}>
           <title>{area} {name} {said}</title>
-          {#each signs as at, i (at)}<path class="mark" class:south={!north} data-sign={at} d={SIGNS[at] ?? STAR} transform={`translate(${dx ? i * APART * Math.sign(dx) : (i - (signs.length - 1) / 2) * APART} 0)`} />{/each}
+          {#each signs as at, i (at)}<path class="mark" class:south={!north} data-sign={at} d={SIGNS[at] ?? STAR} transform={`translate(${dx > 0 ? i * APART : dx < 0 ? (i - signs.length + 1) * APART : (i - (signs.length - 1) / 2) * APART} 0)`} />{/each}
           <text class="name" x={dx + wide} y={dy} text-anchor={anchor}>{name}</text>
           <text class="said" x={dx + wide} y={dy + 16} text-anchor={anchor} lang="und-fonipa">{#each pieces(said) as piece}{#if /^\d/.test(piece)}<tspan class="tone" dy="-5">{piece}</tspan><tspan dy="5">&#8203;</tspan>{:else}{piece}{/if}{/each}</text>
         </g>
