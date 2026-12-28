@@ -871,7 +871,13 @@ describe('taboo-character reference dataset and helpers', () => {
     const place = song.map(e => entryCategory(e) === 'avoidance' ? 2 : e.id.startsWith('song-sub-private-') ? 1 : 0)
     expect(place).toEqual([...place].sort())
     expect(song.filter(e => e.ruler.startsWith('蘇序')).map(e => e.char + e.tabooForm)).toEqual(['序說', '序敘', '序引'])
-    expect(song.filter(e => e.ruler.includes('天字')).map(e => e.tabooForm)).toEqual(['大', '元', '軒'])
+    expect(song.filter(e => e.char === '天').map(e => e.tabooForm)).toEqual(['大', '元', '軒'])
+    // Only the characters forbidden in names together stand as related, and those of one passage on 申 and 支.
+    const related = relatedChars(DATA.entries)
+    const of = id => related(DATA.entries.find(e => e.id === id)).join('')
+    expect(of('song-word-tian-da')).toBe('君上聖玉')
+    expect(of('song-word-shen-ya')).toBe('支')
+    expect(of('song-word-luan-qing')).toBe('')
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {

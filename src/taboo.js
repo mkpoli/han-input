@@ -505,7 +505,7 @@ export function withSavedEdits(entries, heads) {
 }
 
 /** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
-const SHUNNED_BY_REASON = new Set(['taiping'])
+const SHUNNED_BY_REASON = new Set(['song', 'taiping'])
 
 /**
  * List the characters avoided along with each entry's character: those whose entries name it as the character
