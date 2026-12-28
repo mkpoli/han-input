@@ -636,9 +636,9 @@ export function findRccForRecord(dataset, record, reviewedIds = null, setId = ''
 /**
  * Compute automatic RCC inclusion maps for a browsed Han Input character set.
  * @param {RccDataset | null} dataset
- * @param {{ setId: string, members?: string[], codes?: Map<string, string>, records?: import('./charsets.js').ProposalRecord[], glyphIdsTable?: Map<string, import('./glyph-ids.js').GlyphIds> }} input
+ * @param {{ setId: string, members?: string[], codes?: Map<string, string>, records?: import('./charsets.js').ProposalRecord[], glyphIdsTable?: Map<string, import('./glyph-ids.js').GlyphIds>, part?: boolean }} input `part`: the members are one level, so an entry that only claims the set stays out
  */
-export function mapCharsetRccOverlap(dataset, { setId, members = [], codes, records = [], glyphIdsTable }) {
+export function mapCharsetRccOverlap(dataset, { setId, members = [], codes, records = [], glyphIdsTable, part = false }) {
   /** @type {Map<string, RccEntry[]>} */
   const byChar = new Map()
   /** @type {Map<string, RccEntry[]>} */
@@ -673,9 +673,7 @@ export function mapCharsetRccOverlap(dataset, { setId, members = [], codes, reco
     }
   }
 
-  for (const claimed of dataset.byCharsetId.get(setId) ?? []) {
-    uniqueIds.add(claimed.id)
-  }
+  if (!part) for (const claimed of dataset.byCharsetId.get(setId) ?? []) uniqueIds.add(claimed.id)
 
   return { byChar, byRecordKey, uniqueIds, count: uniqueIds.size, matchedCount: byChar.size + byRecordKey.size }
 }

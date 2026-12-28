@@ -4,7 +4,7 @@
   import { copy } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { FOLDING, chartUrl, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
+  import { FOLDING, WITNESS_NAMES, chartUrl, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
 
   /** @typedef {import('../../src/variation.js').Sequence} Sequence */
   /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, onlyDifferent: boolean }} */
@@ -12,7 +12,6 @@
   const char = $derived(row[0])
   const uid = $props.id()
 
-  const FONTS = { 'noto-jp': 'Noto Serif CJK JP', 'noto-kr': 'Noto Serif CJK KR', ipamj: 'IPAmj Mincho', glyphwiki: 'GlyphWiki', nomnatong: 'Nom Na Tong' }
   const PLAIN = 'plain'
 
   let block = $state.raw(/** @type {import('../../src/variation.js').Block | null} */ (null))
@@ -58,7 +57,7 @@
       return { name: nameOf(key), wiki: sequence?.wiki, font: sequence?.font }
     })
     const found = comparedOutlines(held[0], held[1])
-    return found && { names: held.map(({ name }) => name), font: FONTS[found.witness], a: outline(found.a), b: outline(found.b) }
+    return found && { names: held.map(({ name }) => name), font: WITNESS_NAMES[found.witness], a: outline(found.a), b: outline(found.b) }
   })
   /** @type {HTMLElement | undefined} */
   let compare = $state()
@@ -127,7 +126,7 @@
           <div class="registered">
             {#if sequence.font}
               {@render picture(outline(sequence.font[1]))}
-              <span>{FONTS[sequence.font[0]]}</span>
+              <span>{WITNESS_NAMES[sequence.font[0]]}</span>
             {:else}
               <span>{t('variation.chart')}</span>
             {/if}
@@ -140,7 +139,7 @@
             {#each sequence.same?.glyphwiki ?? [] as number (number)}<span class="mark wiki" style:--group={hue('glyphwiki', number)}>{t('variation.sameWiki')}<b>{number}</b></span>{/each}
             {#each sequence.same?.description ?? [] as number (number)}<span class="mark weak">{t('variation.sameDescription')}<b>{number}</b></span>{/each}
             {#if sequence.in.length > 1}<span class="mark">{t('variation.shared')}</span>{/if}
-            {#if sequence.plain}<span class="mark" title={sequence.plain.map(witness => FONTS[witness]).join(' · ')}>{t('variation.samePlain')}</span>{/if}
+            {#if sequence.plain}<span class="mark" title={sequence.plain.map(witness => WITNESS_NAMES[witness]).join(' · ')}>{t('variation.samePlain')}</span>{/if}
           </div>
         </article>
       {/each}
@@ -150,11 +149,11 @@
       <div class="forms">
         {#each entry.own as sequence (sequence.vs)}
           {@const name = nameOf(sequence.vs)}
-          {@const label = `${FONTS[sequence.font[0]]} ${name}`}
+          {@const label = `${WITNESS_NAMES[sequence.font[0]]} ${name}`}
           <article class="form own">
             <header><b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>{@render copyButton(withSelector(char, sequence.vs), label)}</header>
             <button type="button" class="picture" aria-pressed={picked.includes(OWN + sequence.vs)} aria-label={t('variation.pick', { name: label })} onclick={() => pick(OWN + sequence.vs)}>{@render picture(outline(sequence.font[1]))}</button>
-            <span class="origin">{FONTS[sequence.font[0]]}</span>
+            <span class="origin">{WITNESS_NAMES[sequence.font[0]]}</span>
             <div class="marks">
               <span class="mark weak">{sequence.registered ? t('variation.ownRegistered') : t('variation.unregistered')}</span>
               {#if sequence.plain}<span class="mark">{t('variation.samePlain')}</span>{/if}

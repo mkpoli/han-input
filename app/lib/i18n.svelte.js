@@ -55,10 +55,11 @@ export async function setLocale(locale) {
   if (typeof document !== 'undefined') document.documentElement.lang = locale
 }
 
-/** Fetch the language the visit starts in. One that cannot be fetched gives way to English; without that too, the keys
- * themselves are shown. */
+/** Fetch the language the visit starts in. When it is missing the page loads again soon, since a new version may be on its
+ * way (`deploy-gap.js`). After that it gives way to English; without that too, the keys themselves are shown. */
 export async function startLocale() {
   try { await loadLocale(initial) } catch {
+    if (/** @type {any} */ (globalThis).hanInputGap?.()) await new Promise(() => {})
     i18n.locale = asked = 'en'
     await loadLocale('en').catch(() => {})
   }

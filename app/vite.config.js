@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import { deployGapScript } from './lib/deploy-gap.js'
 import { LOCALE_KEY, firstLocale } from './lib/locale.js'
 import { BOUYEI_FORMS } from './lib/bouyei-forms.js'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
@@ -38,15 +40,24 @@ const preloadPages = () => ({
         return [locale, file.fileName]
       }))
       const script = `${firstLocale};let k=null;try{k=localStorage.getItem('${LOCALE_KEY}')}catch{};for(const f of [(${JSON.stringify(languages)})[firstLocale(new URLSearchParams(location.search).get('lang'),k,navigator.language)],...(${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
-      return [{ tag: 'script', children: script, injectTo: 'head' }]
+      return [{ tag: 'script', children: deployGapScript(), injectTo: 'head-prepend' }, { tag: 'script', children: script, injectTo: 'head' }]
     },
   },
 })
+
+/** A digest of the set lists, codes and tables, for `lib/charset-url.js`. */
+const charsetsVersion = () => {
+  const digest = createHash('sha256')
+  const base = join(import.meta.dirname, 'public/charsets')
+  for (const file of globSync(['*.{json,txt,tsv}', 'tables/*'], { cwd: base }).sort()) digest.update(file).update(readFileSync(join(base, file)))
+  return JSON.stringify(digest.digest('hex').slice(0, 12))
+}
 
 // The Han Input site, a static build served at the root of its address.
 export default defineConfig({
   root: import.meta.dirname,
   base: '/',
+  define: { __CHARSETS_VERSION__: charsetsVersion() },
   plugins: [svelte(), preloadPages()],
   build: {
     outDir: '../dist',
