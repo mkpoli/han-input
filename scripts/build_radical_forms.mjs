@@ -210,13 +210,17 @@ for (const [radical, forms] of table) {
     /** @type {[string, string][]} */
     const pairs = []
     const chars = new Set()
+    /** Characters that hold the shape inside an enclosure: examples only where there are no plainer ones. */
+    const inside = new Set()
     for (const [description, written] of byText) {
       const at = description.split(form.char)
       // With the radical in the description twice, the pair would not tell which of the two changed.
       if (at.length !== 2 || description === form.char || at.some(part => part.includes(parent))) continue
       const inRadical = [...written].filter(char => radicalOf.get(char) === radical)
-      const { parts } = topParts(description)
-      if (parts[0] === form.char || parts.at(-1) === form.char) for (const char of inRadical) chars.add(char)
+      const { operator, parts } = topParts(description)
+      for (const i of new Set([0, parts.length - 1])) if (parts[i] === form.char) {
+        for (const char of inRadical) (PLACE_OF[operator]?.[i] === null ? inside : chars).add(char)
+      }
       for (const regular of byText.get(at.join(parent)) ?? []) {
         if (radicalOf.get(regular) !== radical) continue
         for (const char of inRadical) if (char !== regular && !shareText(regular, char) && await isVariant(regular, char)) pairs.push([regular, char])
@@ -226,7 +230,7 @@ for (const [radical, forms] of table) {
     form.pairs = pairs
       .sort((a, b) => levelOf(a[0]) + levelOf(a[1]) - levelOf(b[0]) - levelOf(b[1]) || byUse(a[1], b[1]))
       .filter(pair => !pair.some(char => seen.has(char)) && pair.every(char => seen.add(char)))
-    const singles = [...chars].filter(char => char !== parent && !forms.has(char) && !NO_EXAMPLE.has(char)).sort(byUse)
+    const singles = [...(chars.size ? chars : inside)].filter(char => char !== parent && !forms.has(char) && !NO_EXAMPLE.has(char)).sort(byUse)
     // Common characters first; rare ones only fill what is left.
     /** @param {string} char */
     const isCommon = char => levelOf(char) < RARE

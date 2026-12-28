@@ -25,6 +25,11 @@ describe('the parts of a description', () => {
     expect(read('⿱&CDP-8BC0;一')).toBe('⿱ &CDP-8BC0; 一')
     expect(read('⿱一.#(丨-一㇄)(T)')).toBe('⿱ 一 #(丨-一㇄)')
   })
+  test('CHISE\'s special operators and a subtraction are read', () => {
+    expect(read('&U-i001+2FFB;⿱十大皕')).toBe('⿻ ⿱十大 皕')
+    expect(read('⿰㇯𨸏㇒井')).toBe('⿰ ㇯𨸏㇒ 井')
+    expect(topParts('㇯且𠄠').parts).toEqual([])
+  })
   test('a description that does not read has none', () => {
     for (const wrong of ['⿰', '⿰𥘅', '⿰𥘅⿱土', '⿰𥘅土土', '⿰𥘅土(J', '𥘅土', '']) expect(topParts(wrong).parts).toEqual([])
   })

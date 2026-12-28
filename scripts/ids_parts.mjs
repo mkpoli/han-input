@@ -3,6 +3,16 @@
 /** Operands by operator. @type {Map<string, number>} */
 const OPERANDS = new Map([...'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽'].map(operator => [operator, 2]))
 OPERANDS.set('⿲', 3).set('⿳', 3).set('⿾', 1).set('⿿', 1).set('〾', 1)
+// The first operand without the second: neither is a part of the character, but both belong to the description.
+const SUBTRACTION = '㇯'
+OPERANDS.set(SUBTRACTION, 2)
+/** The operator a token stands for; CHISE writes a special form of ⿻ as `&U-i001+2FFB;`. @param {string} token */
+const operatorOf = token => {
+  const code = /^&U-i\d+\+(2FF[0-9A-F]);$/.exec(token)?.[1]
+  return code ? String.fromCodePoint(parseInt(code, 16)) : token
+}
+/** @param {string} token */
+const operandsOf = token => OPERANDS.get(operatorOf(token)) ?? 0
 
 /** One part: BabelStone's number `{53}`, an entity `&CDP-8BC0;`, zi.tools' stroke chain `#(丨-一㇄)`, or a character. */
 const PART = String.raw`\{\d+\}|&[^;]+;|#\([^)]*\)|[^\x00-\x7F]`
@@ -27,15 +37,16 @@ export function topParts(description) {
     if (match[1]) tokens.push(match[1])
   }
   if (end !== description.length) return none
-  const operator = tokens[0] ?? ''
+  const operator = operatorOf(tokens[0] ?? '')
+  if (operator === SUBTRACTION) return none
   let at = 1
   const read = () => {
     const from = at
-    for (let open = 1; open > 0 && at < tokens.length; open--) open += OPERANDS.get(tokens[at++]) ?? 0
+    for (let open = 1; open > 0 && at < tokens.length; open--) open += operandsOf(tokens[at++])
     return tokens.slice(from, at).join('')
   }
   const parts = Array.from({ length: OPERANDS.get(operator) ?? 0 }, read)
   // A description cut short leaves a part empty, or one too short that only a count of operands shows.
-  const needed = tokens.reduce((sum, token) => sum + (OPERANDS.get(token) ?? 0), 1)
+  const needed = tokens.reduce((sum, token) => sum + operandsOf(token), 1)
   return parts.length && at === tokens.length && needed === tokens.length ? { operator, parts } : none
 }
