@@ -1370,7 +1370,8 @@
   "peoples.title": "民族名の用字",
   "peoples.seo": "中国西南部などの民族名の歴史的表記、改正後の表記、広西の彳偏の表記、音訳を、出典とページつきで収録。",
   "peoples.history": "蔑称は旧文献に見える歴史的表記です。国民政府は1939年8月の訓令でこの種の呼称の使用を停止させ、1940年に学術研究用の改正命名表を公布しました。",
-  "peoples.group": "組",
+  "peoples.now": "現在の名称",
+  "peoples.now.open": "未定",
   "peoples.column.old": "蔑称",
   "peoples.column.old.note": "歴史的表記、多くは犭",
   "peoples.column.person": "平称",
@@ -1391,5 +1392,6 @@
   "peoples.lack.place": "山名にのみ見える",
   "peoples.lack.leaf": "出典あり、ページ未詳",
   "peoples.sources": "参考資料",
-  "peoples.credit": "分類と用字はNGWU YOHの表『民族稱呼』による。「拉祜」「摩梭」の比定も同氏による、2026年"
+  "peoples.credit": "分類と用字はNGWU YOHの表『民族稱呼』による。「拉祜」「摩梭」の比定も同氏による、2026年",
+  "peoples.limits": "命名表1940は中国語版ウィキペディアからの孫引きで、原文書は未見。四庫全書本の諸書はKanripoの電子テキストにより、原本は未見"
 }

@@ -184,6 +184,12 @@ Definition lines that only point to another word, or define a compound, are left
 NGWU YOH (Glyph Atlas chat, 2026-12-27). A name stands in a group only with a source and its page or leaf. The
 others are under `wanted`, with the reason when something was found.
 
+- `now` gives the present name of a group where a source connects one of its old names with it: 罗罗 and 罗武 (彝), 倮黑 (拉祜),
+  索伦 (鄂溫克), 百夷 (傣), 木佬 (仫佬), 莫徭 (瑤) and 僮 (壯) in the profiles of the 56 peoples, 麼些 (納西, 摩梭) in 楊福泉 2013,
+  狪 (侗) in 楊思機 2014, 仲家 (布依) in 《人民日報海外版》, 佯僙 (毛南) on the Guizhou platform, 俍, 沙 and 儂 (壯) at Academia
+  Sinica. The profiles are popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is
+  claimed for the forebears of several peoples, 伶 is an own name of the 仫佬 and 仡伶 an old name of the 侗, and 烏滸 is an
+  early name with no single successor. Six groups have no `now`, since no source was found.
 - The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
   〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
   names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.

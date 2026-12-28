@@ -1370,7 +1370,8 @@
   "peoples.title": "Written names of peoples",
   "peoples.seo": "Historical, reformed, Guangxi and phonetic spellings of the names of peoples in southwestern China and beyond, each with its source and page.",
   "peoples.history": "The derogatory forms are historical spellings from old documents. The Nationalist government ordered an end to such names in August 1939 and issued a table of corrected names for scholarly use in 1940.",
-  "peoples.group": "Group",
+  "peoples.now": "Present name",
+  "peoples.now.open": "Unsettled",
   "peoples.column.old": "Derogatory",
   "peoples.column.old.note": "Historical, mostly with 犭",
   "peoples.column.person": "Neutral",
@@ -1391,5 +1392,6 @@
   "peoples.lack.place": "Found only in the name of a mountain",
   "peoples.lack.leaf": "Source known, page missing",
   "peoples.sources": "Sources",
-  "peoples.credit": "Groups and names after the table 民族稱呼 by NGWU YOH, who also identified 拉祜 and 摩梭, 2026"
+  "peoples.credit": "Groups and names after the table 民族稱呼 by NGWU YOH, who also identified 拉祜 and 摩梭, 2026",
+  "peoples.limits": "The table of 1940 is quoted from Chinese Wikipedia, and its original was not seen. The books in the Siku Quanshu copy follow the electronic texts of Kanripo, and the copies themselves were not seen"
 }

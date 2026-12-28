@@ -1370,7 +1370,8 @@
   "peoples.title": "민족명 용자",
   "peoples.seo": "중국 서남부 등지 민족명의 역사적 표기, 개정 표기, 광시의 彳변 표기, 음역을 출처와 쪽수와 함께 수록.",
   "peoples.history": "멸칭은 옛 문헌에 나오는 역사적 표기입니다. 국민정부는 1939년 8월 훈령으로 이런 호칭의 사용을 금하고, 1940년 학술 연구용 개정 명명표를 반포했습니다.",
-  "peoples.group": "조",
+  "peoples.now": "현재 명칭",
+  "peoples.now.open": "미정",
   "peoples.column.old": "멸칭",
   "peoples.column.old.note": "역사적 표기, 대개 犭변",
   "peoples.column.person": "평칭",
@@ -1391,5 +1392,6 @@
   "peoples.lack.place": "산 이름에만 보임",
   "peoples.lack.leaf": "출처 있음, 쪽수 미상",
   "peoples.sources": "참고 자료",
-  "peoples.credit": "분류와 용자는 NGWU YOH의 표 《民族稱呼》에 따름. ‘拉祜’, ‘摩梭’의 비정도 NGWU YOH의 설명에 따름, 2026"
+  "peoples.credit": "분류와 용자는 NGWU YOH의 표 《民族稱呼》에 따름. ‘拉祜’, ‘摩梭’의 비정도 NGWU YOH의 설명에 따름, 2026",
+  "peoples.limits": "명명표 1940은 중국어 위키백과에서 재인용한 것으로 원본은 보지 못함. 사고전서본은 Kanripo 전자 텍스트에 따르며 원본은 보지 못함"
 }

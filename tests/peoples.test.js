@@ -9,7 +9,7 @@ const sources = new Set(data.sources.map(({ id }) => id))
 describe('written names of peoples', () => {
   test('every name and reading has a listed source and a place in it', () => {
     for (const group of data.groups) {
-      const cited = [...namesOf(group).flatMap(name => { expect(name.sources.length, name.text).toBeGreaterThan(0); return name.sources }), ...(group.readings ?? []).map(({ source }) => source)]
+      const cited = [...namesOf(group).flatMap(name => { expect(name.sources.length, name.text).toBeGreaterThan(0); return name.sources }), ...(group.readings ?? []).map(({ source }) => source), ...(group.now?.sources ?? [])]
       for (const [id, at] of cited) {
         expect(sources.has(id), id).toBe(true)
         expect(at, `${group.id} ${id}`).toBeTruthy()
@@ -17,9 +17,12 @@ describe('written names of peoples', () => {
     }
   })
   test('every source is used and listed once', () => {
-    const used = new Set(data.groups.flatMap(namesOf).flatMap(name => name.sources.map(([id]) => id)))
+    const used = new Set(data.groups.flatMap(group => [...namesOf(group), ...(group.now ? [group.now] : [])]).flatMap(({ sources }) => sources.map(([id]) => id)))
     expect([...sources].sort()).toEqual([...used].sort())
     expect(sources.size).toBe(data.sources.length)
+  })
+  test('a present name has a source', () => {
+    for (const { id, now } of data.groups) if (now?.names.length) expect(now.sources.length, String(id)).toBeGreaterThan(0)
   })
   test('a name without a source is not in the table', () => {
     for (const { group, text } of data.wanted) {

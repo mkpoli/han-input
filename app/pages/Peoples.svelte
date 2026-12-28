@@ -13,6 +13,7 @@
 
   const sources = new Map(data.sources.map(source => [source.id, source]))
   const total = data.groups.flatMap(namesOf).length
+  const presentNames = new Map(data.groups.map(({ id, now }) => [id, now?.names.join('、')]))
   const wantedGroups = [...new Set(data.wanted.map(({ group }) => group))].sort((a, b) => a - b)
   const wanted = COLUMNS.map(column => ({ column, names: wantedGroups.flatMap(id => data.wanted.filter(name => name.group === id && name.column === column)) })).filter(({ names }) => names.length)
 </script>
@@ -49,7 +50,7 @@
     <table>
       <thead>
         <tr>
-          <th scope="col" class="group">{t('peoples.group')}</th>
+          <th scope="col" class="group">{t('peoples.now')}</th>
           {#each COLUMNS as column (column)}
             <th scope="col" class={column}>{t(`peoples.column.${column}`)}<small>{t(`peoples.column.${column}.note`)}</small></th>
           {/each}
@@ -59,7 +60,10 @@
       <tbody>
         {#each data.groups as group (group.id)}
           <tr>
-            <th scope="row" class="group"><span class="group-label">{t('peoples.group')}</span> {group.id}{#if group.now}<b lang="zh-Hant">{group.now}</b>{/if}</th>
+            <th scope="row" class="group" class:empty={!group.now}><span class="group-label">{t('peoples.now')}</span><div>
+              {#if group.now}{#if group.now.names.length}{#each group.now.names as name (name)}<b lang="zh-Hant">{name}</b>{/each}{:else}<span class="open">{t('peoples.now.open')}</span>{/if}
+                {#each group.now.sources as source (source.join(' '))}{@render cite(source)}{/each}{/if}
+            </div></th>
             {#each COLUMNS as column (column)}
               <td data-label={t(`peoples.column.${column}`)} class:empty={!group[column]}><div class="names">
                 {#each group[column] ?? [] as name (name.text)}
@@ -88,7 +92,7 @@
       <h2>{t(`peoples.column.${column}`)}</h2>
       <ul class="wanted">
         {#each names as name (`${name.group} ${name.text}`)}
-          <li><small>{name.group}</small>{@render written(name.text)}{#if name.why}<small>{t(`peoples.lack.${name.why}`)}</small>{/if}</li>
+          <li>{#if presentNames.get(name.group)}<small lang="zh-Hant">{presentNames.get(name.group)}</small>{/if}{@render written(name.text)}{#if name.why}<small>{t(`peoples.lack.${name.why}`)}</small>{/if}</li>
         {/each}
       </ul>
     {/each}
@@ -98,6 +102,7 @@
     <summary>{t('peoples.sources')} <span class="ui-count">{data.sources.length}</span></summary>
     <ul class="sources" lang="zh-Hant">
       <li lang={i18n.locale}>{t('peoples.credit')}</li>
+      <li lang={i18n.locale}>{t('peoples.limits')}</li>
       {#each data.sources as source (source.id)}
         <li>{#if source.url}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{:else}{source.label}{/if}</li>
       {/each}
@@ -125,14 +130,15 @@
   thead small { display: block; line-height: 1.35; }
   td, tbody th { padding: 8px; border-block-start: 1px solid var(--ui-color-border); text-align: start; vertical-align: top; }
   td { border-inline-start: 1px solid var(--ui-color-border); }
-  .group { inline-size: 3.25rem; }
+  .group { inline-size: 7rem; }
   .group-label { display: none; }
-  .old { inline-size: 25%; }
-  .person, .sound { inline-size: 15%; }
-  .self { inline-size: 12%; }
+  .old { inline-size: 23%; }
+  .person, .sound { inline-size: 14%; }
+  .self { inline-size: 11%; }
   .readings { inline-size: 13%; }
-  tbody .group { font-size: var(--ui-text-sm); font-weight: 400; color: var(--ui-color-ink-muted); }
-  .group b { display: block; color: var(--ui-color-ink); }
+  tbody .group { font-weight: 400; }
+  .group b { display: block; font-size: var(--ui-text-lg); }
+  .open { font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); }
 
   .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(5.75rem, 100%), 1fr)); gap: 8px; }
   .at { display: inline-block; }
@@ -160,10 +166,11 @@
     table, tbody { display: grid; gap: 12px; }
     thead { display: none; }
     tbody tr { display: block; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
-    tbody .group { display: flex; gap: 8px; inline-size: auto; padding: 6px 12px; border: 0; }
+    tbody .group { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); inline-size: auto; padding: 8px 12px; border: 0; }
+    tbody .group.empty { display: none; }
     td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 8px 12px; border-inline-start: 0; }
     td::before { content: attr(data-label); font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.5; }
-    .group-label { display: inline; }
+    .group-label { display: inline; font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.5; }
     .names { grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); }
     td.empty { display: none; }
   }

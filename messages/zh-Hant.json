@@ -1370,7 +1370,8 @@
   "peoples.title": "民族名用字",
   "peoples.seo": "中國西南等地民族名稱的歷史用字、改正後用字、廣西彳旁寫法與音譯，附出處與頁碼。",
   "peoples.history": "蔑稱是舊文獻中的歷史用字。國民政府1939年8月訓令停用這類稱謂，1940年頒布供學術研究用的改正命名表。",
-  "peoples.group": "組",
+  "peoples.now": "今稱",
+  "peoples.now.open": "未定",
   "peoples.column.old": "蔑稱",
   "peoples.column.old.note": "歷史用字，多從犭",
   "peoples.column.person": "平稱",
@@ -1391,5 +1392,6 @@
   "peoples.lack.place": "只見於山名",
   "peoples.lack.leaf": "有出處，缺頁碼",
   "peoples.sources": "參考來源",
-  "peoples.credit": "分組與選字據NGWU YOH《民族稱呼》表；「拉祜」「摩梭」的對應據其說明，2026"
+  "peoples.credit": "分組與選字據NGWU YOH《民族稱呼》表；「拉祜」「摩梭」的對應據其說明，2026",
+  "peoples.limits": "命名表1940據中文維基百科轉引，原件未見；四庫全書本各書據Kanripo電子文本，原書未見"
 }

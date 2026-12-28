@@ -1370,7 +1370,8 @@
   "peoples.title": "民族名用字",
   "peoples.seo": "中国西南等地民族名称的历史用字、改正后用字、广西彳旁写法与音译，附出处与页码。",
   "peoples.history": "蔑称是旧文献中的历史用字。国民政府1939年8月训令停用这类称谓，1940年颁布供学术研究用的改正命名表。",
-  "peoples.group": "组",
+  "peoples.now": "今称",
+  "peoples.now.open": "未定",
   "peoples.column.old": "蔑称",
   "peoples.column.old.note": "历史用字，多从犭",
   "peoples.column.person": "平称",
@@ -1391,5 +1392,6 @@
   "peoples.lack.place": "只见于山名",
   "peoples.lack.leaf": "有出处，缺页码",
   "peoples.sources": "参考来源",
-  "peoples.credit": "分组与选字据NGWU YOH《民族称呼》表；“拉祜”“摩梭”的对应据其说明，2026"
+  "peoples.credit": "分组与选字据NGWU YOH《民族称呼》表；“拉祜”“摩梭”的对应据其说明，2026",
+  "peoples.limits": "命名表1940据中文维基百科转引，原件未见；四库全书本各书据Kanripo电子文本，原书未见"
 }
