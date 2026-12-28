@@ -59,7 +59,7 @@ Sets with unencoded rows link to their records; 50 字統網 sets carry IDS desc
 - 58 cells that 全字庫 no longer holds are left out. Its site shows 55 of them as 「同字形」 with another cell, and has no page for 6-2963 刻
   and two cells of plane 9.
 - Ten cells follow the live site as read on 2026-12-29, which is newer than the file. Unihan `kIRG_TSource` agrees with eight of them and is
-  silent on 10-255C and 10-616A. At 6-334A both the file and the site have 𥘲, and Unihan has U+FA50.
+  silent on 10-255C and 10-616A. At 6-334A both the file and the site have 𥘲, and Unihan has U+2F953.
 - Where 全字庫 has only a private-use code, 字統's character stays. It is an editorial identification.
 
 T1 and T2 already agreed. T11 and later planes follow 字統.
