@@ -5188,6 +5188,56 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「楹」作〔⿱⿰巜巜⿰盈木〕，避1例、不避9例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-tung-place",
+      "char": "松",
+      "tabooForm": "林",
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭松（平安王）",
+      "rulerEn": "Trịnh Tùng (Prince Bình An)",
+      "kind": "substitution",
+      "omissionZh": "社名「段松」改「段林」",
+      "omissionEn": "The commune 段松 became 段林",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「段松」屬嘉福縣，黎中興初避平安王鄭松名，改稱「段林」。"
+    },
+    {
+      "id": "vietnam-le-tay-vuong",
+      "char": "西",
+      "tabooForm": "南",
+      "altForms": [
+        "兌"
+      ],
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭柞（西王）",
+      "rulerEn": "Trịnh Tạc (Prince Tây)",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名「西王」：縣名「西真」改「南真」；「西湖」稱「兌湖」，「山西」稱「兌處」",
+      "omissionEn": "From his title 西王: the district 西真 became 南真; 西湖 was called 兌湖, and 山西 the land of 兌 (Xứ Đoài)",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「西真」改「南真」；鄭柞以後「山西」多稱Xứ Đoài（兌處），「西湖」多稱Đoài Hồ（兌湖），原書於此二名只記讀音。",
+      "savedRev": 22
+    },
+    {
+      "id": "vietnam-le-giang-place",
+      "char": "江",
+      "tabooForm": "山",
+      "altForms": [
+        "章"
+      ],
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭杠（威王）",
+      "rulerEn": "Trịnh Giang (Prince Uy)",
+      "avoids": "杠",
+      "kind": "substitution",
+      "omissionZh": "同音字：縣名「羅江」改「羅山」，「宋江」改「宋山」，「青江」改「青章」",
+      "omissionEn": "A homophone: the districts 羅江, 宋江 and 青江 became 羅山, 宋山 and 青章",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84–85：1729年後改「青江」爲「青章」，又改「羅江」爲「羅山」、「宋江」爲「宋山」；「武江」字不改，改讀Võ Giàng。"
+    },
+    {
       "id": "vietnam-le-hoc",
       "char": "學",
       "tabooForm": "",
@@ -5232,6 +5282,95 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》葉35上喃譯，「陳」所從「東」中間缺一橫；文廟大寶三年（1442）壬戌科進士碑（洪德十五年，1484年立）「陳文輝」之「陳」亦缺筆。"
     },
     {
+      "id": "vietnam-le-li-lai",
+      "char": "利",
+      "tabooForm": "賴",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "substitution",
+      "omissionZh": "縣名「同利」改「同賴」",
+      "omissionEn": "The district 同利 became 同賴",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62：「同利」為屬明時已有之縣名，黎初改「同賴」，後改「永賴」。"
+    },
+    {
+      "id": "vietnam-le-ninh-place",
+      "char": "寧",
+      "tabooForm": "康",
+      "altForms": [
+        "安",
+        "嘉",
+        "江"
+      ],
+      "dynasty": "vietnam-le",
+      "ruler": "後黎莊宗黎維寧",
+      "rulerEn": "Lê Duy Ninh (Emperor Lê Trang Tông)",
+      "kind": "substitution",
+      "omissionZh": "地名「扶寧」改「扶康」，「安寧」改「安康」，「寧山」改「安山」，「靜寧」改「靜嘉」，「武寧」改「武江」",
+      "omissionEn": "Places renamed: 扶寧 to 扶康, 安寧 to 安康, 寧山 to 安山, 靜寧 to 靜嘉 and 武寧 to 武江",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：黎中興初改「寧山」爲「安山」、「扶寧」爲「扶康」、「安寧」爲Yên Khang（安康）、「武寧」爲「武江」、「靜寧」爲「靜嘉」；p. 82：地名首字或次字爲「寧」者皆改。"
+    },
+    {
+      "id": "vietnam-le-bang-place",
+      "char": "邦",
+      "tabooForm": "廣",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎英宗黎維邦",
+      "rulerEn": "Lê Duy Bang (Emperor Lê Anh Tông)",
+      "kind": "substitution",
+      "omissionZh": "承宣名「安邦」改「安廣」",
+      "omissionEn": "The province 安邦 became 安廣",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：「安邦」爲陳時州名，光順年間（1460–1469）置安邦承宣，黎英宗時（1557–1573）避諱改「安廣」。"
+    },
+    {
+      "id": "vietnam-le-dam-place",
+      "char": "潭",
+      "tabooForm": "池",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎世宗黎維潭",
+      "rulerEn": "Lê Duy Đàm (Emperor Lê Thế Tông)",
+      "kind": "substitution",
+      "omissionZh": "「清潭」改「清池」，今河內清池",
+      "omissionEn": "清潭 became 清池, now Thanh Trì in Hanoi",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：「龍潭」於屬明時（1407）改「清潭」，黎世宗時（1573–1600）改「清池」。"
+    },
+    {
+      "id": "vietnam-le-tan-place",
+      "char": "新",
+      "tabooForm": "先",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎敬宗黎維新",
+      "rulerEn": "Lê Duy Tân (Emperor Lê Kính Tông)",
+      "kind": "substitution",
+      "omissionZh": "地名「新明」「新平」「新安」「新豐」「新興」之「新」皆改「先」",
+      "omissionEn": "In the place names 新明, 新平, 新安, 新豐 and 新興, 新 became 先",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83–84：黎敬宗時（1600–1619）改「新明」爲「先明」、「新平」爲「先平」、「新安」爲「先安」、「新豐」爲「先豐」、「新興」爲「先興」。"
+    },
+    {
+      "id": "vietnam-le-huu-place",
+      "char": "祐",
+      "tabooForm": "祿",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎真宗黎維祐",
+      "rulerEn": "Lê Duy Hựu (Emperor Lê Chân Tông)",
+      "kind": "substitution",
+      "omissionZh": "縣名「淳祐」改「淳祿」",
+      "omissionEn": "The district 淳祐 became 淳祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：黎真宗時（1643–1649）改「淳祐」爲「淳祿」。"
+    },
+    {
       "id": "vietnam-mac-nguyen",
       "char": "元",
       "tabooForm": "",
@@ -5273,6 +5412,42 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 77引《顯洞庵碑記》（洪寧二年，1592）：「庵」作〔⿱巛庵〕，作者推測為避阮秉謙之號「白雲庵」。"
+    },
+    {
+      "id": "vietnam-mac-dung-place",
+      "char": "容",
+      "tabooForm": "客",
+      "altForms": [
+        "花"
+      ],
+      "dynasty": "vietnam-mac",
+      "ruler": "莫太祖莫登庸",
+      "rulerEn": "Mạc Đăng Dung (Emperor Mạc Thái Tổ)",
+      "avoids": "庸",
+      "kind": "substitution",
+      "omissionZh": "同音字：海口「思容」改「思客」，縣名「扶容」改「浮花」",
+      "omissionEn": "A homophone: the seaport 思容 became 思客, and the district 扶容 became 浮花",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：莫初改「扶容」爲「浮花」、「思容」爲「思客」，黎中興復舊名；引楊文安《烏州近錄》：海口古名「思容」，至莫朝避諱稱「思客」。"
+    },
+    {
+      "id": "vietnam-mac-nguyen-place",
+      "char": "原",
+      "tabooForm": "泉",
+      "altForms": [
+        "川"
+      ],
+      "dynasty": "vietnam-mac",
+      "ruler": "莫福源",
+      "rulerEn": "Mạc Phúc Nguyên",
+      "avoids": "源",
+      "kind": "substitution",
+      "omissionZh": "同音字：地名「平原」改「平泉」，「七原」（又作「七源」）改「七泉」，「富原」改「富川」",
+      "omissionEn": "A homophone: 平原 became 平泉, 七原 (also 七源) became 七泉, and 富原 became 富川",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 74：莫福源時改「平原」爲「平泉」、「富原」爲「富川」、「七源」爲「七泉」；「七源」於李朝作「七原」。"
     },
     {
       "id": "vietnam-tran-nguyet",
@@ -5377,6 +5552,37 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 45引《通聖觀鐘記》：「同流附舶，乘興入南」，「乘」缺末筆。"
+    },
+    {
+      "id": "vietnam-tran-qian-place",
+      "char": "乾",
+      "tabooForm": "芹",
+      "altForms": [
+        "摩"
+      ],
+      "dynasty": "vietnam-tran",
+      "ruler": "陳柳（奉乾王）",
+      "rulerEn": "Trần Liễu, Prince Phụng Kiền",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名：海口「乾海」改「芹海」，「乾尼山」作「摩尼山」",
+      "omissionEn": "From his title: the seaport 乾海 became 芹海, and the mountain 乾尼山 was written 摩尼山",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 50：「乾海」1299年改「芹海」，引《大越史記全書・本紀卷之六》葉30上；「乾尼山」見1124年碑，《禪苑集英》葉63上作「摩尼山」，黃春瀚考定二者為一山，崇嚴寺碑亦作「摩尼山」。"
+    },
+    {
+      "id": "vietnam-tran-qian-ya",
+      "char": "乾",
+      "tabooForm": "軋",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳柳（奉乾王）",
+      "rulerEn": "Trần Liễu, Prince Phụng Kiền",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名：「奉乾王」之「乾」書作「軋」",
+      "omissionEn": "From his title: 乾 in 奉乾王 is written 軋",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 49–50：《禪苑集英》葉58下、66下稱李朝奉乾王李日中，「乾」皆書作「軋」；作者以為「乾」之異體的變寫。"
     },
     {
       "id": "vietnam-shi",
@@ -5701,6 +5907,169 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 168引成泰八年（1896）進書表：「臣等奉炤」，「照」改作「炤」。"
+    },
+    {
+      "id": "vietnam-nguyen-chun-place",
+      "char": "淳",
+      "tabooForm": "豐",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮睿宗阮福淳",
+      "rulerEn": "Nguyễn Phúc Thuần (Duệ Tông, lord of Cochinchina)",
+      "kind": "substitution",
+      "omissionZh": "縣名「淳祿」改「豐祿」",
+      "omissionEn": "The district 淳祿 became 豐祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：嘉隆初避「淳」字，改「淳祿」爲「豐祿」；明命二年（1821）改「厚祿」。p. 124：嘉隆諱令列「淳」字。"
+    },
+    {
+      "id": "vietnam-nguyen-kang-place",
+      "char": "康",
+      "tabooForm": "慶",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為廟號）",
+      "rulerEn": "Hiếu Khang, temple title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "kind": "substitution",
+      "omissionZh": "縣名「安康」改「安慶」",
+      "omissionEn": "The district 安康 became 安慶",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：嘉隆初避「康」字，改Yên Khang（安康）爲Yên Khánh（安慶），原書於此只記讀音。p. 124：嘉隆諱令列「康」字。"
+    },
+    {
+      "id": "vietnam-nguyen-dung-place",
+      "char": "容",
+      "tabooForm": "賢",
+      "altForms": [
+        "渠"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮憲祖阮福綿宗（紹治帝）",
+      "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
+      "avoids": "曧",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其幼名「曧」：海口「思容」改「思賢」，縣名「扶容」改「浮渠」",
+      "omissionEn": "A homophone of his childhood name 曧: the seaport 思容 became 思賢, and the district 扶容 became 浮渠",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：1842年改「扶容」爲「浮渠」，兼避紹治帝母「華」字；同年改「思容」爲「思賢」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字；書末索引：「曧」爲紹治帝幼名，後用爲字。"
+    },
+    {
+      "id": "vietnam-nguyen-tuyen-place",
+      "char": "泉",
+      "tabooForm": "川",
+      "altForms": [
+        "溪"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮憲祖阮福綿宗（紹治帝）",
+      "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
+      "avoids": "暶",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其名「暶」：縣名「平泉」改「平川」，「七泉」改「七溪」",
+      "omissionEn": "A homophone of his name 暶: the districts 平泉 and 七泉 became 平川 and 七溪",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 74：1842年改「平泉」爲「平川」、「七泉」爲「七溪」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字。"
+    },
+    {
+      "id": "vietnam-nguyen-dang-place",
+      "char": "登",
+      "tabooForm": "順",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮簡宗阮福膺登（建福帝）",
+      "rulerEn": "Nguyễn Phúc Ưng Đăng (Emperor Kiến Phúc)",
+      "kind": "substitution",
+      "omissionZh": "縣名「登昌」改「順昌」",
+      "omissionEn": "The district 登昌 became 順昌",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 161：建福元年（1884）改Đăng Xương（登昌）爲Thuận Xương（順昌），原書於此只記讀音；同慶初《同慶御覽地輿志》已復「登昌」。"
+    },
+    {
+      "id": "vietnam-nguyen-minh-place",
+      "char": "明",
+      "tabooForm": "昭",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "咸宜帝阮福明",
+      "rulerEn": "Nguyễn Phúc Minh (Emperor Hàm Nghi)",
+      "kind": "substitution",
+      "omissionZh": "縣名「明靈」改「昭靈」",
+      "omissionEn": "The district 明靈 became 昭靈",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167：咸宜元年（1885）避「明」字，改「明靈」爲「昭靈」。"
+    },
+    {
+      "id": "vietnam-nguyen-duong-place",
+      "char": "唐",
+      "tabooForm": "源",
+      "altForms": [
+        "壇",
+        "能",
+        "美",
+        "同"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "同慶帝阮福膺禟",
+      "rulerEn": "Nguyễn Phúc Ưng Đường (Emperor Đồng Khánh)",
+      "avoids": "禟",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其舊名「禟」：縣名「水唐」改「水源」，「南唐」改「南壇」，「唐安」改「能安」，「唐豪」改「美豪」；社名「唐深」改「同深」",
+      "omissionEn": "A homophone of his former name 禟: 水唐 became 水源, 南唐 became 南壇, 唐安 became 能安, 唐豪 became 美豪 and 唐深 became 同深",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 164–165：1885年12月諱令，同慶元年（1886）改四縣名：「唐豪」爲「美豪」、「唐安」爲「能安」、「水唐」爲「水源」、「南唐」爲「南壇」；社名「唐深」改「同深」。p. 162：諱令列「禟」字；書末索引：「禟」爲同慶帝即位前之名。"
+    },
+    {
+      "id": "vietnam-nguyen-duong-hall",
+      "char": "堂",
+      "tabooForm": "玉",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "同慶帝阮福膺禟",
+      "rulerEn": "Nguyễn Phúc Ưng Đường (Emperor Đồng Khánh)",
+      "avoids": "禟",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其舊名「禟」：社名「良堂」改「良玉」",
+      "omissionEn": "A homophone of his former name 禟: the commune 良堂 became 良玉",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 165：唐豪縣「良堂」社改「良玉」。p. 163：諱令列「堂」為「禟」之同音字，人名、地名禁用。"
+    },
+    {
+      "id": "vietnam-nguyen-chan-place",
+      "char": "真",
+      "tabooForm": "直",
+      "altForms": [
+        "宜"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "育德帝阮福膺禛（成泰帝之父）",
+      "rulerEn": "Nguyễn Phúc Ưng Chân (Emperor Dục Đức, father of Emperor Thành Thái)",
+      "avoids": "禛",
+      "kind": "substitution",
+      "omissionZh": "同音字：縣名「真寧」改「直寧」，「真定」改「直定」，「真祿」改「宜祿」",
+      "omissionEn": "A homophone: the districts 真寧, 真定 and 真祿 became 直寧, 直定 and 宜祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 169：成泰元年（1889）改「真寧」爲「直寧」、「真定」爲「直定」；p. 107：成泰時改「真祿」爲「宜祿」。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao-place",
+      "char": "昭",
+      "tabooForm": "永",
+      "altForms": [
+        "雙"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "kind": "substitution",
+      "omissionZh": "縣名「昭靈」改「永靈」；「昭忠祠」改「雙忠祠」",
+      "omissionEn": "The district 昭靈 became 永靈, and the shrine 昭忠祠 became 雙忠祠",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167：成泰元年（1889）改「昭靈」爲「永靈」；平定省「昭忠祠」改「雙忠祠」，引《平定省志》。"
     },
     {
       "id": "japan-xia",
