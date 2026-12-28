@@ -76,6 +76,18 @@ describe('characters with two phonetics', () => {
     expect(unicodeCandidates(rows, [{ role:'phonetic', part:'午' }]).map(e => e.mappedChar)).toEqual(['啎'])
   })
 
+  test('a reader link without a source gives no note on either side', () => {
+    setCommunityHierarchy([{ part:'悟', parent:'午', link:true, source:'', note:'' }])
+    try {
+      for (const part of ['吾','午']) {
+        const clue = { role:/** @type {const} */ ('phonetic'), part }
+        const [group] = roleGroups(unicodeCandidates(rows, [clue]), [clue], 'all', { byCharacter:true }).series
+        expect(group.buckets.flatMap(bucket => [...bucket.members]).find(([char]) => char === '悟')?.[1].others).toEqual([])
+        expect(group.buckets.flatMap(bucket => [...bucket.members]).find(([char]) => char === '啎')?.[1].others).toHaveLength(1)
+      }
+    } finally { setCommunityHierarchy([]) }
+  })
+
   test('link to the other series in place of the current one', () => {
     expect(replacePhonetic('聲旁:午', '吾', 'zh-Hant')).toBe('聲旁:吾')
     expect(replacePhonetic('all phonophore:午 levels:2', '吾', 'en')).toBe('all levels:2 phonophore:吾')

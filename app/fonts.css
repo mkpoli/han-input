@@ -5,103 +5,378 @@
    for the Small Seal characters it covers.
    'CNS PUA' carries the unencoded CNS source rows, from TW-Sung-Plus (數位發展部, OGDL 1.0).
    'CNS Composed' draws the rows han-compose can build from an IDS, in GenZui Sans. */
-@font-face { font-family: 'CNS Composed'; src: url('/fonts/cns-composed.woff2') format('woff2'); font-display: swap; unicode-range: U+324D6, U+FFB0E-FFB0F; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-signs.woff2') format('woff2'); font-display: swap; unicode-range: U+2E80-2E99, U+2E9B-2EF3, U+2F00-2FD5, U+2FF0-2FFF, U+31C0-31E5, U+31EF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-3.woff2') format('woff2'); font-display: swap; unicode-range: U+3000-3002, U+3005-3007, U+3021-302F, U+3031-3035, U+3037-303B, U+303E, U+3041-3096, U+3099-30FF, U+3105-312F, U+3131-3163, U+3165-318E, U+3190-31BF, U+31F0-321E, U+3220-3247, U+3260-327E, U+3280-32B0, U+32C0-32CB, U+32D0-3370, U+337B-337F, U+33E0-33FE, U+3400-3FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-4.woff2') format('woff2'); font-display: swap; unicode-range: U+4000-4DBF, U+4E00-4FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-5.woff2') format('woff2'); font-display: swap; unicode-range: U+5000-5FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-6.woff2') format('woff2'); font-display: swap; unicode-range: U+6000-6FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-7.woff2') format('woff2'); font-display: swap; unicode-range: U+7000-7FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-8.woff2') format('woff2'); font-display: swap; unicode-range: U+8000-8FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-9.woff2') format('woff2'); font-display: swap; unicode-range: U+9000-9FFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-a.woff2') format('woff2'); font-display: swap; unicode-range: U+A960-A97C, U+AC00-AFFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-b.woff2') format('woff2'); font-display: swap; unicode-range: U+B000-BFFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-c.woff2') format('woff2'); font-display: swap; unicode-range: U+C000-CFFF; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-d.woff2') format('woff2'); font-display: swap; unicode-range: U+D000-D7A3, U+D7B0-D7C6, U+D7CB-D7FB; }
-@font-face { font-family: 'Jigmo'; src: url('/fonts/jigmo-f.woff2') format('woff2'); font-display: swap; unicode-range: U+F900-FA6D, U+FA70-FAD9, U+FE11-FE12, U+FE51, U+FF61, U+FF64-FF9F, U+FFA1-FFBE, U+FFC2-FFC7, U+FFCA-FFCF, U+FFD2-FFD7, U+FFDA-FFDC; }
-@font-face { font-family: 'LXGW Seal'; src: url('/fonts/lxgw-seal.woff2') format('woff2'); font-display: swap; unicode-range: U+3D000, U+3D002-3D003, U+3D008, U+3D011, U+3D015, U+3D017, U+3D01C, U+3D01E, U+3D066, U+3D068, U+3D06A, U+3D06D, U+3D08C, U+3D119, U+3D250, U+3D275, U+3D285, U+3D307, U+3D320, U+3D323-3D324, U+3D3BF, U+3D3DF-3D3E0, U+3D3E2, U+3D488, U+3D4B1, U+3D4C4, U+3D4EB, U+3D4F9, U+3D52F, U+3D670, U+3D67B, U+3D67E, U+3D680, U+3D685, U+3D687, U+3D68C, U+3D693, U+3D6BD, U+3D6C0, U+3D6F5, U+3D7F2, U+3D89C, U+3D8B7, U+3D8C6, U+3D9CA, U+3DA13, U+3DA16, U+3DAA3, U+3DAF8, U+3DB3B, U+3DC1A, U+3DC80, U+3DCB1, U+3DD0F, U+3DD16, U+3DDE5, U+3DDF5, U+3DDFA, U+3DE03, U+3DEF0, U+3DF02, U+3DF75, U+3DFA9, U+3DFB6, U+3E184, U+3E195, U+3E1A4, U+3E1A6, U+3E1B2, U+3E1D3, U+3E1F6, U+3E2F3, U+3E2F6, U+3E32E, U+3E34F, U+3E37E, U+3E38E-3E38F, U+3E395, U+3E3D9, U+3E414, U+3E421-3E422, U+3E42A, U+3E42C, U+3E4C3, U+3E4EE, U+3E4F8, U+3E657, U+3E66C, U+3E671, U+3E798, U+3E9C6, U+3EA10, U+3EAF2, U+3EBFE, U+3ECA3, U+3ECDC, U+3EDB1, U+3EE0A, U+3EE2F, U+3EE4A, U+3EE53, U+3EF5E, U+3EF7A, U+3F041, U+3F055, U+3F1A4, U+3F1AF, U+3F1BD, U+3F1DC-3F1DD, U+3F1E8, U+3F27D, U+3F284, U+3F49B, U+3F4D2, U+3F580, U+3F5E7, U+3F7C8, U+3F821, U+3F850, U+3F859-3F85A, U+3F979, U+3FA42, U+3FA5C, U+3FA71, U+3FB0F, U+3FB21, U+3FB4C, U+3FB70, U+3FB79, U+3FB7B-3FB7D, U+3FB84, U+3FB8D, U+3FB90, U+3FB96-3FB99, U+3FB9B, U+3FBA1-3FBA2, U+3FBAD-3FBAE, U+3FBB0, U+3FBB5, U+3FBC0, U+3FBD0, U+3FBD3, U+3FBD5, U+3FBD7, U+3FBDA, U+3FBDC, U+3FBDE-3FBDF, U+3FBE6, U+3FC3D-3FC3E; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-20.woff2') format('woff2'); font-display: swap; unicode-range: U+20000-20FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-21.woff2') format('woff2'); font-display: swap; unicode-range: U+21000-21FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-22.woff2') format('woff2'); font-display: swap; unicode-range: U+22000-22FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-23.woff2') format('woff2'); font-display: swap; unicode-range: U+23000-23FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-24.woff2') format('woff2'); font-display: swap; unicode-range: U+24000-24FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-25.woff2') format('woff2'); font-display: swap; unicode-range: U+25000-25FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-26.woff2') format('woff2'); font-display: swap; unicode-range: U+26000-26FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-27.woff2') format('woff2'); font-display: swap; unicode-range: U+27000-27FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-28.woff2') format('woff2'); font-display: swap; unicode-range: U+28000-28FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-29.woff2') format('woff2'); font-display: swap; unicode-range: U+29000-29FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2a.woff2') format('woff2'); font-display: swap; unicode-range: U+2a000-2aFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2b.woff2') format('woff2'); font-display: swap; unicode-range: U+2b000-2bFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2c.woff2') format('woff2'); font-display: swap; unicode-range: U+2c000-2cFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2d.woff2') format('woff2'); font-display: swap; unicode-range: U+2d000-2dFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2e.woff2') format('woff2'); font-display: swap; unicode-range: U+2e000-2eFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-2f.woff2') format('woff2'); font-display: swap; unicode-range: U+2f000-2fFFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-30.woff2') format('woff2'); font-display: swap; unicode-range: U+30000-30FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-31.woff2') format('woff2'); font-display: swap; unicode-range: U+31000-31FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-32.woff2') format('woff2'); font-display: swap; unicode-range: U+32000-32FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/jigmo-33.woff2') format('woff2'); font-display: swap; unicode-range: U+33000-33FFF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/noto-nushu.woff2') format('woff2'); font-display: swap; unicode-range: U+16FE1, U+1B170-1B2FF; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/noto-hentaigana.woff2') format('woff2'); font-display: swap; unicode-range: U+1B000-1B16F; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d0.woff2') format('woff2'); font-display: swap; unicode-range: U+3D000-3D0FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d1.woff2') format('woff2'); font-display: swap; unicode-range: U+3D100-3D1FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d2.woff2') format('woff2'); font-display: swap; unicode-range: U+3D200-3D2FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d3.woff2') format('woff2'); font-display: swap; unicode-range: U+3D300-3D3FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d4.woff2') format('woff2'); font-display: swap; unicode-range: U+3D400-3D4FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d5.woff2') format('woff2'); font-display: swap; unicode-range: U+3D500-3D5FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d6.woff2') format('woff2'); font-display: swap; unicode-range: U+3D600-3D6FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d7.woff2') format('woff2'); font-display: swap; unicode-range: U+3D700-3D7FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d8.woff2') format('woff2'); font-display: swap; unicode-range: U+3D800-3D8FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3d9.woff2') format('woff2'); font-display: swap; unicode-range: U+3D900-3D9FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3da.woff2') format('woff2'); font-display: swap; unicode-range: U+3DA00-3DAFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3db.woff2') format('woff2'); font-display: swap; unicode-range: U+3DB00-3DBFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3dc.woff2') format('woff2'); font-display: swap; unicode-range: U+3DC00-3DCFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3dd.woff2') format('woff2'); font-display: swap; unicode-range: U+3DD00-3DDFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3de.woff2') format('woff2'); font-display: swap; unicode-range: U+3DE00-3DEFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3df.woff2') format('woff2'); font-display: swap; unicode-range: U+3DF00-3DFFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e0.woff2') format('woff2'); font-display: swap; unicode-range: U+3E000-3E0FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e1.woff2') format('woff2'); font-display: swap; unicode-range: U+3E100-3E1FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e2.woff2') format('woff2'); font-display: swap; unicode-range: U+3E200-3E2FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e3.woff2') format('woff2'); font-display: swap; unicode-range: U+3E300-3E3FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e4.woff2') format('woff2'); font-display: swap; unicode-range: U+3E400-3E4FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e5.woff2') format('woff2'); font-display: swap; unicode-range: U+3E500-3E5FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e6.woff2') format('woff2'); font-display: swap; unicode-range: U+3E600-3E6FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e7.woff2') format('woff2'); font-display: swap; unicode-range: U+3E700-3E7FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e8.woff2') format('woff2'); font-display: swap; unicode-range: U+3E800-3E8FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3e9.woff2') format('woff2'); font-display: swap; unicode-range: U+3E900-3E9FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3ea.woff2') format('woff2'); font-display: swap; unicode-range: U+3EA00-3EAFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3eb.woff2') format('woff2'); font-display: swap; unicode-range: U+3EB00-3EBFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3ec.woff2') format('woff2'); font-display: swap; unicode-range: U+3EC00-3ECFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3ed.woff2') format('woff2'); font-display: swap; unicode-range: U+3ED00-3EDFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3ee.woff2') format('woff2'); font-display: swap; unicode-range: U+3EE00-3EEFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3ef.woff2') format('woff2'); font-display: swap; unicode-range: U+3EF00-3EFFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f0.woff2') format('woff2'); font-display: swap; unicode-range: U+3F000-3F0FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f1.woff2') format('woff2'); font-display: swap; unicode-range: U+3F100-3F1FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f2.woff2') format('woff2'); font-display: swap; unicode-range: U+3F200-3F2FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f3.woff2') format('woff2'); font-display: swap; unicode-range: U+3F300-3F3FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f4.woff2') format('woff2'); font-display: swap; unicode-range: U+3F400-3F4FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f5.woff2') format('woff2'); font-display: swap; unicode-range: U+3F500-3F5FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f6.woff2') format('woff2'); font-display: swap; unicode-range: U+3F600-3F6FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f7.woff2') format('woff2'); font-display: swap; unicode-range: U+3F700-3F7FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f8.woff2') format('woff2'); font-display: swap; unicode-range: U+3F800-3F8FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3f9.woff2') format('woff2'); font-display: swap; unicode-range: U+3F900-3F9FF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3fa.woff2') format('woff2'); font-display: swap; unicode-range: U+3FA00-3FAFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3fb.woff2') format('woff2'); font-display: swap; unicode-range: U+3FB00-3FBFF; size-adjust: 125%; }
-@font-face { font-family: 'Han Ext'; src: url('/fonts/sealie-3fc.woff2') format('woff2'); font-display: swap; unicode-range: U+3FC00-3FCFF; size-adjust: 125%; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f0.woff2') format('woff2'); font-display: swap; unicode-range: U+F0000-F0FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f1.woff2') format('woff2'); font-display: swap; unicode-range: U+F1000-F1FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f2.woff2') format('woff2'); font-display: swap; unicode-range: U+F2000-F2FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f3.woff2') format('woff2'); font-display: swap; unicode-range: U+F3000-F3FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f4.woff2') format('woff2'); font-display: swap; unicode-range: U+F4000-F4FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f5.woff2') format('woff2'); font-display: swap; unicode-range: U+F5000-F5FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f6.woff2') format('woff2'); font-display: swap; unicode-range: U+F6000-F6FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f7.woff2') format('woff2'); font-display: swap; unicode-range: U+F7000-F7FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f8.woff2') format('woff2'); font-display: swap; unicode-range: U+F8000-F8FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-f9.woff2') format('woff2'); font-display: swap; unicode-range: U+F9000-F9FFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fa.woff2') format('woff2'); font-display: swap; unicode-range: U+FA000-FAFFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fb.woff2') format('woff2'); font-display: swap; unicode-range: U+FB000-FBFFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fc.woff2') format('woff2'); font-display: swap; unicode-range: U+FC000-FCFFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fd.woff2') format('woff2'); font-display: swap; unicode-range: U+FD000-FDFFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-fe.woff2') format('woff2'); font-display: swap; unicode-range: U+FE000-FEFFF; }
-@font-face { font-family: 'CNS PUA'; src: url('/fonts/cns-pua-ff.woff2') format('woff2'); font-display: swap; unicode-range: U+FF000-FFFFF; }
+@font-face { font-family: 'CNS Composed'; src: url('./fonts/cns-composed.woff2') format('woff2'); font-display: swap; unicode-range: U+324D6, U+FFB0E-FFB0F; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-signs.woff2') format('woff2'); font-display: swap; unicode-range: U+2E80-2E99, U+2E9B-2EF3, U+2F00-2FD5, U+2FF0-2FFF, U+31C0-31E5, U+31EF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-3.woff2') format('woff2'); font-display: swap; unicode-range: U+3000-3002, U+3005-3007, U+3021-302F, U+3031-3035, U+3037-303B, U+303E, U+3041-3096, U+3099-30FF, U+3105-312F, U+3131-3163, U+3165-318E, U+3190-31BF, U+31F0-321E, U+3220-3247, U+3260-327E, U+3280-32B0, U+32C0-32CB, U+32D0-3370, U+337B-337F, U+33E0-33FE, U+3400-3FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-4.woff2') format('woff2'); font-display: swap; unicode-range: U+4000-4DBF, U+4E00-4FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-5.woff2') format('woff2'); font-display: swap; unicode-range: U+5000-5FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-6.woff2') format('woff2'); font-display: swap; unicode-range: U+6000-6FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-7.woff2') format('woff2'); font-display: swap; unicode-range: U+7000-7FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-8.woff2') format('woff2'); font-display: swap; unicode-range: U+8000-8FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-9.woff2') format('woff2'); font-display: swap; unicode-range: U+9000-9FFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-a.woff2') format('woff2'); font-display: swap; unicode-range: U+A960-A97C, U+AC00-AFFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-b.woff2') format('woff2'); font-display: swap; unicode-range: U+B000-BFFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-c.woff2') format('woff2'); font-display: swap; unicode-range: U+C000-CFFF; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-d.woff2') format('woff2'); font-display: swap; unicode-range: U+D000-D7A3, U+D7B0-D7C6, U+D7CB-D7FB; }
+@font-face { font-family: 'Jigmo'; src: url('./fonts/jigmo-f.woff2') format('woff2'); font-display: swap; unicode-range: U+F900-FA6D, U+FA70-FAD9, U+FE11-FE12, U+FE51, U+FF61, U+FF64-FF9F, U+FFA1-FFBE, U+FFC2-FFC7, U+FFCA-FFCF, U+FFD2-FFD7, U+FFDA-FFDC; }
+@font-face { font-family: 'LXGW Seal'; src: url('./fonts/lxgw-seal.woff2') format('woff2'); font-display: swap; unicode-range: U+3D000, U+3D002-3D003, U+3D008, U+3D011, U+3D015, U+3D017, U+3D01C, U+3D01E, U+3D066, U+3D068, U+3D06A, U+3D06D, U+3D08C, U+3D119, U+3D250, U+3D275, U+3D285, U+3D307, U+3D320, U+3D323-3D324, U+3D3BF, U+3D3DF-3D3E0, U+3D3E2, U+3D488, U+3D4B1, U+3D4C4, U+3D4EB, U+3D4F9, U+3D52F, U+3D670, U+3D67B, U+3D67E, U+3D680, U+3D685, U+3D687, U+3D68C, U+3D693, U+3D6BD, U+3D6C0, U+3D6F5, U+3D7F2, U+3D89C, U+3D8B7, U+3D8C6, U+3D9CA, U+3DA13, U+3DA16, U+3DAA3, U+3DAF8, U+3DB3B, U+3DC1A, U+3DC80, U+3DCB1, U+3DD0F, U+3DD16, U+3DDE5, U+3DDF5, U+3DDFA, U+3DE03, U+3DEF0, U+3DF02, U+3DF75, U+3DFA9, U+3DFB6, U+3E184, U+3E195, U+3E1A4, U+3E1A6, U+3E1B2, U+3E1D3, U+3E1F6, U+3E2F3, U+3E2F6, U+3E32E, U+3E34F, U+3E37E, U+3E38E-3E38F, U+3E395, U+3E3D9, U+3E414, U+3E421-3E422, U+3E42A, U+3E42C, U+3E4C3, U+3E4EE, U+3E4F8, U+3E657, U+3E66C, U+3E671, U+3E798, U+3E9C6, U+3EA10, U+3EAF2, U+3EBFE, U+3ECA3, U+3ECDC, U+3EDB1, U+3EE0A, U+3EE2F, U+3EE4A, U+3EE53, U+3EF5E, U+3EF7A, U+3F041, U+3F055, U+3F1A4, U+3F1AF, U+3F1BD, U+3F1DC-3F1DD, U+3F1E8, U+3F27D, U+3F284, U+3F49B, U+3F4D2, U+3F580, U+3F5E7, U+3F7C8, U+3F821, U+3F850, U+3F859-3F85A, U+3F979, U+3FA42, U+3FA5C, U+3FA71, U+3FB0F, U+3FB21, U+3FB4C, U+3FB70, U+3FB79, U+3FB7B-3FB7D, U+3FB84, U+3FB8D, U+3FB90, U+3FB96-3FB99, U+3FB9B, U+3FBA1-3FBA2, U+3FBAD-3FBAE, U+3FBB0, U+3FBB5, U+3FBC0, U+3FBD0, U+3FBD3, U+3FBD5, U+3FBD7, U+3FBDA, U+3FBDC, U+3FBDE-3FBDF, U+3FBE6, U+3FC3D-3FC3E; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-200.woff2') format('woff2'); font-display: swap; unicode-range: U+20000-200FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-201.woff2') format('woff2'); font-display: swap; unicode-range: U+20100-201FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-202.woff2') format('woff2'); font-display: swap; unicode-range: U+20200-202FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-203.woff2') format('woff2'); font-display: swap; unicode-range: U+20300-203FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-204.woff2') format('woff2'); font-display: swap; unicode-range: U+20400-204FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-205.woff2') format('woff2'); font-display: swap; unicode-range: U+20500-205FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-206.woff2') format('woff2'); font-display: swap; unicode-range: U+20600-206FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-207.woff2') format('woff2'); font-display: swap; unicode-range: U+20700-207FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-208.woff2') format('woff2'); font-display: swap; unicode-range: U+20800-208FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-209.woff2') format('woff2'); font-display: swap; unicode-range: U+20900-209FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20a.woff2') format('woff2'); font-display: swap; unicode-range: U+20A00-20AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20b.woff2') format('woff2'); font-display: swap; unicode-range: U+20B00-20BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20c.woff2') format('woff2'); font-display: swap; unicode-range: U+20C00-20CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20d.woff2') format('woff2'); font-display: swap; unicode-range: U+20D00-20DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20e.woff2') format('woff2'); font-display: swap; unicode-range: U+20E00-20EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-20f.woff2') format('woff2'); font-display: swap; unicode-range: U+20F00-20FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-210.woff2') format('woff2'); font-display: swap; unicode-range: U+21000-210FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-211.woff2') format('woff2'); font-display: swap; unicode-range: U+21100-211FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-212.woff2') format('woff2'); font-display: swap; unicode-range: U+21200-212FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-213.woff2') format('woff2'); font-display: swap; unicode-range: U+21300-213FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-214.woff2') format('woff2'); font-display: swap; unicode-range: U+21400-214FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-215.woff2') format('woff2'); font-display: swap; unicode-range: U+21500-215FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-216.woff2') format('woff2'); font-display: swap; unicode-range: U+21600-216FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-217.woff2') format('woff2'); font-display: swap; unicode-range: U+21700-217FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-218.woff2') format('woff2'); font-display: swap; unicode-range: U+21800-218FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-219.woff2') format('woff2'); font-display: swap; unicode-range: U+21900-219FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21a.woff2') format('woff2'); font-display: swap; unicode-range: U+21A00-21AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21b.woff2') format('woff2'); font-display: swap; unicode-range: U+21B00-21BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21c.woff2') format('woff2'); font-display: swap; unicode-range: U+21C00-21CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21d.woff2') format('woff2'); font-display: swap; unicode-range: U+21D00-21DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21e.woff2') format('woff2'); font-display: swap; unicode-range: U+21E00-21EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-21f.woff2') format('woff2'); font-display: swap; unicode-range: U+21F00-21FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-220.woff2') format('woff2'); font-display: swap; unicode-range: U+22000-220FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-221.woff2') format('woff2'); font-display: swap; unicode-range: U+22100-221FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-222.woff2') format('woff2'); font-display: swap; unicode-range: U+22200-222FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-223.woff2') format('woff2'); font-display: swap; unicode-range: U+22300-223FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-224.woff2') format('woff2'); font-display: swap; unicode-range: U+22400-224FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-225.woff2') format('woff2'); font-display: swap; unicode-range: U+22500-225FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-226.woff2') format('woff2'); font-display: swap; unicode-range: U+22600-226FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-227.woff2') format('woff2'); font-display: swap; unicode-range: U+22700-227FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-228.woff2') format('woff2'); font-display: swap; unicode-range: U+22800-228FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-229.woff2') format('woff2'); font-display: swap; unicode-range: U+22900-229FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22a.woff2') format('woff2'); font-display: swap; unicode-range: U+22A00-22AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22b.woff2') format('woff2'); font-display: swap; unicode-range: U+22B00-22BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22c.woff2') format('woff2'); font-display: swap; unicode-range: U+22C00-22CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22d.woff2') format('woff2'); font-display: swap; unicode-range: U+22D00-22DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22e.woff2') format('woff2'); font-display: swap; unicode-range: U+22E00-22EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-22f.woff2') format('woff2'); font-display: swap; unicode-range: U+22F00-22FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-230.woff2') format('woff2'); font-display: swap; unicode-range: U+23000-230FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-231.woff2') format('woff2'); font-display: swap; unicode-range: U+23100-231FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-232.woff2') format('woff2'); font-display: swap; unicode-range: U+23200-232FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-233.woff2') format('woff2'); font-display: swap; unicode-range: U+23300-233FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-234.woff2') format('woff2'); font-display: swap; unicode-range: U+23400-234FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-235.woff2') format('woff2'); font-display: swap; unicode-range: U+23500-235FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-236.woff2') format('woff2'); font-display: swap; unicode-range: U+23600-236FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-237.woff2') format('woff2'); font-display: swap; unicode-range: U+23700-237FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-238.woff2') format('woff2'); font-display: swap; unicode-range: U+23800-238FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-239.woff2') format('woff2'); font-display: swap; unicode-range: U+23900-239FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23a.woff2') format('woff2'); font-display: swap; unicode-range: U+23A00-23AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23b.woff2') format('woff2'); font-display: swap; unicode-range: U+23B00-23BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23c.woff2') format('woff2'); font-display: swap; unicode-range: U+23C00-23CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23d.woff2') format('woff2'); font-display: swap; unicode-range: U+23D00-23DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23e.woff2') format('woff2'); font-display: swap; unicode-range: U+23E00-23EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-23f.woff2') format('woff2'); font-display: swap; unicode-range: U+23F00-23FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-240.woff2') format('woff2'); font-display: swap; unicode-range: U+24000-240FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-241.woff2') format('woff2'); font-display: swap; unicode-range: U+24100-241FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-242.woff2') format('woff2'); font-display: swap; unicode-range: U+24200-242FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-243.woff2') format('woff2'); font-display: swap; unicode-range: U+24300-243FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-244.woff2') format('woff2'); font-display: swap; unicode-range: U+24400-244FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-245.woff2') format('woff2'); font-display: swap; unicode-range: U+24500-245FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-246.woff2') format('woff2'); font-display: swap; unicode-range: U+24600-246FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-247.woff2') format('woff2'); font-display: swap; unicode-range: U+24700-247FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-248.woff2') format('woff2'); font-display: swap; unicode-range: U+24800-248FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-249.woff2') format('woff2'); font-display: swap; unicode-range: U+24900-249FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24a.woff2') format('woff2'); font-display: swap; unicode-range: U+24A00-24AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24b.woff2') format('woff2'); font-display: swap; unicode-range: U+24B00-24BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24c.woff2') format('woff2'); font-display: swap; unicode-range: U+24C00-24CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24d.woff2') format('woff2'); font-display: swap; unicode-range: U+24D00-24DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24e.woff2') format('woff2'); font-display: swap; unicode-range: U+24E00-24EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-24f.woff2') format('woff2'); font-display: swap; unicode-range: U+24F00-24FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-250.woff2') format('woff2'); font-display: swap; unicode-range: U+25000-250FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-251.woff2') format('woff2'); font-display: swap; unicode-range: U+25100-251FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-252.woff2') format('woff2'); font-display: swap; unicode-range: U+25200-252FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-253.woff2') format('woff2'); font-display: swap; unicode-range: U+25300-253FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-254.woff2') format('woff2'); font-display: swap; unicode-range: U+25400-254FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-255.woff2') format('woff2'); font-display: swap; unicode-range: U+25500-255FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-256.woff2') format('woff2'); font-display: swap; unicode-range: U+25600-256FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-257.woff2') format('woff2'); font-display: swap; unicode-range: U+25700-257FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-258.woff2') format('woff2'); font-display: swap; unicode-range: U+25800-258FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-259.woff2') format('woff2'); font-display: swap; unicode-range: U+25900-259FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25a.woff2') format('woff2'); font-display: swap; unicode-range: U+25A00-25AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25b.woff2') format('woff2'); font-display: swap; unicode-range: U+25B00-25BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25c.woff2') format('woff2'); font-display: swap; unicode-range: U+25C00-25CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25d.woff2') format('woff2'); font-display: swap; unicode-range: U+25D00-25DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25e.woff2') format('woff2'); font-display: swap; unicode-range: U+25E00-25EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-25f.woff2') format('woff2'); font-display: swap; unicode-range: U+25F00-25FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-260.woff2') format('woff2'); font-display: swap; unicode-range: U+26000-260FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-261.woff2') format('woff2'); font-display: swap; unicode-range: U+26100-261FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-262.woff2') format('woff2'); font-display: swap; unicode-range: U+26200-262FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-263.woff2') format('woff2'); font-display: swap; unicode-range: U+26300-263FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-264.woff2') format('woff2'); font-display: swap; unicode-range: U+26400-264FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-265.woff2') format('woff2'); font-display: swap; unicode-range: U+26500-265FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-266.woff2') format('woff2'); font-display: swap; unicode-range: U+26600-266FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-267.woff2') format('woff2'); font-display: swap; unicode-range: U+26700-267FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-268.woff2') format('woff2'); font-display: swap; unicode-range: U+26800-268FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-269.woff2') format('woff2'); font-display: swap; unicode-range: U+26900-269FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26a.woff2') format('woff2'); font-display: swap; unicode-range: U+26A00-26AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26b.woff2') format('woff2'); font-display: swap; unicode-range: U+26B00-26BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26c.woff2') format('woff2'); font-display: swap; unicode-range: U+26C00-26CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26d.woff2') format('woff2'); font-display: swap; unicode-range: U+26D00-26DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26e.woff2') format('woff2'); font-display: swap; unicode-range: U+26E00-26EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-26f.woff2') format('woff2'); font-display: swap; unicode-range: U+26F00-26FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-270.woff2') format('woff2'); font-display: swap; unicode-range: U+27000-270FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-271.woff2') format('woff2'); font-display: swap; unicode-range: U+27100-271FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-272.woff2') format('woff2'); font-display: swap; unicode-range: U+27200-272FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-273.woff2') format('woff2'); font-display: swap; unicode-range: U+27300-273FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-274.woff2') format('woff2'); font-display: swap; unicode-range: U+27400-274FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-275.woff2') format('woff2'); font-display: swap; unicode-range: U+27500-275FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-276.woff2') format('woff2'); font-display: swap; unicode-range: U+27600-276FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-277.woff2') format('woff2'); font-display: swap; unicode-range: U+27700-277FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-278.woff2') format('woff2'); font-display: swap; unicode-range: U+27800-278FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-279.woff2') format('woff2'); font-display: swap; unicode-range: U+27900-279FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27a.woff2') format('woff2'); font-display: swap; unicode-range: U+27A00-27AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27b.woff2') format('woff2'); font-display: swap; unicode-range: U+27B00-27BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27c.woff2') format('woff2'); font-display: swap; unicode-range: U+27C00-27CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27d.woff2') format('woff2'); font-display: swap; unicode-range: U+27D00-27DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27e.woff2') format('woff2'); font-display: swap; unicode-range: U+27E00-27EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-27f.woff2') format('woff2'); font-display: swap; unicode-range: U+27F00-27FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-280.woff2') format('woff2'); font-display: swap; unicode-range: U+28000-280FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-281.woff2') format('woff2'); font-display: swap; unicode-range: U+28100-281FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-282.woff2') format('woff2'); font-display: swap; unicode-range: U+28200-282FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-283.woff2') format('woff2'); font-display: swap; unicode-range: U+28300-283FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-284.woff2') format('woff2'); font-display: swap; unicode-range: U+28400-284FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-285.woff2') format('woff2'); font-display: swap; unicode-range: U+28500-285FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-286.woff2') format('woff2'); font-display: swap; unicode-range: U+28600-286FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-287.woff2') format('woff2'); font-display: swap; unicode-range: U+28700-287FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-288.woff2') format('woff2'); font-display: swap; unicode-range: U+28800-288FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-289.woff2') format('woff2'); font-display: swap; unicode-range: U+28900-289FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28a.woff2') format('woff2'); font-display: swap; unicode-range: U+28A00-28AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28b.woff2') format('woff2'); font-display: swap; unicode-range: U+28B00-28BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28c.woff2') format('woff2'); font-display: swap; unicode-range: U+28C00-28CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28d.woff2') format('woff2'); font-display: swap; unicode-range: U+28D00-28DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28e.woff2') format('woff2'); font-display: swap; unicode-range: U+28E00-28EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-28f.woff2') format('woff2'); font-display: swap; unicode-range: U+28F00-28FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-290.woff2') format('woff2'); font-display: swap; unicode-range: U+29000-290FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-291.woff2') format('woff2'); font-display: swap; unicode-range: U+29100-291FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-292.woff2') format('woff2'); font-display: swap; unicode-range: U+29200-292FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-293.woff2') format('woff2'); font-display: swap; unicode-range: U+29300-293FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-294.woff2') format('woff2'); font-display: swap; unicode-range: U+29400-294FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-295.woff2') format('woff2'); font-display: swap; unicode-range: U+29500-295FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-296.woff2') format('woff2'); font-display: swap; unicode-range: U+29600-296FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-297.woff2') format('woff2'); font-display: swap; unicode-range: U+29700-297FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-298.woff2') format('woff2'); font-display: swap; unicode-range: U+29800-298FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-299.woff2') format('woff2'); font-display: swap; unicode-range: U+29900-299FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29a.woff2') format('woff2'); font-display: swap; unicode-range: U+29A00-29AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29b.woff2') format('woff2'); font-display: swap; unicode-range: U+29B00-29BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29c.woff2') format('woff2'); font-display: swap; unicode-range: U+29C00-29CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29d.woff2') format('woff2'); font-display: swap; unicode-range: U+29D00-29DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29e.woff2') format('woff2'); font-display: swap; unicode-range: U+29E00-29EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-29f.woff2') format('woff2'); font-display: swap; unicode-range: U+29F00-29FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a0.woff2') format('woff2'); font-display: swap; unicode-range: U+2A000-2A0FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a1.woff2') format('woff2'); font-display: swap; unicode-range: U+2A100-2A1FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a2.woff2') format('woff2'); font-display: swap; unicode-range: U+2A200-2A2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a3.woff2') format('woff2'); font-display: swap; unicode-range: U+2A300-2A3FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a4.woff2') format('woff2'); font-display: swap; unicode-range: U+2A400-2A4FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a5.woff2') format('woff2'); font-display: swap; unicode-range: U+2A500-2A5FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a6.woff2') format('woff2'); font-display: swap; unicode-range: U+2A600-2A6FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a7.woff2') format('woff2'); font-display: swap; unicode-range: U+2A700-2A7FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a8.woff2') format('woff2'); font-display: swap; unicode-range: U+2A800-2A8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2a9.woff2') format('woff2'); font-display: swap; unicode-range: U+2A900-2A9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2aa.woff2') format('woff2'); font-display: swap; unicode-range: U+2AA00-2AAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ab.woff2') format('woff2'); font-display: swap; unicode-range: U+2AB00-2ABFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ac.woff2') format('woff2'); font-display: swap; unicode-range: U+2AC00-2ACFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ad.woff2') format('woff2'); font-display: swap; unicode-range: U+2AD00-2ADFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ae.woff2') format('woff2'); font-display: swap; unicode-range: U+2AE00-2AEFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2af.woff2') format('woff2'); font-display: swap; unicode-range: U+2AF00-2AFFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b0.woff2') format('woff2'); font-display: swap; unicode-range: U+2B000-2B0FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b1.woff2') format('woff2'); font-display: swap; unicode-range: U+2B100-2B1FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b2.woff2') format('woff2'); font-display: swap; unicode-range: U+2B200-2B2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b3.woff2') format('woff2'); font-display: swap; unicode-range: U+2B300-2B3FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b4.woff2') format('woff2'); font-display: swap; unicode-range: U+2B400-2B4FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b5.woff2') format('woff2'); font-display: swap; unicode-range: U+2B500-2B5FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b6.woff2') format('woff2'); font-display: swap; unicode-range: U+2B600-2B6FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b7.woff2') format('woff2'); font-display: swap; unicode-range: U+2B700-2B7FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b8.woff2') format('woff2'); font-display: swap; unicode-range: U+2B800-2B8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2b9.woff2') format('woff2'); font-display: swap; unicode-range: U+2B900-2B9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ba.woff2') format('woff2'); font-display: swap; unicode-range: U+2BA00-2BAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2bb.woff2') format('woff2'); font-display: swap; unicode-range: U+2BB00-2BBFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2bc.woff2') format('woff2'); font-display: swap; unicode-range: U+2BC00-2BCFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2bd.woff2') format('woff2'); font-display: swap; unicode-range: U+2BD00-2BDFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2be.woff2') format('woff2'); font-display: swap; unicode-range: U+2BE00-2BEFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2bf.woff2') format('woff2'); font-display: swap; unicode-range: U+2BF00-2BFFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c0.woff2') format('woff2'); font-display: swap; unicode-range: U+2C000-2C0FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c1.woff2') format('woff2'); font-display: swap; unicode-range: U+2C100-2C1FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c2.woff2') format('woff2'); font-display: swap; unicode-range: U+2C200-2C2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c3.woff2') format('woff2'); font-display: swap; unicode-range: U+2C300-2C3FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c4.woff2') format('woff2'); font-display: swap; unicode-range: U+2C400-2C4FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c5.woff2') format('woff2'); font-display: swap; unicode-range: U+2C500-2C5FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c6.woff2') format('woff2'); font-display: swap; unicode-range: U+2C600-2C6FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c7.woff2') format('woff2'); font-display: swap; unicode-range: U+2C700-2C7FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c8.woff2') format('woff2'); font-display: swap; unicode-range: U+2C800-2C8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2c9.woff2') format('woff2'); font-display: swap; unicode-range: U+2C900-2C9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ca.woff2') format('woff2'); font-display: swap; unicode-range: U+2CA00-2CAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2cb.woff2') format('woff2'); font-display: swap; unicode-range: U+2CB00-2CBFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2cc.woff2') format('woff2'); font-display: swap; unicode-range: U+2CC00-2CCFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2cd.woff2') format('woff2'); font-display: swap; unicode-range: U+2CD00-2CDFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ce.woff2') format('woff2'); font-display: swap; unicode-range: U+2CE00-2CEFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2cf.woff2') format('woff2'); font-display: swap; unicode-range: U+2CF00-2CFFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d0.woff2') format('woff2'); font-display: swap; unicode-range: U+2D000-2D0FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d1.woff2') format('woff2'); font-display: swap; unicode-range: U+2D100-2D1FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d2.woff2') format('woff2'); font-display: swap; unicode-range: U+2D200-2D2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d3.woff2') format('woff2'); font-display: swap; unicode-range: U+2D300-2D3FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d4.woff2') format('woff2'); font-display: swap; unicode-range: U+2D400-2D4FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d5.woff2') format('woff2'); font-display: swap; unicode-range: U+2D500-2D5FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d6.woff2') format('woff2'); font-display: swap; unicode-range: U+2D600-2D6FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d7.woff2') format('woff2'); font-display: swap; unicode-range: U+2D700-2D7FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d8.woff2') format('woff2'); font-display: swap; unicode-range: U+2D800-2D8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2d9.woff2') format('woff2'); font-display: swap; unicode-range: U+2D900-2D9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2da.woff2') format('woff2'); font-display: swap; unicode-range: U+2DA00-2DAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2db.woff2') format('woff2'); font-display: swap; unicode-range: U+2DB00-2DBFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2dc.woff2') format('woff2'); font-display: swap; unicode-range: U+2DC00-2DCFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2dd.woff2') format('woff2'); font-display: swap; unicode-range: U+2DD00-2DDFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2de.woff2') format('woff2'); font-display: swap; unicode-range: U+2DE00-2DEFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2df.woff2') format('woff2'); font-display: swap; unicode-range: U+2DF00-2DFFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e0.woff2') format('woff2'); font-display: swap; unicode-range: U+2E000-2E0FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e1.woff2') format('woff2'); font-display: swap; unicode-range: U+2E100-2E1FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e2.woff2') format('woff2'); font-display: swap; unicode-range: U+2E200-2E2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e3.woff2') format('woff2'); font-display: swap; unicode-range: U+2E300-2E3FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e4.woff2') format('woff2'); font-display: swap; unicode-range: U+2E400-2E4FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e5.woff2') format('woff2'); font-display: swap; unicode-range: U+2E500-2E5FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e6.woff2') format('woff2'); font-display: swap; unicode-range: U+2E600-2E6FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e7.woff2') format('woff2'); font-display: swap; unicode-range: U+2E700-2E7FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e8.woff2') format('woff2'); font-display: swap; unicode-range: U+2E800-2E8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2e9.woff2') format('woff2'); font-display: swap; unicode-range: U+2E900-2E9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ea.woff2') format('woff2'); font-display: swap; unicode-range: U+2EA00-2EAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2eb.woff2') format('woff2'); font-display: swap; unicode-range: U+2EB00-2EBFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ec.woff2') format('woff2'); font-display: swap; unicode-range: U+2EC00-2ECFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ed.woff2') format('woff2'); font-display: swap; unicode-range: U+2ED00-2EDFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2ee.woff2') format('woff2'); font-display: swap; unicode-range: U+2EE00-2EEFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2f8.woff2') format('woff2'); font-display: swap; unicode-range: U+2F800-2F8FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2f9.woff2') format('woff2'); font-display: swap; unicode-range: U+2F900-2F9FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-2fa.woff2') format('woff2'); font-display: swap; unicode-range: U+2FA00-2FAFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-300.woff2') format('woff2'); font-display: swap; unicode-range: U+30000-300FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-301.woff2') format('woff2'); font-display: swap; unicode-range: U+30100-301FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-302.woff2') format('woff2'); font-display: swap; unicode-range: U+30200-302FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-303.woff2') format('woff2'); font-display: swap; unicode-range: U+30300-303FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-304.woff2') format('woff2'); font-display: swap; unicode-range: U+30400-304FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-305.woff2') format('woff2'); font-display: swap; unicode-range: U+30500-305FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-306.woff2') format('woff2'); font-display: swap; unicode-range: U+30600-306FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-307.woff2') format('woff2'); font-display: swap; unicode-range: U+30700-307FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-308.woff2') format('woff2'); font-display: swap; unicode-range: U+30800-308FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-309.woff2') format('woff2'); font-display: swap; unicode-range: U+30900-309FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30a.woff2') format('woff2'); font-display: swap; unicode-range: U+30A00-30AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30b.woff2') format('woff2'); font-display: swap; unicode-range: U+30B00-30BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30c.woff2') format('woff2'); font-display: swap; unicode-range: U+30C00-30CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30d.woff2') format('woff2'); font-display: swap; unicode-range: U+30D00-30DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30e.woff2') format('woff2'); font-display: swap; unicode-range: U+30E00-30EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-30f.woff2') format('woff2'); font-display: swap; unicode-range: U+30F00-30FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-310.woff2') format('woff2'); font-display: swap; unicode-range: U+31000-310FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-311.woff2') format('woff2'); font-display: swap; unicode-range: U+31100-311FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-312.woff2') format('woff2'); font-display: swap; unicode-range: U+31200-312FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-313.woff2') format('woff2'); font-display: swap; unicode-range: U+31300-313FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-314.woff2') format('woff2'); font-display: swap; unicode-range: U+31400-314FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-315.woff2') format('woff2'); font-display: swap; unicode-range: U+31500-315FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-316.woff2') format('woff2'); font-display: swap; unicode-range: U+31600-316FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-317.woff2') format('woff2'); font-display: swap; unicode-range: U+31700-317FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-318.woff2') format('woff2'); font-display: swap; unicode-range: U+31800-318FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-319.woff2') format('woff2'); font-display: swap; unicode-range: U+31900-319FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31a.woff2') format('woff2'); font-display: swap; unicode-range: U+31A00-31AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31b.woff2') format('woff2'); font-display: swap; unicode-range: U+31B00-31BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31c.woff2') format('woff2'); font-display: swap; unicode-range: U+31C00-31CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31d.woff2') format('woff2'); font-display: swap; unicode-range: U+31D00-31DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31e.woff2') format('woff2'); font-display: swap; unicode-range: U+31E00-31EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-31f.woff2') format('woff2'); font-display: swap; unicode-range: U+31F00-31FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-320.woff2') format('woff2'); font-display: swap; unicode-range: U+32000-320FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-321.woff2') format('woff2'); font-display: swap; unicode-range: U+32100-321FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-322.woff2') format('woff2'); font-display: swap; unicode-range: U+32200-322FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-323.woff2') format('woff2'); font-display: swap; unicode-range: U+32300-323FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-324.woff2') format('woff2'); font-display: swap; unicode-range: U+32400-324FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-325.woff2') format('woff2'); font-display: swap; unicode-range: U+32500-325FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-326.woff2') format('woff2'); font-display: swap; unicode-range: U+32600-326FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-327.woff2') format('woff2'); font-display: swap; unicode-range: U+32700-327FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-328.woff2') format('woff2'); font-display: swap; unicode-range: U+32800-328FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-329.woff2') format('woff2'); font-display: swap; unicode-range: U+32900-329FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32a.woff2') format('woff2'); font-display: swap; unicode-range: U+32A00-32AFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32b.woff2') format('woff2'); font-display: swap; unicode-range: U+32B00-32BFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32c.woff2') format('woff2'); font-display: swap; unicode-range: U+32C00-32CFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32d.woff2') format('woff2'); font-display: swap; unicode-range: U+32D00-32DFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32e.woff2') format('woff2'); font-display: swap; unicode-range: U+32E00-32EFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-32f.woff2') format('woff2'); font-display: swap; unicode-range: U+32F00-32FFF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-330.woff2') format('woff2'); font-display: swap; unicode-range: U+33000-330FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-331.woff2') format('woff2'); font-display: swap; unicode-range: U+33100-331FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-332.woff2') format('woff2'); font-display: swap; unicode-range: U+33200-332FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-333.woff2') format('woff2'); font-display: swap; unicode-range: U+33300-333FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/jigmo-334.woff2') format('woff2'); font-display: swap; unicode-range: U+33400-334FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/noto-nushu.woff2') format('woff2'); font-display: swap; unicode-range: U+16FE1, U+1B170-1B2FF; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/noto-hentaigana.woff2') format('woff2'); font-display: swap; unicode-range: U+1B000-1B16F; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d0.woff2') format('woff2'); font-display: swap; unicode-range: U+3D000-3D0FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d1.woff2') format('woff2'); font-display: swap; unicode-range: U+3D100-3D1FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d2.woff2') format('woff2'); font-display: swap; unicode-range: U+3D200-3D2FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d3.woff2') format('woff2'); font-display: swap; unicode-range: U+3D300-3D3FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d4.woff2') format('woff2'); font-display: swap; unicode-range: U+3D400-3D4FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d5.woff2') format('woff2'); font-display: swap; unicode-range: U+3D500-3D5FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d6.woff2') format('woff2'); font-display: swap; unicode-range: U+3D600-3D6FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d7.woff2') format('woff2'); font-display: swap; unicode-range: U+3D700-3D7FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d8.woff2') format('woff2'); font-display: swap; unicode-range: U+3D800-3D8FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3d9.woff2') format('woff2'); font-display: swap; unicode-range: U+3D900-3D9FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3da.woff2') format('woff2'); font-display: swap; unicode-range: U+3DA00-3DAFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3db.woff2') format('woff2'); font-display: swap; unicode-range: U+3DB00-3DBFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3dc.woff2') format('woff2'); font-display: swap; unicode-range: U+3DC00-3DCFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3dd.woff2') format('woff2'); font-display: swap; unicode-range: U+3DD00-3DDFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3de.woff2') format('woff2'); font-display: swap; unicode-range: U+3DE00-3DEFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3df.woff2') format('woff2'); font-display: swap; unicode-range: U+3DF00-3DFFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e0.woff2') format('woff2'); font-display: swap; unicode-range: U+3E000-3E0FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e1.woff2') format('woff2'); font-display: swap; unicode-range: U+3E100-3E1FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e2.woff2') format('woff2'); font-display: swap; unicode-range: U+3E200-3E2FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e3.woff2') format('woff2'); font-display: swap; unicode-range: U+3E300-3E3FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e4.woff2') format('woff2'); font-display: swap; unicode-range: U+3E400-3E4FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e5.woff2') format('woff2'); font-display: swap; unicode-range: U+3E500-3E5FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e6.woff2') format('woff2'); font-display: swap; unicode-range: U+3E600-3E6FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e7.woff2') format('woff2'); font-display: swap; unicode-range: U+3E700-3E7FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e8.woff2') format('woff2'); font-display: swap; unicode-range: U+3E800-3E8FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3e9.woff2') format('woff2'); font-display: swap; unicode-range: U+3E900-3E9FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3ea.woff2') format('woff2'); font-display: swap; unicode-range: U+3EA00-3EAFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3eb.woff2') format('woff2'); font-display: swap; unicode-range: U+3EB00-3EBFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3ec.woff2') format('woff2'); font-display: swap; unicode-range: U+3EC00-3ECFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3ed.woff2') format('woff2'); font-display: swap; unicode-range: U+3ED00-3EDFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3ee.woff2') format('woff2'); font-display: swap; unicode-range: U+3EE00-3EEFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3ef.woff2') format('woff2'); font-display: swap; unicode-range: U+3EF00-3EFFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f0.woff2') format('woff2'); font-display: swap; unicode-range: U+3F000-3F0FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f1.woff2') format('woff2'); font-display: swap; unicode-range: U+3F100-3F1FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f2.woff2') format('woff2'); font-display: swap; unicode-range: U+3F200-3F2FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f3.woff2') format('woff2'); font-display: swap; unicode-range: U+3F300-3F3FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f4.woff2') format('woff2'); font-display: swap; unicode-range: U+3F400-3F4FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f5.woff2') format('woff2'); font-display: swap; unicode-range: U+3F500-3F5FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f6.woff2') format('woff2'); font-display: swap; unicode-range: U+3F600-3F6FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f7.woff2') format('woff2'); font-display: swap; unicode-range: U+3F700-3F7FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f8.woff2') format('woff2'); font-display: swap; unicode-range: U+3F800-3F8FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3f9.woff2') format('woff2'); font-display: swap; unicode-range: U+3F900-3F9FF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3fa.woff2') format('woff2'); font-display: swap; unicode-range: U+3FA00-3FAFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3fb.woff2') format('woff2'); font-display: swap; unicode-range: U+3FB00-3FBFF; size-adjust: 125%; }
+@font-face { font-family: 'Han Ext'; src: url('./fonts/sealie-3fc.woff2') format('woff2'); font-display: swap; unicode-range: U+3FC00-3FCFF; size-adjust: 125%; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f0.woff2') format('woff2'); font-display: swap; unicode-range: U+F0000-F0FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f1.woff2') format('woff2'); font-display: swap; unicode-range: U+F1000-F1FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f2.woff2') format('woff2'); font-display: swap; unicode-range: U+F2000-F2FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f3.woff2') format('woff2'); font-display: swap; unicode-range: U+F3000-F3FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f4.woff2') format('woff2'); font-display: swap; unicode-range: U+F4000-F4FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f5.woff2') format('woff2'); font-display: swap; unicode-range: U+F5000-F5FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f6.woff2') format('woff2'); font-display: swap; unicode-range: U+F6000-F6FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f7.woff2') format('woff2'); font-display: swap; unicode-range: U+F7000-F7FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f8.woff2') format('woff2'); font-display: swap; unicode-range: U+F8000-F8FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-f9.woff2') format('woff2'); font-display: swap; unicode-range: U+F9000-F9FFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-fa.woff2') format('woff2'); font-display: swap; unicode-range: U+FA000-FAFFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-fb.woff2') format('woff2'); font-display: swap; unicode-range: U+FB000-FBFFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-fc.woff2') format('woff2'); font-display: swap; unicode-range: U+FC000-FCFFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-fd.woff2') format('woff2'); font-display: swap; unicode-range: U+FD000-FDFFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-fe.woff2') format('woff2'); font-display: swap; unicode-range: U+FE000-FEFFF; }
+@font-face { font-family: 'CNS PUA'; src: url('./fonts/cns-pua-ff.woff2') format('woff2'); font-display: swap; unicode-range: U+FF000-FFFFF; }
 /* Characters with the Nôm reading marks U+16FF0 and U+16FF1, cut from Nom Na Tong (MIT). */
-@font-face { font-family: 'Nom Marks'; src: url('/fonts/nom-marks.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Nom Marks'; src: url('./fonts/nom-marks.woff2') format('woff2'); font-display: swap; }

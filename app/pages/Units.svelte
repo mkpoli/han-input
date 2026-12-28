@@ -3,7 +3,7 @@
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { COMPARED, cellsOf, comparedRows, kanaRows, notesOf, signOf } from '../../src/units.js'
+  import { COMPARED, cellsOf, comparedRows, kanaRows, notesOf, sectionsOf, signOf, tagOf } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
   /** @typedef {import('../../src/units.js').Label} Label */
@@ -22,6 +22,7 @@
   const quantities = /** @type {(keyof typeof COMPARED)[]} */ (Object.keys(COMPARED))
   const sources = new Map(dataset.sources.map(source => [source.id, source]))
   const lists = dataset.proposers.flatMap(({ parts }) => parts)
+  const sections = sectionsOf(dataset)
   const byPart = new Map(dataset.proposers.flatMap(proposer => proposer.parts.map(part => [part.id, proposer])))
   const metric = lists.find(({ id }) => id === 'cn-1932')
   const other = lists.find(({ id }) => id === 'cn-1932-other')
@@ -34,6 +35,12 @@
   const textLang = $derived(zh === 'en' ? 'en' : 'zh-Hant')
   const bracketed = (/** @type {string} */ text) => i18n.locale === 'en' || i18n.locale === 'ko' ? ` (${text})` : `（${text}）`
   const label = (/** @type {Label} */ text) => text[zh]
+  const comma = $derived(zh === 'en' ? ', ' : '、')
+  /** Labels in their order, each once. @param {Label[]} labels */
+  const listed = labels => [...new Set(labels.map(label))].join(comma)
+  /** @typedef {import('../../src/units.js').ListOfProposer} ListOfProposer */
+  /** @param {ListOfProposer[]} lists @param {import('../../src/units.js').UnitList} part */
+  const tag = (lists, part) => { const list = lists.find(item => item.part === part); return !list ? '' : part.mark ? bracketed(label(part.mark)).trim() : label(tagOf(list.proposer, part)) }
 
   /** @param {KeyboardEvent} event @param {number} index */
   function onTabKeydown(event, index) {
@@ -67,6 +74,24 @@
       <span class="mark" role="img" aria-label={note} title={note}>{cell.unsure ? '？' : cell.unclear ? '†' : '*'}</span>
     {/if}
   </span>
+{/snippet}
+
+{#snippet joined(/** @type {import('../../src/units.js').JoinedRow['cells'][number]} */ { forms }, /** @type {ListOfProposer[]} */ lists)}
+  {@const land = lists[0].proposer.land}
+  {#if lists.length === 1}
+    {@render signs(forms[0].cell, land)}
+  {:else}
+    <span class="forms">
+      {#each forms as form (signOf(form.cell))}
+        <span class="form">
+          {@render signs({ ...form.cell, unsure: false }, land)}
+          {#if form.lists.length < lists.length || form.unsure.length}
+            <span class="tags" lang={textLang}>{#each form.lists as part, index (part.id)}{index ? ' ' : ''}<span>{tag(lists, part)}{#if form.unsure.includes(part)}<span role="img" lang={i18n.locale} aria-label={t('units.unsure')} title={t('units.unsure')}>？</span>{/if}</span>{/each}</span>
+          {/if}
+        </span>
+      {/each}
+    </span>
+  {/if}
 {/snippet}
 
 {#snippet notes(/** @type {Parameters<typeof notesOf>[0]} */ shown, named = false)}
@@ -112,22 +137,27 @@
     {#if view === 'proposer'}
       {#each LANDS as land (land)}
         <h2 class="land">{t(`units.land.${land}`)}</h2>
-        {#each dataset.proposers.filter(proposer => proposer.land === land) as proposer (proposer.id)}
+        {#each sections.filter(section => section.land === land) as section (section.id)}
           <section>
-            <h3><span lang={textLang}>{label(proposer.by)}</span> <small lang={textLang}>{label(proposer.when)}</small></h3>
-            {#each proposer.parts as part (part.id)}
+            <h3>{#each section.proposers as proposer, index (proposer.id)}{index ? comma : ''}<span lang={textLang}>{label(proposer.by)}</span> <small lang={textLang}>{label(proposer.when)}</small>{/each}</h3>
+            {#each section.cards as card (card.id)}
               <div class="card">
-                {#if part.title}<h4 lang={textLang}>{label(part.title)}{#if part.when} <small>{label(part.when)}</small>{/if}</h4>{/if}
+                {#each card.lists as { part } (part.id)}
+                  {#if part.title}<h4 lang={textLang}>{label(part.title)}{#if part.when} <small>{label(part.when)}</small>{/if}</h4>{/if}
+                {/each}
                 <dl>
-                  {#each part.rows as row (row.quantity)}
+                  {#each card.rows as row (row.quantity)}
                     <div class="row">
-                      <dt>{t(`units.quantity.${row.quantity}`)}{#if row.page}<small>{t(row.page.includes('–') ? 'units.pages' : 'units.page', { page: row.page })}</small>{/if}</dt>
+                      <dt>{t(`units.quantity.${row.quantity}`)}{#each row.lists as { part } (part.id)}
+                        {@const page = part.rows.find(item => item.quantity === row.quantity)?.page}
+                        {#if page || card.lists.length > 1}{' '}<small>{#if card.lists.length > 1}<span lang={textLang}>{tag(card.lists, part)}</span>{page ? part.mark ? bracketed('').startsWith(' ') ? ' ' : '' : comma : ''}{/if}{#if page}{t(page.includes('–') ? 'units.pages' : 'units.page', { page })}{/if}</small>{/if}{/each}</dt>
                       <dd>
-                        {#each row.cells as cell (cell.unit)}
+                        {#each row.cells as { unit, forms } (unit)}
+                          {@const cell = forms[0].cell}
                           <span class="cell">
-                            {@render signs(cell, land)}
-                            <span class="unit">{cell.unit}</span>
-                            {#if cell.name}<span class="note" lang={part.nameLang ?? 'zh-Hant'}>{cell.name}</span>{/if}
+                            {@render joined({ unit, forms }, row.lists)}
+                            <span class="unit">{unit}</span>
+                            {#if cell.name}<span class="note" lang={card.lists[0].part.nameLang ?? 'zh-Hant'}>{cell.name}</span>{/if}
                             {#if cell.meaning}<span class="note" lang={textLang}>{label(cell.meaning)}</span>{/if}
                             {#each cell.values ?? [] as value (value)}<span class="note">{value}</span>{/each}
                           </span>
@@ -137,9 +167,9 @@
                   {/each}
                 </dl>
               </div>
-              {@render notes([{ part, cells: part.rows.flatMap(row => row.cells) }])}
+              {@render notes(card.lists.map(({ part }) => ({ part, cells: part.rows.flatMap(row => row.cells) })))}
             {/each}
-            <p class="source">{@render source(proposer.source)}</p>
+            <p class="source">{#each section.proposers as proposer, index (proposer.id)}{index ? comma : ''}{@render source(proposer.source)}{/each}</p>
           </section>
         {/each}
       {/each}
@@ -154,18 +184,19 @@
             <table class="compare" class:wide={COMPARED[quantity].length > 7} style:--columns={COMPARED[quantity].length}>
               <thead><tr><td></td>{#each COMPARED[quantity] as unit (unit)}<th scope="col">{unit}</th>{/each}</tr></thead>
               <tbody>
-                {#each rows as { proposer, part, columns } (part.id)}
-                  <tr data-land={proposer.land}>
-                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(label(part.mark))}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
+                {#each rows as { id, land, lists, columns } (id)}
+                  {@const marks = lists.flatMap(({ part }) => part.mark ? [part.mark] : [])}
+                  <tr data-land={land}>
+                    <th scope="row" lang={textLang}>{listed(lists.map(({ proposer }) => proposer.by))}{#if marks.length}{bracketed(listed(marks))}{/if}<small><span lang={i18n.locale}>{t(`units.land.${land}`)}</span> {listed(lists.map(({ proposer, part }) => part.when ?? proposer.when))}</small></th>
                     {#each columns as cell, index (index)}
-                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                      <td>{#if cell}{@render joined(cell, lists)}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
                     {/each}
                   </tr>
                 {/each}
               </tbody>
             </table>
           </div>
-          {@render notes(rows.map(({ part, columns }) => ({ part, cells: columns })), true)}
+          {@render notes(rows.flatMap(({ lists, columns }) => lists.map(({ part }) => ({ part, cells: columns.flatMap(cell => cell?.forms.filter(form => form.lists.includes(part)).map(form => ({ ...form.cell, unsure: form.unsure.includes(part) })) ?? []) }))), true)}
         </section>
       {/each}
     {:else}
@@ -275,6 +306,11 @@
 
   .signs { display: inline-flex; align-items: center; justify-content: center; }
   .signs .mark { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); cursor: help; }
+  .forms { display: inline-flex; justify-content: center; gap: 2px 6px; }
+  .form { display: grid; justify-items: center; align-content: start; }
+  .tags { text-align: center; white-space: normal; font-size: 0.6875rem; line-height: 1.25; color: var(--ui-color-ink-muted); }
+  .tags > span { display: inline-block; white-space: nowrap; }
+  .compare .forms { flex-direction: column; }
   .sign { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 2rem; line-height: 1; cursor: pointer; text-decoration: none; }
   .sign.drawn :global(.rcc-glyph) { color: inherit; }
   .sign.small { inline-size: 1.6rem; block-size: 1.6rem; font-size: 1.3rem; color: var(--ui-color-ink-muted); }
@@ -307,7 +343,7 @@
   @media (max-width: 760px) {
     .units-page { padding: 16px 12px 32px; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    dt small { display: inline; margin-inline-start: 8px; }
+    dt small { display: inline; margin-inline-start: 4px; }
     .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
     .compare { min-inline-size: calc(6.25rem + var(--columns) * 2.2rem); }
     .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }

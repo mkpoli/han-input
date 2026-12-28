@@ -1,6 +1,7 @@
 import { wikiRequest } from './wiki.js'
 import { callback, claimLegacy, session, signIn, signOut } from './auth.js'
 import { editsRequest } from './edits.js'
+import { recordsRequest } from './records.js'
 import { hunDraftsRequest } from './hun-drafts.js'
 import { continuePage, isCrawlerVisit } from './direct.js'
 export { Wiki } from './wiki.js'
@@ -9,7 +10,8 @@ export { Wiki } from './wiki.js'
 // its 404 so a mistyped address does not look like the home page. A page's own head and hreflang
 // alternates are written before it is sent, so a crawler that runs no script reads each language.
 import { pageOf } from '../app/lib/paths.js'
-import { alternatesOf, canonicalPath, seoOf } from '../app/lib/seo.js'
+import { alternatesOf, canonicalPath } from '../app/lib/seo.js'
+import { seoOf } from '../app/lib/seo-text.js'
 
 /** @param {URL} url @param {Request} request @returns {Request} */
 const indexAt = (url, request) => {
@@ -155,6 +157,7 @@ export default {
     if (reads && (url.pathname === '/api/session' || url.pathname === '/auth/sign-in' || url.pathname === '/auth/callback')
       && !(await env.ACCOUNT_READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
     if (url.pathname === '/api/session' && reads) return session(request, env)
+    if (url.pathname === '/api/abbreviations/records') return recordsRequest(request, ctx)
     if (url.pathname === '/api/abbreviations/edits') return editsRequest(request, env)
     if (url.pathname === '/api/hun/drafts') return hunDraftsRequest(request, env)
     if (url.pathname === '/auth/sign-in' && reads) return signIn(request, env)
@@ -179,7 +182,12 @@ export default {
       if (!index.ok) return index
       return responseFor(request, index, page, path, lang, index.status)
     }
-    if (!(request.headers.get('accept') ?? '').includes('text/html')) return response
+    if (!(request.headers.get('accept') ?? '').includes('text/html')) {
+      // `_headers` also marks a missing file under /assets/ as kept for a year, and a visit during a deploy can ask for one.
+      const headers = new Headers(response.headers)
+      headers.set('cache-control', 'no-store')
+      return new Response(response.body, { status: response.status, headers })
+    }
     const index = await env.ASSETS.fetch(indexAt(url, request))
     if (!index.ok) return index
     return responseFor(request, index, 'notfound', path, lang, 404)
