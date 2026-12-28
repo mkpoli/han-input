@@ -27,6 +27,7 @@ export const PLACES = {
 /** The Chinese readings shown for a phonetic: of each kind, the first variety of 漢字音典 that has the character. */
 export const VARIETIES = /** @type {const} */ ([
   ['pinghua', ['武鳴永共', '隆安', '龍州上龍']],
+  ['liujia', ['三江古宜', '三江程村', '三江黃牌']],
   ['mandarin', ['武鳴城廂軍話', '宜山']],
   ['guigang', ['貴港大黃壯語']],
   ['sinoVietnamese', ['越南']],
