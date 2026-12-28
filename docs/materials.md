@@ -432,6 +432,12 @@ Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 roo
 
 `scripts/build_abbreviation_glyphs.mjs` stores the finished list in `app/lib/abbreviation-rows.json` with the drawings of the first screen, and all drawings in `app/lib/abbreviation-glyphs.json`. The page shows the stored list at once. It then asks `/api/abbreviations/records`, where the worker keeps the category's present records from the compendium for five minutes, and aligns anew only the records that changed. Rerun the script now and then to keep that remainder small.
 
+## Differences between copies
+
+The card of a character shows where the copies of a dictionary disagree on it as a headword ([`app/lib/errata.js`](../app/lib/errata.js)). The rows for 《類篇》 follow 馮先思《臺北故宮藏明鈔本〈類篇〉考略》, 《文獻語言學》 12 (中華書局, 2021), [web text](https://mp.weixin.qq.com/s/-5iTFATfbPCh1nwEfEZgtg), which gives volume and leaf and says which headwords a later hand altered. It mentions 𤢌 and 𤡢 without a place; volume 十上, leaf 16 and the 反切 抽知切 were read on the scans. The web text shows rare characters as pictures, so each headword was read on the scans: the Shanghai Library manuscript (in the 中華再造善本 reproduction), the Ming manuscript of the National Palace Museum, Taipei (故善014139–014145), and the Tianjin Library copy of the 揚州詩局 print of 1706.
+
+The form proposed is the article's judgement. For 㗪 the article cites 陳鱣 and 蔣禮鴻, who also read 𠹦, and the second edition of 漢語大字典, which calls 㗪 a corruption. The article's summary lists the changes to 㗪 and 吡 among the reasonable ones; its discussion of the two entries rejects them, and the rows follow the discussion. 𧴐 is proposed as the form that fits the practice of 《類篇》; the article calls it the popular form (俗體) and 𧴁 the regular one. For 𣪿 and 𣪼 and for 𤢌 and 𤡢 the article names no form that the book should have, and none is proposed. The rows change no reading, variant or description elsewhere in the index.
+
 ## Characters with two phonetics
 
 [`app/lib/two-phonetics.js`](../app/lib/two-phonetics.js) lists characters in which a named source gives two parts as phonetic. Each stands in both series with the note 兩見, which links to the other series (requested by NGWU YOH, Glyph Atlas chat, 歡迎 room, 2026-12-20; [han-input#631](https://github.com/mkpoli/han-input/issues/631)). The analysis replaces any built one of the same character. The same note marks a catalogue record or a reader's correction that gives a character two phonetics.
