@@ -42,7 +42,7 @@ describe('music signs by pitch', () => {
   test('places every sign whose source gives a pitch', () => {
     const left = entries.filter(entry => !placePitch(entry.pitch))
     expect([...new Set(left.map(entry => `${entry.system}/${entry.subsystem}`))].sort()).toEqual([
-      'gongche/beat', 'gongche/kunkunshi', 'hogaku/hichiriki', 'hogaku/koto', 'hogaku/ryuteki', 'hogaku/sho',
+      'gongche/beat', 'gongche/kunkunshi', 'gongche/sho', 'hogaku/hichiriki', 'hogaku/koto', 'hogaku/ryuteki',
       'jianzi/compound', 'suzipu/dunhuang', 'wuyin/register',
     ])
     expect(left.filter(entry => entry.subsystem === 'sho').map(entry => entry.char)).toEqual(['也', '毛'])
