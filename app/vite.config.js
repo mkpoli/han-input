@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import { LOCALE_KEY, firstLocale } from './lib/locale.js'
 import { BOUYEI_FORMS } from './lib/bouyei-forms.js'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 
-/** Starts fetching the script and style files of the page an address names while the main script is still on its way.
+/** Starts fetching the language, and the script and style files of the page an address names, while the main script is still on its way.
  * @returns {import('vite').Plugin} */
 const preloadPages = () => ({
   name: 'preload-pages',
@@ -31,7 +32,12 @@ const preloadPages = () => ({
         add(page)
         files[name] = [...seen]
       }
-      const script = `for(const f of (${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
+      const languages = Object.fromEntries(['en', 'ja', 'zh-Hans', 'zh-Hant', 'ko'].map(locale => {
+        const file = chunks.find(chunk => chunk.facadeModuleId?.endsWith(`/messages/${locale}.json`))
+        if (!file) throw new Error(`no file for the language ${locale}`)
+        return [locale, file.fileName]
+      }))
+      const script = `${firstLocale};let k=null;try{k=localStorage.getItem('${LOCALE_KEY}')}catch{};for(const f of [(${JSON.stringify(languages)})[firstLocale(new URLSearchParams(location.search).get('lang'),k,navigator.language)],...(${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
       return [{ tag: 'script', children: script, injectTo: 'head' }]
     },
   },
