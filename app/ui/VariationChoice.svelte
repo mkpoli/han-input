@@ -39,14 +39,14 @@
 
 <div class="head">
   <b>{char}</b> <span>{nameOf(row.vs)}</span> <span class="count">×{row.count}</span>
-  {#if now?.own}<span class="note">{now.note}</span>{/if}
+  {#if now?.note}<span class="note">{now.note}</span>{/if}
 </div>
 {#if failed}
   <p class="ui-hint">{t('variation.unavailable')}</p>
 {:else}
   <div class="choices" role="group" aria-label={`${char} ${nameOf(row.vs)}`}>
     {#each choices as { vs, name, path, note, own } (vs)}
-      <button type="button" class:own aria-pressed={vs === row.vs} aria-label={`${char} ${name}`} title={note || undefined} onclick={() => { if (vs !== row.vs) onuse(vs) }}>
+      <button type="button" class:own aria-pressed={vs === row.vs} aria-label={[`${char} ${name}`, note].filter(Boolean).join(', ')} title={note || undefined} onclick={() => { if (vs !== row.vs) onuse(vs) }}>
         {#if path}<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d={path} /></svg>{:else}<span class="missing" aria-hidden="true">—</span>{/if}
         <span>{name}</span>
       </button>

@@ -1446,7 +1446,7 @@
   "variation.text.strip": "去除全部选择器",
   "variation.text.undo": "撤销",
   "variation.text.plain": "也列出未加选择器的字",
-  "variation.text.count": "{count}序列",
+  "variation.text.count": "{count}个序列",
   "variation.text.more": "再显示{count}项",
   "variation.tally": "{sequences}序列，{forms}形",
   "variation.compare": "字形比较",

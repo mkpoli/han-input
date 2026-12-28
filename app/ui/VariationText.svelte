@@ -15,6 +15,8 @@
   let past = $state.raw([])
   /** Whether characters without a selector are listed; until chosen, only when the text holds no sequence. @type {boolean | null} */
   let chosen = $state(null)
+  /** Whether the reader set the switch. A change of a selector only keeps the list as it stands until the next edit. */
+  let byHand = false
   let shown = $state(CHUNK)
 
   const found = $derived(textSequences(text))
@@ -48,7 +50,8 @@
   function typed() {
     past = []
     shown = CHUNK
-    if (!text) chosen = null
+    if (!text) byHand = false
+    if (!byHand) chosen = null
   }
   /** @type {HTMLElement | undefined} */
   let list = $state()
@@ -73,12 +76,12 @@
       <button type="button" class="ui-button" data-variant="primary" data-size="sm" disabled={!text} onclick={() => copy(text, t('variation.text.copied'))}>{t('common.copy')}</button>
       <button type="button" class="ui-button" data-size="sm" disabled={!total} onclick={strip}>{t('variation.text.strip')}</button>
       <button type="button" class="ui-button" data-size="sm" disabled={!past.length} onclick={undo}>{t('variation.text.undo')}</button>
-      <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" checked={withPlain} onchange={event => { chosen = event.currentTarget.checked }} />{t('variation.text.plain')}</label>
+      <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" checked={withPlain} onchange={event => { chosen = event.currentTarget.checked; byHand = true }} />{t('variation.text.plain')}</label>
       <span class="ui-count" role="status">{text ? t('variation.text.count', { count: total.toLocaleString(i18n.locale) }) : ''}</span>
     </div>
     {#if rows.length}
       <ul bind:this={list}>
-        {#each rows.slice(0, shown) as row (row.at)}
+        {#each rows.slice(0, shown) as row (`${row.at} ${row.char}`)}
           <li data-at={row.at}><VariationChoice {row} {index} known={chars.has(row.char)} onuse={to => use(row, to)} /></li>
         {/each}
       </ul>
