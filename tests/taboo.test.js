@@ -296,7 +296,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('gives 竟 and 鏡 their own Guangyun entries and none for 境', () => {
     for (const [char, ids] of [['竟', '㇯竟乚'], ['鏡', '⿰釒㇯竟乚']]) {
-      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song')
+      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'song' && e.kind !== 'substitution')
       expect(entries).toHaveLength(1)
       expect(entries[0].sourceId).toBe('guangyun-shaoxing')
       expect(entries[0].evidence).toBe('primary')
@@ -840,6 +840,12 @@ describe('taboo-character reference dataset and helpers', () => {
     const forms = char => wu.filter(e => e.char === char).map(e => e.tabooForm).join('')
     expect(['華', '照', '詔', '則'].map(forms)).toEqual(['大太行', '光潤昭', '制', '應'])
     expect(filterTabooEntries(wu, { category: 'avoidance' }).map(e => e.char)).toEqual(['璽'])
+  })
+
+  test('gives the characters that replaced the names of the forefathers of the Song', () => {
+    const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
+    const forms = char => song.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['玄', '朗', '敬', '弘', '殷'].map(forms)).toEqual(['真元黝幽冥鳦至', '明鼎確', '恭文欽嚴景安梅慕質鏡', '洪昭崇恒疏冠', '商湯殿欣興'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
