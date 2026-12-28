@@ -49,6 +49,8 @@ describe('reading Wiktionary', () => {
   test('keeps the English meanings that a translation does not cover', () => {
     expect(buildSawndipWords([{ word: 'sik', senses: [{ glosses: ['tin'] }, { glosses: ['to tear'] }] }], [], [{ head: 'tin', za: ['sik'], zh: ['錫'] }]))
       .toEqual([{ word: 'sik', en: ['tin', 'to tear'], zh: ['錫'], rest: ['to tear'] }])
+    const hearts = ['heart (organ)', 'heart (seat of emotions)']
+    expect(buildSawndipWords([{ word: 'sim', senses: hearts.map(text => ({ glosses: [text] })) }], [], [{ head: 'heart', za: ['sim'], zh: ['心臟'] }])[0].rest).toEqual(hearts)
   })
   test('keeps nested definitions, and leaves a compound to its own entry', () => {
     expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '#[[aenbik]]', '## 强迫', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))

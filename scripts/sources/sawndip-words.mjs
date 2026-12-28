@@ -118,7 +118,8 @@ export function buildSawndipWords(english, chinese, linked = []) {
       if (en?.size ? !covered.length : za.length > 1) continue
       at(word).zh.add(zh.join('，'))
       const rest = open.get(word) ?? new Set(en)
-      for (const gloss of covered) rest.delete(gloss)
+      // Of two senses with the same English word, as the heart of the body and of feeling, either may be meant, so both stay.
+      if (covered.length === 1) rest.delete(covered[0])
       open.set(word, rest)
     }
   }
