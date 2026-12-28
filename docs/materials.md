@@ -212,7 +212,9 @@ others are under `wanted`, with the reason when something was found.
   give 罗罗 and 罗武 as self-designations of the 彝, 倮黑 as an old name of the 拉祜, 索伦 of the 鄂溫克, 百夷 of the 傣, 木佬 of the 仫佬,
   僮 of the 壯, 莫徭 as related to the 瑤 in origin, and 傈僳 as a name of the 傈僳 in use since the Tang. 楊福泉 2013 has 麼些 and 摩梭 as the old names
   of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
-  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯. The profiles are
+  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯.
+  Chinese Wikipedia (revision 74614635) gives Người Mường as
+  the Vietnamese name of the 芒族, and the Chinese foreign ministry's page on Vietnam has 芒族 among the peoples. The profiles are
   popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
   collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
   was found. Six groups have no `now`, since no source was found.
@@ -223,6 +225,10 @@ others are under `wanted`, with the reason when something was found.
   國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
 - The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
   copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- Four names were read on pictures at the IRG review pages, named by NGWU YOH on 2026-12-28: 玀𲮌 in the 雍正 print of 《廣西通志》
+  (WS2021 02371), 玀𲯅 in the 乾隆 《大理府志》 (02443), 𲭻狫 in three verse passages (02348) and 𱎺 for Muong in an article of 1965
+  (WS2017 00130). That 玀𲯅 and 玀𲮌 are 羅婺 is the comment of Huang Junliang at 02443. The page of 02348 lists four books without
+  saying which picture is from which, so the pictures are cited by number.
 - 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
 - Own names and readings are given only from a source. The readings are those of the table of 1940
   as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.

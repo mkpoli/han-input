@@ -54,7 +54,6 @@
           {#each COLUMNS as column (column)}
             <th scope="col" class={column}>{t(`peoples.column.${column}`)}<small>{t(`peoples.column.${column}.note`)}</small></th>
           {/each}
-          <th scope="col" class="readings">{t('peoples.readings')}<small>{t('peoples.readings.note')}</small></th>
         </tr>
       </thead>
       <tbody>
@@ -69,17 +68,13 @@
                 {#each group[column] ?? [] as name (name.text)}
                   <div class="name">
                     {@render written(name.text)}{#if name.unsure}<span class="mark" role="img" aria-label={t('peoples.unsure')} title={t('peoples.unsure')}>？</span>{/if}
+                    {#if name.sound}<span class="bopomofo" lang="zh-Hant" title={t('peoples.sound')}>{#each name.sound.match(/[^ˊˇˋ˙]+[ˊˇˋ˙]?/gu) ?? [] as syllable, index (index)}<span class="at">{syllable}</span>{/each}</span>{/if}
                     {#each name.sources as source (source.join(' '))}{@render cite(source)}{/each}
                     {#if name.note}<span class="cite" lang={i18n.locale === 'en' ? 'en' : 'zh-Hant'}>{name.note[i18n.locale === 'en' ? 'en' : 'zh']}</span>{/if}
                   </div>
                 {/each}
               </div></td>
             {/each}
-            <td data-label={t('peoples.readings')} class:empty={!group.readings}><div class="names">
-              {#each group.readings ?? [] as reading (reading.text)}
-                <div class="name reading">{@render written(reading.text)} <span class="bopomofo" lang="zh-Hant">{#each reading.sound.match(/[^ˊˇˋ˙]+[ˊˇˋ˙]?/gu) ?? [] as syllable, index (index)}<span class="at">{syllable}</span>{/each}</span></div>
-              {/each}
-            </div></td>
           </tr>
         {/each}
       </tbody>
@@ -132,11 +127,10 @@
   td { border-inline-start: 1px solid var(--ui-color-border); }
   .group { inline-size: 10%; }
   .group-label { display: none; }
-  .old { inline-size: 22%; }
-  .guangxi { inline-size: 11%; }
-  .person, .sound { inline-size: 16%; }
-  .self { inline-size: 11%; }
-  .readings { inline-size: 14%; }
+  .old { inline-size: 25%; }
+  .guangxi { inline-size: 12%; }
+  .person, .sound { inline-size: 20%; }
+  .self { inline-size: 13%; }
   tbody .group { font-weight: 400; }
   .group b { display: block; font-size: var(--ui-text-lg); }
   .open { font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); }
@@ -153,7 +147,6 @@
   .cite { display: block; font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-color-ink-muted); }
   .cite a, .sources a { color: var(--ui-color-accent); }
   .mark { color: var(--ui-color-ink-muted); font-size: var(--ui-text-sm); vertical-align: super; cursor: help; }
-  .reading .sign { font-size: 1.25rem; }
   .bopomofo { display: block; font-size: var(--ui-text-sm); }
 
   .wanted { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
