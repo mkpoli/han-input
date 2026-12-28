@@ -178,6 +178,22 @@ Definition lines that only point to another word, or define a compound, are left
 
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
+## Names of peoples
+
+`data/peoples.json` holds the written names of peoples shown on `/peoples`, in the groups of the table 民族稱呼 by
+NGWU YOH (Glyph Atlas chat, 2026-12-27). A name stands in a group only with a source and its page or leaf. The
+others are under `wanted`, with the reason when something was found.
+
+- The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
+  〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
+  names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.
+- The table of 1940 is cited after its transcription on Chinese Wikipedia (revision 95697560, CC BY-SA). The file at
+  國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
+- The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
+  copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
+- Own names and readings are given only from a source. The readings are those of the table of 1940.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.

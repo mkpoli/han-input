@@ -33,6 +33,7 @@
   import SealTable from './pages/SealTable.svelte'
   import Taboo from './pages/Taboo.svelte'
   import Music from './pages/Music.svelte'
+  import Peoples from './pages/Peoples.svelte'
   import Units from './pages/Units.svelte'
   import Radicals from './pages/Radicals.svelte'
   import Dialects from './pages/Dialects.svelte'
@@ -218,6 +219,7 @@
     {:else if route.page === 'taboo'}<Taboo />
     {:else if route.page === 'music'}<Music />
     {:else if route.page === 'units'}<Units />
+    {:else if route.page === 'peoples'}<Peoples />
     {:else if route.page === 'radicals'}<Radicals />
     {:else if route.page === 'dialects'}<Dialects />
     {:else if route.page === 'hun'}<Hun />
