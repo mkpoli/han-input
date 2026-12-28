@@ -1,4 +1,4 @@
-import { loadScheme } from './data.js'
+import { loadRequiredScheme } from './data.js'
 import { hasHan } from '../../src/script.js'
 
 /** @typedef {import('../../scripts/sources/sawndip-words.mjs').SawndipWord} SawndipWord */
@@ -52,12 +52,9 @@ export const isDescription = form => [...form].length > 1
 let pending
 /** The whole dictionary, put together when the page first needs it. */
 export const loadSawndip = () => (pending ??= Promise.all([
-  loadScheme('sawndip'),
+  loadRequiredScheme('sawndip'),
   import('../../data/sawndip-words.json').then(file => /** @type {SawndipWord[]} */ (/** @type {unknown} */ (file.default))),
-]).then(([table, words]) => {
-  if (!table.length) throw new Error('unavailable')
-  return joinSawndip(table, words)
-}).catch(error => { pending = undefined; throw error }))
+]).then(([table, words]) => joinSawndip(table, words)).catch(error => { pending = undefined; throw error }))
 
 /** @param {string} text */
 const plain = text => text.normalize('NFC').toLowerCase()

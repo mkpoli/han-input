@@ -20,6 +20,8 @@
   let limit = $state(PAGE)
   let by = $state(/** @type {import('../lib/sawndip.js').SawndipMatch | ''} */ (''))
   let simple = $state.raw((/** @type {string} */ text) => text)
+  let partsFailed = $state(false)
+  let partsAsked = $state(0)
   let parts = $state.raw(/** @type {Map<string, ReadonlySet<string>>} */ (new Map()))
   function load() {
     failed = false
@@ -34,9 +36,11 @@
   })
   $effect(() => {
     const asked = sawndipTerms(route.q).filter(term => [...term].length === 1 && hasHan(term))
+    void partsAsked
     let current = true
+    partsFailed = false
     void Promise.all(asked.map(async term => /** @type {const} */ ([term, new Set(await findPart(term))])))
-      .then(found => { if (current) parts = new Map(found) }).catch(() => {})
+      .then(found => { if (current) parts = new Map(found) }).catch(() => { if (current) { parts = new Map(); partsFailed = true } })
     return () => { current = false }
   })
   $effect.pre(() => { void route.q; limit = PAGE; by = '' })
@@ -51,11 +55,12 @@
   const zhLang = $derived(simplifiedPage ? 'zh-Hans' : 'zh-Hant')
   /** @param {import('../../scripts/sources/sawndip-words.mjs').SawndipNote | undefined} note */
   const zhNote = note => (simplifiedPage && note?.hans) || note?.zh || ''
-  /** The meaning stated for one character, unless it only repeats the one meaning of the row.
+  /** The meaning stated for one character, in English where the source has no Chinese one, unless it only repeats the one meaning of the row.
    * @param {SawndipForm['note']} note @param {{ lang: string, list: string[], rest: string[] }} meanings */
   function noteOf(note, { lang, list, rest }) {
-    const text = lang === 'en' ? note?.en ?? '' : zhNote(note)
-    return list.length + rest.length === 1 && list[0].includes(text) ? '' : text
+    const zh = lang === 'en' ? '' : zhNote(note)
+    const text = zh || (note?.en ?? '')
+    return { text: list.length + rest.length === 1 && (list[0] ?? rest[0]).includes(text) ? '' : text, lang: zh ? lang : 'en' }
   }
   /** The meanings of a word in the language of the page, or in the other one; without either, those stated for its characters.
    * @param {SawndipEntry} row */
@@ -83,7 +88,7 @@
       <a class="glyph" lang="und-Hani" title={sourcesOf(item)} href={link('sawndip', { q: route.q, c: item.form })}
         aria-current={route.c === item.form ? 'true' : undefined} onclick={event => follow(event, () => choose(item.form))}>{item.form}</a>
     {/if}
-    {#if note}<span class="note" lang={meanings.lang}>{note}</span>{/if}
+    {#if note.text}<span class="note" lang={note.lang}>{note.text}</span>{/if}
   </span>
 {/snippet}
 
@@ -105,6 +110,9 @@
           <button type="button" class="ui-chip" aria-pressed={by === kind} onclick={() => { by = kind }}>{t(label)}<span class="ui-count">{rows ? matches.filter(item => item.by === kind).length : '…'}</span></button>
         {/each}
       </div>
+      {#if partsFailed && !failed}
+        <p role="status" class="ui-hint">{t('sawndip.byPart')}: {t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={() => { partsAsked += 1 }}>{t('charset.retry')}</button></p>
+      {/if}
     {/if}
   </div>
 
