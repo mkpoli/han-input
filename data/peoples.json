@@ -85,6 +85,12 @@
       "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_677292/1206x0_677294/"
     },
     {
+      "id": "wikimang",
+      "short": "維基百科〈芒族〉",
+      "label": "中文維基百科〈芒族〉，修訂版本74614635：「芒族（越南語：Người Mường）」",
+      "url": "https://zh.wikipedia.org/w/index.php?title=芒族&oldid=74614635"
+    },
+    {
       "id": "buyi",
       "short": "人民日報海外版2017",
       "label": "〈布依族〉，《人民日報海外版》，2017-03-25，第7版",
@@ -201,7 +207,7 @@
     {"id": 7, "now": {"names": [], "sources": []}, "sound": [{"text": "烏滸", "sources": [["liu", "卷10葉6b"], ["guangxi", "卷64葉15a"]]}]},
     {
       "id": 8,
-      "now": {"names": ["芒"], "sources": [["mfa", "人口"]]},
+      "now": {"names": ["芒"], "sources": [["wikimang", "導言"], ["mfa", "人口"]]},
       "person": [{"text": "𱎺", "sources": [["yuyan", "頁3"]], "note": {"zh": "原文作「Muong（𱎺）」，越南民族。", "en": "Printed as “Muong (𱎺)”, a people of Vietnam."}}]
     },
     {"id": 10, "old": [{"text": "𤜱⿰犭若", "sources": [["yang", "頁65"]]}]},

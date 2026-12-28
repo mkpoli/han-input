@@ -189,7 +189,8 @@ others are under `wanted`, with the reason when something was found.
   僮 of the 壯, 莫徭 as related to the 瑤 in origin, and 傈僳 as a name of the 傈僳 in use since the Tang. 楊福泉 2013 has 麼些 and 摩梭 as the old names
   of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
   《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯.
-  The Chinese foreign ministry's page on Vietnam gives 芒族 among its peoples; that this is the Muong of 1965 follows from the name. The profiles are
+  Chinese Wikipedia (revision 74614635) gives Người Mường as
+  the Vietnamese name of the 芒族, and the Chinese foreign ministry's page on Vietnam has 芒族 among the peoples. The profiles are
   popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
   collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
   was found. Six groups have no `now`, since no source was found.
