@@ -272,6 +272,8 @@
                   <span class="wording" lang="zh-Hant">{entry.wording}</span>
                 {:else if entry.kind === 'decomposition'}
                   <span class="unencoded-tag">{t('taboo.kind.decomposition')}</span>
+                {:else if entry.kind === 'exclusion'}
+                  <span class="unencoded-tag">—</span>
                 {:else if !entry.witnessImg}
                   {@const drawing = drawings[unencodedIds(entry)]}
                   {#if drawing}
