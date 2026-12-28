@@ -201,20 +201,19 @@
       {/each}
     {:else}
       <h2 class="land">{t('units.land.jp')}</h2>
-      {#each kana as { quantity, books, rows } (quantity)}
+      {#each kana as { quantity, rows } (quantity)}
         <section>
           <h3>{t(`units.quantity.${quantity}`)}</h3>
           <div class="card">
             <table class="readings">
-              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th>{#each books as book (book.id)}<th scope="col">{@render source(book.source)}</th>{/each}</tr></thead>
+              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th><th scope="col">{t('units.reading')}</th><th scope="col">{t('units.book')}</th></tr></thead>
               <tbody>
                 {#each rows as { cell, kana: found } (`${signOf(cell)} ${cell.unit}`)}
                   <tr>
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
-                    {#each found as entry, index (index)}
-                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
-                    {/each}
+                    <td>{#each found as { reading, cell: printed } (reading)}<div><span lang="ja">{reading}</span>{#if printed.corrected}<small>{t('units.misprint', { printed: printed.readings?.[0] ?? '' })}</small>{:else if printed.blotted}<small>{t('units.blotted')}</small>{/if}</div>{/each}</td>
+                    <td>{#each found as { reading, books: having } (reading)}<div lang={textLang}>{having.map(book => label(book.when)).join(comma)}</div>{/each}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -222,6 +221,7 @@
           </div>
         </section>
       {/each}
+      <p class="source">{#each kana[0].books as book, index (book.id)}{index ? comma : ''}{@render source(book.source)}{/each}</p>
       <h2 class="land">{t('units.land.cn')}</h2>
       {#each [...(metric?.rows ?? []), { quantity: 'other', cells: other?.rows.flatMap(row => row.cells) ?? [] }] as row (row.quantity)}
         <section>
@@ -335,6 +335,7 @@
   .readings :is(th, td):nth-child(2) { inline-size: 18%; }
   .readings .signs { flex-wrap: wrap; justify-content: start; }
   .readings td small { margin-inline-start: 8px; }
+  .readings td div small { display: block; margin: 0; }
   .none { color: var(--ui-color-ink-muted); }
   .source { font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-color-ink-muted); }
   .source a, thead a { color: var(--ui-color-accent); }

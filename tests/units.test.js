@@ -76,12 +76,22 @@ describe('unit signs', () => {
     const card = sectionsOf(data).flatMap(section => section.cards).find(({ id }) => id === 'cn-1928-2')
     expect(card?.rows.flatMap(({ cells }) => cells.filter(({ forms }) => forms.length > 1).map(({ unit }) => unit))).toEqual(['ha'])
   })
-  test('the kana view puts both books in the row of a sign, in the order of size', () => {
+  test('the kana view joins the books that agree on a sign, in the order of size', () => {
     const { books, rows } = kanaRows(data, 'length')
+    const named = (/** @type {string} */ unit) => rows.find(({ cell }) => cell.unit === unit)?.kana.map(entry => [entry.reading, ...entry.books.map(({ id }) => id)])
     expect(books.map(({ id }) => id)).toEqual(['takebayashi', 'kageyama'])
     expect(rows[0].cell.unit).toBe('km')
-    expect(rows[0].kana.map(cell => cell?.readings?.[0])).toEqual(['キロメートル', 'キロメートル'])
-    expect(rows.find(({ cell }) => cell.unit === 'hm')?.kana[1]).toBeUndefined()
+    expect(named('km')).toEqual([['キロメートル', 'takebayashi', 'kageyama']])
+    expect(named('hm')).toEqual([['ヘクトメートル', 'takebayashi']])
+  })
+  test('misprinted kana are corrected and kept as printed', () => {
+    const wrong = cellsOf(data).filter(cell => cell.corrected)
+    expect(wrong.map(cell => [cell.unit, cell.readings?.[0], cell.corrected])).toEqual([['hm', 'ヘクメートル', 'ヘクトメートル'], ['hg', 'ヘクトグテム', 'ヘクトグラム'], ['ca', 'センチアートル', 'センチアール']])
+  })
+  test('the lists of 1928 are numbered from 甲 to 庚', () => {
+    const own = data.proposers.find(({ id }) => id === 'xu-wu')?.parts ?? []
+    expect(own.map(({ mark }) => mark?.zh).join('')).toBe('甲乙丙丁戊己庚')
+    for (const { title, mark } of own) expect(title?.zh.startsWith(`${mark?.zh}、`)).toBe(true)
   })
   test('names the marks and variants a table shows', () => {
     const shown = (/** @type {string} */ id) => { const part = lists.find(list => list.id === id); if (!part) throw new Error(id); return [{ part, cells: part.rows.flatMap(({ cells }) => cells) }] }
