@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import { deployGapScript } from './lib/deploy-gap.js'
 import { LOCALE_KEY, firstLocale } from './lib/locale.js'
 import { BOUYEI_FORMS } from './lib/bouyei-forms.js'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
@@ -38,7 +39,7 @@ const preloadPages = () => ({
         return [locale, file.fileName]
       }))
       const script = `${firstLocale};let k=null;try{k=localStorage.getItem('${LOCALE_KEY}')}catch{};for(const f of [(${JSON.stringify(languages)})[firstLocale(new URLSearchParams(location.search).get('lang'),k,navigator.language)],...(${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
-      return [{ tag: 'script', children: script, injectTo: 'head' }]
+      return [{ tag: 'script', children: deployGapScript(), injectTo: 'head-prepend' }, { tag: 'script', children: script, injectTo: 'head' }]
     },
   },
 })
