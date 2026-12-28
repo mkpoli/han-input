@@ -835,6 +835,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(jin, { category: 'avoidance' }).length).toBe(15)
   })
 
+  test('gives the characters replaced under Wu Zetian', () => {
+    const wu = DATA.entries.filter(e => e.dynasty === 'tang' && e.ruler.startsWith('武則天'))
+    const forms = char => wu.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['華', '照', '詔', '則'].map(forms)).toEqual(['大太行', '光潤昭', '制', '應'])
+    expect(filterTabooEntries(wu, { category: 'avoidance' }).map(e => e.char)).toEqual(['璽'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
