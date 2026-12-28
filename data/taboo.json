@@ -858,13 +858,24 @@
       "ruler": "漢光武帝劉秀",
       "rulerEn": "Emperor Guangwu (Liu Xiu)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "秀才改稱「茂才」；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "秀才 became 茂才; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "秀才改稱「茂才」",
+      "omissionEn": "秀才 became 茂才",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：《後漢書・光武帝紀上》注引伏侯《古今注》曰「『秀』之字曰『茂』」；《宋書・百官志下》：「後漢避光武諱，改茂才。魏復曰秀才。」許慎《說文解字》卷七上禾部「秀」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：《後漢書・光武帝紀上》注引伏侯《古今注》曰「『秀』之字曰『茂』」；《宋書・百官志下》：「後漢避光武諱，改茂才。魏復曰秀才。」"
+    },
+    {
+      "id": "eastern-han-xiu-blank",
+      "char": "秀",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢光武帝劉秀",
+      "rulerEn": "Emperor Guangwu (Liu Xiu)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：許慎《說文解字》卷七上禾部「秀」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-liang",
@@ -892,13 +903,24 @@
       "ruler": "漢明帝劉莊",
       "rulerEn": "Emperor Ming (Liu Zhuang)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "莊氏改嚴氏；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "The surname 莊 became 嚴; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "莊氏改嚴氏",
+      "omissionEn": "The surname 莊 became 嚴",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424–427：《後漢書・明帝紀》注引伏侯《古今注》曰「『莊』之字曰『嚴』」；《通志・氏族六》：「莊氏，避漢明帝諱改爲嚴氏。」許慎《說文解字》卷一下艸部「莊」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424–427：《後漢書・明帝紀》注引伏侯《古今注》曰「『莊』之字曰『嚴』」；《通志・氏族六》：「莊氏，避漢明帝諱改爲嚴氏。」"
+    },
+    {
+      "id": "eastern-han-zhuang-blank",
+      "char": "莊",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢明帝劉莊",
+      "rulerEn": "Emperor Ming (Liu Zhuang)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424：許慎《說文解字》卷一下艸部「莊」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-zhuang-pack",
@@ -939,13 +961,22 @@
       "ruler": "漢章帝劉炟",
       "rulerEn": "Emperor Zhang (Liu Da)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：《後漢書・章帝紀》注引伏侯《古今注》曰「『炟』之字曰『著』」。"
+    },
+    {
+      "id": "eastern-han-da-blank",
+      "char": "炟",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢章帝劉炟",
+      "rulerEn": "Emperor Zhang (Liu Da)",
+      "kind": "blank",
       "omissionZh": "《說文解字》不釋此字，只書「上諱」",
       "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：《後漢書・章帝紀》注引伏侯《古今注》曰「『炟』之字曰『著』」。許慎《說文解字》卷十上火部「炟」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：許慎《說文解字》卷十上火部「炟」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-zhao",
@@ -956,13 +987,22 @@
       "ruler": "漢和帝劉肇",
       "rulerEn": "Emperor He (Liu Zhao)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 385：《後漢書・孝和帝紀》注引伏侯《古今注》曰「『肇』之字曰『始』」；p. 386：不避「兆」字。"
+    },
+    {
+      "id": "eastern-han-zhao-blank",
+      "char": "肇",
+      "tabooForm": "",
+      "evidence": "primary",
+      "dynasty": "eastern-han",
+      "ruler": "漢和帝劉肇",
+      "rulerEn": "Emperor He (Liu Zhao)",
+      "kind": "blank",
       "omissionZh": "《說文解字》戈部「肈」字不釋，只書「上諱」",
       "omissionEn": "Shuowen Jiezi leaves the variant 肈 unexplained, with only the words “name of the sovereign”",
-      "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 385：《後漢書・孝和帝紀》注引伏侯《古今注》曰「『肇』之字曰『始』」；p. 386：不避「兆」字。許慎《說文解字》卷十二下戈部「肈」字下只書「上諱」。"
+      "sourceId": "shuowen-xu-986",
+      "citation": "許慎《說文解字》卷十二下戈部「肈」字下只書「上諱」。漢和帝名肇，見王彥坤《歷代避諱字彙典》（2009）p. 385。"
     },
     {
       "id": "eastern-han-long",
@@ -1001,13 +1041,24 @@
       "ruler": "漢安帝劉祜",
       "rulerEn": "Emperor An (Liu Hu)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "人名朱祜作「朱福」；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "The name 朱祜 was written 朱福; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "人名朱祜作「朱福」",
+      "omissionEn": "The name 朱祜 was written 朱福",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 117：《後漢書・孝安帝紀》注引伏侯《古今注》曰「『祜』之字曰『福』」；朱祜，《東觀漢記》作「朱福」，李賢曰：「避安帝諱。」許慎《說文解字》卷一上示部「祜」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 117：《後漢書・孝安帝紀》注引伏侯《古今注》曰「『祜』之字曰『福』」；朱祜，《東觀漢記》作「朱福」，李賢曰：「避安帝諱。」"
+    },
+    {
+      "id": "eastern-han-hu-blank",
+      "char": "祜",
+      "tabooForm": "",
+      "evidence": "primary",
+      "dynasty": "eastern-han",
+      "ruler": "漢安帝劉祜",
+      "rulerEn": "Emperor An (Liu Hu)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "shuowen-xu-986",
+      "citation": "許慎《說文解字》卷一上示部「祜」字下只書「上諱」；徐鉉等注：「此漢安帝名也。」"
     },
     {
       "id": "eastern-han-bao",
