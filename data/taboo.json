@@ -4587,8 +4587,8 @@
       "tabooForm": "",
       "ids": "⿱巛康",
       "dynasty": "vietnam-nguyen",
-      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為廟號）",
-      "rulerEn": "Hiếu Khang, temple title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為諡號）",
+      "rulerEn": "Hiếu Khang, posthumous title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
       "kind": "component-substitution",
       "change": [
         {
@@ -5216,7 +5216,7 @@
       "omissionEn": "From his title 西王: the district 西真 became 南真; 西湖 was called 兌湖, and 山西 the land of 兌 (Xứ Đoài)",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「西真」改「南真」；鄭柞以後「山西」多稱Xứ Đoài（兌處），「西湖」多稱Đoài Hồ（兌湖），原書於此二名只記讀音。",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「西真」改「南真」（漢字見p. 169）；鄭柞以後「山西」多稱Xứ Đoài（兌處），「西湖」多稱Đoài Hồ（兌湖），原書於此二名只記讀音。",
       "savedRev": 22
     },
     {
@@ -5293,7 +5293,7 @@
       "omissionEn": "The district 同利 became 同賴",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62：「同利」為屬明時已有之縣名，黎初改「同賴」，後改「永賴」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62：「同利」為屬明時已有之縣名，黎初改「同賴」，後改Vĩnh Lại（永賴），原書於此只記讀音。"
     },
     {
       "id": "vietnam-le-ninh-place",
@@ -5312,7 +5312,7 @@
       "omissionEn": "Places renamed: 扶寧 to 扶康, 安寧 to 安康, 寧山 to 安山, 靜寧 to 靜嘉 and 武寧 to 武江",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：黎中興初改「寧山」爲「安山」、「扶寧」爲「扶康」、「安寧」爲Yên Khang（安康）、「武寧」爲「武江」、「靜寧」爲「靜嘉」；p. 82：地名首字或次字爲「寧」者皆改。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：黎中興初改「寧山」爲「安山」、「扶寧」爲「扶康」、「安寧」爲Yên Khang（安康）、「武寧」爲「武江」、「靜寧」爲「靜嘉」，「安康」原書只記讀音；p. 82：地名首字或次字爲「寧」者皆改。"
     },
     {
       "id": "vietnam-le-bang-place",
@@ -5582,7 +5582,7 @@
       "omissionEn": "From his title: 乾 in 奉乾王 is written 軋",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 49–50：《禪苑集英》葉58下、66下稱李朝奉乾王李日中，「乾」皆書作「軋」；作者以為「乾」之異體的變寫。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 49–50：《禪苑集英》葉58下、66下稱李朝奉乾王Lý Nhật Trung，「乾」皆書作「軋」；作者以為「乾」之異體的變寫。"
     },
     {
       "id": "vietnam-shi",
@@ -5927,8 +5927,8 @@
       "char": "康",
       "tabooForm": "慶",
       "dynasty": "vietnam-nguyen",
-      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為廟號）",
-      "rulerEn": "Hiếu Khang, temple title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為諡號）",
+      "rulerEn": "Hiếu Khang, posthumous title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
       "kind": "substitution",
       "omissionZh": "縣名「安康」改「安慶」",
       "omissionEn": "The district 安康 became 安慶",
@@ -5952,7 +5952,7 @@
       "omissionEn": "A homophone of his childhood name 曧: the seaport 思容 became 思賢, and the district 扶容 became 浮渠",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：1842年改「扶容」爲「浮渠」，兼避紹治帝母「華」字；同年改「思容」爲「思賢」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字；書末索引：「曧」爲紹治帝幼名，後用爲字。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：1842年改「扶容」爲「浮渠」，兼避紹治帝母胡氏華之名（「華」字見書末索引）；同年改「思容」爲「思賢」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字；p. 143：「曧」爲紹治帝幼名，即位後用爲字。"
     },
     {
       "id": "vietnam-nguyen-tuyen-place",
@@ -6052,7 +6052,7 @@
       "omissionEn": "A homophone: the districts 真寧, 真定 and 真祿 became 直寧, 直定 and 宜祿",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 169：成泰元年（1889）改「真寧」爲「直寧」、「真定」爲「直定」；p. 107：成泰時改「真祿」爲「宜祿」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 169：成泰元年（1889）改「真寧」爲「直寧」、「真定」爲「直定」；p. 107：成泰時改「真祿」爲「宜祿」；p. 168：「真」與成泰帝父名「膺禛」同音。"
     },
     {
       "id": "vietnam-nguyen-zhao-place",
