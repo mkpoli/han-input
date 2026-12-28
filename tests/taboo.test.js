@@ -848,6 +848,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(['玄', '朗', '敬', '弘', '殷'].map(forms)).toEqual(['真元黝幽冥鳦至', '明鼎確', '恭文欽嚴景安梅慕質鏡', '洪昭崇恒疏冠', '商湯殿欣興'])
   })
 
+  test('gives the characters that replaced the names of the first three Song emperors', () => {
+    const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
+    const forms = char => song.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['匡', '胤', '義', '恒', '通'].map(forms)).toEqual(['康主王羌正輔規定刊糾光興章莊弼', '裔嗣生允', '德定平武化信仁宜儀順訓乂毅', '常泰鎮', '同崇承中宣達安正'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
