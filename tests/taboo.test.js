@@ -488,7 +488,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('lists the taboos of the Northern Dynasties by state and ruler, between Liu Song and Tang', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'northern-dynasties')
     expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('珪廆 邽封 燾諱 陶遙 晃光 弘洪 宏容 恪 詡羽 懷莊 泰太 歡忻 殷趙 泰太 太郡 黑烏 邕和 上長 大長')
-    expect(TABOO_DYNASTIES.slice(8, 11)).toEqual(['liu-song', 'northern-dynasties', 'tang'])
+    expect(TABOO_DYNASTIES.slice(8, 11)).toEqual(['liu-song', 'northern-dynasties', 'sui'])
   })
 
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
@@ -766,6 +766,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(new Set(listed.map(e => e.char)).size).toBe(179)
     expect(listed.filter(e => e.citation.includes('下注')).length).toBe(19)
     for (const e of listed) expect([e.tabooForm, e.category]).toEqual(['', 'avoidance'])
+  })
+
+  test('orders the Sui rows from 楊忠 to 楊廣, the avoided words after the names', () => {
+    const at = TABOO_DYNASTIES.indexOf('sui')
+    expect(TABOO_DYNASTIES.slice(at - 1, at + 2)).toEqual(['northern-dynasties', 'sui', 'tang'])
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'sui')
+    expect([...new Set(rows.map(e => e.avoids ?? e.char))]).toEqual(['忠', '堅', '勇', '廣', '曲', '汳'])
+    expect(rows.filter(e => e.char === '中').map(e => e.tabooForm)).toEqual(['內', '和'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
