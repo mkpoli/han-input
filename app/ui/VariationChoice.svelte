@@ -55,8 +55,9 @@
 {/if}
 
 <style>
-  .head{display:flex;align-items:baseline;gap:var(--ui-space-xs);font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-xs);font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   b{font-family:var(--ui-font-script);font-size:var(--ui-text-lg);color:var(--ui-color-ink)}
+  .note{min-inline-size:0;overflow-wrap:anywhere}
   .count,.note{color:var(--ui-color-ink-muted)}
   .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.75rem,1fr));gap:4px;margin-block-start:4px}
   button{display:grid;justify-items:center;gap:2px;min-inline-size:0;padding:4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-soft);font-size:var(--ui-text-xs);cursor:pointer}
