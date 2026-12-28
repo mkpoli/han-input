@@ -749,6 +749,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.map(e => e.char + e.tabooForm)).toEqual(['徒城', '空城', '宋商'])
   })
 
+  test('puts Western Xia between Liao and Jin, with 明 written 顯', () => {
+    const at = TABOO_DYNASTIES.indexOf('xixia')
+    expect(TABOO_DYNASTIES.slice(at - 1, at + 2)).toEqual(['liao', 'xixia', 'jurchen-jin'])
+    expect(DATA.entries.filter(e => e.dynasty === 'xixia').map(e => e.char + e.tabooForm)).toEqual(['明顯'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)

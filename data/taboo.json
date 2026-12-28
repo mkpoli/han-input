@@ -3170,6 +3170,20 @@
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 336：「穆宗耶律璟（明），明缺筆。」"
     },
     {
+      "id": "xixia-ming",
+      "char": "明",
+      "tabooForm": "顯",
+      "evidence": "secondary",
+      "dynasty": "xixia",
+      "ruler": "西夏太宗李德明（景宗元昊之父）",
+      "rulerEn": "Li Deming (Emperor Taizong of Western Xia, father of Yuanhao)",
+      "kind": "substitution",
+      "omissionZh": "宋年號「明道」改「顯道」；范仲淹致元昊書稱後唐明宗爲「顯宗」",
+      "omissionEn": "The Song era 明道 became 顯道, and 范仲淹, writing to Yuanhao, called 明宗 of Later Tang 顯宗",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 204：《宋史・外國傳一》：「初，宋改元明道，元昊避父諱，稱顯道於國中。」《日知錄》卷二三：「趙元昊以父名德明，改宋明道年號爲顯道。而范文正與元昊書，亦改後唐明宗爲顯宗。」又《續資治通鑑長編》卷一一一：「元昊避父名，輒稱顯道於國中。」"
+    },
+    {
       "id": "jurchen-jin-yun",
       "char": "允",
       "tabooForm": "",
