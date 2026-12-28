@@ -235,6 +235,8 @@ The corresponding parts (リ for 𠂤) are an editorial inference. The page comp
 
 Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
 
+`scripts/build_abbreviation_glyphs.mjs` stores the finished list in `app/lib/abbreviation-rows.json` with the drawings of the first screen, and all drawings in `app/lib/abbreviation-glyphs.json`. The page shows the stored list at once. It then asks `/api/abbreviations/records`, where the worker keeps the category's present records from the compendium for five minutes, and aligns anew only the records that changed. Rerun the script now and then to keep that remainder small.
+
 ## Curated analyses
 
 Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses that the reading tables cannot infer. Each is labelled as an editorial inference and replaces any built analysis of the same character.
