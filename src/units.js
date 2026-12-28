@@ -15,7 +15,7 @@
 /** @typedef {{ id: string, title?: Label, when?: Label, mark?: Label, compare?: boolean, nameLang?: 'zh-Hans', variantNote?: Label, rows: UnitRow[] }} UnitList */
 /** @typedef {{ id: string, land: 'jp' | 'cn', by: Label, when: Label, source: string, parts: UnitList[] }} Proposer */
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
-/** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */
+/** `joins` names the lists that are shown together. @typedef {{ sources: UnitSource[], elsewhereCount: number, joins: string[][], proposers: Proposer[] }} UnitDataset */
 
 export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light', 'various'])
 
@@ -45,16 +45,76 @@ export const cellsOf = dataset => dataset.proposers.flatMap(({ parts }) => parts
 export const drawnSigns = dataset =>
   [...new Set(cellsOf(dataset).flatMap(({ ids, variant = '' }) => [ids ?? '', [...variant].length > 1 ? variant : '']).filter(Boolean))].sort()
 
+/** What names a list among the lists it is shown with. @param {Proposer} proposer @param {UnitList} part @returns {Label} */
+export const tagOf = (proposer, part) => part.mark ?? proposer.when
+
+/** @typedef {{ proposer: Proposer, part: UnitList }} ListOfProposer */
+/** A sign and the lists that have it for the unit. `unsure` names those that doubt it. @typedef {{ cell: UnitCell, lists: UnitList[], unsure: UnitList[] }} Form */
+/** @typedef {{ quantity: Quantity, lists: ListOfProposer[], cells: { unit: string, forms: Form[] }[] }} JoinedRow */
+/** @typedef {{ id: string, lists: ListOfProposer[], rows: JoinedRow[] }} Card */
+
+/** The rows of several lists as one, each unit with every sign the lists give it. @param {ListOfProposer[]} lists @returns {JoinedRow[]} */
+export function joinedRows(lists) {
+  const quantities = [...new Set(lists.flatMap(({ part }) => part.rows.map(row => row.quantity)))]
+  return quantities.map(quantity => {
+    const having = lists.filter(({ part }) => part.rows.some(row => row.quantity === quantity))
+    /** @type {JoinedRow['cells']} */
+    const cells = []
+    for (const { part } of having) {
+      let at = 0
+      for (const cell of part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells)) {
+        const found = cells.findIndex(({ unit }) => unit === cell.unit)
+        if (found < 0) cells.splice(at, 0, { unit: cell.unit, forms: [] })
+        else at = found
+        const { forms } = cells[at++]
+        const same = forms.find(form => signOf(form.cell) === signOf(cell))
+        if (same) same.lists.push(part)
+        else forms.push({ cell, lists: [part], unsure: [] })
+        if (cell.unsure) (same ?? forms[forms.length - 1]).unsure.push(part)
+      }
+    }
+    return { quantity, lists: having, cells }
+  })
+}
+
 /**
- * One row for each proposal with a sign in the columns of the quantity.
+ * The lists in the order of the page. Lists that agree in most signs share a card, and proposers that share a card share a section.
+ * @param {UnitDataset} dataset @returns {{ id: string, land: 'jp' | 'cn', proposers: Proposer[], cards: Card[] }[]}
+ */
+export function sectionsOf(dataset) {
+  const all = dataset.proposers.flatMap(proposer => proposer.parts.map(part => ({ proposer, part })))
+  const leadOf = new Map(dataset.joins.flatMap(ids => ids.map(id => [id, ids[0]])))
+  /** @type {Map<string, ListOfProposer[]>} */
+  const cards = new Map()
+  for (const list of all) {
+    const lead = leadOf.get(list.part.id) ?? list.part.id
+    cards.set(lead, [...(cards.get(lead) ?? []), list])
+  }
+  /** @type {ReturnType<typeof sectionsOf>} */
+  const sections = []
+  for (const [id, lists] of cards) {
+    const card = { id, lists, rows: joinedRows(lists) }
+    const { proposer } = lists[0]
+    const section = sections.find(item => item.id === proposer.id)
+    if (section) {
+      section.cards.push(card)
+      section.proposers = [...new Set([...section.proposers, ...lists.map(list => list.proposer)])]
+    }
+    else sections.push({ id: proposer.id, land: proposer.land, proposers: [...new Set(lists.map(list => list.proposer))], cards: [card] })
+  }
+  return sections
+}
+
+/**
+ * One row for each card with a sign in the columns of the quantity.
  * @param {UnitDataset} dataset @param {keyof typeof COMPARED} quantity
  */
 export function comparedRows(dataset, quantity) {
   const units = /** @type {readonly string[]} */ (COMPARED[quantity])
-  return dataset.proposers.flatMap(proposer => proposer.parts.filter(part => part.compare).flatMap(part => {
-    const cells = part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells)
-    const columns = units.map(unit => cells.find(cell => cell.unit === unit))
-    return columns.some(Boolean) ? [{ proposer, part, columns }] : []
+  return sectionsOf(dataset).flatMap(({ land, cards }) => cards.flatMap(({ id, lists }) => {
+    const row = joinedRows(lists.filter(({ part }) => part.compare)).find(item => item.quantity === quantity)
+    const columns = units.map(unit => row?.cells.find(cell => cell.unit === unit))
+    return row && columns.some(Boolean) ? [{ id, land, lists: row.lists, columns }] : []
   }))
 }
 
