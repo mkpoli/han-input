@@ -147,7 +147,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('lists 太平天國 as its own period after 清', () => {
     expect(TABOO_DYNASTIES.indexOf('taiping')).toBe(TABOO_DYNASTIES.indexOf('qing') + 1)
     expect(TABOO_DYNASTIES.indexOf('regimes')).toBe(TABOO_DYNASTIES.indexOf('taiping') + 1)
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'regimes' }).map(e => e.id)).toEqual(['shun-yin', 'wuzhou-xiang', 'wuzhou-san', 'wuzhou-gui'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'regimes' }).map(e => e.id)).toEqual(['ming-sub-zhen-zhen', 'shun-yin', 'wuzhou-xiang', 'wuzhou-san', 'wuzhou-gui'])
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'taiping')
     expect(rows.map(e => e.char).join('')).toStartWith('爺火華天父上皇帝主聖神高老')
     expect(rows.every(e => e.sourceId === 'shi-wu-1993' && (allTabooForms(e).length > 0 || e.ids))).toBe(true)
@@ -751,8 +751,8 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('lists the late Ming names by reign, down to the Hongguang Emperor', () => {
-    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'ming')
-    expect([...new Set(rows.map(e => e.ruler.slice(0, 3)))]).toEqual(['明成祖', '明神宗', '明光宗', '明熹宗', '明思宗', '明安宗'])
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'ming' && /^明.[祖宗]/.test(e.ruler))
+    expect([...new Set(rows.map(e => e.ruler.slice(0, 3)))]).toEqual(['明太祖', '明成祖', '明神宗', '明光宗', '明熹宗', '明思宗', '明安宗'])
     const forms = rows.map(e => e.char + (e.tabooForm ?? e.ids))
     expect(forms).toEqual(expect.arrayContaining(['鈞銁', '鈞均', '鈞禹', '常嘗', '洛雒', '校較', '校挍', '檢簡', '檢撿', '松嵩', '淞⿰氵嵩']))
   })
@@ -878,6 +878,15 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(of('song-word-tian-da')).toBe('君上聖玉')
     expect(of('song-word-shen-ya')).toBe('支')
     expect(of('song-word-luan-qing')).toBe('')
+  })
+
+  test('gives the characters that replaced the names of the Ming', () => {
+    const ming = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'ming')
+    expect(ming[0].ruler).toBe('明太祖朱元璋（字國瑞）')
+    const forms = char => ming.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['由', '校', '檢', '魏', '天'].map(forms)).toEqual(['凷繇', '挍較政', '簡撿舉', '委張', '莄霄'])
+    const related = relatedChars(DATA.entries)
+    expect(related(ming.find(e => e.id === 'ming-word-tian-geng'))).toEqual([])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
