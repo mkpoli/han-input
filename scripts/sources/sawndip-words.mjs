@@ -1,6 +1,10 @@
 // Zhuang words with their Sawndip spellings and meanings, read from the English and the Chinese Wiktionary.
 
-/** @typedef {{ word: string, en?: string[], zh?: string[], rest?: string[], forms?: string[], notes?: Record<string, { en: string, zh: string }> }} SawndipWord
+import { bothScripts } from './han-scripts.mjs'
+
+/** @typedef {{ en: string, zh: string, hans?: string }} SawndipNote */
+/** @typedef {{ word: string, en?: string[], zh?: string[], hans?: string[], rest?: string[], forms?: string[], notes?: Record<string, SawndipNote> }} SawndipWord
+ * `zh` is in traditional characters; `hans` has the same meanings in simplified ones where they differ.
  * `rest` lists the English meanings that a Chinese one taken from a translation table does not cover.
  * `forms` are characters, or descriptions of characters without a code. `notes` gives the meaning a
  * source states for one form of the word. */
@@ -123,12 +127,19 @@ export function buildSawndipWords(english, chinese, linked = []) {
       open.set(word, rest)
     }
   }
-  return [...words].map(([word, row]) => ({
-    word,
-    ...(row.en.size && { en: [...row.en] }),
-    ...(row.zh.size && { zh: [...row.zh] }),
-    ...(open.get(word)?.size && { rest: [...open.get(word) ?? []] }),
-    ...(row.forms.size && { forms: [...row.forms] }),
-    ...(row.notes.size && { notes: Object.fromEntries([...row.notes].map(([form, note]) => [form, note])) }),
-  })).filter(row => row.en || row.zh || row.forms).sort((a, b) => (a.word < b.word ? -1 : 1))
+  return [...words].map(([word, row]) => {
+    const zh = [...row.zh].map(bothScripts)
+    return {
+      word,
+      ...(row.en.size && { en: [...row.en] }),
+      ...(zh.length && { zh: zh.map(text => text.hant) }),
+      ...(zh.some(text => text.hans !== text.hant) && { hans: zh.map(text => text.hans) }),
+      ...(open.get(word)?.size && { rest: [...open.get(word) ?? []] }),
+      ...(row.forms.size && { forms: [...row.forms] }),
+      ...(row.notes.size && { notes: Object.fromEntries([...row.notes].map(([form, { en, zh: said }]) => {
+        const { hant, hans } = bothScripts(said)
+        return [form, { en, zh: hant, ...(hans !== hant && { hans }) }]
+      })) }),
+    }
+  }).filter(row => row.en || row.zh || row.forms).sort((a, b) => (a.word < b.word ? -1 : 1))
 }

@@ -47,25 +47,29 @@
   $effect(() => { void loadGlyphs(shown.flatMap(({ row }) => row.forms.flatMap(item => (isDescription(item.form) ? [] : item.form)))) })
 
   const chinese = $derived(i18n.locale.startsWith('zh'))
+  const simplifiedPage = $derived(i18n.locale === 'zh-Hans')
+  const zhLang = $derived(simplifiedPage ? 'zh-Hans' : 'zh-Hant')
+  /** @param {import('../../scripts/sources/sawndip-words.mjs').SawndipNote | undefined} note */
+  const zhNote = note => (simplifiedPage && note?.hans) || note?.zh || ''
   /** The meaning stated for one character, unless it only repeats the one meaning of the row.
-   * @param {{ en: string, zh: string } | undefined} note @param {{ lang: string, list: string[], rest: string[] }} meanings */
+   * @param {SawndipForm['note']} note @param {{ lang: string, list: string[], rest: string[] }} meanings */
   function noteOf(note, { lang, list, rest }) {
-    const text = (lang === 'zh' ? note?.zh : note?.en) ?? ''
+    const text = lang === 'en' ? note?.en ?? '' : zhNote(note)
     return list.length + rest.length === 1 && list[0].includes(text) ? '' : text
   }
   /** The meanings of a word in the language of the page, or in the other one; without either, those stated for its characters.
    * @param {SawndipEntry} row */
   function meaningsOf(row) {
     const zh = chinese ? row.zh.length > 0 : !row.en.length && row.zh.length > 0
-    if (zh) return { lang: 'zh', list: row.zh, rest: chinese ? row.rest : [] }
+    if (zh) return { lang: zhLang, list: simplifiedPage ? row.hans : row.zh, rest: chinese ? row.rest : [] }
     if (row.en.length) return { lang: 'en', list: row.en, rest: [] }
     const notes = row.forms.flatMap(item => (item.note ? [item.note] : []))
-    const inChinese = notes.map(note => note.zh).filter(Boolean)
-    if (inChinese.length && (chinese || !notes.some(note => note.en))) return { lang: 'zh', list: [...new Set(inChinese)], rest: [] }
+    const inChinese = notes.map(zhNote).filter(Boolean)
+    if (inChinese.length && (chinese || !notes.some(note => note.en))) return { lang: zhLang, list: [...new Set(inChinese)], rest: [] }
     return { lang: 'en', list: [...new Set(notes.map(note => note.en).filter(Boolean))], rest: [] }
   }
   /** @param {SawndipForm} item */
-  const sourcesOf = item => [item.note?.zh, item.note?.en, item.sources.map(id => (id === 'table' ? 'DracoLoong' : 'Wiktionary')).join(', ')].filter(Boolean).join(' · ')
+  const sourcesOf = item => [zhNote(item.note), item.note?.en, item.sources.map(id => (id === 'table' ? 'DracoLoong' : 'Wiktionary')).join(', ')].filter(Boolean).join(' · ')
   /** @param {string} word */
   const ipaOf = word => word.split(' ').map(zhuangToIpa).filter(Boolean).join(' ')
 </script>
@@ -126,8 +130,8 @@
           <tr role="row">
             <th scope="row" role="rowheader"><span class="word" lang="za">{row.word}</span>{#if ipa}<span class="ui-hint ipa" lang="za-fonipa">{ipa}</span>{/if}</th>
             <td class="meaning" role="cell">
-              {#if meanings.list.length + meanings.rest.length > 1}<ol>{#each meanings.list as text (text)}<li lang={meanings.lang}>{text}</li>{/each}{#each meanings.rest as text (text)}<li lang="en">{text}</li>{/each}</ol>
-              {:else if meanings.list.length}<span lang={meanings.lang}>{meanings.list[0]}</span>
+              {#if meanings.list.length + meanings.rest.length > 1}<ol>{#each meanings.list as text (text)}<li lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{text}</li>{/each}{#each meanings.rest as text (text)}<li lang="en" class="other">{text}</li>{/each}</ol>
+              {:else if meanings.list.length}<span lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{meanings.list[0]}</span>
               {:else}<span class="ui-hint">{t('sawndip.noMeaning')}</span>{/if}
             </td>
             <td class="chars" role="cell"><div>{#each row.forms as item (item.form)}{@render character(item, row.word, meanings)}{/each}</div></td>
@@ -157,6 +161,7 @@
   .ipa{display:block}
   ol{margin:0;padding-inline-start:1.4em}
   .meaning{line-height:1.5}
+  .other{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .chars>div{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-sm)}
   .form{display:inline-grid;justify-items:center;align-content:start;max-inline-size:5rem}
   .glyph{position:relative;display:grid;place-items:center;min-inline-size:2.5rem;min-block-size:2.75rem;font:1.75rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}

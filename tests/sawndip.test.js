@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import words from '../data/sawndip-words.json' with { type: 'json' }
 import { findSawndip, joinSawndip } from '../app/lib/sawndip.js'
 import { buildSawndipWords, chineseForm, englishForm, plainDefinition } from '../scripts/sources/sawndip-words.mjs'
+import { bothScripts } from '../scripts/sources/han-scripts.mjs'
 
 const table = [
   { code: 'raemx', chars: ['淰', '淋'] },
@@ -48,13 +49,33 @@ describe('reading Wiktionary', () => {
   })
   test('keeps the English meanings that a translation does not cover', () => {
     expect(buildSawndipWords([{ word: 'sik', senses: [{ glosses: ['tin'] }, { glosses: ['to tear'] }] }], [], [{ head: 'tin', za: ['sik'], zh: ['錫'] }]))
-      .toEqual([{ word: 'sik', en: ['tin', 'to tear'], zh: ['錫'], rest: ['to tear'] }])
+      .toEqual([{ word: 'sik', en: ['tin', 'to tear'], zh: ['錫'], hans: ['锡'], rest: ['to tear'] }])
     const hearts = ['heart (organ)', 'heart (seat of emotions)']
     expect(buildSawndipWords([{ word: 'sim', senses: hearts.map(text => ({ glosses: [text] })) }], [], [{ head: 'heart', za: ['sim'], zh: ['心臟'] }])[0].rest).toEqual(hearts)
   })
   test('keeps nested definitions, and leaves a compound to its own entry', () => {
     expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '#[[aenbik]]', '## 强迫', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))
-      .toEqual([{ word: 'aen', zh: ['张（桌子，椅子）', '（方言词）gaiq 块'] }])
+      .toEqual([{ word: 'aen', zh: ['張（桌子，椅子）', '（方言詞）gaiq 塊'], hans: ['张（桌子，椅子）', '（方言词）gaiq 块'] }])
+  })
+})
+
+describe('the two Chinese scripts', () => {
+  test('converts by the word, not by the single character', () => {
+    for (const [hans, hant] of [['（指毛发）蓬乱的', '（指毛髮）蓬亂的'], ['（动物）发情', '（動物）發情'], ['噙[眼里含着泪]', '噙[眼裡含著淚]'], ['能干；有能力', '能幹；有能力'], ['只（船）', '隻（船）']]) {
+      expect(bothScripts(hans)).toEqual({ hant, hans })
+    }
+  })
+  test('leaves a traditional text as its source has it', () => {
+    expect(bothScripts('用水灌乾了的田')).toEqual({ hant: '用水灌乾了的田', hans: '用水灌干了的田' })
+    expect(bothScripts('明白，懂，了解，聽得懂').hant).toBe('明白，懂，了解，聽得懂')
+    expect(bothScripts('游').hant).toBe('游')
+  })
+  test('writes the particle 着 in the simplified text', () => {
+    expect(bothScripts('（正對著某個方向：）向').hans).toBe('（正对着某个方向：）向')
+    expect(bothScripts('顯著；著名').hans).toBe('显著；著名')
+  })
+  test('lists an item given in both scripts once', () => {
+    expect(bothScripts('已經，已经，已')).toEqual({ hant: '已經，已', hans: '已经，已' })
   })
 })
 
@@ -75,8 +96,8 @@ describe('the dictionary', () => {
   test('stored meanings stay with their own word', () => {
     const zhOf = word => (words.find(row => row.word === word)?.zh ?? []).join()
     expect(zhOf('beix')).not.toMatch(/弟|妹/)
-    expect(zhOf('aen')).not.toMatch(/因为|姻缘/)
-    expect(zhOf('aen')).toContain('张（桌子，椅子）')
+    expect(zhOf('aen')).not.toMatch(/因為|姻緣/)
+    expect(zhOf('aen')).toContain('張（桌子，椅子）')
     expect(zhOf('raemx')).toBe('水')
   })
   test('every stored word has a meaning or a character', () => {

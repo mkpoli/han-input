@@ -2,8 +2,8 @@ import { loadScheme } from './data.js'
 import { hasHan } from '../../src/script.js'
 
 /** @typedef {import('../../scripts/sources/sawndip-words.mjs').SawndipWord} SawndipWord */
-/** @typedef {{ form: string, sources: ('table' | 'wiktionary')[], note?: { en: string, zh: string } }} SawndipForm */
-/** @typedef {{ word: string, en: string[], zh: string[], rest: string[], forms: SawndipForm[] }} SawndipEntry */
+/** @typedef {{ form: string, sources: ('table' | 'wiktionary')[], note?: import('../../scripts/sources/sawndip-words.mjs').SawndipNote }} SawndipForm */
+/** @typedef {{ word: string, en: string[], zh: string[], hans: string[], rest: string[], forms: SawndipForm[] }} SawndipEntry */
 /** @typedef {'form' | 'meaning' | 'part'} SawndipMatch */
 
 /** Joins the character table and the Wiktionary words.
@@ -15,7 +15,7 @@ export function joinSawndip(table, words) {
   /** @param {string} word */
   const entry = word => {
     let row = entries.get(word)
-    if (!row) entries.set(word, row = { word, en: [], zh: [], rest: [], forms: [], at: new Map() })
+    if (!row) entries.set(word, row = { word, en: [], zh: [], hans: [], rest: [], forms: [], at: new Map() })
     return row
   }
   /** @param {string} word @param {string} form @param {'table' | 'wiktionary'} source */
@@ -29,10 +29,11 @@ export function joinSawndip(table, words) {
     return item
   }
   for (const { code, chars } of table) for (const char of chars) add(code, char, 'table')
-  for (const { word, en = [], zh = [], rest = [], forms = [], notes = {} } of words) {
+  for (const { word, en = [], zh = [], hans = zh, rest = [], forms = [], notes = {} } of words) {
     const row = entry(word)
     row.en = en
     row.zh = zh
+    row.hans = hans
     row.rest = rest
     for (const form of forms) {
       const item = add(word, form, 'wiktionary')

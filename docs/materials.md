@@ -152,7 +152,11 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 [`scripts/import_sawndip_words.mjs`](../scripts/import_sawndip_words.mjs) builds [`data/sawndip-words.json`](../data/sawndip-words.json) from Wiktionary; the page joins it to the table by the spelling of the word. The dictionary has 3,379 words and 16,574 pairs of word and character. 897 words have a meaning, 588 of them in Chinese; the others say that these sources give none.
 
-**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English word are shown if that English word is one of the meanings of the Zhuang word, or, for a word the English edition does not define, if it is the only Zhuang word listed there. Its other senses follow in English. Definition lines that only point to another word, or define a compound, are left out.
+**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English word are shown if that English word is one of the meanings of the Zhuang word, or, for a word the English edition does not define, if it is the only Zhuang word listed there. Its other senses follow in English, set smaller.
+
+**Both Chinese scripts.** Wiktionary mixes traditional and simplified characters. Each meaning is stored in both, converted word by word with OpenCC ([`scripts/sources/han-scripts.mjs`](../scripts/sources/han-scripts.mjs)), and shown in the script of the page; each converted line was read through. A text already in traditional characters is kept as written, so the page for 𱍹 *doemh* reads 「用水灌乾了的田」 as Wiktionary has it.
+
+Definition lines that only point to another word, or define a compound, are left out.
 
 **Which character writes which sense.** The table gives a character and a spelling, so words that sound alike share one entry: *dou* is "we" and "door". A meaning stands under a single character only where a Wiktionary page states it for that character.
 
