@@ -172,6 +172,7 @@
     <a href="https://en.wiktionary.org/wiki/Category:Zhuang_language">Wiktionary</a>, <a lang="zh" href="https://zh.wiktionary.org/wiki/Category:壯語">維基詞典</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ·
     <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <span lang="zh">張均如等《壯語方言研究》1999</span> ·
     <a href="http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf">Gregerson & Edmondson 1998</a> ·
+    <a href="https://doi.org/10.16726/j.cnki.bsxb.2022.06.018">{t('sawndip.liShenglan')}</a> ·
     <a lang="zh" href="https://github.com/osfans/MCPDict">漢字音典</a> ·
     <a lang="zh" href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">字統網</a>（<span lang="zh">荔波《布依方塊古文字》</span>） ·
     <a lang="vi" href="https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en">Từ điển chữ Nôm Tày</a>, Hoàng Triều Ân 2003, © VNPF

@@ -169,7 +169,7 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
 /**
  * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
  * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
- * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[], caoLan?: [said: string, page: number], giay?: [said: string, page: number] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[], caoLan?: [said: string, page: number], giay?: [said: string, page: number], jinlong?: [said: string, page: number], haLang?: [said: string, page: number] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
  */
 
 /**
@@ -184,6 +184,21 @@ const VIETNAM = {
   '105_tail': { caoLan: ['thuŋ1', 159], giay: ['ðɯŋ1', 159] }, '120_stone': { caoLan: ['thən1', 159], giay: ['ðin1', 159] },
   '74_tokill': { caoLan: ['ka3', 160], giay: ['ka3', 160] }, '5_towalk': { caoLan: ['pəəi3', 160], giay: ['pjaai3', 160] },
   '116_flower': { giay: ['ʔdok9 va2', 161] },
+}
+
+/**
+ * The Tày of Jinlong (金龍, 龍州, whose speakers call themselves 布傣) and of Hạ Lang (下琅, Cao Bằng) as printed, with the page:
+ * 李勝蘭, 〈廣西壯語金龍岱話與越南下琅岱語語音比較研究〉, 《百色學院學報》 35.6, 2022, 51–59. The numbers are pitches.
+ * "Egg" is the first syllable of ɬai55kai35 "hen's egg", kai being the hen. Hạ Lang ʔbɯ:n55 (57) is glossed 月, moon or month, and is left out.
+ * @type {Record<string, Pick<PlacedSense, 'jinlong' | 'haLang'>>}
+ */
+const DAI = {
+  '24_head': { haLang: ['ʔbau24', 56] }, '98_egg': { jinlong: ['ɬai55', 54] }, '105_tail': { haLang: ['tha:ŋ53', 56] },
+  '75_todiebedead': { jinlong: ['ha:i53', 52], haLang: ['ha:i53', 55] }, '4_legfoot': { jinlong: ['kha53', 52], haLang: ['kha53', 55] },
+  '74_tokill': { jinlong: ['kha24', 54], haLang: ['kha24', 57] }, '149_red': { jinlong: ['ʔdɛŋ53', 53], haLang: ['ʔdɛ:ŋ53', 56] },
+  '127_woodsforest': { haLang: ['ʔdoŋ55 mai21', 57] }, '101_tofly': { jinlong: ['ʔbin53', 52] },
+  '116_flower': { jinlong: ['jo:k33', 52], haLang: ['jo:k35', 55] }, '15_bone': { haLang: ['ʔduk55', 57] },
+  '67_tosew': { jinlong: ['ȵap11', 59] }, '109_mosquito': { jinlong: ['ȵuŋ31', 52], haLang: ['ȵuŋ21', 55] }, '118_grass': { jinlong: ['ȵa24', 52], haLang: ['ȵa24', 55] },
 }
 
 /** Concepts for which the word list of Cao Bằng (689) has another word than the Tày dictionary: ciem³, ciew³ beside hăn, pəj¹ beside phiải. */
@@ -241,7 +256,7 @@ export function buildSawndipPlaces(abvd, read, bouyei, tay) {
         by: choices.map(placed),
       })),
       ...kin(concept),
-      ...Object.fromEntries(Object.entries(VIETNAM[concept] ?? {}).map(([key, [said, page]]) => [key, [spelled(said), page]])),
+      ...Object.fromEntries(Object.entries({ ...VIETNAM[concept], ...DAI[concept] }).map(([key, [said, page]]) => [key, [spelled(said), page]])),
     }
   }))
 }
