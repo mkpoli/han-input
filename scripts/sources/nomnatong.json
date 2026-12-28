@@ -99,13 +99,17 @@
     "url": "https://github.com/nomfoundation/font/releases/download/v5.20/NomNaTongNotes_5.20.pdf",
     "sha256": "4dda7cd74ad42a3a3d3a65c28a6fe411d6f4eefd2c380e0f485358644b1b2f82"
   },
+  "NomNaTongNotes_5.21.pdf": {
+    "url": "https://github.com/nomfoundation/font/releases/download/v5.21/NomNaTongNotes_5.21.pdf",
+    "sha256": "f8c65b59e0f9e86054d9f91278e3a5c0809ea92a6ad0ef2afbd7b6e1caf90365"
+  },
   "5.01ConversionTable.tsv": {
     "url": "https://github.com/nomfoundation/font/releases/download/v5.01/5.01ConversionTable.tsv",
     "sha256": "8866f30db55547724bf6a5da9b8ab24627565f30529d643c83dd4e611b49dd59"
   },
-  "NomNaTong-Regular-5.20.ttf": {
-    "url": "https://github.com/nomfoundation/font/releases/download/v5.20/NomNaTong-Regular.ttf",
-    "sha256": "67a1a68a85566275bbbf72b3501714bbe24628e74f1762ea812a5bd3a8d606e1"
+  "NomNaTong-Regular-5.21.ttf": {
+    "url": "https://github.com/nomfoundation/font/releases/download/v5.21/NomNaTong-Regular.ttf",
+    "sha256": "8fbc5dea2750b49abbb40b68b83fc53c8050048feec09547e2dfffaa34c7606e"
   },
   "PUARoadMap.txt": {
     "url": "https://github.com/user-attachments/files/34891431/PUARoadMap.txt",

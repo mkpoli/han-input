@@ -740,6 +740,7 @@
     min-width: 128px;
   }
   .dynasty-badge {
+    text-wrap: balance;
     display: inline-block;
     font-size: var(--ui-text-2xs);
     font-weight: 600;
