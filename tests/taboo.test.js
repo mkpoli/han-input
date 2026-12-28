@@ -269,7 +269,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('only links to page images are labelled as scans', () => {
-    expect(DATA.sources.filter(s => s.scan).map(s => s.id)).toEqual(['jiujing-ziyang-wul', 'chen-1928', 'ndl-zushoryo-1887'])
+    expect(DATA.sources.filter(s => s.scan).map(s => s.id)).toEqual(['jiujing-ziyang-wul', 'chen-1928', 'ndl-zushoryo-1887', 'kangxi-1780'])
     for (const src of DATA.sources.filter(s => s.scan)) expect(src.url).toMatch(/^https:/)
     expect(new URL(DATA.sources.find(s => s.id === 'zhang-1928').url).hostname).toBe('zh.wikisource.org')
   })
@@ -373,7 +373,7 @@ describe('taboo-character reference dataset and helpers', () => {
       'qing-xuan-water',
       'qing-xuan-metal',
       'qing-xuan-gun',
-      'qing-xuan-go',
+      'qing-xuan-go', 'qing-xuan-jade',
       'song-xu-chu',
       'song-xuan-eye',
     ])
