@@ -1,5 +1,5 @@
 <script>
-  // The made characters of the Bai (方塊白文) in 韋韌 2017, with reading, meaning, parts and page.
+  // The made and borrowed characters of the Bai (方塊白文) in 韋韌 2017, with reading, meaning, parts and page.
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
@@ -83,7 +83,7 @@
               {#if entry.char}
                 {@const char = entry.char}
                 <a class="glyph" lang="und-Hani" title={entry.ids} href={link('baiwen', { q: route.q, c: char })} aria-current={route.c === char ? 'true' : undefined} onclick={event => follow(event, () => choose(char))}>{char}</a>
-              {:else}
+              {:else if entry.ids}
                 <a class="glyph" aria-label={entry.ids} title={entry.ids} href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`} target="_blank" rel="noopener noreferrer"><span class="drawn"><RccGlyph ids={entry.ids} size="sm" /></span></a>
               {/if}
             </th>
@@ -100,7 +100,7 @@
     </table>
     {#if list.length > limit}<button class="ui-button more" type="button" onclick={() => { limit += PAGE }}>{t('etymons.more', { count: Math.min(PAGE, list.length - limit) })}</button>{/if}
   {/if}
-  <p class="ui-hint credits" lang="zh-Hant">韋韌《〈雲龍白曲殘本〉文字整理與研究》，社會科學文獻出版社，2017年，108–135頁</p>
+  <p class="ui-hint credits" lang="zh-Hant">韋韌《〈雲龍白曲殘本〉文字整理與研究》，社會科學文獻出版社，2017年，68–99、108–135頁</p>
 </div>
 
 <style>
