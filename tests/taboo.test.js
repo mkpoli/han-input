@@ -470,6 +470,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(TABOO_DYNASTIES.slice(3, 6)).toEqual(['eastern-han', 'three-kingdoms', 'jin'])
   })
 
+  test('lists the taboos of the Sixteen Kingdoms by state and ruler, between Jin and Liu Song', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'sixteen-kingdoms')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('勒轡 虎龍 垂端 萇藏 長常 興昌 胡麻')
+    expect(TABOO_DYNASTIES.slice(5, 8)).toEqual(['jin', 'sixteen-kingdoms', 'liu-song'])
+  })
+
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
     expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([
