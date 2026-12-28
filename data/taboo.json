@@ -4964,7 +4964,7 @@
       "rulerEn": "Trần Cảnh (Emperor Trần Thái Tông)",
       "kind": "stroke-omission",
       "omissionZh": "興隆十二年（1304）詔：廟諱、御名臨文減筆",
-      "omissionEn": "A decree of 1304 has temple and imperial names written with strokes left out",
+      "omissionEn": "A decree of 1304 has the personal names of the reigning king and his forebears written with strokes left out",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 37引《大越史記全書・本紀卷之六》興隆二年（1294）春二月七日頒國諱列「太宗煚」；p. 38引同卷興隆十二年（1304）七月詔：廟諱、御名正字，臨文減筆。"
@@ -6210,7 +6210,7 @@
       "rulerEn": "Trần Hoảng (Emperor Trần Thánh Tông)",
       "kind": "stroke-omission",
       "omissionZh": "興隆十二年（1304）詔：廟諱、御名減畫",
-      "omissionEn": "A decree of 1304 has temple and imperial names written with strokes left out",
+      "omissionEn": "A decree of 1304 has the personal names of the reigning king and his forebears written with strokes left out",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：「聖宗晃」。同卷興隆十二年（1304）：「凡廟諱御名，正文減畫。」"
     },
     {
@@ -6224,7 +6224,7 @@
       "rulerEn": "Trần Khâm (Emperor Trần Nhân Tông)",
       "kind": "stroke-omission",
       "omissionZh": "興隆十二年（1304）詔：廟諱、御名減畫",
-      "omissionEn": "A decree of 1304 has temple and imperial names written with strokes left out",
+      "omissionEn": "A decree of 1304 has the personal names of the reigning king and his forebears written with strokes left out",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：「仁宗昑」。同卷興隆十二年（1304）：「凡廟諱御名，正文減畫。」"
     },
     {
@@ -6238,7 +6238,7 @@
       "rulerEn": "Trần Thuyên (Emperor Trần Anh Tông)",
       "kind": "stroke-omission",
       "omissionZh": "興隆十二年（1304）詔：廟諱、御名減畫",
-      "omissionEn": "A decree of 1304 has temple and imperial names written with strokes left out",
+      "omissionEn": "A decree of 1304 has the personal names of the reigning king and his forebears written with strokes left out",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：「帝諱烇」。同卷興隆十二年（1304）：「凡廟諱御名，正文減畫。」"
     },
     {
@@ -6251,8 +6251,8 @@
       "ruler": "陳朝聖慈皇后",
       "rulerEn": "Empress Thánh Từ of the Trần",
       "kind": "exclusion",
-      "omissionZh": "1294年頒布，未載改法",
-      "omissionEn": "Proclaimed in 1294; how to replace it is not said",
+      "omissionZh": "1294年頒爲國諱，如何回避未載",
+      "omissionEn": "Proclaimed taboo in 1294; the source does not say how it was to be avoided",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：內諱「聖慈皇后蜂」。"
     },
     {
@@ -6265,8 +6265,8 @@
       "ruler": "陳朝順慈皇后",
       "rulerEn": "Empress Thuận Từ of the Trần",
       "kind": "exclusion",
-      "omissionZh": "1294年頒布，未載改法",
-      "omissionEn": "Proclaimed in 1294; how to replace it is not said",
+      "omissionZh": "1294年頒爲國諱，如何回避未載",
+      "omissionEn": "Proclaimed taboo in 1294; the source does not say how it was to be avoided",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：內諱「順慈皇后妙」。"
     },
     {
@@ -6279,8 +6279,8 @@
       "ruler": "陳朝顯慈皇后",
       "rulerEn": "Empress Hiển Từ of the Trần",
       "kind": "exclusion",
-      "omissionZh": "1294年頒布，未載改法",
-      "omissionEn": "Proclaimed in 1294; how to replace it is not said",
+      "omissionZh": "1294年頒爲國諱，如何回避未載",
+      "omissionEn": "Proclaimed taboo in 1294; the source does not say how it was to be avoided",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：內諱「顯慈皇后瑩」。"
     },
     {
@@ -6293,8 +6293,8 @@
       "ruler": "陳朝元聖皇后",
       "rulerEn": "Empress Nguyên Thánh of the Trần",
       "kind": "exclusion",
-      "omissionZh": "1294年頒布，未載改法",
-      "omissionEn": "Proclaimed in 1294; how to replace it is not said",
+      "omissionZh": "1294年頒爲國諱，如何回避未載",
+      "omissionEn": "Proclaimed taboo in 1294; the source does not say how it was to be avoided",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆二年（1294）春二月七日「頒國諱」：內諱「元聖皇后歆」。"
     },
     {
@@ -6389,8 +6389,8 @@
       "ruler": "陳朝所頒諱字（其人未詳）",
       "rulerEn": "Name proclaimed taboo by the Trần (person unidentified)",
       "kind": "exclusion",
-      "omissionZh": "1298年頒布，未載改法",
-      "omissionEn": "Proclaimed in 1298; how to replace it is not said",
+      "omissionZh": "1298年頒爲國諱，如何回避未載",
+      "omissionEn": "Proclaimed taboo in 1298; the source does not say how it was to be avoided",
       "citation": "《大越史記全書》（1885）本紀全書卷之六：興隆六年（1298）春「頒魏珠二字諱」。"
     },
     {
