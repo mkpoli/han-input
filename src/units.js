@@ -27,6 +27,25 @@ export const COMPARED = /** @type {const} */ ({
   area: ['ha', 'a', 'ca'],
 })
 
+const BASES = /** @type {Partial<Record<Quantity, string>>} */ ({ length: 'm', capacity: 'l', mass: 'g', area: 'a', fraction: '' })
+const PREFIXES = /** @type {Record<string, number>} */ ({ M: 6, k: 3, h: 2, da: 1, '': 0, d: -1, c: -2, m: -3, µ: -6 })
+const SUPERSCRIPTS = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+
+/** The power of ten of a unit against metre, litre, gram or are; undefined for a unit outside the decimal system. @param {string} unit @param {Quantity} quantity */
+export function exponentOf(unit, quantity) {
+  const base = BASES[quantity]
+  if (base === undefined) return undefined
+  if (quantity === 'mass' && unit === 't') return 6
+  const [, factor = '', minus, power = '', rest = ''] = unit.match(/^(?:(10+)(?:(⁻)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+))? ?)?(.*)$/u) ?? []
+  const prefix = rest.endsWith(base) ? PREFIXES[rest.slice(0, rest.length - base.length)] : undefined
+  if (prefix === undefined || !unit) return undefined
+  const raised = power ? Number([...power].map(digit => SUPERSCRIPTS.indexOf(digit)).join('')) * (minus ? -1 : 1) : Math.max(factor.length - 1, 0)
+  return prefix + raised
+}
+
+/** A power of ten as a heading. @param {number} exponent */
+export const powerOf = exponent => exponent === 0 ? '1' : exponent === 1 ? '10' : `10${exponent < 0 ? '⁻' : ''}${[...String(Math.abs(exponent))].map(digit => SUPERSCRIPTS[Number(digit)]).join('')}`
+
 /** The marks and small signs that need a word of explanation below a table. @param {{ part: UnitList, cells: (UnitCell | undefined)[] }[]} shown */
 export const notesOf = shown => ({
   deduced: shown.some(({ cells }) => cells.some(cell => cell?.deduced)),
@@ -75,6 +94,23 @@ export function joinedRows(lists) {
     }
     return { quantity, lists: having, cells }
   })
+}
+
+/**
+ * The decimal rows of a card on common columns, one for each power of ten that the card has, and the rows that have no such order.
+ * A single decimal row has nothing to stand in line with and stays with the others.
+ * @param {JoinedRow[]} rows
+ */
+export function alignedRows(rows) {
+  const placed = rows.map(row => ({ row, exponents: row.cells.map(({ unit }) => exponentOf(unit, row.quantity)) }))
+  const decimal = placed.filter(({ exponents }) => !exponents.includes(undefined))
+  if (decimal.length < 2) return { columns: [], aligned: [], others: rows }
+  const columns = [...new Set(decimal.flatMap(({ exponents }) => /** @type {number[]} */ (exponents)))].sort((a, b) => b - a)
+  return {
+    columns,
+    aligned: decimal.map(({ row, exponents }) => ({ row, cells: columns.map(column => row.cells[exponents.indexOf(column)]) })),
+    others: placed.filter(item => !decimal.includes(item)).map(({ row }) => row),
+  }
 }
 
 /**

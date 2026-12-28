@@ -1349,6 +1349,7 @@
   "units.quantity.light": "光学",
   "units.quantity.various": "各分野",
   "units.other": "ヤード・ポンド法、海里、匁",
+  "units.powers": "桁ごとの単位",
   "units.page": "{page}頁",
   "units.pages": "{page}頁",
   "units.sign": "字",

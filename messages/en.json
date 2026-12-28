@@ -1349,6 +1349,7 @@
   "units.quantity.light": "Light",
   "units.quantity.various": "Various fields",
   "units.other": "Imperial units, nautical mile and monme",
+  "units.powers": "Units by power of ten",
   "units.page": "p. {page}",
   "units.pages": "pp. {page}",
   "units.sign": "Sign",

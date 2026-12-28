@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, notesOf, sectionsOf, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -64,6 +64,28 @@ describe('unit signs', () => {
     const section = sectionsOf({ ...data, joins: [['cn-1932-other', 'cn-1950']] }).find(({ id }) => id === 'education')
     expect(section?.proposers.map(({ id }) => id)).toEqual(['education', 'physicists'])
   })
+  test('a unit has the power of ten of its quantity', () => {
+    expect(['km', 'm', 'mm', 'µm', 'Mm', '10 km', '10⁻⁴ m', 'nautical mile', 'fathom'].map(unit => exponentOf(unit, 'length'))).toEqual([3, 0, -3, -6, 6, 4, -4, undefined, undefined])
+    expect(['t', '100 kg', '10 kg', 'g', 'mg', '10⁻¹¹ g', 'ton'].map(unit => exponentOf(unit, 'mass'))).toEqual([6, 5, 4, 0, -3, -11, undefined])
+    expect(['ha', 'a', 'ca', 'acre', '市分'].map(unit => exponentOf(unit, 'area'))).toEqual([2, 0, -2, undefined, undefined])
+    expect(['10⁴', '10', '10⁻¹²'].map(unit => exponentOf(unit, 'fraction'))).toEqual([4, 1, -12])
+    expect(exponentOf('watt', 'mechanics')).toBeUndefined()
+    expect([3, 1, 0, -12].map(powerOf)).toEqual(['10³', '10', '1', '10⁻¹²'])
+  })
+
+  test('the decimal rows of a card stand in line and leave gaps', () => {
+    const { columns, aligned, others } = alignedRows(sectionsOf(data)[0].cards[0].rows)
+    expect(columns).toEqual([6, 3, 2, 1, 0, -1, -2, -3, -6])
+    expect(others).toEqual([])
+    const signs = Object.fromEntries(aligned.map(({ row, cells }) => [row.quantity, cells.map(cell => cell ? signOf(cell.forms[0].cell) : '')]))
+    expect(columns.map((_, index) => signs.length[index] + signs.capacity[index] + signs.mass[index])).toContain('粁竏瓩')
+    expect(signs.length[0]).toBe('')
+    for (const { cards } of sectionsOf(data)) for (const { rows } of cards) {
+      const result = alignedRows(rows)
+      expect(result.aligned.flatMap(({ cells }) => cells.filter(Boolean)).length + result.others.flatMap(({ cells }) => cells).length).toBe(rows.flatMap(({ cells }) => cells).length)
+    }
+  })
+
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
     expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])

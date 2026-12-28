@@ -1349,6 +1349,7 @@
   "units.quantity.light": "光學",
   "units.quantity.various": "各科",
   "units.other": "英制、海里與匁",
+  "units.powers": "按數量級排列的單位",
   "units.page": "{page}頁",
   "units.pages": "{page}頁",
   "units.sign": "字",
