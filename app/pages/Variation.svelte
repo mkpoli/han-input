@@ -44,6 +44,7 @@
     findPart(char).then(found => { if (active) part = { char, holders: new Set([char, ...found]) } }, () => { if (active) part = { char, holders: new Set(), failed: true } })
     return () => { active = false }
   })
+  const partFailed = $derived(Boolean(asked.part) && part.char === asked.part && Boolean(part.failed))
   const waiting = $derived(Boolean(asked.part) && (part.char !== asked.part || !part.holders))
   const nothingAsked = $derived(Boolean(route.q.trim()) && !asked.part && !asked.chars.length)
   const single = $derived(asked.part || (asked.chars.length === 1 ? asked.chars[0] : ''))
@@ -65,6 +66,7 @@
   $effect(() => {
     if (!end) return
     void shown
+    void rows
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting) && shown < rows.length) shown += CHUNK
     }, { root: end.closest('main'), rootMargin: '900px' })
@@ -123,10 +125,10 @@
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
     <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={onlyDifferent} />{t('variation.onlyDifferent')}</label>
-    <span class="ui-count found" role="status">{index && !waiting ? t('variation.found', { count: number(rows.length) }) : ''}</span>
+    <span class="ui-count found" role="status">{index && !waiting && !partFailed ? t('variation.found', { count: number(rows.length) }) : ''}</span>
   </div>
 
-  {#if failed || (asked.part && part.char === asked.part && part.failed)}
+  {#if failed || partFailed}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else if index}
     {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {onlyDifferent} />{/each}

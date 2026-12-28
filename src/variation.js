@@ -53,7 +53,7 @@ export function parseQuery(query) {
 }
 
 /** The text of a query without the mark of a part search. @param {string} query */
-export const queryText = query => query.startsWith(PART) ? query.slice(PART.length) : query
+export const queryText = query => query.trimStart().startsWith(PART) ? query.trimStart().slice(PART.length) : query
 
 /** @param {string} char */
 export const partQuery = char => PART + char
