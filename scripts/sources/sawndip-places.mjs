@@ -169,8 +169,22 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
 /**
  * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
  * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
- * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[], caoLan?: [said: string, page: number], giay?: [said: string, page: number] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
  */
+
+/**
+ * Cao Lan (Kim Phú, Yên Sơn, Tuyên Quang) and Giáy (Lào Cai) readings as printed, with the page:
+ * Gregerson and Edmondson, "Some puzzles in Cao Lan", 1998. Two-figure numbers are pitches, single ones tone classes.
+ * "Leg" and "bone" come from figures without tones. Cao Lan va² "flower" is another word and is left out.
+ * @type {Record<string, Pick<PlacedSense, 'caoLan' | 'giay'>>}
+ */
+const VIETNAM = {
+  '45_eye': { caoLan: ['tha42', 154] }, '75_todiebedead': { caoLan: ['tha:i42', 154] }, '19_shoulder': { caoLan: ['ʔba42', 154] },
+  '4_legfoot': { caoLan: ['ha', 155] }, '15_bone': { caoLan: ['ʔdok', 156] },
+  '105_tail': { caoLan: ['thuŋ1', 159], giay: ['ðɯŋ1', 159] }, '120_stone': { caoLan: ['thən1', 159], giay: ['ðin1', 159] },
+  '74_tokill': { caoLan: ['ka3', 160], giay: ['ka3', 160] }, '5_towalk': { caoLan: ['pəəi3', 160], giay: ['pjaai3', 160] },
+  '116_flower': { giay: ['ʔdok9 va2', 161] },
+}
 
 /** Concepts for which the word list of Cao Bằng (689) has another word than the Tày dictionary: ciem³, ciew³ beside hăn, pəj¹ beside phiải. */
 const OTHER_WORD = ['46_tosee', '5_towalk']
@@ -227,6 +241,7 @@ export function buildSawndipPlaces(abvd, read, bouyei, tay) {
         by: choices.map(placed),
       })),
       ...kin(concept),
+      ...Object.fromEntries(Object.entries(VIETNAM[concept] ?? {}).map(([key, [said, page]]) => [key, [spelled(said), page]])),
     }
   }))
 }

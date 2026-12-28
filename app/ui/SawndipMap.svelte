@@ -12,6 +12,16 @@
 
   const SIGNS = ['M-7 0A7 7 0 1 0 7 0A7 7 0 1 0-7 0Z', 'M-6-6H6V6H-6Z', 'M0-8L7.5 5.5H-7.5Z', 'M0-8.5L8 0L0 8.5L-8 0Z', 'M0 8L7.5-5.5H-7.5Z', 'M-2.5-7.5H2.5V-2.5H7.5V2.5H2.5V7.5H-2.5V2.5H-7.5V-2.5H-2.5Z']
   const STAR = 'M0-9L2.3-3.1L8.6-2.8L3.7 1.2L5.3 7.3L0 3.8L-5.3 7.3L-3.7 1.2L-8.6-2.8L-2.3-3.1Z'
+  // Bouyei, Tày, Giáy and Cao Lan have signs of their own, numbered downwards from -1; that of Cao Lan is half filled.
+  const DIAMOND = 'M0-9.5L2.6-2.6L9.5 0L2.6 2.6L0 9.5L-2.6 2.6L-9.5 0L-2.6-2.6Z'
+  const HALF = 'M0-9V3.8L-5.3 7.3L-3.7 1.2L-8.6-2.8L-2.3-3.1Z'
+  /** @type {Record<string, { north: boolean, name: string, group: string }>} */
+  const KIN = {
+    731: { north: true, name: 'sawndip.wangmo', group: 'sawndip.bouyeiArea' }, 689: { north: false, name: 'sawndip.caoBang', group: 'sawndip.tayArea' },
+    giay: { north: true, name: 'sawndip.laoCai', group: 'sawndip.giay' }, caoLan: { north: false, name: 'sawndip.tuyenQuang', group: 'sawndip.caoLan' },
+  }
+  /** @param {number} sign */
+  const shapeOf = sign => SIGNS[sign] ?? (sign === -3 ? DIAMOND : STAR)
   const APART = 18
   /** Where a label starts from its place, and which way it runs. @type {Record<'n' | 's' | 'e' | 'w', { dx: number, dy: number, anchor: 'start' | 'middle' | 'end' }>} */
   const BESIDE = { n: { dx: 0, dy: -29, anchor: 'middle' }, s: { dx: 0, dy: 24, anchor: 'middle' }, e: { dx: 13, dy: -3, anchor: 'start' }, w: { dx: -13, dy: -3, anchor: 'end' } }
@@ -46,10 +56,13 @@
     }
     if (sense.bouyei) byPlace.set('731', { signs: [-1], said: sense.bouyei.said })
     if (sense.caoBang) byPlace.set('689', { signs: [-2], said: sense.caoBang })
+    if (sense.giay) byPlace.set('giay', { signs: [-3], said: [sense.giay[0]] })
+    if (sense.caoLan) byPlace.set('caoLan', { signs: [-4], said: [sense.caoLan[0]] })
     return [...byPlace].map(([id, { signs, said }]) => {
-      const place = PLACES[id], area = AREAS[place?.area], north = area?.north ?? id === '731'
-      return { id, signs, said: said.join('/'), north, spot: project(...SPOTS[id].at), beside: BESIDE[SPOTS[id].side],
-        name: place?.[han] ?? t(north ? 'sawndip.wangmo' : 'sawndip.caoBang'), area: `${t(north ? 'sawndip.north' : 'sawndip.south')}·${area?.[han] ?? t(north ? 'sawndip.bouyeiArea' : 'sawndip.tayArea')}` }
+      const place = PLACES[id], area = AREAS[place?.area]
+      const [north, name, group] = place ? [area.north, place[han], area[han]] : [KIN[id].north, t(KIN[id].name), t(KIN[id].group)]
+      return { id, signs, said: said.join('/'), north, name, spot: project(...SPOTS[id].at), beside: BESIDE[SPOTS[id].side],
+        area: `${id === 'caoLan' ? t('sawndip.between') : t(north ? 'sawndip.north' : 'sawndip.south')}·${group}` }
     })
   })
   /** The characters that go with the initial of a line. @param {PlacedLine} line */
@@ -58,7 +71,7 @@
   const pieces = text => text.split(/(\d+′?)/).filter(Boolean)
 </script>
 
-{#snippet sign(/** @type {number} */ at)}<svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" class:south={at === -2} data-sign={at} d={SIGNS[at] ?? STAR} /></svg>{/snippet}
+{#snippet sign(/** @type {number} */ at)}<svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" class:south={at === -2 || at === -4} data-sign={at} d={shapeOf(at)} />{#if at === -4}<path class="mark" d={HALF} />{/if}</svg>{/snippet}
 
 <dialog class="wiki-dialog" bind:this={dialog} aria-labelledby="sawndip-map-title" {onclose} onclick={event => { if (event.target === dialog) dialog.close() }}>
   <header>
@@ -76,7 +89,8 @@
       {#each marks as { id, signs, said, spot, beside: { dx, dy, anchor }, name, area, north } (id)}{@const wide = (signs.length - 1) * APART * Math.sign(dx)}
         <g transform={`translate(${spot[0].toFixed(1)} ${spot[1].toFixed(1)})`}>
           <title>{area} {name} {said}</title>
-          {#each signs as at, i (at)}<path class="mark" class:south={!north} data-sign={at} d={SIGNS[at] ?? STAR} transform={`translate(${dx > 0 ? i * APART : dx < 0 ? (i - signs.length + 1) * APART : (i - (signs.length - 1) / 2) * APART} 0)`} />{/each}
+          {#each signs as at, i (at)}<path class="mark" class:south={!north} data-sign={at} d={shapeOf(at)} transform={`translate(${dx > 0 ? i * APART : dx < 0 ? (i - signs.length + 1) * APART : (i - (signs.length - 1) / 2) * APART} 0)`} />{/each}
+          {#if id === 'caoLan'}<path class="mark" d={HALF} />{/if}
           <text class="name" x={dx + wide} y={dy} text-anchor={anchor}>{name}</text>
           <text class="said" x={dx + wide} y={dy + 16} text-anchor={anchor} lang="und-fonipa">{#each pieces(said) as piece}{#if /^\d/.test(piece)}<tspan class="tone" dy="-5">{piece}</tspan><tspan dy="5">&#8203;</tspan>{:else}{piece}{/if}{/each}</text>
         </g>
@@ -89,10 +103,12 @@
     {/each}
     {#if sense.bouyei}<li>{@render sign(-1)}<b>{t('sawndip.bouyei')}</b><span class="chars">{@render characters(sense.bouyei.forms)}</span></li>{/if}
     {#if sense.caoBang}<li>{@render sign(-2)}<b>{t('sawndip.tay')}</b><span class="chars">{@render characters([...new Set(sense.tay?.flatMap(item => item.entries.map(([form]) => form)))])}</span></li>{/if}
+    {#if sense.giay}<li>{@render sign(-3)}<b>{t('sawndip.giay')}</b></li>{/if}
+    {#if sense.caoLan}<li>{@render sign(-4)}<b class="help" title={t('sawndip.caoLanHelp')}>{t('sawndip.caoLan')}</b></li>{/if}
   </ul>
   <p class="foot"><span class="branches"><svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" d={SIGNS[0]} /></svg>{t('sawndip.north')} <svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark south" d={SIGNS[0]} /></svg>{t('sawndip.south')}</span>
     <span class="help" title={t('sawndip.mapHelp')}>{t('sawndip.mapSeats')}</span>
-    <span><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span></p>
+    <span><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>){#if sense.giay || sense.caoLan}{' '}· <a href="http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf">Gregerson & Edmondson 1998</a>{/if}</span></p>
 </dialog>
 
 <style>

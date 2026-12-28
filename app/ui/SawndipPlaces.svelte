@@ -53,6 +53,11 @@
 {#snippet reading(/** @type {string} */ text)}<span class="reading" lang="und-fonipa">{#each pieces(text) as piece}{#if /^\d/.test(piece)}<sup>{piece}</sup>{:else}{piece}{/if}{/each}</span>{/snippet}
 {#snippet branch(/** @type {boolean} */ north, /** @type {string} */ name, /** @type {string | undefined} */ note)}<span class="branch" class:help={note} title={note}>{t(north ? 'sawndip.north' : 'sawndip.south')}·{name}</span>{' '}{/snippet}
 {#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{@render character(item ?? { form, sources: [] })}{/each}{/snippet}
+{#snippet abroad(/** @type {string} */ name, /** @type {string} */ area, /** @type {string} */ place, /** @type {[string, number]} */ [said, page])}
+  <tr role="row"><th scope="row" role="rowheader">{name}</th>
+    <td role="cell"><span class="area"><span class="branch">{area}</span>{' '}<span class="item help" title={`Gregerson & Edmondson 1998, p. ${page}`}>{place}&nbsp;{@render reading(said)}</span></span></td>
+    <td role="cell" class="none">—</td><td role="cell" class="none">—</td><td role="cell" class="none">—</td></tr>
+{/snippet}
 
 <table role="table">
   <thead role="rowgroup"><tr role="row">
@@ -67,7 +72,7 @@
     <tbody role="rowgroup">
       {#each sense.lines as line, at (line.at.join())}
         <tr role="row">
-          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.tay].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
+          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.giay, sense.tay, sense.caoLan].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
           <th scope="row" role="rowheader">{headOf(line)}</th>
           <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han], undefined)}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<span class="help" title={t('sawndip.disputedHelp')}>{PLACES[place][han]}</span>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
           <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
@@ -89,6 +94,7 @@
           <td role="cell" class="chars">{#each sense.bouyei.forms as form (form)}{@render character({ form, sources: [] })}{/each}</td>
         </tr>
       {/if}
+      {#if sense.giay}{@render abroad(t('sawndip.giay'), t('sawndip.north'), t('sawndip.laoCai'), sense.giay)}{/if}
       {#if sense.tay}
         <tr role="row">
           <th scope="row" role="rowheader">{t('sawndip.tay')}</th>
@@ -98,6 +104,7 @@
           <td role="cell" class="chars">{#each [...new Set(sense.tay.flatMap(item => item.entries.map(([form]) => form)))] as form (form)}{@render character({ form, sources: [] })}{/each}</td>
         </tr>
       {/if}
+      {#if sense.caoLan}{@render abroad(t('sawndip.caoLan'), t('sawndip.between'), t('sawndip.tuyenQuang'), sense.caoLan)}{/if}
     </tbody>
   {/each}
 </table>
