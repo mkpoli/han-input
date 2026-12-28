@@ -465,11 +465,11 @@ The form proposed is the article's judgement. For 㗪 the article cites 陳鱣 a
 | 㠱 U+3831 | 己, 其 | 裘錫圭, p. 131, as a possible case, shown as inferred. 《說文解字》 has 「从己其聲」. |
 | 耻 U+803B | 耳, 止 | 裘錫圭, p. 131. 《說文解字》 has 恥, 「从心耳聲」. |
 | 幹 U+5E79 | 倝, 干 | 裘錫圭, p. 131, as a popular form of 榦 |
-| 30 characters, from 嚳 to 㸨 | as listed in the file | 鄭樵 《六書略》, class 子母同聲 (「右三十七」), in 《通志》, Yuan print of the National Library of China, [images 54–55 of the scan](https://archive.org/details/nlc-892-cbm0135-366724) |
+| 31 characters, from 嚳 to 㸨 | as listed in the file | 鄭樵 《六書略》, class 子母同聲 (「右三十七」), in 《通志》, Yuan print of the National Library of China, [images 54–55 of the scan](https://archive.org/details/nlc-892-cbm0135-366724) |
 
-鄭樵 calls the part that gives the meaning 母 and the part that gives the sound 子; in this class both have the sound of the character. The print heads the class and lists the characters without naming the two parts of each, except for a few such as 𨽿 「从隶枲聲，枲亦音怠」 and 孳 「从子兹聲」. The two parts are therefore read from the structure of the character. Where the built analysis had a meaning part, it stays beside the two phonetics. The print writes 𢒥 and 㸨 with 斗 for 丩 (「斗音鳩」), and explains the left part of 𠄚 as the old form of 平.
+鄭樵 calls the part that gives the meaning 母 and the part that gives the sound 子; in this class both have the sound of the character. The print heads the class and lists the characters without naming the two parts of each, except for a few such as 𨽿 「从隶枲聲，枲亦音怠」, 𨻼 「从非，陛省聲」 and 孳 「从子兹聲」. The two parts are therefore read from the structure of the character. Where the built analysis had a meaning part, it stays beside the two phonetics. The print writes 𢒥 and 㸨 with 斗 for 丩 (「斗音鳩」), and explains the left part of 𠄚 as the old form of 平.
 
-啎 stands in the table above already. Six characters of the class are left out: 疑, for which the print names one phonetic (矢) among more than two parts; 肄 and the character glossed 「手足膚黑」, whose parts do not show two phonetics; the one glossed 「獸名，似彘」, whose right part is no phonetic known here; the one glossed 「張也」, whose right part is unclear in the print; and the one glossed 「牢也」, 「从非，陛省聲」, which has no code point.
+啎 stands in the table above already. Five characters of the class are left out: 疑, for which the print names one phonetic (矢) among more than two parts; 肄 and the character glossed 「手足膚黑」, whose parts do not show two phonetics; the one glossed 「獸名，似彘」, whose right part is no phonetic known here; and the one glossed 「張也」, whose right part is unclear in the print.
 
 The text of 《說文解字》 and of 段玉裁 is the one in [MCPDict](https://github.com/osfans/MCPDict) (release of 2026-11-04). A character with the same phonetic twice (友, 比, 兢) has one series and is not listed. Analyses found only in Wiktionary, such as 青 生+井 and 靜 青+爭, are left out until a second source confirms them.
 

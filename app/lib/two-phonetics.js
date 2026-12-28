@@ -38,6 +38,7 @@ export const twoPhonetics = [
   { char:'棽', reading:'shēn', ids:'⿱林今', phonetics:['林','今'], semantic:[], source:ZHENG },
   { char:'煢', reading:'qióng', ids:'⿱𤇾卂', phonetics:['𤇾','卂'], semantic:[], source:ZHENG },
   { char:'䨽', reading:'fěi', ids:'⿱非己', phonetics:['非','己'], semantic:[], source:ZHENG },
+  { char:'𨻼', reading:'bī', ids:'⿰阝𡌦', phonetics:['非','陛'], semantic:['非'], source:ZHENG },
   { char:'𣞣', reading:'', ids:'⿵橆亡', phonetics:['橆','亡'], semantic:[], source:ZHENG },
   { char:'釐', reading:'xī', ids:'⿸𠩺里', phonetics:['𠩺','里'], semantic:[], source:ZHENG },
   { char:'𢒥', reading:'', ids:'⿰翏丩', phonetics:['翏','丩'], semantic:[], source:ZHENG },
