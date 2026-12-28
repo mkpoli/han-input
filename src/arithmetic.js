@@ -48,8 +48,11 @@ export const ARITHMETIC_SIGNS = [
   },
 ]
 
-// `<` names the enclosing part and leaves the kind of enclosure open. A part missing here gives ⿴.
-const ENCLOSURE = new Map([['⿺', '辶⻌⻍⻎廴走'], ['⿸', '尸尾广疒厂户戶戸虍'], ['⿵', '門门冂'], ['⿷', '匚匸']]
+// `<` and `>` name the enclosing part and leave the kind of enclosure open. These parts take the kind they
+// have in ids-input's corpus; 両, which encloses nothing there, follows NGWU YOH (2026-12-28). Any other gives ⿺ on the left, as 尾 and 辶 do in the paper's other cases of
+// `<`, and ⿹ on the right, as 飞 does in its two cases of `>`.
+const ENCLOSURE = new Map([['⿸', '疒广厂尸户戶戸虍鹿麻辰'], ['⿵', '門门鬥冂几戊齊両兩两'], ['⿷', '匚匸'], ['⿴', '囗衣行'],
+  ['⿹', '勹气戈弋飞'], ['⿺', '辶⻌⻍⻎廴走尾風风鬼毛尢麥鼠']]
   .flatMap(([sign, parts]) => [...parts].map(part => /** @type {[string, string]} */ ([part, sign]))))
 
 // The paper says a vt part loses its left side "etc.", and equates 爲 vt with 乄. These are its four
@@ -240,6 +243,9 @@ function idsOf(operator, notation) {
 /** What is left of a shortened part, where the paper's rule and cases tell. @param {{ part: Node }} node */
 const shortened = ({ part }) => 'char' in part ? SHORTENED.get(part.char) : undefined
 
+/** @param {Node} node */
+const enclosureOf = node => 'char' in node ? ENCLOSURE.get(node.char) : undefined
+
 /** 行 opens into 彳 and 亍 around the part put inside it. @param {{ left: Node }} node */
 const opensAround = ({ left }) => 'char' in left && left.char === '行'
 
@@ -248,8 +254,8 @@ function toIds(node, notation) {
   if ('char' in node) return node.char
   if (node.op === 'short') return shortened(node) ?? `〾${toIds(node.part, notation)}`
   if (node.op === 'backslash') return opensAround(node) ? `⿲彳${toIds(node.right, notation)}亍` : `⿴${toIds(node.left, notation)}${toIds(node.right, notation)}`
-  if (node.op === 'less') return `${('char' in node.left && ENCLOSURE.get(node.left.char)) || '⿴'}${toIds(node.left, notation)}${toIds(node.right, notation)}`
-  if (node.op === 'greater') return `⿹${toIds(node.right, notation)}${toIds(node.left, notation)}`
+  if (node.op === 'less') return `${enclosureOf(node.left) ?? '⿺'}${toIds(node.left, notation)}${toIds(node.right, notation)}`
+  if (node.op === 'greater') return `${enclosureOf(node.right) ?? '⿹'}${toIds(node.right, notation)}${toIds(node.left, notation)}`
   if (node.op === 'replace') return `⿻㇯${toIds(node.left, notation)}${toIds(node.removed, notation)}${toIds(node.added, notation)}`
   return `${idsOf(node.op, notation)}${toIds(node.left, notation)}${toIds(node.right, notation)}`
 }
