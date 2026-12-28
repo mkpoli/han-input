@@ -25,6 +25,7 @@ export const PAGE_FILES = {
   dialects: () => import('../pages/Dialects.svelte'),
   hun: () => import('../pages/Hun.svelte'),
   etymons: () => import('../pages/Etymons.svelte'),
+  sawndip: () => import('../pages/Sawndip.svelte'),
   convert: () => import('../pages/Convert.svelte'),
   composition: () => import('../pages/Composition.svelte'),
   'bouyei-zhuang': () => import('../pages/BouyeiZhuang.svelte'),

@@ -137,6 +137,9 @@ The Han etymons are a committed snapshot, `data/etymons.json`. `bun scripts/impo
 `raw-wiktextract-data.jsonl.gz` into `cache/`, and `bun scripts/import_etymons.mjs` rebuilds the file from it, WOLD, MCPDict
 and `cache/unihan/Unihan_Variants.txt`.
 
+The meanings of the Sawndip dictionary are a committed snapshot too, `data/sawndip-words.json`. `bun scripts/import_sawndip_words.mjs --read <dir>`
+reads the English extract and the Chinese dump of Wiktionary into `cache/`, and `bun scripts/import_sawndip_words.mjs` rebuilds the file from it.
+
 The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only when a page needs them;
 CNS, CBETA, 中华书局宋 and Nom Na Tong also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
 imports the checksum-pinned MOE source, `bun scripts/import_pua_cns.mjs` the CNS bulk release's plane 15
