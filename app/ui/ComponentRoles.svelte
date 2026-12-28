@@ -8,6 +8,7 @@
   import { mergeRules } from '../lib/merge-rules.svelte.js'
   import { roleSearch } from '../lib/roles.js'
   import { CURATED, CURATED_DOCS } from '../lib/curated-roles.js'
+  import { TWO_PHONETICS } from '../lib/two-phonetics.js'
 
   /** @type {{composition: import('../lib/roles.js').Composition, char?:string, methods?:import('../lib/data.js').Method[], onmethod?:(event:MouseEvent, id:string)=>void}} */
   let { composition, char = '', methods = [], onmethod } = $props()
@@ -44,6 +45,8 @@
         <a href={ROLE_SOURCE.url} target="_blank" rel="noreferrer">Make Me a Hanzi</a>
       {:else if composition.evidence === WIKTIONARY_ROLES.id}
         <a href={char ? 'https://en.wiktionary.org/wiki/' + encodeURIComponent(char) : WIKTIONARY_ROLES.url} target="_blank" rel="noreferrer">Wiktionary</a>
+      {:else if composition.evidence === TWO_PHONETICS}
+        <span lang="zh-Hant">{composition.match}</span>
       {:else if composition.evidence === CURATED}
         <a href={CURATED_DOCS} target="_blank" rel="noreferrer">{t('roles.curated')}</a>
       {:else}
