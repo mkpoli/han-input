@@ -2667,6 +2667,7 @@
       "char": "玄",
       "tabooForm": "𢆰󠄁",
       "ids": "㇯𢆰丶",
+      "ivd": "Moji_Joho MJ056823",
       "witnessImg": "/taboo/huang-2024-xuan-both.webp",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
@@ -2684,7 +2685,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄作𢆰󠄁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄缺首末兩點）。字形收錄於 Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823。"
     },
     {
       "id": "qing-xuan-si",
