@@ -2,6 +2,7 @@
   // Every registered variation sequence of a Han character, by character, with its forms side by side.
   import Wiki from '../ui/Wiki.svelte'
   import VariationRow from '../ui/VariationRow.svelte'
+  import VariationText from '../ui/VariationText.svelte'
   import { findPart, loadChars, loadVariationIndex } from '../lib/data.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
@@ -50,6 +51,7 @@
   const single = $derived(asked.part || (asked.chars.length === 1 ? asked.chars[0] : ''))
 
   const all = $derived(index ? withOwn(index) : [])
+  const known = $derived(new Set(all.map(([char]) => char)))
   const own = $derived.by(() => {
     const font = index?.fonts.find(({ id }) => id === collection)
     return font ? new Set(font.chars) : null
@@ -110,6 +112,8 @@
       </details>
     {/if}
   </header>
+
+  {#if index}<VariationText {index} chars={known} />{/if}
 
   <div class="tools">
     <input class="ui-input search ui-script" type="search" data-primary lang="und-Hani" value={queryText(route.q)} placeholder={t('variation.search')} aria-label={t('variation.search')}
