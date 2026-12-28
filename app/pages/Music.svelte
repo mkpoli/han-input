@@ -3,6 +3,7 @@
   import jianziLetters from '../../data/music-jianzi.json' with { type: 'json' }
   import PitchTables from '../ui/PitchTables.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
+  import TuningTable from '../ui/TuningTable.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { open, route, setQuery } from '../lib/route.svelte.js'
   import {
@@ -197,6 +198,9 @@
   >
     {#if view === 'pitch'}
       <PitchTables entries={filtered} {drawings} langOf={signLang} />
+      {#if activeSystem === 'nanguan' && ['all', 'quanzhou'].includes(activeSubsystem) && !query}
+        <TuningTable entries={dataset.entries} sources={sourcesById} {drawings} />
+      {/if}
     {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div

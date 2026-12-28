@@ -16,6 +16,7 @@
   import { FAMILIES } from '../lib/families.js'
   import SourceCode from './SourceCode.svelte'
   import ComponentRoles from './ComponentRoles.svelte'
+  import EtymonLine from './EtymonLine.svelte'
   import { unicodeComposition } from '../lib/roles.js'
   import { twoPhoneticComposition } from '../lib/two-phonetics.js'
   import { curatedCardRoles } from '../lib/curated-roles.js'
@@ -27,6 +28,7 @@
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
   import { HUES } from '../lib/dialects.js'
+  import CharErrata from './CharErrata.svelte'
   import CharTables from './CharTables.svelte'
   import CardVariation from './CardVariation.svelte'
   import DialectRows from './DialectRows.svelte'
@@ -328,6 +330,7 @@
         </div>
       </div>
     </header>
+    {#if isHan(char)}<EtymonLine {char} onpick={follow} />{/if}
     {#if composition}<ComponentRoles {composition} {char} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
 
@@ -381,6 +384,7 @@
     {/if}
 
     <CharTables {char} />
+    <CharErrata {char} onfollow={follow} />
 
     {#if variants.length || idsVariants.length}
       <section class="family">

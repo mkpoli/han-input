@@ -1,0 +1,11 @@
+{
+  "sourceId": "lin-wu-2005",
+  "pitchSourceId": "wu-shizhong-nanyin",
+  "pitches": ["2̣", "3̣", "4̣", "♯4̣", "5̣", "6̣", "7̣", "1", "2", "3", "4", "♯4", "5", "6", "♭7", "7", "1̇", "2̇", "3̇", "5̇", "6̇", "7̇"],
+  "tunings": [
+    {"name":"四空管","key":"F","signs":["nq-gong-low",null,"nq-liu-low",null,"nq-shi","nq-xia",null,"nq-yi","nq-gong",null,"nq-liu",null,"nq-si","nq-yi1",null,null,"nq-yi-mid","nq-gong-hi","nq-liu-hi","nq-si-hi","nq-yi1-hi","nq-yi-hi"]},
+    {"name":"五六四𪜧管","key":"C","signs":["nq-gong-low","nq-liu-low",null,null,"nq-shi","nq-xia",null,"nq-yi","nq-gong","nq-liu",null,null,"nq-si","nq-yi1",null,null,"nq-yi-mid","nq-gong-hi","nq-liu-hi","nq-si-hi","nq-yi1-hi","nq-yi-hi"]},
+    {"name":"五空管","key":"G","signs":["nq-gong-low","nq-liu-low",null,null,"nq-shi","nq-xia",null,"nq-yi","nq-gong","nq-liu",null,null,"nq-si","nq-yi1",null,"nq-yi-mid",null,"nq-gong-hi","nq-liu-hi","nq-si-hi","nq-yi1-hi","nq-yi-hi"]},
+    {"name":"倍士管","key":"D","signs":["nq-gong-low","nq-liu-low",null,"nq-shi",null,"nq-xia","nq-yi",null,"nq-gong","nq-liu",null,"nq-si",null,"nq-yi1",null,"nq-yi-mid",null,"nq-gong-hi","nq-liu-hi","nq-si-hi","nq-yi1-hi","nq-yi-hi"]}
+  ]
+}

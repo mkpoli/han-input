@@ -150,6 +150,8 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 
 [/etymons](https://han.mkpo.li/etymons) lists the Han character (本字) that a source names as the origin of a word written in Chữ Nôm or Sawndip. [`scripts/import_etymons.mjs`](../scripts/import_etymons.mjs) builds [`data/etymons.json`](../data/etymons.json). Requested by NGWU YOH (Glyph Atlas chat, `#atlas`, 2026-12-25; [glyph-atlas#3431](https://github.com/mkpoli/glyph-atlas/issues/3431)).
 
+A character that writes one of these words also shows the 本字 on its card, with the word and links to the sources that give it.
+
 | | Rows | Words | Characters | Etymons |
 | --- | --- | --- | --- | --- |
 | Chữ Nôm | 528 | 509 | 1,228 | 475 |
@@ -431,6 +433,12 @@ The corresponding parts (リ for 𠂤) are an editorial inference. The page comp
 Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
 
 `scripts/build_abbreviation_glyphs.mjs` stores the finished list in `app/lib/abbreviation-rows.json` with the drawings of the first screen, and all drawings in `app/lib/abbreviation-glyphs.json`. The page shows the stored list at once. It then asks `/api/abbreviations/records`, where the worker keeps the category's present records from the compendium for five minutes, and aligns anew only the records that changed. Rerun the script now and then to keep that remainder small.
+
+## Differences between copies
+
+The card of a character shows where the copies of a dictionary disagree on it as a headword ([`app/lib/errata.js`](../app/lib/errata.js)). The rows for 《類篇》 follow 馮先思《臺北故宮藏明鈔本〈類篇〉考略》, 《文獻語言學》 12 (中華書局, 2021), [web text](https://mp.weixin.qq.com/s/-5iTFATfbPCh1nwEfEZgtg), which gives volume and leaf and says which headwords a later hand altered. It mentions 𤢌 and 𤡢 without a place; volume 十上, leaf 16 and the 反切 抽知切 were read on the scans. The web text shows rare characters as pictures, so each headword was read on the scans: the Shanghai Library manuscript (in the 中華再造善本 reproduction), the Ming manuscript of the National Palace Museum, Taipei (故善014139–014145), and the Tianjin Library copy of the 揚州詩局 print of 1706.
+
+The form proposed is the article's judgement. For 㗪 the article cites 陳鱣 and 蔣禮鴻, who also read 𠹦, and the second edition of 漢語大字典, which calls 㗪 a corruption. The article's summary lists the changes to 㗪 and 吡 among the reasonable ones; its discussion of the two entries rejects them, and the rows follow the discussion. 𧴐 is proposed as the form that fits the practice of 《類篇》; the article calls it the popular form (俗體) and 𧴁 the regular one. For 𣪿 and 𣪼 and for 𤢌 and 𤡢 the article names no form that the book should have, and none is proposed. The rows change no reading, variant or description elsewhere in the index.
 
 ## Characters with two phonetics
 

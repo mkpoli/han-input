@@ -14,6 +14,8 @@ import {
   filterMusicEntries,
   withJianziLetters,
 } from '../src/music.js'
+import { tuningTable } from '../src/music-tunings.js'
+import { placePitch } from '../src/music-pitch.js'
 
 const dataset = withJianziLetters(
   /** @type {import('../src/music.js').MusicDataset} */ (rawData),
@@ -83,10 +85,9 @@ describe('music notation dataset', () => {
   })
 
   test('records the 39 signs of 吳世忠 with the pitches of his staff', () => {
-    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' }).filter(e => e.sourceId === 'wu-shizhong-nanyin')
     expect(signs).toHaveLength(39)
     expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(39)
-    expect(signs.every(e => e.sourceId === 'wu-shizhong-nanyin')).toBe(true)
     /** @type {Map<string, string[]>} */
     const byPitch = new Map()
     for (const sign of signs) {
@@ -121,6 +122,40 @@ describe('music notation dataset', () => {
     // The reverse of Yang 2015, where 士 is the middle and 思 the low note; the table reads both 思.
     expect(signs.filter(e => e.reading === '思').map(e => e.char ?? e.ids)).toEqual(['士', '⿻日乚'])
     expect(signs.find(e => e.ids === '⿰亻⿻日乚')?.reading).toBe('極思')
+  })
+
+  test('holds the fifteen basic nanyin signs of L2/25-275 and the full forms of 思', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
+      .filter(e => [e.sourceId, ...(e.refs ?? [])].includes('chan-2025-nanyin'))
+    expect(signs.map(e => e.char ?? e.ids)).toEqual([
+      '⿱艹工', '𦬩', '士', '下', '乂',
+      '工', '六', '⿻日乚', '思', '一', '𪜧',
+      '仜', '𠆾', '偲', '⿰亻⿻日乚', '𫢅', '⿰彳乂',
+    ])
+  })
+
+  test('lines up the four tunings of nanguan by pitch', () => {
+    const table = tuningTable(dataset.entries)
+    const steps = table.pitches.map(pitch => {
+      const place = placePitch(pitch)?.places[0]
+      return place ? place.octave * 12 + place.step : NaN
+    })
+    expect(steps.every((step, i) => Number.isFinite(step) && (i === 0 || step > steps[i - 1]))).toBe(true)
+    const known = new Set(dataset.sources.map(s => s.id))
+    expect(known.has(table.sourceId) && known.has(table.pitchSourceId)).toBe(true)
+    // 工 and 一 stand still in every tuning; 六, 思 and 乂 with their octaves move.
+    /** @param {string} name */
+    const pitchesOf = name => table.tunings.map(({ signs }) => table.pitches[signs.findIndex(e => (e?.char ?? e?.ids) === name)])
+    expect(table.tunings.map(({ name, key, signs }) => [name, key, signs.length, signs.filter(Boolean).length])).toEqual([
+      ['四空管', 'F', 22, 15], ['五六四𪜧管', 'C', 22, 15], ['五空管', 'G', 22, 15], ['倍士管', 'D', 22, 15],
+    ])
+    expect(pitchesOf('工')).toEqual(['2', '2', '2', '2'])
+    expect(pitchesOf('一')).toEqual(['6', '6', '6', '6'])
+    expect(pitchesOf('六')).toEqual(['4', '3', '3', '3'])
+    expect(pitchesOf('⿻日乚')).toEqual(['5', '5', '5', '♯4'])
+    expect(pitchesOf('士')).toEqual(['5̣', '5̣', '5̣', '♯4̣'])
+    expect(pitchesOf('乂')).toEqual(['1', '1', '1', '7̣'])
+    expect(pitchesOf('𪜧')).toEqual(['1̇', '1̇', '7', '7'])
   })
 
   test('records attested five-tone signs and Tianwenge Qinpu Ext-J ligatures', () => {
