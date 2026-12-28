@@ -663,7 +663,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.filter(e => e.sourceId === 'dou-2013').every(e => /表3-1，《開成石經》|第四章第三節「敦煌文獻避諱字形舉隅」引/.test(e.citation))).toBe(true)
     expect(filterTabooEntries(DATA.entries, { query: '㇯玄丶' }).map(e => e.id)).toEqual(['song-xuan', 'qing-xuan'])
     expect(filterTabooEntries(DATA.entries, { query: '㇯民乀' }).map(e => e.id)).toEqual(['tang-min', 'tang-min-water', 'tang-min-nong'])
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'five-dynasties' }).filter(e => e.kind !== 'substitution').map(e => e.char)).toEqual(['察', '成', '城', '戊', '夫'])
     expect(filterTabooEntries(DATA.entries, { filter: 'witness' }).length).toBeGreaterThanOrEqual(70)
     expect(codePointHex('𢆰\u{E0101}')).toBe('U+221B0 U+E0101')
     const byForm = entriesByTabooForm(DATA.entries)
@@ -816,6 +816,11 @@ describe('taboo-character reference dataset and helpers', () => {
   test('gives the characters that replaced the names of the Tang emperors', () => {
     const forms = char => DATA.entries.filter(e => e.dynasty === 'tang' && e.char === char && e.kind === 'substitution').map(e => e.tabooForm).join('')
     expect(['虎', '淵', '世', '民', '治', '顯'].map(forms)).toEqual(['獸武彪龍', '泉深水海', '代葉太時君', '人戶庶臣萌', '理化奉閱', '明昭章峴榮'])
+  })
+
+  test('gives the characters that replaced the names of the Five Dynasties', () => {
+    const forms = char => DATA.entries.filter(e => e.dynasty === 'five-dynasties' && e.char === char && e.kind === 'substitution').map(e => e.tabooForm).join('')
+    expect(['昌', '城', '唐', '威'].map(forms)).toEqual(['興萊平南彰鄉', '興陽原平邑', '泌橫陶', '武彰成英屯義'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
