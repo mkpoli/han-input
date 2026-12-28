@@ -43,7 +43,7 @@
     return places.length <= 2 ? namesOf(places) : t('sawndip.placesWith', { sounds: line.at.map(soundOf).join(' ') })
   }
   /** The characters without a place close the group of a word with one meaning, and stand by themselves otherwise. @param {SawndipEntry} row */
-  const closes = row => row.senses?.length === 1 && unplaced(row).length > 0
+  const closes = row => row.senses?.length === 1 && (unplaced(row).length > 0 || !!row.wuming)
   const GREGERSON = 'Gregerson & Edmondson 1998'
 
   /** Phonetics with the same verdict stand together. @param {PlacedLine} line */
@@ -63,7 +63,7 @@
 {#snippet known(/** @type {string[]} */ list, /** @type {SawndipEntry} */ row)}{#each list as form (form)}{@render character(row.forms.find(item => item.form === form) ?? { form, sources: [] }, row)}{/each}{/snippet}
 {#snippet mappedCharacters(/** @type {string[]} */ list)}{#if mapped}{@render known(list, mapped.row)}{/if}{/snippet}
 {#snippet others(/** @type {SawndipEntry} */ row)}{@const ipa = ipaOf(row.word)}
-  <td role="cell" class:none={!ipa}>{#if ipa}<span class="branch">{t('sawndip.standard')}</span> <span class="reading" lang="za-fonipa">{ipa}</span>{:else}—{/if}</td>
+  <td role="cell" class:none={!ipa && !row.wuming}>{#if ipa}<span class="branch">{t('sawndip.standard')}</span> <span class="reading" lang="za-fonipa">{ipa}</span>{:else if !row.wuming}—{/if}{#each row.wuming ?? [] as item (item.sound)}<span class="area"><Tip note={t('sawndip.wumingNote', { tone: t(`sawndip.tone${item.tone}`), page: item.page })}><span class="branch">{t('sawndip.matou')}</span> {@render reading(`${item.sound}${item.tone}`)}</Tip>{' '}<span lang="zh-Hant">{item.zh}</span></span>{/each}</td>
   <td role="cell" class="none">—</td><td role="cell" class="none">—</td>
   <td role="cell" class="chars">{@render rest(row)}</td>
 {/snippet}
@@ -73,6 +73,7 @@
     <td role="cell" class="none">—</td><td role="cell" class="none">—</td><td role="cell" class="none">—</td></tr>
 {/snippet}
 
+<div class="space">
 <table role="table" aria-label={t('sawndip.title')}>
   <thead role="rowgroup"><tr role="row">
     <th scope="col" role="columnheader">{t('sawndip.word')}</th>
@@ -127,7 +128,7 @@
       {#if closes(row)}<tr role="row"><th scope="row" role="rowheader">{t('sawndip.others')}</th>{@render others(row)}</tr>{/if}
     </tbody>
   {/each}
-  {#if unplaced(row).length && !closes(row)}
+  {#if (unplaced(row).length || row.wuming) && !closes(row)}
     <tbody role="rowgroup"><tr role="row">
       <th class="word" scope="row" role="rowheader"><div class="plain">{@render meaning(row)} <span lang="za">{row.word}</span></div></th>
       <td role="cell" class="none">—</td>{@render others(row)}
@@ -135,10 +136,13 @@
   {/if}
   {/each}
 </table>
+</div>
 {#if mapped}<SawndipMap sense={mapped.sense} {headOf} characters={mappedCharacters} onclose={() => { mapped = null }} />{/if}
 
 <style>
+  .space{container-type:inline-size}
   table{border-collapse:collapse;inline-size:100%;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+  table:lang(ja){word-break:normal;overflow-wrap:anywhere}
   thead th:nth-child(1){inline-size:17%}
   thead th:nth-child(2){inline-size:8%}
   thead th:nth-child(3){inline-size:25%}
@@ -152,20 +156,22 @@
   .plain{display:flex;flex-wrap:wrap;gap:0 .4em}
   .plain :global(ol){order:1;flex-basis:100%}
   .more{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
-  .word :is(b,span[lang=za]),.reading{white-space:nowrap}
+  .reading{white-space:nowrap}
+  .word,.branch,thead th{word-break:normal;overflow-wrap:anywhere}
   tbody th:not(.word){min-inline-size:4.5em}
   sup{font-size:.7em;line-height:0}
-  .item{margin-inline-end:.75em}
+  .item{margin-inline-end:.75em;word-break:keep-all;overflow-wrap:break-word}
   .said{display:inline-block;margin-inline-end:.5em}
   .area,.verdict{display:block}
   .branch{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);margin-inline-end:.25em}
   .fit{color:light-dark(#1d7a46,#6fcf97)}
   .off{color:light-dark(#b0452c,#f0957c)}
   .chars{min-inline-size:7.5rem}
+  @container(max-width:720px){.chars{min-inline-size:5.5rem}}
   .chars :global(.glyph){display:inline-grid;padding:0;margin-inline-end:.3em;font-size:1.6rem;min-inline-size:0;min-block-size:0;vertical-align:middle}
   .chars :global(.drawn){display:grid;inline-size:1.6rem;block-size:1.6rem;font-size:inherit;margin:0;padding:0}
   .chars :global(.drawn svg){inline-size:1.6rem;block-size:1.6rem}
-  @media(max-width:900px){
+  @container(max-width:600px){
     table,tbody{display:block}
     thead,thead tr{display:block}
     thead th{display:block;padding-block:var(--ui-space-xs)}

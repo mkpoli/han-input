@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { createFileStore } from 'han-variants/node'
+import { topParts } from './ids_parts.mjs'
 import { CACHE, fetchOnce } from './lib.mjs'
 
 const IDS_DATA = join(import.meta.dirname, '..', 'node_modules', 'ids-input', 'data')
@@ -47,14 +48,28 @@ const zipped = name => JSON.parse(gunzipSync(readFileSync(join(IDS_DATA, name)))
 const glyphOf = radical => String.fromCodePoint(0x2EFF + radical).normalize('NFKC')
 const numberOf = new Map(Array.from({ length: 214 }, (_, i) => [glyphOf(i + 1), i + 1]))
 
-/** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
+/** Where a part stands, by the operator above it. A part inside another has no place of its own here. @type {Record<string, (string | null)[]>} */
+const PLACE_OF = {
+  '⿰': ['left', 'right'], '⿲': ['left', null, 'right'], '⿱': ['top', 'bottom'], '⿳': ['top', null, 'bottom'],
+  '⿺': ['bottom-left', null], '⿸': ['top-left', null], '⿹': ['top-right', null], '⿽': ['bottom-right', null],
+  '⿴': ['around', null], '⿵': ['around', null], '⿶': ['around', null], '⿷': ['around', null], '⿼': ['around', null],
+}
+const PLACES = ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'around']
+/** Below this many characters a shape has a place only when three quarters of them agree on it. */
+const FEW = 10
+/** @param {number} count characters in a place @param {number} total characters with the shape */
+const isUsual = (count, total) => total < FEW
+  ? count >= 3 && count >= total * 0.75
+  : (count >= 5 && count >= total * 0.03) || count >= total / 4
+
+/** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, places: string[], sources: string[], pairs: [string, string][], chars: string[] }} Form */
 /** @type {Map<number, Map<string, Form>>} */
 const table = new Map()
 /** @param {number} radical @param {string} key @param {string} char @param {string} source */
 function add(radical, key, char, source) {
   const forms = table.get(radical) ?? new Map()
   table.set(radical, forms)
-  const form = forms.get(key) ?? { char, sources: [], pairs: [], chars: [] }
+  const form = forms.get(key) ?? { char, places: [], sources: [], pairs: [], chars: [] }
   forms.set(key, form)
   if (!form.sources.includes(source)) form.sources.push(source)
   return form
@@ -62,10 +77,12 @@ function add(radical, key, char, source) {
 
 // The copy in ids-input gives each shape one parent, which loses 阝 under 阜 and 月 under 肉.
 for (const line of readFileSync(await fetchOnce(CJKVI), 'utf8').split(/\r?\n/)) {
-  const [parent, relation, char] = line.split(',')
+  const [parent, relation, char, place] = line.split(',')
   const radical = numberOf.get(parent)
   if (!radical || !char || !/^cjkvi\/radical-variant(-simplified)?$/.test(relation) || FILED_UNDER.has(char)) continue
   const form = add(radical, char.normalize('NFKC'), char.normalize('NFKC'), 'cjkvi')
+  // Stands unless the corpus shows a usual place.
+  if (PLACES.includes(place)) form.places = [place]
   if (relation.endsWith('-simplified') && !NOT_SIMPLIFIED.has(char)) form.simplified = true
 }
 
@@ -163,24 +180,28 @@ unihan('Unihan_IRGSources.txt', (char, field, value) => { if (field === 'kTotalS
 const levelOf = char => commonness.get(char) ?? RARE
 /** @param {string} a @param {string} b */
 const byUse = (a, b) => levelOf(a) - levelOf(b) || (strokes.get(a) ?? 0) - (strokes.get(b) ?? 0) || (a.codePointAt(0) ?? 0) - (b.codePointAt(0) ?? 0)
-const PARTS = new Map([...'⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽'].map(operator => [operator, 2]))
-PARTS.set('⿲', 3).set('⿳', 3).set('⿾', 1).set('⿿', 1).set('〾', 1)
-/** The parts of the first operator of a description, or none when it holds marks this does not read.
- * @param {string} description */
-function topParts(description) {
-  const glyphs = [...description]
-  let at = 0
-  const read = () => {
-    const from = at
-    for (let open = 1; open > 0; open--) {
-      if (at >= glyphs.length) return ''
-      open += PARTS.get(glyphs[at++]) ?? 0
+
+/** Characters by the radical they are filed under, a part and its place. @type {Map<string, Map<string | null, Set<string>>>} */
+const standing = new Map()
+for (const [description, written] of byText) {
+  const { operator, parts } = topParts(description)
+  parts.forEach((part, i) => {
+    const place = PLACE_OF[operator]?.[i] ?? null
+    for (const char of written) {
+      const key = `${radicalOf.get(char)} ${part}`
+      const places = standing.get(key) ?? new Map()
+      standing.set(key, places)
+      places.set(place, (places.get(place) ?? new Set()).add(char))
     }
-    return glyphs.slice(from, at).join('')
-  }
-  const count = PARTS.get(glyphs[at++]) ?? 0
-  const parts = Array.from({ length: count }, read)
-  return at === glyphs.length && !/[(.[]/u.test(description) ? parts : []
+  })
+}
+for (const [radical, forms] of table) for (const form of forms.values()) {
+  const places = standing.get(`${radical} ${form.char}`) ?? new Map()
+  const total = new Set([...places.values()].flatMap(chars => [...chars])).size
+  /** @param {string} place */
+  const count = place => places.get(place)?.size ?? 0
+  const usual = PLACES.filter(place => isUsual(count(place), total)).sort((a, b) => count(b) - count(a))
+  if (usual.length) form.places = usual
 }
 
 for (const [radical, forms] of table) {
@@ -189,13 +210,17 @@ for (const [radical, forms] of table) {
     /** @type {[string, string][]} */
     const pairs = []
     const chars = new Set()
+    /** Characters that hold the shape inside an enclosure: examples only where there are no plainer ones. */
+    const inside = new Set()
     for (const [description, written] of byText) {
       const at = description.split(form.char)
       // With the radical in the description twice, the pair would not tell which of the two changed.
       if (at.length !== 2 || description === form.char || at.some(part => part.includes(parent))) continue
       const inRadical = [...written].filter(char => radicalOf.get(char) === radical)
-      const parts = topParts(description)
-      if (parts[0] === form.char || parts.at(-1) === form.char) for (const char of inRadical) chars.add(char)
+      const { operator, parts } = topParts(description)
+      for (const i of new Set([0, parts.length - 1])) if (parts[i] === form.char) {
+        for (const char of inRadical) (PLACE_OF[operator]?.[i] === null ? inside : chars).add(char)
+      }
       for (const regular of byText.get(at.join(parent)) ?? []) {
         if (radicalOf.get(regular) !== radical) continue
         for (const char of inRadical) if (char !== regular && !shareText(regular, char) && await isVariant(regular, char)) pairs.push([regular, char])
@@ -205,7 +230,7 @@ for (const [radical, forms] of table) {
     form.pairs = pairs
       .sort((a, b) => levelOf(a[0]) + levelOf(a[1]) - levelOf(b[0]) - levelOf(b[1]) || byUse(a[1], b[1]))
       .filter(pair => !pair.some(char => seen.has(char)) && pair.every(char => seen.add(char)))
-    const singles = [...chars].filter(char => char !== parent && !forms.has(char) && !NO_EXAMPLE.has(char)).sort(byUse)
+    const singles = [...(chars.size ? chars : inside)].filter(char => char !== parent && !forms.has(char) && !NO_EXAMPLE.has(char)).sort(byUse)
     // Common characters first; rare ones only fill what is left.
     /** @param {string} char */
     const isCommon = char => levelOf(char) < RARE
