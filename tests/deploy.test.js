@@ -189,13 +189,21 @@ test('keeps the recently used data builds and the staging of running deploys', (
 test('the table of variation sequences is staged whole, or the deploy stops', () => {
   const root = mkdtempSync(join(tmpdir(), 'han-input-vs-'))
   const cache = join(root, 'cache'), data = join(root, 'data'), src = join(cache, 'variation-sequences')
+  const descriptions = join(root, 'variant-descriptions.tsv.gz')
+  writeFileSync(descriptions, 'new')
   try {
-    expect(copyVariationSequences(cache, data)).toContain('missing from cache')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('missing from cache')
     mkdirSync(join(src, 'f'), { recursive: true })
     writeFileSync(join(src, 'index.json.gz'), 'index')
-    expect(copyVariationSequences(cache, data)).toContain('has no blocks')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('has no blocks')
     writeFileSync(join(src, 'f', '8f.json.gz'), 'block')
-    expect(copyVariationSequences(cache, data)).toBe(null)
+    // No stamp, or the stamp of older descriptions: the table is out of date.
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('old').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
+    expect(existsSync(join(data, 'vs'))).toBe(false)
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('new').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toBe(null)
     expect(readFileSync(join(data, 'vs', 'index.json.gz'), 'utf8')).toBe('index')
     expect(readFileSync(join(data, 'vs', 'f', '8f.json.gz'), 'utf8')).toBe('block')
   } finally {

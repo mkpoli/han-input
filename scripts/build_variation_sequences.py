@@ -38,6 +38,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTCollection, TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
+DESCRIPTIONS = ROOT / "node_modules/ids-input/data/variant-descriptions.tsv.gz"
 IVD_EDITION = "2026-08-03"
 UCD = "18.0.0"
 SOURCES = {
@@ -195,7 +196,7 @@ def main() -> None:
 
     rows = registry(cache)
     descriptions = {}
-    with gzip.open(ROOT / "node_modules/ids-input/data/variant-descriptions.tsv.gz", "rt", encoding="utf-8") as file:
+    with gzip.open(DESCRIPTIONS, "rt", encoding="utf-8") as file:
         for line in file:
             if not line.startswith("#"):
                 text, description, how, _ = line.rstrip("\n").split("\t")
@@ -349,6 +350,8 @@ def main() -> None:
         # Character, how many sequences, how many forms, and the collections as bits.
         "chars": [[chr(base), len(held), sum(1 for *_, repeated in held if not repeated), sum({1 << bit for _, mask, _ in held for bit in range(16) if mask >> bit & 1})]
                   for base, held in index.items()]})
+    # scripts/deploy.mjs compares it with the installed ids-input and stops at a table built from other descriptions.
+    (out / "descriptions.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes()).hexdigest() + "\n")
     print(json.dumps(counts, indent=2))
     print(json.dumps(fonts))
     size = sum(path.stat().st_size for path in out.rglob("*.gz"))
