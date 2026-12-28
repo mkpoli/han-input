@@ -182,7 +182,9 @@
 {/snippet}
 
 {#snippet part(/** @type {string} */ text)}
-  {#if plain(text)}{@render char(text)}{:else}<span class="drawn" title={text}><RccGlyph ids={text} path={drawing(text)} size="sm" /></span>{/if}
+  <!-- The composer and its outlines weigh five megabytes, so a part without a stored drawing is written as its description. -->
+  {#if plain(text)}{@render char(text)}{:else if drawing(text) === ''}<span class="ui-script" lang="und-Hani">{text}</span>
+  {:else}<span class="drawn" title={text}><RccGlyph ids={text} path={drawing(text)} size="sm" /></span>{/if}
 {/snippet}
 
 {#snippet char(/** @type {string} */ text)}
