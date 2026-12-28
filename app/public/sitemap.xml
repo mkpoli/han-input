@@ -801,6 +801,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://han.mkpo.li/baiwen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/baiwen?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/baiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/baiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/baiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/baiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/baiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/baiwen"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.mkpo.li/convert</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/convert"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/convert?lang=ja"/>
