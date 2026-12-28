@@ -225,6 +225,7 @@
       {#if chosen.source.version}<span class="ui-count">{chosen.source.version}</span>{/if}
       <a href={chosen.source.url} target="_blank" rel="noopener noreferrer">{t('method.source')}: {chosen.source.name}</a>
       {#if chosen.source.dataUrl}<a href={chosen.source.dataUrl} target="_blank" rel="noopener noreferrer">{t('convert.data')}</a>{/if}
+      {#if chosen.source.compiler}<a href={chosen.source.compiler.url} title={chosen.source.compiler.version} target="_blank" rel="noopener noreferrer">{t('charset.compiler')}: {chosen.source.compiler.name}</a>{/if}
       {#if recordsFile && recordsFile !== chosen.source.dataUrl}<a href={recordsFile} target="_blank" rel="noopener noreferrer">{t('charset.records')}</a>{/if}
       {#if chosen.id !== RCC_CHARSET_ID && rccFilterCount > 0}
         <button class="rcc-overlap" type="button" aria-pressed={rccOnly} onclick={() => onRccOnlyChange?.(!rccOnly)}>{t('rcc.inRcc', { count: rccFilterCount.toLocaleString(i18n.locale) })}</button>

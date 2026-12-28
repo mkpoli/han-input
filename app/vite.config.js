@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
 import { deployGapScript } from './lib/deploy-gap.js'
@@ -44,10 +45,19 @@ const preloadPages = () => ({
   },
 })
 
+/** A digest of the set lists, codes and tables, for `lib/charset-url.js`. */
+const charsetsVersion = () => {
+  const digest = createHash('sha256')
+  const base = join(import.meta.dirname, 'public/charsets')
+  for (const file of globSync(['*.{json,txt,tsv}', 'tables/*'], { cwd: base }).sort()) digest.update(file).update(readFileSync(join(base, file)))
+  return JSON.stringify(digest.digest('hex').slice(0, 12))
+}
+
 // The Han Input site, a static build served at the root of its address.
 export default defineConfig({
   root: import.meta.dirname,
   base: '/',
+  define: { __CHARSETS_VERSION__: charsetsVersion() },
   plugins: [svelte(), preloadPages()],
   build: {
     outDir: '../dist',

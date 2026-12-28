@@ -129,6 +129,9 @@ describe('RCC dataset parsing and charset mapping', () => {
 
     const wsOverlap = mapCharsetRccOverlap(dataset, { setId: 'ws2024', members: [], records: [] })
     expect(wsOverlap.count).toBe(1)
+    // One level of a set: an entry that claims the set and matches none of the level's members stays out.
+    expect(mapCharsetRccOverlap(dataset, { setId: 'ws2024', members: ['字'], part: true }).count).toBe(0)
+    expect(mapCharsetRccOverlap(dataset, { setId: 'ws2024', members: ['噐'], part: true }).count).toBe(1)
   })
 
   test('builds RCC catalogue entry and orders R+XXXX codes numerically', () => {
