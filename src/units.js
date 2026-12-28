@@ -119,21 +119,18 @@ export function comparedRows(dataset, quantity) {
 }
 
 /**
- * The signs of the Japanese books with their kana, one row for each sign and unit. Books with the same kana share an entry.
+ * The signs of the Japanese books with their kana, one row for each sign, unit and printed reading, with the books that have it.
  * @param {UnitDataset} dataset @param {Quantity} quantity
  */
 export function kanaRows(dataset, quantity) {
   const books = dataset.proposers.filter(({ land, parts }) => land === 'jp' && parts.some(part => part.rows.some(row => row.cells.some(cell => cell.readings))))
-  /** @type {Map<string, { cell: UnitCell, kana: { reading: string, cell: UnitCell, books: Proposer[] }[] }>} */
+  /** @type {Map<string, { key: string, cell: UnitCell, books: Proposer[] }>} */
   const rows = new Map()
   for (const book of books) for (const cell of book.parts.flatMap(part => part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells))) {
-    const reading = cell.corrected ?? cell.readings?.[0]
-    if (!reading) continue
-    const key = `${signOf(cell)} ${cell.unit}`
-    const row = rows.get(key) ?? { cell, kana: [] }
-    const same = row.kana.find(entry => entry.reading === reading && !entry.cell.corrected === !cell.corrected && !entry.cell.blotted === !cell.blotted)
-    if (same) same.books.push(book)
-    else row.kana.push({ reading, cell, books: [book] })
+    if (!cell.readings) continue
+    const key = [signOf(cell), cell.unit, cell.readings[0], cell.blotted ? 'blotted' : ''].join(' ')
+    const row = rows.get(key) ?? { key, cell, books: [] }
+    row.books.push(book)
     rows.set(key, row)
   }
   const order = /** @type {readonly string[]} */ (COMPARED[/** @type {keyof typeof COMPARED} */ (quantity)] ?? [])

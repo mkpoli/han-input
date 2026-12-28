@@ -36,6 +36,8 @@
   const bracketed = (/** @type {string} */ text) => i18n.locale === 'en' || i18n.locale === 'ko' ? ` (${text})` : `（${text}）`
   const label = (/** @type {Label} */ text) => text[zh]
   const comma = $derived(zh === 'en' ? ', ' : '、')
+  const wide = $derived(i18n.locale.startsWith('zh') || i18n.locale === 'ja')
+  const colon = $derived(wide ? '：' : ': ')
   /** Labels in their order, each once. @param {Label[]} labels */
   const listed = labels => [...new Set(labels.map(label))].join(comma)
   /** @typedef {import('../../src/units.js').ListOfProposer} ListOfProposer */
@@ -208,12 +210,12 @@
             <table class="readings">
               <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th><th scope="col">{t('units.reading')}</th><th scope="col">{t('units.book')}</th></tr></thead>
               <tbody>
-                {#each rows as { cell, kana: found } (`${signOf(cell)} ${cell.unit}`)}
+                {#each rows as { key, cell, books: having } (key)}
                   <tr>
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
-                    <td>{#each found as { reading, cell: printed } (reading)}<div><span lang="ja">{reading}</span>{#if printed.corrected}<small>{t('units.misprint', { printed: printed.readings?.[0] ?? '' })}</small>{:else if printed.blotted}<small>{t('units.blotted')}</small>{/if}</div>{/each}</td>
-                    <td>{#each found as { reading, books: having } (reading)}<div lang={textLang}>{having.map(book => label(book.when)).join(comma)}</div>{/each}</td>
+                    <td><span lang="ja">{cell.corrected ?? cell.readings?.[0]}</span>{#if cell.corrected}<small class="below">{t('units.misprint')}{colon}<span lang="ja">{cell.readings?.[0]}</span></small>{/if}{#if cell.blotted}<small class="below">{t('units.blotted')}</small>{/if}</td>
+                    <td>{having.map(book => label(book.when)).join(wide ? '、' : ', ')}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -266,7 +268,7 @@
     <summary class="ui-label">{t('units.sources')} ({dataset.sources.length})</summary>
     <ul>
       {#each dataset.sources as item (item.id)}
-        <li>{#if item.modern}{t('units.modern')}{i18n.locale.startsWith('zh') || i18n.locale === 'ja' ? '：' : ': '}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
+        <li>{#if item.modern}{t('units.modern')}{colon}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
       {/each}
     </ul>
   </details>
@@ -335,10 +337,10 @@
   .readings :is(th, td):nth-child(2) { inline-size: 18%; }
   .readings .signs { flex-wrap: wrap; justify-content: start; }
   .readings td small { margin-inline-start: 8px; }
-  .readings td div small { display: block; margin: 0; }
+  .readings td .below { display: block; margin: 0; }
   .none { color: var(--ui-color-ink-muted); }
   .source { font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-color-ink-muted); }
-  .source a, thead a { color: var(--ui-color-accent); }
+  .source a { color: var(--ui-color-accent); }
   details ul { margin: 8px 0 0; padding-inline-start: 1.2em; font-size: var(--ui-text-sm); line-height: 1.6; }
 
   @media (max-width: 760px) {

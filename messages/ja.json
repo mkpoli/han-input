@@ -1358,7 +1358,7 @@
   "units.unsure": "出典で疑問とされる字です。",
   "units.unclear": "印刷が不鮮明なため、字形は暫定的な読み取りです。",
   "units.deduced": "値は表の規則から導いたものです。",
-  "units.misprint": "原書の誤植：{printed}",
+  "units.misprint": "原書の誤植",
   "units.reading": "読み",
   "units.book": "出典の年",
   "units.blotted": "仮名が一字つぶれています。",

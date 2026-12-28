@@ -78,11 +78,11 @@ describe('unit signs', () => {
   })
   test('the kana view joins the books that agree on a sign, in the order of size', () => {
     const { books, rows } = kanaRows(data, 'length')
-    const named = (/** @type {string} */ unit) => rows.find(({ cell }) => cell.unit === unit)?.kana.map(entry => [entry.reading, ...entry.books.map(({ id }) => id)])
+    const named = (/** @type {string} */ unit) => rows.filter(({ cell }) => cell.unit === unit).map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])
     expect(books.map(({ id }) => id)).toEqual(['takebayashi', 'kageyama'])
     expect(rows[0].cell.unit).toBe('km')
     expect(named('km')).toEqual([['キロメートル', 'takebayashi', 'kageyama']])
-    expect(named('hm')).toEqual([['ヘクトメートル', 'takebayashi']])
+    expect(named('hm')).toEqual([['ヘクメートル', 'takebayashi']])
   })
   test('misprinted kana are corrected and kept as printed', () => {
     const wrong = cellsOf(data).filter(cell => cell.corrected)

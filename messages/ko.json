@@ -1358,7 +1358,7 @@
   "units.unsure": "출전에서 의문으로 표시한 글자입니다.",
   "units.unclear": "인쇄가 흐려 자형을 잠정적으로 읽었습니다.",
   "units.deduced": "표의 규칙에 따라 추정한 값입니다.",
-  "units.misprint": "원서의 오식: {printed}",
+  "units.misprint": "원서의 오식",
   "units.reading": "읽기",
   "units.book": "출전 연도",
   "units.blotted": "가나 한 글자가 뭉개져 있습니다.",
