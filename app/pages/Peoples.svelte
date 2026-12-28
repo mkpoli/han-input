@@ -130,12 +130,13 @@
   thead small { display: block; line-height: 1.35; }
   td, tbody th { padding: 8px; border-block-start: 1px solid var(--ui-color-border); text-align: start; vertical-align: top; }
   td { border-inline-start: 1px solid var(--ui-color-border); }
-  .group { inline-size: 7rem; }
+  .group { inline-size: 10%; }
   .group-label { display: none; }
-  .old { inline-size: 23%; }
-  .person, .sound { inline-size: 14%; }
+  .old { inline-size: 22%; }
+  .guangxi { inline-size: 11%; }
+  .person, .sound { inline-size: 16%; }
   .self { inline-size: 11%; }
-  .readings { inline-size: 13%; }
+  .readings { inline-size: 14%; }
   tbody .group { font-weight: 400; }
   .group b { display: block; font-size: var(--ui-text-lg); }
   .open { font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); }

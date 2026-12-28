@@ -248,7 +248,7 @@
     },
     {
       "id": 25,
-      "now": {"names": [], "sources": [["profiles", "仡佬族"], ["profiles", "侗族"], ["profiles", "傣族"]]},
+      "now": {"names": [], "sources": [["profiles", "仡佬族、侗族、傣族"]]},
       "old": [{"text": "獠", "sources": [["zhigong", "卷7葉33a"], ["qingbai", "頁37"], ["table", "第51條頁24"]]}],
       "person": [{"text": "僚", "sources": [["table", "第51條頁24"]]}],
       "guangxi": [{"text": "𫹣", "sources": [["xu", "頁49"]]}],
@@ -313,7 +313,7 @@
     },
     {
       "id": 40,
-      "now": {"names": [], "sources": [["profiles", "仫佬族"], ["profiles", "侗族"]]},
+      "now": {"names": [], "sources": [["profiles", "仫佬族、侗族"]]},
       "old": [{"text": "狑", "sources": [["guangxi", "卷93葉2a"], ["zhigong", "卷4葉59a"], ["qingbai", "頁43"]]}, {"text": "犵狑", "sources": [["table", "第2條頁14"]]}],
       "person": [{"text": "仡令", "sources": [["table", "第2條頁14"]]}],
       "guangxi": [{"text": "彾", "sources": [["xu", "頁96"]]}],
