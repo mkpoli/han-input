@@ -191,7 +191,7 @@ others are under `wanted`, with the reason when something was found.
   《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯. The profiles are
   popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
   collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
-  was found. Six groups have no `now`, since no source was found.
+  was found. Seven groups have no `now`, since no source was found.
 - The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
   〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
   names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.
@@ -199,6 +199,10 @@ others are under `wanted`, with the reason when something was found.
   國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
 - The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
   copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- Four names were read on pictures at the IRG review pages, named by NGWU YOH on 2026-12-28: 玀𲮌 in the 雍正 print of 《廣西通志》
+  (WS2021 02371), 玀𲯅 in the 乾隆 《大理府志》 (02443), 𲭻狫 in three verse passages (02348) and 𱎺 for Muong in an article of 1965
+  (WS2017 00130). That 玀𲯅 and 玀𲮌 are 羅婺 is the comment of Huang Junliang at 02443. The page of 02348 lists four books without
+  saying which picture is from which, so the pictures are cited by number.
 - 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
 - Own names and readings are given only from a source. The readings are those of the table of 1940
   as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.

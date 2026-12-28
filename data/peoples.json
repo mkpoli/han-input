@@ -9,6 +9,12 @@
     {"id": "mansi", "short": "蠻司合誌", "label": "毛奇齡《蠻司合誌》，清，CADAL01025929"},
     {"id": "sichuan", "short": "四川通志", "label": "《四川通志》，清，四庫全書本", "url": "https://github.com/kanripo/KR2k0052"},
     {"id": "guangxi", "short": "廣西通志", "label": "《廣西通志》，清，四庫全書本", "url": "https://github.com/kanripo/KR2k0054"},
+    {
+      "id": "guangxiyz",
+      "short": "廣西通志（雍正）",
+      "label": "《廣西通志》，雍正刊本，中國國家圖書館藏；書影見IRG WS2021字02371意見2248",
+      "url": "http://read.nlc.cn/allSearch/searchDetail?searchType=all&showType=1&indexName=data_892&fid=412000000310"
+    },
     {"id": "guizhou", "short": "貴州通志", "label": "《貴州通志》，清，四庫全書本", "url": "https://github.com/kanripo/KR2k0056"},
     {"id": "yunnan", "short": "雲南通志", "label": "《雲南通志》，清，四庫全書本", "url": "https://github.com/kanripo/KR2k0055"},
     {
@@ -18,6 +24,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Harvard_drs_50918132_雲南通志_v.21卷二十三-二十四.pdf"
     },
     {"id": "zhigong", "short": "皇清職貢圖", "label": "《皇清職貢圖》，清，四庫全書本", "url": "https://github.com/kanripo/KR2k0149"},
+    {
+      "id": "dali",
+      "short": "大理府志（乾隆）",
+      "label": "《大理府志》，乾隆，《故宮珍本叢刊》第230冊影印；書影見IRG WS2021字02443意見6223",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=02443"
+    },
+    {
+      "id": "gkj536",
+      "short": "IRG證據GKJ-00536",
+      "label": "IRG WS2021字02348提交證據GKJ-00536，列《貴州通志》《東坪文鈔》《古梅谿館二集詩》《勉行堂詩集》，各圖屬何書未註明",
+      "url": "https://hc.jsecs.org/irg/ws2021/app/?id=02348"
+    },
     {"id": "cunyan", "short": "存研樓文集", "label": "《存研樓文集》，清；見IRG WS2021提交證據GKJ-00551"},
     {"id": "songling", "short": "國朝松陵詩徵", "label": "《國朝松陵詩徵》〈維西雜詩〉自註，清；見IRG WS2021提交證據GKJ-00551"},
     {"id": "tongxiang", "short": "桐鄉縣志", "label": "嘉慶《桐鄉縣志》；見IRG WS2021提交證據UK-20135"},
@@ -46,6 +64,12 @@
       "url": "https://zh.wikipedia.org/w/index.php?title=改正西南少數民族命名表&oldid=95697560"
     },
     {"id": "gani", "short": "嘎呐調1965", "label": "《僮族（⿰亻土佬人）嘎呐調》，雲南音樂舞蹈家協會，1965", "url": "https://rare.glyphatlas.org/zh-Hant/entry/8343"},
+    {
+      "id": "yuyan",
+      "short": "語言學資料1965",
+      "label": "〈关于越南民主共和国少数民族文字的创制和改进〉，《语言学资料》，1965年第5期；書影見IRG WS2017字00130提交證據UK-10967",
+      "url": "https://hc.jsecs.org/irg/ws2017/app/?id=00130"
+    },
     {"id": "luocheng", "short": "羅城縣調查", "label": "〈羅城縣⿰亻麽佬人情況調查〉，年份未詳；見珍字集覽R+05DD", "url": "https://rare.glyphatlas.org/zh-Hant/entry/1501"},
     {
       "id": "baise",
@@ -101,15 +125,14 @@
           "unsure": true
         }
       ],
-      "person": [{"text": "傈僳", "sources": [["table", "第44條頁22"]]}],
+      "person": [{"text": "傈僳", "sources": [["table", "第44條頁22"]], "sound": "ㄌㄧ˙ㄙㄨ˙"}],
       "sound": [
         {"text": "力些", "sources": [["yunnan", "卷24葉44b"]]},
         {"text": "栗粟", "sources": [["yunnan", "卷24葉44b"]]},
         {"text": "𲓂㱔", "sources": [["tongxiang", "卷7葉27"]]},
         {"text": "⿱此立㱔扒", "sources": [["yang", "頁66"]]},
         {"text": "黎蘇", "sources": [["yang", "頁66"]]}
-      ],
-      "readings": [{"text": "傈僳", "sound": "ㄌㄧ˙ㄙㄨ˙", "source": ["table", "第44條頁22"]}]
+      ]
     },
     {
       "id": 2,
@@ -119,8 +142,7 @@
         {"text": "玀黑", "sources": [["yunnan", "卷24葉43a"], ["table", "第38條頁21"]]},
         {"text": "猓𲮴", "sources": [["shanghai", "卷15葉31"]]}
       ],
-      "person": [{"text": "倮黑", "sources": [["table", "第38條頁21"]]}],
-      "readings": [{"text": "倮黑", "sound": "ㄌㄨㄛˇㄏㄜ˙", "source": ["table", "第38條頁21"]}]
+      "person": [{"text": "倮黑", "sources": [["table", "第38條頁21"]], "sound": "ㄌㄨㄛˇㄏㄜ˙"}]
     },
     {
       "id": 3,
@@ -134,30 +156,27 @@
         {"text": "𤢊𤣃", "sources": [["table", "第55條頁25"]]}
       ],
       "person": [
-        {"text": "倮儸", "sources": [["table", "第39條頁21"]]},
-        {"text": "佫⿰亻彔", "sources": [["table", "第31條頁20"]]},
-        {"text": "⿰亻路𠐔", "sources": [["table", "第55條頁25"]]}
+        {"text": "倮儸", "sources": [["table", "第39條頁21"]], "sound": "ㄌㄨㄛˇㄌㄨㄛˇ"},
+        {"text": "佫⿰亻彔", "sources": [["table", "第31條頁20"]], "sound": "ㄏㄜ˙ㄌㄨ˙"},
+        {"text": "⿰亻路𠐔", "sources": [["table", "第55條頁25"]], "sound": "ㄌㄨˋㄌㄨˇ"}
       ],
       "guangxi": [{"text": "⿰彳果⿰彳羅", "sources": [["xu", "頁49"]]}],
-      "self": [{"text": "六蘇", "sources": [["qumu", "頁3–4"]]}, {"text": "猓蓑", "sources": [["qumu", "頁61"]]}],
-      "readings": [
-        {"text": "倮儸", "sound": "ㄌㄨㄛˇㄌㄨㄛˇ", "source": ["table", "第39條頁21"]},
-        {"text": "佫⿰亻彔", "sound": "ㄏㄜ˙ㄌㄨ˙", "source": ["table", "第31條頁20"]},
-        {"text": "⿰亻路𠐔", "sound": "ㄌㄨˋㄌㄨˇ", "source": ["table", "第55條頁25"]}
-      ]
+      "self": [{"text": "六蘇", "sources": [["qumu", "頁3–4"]]}, {"text": "猓蓑", "sources": [["qumu", "頁61"]]}]
     },
     {
       "id": 4,
       "old": [{"text": "玀𤟯", "sources": [["table", "第60條頁26"]]}],
-      "person": [{"text": "儸緬", "sources": [["table", "第60條頁26"]]}],
-      "readings": [{"text": "儸緬", "sound": "ㄌㄨㄛˊㄇㄧㄢˇ", "source": ["table", "第60條頁26"]}]
+      "person": [{"text": "儸緬", "sources": [["table", "第60條頁26"]], "sound": "ㄌㄨㄛˊㄇㄧㄢˇ"}]
     },
     {
       "id": 5,
       "now": {"names": ["彝"], "sources": [["profiles", "彝族"]]},
-      "old": [{"text": "玀武", "sources": [["table", "第37條頁21"]]}],
-      "sound": [{"text": "羅婺", "sources": [["yunnan", "卷24葉39b"], ["zhigong", "卷7葉31a"], ["table", "第37條頁21"]]}],
-      "readings": [{"text": "羅婺", "sound": "ㄌㄨㄛˇㄨˋ", "source": ["table", "第37條頁21"]}]
+      "old": [
+        {"text": "玀武", "sources": [["table", "第37條頁21"]]},
+        {"text": "玀𲮌", "sources": [["guangxiyz", "卷92葉2"]]},
+        {"text": "玀𲯅", "sources": [["dali", "卷12葉7"]]}
+      ],
+      "sound": [{"text": "羅婺", "sources": [["yunnan", "卷24葉39b"], ["zhigong", "卷7葉31a"], ["table", "第37條頁21"]], "sound": "ㄌㄨㄛˇㄨˋ"}]
     },
     {
       "id": 6,
@@ -174,6 +193,10 @@
       ]
     },
     {"id": 7, "now": {"names": [], "sources": []}, "sound": [{"text": "烏滸", "sources": [["liu", "卷10葉6b"], ["guangxi", "卷64葉15a"]]}]},
+    {
+      "id": 8,
+      "person": [{"text": "𱎺", "sources": [["yuyan", "頁3"]], "note": {"zh": "原文作「Muong（𱎺）」，越南民族。", "en": "Printed as “Muong (𱎺)”, a people of Vietnam."}}]
+    },
     {"id": 10, "old": [{"text": "𤜱⿰犭若", "sources": [["yang", "頁65"]]}]},
     {
       "id": 11,
@@ -186,11 +209,10 @@
       "now": {"names": ["傣"], "sources": [["profiles", "傣族"]]},
       "old": [{"text": "𭸰夷", "sources": [["cen", "卷22葉41b"], ["table", "第58條頁26"]]}],
       "sound": [
-        {"text": "擺夷", "sources": [["yunnan", "卷24葉39b"], ["zhigong", "卷6葉76a"], ["table", "第58條頁26"]]},
+        {"text": "擺夷", "sources": [["yunnan", "卷24葉39b"], ["zhigong", "卷6葉76a"], ["table", "第58條頁26"]], "sound": "ㄅㄞˇㄧˊ"},
         {"text": "僰夷", "sources": [["yunnan", "卷24葉39b"], ["zhigong", "卷7葉15a"]]},
         {"text": "百夷", "sources": [["yunnan", "卷24葉39b"]]}
-      ],
-      "readings": [{"text": "擺夷", "sound": "ㄅㄞˇㄧˊ", "source": ["table", "第58條頁26"]}]
+      ]
     },
     {"id": 18, "old": [{"text": "猫𤢽", "sources": [["ming", "卷88葉9a"], ["huangyu", "卷8，影像頁61"], ["mansi", "卷2葉3a"]]}]},
     {
@@ -200,21 +222,16 @@
         {"text": "犵狫", "sources": [["zhigong", "卷8葉60a"], ["qingbai", "頁37"], ["table", "第3條頁14–15"]]},
         {"text": "犵獠", "sources": [["table", "第7條頁15"]]},
         {"text": "狤獠", "sources": [["table", "第28條頁19"]]},
-        {"text": "獦獠", "sources": [["table", "第54條頁25"]]}
+        {"text": "獦獠", "sources": [["table", "第54條頁25"]]},
+        {"text": "𲭻狫", "sources": [["gkj536", "圖2–4"]]}
       ],
       "person": [
-        {"text": "仡佬", "sources": [["table", "第3條頁14–15"]]},
-        {"text": "仡僚", "sources": [["table", "第7條頁15"]]},
-        {"text": "佶僚", "sources": [["table", "第28條頁19"]]},
-        {"text": "⿰亻葛僚", "sources": [["table", "第54條頁25"]]}
+        {"text": "仡佬", "sources": [["table", "第3條頁14–15"]], "sound": "ㄍㄜ˙ㄌㄠˇ"},
+        {"text": "仡僚", "sources": [["table", "第7條頁15"]], "sound": "ㄍㄜ˙ㄌㄧㄠˊ"},
+        {"text": "佶僚", "sources": [["table", "第28條頁19"]], "sound": "ㄐㄧˊㄌㄧㄠˊ"},
+        {"text": "⿰亻葛僚", "sources": [["table", "第54條頁25"]], "sound": "ㄍㄜ˙ㄌㄧㄠˊ"}
       ],
-      "sound": [{"text": "𡟍姥", "sources": [["qingbai", "頁44"]]}],
-      "readings": [
-        {"text": "仡佬", "sound": "ㄍㄜ˙ㄌㄠˇ", "source": ["table", "第3條頁14–15"]},
-        {"text": "仡僚", "sound": "ㄍㄜ˙ㄌㄧㄠˊ", "source": ["table", "第7條頁15"]},
-        {"text": "佶僚", "sound": "ㄐㄧˊㄌㄧㄠˊ", "source": ["table", "第28條頁19"]},
-        {"text": "⿰亻葛僚", "sound": "ㄍㄜ˙ㄌㄧㄠˊ", "source": ["table", "第54條頁25"]}
-      ]
+      "sound": [{"text": "𡟍姥", "sources": [["qingbai", "頁44"]]}]
     },
     {
       "id": 20,
@@ -223,14 +240,13 @@
         {"text": "狇狫", "sources": [["mansi", "卷2葉3b"], ["guizhou", "卷20葉12b"], ["table", "第11條頁16"]]},
         {"text": "木狫", "sources": [["zhigong", "卷8葉74a"]]}
       ],
-      "person": [{"text": "木佬", "sources": [["table", "第11條頁16"]]}, {"text": "⿰亻麽佬", "sources": [["luocheng", "細目"]]}],
-      "readings": [{"text": "木佬", "sound": "ㄇㄨ˙ㄌㄠˇ", "source": ["table", "第11條頁16"]}]
+      "person": [{"text": "木佬", "sources": [["table", "第11條頁16"]], "sound": "ㄇㄨ˙ㄌㄠˇ"}, {"text": "⿰亻麽佬", "sources": [["luocheng", "細目"]]}]
     },
     {
       "id": 22,
       "now": {"names": ["瑤"], "sources": [["profiles", "瑤族"]]},
       "old": [{"text": "獏猺", "sources": [["zhigong", "卷4葉23a"]]}, {"text": "猺", "sources": [["qingbai", "頁37"], ["table", "第46條頁23"]]}],
-      "person": [{"text": "莫傜", "sources": [["sui", "卷31葉29b"]]}, {"text": "傜", "sources": [["table", "第46條頁23"]]}],
+      "person": [{"text": "莫傜", "sources": [["sui", "卷31葉29b"]]}, {"text": "傜", "sources": [["table", "第46條頁23"]], "sound": "ㄧㄠˊ"}],
       "guangxi": [{"text": "徭", "sources": [["xu", "頁49"]]}],
       "sound": [
         {
@@ -238,8 +254,7 @@
           "sources": [["hailu", "卷4葉47a"]],
           "note": {"zh": "原書說名稱來自「免徭役」。", "en": "The source derives the name from exemption from corvée (徭役)."}
         }
-      ],
-      "readings": [{"text": "傜", "sound": "ㄧㄠˊ", "source": ["table", "第46條頁23"]}]
+      ]
     },
     {
       "id": 24,
@@ -250,23 +265,24 @@
       "id": 25,
       "now": {"names": [], "sources": [["profiles", "仡佬族、侗族、仫佬族、傣族"]]},
       "old": [{"text": "獠", "sources": [["zhigong", "卷7葉33a"], ["qingbai", "頁37"], ["table", "第51條頁24"]]}],
-      "person": [{"text": "僚", "sources": [["table", "第51條頁24"]]}],
-      "guangxi": [{"text": "𫹣", "sources": [["xu", "頁49"]]}],
-      "readings": [{"text": "僚", "sound": "ㄌㄧㄠˊ", "source": ["table", "第51條頁24"]}]
+      "person": [{"text": "僚", "sources": [["table", "第51條頁24"]], "sound": "ㄌㄧㄠˊ"}],
+      "guangxi": [{"text": "𫹣", "sources": [["xu", "頁49"]]}]
     },
     {
       "id": 27,
       "old": [{"text": "犵𤢎", "sources": [["guiyang", "卷88葉26"], ["table", "第8條頁15–16"]]}],
-      "person": [{"text": "仡儅", "sources": [["table", "第8條頁15–16"]]}],
-      "readings": [{"text": "仡儅", "sound": "ㄍㄜ˙ㄉㄤ", "source": ["table", "第8條頁15–16"]}]
+      "person": [{"text": "仡儅", "sources": [["table", "第8條頁15–16"]], "sound": "ㄍㄜ˙ㄉㄤ"}]
     },
     {
       "id": 33,
       "now": {"names": ["壯"], "sources": [["profiles", "壯族"]]},
       "old": [{"text": "獞", "sources": [["zhigong", "卷4葉21a"], ["table", "第50條頁24"]]}],
-      "person": [{"text": "僮", "sources": [["table", "第50條頁24"]]}, {"text": "⿰亻土佬", "sources": [["gani", "封面"]]}, {"text": "仩", "sources": [["baise", "題名"]]}],
-      "guangxi": [{"text": "徸", "sources": [["xu", "頁49"]]}],
-      "readings": [{"text": "僮", "sound": "ㄓㄨㄤˋ", "source": ["table", "第50條頁24"]}]
+      "person": [
+        {"text": "僮", "sources": [["table", "第50條頁24"]], "sound": "ㄓㄨㄤˋ"},
+        {"text": "⿰亻土佬", "sources": [["gani", "封面"]]},
+        {"text": "仩", "sources": [["baise", "題名"]]}
+      ],
+      "guangxi": [{"text": "徸", "sources": [["xu", "頁49"]]}]
     },
     {
       "id": 34,
@@ -278,25 +294,22 @@
       "id": 35,
       "now": {"names": ["布依"], "sources": [["buyi", "第7版"]]},
       "old": [{"text": "狆", "sources": [["zhigong", "卷8葉40a"], ["qingbai", "頁43"], ["table", "第13條頁16"]]}],
-      "person": [{"text": "仲", "sources": [["table", "第13條頁16"]]}],
-      "guangxi": [{"text": "⿰彳中", "sources": [["xu", "頁49"]]}],
-      "readings": [{"text": "仲", "sound": "ㄓㄨㄥˋ", "source": ["table", "第13條頁16"]}]
+      "person": [{"text": "仲", "sources": [["table", "第13條頁16"]], "sound": "ㄓㄨㄥˋ"}],
+      "guangxi": [{"text": "⿰彳中", "sources": [["xu", "頁49"]]}]
     },
     {
       "id": 36,
       "now": {"names": ["壯"], "sources": [["sinica", "壯族"]]},
       "old": [{"text": "狼", "sources": [["guangxi", "卷94葉4a"], ["zhigong", "卷4葉55a"], ["table", "第33條頁20"]]}],
-      "person": [{"text": "俍", "sources": [["table", "第33條頁20"]]}],
-      "guangxi": [{"text": "⿰彳良", "sources": [["xu", "頁49"]]}],
-      "readings": [{"text": "俍", "sound": "ㄌㄤˊ", "source": ["table", "第33條頁20"]}]
+      "person": [{"text": "俍", "sources": [["table", "第33條頁20"]], "sound": "ㄌㄤˊ"}],
+      "guangxi": [{"text": "⿰彳良", "sources": [["xu", "頁49"]]}]
     },
     {
       "id": 37,
       "now": {"names": ["壯"], "sources": [["sinica", "壯族"]]},
       "old": [{"text": "⿰犭少", "sources": [["table", "第32條頁20"]]}],
       "guangxi": [{"text": "⿰彳沙", "sources": [["xu", "頁49"]]}],
-      "sound": [{"text": "沙", "sources": [["zhigong", "卷7葉21a"], ["table", "第32條頁20"]]}],
-      "readings": [{"text": "沙", "sound": "ㄕㄚ", "source": ["table", "第32條頁20"]}]
+      "sound": [{"text": "沙", "sources": [["zhigong", "卷7葉21a"], ["table", "第32條頁20"]], "sound": "ㄕㄚ"}]
     },
     {
       "id": 38,
@@ -307,24 +320,21 @@
     {
       "id": 39,
       "old": [{"text": "𦍕", "sources": [["zhigong", "卷8葉76a"], ["table", "第26條頁19"]]}],
-      "person": [{"text": "偒", "sources": [["table", "第26條頁19"]]}],
-      "guangxi": [{"text": "徉", "sources": [["xu", "頁49"]]}],
-      "readings": [{"text": "偒", "sound": "ㄧㄤˊ", "source": ["table", "第26條頁19"]}]
+      "person": [{"text": "偒", "sources": [["table", "第26條頁19"]], "sound": "ㄧㄤˊ"}],
+      "guangxi": [{"text": "徉", "sources": [["xu", "頁49"]]}]
     },
     {
       "id": 40,
       "now": {"names": [], "sources": [["profiles", "仫佬族、侗族"]]},
       "old": [{"text": "狑", "sources": [["guangxi", "卷93葉2a"], ["zhigong", "卷4葉59a"], ["qingbai", "頁43"]]}, {"text": "犵狑", "sources": [["table", "第2條頁14"]]}],
-      "person": [{"text": "仡令", "sources": [["table", "第2條頁14"]]}],
-      "guangxi": [{"text": "彾", "sources": [["xu", "頁96"]]}],
-      "readings": [{"text": "仡令", "sound": "ㄍㄜ˙ㄌㄧㄥˊ", "source": ["table", "第2條頁14"]}]
+      "person": [{"text": "仡令", "sources": [["table", "第2條頁14"]], "sound": "ㄍㄜ˙ㄌㄧㄥˊ"}],
+      "guangxi": [{"text": "彾", "sources": [["xu", "頁96"]]}]
     },
     {
       "id": 41,
       "old": [{"text": "𤝣", "sources": [["qingbai", "頁43"], ["table", "第15條頁17"]]}],
-      "person": [{"text": "⿰亻冰", "sources": [["table", "第15條頁17"]]}],
-      "guangxi": [{"text": "⿰彳氷", "sources": [["xu", "頁96"]]}],
-      "readings": [{"text": "⿰亻冰", "sound": "ㄅㄧㄥ", "source": ["table", "第15條頁17"]}]
+      "person": [{"text": "⿰亻冰", "sources": [["table", "第15條頁17"]], "sound": "ㄅㄧㄥ"}],
+      "guangxi": [{"text": "⿰彳氷", "sources": [["xu", "頁96"]]}]
     }
   ],
   "wanted": [
@@ -341,7 +351,6 @@
     {"group": 15, "column": "old", "text": "𤠑蠻"},
     {"group": 16, "column": "old", "text": "猛𤞦"},
     {"group": 17, "column": "old", "text": "蠻猉"},
-    {"group": 19, "column": "old", "text": "𲭻狫"},
     {"group": 20, "column": "old", "text": "𤝕狫"},
     {"group": 22, "column": "old", "text": "狇猺"},
     {"group": 23, "column": "old", "text": "喇𤠓"},
@@ -358,7 +367,6 @@
     {"group": 29, "column": "old", "text": "𲭵玀"},
     {"group": 31, "column": "old", "text": "普𤣃"},
     {"group": 5, "column": "person", "text": "佬倵"},
-    {"group": 8, "column": "person", "text": "𱎺"},
     {"group": 8, "column": "person", "text": "𠉋"},
     {"group": 14, "column": "person", "text": "𠐌夷"},
     {"group": 20, "column": "person", "text": "㑄佬"},
@@ -372,8 +380,6 @@
     {"group": 32, "column": "person", "text": "俐侎"},
     {"group": 34, "column": "person", "text": "侗"},
     {"group": 40, "column": "person", "text": "伶"},
-    {"group": 5, "column": "old", "text": "玀𲮌", "why": "cited"},
-    {"group": 5, "column": "old", "text": "玀𲯅", "why": "cited"},
     {"group": 7, "column": "old", "text": "烏𤡈", "why": "gap"},
     {"group": 6, "column": "old", "text": "𲯇⿰犭㱔", "why": "part"},
     {"group": 13, "column": "old", "text": "⿰每夷𫯲", "why": "part"},

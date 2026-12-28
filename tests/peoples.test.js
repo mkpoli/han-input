@@ -9,7 +9,7 @@ const sources = new Set(data.sources.map(({ id }) => id))
 describe('written names of peoples', () => {
   test('every name and reading has a listed source and a place in it', () => {
     for (const group of data.groups) {
-      const cited = [...namesOf(group).flatMap(name => { expect(name.sources.length, name.text).toBeGreaterThan(0); return name.sources }), ...(group.readings ?? []).map(({ source }) => source), ...(group.now?.sources ?? [])]
+      const cited = [...namesOf(group).flatMap(name => { expect(name.sources.length, name.text).toBeGreaterThan(0); return name.sources }), ...(group.now?.sources ?? [])]
       for (const [id, at] of cited) {
         expect(sources.has(id), id).toBe(true)
         expect(at, `${group.id} ${id}`).toBeTruthy()
@@ -35,8 +35,10 @@ describe('written names of peoples', () => {
     for (const text of all('sound')) expect(text).not.toMatch(/⿰[犭亻彳]/u)
     for (const text of all('person')) expect(text).not.toMatch(/犭/u)
   })
-  test('a reading belongs to a name of its group', () => {
-    for (const group of data.groups) for (const { text } of group.readings ?? []) expect(namesOf(group).some(name => name.text === text), text).toBe(true)
+  test('a reading stands with a name of the table of 1940', () => {
+    const read = data.groups.flatMap(namesOf).filter(({ sound }) => sound)
+    expect(read.length).toBeGreaterThan(0)
+    for (const { text, sources } of read) expect(sources.some(([id]) => id === 'table'), text).toBe(true)
   })
   test('splits a name into its characters', () => {
     expect(signsOf('⿰亻路𠐔')).toEqual(['⿰亻路', '𠐔'])
