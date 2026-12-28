@@ -1,10 +1,10 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   // Old descriptions of how a character is written: Taiwan's 漢字構形資料庫 symbols and the
-  // arithmetic signs used by the Korean History Database and CBETA. Each converts to IDS.
+  // arithmetic signs used by the Korean History Database, CBETA and Nguyễn Quang Hồng. Each converts to IDS.
   import { tick } from 'svelte'
   import { LEGACY_SYMBOLS, convertLegacy, repeatExample } from '../../src/legacy.js'
-  import { convertArithmetic } from '../../src/arithmetic.js'
+  import { NOTATIONS, convertArithmetic } from '../../src/arithmetic.js'
   import { copy } from '../lib/clip.svelte.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { isIdsSequence, matchRccByIds, rccSearchUrl } from '../lib/rcc.js'
@@ -14,7 +14,7 @@
   const params = new URLSearchParams(location.search)
   let input = $state(params.get('q') ?? '')
   let arithmeticInput = $state('')
-  let notation = $state(/** @type {'korean' | 'general'} */ ('korean'))
+  let notation = $state(/** @type {import('../../src/arithmetic.js').Notation} */ ('korean'))
   const result = $derived(convertLegacy(input))
   const arithmetic = $derived(convertArithmetic(arithmeticInput, notation))
   const legacyIds = $derived.by(() => {
@@ -95,10 +95,13 @@
   const PALETTES = {
     korean: ['+', '-', '/', '*', '(', ')', '▼'],
     general: ['*', '/', '@', '-', '+', '?', '(', ')'],
+    vietnamese: ['+', '/', '\\', '<', '>', 'vt', '(', ')'],
   }
 
+  const EXAMPLES = { korean: '石+(毁-殳)', general: '間-日+月', vietnamese: '行\\市' }
+
   function arithmeticExample() {
-    arithmeticInput = notation === 'korean' ? '石+(毁-殳)' : '間-日+月'
+    arithmeticInput = EXAMPLES[notation]
   }
 
   function searchArithmetic() {
@@ -201,8 +204,9 @@
     <p class="ui-hint">{t('composition.arithmetic.intro')}</p>
 
     <div class="notation" role="group" aria-label={t('composition.arithmetic.notation')}>
-      <button class="ui-button" data-size="sm" type="button" aria-pressed={notation === 'korean'} onclick={() => { notation = 'korean' }}>{t('composition.arithmetic.notation.korean')}</button>
-      <button class="ui-button" data-size="sm" type="button" aria-pressed={notation === 'general'} onclick={() => { notation = 'general' }}>{t('composition.arithmetic.notation.general')}</button>
+      {#each NOTATIONS as id (id)}
+        <button class="ui-button" data-size="sm" type="button" aria-pressed={notation === id} onclick={() => { notation = id }}>{t(`composition.arithmetic.notation.${id}`)}</button>
+      {/each}
     </div>
 
     <div class="arithmetic-palette" role="group" aria-label={t('composition.arithmetic.palette')}>
@@ -279,6 +283,13 @@
               <tr><td class="ui-mono">*</td><td>{t('composition.arithmetic.relation.combine')}</td><td class="ui-mono">(臼*米)/皿</td><td class="ui-mono">⿻</td></tr>
               <tr><td class="ui-mono">()</td><td>{t('composition.arithmetic.relation.group')}</td><td class="ui-mono">穴/(爿+未)</td><td class="ui-mono">—</td></tr>
               <tr><td class="ui-mono">▼</td><td>{t('composition.arithmetic.relation.marker')}</td><td class="ui-mono">{"▼{日/央}"}</td><td class="ui-mono">⿱日央</td></tr>
+            {:else if notation === 'vietnamese'}
+              <tr><td class="ui-mono">+</td><td>{t('composition.arithmetic.relation.horizontal')}</td><td class="ui-mono">食+乆</td><td class="ui-mono">⿰</td></tr>
+              <tr><td class="ui-mono">/</td><td>{t('composition.arithmetic.relation.vertical')}</td><td class="ui-mono">上/艮</td><td class="ui-mono">⿱</td></tr>
+              <tr><td class="ui-mono">\</td><td>{t('composition.arithmetic.relation.inside')}</td><td class="ui-mono">行\市</td><td class="ui-mono">⿲彳市亍</td></tr>
+              <tr><td class="ui-mono">&lt;</td><td>{t('composition.arithmetic.relation.leftEncloses')}</td><td class="ui-mono">辶&lt;月</td><td class="ui-mono">⿺</td></tr>
+              <tr><td class="ui-mono">&gt;</td><td>{t('composition.arithmetic.relation.rightEncloses')}</td><td class="ui-mono">血&gt;飞</td><td class="ui-mono">⿹</td></tr>
+              <tr><td class="ui-mono">vt</td><td>{t('composition.arithmetic.relation.shortened')}</td><td class="ui-mono">米+钱vt</td><td class="ui-mono">⿰米戋</td></tr>
             {:else}
               <tr><td class="ui-mono">*</td><td>{t('composition.arithmetic.relation.horizontal')}</td><td class="ui-mono">日*月</td><td class="ui-mono">⿰</td></tr>
               <tr><td class="ui-mono">/</td><td>{t('composition.arithmetic.relation.vertical')}</td><td class="ui-mono">立/日</td><td class="ui-mono">⿱</td></tr>
@@ -299,7 +310,7 @@
   <footer class="ui-section attribution">
     <p><a href="https://cdp.sinica.edu.tw/cdphanzi/" target="_blank" rel="noopener noreferrer">{t('composition.source.database')}</a> · <a href="https://cdp.sinica.edu.tw/service/documents/T960419.pdf" target="_blank" rel="noopener noreferrer">{t('composition.source.paper')}</a></p>
     <p>{t('composition.source.citation')}</p>
-    <p><a href="https://db.history.go.kr/resources/unicode/help/help07.jsp" target="_blank" rel="noopener noreferrer">{t('composition.arithmetic.source.korean')}</a> · <a href="https://cbetaonline.dila.edu.tw/doc/en/02-04_create_word.php" target="_blank" rel="noopener noreferrer">{t('composition.arithmetic.source.general')}</a></p>
+    <p><a href="https://db.history.go.kr/resources/unicode/help/help07.jsp" target="_blank" rel="noopener noreferrer">{t('composition.arithmetic.source.korean')}</a> · <a href="https://cbetaonline.dila.edu.tw/doc/en/02-04_create_word.php" target="_blank" rel="noopener noreferrer">{t('composition.arithmetic.source.general')}</a> · <a href="https://storage-vnportal.vnpt.vn/vass/hannom/images_upload/pdf_1410.pdf" target="_blank" rel="noopener noreferrer">{t('composition.arithmetic.source.vietnamese')}</a></p>
     <p>{t('composition.arithmetic.citation')}</p>
   </footer>
 </div>

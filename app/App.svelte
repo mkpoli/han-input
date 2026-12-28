@@ -1,7 +1,7 @@
 <script>
   // The frame: a dark rail of pages down the side, the finder in the middle, the card of the open
   // character on the right (a sheet on a phone), and the text being written docked along the bottom.
-  import { onMount, tick } from 'svelte'
+  import { onMount, tick, untrack } from 'svelte'
   import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
   import { pageRoom, cardRoom, inDialectSet } from './lib/wiki.svelte.js'
@@ -14,35 +14,14 @@
   import Writing from './ui/Writing.svelte'
   import SettingsRows from './ui/SettingsRows.svelte'
   import Card from './ui/Card.svelte'
-  import ProposalCard from './ui/ProposalCard.svelte'
   import SiteSelect from './ui/SiteSelect.svelte'
-  import Find from './pages/Find.svelte'
-  import Methods from './pages/Methods.svelte'
-  import Method from './pages/Method.svelte'
-  import Readings from './pages/Readings.svelte'
+  import { loadPage, pageComponent } from './lib/pages.svelte.js'
   import { isBouyeiFormsQuery } from './lib/bouyei-forms.js'
-  import BouyeiForms from './pages/BouyeiForms.svelte'
-  import Series from './pages/Series.svelte'
-  import Phonetics from './pages/Phonetics.svelte'
-  import Abbreviations from './pages/Abbreviations.svelte'
-  import Rhymes from './pages/Rhymes.svelte'
-  import Dictionaries from './pages/Dictionaries.svelte'
-  import Traditions from './pages/Traditions.svelte'
-  import TraditionNotes from './ui/TraditionNotes.svelte'
   import { traditionView } from './lib/traditions.js'
-  import SealTable from './pages/SealTable.svelte'
-  import Taboo from './pages/Taboo.svelte'
-  import Music from './pages/Music.svelte'
-  import Radicals from './pages/Radicals.svelte'
-  import Dialects from './pages/Dialects.svelte'
-  import Hun from './pages/Hun.svelte'
-  import Etymons from './pages/Etymons.svelte'
-  import DialectCard from './ui/DialectCard.svelte'
-  import About from './pages/About.svelte'
-  import Convert from './pages/Convert.svelte'
-  import NotFound from './pages/NotFound.svelte'
-  import Composition from './pages/Composition.svelte'
-  import BouyeiZhuang from './pages/BouyeiZhuang.svelte'
+
+  const traditionNotes = () => import('./ui/TraditionNotes.svelte')
+  const dialectCard = () => import('./ui/DialectCard.svelte')
+  const proposalCard = () => import('./ui/ProposalCard.svelte')
 
   $effect(() => route.page === 'notfound' ? undefined : pageRoom().connect())
   $effect(() => cardRoom()?.connect())
@@ -146,6 +125,9 @@
   }
 
   const showBouyeiForms = $derived(route.page === 'series' && isBouyeiFormsQuery(route.q))
+  const pageName = $derived(showBouyeiForms ? 'bouyei-forms' : route.page)
+  const Page = $derived(pageComponent(pageName))
+  $effect(() => { const name = pageName; untrack(() => void loadPage(name)) })
   $effect(() => {
     void route.method
     const { title, description } = showBouyeiForms
@@ -159,6 +141,10 @@
   })
   const OWNER = /** @type {Record<string, string>} */ ({ m: 'methods', v: 'readings' })
   const notesInCard = $derived(route.page === 'traditions' && ['genealogy', 'proposals', 'list'].includes(traditionView(route.q).view) && !mobile && !route.c && !ui.record)
+  /** What stands in the card's place on some pages, each a script file of its own. @type {(() => Promise<{ default: import('svelte').Component<any> }>) | null} */
+  const sidePanel = $derived(notesInCard ? traditionNotes
+    : (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c ? dialectCard
+    : ui.record && !route.c ? proposalCard : null)
   const current = $derived(OWNER[route.page] ?? route.page)
 
   /** @param {MouseEvent} event @param {string} page */
@@ -189,7 +175,7 @@
     </div>
     <div class="pages">
       {#each NAV as entry (entry.path)}
-        <a href="/{entry.path}" class:on={current === entry.path} aria-current={current === entry.path ? 'page' : undefined} onclick={event => nav(event, entry.path)}>{t(entry.label)}</a>
+        <a href="/{entry.path}" class:on={current === entry.path} aria-current={current === entry.path ? 'page' : undefined} onpointerenter={() => loadPage(entry.path)} onfocus={() => loadPage(entry.path)} onclick={event => nav(event, entry.path)}>{t(entry.label)}</a>
       {/each}
     </div>
     <div class="settings">
@@ -201,29 +187,12 @@
   </nav>
 
   <main class="finder" {@attach installScroll}>
-    {#if route.page === ''}<Find />
-    {:else if route.page === 'methods'}<Methods />
-    {:else if route.page === 'm' || route.page === 'v'}{#key route.page + route.method}<Method />{/key}
-    {:else if route.page === 'readings'}<Readings />
-    {:else if showBouyeiForms}<BouyeiForms />
-    {:else if route.page === 'series'}<Series />
-    {:else if route.page === 'phonetics'}<Phonetics />
-    {:else if route.page === 'abbreviations'}<Abbreviations />
-    {:else if route.page === 'rhymes'}<Rhymes />
-    {:else if route.page === 'dictionaries'}<Dictionaries />
-    {:else if route.page === 'traditions'}<Traditions {notesInCard} />
-    {:else if route.page === 'seal'}<SealTable />
-    {:else if route.page === 'taboo'}<Taboo />
-    {:else if route.page === 'music'}<Music />
-    {:else if route.page === 'radicals'}<Radicals />
-    {:else if route.page === 'dialects'}<Dialects />
-    {:else if route.page === 'hun'}<Hun />
-    {:else if route.page === 'etymons'}<Etymons />
-    {:else if route.page === 'convert'}<Convert />
-    {:else if route.page === 'notfound'}<NotFound />
-    {:else if route.page === 'composition'}<Composition />
-    {:else if route.page === 'bouyei-zhuang'}<BouyeiZhuang />
-    {:else}<About />{/if}
+    {#if Page}{#key pageName + route.method}<Page {notesInCard} />{/key}
+    {:else if Page === null}
+      <div role="status" class="ui-hint">{t('charset.error')}
+        <button type="button" class="ui-button" data-size="sm" onclick={() => location.reload()}>{t('charset.retry')}</button>
+      </div>
+    {:else}<p class="ui-hint" role="status">{t('charset.loading')}</p>{/if}
     {#if route.page !== 'notfound'}
       <footer class="foot ui-hint">
         <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a> ·
@@ -239,7 +208,11 @@
         <div class="sheet-status ui-hint ui-glyph-text" class:show={ui.sheet && !!toast.message} bind:clientHeight={sheetStatusHeight} role="status" aria-live="polite">{#if ui.sheet}{#key toast.id}{toast.message}{/key}{/if}</div>
       </div>
     {/if}
-    {#if notesInCard}<TraditionNotes inCard />{:else if (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c}<DialectCard />{:else if ui.record && !route.c}<ProposalCard />{:else}<Card />{/if}
+    {#if sidePanel}
+      {#await sidePanel()}<p class="ui-hint panel-note" role="status">{t('charset.loading')}</p>
+      {:then { default: Panel }}<Panel inCard />
+      {:catch}<p class="ui-hint panel-note" role="status">{t('charset.error')}</p>{/await}
+    {:else}<Card />{/if}
   </aside>
   <dialog class="sheet" bind:this={sheet} aria-label={t('card.label')} oncancel={event => { event.preventDefault(); dismissSheet() }}></dialog>
 
@@ -265,6 +238,7 @@
   .foot{margin-top:var(--ui-space-4xl);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-soft)}
   .foot a{color:inherit;text-underline-offset:2px}
   .card{grid-column:3;grid-row:1;overflow:auto;background:var(--ui-color-surface);border-inline-start:1px solid var(--ui-color-border);overscroll-behavior:contain}
+  .panel-note{padding:var(--ui-space-lg)}
   .back{position:sticky;top:0;z-index:1;padding:var(--ui-space-sm);background:var(--ui-color-surface)}
   .sheet-status{position:fixed;inset-block-end:0;inset-inline:0;overflow-wrap:anywhere;background:var(--ui-color-surface)}
   .sheet-status.show{padding:var(--ui-space-sm) var(--ui-space-lg)}

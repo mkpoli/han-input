@@ -4,7 +4,7 @@
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
-  import { etymonFilters, etymonQuery, findEtymons, loadEtymons, wiktionaryUrl, woldUrl } from '../lib/etymons.js'
+  import { etymonFilters, etymonQuery, findEtymons, loadEtymons, onlyProposed, PROPOSAL_SOURCES, wiktionaryUrl, woldUrl } from '../lib/etymons.js'
   import Note from '../ui/Note.svelte'
 
   /** @typedef {import('../lib/etymons.js').EtymonEntry} EtymonEntry */
@@ -42,8 +42,8 @@
   }
 </script>
 
-{#snippet glyph(/** @type {string} */ char, /** @type {boolean} */ main)}
-  <a class="glyph" class:main lang="und-Hani" href={link('etymons', { q: route.q, c: char })}
+{#snippet glyph(/** @type {string} */ char, /** @type {boolean} */ main, /** @type {boolean} */ proposed = false)}
+  <a class="glyph" class:main class:proposed lang="und-Hani" href={link('etymons', { q: route.q, c: char })}
     aria-current={route.c === char ? 'true' : undefined} onclick={event => follow(event, () => choose(char))}>{char}</a>
 {/snippet}
 
@@ -91,9 +91,10 @@
             </th>
             <td class="chars" role="cell">{#each row.chars as char (char)}{@render glyph(char, false)}{/each}</td>
             <td class="etymon" role="cell">
-              {@render glyph(row.etymon, true)}
+              {@render glyph(row.etymon, true, onlyProposed(row))}
+              {#if onlyProposed(row)}<Note label={t('etymons.proposed')} text={t('etymons.proposedNote')} tag />{/if}
               {#if row.unsettled}<Note label={t('etymons.unsettled')} text={t('etymons.unsettledNote')} tag />{/if}
-              {#if row.pinghua}<span class="ui-hint"><Note label={t('etymons.pinghua')} text={t('etymons.pinghuaNote')} /> <span lang="und-Latn">{row.pinghua.join(' · ')}</span></span>{/if}
+              {#if row.pinghua}<span class="ui-hint"><Note label={t('etymons.pinghua')} text={t('etymons.pinghuaNote')} /> <span lang="und-Latn">{row.pinghua.join(' · ')}</span>{#if row.rare}{' '}<Note label={t('etymons.rare')} text={t('etymons.rareNote')} tag />{/if}</span>{/if}
             </td>
             <td class="source" role="cell"><div>
               {#if row.wold}
@@ -102,6 +103,10 @@
               {#if row.text}
                 <button type="button" class="quote-toggle" aria-label={`Wiktionary: ${row.word} ${row.etymon}`} aria-expanded={quoted === row} onclick={() => { quoted = quoted === row ? null : row }}>Wiktionary<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
               {/if}
+              {#each row.proposals ?? [] as id (id)}
+                {@const article = PROPOSAL_SOURCES[id]}
+                <span><a lang="zh" href={article.url} title={article.title} target="_blank" rel="noopener noreferrer">{article.author}</a><span class="ui-hint">{article.date}</span>{#if !onlyProposed(row)}<span class="ui-tag">{t('etymons.proposed')}</span>{/if}</span>
+              {/each}
             </div></td>
           </tr>
           {#if quoted === row && row.text}
@@ -119,7 +124,8 @@
     <a href="https://en.wiktionary.org/">Wiktionary</a> (CC BY-SA 4.0) ·
     <a href="https://wold.clld.org/vocabulary/24">Mark J. Alves, WOLD</a> (CC BY 4.0) ·
     <a href="https://github.com/valestanov/ChuNomStandardization">ChuNomStandardization</a> (MIT) ·
-    <a href="https://github.com/osfans/MCPDict">漢字音典</a> (MIT)
+    <a href="https://github.com/leimaau/Nanning-Dialect-Manual">LeiMaau《南寧亭子平話單字讀音表》</a> (MIT) ·
+    <a href="https://github.com/osfans/MCPDict">漢字音典</a> (MIT){#each Object.values(PROPOSAL_SOURCES) as article (article.url)}{' · '}<a lang="zh" href={article.url}>{article.author}〈{article.title}〉</a>{/each}
   </p>
 </div>
 
@@ -136,6 +142,7 @@
   .word{font-size:var(--ui-text-lg)}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.25rem;min-block-size:2.25rem;font:1.5rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph.main{font-size:1.9rem;color:var(--ui-color-accent-ink)}
+  .glyph.proposed{color:var(--ui-color-ink-soft);border:1px dashed var(--ui-color-ink-soft)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .chars .glyph{margin-inline:-.4rem .4rem}
   .etymon .ui-hint{display:block}

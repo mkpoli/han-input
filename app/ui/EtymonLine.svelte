@@ -1,7 +1,7 @@
 <script>
   // The Han etymon (本字) a source gives for the word a character writes. Nothing shows without one.
   import { untrack } from 'svelte'
-  import { etymonsOf, loadEtymons, wiktionaryUrl, woldUrl } from '../lib/etymons.js'
+  import { etymonsOf, loadEtymons, onlyProposed, PROPOSAL_SOURCES, wiktionaryUrl, woldUrl } from '../lib/etymons.js'
   import { link, route } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Note from './Note.svelte'
@@ -35,10 +35,12 @@
       <dd>
         <a class="etymon" lang="und-Hani" href={link(route.page, { method: route.method, c: row.etymon })} onclick={event => onpick(event, row.etymon)}>{row.etymon}</a>
         <span class="word"><span lang={row.lang}>{row.word}</span> <span class="script">{t(row.lang === 'vi' ? 'series.nom' : 'series.zhuang')}</span></span>
+        {#if onlyProposed(row)}<Note label={t('etymons.proposed')} text={t('etymons.proposedNote')} tag />{/if}
         {#if row.unsettled}<Note label={t('etymons.unsettled')} text={t('etymons.unsettledNote')} tag />{/if}
         <span class="sources">
           {#if row.wold}<a href={woldUrl(row.wold.id)} aria-label={`WOLD: ${name}`} target="_blank" rel="noopener noreferrer">WOLD</a>{/if}
           {#if row.text}<a href={wiktionaryUrl(row)} aria-label={`Wiktionary: ${name}`} target="_blank" rel="noopener noreferrer">Wiktionary</a>{/if}
+          {#each row.proposals ?? [] as id (id)}<a lang="zh" href={PROPOSAL_SOURCES[id].url} title={PROPOSAL_SOURCES[id].title} aria-label={`${PROPOSAL_SOURCES[id].author}: ${name}`} target="_blank" rel="noopener noreferrer">{PROPOSAL_SOURCES[id].author}</a>{/each}
         </span>
       </dd>
     {/each}
@@ -52,7 +54,7 @@
   .etymon{display:grid;place-items:center;min-inline-size:2.25rem;min-block-size:2.25rem;margin-inline-start:-.3rem;border-radius:var(--ui-radius-sm);font:1.6rem/1 var(--ui-font-script);color:var(--ui-color-accent-ink);text-decoration:none}
   .etymon:hover{background:var(--ui-color-accent-soft)}
   .script{font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
-  .sources{display:flex;gap:var(--ui-space-sm);margin-inline-start:auto;font-size:var(--ui-text-xs)}
+  .sources{display:flex;flex-wrap:wrap;gap:var(--ui-space-sm);margin-inline-start:auto;font-size:var(--ui-text-xs)}
   .sources a{color:var(--ui-color-accent-ink);text-underline-offset:3px;padding-block:.3rem}
   @media(max-width:640px){dt{max-inline-size:min-content;padding-block-start:.5rem;line-height:1.3;word-break:keep-all}}
 </style>

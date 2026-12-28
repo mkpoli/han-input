@@ -50,7 +50,7 @@
               {#if row.community}
                 <span class="edge community" title={row.source || undefined}>{label}</span>
               {:else if row.sourceId === JIYUN}
-                <a class="edge" href="http://www.kaom.net/sgy_jiyunshengxi88.php" target="_blank" rel="noopener" lang="zh-Hant">集韻聲系</a>
+                <a class="edge" href="http://www.kaom.net/sgy_jiyunshengxi.php" target="_blank" rel="noopener" lang="zh-Hant" title="梁瑞焓《集韻聲系》 2023.12.18 · 古音小鏡"><span class="author">梁瑞焓</span><span class="mark">《</span>集韻聲系<span class="mark">》</span></a>
               {:else if typeof row.sourceId === 'number'}
                 <a class="edge" class:inferred={row.inferred} href={rccEntryUrl(row.sourceId,i18n.locale)}>{label}</a>
               {:else}
@@ -85,6 +85,11 @@
   td:nth-child(2),.actions,.ui-button{white-space:nowrap}
   .actions{text-align:end}
   .edge{font-size:.85rem;padding:.2rem}
+  @media (max-width:600px){
+    .edge:has(.author){display:inline-block;vertical-align:middle}
+    .author{display:block}
+    .mark{display:none}
+  }
   .community{color:var(--ui-color-accent-ink)}
   .inferred{border:1px dashed currentColor;border-radius:var(--ui-radius-sm)}
   b{font:1.4rem var(--ui-font-script)}

@@ -26,13 +26,13 @@ It covers Han and Small Seal, extended sinographies such as Chữ Nôm and Sawnd
   encoded or only unencoded members.
 - **Methods**: every input method, each usable as an input method of its own.
 - **Readings**: every variety in 漢字音典, each typed the same way.
-- **Abbreviations**: 略字 from the Rare Character Compendium, found by a part they are written with, such as `リ`, or by a part that corresponds to one in the characters they stand for. Each record lists those characters, the parts that correspond, derived from both descriptions, and its regions, and links to its evidence on the compendium. Signed-in readers add a correspondence the descriptions miss, strike a derived one or mark a record as no abbreviation, each with a source. See [abbreviations](docs/materials.md#abbreviations).
+- **Abbreviations**: 略字 from the Rare Character Compendium, found by a part they are written with, such as `リ`, or by a part that corresponds to one in the characters they stand for. The compendium's simplified characters of mainland China are a category of their own, off by default; a form filed both ways stands in both. Each record lists those characters, the parts that correspond, derived from both descriptions, and its regions, and links to its evidence on the compendium. Signed-in readers add a correspondence the descriptions miss, strike a derived one or mark a record as no abbreviation, each with a source. See [abbreviations](docs/materials.md#abbreviations).
 - **Rhyme tables**: the Guangyun by rhyme, initial, grade and tone.
-- **Radicals**: the 214 Kangxi radicals by residual strokes.
+- **Radicals**: the 214 Kangxi radicals by residual strokes, and a [table of their variant shapes](docs/materials.md#radical-shapes), such as 䖝 for 虫.
 - **Dialects**: every character in the [dialect-character sets](docs/character-sets.md#dialect-characters) on one grid, filtered by variety. Shapes that several varieties use can be shown alone; on this page the card adds the source's rows, with their readings by place and gloss.
 - **[Hun readings](docs/materials.md)** group dialect readings under the character used for its meaning. The Ministry dictionary’s remaining 替 entries appear separately. Readers can save a private draft, publish a reading or suggest a correction.
 - **PUA conversion**: convert private-use text from one of eight schemes (MOE fonts, HKSCS, Hanyang, CNS, GB 18030, CBETA, the 中华书局宋 font, the Nom Na Tong font) to Unicode, or to an IDS where the scheme describes a slot without a character, and browse the mappings. Find reads a private-use character, its code point, a CB code or a CNS code in every scheme that has the slot, so a slot two schemes share shows both. Each character's card lists its own PUA codes and those of its Unihan variants.
-- **Composition**: convert the 構字式 of Taiwan's 漢字構形資料庫 (Big5 8DF1–8DFD) and arithmetic composition to IDS. The thirteen symbols and the arithmetic signs are palettes; the Korean History Database and CBETA assign those signs differently.
+- **Composition**: convert the 構字式 of Taiwan's 漢字構形資料庫 (Big5 8DF1–8DFD) and arithmetic composition to IDS. The thirteen symbols and the arithmetic signs are palettes; the Korean History Database, CBETA and Nguyễn Quang Hồng's paper on chữ Nôm Ngạn assign those signs differently.
 
 ## Community contributions
 
@@ -106,6 +106,9 @@ uploads it with wrangler, then waits until the site's `/data/build.json` names t
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 
+`app/public/_headers` sets how long a browser keeps each file: a year for the scripts, styles and fonts in `/assets/`,
+whose names change with their content, and an hour for the pictures and tables with fixed names.
+
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,
 and writes `app/public/charsets/glyphs/` plus one records file per set.
@@ -123,19 +126,27 @@ and UnicodeData.
 The composition converter uses the thirteen symbols of the 漢字構形資料庫, read from old text at
 U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after table 1 of the
 [CDP handout](https://cdp.sinica.edu.tw/service/documents/T960419.pdf) and writes
-`app/public/fonts/cdp-composition.woff2`.
+`app/fonts/cdp-composition.woff2`.
 
 `bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
 into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
+
+A row in `data/taboo.json` needs a source that names the altered form and the person whose name it avoids. A report that a
+name was avoided, without the form, is not enough. `evidence: "pending"` (待補書證) marks a row whose source names both and
+lists the pair as settled, but points to no text that shows the form. A pair that its source still lists as under
+investigation stays out. The label goes once such a text is cited.
 
 The Han etymons are a committed snapshot, `data/etymons.json`. `bun scripts/import_etymons.mjs --read <dir>` reads
 `raw-wiktextract-data.jsonl.gz` into `cache/`, and `bun scripts/import_etymons.mjs` rebuilds the file from it, WOLD, MCPDict
 and `cache/unihan/Unihan_Variants.txt`.
 
+The meanings of the Sawndip dictionary are a committed snapshot too, `data/sawndip-words.json`. `bun scripts/import_sawndip_words.mjs --read <dir>`
+reads the English extract and the Chinese dump of Wiktionary into `cache/`, and `bun scripts/import_sawndip_words.mjs` rebuilds the file from it.
+
 The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only when a page needs them;
 CNS, CBETA, 中华书局宋 and Nom Na Tong also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
 imports the checksum-pinned MOE source, `bun scripts/import_pua_cns.mjs` the CNS bulk release's plane 15
 table, `uv run scripts/import_cbeta_gaiji.py` the CBETA codes `uv run scripts/import_pua_zhonghua.py` the 中华书局宋 slots and `uv run scripts/import_pua_nomnatong.py` the Nom Na Tong slots,
-whose marked characters `uv run scripts/build_nom_marks_font.py` cuts into `app/public/fonts/nom-marks.woff2`;
+whose marked characters `uv run scripts/build_nom_marks_font.py` cuts into `app/fonts/nom-marks.woff2`;
 `bun scripts/import_moe_pua_variants.mjs [Unihan_Variants.txt]` rebuilds the Unihan variant index from
 Unihan 18.0; `SITE_URL=http://127.0.0.1:5317 bun scripts/check_pua.mjs` checks a running preview in Chromium.

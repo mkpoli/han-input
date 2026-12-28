@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import data from '../data/etymons.json' with { type: 'json' }
-import { etymonFilters, etymonQuery, etymonsOf, findEtymons, wiktionaryUrl } from '../app/lib/etymons.js'
+import { etymonFilters, etymonQuery, etymonsOf, findEtymons, onlyProposed, PROPOSAL_SOURCES, wiktionaryUrl } from '../app/lib/etymons.js'
 import { isHan } from '../src/fold.js'
-import { buildEtymons, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
+import { buildEtymons, PROPOSED, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
 
 const rows = data.entries
 const etymons = text => statedEtymons(text).map(item => item.etymon)
@@ -48,11 +48,14 @@ describe('reading an etymology section', () => {
     const borrowings = 'Target_Form_ID,Source_word,Source_meaning,Source_certain,Source_languoid\n' + loans.map(([, etymon], at) => `v${at},${etymon},"a, b",yes,Chinese`).join('\n')
     /** @param {string} word @param {string} etymon @param {string[]} forms @param {string} gloss */
     const entry = (word, etymon, forms, gloss) => ({ lang: /** @type {const} */ ('vi'), word, text: `Non-Sino-Vietnamese reading of Chinese ${etymon}.`, forms, glosses: [gloss] })
-    const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']]]), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
+    const { entries } = buildEtymons({ forms, borrowings, meanings: 'ID,Name\np,the meaning', pinghua: new Map([['筆', ['pɐt7b']], ['鷂', ['jiu6']]]), common: new Set(['筆']), variants: 'U+7B46\tkSimplifiedVariant\tU+7B14',
       entries: [...RIVALS.map(([word,, ours]) => entry(word, ours, ['𠀀'], 'x')),
         entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆', '辮'], 'to plait'),
-        entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] }] })
+        entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] },
+        { lang: 'za', word: 'yiuh', text: 'From Chinese 鷂 (MC yewH).', forms: ['鷂', '𪀕'], glosses: ['hawk'] }] })
     expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'] })
+    // A character outside level 1 of the table keeps its reading, marked.
+    expect(entries.find(row => row.word === 'yiuh')).toMatchObject({ etymon: '鷂', pinghua: ['jiu6'], rare: true })
     /** @param {string} word */
     const of = word => entries.filter(row => row.word === word).map(row => [row.etymon, row.chars.join(''), !!row.unsettled, !!row.wold])
     expect(of('ngói')).toEqual([['瓦', '𤬪', false, false]])
@@ -67,12 +70,21 @@ describe('reading an etymology section', () => {
 describe('the table', () => {
   test('gives every row a source, a character and an etymon apart from it', () => {
     for (const row of rows) {
-      expect(!!(row.text || row.wold), row.word).toBe(true)
+      expect(!!(row.text || row.wold || row.proposals), row.word).toBe(true)
       expect(row.chars.length, row.word).toBeGreaterThan(0)
       expect([...row.etymon].length, row.word).toBe(1)
       for (const char of row.chars) expect(row.etymon === char || row.alt?.includes(char), `${row.word} ${char}`).toBeFalsy()
       if (row.text) expect(row.text).toContain(row.etymon)
     }
+  })
+  test('credits each proposed etymon to its own article', () => {
+    for (const [by, word, etymon, char] of PROPOSED) {
+      const row = rows.find(item => item.lang === 'za' && item.word === word && item.etymon === etymon && item.chars.includes(char))
+      expect(row?.proposals, `${word} ${etymon}`).toEqual([by])
+      expect(PROPOSAL_SOURCES[by].url).toStartWith('https://')
+    }
+    expect(rows.filter(row => row.proposals).length).toBe(PROPOSED.length)
+    expect(rows.filter(row => row.proposals && !onlyProposed(row)).map(row => row.word)).toEqual(['baed', 'beuq', 'bingz', 'biz'])
   })
   test('has the words the sources are known to derive', () => {
     const of = word => rows.filter(row => row.word === word).map(row => row.etymon)

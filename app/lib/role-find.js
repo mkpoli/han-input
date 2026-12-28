@@ -11,8 +11,9 @@ import { answer, answerChars, readClue } from './search.js'
  * @param {string[] | undefined} live
  * @param {string[]} rest
  * @param {import('./roles.js').UnicodeEntry[]} [unicode]
+ * @param {boolean} [part] `live` holds one level of the set
  */
-export async function roleCandidates(data, set, live, rest, unicode = []) {
+export async function roleCandidates(data, set, live, rest, unicode = [], part = false) {
   let recordsInSet = data?.entries ?? []
   if (set?.id === RCC_CHARSET_ID) unicode = []
   if (set && set.id !== RCC_CHARSET_ID) {
@@ -22,7 +23,7 @@ export async function roleCandidates(data, set, live, rest, unicode = []) {
         : set.records ? (await loadRecords(set.id)).records : []
       const codes = set.codes ? await loadCharsetCodes(set.id) : undefined
       const glyphIdsTable = records.length ? await loadGlyphIdsTable() ?? undefined : undefined
-      const { uniqueIds } = mapCharsetRccOverlap(data, { setId:set.id, members, codes, records, glyphIdsTable })
+      const { uniqueIds } = mapCharsetRccOverlap(data, { setId:set.id, members, codes, records, glyphIdsTable, part })
       recordsInSet = recordsInSet.filter(e => uniqueIds.has(e.id))
     }
     const allowed = new Set(members)

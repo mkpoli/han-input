@@ -1,0 +1,74 @@
+import { describe, expect, test } from 'bun:test'
+import data from '../data/nom-words.json' with { type: 'json' }
+import { findNom, scanUrl } from '../app/lib/nom.js'
+
+const words = text => findNom(data.words, text).map(row => row.word)
+
+describe('the Nôm table', () => {
+  test('lists the books by date', () => {
+    const years = data.books.map(book => parseInt(book.year))
+    expect(years).toEqual([...years].sort((a, b) => a - b))
+  })
+  test('links the modern dictionaries apart from the dated books', () => {
+    expect(data.lookups.length).toBeGreaterThan(0)
+    for (const site of data.lookups) {
+      expect(site.by).toBeTruthy()
+      expect(new URL(site.url).protocol).toBe('https:')
+    }
+  })
+  test('names the edition each book was read in', () => {
+    for (const book of data.books) {
+      expect(book.edition).toBeTruthy()
+      expect(book.imprint.length).toBeGreaterThan(1)
+    }
+  })
+  test('gives one character, or the parts of one without a code, and a place for every book of every word, with 1761 where it was read', () => {
+    for (const row of data.words) for (const book of data.books) {
+      const use = row.uses[book.id]
+      if (!use && book.id === 'chi-nam') continue
+      if (use.ids) {
+        expect(use.char).toBeUndefined()
+        expect(use.ids).toMatch(/^[⿰-⿻]\p{Script=Han}+/u)
+      } else {
+        expect([...use.char]).toHaveLength(1)
+        expect(use.char).toMatch(/\p{Script=Han}/u)
+      }
+      expect(use.n).toBeGreaterThan(0)
+      expect(scanUrl(book, use)).not.toContain('{')
+    }
+  })
+  test('quotes a definition for every word, and gives each meaning in English at least', () => {
+    for (const row of data.words) {
+      expect(row.uses['quoc-am'].text).toMatch(/\.$/)
+      if (row.gloss) expect(row.gloss.en).toBeTruthy()
+    }
+    expect(data.words.filter(row => !row.gloss).map(row => row.word)).toEqual(['khản'])
+  })
+  test('keeps the characters in which 大南國音字彙 differs', () => {
+    const differs = data.words.filter(row => row.uses['quoc-ngu'].char !== row.uses['quoc-am'].char)
+    expect(differs.map(row => [row.word, row.uses['quoc-ngu'].char, row.uses['quoc-am'].char ?? row.uses['quoc-am'].ids])).toEqual([
+      ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['đêm', '𣈘', '店'],
+      ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
+    ])
+  })
+  test('keeps the characters of 1761 that no longer stand in 1851', () => {
+    const older = data.words.filter(row => row.uses['chi-nam'] && row.uses['chi-nam'].char !== row.uses['nhat-dung'].char)
+    expect(older.map(row => row.word + row.uses['chi-nam'].char)).toEqual(['ba巴', 'con昆', 'dài曳', 'trong中'])
+  })
+})
+
+describe('searching', () => {
+  test('finds a word with or without its marks', () => {
+    expect(words('rắn')).toEqual(['rắn'])
+    expect(words('ran')).toEqual(['rắn', 'răng'])
+    expect(words('di')).toEqual(['đi'])
+  })
+  test('finds a word by any of its characters', () => {
+    expect(words('𡑝')).toEqual(['sân'])
+    expect(words('\u{31614}')).toEqual(['sân'])
+  })
+  test('shows every word asked for, and all words for an empty query', () => {
+    expect(words('mây sân').sort()).toEqual(['mây', 'sân'])
+    expect(words('')).toHaveLength(data.words.length)
+  })
+})
