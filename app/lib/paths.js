@@ -17,6 +17,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'units', label: 'nav.units' },
   { path: 'peoples', label: 'nav.peoples' },
   { path: 'radicals', label: 'nav.radicals' },
+  { path: 'variation', label: 'nav.variation' },
   { path: 'dialects', label: 'nav.dialects' },
   { path: 'hun', label: 'nav.hun' },
   { path: 'etymons', label: 'nav.etymons' },

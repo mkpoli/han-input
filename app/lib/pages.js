@@ -23,6 +23,7 @@ export const PAGE_FILES = {
   units: () => import('../pages/Units.svelte'),
   peoples: () => import('../pages/Peoples.svelte'),
   radicals: () => import('../pages/Radicals.svelte'),
+  variation: () => import('../pages/Variation.svelte'),
   dialects: () => import('../pages/Dialects.svelte'),
   hun: () => import('../pages/Hun.svelte'),
   etymons: () => import('../pages/Etymons.svelte'),

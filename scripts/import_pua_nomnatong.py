@@ -158,6 +158,9 @@ def release_notes():
     moves[0xF007E] = '\U00020C99'
     # 5.21 prints an operator too many in the first two, and ⿰忄顔 for a slot drawn with 冫.
     recent |= {0xF2E72: '⿰扌⿰氵⿻⿻冖九丶', 0xF2ECF: '⿰扌⿰矢斗', 0xF2E1D: '⿰冫顔'}
+    # 5.21 and 5.06 leave out an operator in the first two, and 5.09 writes the strokes of 犭 a second time
+    # in the third; each is described as the font draws it.
+    recent |= {0xF2819: '⿰亻⿰⿱㇒𰀁⿱㇒𰀁', 0xF2562: '⿰⿱口䒑⿱口肎', 0xF261A: '⿰犭主'}
     # 5.21 describes U+F2A88 as 口 beside U+F02C2, which no source describes; the font draws 手 and 毛.
     recent[0xF02C2] = '⿰手毛'
     return moves, ids, recent

@@ -23,7 +23,7 @@ const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
-const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
@@ -202,15 +202,16 @@ export function dataInputDigest(root, cacheDir) {
 }
 
 /**
- * Combined digest for the R2 data bucket: `buildDigest` plus `dictionary-q` and `seal-cuts` metadata,
+ * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`,
  * so updating prebuilt shards triggers an R2 sync without invalidating the `build.mjs` cache.
  * @param {string} buildDigest @param {string} cacheDir
  */
 export function r2DataDigest(buildDigest, cacheDir) {
   const hash = createHash('sha256')
   hash.update(`build:${buildDigest}\0`)
-  for (const sub of ['dictionary-q', 'seal-cuts']) {
+  for (const sub of ['dictionary-q', 'seal-cuts', 'variation-sequences']) {
     for (const file of walkFiles(join(cacheDir, sub))) {
+      if (file.startsWith(join(cacheDir, 'variation-sequences', 'sources'))) continue
       const info = statSync(file)
       hash.update(`${relative(cacheDir, file)}\0${info.size}\0${Math.trunc(info.mtimeMs)}\0`)
     }
@@ -265,8 +266,28 @@ export function copySealCuts(cacheDir, dataDir) {
 }
 
 /**
+ * Copies the prebuilt table of variation sequences from the cache into `app/public/data/vs`, or
+ * returns an error string when it is missing. `scripts/build_variation_sequences.py` builds it.
+ * @param {string} cacheDir @param {string} dataDir
+ */
+export function copyVariationSequences(cacheDir, dataDir) {
+  const src = join(cacheDir, 'variation-sequences')
+  if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
+  const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
+  if (!files.length) return `table of variation sequences has no blocks: ${join(src, 'f')}`
+  const dest = join(dataDir, 'vs')
+  mkdirSync(join(dest, 'f'), { recursive: true })
+  for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {
+    const from = join(src, name), to = join(dest, name)
+    rmSync(to, { force: true })
+    try { linkSync(from, to) } catch { cpSync(from, to) }
+  }
+  return null
+}
+
+/**
  * What is wrong with a staged `/data` directory for R2, or null when methods, varieties,
- * dictionary shards, and Small Seal cuts are all present.
+ * dictionary shards, Small Seal cuts, and variation sequences are all present.
  * @param {string} dataDir
  */
 export function dataProblem(dataDir) {
@@ -280,6 +301,9 @@ export function dataProblem(dataDir) {
   if (!existsSync(join(dataDir, 'seal-cuts.json.gz'))) return 'data/seal-cuts.json.gz is missing'
   const sealDir = join(dataDir, 'seal-sheets')
   if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'data/seal-sheets has no sheets'
+  if (!existsSync(join(dataDir, 'vs', 'index.json.gz'))) return 'data/vs/index.json.gz is missing'
+  const blocks = join(dataDir, 'vs', 'f')
+  if (!existsSync(blocks) || !readdirSync(blocks).some(name => name.endsWith('.gz'))) return 'data/vs/f has no blocks'
   if (!existsSync(join(dataDir, 'roles.tsv.gz'))) return 'data/roles.tsv.gz is missing'
   return null
 }
@@ -388,6 +412,8 @@ if (import.meta.main) {
     if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
     const sealProblem = copySealCuts(CACHE, r2Stage)
     if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
+    const sequencesProblem = copyVariationSequences(CACHE, r2Stage)
+    if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
     if (dry) {
