@@ -23,6 +23,7 @@ const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
+const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
@@ -429,7 +430,15 @@ if (import.meta.main) {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
   }
 
+  // The site carries the compendium's records as of now, with a drawing for each new form. The checkout gets its own files back.
+  const kept = ABBREVIATION_FILES.map(file => /** @type {const} */ ([file, readFileSync(file)]))
+  const restore = () => { for (const [file, body] of kept) writeFileSync(file, body) }
+  process.on('exit', restore)
+  run('bun', ['scripts/build_abbreviation_glyphs.mjs'])
+  run('bun', ['scripts/build_abbreviation_glyphs.mjs', '--check'])
   run('bun', ['run', 'build'])
+  restore()
+  process.off('exit', restore)
   const distData = join(ROOT, 'dist', 'data')
   mkdirSync(distData, { recursive: true })
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))

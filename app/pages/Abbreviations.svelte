@@ -10,7 +10,7 @@
   import { glyphSequence } from '../lib/compose.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import {
-    NO_REGION, PAGE_SIZE, PART_LIMIT, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRecord, abbreviationRows, inExtension,
+    NO_REGION, PAGE_SIZE, PART_LIMIT, REGIONS, abbreviationEntries, abbreviationFilters, abbreviationQuery, abbreviationRecord, abbreviationRows, changedEntries, inExtension,
     correspondences, filterRows, parseSpellings, samePart, targetsOf,
   } from '../lib/abbreviations.js'
   import { generalPairs, rowEdits } from '../lib/abbreviation-edits.js'
@@ -34,10 +34,11 @@
   const builtSpellings = new Map(Object.entries(stored.spellings))
   let rows = $state.raw(builtRows)
   let spellings = $state.raw(builtSpellings)
-  /** Stored drawings by form: null is known to have none, and a form missing here is composed in the browser once all have come. */
+  /** Stored drawings by form. The composer and its outlines weigh five megabytes, so the page never starts it: a form
+   * without a drawing is shown as text until the next build of the site draws it. */
   let drawings = $state.raw(/** @type {Record<string, string | null>} */ (stored.paths))
   let allDrawings = $state(false)
-  const drawing = (/** @type {string} */ form) => drawings[form] === undefined ? (allDrawings ? '' : null) : drawings[form]
+  const drawing = (/** @type {string} */ form) => drawings[form] ?? null
   /** A character shown as a drawing: as text it would fetch a megabyte of font. */
   const asDrawing = (/** @type {string} */ char) => inExtension(char) && (!!drawings[char] || !allDrawings)
   // Some characters' descriptions could not be read, so their correspondences are missing.
@@ -99,8 +100,7 @@
     if (!response.ok) return null
     const entries = abbreviationEntries(parseRccExport(await response.json()).entries).map(abbreviationRecord)
     const before = new Map(builtRows.map(row => [row.entry.id, row]))
-    const text = (/** @type {unknown} */ value) => JSON.stringify(value)
-    const changed = entries.filter(entry => text(entry) !== text(before.get(entry.id)?.entry))
+    const changed = changedEntries(entries, builtRows)
     /** @type {Row[]} */
     let made = []
     let known = builtSpellings
@@ -149,6 +149,7 @@
     if (!allDrawings) return
     const undrawn = (/** @type {string} */ text) => drawings[text] ? [] : [...text]
     void loadGlyphs([...visibleParts, ...offered.full].flatMap(item => undrawn(item.part)))
+    void loadGlyphs(visible.flatMap(({ entry }) => undrawn(glyphSequence(entry.ids, entry.mappedChar) || entry.mappedChar)))
     void loadGlyphs(visible.flatMap(row => row.targets.flatMap(item => [...undrawn(item.char), ...(item.alignment?.kind === 'component' ? item.alignment.pairs.flatMap(pair => [...undrawn(pair.abbr), ...undrawn(pair.full)]) : [])])))
   })
 
@@ -182,8 +183,7 @@
 {/snippet}
 
 {#snippet part(/** @type {string} */ text)}
-  <!-- The composer and its outlines weigh five megabytes, so a part without a stored drawing is written as its description. -->
-  {#if plain(text)}{@render char(text)}{:else if drawing(text) === ''}<span class="ui-script" lang="und-Hani">{text}</span>
+  {#if plain(text)}{@render char(text)}{:else if allDrawings && !drawing(text)}<span class="ui-script" lang="und-Hani">{text}</span>
   {:else}<span class="drawn" title={text}><RccGlyph ids={text} path={drawing(text)} size="sm" /></span>{/if}
 {/snippet}
 
