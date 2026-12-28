@@ -7,6 +7,7 @@ import {
   EDITION_GROUP,
   compareEditions,
   isEncodedScalar,
+  keepEditions,
   parseEditionTsv,
   readVerifiedEditionTsv,
   writeEditionSets,
@@ -31,6 +32,21 @@ describe('charsets-editions', () => {
       expect(rows).toHaveLength(2)
       expect(rows[0]).toEqual({ char: '廣', locator: '1:1:0', tier: 'reviewed', cropId: '7hs0000m' })
       expect(() => readVerifiedEditionTsv(path, '0'.repeat(64))).toThrow(/SHA-256 mismatch/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  test('a rebuild carries the editions over and stops at a damaged one', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ed-keep-'))
+    try {
+      expect(keepEditions(dir)).toEqual([])
+      const edition = { id: 'ed_a', group: EDITION_GROUP, chars: 2 }
+      writeFileSync(join(dir, 'index.json'), JSON.stringify([{ id: 'g0', group: 'G', chars: 1 }, edition]))
+      writeFileSync(join(dir, 'ed_a.txt'), '廣\n韻\n')
+      expect(keepEditions(dir)).toEqual([edition])
+      writeFileSync(join(dir, 'ed_a.txt'), '廣\n')
+      expect(() => keepEditions(dir)).toThrow(/ed_a/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
