@@ -62,6 +62,17 @@ export function findEtymons(rows, { lang, text }) {
     .map(({ row }) => row)
 }
 
+/**
+ * The articles whose authors propose an etymon, by the id a row holds.
+ * @type {Record<import('../../scripts/sources/etymons.mjs').ProposalId, { author: string, title: string, date: string, url: string }>}
+ */
+export const PROPOSAL_SOURCES = {
+  dingdeng: { author: '定登開一平', title: '一些能用汉字代替的方块僮字(a-b)', date: '2017-12-04', url: 'https://zhuanlan.zhihu.com/p/27661771' },
+  ziyou: { author: '自繇屬於哥薩克', title: '續撞俗字攷證', date: '2018-11-18', url: 'https://zhuanlan.zhihu.com/p/50194275' },
+}
+/** Whether a row rests on such a proposal alone. @param {EtymonEntry} row */
+export const onlyProposed = row => !!row.proposals && !row.text && !row.wold
+
 /** The Wiktionary entry a row was read from. @param {EtymonEntry} row */
 export const wiktionaryUrl = ({ word, lang }) => `https://en.wiktionary.org/wiki/${encodeURIComponent(word)}#${lang === 'vi' ? 'Vietnamese' : 'Zhuang'}`
 /** @param {string} id */
