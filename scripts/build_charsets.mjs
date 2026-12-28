@@ -13,6 +13,7 @@ import { writeDialectSets } from './sources/charsets-dialect.mjs'
 import { readOfficialInputs } from './sources/official-inputs.mjs'
 import { writeOfficialSets } from './sources/charsets-official.mjs'
 import { readDialectInputs } from './sources/dialect-inputs.mjs'
+import { keepEditions } from './sources/charsets-editions.mjs'
 import { GB12052, GB12052_UNENCODED, gb12052Members, gb12052Rows } from './sources/charsets-gb12052.mjs'
 import { ziSourcePage } from './sources/zi-page.mjs'
 
@@ -245,6 +246,7 @@ for (const set of cnsSets) {
 writeGSourceSets(catalogue, unihanText, OUT, hans)
 catalogue.push(...collections)
 writeDialectSets(catalogue, await readDialectInputs(OUT), OUT, hans)
+catalogue.push(...keepEditions(OUT))
 writeOfficialSets(catalogue, await readOfficialInputs(OUT), OUT, hans)
 // A 字統 set named for a Unicode block is that block's assigned characters; the block's range gives
 // the designed positions the coverage dial divides by.
