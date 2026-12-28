@@ -96,8 +96,9 @@ The Vietnamese notation is the one Nguyễn Quang Hồng sets out on p. 46 of hi
 uses for its list of 139 characters. `+` is left-right, `/` above-below and `\` puts the second part in
 the middle of the first; the one example is 行\市, read as `⿲彳市亍`, and other first parts give `⿴`.
 `<` says that the left part encloses the right and `>` the reverse. The paper prints none of these
-characters, so the kind of enclosure follows from the enclosing part (辶 `⿺`, 尾 `⿸`), `<` with another part
-gives `⿴`, and `>` gives `⿹`. `vt` says that a part loses its left side, "etc.", when joined; the paper also
+characters, so the kind of enclosure is inferred: `<` takes the kind its part has in ids-input's corpus
+(疒 `⿸`, 門 `⿵`) and otherwise `⿺`, as with 尾 and 辶, the paper's other cases; `>` gives `⿹`.
+`vt` says that a part loses its left side, "etc.", when joined; the paper also
 writes 乄 as 爲 vt. Its four cases are written out (钱 as 戋, 懷 as 褱, 能 as ⿱匕匕, 爲 as 乄), of which only
 乄 is printed; any other shortened part gets `〾`. The paper has no formula with two signs, so the
 precedence above is applied.

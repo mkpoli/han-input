@@ -48,8 +48,9 @@ export const ARITHMETIC_SIGNS = [
   },
 ]
 
-// `<` names the enclosing part and leaves the kind of enclosure open. A part missing here gives ⿴.
-const ENCLOSURE = new Map([['⿺', '辶⻌⻍⻎廴走'], ['⿸', '尸尾广疒厂户戶戸虍'], ['⿵', '門门冂'], ['⿷', '匚匸']]
+// `<` names the enclosing part and leaves the kind of enclosure open. These parts take the kind they have
+// in ids-input's corpus. Any other gives ⿺, the usual kind of 尾 and 辶, the paper's other cases of `<`.
+const ENCLOSURE = new Map([['⿸', '疒广厂尸户戶戸虍鹿麻辰'], ['⿵', '門门鬥冂几戊齊'], ['⿷', '匚匸'], ['⿴', '囗衣行']]
   .flatMap(([sign, parts]) => [...parts].map(part => /** @type {[string, string]} */ ([part, sign]))))
 
 // The paper says a vt part loses its left side "etc.", and equates 爲 vt with 乄. These are its four
@@ -248,7 +249,7 @@ function toIds(node, notation) {
   if ('char' in node) return node.char
   if (node.op === 'short') return shortened(node) ?? `〾${toIds(node.part, notation)}`
   if (node.op === 'backslash') return opensAround(node) ? `⿲彳${toIds(node.right, notation)}亍` : `⿴${toIds(node.left, notation)}${toIds(node.right, notation)}`
-  if (node.op === 'less') return `${('char' in node.left && ENCLOSURE.get(node.left.char)) || '⿴'}${toIds(node.left, notation)}${toIds(node.right, notation)}`
+  if (node.op === 'less') return `${('char' in node.left && ENCLOSURE.get(node.left.char)) || '⿺'}${toIds(node.left, notation)}${toIds(node.right, notation)}`
   if (node.op === 'greater') return `⿹${toIds(node.right, notation)}${toIds(node.left, notation)}`
   if (node.op === 'replace') return `⿻㇯${toIds(node.left, notation)}${toIds(node.removed, notation)}${toIds(node.added, notation)}`
   return `${idsOf(node.op, notation)}${toIds(node.left, notation)}${toIds(node.right, notation)}`
