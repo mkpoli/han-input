@@ -16894,6 +16894,46 @@
       "evidence": "secondary",
       "sourceId": "luo-1980",
       "citation": "羅福頤《李闖王遺印匯考》（1980）p. 52引《甲申紀事》卷四：「以前印信俱着職方司匯取繳進，改為契。凡逆闖三代祖宗名諱，以及其身，如定、光、印、務、自、成等字，俱戒勿犯。」又引《甲申傳信錄》卷六：自成父守中，一名印家；后曉榮、賈麥明《新見三枚明末李自成農民軍銅印和相關史實初探》（2018）：存世大順官印用「契」「符」「信」「記」，不用「印」；引《懷陵流寇始終錄》卷十八：「如自、印、務、光、安、定、成等字悉避。」"
+    },
+    {
+      "id": "wuzhou-xiang",
+      "char": "襄",
+      "tabooForm": "廂",
+      "dynasty": "regimes",
+      "ruler": "周・吳襄（吳三桂之父）",
+      "rulerEn": "Zhou of Wu Sangui: his father Wu Xiang",
+      "kind": "substitution",
+      "omissionZh": "「襄陽」另改名「漢南府」",
+      "omissionEn": "襄陽 was given the new name 漢南府",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 81：《史諱舉例》卷二引胡欽華《天南紀事》：「吳三桂帝滇，諱『襄』爲『廂』，諱『三』爲『參』，諱『桂』爲『貴』。……又遙改襄陽爲漢南府。」"
+    },
+    {
+      "id": "wuzhou-san",
+      "char": "三",
+      "tabooForm": "參",
+      "dynasty": "regimes",
+      "ruler": "周・吳三桂",
+      "rulerEn": "Zhou: Wu Sangui",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 81：《史諱舉例》卷二引胡欽華《天南紀事》：「吳三桂帝滇，諱『襄』爲『廂』，諱『三』爲『參』，諱『桂』爲『貴』。」"
+    },
+    {
+      "id": "wuzhou-gui",
+      "char": "桂",
+      "tabooForm": "貴",
+      "dynasty": "regimes",
+      "ruler": "周・吳三桂",
+      "rulerEn": "Zhou: Wu Sangui",
+      "kind": "substitution",
+      "omissionZh": "地名另改新名：「桂林」改「建林府」，「桂陽」改「南平州」，「桂東」改「義昌縣」",
+      "omissionEn": "Places were given new names: 桂林 became 建林府, 桂陽 南平州, and 桂東 義昌縣",
+      "evidence": "secondary",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 81：《史諱舉例》卷二引胡欽華《天南紀事》：「吳三桂帝滇，諱『襄』爲『廂』，諱『三』爲『參』，諱『桂』爲『貴』。遂改桂林爲建林府，桂陽爲南平州，桂東爲義昌縣。」"
     }
   ]
 }
