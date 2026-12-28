@@ -75,6 +75,16 @@ The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip
 | 濁 *lô* | [Education Ministry, 濁水溪](https://sutian.moe.edu.tw/zh-hant/su/21447/) records the pronunciation. [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed its inclusion. |
 | 怹 *in* | [NGWU YOH, 2026-11-18](https://github.com/mkpoli/han-input/issues/135) proposed 怹 as the headword. The [Ministry entry](https://sutian.moe.edu.tw/zh-hant/su/13567/) lists 怹 as an alternative spelling of 𪜶. |
 | 廣州話 (51 characters, 56 readings) | [玄平方, 廣州話的訓讀與本讀（2022.8.12）](https://zhuanlan.zhihu.com/p/425580724) (edited 2023-01-26, consulted 2026-12-22), using Jyutping. Six original-character cells (凹, 舐 *laai2*, 泡, 跛, 瘸, 逛) and one 俗作 note under 撓 appear as U+FFFD replacement characters on Zhihu and are omitted rather than reconstructed; 彙’s two readings (*wui6* 匯 and *leoi6* 類) are stored as separate rows. |
+| 漢語方音字匯, 20 places (124 characters, 300 readings) | 北京大學中國語言文學系語言學教研室編《漢語方音字匯》第二版, 文字改革出版社, 1989. Every reading whose footnote names the character the reading belongs to. Tones are not recorded. Page 78 (lower half) and page 142 could not be read in the scan. Readings marked 俗 without a named character are left out, since the book's 俗 covers more than 訓讀. |
+| 海口話 (21 characters) | 杜依倩〈海口方言訓讀字再補〉,《語文研究》2008年第4期, 52–54. |
+| 瓊州話 (171 characters, 172 readings) | 梁猷剛〈瓊州方言的訓讀字〉 and〈（二）〉,《方言》1984年第2期, 146–154, and 第3期, 213–226; 陳鴻邁〈瓊州方言訓讀字補〉,《方言》1993年第1期, 42–52. Tone values follow the table in the first paper. |
+| 潮陽話 (66 characters) | 張盛裕〈潮陽方言的訓讀字〉,《方言》1984年第2期, 135–145. The printed tone letters are written as numbers. |
+| 潮汕話 (20 characters) | 林倫倫〈潮汕方言訓讀字研究——兼談方言字典對訓讀字的注音〉,《汕頭大學學報（人文科學版）》1986年第3期, 115–122, in the Teochew romanisation of the paper. |
+| 越南、柬埔寨、老撾潮州話 (152 characters) | 陳曉錦〈越南、柬埔寨、老撾三國潮州話訓讀現象比較〉,《廣東技術師範學院學報》2009年第4期, 79–84. |
+| 成都石板灘客家話 (49 characters, 50 readings) | 朴正俸、宋伶俐、官玉〈成都石板灘客家方言的訓讀字〉, 2025年第17期（總第390期）, 17–21, [DOI](https://doi.org/10.14014/j.cnki.cn11-2597/g2.2025.17.018). Readings follow the first table; differences in the second are noted. |
+
+The rows from printed studies are in `app/public/hun/cited.json`, one reading per line with its page. A dash stands
+where a paper lists the character without a reading. Characters printed in simplified form are given in traditional form.
 
 Online entries consulted 2026-12-15 (Guangzhou article 2026-12-22). The Guangyun position belongs to the written headword. A separate position for a dialect reading requires its own evidence.
 
