@@ -53,6 +53,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [Jaemin Chung, GB 12052-89 to Unicode](https://github.com/harjitmoe/ecma35lib/blob/3ac8f4561c388b3744e0a2b221773eb602c09702/ecma35/data/multibyte/mbmaps/Other/gb12052-uni.txt), 2014-12-20, in [ecma35lib](https://github.com/harjitmoe/ecma35lib) | each of the 5,979 positions with its kuten code and Unicode scalar or two- to three-jamo sequence; the site's GK set follows it, keeps 23 repeated glyphs once, and leaves the two positions 字統 describes as IDS to its records. The transcription assigns 壭 (U+58ED) and 噕 (U+5655) to 72-33 and 72-67; 字統 reads the printed forms as ⿱土𰆊 and ⿱爲𰆊, so the site records the disagreement rather than choosing between them. Its agreement with the standard's layout, with GB 2312's three glyph choices (01-04, 01-10, 03-04) and with UTN #60 was checked before the data was read | No licence is stated for the repository; the code-point mapping is treated as factual data, and none of its comments or prose is copied |
 | [UTN #60, Legacy Hangul Syllables Mappings](https://www.unicode.org/notes/tn60/), Ken Lunde and Jaemin Chung, 2026-07-02 | the GB/T 12052 column's 3,373 first-level Hangul assignments, every one equal to the transcription above; a check on the rows, not a source of them. The archaic second level maps to jamo sequences, which the note does not cover | Unicode Terms of Use |
 | [CBETA, 一般組字式基本規則](https://cbetaonline.dila.edu.tw/doc/en/02-04_create_word.php) ([Chinese](https://archive.cbeta.org/data-format/rare-rule.htm)) | the general arithmetic signs `*` (left-right), `/` (top-bottom), `@` (contain), `-` (delete), `-+` (replace), `?` (unknown), `()` and `[]` | Public pages; no separate data licence is stated. The rules are implemented; no records are copied |
+| [Nguyễn Quang Hồng, “Khái lược về chữ Nôm Ngạn”](https://storage-vnportal.vnpt.vn/vass/hannom/images_upload/pdf_1410.pdf), *Tạp chí Hán Nôm* 6 (85), 2007, pp. 45–58 | the signs `+`, `/`, `\`, `<`, `>`, `vt` and `{ }` (p. 46) | Public PDF; no licence is stated. The rules are implemented; thirteen formulas serve as tests |
 | [Noto Serif Tangut](https://github.com/notofonts/tangut), [Noto Serif Khitan Small Script](https://github.com/notofonts/khitan-small-script), [Alari Xuwasun Jurchen](https://dorontu.com/) | single-glyph subsets for the traditions chart | [OFL-1.1](../app/public/traditions/OFL.txt) |
 | [Noto Sans Nushu and Noto Serif Hentaigana](https://github.com/notofonts) | glyphs for Nüshu and hentaigana | OFL-1.1 |
 | [Jigmo](https://kamichikoichi.github.io/jigmo/) 2025-09-12, 上地宏一 | glyphs for Han characters a system lacks, cut into slices by `scripts/build_fonts.py`, and the rare characters the pages show into small fonts by `scripts/build_page_fonts.py` | CC0-1.0 |
@@ -81,7 +82,7 @@ The 構字式 converter (`src/legacy.js`) reads the thirteen symbols and writes 
 its parts joined by `·`, since the writing order it records does not give their arrangement. The font
 draws the symbols after the handout's table; it does not reuse the handout's embedded font.
 
-The arithmetic converter (`src/arithmetic.js`) reads two notations. The Korean History Database uses
+The arithmetic converter (`src/arithmetic.js`) reads three notations. The Korean History Database uses
 `+` for left-right and `*` for a combination with no fixed position, so `*` becomes IDS overlap `⿻`;
 `-` becomes the IDS subtraction sign `㇯`, and `▼` marks a variant. CBETA's general formula uses `*` for
 left-right, `@` for containment (IDS `⿴`) and `-+` for a replacement (IDS `⿻` of the remainder and the
@@ -91,12 +92,21 @@ the arithmetic signs (`*`, `/` before `+`, `-`, with `()` overriding); the Korea
 The example `▼(乙*車)` and the report that the database's rendering is not deterministic come from
 [@sebansios's post of 2026-07-26](https://x.com/sebansios/status/2081348644020916467).
 
+The Vietnamese notation is the one Nguyễn Quang Hồng sets out on p. 46 of his paper on chữ Nôm Ngạn and
+uses for its list of 139 characters. `+` is left-right, `/` above-below and `\` puts the second part in
+the middle of the first; the one example is 行\市, read as `⿲彳市亍`, and other first parts give `⿴`.
+`<` says that the left part encloses the right and `>` the reverse. The paper prints none of these
+characters, so the kind of enclosure follows from the enclosing part (辶 `⿺`, 尾 `⿸`), `<` with another part
+gives `⿴`, and `>` gives `⿹`. `vt` says that a part loses its left side, "etc.", when joined; the paper also
+writes 乄 as 爲 vt. Its four cases are written out (钱 as 戋, 懷 as 褱, 能 as ⿱匕匕, 爲 as 乄), of which only
+乄 is printed; any other shortened part gets `〾`. The paper has no formula with two signs, so the
+precedence above is applied.
+
 The general formula is CBETA's, not a Korean-only convention. Japan's
 [SAT project](https://21dzk.l.u-tokyo.ac.jp/SAT/ucs_encoded.pdf) and the
 [Nôm Foundation](https://nomfoundation.org/Conf2006/NomNa_Csttc_dequy.pdf) take different routes for their
 own unencoded characters: SAT uses CHISE and Unicode assignment, and the Nôm Foundation's composition data
-uses IDS operators U+2FF0–2FFB. No arithmetic-sign description for Hong Kong or Vietnamese material was
-located.
+uses IDS operators U+2FF0–2FFB. No arithmetic-sign description for Hong Kong material was located.
 
 BabelStone writes some parts by number. Where note 6 of its file gives the IDS that writes the
 number out, the card draws it ({12}, the right of 龍, as ⿷己三); a number the note leaves without a
