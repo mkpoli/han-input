@@ -14,7 +14,7 @@
   const sources = new Map(data.sources.map(source => [source.id, source]))
   const total = data.groups.flatMap(namesOf).length
   const wantedGroups = [...new Set(data.wanted.map(({ group }) => group))].sort((a, b) => a - b)
-  const wanted = /** @type {const} */ (['old', 'person', 'sound']).map(column => ({ column, names: wantedGroups.flatMap(id => data.wanted.filter(name => name.group === id && name.column === column)) }))
+  const wanted = COLUMNS.map(column => ({ column, names: wantedGroups.flatMap(id => data.wanted.filter(name => name.group === id && name.column === column)) })).filter(({ names }) => names.length)
 </script>
 
 {#snippet written(/** @type {string} */ text)}
@@ -65,7 +65,7 @@
                 {#each group[column] ?? [] as name (name.text)}
                   <div class="name">
                     {@render written(name.text)}{#if name.unsure}<span class="mark" role="img" aria-label={t('peoples.unsure')} title={t('peoples.unsure')}>？</span>{/if}
-                    {#each name.sources as source (source[0])}{@render cite(source)}{/each}
+                    {#each name.sources as source (source.join(' '))}{@render cite(source)}{/each}
                     {#if name.note}<span class="cite" lang={i18n.locale === 'en' ? 'en' : 'zh-Hant'}>{name.note[i18n.locale === 'en' ? 'en' : 'zh']}</span>{/if}
                   </div>
                 {/each}
@@ -87,7 +87,7 @@
     {#each wanted as { column, names } (column)}
       <h2>{t(`peoples.column.${column}`)}</h2>
       <ul class="wanted">
-        {#each names as name (name.text)}
+        {#each names as name (`${name.group} ${name.text}`)}
           <li><small>{name.group}</small>{@render written(name.text)}{#if name.why}<small>{t(`peoples.lack.${name.why}`)}</small>{/if}</li>
         {/each}
       </ul>
@@ -97,7 +97,7 @@
   <details class="card">
     <summary>{t('peoples.sources')} <span class="ui-count">{data.sources.length}</span></summary>
     <ul class="sources" lang="zh-Hant">
-      <li>{t('peoples.credit')}</li>
+      <li lang={i18n.locale}>{t('peoples.credit')}</li>
       {#each data.sources as source (source.id)}
         <li>{#if source.url}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{:else}{source.label}{/if}</li>
       {/each}

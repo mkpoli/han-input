@@ -209,7 +209,13 @@
       "old": [{"text": "獏猺", "sources": [["zhigong", "卷4葉23a"]]}, {"text": "猺", "sources": [["qingbai", "頁37"], ["table", "第46條頁23"]]}],
       "person": [{"text": "莫傜", "sources": [["sui", "卷31葉29b"]]}, {"text": "傜", "sources": [["table", "第46條頁23"]]}],
       "guangxi": [{"text": "徭", "sources": [["xu", "頁49"]]}],
-      "sound": [{"text": "莫徭", "sources": [["hailu", "卷4葉47a"]]}],
+      "sound": [
+        {
+          "text": "莫徭",
+          "sources": [["hailu", "卷4葉47a"]],
+          "note": {"zh": "原書說名稱來自「免徭役」。", "en": "The source derives the name from exemption from corvée (徭役)."}
+        }
+      ],
       "readings": [{"text": "傜", "sound": "ㄧㄠˊ", "source": ["table", "第46條頁23"]}]
     },
     {

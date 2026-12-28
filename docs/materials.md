@@ -192,7 +192,8 @@ others are under `wanted`, with the reason when something was found.
 - The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
   copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
 - 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
-- Own names and readings are given only from a source. The readings are those of the table of 1940.
+- Own names and readings are given only from a source. The readings are those of the table of 1940
+  as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.
 
 ## Tày, Zhuang and Bouyei
 
