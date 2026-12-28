@@ -45,6 +45,12 @@ test('Weiya stands among the Zhuang places with the page of its source', () => {
   expect(sense.pages).toEqual({ weiya: 41 })
 })
 
+test('the map has a sign for each initial of a word', async () => {
+  const map = await Bun.file(new URL('../app/ui/SawndipMap.svelte', import.meta.url)).text()
+  const signs = new Set(map.match(/data-sign='\d'/g)).size
+  expect(Math.max(...places.map(sense => sense.lines.length))).toBeLessThanOrEqual(signs)
+})
+
 test('Sino-Vietnamese keystrokes become Quốc ngữ', () => {
   expect(['phaamr', 'thoon', 'luwowng', 'lieeux', 'giowis', 'ddaij', 'gias', 'cuwur', 'truwx', 'nhaapj'].map(quocNgu)).toEqual(['phẩm', 'thôn', 'lương', 'liễu', 'giới', 'đại', 'giá', 'cửu', 'trữ', 'nhập'].map(text => text.normalize('NFC')))
 })

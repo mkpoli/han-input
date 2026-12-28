@@ -11,7 +11,7 @@
   /** @type {{ sense: PlacedSense, headOf: (line: PlacedLine) => string, characters: import('svelte').Snippet<[string[]]>, onclose: () => void }} */
   const { sense, headOf, characters, onclose } = $props()
 
-  const SIGNS = ['M-7 0A7 7 0 1 0 7 0A7 7 0 1 0-7 0Z', 'M-6-6H6V6H-6Z', 'M0-8L7.5 5.5H-7.5Z', 'M0-8.5L8 0L0 8.5L-8 0Z', 'M0 8L7.5-5.5H-7.5Z', 'M-2.5-7.5H2.5V-2.5H7.5V2.5H2.5V7.5H-2.5V2.5H-7.5V-2.5H-2.5Z']
+  const SIGNS = ['M-7 0A7 7 0 1 0 7 0A7 7 0 1 0-7 0Z', 'M-6-6H6V6H-6Z', 'M0-8L7.5 5.5H-7.5Z', 'M0-8.5L8 0L0 8.5L-8 0Z', 'M0 8L7.5-5.5H-7.5Z', 'M-2.5-7.5H2.5V-2.5H7.5V2.5H2.5V7.5H-2.5V2.5H-7.5V-2.5H-2.5Z', 'M-7.2-4.2L-4.2-7.2L0-3L4.2-7.2L7.2-4.2L3 0L7.2 4.2L4.2 7.2L0 3L-4.2 7.2L-7.2 4.2L-3 0Z']
   const STAR = 'M0-9L2.3-3.1L8.6-2.8L3.7 1.2L5.3 7.3L0 3.8L-5.3 7.3L-3.7 1.2L-8.6-2.8L-2.3-3.1Z'
   // The languages beside Zhuang have signs of their own, numbered downwards from -1; that of Cao Lan is half filled.
   // Jinlong and Hạ Lang (-6) stand apart from the Tày of the dictionary (-2), whose characters nothing ties to them.
@@ -145,6 +145,7 @@
   .mark[data-sign='3']{--sign:var(--ui-color-chart-11)}
   .mark[data-sign='4']{--sign:var(--ui-color-chart-3)}
   .mark[data-sign='5']{--sign:var(--ui-color-chart-7)}
+  .mark[data-sign='6']{--sign:var(--ui-color-chart-2)}
   .south{fill:var(--ui-color-surface)}
   .sign{inline-size:1.2em;block-size:1.2em;vertical-align:-.25em;margin-inline-end:.35em}
   .legend{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-xl);list-style:none;padding:0;margin-block:var(--ui-space-md) var(--ui-space-sm);font-size:var(--ui-text-md)}
