@@ -75,8 +75,8 @@ function match(row, term, holders, simple) {
     if (row.word === asked) return ['form', 9]
     if (row.word.split(' ').includes(asked)) return ['form', 6]
   } else if (row.forms.some(item => item.form === term)) return ['form', 9]
-  const notes = row.forms.flatMap(item => (item.note ? [item.note.en, item.note.zh] : []))
-  const meanings = [...row.en, ...row.zh, ...notes].map(text => simple(plain(text)))
+  const notes = row.forms.flatMap(item => (item.note ? [item.note.en, item.note.zh, item.note.hans ?? ''] : []))
+  const meanings = [...row.en, ...row.zh, ...row.hans, ...notes].map(text => simple(plain(text)))
   if (meanings.some(text => text.replace(/（[^）]*）|\([^)]*\)/g, '').split(/[，、；,;。]+/).some(part => part.trim().replace(/^(?:to|a|an|the) |的$/g, '') === asked))) return ['meaning', han ? 10 : 8]
   if (han ? meanings.some(text => text.includes(asked)) : meanings.some(text => text.split(/[^\p{L}\p{N}]+/u).includes(asked))) return ['meaning', 4]
   if (!han) return row.word.startsWith(asked) ? ['form', 3] : null

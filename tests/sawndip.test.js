@@ -73,6 +73,9 @@ describe('the two Chinese scripts', () => {
   test('writes the particle 着 in the simplified text', () => {
     expect(bothScripts('（正對著某個方向：）向').hans).toBe('（正对着某个方向：）向')
     expect(bothScripts('顯著；著名').hans).toBe('显著；著名')
+    expect(bothScripts('名著；土著').hans).toBe('名著；土著')
+    expect(bothScripts('大砲；麻痺').hans).toBe('大炮；麻痹')
+    expect(bothScripts('头髮；公鬥')).toEqual({ hant: '頭髮；公斗', hans: '头发；公斗' })
   })
   test('lists an item given in both scripts once', () => {
     expect(bothScripts('已經，已经，已')).toEqual({ hant: '已經，已', hans: '已经，已' })
@@ -92,6 +95,10 @@ describe('the dictionary', () => {
     expect(found('black')).toEqual(['ndaem meaning'])
     expect(found('宁', new Map([['宁', new Set(['坾'])]]))).toEqual(['ndaem part'])
     expect(found('种', new Map(), text => text.replaceAll('種', '种'))).toEqual(['ndaem meaning'])
+  })
+  test('finds a meaning by its simplified text', () => {
+    const buh = joinSawndip([{ code: 'buh', chars: ['布'] }], [{ word: 'buh', zh: ['衣著'], hans: ['衣着'] }])
+    expect(findSawndip(buh, '衣着').map(({ row }) => row.word)).toEqual(['buh'])
   })
   test('stored meanings stay with their own word', () => {
     const zhOf = word => (words.find(row => row.word === word)?.zh ?? []).join()
