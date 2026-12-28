@@ -495,6 +495,20 @@
       "url": "https://adeac.jp/iwasebunko/catalog/mp01056300"
     },
     {
+      "id": "kehong-goryeo",
+      "dynasty": "後晉",
+      "dynastyEn": "Later Jin",
+      "author": "可洪",
+      "authorEn": "Kehong",
+      "work": "新集藏經音義隨函錄",
+      "workEn": "Xinji zangjing yinyi suihan lu",
+      "edition": "高麗藏本（K1257）；増上寺藏，第103函第1119冊",
+      "editionEn": "Goryeo canon (K1257); Zōjōji, case 103, volume 1119",
+      "pages": "卷一",
+      "pagesEn": "Vol. 1",
+      "url": "https://jodoshuzensho.jp/zojoji/koryo/viewer/103/511/1119/103_511_1119.html"
+    },
+    {
       "id": "longkan-goryeo-1929",
       "dynasty": "遼",
       "dynastyEn": "Liao",
@@ -2213,9 +2227,9 @@
           "at": "last"
         }
       ],
-      "sourceId": "xiang-2016",
-      "citation": "向熹《漢語避諱研究》（2016）p. 21 附書影（敬作⿰苟㇯攵乀）；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
-      "witnessImg": "/taboo/ref-59.webp",
+      "sourceId": "kehong-goryeo",
+      "citation": "《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第43幅：「暎蔽，上於敬反」，「敬」缺「攵」末筆作「⿰苟㇯攵乀」；第64、80幅同。高田時雄（2010，《敦煌寫本研究年報》4，p. 7）以爲此本缺筆承自宋初底本。向熹《漢語避諱研究》（2016）p. 21 亦錄此形；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
+      "witnessImg": "/taboo/kehong-jing.webp",
       "ids": "⿰苟㇯攵乀"
     },
     {
@@ -2309,7 +2323,7 @@
         }
       ],
       "sourceId": "guangyun-shaoxing",
-      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第59幅「殷勤」、第102幅「上居殷反」，「殷」亦缺末筆。",
       "witnessImg": "/taboo/guangyun-shaoxing-yin.webp",
       "ids": "⿰㐆㇯殳乀"
     },
