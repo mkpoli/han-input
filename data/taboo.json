@@ -4687,23 +4687,16 @@
       "id": "vietnam-tayson-ping-mark",
       "char": "平",
       "tabooForm": "",
-      "ids": "⿱巛平",
       "witnessImg": "/taboo/ngo-1997-vietnam-tayson-ping.webp",
       "dynasty": "vietnam-new-nguyen",
       "ruler": "西山光中帝阮惠（又名阮光平）",
       "rulerEn": "Nguyễn Huệ (Emperor Quang Trung), also named Nguyễn Quang Bình",
       "kind": "component-substitution",
-      "change": [
-        {
-          "part": "平",
-          "to": "⿱巛平"
-        }
-      ],
       "omissionZh": "字上加波浪形三點；西山朝碑刻、刊本多不避",
       "omissionEn": "Three joined dots in the shape of a wave are added above; most Tây Sơn steles and books leave the character as it is",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。p. 183：此種加點如三點相連成波浪形，只見於西山景盛年間數道敕封，與阮朝加「巛」之「加樣」有別。"
     },
     {
       "id": "vietnam-tayson-fu",
