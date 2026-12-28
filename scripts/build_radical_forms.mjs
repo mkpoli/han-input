@@ -47,14 +47,26 @@ const zipped = name => JSON.parse(gunzipSync(readFileSync(join(IDS_DATA, name)))
 const glyphOf = radical => String.fromCodePoint(0x2EFF + radical).normalize('NFKC')
 const numberOf = new Map(Array.from({ length: 214 }, (_, i) => [glyphOf(i + 1), i + 1]))
 
-/** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, sources: string[], pairs: [string, string][], chars: string[] }} Form */
+/** Where a part stands, by the operator above it. A part inside another has no place of its own here. @type {Record<string, (string | null)[]>} */
+const PLACE_OF = {
+  '⿰': ['left', 'right'], '⿲': ['left', null, 'right'], '⿱': ['top', 'bottom'], '⿳': ['top', null, 'bottom'],
+  '⿺': ['bottom-left', null], '⿸': ['top-left', null], '⿹': ['top-right', null], '⿽': ['bottom-right', null],
+  '⿴': ['around', null], '⿵': ['around', null], '⿶': ['around', null], '⿷': ['around', null], '⿼': ['around', null],
+}
+const PLACES = ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'around']
+/** A place counts as usual with 3% of the characters and five of them, or with a quarter of them. */
+const isUsual = (/** @type {number} */ count, /** @type {number} */ total) => (count >= 5 && count >= total * 0.03) || count >= total / 4
+/** Fewer characters than this say nothing about where a shape stands. */
+const ENOUGH = 3
+
+/** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, places: string[], sources: string[], pairs: [string, string][], chars: string[] }} Form */
 /** @type {Map<number, Map<string, Form>>} */
 const table = new Map()
 /** @param {number} radical @param {string} key @param {string} char @param {string} source */
 function add(radical, key, char, source) {
   const forms = table.get(radical) ?? new Map()
   table.set(radical, forms)
-  const form = forms.get(key) ?? { char, sources: [], pairs: [], chars: [] }
+  const form = forms.get(key) ?? { char, places: [], sources: [], pairs: [], chars: [] }
   forms.set(key, form)
   if (!form.sources.includes(source)) form.sources.push(source)
   return form
@@ -62,10 +74,12 @@ function add(radical, key, char, source) {
 
 // The copy in ids-input gives each shape one parent, which loses 阝 under 阜 and 月 under 肉.
 for (const line of readFileSync(await fetchOnce(CJKVI), 'utf8').split(/\r?\n/)) {
-  const [parent, relation, char] = line.split(',')
+  const [parent, relation, char, place] = line.split(',')
   const radical = numberOf.get(parent)
   if (!radical || !char || !/^cjkvi\/radical-variant(-simplified)?$/.test(relation) || FILED_UNDER.has(char)) continue
   const form = add(radical, char.normalize('NFKC'), char.normalize('NFKC'), 'cjkvi')
+  // Stands until the corpus shows enough characters to count.
+  if (PLACES.includes(place)) form.places = [place]
   if (relation.endsWith('-simplified') && !NOT_SIMPLIFIED.has(char)) form.simplified = true
 }
 
@@ -181,6 +195,28 @@ function topParts(description) {
   const count = PARTS.get(glyphs[at++]) ?? 0
   const parts = Array.from({ length: count }, read)
   return at === glyphs.length && !/[(.[]/u.test(description) ? parts : []
+}
+
+/** Characters by the radical they are filed under, a part and its place. @type {Map<string, Map<string | null, Set<string>>>} */
+const standing = new Map()
+for (const [description, written] of byText) {
+  topParts(description).forEach((part, i) => {
+    const place = PLACE_OF[[...description][0]]?.[i] ?? null
+    for (const char of written) {
+      const key = `${radicalOf.get(char)} ${part}`
+      const places = standing.get(key) ?? new Map()
+      standing.set(key, places)
+      places.set(place, (places.get(place) ?? new Set()).add(char))
+    }
+  })
+}
+for (const [radical, forms] of table) for (const form of forms.values()) {
+  const places = standing.get(`${radical} ${form.char}`) ?? new Map()
+  const total = new Set([...places.values()].flatMap(chars => [...chars])).size
+  if (total < ENOUGH) continue
+  /** @param {string} place */
+  const count = place => places.get(place)?.size ?? 0
+  form.places = PLACES.filter(place => isUsual(count(place), total)).sort((a, b) => count(b) - count(a))
 }
 
 for (const [radical, forms] of table) {

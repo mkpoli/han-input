@@ -20,6 +20,9 @@
    "forms": [
     {
      "char": "乚",
+     "places": [
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -42,6 +45,9 @@
    "forms": [
     {
      "char": "亻",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -55,6 +61,9 @@
     },
     {
      "char": "𠆢",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -73,6 +82,9 @@
    "forms": [
     {
      "char": "𠘨",
+     "places": [
+      "around"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -91,6 +103,7 @@
    "forms": [
     {
      "char": "𠙴",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -104,6 +117,9 @@
    "forms": [
     {
      "char": "刂",
+     "places": [
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -122,6 +138,7 @@
    "forms": [
     {
      "char": "𠤎",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:140"
@@ -139,6 +156,7 @@
    "forms": [
     {
      "char": "𠤬",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -152,6 +170,9 @@
    "forms": [
     {
      "char": "⺊",
+     "places": [
+      "top"
+     ],
      "sources": [
       "ucv:45"
      ],
@@ -170,6 +191,9 @@
    "forms": [
     {
      "char": "𡭔",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -188,6 +212,9 @@
    "forms": [
     {
      "char": "尣",
+     "places": [
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:354b"
@@ -214,6 +241,7 @@
     },
     {
      "char": "𡯁",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:117"
@@ -223,6 +251,7 @@
     },
     {
      "char": "𡯂",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -231,6 +260,9 @@
     },
     {
      "char": "兀",
+     "places": [
+      "bottom-left"
+     ],
      "sources": [
       "ucv:354b"
      ],
@@ -256,6 +288,9 @@
     },
     {
      "char": "尤",
+     "places": [
+      "right"
+     ],
      "sources": [
       "ucv:250"
      ],
@@ -284,6 +319,7 @@
    "forms": [
     {
      "char": "𡰣",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -297,6 +333,10 @@
    "forms": [
     {
      "char": "川",
+     "places": [
+      "left",
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -315,6 +355,7 @@
    "forms": [
     {
      "char": "𢌬",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -328,6 +369,7 @@
    "forms": [
     {
      "char": "𢍺",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -341,6 +383,7 @@
    "forms": [
     {
      "char": "𢎗",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -354,6 +397,9 @@
    "forms": [
     {
      "char": "彑",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -382,6 +428,9 @@
    "forms": [
     {
      "char": "㣺",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -407,6 +456,9 @@
     },
     {
      "char": "忄",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -425,6 +477,10 @@
    "forms": [
     {
      "char": "户",
+     "places": [
+      "top-left",
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:7"
@@ -440,6 +496,9 @@
     },
     {
      "char": "戸",
+     "places": [
+      "top-left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:7"
@@ -459,6 +518,9 @@
    "forms": [
     {
      "char": "扌",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -476,6 +538,9 @@
     },
     {
      "char": "龵",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -494,6 +559,9 @@
    "forms": [
     {
      "char": "攵",
+     "places": [
+      "right"
+     ],
      "sources": [
       "cjkvi",
       "ucv:405"
@@ -513,6 +581,7 @@
    "forms": [
     {
      "char": "𣁬",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -526,6 +595,7 @@
    "forms": [
     {
      "char": "𣂑",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -539,6 +609,9 @@
    "forms": [
     {
      "char": "朩",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi",
       "ucv:233"
@@ -558,6 +631,9 @@
    "forms": [
     {
      "char": "龰",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -569,6 +645,9 @@
     },
     {
      "char": "𣥂",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -584,6 +663,9 @@
    "forms": [
     {
      "char": "𣦵",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -600,6 +682,7 @@
     },
     {
      "char": "𣦶",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -608,6 +691,9 @@
     },
     {
      "char": "歺",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:397b"
@@ -631,6 +717,9 @@
    "forms": [
     {
      "char": "𪠲",
+     "places": [
+      "right"
+     ],
      "sources": [
       "ucv:220a"
      ],
@@ -661,6 +750,7 @@
    "forms": [
     {
      "char": "𣫬",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -674,6 +764,9 @@
    "forms": [
     {
      "char": "氵",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -687,6 +780,9 @@
     },
     {
      "char": "氺",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi",
       "ucv:32a"
@@ -706,6 +802,9 @@
    "forms": [
     {
      "char": "灬",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi",
       "nucv:403"
@@ -725,6 +824,9 @@
    "forms": [
     {
      "char": "爫",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -743,6 +845,9 @@
    "forms": [
     {
      "char": "丬",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:363"
@@ -757,6 +862,7 @@
     },
     {
      "char": "𤕪",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -770,6 +876,9 @@
    "forms": [
     {
      "char": "牜",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -788,6 +897,9 @@
    "forms": [
     {
      "char": "犭",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -806,6 +918,7 @@
    "forms": [
     {
      "char": "𤣥",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:298d"
@@ -822,6 +935,9 @@
    "forms": [
     {
      "char": "王",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:252"
@@ -836,6 +952,9 @@
     },
     {
      "char": "𤣩",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -854,6 +973,7 @@
    "forms": [
     {
      "char": "𤮺",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -867,6 +987,7 @@
    "forms": [
     {
      "char": "𤯓",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -883,6 +1004,7 @@
    "forms": [
     {
      "char": "𤴓",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -894,6 +1016,9 @@
     },
     {
      "char": "𤴔",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -912,6 +1037,9 @@
    "forms": [
     {
      "char": "礻",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -925,6 +1053,7 @@
     },
     {
      "char": "𥘅",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -945,6 +1074,7 @@
    "forms": [
     {
      "char": "𥝌",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -963,6 +1093,7 @@
    "forms": [
     {
      "char": "𥤢",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -976,6 +1107,9 @@
    "forms": [
     {
      "char": "𥫗",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -994,6 +1128,9 @@
    "forms": [
     {
      "char": "糹",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:46"
@@ -1008,6 +1145,9 @@
     },
     {
      "char": "纟",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1039,6 +1179,9 @@
    "forms": [
     {
      "char": "𦈢",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:390"
@@ -1063,6 +1206,7 @@
     },
     {
      "char": "𠙻",
+     "places": [],
      "sources": [
       "ucv:295"
      ],
@@ -1076,6 +1220,9 @@
    "forms": [
     {
      "char": "㓁",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1089,6 +1236,7 @@
     },
     {
      "char": "䍏",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1097,6 +1245,9 @@
     },
     {
      "char": "罒",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi",
       "nucv:402"
@@ -1111,6 +1262,9 @@
     },
     {
      "char": "罓",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1128,6 +1282,9 @@
     },
     {
      "char": "𦉪",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1140,6 +1297,7 @@
     },
     {
      "char": "𦉫",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1150,6 +1308,7 @@
     },
     {
      "char": "𦉭",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1158,6 +1317,7 @@
     },
     {
      "char": "𦉰",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1171,6 +1331,7 @@
     },
     {
      "char": "𦉳",
+     "places": [],
      "sources": [
       "ucv:238"
      ],
@@ -1186,6 +1347,7 @@
    "forms": [
     {
      "char": "𦍋",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1196,6 +1358,9 @@
     },
     {
      "char": "𦍌",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi",
       "ucv:100"
@@ -1210,6 +1375,9 @@
     },
     {
      "char": "𦍍",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1227,6 +1395,12 @@
    "forms": [
     {
      "char": "羽",
+     "places": [
+      "right",
+      "left",
+      "top",
+      "bottom"
+     ],
      "sources": [
       "ucv:33"
      ],
@@ -1263,6 +1437,10 @@
    "forms": [
     {
      "char": "耂",
+     "places": [
+      "top",
+      "top-left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1288,6 +1466,7 @@
    "forms": [
     {
      "char": "肀",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1306,6 +1485,10 @@
    "forms": [
     {
      "char": "月",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1319,6 +1502,9 @@
     },
     {
      "char": "𠕎",
+     "places": [
+      "left"
+     ],
      "sources": [
       "ucv:468"
      ],
@@ -1331,6 +1517,7 @@
     },
     {
      "char": "𮌇",
+     "places": [],
      "sources": [
       "ucv:468"
      ],
@@ -1344,6 +1531,11 @@
    "forms": [
     {
      "char": "𦣞",
+     "places": [
+      "left",
+      "right",
+      "bottom"
+     ],
      "sources": [
       "cjkvi",
       "ucv:163"
@@ -1363,6 +1555,7 @@
    "forms": [
     {
      "char": "𦣹",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1376,6 +1569,7 @@
    "forms": [
     {
      "char": "𦤳",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1384,6 +1578,7 @@
     },
     {
      "char": "𦤴",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1397,6 +1592,9 @@
    "forms": [
     {
      "char": "𦥑",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi",
       "ucv:168"
@@ -1411,6 +1609,7 @@
     },
     {
      "char": "𦥒",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1419,6 +1618,7 @@
     },
     {
      "char": "𦥓",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1432,6 +1632,7 @@
    "forms": [
     {
      "char": "𠂨",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1445,6 +1646,9 @@
    "forms": [
     {
      "char": "䒑",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1458,6 +1662,9 @@
     },
     {
      "char": "艹",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi",
       "nucv:404",
@@ -1492,6 +1699,7 @@
    "forms": [
     {
      "char": "𭅰",
+     "places": [],
      "sources": [
       "ucv:486"
      ],
@@ -1502,6 +1710,7 @@
     },
     {
      "char": "𮓗",
+     "places": [],
      "sources": [
       "ucv:486"
      ],
@@ -1515,6 +1724,9 @@
    "forms": [
     {
      "char": "䖝",
+     "places": [
+      "left"
+     ],
      "sources": [
       "ucv:275a"
      ],
@@ -1537,6 +1749,9 @@
    "forms": [
     {
      "char": "衤",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1550,6 +1765,9 @@
     },
     {
      "char": "𧘇",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1568,6 +1786,10 @@
    "forms": [
     {
      "char": "西",
+     "places": [
+      "top",
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1581,6 +1803,9 @@
     },
     {
      "char": "覀",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1603,6 +1828,10 @@
    "forms": [
     {
      "char": "见",
+     "places": [
+      "right",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1632,6 +1861,7 @@
    "forms": [
     {
      "char": "𧢲",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1645,6 +1875,9 @@
    "forms": [
     {
      "char": "訁",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1658,6 +1891,9 @@
     },
     {
      "char": "讠",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1689,6 +1925,7 @@
    "forms": [
     {
      "char": "𧰧",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1697,6 +1934,9 @@
     },
     {
      "char": "𧰨",
+     "places": [
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1715,6 +1955,10 @@
    "forms": [
     {
      "char": "贝",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1746,6 +1990,7 @@
    "forms": [
     {
      "char": "赱",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1754,6 +1999,9 @@
     },
     {
      "char": "𧺆",
+     "places": [
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:423"
@@ -1772,6 +2020,7 @@
     },
     {
      "char": "𣥚",
+     "places": [],
      "sources": [
       "ucv:423"
      ],
@@ -1787,6 +2036,9 @@
    "forms": [
     {
      "char": "𧾷",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1805,6 +2057,7 @@
    "forms": [
     {
      "char": "𨈏",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1813,6 +2066,7 @@
     },
     {
      "char": "𨈐",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1821,6 +2075,7 @@
     },
     {
      "char": "𨈑",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1834,6 +2089,10 @@
    "forms": [
     {
      "char": "车",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1865,6 +2124,7 @@
    "forms": [
     {
      "char": "𨐌",
+     "places": [],
      "sources": [
       "ucv:298s"
      ],
@@ -1885,6 +2145,7 @@
    "forms": [
     {
      "char": "𨑃",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1893,6 +2154,7 @@
     },
     {
      "char": "𨑄",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1906,6 +2168,9 @@
    "forms": [
     {
      "char": "辶",
+     "places": [
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:245"
@@ -1934,6 +2199,7 @@
     },
     {
      "char": "𠔇",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1947,6 +2213,9 @@
    "forms": [
     {
      "char": "阝",
+     "places": [
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1960,6 +2229,9 @@
     },
     {
      "char": "𨙨",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1975,6 +2247,9 @@
    "forms": [
     {
      "char": "釒",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -1988,6 +2263,9 @@
     },
     {
      "char": "钅",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2019,6 +2297,9 @@
    "forms": [
     {
      "char": "镸",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2036,6 +2317,7 @@
     },
     {
      "char": "𨱗",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2044,6 +2326,7 @@
     },
     {
      "char": "𨱘",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2052,6 +2335,11 @@
     },
     {
      "char": "长",
+     "places": [
+      "left",
+      "right",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2077,6 +2365,7 @@
    "forms": [
     {
      "char": "𨳇",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2085,6 +2374,7 @@
     },
     {
      "char": "𨳈",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2093,6 +2383,9 @@
     },
     {
      "char": "门",
+     "places": [
+      "around"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2124,6 +2417,9 @@
    "forms": [
     {
      "char": "阝",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2137,6 +2433,9 @@
     },
     {
      "char": "𨸏",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2155,6 +2454,10 @@
    "forms": [
     {
      "char": "青",
+     "places": [
+      "left",
+      "right"
+     ],
      "sources": [
       "cjkvi",
       "ucv:319"
@@ -2174,6 +2477,7 @@
    "forms": [
     {
      "char": "靣",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2184,6 +2488,7 @@
     },
     {
      "char": "𠚑",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2197,6 +2502,9 @@
    "forms": [
     {
      "char": "韦",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2221,6 +2529,10 @@
     },
     {
      "char": "𮧯",
+     "places": [
+      "left",
+      "right"
+     ],
      "sources": [
       "ucv:472"
      ],
@@ -2239,6 +2551,7 @@
    "forms": [
     {
      "char": "𩑋",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2247,6 +2560,9 @@
     },
     {
      "char": "页",
+     "places": [
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2278,6 +2594,10 @@
    "forms": [
     {
      "char": "风",
+     "places": [
+      "bottom-left",
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2309,6 +2629,7 @@
    "forms": [
     {
      "char": "𩙱",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2317,6 +2638,10 @@
     },
     {
      "char": "飞",
+     "places": [
+      "top",
+      "top-right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2335,6 +2660,9 @@
    "forms": [
     {
      "char": "飠",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2348,6 +2676,9 @@
     },
     {
      "char": "饣",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2362,6 +2693,7 @@
     },
     {
      "char": "𠋑",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2370,6 +2702,9 @@
     },
     {
      "char": "𩙿",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2383,6 +2718,7 @@
     },
     {
      "char": "𩚀",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2393,6 +2729,7 @@
     },
     {
      "char": "𩚁",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2401,6 +2738,7 @@
     },
     {
      "char": "𩚃",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2414,6 +2752,10 @@
    "forms": [
     {
      "char": "𩠐",
+     "places": [
+      "right",
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2439,6 +2781,7 @@
    "forms": [
     {
      "char": "𫠉",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2450,6 +2793,10 @@
     },
     {
      "char": "马",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2481,6 +2828,10 @@
    "forms": [
     {
      "char": "髙",
+     "places": [
+      "left",
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2499,6 +2850,7 @@
    "forms": [
     {
      "char": "𩰊",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2507,6 +2859,7 @@
     },
     {
      "char": "𩰋",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2520,6 +2873,10 @@
    "forms": [
     {
      "char": "𮫙",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "ucv:354f"
      ],
@@ -2542,6 +2899,7 @@
    "forms": [
     {
      "char": "𤋳",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:322"
@@ -2551,6 +2909,9 @@
     },
     {
      "char": "𩵋",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:322"
@@ -2565,6 +2926,10 @@
     },
     {
      "char": "鱼",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2589,6 +2954,7 @@
     },
     {
      "char": "𮫬",
+     "places": [],
      "sources": [
       "ucv:322"
      ],
@@ -2604,6 +2970,7 @@
    "forms": [
     {
      "char": "𫠓",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2612,6 +2979,11 @@
     },
     {
      "char": "鸟",
+     "places": [
+      "right",
+      "bottom",
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2643,6 +3015,7 @@
    "forms": [
     {
      "char": "𠧸",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2651,6 +3024,9 @@
     },
     {
      "char": "卤",
+     "places": [
+      "left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2682,6 +3058,7 @@
    "forms": [
     {
      "char": "𢉖",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:443"
@@ -2696,6 +3073,10 @@
    "forms": [
     {
      "char": "麦",
+     "places": [
+      "left",
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2725,6 +3106,10 @@
    "forms": [
     {
      "char": "黄",
+     "places": [
+      "left",
+      "right"
+     ],
      "sources": [
       "cjkvi",
       "ucv:299"
@@ -2745,6 +3130,10 @@
    "forms": [
     {
      "char": "黒",
+     "places": [
+      "bottom",
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi",
       "ucv:184"
@@ -2759,6 +3148,7 @@
     },
     {
      "char": "𪐗",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2774,6 +3164,10 @@
    "forms": [
     {
      "char": "黾",
+     "places": [
+      "bottom",
+      "right"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2805,6 +3199,7 @@
    "forms": [
     {
      "char": "𪔂",
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:492"
@@ -2819,6 +3214,7 @@
    "forms": [
     {
      "char": "鼔",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2827,6 +3223,7 @@
     },
     {
      "char": "𡔷",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2842,6 +3239,7 @@
    "forms": [
     {
      "char": "鼡",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2860,6 +3258,7 @@
    "forms": [
     {
      "char": "𪗄",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2868,6 +3267,9 @@
     },
     {
      "char": "齐",
+     "places": [
+      "around"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2899,6 +3301,7 @@
    "forms": [
     {
      "char": "𣦋",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2907,6 +3310,10 @@
     },
     {
      "char": "齿",
+     "places": [
+      "left",
+      "bottom"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2938,6 +3345,9 @@
    "forms": [
     {
      "char": "龙",
+     "places": [
+      "top"
+     ],
      "sources": [
       "cjkvi"
      ],
@@ -2969,6 +3379,7 @@
    "forms": [
     {
      "char": "𪚦",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2977,6 +3388,7 @@
     },
     {
      "char": "𪛉",
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2985,6 +3397,11 @@
     },
     {
      "char": "龟",
+     "places": [
+      "right",
+      "bottom",
+      "bottom-left"
+     ],
      "sources": [
       "cjkvi"
      ],

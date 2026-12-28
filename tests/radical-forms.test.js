@@ -15,6 +15,21 @@ describe('radical shapes', () => {
     expect(drawn).toHaveLength(3)
     expect(new Set(drawn.map(drawing => drawing.d)).size).toBe(3)
   })
+  test('a shape carries the places it usually takes, the most usual first', () => {
+    /** @param {number} radical @param {string} char */
+    const places = (radical, char) => rows.find(row => row.radical === radical)?.forms.find(form => form.char === char)?.places
+    expect(places(9, '亻')).toEqual(['left'])
+    expect(places(9, '𠆢')).toEqual(['top'])
+    expect(places(61, '忄')).toEqual(['left'])
+    expect(places(86, '灬')).toEqual(['bottom'])
+    expect(places(122, '罒')?.[0]).toBe('top')
+    expect(places(162, '辶')).toEqual(['bottom-left'])
+    // 阝 stands on the right under 邑 and on the left under 阜; 月 on the left in 肚, below in 背.
+    expect([places(163, '阝'), places(170, '阝')]).toEqual([['right'], ['left']])
+    expect(places(130, '月')).toEqual(['left', 'bottom'])
+    // Too few characters to count, but CJKVI records a place.
+    expect(places(75, '朩')).toEqual(['bottom'])
+  })
   test('a pair differs in the radical alone', () => {
     const pairs = rows.flatMap(row => row.forms.flatMap(form => form.pairs.map(pair => pair.join(''))))
     expect(pairs).toContain('蛗𧋰')

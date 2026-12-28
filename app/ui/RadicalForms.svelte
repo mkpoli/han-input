@@ -57,7 +57,12 @@
                 {:else}
                   {@render char(form.char)}
                 {/if}
-                {#if form.simplified}<span class="tag">{t('radicals.forms.simplified')}</span>{/if}
+                {#if form.simplified || form.places.length}
+                  <span class="tags">
+                    {#if form.simplified}<span>{t('radicals.forms.simplified')}</span>{/if}
+                    {#each form.places as place (place)}<span>{t(`radicals.forms.place.${place}`)}</span>{/each}
+                  </span>
+                {/if}
               </td>
               <td>
                 <div class="examples">
@@ -99,7 +104,7 @@
   .shape{white-space:nowrap}
   .drawings{display:grid;grid-template-columns:repeat(2,max-content);inline-size:max-content}
   .drawn{display:block;inline-size:30px;block-size:30px;margin:3px}
-  .tag{color:var(--ui-color-ink-muted);font-size:var(--ui-text-2xs)}
+  .tags{display:inline-flex;flex-wrap:wrap;gap:0 var(--ui-space-xs);max-inline-size:7em;padding-inline:3px;vertical-align:middle;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .examples{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--ui-space-md)}
   .pair{display:inline-flex;align-items:center;white-space:nowrap}
   .arrow{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
@@ -111,5 +116,6 @@
     .char{font-size:21px}
     .head,.shape .char{font-size:26px}
     .examples{column-gap:var(--ui-space-xs)}
+    .tags{flex-direction:column}
   }
 </style>

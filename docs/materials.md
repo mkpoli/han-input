@@ -172,6 +172,8 @@ neither makes the glyphs identical in every font.
 
 `scripts/build_radical_forms.mjs` writes `data/radical-forms.json` from two lists. CJKVI's `radical-variants.txt` names variants of the radicals; the strokes and separate characters it also files under a radical, such as 甲 under 田, are left out. Unihan’s `kSimplifiedVariant` adds the simplified label where CJKVI has none. The UCV list (IRG N2978) groups shapes of components in general, look-alikes included, so its shapes are picked one by one in the script. Shapes that are characters with a reading of their own in Unihan, such as 𡕒 (kuà) under 夂, are left out by a fixed list in the script; a few remain as examples, such as 𦘒 under 聿. Shapes of 羽, 艹 and 辶 that share a code point are drawn side by side from GlyphWiki's outlines of the UCV entries.
 
+Where a shape stands is counted from the same corpus: the places it takes under the first operator, among the characters filed under its radical in Unihan. The most usual place comes first, and a place is listed with five characters and 3% of them, or with a quarter of them. A shape with fewer than three such characters takes the place CJKVI records, if any, and otherwise has none.
+
 A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` corpus that differ in the radical alone, no description in common, both characters under that radical in Unihan, and a source in `han-variants` that records them as variants. Single examples only contain the shape. Pairs stand before single examples, since they show the change itself. Within each, common characters come first, by Unihan’s `kGradeLevel`, the first level of 通用規範漢字表 and 常用漢字; rare ones fill the row when too few common ones exist.
 
 ## Search by meaning
