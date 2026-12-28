@@ -893,6 +893,8 @@ describe('taboo-character reference dataset and helpers', () => {
     const qing = DATA.entries.filter(e => e.id.startsWith('qing-sub-'))
     const forms = char => qing.filter(e => e.char === char).map(e => e.tabooForm).join('')
     expect(['玄', '胤', '真', '曆', '儀'].map(forms)).toEqual(['圓昊上黑神微', '裔衍茂㣧', '正徵實貞', '法天書位憲', '典封禮輿宜'])
+    const listed = DATA.entries.filter(e => e.dynasty === 'qing').flatMap(e => [e.tabooForm, ...(e.altForms ?? [])].filter(Boolean).map(form => `${e.char} ${form} ${e.ruler}`))
+    expect(listed.filter((form, i) => listed.indexOf(form) !== i)).toEqual([])
     const rulers = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qing').map(e => e.ruler)
     expect(rulers.indexOf('福康安')).toBeGreaterThan(rulers.lastIndexOf('清末帝溥儀（宣統）'))
   })

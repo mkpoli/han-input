@@ -9140,7 +9140,6 @@
       "tabooForm": "禎",
       "altForms": [
         "真",
-        "正",
         "貞"
       ],
       "evidence": "secondary",
@@ -9186,9 +9185,6 @@
       "id": "qing-yong-sub",
       "char": "顒",
       "tabooForm": "禺",
-      "altForms": [
-        "容"
-      ],
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清仁宗顒琰（嘉慶）",
@@ -9201,9 +9197,6 @@
       "id": "qing-yan-sub",
       "char": "琰",
       "tabooForm": "炎",
-      "altForms": [
-        "琬"
-      ],
       "evidence": "secondary",
       "dynasty": "qing",
       "ruler": "清仁宗顒琰（嘉慶）",
@@ -9256,10 +9249,6 @@
       "char": "儀",
       "tabooForm": "怡",
       "altForms": [
-        "宜",
-        "輿",
-        "禮",
-        "典",
         "威"
       ],
       "evidence": "secondary",
@@ -16130,7 +16119,7 @@
       "omissionEn": "The poet Wang Shizhen 王士禛 was renamed 王士正",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 191：陳垣《史諱舉例》卷八：「清世宗胤禛，改王士禛爲士正，又改士禎。」"
+      "citation": "王建《史諱辭典》（2011）p. 191：陳垣《史諱舉例》卷八：「清世宗胤禛，改王士禛爲士正，又改士禎。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-zhen-lucky-zheng",
@@ -16145,20 +16134,6 @@
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 26–27：周城《宋東京考・京城》：「崇禎十五年，李自成攻圍五閱月不克。」單遠慕校勘記：「『禎』原作『正』，系爲避清雍正皇帝胤禛的名諱改，今予改回。」"
-    },
-    {
-      "id": "qing-sub-zhen-chaste-zheng",
-      "char": "貞",
-      "tabooForm": "正",
-      "dynasty": "qing",
-      "ruler": "清世宗胤禛（雍正，嫌名）",
-      "rulerEn": "Yinzhen (Yongzheng Emperor, near-homophone)",
-      "kind": "substitution",
-      "omissionZh": "《本草綱目》「貞瑞」作「正瑞」",
-      "omissionEn": "貞瑞, a good omen, stands as 正瑞 in the Compendium of Materia Medica",
-      "evidence": "secondary",
-      "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 264：李時珍《本草綱目・介部・貝子》：「徑尺之貝，三代之貞瑞，靈奇之秘寶。」劉衡如校：「『貞』原作『正』，金陵本及《埤雅》卷三同，當是避諱。」"
     },
     {
       "id": "qing-sub-zhen-true-zheng",
@@ -16228,7 +16203,7 @@
       "omissionEn": "弘文館, the academy, stands as 紅文館 in the novel Flowers in the Mirror",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 69：李汝珍《鏡花緣》六二回：「又命工部蓋了許多群房，賜名紅文館。」"
+      "citation": "王建《史諱辭典》（2011）p. 69「紅文館」條：「弘文館。避清高宗弘曆諱改。」李汝珍《鏡花緣》六二回：「又命工部蓋了許多群房，賜名紅文館。」"
     },
     {
       "id": "qing-sub-li-fa",
@@ -16312,7 +16287,7 @@
       "omissionEn": "The scholar Li Yong 李顒 stands as 李容",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 103：《清史列傳・李容傳》：「李容，字中孚，陝西周至人。」原注：「按中孚名顒，史館因避諱改作容。」"
+      "citation": "王建《史諱辭典》（2011）p. 103：《清史列傳・李容傳》：「李容，字中孚，陝西周至人。」原注：「按中孚名顒，史館因避諱改作容。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-yong-rong2",
@@ -16354,7 +16329,7 @@
       "omissionEn": "The Song scholar Yu Yan 俞琰 stands as 俞琬",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 241：陳垣《史諱舉例》卷八：「清仁宗（諱）顒琰，《簡明目錄》改宋・俞琰爲俞琬。」"
+      "citation": "王建《史諱辭典》（2011）p. 241：陳垣《史諱舉例》卷八：「清仁宗（諱）顒琰，《簡明目錄》改宋・俞琰爲俞琬。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-yi-dian",
@@ -16368,7 +16343,7 @@
       "omissionEn": "The office 儀制司 became 典制司",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 39：《清史稿・職官志一》：「宣統元年，避帝諱，改儀制司曰典制。」"
+      "citation": "王建《史諱辭典》（2011）p. 39：《清史稿・職官志一》：「宣統元年，避帝諱，改儀制司曰典制。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-yi-feng",
@@ -16396,7 +16371,7 @@
       "omissionEn": "The office 掌儀司 became 掌禮司",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 257：《清史稿・職官志五》：「宣統元年，避上諱改掌儀司曰掌禮。」"
+      "citation": "王建《史諱辭典》（2011）p. 257：《清史稿・職官志五》：「宣統元年，避上諱改掌儀司曰掌禮。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-yi-yu",
@@ -16406,11 +16381,11 @@
       "ruler": "清末帝溥儀（宣統）",
       "rulerEn": "Puyi (Xuantong Emperor)",
       "kind": "substitution",
-      "omissionZh": "「鑾儀衛」改「鑾輿衛」",
-      "omissionEn": "The imperial equipage department 鑾儀衛 became 鑾輿衛",
+      "omissionZh": "「鑾儀使」改「鑾輿使」",
+      "omissionEn": "The post 鑾儀使, head of the imperial equipage, became 鑾輿使",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 117：《清史稿・職官志四》：「宣統元年，避帝諱，改鑾儀使爲鑾輿使，治儀正、整儀衛並易『儀』爲『宜』。」"
+      "citation": "王建《史諱辭典》（2011）p. 117：《清史稿・職官志四》：「宣統元年，避帝諱，改鑾儀使爲鑾輿使，治儀正、整儀衛並易『儀』爲『宜』。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-yi-yi",
@@ -16424,7 +16399,7 @@
       "omissionEn": "The post 治儀正 became 治宜正",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 117：《清史稿・職官志四》：「宣統元年，避帝諱，改鑾儀使爲鑾輿使，治儀正、整儀衛並易『儀』爲『宜』。」"
+      "citation": "王建《史諱辭典》（2011）p. 117：《清史稿・職官志四》：「宣統元年，避帝諱，改鑾儀使爲鑾輿使，治儀正、整儀衛並易『儀』爲『宜』。」黃一農《清代避諱研究》（2024）p. 465亦列。"
     },
     {
       "id": "qing-sub-cheng-xing",
@@ -16501,8 +16476,8 @@
       "char": "恭",
       "tabooForm": "仰",
       "dynasty": "qing",
-      "ruler": "莊有恭（嫌名）",
-      "rulerEn": "Zhuang Yougong, Qing governor-general (near-homophone)",
+      "ruler": "莊有恭",
+      "rulerEn": "Zhuang Yougong, Qing governor-general",
       "kind": "substitution",
       "omissionZh": "稟帖「恭惟」改「仰維」",
       "omissionEn": "恭惟, the opening of a letter, became 仰維",
@@ -16515,8 +16490,8 @@
       "char": "恭",
       "tabooForm": "辰",
       "dynasty": "qing",
-      "ruler": "莊有恭（嫌名）",
-      "rulerEn": "Zhuang Yougong, Qing governor-general (near-homophone)",
+      "ruler": "莊有恭",
+      "rulerEn": "Zhuang Yougong, Qing governor-general",
       "kind": "substitution",
       "omissionZh": "稟帖「恭惟」改「辰維」",
       "omissionEn": "恭惟, the opening of a letter, became 辰維",
