@@ -3,13 +3,14 @@ import { hasHan } from '../../src/script.js'
 
 /** @typedef {import('../../scripts/sources/sawndip-words.mjs').SawndipWord} SawndipWord */
 /** @typedef {{ form: string, sources: ('table' | 'wiktionary')[], note?: import('../../scripts/sources/sawndip-words.mjs').SawndipNote }} SawndipForm */
-/** @typedef {{ word: string, en: string[], zh: string[], hans: string[], rest: string[], forms: SawndipForm[] }} SawndipEntry */
+/** @typedef {{ word: string, en: string[], zh: string[], hans: string[], rest: string[], forms: SawndipForm[], senses?: PlacedSense[] }} SawndipEntry `senses` has the readings by place, with the characters judged to go with them */
+/** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedSense} PlacedSense */
 /** @typedef {'form' | 'meaning' | 'part'} SawndipMatch */
 
 /** Joins the character table and the Wiktionary words.
- * @param {{ code: string, chars: string[] }[]} table @param {SawndipWord[]} words
+ * @param {{ code: string, chars: string[] }[]} table @param {SawndipWord[]} words @param {PlacedSense[]} [places]
  * @returns {SawndipEntry[]} */
-export function joinSawndip(table, words) {
+export function joinSawndip(table, words, places = []) {
   /** @type {Map<string, SawndipEntry & { at: Map<string, SawndipForm> }>} */
   const entries = new Map()
   /** @param {string} word */
@@ -40,6 +41,10 @@ export function joinSawndip(table, words) {
       if (notes[form]) item.note = notes[form]
     }
   }
+  for (const sense of places) {
+    const row = entry(sense.word)
+    ;(row.senses ??= []).push(sense)
+  }
   return [...entries.values()].filter(row => row.forms.length)
     .map(({ at: _, ...row }) => ({ ...row, forms: row.forms.sort((a, b) => Number(isDescription(a.form)) - Number(isDescription(b.form))) }))
     .sort((a, b) => (a.word < b.word ? -1 : 1))
@@ -54,7 +59,8 @@ let pending
 export const loadSawndip = () => (pending ??= Promise.all([
   loadRequiredScheme('sawndip'),
   import('../../data/sawndip-words.json').then(file => /** @type {SawndipWord[]} */ (/** @type {unknown} */ (file.default))),
-]).then(([table, words]) => joinSawndip(table, words)).catch(error => { pending = undefined; throw error }))
+  import('../../data/sawndip-places.json').then(file => /** @type {PlacedSense[]} */ (/** @type {unknown} */ (file.default))),
+]).then(([table, words, places]) => joinSawndip(table, words, places)).catch(error => { pending = undefined; throw error }))
 
 /** @param {string} text */
 const plain = text => text.normalize('NFC').toLowerCase()

@@ -7,6 +7,7 @@
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
+  import SawndipPlaces from '../ui/SawndipPlaces.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { findSawndip, isDescription, loadSawndip, sawndipTerms } from '../lib/sawndip.js'
 
@@ -76,19 +77,28 @@
   }
   /** @param {SawndipForm} item */
   const sourcesOf = item => [zhNote(item.note), item.note?.en, item.sources.map(id => (id === 'table' ? 'DracoLoong' : 'Wiktionary')).join(', ')].filter(Boolean).join(' · ')
+  /** The characters not yet judged to go with a reading of some place. @param {SawndipEntry} row */
+  function unplaced(row) {
+    const placed = new Set(row.senses?.flatMap(sense => sense.lines.flatMap(line => line.by.flatMap(item => item.forms))))
+    return row.forms.filter(item => !placed.has(item.form))
+  }
   /** @param {string} word */
   const ipaOf = word => word.split(' ').map(zhuangToIpa).filter(Boolean).join(' ')
 </script>
 
+{#snippet glyph(/** @type {SawndipForm} */ item, /** @type {SawndipEntry} */ row)}
+  {#if isDescription(item.form)}
+    <a class="glyph" aria-label={`${item.form} ${row.word}`} title={`${item.form} · ${sourcesOf(item)}`} href={`https://ids.mkpo.li/${encodeURIComponent(item.form)}`} target="_blank" rel="noopener noreferrer"><span class="drawn"><RccGlyph ids={item.form} size="sm" /></span></a>
+  {:else}
+    <a class="glyph" lang="und-Hani" title={sourcesOf(item)} href={link('sawndip', { q: route.q, c: item.form })}
+      aria-current={route.c === item.form ? 'true' : undefined} onclick={event => follow(event, () => choose(item.form))}>{item.form}</a>
+  {/if}
+{/snippet}
+
 {#snippet character(/** @type {SawndipForm} */ item, /** @type {SawndipEntry} */ row, /** @type {{ lang: string, list: string[], rest: string[] }} */ meanings)}
   {@const note = noteOf(item.note, meanings, row)}
   <span class="form">
-    {#if isDescription(item.form)}
-      <a class="glyph" aria-label={`${item.form} ${row.word}`} title={`${item.form} · ${sourcesOf(item)}`} href={`https://ids.mkpo.li/${encodeURIComponent(item.form)}`} target="_blank" rel="noopener noreferrer"><span class="drawn"><RccGlyph ids={item.form} size="sm" /></span></a>
-    {:else}
-      <a class="glyph" lang="und-Hani" title={sourcesOf(item)} href={link('sawndip', { q: route.q, c: item.form })}
-        aria-current={route.c === item.form ? 'true' : undefined} onclick={event => follow(event, () => choose(item.form))}>{item.form}</a>
-    {/if}
+    {@render glyph(item, row)}
     {#if note.text}<span class="note" lang={note.lang}>{note.text}</span>{/if}
   </span>
 {/snippet}
@@ -143,8 +153,15 @@
               {:else if meanings.list.length}<span lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{meanings.list[0]}</span>
               {:else}<span class="ui-hint">{t('sawndip.noMeaning')}</span>{/if}
             </td>
-            <td class="chars" role="cell"><div>{#each row.forms as item (item.form)}{@render character(item, row, meanings)}{/each}</div></td>
+            <td class="chars" role="cell"><div>{#each unplaced(row) as item (item.form)}{@render character(item, row, meanings)}{/each}</div></td>
           </tr>
+          {#if row.senses}
+            <tr role="row" class="places"><td role="cell" colspan="3">
+              <SawndipPlaces senses={row.senses} forms={row.forms}>
+                {#snippet character(item)}{@render glyph(item, row)}{/snippet}
+              </SawndipPlaces>
+            </td></tr>
+          {/if}
         {/each}
       </tbody>
     </table>
@@ -152,7 +169,11 @@
   {/if}
   <p class="ui-hint credits">
     <a href="https://github.com/DracoLoong/sawndip-tables">DracoLoong, Sawndip table</a> (<a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>) ·
-    <a href="https://en.wiktionary.org/wiki/Category:Zhuang_language">Wiktionary</a>, <a lang="zh" href="https://zh.wiktionary.org/wiki/Category:壯語">維基詞典</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)
+    <a href="https://en.wiktionary.org/wiki/Category:Zhuang_language">Wiktionary</a>, <a lang="zh" href="https://zh.wiktionary.org/wiki/Category:壯語">維基詞典</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ·
+    <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <span lang="zh">張均如等《壯語方言研究》1999</span> ·
+    <a lang="zh" href="https://github.com/osfans/MCPDict">漢字音典</a> ·
+    <a lang="zh" href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">字統網</a>（<span lang="zh">荔波《布依方塊古文字》</span>） ·
+    <a lang="vi" href="https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en">Từ điển chữ Nôm Tày</a>, Hoàng Triều Ân 2003, © VNPF
   </p>
 </div>
 
@@ -177,6 +198,8 @@
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .drawn{display:block;inline-size:2.1rem;block-size:2.1rem}
   .note{font-size:var(--ui-text-xs);line-height:1.3;text-align:center;color:var(--ui-color-ink-soft)}
+  .places td{padding-block:0 var(--ui-space-lg);border:0}
+  tbody tr.places{border:0}
   .more{margin-block-start:var(--ui-space-md)}
   .credits{margin-block-start:var(--ui-space-xl)}
   @media(max-width:640px){

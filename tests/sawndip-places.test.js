@@ -1,0 +1,34 @@
+import { expect, test } from 'bun:test'
+import places from '../data/sawndip-places.json'
+import { SENSES, buildSawndipPlaces, initialOf } from '../scripts/sources/sawndip-places.mjs'
+import { joinSawndip } from '../app/lib/sawndip.js'
+
+const row = (Language_ID, Parameter_ID, Form) => ({ Language_ID, Parameter_ID, Form })
+const eye = (rows, bouyei = [], tay = []) => buildSawndipPlaces(rows, () => undefined, bouyei, tay).find(sense => sense.word === 'da')
+
+test('initials stop at a vowel, a nasal vowel included', () => {
+  expect(['kɣau3', 'phjɔ:m2', 'ha1', 'thã2'].map(initialOf)).toEqual(['kɣ', 'phj', 'h', 'th'])
+})
+
+test('places are grouped by initial, and an initial without a phonetic gets a line of its own', () => {
+  const { lines } = eye([row('837', '45_eye', 'ta1'), row('839', '45_eye', 'ta1'), row('842', '45_eye', 'ha1'), row('842', '15_bone', 'duk7')])
+  expect(lines.find(line => line.at.includes('t')).readings).toEqual([['ta1', ['837', '839']]])
+  expect(lines.find(line => line.at.includes('h'))).toEqual({ at: ['h'], readings: [['ha1', ['842']]], by: [] })
+})
+
+test('Bouyei characters follow the spelling and Tày ones the entry', () => {
+  const sense = eye([row('731', '45_eye', 'lək42 ta24')], [['dal.0', '𭾚'], ['dalx.0', '大']], [{ id: 2274, chars: '𱲬', reading: 'THA', url: 'a' }, { id: 2275, chars: '他', reading: 'THA', url: 'b' }])
+  expect(sense.bouyei).toEqual({ word: 'dal', said: ['lək42 ta24'], forms: ['𭾚'] })
+  expect(sense.tay).toEqual([{ word: 'tha', entries: [['𱲬', 'a'], ['他', 'b']] }])
+})
+
+test('the committed file covers every judged sense', () => {
+  expect(places.map(sense => sense.word)).toEqual(Object.entries(SENSES).flatMap(([word, senses]) => senses.map(() => word)))
+  expect(places.every(sense => sense.lines.some(line => line.readings.length))).toBe(true)
+})
+
+test('a word with places keeps its characters', () => {
+  const [entry] = joinSawndip([{ code: 'da', chars: ['他'] }], [], [places.find(sense => sense.word === 'da')])
+  expect(entry.senses).toHaveLength(1)
+  expect(entry.forms.map(item => item.form)).toEqual(['他'])
+})

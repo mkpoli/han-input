@@ -1,0 +1,198 @@
+// Which phonetic writes a Zhuang word in which part of the country, judged by hand from readings by place.
+// The readings come from ABVD and 漢字音典; the choice of phonetic and place is an inference, since no source
+// at hand names the place of these characters.
+
+/** The nineteen Zhuang places of ABVD, by its language number. @type {Record<string, { zh: string, hans: string, en: string }>} */
+export const PLACES = {
+  767: { zh: '武鳴', hans: '武鸣', en: 'Wuming' }, 837: { zh: '貴港', hans: '贵港', en: 'Guigang' }, 839: { zh: '來賓', hans: '来宾', en: 'Laibin' },
+  845: { zh: '上林', hans: '上林', en: 'Shanglin' }, 840: { zh: '連山', hans: '连山', en: 'Lianshan' }, 841: { zh: '隆安', hans: '隆安', en: "Long'an" },
+  849: { zh: '邕南', hans: '邕南', en: 'Yongnan' }, 835: { zh: '扶綏', hans: '扶绥', en: 'Fusui' }, 844: { zh: '欽州', hans: '钦州', en: 'Qinzhou' },
+  846: { zh: '上思', hans: '上思', en: 'Shangsi' }, 850: { zh: '崇左', hans: '崇左', en: 'Chongzuo' }, 843: { zh: '寧明', hans: '宁明', en: 'Ningming' },
+  842: { zh: '龍州', hans: '龙州', en: 'Longzhou' }, 833: { zh: '大新', hans: '大新', en: 'Daxin' }, 838: { zh: '靖西', hans: '靖西', en: 'Jingxi' },
+  834: { zh: '德保', hans: '德保', en: 'Debao' }, 836: { zh: '廣南', hans: '广南', en: 'Guangnan' }, 848: { zh: '硯山', hans: '砚山', en: 'Yanshan' },
+  847: { zh: '文馬', hans: '文马', en: 'Wenma' },
+}
+
+/** The Chinese readings shown for a phonetic: of each kind, the first variety of 漢字音典 that has the character. */
+export const VARIETIES = /** @type {const} */ ([
+  ['pinghua', ['武鳴永共', '隆安', '龍州上龍']],
+  ['mandarin', ['武鳴城廂軍話', '宜山']],
+  ['zhuang', ['貴港大黃壯語', '崇左那顔壯語']],
+])
+
+/** @typedef {'initial' | 'vowel' | 'final' | 'tone'} Part */
+/**
+ * @typedef {{ char: string, forms: string[], off?: Part[], open?: boolean, unsure?: boolean }} Choice
+ * `off` names the parts of the syllable that do not agree. `open`: other lines cannot be ruled out. `unsure`: undecided.
+ * Tone is not counted for a phonetic in m-, n- or l-: in Pinghua these mostly have the even tones, which the Zhuang words here cannot have.
+ * @typedef {{ at: string[], by?: Choice[] }} Line `at` lists the initials, or the finals written with a hyphen before them
+ * @typedef {{ concept: string, en: string, zh: string, hans: string, take: RegExp, lines: Line[] }} Sense
+ * `take` picks the syllable of the word out of a cell that also holds other words.
+ */
+
+/** @param {string} char @param {string} forms separated by spaces @param {Partial<Choice>} [more] @returns {Choice} */
+const by = (char, forms, more) => ({ char, forms: forms.split(' '), ...more })
+const open = { open: true }
+
+/** @type {Record<string, Sense[]>} */
+export const SENSES = {
+  gyaeuj: [{ concept: '24_head', en: 'head', zh: '頭', hans: '头', take: /^(?:(?:kr|kɣ|kj|ɣ|h?l)au|th[uo])\d/, lines: [
+    { at: ['kr', 'kɣ', 'kj'], by: [by('九', '九 ⿰首九'), by('久', '⿰首久')] },
+    { at: ['l', 'hl'], by: [by('柳', '柳')] },
+    { at: ['th'], by: [by('頭', '𮩠 𮛓', { unsure: true })] }] }],
+  gyaeq: [{ concept: '98_egg', en: 'egg', zh: '蛋', hans: '蛋', take: /ai\d/, lines: [
+    { at: ['kr', 'kɣ', 'kj', 'khj', 'kh', 'tɕh'], by: [by('介', '𬿷')] },
+    { at: ['s'], by: [by('雖', '𮕊 𰳢', { off: ['vowel', 'tone'] })] }] }],
+  byoem: [{ concept: '26_hair', en: 'hair', zh: '頭髮', hans: '头发', take: /^(?:ph?|s)\S*[mnŋ]\d/, lines: [
+    { at: ['-m'], by: [by('品', '𭯞 ⿱髟品', { off: ['tone'] })] },
+    { at: ['-n', '-ŋ'], by: [by('賓', '𰚬'), by('本', '𭯓', { off: ['tone'] })] }] }],
+  rin: [{ concept: '120_stone', en: 'stone', zh: '石頭', hans: '石头', take: /^(?:r|ɣ|hj?|j|th)[iɯəe]:?n/, lines: [
+    { at: ['th'], by: [by('吞', '𮀙')] },
+    { at: ['r', 'ɣ'], by: [by('林', '碄', open), by('靈', '𮀡', open), by('吝', '𰧄', open)] },
+    { at: ['j'], by: [by('因', '䂩'), by('寅', '𬒞', { off: ['tone'] })] }] }],
+  raen: [{ concept: '46_tosee', en: 'to see', zh: '看見', hans: '看见', take: /^(?:r|ɣ|h|j|th)/, lines: [
+    { at: ['th'], by: [by('吞', '𰴑')] },
+    { at: ['h'], by: [by('欣', '欣 忻')] },
+    { at: ['r', 'ɣ'], by: [by('倫', '倫 𬑆', open)] }] }],
+  rieng: [{ concept: '105_tail', en: 'tail', zh: '尾巴', hans: '尾巴', take: /^(?:r|ɣ|hj?|th)/, lines: [
+    { at: ['r', 'ɣ'], by: [by('良', '𭯢 𭯙', open)] },
+    { at: ['h', 'hj'], by: [by('香', '香')] },
+    { at: ['th'], by: [by('昌', '𰎅', { off: ['initial'] })] }] }],
+  da: [{ concept: '45_eye', en: 'eye', zh: '眼睛', hans: '眼睛', take: /^(?:th?|h|ɣ)[ao]\d/, lines: [
+    { at: ['t'], by: [by('打', '𰥗', { off: ['tone'] }), by('大', '𭾚', { off: ['tone'] })] },
+    { at: ['th'], by: [by('他', '𥅂 他', open)] }] }],
+  dai: [{ concept: '75_todiebedead', en: 'to die', zh: '死', hans: '死', take: /^(?:th?|h|ɣ)/, lines: [
+    { at: ['t'], by: [by('殆', '殆', { off: ['tone'] })] },
+    { at: ['th'], by: [by('胎', '胎', open), by('太', '⿰歹太', { off: ['tone'], open: true }), by('台', '台 𬆗', { unsure: true })] }] }],
+  ga: [{ concept: '4_legfoot', en: 'leg', zh: '腳', hans: '脚', take: /^(?:kh?|h)[ao]\d/, lines: [
+    { at: ['k'], by: [by('加', '跏')] },
+    { at: ['kh'], by: [by('卡', '𮛑 胩', { off: ['tone'], open: true })] }] }],
+  gaj: [{ concept: '74_tokill', en: 'to kill', zh: '殺', hans: '杀', take: /^kh?[ao]\d/, lines: [
+    { at: ['k'], by: [by('加', '加', { off: ['tone'] })] },
+    { at: ['kh'], by: [by('卡', '𭪍 𭃑', open), by('架', '𭃼', { unsure: true })] }] }],
+  byaij: [{ concept: '5_towalk', en: 'to walk', zh: '走', hans: '走', take: /^(?:ph?|s)[lrɣj]?(?:a:i|ɒ)\d/, lines: [
+    { at: ['pr', 'pɣ', 'pj', 'pl'], by: [by('拜', '𨃅 ⿺走拜', { off: ['tone'] })] },
+    { at: ['ph', 'phj', 'phl'], by: [by('派', '𬦱 派', { off: ['tone'], open: true })] }] }],
+  nding: [{ concept: '149_red', en: 'red', zh: '紅', hans: '红', take: /^[dnl]\S*[12]/, lines: [
+    { at: ['d'], by: [by('丁', '𮤫 𧹙')] },
+    { at: ['n'], by: [by('寧', '𰌥', open)] },
+    { at: ['l'], by: [by('令', '炩 𫠂', open), by('凌', '𤊥 凌', open)] }] }],
+  ndaeng: [{ concept: '27_nose', en: 'nose', zh: '鼻子', hans: '鼻子', take: /^ʔ?[dnl]/, lines: [
+    { at: ['d'], by: [by('登', '𮮸 登')] },
+    { at: ['n', 'ʔn'], by: [by('能', '⿰鼻能', open)] },
+    { at: ['l'], by: [by('侖', '⿰鼻侖', { off: ['final'] })] }] }],
+  ndoeng: [{ concept: '127_woodsforest', en: 'forest', zh: '樹林', hans: '树林', take: /^[dn]/, lines: [
+    { at: ['d'], by: [by('東', '崬 崠')] },
+    { at: ['n'], by: [by('農', '𮅎 檂 辳', open)] },
+    { at: ['l'], by: [by('龍', '茏', { unsure: true })] }] }],
+  mbin: [{ concept: '101_tofly', en: 'to fly', zh: '飛', hans: '飞', take: /^[bmp]/, lines: [
+    { at: ['b', 'p'], by: [by('賓', '䎙'), by('兵', '⿰兵飞')] },
+    { at: ['m'], by: [by('民', '𬼢', open), by('敏', '⿺乙敏', open)] }] }],
+  mbaq: [{ concept: '19_shoulder', en: 'shoulder', zh: '肩', hans: '肩', take: /^[bmp][ao]\d/, lines: [
+    { at: ['b', 'p'], by: [by('罷', '⿰肩罢'), by('巴', '𭨼', { off: ['tone'] })] },
+    { at: ['m'], by: [by('馬', '𦟐', open), by('麻', '𦟟', open)] }] }],
+  ndwen: [{ concept: '129_moon', en: 'moon', zh: '月亮', hans: '月亮', take: /^(?:ml?|[bdnl])\S*n1/, lines: [
+    { at: ['d'], by: [by('吞', '𬚻'), by('電', '𰗅', { off: ['tone'] })] },
+    { at: ['n'], by: [by('年', '脌', open)] },
+    { at: ['b'], by: [by('班', '𪱟')] }] }],
+  ndok: [
+    { concept: '116_flower', en: 'flower', zh: '花', hans: '花', take: /^(?:ʔj|bj?|d)/, lines: [
+      { at: ['b', 'bj'], by: [by('卜', '𫇥')] }] },
+    { concept: '15_bone', en: 'bone', zh: '骨', hans: '骨', take: /^[dnlm]/, lines: [
+      { at: ['l'], by: [by('六', '⿰骨六', open), by('樂', '⿰骨乐', open)] }] }],
+  nyaen: [{ concept: '69_tohunt', en: 'wild animal', zh: '野獸', hans: '野兽', take: /^(?:ȵ|j)\S*n1/, lines: [
+    { at: ['ȵ'], by: [by('忍', '𭸑', open)] },
+    { at: ['j'], by: [by('因', '𤝱'), by('印', '⿰犭印', { off: ['tone'] })] }] }],
+  nyib: [{ concept: '67_tosew', en: 'to sew', zh: '縫', hans: '缝', take: /^(?:ȵ|j)/, lines: [
+    { at: ['ȵ'], by: [by('入', '𰫗', open), by('聶', '䌰', { off: ['initial'], open: true })] }] }],
+  nyungz: [{ concept: '109_mosquito', en: 'mosquito', zh: '蚊子', hans: '蚊子', take: /^(?:ȵ|j)\S*ŋ2/, lines: [
+    { at: ['j'], by: [by('榮', '蝾', open), by('容', '𬠣', open), by('勇', '𧍛', { off: ['tone'], open: true })] }] }],
+  nywj: [{ concept: '118_grass', en: 'grass', zh: '草', hans: '草', take: /^(?:ȵ|j|ŋ)/, lines: [] }],
+}
+
+/**
+ * The same word in the two neighbouring scripts, by its ABVD meaning: the Bouyei spelling that answers to the reading
+ * ABVD gives for Wangmo, and the numbers of the entries in the Tày Nôm dictionary, chosen by their definitions.
+ * The Bouyei table gives no meanings, so its characters may include some that write a word of the same sound.
+ * @type {Record<string, { bouyei?: string, tay?: number[] }>}
+ */
+export const KIN = {
+  '24_head': { bouyei: 'jauc', tay: [2369, 2371] }, '98_egg': { bouyei: 'jais', tay: [2707] }, '26_hair': { tay: [1812] },
+  '120_stone': { tay: [2345] }, '46_tosee': { tay: [830, 831, 2311] }, '45_eye': { bouyei: 'dal', tay: [2274, 2275] },
+  '75_todiebedead': { bouyei: 'daail', tay: [2281, 2282] }, '4_legfoot': { bouyei: 'gal', tay: [965] },
+  '74_tokill': { bouyei: 'gac', tay: [967] }, '5_towalk': { tay: [1802] }, '149_red': { bouyei: 'ndingl', tay: [568] },
+  '27_nose': { tay: [561] }, '127_woodsforest': { bouyei: 'ndongl', tay: [611, 612] }, '101_tofly': { bouyei: 'mbinl', tay: [74] },
+  '19_shoulder': { bouyei: 'mbas' }, '129_moon': { bouyei: 'ndianl' }, '116_flower': { tay: [98] }, '15_bone': { tay: [618, 619] },
+  '67_tosew': { bouyei: 'nyib' }, '109_mosquito': { tay: [1657] }, '118_grass': { tay: [1619] },
+}
+
+const VOWEL = /[aeiouyɯəɔøœɤɛɒɐ]/
+
+/** The consonants before the vowel. @param {string} form */
+export const initialOf = form => form.slice(0, Math.max(form.normalize('NFD').search(VOWEL), 0))
+/** The consonant after the vowel, with a hyphen. @param {string} form */
+const finalOf = form => `-${/([^aeiouyɯəɔøœɤɛɒɐ:~\d]*)\d/.exec(form)?.[1] ?? ''}`
+
+/** @param {string} form as ABVD writes it: ":" for length, and ' after a tone number @returns {string} */
+const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/g, '̃').replace(/'/g, '′')
+
+/**
+ * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
+ * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[] }} PlacedSense
+ */
+
+/**
+ * @param {{ Language_ID: string, Parameter_ID: string, Form: string }[]} abvd
+ * @param {(char: string, variety: string) => string | undefined} read
+ * @param {[key: string, form: string][]} bouyei spellings with a running number after a point
+ * @param {{ id: number, chars: string, reading: string, url: string }[]} tay
+ * @returns {PlacedSense[]}
+ */
+export function buildSawndipPlaces(abvd, read, bouyei, tay) {
+  /** @param {Choice} choice @returns {PlacedPhonetic} */
+  const placed = ({ char, forms, ...rest }) => ({
+    char, forms,
+    said: VARIETIES.flatMap(([kind, varieties]) => {
+      const variety = varieties.find(name => read(char, name))
+      return variety ? [/** @type {[string, string, string]} */ ([kind, variety, /** @type {string} */ (read(char, variety))])] : []
+    }),
+    ...rest,
+  })
+  /** @param {string} concept @returns {Pick<PlacedSense, 'bouyei' | 'tay'>} */
+  const kin = concept => {
+    const { bouyei: word, tay: ids = [] } = KIN[concept] ?? {}
+    const forms = bouyei.filter(([key]) => key.replace(/\.\d+$/, '') === word).map(([, form]) => form)
+    const said = abvd.filter(row => row.Language_ID === '731' && row.Parameter_ID === concept).map(row => spelled(row.Form))
+    const entries = tay.filter(item => ids.includes(item.id))
+    return {
+      ...(word && forms.length ? { bouyei: { word, said, forms } } : {}),
+      ...(entries.length ? { tay: [...new Set(entries.map(item => item.reading.toLowerCase()))].map(reading => ({
+        word: reading, entries: entries.filter(item => item.reading.toLowerCase() === reading).map(item => /** @type {[string, string]} */ ([item.chars, item.url])),
+      })) } : {}),
+    }
+  }
+  return Object.entries(SENSES).flatMap(([word, senses]) => senses.map(({ concept, take, lines, ...gloss }) => {
+    /** @type {{ at: string[], choices: Choice[], forms: Map<string, Set<string>> }[]} */
+    const out = lines.map(line => ({ at: [...line.at], choices: line.by ?? [], forms: new Map() }))
+    for (const place of Object.keys(PLACES)) {
+      const said = new Set(abvd.filter(row => row.Language_ID === place && row.Parameter_ID === concept).flatMap(row => row.Form.split(' ')).filter(form => take.test(form)))
+      for (const form of said) {
+        const onset = initialOf(form), coda = finalOf(form)
+        let line = out.find(item => item.at.includes(onset) || item.at.includes(coda))
+        if (!line) out.push(line = { at: [onset], choices: [], forms: new Map() })
+        const shown = spelled(form)
+        line.forms.set(shown, (line.forms.get(shown) ?? new Set()).add(place))
+      }
+    }
+    return {
+      word, ...gloss,
+      lines: out.map(({ at, choices, forms }) => ({
+        at: at.filter(key => key.startsWith('-') || [...forms.keys()].some(form => initialOf(form) === key) || !forms.size),
+        readings: [...forms].map(([form, places]) => /** @type {[string, string[]]} */ ([form, [...places]])).sort((a, b) => b[1].length - a[1].length),
+        by: choices.map(placed),
+      })),
+      ...kin(concept),
+    }
+  }))
+}
