@@ -106,6 +106,9 @@ uploads it with wrangler, then waits until the site's `/data/build.json` names t
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 
+`app/public/_headers` sets how long a browser keeps each file: a year for the scripts, styles and fonts in `/assets/`,
+whose names change with their content, and an hour for the pictures and tables with fixed names.
+
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,
 and writes `app/public/charsets/glyphs/` plus one records file per set.
@@ -123,7 +126,7 @@ and UnicodeData.
 The composition converter uses the thirteen symbols of the 漢字構形資料庫, read from old text at
 U+F6A3–U+F6AF. `uv run scripts/build_composition_font.py` draws them after table 1 of the
 [CDP handout](https://cdp.sinica.edu.tw/service/documents/T960419.pdf) and writes
-`app/public/fonts/cdp-composition.woff2`.
+`app/fonts/cdp-composition.woff2`.
 
 `bun scripts/import_moe_taboo.mjs` reads which characters the Ministry of Education's 避諱字參考表 lists for each ruler
 into `data/moe-taboo.json`. The table names no altered forms, so the taboo page shows it as an extra reference only.
@@ -141,6 +144,6 @@ The PUA schemes are committed snapshots, `data/<scheme>-pua.json`, loaded only w
 CNS, CBETA, 中华书局宋 and Nom Na Tong also name their slots, by code or IDS, in `data/<scheme>-pua-codes.json`. `bun scripts/import_moe_pua.mjs`
 imports the checksum-pinned MOE source, `bun scripts/import_pua_cns.mjs` the CNS bulk release's plane 15
 table, `uv run scripts/import_cbeta_gaiji.py` the CBETA codes `uv run scripts/import_pua_zhonghua.py` the 中华书局宋 slots and `uv run scripts/import_pua_nomnatong.py` the Nom Na Tong slots,
-whose marked characters `uv run scripts/build_nom_marks_font.py` cuts into `app/public/fonts/nom-marks.woff2`;
+whose marked characters `uv run scripts/build_nom_marks_font.py` cuts into `app/fonts/nom-marks.woff2`;
 `bun scripts/import_moe_pua_variants.mjs [Unihan_Variants.txt]` rebuilds the Unihan variant index from
 Unihan 18.0; `SITE_URL=http://127.0.0.1:5317 bun scripts/check_pua.mjs` checks a running preview in Chromium.

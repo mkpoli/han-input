@@ -179,7 +179,12 @@ export default {
       if (!index.ok) return index
       return responseFor(request, index, page, path, lang, index.status)
     }
-    if (!(request.headers.get('accept') ?? '').includes('text/html')) return response
+    if (!(request.headers.get('accept') ?? '').includes('text/html')) {
+      // `_headers` also marks a missing file under /assets/ as kept for a year, and a visit during a deploy can ask for one.
+      const headers = new Headers(response.headers)
+      headers.set('cache-control', 'no-store')
+      return new Response(response.body, { status: response.status, headers })
+    }
     const index = await env.ASSETS.fetch(indexAt(url, request))
     if (!index.ok) return index
     return responseFor(request, index, 'notfound', path, lang, 404)
