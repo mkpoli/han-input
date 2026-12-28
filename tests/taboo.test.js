@@ -776,6 +776,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.filter(e => e.char === '中').map(e => e.tabooForm)).toEqual(['內', '和'])
   })
 
+  test('gives the taboo decrees of the Trần, their own names before those of the Lý', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'vietnam-tran' && e.sourceId === 'dvsktt-1885')
+    expect(rows.map(e => e.char).join('')).toBe('晃昑烇蜂妙瑩歆柳峻英濕蘇魏珠蘊瑪尊德煥祚旵')
+    expect(rows.filter(e => e.kind === 'exclusion').map(e => e.char).join('')).toBe('蜂妙瑩歆柳珠')
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
