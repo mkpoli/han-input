@@ -150,9 +150,10 @@
       <div class="forms">
         {#each entry.own as sequence (sequence.vs)}
           {@const name = nameOf(sequence.vs)}
+          {@const label = `${FONTS[sequence.font[0]]} ${name}`}
           <article class="form own">
-            <header><b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>{@render copyButton(withSelector(char, sequence.vs), name)}</header>
-            <button type="button" class="picture" aria-pressed={picked.includes(OWN + sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(OWN + sequence.vs)}>{@render picture(outline(sequence.font[1]))}</button>
+            <header><b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>{@render copyButton(withSelector(char, sequence.vs), label)}</header>
+            <button type="button" class="picture" aria-pressed={picked.includes(OWN + sequence.vs)} aria-label={t('variation.pick', { name: label })} onclick={() => pick(OWN + sequence.vs)}>{@render picture(outline(sequence.font[1]))}</button>
             <span class="origin">{FONTS[sequence.font[0]]}</span>
             <div class="marks">
               <span class="mark weak">{sequence.registered ? t('variation.ownRegistered') : t('variation.unregistered')}</span>

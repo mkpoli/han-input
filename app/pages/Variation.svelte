@@ -63,7 +63,7 @@
     strokes: Number(strokes),
     forms: own ? 0 : Number(forms),
   }, char => about.get(char)))
-  const strokeCounts = $derived([...new Set((index?.chars ?? []).map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
+  const strokeCounts = $derived([...new Set(all.map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
 
   let shown = $state(CHUNK)
   $effect(() => { void rows; shown = CHUNK })
@@ -118,7 +118,7 @@
     <select class="ui-select" aria-label={t('variation.collection')} bind:value={collection}>
       <option value="-1">{t('variation.allCollections')}</option>
       {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{name === 'Standardized' ? t('variation.standardized') : name}</option>{/each}
-      {#each index?.fonts ?? [] as font (font.id)}<option value={font.id}>{t('variation.ownFont', { font: `${font.name} ${font.version}` })}</option>{/each}
+      {#each index?.fonts ?? [] as font (font.id)}<option value={font.id}>{font.name} {font.version}</option>{/each}
     </select>
     <select class="ui-select" aria-label={t('variation.radical')} bind:value={radical} disabled={!about.size}>
       <option value="0">{t('variation.allRadicals')}</option>
