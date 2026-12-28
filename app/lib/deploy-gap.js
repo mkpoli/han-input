@@ -24,5 +24,7 @@ export function reloadSoon({ storage, now, wait, reload, most, gap }) {
   } catch { return false }
 }
 
-/** The script for the head. Once the app is on the page it no longer reloads: the reader may have typed something. */
-export const deployGapScript = () => `${reloadSoon};(()=>{let soon;window.hanInputGap=()=>soon??=document.getElementById('app')?.childElementCount?false:reloadSoon({storage:sessionStorage,now:Date.now(),wait:setTimeout,reload:()=>location.reload(),most:${RELOADS},gap:${GAP}});addEventListener('error',e=>{const f=e.target?.src??e.target?.href;if(typeof f==='string'&&f.startsWith(location.origin+'/assets/'))window.hanInputGap()},true)})()`
+/** The script for the head. Once the first page is shown (`hanInputShown`, set in `pages.svelte.js`) it no longer reloads,
+ * since the reader may have typed something; a reload already planned is dropped then. Only a missing style file reloads the
+ * shown page, because that page is unreadable. */
+export const deployGapScript = () => `${reloadSoon};(()=>{let soon,style=false;window.hanInputGap=()=>window.hanInputShown?false:soon??=reloadSoon({storage:sessionStorage,now:Date.now(),wait:setTimeout,reload:()=>{if(style||!window.hanInputShown)location.reload()},most:${RELOADS},gap:${GAP}});addEventListener('error',e=>{const f=e.target?.src??e.target?.href;if(typeof f==='string'&&f.startsWith(location.origin+'/assets/')){if(e.target.rel==='stylesheet'&&!window.hanInputShown)style=true;window.hanInputGap()}},true)})()`
