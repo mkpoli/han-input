@@ -66,7 +66,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 
 **方塊白文**
 
-`data/baiwen.json` holds 389 entries for 353 made characters from 韋韌《〈雲龍白曲殘本〉文字整理與研究》 (社會科學文獻出版社, 2017), tables 4-5 to 4-15, pp. 108–135, read from the page images. `page` is the printed page and `at` the table and row. Readings, meanings and components are as printed; the traditional form of a meaning is a conversion. `ids` describes the printed glyph, and `char` is the Unicode character with the same description in the IDS corpus of ids-input.
+`data/baiwen.json` holds 389 entries for 353 made characters and 851 for borrowed ones from 韋韌《〈雲龍白曲殘本〉文字整理與研究》 (社會科學文獻出版社, 2017), tables 4-5 to 4-15, pp. 108–135, and tables 4-1 and 4-2, pp. 68–99, read from the page images. `page` is the printed page and `at` the table and row. Readings, meanings and components are as printed; the traditional form of a meaning is a conversion. `ids` describes the printed glyph, and `char` is the Unicode character with the same description in the IDS corpus of ids-input.
 
 - Left out: 4-5 nos. 10, 20 and 41, whose glyph cell is empty in the book, 4-5 no. 82, whose glyph is not clear on the scan, and 4-12 no. 18 (硬), which repeats the glyph of no. 6.
 - 4-5 no. 96 is printed `Tui` without a tone; the entry has tui.
@@ -75,6 +75,9 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 - 4-5 no. 12 has its two component columns exchanged in print. The entry has 得 as sound, as the remark in the same row says.
 - Components are given as the column prints them where the glyph differs: 4-5 no. 11 (glyph 木, column 束), no. 70 (湯, 客), no. 80 (髟, 髻), 4-6 no. 73 (按, 安), no. 76 (生, 牛), no. 114 (默, 墨), 4-7 no. 4 (迤, 拖), 4-8 no. 1 (冲, 春), 4-9 no. 3 (茶 beside 毒, 毒 only), 4-12 no. 32 (蕎, 喬), 4-14 no. 29 (凳, 登).
 - For 4-15 no. 30 (彪) the book puts a question mark before 假借, and the entry marks the meaning with one.
+- A `full-loan` (全借字, table 4-1, 324 rows) is a Chinese character with its sound and meaning, a `sound-loan` (音讀字, table 4-2, 527 rows) one with its sound only. Each row of the book is an entry. They have `char` and no `ids`.
+- Readings of borrowed characters that look like misprints stay as printed: 濃 442 (4-1 no. 110), 勝 56 (no. 256), 㑷 5 (4-2 no. 523), 直 tɕɿ (no. 495), and v without the syllabic mark in 4-1 no. 111 and 4-2 nos. 245, 506 and 507. 丈 (4-2 no. 480) has the character 疳 in place of its tone; the entry has tsa.
+- The meanings 准 (4-1 no. 160), 干 (4-2 no. 200) and 发 (no. 249) are not converted, since the book does not show which traditional character is meant.
 - Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
 
 **訓讀**
