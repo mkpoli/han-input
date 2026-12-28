@@ -34,6 +34,8 @@ A member is a string of one or more code points. GB 12052 writes 1,718 archaic H
 | FZ oversized PUA | 633 BMP private-use slots defined by the 方正超大字符集 fonts' cmaps; the font files and glyph outlines are not kept |
 | 方言字 | Fourteen sets of characters that one doculect coined or gave its own use: twelve Chinese varieties from the 嚴式方言字 list, 日本國字 and 朝鮮國字 |
 
+| Official tables | 17 tables of China, Taiwan, Japan, Korea and Singapore and two shared ones; see [Official tables](#official-tables) |
+
 Each set has a unique character count and a source-row count. A source row joins through its assigned scalars, or through its private-use glyph slot where no scalar is assigned. A row whose only glyph is an Ideographic Description Sequence stays out of the scalar count and is kept as a record on the set. Repeated mappings, variation sequences and IDS descriptions can make the counts differ. Draft row numbers never establish Unicode assignments.
 
 A selected set also shows its source coverage: `encoded` counts source characters that resolve to assigned Unicode code points, whether one scalar or the jamo sequence a member is made of, including characters outside the search scope. It counts distinct glyphs for 字統 and Ext.E, and rows for CNS. `unencoded` counts rows without such an assignment, including IDS descriptions and private-use slots. Repeated 字統 scalars and variation sequences are not counted, so the two totals need not add up to the source-row count. `chars` remains the browsable count, which includes CNS private-use slots, and IWDS `total` counts entries rather than its example characters. Catalogue pies mark sets with unencoded rows, and their title gives the exact numbers.
@@ -47,6 +49,47 @@ The panel groups every source character of the selected set by Unicode block: UR
 WS2024 carries the tag Ext. K (planned), 擴K（預定） in Traditional Chinese, in the picker, the set name, the compare list and a record card's set links; set search finds it by Ext.K, Extension K or the tag in any interface language. IRG Working Set 2024 is the repertoire the IRG is preparing for the next CJK Unified Ideographs extension, and the IRG lists its block as TBD. Ext.K is the next unused extension letter, so the tag is editorial and its tooltip says so. The 4,646 unencoded rows are 字統網 IDS descriptions without WS2024 serials; only the 28 rows already in Unicode carry a serial. Block shares and occupancy leave Ext.K out until Unicode assigns it.
 
 Sets with unencoded rows link to their records; 50 字統網 sets carry IDS descriptions this way. Proposal sets with unencoded forms link to their source rows.
+
+
+## Official tables
+
+`scripts/build_official_tables.mjs` writes the tables below from [marmooo/kanji-tables](https://github.com/marmooo/kanji-tables),
+pinned in `app/public/charsets/official_source.json`. The issuing body is the source of each set, and the note names the collection.
+
+| Set | Table | Characters | How the collection got it |
+| --- | --- | --- | --- |
+| J学年 | 学年別漢字配当表 (2017), six school years | 1,026 | Wikipedia; each year agrees with the grades of KANJIDIC2 |
+| J当用 | 当用漢字表 (1946), with the 133 original forms printed in brackets (code `X`) | 1,983 | Wikisource; agrees with the Aozora Bunko copy, which writes 劵 for 券 |
+| J当用字体 | 当用漢字字体表 (1949) | 1,850 | Aozora Bunko; the old forms the collection adds are not printed in the table and are left out |
+| G通用 | 现代汉语通用字表 (1988) | 7,000 | a university copy, corrected by the collection; its header names 国家教委 as co-issuer, which belongs to 常用字表 |
+| G独体 | 现代常用独体字表 (GF 0013-2009) | 256 | the standard's PDF |
+| G部首 | 汉字部首表 (GF 0011-2009), main radicals | 201 | Wikipedia |
+| G应用 | 汉字应用水平字表 (GF 2002-2016), lists 甲, 乙 and 丙 | 5,500 | the standard's PDF |
+| G国际中文 | 国际中文教育中文水平等级标准 (GF 0025-2021), levels 1 to 6 and 7–9 | 3,000 | OCR of the official PDF, elkmovie/hsk30 |
+| G手写 | the same standard's handwriting table, three levels | 1,200 | OCR of the official PDF, elkmovie/hsk30 |
+| G义教 | 义务教育语文课程常用字表 (2022), two lists | 3,500 | the official PDF; the same characters as level 1 of 通用规范汉字表 |
+| G基本字 | 识字、写字教学基本字表 (2022) | 300 | the official PDF; the radical forms it prints in brackets are left out |
+| G异体 | 第一批异体字整理表 (1955), kept and retired forms | 1,858 | Wikisource |
+| T新增 | 新增正字 of the MOE Dictionary of Variants | 408 | the dictionary; 57 of its 465 characters are images |
+| K人名全表 | the Supreme Court's current list for personal names | 9,090 | the court's lookup, without 405 private-use characters |
+| SG小学 | 欢乐伙伴 primary school list (2015), twelve half-years | 1,655 | the collection states no intermediate source |
+| 中日韓共用 | 中日韩共用常见八百汉字表 (2014): 808 characters with their traditional, Japanese and Korean forms (codes `T`, `J`, `K`) | 1,137 | the secretariat's PDF |
+| 五地域共通 | characters by how many of five regional tables list them | 6,387 | computed by the collection; no government issued it |
+
+A level is a rule on the code a set gives its members, stored as `levels` in the catalogue. Find narrows a set to one level through
+`?level=`, counted from 1. G通规, G常用, G一简, G0, J0, J人名 and K敎育 have levels by the codes they already carried.
+
+Four older sets changed with this import:
+
+- **J人名** now has the 864 forms of [別表第三](https://www.moj.go.jp/content/001465737.pdf) as amended on 2026-06-26, with 勒 added. The old
+  forms stand at their own code points, from Unihan `kJinmeiyoKanji`; the collection and 字統 both folded 57 of them, such as 海 for U+FA45.
+- **J3** and **J4** follow Unihan `kJIS0213`. 字統 folded the compatibility characters and had 佑 at 1-89-24, which is U+FA4F.
+- **G通规** gives each of the 8,105 characters its own number, also where another row names it as a variant.
+
+The character page lists the tables that hold a character. It reads `app/public/charsets/tables/index.json` and one shard of 1,024 code points.
+
+Three files of the collection are left out. Its GBK and Johab lists come from a program's code pages and hold 20,902 and 4,256
+characters, and its TCVN 6909 is the sum of the four Vietnamese sets already here. Its `人名用漢字表`, dated 1951 in its index, holds the current table.
 
 ## CNS source categories
 

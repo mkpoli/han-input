@@ -2,7 +2,9 @@
 import { RCC_CHARSET_ID, loadRccDataset } from './rcc-data.js'
 
 /** @typedef {{total:number, filled:number, mapped:number}} Positions */
-/** @typedef {{id:string, group:string, label:string, names:{en:string,zh?:string,hans?:string,ja?:string,ko?:string}, chars:number, total:number, encoded?:number, unencoded?:number, live?:boolean, positions?:Positions, codes?:string, records?:{file:string, count:number, glyphs:number, search?:boolean}, recordsNote?:boolean, columns?:number, source:{name:string,url:string,dataUrl?:string,note?:string,noteKey?:string,records?:string,version?:string,licence?:string,attribution?:string}}} Charset */
+/** One part of a set, such as a school year: a rule on the code each member carries.
+ * @typedef {{names:{en:string,zh?:string,hans?:string,ja?:string,ko?:string}, match:string, count:number}} Level */
+/** @typedef {{id:string, group:string, label:string, names:{en:string,zh?:string,hans?:string,ja?:string,ko?:string}, chars:number, total:number, encoded?:number, unencoded?:number, live?:boolean, levels?:Level[], positions?:Positions, codes?:string, records?:{file:string, count:number, glyphs:number, search?:boolean}, recordsNote?:boolean, columns?:number, source:{name:string,url:string,dataUrl?:string,note?:string,noteKey?:string,records?:string,version?:string,licence?:string,attribution?:string}}} Charset */
 /** @typedef {{id:string, document:string, title:string, source:string, date:string, url:string, status?:string, workbook?:string}} ProposalDocument */
 /** @typedef {{serial?:string|null, sequence?:string, source?:string|null, document:string, page?:number, glyph?:string, sprite?:{sheet:string, symbol:string}, atlas?:{sheet:string, cell:number}, status?:string, mappedUnicode?:string, similarUnicode?:string, common?:string, composition?:string, moeVariant?:string, workbook?:{radical?:string, strokes?:number, zhuyin?:string[], ids?:string, idsMachine?:string, proposed?:string}, mappedCharacter?:string, unifiedWith?:string, mappingKind?:string, mappingEvidence?:string, evidenceUrls?:string[], kind?:'ids', ids?:string, idsSource?:string, idsEntry?:string, guess?:{ids:string, confidence:number, model:string, variant:string}, key?:string, rcc?:import('./rcc-data.js').RccEntry}} ProposalRecord */
 /** @typedef {{title:string, complete:boolean, scope:string, documents:ProposalDocument[], records:ProposalRecord[]}} ProposalRecords */
@@ -107,6 +109,16 @@ export function loadCharsetCodes(id) {
     coded.set(id, pending)
   }
   return pending
+}
+
+/** The members of one level, counted from 1; the whole set for 0 or a level it does not have.
+ * @param {Charset | null | undefined} set @param {number} level @param {Set<string>} members */
+export async function levelMembers(set, level, members) {
+  const rule = set?.levels?.[level - 1]
+  if (!set || !rule) return members
+  const codes = await loadCharsetCodes(set.id)
+  const match = new RegExp(rule.match)
+  return new Set([...members].filter(char => match.test(codes.get(char) ?? '')))
 }
 
 /** Characters listed by both sets, counted once. A private-use slot matches only the same slot.
