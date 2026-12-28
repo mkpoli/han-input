@@ -47,7 +47,13 @@ SOURCES = {
                      "c7ae634a7e2bb0932258548a1e81df984fbb38e30cecf4269391d6a4f94581ac"),
     "ipamj": ("ipamjm00601.zip", "https://dforest.watch.impress.co.jp/library/i/ipamjfont/10750/ipamjm00601.zip",
               "35494e0f2896f38b3f7369a8421a895cea6440a42c0a66ac95eab47d6ed25b68"),
+    "nomnatong": ("NomNaTong-Regular-5.21.ttf",
+                  "https://github.com/nomfoundation/font/releases/download/v5.21/NomNaTong-Regular.ttf",
+                  "8fbc5dea2750b49abbb40b68b83fc53c8050048feec09547e2dfffaa34c7606e"),
 }
+#: Fonts with variation sequences of their own, registered or not. Their numbering is theirs: a selector the database
+#: registers can stand for another form here, so these never count as registered and never witness for one.
+OWN = {"nomnatong": ("Nom Na Tong", "5.21")}
 JIGMO_ZIP = "Jigmo-20250912.zip"
 JIGMO_SHA256 = "5744c7386d129475d87607ca66d043c8793c65448adeaedc921b6931890e5d0b"
 NOTO = Path("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc")
@@ -252,7 +258,8 @@ def main() -> None:
             for key in group:
                 marks[key].setdefault(ground, []).append(number[group[0][0]])
 
-    alone = {base: held[0].outline(held[1]) for base in {base for base, _ in rows} if (held := of_jigmo(base))}
+    own_bases = {base for name in OWN for base, _ in Face(TTFont(source(cache, name))).sequences}
+    alone = {base: held[0].outline(held[1]) for base in {base for base, _ in rows} | own_bases if (held := of_jigmo(base))}
 
     def plain(key: tuple[int, int]) -> list[str]:
         """The witnesses that draw the sequence with the glyph of the character alone; none where one that has the sequence does not."""
@@ -307,6 +314,22 @@ def main() -> None:
         mask = sum(1 << collections_used.index(kind) for kind in {kind for kind, _ in entries})
         index[base].append((selector, mask, key in folded))
 
+    fonts = []
+    for name, (title, version) in OWN.items():
+        face = Face(TTFont(source(cache, name)))
+        for (base, selector), glyph in sorted(face.sequences.items()):
+            block = base >> 8
+            char = blocks[block]["chars"].setdefault(chr(base), {"plain": keep(block, alone.get(base)), "sequences": []})
+            row = {"vs": f"{selector:04X}", "font": [name, keep(block, face.outline(glyph))]}
+            if (base, selector) in rows:
+                row["registered"] = 1
+            if glyph == face.cmap.get(base):
+                row["plain"] = [name]
+            char.setdefault("own", []).append(row)
+        fonts.append({"id": name, "name": title, "version": version, "sequences": len(face.sequences),
+                      "unregistered": sum(1 for key in face.sequences if key not in rows),
+                      "chars": "".join(map(chr, sorted({base for base, _ in face.sequences})))})
+
     out = cache / "variation-sequences"
     (out / "f").mkdir(parents=True, exist_ok=True)
     for old in (out / "f").glob("*.gz"):
@@ -322,11 +345,12 @@ def main() -> None:
               "same": {ground: [len({key for group in held for key in group}), len(held)] for ground, held in same.items()},
               "plain": sum(1 for key in rows if plain(key))}
     write(out / "index.json.gz", {
-        "ivd": IVD_EDITION, "ucd": UCD, "collections": collections_used, "counts": counts,
+        "ivd": IVD_EDITION, "ucd": UCD, "collections": collections_used, "counts": counts, "fonts": fonts,
         # Character, how many sequences, how many forms, and the collections as bits.
         "chars": [[chr(base), len(held), sum(1 for *_, repeated in held if not repeated), sum({1 << bit for _, mask, _ in held for bit in range(16) if mask >> bit & 1})]
                   for base, held in index.items()]})
     print(json.dumps(counts, indent=2))
+    print(json.dumps(fonts))
     size = sum(path.stat().st_size for path in out.rglob("*.gz"))
     print(f"{len(blocks)} blocks, {size / 1e6:.1f} MB, {len(late)} glyphs drawn from the dump")
 
