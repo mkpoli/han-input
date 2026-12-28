@@ -43,7 +43,7 @@
     return places.length <= 2 ? namesOf(places) : t('sawndip.placesWith', { sounds: line.at.map(soundOf).join(' ') })
   }
   /** The characters without a place close the group of a word with one meaning, and stand by themselves otherwise. @param {SawndipEntry} row */
-  const closes = row => row.senses?.length === 1 && unplaced(row).length > 0
+  const closes = row => row.senses?.length === 1 && (unplaced(row).length > 0 || !!row.wuming)
   const GREGERSON = 'Gregerson & Edmondson 1998'
 
   /** Phonetics with the same verdict stand together. @param {PlacedLine} line */
@@ -63,7 +63,7 @@
 {#snippet known(/** @type {string[]} */ list, /** @type {SawndipEntry} */ row)}{#each list as form (form)}{@render character(row.forms.find(item => item.form === form) ?? { form, sources: [] }, row)}{/each}{/snippet}
 {#snippet mappedCharacters(/** @type {string[]} */ list)}{#if mapped}{@render known(list, mapped.row)}{/if}{/snippet}
 {#snippet others(/** @type {SawndipEntry} */ row)}{@const ipa = ipaOf(row.word)}
-  <td role="cell" class:none={!ipa}>{#if ipa}<span class="branch">{t('sawndip.standard')}</span> <span class="reading" lang="za-fonipa">{ipa}</span>{:else}—{/if}</td>
+  <td role="cell" class:none={!ipa && !row.wuming}>{#if ipa}<span class="branch">{t('sawndip.standard')}</span> <span class="reading" lang="za-fonipa">{ipa}</span>{:else if !row.wuming}—{/if}{#each row.wuming ?? [] as item (item.sound)}<span class="area"><Tip note={t('sawndip.wumingNote', { tone: t(`sawndip.tone${item.tone}`), page: item.page })}><span class="branch">{t('sawndip.matou')}</span> {@render reading(`${item.sound}${item.tone}`)}</Tip>{' '}<span lang="zh-Hant">{item.zh}</span></span>{/each}</td>
   <td role="cell" class="none">—</td><td role="cell" class="none">—</td>
   <td role="cell" class="chars">{@render rest(row)}</td>
 {/snippet}
@@ -128,7 +128,7 @@
       {#if closes(row)}<tr role="row"><th scope="row" role="rowheader">{t('sawndip.others')}</th>{@render others(row)}</tr>{/if}
     </tbody>
   {/each}
-  {#if unplaced(row).length && !closes(row)}
+  {#if (unplaced(row).length || row.wuming) && !closes(row)}
     <tbody role="rowgroup"><tr role="row">
       <th class="word" scope="row" role="rowheader"><div class="plain">{@render meaning(row)} <span lang="za">{row.word}</span></div></th>
       <td role="cell" class="none">—</td>{@render others(row)}
