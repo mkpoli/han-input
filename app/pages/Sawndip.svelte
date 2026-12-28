@@ -56,11 +56,12 @@
   /** @param {import('../../scripts/sources/sawndip-words.mjs').SawndipNote | undefined} note */
   const zhNote = note => (simplifiedPage && note?.hans) || note?.zh || ''
   /** The meaning stated for one character, in English where the source has no Chinese one, unless it only repeats the one meaning of the row.
-   * @param {SawndipForm['note']} note @param {{ lang: string, list: string[], rest: string[] }} meanings */
-  function noteOf(note, { lang, list, rest }) {
+   * @param {SawndipForm['note']} note @param {{ lang: string, list: string[], rest: string[] }} meanings @param {SawndipEntry} row */
+  function noteOf(note, { lang, list, rest }, row) {
     const zh = lang === 'en' ? '' : zhNote(note)
     const text = zh || (note?.en ?? '')
-    return { text: list.length + rest.length === 1 && (list[0] ?? rest[0]).includes(text) ? '' : text, lang: zh ? lang : 'en' }
+    const repeats = list.length + rest.length === 1 && [...list, ...rest, ...(row.en.length === 1 ? row.en : [])].some(meaning => meaning.includes(text))
+    return { text: repeats ? '' : text, lang: zh ? lang : 'en' }
   }
   /** The meanings of a word in the language of the page, or in the other one; without either, those stated for its characters.
    * @param {SawndipEntry} row */
@@ -79,11 +80,11 @@
   const ipaOf = word => word.split(' ').map(zhuangToIpa).filter(Boolean).join(' ')
 </script>
 
-{#snippet character(/** @type {SawndipForm} */ item, /** @type {string} */ word, /** @type {{ lang: string, list: string[], rest: string[] }} */ meanings)}
-  {@const note = noteOf(item.note, meanings)}
+{#snippet character(/** @type {SawndipForm} */ item, /** @type {SawndipEntry} */ row, /** @type {{ lang: string, list: string[], rest: string[] }} */ meanings)}
+  {@const note = noteOf(item.note, meanings, row)}
   <span class="form">
     {#if isDescription(item.form)}
-      <a class="glyph" aria-label={`${item.form} ${word}`} title={`${item.form} · ${sourcesOf(item)}`} href={`https://ids.mkpo.li/${encodeURIComponent(item.form)}`} target="_blank" rel="noopener noreferrer"><span class="drawn"><RccGlyph ids={item.form} size="sm" /></span></a>
+      <a class="glyph" aria-label={`${item.form} ${row.word}`} title={`${item.form} · ${sourcesOf(item)}`} href={`https://ids.mkpo.li/${encodeURIComponent(item.form)}`} target="_blank" rel="noopener noreferrer"><span class="drawn"><RccGlyph ids={item.form} size="sm" /></span></a>
     {:else}
       <a class="glyph" lang="und-Hani" title={sourcesOf(item)} href={link('sawndip', { q: route.q, c: item.form })}
         aria-current={route.c === item.form ? 'true' : undefined} onclick={event => follow(event, () => choose(item.form))}>{item.form}</a>
@@ -142,7 +143,7 @@
               {:else if meanings.list.length}<span lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{meanings.list[0]}</span>
               {:else}<span class="ui-hint">{t('sawndip.noMeaning')}</span>{/if}
             </td>
-            <td class="chars" role="cell"><div>{#each row.forms as item (item.form)}{@render character(item, row.word, meanings)}{/each}</div></td>
+            <td class="chars" role="cell"><div>{#each row.forms as item (item.form)}{@render character(item, row, meanings)}{/each}</div></td>
           </tr>
         {/each}
       </tbody>
