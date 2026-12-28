@@ -173,11 +173,13 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
         : (!c.part || head(c.role, c.part) === head(p.role, p.part))
     )))
     if (matches.some(list => !list.length)) continue
+    // A reader's link puts the character in a further series, but no source calls that part a phonetic.
+    const sourced = new Set(matches[0][0].role === 'phonetic' ? effectiveParts.filter(p => p.role === 'phonetic' && baseParts.includes(p)).map(p => head('phonetic', p.part)) : [])
+    sourced.delete('')
     for (const part of new Set(matches[0].map(p => head(p.role, p.part)))) {
       const inferred = matches[0].every(p => head(p.role, p.part) !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
-      const others = part && matches[0][0].role === 'phonetic'
-        ? [...new Set(effectiveParts.filter(p => p.role === 'phonetic').map(p => head('phonetic', p.part)))].filter(other => other !== part) : []
+      const others = sourced.has(part) ? [...sourced].filter(other => other !== part) : []
       const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
       if (!group) {
