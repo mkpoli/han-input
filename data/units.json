@@ -164,7 +164,7 @@
               "page": "45",
               "cells": [
                 { "unit": "km", "char": "粁", "readings": [ "キロメートル" ] },
-                { "unit": "hm", "char": "粨", "readings": [ "ヘクメートル" ], "readingNote": "sic" },
+                { "unit": "hm", "char": "粨", "readings": [ "ヘクメートル" ], "corrected": "ヘクトメートル" },
                 { "unit": "dam", "char": "籵", "readings": [ "デカメートル" ] },
                 { "unit": "m", "char": "米", "readings": [ "メートル" ] },
                 { "unit": "dm", "char": "粉", "readings": [ "デシメートル" ] },
@@ -188,7 +188,7 @@
               "page": "45",
               "cells": [
                 { "unit": "kg", "char": "瓩", "readings": [ "キログラム" ] },
-                { "unit": "hg", "char": "瓸", "readings": [ "ヘクトグテム" ], "readingNote": "sic" },
+                { "unit": "hg", "char": "瓸", "readings": [ "ヘクトグテム" ], "corrected": "ヘクトグラム" },
                 { "unit": "dag", "char": "瓧", "readings": [ "デカグラム" ] },
                 { "unit": "g", "char": "瓦", "readings": [ "グラム" ] },
                 { "unit": "dg", "char": "瓰", "readings": [ "デシグラム" ] },
@@ -200,9 +200,9 @@
               "quantity": "area",
               "page": "45",
               "cells": [
-                { "unit": "ha", "char": "𡩛", "readings": [ "ヘクタール" ], "readingNote": "blotted" },
+                { "unit": "ha", "char": "𡩛", "readings": [ "ヘクタール" ], "blotted": true },
                 { "unit": "a", "char": "安", "readings": [ "アール" ] },
-                { "unit": "ca", "char": "𡪸", "readings": [ "センチアートル" ], "readingNote": "sic" }
+                { "unit": "ca", "char": "𡪸", "readings": [ "センチアートル" ], "corrected": "センチアール" }
               ]
             }
           ]
@@ -446,8 +446,8 @@
         {
           "id": "cn-1928-a",
           "title": {
-            "zh": "假定（甲），「分」作十分之一",
-            "en": "Trial A, 分 as one tenth"
+            "zh": "甲、假定，「分」作十分之一（原編號甲）",
+            "en": "A. Trial, 分 as one tenth (numbered 甲)"
           },
           "mark": {
             "zh": "甲",
@@ -490,8 +490,8 @@
         {
           "id": "cn-1928-b",
           "title": {
-            "zh": "假定（乙），「分」作百分之一",
-            "en": "Trial B, 分 as one hundredth"
+            "zh": "乙、假定，「分」作百分之一（原編號乙）",
+            "en": "B. Trial, 分 as one hundredth (numbered 乙)"
           },
           "mark": {
             "zh": "乙",
@@ -537,12 +537,12 @@
         {
           "id": "cn-1928-1",
           "title": {
-            "zh": "權度名稱問題之討論（1）",
-            "en": "Discussion of unit names (1)"
+            "zh": "丙、權度名稱問題之討論（原編號1）",
+            "en": "C. Discussion of unit names (numbered 1)"
           },
           "mark": {
-            "zh": "1",
-            "en": "1"
+            "zh": "丙",
+            "en": "C"
           },
           "compare": true,
           "rows": [
@@ -602,12 +602,12 @@
         {
           "id": "cn-1928-2",
           "title": {
-            "zh": "同上（2），「分」作百分之一",
-            "en": "Discussion (2), 分 as one hundredth"
+            "zh": "丁、權度名稱問題之討論，「分」作百分之一（原編號2）",
+            "en": "D. Discussion of unit names, 分 as one hundredth (numbered 2)"
           },
           "mark": {
-            "zh": "2",
-            "en": "2"
+            "zh": "丁",
+            "en": "D"
           },
           "compare": true,
           "rows": [
@@ -667,12 +667,12 @@
         {
           "id": "cn-1928-3",
           "title": {
-            "zh": "同上（3），長度與容量同（2）",
-            "en": "Discussion (3), length and capacity as in (2)"
+            "zh": "戊、權度名稱問題之討論，長度與容量同丁（原編號3）",
+            "en": "E. Discussion of unit names, length and capacity as in D (numbered 3)"
           },
           "mark": {
-            "zh": "3",
-            "en": "3"
+            "zh": "戊",
+            "en": "E"
           },
           "compare": true,
           "rows": [
@@ -732,12 +732,12 @@
         {
           "id": "cn-1928-4",
           "title": {
-            "zh": "同上（4），用市制名",
-            "en": "Discussion (4), with market unit names"
+            "zh": "己、權度名稱問題之討論，用市制名（原編號4）",
+            "en": "F. Discussion of unit names, with market unit names (numbered 4)"
           },
           "mark": {
-            "zh": "4",
-            "en": "4"
+            "zh": "己",
+            "en": "F"
           },
           "compare": true,
           "rows": [
@@ -797,12 +797,12 @@
         {
           "id": "cn-1928-ii",
           "title": {
-            "zh": "第二原理（二），沿用市制名",
-            "en": "Second principle (II), market unit names"
+            "zh": "庚、第二原理，沿用市制名（原編號二）",
+            "en": "G. Second principle, market unit names (numbered 二)"
           },
           "mark": {
-            "zh": "二",
-            "en": "II"
+            "zh": "庚",
+            "en": "G"
           },
           "compare": true,
           "rows": [

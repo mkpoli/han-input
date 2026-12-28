@@ -36,6 +36,8 @@
   const bracketed = (/** @type {string} */ text) => i18n.locale === 'en' || i18n.locale === 'ko' ? ` (${text})` : `（${text}）`
   const label = (/** @type {Label} */ text) => text[zh]
   const comma = $derived(zh === 'en' ? ', ' : '、')
+  const wide = $derived(i18n.locale.startsWith('zh') || i18n.locale === 'ja')
+  const colon = $derived(wide ? '：' : ': ')
   /** Labels in their order, each once. @param {Label[]} labels */
   const listed = labels => [...new Set(labels.map(label))].join(comma)
   /** @typedef {import('../../src/units.js').ListOfProposer} ListOfProposer */
@@ -201,20 +203,19 @@
       {/each}
     {:else}
       <h2 class="land">{t('units.land.jp')}</h2>
-      {#each kana as { quantity, books, rows } (quantity)}
+      {#each kana as { quantity, rows } (quantity)}
         <section>
           <h3>{t(`units.quantity.${quantity}`)}</h3>
           <div class="card">
             <table class="readings">
-              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th>{#each books as book (book.id)}<th scope="col">{@render source(book.source)}</th>{/each}</tr></thead>
+              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th><th scope="col">{t('units.reading')}</th><th scope="col">{t('units.book')}</th></tr></thead>
               <tbody>
-                {#each rows as { cell, kana: found } (`${signOf(cell)} ${cell.unit}`)}
+                {#each rows as { key, cell, books: having } (key)}
                   <tr>
                     <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
                     <td>{cell.unit}</td>
-                    {#each found as entry, index (index)}
-                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
-                    {/each}
+                    <td><span lang="ja">{cell.corrected ?? cell.readings?.[0]}</span>{#if cell.corrected}<small class="below">{t('units.misprint')}{colon}<span lang="ja">{cell.readings?.[0]}</span></small>{/if}{#if cell.blotted}<small class="below">{t('units.blotted')}</small>{/if}</td>
+                    <td>{having.map(book => label(book.when)).join(wide ? '、' : ', ')}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -222,6 +223,7 @@
           </div>
         </section>
       {/each}
+      <p class="source">{#each kana[0].books as book, index (book.id)}{index ? comma : ''}{@render source(book.source)}{/each}</p>
       <h2 class="land">{t('units.land.cn')}</h2>
       {#each [...(metric?.rows ?? []), { quantity: 'other', cells: other?.rows.flatMap(row => row.cells) ?? [] }] as row (row.quantity)}
         <section>
@@ -266,7 +268,7 @@
     <summary class="ui-label">{t('units.sources')} ({dataset.sources.length})</summary>
     <ul>
       {#each dataset.sources as item (item.id)}
-        <li>{#if item.modern}{t('units.modern')}{i18n.locale.startsWith('zh') || i18n.locale === 'ja' ? '：' : ': '}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
+        <li>{#if item.modern}{t('units.modern')}{colon}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
       {/each}
     </ul>
   </details>
@@ -335,9 +337,10 @@
   .readings :is(th, td):nth-child(2) { inline-size: 18%; }
   .readings .signs { flex-wrap: wrap; justify-content: start; }
   .readings td small { margin-inline-start: 8px; }
+  .readings td .below { display: block; margin: 0; }
   .none { color: var(--ui-color-ink-muted); }
   .source { font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-color-ink-muted); }
-  .source a, thead a { color: var(--ui-color-accent); }
+  .source a { color: var(--ui-color-accent); }
   details ul { margin: 8px 0 0; padding-inline-start: 1.2em; font-size: var(--ui-text-sm); line-height: 1.6; }
 
   @media (max-width: 760px) {
