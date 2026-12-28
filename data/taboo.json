@@ -439,6 +439,22 @@
       "url": "https://zi.tools/"
     },
     {
+      "id": "kangxi-1780",
+      "dynasty": "日本・江戶",
+      "dynastyEn": "Japan, Edo",
+      "author": "張玉書等；都賀庭鐘校",
+      "authorEn": "Zhang Yushu et al.; collated by Tsuga Teishō",
+      "work": "康熙字典",
+      "workEn": "Kangxi Dictionary",
+      "year": "1780",
+      "edition": "淺野彌兵衞等刊，安永九年；日本國立國會圖書館藏（837-1）",
+      "editionEn": "Printed by Asano Yahei and others, 1780; National Diet Library, Japan (837-1)",
+      "pages": "午集上玉部五畫葉十",
+      "pagesEn": "Wu A, radical 玉, 5 strokes, leaf 10",
+      "scan": true,
+      "url": "https://dl.ndl.go.jp/pid/2562599/1/12"
+    },
+    {
       "id": "shi-wu-1993",
       "author": "史式、吳良祚",
       "authorEn": "Shi Shi and Wu Liangzuo",
@@ -9599,6 +9615,28 @@
       "evidence": "secondary",
       "sourceId": "moe-variants",
       "citation": "教育部《異體字字典》B02590-002（2024）〔關鍵文獻〕《廣韻・平聲・先韻》：「此形為避清聖祖玄燁諱而省。」《鉅宋廣韻》（1169）上海圖書館藏本此字二「玄」亦皆缺末點（glyphatlas.org/crop/81pg001t）。"
+    },
+    {
+      "id": "qing-xuan-jade",
+      "char": "玹",
+      "tabooForm": "",
+      "ids": "⿰王𤣥",
+      "evidence": "primary",
+      "dynasty": "qing",
+      "ruler": "清聖祖玄燁（康熙，從「玄」字）",
+      "rulerEn": "Xuanye (Kangxi Emperor, 玄 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "玄",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "玄",
+      "sourceId": "kangxi-1780",
+      "citation": "《康熙字典》（安永九年〔1780〕淺野彌兵衞等刊，日本國立國會圖書館藏837-1）午集上玉部五畫葉十：字頭「玹」右旁缺末點。日本翻刻本沿用清諱。",
+      "witnessImg": "/taboo/kangxi-1780-xuan-jade.webp"
     },
     {
       "id": "five-dynasties-cha",
