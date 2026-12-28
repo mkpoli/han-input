@@ -99,7 +99,7 @@ describe('taboo-character reference dataset and helpers', () => {
     const relatedOf = relatedChars(DATA.entries)
     const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
     expect(of('song-shu')).toBe('戍署樹豎薯喻')
-    expect(of('song-gou')).toBe('購拘勾溝句')
+    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯')
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
@@ -858,6 +858,12 @@ describe('taboo-character reference dataset and helpers', () => {
     const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
     const forms = char => song.filter(e => e.char === char && /宋仁宗|宋英宗|濮/.test(e.ruler)).map(e => e.tabooForm).join('')
     expect(['禎', '貞', '徵', '讓', '曙', '樹'].map(forms)).toEqual(['惠祺祥真貞', '正真簡賢昌', '承聘證正貞澄祉成幣', '遜避責謹', '曉旭林', '木植立林暮'])
+  })
+
+  test('gives the characters that replaced the names of the later Song emperors', () => {
+    const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
+    const forms = char => song.filter(e => e.char === char && /神宗|哲宗|欽宗|高宗|孝宗|光宗|寧宗|理宗/.test(e.ruler)).map(e => e.tabooForm).join('')
+    expect(['桓', '丸', '構', '句', '慎', '惇', '墩', '廓'].map(forms)).toEqual(['威常歡相植垣', '元圓', '儲措搆基造', '勾鉤絇苟', '謹梁真切甚順', '博崇亨孝', '堆村坡', '郭闊先'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
