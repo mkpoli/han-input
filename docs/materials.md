@@ -82,6 +82,7 @@ The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip
 | 潮汕話 (20 characters) | 林倫倫〈潮汕方言訓讀字研究——兼談方言字典對訓讀字的注音〉,《汕頭大學學報（人文科學版）》1986年第3期, 115–122, in the Teochew romanisation of the paper. |
 | 越南、柬埔寨、老撾潮州話 (152 characters) | 陳曉錦〈越南、柬埔寨、老撾三國潮州話訓讀現象比較〉,《廣東技術師範學院學報》2009年第4期, 79–84. |
 | 成都石板灘客家話 (49 characters, 50 readings) | 朴正俸、宋伶俐、官玉〈成都石板灘客家方言的訓讀字〉, 2025年第17期（總第390期）, 17–21, [DOI](https://doi.org/10.14014/j.cnki.cn11-2597/g2.2025.17.018). Readings follow the first table; differences in the second are noted. |
+| 雲龍白語 (64 characters, 65 readings) | 韋韌《〈雲龍白曲殘本〉文字整理與研究》, 社會科學文獻出版社, 2017: table 4-3, pp. 101–103, and 見 from p. 100. Characters of a manuscript song book in 方塊白文 collected at 寶豐, 雲龍 in 1958, which the book classes as 訓讀字; some of these readings are close to the Chinese ones, and the classing is the book's. Characters keep the form printed there (头, 审, 銕). |
 
 The rows from printed studies are in `app/public/hun/cited.json`, one reading per line with its page. A dash stands
 where a paper lists the character without a reading. Characters printed in simplified form are given in traditional form.

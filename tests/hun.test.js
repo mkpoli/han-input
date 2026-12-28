@@ -356,7 +356,16 @@ test('every reading from a printed study names its page and can be edited like a
   }
   const chars = rows => new Set(rows.map(row => row.char)).size
   expect(chars(cited.filter(row => row.id.startsWith('cited-zihui-')))).toBe(124)
-  expect(chars(cited.filter(row => !row.id.startsWith('cited-zihui-')))).toBe(351)
+  expect(chars(cited.filter(row => !row.id.startsWith('cited-zihui-')))).toBe(407)
+})
+
+test('readings of a manuscript in 方塊白文 keep the printed character and its page', () => {
+  const bai = cited.filter(row => row.dialect === '雲龍白語')
+  expect(bai).toHaveLength(65)
+  expect(bai.every(row => /[⁰-⁹¹²³]$/.test(row.reading) && /10[0-3]頁$/.test(row.source))).toBe(true)
+  expect(bai.find(row => row.char === '頭')).toBeUndefined()
+  expect(bai.find(row => row.char === '头').reading).toBe('tɯ²¹')
+  expect(bai.filter(row => row.char === '難').map(row => row.reading)).toEqual(['na²¹', 'na⁴²'])
 })
 
 test('cited readings join the published ones and give way to a public edit', () => {
