@@ -795,6 +795,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.filter(e => e.kind === 'exclusion').map(e => e.char).join('')).toBe('蜂妙瑩歆柳珠')
   })
 
+  test('gives the taboo decrees of the Later Lê in the order of the persons', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'vietnam-le' && e.kind === 'exclusion')
+    expect(rows.map(e => e.char).join('')).toBe('汀廓曠蒼龍基英瑤')
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
