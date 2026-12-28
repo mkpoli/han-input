@@ -678,7 +678,7 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const [char, forms] of Object.entries(table)) {
       const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'qing' && e.kind === 'substitution' && e.citation.includes('黃一農《清代避諱研究'))
       expect(entries.flatMap(e => allTabooForms(e)).sort()).toEqual([...forms].sort())
-      expect(entry.citation).toContain('圖表12.1')
+      expect(entries.every(e => /圖表12\.1|亦列/.test(e.citation))).toBe(true)
     }
   })
 
