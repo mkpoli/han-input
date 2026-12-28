@@ -47,6 +47,9 @@ describe('the Nom Na Tong scheme', () => {
     expect(ids['\u{F2E1D}']).toBe('⿰冫顔') // as drawn; the notes print ⿰忄顔
     expect(ids['\u{F02C2}']).toBe('⿰手毛') // as drawn
     expect(ids['\u{F2A88}']).toBe('⿰口⿰手毛')
+    expect(ids['\u{F2819}']).toBe('⿰亻⿰⿱㇒𰀁⿱㇒𰀁')
+    expect(ids['\u{F2562}']).toBe('⿰⿱口䒑⿱口肎')
+    expect(ids['\u{F261A}']).toBe('⿰犭主')
     for (const text of [...Object.values(scheme.mappings), ...Object.values(ids)]) expect([...text].some(isPuaChar)).toBe(false)
   })
   test('writes no code that Unicode 18 leaves unassigned', () => {
