@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import { BOUYEI_FORMS } from './lib/bouyei-forms.js'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 
 /** Starts fetching the script and style files of the page an address names while the main script is still on its way.
@@ -30,7 +31,7 @@ const preloadPages = () => ({
         add(page)
         files[name] = [...seen]
       }
-      const script = `for(const f of (${JSON.stringify(files)})[location.pathname.split('/').filter(Boolean)[0]??'']??[]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
+      const script = `for(const f of (${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
       return [{ tag: 'script', children: script, injectTo: 'head' }]
     },
   },
