@@ -63,7 +63,8 @@
   .count,.note{color:var(--ui-color-ink-muted)}
   .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.75rem,1fr));gap:4px;margin-block-start:4px}
   button{display:grid;justify-items:center;gap:2px;min-inline-size:0;padding:4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-soft);font-size:var(--ui-text-xs);cursor:pointer}
-  button:hover{background:var(--ui-color-surface-hover)}
+  button:not([aria-disabled='true']):hover{background:var(--ui-color-surface-hover)}
+  button[aria-disabled='true']{cursor:progress}
   button.own{border-style:dashed;border-color:var(--ui-color-border-strong)}
   button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-ink);font-weight:600}
   svg,.missing{inline-size:48px;block-size:48px;color:var(--ui-color-ink)}
