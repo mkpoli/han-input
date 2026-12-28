@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import data from '../data/radical-forms.json' with { type: 'json' }
 import { filterRadicalForms, formSource, formatFormsQuery, parseFormsQuery, radicalChar } from '../src/radical-forms.js'
 
@@ -27,8 +29,17 @@ describe('radical shapes', () => {
     // 阝 stands on the right under 邑 and on the left under 阜; 月 on the left in 肚, below in 背.
     expect([places(163, '阝'), places(170, '阝')]).toEqual([['right'], ['left']])
     expect(places(130, '月')).toEqual(['left', 'bottom'])
+    // Its few characters do not agree on a place.
+    expect(places(168, '长')).toEqual([])
     // Too few characters to count, but CJKVI records a place.
     expect(places(75, '朩')).toEqual(['bottom'])
+  })
+  test('every place has a label in each language', () => {
+    const used = [...new Set(rows.flatMap(row => row.forms.flatMap(form => form.places)))]
+    for (const locale of ['en', 'ja', 'ko', 'zh-Hans', 'zh-Hant']) {
+      const messages = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'messages', `${locale}.json`), 'utf8'))
+      expect(used.filter(place => !messages[`radicals.forms.place.${place}`])).toEqual([])
+    }
   })
   test('a pair differs in the radical alone', () => {
     const pairs = rows.flatMap(row => row.forms.flatMap(form => form.pairs.map(pair => pair.join(''))))

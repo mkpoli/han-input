@@ -333,10 +333,7 @@
    "forms": [
     {
      "char": "川",
-     "places": [
-      "left",
-      "right"
-     ],
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -1502,9 +1499,7 @@
     },
     {
      "char": "𠕎",
-     "places": [
-      "left"
-     ],
+     "places": [],
      "sources": [
       "ucv:468"
      ],
@@ -1531,11 +1526,7 @@
    "forms": [
     {
      "char": "𦣞",
-     "places": [
-      "left",
-      "right",
-      "bottom"
-     ],
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:163"
@@ -2335,11 +2326,7 @@
     },
     {
      "char": "长",
-     "places": [
-      "left",
-      "right",
-      "bottom"
-     ],
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2638,10 +2625,7 @@
     },
     {
      "char": "飞",
-     "places": [
-      "top",
-      "top-right"
-     ],
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -2828,10 +2812,7 @@
    "forms": [
     {
      "char": "髙",
-     "places": [
-      "left",
-      "top"
-     ],
+     "places": [],
      "sources": [
       "cjkvi"
      ],
@@ -3130,10 +3111,7 @@
    "forms": [
     {
      "char": "黒",
-     "places": [
-      "bottom",
-      "bottom-left"
-     ],
+     "places": [],
      "sources": [
       "cjkvi",
       "ucv:184"
@@ -3397,11 +3375,7 @@
     },
     {
      "char": "龟",
-     "places": [
-      "right",
-      "bottom",
-      "bottom-left"
-     ],
+     "places": [],
      "sources": [
       "cjkvi"
      ],

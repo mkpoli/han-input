@@ -54,10 +54,12 @@ const PLACE_OF = {
   '⿴': ['around', null], '⿵': ['around', null], '⿶': ['around', null], '⿷': ['around', null], '⿼': ['around', null],
 }
 const PLACES = ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'around']
-/** A place counts as usual with 3% of the characters and five of them, or with a quarter of them. */
-const isUsual = (/** @type {number} */ count, /** @type {number} */ total) => (count >= 5 && count >= total * 0.03) || count >= total / 4
-/** Fewer characters than this say nothing about where a shape stands. */
-const ENOUGH = 3
+/** Below this many characters a shape has a place only when three quarters of them agree on it. */
+const FEW = 10
+/** @param {number} count characters in a place @param {number} total characters with the shape */
+const isUsual = (count, total) => total < FEW
+  ? count >= 3 && count >= total * 0.75
+  : (count >= 5 && count >= total * 0.03) || count >= total / 4
 
 /** @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: true, places: string[], sources: string[], pairs: [string, string][], chars: string[] }} Form */
 /** @type {Map<number, Map<string, Form>>} */
@@ -78,7 +80,7 @@ for (const line of readFileSync(await fetchOnce(CJKVI), 'utf8').split(/\r?\n/)) 
   const radical = numberOf.get(parent)
   if (!radical || !char || !/^cjkvi\/radical-variant(-simplified)?$/.test(relation) || FILED_UNDER.has(char)) continue
   const form = add(radical, char.normalize('NFKC'), char.normalize('NFKC'), 'cjkvi')
-  // Stands until the corpus shows enough characters to count.
+  // Stands unless the corpus shows a usual place.
   if (PLACES.includes(place)) form.places = [place]
   if (relation.endsWith('-simplified') && !NOT_SIMPLIFIED.has(char)) form.simplified = true
 }
@@ -213,10 +215,10 @@ for (const [description, written] of byText) {
 for (const [radical, forms] of table) for (const form of forms.values()) {
   const places = standing.get(`${radical} ${form.char}`) ?? new Map()
   const total = new Set([...places.values()].flatMap(chars => [...chars])).size
-  if (total < ENOUGH) continue
   /** @param {string} place */
   const count = place => places.get(place)?.size ?? 0
-  form.places = PLACES.filter(place => isUsual(count(place), total)).sort((a, b) => count(b) - count(a))
+  const usual = PLACES.filter(place => isUsual(count(place), total)).sort((a, b) => count(b) - count(a))
+  if (usual.length) form.places = usual
 }
 
 for (const [radical, forms] of table) {

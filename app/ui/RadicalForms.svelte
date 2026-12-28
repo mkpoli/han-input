@@ -10,6 +10,12 @@
   let { filter, onradical } = $props()
   const all = /** @type {import('../../src/radical-forms.js').RadicalFormRow[]} */ (data.radicals)
   const rows = $derived(filterRadicalForms(all, filter))
+
+  /** The slash keeps left and bottom (左 / 下) apart from bottom left (左下). @param {import('../../src/radical-forms.js').RadicalForm} form */
+  const tagOf = form => [
+    form.simplified ? t('radicals.forms.simplified') : '',
+    form.places.map(place => t(`radicals.forms.place.${place}`)).join('\u00a0/ '),
+  ].filter(Boolean).join(' · ')
 </script>
 
 {#snippet char(/** @type {string} */ value)}
@@ -57,12 +63,7 @@
                 {:else}
                   {@render char(form.char)}
                 {/if}
-                {#if form.simplified || form.places.length}
-                  <span class="tags">
-                    {#if form.simplified}<span>{t('radicals.forms.simplified')}</span>{/if}
-                    {#each form.places as place (place)}<span>{t(`radicals.forms.place.${place}`)}</span>{/each}
-                  </span>
-                {/if}
+                {#if form.simplified || form.places.length}<span class="tag">{tagOf(form)}</span>{/if}
               </td>
               <td>
                 <div class="examples">
@@ -104,7 +105,7 @@
   .shape{white-space:nowrap}
   .drawings{display:grid;grid-template-columns:repeat(2,max-content);inline-size:max-content}
   .drawn{display:block;inline-size:30px;block-size:30px;margin:3px}
-  .tags{display:inline-flex;flex-wrap:wrap;gap:0 var(--ui-space-xs);max-inline-size:7em;padding-inline:3px;vertical-align:middle;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
+  .tag{display:inline-block;max-inline-size:7em;padding-inline:3px;vertical-align:middle;white-space:normal;text-wrap:balance;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .examples{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--ui-space-md)}
   .pair{display:inline-flex;align-items:center;white-space:nowrap}
   .arrow{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
@@ -116,6 +117,6 @@
     .char{font-size:21px}
     .head,.shape .char{font-size:26px}
     .examples{column-gap:var(--ui-space-xs)}
-    .tags{flex-direction:column}
+    .tag{max-inline-size:4.5em}
   }
 </style>
