@@ -198,8 +198,8 @@
       "work": "IRG N3010R: Evidence for Taboo Ideographs",
       "workEn": "IRG N3010R: Evidence for Taboo Ideographs",
       "workLang": "en",
-      "publisher": "Unicode IRG",
-      "publisherEn": "Unicode IRG",
+      "publisher": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
+      "publisherEn": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
       "year": "2026-12-18",
       "url": "https://unicode.org/irg/docs/n3010r-EvidenceTabooIdeographs.pdf"
     },
@@ -210,8 +210,8 @@
       "work": "IRG N2958: Request to revise some G-source glyphs",
       "workEn": "IRG N2958: Request to revise some G-source glyphs",
       "workLang": "en",
-      "publisher": "Unicode IRG",
-      "publisherEn": "Unicode IRG",
+      "publisher": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
+      "publisherEn": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
       "year": "2026-05-19",
       "pages": "pp. 3–4",
       "note": "U+25B9F、U+25FAC 避諱形歸正案",
@@ -225,15 +225,15 @@
       "work": "IRG N2787: Glyph issues of U+25A5A 𥩚",
       "workEn": "IRG N2787: Glyph issues of U+25A5A 𥩚",
       "workLang": "en",
-      "publisher": "Unicode IRG",
-      "publisherEn": "Unicode IRG",
+      "publisher": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
+      "publisherEn": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
       "year": "2025-01-20",
       "url": "https://unicode.org/irg/docs/n2787-GSourceGlyphIssue.pdf"
     },
     {
       "id": "irg-taboo-misc",
-      "author": "Unicode IRG",
-      "authorEn": "Unicode IRG",
+      "author": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
+      "authorEn": "ISO/IEC JTC 1/SC 2/WG 2/IRG",
       "work": "Taboo Ideographs",
       "workEn": "Taboo Ideographs",
       "workLang": "en",
@@ -334,6 +334,16 @@
       "publisherEn": "Beijing: Zhonghua Book Company",
       "year": "2009",
       "isbn": "978-7-101-06995-2"
+    },
+    {
+      "id": "nanming-shi-2006",
+      "author": "錢海岳",
+      "authorEn": "Qian Haiyue",
+      "work": "南明史",
+      "workEn": "Nanming Shi [History of the Southern Ming]",
+      "publisher": "北京：中華書局",
+      "publisherEn": "Beijing: Zhonghua Book Company",
+      "year": "2006"
     },
     {
       "id": "wang-2015",
@@ -495,6 +505,20 @@
       "url": "https://adeac.jp/iwasebunko/catalog/mp01056300"
     },
     {
+      "id": "kehong-goryeo",
+      "dynasty": "後晉",
+      "dynastyEn": "Later Jin",
+      "author": "可洪",
+      "authorEn": "Kehong",
+      "work": "新集藏經音義隨函錄",
+      "workEn": "Xinji zangjing yinyi suihan lu",
+      "edition": "高麗藏本（K1257）；増上寺藏，第103函第1119冊",
+      "editionEn": "Goryeo canon (K1257); Zōjōji, case 103, volume 1119",
+      "pages": "卷一",
+      "pagesEn": "Vol. 1",
+      "url": "https://jodoshuzensho.jp/zojoji/koryo/viewer/103/511/1119/103_511_1119.html"
+    },
+    {
       "id": "longkan-goryeo-1929",
       "dynasty": "遼",
       "dynastyEn": "Liao",
@@ -511,6 +535,53 @@
     }
   ],
   "entries": [
+    {
+      "id": "zhou-situ",
+      "char": "徒",
+      "tabooForm": "城",
+      "evidence": "secondary",
+      "dynasty": "zhou",
+      "ruler": "晉僖侯姬司徒",
+      "rulerEn": "Marquis Xi of Jin (Ji Situ)",
+      "avoids": "司徒",
+      "kind": "substitution",
+      "omissionZh": "姓氏「司徒」改「司城」；官名「司徒」改「中軍」",
+      "omissionEn": "The surname 司徒 became 司城, and the office 司徒 became 中軍",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 262–263：《左傳・桓公六年》「晉以僖侯廢司徒」，杜預注：「僖侯名司徒，廢爲中軍。」《通志・氏族六》：「晉以僖侯名司徒，改爲司城氏。」"
+    },
+    {
+      "id": "zhou-sikong",
+      "char": "空",
+      "tabooForm": "城",
+      "altForms": [
+        "功"
+      ],
+      "evidence": "secondary",
+      "dynasty": "zhou",
+      "ruler": "宋武公子司空",
+      "rulerEn": "Duke Wu of Song (Zi Sikong)",
+      "avoids": "司空",
+      "kind": "substitution",
+      "omissionZh": "官名「司空」改「司城」；姓氏「司空」改「司功」",
+      "omissionEn": "The office 司空 became 司城, and the surname 司空 became 司功",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 262：《左傳・桓公六年》「宋以武公廢司空」；《公羊傳・文公八年》「宋司城來奔」，注：「宋變司空爲司城者，辟先君武公名也。」《通志・氏族六》：「宋以武公名司空，改爲司功氏。」"
+    },
+    {
+      "id": "zhou-song",
+      "char": "宋",
+      "tabooForm": "商",
+      "evidence": "secondary",
+      "dynasty": "zhou",
+      "ruler": "魯定公姬宋",
+      "rulerEn": "Duke Ding of Lu (Ji Song)",
+      "kind": "substitution",
+      "omissionZh": "國名「宋」稱「商」",
+      "omissionEn": "The state 宋 was called 商",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 265–266：《左傳・哀公二十四年》「孝、惠娶於商」，杜預注：「商，宋也。」《經典釋文》：「定公名宋，是哀公之父，故釁夏爲諱而稱『商』也。」《經史避名匯考》卷二七從其說，並及《左傳》他處與《商頌》。"
+    },
     {
       "id": "qin-chu",
       "char": "楚",
@@ -1512,6 +1583,296 @@
       "category": "avoidance"
     },
     {
+      "id": "northern-dynasties-gui",
+      "char": "珪",
+      "tabooForm": "廆",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏道武帝拓跋珪",
+      "rulerEn": "Emperor Daowu of Northern Wei (Tuoba Gui)",
+      "kind": "substitution",
+      "omissionZh": "人名「莫珪」作「莫廆」",
+      "omissionEn": "The name 莫珪 is written 莫廆",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 79：《魏書》卷一〇三稱匈奴宇文莫廆「本名犯太祖諱」；王彥坤按：蓋其名「莫珪」，魏收避魏諱改。"
+    },
+    {
+      "id": "northern-dynasties-gui-place",
+      "char": "邽",
+      "tabooForm": "封",
+      "avoids": "珪",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏道武帝拓跋珪",
+      "rulerEn": "Emperor Daowu of Northern Wei (Tuoba Gui)",
+      "kind": "substitution",
+      "omissionZh": "縣名「上邽」改「上封」，「下邽」改「夏封」；「邽」與「珪」同音",
+      "omissionEn": "The counties 上邽 and 下邽 became 上封 and 夏封, since 邽 sounds like his name 珪",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 79：《魏書・地形志下》秦州天水郡上封縣注：「犯太祖諱改。」《元和郡縣志》卷二：華州下邽縣，「後魏避道武帝諱，改爲夏封」。"
+    },
+    {
+      "id": "northern-dynasties-tao",
+      "char": "燾",
+      "tabooForm": "諱",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏太武帝拓跋燾",
+      "rulerEn": "Emperor Taiwu of Northern Wei (Tuoba Tao)",
+      "kind": "substitution",
+      "omissionZh": "不書其名，以「諱」字代",
+      "omissionEn": "His name was not written; the word 諱, “taboo name”, stands in its place",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 275–276：《北史・崔浩傳》：「今長皇子諱，年漸一紀。」王彥坤按：「諱」指後之太武帝，當爲魏史臣舊文。"
+    },
+    {
+      "id": "northern-dynasties-tao-place",
+      "char": "陶",
+      "tabooForm": "遙",
+      "avoids": "燾",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏太武帝拓跋燾",
+      "rulerEn": "Emperor Taiwu of Northern Wei (Tuoba Tao)",
+      "kind": "substitution",
+      "omissionZh": "縣名「平陶」改「平遙」；是否因避諱而改，尚無定論",
+      "omissionEn": "The county 平陶 became 平遙; whether a taboo was the reason is disputed",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 276：〔存疑〕王彥坤按：避諱之說「尚未定論」。《元和郡縣志》卷一三：「魏以太武帝名燾，改平陶爲平遙。」《史諱舉例》卷六以爲「臆說不足據」。"
+    },
+    {
+      "id": "northern-dynasties-huang",
+      "char": "晃",
+      "tabooForm": "光",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏恭宗拓跋晃（文成帝之父）",
+      "rulerEn": "Tuoba Huang (Gongzong), father of Emperor Wencheng of Northern Wei",
+      "kind": "substitution",
+      "omissionZh": "人名「韓晃」作「韓光」",
+      "omissionEn": "The name 韓晃 is written 韓光",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 125：《魏書・司馬衍傳》改「韓晃」作「韓光」，云：「光名犯恭宗廟諱。」"
+    },
+    {
+      "id": "northern-dynasties-hong",
+      "char": "弘",
+      "tabooForm": "洪",
+      "altForms": [
+        "恒"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏獻文帝拓跋弘",
+      "rulerEn": "Emperor Xianwen of Northern Wei (Tuoba Hong)",
+      "kind": "substitution",
+      "omissionZh": "「弘農郡」改「恒農郡」；人名「呂弘」作「呂洪」；《魏書》記他國年號「弘始」「建弘」「永弘」，「弘」皆作「洪」",
+      "omissionEn": "The commandery 弘農 became 恒農, and the name 呂弘 is written 呂洪; the Book of Wei writes 洪 for 弘 in the era names 弘始, 建弘 and 永弘 of other states",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 93–94：「洪始」實是「弘始」，「建洪」實是「建弘」，「永洪」實是「永弘」，並由魏收避魏諱改。《魏書・地形志下》陝州恒農郡注：「前漢置，以顯祖諱，改曰『恒』。」《魏書・略陽氐呂光傳》：「（呂）纂弟大司馬洪，名犯顯祖諱。」"
+    },
+    {
+      "id": "northern-dynasties-yuanhong",
+      "char": "宏",
+      "tabooForm": "容",
+      "altForms": [
+        "橫"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏孝文帝元宏",
+      "rulerEn": "Emperor Xiaowen of Northern Wei (Yuan Hong)",
+      "kind": "substitution",
+      "omissionZh": "人名「蕭宏」作「蕭容」，「段宏」作「段橫」；李先字「宏仁」作「容仁」",
+      "omissionEn": "The names 蕭宏 and 段宏 are written 蕭容 and 段橫, and the courtesy name 宏仁 is written 容仁",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 100–101：王彥坤按：皆取音近字相代。《魏書・世宗紀》：「衍將蕭容陷梁城。」《魏書・劉裕傳》：「參軍段橫，名犯高祖廟諱。」《魏書・李先傳》：「李先，字容仁……本字犯高祖廟諱。」"
+    },
+    {
+      "id": "northern-dynasties-ke",
+      "char": "恪",
+      "tabooForm": "",
+      "kind": "blank",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏宣武帝元恪",
+      "rulerEn": "Emperor Xuanwu of Northern Wei (Yuan Ke)",
+      "omissionZh": "《魏書》不書其名，只稱「名犯世宗諱」",
+      "omissionEn": "The Book of Wei leaves the name out and says only that it is the taboo name of Shizong",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 158–159：《魏書・張寔傳》載宋玄安弟，不書其名而云「名犯世宗諱」；王彥坤按：玄安弟名恪，魏收避魏諱，故闕不書；五字頗疑本爲小注，混入正文。"
+    },
+    {
+      "id": "northern-dynasties-xu",
+      "char": "詡",
+      "tabooForm": "羽",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏孝明帝元詡",
+      "rulerEn": "Emperor Xiaoming of Northern Wei (Yuan Xu)",
+      "kind": "substitution",
+      "omissionZh": "人名「尉詡」作「尉羽」",
+      "omissionEn": "The name 尉詡 is written 尉羽",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 312：《魏書・尉元傳》：「子羽，名犯肅宗廟諱。」《史諱舉例》卷二：「蓋本名詡也。」"
+    },
+    {
+      "id": "northern-dynasties-huai",
+      "char": "懷",
+      "tabooForm": "莊",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北魏孝武帝之父元懷",
+      "rulerEn": "Yuan Huai, father of Emperor Xiaowu of Northern Wei",
+      "kind": "substitution",
+      "omissionZh": "謚號「武懷皇帝」改「孝莊皇帝」",
+      "omissionEn": "The posthumous title 武懷皇帝 became 孝莊皇帝",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 119：《北史・魏敬宗孝莊皇帝紀》：「中興二年，廢帝奉謚爲武懷皇帝。及孝武立，又以廟諱故，改謚孝莊皇帝。」王彥坤按：廟諱指孝武父懷。"
+    },
+    {
+      "id": "northern-dynasties-qi-tai",
+      "char": "泰",
+      "tabooForm": "太",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北齊文宣帝五世祖高泰",
+      "rulerEn": "Gao Tai, ancestor in the fifth generation of Emperor Wenxuan of Northern Qi",
+      "kind": "substitution",
+      "omissionZh": "人名「竇泰」作「竇太」",
+      "omissionEn": "The name 竇泰 is written 竇太",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 271：《經史避名匯考》卷一三：《北齊書・顯祖紀》天保元年詔「竇泰」作「竇太」，「文宣受禪後，吏部在六廟之列故也」。"
+    },
+    {
+      "id": "northern-dynasties-huan",
+      "char": "歡",
+      "tabooForm": "忻",
+      "altForms": [
+        "欣",
+        "勸"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北齊神武帝高歡",
+      "rulerEn": "Gao Huan (Emperor Shenwu of Northern Qi)",
+      "kind": "substitution",
+      "omissionZh": "人名「張歡」作「張忻」「張欣」「張勸」",
+      "omissionEn": "The name 張歡 is written 張忻, 張欣 or 張勸",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 119–120：《北齊書・張瓊傳》：「（瓊）有二子，長忻。」《北史・張瓊傳》：「瓊子欣。」《史諱舉例》卷七：「避北齊高歡諱改爲忻，或爲欣。」《魏書・尒朱彥伯傳》作「張勸」。"
+    },
+    {
+      "id": "northern-dynasties-yin",
+      "char": "殷",
+      "tabooForm": "趙",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北齊廢帝高殷（時爲太子）",
+      "rulerEn": "Gao Yin, crown prince and later emperor of Northern Qi",
+      "kind": "substitution",
+      "omissionZh": "州名「殷州」改「趙州」",
+      "omissionEn": "The province 殷州 became 趙州",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 337–338：《北史・齊本紀中》：天保二年七月「辛卯，改殷州爲趙州，以避太子之諱」。"
+    },
+    {
+      "id": "northern-dynasties-tai",
+      "char": "泰",
+      "tabooForm": "太",
+      "altForms": [
+        "諱"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周文帝宇文泰（小字黑獺）",
+      "rulerEn": "Yuwen Tai (Emperor Wen of Northern Zhou), childhood name Heita",
+      "kind": "substitution",
+      "omissionZh": "縣名「泰平」改「太平」；庾信作「蕭太」；《周書》又以「諱」字代",
+      "omissionEn": "The county 泰平 became 太平, Yu Xin wrote 蕭太 for 蕭泰, and the Book of Zhou has the word 諱 in place of the name",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 271–272：《中國古今地名大辭典》〔泰平縣〕條：「後魏置，北周改曰太平。」《文苑英華辨證》卷八：「庾信蓋避周太祖諱，『泰』改作『太』字。」《周書・文帝紀上》宋本、南本「宇文泰」作「宇文諱」。"
+    },
+    {
+      "id": "northern-dynasties-tai-office",
+      "char": "太",
+      "tabooForm": "郡",
+      "avoids": "泰",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周文帝宇文泰（小字黑獺）",
+      "rulerEn": "Yuwen Tai (Emperor Wen of Northern Zhou), childhood name Heita",
+      "kind": "substitution",
+      "omissionZh": "官名「太守」改「郡守」；「太」與「泰」同音",
+      "omissionEn": "The office 太守 became 郡守, since 太 sounds like his name 泰",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 272：《周書・孝閔帝紀》：元年九月，「改太守爲郡守」。"
+    },
+    {
+      "id": "northern-dynasties-hei",
+      "char": "黑",
+      "tabooForm": "烏",
+      "altForms": [
+        "青"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周文帝宇文泰（小字黑獺）",
+      "rulerEn": "Yuwen Tai (Emperor Wen of Northern Zhou), childhood name Heita",
+      "kind": "substitution",
+      "omissionZh": "所避爲小字「黑獺」：「黑水」改「烏水」，「黑山」改「青山」",
+      "omissionEn": "From his childhood name 黑獺: the river 黑水 became 烏水, and the mountain 黑山 became 青山",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 88：《元和郡縣志》卷四：「烏水……本名黑水，避周太祖諱，改名烏水。」卷一五：「黑山，一名青山……以周太祖諱『黑』，因改黑山爲青山，縣取名焉。」"
+    },
+    {
+      "id": "northern-dynasties-yong",
+      "char": "邕",
+      "tabooForm": "和",
+      "altForms": [
+        "協"
+      ],
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周武帝宇文邕",
+      "rulerEn": "Emperor Wu of Northern Zhou (Yuwen Yong)",
+      "kind": "substitution",
+      "omissionZh": "人名「鄭道邕」作「鄭道和」；「叱羅邕」改名「叱羅協」",
+      "omissionEn": "The name 鄭道邕 is written 鄭道和, and 叱羅邕 changed his name to 叱羅協",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 345–346：《周書・鄭孝穆傳》：「鄭孝穆字道和。」中華書局標點本《校勘記》：「道邕當是本名……北周舊史又改『邕』爲『和』，以之爲字。」《周書・晉蕩公護傳》：「叱羅協，本名與高祖諱同，後改焉。」"
+    },
+    {
+      "id": "northern-dynasties-xuan-shang",
+      "char": "上",
+      "tabooForm": "長",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周宣帝宇文贇（自稱天元皇帝）",
+      "rulerEn": "Emperor Xuan of Northern Zhou (Yuwen Yun), who called himself 天元皇帝",
+      "kind": "substitution",
+      "omissionZh": "官名中之「上」改「長」",
+      "omissionEn": "In the names of offices, 上 became 長",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 44：《周書・宣帝紀》：「官名凡稱『上』及『大』者，改爲『長』，有『天』者亦改之。」《容齋續筆》卷四：「周宣帝自稱天元皇帝，不聽人有『天』、『高』、『上』、『大』之稱。」"
+    },
+    {
+      "id": "northern-dynasties-xuan-da",
+      "char": "大",
+      "tabooForm": "長",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "northern-dynasties",
+      "ruler": "北周宣帝宇文贇（自稱天元皇帝）",
+      "rulerEn": "Emperor Xuan of Northern Zhou (Yuwen Yun), who called himself 天元皇帝",
+      "kind": "substitution",
+      "omissionZh": "官名中之「大」改「長」",
+      "omissionEn": "In the names of offices, 大 became 長",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 44：《周書・宣帝紀》：「官名凡稱『上』及『大』者，改爲『長』，有『天』者亦改之。」《容齋續筆》卷四：「周宣帝自稱天元皇帝，不聽人有『天』、『高』、『上』、『大』之稱。」"
+    },
+    {
       "id": "tang-hu",
       "char": "虎",
       "tabooForm": "",
@@ -1722,7 +2083,7 @@
     {
       "id": "tang-dan-tan-metal-mian",
       "char": "𨭖",
-      "tabooForm": "",
+      "tabooForm": "𨮮",
       "ids": "⿰金⿱面且",
       "witnessImg": "/taboo/longkan-tan-metal-mian.webp",
       "evidence": "secondary",
@@ -1923,9 +2284,9 @@
           "at": "last"
         }
       ],
-      "sourceId": "xiang-2016",
-      "citation": "向熹《漢語避諱研究》（2016）p. 21 附書影（敬作⿰苟㇯攵乀）；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
-      "witnessImg": "/taboo/ref-59.webp",
+      "sourceId": "kehong-goryeo",
+      "citation": "《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第43幅：「暎蔽，上於敬反」，「敬」缺「攵」末筆作「⿰苟㇯攵乀」；第64、80幅同。高田時雄（2010，《敦煌寫本研究年報》4，p. 7）以爲此本缺筆承自宋初底本。向熹《漢語避諱研究》（2016）p. 21 亦錄此形；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
+      "witnessImg": "/taboo/kehong-jing.webp",
       "ids": "⿰苟㇯攵乀"
     },
     {
@@ -2019,7 +2380,7 @@
         }
       ],
       "sourceId": "guangyun-shaoxing",
-      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。",
+      "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第59幅「殷勤」、第102幅「上居殷反」，「殷」亦缺末筆。",
       "witnessImg": "/taboo/guangyun-shaoxing-yin.webp",
       "ids": "⿰㐆㇯殳乀"
     },
@@ -2807,6 +3168,20 @@
       "kind": "stroke-omission",
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）附錄 p. 336：「穆宗耶律璟（明），明缺筆。」"
+    },
+    {
+      "id": "xixia-ming",
+      "char": "明",
+      "tabooForm": "顯",
+      "evidence": "secondary",
+      "dynasty": "xixia",
+      "ruler": "西夏太宗李德明（景宗元昊之父）",
+      "rulerEn": "Li Deming (Emperor Taizong of Western Xia, father of Yuanhao)",
+      "kind": "substitution",
+      "omissionZh": "宋年號「明道」改「顯道」；范仲淹致元昊書稱後唐明宗爲「顯宗」",
+      "omissionEn": "The Song era 明道 became 顯道, and 范仲淹, writing to Yuanhao, called 明宗 of Later Tang 顯宗",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 204：《宋史・外國傳一》：「初，宋改元明道，元昊避父諱，稱顯道於國中。」《日知錄》卷二三：「趙元昊以父名德明，改宋明道年號爲顯道。而范文正與元昊書，亦改後唐明宗爲顯宗。」又《續資治通鑑長編》卷一一一：「元昊避父名，輒稱顯道於國中。」"
     },
     {
       "id": "jurchen-jin-yun",
@@ -4397,23 +4772,16 @@
       "id": "vietnam-tayson-ping-mark",
       "char": "平",
       "tabooForm": "",
-      "ids": "⿱巛平",
       "witnessImg": "/taboo/ngo-1997-vietnam-tayson-ping.webp",
       "dynasty": "vietnam-new-nguyen",
       "ruler": "西山光中帝阮惠（又名阮光平）",
       "rulerEn": "Nguyễn Huệ (Emperor Quang Trung), also named Nguyễn Quang Bình",
       "kind": "component-substitution",
-      "change": [
-        {
-          "part": "平",
-          "to": "⿱巛平"
-        }
-      ],
       "omissionZh": "字上加波浪形三點；西山朝碑刻、刊本多不避",
       "omissionEn": "Three joined dots in the shape of a wave are added above; most Tây Sơn steles and books leave the character as it is",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。p. 183：此種加點如三點相連成波浪形，只見於西山景盛年間數道敕封，與阮朝加「巛」之「加樣」有別。"
     },
     {
       "id": "vietnam-tayson-fu",
@@ -4426,11 +4794,11 @@
       "ruler": "舊阮（阮主）之姓「阮福」",
       "rulerEn": "Nguyễn Phúc, the family name of the Nguyễn lords",
       "kind": "substitution",
-      "omissionZh": "地名「嘉福」改「嘉祿」，「福演」改「富演」；一説避阮惠別名「福」",
-      "omissionEn": "The place names 嘉福 and 福演 became 嘉祿 and 富演; another account gives 福 as a name used by Nguyễn Huệ",
+      "omissionZh": "地名「嘉福」改「嘉祿」，「福祿」改「富祿」，「福演」改「富演」；一説避阮惠別名「福」",
+      "omissionEn": "The place names 嘉福, 福祿 and 福演 became 嘉祿, 富祿 and 富演; another account gives 福 as a name used by Nguyễn Huệ",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「嘉福」爲「嘉祿」、「永福」爲「永祿」、「真福」（原書漢字誤排「真富」）爲「真祿」、「福演」爲「富演」，引《大南一統志》等；p. 108–109：以爲出於憎惡阮主之姓「阮福」，與陳垣所謂「惡意避諱」同類；又引張國用《退食記聞》：「龍福」改「龍富」，因阮惠假名「福」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「嘉福」爲「嘉祿」、「福祿」爲Phú Lộc（富祿，原書只記讀音；嘉隆初復舊名）、「永福」爲「永祿」、「真福」（原書漢字誤排「真富」）爲「真祿」、「福演」爲「富演」，引《大南一統志》等；p. 108–109：以爲出於憎惡阮主之姓「阮福」，與陳垣所謂「惡意避諱」同類；又引張國用《退食記聞》：「龍福」改「龍富」，因阮惠假名「福」。"
     },
     {
       "id": "vietnam-tayson-fu-bell",
@@ -4587,8 +4955,8 @@
       "tabooForm": "",
       "ids": "⿱巛康",
       "dynasty": "vietnam-nguyen",
-      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為廟號）",
-      "rulerEn": "Hiếu Khang, temple title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為諡號）",
+      "rulerEn": "Hiếu Khang, posthumous title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
       "kind": "component-substitution",
       "change": [
         {
@@ -5188,6 +5556,56 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「楹」作〔⿱⿰巜巜⿰盈木〕，避1例、不避9例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-tung-place",
+      "char": "松",
+      "tabooForm": "林",
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭松（平安王）",
+      "rulerEn": "Trịnh Tùng (Prince Bình An)",
+      "kind": "substitution",
+      "omissionZh": "社名「段松」改「段林」",
+      "omissionEn": "The commune 段松 became 段林",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「段松」屬嘉福縣，黎中興初避平安王鄭松名，改稱「段林」。"
+    },
+    {
+      "id": "vietnam-le-tay-vuong",
+      "char": "西",
+      "tabooForm": "南",
+      "altForms": [
+        "兌"
+      ],
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭柞（西王）",
+      "rulerEn": "Trịnh Tạc (Prince Tây)",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名「西王」：縣名「西真」改「南真」；「西湖」稱「兌湖」，「山西」稱「兌處」",
+      "omissionEn": "From his title 西王: the district 西真 became 南真; 西湖 was called 兌湖, and 山西 the land of 兌 (Xứ Đoài)",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：「西真」改「南真」（漢字見p. 169）；鄭柞以後「山西」多稱Xứ Đoài（兌處），「西湖」多稱Đoài Hồ（兌湖），原書於此二名只記讀音。",
+      "savedRev": 22
+    },
+    {
+      "id": "vietnam-le-giang-place",
+      "char": "江",
+      "tabooForm": "山",
+      "altForms": [
+        "章"
+      ],
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭杠（威王）",
+      "rulerEn": "Trịnh Giang (Prince Uy)",
+      "avoids": "杠",
+      "kind": "substitution",
+      "omissionZh": "同音字：縣名「羅江」改「羅山」，「宋江」改「宋山」，「青江」改「青章」",
+      "omissionEn": "A homophone: the districts 羅江, 宋江 and 青江 became 羅山, 宋山 and 青章",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84–85：1729年後改「青江」爲「青章」，又改「羅江」爲「羅山」、「宋江」爲「宋山」；「武江」字不改，改讀Võ Giàng。"
+    },
+    {
       "id": "vietnam-le-hoc",
       "char": "學",
       "tabooForm": "",
@@ -5232,6 +5650,95 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》葉35上喃譯，「陳」所從「東」中間缺一橫；文廟大寶三年（1442）壬戌科進士碑（洪德十五年，1484年立）「陳文輝」之「陳」亦缺筆。"
     },
     {
+      "id": "vietnam-le-li-lai",
+      "char": "利",
+      "tabooForm": "賴",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "substitution",
+      "omissionZh": "縣名「同利」改「同賴」",
+      "omissionEn": "The district 同利 became 同賴",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 62：「同利」為屬明時已有之縣名，黎初改「同賴」，後改Vĩnh Lại（永賴），原書於此只記讀音。"
+    },
+    {
+      "id": "vietnam-le-ninh-place",
+      "char": "寧",
+      "tabooForm": "康",
+      "altForms": [
+        "安",
+        "嘉",
+        "江"
+      ],
+      "dynasty": "vietnam-le",
+      "ruler": "後黎莊宗黎維寧",
+      "rulerEn": "Lê Duy Ninh (Emperor Lê Trang Tông)",
+      "kind": "substitution",
+      "omissionZh": "地名「扶寧」改「扶康」，「安寧」改「安康」，「寧山」改「安山」，「靜寧」改「靜嘉」，「武寧」改「武江」",
+      "omissionEn": "Places renamed: 扶寧 to 扶康, 安寧 to 安康, 寧山 to 安山, 靜寧 to 靜嘉 and 武寧 to 武江",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：黎中興初改「寧山」爲「安山」、「扶寧」爲「扶康」、「安寧」爲Yên Khang（安康）、「武寧」爲「武江」、「靜寧」爲「靜嘉」，「安康」原書只記讀音；p. 82：地名首字或次字爲「寧」者皆改。"
+    },
+    {
+      "id": "vietnam-le-bang-place",
+      "char": "邦",
+      "tabooForm": "廣",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎英宗黎維邦",
+      "rulerEn": "Lê Duy Bang (Emperor Lê Anh Tông)",
+      "kind": "substitution",
+      "omissionZh": "承宣名「安邦」改「安廣」",
+      "omissionEn": "The province 安邦 became 安廣",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：「安邦」爲陳時州名，光順年間（1460–1469）置安邦承宣，黎英宗時（1557–1573）避諱改「安廣」。"
+    },
+    {
+      "id": "vietnam-le-dam-place",
+      "char": "潭",
+      "tabooForm": "池",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎世宗黎維潭",
+      "rulerEn": "Lê Duy Đàm (Emperor Lê Thế Tông)",
+      "kind": "substitution",
+      "omissionZh": "「清潭」改「清池」，今河內清池",
+      "omissionEn": "清潭 became 清池, now Thanh Trì in Hanoi",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：「龍潭」於屬明時（1407）改「清潭」，黎世宗時（1573–1600）改「清池」。"
+    },
+    {
+      "id": "vietnam-le-tan-place",
+      "char": "新",
+      "tabooForm": "先",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎敬宗黎維新",
+      "rulerEn": "Lê Duy Tân (Emperor Lê Kính Tông)",
+      "kind": "substitution",
+      "omissionZh": "地名「新明」「新平」「新安」「新豐」「新興」之「新」皆改「先」",
+      "omissionEn": "In the place names 新明, 新平, 新安, 新豐 and 新興, 新 became 先",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83–84：黎敬宗時（1600–1619）改「新明」爲「先明」、「新平」爲「先平」、「新安」爲「先安」、「新豐」爲「先豐」、「新興」爲「先興」。"
+    },
+    {
+      "id": "vietnam-le-huu-place",
+      "char": "祐",
+      "tabooForm": "祿",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎真宗黎維祐",
+      "rulerEn": "Lê Duy Hựu (Emperor Lê Chân Tông)",
+      "kind": "substitution",
+      "omissionZh": "縣名「淳祐」改「淳祿」",
+      "omissionEn": "The district 淳祐 became 淳祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：黎真宗時（1643–1649）改「淳祐」爲「淳祿」。"
+    },
+    {
       "id": "vietnam-mac-nguyen",
       "char": "元",
       "tabooForm": "",
@@ -5273,6 +5780,42 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 77引《顯洞庵碑記》（洪寧二年，1592）：「庵」作〔⿱巛庵〕，作者推測為避阮秉謙之號「白雲庵」。"
+    },
+    {
+      "id": "vietnam-mac-dung-place",
+      "char": "容",
+      "tabooForm": "客",
+      "altForms": [
+        "花"
+      ],
+      "dynasty": "vietnam-mac",
+      "ruler": "莫太祖莫登庸",
+      "rulerEn": "Mạc Đăng Dung (Emperor Mạc Thái Tổ)",
+      "avoids": "庸",
+      "kind": "substitution",
+      "omissionZh": "同音字：海口「思容」改「思客」，縣名「扶容」改「浮花」",
+      "omissionEn": "A homophone: the seaport 思容 became 思客, and the district 扶容 became 浮花",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：莫初改「扶容」爲「浮花」、「思容」爲「思客」，黎中興復舊名；引楊文安《烏州近錄》：海口古名「思容」，至莫朝避諱稱「思客」。"
+    },
+    {
+      "id": "vietnam-mac-nguyen-place",
+      "char": "原",
+      "tabooForm": "泉",
+      "altForms": [
+        "川"
+      ],
+      "dynasty": "vietnam-mac",
+      "ruler": "莫福源",
+      "rulerEn": "Mạc Phúc Nguyên",
+      "avoids": "源",
+      "kind": "substitution",
+      "omissionZh": "同音字：地名「平原」改「平泉」，「七原」（又作「七源」）改「七泉」，「富原」改「富川」",
+      "omissionEn": "A homophone: 平原 became 平泉, 七原 (also 七源) became 七泉, and 富原 became 富川",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 74：莫福源時改「平原」爲「平泉」、「富原」爲「富川」、「七源」爲「七泉」；「七源」於李朝作「七原」。"
     },
     {
       "id": "vietnam-tran-nguyet",
@@ -5377,6 +5920,37 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 45引《通聖觀鐘記》：「同流附舶，乘興入南」，「乘」缺末筆。"
+    },
+    {
+      "id": "vietnam-tran-qian-place",
+      "char": "乾",
+      "tabooForm": "芹",
+      "altForms": [
+        "摩"
+      ],
+      "dynasty": "vietnam-tran",
+      "ruler": "陳柳（奉乾王）",
+      "rulerEn": "Trần Liễu, Prince Phụng Kiền",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名：海口「乾海」改「芹海」，「乾尼山」作「摩尼山」",
+      "omissionEn": "From his title: the seaport 乾海 became 芹海, and the mountain 乾尼山 was written 摩尼山",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 50：「乾海」1299年改「芹海」，引《大越史記全書・本紀卷之六》葉30上；「乾尼山」見1124年碑，《禪苑集英》葉63上作「摩尼山」，黃春瀚考定二者為一山，崇嚴寺碑亦作「摩尼山」。"
+    },
+    {
+      "id": "vietnam-tran-qian-ya",
+      "char": "乾",
+      "tabooForm": "軋",
+      "dynasty": "vietnam-tran",
+      "ruler": "陳柳（奉乾王）",
+      "rulerEn": "Trần Liễu, Prince Phụng Kiền",
+      "kind": "substitution",
+      "omissionZh": "所避為爵名：「奉乾王」之「乾」書作「軋」",
+      "omissionEn": "From his title: 乾 in 奉乾王 is written 軋",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 49–50：《禪苑集英》葉58下、66下稱李朝奉乾王Lý Nhật Trung，「乾」皆書作「軋」；作者以為「乾」之異體的變寫。"
     },
     {
       "id": "vietnam-shi",
@@ -5701,6 +6275,169 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 168引成泰八年（1896）進書表：「臣等奉炤」，「照」改作「炤」。"
+    },
+    {
+      "id": "vietnam-nguyen-chun-place",
+      "char": "淳",
+      "tabooForm": "豐",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮睿宗阮福淳",
+      "rulerEn": "Nguyễn Phúc Thuần (Duệ Tông, lord of Cochinchina)",
+      "kind": "substitution",
+      "omissionZh": "縣名「淳祿」改「豐祿」",
+      "omissionEn": "The district 淳祿 became 豐祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 84：嘉隆初避「淳」字，改「淳祿」爲「豐祿」；明命二年（1821）改「厚祿」。p. 124：嘉隆諱令列「淳」字。"
+    },
+    {
+      "id": "vietnam-nguyen-kang-place",
+      "char": "康",
+      "tabooForm": "慶",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮興祖孝康皇帝阮福㫻（嘉隆帝之父；「孝康」為諡號）",
+      "rulerEn": "Hiếu Khang, posthumous title of Nguyễn Phúc Cốn (father of Emperor Gia Long)",
+      "kind": "substitution",
+      "omissionZh": "縣名「安康」改「安慶」",
+      "omissionEn": "The district 安康 became 安慶",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 83：嘉隆初避「康」字，改Yên Khang（安康）爲Yên Khánh（安慶），原書於此只記讀音。p. 124：嘉隆諱令列「康」字。"
+    },
+    {
+      "id": "vietnam-nguyen-dung-place",
+      "char": "容",
+      "tabooForm": "賢",
+      "altForms": [
+        "渠"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮憲祖阮福綿宗（紹治帝）",
+      "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
+      "avoids": "曧",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其幼名「曧」：海口「思容」改「思賢」，縣名「扶容」改「浮渠」",
+      "omissionEn": "A homophone of his childhood name 曧: the seaport 思容 became 思賢, and the district 扶容 became 浮渠",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 73–74：1842年改「扶容」爲「浮渠」，兼避紹治帝母胡氏華之名（「華」字見書末索引）；同年改「思容」爲「思賢」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字；p. 143：「曧」爲紹治帝幼名，即位後用爲字。"
+    },
+    {
+      "id": "vietnam-nguyen-tuyen-place",
+      "char": "泉",
+      "tabooForm": "川",
+      "altForms": [
+        "溪"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮憲祖阮福綿宗（紹治帝）",
+      "rulerEn": "Nguyễn Phúc Miên Tông (Emperor Thiệu Trị)",
+      "avoids": "暶",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其名「暶」：縣名「平泉」改「平川」，「七泉」改「七溪」",
+      "omissionEn": "A homophone of his name 暶: the districts 平泉 and 七泉 became 平川 and 七溪",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 74：1842年改「平泉」爲「平川」、「七泉」爲「七溪」。p. 141：紹治元年（1841）諱令列「暶」「曧」「宗」三字。"
+    },
+    {
+      "id": "vietnam-nguyen-dang-place",
+      "char": "登",
+      "tabooForm": "順",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "阮簡宗阮福膺登（建福帝）",
+      "rulerEn": "Nguyễn Phúc Ưng Đăng (Emperor Kiến Phúc)",
+      "kind": "substitution",
+      "omissionZh": "縣名「登昌」改「順昌」",
+      "omissionEn": "The district 登昌 became 順昌",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 161：建福元年（1884）改Đăng Xương（登昌）爲Thuận Xương（順昌），原書於此只記讀音；同慶初《同慶御覽地輿志》已復「登昌」。"
+    },
+    {
+      "id": "vietnam-nguyen-minh-place",
+      "char": "明",
+      "tabooForm": "昭",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "咸宜帝阮福明",
+      "rulerEn": "Nguyễn Phúc Minh (Emperor Hàm Nghi)",
+      "kind": "substitution",
+      "omissionZh": "縣名「明靈」改「昭靈」",
+      "omissionEn": "The district 明靈 became 昭靈",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167：咸宜元年（1885）避「明」字，改「明靈」爲「昭靈」。"
+    },
+    {
+      "id": "vietnam-nguyen-duong-place",
+      "char": "唐",
+      "tabooForm": "源",
+      "altForms": [
+        "壇",
+        "能",
+        "美",
+        "同"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "同慶帝阮福膺禟",
+      "rulerEn": "Nguyễn Phúc Ưng Đường (Emperor Đồng Khánh)",
+      "avoids": "禟",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其舊名「禟」：縣名「水唐」改「水源」，「南唐」改「南壇」，「唐安」改「能安」，「唐豪」改「美豪」；社名「唐深」改「同深」",
+      "omissionEn": "A homophone of his former name 禟: 水唐 became 水源, 南唐 became 南壇, 唐安 became 能安, 唐豪 became 美豪 and 唐深 became 同深",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 164–165：1885年12月諱令，同慶元年（1886）改四縣名：「唐豪」爲「美豪」、「唐安」爲「能安」、「水唐」爲「水源」、「南唐」爲「南壇」；社名「唐深」改「同深」。p. 162：諱令列「禟」字；書末索引：「禟」爲同慶帝即位前之名。"
+    },
+    {
+      "id": "vietnam-nguyen-duong-hall",
+      "char": "堂",
+      "tabooForm": "玉",
+      "dynasty": "vietnam-nguyen",
+      "ruler": "同慶帝阮福膺禟",
+      "rulerEn": "Nguyễn Phúc Ưng Đường (Emperor Đồng Khánh)",
+      "avoids": "禟",
+      "kind": "substitution",
+      "omissionZh": "同音字，避其舊名「禟」：社名「良堂」改「良玉」",
+      "omissionEn": "A homophone of his former name 禟: the commune 良堂 became 良玉",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 165：唐豪縣「良堂」社改「良玉」。p. 163：諱令列「堂」為「禟」之同音字，人名、地名禁用。"
+    },
+    {
+      "id": "vietnam-nguyen-chan-place",
+      "char": "真",
+      "tabooForm": "直",
+      "altForms": [
+        "宜"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "育德帝阮福膺禛（成泰帝之父）",
+      "rulerEn": "Nguyễn Phúc Ưng Chân (Emperor Dục Đức, father of Emperor Thành Thái)",
+      "avoids": "禛",
+      "kind": "substitution",
+      "omissionZh": "同音字：縣名「真寧」改「直寧」，「真定」改「直定」，「真祿」改「宜祿」",
+      "omissionEn": "A homophone: the districts 真寧, 真定 and 真祿 became 直寧, 直定 and 宜祿",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 169：成泰元年（1889）改「真寧」爲「直寧」、「真定」爲「直定」；p. 107：成泰時改「真祿」爲「宜祿」；p. 168：「真」與成泰帝父名「膺禛」同音。"
+    },
+    {
+      "id": "vietnam-nguyen-zhao-place",
+      "char": "昭",
+      "tabooForm": "永",
+      "altForms": [
+        "雙"
+      ],
+      "dynasty": "vietnam-nguyen",
+      "ruler": "成泰帝阮福昭",
+      "rulerEn": "Nguyễn Phúc Chiêu (Emperor Thành Thái)",
+      "kind": "substitution",
+      "omissionZh": "縣名「昭靈」改「永靈」；「昭忠祠」改「雙忠祠」",
+      "omissionEn": "The district 昭靈 became 永靈, and the shrine 昭忠祠 became 雙忠祠",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 167：成泰元年（1889）改「昭靈」爲「永靈」；平定省「昭忠祠」改「雙忠祠」，引《平定省志》。"
     },
     {
       "id": "japan-xia",
@@ -8925,6 +9662,70 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 53引《經史避名匯考》卷二三所引《六書正義》：「成祖諱棣，省作『捸』。」"
     },
     {
+      "id": "ming-jun-ancient",
+      "char": "鈞",
+      "tabooForm": "銁",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用古文「銁」",
+      "omissionEn": "The ancient form 銁 was used",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 156引《經史避名匯考》卷二三所引《六書正義》：「今萬曆皇帝諱翊鈞，用古『銁』。」"
+    },
+    {
+      "id": "ming-jun-even",
+      "char": "鈞",
+      "tabooForm": "均",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：晚明人及明遺民著作多避明諱，「鈞」改作「均」，未舉所據原書。"
+    },
+    {
+      "id": "ming-jun-yu",
+      "char": "鈞",
+      "tabooForm": "禹",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "omissionZh": "地名「鈞州」改「禹州」",
+      "omissionEn": "The prefecture 鈞州 was renamed 禹州",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 156引《明史・地理志三》：禹州元時稱鈞州，萬曆三年四月避諱改名。"
+    },
+    {
+      "id": "ming-chang",
+      "char": "常",
+      "tabooForm": "嘗",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明光宗朱常洛",
+      "rulerEn": "Zhu Changluo (Taichang Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 28：明人避光宗諱，「常」每作「嘗」，如「奉嘗」「綱嘗」「太嘗寺」「嘗熟縣」；明末刻本《册府元龜》亦改「常」爲「嘗」。錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「常」改作「嘗」。"
+    },
+    {
+      "id": "ming-luo",
+      "char": "洛",
+      "tabooForm": "雒",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明光宗朱常洛",
+      "rulerEn": "Zhu Changluo (Taichang Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 186–187引《明史・禮志五》：天啟元年正月從禮部奏，「凡從點水加各字者，俱改爲『雒』」。"
+    },
+    {
       "id": "ming-xiao",
       "char": "校",
       "tabooForm": "挍",
@@ -8943,6 +9744,83 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 303引《正字通・手部》：「明避御諱，『校』省作『挍』。」又《經史避名匯考》卷二三：明末汲古閣刻本亦多作「挍」。王氏附注引錢大昕說，漢碑已多作「挍」。"
+    },
+    {
+      "id": "ming-xiao-compare",
+      "char": "校",
+      "tabooForm": "較",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明熹宗朱由校",
+      "rulerEn": "Zhu Youjiao (Tianqi Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 302–303引《明史・禮志五》：天啟元年正月從禮部奏，「從木加交字者，俱改爲『較』」。錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「校」改作「較」。"
+    },
+    {
+      "id": "ming-jian",
+      "char": "檢",
+      "tabooForm": "簡",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明思宗朱由檢",
+      "rulerEn": "Zhu Youjian (Chongzhen Emperor)",
+      "kind": "substitution",
+      "omissionZh": "官名「檢討」「檢校」改「簡討」「簡校」",
+      "omissionEn": "The offices 檢討 and 檢校 became 簡討 and 簡校",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 137–138引《正字通・木部》：「明避上諱作『簡』。改館員檢討爲簡討，府佐檢校爲簡校。」錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「檢」改作「簡」。"
+    },
+    {
+      "id": "ming-jian-hand",
+      "char": "檢",
+      "tabooForm": "撿",
+      "ids": "⿰扌僉",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明思宗朱由檢",
+      "rulerEn": "Zhu Youjian (Chongzhen Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 138引《經史避名匯考》卷二三：明季書「芝檢」「石檢」「玉檢」等概作「撿」，汲古閣崇禎年間刻本亦然。"
+    },
+    {
+      "id": "ming-song",
+      "char": "松",
+      "tabooForm": "嵩",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明安宗朱由崧",
+      "rulerEn": "Zhu Yousong (Hongguang Emperor of Southern Ming)",
+      "avoids": "崧",
+      "kind": "substitution",
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：晚明人及明遺民著作多避明諱，避安宗由崧諱，「松」改作「嵩」，未舉所據原書。王彥坤《歷代避諱字彙典》（2009）p. 264亦以「松」爲避諱字，其名作「由菘」。"
+    },
+    {
+      "id": "ming-song-river",
+      "char": "淞",
+      "ids": "⿰氵嵩",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明安宗朱由崧",
+      "rulerEn": "Zhu Yousong (Hongguang Emperor of Southern Ming)",
+      "avoids": "崧",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "松",
+          "to": "嵩"
+        }
+      ],
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：「松」改作「嵩」，「淞」改作「⿰氵嵩」，未舉所據原書。"
     },
     {
       "id": "song-shen-shen",
