@@ -128,7 +128,7 @@ export function kanaRows(dataset, quantity) {
   const rows = new Map()
   for (const book of books) for (const cell of book.parts.flatMap(part => part.rows.filter(row => row.quantity === quantity).flatMap(row => row.cells))) {
     if (!cell.readings) continue
-    const key = [signOf(cell), cell.unit, cell.readings[0], cell.blotted ? 'blotted' : ''].join(' ')
+    const key = JSON.stringify([signOf(cell), cell.unit, cell.readings[0], cell.corrected, cell.blotted])
     const row = rows.get(key) ?? { key, cell, books: [] }
     row.books.push(book)
     rows.set(key, row)

@@ -84,6 +84,13 @@ describe('unit signs', () => {
     expect(named('km')).toEqual([['キロメートル', 'takebayashi', 'kageyama']])
     expect(named('hm')).toEqual([['ヘクメートル', 'takebayashi']])
   })
+  test('books that print a sign differently have a row each', () => {
+    const changed = structuredClone(data)
+    const cell = changed.proposers.find(({ id }) => id === 'kageyama')?.parts[0].rows[0].cells[0]
+    if (!cell) throw new Error('no cell')
+    cell.readings = ['キロメトル']
+    expect(kanaRows(changed, 'length').rows.filter(row => row.cell.unit === 'km').map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])).toEqual([['キロメートル', 'takebayashi'], ['キロメトル', 'kageyama']])
+  })
   test('misprinted kana are corrected and kept as printed', () => {
     const wrong = cellsOf(data).filter(cell => cell.corrected)
     expect(wrong.map(cell => [cell.unit, cell.readings?.[0], cell.corrected])).toEqual([['hm', 'ヘクメートル', 'ヘクトメートル'], ['hg', 'ヘクトグテム', 'ヘクトグラム'], ['ca', 'センチアートル', 'センチアール']])
