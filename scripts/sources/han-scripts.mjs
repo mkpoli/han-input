@@ -22,5 +22,5 @@ export function bothScripts(source) {
   // A text with traditional characters only is left as it is, since 干, 里 or 只 in it mean themselves.
   const hant = SHORT[text] ?? (toSimplified(text) !== text && !SIMPLIFIED_ONLY.test(text) ? text
     : PREFERRED.reduce((out, [from, to]) => out.replaceAll(from, to), toTraditional(text)))
-  return { hant: once(hant), hans: once(toSimplified(text).replace(/(?<![显名土原])著(?![名作者述称])/g, '着').replaceAll('砲', '炮').replaceAll('痺', '痹')) }
+  return { hant: once(hant), hans: once(toSimplified(text).replace(/(?<![显名土原])著(?![名作者述称])/g, '着').replaceAll('砲', '炮').replaceAll('痺', '痹').replaceAll('㞞', '𪨊')) }
 }
