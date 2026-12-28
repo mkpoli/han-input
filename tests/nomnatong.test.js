@@ -74,6 +74,6 @@ describe('the Nom Na Tong scheme', () => {
   })
   test('bundles the marked characters under the font’s licence', () => {
     expect(readFileSync(new URL('../LICENSE-NomNaTong.txt', import.meta.url), 'utf8')).toContain('MIT License')
-    expect(readFileSync(new URL('../app/public/fonts/nom-marks.woff2', import.meta.url)).subarray(0, 4).toString()).toBe('wOF2')
+    expect(readFileSync(new URL('../app/fonts/nom-marks.woff2', import.meta.url)).subarray(0, 4).toString()).toBe('wOF2')
   })
 })
