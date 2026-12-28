@@ -1,3 +1,4 @@
+import { MAP, SPOTS, project } from '../scripts/sources/sawndip-map.mjs'
 import { expect, test } from 'bun:test'
 import places from '../data/sawndip-places.json'
 import { AREAS, PLACES, SENSES, buildSawndipPlaces, initialOf, quocNgu } from '../scripts/sources/sawndip-places.mjs'
@@ -39,4 +40,11 @@ test('Sino-Vietnamese keystrokes become Quốc ngữ', () => {
 
 test('every place belongs to a vernacular', () => {
   expect(Object.values(PLACES).filter(place => !AREAS[place.area])).toEqual([])
+})
+
+test('every place stands inside the map', () => {
+  for (const id of [...Object.keys(PLACES), '731']) {
+    const [x, y] = project(...SPOTS[id].at)
+    expect(x > 0 && x < MAP.width && y > 0 && y < MAP.height).toBe(true)
+  }
 })

@@ -2,6 +2,7 @@
   // The readings of a Zhuang word by place, one line for each initial, with the phonetics and characters that go with them.
   import { AREAS, PLACES } from '../../scripts/sources/sawndip-places.mjs'
   import { i18n, t } from '../lib/i18n.svelte.js'
+  import SawndipMap from './SawndipMap.svelte'
 
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedPhonetic} PlacedPhonetic */
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedLine} PlacedLine */
@@ -10,6 +11,7 @@
   /** @type {{ senses: PlacedSense[], forms: SawndipForm[], character: import('svelte').Snippet<[SawndipForm]> }} */
   const { senses, forms, character } = $props()
 
+  let mapped = $state.raw(/** @type {PlacedSense | null} */ (null))
   const han = $derived(i18n.locale === 'zh-Hans' ? 'hans' : i18n.locale === 'en' ? 'en' : 'zh')
   const comma = $derived(han === 'en' ? ', ' : '、')
   const stop = $derived(han === 'en' ? '; ' : '；')
@@ -50,7 +52,7 @@
 
 {#snippet reading(/** @type {string} */ text)}<span class="reading" lang="und-fonipa">{#each pieces(text) as piece}{#if /^\d/.test(piece)}<sup>{piece}</sup>{:else}{piece}{/if}{/each}</span>{/snippet}
 {#snippet branch(/** @type {boolean} */ north, /** @type {string} */ name)}<span class="branch">{t(north ? 'sawndip.north' : 'sawndip.south')}·{name}</span>{' '}{/snippet}
-{#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{#if item}{@render character(item)}{/if}{/each}{/snippet}
+{#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{@render character(item ?? { form, sources: [] })}{/each}{/snippet}
 
 <table role="table">
   <thead role="rowgroup"><tr role="row">
@@ -65,7 +67,7 @@
     <tbody role="rowgroup">
       {#each sense.lines as line, at (line.at.join())}
         <tr role="row">
-          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.tay].filter(Boolean).length}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></th>{/if}
+          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.tay].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
           <th scope="row" role="rowheader">{headOf(line)}</th>
           <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han])}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<span class="help" title={t('sawndip.disputedHelp')}>{PLACES[place][han]}</span>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
           <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
@@ -99,6 +101,7 @@
     </tbody>
   {/each}
 </table>
+{#if mapped}<SawndipMap sense={mapped} {headOf} characters={known} onclose={() => { mapped = null }} />{/if}
 
 <style>
   table{border-collapse:collapse;inline-size:100%;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
@@ -111,6 +114,8 @@
   tbody th{font-weight:inherit}
   thead th{background:var(--ui-color-surface-sunken);color:var(--ui-color-ink);font-weight:700}
   .help{cursor:help;text-decoration:underline dotted;text-underline-offset:.25em}
+  .word button{font:inherit;color:inherit;text-align:start;background:none;border:0;padding:var(--ui-space-xs) 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ui-color-accent);text-underline-offset:.3em}
+  .word button:hover{color:var(--ui-color-accent-ink)}
   .word :is(b,span),.reading{white-space:nowrap}
   tbody th:not(.word){min-inline-size:4.5em}
   sup{font-size:.7em;line-height:0}
