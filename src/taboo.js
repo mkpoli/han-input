@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'zhou' | 'qin' | 'western-han' | 'xin' | 'eastern-han' | 'three-kingdoms' | 'jin' | 'sixteen-kingdoms' | 'liu-song' | 'northern-dynasties' | 'sui' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'xixia' | 'jurchen-jin' | 'yuan' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'zhou' | 'qin' | 'western-han' | 'xin' | 'eastern-han' | 'three-kingdoms' | 'jin' | 'sixteen-kingdoms' | 'southern-dynasties' | 'northern-dynasties' | 'sui' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'xixia' | 'jurchen-jin' | 'yuan' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank' | 'exclusion'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
@@ -104,7 +104,7 @@ export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['zhou', 'qin', 'western-han', 'xin', 'eastern-han', 'three-kingdoms', 'jin', 'sixteen-kingdoms', 'liu-song', 'northern-dynasties', 'sui', 'tang', 'five-dynasties', 'song', 'liao', 'xixia', 'jurchen-jin', 'yuan', 'ming', 'qing', 'taiping', 'regimes'] },
+  { id: 'china', dynasties: ['zhou', 'qin', 'western-han', 'xin', 'eastern-han', 'three-kingdoms', 'jin', 'sixteen-kingdoms', 'southern-dynasties', 'northern-dynasties', 'sui', 'tang', 'five-dynasties', 'song', 'liao', 'xixia', 'jurchen-jin', 'yuan', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-new-nguyen', 'vietnam-nguyen'] },
@@ -121,7 +121,7 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
   'three-kingdoms',
   'jin',
   'sixteen-kingdoms',
-  'liu-song',
+  'southern-dynasties',
   'northern-dynasties',
   'sui',
   'tang',
@@ -178,6 +178,7 @@ const SUCCESSION = {
   zhou: ['晉僖侯', '宋武公', '魯定公'],
   yuan: ['元修《宋史》', '表章回避字樣'],
   jin: ['晉宣帝', '晉景帝', '晉文帝', '晉武帝', '晉東海王世子', '晉愍帝', '晉明帝', '晉康帝', '晉簡文帝司馬昱', '晉簡文帝母', '桓彝'],
+  'southern-dynasties': ['劉宋明帝', '劉宋後廢帝', '劉宋順帝', '齊宣帝', '齊高帝', '齊明帝之兄', '齊明帝', '梁武帝之曾祖', '梁文帝', '梁武帝', '梁昭明太子', '梁簡文帝', '梁敬帝', '侯景之祖', '侯景', '陳景帝', '陳武帝', '陳後主'],
   sui: ['隋太祖', '隋文帝', '隋太子', '隋煬帝'],
   tang: ['唐太祖', '唐世祖', '唐高祖', '唐太宗', '唐高宗', '唐睿宗', '唐玄宗', '唐肅宗', '唐代宗', '唐德宗', '唐順宗', '唐憲宗', '唐穆宗', '唐敬宗', '唐文宗', '唐武宗'],
   'five-dynasties': ['後梁敬祖', '後梁烈祖', '吳', '後蜀'],
