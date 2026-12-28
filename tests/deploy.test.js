@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, copySharedData, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -22,6 +22,17 @@ test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refus
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
   expect(optionsOf(['--dry-run', '--force'])).toEqual({ unknown: '--force' })
+})
+
+test('puts the data files every visit reads into the site and leaves the shards out', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-shared-'))
+  try {
+    const data = join(root, 'data'), dist = join(root, 'dist')
+    for (const dir of ['variants-meta', 'r']) mkdirSync(join(data, dir), { recursive: true })
+    for (const file of ['.complete', 'methods.json', 'variants-meta/layouts.tsv.gz', 'r/ef4.gz']) writeFileSync(join(data, file), file)
+    expect(copySharedData(data, dist).sort()).toEqual(['methods.json', 'variants-meta/layouts.tsv.gz'])
+    expect(readdirSync(dist).sort()).toEqual(['methods.json', 'variants-meta'])
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
 test('applies migrations only when the listing leaves one', () => {
