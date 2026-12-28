@@ -434,6 +434,8 @@ if (import.meta.main) {
   const kept = ABBREVIATION_FILES.map(file => /** @type {const} */ ([file, readFileSync(file)]))
   const restore = () => { for (const [file, body] of kept) writeFileSync(file, body) }
   process.on('exit', restore)
+  // A signal ends the process without an exit event unless it is handled.
+  for (const signal of /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])) process.on(signal, () => process.exit(1))
   run('bun', ['scripts/build_abbreviation_glyphs.mjs'])
   run('bun', ['scripts/build_abbreviation_glyphs.mjs', '--check'])
   run('bun', ['run', 'build'])

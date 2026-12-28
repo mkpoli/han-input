@@ -40,7 +40,8 @@ const paths = {}
 const reusable = stored.composer === COMPOSER_BASE && stored.package === packageJson.dependencies['han-compose'] ? stored.paths : {}
 const rows = abbreviationRows(entries, descriptions, spellings)
 const forms = drawnForms(rows)
-for (const form of forms) if (Object.hasOwn(reusable, form)) paths[form] = reusable[form]
+// A form without a drawing is tried again, since a failed request leaves the same mark.
+for (const form of forms) if (reusable[form]) paths[form] = reusable[form]
 let left = forms.filter(form => !Object.hasOwn(paths, form))
 // A stalled request fails every form that waits for it, so what failed is tried again with a fresh composer.
 for (let round = 0; round < 4 && left.length; round++) {
@@ -72,5 +73,5 @@ await writeFile(ROWS, JSON.stringify({
   paths: Object.fromEntries(Object.entries(sorted).filter(([form]) => first.has(form))),
   rows,
 }).replaceAll('{"entry":', '\n{"entry":') + '\n')
-console.log(`${Object.values(sorted).filter(Boolean).length} drawings, ${forms.filter(form => !Object.hasOwn(reusable, form)).length - left.length} new; not drawable now: ${left.join(' ') || 'none'}`)
+console.log(`${Object.values(sorted).filter(Boolean).length} drawings, ${forms.filter(form => !reusable[form]).length - left.length} new; not drawable now: ${left.join(' ') || 'none'}`)
 process.exit()
