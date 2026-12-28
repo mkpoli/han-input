@@ -46,6 +46,20 @@ describe('unit signs', () => {
       expect(shown?.forms.filter(form => form.lists.includes(part)).map(form => signOf(form.cell)), `${part.id} ${cell.unit}`).toEqual([signOf(cell)])
     }
   })
+  test('joined lists hold plain signs and keep the order of their units', () => {
+    const joined = data.joins.flat()
+    expect(new Set(joined).size).toBe(joined.length)
+    for (const { lists: own, rows } of sectionsOf(data).flatMap(section => section.cards).filter(card => card.lists.length > 1)) for (const { part } of own) for (const { quantity, cells } of part.rows) {
+      for (const cell of cells) for (const key of /** @type {const} */ (['name', 'meaning', 'values', 'variant', 'deduced', 'unclear'])) expect(cell[key], `${part.id} ${cell.unit}`).toBeUndefined()
+      const units = rows.find(row => row.quantity === quantity)?.cells.map(({ unit }) => unit) ?? []
+      expect(units.filter(unit => cells.some(cell => cell.unit === unit))).toEqual(cells.map(({ unit }) => unit))
+    }
+  })
+  test('the side-by-side view has one row for joined lists and names those with the quantity', () => {
+    const named = (/** @type {keyof typeof COMPARED} */ quantity) => comparedRows(data, quantity).map(({ lists: own }) => own.map(({ part }) => part.id)).filter(ids => /^(jp|cn-1928-[4i])/.test(ids[0]))
+    expect(named('length')).toEqual([['jp-1891', 'jp-1899', 'jp-1924'], ['cn-1928-4', 'cn-1928-ii']])
+    expect(named('area')).toEqual([['jp-1899'], ['cn-1928-4']])
+  })
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
     expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])

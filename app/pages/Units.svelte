@@ -86,7 +86,7 @@
         <span class="form">
           {@render signs({ ...form.cell, unsure: false }, land)}
           {#if form.lists.length < lists.length || form.unsure.length}
-            <span class="tags" lang={textLang}>{#each form.lists as part (part.id)}<span>{tag(lists, part)}{#if form.unsure.includes(part)}<span role="img" aria-label={t('units.unsure')} title={t('units.unsure')}>？</span>{/if}</span>{/each}</span>
+            <span class="tags" lang={textLang}>{#each form.lists as part, index (part.id)}{index ? ' ' : ''}<span>{tag(lists, part)}{#if form.unsure.includes(part)}<span role="img" lang={i18n.locale} aria-label={t('units.unsure')} title={t('units.unsure')}>？</span>{/if}</span>{/each}</span>
           {/if}
         </span>
       {/each}
@@ -150,7 +150,7 @@
                     <div class="row">
                       <dt>{t(`units.quantity.${row.quantity}`)}{#each row.lists as { part } (part.id)}
                         {@const page = part.rows.find(item => item.quantity === row.quantity)?.page}
-                        {#if page || card.lists.length > 1}<small>{#if card.lists.length > 1}<span lang={textLang}>{tag(card.lists, part)}</span>{page ? part.mark ? ' ' : comma : ''}{/if}{#if page}{t(page.includes('–') ? 'units.pages' : 'units.page', { page })}{/if}</small>{/if}{/each}</dt>
+                        {#if page || card.lists.length > 1}{' '}<small>{#if card.lists.length > 1}<span lang={textLang}>{tag(card.lists, part)}</span>{page ? part.mark ? textLang === 'en' ? ' ' : '' : comma : ''}{/if}{#if page}{t(page.includes('–') ? 'units.pages' : 'units.page', { page })}{/if}</small>{/if}{/each}</dt>
                       <dd>
                         {#each row.cells as { unit, forms } (unit)}
                           {@const cell = forms[0].cell}
@@ -196,7 +196,7 @@
               </tbody>
             </table>
           </div>
-          {@render notes(rows.flatMap(({ lists, columns }) => lists.map(({ part }) => ({ part, cells: columns.flatMap(cell => cell?.forms.filter(form => form.lists.includes(part)).map(form => ({ ...form.cell, unsure: form.unsure.length > 0 })) ?? []) }))), true)}
+          {@render notes(rows.flatMap(({ lists, columns }) => lists.map(({ part }) => ({ part, cells: columns.flatMap(cell => cell?.forms.filter(form => form.lists.includes(part)).map(form => ({ ...form.cell, unsure: form.unsure.includes(part) })) ?? []) }))), true)}
         </section>
       {/each}
     {:else}

@@ -96,7 +96,10 @@ export function sectionsOf(dataset) {
     const card = { id, lists, rows: joinedRows(lists) }
     const { proposer } = lists[0]
     const section = sections.find(item => item.id === proposer.id)
-    if (section) section.cards.push(card)
+    if (section) {
+      section.cards.push(card)
+      section.proposers = [...new Set([...section.proposers, ...lists.map(list => list.proposer)])]
+    }
     else sections.push({ id: proposer.id, land: proposer.land, proposers: [...new Set(lists.map(list => list.proposer))], cards: [card] })
   }
   return sections
