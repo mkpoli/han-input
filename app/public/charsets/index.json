@@ -1612,9 +1612,11 @@
     "unencoded": 0,
     "codes": "/charsets/h_cy.codes.tsv",
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=H%E5%B8%B8%E7%94%A8",
-      "dataUrl": "https://zi.tools/api/ma/ma/h_cy.json"
+      "name": "香港小學學習字詞表",
+      "url": "https://www.edbchinese.hk/lexlist_ch/",
+      "dataUrl": "https://zi.tools/api/ma/ma/h_cy.json",
+      "version": "2007",
+      "noteKey": "charset.note.h_cy"
     },
     "columns": 10
   },
@@ -2444,7 +2446,12 @@
       "url": "https://www.moj.go.jp/content/001465737.pdf",
       "dataUrl": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024/jp",
       "version": "2026-06-26",
-      "note": "Order from marmooo/kanji-tables; code points of the old forms from Unihan 18.0.0 kJinmeiyoKanji."
+      "noteKey": "charset.note.j_jm",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "columns": 10,
     "levels": [
@@ -9207,7 +9214,11 @@
       "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1385768.htm",
       "version": "2017",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%AD%A6%E5%B9%B4%E5%88%A5%E6%BC%A2%E5%AD%97%E9%85%8D%E5%BD%93%E8%A1%A8_%E5%B0%8F%E5%AD%A61%E5%B9%B4%E7%94%9F.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9233,7 +9244,12 @@
       "url": "https://www.aozora.gr.jp/kanji_table/touyoukanji_hyou/",
       "version": "1946",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%BD%93%E7%94%A8%E6%BC%A2%E5%AD%97%E8%A1%A8.txt",
-      "note": "A code ending in X is the original form the table prints in brackets after a simplified one. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.j_ty",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9259,7 +9275,11 @@
       "url": "https://www.aozora.gr.jp/kanji_table/touyoukanji_jitaihyou/",
       "version": "1949",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%BD%93%E7%94%A8%E6%BC%A2%E5%AD%97%E5%AD%97%E4%BD%93%E8%A1%A8.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9285,7 +9305,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "1988",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%8E%B0%E4%BB%A3%E6%B1%89%E8%AF%AD%E9%80%9A%E7%94%A8%E5%AD%97%E8%A1%A8.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9311,7 +9335,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2009",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%8E%B0%E4%BB%A3%E5%B8%B8%E7%94%A8%E7%8B%AC%E4%BD%93%E5%AD%97%E8%A1%A8.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9337,7 +9365,12 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2009",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E8%A1%A8_1%E7%94%BB.txt",
-      "note": "The number before the point is the stroke count. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.g_bs",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9398,7 +9431,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2016",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E6%B1%89%E5%AD%97%E5%BA%94%E7%94%A8%E6%B0%B4%E5%B9%B3%E5%AD%97%E8%A1%A8_%E7%94%B2%E8%A1%A8.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9503,7 +9540,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2021",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E5%9B%BD%E9%99%85%E4%B8%AD%E6%96%87%E6%95%99%E8%82%B2%E4%B8%AD%E6%96%87%E6%B0%B4%E5%B9%B3%E7%AD%89%E7%BA%A7%E6%A0%87%E5%87%86%E6%B1%89%E5%AD%97%E8%A1%A8_%E4%B8%80%E7%BA%A7.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9564,7 +9605,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2021",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E5%9B%BD%E9%99%85%E4%B8%AD%E6%96%87%E6%95%99%E8%82%B2%E4%B8%AD%E6%96%87%E6%B0%B4%E5%B9%B3%E7%AD%89%E7%BA%A7%E6%A0%87%E5%87%86%E6%89%8B%E5%86%99%E6%B1%89%E5%AD%97%E8%A1%A8_%E5%88%9D%E7%BA%A7.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9614,7 +9659,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2022",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E8%AF%AD%E6%96%87%E8%AF%BE%E7%A8%8B%E5%B8%B8%E7%94%A8%E5%AD%97%E8%A1%A8_%E5%AD%97%E8%A1%A8%E4%B8%80.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9640,7 +9689,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2022",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E8%AF%86%E5%AD%97%E5%86%99%E5%AD%97%E6%95%99%E5%AD%A6%E5%9F%BA%E6%9C%AC%E5%AD%97%E8%A1%A8.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9690,7 +9743,12 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "1955",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%AC%AC%E4%B8%80%E6%89%B9%E5%BC%82%E4%BD%93%E5%AD%97%E6%95%B4%E7%90%86%E8%A1%A8.txt",
-      "note": "As issued in 1955. A code ending in X is a form the table retired; one retired form has no code point and is left out. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.g_yt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9716,7 +9774,12 @@
       "url": "https://dict.variants.moe.edu.tw/appendix.jsp?ID=1",
       "version": "2000",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/tw/%E6%96%B0%E5%A2%9E%E6%AD%A3%E5%AD%97.txt",
-      "note": "408 of the 465 characters: the dictionary shows the others as images. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.t_xz",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9742,7 +9805,12 @@
       "url": "https://efamily.scourt.go.kr/",
       "version": "2026",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/kr/%E4%BA%BA%E5%90%8D%E7%94%A8%E6%BC%A2%E5%AD%97.txt",
-      "note": "The list the court’s lookup served on 2026-12-24. 405 further characters it serves at private-use code points are left out. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.k_im",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9902,7 +9970,11 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2015",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/sg/%E6%AC%A2%E4%B9%90%E4%BC%99%E4%BC%B4%E5%B0%8F%E5%AD%A6%E5%8D%8E%E6%96%87%E7%94%9F%E5%AD%97%E8%A1%A8_%E4%B8%80%E4%B8%8A.txt",
-      "note": "List: marmooo/kanji-tables, commit e1023632."
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -9928,7 +10000,12 @@
       "url": "https://cn.tcs-asia.org/data/etcData/PUB_1570754349.pdf",
       "version": "2014",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cjk/%E4%B8%AD%E6%97%A5%E9%9F%A9%E5%85%B1%E7%94%A8%E5%B8%B8%E8%A7%81%E5%85%AB%E7%99%BE%E6%B1%89%E5%AD%97%E8%A1%A8.txt",
-      "note": "A plain number is the form used in China; T, J and K mark the traditional, Japanese and Korean forms. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.cjk_808",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10
@@ -10011,7 +10088,12 @@
       "url": "https://github.com/marmooo/kanji-tables",
       "version": "2026",
       "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cjk/%E6%97%A5%E4%B8%AD%E9%9F%93%E5%8F%B0%E9%A6%99%E5%85%B1%E9%80%9A%E5%AD%97%E8%A1%A8_5%E5%9C%B0%E5%9F%9F%E5%85%B1%E9%80%9A.txt",
-      "note": "Counted by the maker of the collection from five official tables, by code point; no government issued it. List: marmooo/kanji-tables, commit e1023632."
+      "noteKey": "charset.note.cjk_common",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
     "recordsNote": false,
     "columns": 10

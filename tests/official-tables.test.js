@@ -80,6 +80,17 @@ describe('the official tables', () => {
       expect(new Set(codes(id).keys())).toEqual(new Set(members))
     }
   })
+  test('Hong Kong forms follow the Education Bureau', () => {
+    const forms = codes('h_cy')
+    expect([forms.get('媪'), forms.get('睾'), forms.has('媼'), forms.has('睪'), forms.size]).toEqual(['0941', '2772', false, false, 4762])
+  })
+  test('every note exists in every language', () => {
+    for (const locale of ['en', 'ja', 'ko', 'zh-Hans', 'zh-Hant']) {
+      const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'))
+      for (const set of catalogue) if (set.source.noteKey) expect([locale, set.source.noteKey, typeof messages[set.source.noteKey]]).toEqual([locale, set.source.noteKey, 'string'])
+      for (const { id } of OFFICIAL_SETS) expect(entry(id).source.note).toBeUndefined()
+    }
+  })
   test('personal-name kanji and JIS X 0213 keep the old forms', () => {
     const names = codes('j_jm')
     expect(names.size).toBe(864)

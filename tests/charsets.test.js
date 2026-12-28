@@ -270,7 +270,7 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(idsFile.records).toHaveLength(gzhs.records.count)
   expect(idsFile.records[0].kind).toBe('ids')
   const ziSets = catalogue.filter(row => row.source.name === '字統網')
-  expect(ziSets).toHaveLength(113)
+  expect(ziSets).toHaveLength(112)
   const ziPages = {
     g0: 'https://zi.tools/?secondary=character_set&set=G0',
     swjz: 'https://zi.tools/?secondary=character_set&set=zhuan',

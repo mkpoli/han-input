@@ -54,7 +54,7 @@ Sets with unencoded rows link to their records; 50 字統網 sets carry IDS desc
 ## Official tables
 
 `scripts/build_official_tables.mjs` writes the tables below from [marmooo/kanji-tables](https://github.com/marmooo/kanji-tables),
-pinned in `app/public/charsets/official_source.json`. The issuing body is the source of each set, and the note names the collection.
+pinned in `app/public/charsets/official_source.json`. The issuing body is the source of each set, and `source.compiler` names the collection and its commit.
 
 | Set | Table | Characters | How the collection got it |
 | --- | --- | --- | --- |
@@ -79,11 +79,13 @@ pinned in `app/public/charsets/official_source.json`. The issuing body is the so
 A level is a rule on the code a set gives its members, stored as `levels` in the catalogue. Find narrows a set to one level through
 `?level=`, counted from 1. G通规, G常用, G一简, G0, J0, J人名 and K敎育 have levels by the codes they already carried.
 
-Four older sets changed with this import:
+Five older sets changed with this import:
 
 - **J人名** now has the 864 forms of [別表第三](https://www.moj.go.jp/content/001465737.pdf) as amended on 2026-06-26, with 勒 added. The old
   forms stand at their own code points, from Unihan `kJinmeiyoKanji`; the collection and 字統 both folded 57 of them, such as 海 for U+FA45.
 - **J3** and **J4** follow Unihan `kJIS0213`. 字統 folded the compatibility characters and had 佑 at 1-89-24, which is U+FA4F.
+- **H常用** has 媪 at 0941 and 睾 at 2772, as the Education Bureau's [lookup](https://www.edbchinese.hk/lexlist_ch/) draws them and as its notes
+  say (「亦作媼」, 「或作睪，今作睾」); 字統 has 媼 and 睪. At 0528 the lookup files the character under 告 and notes 「或作告，今作吿」; the set keeps 告, as Unihan does.
 - **G通规** gives each of the 8,105 characters its own number, also where another row names it as a variant.
 
 The character page lists the tables that hold a character. It reads `app/public/charsets/tables/index.json` and one shard of 1,024 code points.
