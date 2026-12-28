@@ -755,6 +755,19 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.filter(e => e.dynasty === 'xixia').map(e => e.char + e.tabooForm)).toEqual(['明顯'])
   })
 
+  test('lists the characters 元典章 keeps out of memorials, none with a replacement', () => {
+    const at = TABOO_DYNASTIES.indexOf('yuan')
+    expect(TABOO_DYNASTIES.slice(at - 1, at + 2)).toEqual(['jurchen-jin', 'yuan', 'ming'])
+    const rows = DATA.entries.filter(e => e.dynasty === 'yuan')
+    expect(rows.filter(e => e.kind === 'substitution').map(e => e.char + e.tabooForm)).toEqual(['胡北', '虜敵'])
+    const listed = rows.filter(e => e.kind === 'exclusion')
+    // 160 characters in the list and 19 named in its notes
+    expect(listed.length).toBe(179)
+    expect(new Set(listed.map(e => e.char)).size).toBe(179)
+    expect(listed.filter(e => e.citation.includes('下注')).length).toBe(19)
+    for (const e of listed) expect([e.tabooForm, e.category]).toEqual(['', 'avoidance'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
