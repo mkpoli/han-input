@@ -823,6 +823,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(['昌', '城', '唐', '威'].map(forms)).toEqual(['興萊平南彰鄉', '興陽原平邑', '泌橫陶', '武彰成英屯義'])
   })
 
+  test('gives the characters that replaced the names of the Liao emperors', () => {
+    const forms = char => DATA.entries.filter(e => e.dynasty === 'liao' && e.char === char && e.kind === 'substitution').map(e => e.tabooForm).join('')
+    expect(['億', '光', '真', '熙'].map(forms)).toEqual(['意翼易', '崇廣暉', '直', '和顒'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
