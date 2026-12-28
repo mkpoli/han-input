@@ -326,9 +326,9 @@
               {#if entry.script}
                 <span class="script-tag">{t(`taboo.script.${entry.script}`)}</span>
               {/if}
-              {#if tabooMethod(entry)}<span class="method">{tabooMethod(entry)}</span>{/if}
+              {#if tabooMethod(entry)}<span class="method ui-glyph-text">{tabooMethod(entry)}</span>{/if}
               {#if entry.omissionZh}
-                <p class="method-note" lang={isEnglish ? 'en' : 'zh-Hant'}>{isEnglish ? entry.omissionEn : entry.omissionZh}</p>
+                <p class="method-note ui-glyph-text" lang={isEnglish ? 'en' : 'zh-Hant'}>{isEnglish ? entry.omissionEn : entry.omissionZh}</p>
               {/if}
             </td>
             <td class="source-cell">
@@ -342,7 +342,7 @@
                         {#if line.quote}
                           <blockquote>{line.text}</blockquote>
                         {:else}
-                          <p class="remark">{line.text}</p>
+                          <p class="remark ui-glyph-text">{line.text}</p>
                         {/if}
                       {/each}
                     </div>
