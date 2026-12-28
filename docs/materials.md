@@ -64,6 +64,15 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [ids-input](https://github.com/mkpoli/ids-input) (the [IDS Workshop](https://ids.mkpo.li/)'s editor), commit `bef09af2`, with the tables it bundles: BabelStone IDS (2025-06-27), [Yi Bai IDS](https://github.com/yi-bai/ids) (commit `2f5edf58`), its component names, forms and palette, and its character vocabulary from Unihan 18.0.0 and KANJIDIC2 | Find's IDS search, the characters a description names and those written with it, and the **Compose IDS** editor | ids-input MIT; Yi Bai IDS MIT; BabelStone IDS public domain; the character vocabulary CC BY-SA 4.0 as a whole (KANJIDIC2, EDRDG), its Unihan rows Unicode License v3. Licences of each table are in the package's `data/README.md` |
 | [han-compose](https://github.com/mkpoli/han-compose), MIT; outlines from Noto Sans CJK JP and Plangothic (SIL OFL 1.1), with KanjiVG-assisted cuts (CC BY-SA 3.0) | draws an IDS as sans-serif outlines; the three composed CNS rows in `app/fonts/cns-composed.woff2` | MIT code; the drawn glyphs carry the fonts' OFL and, for KanjiVG cuts, CC BY-SA 3.0 |
 
+**朝鮮國字**
+
+`data/gukja.json` holds the 128 characters of Korean Wikipedia's [국자의 음역자와 구결자](https://ko.wikipedia.org/w/index.php?oldid=42393816) (revision 42393816, CC BY-SA 4.0), 115 for sounds (音譯字) and 13 marks of 口訣, through the open IDS data of ids-input that the 朝鮮國字 set of the dialect page uses. `scripts/import_gukja.mjs` writes it.
+
+- The page `/gukja` takes each reading apart into initial, vowel and final. The order follows [NGWU YOH, 2026-12-28](https://github.com/mkpoli/han-input/issues/680): finals by place with open, nasal and stopped ones side by side, vowels by 開合齊撮, initials 喉牙唇齒舌.
+- Editorial choices: ㅓ and ㅡ count as 開, ㅗ and ㅜ as 合; readings without a final stand beside ㅇ and ㄱ; ㅅ and ㅈ have a table of their own after ㄴ and ㄹ.
+- 㗠 (비롯) has two syllables and 𬼝 has no reading in the source. They stand below the tables.
+- Nine characters have a code point only since Unicode 18.0 (Extension J) and are added by the script. Eleven have none and are drawn from their description.
+
 **方塊白文**
 
 `data/baiwen.json` holds 389 entries for 353 made characters and 851 for borrowed ones from 韋韌《〈雲龍白曲殘本〉文字整理與研究》 (社會科學文獻出版社, 2017), tables 4-5 to 4-15, pp. 108–135, and tables 4-1 and 4-2, pp. 68–99, read from the page images. `page` is the printed page and `at` the table and row. Readings, meanings and components are as printed; the traditional form of a meaning is a conversion. `ids` describes the printed glyph, and `char` is the Unicode character with the same description in the IDS corpus of ids-input.

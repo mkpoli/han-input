@@ -24,6 +24,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   sawndip: ['sawndip.title', 'sawndip.seo'],
   baiwen: ['baiwen.title', 'baiwen.seo'],
   nom: ['nom.title', 'nom.seo'],
+  gukja: ['gukja.title', 'gukja.seo'],
   convert: ['convert.title', 'convert.seo'],
   composition: ['composition.title', 'composition.seo'],
   'bouyei-zhuang': ['bouyeiZhuang.title', 'bouyeiZhuang.seo'],

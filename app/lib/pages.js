@@ -30,6 +30,7 @@ export const PAGE_FILES = {
   sawndip: () => import('../pages/Sawndip.svelte'),
   baiwen: () => import('../pages/Baiwen.svelte'),
   nom: () => import('../pages/Nom.svelte'),
+  gukja: () => import('../pages/Gukja.svelte'),
   convert: () => import('../pages/Convert.svelte'),
   composition: () => import('../pages/Composition.svelte'),
   'bouyei-zhuang': () => import('../pages/BouyeiZhuang.svelte'),
