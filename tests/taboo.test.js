@@ -676,9 +676,9 @@ describe('taboo-character reference dataset and helpers', () => {
       顒: '禺容', 琰: '炎琬', 奕: '亦', 淳: '純澂', 湉: '恬', 儀: '怡宜輿禮典威',
     }
     for (const [char, forms] of Object.entries(table)) {
-      const entry = DATA.entries.find(e => e.char === char && e.sourceId === 'huang-2024' && e.kind === 'substitution')
-      expect(allTabooForms(entry).join('')).toBe(forms)
-      expect(entry.citation).toContain('圖表12.1')
+      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'qing' && e.kind === 'substitution' && e.citation.includes('黃一農《清代避諱研究'))
+      expect(entries.flatMap(e => allTabooForms(e)).sort()).toEqual([...forms].sort())
+      expect(entries.every(e => /圖表12\.1|亦列/.test(e.citation))).toBe(true)
     }
   })
 
@@ -887,6 +887,16 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(['由', '校', '檢', '魏', '天'].map(forms)).toEqual(['凷繇', '挍較政', '簡撿舉', '委張', '莄霄'])
     const related = relatedChars(DATA.entries)
     expect(related(ming.find(e => e.id === 'ming-word-tian-geng'))).toEqual([])
+  })
+
+  test('gives the characters that replaced the names of the Qing', () => {
+    const qing = DATA.entries.filter(e => e.id.startsWith('qing-sub-'))
+    const forms = char => qing.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['玄', '胤', '真', '曆', '儀'].map(forms)).toEqual(['圓昊上黑神微', '裔衍茂㣧', '正徵實貞', '法天書位憲', '典封禮輿宜'])
+    const listed = DATA.entries.filter(e => e.dynasty === 'qing').flatMap(e => [e.tabooForm, ...(e.altForms ?? [])].filter(Boolean).map(form => `${e.char} ${form} ${e.ruler}`))
+    expect(listed.filter((form, i) => listed.indexOf(form) !== i)).toEqual([])
+    const rulers = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qing').map(e => e.ruler)
+    expect(rulers.indexOf('福康安')).toBeGreaterThan(rulers.lastIndexOf('清末帝溥儀（宣統）'))
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
