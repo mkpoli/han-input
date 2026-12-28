@@ -169,6 +169,7 @@
     tbody tr { display: block; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
     tbody .group { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); inline-size: auto; padding: 8px 12px; border: 0; }
     tbody .group.empty { display: none; }
+    tbody .group.empty + td { border-block-start: 0; }
     td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 8px 12px; border-inline-start: 0; }
     td::before { content: attr(data-label); font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.5; }
     .group-label { display: inline; font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.5; }

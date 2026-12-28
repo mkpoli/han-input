@@ -184,12 +184,14 @@ Definition lines that only point to another word, or define a compound, are left
 NGWU YOH (Glyph Atlas chat, 2026-12-27). A name stands in a group only with a source and its page or leaf. The
 others are under `wanted`, with the reason when something was found.
 
-- `now` gives the present name of a group where a source connects one of its old names with it: 罗罗 and 罗武 (彝), 倮黑 (拉祜),
-  索伦 (鄂溫克), 百夷 (傣), 木佬 (仫佬), 莫徭 (瑤) and 僮 (壯) in the profiles of the 56 peoples, 麼些 (納西, 摩梭) in 楊福泉 2013,
-  狪 (侗) in 楊思機 2014, 仲家 (布依) in 《人民日報海外版》, 佯僙 (毛南) on the Guizhou platform, 俍, 沙 and 儂 (壯) at Academia
-  Sinica. The profiles are popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is
-  claimed for the forebears of several peoples, 伶 is an own name of the 仫佬 and 仡伶 an old name of the 侗, and 烏滸 is an
-  early name with no single successor. Six groups have no `now`, since no source was found.
+- `now` gives the present name of a group where a source connects one of its names with it. The profiles of the 56 peoples
+  give 罗罗 and 罗武 as own names of the 彝, 倮黑 as an old name of the 拉祜, 索伦 of the 鄂温克, 百夷 of the 傣, 木佬 of the 仫佬,
+  僮 of the 壮, 莫徭 as related to the 瑶 in origin, and 傈僳 as the name still in use. 楊福泉 2013 has 麼些 and 摩梭 as the old names
+  of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
+  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯. The profiles are
+  popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given for the forebears of
+  several peoples, 伶 is an own name of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
+  was found. Six groups have no `now`, since no source was found.
 - The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
   〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
   names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.

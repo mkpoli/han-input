@@ -195,7 +195,7 @@
     {"id": 18, "old": [{"text": "猫𤢽", "sources": [["ming", "卷88葉9a"], ["huangyu", "卷8，影像頁61"], ["mansi", "卷2葉3a"]]}]},
     {
       "id": 19,
-      "now": {"names": ["仡佬"], "sources": [["profiles", "仡佬族"]]},
+      "now": {"names": ["仡佬"], "sources": [["yangsj", "頁55"]]},
       "old": [
         {"text": "犵狫", "sources": [["zhigong", "卷8葉60a"], ["qingbai", "頁37"], ["table", "第3條頁14–15"]]},
         {"text": "犵獠", "sources": [["table", "第7條頁15"]]},
@@ -248,7 +248,7 @@
     },
     {
       "id": 25,
-      "now": {"names": [], "sources": [["profiles", "仡佬族、侗族、傣族"]]},
+      "now": {"names": [], "sources": [["profiles", "仡佬族、侗族、仫佬族、傣族"]]},
       "old": [{"text": "獠", "sources": [["zhigong", "卷7葉33a"], ["qingbai", "頁37"], ["table", "第51條頁24"]]}],
       "person": [{"text": "僚", "sources": [["table", "第51條頁24"]]}],
       "guangxi": [{"text": "𫹣", "sources": [["xu", "頁49"]]}],
