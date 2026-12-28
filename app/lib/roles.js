@@ -1,7 +1,7 @@
 import { isHan } from '../../src/fold.js'
 import { explicitRoles } from '../../src/role-source.js'
 import { seriesHead } from './merged-phonetics.js'
-import { communityHierarchyParents, isHierarchyUnlinked } from './phonetic-hierarchy.js'
+import { communityHierarchyChildren, communityHierarchyParents, isHierarchyUnlinked } from './phonetic-hierarchy.js'
 import { cleanIds } from './rcc.js'
 import { twoPhoneticComposition } from './two-phonetics.js'
 
@@ -86,6 +86,13 @@ export function focusPart(query, role, part) {
     const clue = roleClue(token)
     return clue?.role === role && !clue.part ? token + part : token
   }).join('')
+}
+
+/** The query with its phonetic clues replaced by one other phonetic.
+ * @param {string} query @param {string} part @param {string} locale */
+export function replacePhonetic(query, part, locale) {
+  const rest = query.trim().split(/\s+/u).filter(token => token && roleClue(token)?.role !== 'phonetic')
+  return [...rest, roleSearch('phonetic', part, locale)].join(' ')
 }
 
 /** @typedef {{entry: Entry, inferred: boolean, others: string[], values: Set<string>}} Member */
@@ -193,10 +200,9 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
         if (!member) {
           member = { entry, inferred, others, values:new Set() }
           bucket.members.set(keyId, member)
-        }
+        } else if (others.length) member.others = [...new Set([...member.others, ...others])]
         if (member.inferred && !inferred) {
           member.entry = entry
-          member.others = others
           member.inferred = false
         }
         if (reading) member.values.add(reading.value)
@@ -246,11 +252,14 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
 /** @param {string[][]} rows @param {RoleClue[]} clues @returns {UnicodeEntry[]} */
 export function unicodeCandidates(rows, clues) {
   const entries = []
+  const sound = clues.find(c => c.role === 'phonetic' && c.part)
+  const linked = sound ? communityHierarchyChildren(sound.part) : new Set()
   for (const row of rows) {
     const both = twoPhoneticComposition(row[0])
     if (clues.some(c => c.role === 'symbol' || c.part && (both
       ? !both.parts.some(p => p.role === c.role && head(c.role, p.part) === head(c.role, c.part))
-      : head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2])))) continue
+      : head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))
+      && !(c.role === 'phonetic' && linked.size && linked.has(seriesHead(row[0]))))) continue
     if (!row[0] || !isHan(row[0])) continue
     const char = row[0], composition = both ?? unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { withCuratedRoles, curatedRoles } from '../app/lib/curated-roles.js'
 import { seriesHead } from '../app/lib/merged-phonetics.js'
-import { roleGroups, unicodeCandidates } from '../app/lib/roles.js'
+import { setCommunityHierarchy } from '../app/lib/phonetic-hierarchy.js'
+import { replacePhonetic, roleGroups, unicodeCandidates } from '../app/lib/roles.js'
 import { TWO_PHONETICS, twoPhoneticComposition, twoPhonetics, withTwoPhonetics } from '../app/lib/two-phonetics.js'
 
 const built = [
@@ -53,5 +54,27 @@ describe('characters with two phonetics', () => {
   test('do not repeat a curated analysis', () => {
     const curated = new Set(curatedRoles.map(row => row[0]))
     expect(twoPhonetics.filter(row => curated.has(row.char))).toEqual([])
+  })
+
+  test('keep the note whichever record of a character comes first', () => {
+    const [one] = unicodeCandidates([['靜','爭','青','makemeahanzi','⿰青爭','cmn','jìng']], [])
+    const two = { ...one, id:9, composition:{ ...one.composition, parts:['青','爭'].map(part => ({ part, role:/** @type {const} */ ('phonetic'), label:'phonetic', note:'', inferred:false })) } }
+    for (const entries of [[one, two], [two, one]]) {
+      const [group] = roleGroups(entries, [{ role:'phonetic', part:'青' }], 'all', { byCharacter:true }).series
+      expect(group.buckets[0].members.get('靜')?.others).toEqual(['爭'])
+    }
+  })
+
+  test('find a character by the phonetic a reader linked it to', () => {
+    setCommunityHierarchy([{ part:'悟', parent:'午', link:true, source:'', note:'' }])
+    try {
+      expect(unicodeCandidates(rows, [{ role:'phonetic', part:'午' }]).map(e => e.mappedChar)).toEqual(['啎','悟'])
+    } finally { setCommunityHierarchy([]) }
+    expect(unicodeCandidates(rows, [{ role:'phonetic', part:'午' }]).map(e => e.mappedChar)).toEqual(['啎'])
+  })
+
+  test('link to the other series in place of the current one', () => {
+    expect(replacePhonetic('聲旁:午', '吾', 'zh-Hant')).toBe('聲旁:吾')
+    expect(replacePhonetic('all phonophore:午 levels:2', '吾', 'en')).toBe('all levels:2 phonophore:吾')
   })
 })
