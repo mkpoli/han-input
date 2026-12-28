@@ -1,8 +1,9 @@
 import { isHan } from '../../src/fold.js'
 import { explicitRoles } from '../../src/role-source.js'
 import { seriesHead } from './merged-phonetics.js'
-import { communityHierarchyParents, isHierarchyUnlinked } from './phonetic-hierarchy.js'
+import { communityHierarchyChildren, communityHierarchyParents, isHierarchyUnlinked } from './phonetic-hierarchy.js'
 import { cleanIds } from './rcc.js'
+import { twoPhoneticComposition } from './two-phonetics.js'
 
 // The catalogue aligns roles and optional functions with its own ordered parts.
 // A part may itself be an IDS. A missing role carries no implication about its neighbours.
@@ -87,7 +88,14 @@ export function focusPart(query, role, part) {
   }).join('')
 }
 
-/** @typedef {{entry: Entry, inferred: boolean, values: Set<string>}} Member */
+/** The query with its phonetic clues replaced by one other phonetic.
+ * @param {string} query @param {string} part @param {string} locale */
+export function replacePhonetic(query, part, locale) {
+  const rest = query.trim().split(/\s+/u).filter(token => token && roleClue(token)?.role !== 'phonetic')
+  return [...rest, roleSearch('phonetic', part, locale)].join(' ')
+}
+
+/** @typedef {{entry: Entry, inferred: boolean, others: string[], values: Set<string>}} Member */
 /** @typedef {{tradition?:Tradition, hasReading:boolean, language:string, layer:string, rhyme:string, members:Map<number|string,Member>}} Bucket */
 /** @typedef {{part:string, ids:Set<number|string>, buckets:Map<string,Bucket>}} Series */
 
@@ -168,6 +176,8 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
     for (const part of new Set(matches[0].map(p => head(p.role, p.part)))) {
       const inferred = matches[0].every(p => head(p.role, p.part) !== part || p.inferred)
       if (evidence !== 'all' && inferred !== (evidence === 'inferred')) continue
+      const others = part && matches[0][0].role === 'phonetic'
+        ? [...new Set(effectiveParts.filter(p => p.role === 'phonetic').map(p => head('phonetic', p.part)))].filter(other => other !== part) : []
       const keyId = entry.mappedChar && (byCharacter || mapped?.has(entry.mappedChar)) ? entry.mappedChar : entry.id
       let group = groups.get(part)
       if (!group) {
@@ -188,9 +198,9 @@ export function roleGroups(entries, clues, evidence, {comparison = 'all', tradit
         }
         let member = bucket.members.get(keyId)
         if (!member) {
-          member = { entry, inferred, values:new Set() }
+          member = { entry, inferred, others, values:new Set() }
           bucket.members.set(keyId, member)
-        }
+        } else if (others.length) member.others = [...new Set([...member.others, ...others])]
         if (member.inferred && !inferred) {
           member.entry = entry
           member.inferred = false
@@ -242,10 +252,15 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
 /** @param {string[][]} rows @param {RoleClue[]} clues @returns {UnicodeEntry[]} */
 export function unicodeCandidates(rows, clues) {
   const entries = []
+  const linked = new Map(clues.filter(c => c.role === 'phonetic' && c.part).map(c => [c.part, communityHierarchyChildren(c.part)]))
   for (const row of rows) {
-    if (clues.some(c => c.role === 'symbol' || c.part && head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))) continue
+    const both = twoPhoneticComposition(row[0])
+    if (clues.some(c => c.role === 'symbol' || c.part && (both
+      ? !both.parts.some(p => p.role === c.role && head(c.role, p.part) === head(c.role, c.part))
+      : head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))
+      && !(c.role === 'phonetic' && linked.get(c.part)?.size && linked.get(c.part)?.has(seriesHead(row[0]))))) continue
     if (!row[0] || !isHan(row[0])) continue
-    const char = row[0], composition = unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
+    const char = row[0], composition = both ?? unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue
     const code = 'U+' + char.codePointAt(0)?.toString(16).toUpperCase().padStart(4,'0')
     const readings = (row[6] ?? '').split(/\s+/).filter(Boolean).map(value => ({value, doculect:row[5]}))

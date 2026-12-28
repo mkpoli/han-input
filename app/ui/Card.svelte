@@ -17,6 +17,7 @@
   import SourceCode from './SourceCode.svelte'
   import ComponentRoles from './ComponentRoles.svelte'
   import { unicodeComposition } from '../lib/roles.js'
+  import { twoPhoneticComposition } from '../lib/two-phonetics.js'
   import { curatedCardRoles } from '../lib/curated-roles.js'
   import RccTiles from './RccTiles.svelte'
   import { isHan } from '../../src/fold.js'
@@ -224,7 +225,7 @@
     }
   }
 
-  const composition = $derived(unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
+  const composition = $derived((char ? twoPhoneticComposition(char) : undefined) ?? unicodeComposition((char ? curatedCardRoles(char) : undefined) ?? codes.get(':roles') ?? []))
   const gloss = $derived(codes.get(':gloss')?.join(' ') ?? '')
   const VARIANT_RELATION_ORDER = ['allograph', 'variant', 'borrowed', 'substitute', 'abbreviation', 'semantic', 'seal', 'compatibility']
   const variantGroups = $derived.by(() => {

@@ -3,6 +3,7 @@
 import { charBucket, codeBucket, fold, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { disambiguateMethodNames } from '../../src/method-names.js'
 import { withCuratedRoles } from './curated-roles.js'
+import { withTwoPhonetics } from './two-phonetics.js'
 import { createVariantStore } from 'han-variants'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
@@ -380,7 +381,7 @@ const roleFile = once(async path => {
   return body.replace(/\n+$/,'').split('\n').map(line => line.split('\t'))
 })
 export const loadBouyeiForms = () => roleFile('bouyei-forms.tsv.gz')
-export const loadRoleRows = () => roleFile('roles.tsv.gz').then(withCuratedRoles)
+export const loadRoleRows = () => roleFile('roles.tsv.gz').then(rows => withTwoPhonetics(withCuratedRoles(rows)))
 
 /** Reading tables for the series view retain the source spellings and order.
  * @param {string} id */
