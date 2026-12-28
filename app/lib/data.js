@@ -11,6 +11,7 @@ import { deriveFromWritings } from '../../src/variants.js'
 import { charShardKey } from '../../src/dictionary-trace.js'
 import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
+import { blockOf } from '../../src/variation.js'
 
 /** @typedef {'high' | 'low'} FetchPriority */
 
@@ -290,6 +291,14 @@ export const loadChars = () => (charRows ??= readGz('chars.tsv.gz').then(body =>
   }
   return map
 }).catch(error => { charRows = null; throw error }))
+
+/** @type {Promise<import('../../src/variation.js').Index> | null} */
+let variationIndex = null
+/** The characters with registered variation sequences. */
+export const loadVariationIndex = () => (variationIndex ??= readGz('vs/index.json.gz', undefined, true).then(body => JSON.parse(body)).catch(error => { variationIndex = null; throw error }))
+const variationFile = once(block => readGz(`vs/f/${block}.json.gz`, undefined, true).then(body => /** @type {import('../../src/variation.js').Block} */ (JSON.parse(body))))
+/** The sequences and outlines of the 256 code points around a character. @param {string} char */
+export const loadVariationBlock = char => variationFile(blockOf(char))
 
 /** @typedef {{ code: string, folded: string, digits: string, chars: string[] }} SchemeRow */
 
