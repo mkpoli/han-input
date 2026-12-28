@@ -353,7 +353,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('filters by query, code point, related character, dynasty, and witness/encoded preset', () => {
     expect(filterTabooEntries(DATA.entries, { query: '淵' })[0]?.id).toBe('tang-yuan')
-    expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan'])
+    expect(filterTabooEntries(DATA.entries, { query: 'U+6DF5' }).map(e => e.id)).toEqual(['tang-yuan', 'tang-sub-yuan-quan', 'tang-sub-yuan-shen', 'tang-sub-yuan-shui', 'tang-sub-yuan-hai'])
     const withXuan = filterTabooEntries(DATA.entries, { query: '𤣥' }).map(e => e.id)
     expect(withXuan.filter(id => id.includes('-moe-'))).toHaveLength(33)
     expect(withXuan.filter(id => !id.includes('-moe-'))).toEqual([
@@ -811,6 +811,11 @@ describe('taboo-character reference dataset and helpers', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'southern-dynasties' && entryCategory(e) === 'naming')
     expect([...new Set(rows.map(e => e.avoids ?? e.char))].join('')).toBe('慧準承道鳳鸞副順衍練統綱智周景讚先叔')
     expect(rows.filter(e => e.char === '順').map(e => e.tabooForm).join('')).toBe('從慎填')
+  })
+
+  test('gives the characters that replaced the names of the Tang emperors', () => {
+    const forms = char => DATA.entries.filter(e => e.dynasty === 'tang' && e.char === char && e.kind === 'substitution').map(e => e.tabooForm).join('')
+    expect(['虎', '淵', '世', '民', '治', '顯'].map(forms)).toEqual(['獸武彪龍', '泉深水海', '代葉太時君', '人戶庶臣萌', '理化奉閱', '明昭章峴榮'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
