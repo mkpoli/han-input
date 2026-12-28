@@ -26,6 +26,7 @@ describe('page metadata', () => {
     expect(pageMetadata('hun')).toEqual({ title: 'hun.title', description: 'hun.seo' })
     expect(pageMetadata('etymons')).toEqual({ title: 'etymons.title', description: 'etymons.seo' })
     expect(pageMetadata('sawndip')).toEqual({ title: 'sawndip.title', description: 'sawndip.seo' })
+    expect(pageMetadata('nom')).toEqual({ title: 'nom.title', description: 'nom.seo' })
     expect(pageMetadata('about')).toEqual({ title: 'about.title', description: 'about.seo' })
     expect(pageMetadata('notfound')).toEqual({ title: 'notfound.title', description: 'notfound.intro' })
   })
