@@ -11,7 +11,7 @@ export function project(lon, lat) {
 
 /**
  * The seat of the county or city of each place after GeoNames, and the side of its label; for 連山 the township itself.
- * 邕南 stands at 邕寧 and 文馬 at 文山, the counties of the two survey points. 731 is 望謨, for Bouyei.
+ * 邕南 stands at 邕寧 and 文馬 at 文山, the counties of the two survey points. 731 is 望謨, for Bouyei, and 689 the city of Cao Bằng, for Tày.
  * @type {Record<string, { at: [number, number], side: 'n' | 's' | 'e' | 'w' }>}
  */
 export const SPOTS = {
@@ -21,7 +21,7 @@ export const SPOTS = {
   846: { at: [107.98, 22.156], side: 'e' }, 850: { at: [107.368, 22.382], side: 'e' }, 843: { at: [107.065, 22.135], side: 's' },
   842: { at: [106.845, 22.353], side: 'w' }, 833: { at: [107.196, 22.833], side: 'w' }, 838: { at: [106.413, 23.137], side: 'w' },
   834: { at: [106.611, 23.323], side: 'n' }, 836: { at: [105.075, 24.052], side: 'n' }, 848: { at: [104.373, 23.609], side: 'n' },
-  847: { at: [104.25, 23.363], side: 's' }, 731: { at: [106.1, 25.178], side: 'e' },
+  847: { at: [104.25, 23.363], side: 's' }, 731: { at: [106.1, 25.178], side: 'e' }, 689: { at: [106.258, 22.666], side: 'w' },
 }
 
 /** @type {{ zh: string, hans: string, en: string, at: [number, number] }[]} */

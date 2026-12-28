@@ -45,10 +45,11 @@
       }
     }
     if (sense.bouyei) byPlace.set('731', { signs: [-1], said: sense.bouyei.said })
+    if (sense.caoBang) byPlace.set('689', { signs: [-2], said: sense.caoBang })
     return [...byPlace].map(([id, { signs, said }]) => {
-      const place = PLACES[id], area = AREAS[place?.area], north = area?.north ?? true
+      const place = PLACES[id], area = AREAS[place?.area], north = area?.north ?? id === '731'
       return { id, signs, said: said.join('/'), north, spot: project(...SPOTS[id].at), beside: BESIDE[SPOTS[id].side],
-        name: place?.[han] ?? t('sawndip.wangmo'), area: `${t(north ? 'sawndip.north' : 'sawndip.south')}·${area?.[han] ?? t('sawndip.bouyeiArea')}` }
+        name: place?.[han] ?? t(north ? 'sawndip.wangmo' : 'sawndip.caoBang'), area: `${t(north ? 'sawndip.north' : 'sawndip.south')}·${area?.[han] ?? t(north ? 'sawndip.bouyeiArea' : 'sawndip.tayArea')}` }
     })
   })
   /** The characters that go with the initial of a line. @param {PlacedLine} line */
@@ -57,7 +58,7 @@
   const pieces = text => text.split(/(\d+′?)/).filter(Boolean)
 </script>
 
-{#snippet sign(/** @type {number} */ at)}<svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" data-sign={at} d={SIGNS[at] ?? STAR} /></svg>{/snippet}
+{#snippet sign(/** @type {number} */ at)}<svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" class:south={at === -2} data-sign={at} d={SIGNS[at] ?? STAR} /></svg>{/snippet}
 
 <dialog class="wiki-dialog" bind:this={dialog} aria-labelledby="sawndip-map-title" {onclose} onclick={event => { if (event.target === dialog) dialog.close() }}>
   <header>
@@ -87,6 +88,7 @@
       <li>{@render sign(at)}<b>{headOf(line)}</b>{#if fitting(line).length}<span class="chars">{@render characters(fitting(line))}</span>{/if}</li>
     {/each}
     {#if sense.bouyei}<li>{@render sign(-1)}<b>{t('sawndip.bouyei')}</b><span class="chars">{@render characters(sense.bouyei.forms)}</span></li>{/if}
+    {#if sense.caoBang}<li>{@render sign(-2)}<b>{t('sawndip.tay')}</b><span class="chars">{@render characters([...new Set(sense.tay?.flatMap(item => item.entries.map(([form]) => form)))])}</span></li>{/if}
   </ul>
   <p class="foot"><span class="branches"><svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" d={SIGNS[0]} /></svg>{t('sawndip.north')} <svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark south" d={SIGNS[0]} /></svg>{t('sawndip.south')}</span>
     <span class="help" title={t('sawndip.mapHelp')}>{t('sawndip.mapSeats')}</span>

@@ -15,7 +15,7 @@ const cells = line => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)]
 const [head, ...lines] = readFileSync(await fetchOnce(ABVD, 'abvd-forms.csv'), 'utf8').split(/\r?\n/)
 const names = cells(head)
 const [language, parameter, value, form] = ['Language_ID', 'Parameter_ID', 'Value', 'Form'].map(name => names.indexOf(name))
-const abvd = lines.map(cells).filter(row => PLACES[row[language]] || row[language] === '731').map(row => ({ Language_ID: row[language], Parameter_ID: row[parameter],
+const abvd = lines.map(cells).filter(row => PLACES[row[language]] || ['731', '689'].includes(row[language])).map(row => ({ Language_ID: row[language], Parameter_ID: row[parameter],
   // The column of single forms breaks off at a nasal vowel, which the source marks with a tilde.
   Form: row[value].includes('~') ? row[value].replace(/[,;/]/g, ' ') : row[form] }))
 

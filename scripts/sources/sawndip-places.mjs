@@ -169,8 +169,11 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
 /**
  * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
  * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
- * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[] }} PlacedSense
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
  */
+
+/** Concepts for which the word list of Cao Bằng (689) has another word than the Tày dictionary: ciem³, ciew³ beside hăn, pəj¹ beside phiải. */
+const OTHER_WORD = ['46_tosee', '5_towalk']
 
 /**
  * @param {{ Language_ID: string, Parameter_ID: string, Form: string }[]} abvd
@@ -189,17 +192,18 @@ export function buildSawndipPlaces(abvd, read, bouyei, tay) {
     }),
     ...rest,
   })
-  /** @param {string} concept @returns {Pick<PlacedSense, 'bouyei' | 'tay'>} */
+  /** @param {string} concept @returns {Pick<PlacedSense, 'bouyei' | 'tay' | 'caoBang'>} */
   const kin = concept => {
     const { bouyei: word, tay: ids = [] } = KIN[concept] ?? {}
     const forms = bouyei.filter(([key]) => key.replace(/\.\d+$/, '') === word).map(([, form]) => form)
     const said = abvd.filter(row => row.Language_ID === '731' && row.Parameter_ID === concept).map(row => spelled(row.Form))
     const entries = tay.filter(item => ids.includes(item.id))
+    const caoBang = OTHER_WORD.includes(concept) ? [] : [...new Set(abvd.filter(row => row.Language_ID === '689' && row.Parameter_ID === concept).map(row => spelled(row.Form)))]
     return {
       ...(word && forms.length ? { bouyei: { word, said, forms } } : {}),
       ...(entries.length ? { tay: [...new Set(entries.map(item => item.reading.toLowerCase()))].map(reading => ({
         word: reading, entries: entries.filter(item => item.reading.toLowerCase() === reading).map(item => /** @type {[string, string]} */ ([item.chars, item.url])),
-      })) } : {}),
+      })), ...(caoBang.length ? { caoBang } : {}) } : {}),
     }
   }
   return Object.entries(SENSES).flatMap(([word, senses]) => senses.map(({ concept, take, lines, ...gloss }) => {

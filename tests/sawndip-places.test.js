@@ -43,7 +43,7 @@ test('every place belongs to a vernacular', () => {
 })
 
 test('every place stands inside the map', () => {
-  for (const id of [...Object.keys(PLACES), '731']) {
+  for (const id of [...Object.keys(PLACES), '731', '689']) {
     const [x, y] = project(...SPOTS[id].at)
     expect(x > 0 && x < MAP.width && y > 0 && y < MAP.height).toBe(true)
   }
