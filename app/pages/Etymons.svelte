@@ -145,7 +145,7 @@
   .word{font-size:var(--ui-text-lg)}
   .glyph{display:inline-grid;place-items:center;min-inline-size:2.25rem;min-block-size:2.25rem;font:1.5rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph.main{font-size:1.9rem;color:var(--ui-color-accent-ink)}
-  .glyph.proposed{color:var(--ui-color-ink-soft);outline:1px dashed var(--ui-color-ink-soft);outline-offset:-1px}
+  .glyph.proposed{color:var(--ui-color-ink-soft);border:1px dashed var(--ui-color-ink-soft)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .chars .glyph{margin-inline:-.4rem .4rem}
   .etymon .ui-hint{display:block}
