@@ -2,7 +2,7 @@
 // the views of /units are arrangements of it.
 
 /** @typedef {{ zh: string, en: string }} Label */
-/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light'} Quantity */
+/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light' | 'various'} Quantity */
 /**
  * A sign and its unit. `readings` are as printed: the original name and the adopted name in the dictionary of 1932,
  * one kana name in the Japanese books. `unsure` is a doubt of the source, `unclear` a blurred print. `deduced` marks a value that follows from the rule of its list only.
@@ -11,12 +11,13 @@
  *   unsure?: boolean, unclear?: boolean, deduced?: boolean }} UnitCell
  */
 /** @typedef {{ quantity: Quantity, page?: string, cells: UnitCell[] }} UnitRow */
-/** @typedef {{ id: string, title?: Label, when?: Label, mark?: Label, compare?: boolean, variantNote?: Label, rows: UnitRow[] }} UnitList */
+/** `nameLang` is set when the names are printed in simplified characters. */
+/** @typedef {{ id: string, title?: Label, when?: Label, mark?: Label, compare?: boolean, nameLang?: 'zh-Hans', variantNote?: Label, rows: UnitRow[] }} UnitList */
 /** @typedef {{ id: string, land: 'jp' | 'cn', by: Label, when: Label, source: string, parts: UnitList[] }} Proposer */
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
 /** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */
 
-export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light'])
+export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light', 'various'])
 
 /** The columns of the side-by-side view. */
 export const COMPARED = /** @type {const} */ ({

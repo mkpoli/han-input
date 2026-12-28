@@ -55,5 +55,11 @@ describe('unit signs', () => {
     const list = lists.find(({ id }) => id === 'cn-1908')
     expect(list?.rows.map(({ cells }) => cells.length)).toEqual([7, 7, 7])
   })
+  test('the table of 1977 gives the adopted name of every retired character', () => {
+    const cells = lists.find(({ id }) => id === 'cn-1977')?.rows.flatMap(row => row.cells) ?? []
+    expect(cells).toHaveLength(20)
+    expect(cells.every(({ char, name }) => char && name)).toBe(true)
+    expect(cells.find(({ unit }) => unit === 'kilowatt')?.char).toBe('瓩')
+  })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

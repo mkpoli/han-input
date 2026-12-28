@@ -1325,6 +1325,7 @@
   "units.quantity.mechanics": "Mechanics",
   "units.quantity.electricity": "Electricity",
   "units.quantity.light": "Light",
+  "units.quantity.various": "Various fields",
   "units.other": "Imperial units, nautical mile and monme",
   "units.page": "p. {page}",
   "units.pages": "pp. {page}",
