@@ -1,5 +1,5 @@
 // Refresh the pinned, offline character-set catalogue. No browser-time requests to source sites.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -8,6 +8,7 @@ import { mappedMembers, membersText, iwdsMembers, idsRecords, columnsOf } from '
 import { cnsRowCodes, codeText, evidenceCodes, proposalCodes, rowCodes } from './charset-codes.mjs'
 import * as OpenCC from 'opencc-js'
 import { readCnsSourceSets } from './sources/charsets-cns.mjs'
+import { CNS_PLANES, planeRows, readCnsMapping } from './sources/charsets-cns-planes.mjs'
 import { writeGSourceSets } from './sources/charsets-g-sources.mjs'
 import { writeDialectSets } from './sources/charsets-dialect.mjs'
 import { readDialectInputs } from './sources/dialect-inputs.mjs'
@@ -55,6 +56,10 @@ const SET_NOTE_KEYS = {
   gk: 'charset.scope.gk',
 }
 
+const cns = JSON.parse(readFileSync(join(OUT, 'cns-sources.json'), 'utf8'))
+const mappingPath = await fetchOnce(cns.mappingUrl)
+const cnsMapping = readCnsMapping(mappingPath)
+
 const metadata = await get(`${BASE}metadata.json`)
 if (!Array.isArray(metadata.meta) || !metadata.meta.length) throw new Error('Empty catalogue')
 const ids = new Set()
@@ -75,6 +80,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const url = `${BASE}${entry.id}.json`
     const payload = await get(url)
     if (!Array.isArray(payload.rows)) throw new Error(`Missing rows: ${entry.id}`)
+    const plane = CNS_PLANES[entry.id]
+    if (plane) payload.rows = planeRows(payload.rows, plane, cnsMapping)
     const { members, total, encoded, unencoded } = mappedMembers(payload)
     const ids = idsRecords(payload)
     // GB 12052's two 吏讀字 rows whose printed glyph is an IDS carry no scalar, so they stay records.
@@ -98,7 +105,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
         records: ids.map(source => ({ document: 'ids', source, kind: 'ids' })),
       }) + '\n')
       records = { file: `/charsets/${entry.id}.ids.json`, count: ids.length, glyphs: 0 }
-    }
+    } else rmSync(join(OUT, `${entry.id}.ids.json`), { force: true })
     const noteKey = SET_NOTE_KEYS[entry.id]
     const names = { en: entry.name_en || entry.abbr, zh: hant(entry.name_zh || entry.abbr), hans: hans(entry.name_zh || entry.abbr) }
     catalogue[i] = table
@@ -114,7 +121,9 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       : {
           id: entry.id, group: entry.source, label: entry.abbr, names,
           chars: [...members].length, total, encoded, unencoded, codes, records,
-          source: noteKey
+          source: plane
+            ? { name: 'CNS11643全字庫', url: 'https://www.cns11643.gov.tw/', dataUrl: cns.mappingUrl, version: cns.datasetVersion.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), noteKey: 'charset.scope.cns' }
+            : noteKey
             ? { name: '字統網', url: ziSourcePage(entry), dataUrl: url, noteKey }
             : { name: '字統網', url: ziSourcePage(entry), dataUrl: url },
           columns: columnsOf(entry.index),
@@ -212,9 +221,7 @@ for (const name of readdirSync(OUT).filter(/** @param {string} name */ name => n
     columns: 10,
   })
 }
-const cns = JSON.parse(readFileSync(join(OUT, 'cns-sources.json'), 'utf8'))
 const propertiesPath = await fetchOnce(cns.sourceUrl)
-const mappingPath = await fetchOnce(cns.mappingUrl)
 record(cns.sourceUrl, readFileSync(propertiesPath))
 record(cns.mappingUrl, readFileSync(mappingPath))
 const unihanUrl = 'https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip'

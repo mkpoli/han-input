@@ -1555,20 +1555,17 @@
       "zh": "中文標準交換碼 第三字面",
       "hans": "中文标准交换码 第三字面"
     },
-    "chars": 6387,
-    "total": 6396,
-    "encoded": 6387,
-    "unencoded": 1,
+    "chars": 6400,
+    "total": 6400,
+    "encoded": 6400,
+    "unencoded": 0,
     "codes": "/charsets/t3.codes.tsv",
-    "records": {
-      "file": "/charsets/t3.ids.json",
-      "count": 1,
-      "glyphs": 0
-    },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T3",
-      "dataUrl": "https://zi.tools/api/ma/ma/t3.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1581,9 +1578,9 @@
       "zh": "中文標準交換碼 第四字面",
       "hans": "中文标准交换码 第四字面"
     },
-    "chars": 7293,
-    "total": 7299,
-    "encoded": 7293,
+    "chars": 7290,
+    "total": 7291,
+    "encoded": 7290,
     "unencoded": 1,
     "codes": "/charsets/t4.codes.tsv",
     "records": {
@@ -1592,9 +1589,11 @@
       "glyphs": 0
     },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T4",
-      "dataUrl": "https://zi.tools/api/ma/ma/t4.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1607,9 +1606,9 @@
       "zh": "中文標準交換碼 第五字面",
       "hans": "中文标准交换码 第五字面"
     },
-    "chars": 8606,
-    "total": 8608,
-    "encoded": 8606,
+    "chars": 8604,
+    "total": 8605,
+    "encoded": 8604,
     "unencoded": 1,
     "codes": "/charsets/t5.codes.tsv",
     "records": {
@@ -1618,9 +1617,11 @@
       "glyphs": 0
     },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T5",
-      "dataUrl": "https://zi.tools/api/ma/ma/t5.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1633,9 +1634,9 @@
       "zh": "中文標準交換碼 第六字面",
       "hans": "中文标准交换码 第六字面"
     },
-    "chars": 6361,
-    "total": 6389,
-    "encoded": 6361,
+    "chars": 6384,
+    "total": 6385,
+    "encoded": 6384,
     "unencoded": 1,
     "codes": "/charsets/t6.codes.tsv",
     "records": {
@@ -1644,9 +1645,11 @@
       "glyphs": 0
     },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T6",
-      "dataUrl": "https://zi.tools/api/ma/ma/t6.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1659,9 +1662,9 @@
       "zh": "中文標準交換碼 第七字面",
       "hans": "中文标准交换码 第七字面"
     },
-    "chars": 6533,
+    "chars": 6544,
     "total": 6546,
-    "encoded": 6533,
+    "encoded": 6544,
     "unencoded": 2,
     "codes": "/charsets/t7.codes.tsv",
     "records": {
@@ -1670,9 +1673,11 @@
       "glyphs": 0
     },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T7",
-      "dataUrl": "https://zi.tools/api/ma/ma/t7.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1685,20 +1690,22 @@
       "zh": "中文標準交換碼 第九字面",
       "hans": "中文标准交换码 第九字面"
     },
-    "chars": 259,
-    "total": 978,
-    "encoded": 260,
-    "unencoded": 710,
+    "chars": 249,
+    "total": 959,
+    "encoded": 250,
+    "unencoded": 706,
     "codes": "/charsets/t9.codes.tsv",
     "records": {
       "file": "/charsets/t9.ids.json",
-      "count": 710,
+      "count": 706,
       "glyphs": 0
     },
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=T9",
-      "dataUrl": "https://zi.tools/api/ma/ma/t9.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
@@ -1711,15 +1718,17 @@
       "zh": "中文標準交換碼 第十字面",
       "hans": "中文标准交换码 第十字面"
     },
-    "chars": 8836,
-    "total": 8836,
-    "encoded": 8836,
+    "chars": 8813,
+    "total": 8813,
+    "encoded": 8813,
     "unencoded": 0,
     "codes": "/charsets/ta.codes.tsv",
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=TA",
-      "dataUrl": "https://zi.tools/api/ma/ma/ta.json"
+      "name": "CNS11643全字庫",
+      "url": "https://www.cns11643.gov.tw/",
+      "dataUrl": "https://www.cns11643.gov.tw/opendata/MapingTables.zip",
+      "version": "2026-08-05",
+      "noteKey": "charset.scope.cns"
     },
     "columns": 10
   },
