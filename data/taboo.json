@@ -19154,8 +19154,8 @@
       "ruler": "沈守約、湯進之二丞相之父（名舉）",
       "rulerEn": "The fathers, both named Ju 舉, of the chief ministers Shen Shouyue and Tang Jinzhi",
       "kind": "substitution",
-      "omissionZh": "官名「提舉」改「提領」",
-      "omissionEn": "The office 提舉 became 提領",
+      "omissionZh": "「提舉書局」改「提領」",
+      "omissionEn": "The post of superintendent of the book office, 提舉書局, became 提領",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 183：洪邁《容齋五筆》卷三：「紹興中，沈守約、湯進之二丞相，父皆名舉，於是改提舉書局爲提領。」"
@@ -19186,7 +19186,7 @@
       "omissionEn": "Su Xun and Su Shi wrote 敘 for 序, \"preface\"",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 218：周密《齊東野語》卷四：「蘇子瞻祖名序，故以『敘』爲『序』，或改作『引』。」"
+      "citation": "王建《史諱辭典》（2011）p. 218：蘇洵《嘉祐集・權書敘》曾棗莊校：「『敘』同『序』，洵避父蘇序諱，『序』皆作『敘』。」周密《齊東野語》卷四：「蘇子瞻祖名序，故以『敘』爲『序』，或改作『引』。」"
     },
     {
       "id": "song-sub-private-xu-yin",
@@ -19781,8 +19781,8 @@
       "ruler": "南宋忌避（金字，與金國號同）",
       "rulerEn": "Avoidance of 金, the name of the Jurchen Jin, in the Southern Song",
       "kind": "substitution",
-      "omissionZh": "「金」作「今」",
-      "omissionEn": "金 was written 今",
+      "omissionZh": "南渡後皇帝書「金」作「今」",
+      "omissionEn": "The emperors of the Southern Song wrote 今 for 金",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 85：沈德符《萬曆野獲編》卷二：「宋南渡後，人主書『金』字俱作『今』，蓋與完顏世仇，不欲稱其國號也。」"
