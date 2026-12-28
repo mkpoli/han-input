@@ -29,6 +29,15 @@ describe('the made characters of the Bai', () => {
     expect(found('sv55')).toContain('⿱梳蔗')
     expect(found('sua44')).toEqual(['⿱双年', '⿱双血', '⿱双言'])
   })
+  test('a component is found where the column differs from the glyph', () => {
+    expect(found('束')).toContain('⿰木条')
+    expect(found('得')).toContain('⿰扌㝵')
+  })
+  test('glyphs printed with strokes left out are marked and have no character', () => {
+    const short = entries.filter(entry => entry.short)
+    expect(short.map(entry => entry.at)).toEqual(['4-5.18', '4-6.88', '4-6.107'])
+    expect(short.some(entry => entry.char)).toBe(false)
+  })
   test('search by meaning in both scripts and by part', () => {
     expect(found('铁')).toEqual(found('鐵').length ? expect.arrayContaining(['⿱鉄泰']) : [])
     expect(found('鐵尺')).toContain('⿱鉄泰')

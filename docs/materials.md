@@ -71,7 +71,10 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 - Left out: 4-5 nos. 10, 20 and 41, whose glyph cell is empty in the book, 4-5 no. 82, whose glyph is not clear on the scan, and 4-12 no. 18 (硬), which repeats the glyph of no. 6.
 - 4-5 no. 96 is printed `Tui` without a tone; the entry has tui.
 - 4-12 no. 19 (随) repeats the glyph of no. 7 in the table; the entry follows the example on p. 124, ⿰口隨.
-- Where the component column and the glyph differ, both are kept as printed: 4-9 no. 3 (glyph 茶 beside 毒, column 毒 only), 4-6 no. 73 (glyph 按, column 安), no. 114 (glyph 默, column 墨), 4-7 no. 4 (glyph 迤, column 拖), and 4-6 no. 76 (glyph 生, column 牛).
+- The book prints 4-5 no. 18 (真), 4-6 no. 88 (舊) and no. 107 (廢) with strokes left out. `ids` describes these in full, `short` marks them, and no Unicode character is given.
+- 4-5 no. 12 has its two component columns exchanged in print. The entry has 得 as sound, as the remark in the same row says.
+- Components are given as the column prints them where the glyph differs: 4-5 no. 11 (glyph 木, column 束), no. 70 (湯, 客), no. 80 (髟, 髻), 4-6 no. 73 (按, 安), no. 76 (生, 牛), no. 114 (默, 墨), 4-7 no. 4 (迤, 拖), 4-8 no. 1 (冲, 春), 4-9 no. 3 (茶 beside 毒, 毒 only), 4-12 no. 32 (蕎, 喬), 4-14 no. 29 (凳, 登).
+- 4-15 no. 30 (彪) has a question mark in the book, and the entry keeps it.
 - Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
 
 **訓讀**

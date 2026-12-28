@@ -1,6 +1,7 @@
 /** @typedef {'sense-sound' | 'sense' | 'sound' | 'fanqie' | 'marked-sound' | 'marked-sense' | 'marked-both' | 'sign' | 'loan'} BaiwenKind */
-/** @typedef {{ ids: string, char?: string, ipa: string, kind: BaiwenKind, sense?: string[], sound?: string[], mark?: string[], zh?: string, hans?: string, word?: string, wordHans?: string, page: number, at: string }} BaiwenEntry
- * One use of one character: `at` is the table and the number of the row in the book. */
+/** @typedef {{ ids: string, short?: true, char?: string, ipa: string, kind: BaiwenKind, sense?: string[], sound?: string[], mark?: string[], zh?: string, hans?: string, word?: string, wordHans?: string, page: number, at: string }} BaiwenEntry
+ * One use of one character: `at` is the table and the number of the row in the book. The book prints
+ * a `short` one with strokes left out, and `ids` describes it in full. */
 
 /** The ways of making a character, in the order of the book; `loan` is a second use of a made character. */
 export const KINDS = /** @type {const} */ (['sense-sound', 'sense', 'sound', 'fanqie', 'marked-sound', 'marked-sense', 'marked-both', 'sign', 'loan'])
@@ -22,7 +23,7 @@ export function findBaiwen(entries, query) {
   if (!terms.length) return entries
   return entries.filter(entry => terms.every(term => {
     if (term === entry.char || term === entry.ids) return true
-    if (/\p{Script=Han}/u.test(term)) return [entry.zh, entry.hans, entry.word, entry.wordHans].some(text => text?.includes(term)) || [...term].every(char => entry.ids.includes(char))
+    if (/\p{Script=Han}/u.test(term)) return [entry.zh, entry.hans, entry.word, entry.wordHans].some(text => text?.includes(term)) || [...term].every(char => entry.ids.includes(char) || [entry.sense, entry.sound, entry.mark].some(parts => parts?.includes(char)))
     return plainReading(entry.ipa).startsWith(plainReading(term))
   }))
 }

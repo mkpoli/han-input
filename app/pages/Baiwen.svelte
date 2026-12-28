@@ -92,7 +92,7 @@
               {#if meaning(entry)}<span lang={zhLang}>{meaning(entry)}</span>{#if word(entry)}<span class="word" lang={zhLang}>{word(entry)}</span>{/if}
               {:else}<span class="ui-hint">{t('sawndip.noMeaning')}</span>{/if}
             </td>
-            <td class="made" role="cell"><span class="kind">{t(`baiwen.kind.${entry.kind}`)}</span>{#each partsOf(entry) as part (part.label)}<span class="part"><small>{t(part.label)}</small><span lang="und-Hani">{part.text}</span></span>{/each}</td>
+            <td class="made" role="cell"><span class="kind">{t(`baiwen.kind.${entry.kind}`)}</span>{#if entry.short}<span class="part"><small>{t('baiwen.short')}</small></span>{/if}{#each partsOf(entry) as part (part.label)}<span class="part"><small>{t(part.label)}</small><span lang="und-Hani">{part.text}</span></span>{/each}</td>
             <td class="page" role="cell" title={t('baiwen.row', { at: entry.at })}>{entry.page}</td>
           </tr>
         {/each}

@@ -1213,6 +1213,7 @@
   "baiwen.sense": "meaning",
   "baiwen.sound": "sound",
   "baiwen.mark": "mark",
+  "baiwen.short": "printed with fewer strokes",
   "baiwen.row": "Table {at}",
   "baiwen.kind.sense-sound": "Meaning and sound",
   "baiwen.kind.sense": "Meanings",
