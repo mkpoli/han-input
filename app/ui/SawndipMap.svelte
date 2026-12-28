@@ -19,10 +19,11 @@
   const KIN = {
     731: { north: true, name: 'sawndip.wangmo', group: 'sawndip.bouyeiArea' }, 689: { north: false, name: 'sawndip.caoBang', group: 'sawndip.tayArea' },
     giay: { north: true, name: 'sawndip.laoCai', group: 'sawndip.giay' }, caoLan: { north: false, name: 'sawndip.tuyenQuang', group: 'sawndip.caoLan' },
+    langSon: { north: false, name: 'sawndip.langSon', group: 'sawndip.nung' },
     jinlong: { north: false, name: 'sawndip.jinlong', group: 'sawndip.tayArea' }, haLang: { north: false, name: 'sawndip.haLang', group: 'sawndip.tayArea' },
   }
   /** @param {number} sign */
-  const shapeOf = sign => SIGNS[sign] ?? (sign === -3 ? DIAMOND : STAR)
+  const shapeOf = sign => SIGNS[sign] ?? (sign === -3 || sign === -5 ? DIAMOND : STAR)
   const APART = 18
   /** Where a label starts from its place, and which way it runs. @type {Record<'n' | 's' | 'e' | 'w' | 'se', { dx: number, dy: number, anchor: 'start' | 'middle' | 'end' }>} */
   const BESIDE = { n: { dx: 0, dy: -29, anchor: 'middle' }, s: { dx: 0, dy: 24, anchor: 'middle' }, e: { dx: 13, dy: -3, anchor: 'start' }, se: { dx: 13, dy: 3, anchor: 'start' }, w: { dx: -13, dy: -3, anchor: 'end' } }
@@ -59,6 +60,7 @@
     if (sense.caoBang) byPlace.set('689', { signs: [-2], said: sense.caoBang })
     if (sense.jinlong) byPlace.set('jinlong', { signs: [-2], said: [sense.jinlong[0]] })
     if (sense.haLang) byPlace.set('haLang', { signs: [-2], said: [sense.haLang[0]] })
+    if (sense.langSon) byPlace.set('langSon', { signs: [-5], said: [sense.langSon[0]] })
     if (sense.giay) byPlace.set('giay', { signs: [-3], said: [sense.giay[0]] })
     if (sense.caoLan) byPlace.set('caoLan', { signs: [-4], said: [sense.caoLan[0]] })
     return [...byPlace].map(([id, { signs, said }]) => {
@@ -107,11 +109,12 @@
     {#if sense.bouyei}<li>{@render sign(-1)}<b>{t('sawndip.bouyei')}</b><span class="chars">{@render characters(sense.bouyei.forms)}</span></li>{/if}
     {#if sense.caoBang || sense.jinlong || sense.haLang}<li>{@render sign(-2)}<b>{t(sense.caoBang ? 'sawndip.tay' : 'sawndip.dai')}</b><span class="chars">{@render characters([...new Set(sense.tay?.flatMap(item => item.entries.map(([form]) => form)))])}</span></li>{/if}
     {#if sense.giay}<li>{@render sign(-3)}<b>{t('sawndip.giay')}</b></li>{/if}
+    {#if sense.langSon}<li>{@render sign(-5)}<b>{t('sawndip.nung')}</b></li>{/if}
     {#if sense.caoLan}<li>{@render sign(-4)}<b class="help" title={t('sawndip.caoLanHelp')}>{t('sawndip.caoLan')}</b></li>{/if}
   </ul>
   <p class="foot"><span class="branches"><svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark" d={SIGNS[0]} /></svg>{t('sawndip.north')} <svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true"><path class="mark south" d={SIGNS[0]} /></svg>{t('sawndip.south')}</span>
     <span class="help" title={t('sawndip.mapHelp')}>{t('sawndip.mapSeats')}</span>
-    <span><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>){#if sense.giay || sense.caoLan}{' '}· <a href="http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf">Gregerson & Edmondson 1998</a>{/if}{#if sense.jinlong || sense.haLang}{' '}· <a href="https://doi.org/10.16726/j.cnki.bsxb.2022.06.018">{t('sawndip.liShenglan')}</a>{/if}</span></p>
+    <span><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://abvd.eva.mpg.de/austronesian/">ABVD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>){#if sense.giay || sense.caoLan}{' '}· <a href="http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf">Gregerson & Edmondson 1998</a>{/if}{#if sense.jinlong || sense.haLang}{' '}· <a href="https://doi.org/10.16726/j.cnki.bsxb.2022.06.018">{t('sawndip.liShenglan')}</a>{/if}{#if sense.langSon}{' '}· {t('sawndip.langSonSource')}{/if}</span></p>
 </dialog>
 
 <style>

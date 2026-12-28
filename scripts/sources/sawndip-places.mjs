@@ -169,7 +169,7 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
 /**
  * @typedef {{ char: string, forms: string[], said: [kind: string, variety: string, reading: string][], off?: Part[], open?: boolean, unsure?: boolean }} PlacedPhonetic
  * @typedef {{ at: string[], readings: [form: string, places: string[]][], by: PlacedPhonetic[] }} PlacedLine
- * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[], caoLan?: [said: string, page: number], giay?: [said: string, page: number], jinlong?: [said: string, page: number], haLang?: [said: string, page: number] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
+ * @typedef {{ word: string, en: string, zh: string, hans: string, lines: PlacedLine[], kun?: string[], bouyei?: { word: string, said: string[], forms: string[] }, tay?: { word: string, entries: [form: string, url: string][] }[], caoBang?: string[], caoLan?: [said: string, page: number], langSon?: [said: string, page: number], giay?: [said: string, page: number], jinlong?: [said: string, page: number], haLang?: [said: string, page: number] }} PlacedSense `caoBang` has the Tày readings of Cao Bằng
  */
 
 /**
@@ -199,6 +199,20 @@ const DAI = {
   '127_woodsforest': { haLang: ['ʔdoŋ55 mai21', 57] }, '101_tofly': { jinlong: ['ʔbin53', 52] },
   '116_flower': { jinlong: ['jo:k33', 52], haLang: ['jo:k35', 55] }, '15_bone': { haLang: ['ʔduk55', 57] },
   '67_tosew': { jinlong: ['ȵap11', 59] }, '109_mosquito': { jinlong: ['ȵuŋ31', 52], haLang: ['ȵuŋ21', 55] }, '118_grass': { jinlong: ['ȵa24', 52], haLang: ['ȵa24', 55] },
+}
+
+/**
+ * The Nùng of Lạng Sơn (諒山, Nùng Cháo) as printed, with the page: 《越南岱儂語與中國壯語南部方言語音比較研究》, master's thesis
+ * under 韋樹關, author and year unknown, after 蒲春春, 《越南諒山儂語參考語法》, 2011. Two-figure numbers are pitches, single ones tone
+ * classes (44 is class 1, 31 class 2, 35 classes 5 and 7). It writes b, d for ʔb, ʔd (11). bɯ:n44 (12) is glossed 月, moon or month, and is left out,
+ * as is pai1 (62), another word for "to walk".
+ * @type {Record<string, Pick<PlacedSense, 'langSon'>>}
+ */
+const NUNG = {
+  '26_hair': { langSon: ['phjum1', 62] }, '46_tosee': { langSon: ['han44', 12] }, '45_eye': { langSon: ['tha1', 62] },
+  '75_todiebedead': { langSon: ['tha:i1', 62] }, '4_legfoot': { langSon: ['kha1', 49] }, '27_nose': { langSon: ['daŋ1', 50] },
+  '101_tofly': { langSon: ['bin1', 49] }, '19_shoulder': { langSon: ['ba5', 49] }, '116_flower': { langSon: ['bjok35', 11] },
+  '109_mosquito': { langSon: ['ȵuŋ31', 11] }, '118_grass': { langSon: ['ȵa3', 52] },
 }
 
 /** Concepts for which the word list of Cao Bằng (689) has another word than the Tày dictionary: ciem³, ciew³ beside hăn, pəj¹ beside phiải. */
@@ -256,7 +270,7 @@ export function buildSawndipPlaces(abvd, read, bouyei, tay) {
         by: choices.map(placed),
       })),
       ...kin(concept),
-      ...Object.fromEntries(Object.entries({ ...VIETNAM[concept], ...DAI[concept] }).map(([key, [said, page]]) => [key, [spelled(said), page]])),
+      ...Object.fromEntries(Object.entries({ ...VIETNAM[concept], ...DAI[concept], ...NUNG[concept] }).map(([key, [said, page]]) => [key, [spelled(said), page]])),
     }
   }))
 }

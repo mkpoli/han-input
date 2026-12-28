@@ -74,7 +74,7 @@
     <tbody role="rowgroup">
       {#each sense.lines as line, at (line.at.join())}
         <tr role="row">
-          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.giay, sense.tay, sense.jinlong ?? sense.haLang, sense.caoLan].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
+          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.giay, sense.tay, sense.jinlong ?? sense.haLang, sense.langSon, sense.caoLan].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
           <th scope="row" role="rowheader">{headOf(line)}</th>
           <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han], undefined)}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<span class="help" title={t('sawndip.disputedHelp')}>{PLACES[place][han]}</span>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
           <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
@@ -109,6 +109,7 @@
       {#if sense.jinlong || sense.haLang}{@render abroad(t('sawndip.dai'), `${t('sawndip.south')}·${t('sawndip.tayArea')}`, t('sawndip.liShenglan'), [
         ...(sense.jinlong ? [/** @type {[string, [string, number]]} */ ([t('sawndip.jinlong'), sense.jinlong])] : []),
         ...(sense.haLang ? [/** @type {[string, [string, number]]} */ ([t('sawndip.haLang'), sense.haLang])] : [])], sense.jinlong && t('sawndip.daiHelp'))}{/if}
+      {#if sense.langSon}{@render abroad(t('sawndip.nung'), t('sawndip.south'), t('sawndip.langSonSource'), [[t('sawndip.langSon'), sense.langSon]], undefined)}{/if}
       {#if sense.caoLan}{@render abroad(t('sawndip.caoLan'), t('sawndip.between'), GREGERSON, [[t('sawndip.tuyenQuang'), sense.caoLan]], undefined)}{/if}
     </tbody>
   {/each}
