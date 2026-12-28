@@ -5315,6 +5315,27 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「陳」作〔⿱⿰巜巜⿰東阝〕，避16例、不避19例；pp. 93–94：黎初之諱，中興時碑刻自願沿用；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-stele-tran-three",
+      "char": "陳",
+      "tabooForm": "",
+      "ids": "⿱巛⿰東阝",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "陳",
+          "to": "⿱巛⿰東阝"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加三折筆",
+      "omissionEn": "The halves trade places under three bent strokes",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 183：「陳」字左右對調，上加四折筆，或只加三折筆，作〔⿱巛⿰東阝〕；附錄四第435號同，注見p. 94。"
+    },
+    {
       "id": "vietnam-le-stele-thanh",
       "char": "誠",
       "tabooForm": "",
@@ -5336,6 +5357,90 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「誠」作〔⿱⿰巜巜⿰成言〕，避9例、不避16例；p. 92：黎初之諱，中興時零星沿用；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-stele-loi",
+      "char": "利",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰刂禾",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太祖黎利",
+      "rulerEn": "Lê Lợi (Emperor Lê Thái Tổ)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "利",
+          "to": "⿱⿰巜巜⿰刂禾"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「利」作〔⿱⿰巜巜⿰刂禾〕，避6例、不避5例；p. 65：黎初1434–1443年間所刻《高上玉皇本行集經》亦作此形；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-long",
+      "char": "龍",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰𳑳𦚏",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗黎元龍",
+      "rulerEn": "Lê Nguyên Long (Emperor Lê Thái Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "龍",
+          "to": "⿱⿰巜巜⿰𳑳𦚏"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「龍」作〔⿱⿰巜巜⿰𳑳𦚏〕，避5例、不避28例；p. 65：黎初1434–1443年間所刻《高上玉皇本行集經》亦作此形；p. 102：1591年《重修德彝橋碑》亦避「龍」字；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-anh",
+      "char": "英",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰央艹",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎仁宗母阮氏英",
+      "rulerEn": "Nguyễn Thị Anh (mother of Emperor Lê Nhân Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "英",
+          "to": "⿱⿰巜巜⿰央艹"
+        }
+      ],
+      "omissionZh": "「艹」移到「央」右，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "艹 moves to the right of 央, under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「英」作〔⿱⿰巜巜⿰央艹〕，避3例、不避15例；p. 58：1443年頒諱；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-co",
+      "char": "基",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰其土",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎仁宗黎邦基",
+      "rulerEn": "Lê Bang Cơ (Emperor Lê Nhân Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "基",
+          "to": "⿱⿰巜巜⿰其土"
+        }
+      ],
+      "omissionZh": "「土」移到「其」右，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "土 moves to the right of 其, under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「基」作〔⿱⿰巜巜⿰其土〕，避2例、不避8例；p. 58：1443年頒諱；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
       "id": "vietnam-le-stele-tru",
       "char": "除",
       "tabooForm": "",
@@ -5355,6 +5460,48 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「除」作〔⿱⿰巜巜⿰余阝〕，避5例、不避26例；p. 87：1697年刊本《大越史記全書》「年深除用」句亦作此形；p. 94：始見於盛德年間（1653–1657）碑（Huệ điền bi ký）；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-khang",
+      "char": "康",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜康",
+      "dynasty": "vietnam-le",
+      "ruler": "黎康（藍國公黎除之子）",
+      "rulerEn": "Lê Khang (son of Lê Trừ, Duke of Lam)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "康",
+          "to": "⿱⿰巜巜康"
+        }
+      ],
+      "omissionZh": "字形不變，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "Four bent strokes, short for two 从, stand above the unchanged character; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「康」作〔⿱⿰巜巜康〕，避1例、不避23例；附錄四第231–232號：避黎除一系第二代黎康諱；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-ninh",
+      "char": "寧",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰⿱⿱心皿丁宀",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎莊宗黎維寧",
+      "rulerEn": "Lê Duy Ninh (Emperor Lê Trang Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "寧",
+          "to": "⿱⿰巜巜⿰⿱⿱心皿丁宀"
+        }
+      ],
+      "omissionZh": "「宀」移到右邊，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "宀 moves to the right, under four bent strokes, short for two 从; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「寧」作〔⿱⿰巜巜⿰⿱⿱心皿丁宀〕，避1例、不避16例；p. 93：所見避「寧」三碑均屬弘定年間（1600–1619）；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
       "id": "vietnam-le-stele-bang",
@@ -5462,6 +5609,90 @@
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「祥」作〔⿱⿰巜巜⿰羊示〕，避5例、不避13例；p. 101舉「祥」為左右對調之例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
+      "id": "vietnam-le-stele-cuu",
+      "char": "玖",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰久王",
+      "dynasty": "vietnam-le",
+      "ruler": "後黎太宗母范氏玉陳",
+      "rulerEn": "Phạm Thị Ngọc Trần (mother of Emperor Lê Thái Tông)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "玖",
+          "to": "⿱⿰巜巜⿰久王"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻；避何人之名未有定論，吳德壽推測「玖」是范氏玉陳的本名",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê. Whose name it was is not settled: Ngô Đức Thọ supposes that 玖 was the real name of Phạm Thị Ngọc Trần",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「玖」作〔⿱⿰巜巜⿰久王〕，避27例、不避4例；p. 98：1603年Phúc Lâm寺碑等已避；pp. 99–100：推測「玖」為范氏玉陳本名，作者自注仍是待證的假說；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-de",
+      "char": "提",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰是扌",
+      "dynasty": "vietnam-le",
+      "ruler": "提調（主持科舉考試的官職）",
+      "rulerEn": "Đề điệu, the office in charge of the examinations",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "提",
+          "to": "⿱⿰巜巜⿰是扌"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加四折筆（兩個「从」的省寫），見於黎中興碑刻；所敬為官職，非人名",
+      "omissionEn": "The halves trade places under four bent strokes, short for two 从; found on steles of the Revival Lê. It honours an office, no personal name",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「提」作〔⿱⿰巜巜⿰是扌〕，避39例、不避24例；p. 102：最早見於1591年《重修德彝橋碑》；pp. 105–106：考文廟進士碑，定為敬避官職「提調」；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-de-three",
+      "char": "提",
+      "tabooForm": "",
+      "ids": "⿱巛⿰是扌",
+      "dynasty": "vietnam-le",
+      "ruler": "提調（主持科舉考試的官職）",
+      "rulerEn": "Đề điệu, the office in charge of the examinations",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "提",
+          "to": "⿱巛⿰是扌"
+        }
+      ],
+      "omissionZh": "左右兩半對調，上加三折筆；所敬為官職，非人名",
+      "omissionEn": "The halves trade places under three bent strokes. It honours an office, no personal name",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 101：「提」亦有上加三折筆者，作〔⿱巛⿰是扌〕；p. 105：見於1583、1602、1659、1743、1754、1775、1779年文廟進士碑；p. 106：定為敬避官職「提調」。"
+    },
+    {
+      "id": "vietnam-le-stele-tru-pham",
+      "char": "著",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜著",
+      "dynasty": "vietnam-le",
+      "ruler": "范公著（燕郡公）",
+      "rulerEn": "Phạm Công Trứ (Duke of Yên)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "著",
+          "to": "⿱⿰巜巜著"
+        }
+      ],
+      "omissionZh": "字形不變，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "Four bent strokes, short for two 从, stand above the unchanged character; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「著」作〔⿱⿰巜巜著〕，避1例、不避8例；p. 96：1675年碑Hạ Nguyễn gia bi（N°3204）為范公著所撰，書者Nguyễn Đăng Đệ是其門生，避其名；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
       "id": "vietnam-le-stele-kiem",
       "char": "檢",
       "tabooForm": "",
@@ -5565,6 +5796,48 @@
       "evidence": "secondary",
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「楹」作〔⿱⿰巜巜⿰盈木〕，避1例、不避9例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-sam",
+      "char": "森",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜森",
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭森（靖王）",
+      "rulerEn": "Trịnh Sâm (Prince Tĩnh)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "森",
+          "to": "⿱⿰巜巜森"
+        }
+      ],
+      "omissionZh": "字形不變，上加四折筆（兩個「从」的省寫），見於黎中興碑刻",
+      "omissionEn": "Four bent strokes, short for two 从, stand above the unchanged character; found on steles of the Revival Lê",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「森」作〔⿱⿰巜巜森〕，避1例；p. 95：抄本Hiệu chính Hồng Đức triều thi tập卷四「森森排翠筍」句同；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
+    },
+    {
+      "id": "vietnam-le-stele-bao",
+      "char": "寶",
+      "tabooForm": "",
+      "ids": "⿱⿰巜巜⿰⿱⿰王缶貝宀",
+      "dynasty": "vietnam-le-trinh",
+      "ruler": "鄭檢妻、鄭松母阮氏玉寶",
+      "rulerEn": "Nguyễn Thị Ngọc Bảo (wife of Trịnh Kiểm, mother of Trịnh Tùng)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "寶",
+          "to": "⿱⿰巜巜⿰⿱⿰王缶貝宀"
+        }
+      ],
+      "omissionZh": "「宀」移到右邊，上加四折筆（兩個「从」的省寫），見於黎中興碑刻；左半原書印刷模糊，部件依「寶」字推定",
+      "omissionEn": "宀 moves to the right, under four bent strokes, short for two 从; found on steles of the Revival Lê. The left part is blurred in the print and is read after 寶",
+      "evidence": "secondary",
+      "sourceId": "ngo-1997",
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 91黎中興碑刻避諱字調查表：「寶」作〔⿱⿰巜巜⿰⿱⿰王缶貝宀〕，避1例、不避12例；p. 64：四折筆由「左从…右从…」的兩個「从」簡化而成。"
     },
     {
       "id": "vietnam-le-tung-place",
