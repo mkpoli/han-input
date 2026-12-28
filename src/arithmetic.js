@@ -85,7 +85,7 @@ export function isArithmetic(text, notation) {
   if (!hasSign && !(allowed.includes('vietnamese') && text.search(SHORT_MARK) >= 0)) return false
   return chars.every(char => {
     const plain = WIDE.get(char) ?? char
-    return signs.has(plain) || /\s/u.test(char) || COMPONENT.test(char) || (allowed.includes('general') && '?[]()'.includes(char)) || (allowed.includes('korean') && (MARKER.has(char) || '(){}[]'.includes(char))) || (allowed.includes('vietnamese') && '(){}'.includes(char))
+    return signs.has(plain) || /\s/u.test(char) || COMPONENT.test(char) || (allowed.includes('general') && '?[]()'.includes(char)) || (allowed.includes('korean') && (MARKER.has(char) || '(){}[]'.includes(char))) || (allowed.includes('vietnamese') && '(){}（）｛｝'.includes(char))
   })
 }
 
@@ -123,7 +123,7 @@ function tokenize(text, notation) {
     if (notation === 'general' && (char === ')' || char === '）')) { tokens.push({ type: 'close' }); continue }
     if (notation === 'general' && plain === '?') { tokens.push({ type: 'operand', char: '?', unknown: true }); continue }
     if (COMPONENT.test(char)) { tokens.push({ type: 'operand', char }); continue }
-    if (SIGNS.has(plain)) { tokens.push({ type: 'foreign' }); continue }
+    if (SIGNS.has(plain) || MARKER.has(char)) { tokens.push({ type: 'foreign' }); continue }
     tokens.push({ type: 'operand', char })
   }
   return { tokens, marker, separator, text: body }

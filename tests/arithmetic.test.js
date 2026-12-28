@@ -60,6 +60,7 @@ describe('arithmetic composition', () => {
     expect(convertArithmetic('行\\市', 'vietnamese').parts).toEqual(['彳', '市', '亍'])
     expect(convertArithmetic('木林', 'vietnamese').problems[0]?.code).toBe('trailing')
     expect(convertArithmetic('米＋钱ＶＴ', 'vietnamese').ids).toBe('⿰米戋')
+    expect(isArithmetic('＊｛亻＋光｝', 'vietnamese')).toBe(true)
   })
 
   test('keeps the result parts and the deleted part apart', () => {
@@ -88,7 +89,7 @@ describe('arithmetic composition', () => {
   })
 
   test('reports a sign the notation does not have', () => {
-    for (const [text, notation] of /** @type {const} */ ([['行\\市', 'korean'], ['囗@大', 'korean'], ['米+钱vt', 'korean'], ['辶<月', 'general'], ['木*林', 'vietnamese'], ['請-言', 'vietnamese']])) {
+    for (const [text, notation] of /** @type {const} */ ([['行\\市', 'korean'], ['囗@大', 'korean'], ['米+钱vt', 'korean'], ['辶<月', 'general'], ['木*林', 'vietnamese'], ['請-言', 'vietnamese'], ['▼{日/央}', 'vietnamese'], ['日*▼', 'general']])) {
       expect(convertArithmetic(text, notation)).toMatchObject({ ids: '', parts: [], problems: [{ code: 'foreign-sign' }] })
     }
   })
