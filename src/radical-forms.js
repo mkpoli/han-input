@@ -2,7 +2,7 @@
 import { KANGXI_RADICALS } from './radicals.js'
 
 /**
- * @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: boolean, sources: string[], pairs: string[][], chars: string[] }} RadicalForm
+ * @typedef {{ char: string, drawings?: { glyph: string, d: string }[], simplified?: boolean, places: string[], sources: string[], pairs: string[][], chars: string[] }} RadicalForm
  * @typedef {{ radical: number, forms: RadicalForm[] }} RadicalFormRow
  */
 

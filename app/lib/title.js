@@ -23,6 +23,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   etymons: ['etymons.title', 'etymons.seo'],
   sawndip: ['sawndip.title', 'sawndip.seo'],
   baiwen: ['baiwen.title', 'baiwen.seo'],
+  nom: ['nom.title', 'nom.seo'],
   convert: ['convert.title', 'convert.seo'],
   composition: ['composition.title', 'composition.seo'],
   'bouyei-zhuang': ['bouyeiZhuang.title', 'bouyeiZhuang.seo'],

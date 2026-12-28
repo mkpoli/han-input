@@ -23,6 +23,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'etymons', label: 'nav.etymons' },
   { path: 'sawndip', label: 'nav.sawndip' },
   { path: 'baiwen', label: 'nav.baiwen' },
+  { path: 'nom', label: 'nav.nom' },
   { path: 'convert', label: 'nav.convert' },
   { path: 'composition', label: 'nav.composition' },
   { path: 'bouyei-zhuang', label: 'nav.bouyeiZhuang' },

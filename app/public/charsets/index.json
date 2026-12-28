@@ -553,7 +553,31 @@
       "url": "https://zi.tools/?secondary=character_set&set=G0",
       "dataUrl": "https://zi.tools/api/ma/ma/g0.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Level 1",
+          "zh": "一級漢字",
+          "ja": "一級漢字",
+          "ko": "一級漢字",
+          "hans": "一级汉字"
+        },
+        "match": "^(?:1[6-9]|[2-4]\\d|5[0-5])",
+        "count": 3755
+      },
+      {
+        "names": {
+          "en": "Level 2",
+          "zh": "二級漢字",
+          "ja": "二級漢字",
+          "ko": "二級漢字",
+          "hans": "二级汉字"
+        },
+        "match": "^(?:5[6-9]|[67]\\d|8[0-7])",
+        "count": 3008
+      }
+    ]
   },
   {
     "id": "g1",
@@ -1100,7 +1124,53 @@
       "url": "https://zi.tools/?secondary=character_set&set=G%E9%80%9A%E8%A7%84",
       "dataUrl": "https://zi.tools/api/ma/ma/g_tg.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Level 1",
+          "zh": "一級",
+          "ja": "一級",
+          "ko": "一級",
+          "hans": "一级"
+        },
+        "match": "^(?:[0-2]\\d{3}|3[0-4]\\d\\d|3500)$",
+        "count": 3500
+      },
+      {
+        "names": {
+          "en": "Level 2",
+          "zh": "二級",
+          "ja": "二級",
+          "ko": "二級",
+          "hans": "二级"
+        },
+        "match": "^(?:3(?!500)[5-9]\\d\\d|[45]\\d{3}|6[0-4]\\d\\d|6500)$",
+        "count": 3000
+      },
+      {
+        "names": {
+          "en": "Level 3",
+          "zh": "三級",
+          "ja": "三級",
+          "ko": "三級",
+          "hans": "三级"
+        },
+        "match": "^(?:6(?!500)[5-9]\\d\\d|[78]\\d{3})$",
+        "count": 1605
+      },
+      {
+        "names": {
+          "en": "Traditional and variant forms listed beside",
+          "zh": "對照的繁體字、異體字",
+          "ja": "對照的繁體字、異體字",
+          "ko": "對照的繁體字、異體字",
+          "hans": "对照的繁体字、异体字"
+        },
+        "match": "[A-Z]\\d*$",
+        "count": 3535
+      }
+    ]
   },
   {
     "id": "g_cy",
@@ -1121,7 +1191,31 @@
       "url": "https://zi.tools/?secondary=character_set&set=G%E5%B8%B8%E7%94%A8",
       "dataUrl": "https://zi.tools/api/ma/ma/g_cy.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Common",
+          "zh": "常用字",
+          "ja": "常用字",
+          "ko": "常用字",
+          "hans": "常用字"
+        },
+        "match": "^常",
+        "count": 2500
+      },
+      {
+        "names": {
+          "en": "Less common",
+          "zh": "次常用字",
+          "ja": "次常用字",
+          "ko": "次常用字",
+          "hans": "次常用字"
+        },
+        "match": "^次",
+        "count": 1000
+      }
+    ]
   },
   {
     "id": "g_1j",
@@ -1142,7 +1236,53 @@
       "url": "https://zi.tools/?secondary=character_set&set=G%E4%B8%80%E7%AE%80",
       "dataUrl": "https://zi.tools/api/ma/ma/g_1j.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Table 1",
+          "zh": "第一表",
+          "ja": "第一表",
+          "ko": "第一表",
+          "hans": "第一表"
+        },
+        "match": "^一",
+        "count": 350
+      },
+      {
+        "names": {
+          "en": "Table 2",
+          "zh": "第二表",
+          "ja": "第二表",
+          "ko": "第二表",
+          "hans": "第二表"
+        },
+        "match": "^二",
+        "count": 145
+      },
+      {
+        "names": {
+          "en": "Table 3",
+          "zh": "第三表",
+          "ja": "第三表",
+          "ko": "第三表",
+          "hans": "第三表"
+        },
+        "match": "^三",
+        "count": 1753
+      },
+      {
+        "names": {
+          "en": "Appendix",
+          "zh": "附錄",
+          "ja": "附錄",
+          "ko": "附錄",
+          "hans": "附录"
+        },
+        "match": "^附",
+        "count": 37
+      }
+    ]
   },
   {
     "id": "g_bujian",
@@ -1472,9 +1612,11 @@
     "unencoded": 0,
     "codes": "/charsets/h_cy.codes.tsv",
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=H%E5%B8%B8%E7%94%A8",
-      "dataUrl": "https://zi.tools/api/ma/ma/h_cy.json"
+      "name": "香港小學學習字詞表",
+      "url": "https://www.edbchinese.hk/lexlist_ch/",
+      "dataUrl": "https://zi.tools/api/ma/ma/h_cy.json",
+      "version": "2007",
+      "noteKey": "charset.note.h_cy"
     },
     "columns": 10
   },
@@ -2081,7 +2223,31 @@
       "url": "https://zi.tools/?secondary=character_set&set=J0",
       "dataUrl": "https://zi.tools/api/ma/ma/j0.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Level 1",
+          "zh": "第1水準",
+          "ja": "第1水準",
+          "ko": "第1水準",
+          "hans": "第1水准"
+        },
+        "match": "^(?:1[6-9]|[23]\\d|4[0-7])",
+        "count": 2965
+      },
+      {
+        "names": {
+          "en": "Level 2",
+          "zh": "第2水準",
+          "ja": "第2水準",
+          "ko": "第2水準",
+          "hans": "第2水准"
+        },
+        "match": "^(?:4[89]|[5-7]\\d|8[0-4])",
+        "count": 3390
+      }
+    ]
   },
   {
     "id": "j1",
@@ -2113,9 +2279,9 @@
       "zh": "7ビット及び8ビットの2バイト情報交換符號化拡張漢字集合（第3水準） 七位元及八位元之雙字節資訊交換符號化擴展漢字集（三級）",
       "hans": "7ビット及び8ビットの2バイト情报交换符号化拡张汉字集合（第3水准） 七位元及八位元之双字节资讯交换符号化扩展汉字集（三级）"
     },
-    "chars": 1258,
+    "chars": 1259,
     "total": 1259,
-    "encoded": 1258,
+    "encoded": 1259,
     "unencoded": 0,
     "codes": "/charsets/j3.codes.tsv",
     "source": {
@@ -2134,9 +2300,9 @@
       "zh": "7ビット及び8ビットの2バイト情報交換符號化拡張漢字集合（第4水準） 七位元及八位元之雙字節資訊交換符號化擴展漢字集（四級）",
       "hans": "7ビット及び8ビットの2バイト情报交换符号化拡张汉字集合（第4水准） 七位元及八位元之双字节资讯交换符号化扩展汉字集（四级）"
     },
-    "chars": 2432,
+    "chars": 2436,
     "total": 2436,
-    "encoded": 2432,
+    "encoded": 2436,
     "unencoded": 0,
     "codes": "/charsets/j4.codes.tsv",
     "source": {
@@ -2270,17 +2436,48 @@
       "zh": "人名用漢字",
       "hans": "人名用汉字"
     },
-    "chars": 858,
-    "total": 863,
-    "encoded": 858,
+    "chars": 864,
+    "total": 864,
+    "encoded": 864,
     "unencoded": 0,
     "codes": "/charsets/j_jm.codes.tsv",
     "source": {
-      "name": "字統網",
-      "url": "https://zi.tools/?secondary=character_set&set=J%E4%BA%BA%E5%90%8D",
-      "dataUrl": "https://zi.tools/api/ma/ma/j_jm.json"
+      "name": "戸籍法施行規則 別表第三",
+      "url": "https://www.moj.go.jp/content/001465737.pdf",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024/jp",
+      "version": "2026-06-26",
+      "noteKey": "charset.note.j_jm",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Table 1",
+          "zh": "一之表",
+          "ja": "一の表",
+          "ko": "一之表",
+          "hans": "一之表"
+        },
+        "match": "^一",
+        "count": 652
+      },
+      {
+        "names": {
+          "en": "Table 2",
+          "zh": "二之表",
+          "ja": "二の表",
+          "ko": "二之表",
+          "hans": "二之表"
+        },
+        "match": "^二",
+        "count": 212
+      }
+    ]
   },
   {
     "id": "k0",
@@ -2474,7 +2671,31 @@
       "url": "https://zi.tools/?secondary=character_set&set=K%E6%95%8E%E8%82%B2",
       "dataUrl": "https://zi.tools/api/ma/ma/k_gy.json"
     },
-    "columns": 10
+    "columns": 10,
+    "levels": [
+      {
+        "names": {
+          "en": "Middle school",
+          "zh": "初中用",
+          "ja": "中学校用",
+          "ko": "중학교용",
+          "hans": "初中用"
+        },
+        "match": "^0(?:[0-8]\\d\\d|900)$",
+        "count": 900
+      },
+      {
+        "names": {
+          "en": "High school",
+          "zh": "高中用",
+          "ja": "高等学校用",
+          "ko": "고등학교용",
+          "hans": "高中用"
+        },
+        "match": "^(?:09(?!00)\\d\\d|1\\d{3})$",
+        "count": 900
+      }
+    ]
   },
   {
     "id": "k_jm",
@@ -8903,5 +9124,978 @@
       "sha256": "8bb168bbf5afb5ed56b45a2510a12c56ae4a9f864c5995c76aba9b2ff891436c"
     },
     "columns": 16
+  },
+  {
+    "id": "j_gk",
+    "group": "J",
+    "label": "J学年",
+    "names": {
+      "en": "Kanji by school year",
+      "zh": "學年別漢字配當表",
+      "ja": "学年別漢字配当表",
+      "ko": "학년별 한자 배당표",
+      "hans": "学年别汉字配当表"
+    },
+    "chars": 1026,
+    "total": 1026,
+    "encoded": 1026,
+    "unencoded": 0,
+    "codes": "/charsets/j_gk.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "Year 1",
+          "zh": "小學1年",
+          "ja": "小学1年",
+          "ko": "초등 1학년",
+          "hans": "小学1年"
+        },
+        "match": "^1\\.",
+        "count": 80
+      },
+      {
+        "names": {
+          "en": "Year 2",
+          "zh": "小學2年",
+          "ja": "小学2年",
+          "ko": "초등 2학년",
+          "hans": "小学2年"
+        },
+        "match": "^2\\.",
+        "count": 160
+      },
+      {
+        "names": {
+          "en": "Year 3",
+          "zh": "小學3年",
+          "ja": "小学3年",
+          "ko": "초등 3학년",
+          "hans": "小学3年"
+        },
+        "match": "^3\\.",
+        "count": 200
+      },
+      {
+        "names": {
+          "en": "Year 4",
+          "zh": "小學4年",
+          "ja": "小学4年",
+          "ko": "초등 4학년",
+          "hans": "小学4年"
+        },
+        "match": "^4\\.",
+        "count": 202
+      },
+      {
+        "names": {
+          "en": "Year 5",
+          "zh": "小學5年",
+          "ja": "小学5年",
+          "ko": "초등 5학년",
+          "hans": "小学5年"
+        },
+        "match": "^5\\.",
+        "count": 193
+      },
+      {
+        "names": {
+          "en": "Year 6",
+          "zh": "小學6年",
+          "ja": "小学6年",
+          "ko": "초등 6학년",
+          "hans": "小学6年"
+        },
+        "match": "^6\\.",
+        "count": 191
+      }
+    ],
+    "source": {
+      "name": "文部科学省 2017",
+      "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1385768.htm",
+      "version": "2017",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%AD%A6%E5%B9%B4%E5%88%A5%E6%BC%A2%E5%AD%97%E9%85%8D%E5%BD%93%E8%A1%A8_%E5%B0%8F%E5%AD%A61%E5%B9%B4%E7%94%9F.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "j_ty",
+    "group": "J",
+    "label": "J当用",
+    "names": {
+      "en": "Tōyō kanji",
+      "zh": "當用漢字表",
+      "ja": "当用漢字表",
+      "ko": "당용한자표",
+      "hans": "当用汉字表"
+    },
+    "chars": 1983,
+    "total": 1983,
+    "encoded": 1983,
+    "unencoded": 0,
+    "codes": "/charsets/j_ty.codes.tsv",
+    "source": {
+      "name": "内閣告示第32号 1946",
+      "url": "https://www.aozora.gr.jp/kanji_table/touyoukanji_hyou/",
+      "version": "1946",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%BD%93%E7%94%A8%E6%BC%A2%E5%AD%97%E8%A1%A8.txt",
+      "noteKey": "charset.note.j_ty",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "j_tj",
+    "group": "J",
+    "label": "J当用字体",
+    "names": {
+      "en": "Tōyō kanji forms",
+      "zh": "當用漢字字體表",
+      "ja": "当用漢字字体表",
+      "ko": "당용한자 자체표",
+      "hans": "当用汉字字体表"
+    },
+    "chars": 1850,
+    "total": 1850,
+    "encoded": 1850,
+    "unencoded": 0,
+    "codes": "/charsets/j_tj.codes.tsv",
+    "source": {
+      "name": "内閣告示第1号 1949",
+      "url": "https://www.aozora.gr.jp/kanji_table/touyoukanji_jitaihyou/",
+      "version": "1949",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/jp/%E5%BD%93%E7%94%A8%E6%BC%A2%E5%AD%97%E5%AD%97%E4%BD%93%E8%A1%A8.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_ty",
+    "group": "G",
+    "label": "G通用",
+    "names": {
+      "en": "Characters in general use in modern Chinese",
+      "zh": "現代漢語通用字表(1988)",
+      "ja": "現代漢語通用字表(1988)",
+      "ko": "현대한어통용자표(1988)",
+      "hans": "现代汉语通用字表(1988)"
+    },
+    "chars": 7000,
+    "total": 7000,
+    "encoded": 7000,
+    "unencoded": 0,
+    "codes": "/charsets/g_ty.codes.tsv",
+    "source": {
+      "name": "國家語言文字工作委員會、新聞出版署 1988",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "1988",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%8E%B0%E4%BB%A3%E6%B1%89%E8%AF%AD%E9%80%9A%E7%94%A8%E5%AD%97%E8%A1%A8.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_dt",
+    "group": "G",
+    "label": "G独体",
+    "names": {
+      "en": "Common single-component characters (GF 0013-2009)",
+      "zh": "現代常用獨體字表(GF 0013-2009)",
+      "ja": "現代常用獨體字表(GF 0013-2009)",
+      "ko": "現代常用獨體字表(GF 0013-2009)",
+      "hans": "现代常用独体字表(GF 0013-2009)"
+    },
+    "chars": 256,
+    "total": 256,
+    "encoded": 256,
+    "unencoded": 0,
+    "codes": "/charsets/g_dt.codes.tsv",
+    "source": {
+      "name": "中華人民共和國教育部、國家語言文字工作委員會 2009",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2009",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%8E%B0%E4%BB%A3%E5%B8%B8%E7%94%A8%E7%8B%AC%E4%BD%93%E5%AD%97%E8%A1%A8.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_bs",
+    "group": "G",
+    "label": "G部首",
+    "names": {
+      "en": "Table of Han radicals, main forms (GF 0011-2009)",
+      "zh": "漢字部首表·主部首(GF 0011-2009)",
+      "ja": "漢字部首表·主部首(GF 0011-2009)",
+      "ko": "漢字部首表·主部首(GF 0011-2009)",
+      "hans": "汉字部首表·主部首(GF 0011-2009)"
+    },
+    "chars": 201,
+    "total": 201,
+    "encoded": 201,
+    "unencoded": 0,
+    "codes": "/charsets/g_bs.codes.tsv",
+    "source": {
+      "name": "中華人民共和國教育部、國家語言文字工作委員會 2009",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2009",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E8%A1%A8_1%E7%94%BB.txt",
+      "noteKey": "charset.note.g_bs",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_yy",
+    "group": "G",
+    "label": "G应用",
+    "names": {
+      "en": "Han Character Proficiency table (GF 2002-2016)",
+      "zh": "漢字應用水平字表(GF 2002-2016)",
+      "ja": "漢字應用水平字表(GF 2002-2016)",
+      "ko": "漢字應用水平字表(GF 2002-2016)",
+      "hans": "汉字应用水平字表(GF 2002-2016)"
+    },
+    "chars": 5500,
+    "total": 5500,
+    "encoded": 5500,
+    "unencoded": 0,
+    "codes": "/charsets/g_yy.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "List A",
+          "zh": "甲表",
+          "ja": "甲表",
+          "ko": "甲表",
+          "hans": "甲表"
+        },
+        "match": "^甲\\.",
+        "count": 4000
+      },
+      {
+        "names": {
+          "en": "List B",
+          "zh": "乙表",
+          "ja": "乙表",
+          "ko": "乙表",
+          "hans": "乙表"
+        },
+        "match": "^乙\\.",
+        "count": 500
+      },
+      {
+        "names": {
+          "en": "List C",
+          "zh": "丙表",
+          "ja": "丙表",
+          "ko": "丙表",
+          "hans": "丙表"
+        },
+        "match": "^丙\\.",
+        "count": 1000
+      }
+    ],
+    "source": {
+      "name": "中華人民共和國教育部、國家語言文字工作委員會 2016",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2016",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E6%B1%89%E5%AD%97%E5%BA%94%E7%94%A8%E6%B0%B4%E5%B9%B3%E5%AD%97%E8%A1%A8_%E7%94%B2%E8%A1%A8.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_gj",
+    "group": "G",
+    "label": "G国际中文",
+    "names": {
+      "en": "Chinese Proficiency Grading Standards, characters (GF 0025-2021)",
+      "zh": "國際中文教育中文水平等級標準漢字表(GF 0025-2021)",
+      "ja": "國際中文教育中文水平等級標準漢字表(GF 0025-2021)",
+      "ko": "國際中文教育中文水平等級標準漢字表(GF 0025-2021)",
+      "hans": "国际中文教育中文水平等级标准汉字表(GF 0025-2021)"
+    },
+    "chars": 3000,
+    "total": 3000,
+    "encoded": 3000,
+    "unencoded": 0,
+    "codes": "/charsets/g_gj.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "Level 1",
+          "zh": "一級",
+          "ja": "一級",
+          "ko": "一級",
+          "hans": "一级"
+        },
+        "match": "^1\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Level 2",
+          "zh": "二級",
+          "ja": "二級",
+          "ko": "二級",
+          "hans": "二级"
+        },
+        "match": "^2\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Level 3",
+          "zh": "三級",
+          "ja": "三級",
+          "ko": "三級",
+          "hans": "三级"
+        },
+        "match": "^3\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Level 4",
+          "zh": "四級",
+          "ja": "四級",
+          "ko": "四級",
+          "hans": "四级"
+        },
+        "match": "^4\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Level 5",
+          "zh": "五級",
+          "ja": "五級",
+          "ko": "五級",
+          "hans": "五级"
+        },
+        "match": "^5\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Level 6",
+          "zh": "六級",
+          "ja": "六級",
+          "ko": "六級",
+          "hans": "六级"
+        },
+        "match": "^6\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Levels 7–9",
+          "zh": "七至九級",
+          "ja": "七～九級",
+          "ko": "7~9급",
+          "hans": "七至九级"
+        },
+        "match": "^7-9\\.",
+        "count": 1200
+      }
+    ],
+    "source": {
+      "name": "中華人民共和國教育部、國家語言文字工作委員會 2021",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2021",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E5%9B%BD%E9%99%85%E4%B8%AD%E6%96%87%E6%95%99%E8%82%B2%E4%B8%AD%E6%96%87%E6%B0%B4%E5%B9%B3%E7%AD%89%E7%BA%A7%E6%A0%87%E5%87%86%E6%B1%89%E5%AD%97%E8%A1%A8_%E4%B8%80%E7%BA%A7.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_sx",
+    "group": "G",
+    "label": "G手写",
+    "names": {
+      "en": "Chinese Proficiency Grading Standards, handwriting (GF 0025-2021)",
+      "zh": "國際中文教育中文水平等級標準手寫漢字表(GF 0025-2021)",
+      "ja": "國際中文教育中文水平等級標準手寫漢字表(GF 0025-2021)",
+      "ko": "國際中文教育中文水平等級標準手寫漢字表(GF 0025-2021)",
+      "hans": "国际中文教育中文水平等级标准手写汉字表(GF 0025-2021)"
+    },
+    "chars": 1200,
+    "total": 1200,
+    "encoded": 1200,
+    "unencoded": 0,
+    "codes": "/charsets/g_sx.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "Elementary",
+          "zh": "初級",
+          "ja": "初級",
+          "ko": "初級",
+          "hans": "初级"
+        },
+        "match": "^初\\.",
+        "count": 300
+      },
+      {
+        "names": {
+          "en": "Intermediate",
+          "zh": "中級",
+          "ja": "中級",
+          "ko": "中級",
+          "hans": "中级"
+        },
+        "match": "^中\\.",
+        "count": 400
+      },
+      {
+        "names": {
+          "en": "Advanced",
+          "zh": "高級",
+          "ja": "高級",
+          "ko": "高級",
+          "hans": "高级"
+        },
+        "match": "^高\\.",
+        "count": 500
+      }
+    ],
+    "source": {
+      "name": "中華人民共和國教育部、國家語言文字工作委員會 2021",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2021",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E5%9B%BD%E9%99%85%E4%B8%AD%E6%96%87%E6%95%99%E8%82%B2%E4%B8%AD%E6%96%87%E6%B0%B4%E5%B9%B3%E7%AD%89%E7%BA%A7%E6%A0%87%E5%87%86%E6%89%8B%E5%86%99%E6%B1%89%E5%AD%97%E8%A1%A8_%E5%88%9D%E7%BA%A7.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_yj",
+    "group": "G",
+    "label": "G义教",
+    "names": {
+      "en": "Common characters for compulsory education (2022)",
+      "zh": "義務教育語文課程常用字表(2022)",
+      "ja": "義務教育語文課程常用字表(2022)",
+      "ko": "義務教育語文課程常用字表(2022)",
+      "hans": "义务教育语文课程常用字表(2022)"
+    },
+    "chars": 3500,
+    "total": 3500,
+    "encoded": 3500,
+    "unencoded": 0,
+    "codes": "/charsets/g_yj.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "List 1",
+          "zh": "字表一",
+          "ja": "字表一",
+          "ko": "字表一",
+          "hans": "字表一"
+        },
+        "match": "^一\\.",
+        "count": 2500
+      },
+      {
+        "names": {
+          "en": "List 2",
+          "zh": "字表二",
+          "ja": "字表二",
+          "ko": "字表二",
+          "hans": "字表二"
+        },
+        "match": "^二\\.",
+        "count": 1000
+      }
+    ],
+    "source": {
+      "name": "中華人民共和國教育部 2022",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2022",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E8%AF%AD%E6%96%87%E8%AF%BE%E7%A8%8B%E5%B8%B8%E7%94%A8%E5%AD%97%E8%A1%A8_%E5%AD%97%E8%A1%A8%E4%B8%80.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_jb",
+    "group": "G",
+    "label": "G基本字",
+    "names": {
+      "en": "Basic characters for teaching reading and writing (2022)",
+      "zh": "識字、寫字教學基本字表(2022)",
+      "ja": "識字、寫字教學基本字表(2022)",
+      "ko": "識字、寫字教學基本字表(2022)",
+      "hans": "识字、写字教学基本字表(2022)"
+    },
+    "chars": 300,
+    "total": 300,
+    "encoded": 300,
+    "unencoded": 0,
+    "codes": "/charsets/g_jb.codes.tsv",
+    "source": {
+      "name": "中華人民共和國教育部 2022",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2022",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E8%AF%86%E5%AD%97%E5%86%99%E5%AD%97%E6%95%99%E5%AD%A6%E5%9F%BA%E6%9C%AC%E5%AD%97%E8%A1%A8.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "g_yt",
+    "group": "G",
+    "label": "G异体",
+    "names": {
+      "en": "First list of processed variant characters (1955)",
+      "zh": "第一批異體字整理表(1955)",
+      "ja": "第一批異體字整理表(1955)",
+      "ko": "第一批異體字整理表(1955)",
+      "hans": "第一批异体字整理表(1955)"
+    },
+    "chars": 1858,
+    "total": 1862,
+    "encoded": 1858,
+    "unencoded": 0,
+    "codes": "/charsets/g_yt.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "Kept",
+          "zh": "選用字",
+          "ja": "選用字",
+          "ko": "選用字",
+          "hans": "选用字"
+        },
+        "match": "^\\d+$",
+        "count": 809
+      },
+      {
+        "names": {
+          "en": "Retired",
+          "zh": "停用字",
+          "ja": "停用字",
+          "ko": "폐지자",
+          "hans": "停用字"
+        },
+        "match": "X$",
+        "count": 1049
+      }
+    ],
+    "source": {
+      "name": "中華人民共和國文化部、中國文字改革委員會 1955",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "1955",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cn/%E7%AC%AC%E4%B8%80%E6%89%B9%E5%BC%82%E4%BD%93%E5%AD%97%E6%95%B4%E7%90%86%E8%A1%A8.txt",
+      "noteKey": "charset.note.g_yt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "t_xz",
+    "group": "T",
+    "label": "T新增",
+    "names": {
+      "en": "Added standard characters (MOE Dictionary of Variants, N codes)",
+      "zh": "新增正字(異體字字典 N 字號)",
+      "ja": "新增正字(異體字字典 N 字號)",
+      "ko": "新增正字(異體字字典 N 字號)",
+      "hans": "新增正字(异体字字典 N 字号)"
+    },
+    "chars": 408,
+    "total": 409,
+    "encoded": 408,
+    "unencoded": 0,
+    "codes": "/charsets/t_xz.codes.tsv",
+    "source": {
+      "name": "中華民國教育部 2000",
+      "url": "https://dict.variants.moe.edu.tw/appendix.jsp?ID=1",
+      "version": "2000",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/tw/%E6%96%B0%E5%A2%9E%E6%AD%A3%E5%AD%97.txt",
+      "noteKey": "charset.note.t_xz",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "k_im",
+    "group": "K",
+    "label": "K人名全表",
+    "names": {
+      "en": "Hanja for personal names, full current list",
+      "zh": "人名用漢字(現行全表)",
+      "ja": "人名用漢字(現行全表)",
+      "ko": "인명용 한자(현행 전체)",
+      "hans": "人名用汉字(现行全表)"
+    },
+    "chars": 9090,
+    "total": 9090,
+    "encoded": 9090,
+    "unencoded": 0,
+    "codes": "/charsets/k_im.codes.tsv",
+    "source": {
+      "name": "대법원 大法院 2026",
+      "url": "https://efamily.scourt.go.kr/",
+      "version": "2026",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/kr/%E4%BA%BA%E5%90%8D%E7%94%A8%E6%BC%A2%E5%AD%97.txt",
+      "noteKey": "charset.note.k_im",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "s_hl",
+    "group": "SG",
+    "label": "SG小学",
+    "names": {
+      "en": "Primary school Chinese characters, Huanle Huoban (2015)",
+      "zh": "歡樂伙伴小學華文生字表(2015)",
+      "ja": "歡樂伙伴小學華文生字表(2015)",
+      "ko": "歡樂伙伴小學華文生字表(2015)",
+      "hans": "欢乐伙伴小学华文生字表(2015)"
+    },
+    "chars": 1655,
+    "total": 1655,
+    "encoded": 1655,
+    "unencoded": 0,
+    "codes": "/charsets/s_hl.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "P1A",
+          "zh": "一上",
+          "ja": "一上",
+          "ko": "1학년 상",
+          "hans": "一上"
+        },
+        "match": "^一上\\.",
+        "count": 153
+      },
+      {
+        "names": {
+          "en": "P1B",
+          "zh": "一下",
+          "ja": "一下",
+          "ko": "1학년 하",
+          "hans": "一下"
+        },
+        "match": "^一下\\.",
+        "count": 153
+      },
+      {
+        "names": {
+          "en": "P2A",
+          "zh": "二上",
+          "ja": "二上",
+          "ko": "2학년 상",
+          "hans": "二上"
+        },
+        "match": "^二上\\.",
+        "count": 171
+      },
+      {
+        "names": {
+          "en": "P2B",
+          "zh": "二下",
+          "ja": "二下",
+          "ko": "2학년 하",
+          "hans": "二下"
+        },
+        "match": "^二下\\.",
+        "count": 153
+      },
+      {
+        "names": {
+          "en": "P3A",
+          "zh": "三上",
+          "ja": "三上",
+          "ko": "3학년 상",
+          "hans": "三上"
+        },
+        "match": "^三上\\.",
+        "count": 155
+      },
+      {
+        "names": {
+          "en": "P3B",
+          "zh": "三下",
+          "ja": "三下",
+          "ko": "3학년 하",
+          "hans": "三下"
+        },
+        "match": "^三下\\.",
+        "count": 127
+      },
+      {
+        "names": {
+          "en": "P4A",
+          "zh": "四上",
+          "ja": "四上",
+          "ko": "4학년 상",
+          "hans": "四上"
+        },
+        "match": "^四上\\.",
+        "count": 175
+      },
+      {
+        "names": {
+          "en": "P4B",
+          "zh": "四下",
+          "ja": "四下",
+          "ko": "4학년 하",
+          "hans": "四下"
+        },
+        "match": "^四下\\.",
+        "count": 132
+      },
+      {
+        "names": {
+          "en": "P5A",
+          "zh": "五上",
+          "ja": "五上",
+          "ko": "5학년 상",
+          "hans": "五上"
+        },
+        "match": "^五上\\.",
+        "count": 141
+      },
+      {
+        "names": {
+          "en": "P5B",
+          "zh": "五下",
+          "ja": "五下",
+          "ko": "5학년 하",
+          "hans": "五下"
+        },
+        "match": "^五下\\.",
+        "count": 126
+      },
+      {
+        "names": {
+          "en": "P6A",
+          "zh": "六上",
+          "ja": "六上",
+          "ko": "6학년 상",
+          "hans": "六上"
+        },
+        "match": "^六上\\.",
+        "count": 102
+      },
+      {
+        "names": {
+          "en": "P6B",
+          "zh": "六下",
+          "ja": "六下",
+          "ko": "6학년 하",
+          "hans": "六下"
+        },
+        "match": "^六下\\.",
+        "count": 67
+      }
+    ],
+    "source": {
+      "name": "Ministry of Education, Singapore 2015",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2015",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/sg/%E6%AC%A2%E4%B9%90%E4%BC%99%E4%BC%B4%E5%B0%8F%E5%AD%A6%E5%8D%8E%E6%96%87%E7%94%9F%E5%AD%97%E8%A1%A8_%E4%B8%80%E4%B8%8A.txt",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "cjk_808",
+    "group": "CJK",
+    "label": "中日韓共用",
+    "names": {
+      "en": "The 808 common Chinese characters of China, Japan and Korea",
+      "zh": "中日韓共用常見八百漢字表",
+      "ja": "日中韓共同常用八百漢字表",
+      "ko": "한중일 공용 한자 808자",
+      "hans": "中日韩共用常见八百汉字表"
+    },
+    "chars": 1137,
+    "total": 1137,
+    "encoded": 1137,
+    "unencoded": 0,
+    "codes": "/charsets/cjk_808.codes.tsv",
+    "source": {
+      "name": "中日韓三國合作秘書處 2014",
+      "url": "https://cn.tcs-asia.org/data/etcData/PUB_1570754349.pdf",
+      "version": "2014",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cjk/%E4%B8%AD%E6%97%A5%E9%9F%A9%E5%85%B1%E7%94%A8%E5%B8%B8%E8%A7%81%E5%85%AB%E7%99%BE%E6%B1%89%E5%AD%97%E8%A1%A8.txt",
+      "noteKey": "charset.note.cjk_808",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
+  },
+  {
+    "id": "cjk_common",
+    "group": "CJK",
+    "label": "五地域共通",
+    "names": {
+      "en": "Characters shared by the common tables of five regions",
+      "zh": "日中韓臺港共通字表",
+      "ja": "日中韓台香共通字表",
+      "ko": "한중일·대만·홍콩 공통자표",
+      "hans": "日中韩台港共通字表"
+    },
+    "chars": 6387,
+    "total": 6387,
+    "encoded": 6387,
+    "unencoded": 0,
+    "codes": "/charsets/cjk_common.codes.tsv",
+    "levels": [
+      {
+        "names": {
+          "en": "5 regions",
+          "zh": "5個地區",
+          "ja": "5地域",
+          "ko": "5개 지역",
+          "hans": "5个地区"
+        },
+        "match": "^5\\.",
+        "count": 976
+      },
+      {
+        "names": {
+          "en": "4 regions",
+          "zh": "4個地區",
+          "ja": "4地域",
+          "ko": "4개 지역",
+          "hans": "4个地区"
+        },
+        "match": "^4\\.",
+        "count": 754
+      },
+      {
+        "names": {
+          "en": "3 regions",
+          "zh": "3個地區",
+          "ja": "3地域",
+          "ko": "3개 지역",
+          "hans": "3个地区"
+        },
+        "match": "^3\\.",
+        "count": 1324
+      },
+      {
+        "names": {
+          "en": "2 regions",
+          "zh": "2個地區",
+          "ja": "2地域",
+          "ko": "2개 지역",
+          "hans": "2个地区"
+        },
+        "match": "^2\\.",
+        "count": 1805
+      },
+      {
+        "names": {
+          "en": "1 region",
+          "zh": "1個地區",
+          "ja": "1地域",
+          "ko": "1개 지역",
+          "hans": "1个地区"
+        },
+        "match": "^1\\.",
+        "count": 1528
+      }
+    ],
+    "source": {
+      "name": "marmooo 2026",
+      "url": "https://github.com/marmooo/kanji-tables",
+      "version": "2026",
+      "dataUrl": "https://github.com/marmooo/kanji-tables/blob/e1023632c0ee2728f1041878d18f612748efe024/cjk/%E6%97%A5%E4%B8%AD%E9%9F%93%E5%8F%B0%E9%A6%99%E5%85%B1%E9%80%9A%E5%AD%97%E8%A1%A8_5%E5%9C%B0%E5%9F%9F%E5%85%B1%E9%80%9A.txt",
+      "noteKey": "charset.note.cjk_common",
+      "compiler": {
+        "name": "marmooo/kanji-tables",
+        "url": "https://github.com/marmooo/kanji-tables/tree/e1023632c0ee2728f1041878d18f612748efe024",
+        "version": "e1023632"
+      }
+    },
+    "recordsNote": false,
+    "columns": 10
   }
 ]

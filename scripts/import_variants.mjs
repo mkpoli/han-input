@@ -73,15 +73,18 @@ export function readCompat(body) {
   return map
 }
 
+/** Two characters a table gives as one, where no other source does.
+ * @typedef {{ chars: [string, string], relation: string, source: string }} CuratedPair */
+
 /** Groups outside IWDS, with the sources that state them. @param {string} path */
 export function readCurated(path) {
-  /** @type {{ sources?: Record<string, string>[], groups?: { id: string, components: string[], note?: string, sources?: string[] }[] }} */
+  /** @type {{ sources?: Record<string, string>[], groups?: { id: string, components: string[], note?: string, sources?: string[] }[], pairs?: CuratedPair[] }} */
   const doc = JSON.parse(readFileSync(path, 'utf8'))
-  return { sources: doc.sources ?? [], groups: (doc.groups ?? []).map(group => ({ ...group, curated: true })) }
+  return { sources: doc.sources ?? [], pairs: doc.pairs ?? [], groups: (doc.groups ?? []).map(group => ({ ...group, curated: true })) }
 }
 
-/** @param {{ id: string, components: string[], pairs?: [string, string][], curated?: boolean }[]} groups @param {Map<string, string>} compat */
-export function variantIndex(groups, compat) {
+/** @param {{ id: string, components: string[], pairs?: [string, string][], curated?: boolean }[]} groups @param {Map<string, string>} compat @param {CuratedPair[]} [pairs] */
+export function variantIndex(groups, compat, pairs = []) {
   /** @type {Record<string, { component: string, group: string }[]>} */
   const component = {}
   /** @type {Record<string, { char: string, relation: string, source: string, group?: string }[]>} */
@@ -111,6 +114,10 @@ export function variantIndex(groups, compat) {
       add(b, { char: a, relation: 'variant', source: 'iwds', group: group.id })
     }
   }
+  for (const { chars: [a, b], relation, source } of pairs) {
+    add(a, { char: b, relation, source })
+    add(b, { char: a, relation, source })
+  }
   for (const [compatChar, unified] of compat) {
     if (unified === compatChar) continue
     add(compatChar, { char: unified, relation: 'compatibility', source: 'unicode' })
@@ -126,7 +133,7 @@ async function main() {
   const ucd = readFileSync(ucdPath, 'utf8')
   const curated = readCurated(join(import.meta.dirname, '..', 'data', 'variant-groups.json'))
   const groups = [...readIwds(xml), ...curated.groups]
-  const { component, character, fuzzy } = variantIndex(groups, readCompat(ucd))
+  const { component, character, fuzzy } = variantIndex(groups, readCompat(ucd), curated.pairs)
   const data = {
     sources: [
       { ...IWDS, sha256: sha256(xmlPath) },

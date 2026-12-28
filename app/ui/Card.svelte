@@ -27,6 +27,7 @@
   import { codePoints, isPuaChar, loadPua, loadPuaCodes, readingsOf as puaReadingsOf } from '../../src/pua.js'
   import PuaReadings from './PuaReadings.svelte'
   import { HUES } from '../lib/dialects.js'
+  import CharTables from './CharTables.svelte'
   import CardVariation from './CardVariation.svelte'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
@@ -378,6 +379,8 @@
         </dl>
       </section>
     {/if}
+
+    <CharTables {char} />
 
     {#if variants.length || idsVariants.length}
       <section class="family">

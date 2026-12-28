@@ -233,6 +233,50 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
+## Nôm spellings by dictionary
+
+[/nom](https://han.mkpo.li/nom) shows how dated dictionaries write a Vietnamese word in Chữ Nôm, oldest book first. The table is [`data/nom-words.json`](../data/nom-words.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-26; [#497](https://github.com/mkpoli/han-input/issues/497)).
+
+| Book | Date | Page number given | Text consulted |
+| --- | --- | --- | --- |
+| 指南玉音解義, HM.2225 | 1761, 「皇朝景興二十二年次辛巳孟春穀日」 at the end of the preface; title page 「明鑑板」 | image of the scan | [archive.org](https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia), public domain mark; the page links to the same images at [Việt Điển 858](https://viet-dien.com/read/858/1) |
+| 日用常談 | 1851, 「嗣德四年春月新鐫」, 「同文齋藏板」; copy R.1726. The preface has the earlier date 「嗣德元年孟冬月吉日新刊」 (1848) | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
+| 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895 (vol. 1) and 1896 (vol. 2), Saigon, Imprimerie Rey, Curiol & Cie | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
+| 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」, 「文江多牛文山堂藏板」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
+
+**What is entered.** A word enters when its character was seen on the page image in 日用常談, 大南國音字彙 and 大南國語, and in the first and the last of them by at least one separate reading as well. 指南玉音解義 is added to a word on the same terms, and its place stays empty until then. Except for 大南國音字彙 the books print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
+
+**What the words mean.** The short meaning under a word comes from Wiktionary (CC BY-SA 4.0): in English from the Vietnamese entries of the English edition (read 2026-12-27); in Japanese, Chinese and Korean from the English edition's translation tables that list the Vietnamese word (wiktextract dump of 2026-11-04). For *chống*, *con* and *của* the Chinese is from the Chinese edition (dump of 2026-12-01). A language without a match shows the English: *chống* and *nằm* in Korean, *của* in Japanese and Korean, *đứa* in all but English. No edition explains *khản*. The quotation is the first sentence of the entry in 大南國音字彙, typed from the page image in its own spelling and compared with the Wikisource text (dump of 2026-12-02); where the two differ, the print decides. In *tiếng*, *dộng* is damaged and could be *động*. The entry *xây* opens with the sense "turn", so its line for *xây tường*, "build a wall", is quoted instead (p. 572).
+
+**Editions.** Each column is one edition, read in one copy, and says nothing about other printings of the same book (raised by NGWU YOH, Glyph Atlas chat, `#zh`, 2026-12-27). The imprints are read from the scans. The page names another edition as not read where a source describes it; so far that is AB.372 of 指南玉音解義.
+
+**The oldest book.** The copy HM.2225 prints the year 1761 in its preface. Other printed copies have only 「年次辛巳孟春榖日」 (AB.372 of the Hán Nôm Institute, and those of Nguyễn Tài Cẩn and Ngô Đức Thọ). They are not read here. [Ngô Đức Thọ 2005](https://tapchithoidai.diendan.org/ThoiDai5/200505_NgoDucTho.pdf) dates that printing to 1401; earlier studies put it later. Its characters are read from the image alone, because the transcription at Việt Điển often has a later character than the block. In the headword 長□ for *dài*, the second character (木 beside 竹 above 匚) is not identified. For *người* the block seems to have 㝵, which no separate reading has confirmed, so that place is empty.
+
+**Shape and character.** The page shows the encoded character. A character without a code has its parts in `ids` and is drawn from them; no word uses this yet. *Vợ* is left out: 大南國音字彙 (vol. 2, p. 556) prints 女 beside 艹 over 勹 with a box whose inside is unclear. 渚 reads ⿰女䓒 (Glyph Atlas chat, `#zh`, 2026-12-27); separate readings of the image disagree. The prints arrange the parts of two of them differently: 𠫾 *đi* has 去 above 多, and 𩄲 *mây* has 辶 around 雨 and 米. 大南國音字彙 has another character than 日用常談 and 大南國語 for eight words:
+
+| Word | 1851 and 1899 | 1895–1896 |
+| --- | --- | --- |
+| *cày* | 𦓿 | 掑 |
+| *con* | 𡥵 | 昆 |
+| *đêm* | 𣈘 | 店 |
+| *đứa* | 𠀲 | 丁 |
+| *khản* | 𠸦 | 看 |
+| *người* | 𠊛 | 𠊚 |
+| *sân* | 𡑝 | 𱘔 |
+| *trong* | 𥪝 | 冲 |
+
+*Giữa* is 𡧲 in 日用常談 and 𡨌 in the two later books. The Nôm Foundation's edition also has 𡧲.
+
+**A second reading of 日用常談.** The [Nôm Foundation's edition](https://nomfoundation.org/nom-tools/Nhat-dung-thuong-dam-Dictionary/Table-of-contents?uiLang=vn) transcribes the same copy, R.1726 (Lê Văn Cường; checked 2026-12-27), so it checks the reading and is no second witness.
+Of the 47 words, 44 were found there and 42 have the same character.
+For *trắng* it has a private-use code where the print has 𤽸 (⿱白壯).
+For *sáu* it gives 𬙞 *bảy* "seven" under 南斗; the print has 𦒹 "six" there and another character under 北斗.
+*Chống*, *gậy* (拄杖) and *rắn* (蛇珠) were not found.
+
+**Other dictionaries.** Modern lookups on nomfoundation.org are linked below the table and not copied.
+竹内与之助 1988 names Génibrel 1898 and 大南國音字彙 among its sources, so it is no independent witness beside them.
+Nguyễn Trãi Quốc Âm Từ Điển has words of the 15th century in characters from a print of 1868; its spellings date from 1868.
+
 ## Names of peoples
 
 `data/peoples.json` holds the written names of peoples shown on `/peoples`, in the groups of the table 民族稱呼 by
@@ -291,6 +335,8 @@ neither makes the glyphs identical in every font.
 ## Radical shapes
 
 `scripts/build_radical_forms.mjs` writes `data/radical-forms.json` from two lists. CJKVI's `radical-variants.txt` names variants of the radicals; the strokes and separate characters it also files under a radical, such as 甲 under 田, are left out. Unihan’s `kSimplifiedVariant` adds the simplified label where CJKVI has none. The UCV list (IRG N2978) groups shapes of components in general, look-alikes included, so its shapes are picked one by one in the script. Shapes that are characters with a reading of their own in Unihan, such as 𡕒 (kuà) under 夂, are left out by a fixed list in the script; a few remain as examples, such as 𦘒 under 聿. Shapes of 羽, 艹 and 辶 that share a code point are drawn side by side from GlyphWiki's outlines of the UCV entries.
+
+Where a shape stands is counted in the `ids-input` corpus: the places it takes under the first operator, among the characters filed under its radical in Unihan. Under that operator, the middle, the inside of an enclosure, and overlapping, mirrored or turned parts name no place, but count in the total. The most usual place comes first. A place is listed with five characters and 3% of the total, or with a quarter of it; below ten characters in all, it needs three of them and three quarters. A shape without such a place takes the one CJKVI records, if any.
 
 A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` corpus that differ in the radical alone, no description in common, both characters under that radical in Unihan, and a source in `han-variants` that records them as variants. Single examples only contain the shape. Pairs stand before single examples, since they show the change itself. Up to four examples are chosen: common pairs, common single characters, then rare pairs and rare single characters, by Unihan’s `kGradeLevel`, the first level of 通用規範漢字表 and 常用漢字.
 
