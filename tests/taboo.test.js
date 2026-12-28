@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import {
   TABOO_CATEGORIES,
   TABOO_DYNASTIES,
+  TABOO_DYNASTY_GROUPS,
   TABOO_KINDS,
   allTabooForms,
   applyTabooRevision,
@@ -160,7 +161,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {
-    const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || f === '𢚓').map(f => drawnFormIds(e, f)))
+    const unified = DATA.entries.flatMap(e => allTabooForms(e).filter(f => [...f][0] === e.char || hasIvdForm({ tabooForm: f }) || f === '𢚓').map(f => drawnFormIds(e, f)))
     expect(unified).not.toContain('')
     const unencoded = DATA.entries.map(unencodedIds).filter(Boolean)
     expect(Object.keys(glyphPaths).sort()).toEqual([...new Set([...unified, ...unencoded])].sort())
@@ -249,10 +250,20 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const char of '氣珍嘉軻') expect(zhang.some(e => e.char === char)).toBe(false)
   })
 
-  test('the five names 說文解字 leaves unexplained are Eastern Han rows with the same mark', () => {
-    const rows = DATA.entries.filter(e => e.dynasty === 'eastern-han' && e.alsoKinds?.includes('blank'))
+  test('the five names 說文解字 leaves unexplained have a row of their own beside the replaced character', () => {
+    const han = sortTabooEntries(DATA.entries.filter(e => e.dynasty === 'eastern-han'))
+    const rows = han.filter(e => e.kind === 'blank')
     expect(rows.map(e => e.char).join('')).toBe('秀莊炟肇祜')
-    for (const e of rows) expect(e.citation).toContain('只書「上諱」')
+    for (const e of rows) {
+      expect(e.citation).toContain('只書「上諱」')
+      const replaced = han[han.indexOf(e) - 1]
+      expect([replaced.char, replaced.kind]).toEqual([e.char, 'substitution'])
+      expect(replaced.citation).not.toContain('上諱')
+    }
+  })
+
+  test('no row gives both a replaced character and an empty place', () => {
+    for (const e of DATA.entries) expect(entryKinds(e).includes('blank') && entryKinds(e).includes('substitution')).toBe(false)
   })
 
   test('only links to page images are labelled as scans', () => {
@@ -374,6 +385,11 @@ describe('taboo-character reference dataset and helpers', () => {
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
     expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
+    // One sequence is shown one way: with its registered number and as a drawing, since fonts may ignore the selector.
+    for (const e of ivdEntries) {
+      expect(e.ivd).toMatch(/^(Moji_Joho MJ\d{6}|CAAPH J\d{4})$/)
+      expect(drawnFormIds(e, e.tabooForm)).toBe(e.ids)
+    }
     expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
     expect(hasIvdForm({ tabooForm: '' })).toBe(false)
     const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
@@ -428,6 +444,38 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(TABOO_DYNASTIES.indexOf('vietnam-new-nguyen')).toBe(TABOO_DYNASTIES.indexOf('vietnam-nguyen') - 1)
   })
 
+  test('opens the table with Qin, its shunned look-alike of 皇 after the names', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qin')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('楚荊 正端 辠罪')
+  })
+
+  test('offers every period in the menu, in the order of the table', () => {
+    expect(TABOO_DYNASTY_GROUPS.flatMap(group => [...group.dynasties])).toEqual([...TABOO_DYNASTIES])
+  })
+
+  test('lists the Western Han names in order of succession, private names last', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'western-han')
+    expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗詢奭禁驁欣衎長談')
+  })
+
+  test('lists the Xin taboos between the two Han periods', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'xin')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('曼延 莽均 奔賁 新心')
+    expect(TABOO_DYNASTIES.slice(1, 4)).toEqual(['western-han', 'xin', 'eastern-han'])
+  })
+
+  test('lists the taboos of the Three Kingdoms by state and ruler, between Han and Jin', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'three-kingdoms')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('操捉 懆慘 叡諱 芳華 敬度 鍾蔣 堅牢 策計 策筞 權柄 禾嘉 休海 宗仁')
+    expect(TABOO_DYNASTIES.slice(3, 6)).toEqual(['eastern-han', 'three-kingdoms', 'jin'])
+  })
+
+  test('lists the taboos of the Sixteen Kingdoms by state and ruler, between Jin and Liu Song', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'sixteen-kingdoms')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('勒轡 虎龍 垂端 萇藏 長常 興昌 胡麻')
+    expect(TABOO_DYNASTIES.slice(5, 8)).toEqual(['jin', 'sixteen-kingdoms', 'liu-song'])
+  })
+
   test('lists the taboos of the Tokugawa shoguns in order, inside Japan', () => {
     const rows = sortTabooEntries(filterTabooEntries(DATA.entries, { dynasty: 'japan-tokugawa' }))
     expect(rows.map(e => `${e.char}${e.tabooForm} ${e.ruler}`)).toEqual([
@@ -444,7 +492,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘', '旦'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+20009' }).map(e => e.id)).toEqual(['sage-qiu-omit'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
@@ -529,7 +577,7 @@ describe('taboo-character reference dataset and helpers', () => {
     // Finds IRG N3010R #19 and Moji_Joho IVD sequences by selector hex, IVD collection ID, and shared peer
     expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'CAAPH' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
-    expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-221b0-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-both', 'qing-xuan-221b0-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2494E' }).map(e => e.id)).toEqual(['qing-yan'])
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.evidence).toBe('inferred')
     expect(DATA.entries.find(e => e.id === 'song-lang-moe')?.char).toBe('朖')

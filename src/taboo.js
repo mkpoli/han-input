@@ -1,7 +1,7 @@
 // Pure helpers for the historical taboo-character (避諱字) reference table.
 
 /**
- * @typedef {'eastern-han' | 'jin' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
+ * @typedef {'qin' | 'western-han' | 'xin' | 'eastern-han' | 'three-kingdoms' | 'jin' | 'sixteen-kingdoms' | 'liu-song' | 'tang' | 'five-dynasties' | 'song' | 'liao' | 'jurchen-jin' | 'ming' | 'qing' | 'taiping' | 'regimes' | 'sage' | 'goryeo' | 'joseon' | 'vietnam-tran' | 'vietnam-le' | 'vietnam-le-trinh' | 'vietnam-mac' | 'vietnam-nguyen' | 'vietnam-new-nguyen' | 'japan' | 'japan-tokugawa' | 'ryukyu-sho2'} TabooDynasty
  * @typedef {'naming' | 'avoidance'} TabooCategory
  * @typedef {'stroke-omission' | 'component-omission' | 'component-substitution' | 'substitution' | 'decomposition' | 'blank'} TabooKind
  * @typedef {'primary' | 'secondary' | 'inferred' | 'pending'} TabooEvidenceTier
@@ -103,7 +103,7 @@ export const TABOO_EVIDENCE_TIERS = /** @type {const} */ (['primary', 'secondary
 export const TABOO_SCRIPTS = /** @type {const} */ (['kaishu', 'lishu', 'zhuanshu'])
 
 export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
-  { id: 'china', dynasties: ['eastern-han', 'jin', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
+  { id: 'china', dynasties: ['qin', 'western-han', 'xin', 'eastern-han', 'three-kingdoms', 'jin', 'sixteen-kingdoms', 'liu-song', 'tang', 'five-dynasties', 'song', 'liao', 'jurchen-jin', 'ming', 'qing', 'taiping', 'regimes'] },
   { id: 'sage', dynasties: ['sage'] },
   { id: 'korea', dynasties: ['goryeo', 'joseon'] },
   { id: 'vietnam', dynasties: ['vietnam-tran', 'vietnam-le', 'vietnam-le-trinh', 'vietnam-mac', 'vietnam-new-nguyen', 'vietnam-nguyen'] },
@@ -112,8 +112,13 @@ export const TABOO_DYNASTY_GROUPS = /** @type {const} */ ([
 ])
 
 export const TABOO_DYNASTIES = /** @type {const} */ ([
+  'qin',
+  'western-han',
+  'xin',
   'eastern-han',
+  'three-kingdoms',
   'jin',
+  'sixteen-kingdoms',
   'liu-song',
   'tang',
   'five-dynasties',
@@ -157,7 +162,12 @@ export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (/^japan-(edo
  * @type {Partial<Record<TabooDynasty, string[]>>}
  */
 const SUCCESSION = {
+  qin: ['秦莊襄王', '秦始皇帝'],
+  'western-han': ['漢高祖劉邦', '漢高祖皇后', '漢惠帝', '漢文帝', '漢景帝', '漢武帝', '漢昭帝', '漢宣帝', '漢元帝劉', '漢元帝皇后', '漢成帝', '漢哀帝', '漢平帝', '漢淮南', '漢太史令'],
+  'xin': ['新帝王莽之父', '新帝王莽', '新朝'],
   'eastern-han': ['漢光武帝', '漢明帝', '漢章帝', '漢和帝', '漢殤帝', '漢清河孝王', '漢安帝', '漢順帝', '漢沖帝', '漢質帝', '漢桓帝', '漢靈帝', '漢獻帝'],
+  'three-kingdoms': ['魏武帝', '魏明帝', '魏齊王', '蜀漢昭烈帝', '吳大帝孫權之曾祖', '吳武烈皇帝', '吳長沙桓王', '吳大帝', '吳景帝', '吳末帝'],
+  'sixteen-kingdoms': ['後趙明帝', '後趙武帝', '後燕成武帝', '後秦武昭帝', '後秦文桓帝'],
   tang: ['唐太祖', '唐世祖', '唐高祖', '唐太宗', '唐高宗', '唐睿宗', '唐玄宗', '唐肅宗', '唐代宗', '唐德宗', '唐順宗', '唐憲宗', '唐穆宗', '唐敬宗', '唐文宗', '唐武宗'],
   'five-dynasties': ['後梁敬祖', '後梁烈祖', '吳', '後蜀'],
   song: ['宋始祖', '宋僖祖', '宋順祖', '宋翼祖', '宋宣祖', '宋太祖', '宋太宗', '宋真宗', '宋仁宗', '濮', '宋英宗', '宋神宗', '宋哲宗', '宋徽宗', '宋欽宗', '宋高宗', '宋孝宗', '宋光宗', '宋寧宗', '宋理宗', '宋度宗', '宋恭宗'],
@@ -165,7 +175,7 @@ const SUCCESSION = {
   ming: ['明成祖', '明熹宗'],
   qing: ['清聖祖', '清皇太子胤礽', '清世宗', '清高宗', '清端慧皇太子', '清仁宗', '清宣宗', '清文宗', '清穆宗', '清德宗', '清末帝'],
   taiping: ['聖諱「爺火華」', '尊號「天父上主皇上帝」', '「五主」', '天父、天兄', '稱號「獨一真神」', '尊稱「高老」', '天兄名諱', '天兄尊號', '天兄稱「先師」', '天兄稱「大哥」', '天兄稱「天爹」', '救世主', '天父呼', '上帝、基督', '國號', '朝見', '天王洪秀全', '君王父', '幼主', '光王', '明王', '天王之子', '東王', '西王', '南王', '北王', '翼王', '天王后宮', '天王稱「日」', '天王后妃', '因「日」', '因「帝」', '官爵', '上帝、天王', '《聖經》', '東王、西王', '清文宗', '清朝', '嫌忌', '避俗', '吉凶', '軍中'],
-  sage: ['周公', '至聖', '孔子母'],
+  sage: ['至聖', '孔子母'],
   goryeo: ['高麗世祖', '高麗太祖', '高麗惠宗', '高麗定宗', '高麗成宗', '高麗穆宗', '高麗毅宗', '高麗神宗'],
   'vietnam-tran': ['陳元祖', '陳太祖', '陳太宗', '陳英宗'],
   'vietnam-le': ['後黎太祖', '黎學', '藍國公黎除', '後黎太宗', '後黎聖宗', '後黎英宗', '後黎世宗', '後黎敬宗', '後黎真宗', '後黎純宗'],
@@ -265,15 +275,15 @@ export function idsForForm(entry, form) {
 const G_SOURCE_FORMS = ['𢚓']
 
 /**
- * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it,
- * or whose fonts follow another source.
+ * Return the IDS to draw for a taboo form that is the regular character itself, a variation sequence, or a code point
+ * whose fonts follow another source.
  * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
  * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @param {string} form
  * @returns {string}
  */
-export const drawnFormIds = (entry, form) => 
-  [...form][0] === entry.char || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
+export const drawnFormIds = (entry, form) =>
+  [...form][0] === entry.char || [...form].some(c => isVariationSelector(c.codePointAt(0) ?? 0)) || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
 
 /**
  * Return the IDS of a taboo form that has neither a code point nor a witness image.

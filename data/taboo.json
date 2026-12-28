@@ -466,8 +466,8 @@
       "year": "2026-12-27",
       "note": "127個字形；各條另引出處",
       "noteEn": "127 forms; each row cites its own source",
-      "author": "eisoch",
-      "authorEn": "eisoch"
+      "author": "Eiso Chan",
+      "authorEn": "Eiso Chan"
     },
     {
       "id": "kojiruien-seimei",
@@ -512,6 +512,344 @@
   ],
   "entries": [
     {
+      "id": "qin-chu",
+      "char": "楚",
+      "tabooForm": "荊",
+      "evidence": "secondary",
+      "dynasty": "qin",
+      "ruler": "秦莊襄王嬴子楚",
+      "rulerEn": "King Zhuangxiang of Qin (Ying Zichu)",
+      "kind": "substitution",
+      "omissionZh": "國名「楚」稱「荊」；莊襄王之前已有稱「荊」之例，古書用「荊」未必都因避諱",
+      "omissionEn": "The state 楚 was called 荊; 荊 was already in use before his time, so it is not always a taboo",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 39：《呂氏春秋・音初篇》高誘注：「荊，楚也。秦莊王諱楚，避之曰『荊』。」《史記・秦始皇本紀》張守節《正義》：「秦號楚爲『荊』者，以莊襄王名子楚，諱之，故言『荊』也。」"
+    },
+    {
+      "id": "qin-zheng",
+      "char": "正",
+      "tabooForm": "端",
+      "evidence": "secondary",
+      "dynasty": "qin",
+      "ruler": "秦始皇帝嬴政",
+      "rulerEn": "Qin Shi Huang (Ying Zheng)",
+      "avoids": "政",
+      "kind": "substitution",
+      "omissionZh": "「正月」稱「端月」；有的《史記》傳本以「正」爲始皇本名",
+      "omissionEn": "正月, the first month, was called 端月; some copies of Shiji give 正 itself as his name",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 401：《史記・秦楚之際月表》二世二年「端月」，《索隱》：「秦諱正，故云端月也。」《集解》引徐廣曰始皇名「一作正」。「正月」因避諱改讀「征」音之說，列爲疑誤。"
+    },
+    {
+      "id": "qin-zui",
+      "char": "辠",
+      "tabooForm": "罪",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qin",
+      "ruler": "秦始皇帝（「辠」字形似「皇」）",
+      "rulerEn": "Qin Shi Huang (辠 resembles 皇, “emperor”)",
+      "avoids": "皇",
+      "kind": "substitution",
+      "omissionZh": "「辠」形似「皇」，改用「罪」",
+      "omissionEn": "辠, “crime”, looks like 皇 and was replaced by 罪",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 433–434：《說文解字・辛部》：「辠，犯法也。……秦以『辠』似『皇』字，改爲『罪』。」"
+    },
+    {
+      "id": "western-han-bang",
+      "char": "邦",
+      "tabooForm": "國",
+      "altForms": [
+        "域",
+        "封"
+      ],
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢高祖劉邦",
+      "rulerEn": "Emperor Gaozu (Liu Bang)",
+      "kind": "substitution",
+      "omissionZh": "引古書「邦」改作「國」，也作「域」「封」",
+      "omissionEn": "Quotations of older books write 國 for 邦, and also 域 or 封",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 7–9：《漢書・高帝紀上》注引荀悅：「『邦』之字曰『國』。」《論語・子路篇》「善人爲邦百年」，《史記・孝文帝紀》贊作「善人之治國百年」；《周禮・秋官・大行人》「同邦國」，《大戴禮記・朝事》作「同域國」；《論語・季氏篇》「邦內」，鄭本作「封內」。"
+    },
+    {
+      "id": "western-han-zhi",
+      "char": "雉",
+      "tabooForm": "野雞",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢高祖皇后呂雉",
+      "rulerEn": "Empress Lü (Lü Zhi)",
+      "kind": "substitution",
+      "omissionZh": "「雉」稱「野雞」",
+      "omissionEn": "雉, the pheasant, was called 野雞, “wild fowl”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 413：《漢書・高后紀》顏師古注：「呂后名雉，字娥姁，故臣下諱雉也。」又引荀悅：「『諱雉』之字曰『野雞』。」《史記・封禪書》「野雞夜雊」，《集解》引如淳：「野雞，雉也。呂后名雉，故曰野雞。」"
+    },
+    {
+      "id": "western-han-ying",
+      "char": "盈",
+      "tabooForm": "滿",
+      "altForms": [
+        "逞"
+      ],
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢惠帝劉盈",
+      "rulerEn": "Emperor Hui (Liu Ying)",
+      "kind": "substitution",
+      "omissionZh": "人名「欒盈」作「欒逞」",
+      "omissionEn": "The name 欒盈 was written 欒逞",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 344–345：《漢書・惠帝紀》注引荀悅：「諱『盈』之字曰『滿』。」《左傳・閔公元年》「萬，盈數也」，《史記・魏世家》作「萬，滿數也」；《左傳》「欒盈」，《史記・晉世家》作「欒逞」。"
+    },
+    {
+      "id": "western-han-ying-pillar",
+      "char": "楹",
+      "tabooForm": "柱",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢惠帝劉盈",
+      "rulerEn": "Emperor Hui (Liu Ying)",
+      "kind": "substitution",
+      "avoids": "盈",
+      "omissionZh": "字中含「盈」，連帶避諱",
+      "omissionEn": "Avoided along with 盈, which it contains",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 345：《禮記・檀弓上》「兩楹之間」，《史記・孔子世家》作「兩柱間」；《左傳・襄公二十五年》「拊楹而歌」，《史記・齊太公世家》作「擁柱而歌」。"
+    },
+    {
+      "id": "western-han-heng",
+      "char": "恒",
+      "tabooForm": "常",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢文帝劉恒",
+      "rulerEn": "Emperor Wen (Liu Heng)",
+      "kind": "substitution",
+      "omissionZh": "山名「恒山」改「常山」，人名「田恒」作「田常」",
+      "omissionEn": "The mountain 恒山 became 常山, and the name 田恒 was written 田常",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 89–90：《漢書・文帝紀》注引荀悅：「諱『恒』之字曰『常』。」《史記》「田恒」作「田常」，《漢書・地理志上》常山郡張晏注：「恒山在西，避文帝諱，故改曰常山。」《春秋・莊公七年》「恒星不見」，《春秋繁露・奉本篇》作「常星不見」。改「恒農」爲「弘農」之說，陳垣已駁其誤。"
+    },
+    {
+      "id": "western-han-qi",
+      "char": "啓",
+      "tabooForm": "開",
+      "altForms": [
+        "驚"
+      ],
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢景帝劉啓",
+      "rulerEn": "Emperor Jing (Liu Qi)",
+      "kind": "substitution",
+      "omissionZh": "人名「微子啓」作「微子開」，節氣「啓蟄」改「驚蟄」",
+      "omissionEn": "The name 微子啓 was written 微子開, and the solar term 啓蟄 became 驚蟄",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 209–211：《漢書・景帝紀》注引荀悅：「諱『啓』之字曰『開』。」《史記・宋微子世家》「微子啓」作「微子開」；《公羊傳》「啓陽」作「開陽」，何休注：「開者，爲漢景帝諱也。」《困學紀聞》卷五何焯注：「改『啓』爲『驚』，蓋避景帝諱。」"
+    },
+    {
+      "id": "western-han-che",
+      "char": "徹",
+      "tabooForm": "通",
+      "altForms": [
+        "列"
+      ],
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢武帝劉徹",
+      "rulerEn": "Emperor Wu (Liu Che)",
+      "kind": "substitution",
+      "omissionZh": "「徹侯」改稱「通侯」「列侯」，人名「蒯徹」作「蒯通」",
+      "omissionEn": "The rank 徹侯 became 通侯 or 列侯, and the name 蒯徹 was written 蒯通",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 29–30：《漢書・武帝紀》顏師古注引荀悅：「諱『徹』之字曰『通』。」《漢書・百官公卿表上》：「徹侯金印紫綬，避武帝諱，曰通侯，或曰列侯。」《漢書・蒯通傳》「本與武帝同諱」，師古注：「本名爲徹，其後史家追書爲『通』。」"
+    },
+    {
+      "id": "western-han-fu",
+      "char": "弗",
+      "tabooForm": "不",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢昭帝劉弗陵（後單名弗）",
+      "rulerEn": "Emperor Zhao (Liu Fuling, later Liu Fu)",
+      "kind": "substitution",
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）譜一入聲物韻「弗」：「漢昭帝名弗陵，後以二名難諱，但名弗諱曰不。」"
+    },
+    {
+      "id": "western-han-xun",
+      "char": "詢",
+      "tabooForm": "謀",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢宣帝劉詢",
+      "rulerEn": "Emperor Xuan (Liu Xun)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 321–322：《漢書・宣帝紀》注引荀悅：「『詢』之字曰『謀』。」「荀卿」稱「孫卿」爲避諱之說，列爲疑誤。"
+    },
+    {
+      "id": "western-han-shi",
+      "char": "奭",
+      "tabooForm": "盛",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢元帝劉奭",
+      "rulerEn": "Emperor Yuan (Liu Shi)",
+      "kind": "substitution",
+      "omissionZh": "奭氏改盛氏",
+      "omissionEn": "The surname 奭 became 盛",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 250：《漢書・元帝紀》注引荀悅：「諱『奭』之字曰『盛』。」《通志・氏族略二》：「奭氏，召公奭之後也，蓋以名爲氏，後避漢元帝諱，故改奭氏爲盛氏焉。」"
+    },
+    {
+      "id": "western-han-jin",
+      "char": "禁",
+      "tabooForm": "省",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢元帝皇后王政君之父王禁",
+      "rulerEn": "Wang Jin, father of Empress Wang Zhengjun",
+      "kind": "substitution",
+      "omissionZh": "「禁中」改稱「省中」",
+      "omissionEn": "禁中, the inner palace, was called 省中",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 144：《獨斷》上：「禁中者，門戶有禁，非侍御者不得入，故曰禁中。孝元皇后父大司馬陽平侯名禁，當時避之，故曰省中。」"
+    },
+    {
+      "id": "western-han-ao",
+      "char": "驁",
+      "tabooForm": "俊",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢成帝劉驁",
+      "rulerEn": "Emperor Cheng (Liu Ao)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 5：《漢書・成帝紀》注引荀悅：「『驁』之字曰『俊』。」"
+    },
+    {
+      "id": "western-han-xin",
+      "char": "欣",
+      "tabooForm": "喜",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢哀帝劉欣",
+      "rulerEn": "Emperor Ai (Liu Xin)",
+      "kind": "substitution",
+      "omissionZh": "人名「欣時」作「喜時」",
+      "omissionEn": "The name 欣時 was written 喜時",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《漢書・哀帝紀》注引荀悅：「諱『欣』之字曰『喜』。」《左傳》「公子欣時」，《公羊傳》作「喜時」。"
+    },
+    {
+      "id": "western-han-kan",
+      "char": "衎",
+      "tabooForm": "樂",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢平帝劉衎",
+      "rulerEn": "Emperor Ping (Liu Kan)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 158：《漢書・平帝紀》注引荀悅：「諱『衎』之字曰『樂』。」"
+    },
+    {
+      "id": "western-han-chang",
+      "char": "長",
+      "tabooForm": "修",
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢淮南厲王劉長（淮南王劉安之父）",
+      "rulerEn": "Liu Chang, Prince Li of Huainan, father of Liu An",
+      "kind": "substitution",
+      "omissionZh": "劉安《淮南子》以「修」代「長」",
+      "omissionEn": "Liu An writes 修 for 長 throughout Huainanzi",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 27：高誘《淮南子敘》：「以父諱長，故其所著，諸『長』字皆曰『修』。」《齊俗篇》「短修之相形也」。"
+    },
+    {
+      "id": "western-han-tan",
+      "char": "談",
+      "tabooForm": "同",
+      "altForms": [
+        "譚"
+      ],
+      "evidence": "secondary",
+      "dynasty": "western-han",
+      "ruler": "漢太史令司馬談（司馬遷之父）",
+      "rulerEn": "Sima Tan, father of Sima Qian",
+      "kind": "substitution",
+      "omissionZh": "司馬遷《史記》人名「趙談」作「趙同」",
+      "omissionEn": "In Shiji, Sima Qian writes the name 趙談 as 趙同",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 273：《史記・趙世家》「張孟同」，《索隱》：「《戰國策》作『張孟談』。談者，史遷之父名，遷例改爲『同』。」《史記・季布傳》「趙同」，《漢書》作「趙談」；《史記》「呂譚」「劉譚」，《漢書》作「呂談」「劉談」。"
+    },
+    {
+      "id": "xin-man",
+      "char": "曼",
+      "tabooForm": "延",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽之父王曼",
+      "rulerEn": "Wang Man, father of Wang Mang",
+      "kind": "substitution",
+      "omissionZh": "縣名「曼柏」改「延柏」，「綿曼」改「綿延」",
+      "omissionEn": "The county names 曼柏 and 綿曼 became 延柏 and 綿延",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188：《漢書・地理志下》五原郡曼柏縣：「莽曰延柏。」真定國綿曼縣：「莽曰綿延。」"
+    },
+    {
+      "id": "xin-mang",
+      "char": "莽",
+      "tabooForm": "均",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽",
+      "rulerEn": "Wang Mang",
+      "kind": "substitution",
+      "omissionZh": "人名「孔莽」改「孔均」",
+      "omissionEn": "The name 孔莽 became 孔均",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188：《漢書・孔光傳》：孔光從孫褒成侯本名莽，「後避王莽，更名均」。《漢書・王莽傳》：元始四年有司奏請「羣吏毋得與（安漢）公同名」。"
+    },
+    {
+      "id": "xin-ben",
+      "char": "奔",
+      "tabooForm": "賁",
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新帝王莽",
+      "rulerEn": "Wang Mang",
+      "kind": "substitution",
+      "avoids": "莽",
+      "omissionZh": "官名「虎奔」作「虎賁」；一說因「奔」「莽」形近而改，一說取古勇士孟賁之名",
+      "omissionEn": "The office 虎奔 was written 虎賁, by one account because 奔 looks like 莽, by another after Meng Ben (孟賁), a hero of old",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 188–189：《經史避名匯考》卷七引蔡質《漢儀》：「虎賁舊作『虎奔』，言如虎之奔也，王莽以古有勇士孟賁，故改焉。」周廣業以爲「『奔』與『莽』字形近」，元始改制時改作「賁」以避其名。"
+    },
+    {
+      "id": "xin-xin",
+      "char": "新",
+      "tabooForm": "心",
+      "altForms": [
+        "信"
+      ],
+      "evidence": "secondary",
+      "dynasty": "xin",
+      "ruler": "新朝國號「新」",
+      "rulerEn": "新, the name of the dynasty",
+      "kind": "substitution",
+      "omissionZh": "十一公封號中的「新」改「心」，後又改「信」",
+      "omissionEn": "新 in the titles of the eleven dukes became 心 and later 信",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《漢書・王莽傳中》：始建國四年「改十一公號，以『新』爲『心』，後又改『心』爲『信』」。《經史避名匯考》卷七：「蓋避其國號也。」"
+    },
+    {
       "id": "eastern-han-xiu",
       "char": "秀",
       "tabooForm": "茂",
@@ -520,13 +858,24 @@
       "ruler": "漢光武帝劉秀",
       "rulerEn": "Emperor Guangwu (Liu Xiu)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "秀才改稱「茂才」；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "秀才 became 茂才; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "秀才改稱「茂才」",
+      "omissionEn": "秀才 became 茂才",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：《後漢書・光武帝紀上》注引伏侯《古今注》曰「『秀』之字曰『茂』」；《宋書・百官志下》：「後漢避光武諱，改茂才。魏復曰秀才。」許慎《說文解字》卷七上禾部「秀」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：《後漢書・光武帝紀上》注引伏侯《古今注》曰「『秀』之字曰『茂』」；《宋書・百官志下》：「後漢避光武諱，改茂才。魏復曰秀才。」"
+    },
+    {
+      "id": "eastern-han-xiu-blank",
+      "char": "秀",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢光武帝劉秀",
+      "rulerEn": "Emperor Guangwu (Liu Xiu)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 307：許慎《說文解字》卷七上禾部「秀」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-liang",
@@ -554,13 +903,24 @@
       "ruler": "漢明帝劉莊",
       "rulerEn": "Emperor Ming (Liu Zhuang)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "莊氏改嚴氏；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "The surname 莊 became 嚴; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "莊氏改嚴氏",
+      "omissionEn": "The surname 莊 became 嚴",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424–427：《後漢書・明帝紀》注引伏侯《古今注》曰「『莊』之字曰『嚴』」；《通志・氏族六》：「莊氏，避漢明帝諱改爲嚴氏。」許慎《說文解字》卷一下艸部「莊」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424–427：《後漢書・明帝紀》注引伏侯《古今注》曰「『莊』之字曰『嚴』」；《通志・氏族六》：「莊氏，避漢明帝諱改爲嚴氏。」"
+    },
+    {
+      "id": "eastern-han-zhuang-blank",
+      "char": "莊",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢明帝劉莊",
+      "rulerEn": "Emperor Ming (Liu Zhuang)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 424：許慎《說文解字》卷一下艸部「莊」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-zhuang-pack",
@@ -601,13 +961,22 @@
       "ruler": "漢章帝劉炟",
       "rulerEn": "Emperor Zhang (Liu Da)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：《後漢書・章帝紀》注引伏侯《古今注》曰「『炟』之字曰『著』」。"
+    },
+    {
+      "id": "eastern-han-da-blank",
+      "char": "炟",
+      "tabooForm": "",
+      "evidence": "secondary",
+      "dynasty": "eastern-han",
+      "ruler": "漢章帝劉炟",
+      "rulerEn": "Emperor Zhang (Liu Da)",
+      "kind": "blank",
       "omissionZh": "《說文解字》不釋此字，只書「上諱」",
       "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：《後漢書・章帝紀》注引伏侯《古今注》曰「『炟』之字曰『著』」。許慎《說文解字》卷十上火部「炟」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 43：許慎《說文解字》卷十上火部「炟」字下只書「上諱」。"
     },
     {
       "id": "eastern-han-zhao",
@@ -618,13 +987,22 @@
       "ruler": "漢和帝劉肇",
       "rulerEn": "Emperor He (Liu Zhao)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 385：《後漢書・孝和帝紀》注引伏侯《古今注》曰「『肇』之字曰『始』」；p. 386：不避「兆」字。"
+    },
+    {
+      "id": "eastern-han-zhao-blank",
+      "char": "肇",
+      "tabooForm": "",
+      "evidence": "primary",
+      "dynasty": "eastern-han",
+      "ruler": "漢和帝劉肇",
+      "rulerEn": "Emperor He (Liu Zhao)",
+      "kind": "blank",
       "omissionZh": "《說文解字》戈部「肈」字不釋，只書「上諱」",
       "omissionEn": "Shuowen Jiezi leaves the variant 肈 unexplained, with only the words “name of the sovereign”",
-      "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 385：《後漢書・孝和帝紀》注引伏侯《古今注》曰「『肇』之字曰『始』」；p. 386：不避「兆」字。許慎《說文解字》卷十二下戈部「肈」字下只書「上諱」。"
+      "sourceId": "shuowen-xu-986",
+      "citation": "許慎《說文解字》卷十二下戈部「肈」字下只書「上諱」。漢和帝名肇，見王彥坤《歷代避諱字彙典》（2009）p. 385。"
     },
     {
       "id": "eastern-han-long",
@@ -663,13 +1041,24 @@
       "ruler": "漢安帝劉祜",
       "rulerEn": "Emperor An (Liu Hu)",
       "kind": "substitution",
-      "alsoKinds": [
-        "blank"
-      ],
-      "omissionZh": "人名朱祜作「朱福」；《說文解字》不釋此字，只書「上諱」",
-      "omissionEn": "The name 朱祜 was written 朱福; Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "omissionZh": "人名朱祜作「朱福」",
+      "omissionEn": "The name 朱祜 was written 朱福",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 117：《後漢書・孝安帝紀》注引伏侯《古今注》曰「『祜』之字曰『福』」；朱祜，《東觀漢記》作「朱福」，李賢曰：「避安帝諱。」許慎《說文解字》卷一上示部「祜」字下只書「上諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 117：《後漢書・孝安帝紀》注引伏侯《古今注》曰「『祜』之字曰『福』」；朱祜，《東觀漢記》作「朱福」，李賢曰：「避安帝諱。」"
+    },
+    {
+      "id": "eastern-han-hu-blank",
+      "char": "祜",
+      "tabooForm": "",
+      "evidence": "primary",
+      "dynasty": "eastern-han",
+      "ruler": "漢安帝劉祜",
+      "rulerEn": "Emperor An (Liu Hu)",
+      "kind": "blank",
+      "omissionZh": "《說文解字》不釋此字，只書「上諱」",
+      "omissionEn": "Shuowen Jiezi leaves the character unexplained, with only the words “name of the sovereign”",
+      "sourceId": "shuowen-xu-986",
+      "citation": "許慎《說文解字》卷一上示部「祜」字下只書「上諱」；徐鉉等注：「此漢安帝名也。」"
     },
     {
       "id": "eastern-han-bao",
@@ -748,6 +1137,217 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《後漢書・獻帝紀》李賢注曰「『協』之字曰『合』」。"
     },
     {
+      "id": "three-kingdoms-cao",
+      "char": "操",
+      "tabooForm": "捉",
+      "altForms": [
+        "散"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏武帝曹操",
+      "rulerEn": "Emperor Wu of Wei (Cao Cao)",
+      "kind": "substitution",
+      "omissionZh": "「操刀」作「捉刀」；琴曲《廣陵散》稱「散」，周廣業以爲避「操」字",
+      "omissionEn": "操刀, to hold a sword, was written 捉刀; by one account the qin piece 廣陵散 is called 散 to avoid 操, the usual word for such a piece",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 22：《經史避名匯考》卷九：「捉即操也。……魏諱改『捉』，六朝因之。」又：「『廣陵』本古琴操名，非康自製。其曰『散』者，因避武帝諱耳。」"
+    },
+    {
+      "id": "three-kingdoms-cao-can",
+      "char": "懆",
+      "tabooForm": "慘",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏武帝曹操",
+      "rulerEn": "Emperor Wu of Wei (Cao Cao)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "喿",
+          "to": "參"
+        }
+      ],
+      "avoids": "操",
+      "omissionZh": "從「喿」之字多改從「參」，如《詩經》「懆懆」作「慘慘」",
+      "omissionEn": "Characters with 喿 were often written with 參: 懆懆 in the Book of Songs became 慘慘",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 22–23：《毛詩傳箋通釋》卷八：「魏晉間避武帝諱，凡從『喿』之字多改從『參』，……《北山》詩『或慘慘畏咎』，《釋文》：『慘本作懆。』《抑》詩『我心慘慘』，張參《五經文字》作『懆』。」"
+    },
+    {
+      "id": "three-kingdoms-rui",
+      "char": "叡",
+      "tabooForm": "諱",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏明帝曹叡",
+      "rulerEn": "Emperor Ming of Wei (Cao Rui)",
+      "kind": "substitution",
+      "omissionZh": "不書其名，以「諱」字代",
+      "omissionEn": "His name was not written; the word 諱, “taboo name”, stands in its place",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 224：《三國志》卷五裴注引《魏書》：「（甄）后笑答之曰：『諱等自隨夫人，我當何憂！』」《經史避名匯考》卷九：「『諱』指明帝名也。……此以『諱』代名之始。」"
+    },
+    {
+      "id": "three-kingdoms-fang",
+      "char": "芳",
+      "tabooForm": "華",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏齊王曹芳",
+      "rulerEn": "Cao Fang, Prince of Qi, emperor of Wei",
+      "kind": "substitution",
+      "omissionZh": "園名「芳林園」改「華林園」",
+      "omissionEn": "The garden 芳林園 became 華林園",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 60：《三國志・魏書・文帝紀》裴松之注：「芳林園即今華林園，齊王芳即位，改爲華林。」"
+    },
+    {
+      "id": "three-kingdoms-jing",
+      "char": "敬",
+      "tabooForm": "度",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "蜀漢昭烈帝劉備之叔父（字子敬）",
+      "rulerEn": "Uncle of Liu Bei of Shu Han (courtesy name Zijing)",
+      "kind": "substitution",
+      "omissionZh": "孟達本字「子敬」，改「子度」",
+      "omissionEn": "The courtesy name of Meng Da, 子敬, became 子度",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 430：《三國志・蜀書・劉封傳》：「（孟）達本字子敬，避先主叔父敬，改之。」注：陳垣以爲「子敬」爲劉備叔父字。"
+    },
+    {
+      "id": "three-kingdoms-zhong",
+      "char": "鍾",
+      "tabooForm": "蔣",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權之曾祖孫鍾",
+      "rulerEn": "Sun Zhong, great-grandfather of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "山名「鍾山」改「蔣山」，取死於此山之蔣子文之姓",
+      "omissionEn": "The mountain 鍾山 became 蔣山, after Jiang Ziwen, who died there",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 420：《六朝事蹟編類》卷上：「漢末有秣陵尉蔣子文，逐盜死於鍾山，吳大帝爲立廟，封曰蔣侯。《吳錄》云：『大帝祖諱鍾，因改名曰蔣山。』」"
+    },
+    {
+      "id": "three-kingdoms-jian",
+      "char": "堅",
+      "tabooForm": "牢",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳武烈皇帝孫堅",
+      "rulerEn": "Sun Jian, father of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "「城堅」作「城牢」",
+      "omissionEn": "A strong city wall is called 牢 in place of 堅",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 135：《三國志・吳書・陸遜傳》：「城牢糧足，無可憂也。」《經史避名匯考》卷九：「『牢』字避堅諱也。」"
+    },
+    {
+      "id": "three-kingdoms-ce",
+      "char": "策",
+      "tabooForm": "計",
+      "altForms": [
+        "詔",
+        "筴"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳長沙桓王孫策",
+      "rulerEn": "Sun Ce, elder brother of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "「策」作「計」，「策書」稱「詔」，書籍中又作「筴」",
+      "omissionEn": "策, “plan”, became 計; a 策 of appointment was called 詔; books also write 筴",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 23–24：《經史避名匯考》卷九：孫權赤烏元年詔「智無遺計」，「則知『策』改爲『計』也」；「蓋當時避桓王諱，凡策皆稱詔」；「所見東州舊本皆避吳諱作『筴』而讀曰『策』」。"
+    },
+    {
+      "id": "three-kingdoms-ce-song",
+      "char": "策",
+      "tabooForm": "筞",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳長沙桓王孫策",
+      "rulerEn": "Sun Ce, elder brother of Sun Quan of Wu",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "朿",
+          "to": "宋"
+        }
+      ],
+      "omissionZh": "「竹」下「朿」作「宋」",
+      "omissionEn": "朿 under 竹 is written 宋",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24：〔變體〕《顏氏家訓・書證篇》：「簡策字，竹下施朿。末代隸書，似『杞宋』之『宋』。」《經史避名匯考》卷九引《韻補》「俗作筞」及陸雲《九愍》「投筞」，謂「實皆江左變體也」。"
+    },
+    {
+      "id": "three-kingdoms-quan",
+      "char": "權",
+      "tabooForm": "柄",
+      "altForms": [
+        "勢",
+        "樞",
+        "威"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權",
+      "rulerEn": "Emperor Da of Wu (Sun Quan)",
+      "kind": "substitution",
+      "omissionZh": "「威權」作「威柄」，「擅國權」作「擅國勢」；又作「樞」「威」",
+      "omissionEn": "權, “power”, became 柄 or 勢, and also 樞 or 威",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 219–220：《經史避名匯考》卷九：「凡『權』字皆易以『柄』及『勢』。」又稱劉備答孫權書「借樞於操」避「權」字以「樞」代之。《管子・明法》「威不兩錯」，任林圃云：「蓋三國時吳人避孫權諱所改。」"
+    },
+    {
+      "id": "three-kingdoms-he",
+      "char": "禾",
+      "tabooForm": "嘉",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權之太子孫和",
+      "rulerEn": "Sun He, crown prince of Sun Quan of Wu",
+      "kind": "substitution",
+      "avoids": "和",
+      "omissionZh": "縣名「禾興」改「嘉興」；避嫌名",
+      "omissionEn": "The county 禾興 became 嘉興, since 禾 sounds like his name 和",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 87：《三國志・吳主傳》：「（赤烏）五年春正月，立子和爲太子，大赦，改禾興爲嘉興。」陳垣：「此諱嫌名之始也。」"
+    },
+    {
+      "id": "three-kingdoms-xiu",
+      "char": "休",
+      "tabooForm": "海",
+      "altForms": [
+        "乾"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳景帝孫休",
+      "rulerEn": "Emperor Jing of Wu (Sun Xiu)",
+      "kind": "substitution",
+      "omissionZh": "縣名「休陽」改「海陽」；「休命」作「乾命」",
+      "omissionEn": "The county 休陽 became 海陽, and 休命 was written 乾命",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 306：《太平寰宇記》卷一〇四引《邑圖》：「吳割歙縣西北分置休陽縣……避孫休名，改爲海陽縣。」吳天璽元年封禪碑有「對揚乾命」語，王彥坤按：不言「休命」而用「乾命」，避景帝諱。"
+    },
+    {
+      "id": "three-kingdoms-zong",
+      "char": "宗",
+      "tabooForm": "仁",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳末帝孫晧（字元宗）",
+      "rulerEn": "Sun Hao, last emperor of Wu (courtesy name Yuanzong)",
+      "kind": "substitution",
+      "omissionZh": "人名「孟宗」改「孟仁」；所避爲其字",
+      "omissionEn": "The name 孟宗 became 孟仁; the character avoided is from his courtesy name",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 430：《三國志・吳書・孫晧傳》「司空孟仁卒」，裴注引《吳錄》：「仁字恭武，江夏人也。本名宗，避晧字，易焉。」"
+    },
+    {
       "id": "jin-shi",
       "char": "師",
       "tabooForm": "帥",
@@ -765,6 +1365,110 @@
       ],
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）凡例p. 8：「避司馬師之諱，『師』字缺筆寫作『帥』。」p. 173引《通志・氏族略六》：「師氏，避晉景帝諱，改爲帥氏。」"
+    },
+    {
+      "id": "sixteen-kingdoms-le",
+      "char": "勒",
+      "tabooForm": "轡",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後趙明帝石勒",
+      "rulerEn": "Shi Le of Later Zhao",
+      "kind": "substitution",
+      "omissionZh": "「馬勒」稱「轡」；「羅勒」改稱「蘭香」「香菜」，「訶梨勒」改稱「訶子」",
+      "omissionEn": "馬勒, a bridle, was called 轡; 羅勒 became 蘭香 or 香菜, and 訶梨勒 became 訶子",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 167：《廣韻・入聲・二十五德》「勒」下注引《鄴中記》：「石虎諱勒，呼馬勒爲轡。」《齊民要術》卷二〈種蘭香〉注：「蘭香者，羅勒也。中國爲石勒諱，故改。」《事物紀原》卷一〇：「後趙時，避石勒名，改曰訶子。」"
+    },
+    {
+      "id": "sixteen-kingdoms-hu",
+      "char": "虎",
+      "tabooForm": "龍",
+      "altForms": [
+        "鳳",
+        "鹿"
+      ],
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後趙武帝石虎",
+      "rulerEn": "Shi Hu of Later Zhao",
+      "kind": "substitution",
+      "omissionZh": "「虎頭鞶囊」改「龍頭鞶囊」，「金虎臺」改「金鳳臺」，「白虎旛」稱「天鹿旛」",
+      "omissionEn": "The 虎頭 pouch became 龍頭, the terrace 金虎 became 金鳳, and the banner 白虎 was called 天鹿",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 103：《鄴中記》：「石虎改虎頭鞶囊爲龍頭鞶囊。」又：「鄴中爲石虎諱，呼白虎旛爲天鹿旛。」又：「金鳳臺初名金虎，至石氏改今名。」"
+    },
+    {
+      "id": "sixteen-kingdoms-chui",
+      "char": "垂",
+      "tabooForm": "端",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後燕成武帝慕容垂",
+      "rulerEn": "Murong Chui of Later Yan",
+      "kind": "substitution",
+      "omissionZh": "「垂拱」作「端拱」",
+      "omissionEn": "垂拱, to rule at ease, was written 端拱",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 39：《晉書・慕容垂載記》：「吾可端拱而定關東。」《經史避名匯考》卷一一：「避『垂』字，故云『端拱』。」"
+    },
+    {
+      "id": "sixteen-kingdoms-chang",
+      "char": "萇",
+      "tabooForm": "藏",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後秦武昭帝姚萇",
+      "rulerEn": "Yao Chang of Later Qin",
+      "kind": "substitution",
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）「萇」：「後秦姚萇，諱萇爲藏。」（據維基文庫錄文）"
+    },
+    {
+      "id": "sixteen-kingdoms-chang-long",
+      "char": "長",
+      "tabooForm": "常",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後秦武昭帝姚萇",
+      "rulerEn": "Yao Chang of Later Qin",
+      "kind": "substitution",
+      "avoids": "萇",
+      "omissionZh": "「長安」改「常安」；「長水」則改名「荊溪」；避嫌名",
+      "omissionEn": "長安 became 常安, since 長 sounds like his name 萇; the river 長水 was renamed 荊溪",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 28：《後秦錄・姚萇傳》：「改長安爲常安。」《經史避名匯考》卷一一：「是稱已見新莽，此則因避『長』字也。」《雍錄》卷六：「姚萇據有長安，人爲萇諱，故改此水以爲荊溪。」"
+    },
+    {
+      "id": "sixteen-kingdoms-xing",
+      "char": "興",
+      "tabooForm": "昌",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後秦文桓帝姚興",
+      "rulerEn": "Yao Xing of Later Qin",
+      "kind": "substitution",
+      "sourceId": "zhang-1928",
+      "citation": "張惟驤《歷代諱字譜》（自序1928）「昌」：「後秦姚興，諱興曰昌。」（據維基文庫錄文）"
+    },
+    {
+      "id": "sixteen-kingdoms-hu-foreign",
+      "char": "胡",
+      "tabooForm": "麻",
+      "altForms": [
+        "香",
+        "國"
+      ],
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "sixteen-kingdoms",
+      "ruler": "後趙明帝石勒（羯族，諱言「胡」）",
+      "rulerEn": "Shi Le of Later Zhao, a Jie, for whom 胡 (“barbarian”) was shunned",
+      "kind": "substitution",
+      "omissionZh": "「胡餅」改「麻餅」，「胡荽」改「香荽」，「胡豆」改「國豆」；一說「麻餅」爲石虎所改",
+      "omissionEn": "胡餅 became 麻餅, 胡荽 became 香荽, and 胡豆 became 國豆; by another account 麻餅 is due to Shi Hu",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 103：《鄴中記》：「石勒諱胡，胡物皆改名。名胡餅曰麻餅，胡荽曰香荽，胡豆曰國豆。」《後趙錄》：「胡餅曰摶鑪，石虎改曰麻餅。」"
     },
     {
       "id": "liu-song-zhun",
@@ -2278,6 +2982,7 @@
       "char": "玄",
       "tabooForm": "𢆰󠄁",
       "ids": "㇯𢆰丶",
+      "ivd": "Moji_Joho MJ056823",
       "witnessImg": "/taboo/huang-2024-xuan-both.webp",
       "dynasty": "qing",
       "ruler": "清聖祖玄燁（康熙）",
@@ -2295,7 +3000,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄作𢆰󠄁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄缺首末兩點）。字形收錄於 Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823。"
     },
     {
       "id": "qing-xuan-si",
@@ -3440,19 +4145,6 @@
       "evidence": "secondary",
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㐀）。"
-    },
-    {
-      "id": "sage-dan",
-      "char": "旦",
-      "tabooForm": "",
-      "dynasty": "sage",
-      "ruler": "周公姬旦",
-      "rulerEn": "Duke of Zhou (Ji Dan)",
-      "kind": "stroke-omission",
-      "omissionZh": "金明昌三年、泰和五年詔令與孔子諱並避",
-      "omissionEn": "Avoided with the name of Confucius under Jin edicts of 1192 and 1205",
-      "sourceId": "chen-1928",
-      "citation": "陳垣《史諱舉例》卷二〈宋金避孔子諱例〉（1928）：金明昌三年、泰和五年詔令迴避周公、孔子名諱。"
     },
     {
       "id": "goryeo-long",
