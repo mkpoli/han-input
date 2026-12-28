@@ -156,11 +156,14 @@ export const TABOO_DYNASTIES = /** @type {const} */ ([
 export const TABOO_DYNASTY_PARENTS = { 'vietnam-le-trinh': 'vietnam-le', 'japan-tokugawa': 'japan' }
 
 /**
- * The period of a saved page edit. Edits made while Edo and Meiji stood apart keep those names in the history.
+ * The period of a saved page edit. Edits made while Edo and Meiji, or 劉宋, stood apart keep
+ * those names in the history.
  * @param {string} dynasty
  * @returns {TabooDynasty}
  */
-export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (/^japan-(edo|meiji)$/.test(dynasty) ? 'japan' : dynasty)
+export const savedDynasty = dynasty => /** @type {TabooDynasty} */ (
+  /^japan-(edo|meiji)$/.test(dynasty) ? 'japan' : dynasty === 'liu-song' ? 'southern-dynasties' : dynasty
+)
 
 /**
  * Rulers in order of succession, honoured ancestors first and heirs under their fathers, each by the opening of the

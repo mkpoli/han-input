@@ -513,10 +513,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(DATA.entries.find(e => e.id === 'japan-qi')?.evidence).toBe('inferred')
   })
 
-  test('shows a saved edit from Edo or Meiji in the one group for Japan', () => {
+  test('shows a saved edit from Edo, Meiji or 劉宋 in the group that now holds the period', () => {
     const data = /** @type {any} */ ({ char: '吉', tabooForm: '', dynasty: 'japan-edo', ruler: '德川吉宗', rule: 'stroke-omission', source: 'x' })
     expect(applyTabooRevision(undefined, 'x', data).dynasty).toBe('japan')
     expect(applyTabooRevision(undefined, 'x', { ...data, dynasty: 'joseon' }).dynasty).toBe('joseon')
+    expect(applyTabooRevision(undefined, 'x', { ...data, dynasty: 'liu-song' }).dynasty).toBe('southern-dynasties')
   })
 
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
