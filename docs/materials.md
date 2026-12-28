@@ -288,6 +288,12 @@ Both relations are readings of the sources, not proof that the forms are one cha
 of its groups unifiable, and a compatibility mapping only states that one code point stands for another;
 neither makes the glyphs identical in every font.
 
+## Radical shapes
+
+`scripts/build_radical_forms.mjs` writes `data/radical-forms.json` from two lists. CJKVI's `radical-variants.txt` names variants of the radicals; the strokes and separate characters it also files under a radical, such as 甲 under 田, are left out. Unihan’s `kSimplifiedVariant` adds the simplified label where CJKVI has none. The UCV list (IRG N2978) groups shapes of components in general, look-alikes included, so its shapes are picked one by one in the script. Shapes that are characters with a reading of their own in Unihan, such as 𡕒 (kuà) under 夂, are left out by a fixed list in the script; a few remain as examples, such as 𦘒 under 聿. Shapes of 羽, 艹 and 辶 that share a code point are drawn side by side from GlyphWiki's outlines of the UCV entries.
+
+A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` corpus that differ in the radical alone, no description in common, both characters under that radical in Unihan, and a source in `han-variants` that records them as variants. Single examples only contain the shape. Pairs stand before single examples, since they show the change itself. Up to four examples are chosen: common pairs, common single characters, then rare pairs and rare single characters, by Unihan’s `kGradeLevel`, the first level of 通用規範漢字表 and 常用漢字.
+
 ## Variation sequences
 
 `scripts/build_variation_sequences.py` builds the table of every registered sequence of a base character and a variation selector:

@@ -4,7 +4,7 @@
   import { findPart, loadChars } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
   import { pageRoom } from '../lib/wiki.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { onPopState, route, setQuery } from '../lib/route.svelte.js'
   import {
     KANGXI_RADICALS,
     formatRadicalQuery,
@@ -14,6 +14,9 @@
     splitsForRadical,
     withRadicalRevisions,
   } from '../../src/radicals.js'
+  import { countForms, formatFormsQuery, parseFormsQuery } from '../../src/radical-forms.js'
+  import formData from '../../data/radical-forms.json' with { type: 'json' }
+  import RadicalForms from '../ui/RadicalForms.svelte'
   import Tiles from '../ui/Tiles.svelte'
 
   const room = pageRoom()
@@ -26,8 +29,22 @@
   const compoundSplits = $derived(splits.filter(entry => entry.kind === 'compound'))
   const allographSplits = $derived(splits.filter(entry => entry.kind === 'allograph'))
 
-  /** @type {'kangxi' | 'split'} */
-  let view = $state('kangxi')
+  /** What the table of shapes is filtered by; null while the radicals are open. */
+  const formFilter = $derived(parseFormsQuery(route.q))
+  const formCount = countForms(formData.radicals)
+  let index = $state(/** @type {'kangxi' | 'split'} */ ('kangxi'))
+  const view = $derived(formFilter === null ? index : 'forms')
+
+  /** @param {'kangxi' | 'split'} next */
+  function showIndex(next) {
+    index = next
+    if (formFilter !== null) setQuery('', { push: true })
+  }
+  // Back and Forward restore the query alone, so the index each query was opened from is kept here.
+  /** @type {Map<string, 'kangxi' | 'split'>} */
+  const indexOf = new Map()
+  $effect(() => { indexOf.set(route.q, index) })
+  $effect(() => onPopState(() => { index = indexOf.get(route.q) ?? index }))
   /** Cached IDS part membership sets keyed by component glyph. @type {Record<string, ReadonlySet<string>>} */
   let partSets = $state({})
   /** @type {Set<string>} */
@@ -38,6 +55,12 @@
   const activeSplit = $derived(parsed.split)
   const activeFilter = $derived(parsed.filter)
   const activeSplits = $derived(splitsForRadical(chosen, splits))
+
+  /** @param {number} radical */
+  function openRadical(radical) {
+    index = 'kangxi'
+    setQuery(String(radical), { push: true })
+  }
 
   /** @param {string} part */
   function ensurePart(part) {
@@ -178,16 +201,21 @@
     </div>
     <p class="ui-page-intro">{t('radicals.intro')}</p>
     <div class="ui-chip-row mode-row" role="group" aria-label={t('radicals.title')}>
-      <button type="button" class="ui-chip" aria-pressed={view === 'kangxi'} onclick={() => { view = 'kangxi' }}>
+      <button type="button" class="ui-chip" aria-pressed={view === 'kangxi'} onclick={() => showIndex('kangxi')}>
         {t('radicals.kangxi')} <span class="ui-count">214</span>
       </button>
-      <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => { view = 'split' }}>
+      <button type="button" class="ui-chip" aria-pressed={view === 'split'} onclick={() => showIndex('split')}>
         {t('radicals.split')} <span class="ui-count">{splits.length}</span>
+      </button>
+      <button type="button" class="ui-chip" aria-pressed={view === 'forms'} onclick={() => setQuery(formatFormsQuery(''), { push: true })}>
+        {t('radicals.forms')} <span class="ui-count">{formCount}</span>
       </button>
     </div>
   </header>
 
-  {#if view === 'kangxi'}
+  {#if formFilter !== null}
+    <RadicalForms filter={formFilter} onradical={openRadical} />
+  {:else if view === 'kangxi'}
     <div class="grid">
       {#each KANGXI_RADICALS as radical, i (radical)}
         {@const num = i + 1}
