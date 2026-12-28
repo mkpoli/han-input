@@ -1,6 +1,6 @@
 <script>
   // The readings of a Zhuang word by place, one line for each initial, with the phonetics and characters that go with them.
-  import { PLACES } from '../../scripts/sources/sawndip-places.mjs'
+  import { AREAS, PLACES } from '../../scripts/sources/sawndip-places.mjs'
   import { i18n, t } from '../lib/i18n.svelte.js'
 
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedPhonetic} PlacedPhonetic */
@@ -17,6 +17,14 @@
   const byForm = $derived(new Map(forms.map(item => [item.form, item])))
   /** @param {string[]} places */
   const namesOf = places => places.map(id => PLACES[id][han]).join(comma)
+  /** The readings of a line by vernacular, in the order of AREAS. @param {PlacedLine} line */
+  const areasOf = line => Object.entries(AREAS).flatMap(([id, area]) => {
+    const readings = line.readings.flatMap(([form, places]) => {
+      const here = places.filter(place => PLACES[place].area === id)
+      return here.length ? [{ form, here }] : []
+    })
+    return readings.length ? [{ id, area, readings }] : []
+  })
   /** A reading cut into its sounds and tone numbers. @param {string} text */
   const pieces = text => text.split(/(\d+′?)/).filter(Boolean)
   /** @param {string} key */
@@ -41,6 +49,7 @@
 </script>
 
 {#snippet reading(/** @type {string} */ text)}<span class="reading" lang="und-fonipa">{#each pieces(text) as piece}{#if /^\d/.test(piece)}<sup>{piece}</sup>{:else}{piece}{/if}{/each}</span>{/snippet}
+{#snippet branch(/** @type {boolean} */ north, /** @type {string} */ name)}<span class="branch">{t(north ? 'sawndip.north' : 'sawndip.south')}·{name}</span>{' '}{/snippet}
 {#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{#if item}{@render character(item)}{/if}{/each}{/snippet}
 
 <table role="table">
@@ -58,7 +67,7 @@
         <tr role="row">
           {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.tay].filter(Boolean).length}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></th>{/if}
           <th scope="row" role="rowheader">{headOf(line)}</th>
-          <td role="cell">{#each line.readings as [form, places] (form)}<span class="item">{namesOf(places)}&nbsp;{@render reading(form)}</span>{' '}{:else}—{/each}</td>
+          <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han])}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<span class="help" title={t('sawndip.disputedHelp')}>{PLACES[place][han]}</span>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
           <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
           <td role="cell">{#each verdicts(line) as group (group[0].char)}{@const { off, open, unsure } = group[0]}
             <span class="verdict">{#if line.by.length > group.length}{group.map(item => item.char).join(comma)}{colon}{/if}{#if unsure}{t('sawndip.unsure')}{:else if off}{placesOf(line)}{stop}<span class="off">{t('sawndip.differs', { parts: off.map(part => t(`sawndip.part.${part}`)).join(comma) })}</span>{:else}<b class="fit">{placesOf(line)}</b>{/if}{#if open}{stop}{t('sawndip.open')}{/if}</span>
@@ -72,7 +81,7 @@
       {#if sense.bouyei}
         <tr role="row">
           <th scope="row" role="rowheader">{t('sawndip.bouyei')}</th>
-          <td role="cell"><span class="item">{t('sawndip.wangmo')} {#each sense.bouyei.said as said (said)}{@render reading(said)}{' '}{/each}</span><span class="item" lang="pcc">{sense.bouyei.word}</span></td>
+          <td role="cell"><span class="area">{@render branch(true, t('sawndip.bouyeiArea'))}<span class="item">{t('sawndip.wangmo')} {#each sense.bouyei.said as said (said)}{@render reading(said)}{' '}{/each}</span><span class="item" lang="pcc">{sense.bouyei.word}</span></span></td>
           <td role="cell" class="none">—</td>
           <td role="cell"><a title={t('sawndip.bySpellingHelp')} href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">{t('sawndip.bySpelling')}</a></td>
           <td role="cell" class="chars">{#each sense.bouyei.forms as form (form)}{@render character({ form, sources: [] })}{/each}</td>
@@ -81,7 +90,7 @@
       {#if sense.tay}
         <tr role="row">
           <th scope="row" role="rowheader">{t('sawndip.tay')}</th>
-          <td role="cell">{#each sense.tay as item (item.word)}<span class="item" lang="tyz">{item.word}</span>{' '}{/each}</td>
+          <td role="cell"><span class="area">{@render branch(false, t('sawndip.tayArea'))}{#each sense.tay as item (item.word)}<span class="item" lang="tyz">{item.word}</span>{' '}{/each}</span></td>
           <td role="cell" class="none">—</td>
           <td role="cell">{t('sawndip.inDictionary')}{colon}{#each sense.tay.flatMap(item => item.entries) as [form, url], at (url)}{at ? comma : ''}<a href={url} lang="und-Hani">{form}</a>{/each}</td>
           <td role="cell" class="chars">{#each [...new Set(sense.tay.flatMap(item => item.entries.map(([form]) => form)))] as form (form)}{@render character({ form, sources: [] })}{/each}</td>
@@ -107,7 +116,8 @@
   sup{font-size:.7em;line-height:0}
   .item{margin-inline-end:.75em}
   .said{display:inline-block;margin-inline-end:.5em}
-  .verdict{display:block}
+  .area,.verdict{display:block}
+  .branch{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft);margin-inline-end:.25em}
   .fit{color:light-dark(#1d7a46,#6fcf97)}
   .off{color:light-dark(#b0452c,#f0957c)}
   .chars{min-inline-size:7.5rem}

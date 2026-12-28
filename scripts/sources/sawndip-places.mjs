@@ -2,15 +2,26 @@
 // The readings come from ABVD and 漢字音典; the choice of phonetic and place is an inference, since no source
 // at hand names the place of these characters.
 
-/** The nineteen Zhuang places of ABVD, by its language number. @type {Record<string, { zh: string, hans: string, en: string }>} */
+/**
+ * The vernaculars (土語) of 《壯語方言研究》 (1999) that the places belong to, northern ones first.
+ * @type {Record<string, { zh: string, hans: string, en: string, north: boolean }>}
+ */
+export const AREAS = {
+  yongbei: { zh: '邕北', hans: '邕北', en: 'Yongbei', north: true }, hongshuihe: { zh: '紅水河', hans: '红水河', en: 'Hongshuihe', north: true },
+  lianshan: { zh: '連山', hans: '连山', en: 'Lianshan', north: true }, yongnan: { zh: '邕南', hans: '邕南', en: 'Yongnan', north: false },
+  zuojiang: { zh: '左江', hans: '左江', en: 'Zuojiang', north: false }, dejing: { zh: '德靖', hans: '德靖', en: 'Dejing', north: false },
+  yanguang: { zh: '硯廣', hans: '砚广', en: 'Yanguang', north: false }, wenma: { zh: '文麻', hans: '文麻', en: 'Wenma', north: false },
+}
+
+/** The nineteen Zhuang places of ABVD, by its language number. @type {Record<string, { zh: string, hans: string, en: string, area: string, disputed?: boolean }>} `disputed`: the descriptions differ on the area */
 export const PLACES = {
-  767: { zh: '武鳴', hans: '武鸣', en: 'Wuming' }, 837: { zh: '貴港', hans: '贵港', en: 'Guigang' }, 839: { zh: '來賓', hans: '来宾', en: 'Laibin' },
-  845: { zh: '上林', hans: '上林', en: 'Shanglin' }, 840: { zh: '連山', hans: '连山', en: 'Lianshan' }, 841: { zh: '隆安', hans: '隆安', en: "Long'an" },
-  849: { zh: '邕南', hans: '邕南', en: 'Yongnan' }, 835: { zh: '扶綏', hans: '扶绥', en: 'Fusui' }, 844: { zh: '欽州', hans: '钦州', en: 'Qinzhou' },
-  846: { zh: '上思', hans: '上思', en: 'Shangsi' }, 850: { zh: '崇左', hans: '崇左', en: 'Chongzuo' }, 843: { zh: '寧明', hans: '宁明', en: 'Ningming' },
-  842: { zh: '龍州', hans: '龙州', en: 'Longzhou' }, 833: { zh: '大新', hans: '大新', en: 'Daxin' }, 838: { zh: '靖西', hans: '靖西', en: 'Jingxi' },
-  834: { zh: '德保', hans: '德保', en: 'Debao' }, 836: { zh: '廣南', hans: '广南', en: 'Guangnan' }, 848: { zh: '硯山', hans: '砚山', en: 'Yanshan' },
-  847: { zh: '文馬', hans: '文马', en: 'Wenma' },
+  767: { zh: '武鳴', hans: '武鸣', en: 'Wuming', area: 'yongbei' }, 837: { zh: '貴港', hans: '贵港', en: 'Guigang', area: 'hongshuihe' }, 839: { zh: '來賓', hans: '来宾', en: 'Laibin', area: 'hongshuihe' },
+  845: { zh: '上林', hans: '上林', en: 'Shanglin', area: 'hongshuihe' }, 840: { zh: '連山', hans: '连山', en: 'Lianshan', area: 'lianshan' }, 841: { zh: '隆安', hans: '隆安', en: "Long'an", area: 'yongnan' },
+  849: { zh: '邕南', hans: '邕南', en: 'Yongnan', area: 'yongnan' }, 835: { zh: '扶綏', hans: '扶绥', en: 'Fusui', area: 'yongnan' }, 844: { zh: '欽州', hans: '钦州', en: 'Qinzhou', area: 'yongnan' },
+  846: { zh: '上思', hans: '上思', en: 'Shangsi', area: 'yongnan' }, 850: { zh: '崇左', hans: '崇左', en: 'Chongzuo', area: 'yongnan', disputed: true }, 843: { zh: '寧明', hans: '宁明', en: 'Ningming', area: 'zuojiang' },
+  842: { zh: '龍州', hans: '龙州', en: 'Longzhou', area: 'zuojiang' }, 833: { zh: '大新', hans: '大新', en: 'Daxin', area: 'zuojiang' }, 838: { zh: '靖西', hans: '靖西', en: 'Jingxi', area: 'dejing' },
+  834: { zh: '德保', hans: '德保', en: 'Debao', area: 'dejing' }, 836: { zh: '廣南', hans: '广南', en: 'Guangnan', area: 'yanguang' }, 848: { zh: '硯山', hans: '砚山', en: 'Yanshan', area: 'yanguang' },
+  847: { zh: '文馬', hans: '文马', en: 'Wenma', area: 'wenma' },
 }
 
 /** The Chinese readings shown for a phonetic: of each kind, the first variety of 漢字音典 that has the character. */

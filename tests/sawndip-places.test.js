@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import places from '../data/sawndip-places.json'
-import { SENSES, buildSawndipPlaces, initialOf, quocNgu } from '../scripts/sources/sawndip-places.mjs'
+import { AREAS, PLACES, SENSES, buildSawndipPlaces, initialOf, quocNgu } from '../scripts/sources/sawndip-places.mjs'
 import { joinSawndip } from '../app/lib/sawndip.js'
 
 const row = (Language_ID, Parameter_ID, Form) => ({ Language_ID, Parameter_ID, Form })
@@ -35,4 +35,8 @@ test('a word with places keeps its characters', () => {
 
 test('Sino-Vietnamese keystrokes become Quốc ngữ', () => {
   expect(['phaamr', 'thoon', 'luwowng', 'lieeux', 'giowis', 'ddaij', 'gias', 'cuwur', 'truwx', 'nhaapj'].map(quocNgu)).toEqual(['phẩm', 'thôn', 'lương', 'liễu', 'giới', 'đại', 'giá', 'cửu', 'trữ', 'nhập'].map(text => text.normalize('NFC')))
+})
+
+test('every place belongs to a vernacular', () => {
+  expect(Object.values(PLACES).filter(place => !AREAS[place.area])).toEqual([])
 })
