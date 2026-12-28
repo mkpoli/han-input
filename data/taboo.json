@@ -336,6 +336,16 @@
       "isbn": "978-7-101-06995-2"
     },
     {
+      "id": "nanming-shi-2006",
+      "author": "錢海岳",
+      "authorEn": "Qian Haiyue",
+      "work": "南明史",
+      "workEn": "Nanming Shi [History of the Southern Ming]",
+      "publisher": "北京：中華書局",
+      "publisherEn": "Beijing: Zhonghua Book Company",
+      "year": "2006"
+    },
+    {
       "id": "wang-2015",
       "author": "王建",
       "authorEn": "Wang Jian",
@@ -9591,6 +9601,70 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 53引《經史避名匯考》卷二三所引《六書正義》：「成祖諱棣，省作『捸』。」"
     },
     {
+      "id": "ming-jun-ancient",
+      "char": "鈞",
+      "tabooForm": "銁",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "omissionZh": "改用古文「銁」",
+      "omissionEn": "The ancient form 銁 was used",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 156引《經史避名匯考》卷二三所引《六書正義》：「今萬曆皇帝諱翊鈞，用古『銁』。」"
+    },
+    {
+      "id": "ming-jun-even",
+      "char": "鈞",
+      "tabooForm": "均",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：晚明人及明遺民著作多避明諱，「鈞」改作「均」，未舉所據原書。"
+    },
+    {
+      "id": "ming-jun-yu",
+      "char": "鈞",
+      "tabooForm": "禹",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明神宗朱翊鈞",
+      "rulerEn": "Zhu Yijun (Wanli Emperor)",
+      "kind": "substitution",
+      "omissionZh": "地名「鈞州」改「禹州」",
+      "omissionEn": "The prefecture 鈞州 was renamed 禹州",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 156引《明史・地理志三》：禹州元時稱鈞州，萬曆三年四月避諱改名。"
+    },
+    {
+      "id": "ming-chang",
+      "char": "常",
+      "tabooForm": "嘗",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明光宗朱常洛",
+      "rulerEn": "Zhu Changluo (Taichang Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 28：明人避光宗諱，「常」每作「嘗」，如「奉嘗」「綱嘗」「太嘗寺」「嘗熟縣」；明末刻本《册府元龜》亦改「常」爲「嘗」。錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「常」改作「嘗」。"
+    },
+    {
+      "id": "ming-luo",
+      "char": "洛",
+      "tabooForm": "雒",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明光宗朱常洛",
+      "rulerEn": "Zhu Changluo (Taichang Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 186–187引《明史・禮志五》：天啟元年正月從禮部奏，「凡從點水加各字者，俱改爲『雒』」。"
+    },
+    {
       "id": "ming-xiao",
       "char": "校",
       "tabooForm": "挍",
@@ -9609,6 +9683,83 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 303引《正字通・手部》：「明避御諱，『校』省作『挍』。」又《經史避名匯考》卷二三：明末汲古閣刻本亦多作「挍」。王氏附注引錢大昕說，漢碑已多作「挍」。"
+    },
+    {
+      "id": "ming-xiao-compare",
+      "char": "校",
+      "tabooForm": "較",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明熹宗朱由校",
+      "rulerEn": "Zhu Youjiao (Tianqi Emperor)",
+      "kind": "substitution",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 302–303引《明史・禮志五》：天啟元年正月從禮部奏，「從木加交字者，俱改爲『較』」。錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「校」改作「較」。"
+    },
+    {
+      "id": "ming-jian",
+      "char": "檢",
+      "tabooForm": "簡",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明思宗朱由檢",
+      "rulerEn": "Zhu Youjian (Chongzhen Emperor)",
+      "kind": "substitution",
+      "omissionZh": "官名「檢討」「檢校」改「簡討」「簡校」",
+      "omissionEn": "The offices 檢討 and 檢校 became 簡討 and 簡校",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 137–138引《正字通・木部》：「明避上諱作『簡』。改館員檢討爲簡討，府佐檢校爲簡校。」錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14亦著錄「檢」改作「簡」。"
+    },
+    {
+      "id": "ming-jian-hand",
+      "char": "檢",
+      "tabooForm": "撿",
+      "ids": "⿰扌僉",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明思宗朱由檢",
+      "rulerEn": "Zhu Youjian (Chongzhen Emperor)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "木",
+          "to": "扌"
+        }
+      ],
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 138引《經史避名匯考》卷二三：明季書「芝檢」「石檢」「玉檢」等概作「撿」，汲古閣崇禎年間刻本亦然。"
+    },
+    {
+      "id": "ming-song",
+      "char": "松",
+      "tabooForm": "嵩",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明安宗朱由崧",
+      "rulerEn": "Zhu Yousong (Hongguang Emperor of Southern Ming)",
+      "avoids": "崧",
+      "kind": "substitution",
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：晚明人及明遺民著作多避明諱，避安宗由崧諱，「松」改作「嵩」，未舉所據原書。王彥坤《歷代避諱字彙典》（2009）p. 264亦以「松」爲避諱字，其名作「由菘」。"
+    },
+    {
+      "id": "ming-song-river",
+      "char": "淞",
+      "ids": "⿰氵嵩",
+      "evidence": "secondary",
+      "dynasty": "ming",
+      "ruler": "明安宗朱由崧",
+      "rulerEn": "Zhu Yousong (Hongguang Emperor of Southern Ming)",
+      "avoids": "崧",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "松",
+          "to": "嵩"
+        }
+      ],
+      "sourceId": "nanming-shi-2006",
+      "citation": "錢海岳《南明史》（2006）書前中華書局編輯部說明，p. 14：「松」改作「嵩」，「淞」改作「⿰氵嵩」，未舉所據原書。"
     },
     {
       "id": "song-shen-shen",
