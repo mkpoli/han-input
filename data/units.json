@@ -758,7 +758,7 @@
               "cells": [
                 { "unit": "t", "ids": "⿺克屯" },
                 { "unit": "100 kg", "ids": "⿺克石" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "ids": "⿺克錢" },
@@ -823,7 +823,7 @@
               "cells": [
                 { "unit": "t", "ids": "⿺克屯" },
                 { "unit": "100 kg", "ids": "⿺克石" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
@@ -889,7 +889,7 @@
               "page": "21",
               "cells": [
                 { "unit": "100 kg", "char": "𠓏" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
@@ -1082,7 +1082,7 @@
               "cells": [
                 { "unit": "t", "char": "𠓎" },
                 { "unit": "100 kg", "char": "𠓏" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
