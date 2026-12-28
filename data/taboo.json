@@ -10162,7 +10162,7 @@
       "avoids": "誠",
       "kind": "substitution",
       "omissionZh": "「成德軍」改「武順軍」",
-      "omissionEn": "The army 成德 became 武順",
+      "omissionEn": "The military circuit 成德 became 武順",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 201：《資治通鑑・唐紀八十一》：「更名成德軍曰武順。」胡三省注：「以朱全忠父名誠，故改成德爲武順。」"
@@ -10593,7 +10593,7 @@
       "rulerEn": "Guo Wei (Emperor Taizu of Later Zhou)",
       "kind": "substitution",
       "omissionZh": "「威勝軍」改「武勝軍」",
-      "omissionEn": "The army 威勝 became 武勝",
+      "omissionEn": "The military circuit 威勝 became 武勝",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 201：《資治通鑑・後漢紀四》胡三省注：「周廣順二年三月，始改鄧州威勝軍爲武勝軍，避周太祖名也。」"
@@ -10607,7 +10607,7 @@
       "rulerEn": "Guo Wei (Emperor Taizu of Later Zhou)",
       "kind": "substitution",
       "omissionZh": "「威信軍」改「彰信軍」",
-      "omissionEn": "The army 威信 became 彰信",
+      "omissionEn": "The military circuit 威信 became 彰信",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 254：《資治通鑑・後周紀三》胡三省注：「周改曹州威信軍爲彰信軍，避太祖諱也。」"
@@ -10764,8 +10764,8 @@
       "rulerEn": "Wang Shenzhi (Min, temple name Taizu)",
       "avoids": "審",
       "kind": "substitution",
-      "omissionZh": "縣名「沈溪」改「尤溪」，姓氏「沈」改「尤」",
-      "omissionEn": "The district 沈溪 became 尤溪, and the surname 沈 became 尤",
+      "omissionZh": "溪名「沈溪」改「尤溪」，溪上姓氏「沈」改「尤」",
+      "omissionEn": "The stream 沈溪 became 尤溪, and the surname 沈 of the people living there became 尤",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 239：吳任臣《十國春秋・地理表下》：「縣有沈溪，溪上沈姓者居之，後避閩太祖諱改名尤，而沈姓亦更尤。」"
