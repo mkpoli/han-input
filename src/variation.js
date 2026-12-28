@@ -1,0 +1,118 @@
+// The table of variation sequences: what a query asks for, which characters a filter keeps, and how
+// the forms of one character are named, grouped and folded. scripts/build_variation_sequences.py builds the data.
+
+/** @typedef {'font' | 'glyphwiki' | 'description'} Ground why two sequences count as the same */
+/** @typedef {'noto-jp' | 'noto-kr' | 'ipamj' | 'glyphwiki'} Witness */
+/**
+ * @typedef {{ vs: string, in: [number, string][], wiki?: number, glyph?: string, dump?: 1, font?: [Witness, number],
+ *   ids?: string, loose?: 1, same?: Partial<Record<Ground, number[]>>, plain?: Witness[] }} Sequence
+ */
+/** @typedef {{ outlines: string[], chars: Record<string, { plain: number | null, sequences: Sequence[] }> }} Block */
+/** @typedef {[char: string, sequences: number, forms: number, collections: number]} IndexRow */
+/**
+ * @typedef {{ ivd: string, ucd: string, collections: string[], chars: IndexRow[],
+ *   counts: { sequences: number, characters: number, registrations: number, forms: number, glyphwiki: number, font: number,
+ *     without: number, shared: number, plain: number, same: Record<Ground, [sequences: number, groups: number]> } }} Index
+ */
+
+/** @param {string} char */
+export const blockOf = char => ((char.codePointAt(0) ?? 0) >> 8).toString(16)
+
+/** The number a selector is called by: U+FE00 is VS1 and U+E0100 VS17. @param {string} code */
+export function selectorNumber(code) {
+  const point = parseInt(code, 16)
+  return point >= 0xE0100 ? point - 0xE0100 + 17 : point - 0xFE00 + 1
+}
+
+/** @param {string} char @param {string} code */
+export const withSelector = (char, code) => char + String.fromCodePoint(parseInt(code, 16))
+
+/** @param {number} point */
+const isSelector = point => (point >= 0xFE00 && point <= 0xFE0F) || (point >= 0xE0100 && point <= 0xE01EF)
+
+const PART = 'part:'
+
+/**
+ * What a query asks for: characters typed or given by code point, or the characters holding a part.
+ * @param {string} query @returns {{ chars: string[], part: string }}
+ */
+export function parseQuery(query) {
+  const text = query.trim()
+  if (text.startsWith(PART)) return { chars: [], part: [...text.slice(PART.length)][0] ?? '' }
+  /** @type {string[]} */
+  const chars = []
+  const rest = text.replace(/(?:U\+|&#x|\\u\{?)([0-9A-F]{4,6})[;}]?/gi, (_, hex) => {
+    const point = parseInt(hex, 16)
+    return point <= 0x10FFFF && (point < 0xD800 || point > 0xDFFF) ? String.fromCodePoint(point) : ''
+  })
+  for (const char of /^[0-9A-F]{4,5}$/i.test(rest) ? String.fromCodePoint(parseInt(rest, 16)) : rest) {
+    if (/\p{Ideographic}/u.test(char) && !isSelector(char.codePointAt(0) ?? 0) && !chars.includes(char)) chars.push(char)
+  }
+  return { chars, part: '' }
+}
+
+/** @param {string} char */
+export const partQuery = char => PART + char
+
+/**
+ * @typedef {{ chars?: string[], part?: ReadonlySet<string> | null, collection?: number, radical?: number, strokes?: number, forms?: number }} Filter
+ * `collection` is an index into the list of collections, -1 for all; `forms` the least number of different forms.
+ */
+
+/**
+ * The characters a filter keeps, in code point order; typed characters keep the order they were typed in.
+ * @param {IndexRow[]} rows @param {Filter} filter @param {(char: string) => { strokes: number, radical: string } | undefined} about
+ */
+export function filterRows(rows, filter, about) {
+  const { chars = [], part = null, collection = -1, radical = 0, strokes = 0, forms = 0 } = filter
+  const kept = rows.filter(([char, , different, held]) => {
+    if (chars.length && !chars.includes(char)) return false
+    if (part && !part.has(char)) return false
+    if (collection >= 0 && !(held >> collection & 1)) return false
+    if (different < forms) return false
+    if (!radical && !strokes) return true
+    const row = about(char)
+    return Boolean(row) && (!radical || parseInt(row?.radical ?? '', 10) === radical) && (!strokes || row?.strokes === strokes)
+  })
+  return chars.length ? kept.sort((a, b) => chars.indexOf(a[0]) - chars.indexOf(b[0])) : kept
+}
+
+/** The grounds that make two sequences one form. A shared description is weaker, and folds nothing. */
+export const FOLDING = /** @type {const} */ (['font', 'glyphwiki'])
+
+/**
+ * The sequences of a character with those of one form behind the first of it.
+ * @param {Sequence[]} sequences @returns {{ sequence: Sequence, others: string[] }[]}
+ */
+export function foldForms(sequences) {
+  /** @type {{ sequence: Sequence, others: string[], marks: Set<string> }[]} */
+  const forms = []
+  for (const sequence of sequences) {
+    const marks = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).map(number => `${ground}${number}`))
+    const first = forms.find(form => marks.some(mark => form.marks.has(mark)))
+    if (first) {
+      first.others.push(sequence.vs)
+      for (const mark of marks) first.marks.add(mark)
+    } else forms.push({ sequence, others: [], marks: new Set(marks) })
+  }
+  return forms.map(({ sequence, others }) => ({ sequence, others }))
+}
+
+/**
+ * The outlines two forms are laid over each other with: of one font where both have it, since two
+ * fonts' drawings of one shape differ everywhere.
+ * @param {{ wiki: number | null | undefined, font?: Sequence['font'] }} a @param {{ wiki: number | null | undefined, font?: Sequence['font'] }} b
+ * @returns {{ witness: Witness, a: number, b: number } | null}
+ */
+export function comparedOutlines(a, b) {
+  if (a.font && b.font && a.font[0] === b.font[0]) return { witness: a.font[0], a: a.font[1], b: b.font[1] }
+  if (a.wiki != null && b.wiki != null) return { witness: 'glyphwiki', a: a.wiki, b: b.wiki }
+  return null
+}
+
+/** Where the registered form of a sequence can be seen: the chart of its collection, or the code chart of its compatibility ideograph.
+ * @param {string} edition @param {string} collection @param {string} name */
+export function chartUrl(edition, collection, name) {
+  if (collection !== 'Standardized') return `https://www.unicode.org/ivd/data/${edition}/IVD_Charts_${collection}.pdf`
+  return `https://www.unicode.org/charts/PDF/${parseInt(name.slice(2), 16) >= 0x2F800 ? 'U2F800' : 'UF900'}.pdf`
+}

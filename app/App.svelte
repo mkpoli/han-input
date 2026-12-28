@@ -35,6 +35,7 @@
   import Music from './pages/Music.svelte'
   import Units from './pages/Units.svelte'
   import Radicals from './pages/Radicals.svelte'
+  import Variation from './pages/Variation.svelte'
   import Dialects from './pages/Dialects.svelte'
   import Hun from './pages/Hun.svelte'
   import Etymons from './pages/Etymons.svelte'
@@ -219,6 +220,7 @@
     {:else if route.page === 'music'}<Music />
     {:else if route.page === 'units'}<Units />
     {:else if route.page === 'radicals'}<Radicals />
+    {:else if route.page === 'variation'}<Variation />
     {:else if route.page === 'dialects'}<Dialects />
     {:else if route.page === 'hun'}<Hun />
     {:else if route.page === 'etymons'}<Etymons />
