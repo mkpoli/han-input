@@ -5,11 +5,11 @@
 //
 // Only words that some source writes in Sawndip are kept.
 import { spawn } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { CACHE, fetchOnce } from './lib.mjs'
-import { buildSawndipWords } from './sources/sawndip-words.mjs'
+import { buildSawndipWords, decodeXml } from './sources/sawndip-words.mjs'
 
 const REDUCED = join(CACHE, 'wikt-sawndip.json')
 const OUT = join(import.meta.dirname, '..', 'data', 'sawndip-words.json')
@@ -28,6 +28,7 @@ async function read(command, file, each) {
 if (process.argv[2] === '--read') {
   const root = process.argv[3]
   if (!root) throw new Error('--read needs the folder of the dumps')
+  mkdirSync(CACHE, { recursive: true })
   /** @type {object[]} */
   const english = []
   /** @type {{ head: string, za: string[], zh: string[] }[]} */
@@ -55,14 +56,14 @@ if (process.argv[2] === '--read') {
   let section = null
   await read('bzcat', join(root, CHINESE), line => {
     const page = /<title>([^<]+)<\/title>/.exec(line)
-    if (page) { title = page[1]; section = null; return }
-    const text = line.replace(/^.*<text[^>]*>/, '')
+    if (page) { title = decodeXml(page[1]); section = null; return }
+    const text = decodeXml(line.replace(/^.*<text[^>]*>/, '').replace('</text>', ''))
     if (/^==[^=].*==\s*$/.test(text)) {
       section = /^==\s*(?:壮语|壯語|\{\{=?-?za-?=?\}\})\s*==/.test(text) ? [] : null
       if (section) chinese.push([title, section])
       return
     }
-    section?.push(text.replace('</text>', ''))
+    section?.push(text)
     if (line.includes('</text>')) section = null
   })
   writeFileSync(REDUCED, JSON.stringify({ english, chinese, linked }))

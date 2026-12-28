@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import words from '../data/sawndip-words.json' with { type: 'json' }
-import { findSawndip, joinSawndip } from '../app/lib/sawndip.js'
-import { buildSawndipWords, chineseForm, englishForm, plainDefinition } from '../scripts/sources/sawndip-words.mjs'
+import { findSawndip, joinSawndip, loadSawndip } from '../app/lib/sawndip.js'
+import { buildSawndipWords, chineseForm, decodeXml, englishForm, plainDefinition } from '../scripts/sources/sawndip-words.mjs'
 import { bothScripts } from '../scripts/sources/han-scripts.mjs'
 
 const table = [
@@ -52,6 +52,20 @@ describe('reading Wiktionary', () => {
       .toEqual([{ word: 'sik', en: ['tin', 'to tear'], zh: ['錫'], hans: ['锡'], rest: ['to tear'] }])
     const hearts = ['heart (organ)', 'heart (seat of emotions)']
     expect(buildSawndipWords([{ word: 'sim', senses: hearts.map(text => ({ glosses: [text] })) }], [], [{ head: 'heart', za: ['sim'], zh: ['心臟'] }])[0].rest).toEqual(hearts)
+  })
+  test('undoes the entities of the dump once, so that a reference is left out', () => {
+    expect(plainDefinition(decodeXml('# [[狗]] &lt;ref&gt;參考書&lt;/ref&gt;'))).toBe('狗')
+    expect(decodeXml('&amp;lt;')).toBe('&lt;')
+  })
+  test('leaves out a compound written with an apostrophe', () => {
+    expect(buildSawndipWords([], [['aeuq', ["# [[bwnh'aeuq]] （見bwnhndong）漚肥", '# 燉']]])[0].zh).toEqual(['燉'])
+  })
+  test('keeps the English meanings that a Chinese definition is not known to cover', () => {
+    const senses = ['used for adult men', 'to cough'].map(text => ({ glosses: [text] }))
+    expect(buildSawndipWords([{ word: 'ae', senses }], [['ae', ['# 咳嗽']]])[0].rest).toEqual(['used for adult men', 'to cough'])
+    expect(buildSawndipWords([{ word: 'ae', senses }], [['ae', ['# 咳嗽']]], [{ head: 'cough', za: ['ae'], zh: ['咳嗽'] }])[0].rest).toEqual(['used for adult men'])
+    expect(buildSawndipWords([{ word: 'fwj', senses: [{ glosses: ['cloud'] }] }], [['fwj', ['# 雲']]])[0].rest).toBeUndefined()
+    expect(words.find(row => row.word === 'gauq').rest).toEqual(['to nurse; to care for; to protect'])
   })
   test('keeps nested definitions, and leaves a compound to its own entry', () => {
     expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '#[[aenbik]]', '## 强迫', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))
@@ -111,5 +125,18 @@ describe('the dictionary', () => {
     expect(words.length).toBeGreaterThan(900)
     for (const row of words) expect(Boolean(row.en || row.zh || row.forms), row.word).toBe(true)
     expect(words.flatMap(row => row.zh ?? []).filter(text => /[{}|]|==/.test(text))).toEqual([])
+  })
+})
+
+describe('loading', () => {
+  test('asks for the table again after it was missing', async () => {
+    const real = globalThis.fetch
+    let calls = 0
+    globalThis.fetch = /** @type {typeof fetch} */ (/** @type {unknown} */ (async () => (++calls === 1 ? new Response('', { status: 404 }) : new Response('raemx\t淰\n'))))
+    try {
+      await expect(loadSawndip()).rejects.toThrow()
+      expect((await loadSawndip()).some(row => row.word === 'raemx')).toBe(true)
+      expect(calls).toBe(2)
+    } finally { globalThis.fetch = real }
   })
 })
