@@ -1137,6 +1137,217 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 304：《後漢書・獻帝紀》李賢注曰「『協』之字曰『合』」。"
     },
     {
+      "id": "three-kingdoms-cao",
+      "char": "操",
+      "tabooForm": "捉",
+      "altForms": [
+        "散"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏武帝曹操",
+      "rulerEn": "Emperor Wu of Wei (Cao Cao)",
+      "kind": "substitution",
+      "omissionZh": "「操刀」作「捉刀」；琴曲《廣陵散》稱「散」，周廣業以爲避「操」字",
+      "omissionEn": "操刀, to hold a sword, was written 捉刀; by one account the qin piece 廣陵散 is called 散 to avoid 操, the usual word for such a piece",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 22：《經史避名匯考》卷九：「捉即操也。……魏諱改『捉』，六朝因之。」又：「『廣陵』本古琴操名，非康自製。其曰『散』者，因避武帝諱耳。」"
+    },
+    {
+      "id": "three-kingdoms-cao-can",
+      "char": "懆",
+      "tabooForm": "慘",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏武帝曹操",
+      "rulerEn": "Emperor Wu of Wei (Cao Cao)",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "喿",
+          "to": "參"
+        }
+      ],
+      "avoids": "操",
+      "omissionZh": "從「喿」之字多改從「參」，如《詩經》「懆懆」作「慘慘」",
+      "omissionEn": "Characters with 喿 were often written with 參: 懆懆 in the Book of Songs became 慘慘",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 22–23：《毛詩傳箋通釋》卷八：「魏晉間避武帝諱，凡從『喿』之字多改從『參』，……《北山》詩『或慘慘畏咎』，《釋文》：『慘本作懆。』《抑》詩『我心慘慘』，張參《五經文字》作『懆』。」"
+    },
+    {
+      "id": "three-kingdoms-rui",
+      "char": "叡",
+      "tabooForm": "諱",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏明帝曹叡",
+      "rulerEn": "Emperor Ming of Wei (Cao Rui)",
+      "kind": "substitution",
+      "omissionZh": "不書其名，以「諱」字代",
+      "omissionEn": "His name was not written; the word 諱, “taboo name”, stands in its place",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 224：《三國志》卷五裴注引《魏書》：「（甄）后笑答之曰：『諱等自隨夫人，我當何憂！』」《經史避名匯考》卷九：「『諱』指明帝名也。……此以『諱』代名之始。」"
+    },
+    {
+      "id": "three-kingdoms-fang",
+      "char": "芳",
+      "tabooForm": "華",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "魏齊王曹芳",
+      "rulerEn": "Cao Fang, Prince of Qi, emperor of Wei",
+      "kind": "substitution",
+      "omissionZh": "園名「芳林園」改「華林園」",
+      "omissionEn": "The garden 芳林園 became 華林園",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 60：《三國志・魏書・文帝紀》裴松之注：「芳林園即今華林園，齊王芳即位，改爲華林。」"
+    },
+    {
+      "id": "three-kingdoms-jing",
+      "char": "敬",
+      "tabooForm": "度",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "蜀漢昭烈帝劉備之叔父（字子敬）",
+      "rulerEn": "Uncle of Liu Bei of Shu Han (courtesy name Zijing)",
+      "kind": "substitution",
+      "omissionZh": "孟達本字「子敬」，改「子度」",
+      "omissionEn": "The courtesy name of Meng Da, 子敬, became 子度",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 430：《三國志・蜀書・劉封傳》：「（孟）達本字子敬，避先主叔父敬，改之。」注：陳垣以爲「子敬」爲劉備叔父字。"
+    },
+    {
+      "id": "three-kingdoms-zhong",
+      "char": "鍾",
+      "tabooForm": "蔣",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權之曾祖孫鍾",
+      "rulerEn": "Sun Zhong, great-grandfather of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "山名「鍾山」改「蔣山」，取死於此山之蔣子文之姓",
+      "omissionEn": "The mountain 鍾山 became 蔣山, after Jiang Ziwen, who died there",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 420：《六朝事蹟編類》卷上：「漢末有秣陵尉蔣子文，逐盜死於鍾山，吳大帝爲立廟，封曰蔣侯。《吳錄》云：『大帝祖諱鍾，因改名曰蔣山。』」"
+    },
+    {
+      "id": "three-kingdoms-jian",
+      "char": "堅",
+      "tabooForm": "牢",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳武烈皇帝孫堅",
+      "rulerEn": "Sun Jian, father of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "「城堅」作「城牢」",
+      "omissionEn": "A strong city wall is called 牢 in place of 堅",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 135：《三國志・吳書・陸遜傳》：「城牢糧足，無可憂也。」《經史避名匯考》卷九：「『牢』字避堅諱也。」"
+    },
+    {
+      "id": "three-kingdoms-ce",
+      "char": "策",
+      "tabooForm": "計",
+      "altForms": [
+        "詔",
+        "筴"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳長沙桓王孫策",
+      "rulerEn": "Sun Ce, elder brother of Sun Quan of Wu",
+      "kind": "substitution",
+      "omissionZh": "「策」作「計」，「策書」稱「詔」，書籍中又作「筴」",
+      "omissionEn": "策, “plan”, became 計; a 策 of appointment was called 詔; books also write 筴",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 23–24：《經史避名匯考》卷九：孫權赤烏元年詔「智無遺計」，「則知『策』改爲『計』也」；「蓋當時避桓王諱，凡策皆稱詔」；「所見東州舊本皆避吳諱作『筴』而讀曰『策』」。"
+    },
+    {
+      "id": "three-kingdoms-ce-song",
+      "char": "策",
+      "tabooForm": "筞",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳長沙桓王孫策",
+      "rulerEn": "Sun Ce, elder brother of Sun Quan of Wu",
+      "kind": "component-substitution",
+      "change": [
+        {
+          "part": "朿",
+          "to": "宋"
+        }
+      ],
+      "omissionZh": "「竹」下「朿」作「宋」",
+      "omissionEn": "朿 under 竹 is written 宋",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24：〔變體〕《顏氏家訓・書證篇》：「簡策字，竹下施朿。末代隸書，似『杞宋』之『宋』。」《經史避名匯考》卷九引《韻補》「俗作筞」及陸雲《九愍》「投筞」，謂「實皆江左變體也」。"
+    },
+    {
+      "id": "three-kingdoms-quan",
+      "char": "權",
+      "tabooForm": "柄",
+      "altForms": [
+        "勢",
+        "樞",
+        "威"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權",
+      "rulerEn": "Emperor Da of Wu (Sun Quan)",
+      "kind": "substitution",
+      "omissionZh": "「威權」作「威柄」，「擅國權」作「擅國勢」；又作「樞」「威」",
+      "omissionEn": "權, “power”, became 柄 or 勢, and also 樞 or 威",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 219–220：《經史避名匯考》卷九：「凡『權』字皆易以『柄』及『勢』。」又稱劉備答孫權書「借樞於操」避「權」字以「樞」代之。《管子・明法》「威不兩錯」，任林圃云：「蓋三國時吳人避孫權諱所改。」"
+    },
+    {
+      "id": "three-kingdoms-he",
+      "char": "禾",
+      "tabooForm": "嘉",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳大帝孫權之太子孫和",
+      "rulerEn": "Sun He, crown prince of Sun Quan of Wu",
+      "kind": "substitution",
+      "avoids": "和",
+      "omissionZh": "縣名「禾興」改「嘉興」；避嫌名",
+      "omissionEn": "The county 禾興 became 嘉興, since 禾 sounds like his name 和",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 87：《三國志・吳主傳》：「（赤烏）五年春正月，立子和爲太子，大赦，改禾興爲嘉興。」陳垣：「此諱嫌名之始也。」"
+    },
+    {
+      "id": "three-kingdoms-xiu",
+      "char": "休",
+      "tabooForm": "海",
+      "altForms": [
+        "乾"
+      ],
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳景帝孫休",
+      "rulerEn": "Emperor Jing of Wu (Sun Xiu)",
+      "kind": "substitution",
+      "omissionZh": "縣名「休陽」改「海陽」；「休命」作「乾命」",
+      "omissionEn": "The county 休陽 became 海陽, and 休命 was written 乾命",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 306：《太平寰宇記》卷一〇四引《邑圖》：「吳割歙縣西北分置休陽縣……避孫休名，改爲海陽縣。」吳天璽元年封禪碑有「對揚乾命」語，王彥坤按：不言「休命」而用「乾命」，避景帝諱。"
+    },
+    {
+      "id": "three-kingdoms-zong",
+      "char": "宗",
+      "tabooForm": "仁",
+      "evidence": "secondary",
+      "dynasty": "three-kingdoms",
+      "ruler": "吳末帝孫晧（字元宗）",
+      "rulerEn": "Sun Hao, last emperor of Wu (courtesy name Yuanzong)",
+      "kind": "substitution",
+      "omissionZh": "人名「孟宗」改「孟仁」；所避爲其字",
+      "omissionEn": "The name 孟宗 became 孟仁; the character avoided is from his courtesy name",
+      "sourceId": "wang-2009",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 430：《三國志・吳書・孫晧傳》「司空孟仁卒」，裴注引《吳錄》：「仁字恭武，江夏人也。本名宗，避晧字，易焉。」"
+    },
+    {
       "id": "jin-shi",
       "char": "師",
       "tabooForm": "帥",
