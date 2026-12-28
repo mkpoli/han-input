@@ -12,7 +12,7 @@
   const char = $derived(row[0])
   const uid = $props.id()
 
-  const FONTS = { 'noto-jp': 'Noto Serif CJK JP', 'noto-kr': 'Noto Serif CJK KR', ipamj: 'IPAmj Mincho', glyphwiki: 'GlyphWiki' }
+  const FONTS = { 'noto-jp': 'Noto Serif CJK JP', 'noto-kr': 'Noto Serif CJK KR', ipamj: 'IPAmj Mincho', glyphwiki: 'GlyphWiki', nomnatong: 'Nom Na Tong' }
   const PLAIN = 'plain'
 
   let block = $state.raw(/** @type {import('../../src/variation.js').Block | null} */ (null))
@@ -39,14 +39,21 @@
   }
   /** @param {'font' | 'glyphwiki'} ground @param {number} number */
   const hue = (ground, number) => `var(--ui-color-chart-${(number * 5 + (ground === 'font' ? 6 : 0) - 5) % 12 + 1})`
+  const OWN = 'own '
   /** @param {string} key */
   function pick(key) {
-    picked = picked.includes(key) ? picked.filter(other => other !== key) : [...picked, key].slice(-2)
+    const next = picked.includes(key) ? picked.filter(other => other !== key) : [...picked, key].slice(-2)
+    // Forms of a font’s own sequences compare only with each other, in that font.
+    picked = next.length === 2 && next[0].startsWith(OWN) !== next[1].startsWith(OWN) ? [key] : next
   }
   const pair = $derived.by(() => {
     if (picked.length < 2 || !entry) return null
     const held = picked.map(key => {
       if (key === PLAIN) return { name: t('variation.plain'), wiki: entry.plain, font: undefined }
+      if (key.startsWith(OWN)) {
+        const code = key.slice(OWN.length)
+        return { name: nameOf(code), wiki: undefined, font: entry.own?.find(({ vs }) => vs === code)?.font }
+      }
       const sequence = entry.sequences.find(({ vs }) => vs === key)
       return { name: nameOf(key), wiki: sequence?.wiki, font: sequence?.font }
     })
@@ -78,7 +85,7 @@
   <h2 id={`${uid}-head`}>
     <button type="button" class="base ui-script" lang="und-Hani" onclick={() => choose(char)}>{char}</button>
     <span class="ui-mono code">U+{(char.codePointAt(0) ?? 0).toString(16).toUpperCase()}</span>
-    <span class="tally">{t('variation.tally', { sequences: row[1], forms: row[2] > 1 ? t('variation.atMost', { count: row[2] }) : row[2] })}</span>
+    <span class="tally">{row[1] ? t('variation.tally', { sequences: row[1], forms: row[2] > 1 ? t('variation.atMost', { count: row[2] }) : row[2] }) : t('variation.unregistered')}</span>
   </h2>
 
   {#if pair}
@@ -138,6 +145,24 @@
         </article>
       {/each}
     </div>
+    {#if entry.own}
+      <h3>{t('variation.ownFont', { font: index.fonts.map(({ name, version }) => `${name} ${version}`).join(' · ') })}</h3>
+      <div class="forms">
+        {#each entry.own as sequence (sequence.vs)}
+          {@const name = nameOf(sequence.vs)}
+          {@const label = `${FONTS[sequence.font[0]]} ${name}`}
+          <article class="form own">
+            <header><b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>{@render copyButton(withSelector(char, sequence.vs), label)}</header>
+            <button type="button" class="picture" aria-pressed={picked.includes(OWN + sequence.vs)} aria-label={t('variation.pick', { name: label })} onclick={() => pick(OWN + sequence.vs)}>{@render picture(outline(sequence.font[1]))}</button>
+            <span class="origin">{FONTS[sequence.font[0]]}</span>
+            <div class="marks">
+              <span class="mark weak">{sequence.registered ? t('variation.ownRegistered') : t('variation.unregistered')}</span>
+              {#if sequence.plain}<span class="mark">{t('variation.samePlain')}</span>{/if}
+            </div>
+          </article>
+        {/each}
+      </div>
+    {/if}
   {:else if failed}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else}
@@ -153,6 +178,8 @@
   .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.5rem,calc(50% - var(--gap))),1fr));gap:var(--gap)}
   .form{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;min-inline-size:0;padding:var(--ui-space-xs) var(--ui-space-sm) var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   .form.grouped{border-color:var(--group);box-shadow:inset 0 3px 0 var(--group)}
+  h3{margin:var(--ui-space-md) 0 var(--ui-space-sm);font-size:var(--ui-text-sm);font-weight:600;color:var(--ui-color-ink-soft)}
+  .form.own{border-style:dashed;border-color:var(--ui-color-border-strong)}
   .form.wait{min-block-size:17rem;background:var(--ui-color-surface-sunken);border-color:transparent}
   header{display:flex;align-items:center;gap:var(--ui-space-xs);min-block-size:28px}
   header b{color:var(--ui-color-ink);font-size:var(--ui-text-sm)}

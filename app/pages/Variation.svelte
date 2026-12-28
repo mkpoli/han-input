@@ -6,7 +6,7 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { KANGXI_RADICALS } from '../../src/radicals.js'
-  import { filterRows, parseQuery, partQuery, queryText } from '../../src/variation.js'
+  import { filterRows, parseQuery, partQuery, queryText, withOwn } from '../../src/variation.js'
 
   const CHUNK = 8
   const FORMS = [2, 3, 5, 10, 20]
@@ -49,15 +49,21 @@
   const nothingAsked = $derived(Boolean(route.q.trim()) && !asked.part && !asked.chars.length)
   const single = $derived(asked.part || (asked.chars.length === 1 ? asked.chars[0] : ''))
 
-  const rows = $derived(!index || waiting || nothingAsked ? [] : filterRows(index.chars, {
+  const all = $derived(index ? withOwn(index) : [])
+  const own = $derived.by(() => {
+    const font = index?.fonts.find(({ id }) => id === collection)
+    return font ? new Set(font.chars) : null
+  })
+  const rows = $derived(!index || waiting || nothingAsked ? [] : filterRows(all, {
     chars: asked.chars,
     part: asked.part ? part.holders : null,
-    collection: Number(collection),
+    collection: own ? -1 : Number(collection),
+    own,
     radical: Number(radical),
     strokes: Number(strokes),
-    forms: Number(forms),
+    forms: own ? 0 : Number(forms),
   }, char => about.get(char)))
-  const strokeCounts = $derived([...new Set((index?.chars ?? []).map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
+  const strokeCounts = $derived([...new Set(all.map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
 
   let shown = $state(CHUNK)
   $effect(() => { void rows; shown = CHUNK })
@@ -94,6 +100,7 @@
         <div><dt>{t('variation.sameWiki')}</dt><dd>{number(counts.same.glyphwiki[0])}</dd></div>
         <div><dt>{t('variation.sameDescription')}</dt><dd>{number(counts.same.description[0])}</dd></div>
         <div><dt>{t('variation.without')}</dt><dd>{number(counts.without)}</dd></div>
+        {#each index?.fonts ?? [] as font (font.id)}<div class="own"><dt>{font.name}</dt><dd>{number(font.sequences)}</dd></div>{/each}
       </dl>
       <details class="grounds">
         <summary>{t('variation.grounds')}</summary>
@@ -111,6 +118,7 @@
     <select class="ui-select" aria-label={t('variation.collection')} bind:value={collection}>
       <option value="-1">{t('variation.allCollections')}</option>
       {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{name === 'Standardized' ? t('variation.standardized') : name}</option>{/each}
+      {#each index?.fonts ?? [] as font (font.id)}<option value={font.id}>{font.name} {font.version}</option>{/each}
     </select>
     <select class="ui-select" aria-label={t('variation.radical')} bind:value={radical} disabled={!about.size}>
       <option value="0">{t('variation.allRadicals')}</option>
@@ -120,7 +128,7 @@
       <option value="0">{t('variation.anyStrokes')}</option>
       {#each strokeCounts as count (count)}<option value={String(count)}>{t('variation.strokeCount', { count })}</option>{/each}
     </select>
-    <select class="ui-select" aria-label={t('variation.count.forms')} bind:value={forms}>
+    <select class="ui-select" aria-label={t('variation.count.forms')} bind:value={forms} disabled={Boolean(own)}>
       <option value="0">{t('variation.anyForms')}</option>
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
@@ -143,6 +151,7 @@
       <a href="https://glyphwiki.org/" target="_blank" rel="noopener noreferrer">GlyphWiki</a>
       <a href="https://kamichikoichi.github.io/jigmo/" target="_blank" rel="noopener noreferrer">Jigmo (CC0)</a>
       <a href="https://github.com/mkpoli/han-input/blob/main/LICENSE-NotoSerifCJK.txt" target="_blank" rel="noopener noreferrer">Noto Serif CJK © Adobe (OFL)</a>
+      <a href="https://github.com/nomfoundation/font/releases/tag/v5.21" target="_blank" rel="noopener noreferrer">Nom Na Tong 5.21 (MIT)</a>
       <a href="https://747.codeberg.page/vsselector/" target="_blank" rel="noopener noreferrer" lang="ja">異体字セレクタセレクタ</a>
     </footer>
   {/if}
@@ -153,6 +162,7 @@
   .counts div{display:flex;flex-direction:column-reverse}
   .counts dt{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .counts dd{margin:0;font-size:var(--ui-text-lg);font-variant-numeric:tabular-nums}
+  .counts .own{padding-inline-start:var(--ui-space-lg);border-inline-start:1px solid var(--ui-color-border-strong)}
   .grounds{margin-block-start:var(--ui-space-sm);font-size:var(--ui-text-sm)}
   .grounds summary{inline-size:fit-content;color:var(--ui-color-ink-muted);cursor:pointer}
   .grounds dl{display:grid;gap:4px;margin:var(--ui-space-xs) 0 0}
@@ -162,7 +172,7 @@
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-md)}
   .search{inline-size:min(18rem,100%)}
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
-  .tools .ui-select{inline-size:auto;max-inline-size:100%}
+  .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
   .found{margin-inline-start:auto}
   footer{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-md);margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-xs)}
 </style>

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withSelector } from '../src/variation.js'
+import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withOwn, withSelector } from '../src/variation.js'
 
 test('names selectors and writes sequences', () => {
   expect([selectorNumber('FE00'), selectorNumber('E0100'), selectorNumber('E01EF')]).toEqual([1, 17, 256])
@@ -31,6 +31,16 @@ test('filters by collection, radical, strokes, part and number of forms', () => 
   expect(shown({ radical: 162, strokes: 6 })).toBe('辻')
   expect(shown({ forms: 5 })).toBe('葛邊')
   expect(shown({ part: new Set(['辻', '葛']) })).toBe('葛辻')
+})
+
+test('a font’s own sequences stay out unless asked for', () => {
+  const index = /** @type {any} */ ({ chars: [['令', 4, 2, 1], ['葛', 10, 10, 1]], fonts: [{ id: 'nomnatong', chars: '㐌葛' }] })
+  const rows = withOwn(index)
+  expect(rows.map(([char, sequences]) => [char, sequences])).toEqual([['㐌', 0], ['令', 4], ['葛', 10]])
+  const shown = (/** @type {import('../src/variation.js').Filter} */ filter) => filterRows(rows, filter, () => undefined).map(([char]) => char).join('')
+  expect(shown({})).toBe('令葛')
+  expect(shown({ chars: ['㐌'] })).toBe('㐌')
+  expect(shown({ own: new Set(['㐌', '葛']) })).toBe('㐌葛')
 })
 
 test('folds forms on the grounds of a font or GlyphWiki, never on a description', () => {
