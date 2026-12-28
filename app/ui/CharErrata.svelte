@@ -11,7 +11,7 @@
 </script>
 
 {#snippet glyphs(/** @type {string} */ heads)}
-  <dd lang="und-Hani">{#each [...heads] as head (head)}{#if head === char}<b>{head}</b>{:else}<a href={link(route.page, { method: route.method, c: head })} onclick={event => onfollow(event, head)}>{head}</a>{/if}{/each}</dd>
+  <dd lang="und-Hani">{#each [...heads] as head (head)}{#if head === char}<b>{head}</b>{:else}<a href={link(route.page, { ...route, c: head })} onclick={event => onfollow(event, head)}>{head}</a>{/if}{/each}</dd>
 {/snippet}
 
 {#if rows.length}
