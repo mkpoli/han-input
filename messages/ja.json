@@ -1166,6 +1166,8 @@
   "etymons.characters": "表記",
   "etymons.unsettled": "未確定",
   "etymons.unsettledNote": "出典がこの本字を確実としていないか、複数の本字が挙げられています。",
+  "etymons.proposed": "提案",
+  "etymons.proposedNote": "リンク先の記事の著者による見解です。このページの他の出典には、この本字の記載がありません。",
   "etymons.pinghua": "南寧平話",
   "etymons.pinghuaNote": "南寧亭子平話における漢字の読み（比較用）。LeiMaau「南寧亭子平話單字讀音表」2019年による",
   "etymons.rare": "推定音か",

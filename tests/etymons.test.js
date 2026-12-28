@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import data from '../data/etymons.json' with { type: 'json' }
-import { etymonFilters, etymonQuery, findEtymons, wiktionaryUrl } from '../app/lib/etymons.js'
-import { buildEtymons, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
+import { etymonFilters, etymonQuery, findEtymons, onlyProposed, PROPOSAL_SOURCES, wiktionaryUrl } from '../app/lib/etymons.js'
+import { buildEtymons, PROPOSED, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
 
 const rows = data.entries
 const etymons = text => statedEtymons(text).map(item => item.etymon)
@@ -69,12 +69,21 @@ describe('reading an etymology section', () => {
 describe('the table', () => {
   test('gives every row a source, a character and an etymon apart from it', () => {
     for (const row of rows) {
-      expect(!!(row.text || row.wold), row.word).toBe(true)
+      expect(!!(row.text || row.wold || row.proposals), row.word).toBe(true)
       expect(row.chars.length, row.word).toBeGreaterThan(0)
       expect([...row.etymon].length, row.word).toBe(1)
       for (const char of row.chars) expect(row.etymon === char || row.alt?.includes(char), `${row.word} ${char}`).toBeFalsy()
       if (row.text) expect(row.text).toContain(row.etymon)
     }
+  })
+  test('credits each proposed etymon to its own article', () => {
+    for (const [by, word, etymon, char] of PROPOSED) {
+      const row = rows.find(item => item.lang === 'za' && item.word === word && item.etymon === etymon && item.chars.includes(char))
+      expect(row?.proposals, `${word} ${etymon}`).toEqual([by])
+      expect(PROPOSAL_SOURCES[by].url).toStartWith('https://')
+    }
+    expect(rows.filter(row => row.proposals).length).toBe(PROPOSED.length)
+    expect(rows.filter(row => row.proposals && !onlyProposed(row)).map(row => row.word)).toEqual(['baed', 'beuq', 'bingz', 'biz'])
   })
   test('has the words the sources are known to derive', () => {
     const of = word => rows.filter(row => row.word === word).map(row => row.etymon)
