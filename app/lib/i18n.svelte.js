@@ -45,7 +45,7 @@ export const i18n = $state({ locale: initial })
 /** The language asked for last, so a slow file does not undo a later choice. */
 let asked = initial
 
-/** Change the language once its file has come; without it the present one stays. @param {Locale} locale */
+/** Change the language once its file has come; without it the present one stays. @param {Locale} locale @returns {Promise<void>} */
 export async function setLocale(locale) {
   asked = locale
   try { await loadLocale(locale) } catch { return }
@@ -55,7 +55,15 @@ export async function setLocale(locale) {
   if (typeof document !== 'undefined') document.documentElement.lang = locale
 }
 
-if (typeof document !== 'undefined') document.documentElement.lang = initial
+/** Fetch the language the visit starts in. One that cannot be fetched gives way to English; without that too, the keys
+ * themselves are shown. */
+export async function startLocale() {
+  try { await loadLocale(initial) } catch {
+    i18n.locale = asked = 'en'
+    await loadLocale('en').catch(() => {})
+  }
+  if (typeof document !== 'undefined') document.documentElement.lang = i18n.locale
+}
 
 /** @param {string} key @param {Record<string, string | number>} [params] */
 export function t(key, params) {
