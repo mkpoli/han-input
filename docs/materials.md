@@ -74,7 +74,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 - The book prints 4-5 no. 18 (真), 4-6 no. 88 (舊) and no. 107 (廢) with strokes left out. `ids` describes these in full, `short` marks them, and no Unicode character is given.
 - 4-5 no. 12 has its two component columns exchanged in print. The entry has 得 as sound, as the remark in the same row says.
 - Components are given as the column prints them where the glyph differs: 4-5 no. 11 (glyph 木, column 束), no. 70 (湯, 客), no. 80 (髟, 髻), 4-6 no. 73 (按, 安), no. 76 (生, 牛), no. 114 (默, 墨), 4-7 no. 4 (迤, 拖), 4-8 no. 1 (冲, 春), 4-9 no. 3 (茶 beside 毒, 毒 only), 4-12 no. 32 (蕎, 喬), 4-14 no. 29 (凳, 登).
-- 4-15 no. 30 (彪) has a question mark in the book, and the entry keeps it.
+- For 4-15 no. 30 (彪) the book puts a question mark before 假借, and the entry marks the meaning with one.
 - Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
 
 **訓讀**

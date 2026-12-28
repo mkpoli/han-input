@@ -39,7 +39,8 @@ describe('the made characters of the Bai', () => {
     expect(short.some(entry => entry.char)).toBe(false)
   })
   test('search by meaning in both scripts and by part', () => {
-    expect(found('铁')).toEqual(found('鐵').length ? expect.arrayContaining(['⿱鉄泰']) : [])
+    expect(found('铁')).toEqual(['⿱鉄泰', '⿰金尺'])
+    expect(found('鐵')).toEqual(found('铁'))
     expect(found('鐵尺')).toContain('⿱鉄泰')
     expect(found('牛')).toContain('⿱耦牛')
     expect(found('双')).toContain('⿱双年')
