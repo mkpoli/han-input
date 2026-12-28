@@ -41,9 +41,9 @@
       {#if held?.char === char && !held.block}
         <p class="ui-hint">{t('variation.unavailable')}</p>
       {:else}
-        <div class="forms">
+        <div class="forms" aria-busy={held?.char !== char}>
           {#each forms as { vs, name, path, font } (vs)}
-            <button type="button" class:own={font} title={[t('common.copy'), font].filter(Boolean).join(' · ')} aria-label={`${t('common.copy')} ${char} ${name}`} onclick={() => copy(withSelector(char, vs), `${char} ${name}`)}>
+            <button type="button" class:own={font} title={[t('common.copy'), font].filter(Boolean).join(' · ')} aria-label={[`${t('common.copy')} ${char} ${name}`, font].filter(Boolean).join(', ')} onclick={() => copy(withSelector(char, vs), `${char} ${name}`)}>
               {#if path}<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d={path} /></svg>{:else}<span class="missing" aria-hidden="true">—</span>{/if}
               <span>{name}</span>
             </button>
