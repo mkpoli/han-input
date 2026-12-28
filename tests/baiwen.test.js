@@ -38,6 +38,8 @@ describe('the characters of the Bai song book', () => {
     expect(at('朱')).toContain('4-2.506')
     expect(findBaiwen(entries, '拿').map(entry => entry.char === '拿')).toEqual([true, true, true, true, true, false, false, false, false, false, false])
     expect(at('竹 tsv44')).toEqual(['4-2.506', '4-2.507'])
+    // The book prints this character in its simplified form; the meaning is still given in both.
+    expect(entries.find(entry => entry.at === '4-1.24')).toMatchObject({ char: '财', zh: '財', hans: '财' })
     expect(entries.find(entry => entry.at === '4-1.11')).toEqual({ char: '寶', ipa: 'pɔ³¹', kind: 'full-loan', zh: '寶', hans: '宝', page: 68, at: '4-1.11' })
   })
   test('second uses of one character follow its first entry', () => {

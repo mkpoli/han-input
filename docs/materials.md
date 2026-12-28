@@ -77,7 +77,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 - For 4-15 no. 30 (彪) the book puts a question mark before 假借, and the entry marks the meaning with one.
 - A `full-loan` (全借字, table 4-1, 324 rows) is a Chinese character with its sound and meaning, a `sound-loan` (音讀字, table 4-2, 527 rows) one with its sound only. Each row of the book is an entry. They have `char` and no `ids`.
 - Readings of borrowed characters that look like misprints stay as printed: 濃 442 (4-1 no. 110), 勝 56 (no. 256), 㑷 5 (4-2 no. 523), 直 tɕɿ (no. 495), and v without the syllabic mark in 4-1 no. 111 and 4-2 nos. 245, 506 and 507. 丈 (4-2 no. 480) has the character 疳 in place of its tone; the entry has tsa.
-- The meanings 干 (4-2 no. 200) and 发 (no. 249) are not converted, since the book does not show which traditional character is meant.
+- The meanings 准 (4-1 no. 160), 干 (4-2 no. 200) and 发 (no. 249) are not converted, since the book does not show which traditional character is meant.
 - Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
 
 **訓讀**
