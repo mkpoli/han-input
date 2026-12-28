@@ -111,6 +111,14 @@ describe('unit signs', () => {
     const list = lists.find(({ id }) => id === 'cn-1908')
     expect(list?.rows.map(({ cells }) => cells.length)).toEqual([7, 7, 7])
   })
+  test('the lists of 1934 have the signs for area and the milligram', () => {
+    const cells = lists.find(({ id }) => id === 'cn-1934')?.rows.flatMap(row => row.cells) ?? []
+    const signs = Object.fromEntries(cells.map(cell => [cell.unit, signOf(cell)]))
+    expect([signs.ha, signs.a, signs.ca, signs.mg]).toEqual(['𩓩', '𤲾', '𬪿', '𠒭'])
+    for (const id of ['cn-1929', 'cn-1933']) expect(lists.find(list => list.id === id)?.rows.flatMap(row => row.cells).find(cell => cell.unit === 'mg')?.char, id).toBe('𠒭')
+    const named = lists.find(({ id }) => id === 'cn-1934-system')?.rows.flatMap(row => row.cells) ?? []
+    expect(named.filter(cell => cell.meaning).map(({ unit }) => unit)).toEqual(['sthène', 'dyne', 'joule', 'erg', 'watt', 'pièze', 'ohm', 'ampere', 'volt', 'coulomb', 'farad', 'henry', 'calorie'])
+  })
   test('the table of 1977 gives the adopted name of every retired character', () => {
     const cells = lists.find(({ id }) => id === 'cn-1977')?.rows.flatMap(row => row.cells) ?? []
     expect(cells).toHaveLength(20)
