@@ -2,7 +2,6 @@ import { wikiRequest } from './wiki.js'
 import { callback, claimLegacy, session, signIn, signOut } from './auth.js'
 import { editsRequest } from './edits.js'
 import { hunDraftsRequest } from './hun-drafts.js'
-import { continuePage, isCrawlerVisit } from './direct.js'
 export { Wiki } from './wiki.js'
 
 // Serves the built app, answers known app paths with index.html, and lets everything else keep
@@ -150,7 +149,6 @@ export default {
   async fetch(request, env, ctx) {
     const reads = request.method === 'GET' || request.method === 'HEAD'
     const url = new URL(request.url)
-    if (reads && isCrawlerVisit(request, url)) return continuePage(request)
     if (url.pathname === '/api/wiki') return wikiRequest(request, env)
     if (reads && (url.pathname === '/api/session' || url.pathname === '/auth/sign-in' || url.pathname === '/auth/callback')
       && !(await env.ACCOUNT_READS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return new Response(null, { status: 429 })
