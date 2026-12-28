@@ -12701,34 +12701,6 @@
       "citation": "王建《史諱辭典》（2011）p. 177：陳垣《史諱舉例》卷八：「金衛紹王（諱）永濟，改濟國爲遂國。」"
     },
     {
-      "id": "jurchen-jin-sub-ji-qing",
-      "char": "濟",
-      "tabooForm": "清",
-      "dynasty": "jurchen-jin",
-      "ruler": "金衛紹王完顏永濟（初名允濟）",
-      "rulerEn": "Wanyan Yongji, first named Yunji (Prince Shao of Wei)",
-      "kind": "substitution",
-      "omissionZh": "縣名「濟陽」改「清陽」",
-      "omissionEn": "The district 濟陽 became 清陽",
-      "evidence": "secondary",
-      "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 146：錢大昕《十駕齋養新錄》卷八：「濟陽縣，大定六年避金主允濟諱，改曰清陽。允濟遇弒，復舊名。」"
-    },
-    {
-      "id": "jurchen-jin-sub-ji-ji",
-      "char": "濟",
-      "tabooForm": "際",
-      "dynasty": "jurchen-jin",
-      "ruler": "金衛紹王完顏永濟（初名允濟）",
-      "rulerEn": "Wanyan Yongji, first named Yunji (Prince Shao of Wei)",
-      "kind": "substitution",
-      "omissionZh": "碑文「臨濟」寫作「臨際」",
-      "omissionEn": "臨濟 stands as 臨際 on a stele",
-      "evidence": "secondary",
-      "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 109：葉昌熾《語石》卷九：「『臨際』即『臨濟』……避金主允濟諱。」"
-    },
-    {
       "id": "jurchen-jin-sub-xun-guan",
       "char": "郇",
       "tabooForm": "管",
@@ -12991,7 +12963,7 @@
       "rulerEn": "The dynastic name Jin 金 (銷金 also reads “melt the Jin”)",
       "kind": "substitution",
       "omissionZh": "「銷金」改稱「明金」",
-      "omissionEn": "銷金, gold thread, was called 明金",
+      "omissionEn": "銷金, decoration in gold, was called 明金",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 125：《金史・世宗紀上》：「禁民間稱言『銷金』，條理內舊有者，改作『明金』。」"

@@ -831,7 +831,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('gives the characters that replaced names under the Jin of the Jurchen', () => {
     const jin = DATA.entries.filter(e => e.dynasty === 'jurchen-jin' && e.kind === 'substitution')
     const forms = char => jin.filter(e => e.char === char).map(e => e.tabooForm).join('')
-    expect(['宗', '雍', '濟', '遼'].map(forms)).toEqual(['崇姬萊瑞', '和唐杞', '遂清際', '恒'])
+    expect(['宗', '雍', '濟', '遼'].map(forms)).toEqual(['崇姬萊瑞', '和唐杞', '遂', '恒'])
     expect(filterTabooEntries(jin, { category: 'avoidance' }).length).toBe(15)
   })
 
