@@ -356,9 +356,9 @@ function run(command, args, timeout) {
 /**
  * Brings the stored list of /abbreviations up to the compendium's present records, and checks it. False when the compendium
  * does not answer, so that its outage does not hold this site; any other failure stops the deploy.
- * @param {(args: string[]) => number | null} [script] runs the build script and gives its exit code
+ * @param {(args: string[]) => number | null} script runs the build script and gives its exit code
  */
-export function renewAbbreviations(script = args => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit' }).status) {
+export function renewAbbreviations(script) {
   for (const args of [[], ['--check']]) {
     const status = script(args)
     if (status === NO_RECORDS) return false
@@ -451,7 +451,10 @@ if (import.meta.main) {
   const stopped = () => process.exit(1)
   for (const signal of SIGNALS) process.on(signal, stopped)
   let renewed = false
-  try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
+  // Drawn from the data of this release, which is not live yet.
+  const env = { ...process.env, HAN_INPUT_DATA: cachedData }
+  const drawAbbreviations = (/** @type {string[]} */ args) => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit', env }).status
+  try { renewed = renewAbbreviations(drawAbbreviations) } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
   // The site is built before the bucket changes, so a build that fails leaves the live data alone.
