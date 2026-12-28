@@ -17,14 +17,16 @@ export const PLACES = {
 export const VARIETIES = /** @type {const} */ ([
   ['pinghua', ['武鳴永共', '隆安', '龍州上龍']],
   ['mandarin', ['武鳴城廂軍話', '宜山']],
-  ['zhuang', ['貴港大黃壯語', '崇左那顔壯語']],
+  ['guigang', ['貴港大黃壯語']],
   ['sinoVietnamese', ['越南']],
 ])
 
 /** @typedef {'initial' | 'vowel' | 'final' | 'tone'} Part */
 /**
- * @typedef {{ char: string, forms: string[], off?: Part[], open?: boolean, unsure?: boolean }} Choice
+ * @typedef {{ char: string, forms: string[], off?: Part[], open?: boolean, unsure?: boolean, pinghua?: string, guigang?: boolean }} Choice
  * `off` names the parts of the syllable that do not agree. `open`: other lines cannot be ruled out. `unsure`: undecided.
+ * `pinghua` names the variety to quote where the first one hides the feature in question.
+ * `guigang` also quotes the Zhuang of Guigang, where its reading of the Chinese character decides.
  * Tone is not counted for a phonetic in m-, n- or l-: in Pinghua these mostly have the even tones, which the Zhuang words here cannot have.
  * @typedef {{ at: string[], by?: Choice[] }} Line `at` lists the initials, or the finals written with a hyphen before them
  * @typedef {{ concept: string, en: string, zh: string, hans: string, take: RegExp, lines: Line[], kun?: string[] }} Sense
@@ -46,20 +48,20 @@ export const SENSES = {
     { at: ['kr', 'kɣ', 'kj', 'khj', 'kh', 'tɕh'], by: [by('介', '𬿷')] },
     { at: ['s'], by: [by('雖', '𮕊 𰳢', { off: ['vowel', 'tone'] })] }] }],
   byoem: [{ concept: '26_hair', en: 'hair', zh: '頭髮', hans: '头发', take: /^(?:ph?|s)\S*[mnŋ]\d/, lines: [
-    { at: ['-m'], by: [by('品', '𭯞 ⿱髟品', { off: ['tone'] })] },
-    { at: ['-n', '-ŋ'], by: [by('賓', '𰚬'), by('本', '𭯓', { off: ['tone'] })] }] }],
+    { at: ['-m'], by: [by('品', '𭯞 ⿱髟品', { off: ['tone'], pinghua: '隆安' })] },
+    { at: ['-n', '-ŋ'], by: [by('賓', '𰚬'), by('本', '𭯓', { off: ['tone'], guigang: true })] }] }],
   rin: [{ concept: '120_stone', en: 'stone', zh: '石頭', hans: '石头', take: /^(?:r|ɣ|hj?|j|th)[iɯəe]:?n/, lines: [
-    { at: ['th'], by: [by('吞', '𮀙')] },
+    { at: ['th'], by: [by('吞', '𮀙', { pinghua: '隆安' })] },
     { at: ['r', 'ɣ'], by: [by('林', '碄', open), by('靈', '𮀡', open), by('吝', '𰧄', open)] },
-    { at: ['j'], by: [by('因', '䂩'), by('寅', '𬒞', { off: ['tone'] })] }] }],
+    { at: ['j'], by: [by('因', '䂩', { guigang: true }), by('寅', '𬒞', { off: ['tone'] })] }] }],
   raen: [{ concept: '46_tosee', en: 'to see', zh: '看見', hans: '看见', take: /^(?:r|ɣ|h|j|th)/, lines: [
-    { at: ['th'], by: [by('吞', '𰴑')] },
+    { at: ['th'], by: [by('吞', '𰴑', { pinghua: '隆安' })] },
     { at: ['h'], by: [by('欣', '欣 忻')] },
     { at: ['r', 'ɣ'], by: [by('倫', '倫 𬑆', open)] }] }],
   rieng: [{ concept: '105_tail', en: 'tail', zh: '尾巴', hans: '尾巴', take: /^(?:r|ɣ|hj?|th)/, lines: [
-    { at: ['r', 'ɣ'], by: [by('良', '𭯢 𭯙', open)] },
+    { at: ['r', 'ɣ'], by: [by('良', '𭯢 𭯙', { guigang: true, open: true })] },
     { at: ['h', 'hj'], by: [by('香', '香')] },
-    { at: ['th'], by: [by('昌', '𰎅', { off: ['initial'] })] }] }],
+    { at: ['th'], by: [by('昌', '𰎅', { off: ['initial'], guigang: true })] }] }],
   da: [{ concept: '45_eye', en: 'eye', zh: '眼睛', hans: '眼睛', take: /^(?:th?|h|ɣ)[ao]\d/, lines: [
     { at: ['t'], by: [by('打', '𰥗', { off: ['tone'] }), by('大', '𭾚', { off: ['tone'] })] },
     { at: ['th'], by: [by('他', '𥅂 他', open)] }] }],
@@ -76,7 +78,7 @@ export const SENSES = {
     { at: ['pr', 'pɣ', 'pj', 'pl'], by: [by('拜', '𨃅 ⿺走拜', { off: ['tone'] })] },
     { at: ['ph', 'phj', 'phl'], by: [by('派', '𬦱 派', { off: ['tone'], open: true })] }] }],
   nding: [{ concept: '149_red', en: 'red', zh: '紅', hans: '红', take: /^[dnl]\S*[12]/, lines: [
-    { at: ['d'], by: [by('丁', '𮤫 𧹙')] },
+    { at: ['d'], by: [by('丁', '𮤫 𧹙', { guigang: true })] },
     { at: ['n'], by: [by('寧', '𰌥', open)] },
     { at: ['l'], by: [by('令', '炩 𫠂', open), by('凌', '𤊥 凌', open)] }] }],
   ndaeng: [{ concept: '27_nose', en: 'nose', zh: '鼻子', hans: '鼻子', take: /^ʔ?[dnl]/, lines: [
@@ -84,8 +86,8 @@ export const SENSES = {
     { at: ['n', 'ʔn'], by: [by('能', '⿰鼻能', open)] },
     { at: ['l'], by: [by('侖', '⿰鼻侖', { off: ['final'] })] }] }],
   ndoeng: [{ concept: '127_woodsforest', en: 'forest', zh: '樹林', hans: '树林', take: /^[dn]/, lines: [
-    { at: ['d'], by: [by('東', '崬 崠')] },
-    { at: ['n'], by: [by('農', '𮅎 檂 辳', open)] },
+    { at: ['d'], by: [by('東', '崬 崠', { guigang: true })] },
+    { at: ['n'], by: [by('農', '𮅎 檂 辳', { guigang: true, open: true })] },
     { at: ['l'], by: [by('龍', '茏', { unsure: true })] }] }],
   mbin: [{ concept: '101_tofly', en: 'to fly', zh: '飛', hans: '飞', take: /^[bmp]/, lines: [
     { at: ['b', 'p'], by: [by('賓', '䎙'), by('兵', '⿰兵飞')] },
@@ -103,12 +105,12 @@ export const SENSES = {
     { concept: '15_bone', en: 'bone', zh: '骨', hans: '骨', take: /^[dnlm]/, lines: [
       { at: ['l'], by: [by('六', '⿰骨六', open), by('樂', '⿰骨乐', open)] }] }],
   nyaen: [{ concept: '69_tohunt', en: 'wild animal', zh: '野獸', hans: '野兽', take: /^(?:ȵ|j)\S*n1/, lines: [
-    { at: ['ȵ'], by: [by('忍', '𭸑', open)] },
-    { at: ['j'], by: [by('因', '𤝱', open), by('印', '⿰犭印', { off: ['tone'] })] }] }],
+    { at: ['ȵ'], by: [by('忍', '𭸑', { guigang: true, open: true })] },
+    { at: ['j'], by: [by('因', '𤝱', { guigang: true, open: true }), by('印', '⿰犭印', { off: ['tone'], guigang: true })] }] }],
   nyib: [{ concept: '67_tosew', en: 'to sew', zh: '縫', hans: '缝', take: /^(?:ȵ|j)/, lines: [
-    { at: ['ȵ'], by: [by('入', '𰫗', open), by('聶', '䌰', { off: ['initial'], open: true })] }] }],
+    { at: ['ȵ'], by: [by('入', '𰫗', { guigang: true, open: true }), by('聶', '䌰', { off: ['initial'], open: true })] }] }],
   nyungz: [{ concept: '109_mosquito', en: 'mosquito', zh: '蚊子', hans: '蚊子', take: /^(?:ȵ|j)\S*ŋ2/, lines: [
-    { at: ['j'], by: [by('榮', '蝾', open), by('容', '𬠣', open), by('勇', '𧍛', { off: ['tone'], open: true })] }] }],
+    { at: ['j'], by: [by('榮', '蝾', open), by('容', '𬠣', { guigang: true, open: true }), by('勇', '𧍛', { off: ['tone'], open: true })] }] }],
   nywj: [{ concept: '118_grass', en: 'grass', zh: '草', hans: '草', take: /^(?:ȵ|j|ŋ)/, lines: [] }],
 }
 
@@ -168,10 +170,10 @@ const spelled = form => form.replace(/[.]/g, '').replace(/:/g, 'ː').replace(/~/
  */
 export function buildSawndipPlaces(abvd, read, bouyei, tay) {
   /** @param {Choice} choice @returns {PlacedPhonetic} */
-  const placed = ({ char, forms, ...rest }) => ({
+  const placed = ({ char, forms, pinghua, guigang, ...rest }) => ({
     char, forms,
-    said: VARIETIES.flatMap(([kind, varieties]) => {
-      const variety = varieties.find(name => read(char, name))
+    said: VARIETIES.filter(([kind]) => kind !== 'guigang' || guigang).flatMap(([kind, varieties]) => {
+      const variety = (kind === 'pinghua' && pinghua ? [pinghua] : varieties).find(name => read(char, name))
       return variety ? [/** @type {[string, string, string]} */ ([kind, variety, /** @type {string} */ (read(char, variety))])] : []
     }),
     ...rest,

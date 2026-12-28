@@ -4,107 +4,123 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
 
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedPhonetic} PlacedPhonetic */
-  /** @type {{ senses: import('../../scripts/sources/sawndip-places.mjs').PlacedSense[], forms: import('../lib/sawndip.js').SawndipForm[], character: import('svelte').Snippet<[import('../lib/sawndip.js').SawndipForm]> }} */
+  /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedLine} PlacedLine */
+  /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedSense} PlacedSense */
+  /** @typedef {import('../lib/sawndip.js').SawndipForm} SawndipForm */
+  /** @type {{ senses: PlacedSense[], forms: SawndipForm[], character: import('svelte').Snippet<[SawndipForm]> }} */
   const { senses, forms, character } = $props()
 
   const han = $derived(i18n.locale === 'zh-Hans' ? 'hans' : i18n.locale === 'en' ? 'en' : 'zh')
-  const chinese = $derived(i18n.locale.startsWith('zh'))
+  const comma = $derived(han === 'en' ? ', ' : '、')
+  const stop = $derived(han === 'en' ? '; ' : '；')
+  const colon = $derived(han === 'en' ? ': ' : '：')
   const byForm = $derived(new Map(forms.map(item => [item.form, item])))
   /** @param {string[]} places */
-  const namesOf = places => places.map(id => PLACES[id][han]).join(han === 'en' ? ', ' : '、')
+  const namesOf = places => places.map(id => PLACES[id][han]).join(comma)
   /** A reading cut into its sounds and tone numbers. @param {string} text */
   const pieces = text => text.split(/(\d+′?)/).filter(Boolean)
-  /** @param {PlacedPhonetic} item */
-  const verdict = item => (item.unsure ? t('sawndip.unsure')
-    : [item.off ? t('sawndip.differs', { parts: item.off.map(part => t(`sawndip.part.${part}`)).join(han === 'en' ? ', ' : '、') }) : t('sawndip.fits'), item.open ? t('sawndip.open') : ''].filter(Boolean).join(han === 'en' ? '; ' : '；'))
+  /** @param {string} key */
+  const soundOf = key => (key.startsWith('-') ? key : `${key}-`)
+  /** @param {PlacedLine} line */
+  const headOf = line => (line.at[0].startsWith('-') ? t('sawndip.ending', { sounds: line.at.join(' ') }) : line.at.map(soundOf).join(' '))
+  /** The places of a line: by name when they are few, else by their sound. @param {PlacedLine} line */
+  function placesOf(line) {
+    const places = line.readings.flatMap(([, at]) => at)
+    return places.length <= 2 ? namesOf(places) : t('sawndip.placesWith', { sounds: line.at.map(soundOf).join(' ') })
+  }
+  /** Phonetics with the same verdict stand together. @param {PlacedLine} line */
+  function verdicts(line) {
+    /** @type {Map<string, PlacedPhonetic[]>} */
+    const groups = new Map()
+    for (const item of line.by) {
+      const key = JSON.stringify([item.unsure, item.off, item.open])
+      groups.set(key, [...groups.get(key) ?? [], item])
+    }
+    return [...groups.values()]
+  }
 </script>
 
 {#snippet reading(/** @type {string} */ text)}<span class="reading" lang="und-fonipa">{#each pieces(text) as piece}{#if /^\d/.test(piece)}<sup>{piece}</sup>{:else}{piece}{/if}{/each}</span>{/snippet}
+{#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{#if item}{@render character(item)}{/if}{/each}{/snippet}
 
-{#each senses as sense (sense.en)}
-  <table role="table">
-    <caption>{chinese ? sense[han === 'hans' ? 'hans' : 'zh'] : sense.en}<span class="ui-hint tag" title={t('sawndip.inferredHelp')}>{t('sawndip.inferred')}</span></caption>
-    <thead role="rowgroup"><tr role="row">
-      <th scope="col" role="columnheader">{t('sawndip.initial')}</th>
-      <th scope="col" role="columnheader">{t('sawndip.readings')}</th>
-      <th scope="col" role="columnheader">{t('sawndip.phonetic')}</th>
-      <th scope="col" role="columnheader">{t('etymons.characters')}</th>
-    </tr></thead>
+<table role="table">
+  <thead role="rowgroup"><tr role="row">
+    <th scope="col" role="columnheader">{t('sawndip.word')}</th>
+    <th scope="col" role="columnheader">{t('sawndip.initial')}</th>
+    <th scope="col" role="columnheader">{t('sawndip.readings')}</th>
+    <th scope="col" role="columnheader">{t('sawndip.phonetic')}</th>
+    <th scope="col" role="columnheader"><span class="help" title={t('sawndip.inferredHelp')}>{t('sawndip.where')}</span></th>
+    <th scope="col" role="columnheader">{t('sawndip.local')}</th>
+  </tr></thead>
+  {#each senses as sense (sense.en)}
     <tbody role="rowgroup">
-      {#each sense.lines as line (line.at.join())}
-        {@const rows = line.by.length ? line.by : [null]}
-        {#each rows as item, at (item?.char ?? '')}
-          <tr role="row" class:first={!at}>
-            {#if !at}
-              <th scope="rowgroup" role="rowheader" rowspan={rows.length} lang="und-fonipa">{line.at.map(key => (key.startsWith('-') ? key : `${key}-`)).join(' ')}</th>
-              <td role="cell" rowspan={rows.length}><ul>{#each line.readings as [form, places] (form)}<li>{@render reading(form)} <span class="where">{namesOf(places)}</span></li>{/each}</ul></td>
-            {/if}
-            <td role="cell">{#if item}
-              <span class="phonetic" lang="und-Hani">{item.char}</span>
-              {#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}><span class="where">{t(`sawndip.${kind}`)}</span> {@render reading(said)}</span>{/each}
-              <span class="verdict" data-fit={item.unsure || item.off ? 'part' : 'full'}>{verdict(item)}</span>
-            {/if}</td>
-            <td role="cell" class="chars">{#if item}<div>{#each item.forms as form (form)}{@const known = byForm.get(form)}{#if known}{@render character(known)}{/if}{/each}</div>{/if}</td>
-          </tr>
-        {/each}
+      {#each sense.lines as line, at (line.at.join())}
+        <tr role="row">
+          {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.tay].filter(Boolean).length}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></th>{/if}
+          <th scope="row" role="rowheader">{headOf(line)}</th>
+          <td role="cell">{#each line.readings as [form, places] (form)}<span class="item">{namesOf(places)}&nbsp;{@render reading(form)}</span>{' '}{:else}—{/each}</td>
+          <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
+          <td role="cell">{#each verdicts(line) as group (group[0].char)}{@const { off, open, unsure } = group[0]}
+            <span class="verdict">{#if line.by.length > group.length}{group.map(item => item.char).join(comma)}{colon}{/if}{#if unsure}{t('sawndip.unsure')}{:else if off}{placesOf(line)}{stop}<span class="off">{t('sawndip.differs', { parts: off.map(part => t(`sawndip.part.${part}`)).join(comma) })}</span>{:else}<b class="fit">{placesOf(line)}</b>{/if}{#if open}{stop}{t('sawndip.open')}{/if}</span>
+          {:else}<span class="none">—</span>{/each}</td>
+          <td role="cell" class="chars">{#if line.by.length}{@render known(line.by.flatMap(item => item.forms))}{:else}<span class="none">—</span>{/if}</td>
+        </tr>
       {/each}
       {#if sense.kun}
-        <tr role="row" class="first kin">
-          <th scope="row" role="rowheader">{t('sawndip.kun')}</th>
-          <td role="cell"></td>
-          <td role="cell"><span class="verdict">{t('sawndip.anyPlace')}</span></td>
-          <td role="cell" class="chars"><div>{#each sense.kun as form (form)}{@const known = byForm.get(form)}{#if known}{@render character(known)}{/if}{/each}</div></td>
-        </tr>
+        <tr role="row"><th scope="row" role="rowheader">{t('sawndip.kun')}</th><td role="cell" class="none">—</td><td role="cell" class="none">—</td><td role="cell">{t('sawndip.anyPlace')}</td><td role="cell" class="chars">{@render known(sense.kun)}</td></tr>
       {/if}
       {#if sense.bouyei}
-        <tr role="row" class="first kin">
+        <tr role="row">
           <th scope="row" role="rowheader">{t('sawndip.bouyei')}</th>
-          <td role="cell"><span lang="pcc">{sense.bouyei.word}</span> {#each sense.bouyei.said as said (said)}{@render reading(said)}{' '}{/each}<span class="where">{t('sawndip.wangmo')}</span></td>
-          <td role="cell"><span class="verdict" title={t('sawndip.bySpellingHelp')}><a href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">{t('sawndip.bySpelling')}</a></span></td>
-          <td role="cell" class="chars"><div>{#each sense.bouyei.forms as form (form)}{@render character({ form, sources: [] })}{/each}</div></td>
+          <td role="cell"><span class="item">{t('sawndip.wangmo')} {#each sense.bouyei.said as said (said)}{@render reading(said)}{' '}{/each}</span><span class="item" lang="pcc">{sense.bouyei.word}</span></td>
+          <td role="cell" class="none">—</td>
+          <td role="cell"><a title={t('sawndip.bySpellingHelp')} href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">{t('sawndip.bySpelling')}</a></td>
+          <td role="cell" class="chars">{#each sense.bouyei.forms as form (form)}{@render character({ form, sources: [] })}{/each}</td>
         </tr>
       {/if}
-      {#each sense.tay ?? [] as item, at (item.word)}
-        <tr role="row" class="kin" class:first={!at}>
-          <th scope="row" role="rowheader">{at ? '' : t('sawndip.tay')}</th>
-          <td role="cell"><span lang="tyz">{item.word}</span></td>
-          <td role="cell"><span class="verdict" data-fit="full">{t('sawndip.inDictionary')}{#each item.entries as [form, url] (url)}{' '}<a href={url} lang="und-Hani">{form}</a>{/each}</span></td>
-          <td role="cell" class="chars"><div>{#each item.entries as [form] (form)}{@render character({ form, sources: [] })}{/each}</div></td>
+      {#if sense.tay}
+        <tr role="row">
+          <th scope="row" role="rowheader">{t('sawndip.tay')}</th>
+          <td role="cell">{#each sense.tay as item (item.word)}<span class="item" lang="tyz">{item.word}</span>{' '}{/each}</td>
+          <td role="cell" class="none">—</td>
+          <td role="cell">{t('sawndip.inDictionary')}{colon}{#each sense.tay.flatMap(item => item.entries) as [form, url], at (url)}{at ? comma : ''}<a href={url} lang="und-Hani">{form}</a>{/each}</td>
+          <td role="cell" class="chars">{#each [...new Set(sense.tay.flatMap(item => item.entries.map(([form]) => form)))] as form (form)}{@render character({ form, sources: [] })}{/each}</td>
         </tr>
-      {/each}
+      {/if}
     </tbody>
-  </table>
-{/each}
+  {/each}
+</table>
 
 <style>
-  table{border-collapse:collapse;inline-size:100%;table-layout:fixed;background:var(--ui-color-surface);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm)}
-  table + :global(table){margin-block-start:var(--ui-space-md)}
-  caption{text-align:start;padding-block:var(--ui-space-xs)}
-  .tag{margin-inline-start:var(--ui-space-sm);cursor:help;text-decoration:underline dotted}
-  th,td{text-align:start;vertical-align:top;padding:var(--ui-space-xs) var(--ui-space-sm);overflow-wrap:anywhere;line-height:1.5}
-  thead th{font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
-  th:first-child{inline-size:13%}
-  thead th:nth-child(2){inline-size:35%}
-  thead th:nth-child(4){inline-size:22%}
+  table{border-collapse:collapse;inline-size:100%;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+  thead th:nth-child(1){inline-size:12%}
+  thead th:nth-child(2){inline-size:9%}
+  thead th:nth-child(3){inline-size:26%}
+  thead th:nth-child(4){inline-size:26%}
+  thead th:nth-child(5){inline-size:14%}
+  th,td{text-align:start;vertical-align:middle;padding:var(--ui-space-xs) var(--ui-space-sm);border:0;border-block-end:1px solid var(--ui-color-border)}
   tbody th{font-weight:inherit}
-  tbody tr.first{border-block-start:1px solid var(--ui-color-border)}
-  ul{margin:0;padding:0;list-style:none}
+  thead th{background:var(--ui-color-surface-sunken);color:var(--ui-color-ink);font-weight:700}
+  .help{cursor:help;text-decoration:underline dotted;text-underline-offset:.25em}
+  .word :is(b,span),.reading{white-space:nowrap}
+  tbody th:not(.word){min-inline-size:4.5em}
   sup{font-size:.7em;line-height:0}
-  .reading{white-space:nowrap}
-  .where{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
-  .phonetic{font:1.35rem/1.2 var(--ui-font-script);margin-inline-end:var(--ui-space-xs)}
-  .said{display:inline-block;margin-inline-end:var(--ui-space-sm)}
-  .verdict{display:block;font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
-  .verdict[data-fit=full]{color:var(--ui-color-success,var(--ui-color-accent));font-weight:600}
-  .chars>div{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs)}
-  @media(max-width:640px){
+  .item{margin-inline-end:.75em}
+  .said{display:inline-block;margin-inline-end:.5em}
+  .verdict{display:block}
+  .fit{color:light-dark(#1d7a46,#6fcf97)}
+  .off{color:light-dark(#b0452c,#f0957c)}
+  .chars{min-inline-size:7.5rem}
+  .chars :global(.glyph){display:inline-grid;padding:0;margin-inline-end:.3em;font-size:1.6rem;min-inline-size:0;min-block-size:0;vertical-align:middle}
+  .chars :global(.drawn){display:grid;inline-size:1.6rem;block-size:1.6rem;font-size:inherit;margin:0;padding:0}
+  .chars :global(.drawn svg){inline-size:1.6rem;block-size:1.6rem}
+  @media(max-width:900px){
     table,tbody{display:block}
-    caption{display:block;padding-inline:var(--ui-space-sm)}
-    tbody th:empty{display:none}
     thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
-    tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--ui-space-xs);padding:var(--ui-space-xs) var(--ui-space-sm)}
-    tbody th,tr:is(.first,.kin)>td:nth-child(2){grid-column:1/-1}
-    tbody :is(th,td){padding:0;inline-size:auto}
-    td:not(:has(*)){display:none}
+    tbody tr{display:grid;grid-template-columns:4.5rem minmax(0,1fr);border-block-end:1px solid var(--ui-color-border);padding-block:var(--ui-space-xs)}
+    tbody :is(th,td){border:0;padding:0;grid-column:2;inline-size:auto}
+    tbody th:not(.word){grid-column:1}
+    .word{grid-column:1/-1}
+    .none{display:none}
   }
 </style>
