@@ -37,7 +37,7 @@ describe('arithmetic composition', () => {
     const entries = [
       ['{亻+光 }', '⿰亻光', []], // 007
       ['* {地 /土 }', '⿱地土', []], // 029
-      ['{尾 <文 }', '⿸尾文', ['enclose']], // 051
+      ['{尾 <文 }', '⿺尾文', ['enclose']], // 051
       ['{爲 vt}', '乄', ['shortened']], // 077
       ['* {犭+懷 vt}', '⿰犭褱', ['shortened']], // 085
       ['* {皮 +能 vt}', '⿰皮⿱匕匕', ['shortened']], // 088
@@ -45,13 +45,19 @@ describe('arithmetic composition', () => {
       ['* {上 /艮 }', '⿱上艮', []], // 103
       ['* {行 \\市 }', '⿲彳市亍', ['inside']], // 116
       ['* {辶< 条 }', '⿺辶条', ['enclose']], // 126
-      ['* {両 <林 }', '⿴両林', ['enclose']], // 135
+      ['* {両 <林 }', '⿵両林', ['enclose']], // 135
       ['* {血 >飞 }', '⿹飞血', ['enclose']], // 136
       ['* {相 >飞 }', '⿹飞相', ['enclose']], // 137
     ]
     for (const [text, ids, notes] of entries) {
       expect(convertArithmetic(text, 'vietnamese')).toMatchObject({ ids, notes, problems: [] })
       expect(isArithmetic(text, 'vietnamese')).toBe(true)
+    }
+  })
+
+  test('takes the enclosure usual for the enclosing part', () => {
+    for (const [text, ids] of [['疒<丙', '⿸疒丙'], ['門<日', '⿵門日'], ['匚<斤', '⿷匚斤'], ['囗<大', '⿴囗大'], ['鬼<未', '⿺鬼未'], ['勹<日', '⿹勹日'], ['月>辶', '⿺辶月'], ['日>勹', '⿹勹日']]) {
+      expect(convertArithmetic(text, 'vietnamese').ids).toBe(ids)
     }
   })
 

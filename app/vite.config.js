@@ -1,11 +1,47 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import { BOUYEI_FORMS } from './lib/bouyei-forms.js'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
+
+/** Starts fetching the script and style files of the page an address names while the main script is still on its way.
+ * @returns {import('vite').Plugin} */
+const preloadPages = () => ({
+  name: 'preload-pages',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, { bundle }) {
+      if (!bundle) return
+      const chunks = Object.values(bundle).filter(item => item.type === 'chunk')
+      const entry = chunks.find(chunk => chunk.isEntry)
+      const pages = readFileSync(join(import.meta.dirname, 'lib/pages.js'), 'utf8').matchAll(/^ {2}'?([\w-]*)'?: \(\) => import\('\.\.\/(pages\/\w+\.svelte)'\)/gmu)
+      /** @type {Record<string, string[]>} */
+      const files = {}
+      for (const [, name, source] of pages) {
+        const page = chunks.find(chunk => chunk.facadeModuleId?.endsWith(`/app/${source}`))
+        if (!page) throw new Error(`no script file for ${source}`)
+        /** @type {Set<string>} */
+        const seen = new Set()
+        const add = (/** @type {typeof page} */ chunk) => {
+          if (chunk === entry || seen.has(chunk.fileName)) return
+          seen.add(chunk.fileName)
+          for (const style of chunk.viteMetadata?.importedCss ?? []) seen.add(style)
+          for (const file of chunk.imports) { const next = chunks.find(item => item.fileName === file); if (next) add(next) }
+        }
+        add(page)
+        files[name] = [...seen]
+      }
+      const script = `for(const f of (${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
+      return [{ tag: 'script', children: script, injectTo: 'head' }]
+    },
+  },
+})
 
 // The Han Input site, a static build served at the root of its address.
 export default defineConfig({
   root: import.meta.dirname,
   base: '/',
-  plugins: [svelte()],
+  plugins: [svelte(), preloadPages()],
   build: {
     outDir: '../dist',
     emptyOutDir: true,

@@ -3,6 +3,7 @@
 import { charBucket, codeBucket, fold, nestBucket, partBucket, pinyinDigits, runBucket, wordBucket } from '../../src/fold.js'
 import { disambiguateMethodNames } from '../../src/method-names.js'
 import { withCuratedRoles } from './curated-roles.js'
+import { withTwoPhonetics } from './two-phonetics.js'
 import { createVariantStore } from 'han-variants'
 import { parseComponentVariants, parseLayoutVariants } from 'han-variants/components'
 import { buildComponentIndex } from 'han-variants/derive'
@@ -70,6 +71,7 @@ const nestFile = once(bucket => readGz(`n/${bucket}.gz`, undefined, true))
 const writingFile = once(bucket => readGz(`i/${bucket}.gz`))
 const runFile = once(bucket => readGz(`g/${bucket}.gz`))
 const schemeFile = once(path => readGz(path))
+const requiredSchemeFile = once(path => readGz(path, undefined, true))
 const readingFile = once(bucket => readGz(`r/${bucket}.gz`))
 const charReadingFile = once(shard => readGz(`y/${shard}.gz`))
 const charDictFile = once(shard => readGz(`q/${shard}.gz`, 'high').then(body => (body ? JSON.parse(body) : null)))
@@ -296,12 +298,16 @@ export async function loadScheme(id) {
   return loadTable(`s/${id}.tsv.gz`)
 }
 
+/** The same table where the page cannot do without it: a missing file is an error and is asked for again next time.
+ * @param {string} id @returns {Promise<SchemeRow[]>} */
+export const loadRequiredScheme = id => loadTable(`s/${id}.tsv.gz`, requiredSchemeFile)
+
 /** One variety's whole table of readings. @param {number | string} n @returns {Promise<SchemeRow[]>} */
 export const loadVariety = n => loadTable(`d/${n}.tsv.gz`)
 
-/** @param {string} path @returns {Promise<SchemeRow[]>} */
-async function loadTable(path) {
-  const body = await schemeFile(path)
+/** @param {string} path @param {(path: string) => Promise<string>} [file] @returns {Promise<SchemeRow[]>} */
+async function loadTable(path, file = schemeFile) {
+  const body = await file(path)
   return body.split('\n').filter(Boolean).map(line => {
     const [code, chars] = line.split('\t')
     return { code, folded: fold(code), digits: /[̀-̌]/.test(code.normalize('NFD')) ? pinyinDigits(code) : '', chars: [...chars] }
@@ -380,7 +386,7 @@ const roleFile = once(async path => {
   return body.replace(/\n+$/,'').split('\n').map(line => line.split('\t'))
 })
 export const loadBouyeiForms = () => roleFile('bouyei-forms.tsv.gz')
-export const loadRoleRows = () => roleFile('roles.tsv.gz').then(withCuratedRoles)
+export const loadRoleRows = () => roleFile('roles.tsv.gz').then(rows => withTwoPhonetics(withCuratedRoles(rows)))
 
 /** Reading tables for the series view retain the source spellings and order.
  * @param {string} id */
