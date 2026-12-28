@@ -235,6 +235,22 @@ The corresponding parts (リ for 𠂤) are an editorial inference. The page comp
 
 Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
 
+## Characters with two phonetics
+
+[`app/lib/two-phonetics.js`](../app/lib/two-phonetics.js) lists characters in which a named source gives two parts as phonetic. Each stands in both series with the note 兩見, which links to the other series (requested by NGWU YOH, Glyph Atlas chat, 歡迎 room, 2026-12-20; [han-input#631](https://github.com/mkpoli/han-input/issues/631)). The analysis replaces any built one of the same character. The same note marks a catalogue record or a reader's correction that gives a character two phonetics.
+
+| Character | Phonetics | Source |
+| --- | --- | --- |
+| 竊 U+7ACA, 𥩓 U+25A53 | 禼, 廿 | 《說文解字》 「𥜽、廿皆聲」 (𥜽 is the 古文 form there), 段玉裁 「禼廿皆聲也」 and 「一字有以二字形聲者」. The usual form 竊 no longer shows 廿. |
+| 䪢 U+4AA2 | 次, 𠂔 | 《說文解字》 「次、𠂔皆聲」, 段玉裁 「二字皆聲」 |
+| 與 U+8207 | 舁, 与 | 段玉裁 《說文解字注》 「舁与皆亦聲」. 《說文解字》 itself has only 「从舁从与」. |
+| 啎 U+554E | 午, 吾 | 裘錫圭 《文字學概要》 (萬卷樓, 1995), p. 131, as a 兩聲字. 《說文解字》 has 「从午吾聲」. 鄭樵 《六書略》 lists it under 子母同聲. |
+| 㠱 U+3831 | 己, 其 | 裘錫圭, p. 131, as a possible case, shown as inferred. 《說文解字》 has 「从己其聲」. |
+| 耻 U+803B | 耳, 止 | 裘錫圭, p. 131. 《說文解字》 has 恥, 「从心耳聲」. |
+| 幹 U+5E79 | 倝, 干 | 裘錫圭, p. 131, as a popular form of 榦 |
+
+The text of 《說文解字》 and of 段玉裁 is the one in [MCPDict](https://github.com/osfans/MCPDict) (release of 2026-11-04). A character with the same phonetic twice (友, 比, 兢) has one series and is not listed. Analyses found only in Wiktionary, such as 青 生+井 and 靜 青+爭, are left out until a second source confirms them.
+
 ## Curated analyses
 
 Rows in [`app/lib/curated-roles.js`](../app/lib/curated-roles.js) add analyses that the reading tables cannot infer. Each is labelled as an editorial inference and replaces any built analysis of the same character.

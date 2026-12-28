@@ -199,6 +199,14 @@
                   {#if memberReading}<span class="qieyun member-qieyun" lang={qieyunLang}>{memberReading.text}</span>{/if}
                 </span>
               </button>
+              {#if member.others.length}
+                <span class="twice ui-hint">{t('series.twice')}
+                  {#each member.others as other}
+                    <a href={link(onfocuspart ? 'series' : '', {q:focusPart(route.q,role,other)})} lang="und-Hani"
+                      onclick={event => { if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); if (onfocuspart) onfocuspart(other); else setQuery(focusPart(route.q,role,other), {push:true}) }}>{other}</a>
+                  {/each}
+                </span>
+              {/if}
               {#if editableChar && onedit}
                 <span class="member-actions">
                   <button type="button" class="member-action"
@@ -236,13 +244,15 @@
   .members + button{margin-top:var(--ui-space-xs)}
   .tradition{color:var(--ui-color-accent-ink)}
   .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));gap:var(--ui-space-xs);margin-top:var(--ui-space-sm)}
-  .member-wrap{position:relative}
-  .member{display:flex;width:100%;height:100%;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
+  .member-wrap{position:relative;display:flex;flex-direction:column}
+  .member{display:flex;width:100%;flex:1;aspect-ratio:auto;min-block-size:64px;align-items:center;gap:var(--ui-space-xs);text-align:start;padding:6px;font-size:var(--ui-text-sm);color:var(--ui-color-ink)}
   .member-actions{position:absolute;top:2px;right:2px;display:flex;gap:2px;opacity:.55;transition:opacity .12s}
   .member-wrap:hover .member-actions,.member-wrap:focus-within .member-actions{opacity:1}
   .member-action{width:18px;height:18px;padding:0;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-muted);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer}
   .member-action:hover,.member-action:focus-visible{color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
   @media(hover:none){.member-actions{opacity:.85}}
+  .twice{padding:2px 6px}
+  .twice a{font-family:var(--ui-font-script);padding:4px}
   .glyph{flex:none;inline-size:44px;block-size:44px}
   .details{display:grid;min-width:0;overflow-wrap:anywhere}
   .details .ui-hint{text-wrap:balance}
