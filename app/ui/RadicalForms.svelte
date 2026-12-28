@@ -14,7 +14,7 @@
   /** The slash keeps left and bottom (左 / 下) apart from bottom left (左下). @param {import('../../src/radical-forms.js').RadicalForm} form */
   const tagOf = form => [
     form.simplified ? t('radicals.forms.simplified') : '',
-    form.places.map(place => t(`radicals.forms.place.${place}`)).join('\u00a0/ '),
+    form.places.map(place => t(`radicals.forms.place.${place}`).replaceAll(' ', '\u00a0')).join('\u00a0/ '),
   ].filter(Boolean).join('\u00a0· ')
 </script>
 
@@ -103,7 +103,7 @@
   .char:focus-visible{outline:2px solid var(--ui-color-accent);outline-offset:1px}
   .head,.shape .char{font-size:30px}
   .shape{white-space:nowrap}
-  .drawings{display:grid;grid-template-columns:repeat(2,max-content);inline-size:max-content}
+  .drawings{display:inline-grid;vertical-align:middle;grid-template-columns:repeat(2,max-content);inline-size:max-content}
   .drawn{display:block;inline-size:30px;block-size:30px;margin:3px}
   .tag{display:inline-block;max-inline-size:7em;padding-inline:3px;vertical-align:middle;white-space:normal;text-wrap:balance;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .examples{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--ui-space-md)}
@@ -117,6 +117,7 @@
     .char{font-size:21px}
     .head,.shape .char{font-size:26px}
     .examples{column-gap:var(--ui-space-xs)}
+    .drawings{display:grid}
     .tag{max-inline-size:5.5em}
   }
 </style>
