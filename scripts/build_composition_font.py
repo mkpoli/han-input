@@ -9,7 +9,7 @@ Their arrangement and meaning follow table 1 of 莊德明, 〈構字式的處理
 here are original: two stacked triangles for above-to-below, and so on. They are close to the table,
 not a copy of its EUDC font, so the webfont carries this project's MIT licence.
 
-Writes app/public/fonts/cdp-composition.woff2.
+Writes app/fonts/cdp-composition.woff2.
 """
 from math import cos, sin, pi
 from pathlib import Path
@@ -18,7 +18,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "app/public/fonts/cdp-composition.woff2"
+OUT = ROOT / "app/fonts/cdp-composition.woff2"
 FIRST = 0xF6A3
 
 

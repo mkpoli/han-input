@@ -15,7 +15,7 @@ describe('the Nom Na Tong scheme', () => {
       expect(text).toMatch(/^\p{Script=Han}[\u{16FF0}\u{16FF1}]?$/u)
       expect(ids[slot]).toBeUndefined()
     }
-    expect(Object.values(ids).filter(Boolean)).toHaveLength(3524)
+    expect(Object.values(ids).filter(Boolean)).toHaveLength(3526)
   })
   test('follows each published source', () => {
     /** @param {string} text */
@@ -45,6 +45,8 @@ describe('the Nom Na Tong scheme', () => {
     expect(ids['\u{F0579}']).toBe('⿰𧾷⿻一井')
     expect(ids['\u{F2DBA}']).toBe('⿰手⿰矢斗') // printed ⿰手 and U+F20EE
     expect(ids['\u{F2E1D}']).toBe('⿰冫顔') // as drawn; the notes print ⿰忄顔
+    expect(ids['\u{F02C2}']).toBe('⿰手毛') // as drawn
+    expect(ids['\u{F2A88}']).toBe('⿰口⿰手毛')
     for (const text of [...Object.values(scheme.mappings), ...Object.values(ids)]) expect([...text].some(isPuaChar)).toBe(false)
   })
   test('writes no code that Unicode 18 leaves unassigned', () => {
@@ -68,12 +70,12 @@ describe('the Nom Na Tong scheme', () => {
   })
   test('lists described and derived slots in the table', () => {
     const rows = pua.table('nomnatong', names)
-    expect(rows).toHaveLength(2362 + 3524)
+    expect(rows).toHaveLength(2362 + 3526)
     expect(rows.find(row => row.legacy === '\u{F0004}')).toEqual({ legacy: '\u{F0004}', standard: '', source: 'nomnatong', ids: '⿺冘下' })
     expect(rows.filter(row => row.derived)).toHaveLength(3)
   })
   test('bundles the marked characters under the font’s licence', () => {
     expect(readFileSync(new URL('../LICENSE-NomNaTong.txt', import.meta.url), 'utf8')).toContain('MIT License')
-    expect(readFileSync(new URL('../app/public/fonts/nom-marks.woff2', import.meta.url)).subarray(0, 4).toString()).toBe('wOF2')
+    expect(readFileSync(new URL('../app/fonts/nom-marks.woff2', import.meta.url)).subarray(0, 4).toString()).toBe('wOF2')
   })
 })
