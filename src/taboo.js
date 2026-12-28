@@ -271,15 +271,15 @@ export function idsForForm(entry, form) {
 const G_SOURCE_FORMS = ['𢚓']
 
 /**
- * Return the IDS to draw for a taboo form that is the regular character itself or a variation sequence of it,
- * or whose fonts follow another source.
+ * Return the IDS to draw for a taboo form that is the regular character itself, a variation sequence, or a code point
+ * whose fonts follow another source.
  * Fonts draw such a code point in either shape and may ignore the selector, so text cannot show the form reliably.
  * @param {Pick<TabooEntry, 'char' | 'tabooForm' | 'altForms' | 'ids' | 'formIds'>} entry
  * @param {string} form
  * @returns {string}
  */
-export const drawnFormIds = (entry, form) => 
-  [...form][0] === entry.char || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
+export const drawnFormIds = (entry, form) =>
+  [...form][0] === entry.char || [...form].some(c => isVariationSelector(c.codePointAt(0) ?? 0)) || G_SOURCE_FORMS.includes(form) ? idsForForm(entry, form) : ''
 
 /**
  * Return the IDS of a taboo form that has neither a code point nor a witness image.
