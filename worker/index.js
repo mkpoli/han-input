@@ -9,7 +9,8 @@ export { Wiki } from './wiki.js'
 // its 404 so a mistyped address does not look like the home page. A page's own head and hreflang
 // alternates are written before it is sent, so a crawler that runs no script reads each language.
 import { pageOf } from '../app/lib/paths.js'
-import { alternatesOf, canonicalPath, seoOf } from '../app/lib/seo.js'
+import { alternatesOf, canonicalPath } from '../app/lib/seo.js'
+import { seoOf } from '../app/lib/seo-text.js'
 
 /** @param {URL} url @param {Request} request @returns {Request} */
 const indexAt = (url, request) => {

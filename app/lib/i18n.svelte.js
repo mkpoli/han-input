@@ -1,12 +1,9 @@
 // The interface's language. Every string the interface shows is a key in `messages/<locale>.json`;
 // the page picks the language from `?lang=`, then the browser, and keeps the choice.
-import en from '../../messages/en.json' with { type: 'json' }
-import ja from '../../messages/ja.json' with { type: 'json' }
-import zhHans from '../../messages/zh-Hans.json' with { type: 'json' }
-import zhHant from '../../messages/zh-Hant.json' with { type: 'json' }
-import ko from '../../messages/ko.json' with { type: 'json' }
+// Each language is a file of its own: only the one in use is fetched, before the app is mounted.
+import { LOCALE_KEY, firstLocale } from './locale.js'
 
-/** @typedef {'en' | 'ja' | 'zh-Hans' | 'zh-Hant' | 'ko'} Locale */
+/** @typedef {import('./locale.js').Locale} Locale */
 
 export const LOCALES = /** @type {const} */ ([
   { key: 'en', name: 'English' },
@@ -16,31 +13,45 @@ export const LOCALES = /** @type {const} */ ([
   { key: 'ko', name: '한국어' },
 ])
 
-/** @type {Record<Locale, Record<string, string>>} */
-const CATALOGUES = { en, ja, 'zh-Hans': zhHans, 'zh-Hant': zhHant, ko }
-const KEY = 'han-input:locale'
+/** @typedef {Record<string, string>} Catalogue */
+/** @type {Record<Locale, () => Promise<{ default: Catalogue }>>} */
+const FILES = {
+  en: () => import('../../messages/en.json'),
+  ja: () => import('../../messages/ja.json'),
+  'zh-Hans': () => import('../../messages/zh-Hans.json'),
+  'zh-Hant': () => import('../../messages/zh-Hant.json'),
+  ko: () => import('../../messages/ko.json'),
+}
+let catalogues = $state.raw(/** @type {Partial<Record<Locale, Catalogue>>} */ ({}))
+/** @type {Map<Locale, Promise<void>>} */
+const pending = new Map()
 
-/** @param {string} wanted */
-function match(wanted) {
-  const tag = wanted.toLowerCase()
-  if (tag.startsWith('zh')) return /hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans'
-  if (tag.startsWith('ja')) return 'ja'
-  if (tag.startsWith('ko')) return 'ko'
-  return 'en'
+/** Fetch a language once. @param {Locale} locale @returns {Promise<void>} */
+export function loadLocale(locale) {
+  if (catalogues[locale]) return Promise.resolve()
+  let load = pending.get(locale)
+  if (!load) {
+    load = FILES[locale]().then(file => { catalogues = { ...catalogues, [locale]: file.default } }).finally(() => pending.delete(locale))
+    pending.set(locale, load)
+  }
+  return load
 }
 
-const asked = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null
-const kept = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null
-const initial = /** @type {Locale} */ (asked && LOCALES.some(l => l.key === asked) ? asked
-  : kept && LOCALES.some(l => l.key === kept) ? kept
-  : match(typeof navigator !== 'undefined' ? navigator.language : 'en'))
+const initial = firstLocale(typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null,
+  typeof localStorage !== 'undefined' ? localStorage.getItem(LOCALE_KEY) : null, typeof navigator !== 'undefined' ? navigator.language : 'en')
 
 export const i18n = $state({ locale: initial })
 
-/** @param {Locale} locale */
-export function setLocale(locale) {
+/** The language asked for last, so a slow file does not undo a later choice. */
+let asked = initial
+
+/** Change the language once its file has come; without it the present one stays. @param {Locale} locale */
+export async function setLocale(locale) {
+  asked = locale
+  try { await loadLocale(locale) } catch { return }
+  if (asked !== locale) return
   i18n.locale = locale
-  try { localStorage.setItem(KEY, locale) } catch { /* the choice lasts this visit */ }
+  try { localStorage.setItem(LOCALE_KEY, locale) } catch { /* the choice lasts this visit */ }
   if (typeof document !== 'undefined') document.documentElement.lang = locale
 }
 
@@ -48,14 +59,16 @@ if (typeof document !== 'undefined') document.documentElement.lang = initial
 
 /** @param {string} key @param {Record<string, string | number>} [params] */
 export function t(key, params) {
-  const text = CATALOGUES[i18n.locale]?.[key] ?? CATALOGUES.en[key] ?? key
+  const text = catalogues[i18n.locale]?.[key] ?? key
   if (!params) return text
   return text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole)
 }
 
-/** A key's text in every interface language, for searches that should find a name in any of them. @param {string} key */
+/** A key's text in every interface language, for searches that should find a name in any of them. The first call fetches
+ * the other languages; a caller that is reactive runs again when they have come. @param {string} key */
 export function inEveryLocale(key) {
-  return [...new Set(LOCALES.map(({ key: locale }) => CATALOGUES[locale]?.[key] ?? CATALOGUES.en[key] ?? key))]
+  if (typeof document !== 'undefined') for (const locale of LOCALES) if (!catalogues[locale.key]) loadLocale(locale.key).catch(() => {})
+  return [...new Set(LOCALES.flatMap(({ key: locale }) => catalogues[locale]?.[key] ?? []))]
 }
 
 /**
