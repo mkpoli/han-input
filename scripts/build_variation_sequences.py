@@ -49,6 +49,7 @@ SOURCES = {
               "35494e0f2896f38b3f7369a8421a895cea6440a42c0a66ac95eab47d6ed25b68"),
 }
 JIGMO_ZIP = "Jigmo-20250912.zip"
+JIGMO_SHA256 = "5744c7386d129475d87607ca66d043c8793c65448adeaedc921b6931890e5d0b"
 NOTO = Path("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc")
 NOTO_SHA256 = "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77"
 DUMP_SHA256 = "5619d42567f3b75c15debe909d2ec50caeed34d50d9218710d4b1ad1622a8b9d"
@@ -163,7 +164,10 @@ def drawn_by_kage(names: list[str], dump: dict[str, str]) -> dict[str, str]:
         queue += [part.split(":")[7].split("@")[0] for part in dump[name].split("$") if part.startswith("99:")]
     done = subprocess.run(["bun", str(ROOT / "scripts/draw_glyphwiki.mjs")], text=True, check=True, capture_output=True,
                           input=json.dumps({"names": names, "glyphs": needed}))
-    return json.loads(done.stdout)
+    paths = json.loads(done.stdout)
+    if empty := [name for name in names if not paths.get(name)]:
+        raise SystemExit(f"No outline for {', '.join(empty)}.")
+    return paths
 
 
 def groups(members: dict[tuple[int, int], object], apart) -> list[list[tuple[int, int]]]:
@@ -197,7 +201,7 @@ def main() -> None:
     with zipfile.ZipFile(source(cache, "ipamj")) as archive:
         with archive.open("ipamjm.ttf") as file:
             ipamj = Face(TTFont(file))
-    with zipfile.ZipFile(cache / JIGMO_ZIP) as archive:
+    with zipfile.ZipFile(pinned(cache / JIGMO_ZIP, JIGMO_SHA256)) as archive:
         jigmo = [Face(TTFont(archive.open(name))) for name in sorted(archive.namelist()) if name.lower().endswith(".ttf")]
 
     def of_jigmo(point: int) -> tuple[Face, str] | None:
@@ -253,7 +257,7 @@ def main() -> None:
     def plain(key: tuple[int, int]) -> list[str]:
         """The witnesses that draw the sequence with the glyph of the character alone; none where one that has the sequence does not."""
         base = key[0]
-        found = {name: face.sequences[key] == face.cmap.get(base) for name, face in (("noto-jp", noto["noto-jp"]), ("ipamj", ipamj))
+        found = {name: face.sequences[key] == face.cmap.get(base) for name, face in (*noto.items(), ("ipamj", ipamj))
                  if key in face.sequences}
         if wiki[key]:
             found["glyphwiki"] = wiki[key] == resolve(f"u{base:04x}", dump) and pictures.get(key) == alone.get(base)

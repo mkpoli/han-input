@@ -213,11 +213,11 @@ neither makes the glyphs identical in every font.
 | [StandardizedVariants.txt](https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt) | 18.0.0 | Unicode License v3 | Standardized sequences |
 | [Jigmo](https://kamichikoichi.github.io/jigmo/) | 2025-09-12 | CC0 1.0 | Outlines of the GlyphWiki glyphs |
 | [GlyphWiki](https://glyphwiki.org/) | dump of 2026-11-15 | [free to use, change and pass on](https://glyphwiki.org/wiki/GlyphWiki:データ・記事のライセンス) | The glyph of each sequence; outlines of seven that Jigmo lacks |
-| [Noto Serif CJK](https://github.com/notofonts/noto-cjk) | 2.002 | SIL OFL 1.1 | Outlines for Adobe-Japan1 and KRName |
+| [Noto Serif CJK](https://github.com/notofonts/noto-cjk) | 2.002 | © 2017–2023 Adobe, [SIL OFL 1.1](../LICENSE-NotoSerifCJK.txt) | Outlines for Adobe-Japan1 and KRName; which sequences share a glyph |
 | [IPAmj Mincho](https://moji.or.jp/mojikiban/font/) | 006.01 | IPA Font License 1.0 | Which sequences share a glyph; no outline is copied |
 | ids-input | the pinned commit | see its `data/README.md` | Descriptions |
 
-Noto Serif CJK has a glyph for 14,718 of the sequences. The others have the GlyphWiki glyph and the
+Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
 [charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
 
 Two sequences of a character are called the same on one of three grounds, each named:

@@ -211,6 +211,7 @@ export function r2DataDigest(buildDigest, cacheDir) {
   hash.update(`build:${buildDigest}\0`)
   for (const sub of ['dictionary-q', 'seal-cuts', 'variation-sequences']) {
     for (const file of walkFiles(join(cacheDir, sub))) {
+      if (file.startsWith(join(cacheDir, 'variation-sequences', 'sources'))) continue
       const info = statSync(file)
       hash.update(`${relative(cacheDir, file)}\0${info.size}\0${Math.trunc(info.mtimeMs)}\0`)
     }
@@ -301,6 +302,8 @@ export function dataProblem(dataDir) {
   const sealDir = join(dataDir, 'seal-sheets')
   if (!existsSync(sealDir) || !readdirSync(sealDir).some(name => name.endsWith('.webp'))) return 'data/seal-sheets has no sheets'
   if (!existsSync(join(dataDir, 'vs', 'index.json.gz'))) return 'data/vs/index.json.gz is missing'
+  const blocks = join(dataDir, 'vs', 'f')
+  if (!existsSync(blocks) || !readdirSync(blocks).some(name => name.endsWith('.gz'))) return 'data/vs/f has no blocks'
   if (!existsSync(join(dataDir, 'roles.tsv.gz'))) return 'data/roles.tsv.gz is missing'
   return null
 }
