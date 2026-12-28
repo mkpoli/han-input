@@ -79,6 +79,12 @@
     },
     {"id": "profiles", "short": "五十六個民族", "label": "〈五十六個民族〉，中國駐印度尼西亞大使館，2004", "url": "https://id.china-embassy.gov.cn/chn/zggk/wslgmz/"},
     {
+      "id": "mfa",
+      "short": "越南國家概況2026",
+      "label": "〈越南國家概況〉，中國外交部，2026年10月",
+      "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_677292/1206x0_677294/"
+    },
+    {
       "id": "buyi",
       "short": "人民日報海外版2017",
       "label": "〈布依族〉，《人民日報海外版》，2017-03-25，第7版",
@@ -195,6 +201,7 @@
     {"id": 7, "now": {"names": [], "sources": []}, "sound": [{"text": "烏滸", "sources": [["liu", "卷10葉6b"], ["guangxi", "卷64葉15a"]]}]},
     {
       "id": 8,
+      "now": {"names": ["芒"], "sources": [["mfa", "人口"]]},
       "person": [{"text": "𱎺", "sources": [["yuyan", "頁3"]], "note": {"zh": "原文作「Muong（𱎺）」，越南民族。", "en": "Printed as “Muong (𱎺)”, a people of Vietnam."}}]
     },
     {"id": 10, "old": [{"text": "𤜱⿰犭若", "sources": [["yang", "頁65"]]}]},
