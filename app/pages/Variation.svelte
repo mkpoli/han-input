@@ -61,7 +61,7 @@
     own,
     radical: Number(radical),
     strokes: Number(strokes),
-    forms: Number(forms),
+    forms: own ? 0 : Number(forms),
   }, char => about.get(char)))
   const strokeCounts = $derived([...new Set((index?.chars ?? []).map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
 
@@ -128,7 +128,7 @@
       <option value="0">{t('variation.anyStrokes')}</option>
       {#each strokeCounts as count (count)}<option value={String(count)}>{t('variation.strokeCount', { count })}</option>{/each}
     </select>
-    <select class="ui-select" aria-label={t('variation.count.forms')} bind:value={forms}>
+    <select class="ui-select" aria-label={t('variation.count.forms')} bind:value={forms} disabled={Boolean(own)}>
       <option value="0">{t('variation.anyForms')}</option>
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
