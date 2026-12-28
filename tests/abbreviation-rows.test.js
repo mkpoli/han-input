@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import stored from '../app/lib/abbreviation-rows.json' with { type: 'json' }
 import glyphs from '../app/lib/abbreviation-glyphs.json' with { type: 'json' }
-import { PAGE_SIZE, abbreviationFilters, correspondences, drawnForms, filterRows, parseSpellings } from '../app/lib/abbreviations.js'
+import { PAGE_SIZE, abbreviationFilters, changedEntries, correspondences, drawnForms, filterRows, parseSpellings } from '../app/lib/abbreviations.js'
 import { abbreviationExport } from '../worker/records.js'
 
 const rows = /** @type {import('../app/lib/abbreviations.js').Row[]} */ (/** @type {unknown} */ (stored.rows))
@@ -24,6 +24,24 @@ describe('stored rows of the abbreviations page', () => {
       const filters = { ...abbreviationFilters('category:all'), part }
       expect(filterRows(rows, filters, spellings).length, part).toBe(filterRows(rows, filters, every).length)
     }
+  })
+  test('every form has been drawn, or is known to have no drawing', () => {
+    for (const form of drawnForms(rows)) expect(Object.hasOwn(glyphs.paths, form), form).toBe(true)
+  })
+  test('a record that changed or is new is told from the stored ones', () => {
+    const entries = rows.map(row => row.entry)
+    expect(changedEntries(entries, rows)).toEqual([])
+    const [first, ...rest] = entries
+    const edited = { ...first, ids: '⿱一回' }
+    expect(changedEntries([edited, ...rest], rows)).toEqual([edited])
+    expect(changedEntries(entries, rows.slice(1))).toEqual([first])
+  })
+  test('the page never hands a glyph the empty path that starts the composer', () => {
+    const page = readFileSync(new URL('../app/pages/Abbreviations.svelte', import.meta.url), 'utf8')
+    const glyphTags = page.match(/<RccGlyph [^>]*>/gu) ?? []
+    expect(glyphTags.length).toBeGreaterThan(0)
+    for (const tag of glyphTags) expect(tag).toMatch(/path=\{drawing\(\w+\)\}/u)
+    expect(page).toContain('drawings[form] ?? null')
   })
 })
 

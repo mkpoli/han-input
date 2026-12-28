@@ -228,6 +228,13 @@ export function abbreviationRows(entries, descriptions, spellings) {
   }))
 }
 
+/** The records whose stored row is missing or was made from an earlier state of the record.
+ * @param {AbbreviationEntry[]} entries @param {Row[]} rows */
+export function changedEntries(entries, rows) {
+  const before = new Map(rows.map(row => [row.entry.id, JSON.stringify(row.entry)]))
+  return entries.filter(entry => JSON.stringify(entry) !== before.get(entry.id))
+}
+
 /** The spellings that can match a part of these rows: every name of each form written in them. A spelling left out names
  * a form no row holds. @param {Row[]} rows @param {Spellings} spellings @returns {Spellings} */
 export function spellingsIn(rows, spellings) {

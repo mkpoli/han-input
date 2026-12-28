@@ -1,8 +1,8 @@
-import { expect, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -209,4 +209,18 @@ test('the table of variation sequences is staged whole, or the deploy stops', ()
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+describe('the stored list of abbreviations', () => {
+  const codes = (/** @type {number[]} */ ...given) => () => given.shift() ?? null
+  test('is renewed and checked', () => { expect(renewAbbreviations(codes(0, 0))).toBe(true) })
+  test('stays as it is while the compendium does not answer, at either step', () => {
+    expect(renewAbbreviations(codes(NO_RECORDS))).toBe(false)
+    expect(renewAbbreviations(codes(0, NO_RECORDS))).toBe(false)
+  })
+  test('stops the deploy when the records were read and it is not up to date', () => {
+    expect(() => renewAbbreviations(codes(1))).toThrow()
+    expect(() => renewAbbreviations(codes(0, 1))).toThrow()
+    expect(() => renewAbbreviations(() => null)).toThrow()
+  })
 })
