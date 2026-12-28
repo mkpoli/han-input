@@ -4,7 +4,7 @@
   import { findPart, loadChars } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
   import { pageRoom } from '../lib/wiki.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { onPopState, route, setQuery } from '../lib/route.svelte.js'
   import {
     KANGXI_RADICALS,
     formatRadicalQuery,
@@ -40,6 +40,11 @@
     index = next
     if (formFilter !== null) setQuery('', { push: true })
   }
+  // Back and Forward restore the query alone, so the index each query was opened from is kept here.
+  /** @type {Map<string, 'kangxi' | 'split'>} */
+  const indexOf = new Map()
+  $effect(() => { indexOf.set(route.q, index) })
+  $effect(() => onPopState(() => { index = indexOf.get(route.q) ?? index }))
   /** Cached IDS part membership sets keyed by component glyph. @type {Record<string, ReadonlySet<string>>} */
   let partSets = $state({})
   /** @type {Set<string>} */

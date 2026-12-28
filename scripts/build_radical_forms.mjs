@@ -18,7 +18,7 @@ const FILED_UNDER = new Set([
   ...'𠄞𠄟𠄠', // 上 and 下 under 二
   ...'刁𠚣孑孒孓𡤼已巳巜𡿦𡿨才甩由甲申甴电𤰒考𣎳𣎴夨乡毌𤓰', // 毌 is an old 貫 and 𤓰 a 瓜 without its dot
   '⺳', // the radical symbol for 㓁, which is listed itself
-  // Characters with a reading of their own in Unihan: 𠘧 shū, 𡕒 kuà, 𡿧 zāi, 𧮫 jué and the like.
+  // Characters with a reading of their own in Unihan: 𠘧 shū, 𡕒 kuà, 𧮫 jué and the like.
   ...'𠘧𡕒𡳾𢎘𢖩𣬛𣱱𤓯㸦𦓐𦓤𦘒𧥛𧥜𧮫𨐋𩡧',
 ])
 

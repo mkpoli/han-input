@@ -53,6 +53,9 @@ describe('radical shapes', () => {
     expect(found('')).toHaveLength(rows.length)
     expect(found('x')).toEqual([])
     expect(found('虫 示')).toEqual(['示', '虫'])
+    // An example is found beside a radical too.
+    expect(found('他')).toEqual(['人'])
+    expect(found('虫 他')).toEqual(['人', '虫'])
   })
   test('the address carries the filter', () => {
     expect(parseFormsQuery('forms')).toBe('')

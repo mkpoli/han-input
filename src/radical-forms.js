@@ -25,17 +25,19 @@ export const radicalChar = radical => KANGXI_RADICALS[radical - 1].normalize('NF
 export const countForms = rows => rows.reduce((sum, row) => sum + row.forms.reduce((shapes, form) => shapes + (form.drawings?.length ?? 1), 0), 0)
 
 /**
- * Rows whose number, radical, shapes or examples hold any character of the filter.
+ * Rows whose number, radical, shapes or examples hold any character of the filter. A character that is
+ * a radical or a shape finds its own rows alone, so 虫 does not bring up every row with 虫 as an example.
  * @param {readonly RadicalFormRow[]} rows @param {string} filter
  */
 export function filterRadicalForms(rows, filter) {
   const wanted = filter.normalize('NFKC').replace(/\s/gu, '')
   if (!wanted) return [...rows]
   if (/^\d+$/.test(wanted)) return rows.filter(row => row.radical === Number(wanted))
-  const chars = [...wanted]
-  const named = rows.filter(row => chars.some(char => char === radicalChar(row.radical) || row.forms.some(form => form.char === char)))
-  if (named.length) return named
-  return rows.filter(row => row.forms.some(form => chars.some(char => form.chars.includes(char) || form.pairs.some(pair => pair.includes(char)))))
+  const found = new Set([...wanted].flatMap(char => {
+    const named = rows.filter(row => char === radicalChar(row.radical) || row.forms.some(form => form.char === char))
+    return named.length ? named : rows.filter(row => row.forms.some(form => form.chars.includes(char) || form.pairs.some(pair => pair.includes(char))))
+  }))
+  return rows.filter(row => found.has(row))
 }
 
 /** @param {string} source `cjkvi`, or `ucv:275a` for an entry of the UCV list @param {Record<string, { url: string }>} sources */
