@@ -343,3 +343,39 @@ test('indexes Cantonese 廣州話 訓讀 readings from 玄平方 without damaged
   expect(positionCharacters(gz.find(row => row.char === '撓'))).toEqual([])
   expect(positionCharacters(gz.find(row => row.char === '凹'))).toEqual([])
 })
+
+const cited = JSON.parse(readFileSync(new URL('../app/public/hun/cited.json', import.meta.url), 'utf8'))
+
+test('every reading from a printed study names its page and can be edited like any other', () => {
+  expect(new Set(cited.map(row => row.id)).size).toBe(cited.length)
+  for (const row of cited) {
+    expect(validDraft(row)).toBe(true)
+    expect(row.id).toMatch(/^cited-[a-z0-9-]{1,90}$/)
+    expect(row.source).toMatch(/\d頁/)
+    for (const key of ['char', 'reading', 'dialect', 'original', 'gloss', 'source']) expect((row[key] ?? '').length).toBeLessThanOrEqual(300)
+  }
+  const chars = rows => new Set(rows.map(row => row.char)).size
+  expect(chars(cited.filter(row => row.id.startsWith('cited-zihui-')))).toBe(124)
+  expect(chars(cited.filter(row => !row.id.startsWith('cited-zihui-')))).toBe(351)
+})
+
+test('cited readings join the published ones and give way to a public edit', () => {
+  const data = { ...doc, cited }
+  const index = indexHun(data, [])
+  expect(index.readings).toHaveLength(readings.length + cited.length)
+  const row = index.readings.find(row => row.id === 'cited-haikou-4f4f')
+  expect(row).toMatchObject({ char: '住', reading: 'xia³³', original: '徛', dialect: '海口話' })
+  const edit = { ...draftOf(row), gloss: 'edited' }
+  expect(indexHun(data, [], [edit]).readings.filter(item => item.id === row.id)).toMatchObject([{ gloss: 'edited' }])
+  expect(parseImportedDrafts(exportDrafts([edit], data).files[0].json, data).drafts).toMatchObject([{ id: row.id, gloss: 'edited' }])
+  expect(exportDrafts([edit], doc)).toBeNull()
+})
+
+test('one character finds the characters of an entry and leaves titles of sources alone', () => {
+  const rows = indexHun({ ...doc, cited }, []).readings
+  const hits = searchHun(rows, '人', '')
+  expect(hits[0].char).toBe('人')
+  expect(hits.some(entry => entry.char === '緩')).toBe(false)
+  expect(searchHun(rows, '儂', '').map(entry => entry.char)).toEqual(['人'])
+  expect(searchHun(rows, '林倫倫', '')).toHaveLength(20)
+})
