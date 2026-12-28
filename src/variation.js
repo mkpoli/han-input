@@ -31,6 +31,9 @@ export function withOwn(index) {
 /** @param {string} char */
 export const blockOf = char => ((char.codePointAt(0) ?? 0) >> 8).toString(16)
 
+/** The names of what a form is drawn from. @type {Record<Witness, string>} */
+export const WITNESS_NAMES = { 'noto-jp': 'Noto Serif CJK JP', 'noto-kr': 'Noto Serif CJK KR', ipamj: 'IPAmj Mincho', glyphwiki: 'GlyphWiki', nomnatong: 'Nom Na Tong' }
+
 /** The number a selector is called by: U+FE00 is VS1 and U+E0100 VS17. @param {string} code */
 export function selectorNumber(code) {
   const point = parseInt(code, 16)
