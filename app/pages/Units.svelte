@@ -127,7 +127,7 @@
                           <span class="cell">
                             {@render signs(cell, land)}
                             <span class="unit">{cell.unit}</span>
-                            {#if cell.name}<span class="note" lang="zh-Hant">{cell.name}</span>{/if}
+                            {#if cell.name}<span class="note" lang={part.nameLang ?? 'zh-Hant'}>{cell.name}</span>{/if}
                             {#if cell.meaning}<span class="note" lang={textLang}>{label(cell.meaning)}</span>{/if}
                             {#each cell.values ?? [] as value (value)}<span class="note">{value}</span>{/each}
                           </span>

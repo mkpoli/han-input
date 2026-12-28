@@ -1403,6 +1403,7 @@
       "parts": [
         {
           "id": "cn-1977",
+          "nameLang": "zh-Hans",
           "title": {
             "zh": "淘汰的譯名用字，下註選定的譯名",
             "en": "Retired characters, with the adopted names"
