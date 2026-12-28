@@ -1,0 +1,325 @@
+<script>
+  import rawData from '../../data/units.json' with { type: 'json' }
+  import RccGlyph from '../ui/RccGlyph.svelte'
+  import { i18n, t } from '../lib/i18n.svelte.js'
+  import { choose } from '../lib/ui.svelte.js'
+  import { COMPARED, cellsOf, comparedRows, kanaRows, notesOf, signOf } from '../../src/units.js'
+
+  /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
+  /** @typedef {import('../../src/units.js').Label} Label */
+  const dataset = /** @type {import('../../src/units.js').UnitDataset} */ (rawData)
+  /** Stored drawings by sequence; null until they load. @type {Record<string, string> | null} */
+  let drawings = $state.raw(null)
+  import('../lib/unit-glyphs.json').then(file => { drawings = file.default }, () => { drawings = {} })
+
+  const VIEWS = /** @type {const} */ (['proposer', 'compare', 'readings'])
+  /** @type {typeof VIEWS[number]} */
+  let view = $state('proposer')
+  /** @type {Record<string, HTMLButtonElement | undefined>} */
+  const tabs = $state({})
+
+  const total = new Set(cellsOf(dataset).map(signOf)).size
+  const quantities = /** @type {(keyof typeof COMPARED)[]} */ (Object.keys(COMPARED))
+  const sources = new Map(dataset.sources.map(source => [source.id, source]))
+  const lists = dataset.proposers.flatMap(({ parts }) => parts)
+  const byPart = new Map(dataset.proposers.flatMap(proposer => proposer.parts.map(part => [part.id, proposer])))
+  const metric = lists.find(({ id }) => id === 'cn-1932')
+  const other = lists.find(({ id }) => id === 'cn-1932-other')
+  const toned = lists.find(({ id }) => id === 'cn-7th')
+  const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) }))
+  const LANDS = /** @type {const} */ (['jp', 'cn'])
+  const TONES = /** @type {const} */ (['departing', 'level-or-rising'])
+
+  const zh = $derived(i18n.locale === 'en' ? 'en' : 'zh')
+  const textLang = $derived(zh === 'en' ? 'en' : 'zh-Hant')
+  const bracketed = (/** @type {string} */ text) => i18n.locale === 'en' || i18n.locale === 'ko' ? ` (${text})` : `（${text}）`
+  const label = (/** @type {Label} */ text) => text[zh]
+
+  /** @param {KeyboardEvent} event @param {number} index */
+  function onTabKeydown(event, index) {
+    const next = event.key === 'ArrowRight' ? (index + 1) % VIEWS.length
+      : event.key === 'ArrowLeft' ? (index - 1 + VIEWS.length) % VIEWS.length
+      : event.key === 'Home' ? 0 : event.key === 'End' ? VIEWS.length - 1 : -1
+    if (next < 0) return
+    event.preventDefault()
+    view = VIEWS[next]
+    tabs[view]?.focus()
+  }
+</script>
+
+{#snippet drawn(/** @type {string} */ sign, /** @type {string} */ unit, /** @type {'ja' | 'zh-Hant'} */ lang, small = false)}
+  {#if [...sign].length === 1}
+    <button type="button" class="sign" class:small {lang} aria-label={`${sign} ${unit}`} onclick={() => choose(sign)}>{sign}</button>
+  {:else}
+    <a class="sign drawn" class:small href={`https://ids.mkpo.li/${encodeURIComponent(sign)}`} target="_blank" rel="noopener noreferrer" title={sign} aria-label={`${sign} ${unit}`}>
+      <RccGlyph ids={sign} path={drawings && (drawings[sign] ?? '')} size="sm" />
+    </a>
+  {/if}
+{/snippet}
+
+{#snippet signs(/** @type {UnitCell} */ cell, /** @type {'jp' | 'cn'} */ land)}
+  {@const lang = land === 'jp' ? 'ja' : 'zh-Hant'}
+  <span class="signs">
+    {@render drawn(signOf(cell), cell.unit, lang)}
+    {#if cell.variant}{@render drawn(cell.variant, cell.unit, lang, true)}{/if}
+    {#if cell.unsure || cell.unclear || cell.deduced}
+      {@const note = t(cell.unsure ? 'units.unsure' : cell.unclear ? 'units.unclear' : 'units.deduced')}
+      <span class="mark" role="img" aria-label={note} title={note}>{cell.unsure ? '？' : cell.unclear ? '†' : '*'}</span>
+    {/if}
+  </span>
+{/snippet}
+
+{#snippet notes(/** @type {Parameters<typeof notesOf>[0]} */ shown, named = false)}
+  {@const found = notesOf(shown)}
+  {#if found.deduced}<p class="source">* {t('units.deduced')}</p>{/if}
+  {#if found.unsure}<p class="source">？ {t('units.unsure')}</p>{/if}
+  {#if found.unclear}<p class="source">† {t('units.unclear')}</p>{/if}
+  {#each found.variants as part (part.id)}
+    <p class="source" lang={textLang}>{#if named}{label(byPart.get(part.id)?.by ?? { zh: '', en: '' })}{textLang === 'en' ? ': ' : '：'}{/if}{part.variantNote && label(part.variantNote)}</p>
+  {/each}
+{/snippet}
+
+{#snippet source(/** @type {string} */ id)}
+  {@const item = sources.get(id)}
+  {#if item?.url}<a href={item.url} lang="zh-Hant" title={item.label} target="_blank" rel="noopener noreferrer">{item.short}</a>
+  {:else if item}<span lang="zh-Hant" title={item.label}>{item.short}</span>{/if}
+{/snippet}
+
+<div class="units-page">
+  <header>
+    <div class="title-row">
+      <h1>{t('units.title')}</h1>
+      <span class="ui-count">{total}</span>
+    </div>
+    <div class="tablist" role="tablist" aria-label={t('units.view')}>
+      {#each VIEWS as id, index (id)}
+        <button
+          bind:this={tabs[id]}
+          type="button"
+          role="tab"
+          id={`units-tab-${id}`}
+          aria-controls="units-panel"
+          aria-selected={view === id}
+          tabindex={view === id ? 0 : -1}
+          onclick={() => { view = id }}
+          onkeydown={event => onTabKeydown(event, index)}
+        >{t(`units.view.${id}`)}</button>
+      {/each}
+    </div>
+  </header>
+
+  <div id="units-panel" class="panel" role="tabpanel" aria-labelledby={`units-tab-${view}`}>
+    {#if view === 'proposer'}
+      {#each LANDS as land (land)}
+        <h2 class="land">{t(`units.land.${land}`)}</h2>
+        {#each dataset.proposers.filter(proposer => proposer.land === land) as proposer (proposer.id)}
+          <section>
+            <h3><span lang={textLang}>{label(proposer.by)}</span> <small lang={textLang}>{label(proposer.when)}</small></h3>
+            {#each proposer.parts as part (part.id)}
+              <div class="card">
+                {#if part.title}<h4 lang={textLang}>{label(part.title)}{#if part.when} <small>{label(part.when)}</small>{/if}</h4>{/if}
+                <dl>
+                  {#each part.rows as row (row.quantity)}
+                    <div class="row">
+                      <dt>{t(`units.quantity.${row.quantity}`)}{#if row.page}<small>{t(row.page.includes('–') ? 'units.pages' : 'units.page', { page: row.page })}</small>{/if}</dt>
+                      <dd>
+                        {#each row.cells as cell (cell.unit)}
+                          <span class="cell">
+                            {@render signs(cell, land)}
+                            <span class="unit">{cell.unit}</span>
+                            {#if cell.name}<span class="note" lang={part.nameLang ?? 'zh-Hant'}>{cell.name}</span>{/if}
+                            {#if cell.meaning}<span class="note" lang={textLang}>{label(cell.meaning)}</span>{/if}
+                            {#each cell.values ?? [] as value (value)}<span class="note">{value}</span>{/each}
+                          </span>
+                        {/each}
+                      </dd>
+                    </div>
+                  {/each}
+                </dl>
+              </div>
+              {@render notes([{ part, cells: part.rows.flatMap(row => row.cells) }])}
+            {/each}
+            <p class="source">{@render source(proposer.source)}</p>
+          </section>
+        {/each}
+      {/each}
+      <p class="source"><a href="https://rare.glyphatlas.org/?tag=metrology" target="_blank" rel="noopener noreferrer">{t('units.elsewhere', { count: dataset.elsewhereCount })}</a></p>
+    {:else if view === 'compare'}
+      {#each quantities as quantity (quantity)}
+        {@const rows = comparedRows(dataset, quantity)}
+        <section>
+          <h2>{t(`units.quantity.${quantity}`)}</h2>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="card scroll" tabindex="0" role="region" aria-label={t(`units.quantity.${quantity}`)}>
+            <table class="compare" class:wide={COMPARED[quantity].length > 7} style:--columns={COMPARED[quantity].length}>
+              <thead><tr><td></td>{#each COMPARED[quantity] as unit (unit)}<th scope="col">{unit}</th>{/each}</tr></thead>
+              <tbody>
+                {#each rows as { proposer, part, columns } (part.id)}
+                  <tr data-land={proposer.land}>
+                    <th scope="row" lang={textLang}>{label(proposer.by)}{#if part.mark}{bracketed(label(part.mark))}{/if}<small><span lang={i18n.locale}>{t(`units.land.${proposer.land}`)}</span> {label(part.when ?? proposer.when)}</small></th>
+                    {#each columns as cell, index (index)}
+                      <td>{#if cell}{@render signs(cell, proposer.land)}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    {/each}
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+          {@render notes(rows.map(({ part, columns }) => ({ part, cells: columns })), true)}
+        </section>
+      {/each}
+    {:else}
+      <h2 class="land">{t('units.land.jp')}</h2>
+      {#each kana as { quantity, books, rows } (quantity)}
+        <section>
+          <h3>{t(`units.quantity.${quantity}`)}</h3>
+          <div class="card">
+            <table class="readings">
+              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th>{#each books as book (book.id)}<th scope="col">{@render source(book.source)}</th>{/each}</tr></thead>
+              <tbody>
+                {#each rows as { cell, kana: found } (`${signOf(cell)} ${cell.unit}`)}
+                  <tr>
+                    <th scope="row">{@render signs({ ...cell, unsure: false }, 'jp')}</th>
+                    <td>{cell.unit}</td>
+                    {#each found as entry, index (index)}
+                      <td lang="ja">{#if entry?.readings}{entry.readings[0]}{#if entry.readingNote}<small lang={i18n.locale}>{t(`units.${entry.readingNote}`)}</small>{/if}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    {/each}
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {/each}
+      <h2 class="land">{t('units.land.cn')}</h2>
+      {#each [...(metric?.rows ?? []), { quantity: 'other', cells: other?.rows.flatMap(row => row.cells) ?? [] }] as row (row.quantity)}
+        <section>
+          <h3>{row.quantity === 'other' ? t('units.other') : t(`units.quantity.${row.quantity}`)}</h3>
+          <div class="card">
+            <table class="readings">
+              <thead><tr><th scope="col">{t('units.sign')}</th><th scope="col">{t('units.unit')}</th><th scope="col">{t('units.original')}</th><th scope="col">{t('units.adopted')}</th></tr></thead>
+              <tbody>
+                {#each row.cells as cell (cell.unit)}
+                  <tr>
+                    <th scope="row">{@render signs(cell, 'cn')}</th>
+                    <td>{cell.unit}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[0]}{cell.readings[0]}{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                    <td lang="zh-Hant">{#if cell.readings?.[1]}{cell.readings[1]}<small>{cell.name}</small>{:else}<span class="none" role="img" lang={i18n.locale} aria-label={t('units.absent')} title={t('units.absent')}>—</span>{/if}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {/each}
+      {#if metric}{@render notes([{ part: metric, cells: [metric, other].flatMap(part => part?.rows.flatMap(row => row.cells) ?? []) }])}{/if}
+      <p class="source">{@render source('zihui')}</p>
+      <section>
+        <h3 lang={textLang}>{toned?.title && label(toned.title)}</h3>
+        <div class="card">
+          <dl>
+            {#each TONES as tone (tone)}
+              <div class="row">
+                <dt>{t(`units.tone.${tone}`)}</dt>
+                <dd>{#each toned?.rows.flatMap(row => row.cells).filter(cell => cell.tone === tone) ?? [] as cell (cell.unit)}<span class="cell">{@render signs(cell, 'cn')}<span class="unit">{cell.unit}</span></span>{/each}</dd>
+              </div>
+            {/each}
+          </dl>
+        </div>
+        <p class="source">{@render source('wu')}</p>
+      </section>
+    {/if}
+  </div>
+
+  <details>
+    <summary class="ui-label">{t('units.sources')} ({dataset.sources.length})</summary>
+    <ul>
+      {#each dataset.sources as item (item.id)}
+        <li>{#if item.modern}{t('units.modern')}{i18n.locale.startsWith('zh') || i18n.locale === 'ja' ? '：' : ': '}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
+      {/each}
+    </ul>
+  </details>
+</div>
+
+<style>
+  .units-page { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; display: grid; gap: 24px; min-width: 0; }
+  .panel, section { display: grid; gap: 12px; min-width: 0; }
+  .panel { gap: 24px; }
+  .title-row { display: flex; align-items: baseline; gap: 12px; }
+  .title-row .ui-count { margin-inline-start: auto; }
+  h1, h2, h3, h4, p, dl, dd { margin: 0; }
+  h1 { font-size: var(--ui-text-xl); font-weight: 600; }
+  h2 { font-size: 1.125rem; font-weight: 600; }
+  h2.land { padding-block-end: 6px; font-size: 1.25rem; border-block-end: 2px solid var(--ui-color-accent); }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+  h4 { font-size: var(--ui-text-sm); font-weight: 600; margin-block-end: 6px; }
+  h4 small { margin-inline-start: 6px; }
+  small { font-size: var(--ui-text-xs); font-weight: 400; color: var(--ui-color-ink-muted); }
+
+  .tablist { display: flex; gap: 2px; margin-block-start: 12px; overflow-x: auto; border-block-end: 1px solid var(--ui-color-border); scrollbar-width: none; }
+  .tablist button { flex: none; padding: 8px 12px; border: 0; border-block-end: 3px solid transparent; background: transparent; color: var(--ui-color-ink-muted); font: inherit; font-size: var(--ui-text-sm); cursor: pointer; }
+  .tablist button:hover { color: var(--ui-color-ink); }
+  .tablist button[aria-selected='true'] { color: var(--ui-color-accent); border-color: var(--ui-color-accent); }
+  .tablist button:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: -2px; }
+
+  .card { padding: 12px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); min-width: 0; }
+  .card:has(> table) { padding: 0; overflow: hidden; }
+  .card.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--ui-color-border) transparent; }
+  .row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; padding-block: 8px; }
+  .row + .row { border-block-start: 1px solid var(--ui-color-border); }
+  dt { font-size: var(--ui-text-sm); font-weight: 600; }
+  dt small { display: block; }
+  dd { display: flex; flex-wrap: wrap; gap: 10px 6px; }
+  .cell { display: grid; justify-items: center; align-content: start; min-inline-size: 3.25rem; text-align: center; }
+  .unit, .note { font-size: var(--ui-text-xs); line-height: 1.35; color: var(--ui-color-ink-muted); }
+
+  .signs { display: inline-flex; align-items: center; justify-content: center; }
+  .signs .mark { align-self: start; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); cursor: help; }
+  .sign { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 2rem; line-height: 1; cursor: pointer; text-decoration: none; }
+  .sign.drawn :global(.rcc-glyph) { color: inherit; }
+  .sign.small { inline-size: 1.6rem; block-size: 1.6rem; font-size: 1.3rem; color: var(--ui-color-ink-muted); }
+  .sign.drawn :global(svg) { inline-size: 1em; block-size: 1em; translate: 0 2px; }
+  .sign:hover { color: var(--ui-color-accent); background: color-mix(in srgb, var(--ui-color-accent) 8%, transparent); }
+  .sign:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: 1px; }
+
+  table { inline-size: 100%; border-collapse: separate; border-spacing: 0; }
+  thead th, thead td { padding: 8px; background: var(--ui-color-canvas); font-size: var(--ui-text-xs); font-weight: 600; color: var(--ui-color-ink-muted); text-align: start; }
+  tbody th, tbody td { padding: 6px 8px; border-block-start: 1px solid var(--ui-color-border); font-size: var(--ui-text-sm); font-weight: 400; text-align: start; }
+  .compare { table-layout: fixed; min-inline-size: calc(11rem + var(--columns) * 4.3rem); }
+  .compare thead td { inline-size: 11rem; }
+  .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
+  .compare.wide { min-inline-size: 45.5rem; }
+  .compare.wide .sign { inline-size: 2.1rem; }
+  .compare.wide .sign.small { inline-size: 1.1rem; font-size: 1.1rem; }
+  .compare tbody th { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; background: var(--ui-color-surface); line-height: 1.35; }
+  .compare tbody th small { display: block; }
+  .compare tr[data-land='jp']:has(+ tr[data-land='cn']) > * { border-block-end: 2px solid var(--ui-color-accent); }
+  .readings { table-layout: fixed; }
+  .readings :is(th, td):first-child { inline-size: 18%; }
+  .readings :is(th, td):nth-child(2) { inline-size: 18%; }
+  .readings .signs { flex-wrap: wrap; justify-content: start; }
+  .readings td small { margin-inline-start: 8px; }
+  .none { color: var(--ui-color-ink-muted); }
+  .source { font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-color-ink-muted); }
+  .source a, thead a { color: var(--ui-color-accent); }
+  details ul { margin: 8px 0 0; padding-inline-start: 1.2em; font-size: var(--ui-text-sm); line-height: 1.6; }
+
+  @media (max-width: 760px) {
+    .units-page { padding: 16px 12px 32px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    dt small { display: inline; margin-inline-start: 8px; }
+    .compare .sign { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
+    .compare { min-inline-size: calc(6.25rem + var(--columns) * 2.2rem); }
+    .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
+    .compare .signs { position: relative; flex-direction: column; }
+    .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
+    .compare thead td { inline-size: 6.25rem; }
+    .compare tbody th { inline-size: 6.25rem; font-size: var(--ui-text-xs); }
+    .compare.wide { min-inline-size: 36rem; }
+    .readings :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
+    .readings :is(th, td):first-child { inline-size: 14%; }
+    .readings :is(th, td):nth-child(2) { inline-size: 15%; }
+    .readings tbody td { font-size: 0.72rem; }
+    .readings td small { display: block; margin: 0; }
+  }
+</style>

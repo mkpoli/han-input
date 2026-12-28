@@ -3,11 +3,13 @@
 /** @typedef {'vi' | 'za'} Lang */
 /** @typedef {{ lang: Lang, word: string, pos?: string, text: string, forms: string[], glosses: string[] }} WiktionaryEntry */
 /** @typedef {{ id: string, age: string, reference?: string }} WoldNote */
+/** @typedef {'dingdeng' | 'ziyou'} ProposalId the articles in PROPOSAL_SOURCES of app/lib/etymons.js */
 /**
  * `text` is Wiktionary's etymology section, and a row without one rests on WOLD alone. `alt` holds the
  * other written forms of the etymon, `pinghua` its readings in the Tingzi Pinghua of Nanning,
- * `rare` set when the table may have derived them from Middle Chinese.
- * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[], rare?: true }} EtymonEntry
+ * `rare` set when the table may have derived them from Middle Chinese. `proposals` names the articles whose
+ * author proposes the etymon.
+ * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[], rare?: true, proposals?: ProposalId[] }} EtymonEntry
  */
 
 // WOLD words whose etymon Wiktionary does not state. WOLD lists no characters, so each comes from the
@@ -37,6 +39,36 @@ export const RIVALS = [
   ['gói', '寡', '裹'],
   ['tha', '舍', '赦'],
   ['thấy', '睇', '視'],
+]
+
+// Etymons two authors propose for characters of 《古壯字字典》, each in an article of their own. Only words
+// whose 本字 the author names are taken. The character is the headword the article shows, the gloss is ours.
+/** @type {[by: ProposalId, word: string, etymon: string, char: string, gloss: string][]} */
+export const PROPOSED = [
+  ['dingdeng', 'aep', '壓', '𱒔', 'to press; to force'],
+  ['dingdeng', 'ai', '挨', '𬂼', 'to lean on'],
+  ['dingdeng', 'an', '鞍', '𮪂', 'saddle'],
+  ['dingdeng', 'baed', '佛', '𭀯', 'Buddha; shrine'],
+  ['dingdeng', 'baeg', '蔔', '𰱿', 'radish'],
+  ['dingdeng', 'baen', '分', '𭠓', 'to divide'],
+  ['dingdeng', 'baengh', '憑', '倗', 'to rely on'],
+  ['dingdeng', 'baet', '拂', '𰓖', 'to brush off; to pat'],
+  ['dingdeng', 'baeu', '怉', '\u{32E8A}', 'to hold in the arms'],
+  ['dingdeng', 'baex', '蔽', '𮮚', 'to block the light'],
+  ['dingdeng', 'laih', '賴', '𪢐', 'to rely on; to accuse falsely'],
+  ['ziyou', 'bauq', '抱', '㚿', 'to mate (of birds), in sauqbauq'],
+  ['ziyou', 'baz', '婆', '妑', 'wife'],
+  ['ziyou', 'bei', '碑', '𥑜', 'stele'],
+  ['ziyou', 'beuq', '豹', '𰡜', 'leopard'],
+  ['ziyou', 'bex', '憊', '𨀈', 'tired'],
+  ['ziyou', 'bien', '翻', '篇', 'to turn (pages)'],
+  ['ziyou', 'bienq', '變', '𱭝', 'to change'],
+  ['ziyou', 'bik', '碧', '浜', 'blue'],
+  ['ziyou', 'bingz', '瓶', '砰', 'bottle'],
+  ['ziyou', 'biz', '肥', '𰮿', 'fat'],
+  ['ziyou', 'biz', '髀', '䏢', 'thigh, in habiz'],
+  ['ziyou', 'boeg', '膊', '𦘱', 'arm, in boeggen'],
+  ['ziyou', 'boek', '撲', '𭻣', 'to turn over; to capsize'],
 ]
 
 // Entries read by eye whose section does not give the etymon the pattern finds. The dump files the tree
@@ -153,6 +185,8 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
   const altOf = etymon => others(etymon) ? { alt: others(etymon) } : {}
   /** @param {(typeof wold)[number]} loan @returns {WoldNote} */
   const noteOf = loan => ({ id: loan.id, age: loan.age, ...(loan.reference ? { reference: loan.reference } : {}) })
+  /** @param {string} etymon */
+  const readingOf = etymon => pinghua.has(etymon) ? { pinghua: pinghua.get(etymon), ...(common.has(etymon) ? {} : { rare: /** @type {const} */ (true) }) } : {}
   /** @type {Map<string, EtymonEntry>} */
   const rows = new Map()
   /** @type {WiktionaryEntry[]} */
@@ -180,7 +214,7 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
         lang: entry.lang, word, etymon, ...altOf(etymon), gloss: entry.glosses[0] ?? '', chars: [...new Set(chars)], text: entry.text,
         ...(unsettled || dated?.unsettled ? { unsettled: true } : {}),
         ...(dated ? { wold: noteOf(dated) } : {}),
-        ...(entry.lang === 'za' && pinghua.has(etymon) ? { pinghua: pinghua.get(etymon), ...(common.has(etymon) ? {} : { rare: /** @type {const} */ (true) }) } : {}),
+        ...(entry.lang === 'za' ? readingOf(etymon) : {}),
       })
     }
   }
@@ -195,6 +229,12 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
     if (!loan || !row) throw new Error(`${word} no longer has two etymons, ${theirs} and ${ours}`)
     row.unsettled = true
     rows.set(`wold\t${word}\t${theirs}`, { lang: 'vi', word, etymon: theirs, ...altOf(theirs), gloss: row.gloss, chars: row.chars.filter(char => !same(char, theirs)), unsettled: true, wold: noteOf(loan) })
+  }
+  for (const [by, word, etymon, char, gloss] of PROPOSED) {
+    // The same word from the same etymon in another source: the row holds the character already.
+    const row = [...rows.values()].find(item => item.lang === 'za' && item.word === word && item.etymon === etymon && item.chars.includes(char))
+    if (row) { row.proposals = [...row.proposals ?? [], by]; continue }
+    rows.set(`proposed\t${word}\t${etymon}`, { lang: 'za', word, etymon, ...altOf(etymon), gloss, chars: [char], ...readingOf(etymon), proposals: [by] })
   }
   const list = [...rows.values()].sort((a, b) => a.lang.localeCompare(b.lang) || a.word.localeCompare(b.word, 'vi') || a.etymon.localeCompare(b.etymon))
   return { entries: list, skipped }

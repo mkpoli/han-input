@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["fonttools>=4.50"]
+# dependencies = ["fonttools>=4.50", "pymupdf>=1.24"]
 # ///
 # The Nom Na Tong font's plane 15 private-use slots, named from what is published about them:
 #   - Unicode characters: Unihan's kIRG_VSource (a VN- code is the font's code point), the Nôm
@@ -10,9 +10,12 @@
 #     variation sequence, and that neither describes, is written 〾 and its base character.
 # A slot none of them maps, whose outline in the font is the same as an encoded character's, is mapped to
 # that character and listed under `derived`.
+# Release 5.21 also places 20 slots at U+2FAB4–U+2FBFE, the components planned in IRG N2878R2. Unicode 18.0
+# does not assign those codes, so `aliases` reads them as the slots and no slot is mapped to them.
 #   uv run scripts/import_pua_nomnatong.py
 import hashlib, html, json, os, re, subprocess, unicodedata, urllib.request
 from collections import defaultdict
+import pymupdf
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
@@ -22,6 +25,7 @@ REPO = 'https://github.com/nomfoundation/font'
 with open(os.path.join(ROOT, 'scripts', 'sources', 'nomnatong.json'), encoding='utf-8') as file:
     PINNED = json.load(file)
 
+PLANNED = {chr(point) for point in range(0x2FA20, 0x30000)}
 ARITY = {**dict.fromkeys('⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽㇯', 2), **dict.fromkeys('⿲⿳', 3), **dict.fromkeys('⿾⿿〾', 1)}
 
 
@@ -45,7 +49,8 @@ def private(point):
 
 def leading_ids(text):
     """The complete IDS a cell opens with, or ''. A PDF drops components its fonts cannot name, so a
-    description that runs into a Latin reading or the end of the line is incomplete."""
+    description that runs into a Latin reading or the end of the line is incomplete. A component may be one
+    of the font's own slots; see spelled_out."""
     text = text.replace('&S2-01;', 'リ').strip()
     if not text or text[0] not in ARITY:
         return ''
@@ -54,7 +59,8 @@ def leading_ids(text):
         if char.isspace():
             continue
         if char not in ARITY and not (0x2460 <= ord(char) <= 0x2473 or char == '〢' or 0x2E80 <= ord(char) < 0xD800
-                                      or 0x20000 <= ord(char) <= 0x3FFFF or 0xF900 <= ord(char) <= 0xFAFF):
+                                      or 0x20000 <= ord(char) <= 0x3FFFF or 0xF900 <= ord(char) <= 0xFAFF
+                                      or private(ord(char))):
             return ''
         need += ARITY.get(char, 0) - 1
         out += char
@@ -63,8 +69,40 @@ def leading_ids(text):
     return ''
 
 
+def spelled_out(described, mappings, ids):
+    """An IDS with each private-use component replaced by its character or IDS, or '' if one has neither."""
+    out = ''
+    for char in described:
+        if private(ord(char)):
+            char = mappings.get(ord(char)) or spelled_out(ids.get(ord(char), ''), mappings, ids)
+            # A character with a reading mark is no component.
+            if not char or char[-1] in '\U00016FF0\U00016FF1':
+                return ''
+        out += char
+    return out
+
+
+def placed_text(path):
+    """The lines of a PDF, from the place of each character on the page."""
+    out = []
+    for page in pymupdf.open(path):
+        rows = defaultdict(list)
+        for block in page.get_text('rawdict')['blocks']:
+            for line in block.get('lines', []):
+                for span in line['spans']:
+                    for char in span['chars']:
+                        # The line that a page break cuts through is printed again on the next page.
+                        if char['origin'][1] < page.rect.height:
+                            rows[round(char['origin'][1])].append((char['origin'][0], char['c']))
+        out += [''.join(char for _, char in sorted(rows[y], key=lambda place: place[0])) for y in sorted(rows)]
+    return '\n'.join(out)
+
+
 def notes_text(name):
     path = fetch(name)
+    # pdftotext loses the place of many components in these notes.
+    if name == 'NomNaTongNotes_5.21.pdf':
+        return placed_text(path)
     if name.endswith('.pdf'):
         return subprocess.run(['pdftotext', '-layout', path, '-'], check=True, capture_output=True, text=True).stdout
     # The 5.12 notes are RTF: \uN is a signed UTF-16 unit, followed by a space.
@@ -99,14 +137,14 @@ def release_notes():
             pairs = [
                 # 5.15: the Extension J character, then its previous code; 5.07: the old code, then the new.
                 *((m[2], m[1]) for m in re.finditer(r'^\S*\s+U\+([23]\w{4})\s+U\+(F\w{4})\s*$', line)),
-                *((m[1], m[2]) for m in re.finditer(r'U\+(F[0-2]\w{3})\s+U\+([0-9A-E]\w{3}|[23]\w{4})\s+[⿰-⿿]', line)),
-                *((m[1], m[2]) for m in re.finditer(rf'{CODE}(F[0-2]\w{{3}})\s+(?:>|to)\s+U\+([0-9A-E]\w{{3}}|[23]\w{{4}})\b', line)),
+                *((m[1], m[2]) for m in re.finditer(r'U\+(F[0-3]\w{3})\s+U\+([0-9A-E]\w{3}|[23]\w{4})\s+[⿰-⿿]', line)),
+                *((m[1], m[2]) for m in re.finditer(rf'{CODE}(F[0-3]\w{{3}})\s+(?:>|to)\s+U\+([0-9A-E]\w{{3}}|[23]\w{{4}})\b', line)),
                 # 5.06 and 5.09: "moved code: F0302 >" and "was U+F178C" beside the new code.
-                *((m[2], m[1]) for m in re.finditer(r'(?:U\+)?\b([0-9A-E]\w{3}|[23]\w{4})\s+[⿰-⿿].*(?:moved code: |was U\+)(F[0-2]\w{3})\b', line)),
+                *((m[2], m[1]) for m in re.finditer(r'(?:U\+)?\b([0-9A-E]\w{3}|[23]\w{4})\s+[⿰-⿿].*(?:moved code: |was U\+)(F[0-3]\w{3})\b', line)),
             ]
             for old, new in pairs:
                 moves[int(old, 16)] = chr(int(new, 16))
-            row = re.search(r'(?:^|\s)(?:U\+|VN-)?(F[0-2][0-9A-F]{3})\s+(⿰|⿱|⿲|⿳|⿴|⿵|⿶|⿷|⿸|⿹|⿺|⿻)(.*)$', line)
+            row = re.search(r'(?:^|\s)(?:U\+|VN-)?(F[0-3][0-9A-F]{3})\s+(⿰|⿱|⿲|⿳|⿴|⿵|⿶|⿷|⿸|⿹|⿺|⿻)(.*)$', line)
             if row:
                 cell = row[2] + row[3]
                 # "A > B" in the IDS column records the description a glyph was changed to.
@@ -118,7 +156,14 @@ def release_notes():
                         recent[int(row[1], 16)] = described
     # 5.17 sets this one out over two lines.
     moves[0xF007E] = '\U00020C99'
+    # 5.21 prints an operator too many in the first two, and ⿰忄顔 for a slot drawn with 冫.
+    recent |= {0xF2E72: '⿰扌⿰氵⿻⿻冖九丶', 0xF2ECF: '⿰扌⿰矢斗', 0xF2E1D: '⿰冫顔'}
     return moves, ids, recent
+
+
+def aliases():
+    """The planned codes 5.21 gives to slots, each with its slot."""
+    return {int(new, 16): chr(int(old, 16)) for old, new in re.findall(r'U\+(F\w{4})\s+U\+(2F\w{3})\b', notes_text('NomNaTongNotes_5.21.pdf'))}
 
 
 def road_map():
@@ -175,7 +220,7 @@ def working_set():
 
 def font_slots():
     """The font's private-use slots, and the encoded characters drawn with the same outline as each."""
-    font = TTFont(fetch('NomNaTong-Regular-5.20.ttf'), lazy=True)
+    font = TTFont(fetch('NomNaTong-Regular-5.21.ttf'), lazy=True)
     glyphs, shapes = font['glyf'], defaultdict(list)
     cmap = font.getBestCmap()
     for point, name in cmap.items():
@@ -188,7 +233,7 @@ def font_slots():
         encoded = [point for point in points if not private(point)]
         # Two encoded characters of one shape leave the slot undecided, and a compatibility ideograph's
         # shape says nothing about a slot the notes keep apart from it.
-        if len(encoded) == 1 and unicodedata.normalize('NFC', chr(encoded[0])) == chr(encoded[0]):
+        if len(encoded) == 1 and chr(encoded[0]) not in PLANNED and unicodedata.normalize('NFC', chr(encoded[0])) == chr(encoded[0]):
             twins |= {point: chr(encoded[0]) for point in points if private(point)}
     return {point for point in cmap if private(point)}, twins
 
@@ -215,13 +260,14 @@ if __name__ == '__main__':
         if point in ids and not ids[point]:
             shape = base if not private(ord(base)) else mappings.get(ord(base)) or ids.get(ord(base), '')
             ids[point] = f'〾{shape}' if shape else ''
+    ids = {point: spelled_out(described, mappings, ids) for point, described in ids.items()}
     source = {
         'name': 'Nom Na Tong (Hội Bảo tồn Di sản chữ Nôm, Vietnamese Nôm Preservation Foundation), plane 15 private-use slots',
         'url': REPO,
         'dataUrl': PINNED['PUARoadMap.txt']['page'],
-        'retrieved': '2026-12-25',
+        'retrieved': '2026-12-27',
         'sha256': PINNED['PUARoadMap.txt']['sha256'],
-        'version': '5.20',
+        'version': '5.21',
         'licence': 'MIT for the font and its release files; Unicode License v3 for Unihan. No separate terms are stated for the road map posted in issue 57 or the IRG chart; the mappings and IDS are treated as factual data.',
     }
 
@@ -229,7 +275,7 @@ if __name__ == '__main__':
         return {chr(point): record[point] for point in sorted(record)}
 
     with open(os.path.join(ROOT, 'data', 'nomnatong-pua.json'), 'w', encoding='utf-8') as file:
-        json.dump({'source': source, 'mappings': ordered(mappings), 'derived': [chr(point) for point in sorted(derived)]}, file, ensure_ascii=False, indent=2)
+        json.dump({'source': source, 'mappings': ordered(mappings), 'derived': [chr(point) for point in sorted(derived)], 'aliases': ordered(aliases())}, file, ensure_ascii=False, indent=2)
         file.write('\n')
     with open(os.path.join(ROOT, 'data', 'nomnatong-pua-codes.json'), 'w', encoding='utf-8') as file:
         json.dump({'ids': ordered(ids)}, file, ensure_ascii=False, separators=(',', ':'))

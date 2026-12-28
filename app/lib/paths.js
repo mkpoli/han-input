@@ -14,6 +14,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'seal', label: 'nav.seal' },
   { path: 'taboo', label: 'nav.taboo' },
   { path: 'music', label: 'nav.music' },
+  { path: 'units', label: 'nav.units' },
   { path: 'radicals', label: 'nav.radicals' },
   { path: 'dialects', label: 'nav.dialects' },
   { path: 'hun', label: 'nav.hun' },

@@ -42,7 +42,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [CNS11643全字庫](https://www.cns11643.gov.tw/), [MapingTables.zip](https://www.cns11643.gov.tw/opendata/MapingTables.zip) 20260805, `CNS2UNICODE_Unicode 15.txt`, crossed with Unihan `kIRG_TSource` | the CNS code of all 20,659 private-use slots, and the Unicode character of the 516 assigned since | Open Government Data License 1.0; Unicode License v3 for Unihan |
 | [CBETA 缺字資料庫](https://github.com/cbeta-org/cbeta_gaiji), commit 857156a | the CB code of 31,935 slots at U+F0000 plus the code's number (31,664 database codes and 271 from the image archive), and the Unicode character of 16,607 | No licence stated in the repository |
 | [字統網 G中华书局宋](https://zi.tools/?secondary=character_set&set=G%E4%B8%AD%E5%8D%8E%E4%B9%A6%E5%B1%80%E5%AE%8B), `gzhs.json` as the character-set catalogue pins it; `中华书局15平面失收IDS.xlsx`, privately supplied 2026-11-14 | the 中华书局宋 font's plane 15 slots: 27,939 that 字統 names by a Unicode character or an IDS, and 14,888 more from the workbook, 224 of them described by an IDS or a character. The other 14,664 are known to hold a glyph and nothing else. Two workbook rows repeat slots 字統 describes; 字統's description is kept | 字統: no reuse terms stated. Workbook: no licence or compiler stated |
-| [Nom Na Tong](https://github.com/nomfoundation/font) 5.20, Vietnamese Nôm Preservation Foundation: release notes 4.6–5.20 and `5.01ConversionTable.tsv`; [`PUARoadMap.txt`](https://github.com/nomfoundation/font/issues/57), posted 2026-11-16 with corrections of 2026-11-20; Unihan 18.0 `kIRG_VSource`; [IRG N2932](https://www.unicode.org/irg/docs/n2932-WS2024v5.pdf), WS2024 v5.0, 2026-05-31. Checksums in `scripts/sources/nomnatong.json` | the font's plane 15 private-use slots, 6,710 with the ones older releases used: 2,359 mapped by those sources, 193 of them to a character and a reading mark (U+16FF0, U+16FF1); 3 mapped because the font draws them with an encoded character's outline, marked as derived; 2,449 described by IDS, 316 of them as a variant (〾) of the base character of a variation sequence the foundation has not settled; 1,899 undescribed. `nom-marks.woff2` cuts the 193 marked characters from the font, under `LICENSE-NomNaTong.txt` | MIT for the font and its release files; Unicode License v3 for Unihan. No separate terms are stated for the road map or the IRG chart; the mappings and IDS are treated as factual data |
+| [Nom Na Tong](https://github.com/nomfoundation/font) 5.21, Vietnamese Nôm Preservation Foundation: release notes 4.6–5.21 and `5.01ConversionTable.tsv`; [`PUARoadMap.txt`](https://github.com/nomfoundation/font/issues/57), posted 2026-11-16 with corrections of 2026-11-20; Unihan 18.0 `kIRG_VSource`; [IRG N2932](https://www.unicode.org/irg/docs/n2932-WS2024v5.pdf), WS2024 v5.0, 2026-05-31. Checksums in `scripts/sources/nomnatong.json` | the font's plane 15 private-use slots, 7,785 with the ones older releases used: 2,359 mapped by those sources, 193 of them to a character and a reading mark (U+16FF0, U+16FF1); 3 mapped because the font draws them with an encoded character's outline, marked as derived; 3,524 described by IDS, 316 of them as a variant (〾) of the base character of a variation sequence the foundation has not settled; 1,899 undescribed. The 20 codes U+2FAB4–U+2FBFE that 5.21 gives ahead of Unicode are read as their slots and never written. `nom-marks.woff2` cuts the 193 marked characters from the font, under `LICENSE-NomNaTong.txt` | MIT for the font and its release files; Unicode License v3 for Unihan. No separate terms are stated for the road map or the IRG chart; the mappings and IDS are treated as factual data |
 | [L2/06-394](http://www.unicode.org/L2/L2006/06394-gb18030-2005.txt), Ken Lunde, Adobe Systems, 2006 | 24 PUA-to-Unicode assignments kept by GB 18030-2005 | Unicode UTC document; the code-point mapping is treated as factual data |
 | [yi-bai/iwds](https://github.com/yi-bai/iwds), `iwds.xml`, fetched 2026-11-08, SHA-256 `886b426ea3d1d329749e02b32cccd5082d31d6cf1b996ea37bdae5ac593ca491` | which spellings of a part count as one, and the character pairs they disunify | No repository-wide licence was located |
 | [BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT), Andrew West | which parts each character is written with | As stated in the file |
@@ -53,6 +53,7 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [Jaemin Chung, GB 12052-89 to Unicode](https://github.com/harjitmoe/ecma35lib/blob/3ac8f4561c388b3744e0a2b221773eb602c09702/ecma35/data/multibyte/mbmaps/Other/gb12052-uni.txt), 2014-12-20, in [ecma35lib](https://github.com/harjitmoe/ecma35lib) | each of the 5,979 positions with its kuten code and Unicode scalar or two- to three-jamo sequence; the site's GK set follows it, keeps 23 repeated glyphs once, and leaves the two positions 字統 describes as IDS to its records. The transcription assigns 壭 (U+58ED) and 噕 (U+5655) to 72-33 and 72-67; 字統 reads the printed forms as ⿱土𰆊 and ⿱爲𰆊, so the site records the disagreement rather than choosing between them. Its agreement with the standard's layout, with GB 2312's three glyph choices (01-04, 01-10, 03-04) and with UTN #60 was checked before the data was read | No licence is stated for the repository; the code-point mapping is treated as factual data, and none of its comments or prose is copied |
 | [UTN #60, Legacy Hangul Syllables Mappings](https://www.unicode.org/notes/tn60/), Ken Lunde and Jaemin Chung, 2026-07-02 | the GB/T 12052 column's 3,373 first-level Hangul assignments, every one equal to the transcription above; a check on the rows, not a source of them. The archaic second level maps to jamo sequences, which the note does not cover | Unicode Terms of Use |
 | [CBETA, 一般組字式基本規則](https://cbetaonline.dila.edu.tw/doc/en/02-04_create_word.php) ([Chinese](https://archive.cbeta.org/data-format/rare-rule.htm)) | the general arithmetic signs `*` (left-right), `/` (top-bottom), `@` (contain), `-` (delete), `-+` (replace), `?` (unknown), `()` and `[]` | Public pages; no separate data licence is stated. The rules are implemented; no records are copied |
+| [Nguyễn Quang Hồng, “Khái lược về chữ Nôm Ngạn”](https://storage-vnportal.vnpt.vn/vass/hannom/images_upload/pdf_1410.pdf), *Tạp chí Hán Nôm* 6 (85), 2007, pp. 45–58 | the signs `+`, `/`, `\`, `<`, `>`, `vt` and `{ }` (p. 46) | Public PDF; no licence is stated. The rules are implemented; thirteen formulas serve as tests |
 | [Noto Serif Tangut](https://github.com/notofonts/tangut), [Noto Serif Khitan Small Script](https://github.com/notofonts/khitan-small-script), [Alari Xuwasun Jurchen](https://dorontu.com/) | single-glyph subsets for the traditions chart | [OFL-1.1](../app/public/traditions/OFL.txt) |
 | [Noto Sans Nushu and Noto Serif Hentaigana](https://github.com/notofonts) | glyphs for Nüshu and hentaigana | OFL-1.1 |
 | [Jigmo](https://kamichikoichi.github.io/jigmo/) 2025-09-12, 上地宏一 | glyphs for Han characters a system lacks, cut into slices by `scripts/build_fonts.py`, and the rare characters the pages show into small fonts by `scripts/build_page_fonts.py` | CC0-1.0 |
@@ -81,7 +82,7 @@ The 構字式 converter (`src/legacy.js`) reads the thirteen symbols and writes 
 its parts joined by `·`, since the writing order it records does not give their arrangement. The font
 draws the symbols after the handout's table; it does not reuse the handout's embedded font.
 
-The arithmetic converter (`src/arithmetic.js`) reads two notations. The Korean History Database uses
+The arithmetic converter (`src/arithmetic.js`) reads three notations. The Korean History Database uses
 `+` for left-right and `*` for a combination with no fixed position, so `*` becomes IDS overlap `⿻`;
 `-` becomes the IDS subtraction sign `㇯`, and `▼` marks a variant. CBETA's general formula uses `*` for
 left-right, `@` for containment (IDS `⿴`) and `-+` for a replacement (IDS `⿻` of the remainder and the
@@ -91,12 +92,21 @@ the arithmetic signs (`*`, `/` before `+`, `-`, with `()` overriding); the Korea
 The example `▼(乙*車)` and the report that the database's rendering is not deterministic come from
 [@sebansios's post of 2026-07-26](https://x.com/sebansios/status/2081348644020916467).
 
+The Vietnamese notation is the one Nguyễn Quang Hồng sets out on p. 46 of his paper on chữ Nôm Ngạn and
+uses for its list of 139 characters. `+` is left-right, `/` above-below and `\` puts the second part in
+the middle of the first; the one example is 行\市, read as `⿲彳市亍`, and other first parts give `⿴`.
+`<` says that the left part encloses the right and `>` the reverse. The paper prints none of these
+characters, so the kind of enclosure is inferred: a part takes the kind it has in ids-input's corpus (疒
+`⿸`, 門 `⿵`). 両 encloses nothing there; its `⿵` is NGWU YOH's reading (Glyph Atlas chat, 2026-12-28). Any other gives `⿺` with `<`, as 尾 and 辶 do in the paper's other cases, and `⿹` with `>`, as
+飞 does. `vt` says that a part loses its left side, "etc.", when joined; the paper also writes 乄 as 爲 vt. Its four cases are written out (钱 as 戋, 懷 as 褱, 能 as ⿱匕匕, 爲 as 乄), of which only
+乄 is printed; any other shortened part gets `〾`. The paper has no formula with two signs, so the
+precedence above is applied.
+
 The general formula is CBETA's, not a Korean-only convention. Japan's
 [SAT project](https://21dzk.l.u-tokyo.ac.jp/SAT/ucs_encoded.pdf) and the
 [Nôm Foundation](https://nomfoundation.org/Conf2006/NomNa_Csttc_dequy.pdf) take different routes for their
 own unencoded characters: SAT uses CHISE and Unicode assignment, and the Nôm Foundation's composition data
-uses IDS operators U+2FF0–2FFB. No arithmetic-sign description for Hong Kong or Vietnamese material was
-located.
+uses IDS operators U+2FF0–2FFB. No arithmetic-sign description for Hong Kong material was located.
 
 BabelStone writes some parts by number. Where note 6 of its file gives the IDS that writes the
 number out, the card draws it ({12}, the right of 龍, as ⿷己三); a number the note leaves without a
@@ -119,7 +129,7 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 | | Rows | Words | Characters | Etymons |
 | --- | --- | --- | --- | --- |
 | Chữ Nôm | 528 | 509 | 1,228 | 475 |
-| Sawndip | 155 | 134 | 409 | 154 |
+| Sawndip | 175 | 152 | 428 | 172 |
 
 | Source | Gives | Terms |
 | --- | --- | --- |
@@ -127,12 +137,16 @@ by row and were compiled by a delegated research pass, so a row marked uncertain
 | Mark J. Alves, "[Vietnamese vocabulary](https://wold.clld.org/vocabulary/24)", in Haspelmath and Tadmor (eds.), *World Loanword Database*, 2009, from [lexibank/wold](https://github.com/lexibank/wold) commit `1df62b9` | the etymon, the period of the loan and the work it cites, on 94 Chữ Nôm rows | CC BY 4.0 |
 | [ChuNomStandardization](https://github.com/valestanov/ChuNomStandardization) | the characters of the 11 rows that rest on WOLD alone | MIT |
 | LeiMaau, 南寧亭子平話單字讀音表（總表）, in [南寧話單字和詞彙讀音快速查詢手冊](https://github.com/leimaau/Nanning-Dialect-Manual), 2019, commit `1be08c3e`; readings as given in 漢字音典 MCPDict 20261104 | the Pinghua reading beside the etymon of a Zhuang word, and its grade | MIT, Copyright (c) 2019 LeiMaau |
+| 定登開一平, 〈[一些能用汉字代替的方块僮字(a-b)](https://zhuanlan.zhihu.com/p/27661771)〉, Zhihu, edited 2017-12-04 | the etymon the author proposes, on 11 Sawndip rows | cited fact by fact, no text taken |
+| 自繇屬於哥薩克, 〈[續撞俗字攷證](https://zhuanlan.zhihu.com/p/50194275)〉, Zhihu, edited 2018-11-18 | the etymon the author proposes, on 13 Sawndip rows | cited fact by fact, no text or picture taken |
 
 LeiMaau took the readings of common characters from literature and reviewed them, and derived those of rare characters from Middle Chinese together with literature and actual usage (「常用字取自文獻並經過審音，生僻字依中古音並結合文獻與實際推導」). The table names no source for a single character, only a [list of literature](https://github.com/leimaau/bookCollection). As a precaution, a reading of a character outside level 1 of its five levels is marked as possibly derived; the levels themselves do not say which readings are.
 
 The works WOLD cites, such as Wang Li 1948, are given as it prints them and were not read here.
 
 **What counts as an etymon.** The section has to derive the word from one Han character ("from Chinese 筆", "non-Sino-Vietnamese reading of Chinese 房"). Comparisons, cognates, "related to", denials and semantic loans are left out. A row is marked unsettled when a source calls the etymon possible, proposed or disputed, ascribes it to one scholar, or when more than one etymon is given. WOLD's own score counts too: a loan it calls no more than "perhaps borrowed" is unsettled, and one with "no evidence for borrowing" (*cầu* ← 橋) is not cited.
+
+**Proposed etymons.** Two Zhihu articles go through entries of a Zhuang character dictionary (the first names 《古壮字字典》) and propose a Han character for each by sound and meaning. Both were linked by NGWU YOH (`#zh`, 2026-12-28). Each proposal is credited to its own author and marked on the page as proposed. The first article says that the choices are the author's opinion; only the 11 entries where it uses the word 「本字」 and prints the Zhuang word are taken, and its suggested spellings, such as 檒 for *rumz* "wind", are left out. The second gives one character per entry without a reason. The character of each row is the headword the article shows, read from its pictures or built from the structure it describes, and the glosses are written here. Four of the 24 etymons are also in Wiktionary (*baed* 佛, *beuq* 豹, *bingz* 瓶, *biz* 肥), and none contradicts another source of the page for the same meaning.
 
 **What the rows do not say.** Wiktionary's "non-Sino-Vietnamese reading" covers both Old Sino-Vietnamese (古漢越) loans and Sino-Vietnamese words nativized later; only the period WOLD gives separates them. Its Zhuang entries say "from Chinese" and do not name Pinghua as the donor, so the Pinghua reading is a comparison. A character is tied to a word by the entry that lists it, since a shared reading alone would also bring in homophones. Wiktionary files some homophones under one etymology section (*ngói* "tile" and "turtle dove"), so only the first entry of a section is read. This also drops a few later senses that may be the same word, such as *vàng* "gold" beside *vàng* "yellow" ← 黃. The tree *chay* and *rát* ← 烈 are excluded by hand: the dump files the first under the wrong section, and the section of the second ends by calling the etymon unlikely.
 
@@ -273,6 +287,22 @@ The 略字 page (`/abbreviations`) lists the [Rare Character Compendium](https:/
 The corresponding parts (リ for 𠂤) are an editorial inference. The page compares each record's description with the descriptions of its character from [BabelStone IDS](https://www.babelstone.co.uk/CJK/IDS.TXT), CHISE and zi.tools, and reads off the parts that differ under a shared layout. Spellings of one form, such as リ, `{49}` and `⿰丶丿`, are matched through the confirmed spellings in the [IDS Workshop's table of unencoded forms](https://ids.mkpo.li/unencoded) (`ids-input` `data/custom-forms.tsv`). A form that shares no part with its character counts as abbreviated whole. The compendium's relations are not always directional, so a correspondence can pair a part with a longer form of itself.
 
 Readers who sign in can correct the inference (渚, Glyph Atlas chat, 中文 room, 2026-12-19; glyph-atlas issue #2844). An added correspondence holds for one record, or for every record when it names none; this covers one form that stands for several parts, as リ does for 𠂤, 弓, 臣 and 金. A reader can also strike a derived correspondence from one record, or mark a record as no abbreviation. Each edit names a source and its author, is drawn apart from the derived data, and stays in the site's D1 database (`migrations/0002_abbreviation_edits.sql`) after its author withdraws it.
+
+## Characters with two phonetics
+
+[`app/lib/two-phonetics.js`](../app/lib/two-phonetics.js) lists characters in which a named source gives two parts as phonetic. Each stands in both series with the note 兩見, which links to the other series (requested by NGWU YOH, Glyph Atlas chat, 歡迎 room, 2026-12-20; [han-input#631](https://github.com/mkpoli/han-input/issues/631)). The analysis replaces any built one of the same character. The same note marks a catalogue record or a reader's correction that gives a character two phonetics.
+
+| Character | Phonetics | Source |
+| --- | --- | --- |
+| 竊 U+7ACA, 𥩓 U+25A53 | 禼, 廿 | 《說文解字》 「𥜽、廿皆聲」 (𥜽 is the 古文 form there), 段玉裁 「禼廿皆聲也」 and 「一字有以二字形聲者」. The usual form 竊 no longer shows 廿. |
+| 䪢 U+4AA2 | 次, 𠂔 | 《說文解字》 「次、𠂔皆聲」, 段玉裁 「二字皆聲」 |
+| 與 U+8207 | 舁, 与 | 段玉裁 《說文解字注》 「舁与皆亦聲」. 《說文解字》 itself has only 「从舁从与」. |
+| 啎 U+554E | 午, 吾 | 裘錫圭 《文字學概要》 (萬卷樓, 1995), p. 131, as a 兩聲字. 《說文解字》 has 「从午吾聲」. 鄭樵 《六書略》 lists it under 子母同聲. |
+| 㠱 U+3831 | 己, 其 | 裘錫圭, p. 131, as a possible case, shown as inferred. 《說文解字》 has 「从己其聲」. |
+| 耻 U+803B | 耳, 止 | 裘錫圭, p. 131. 《說文解字》 has 恥, 「从心耳聲」. |
+| 幹 U+5E79 | 倝, 干 | 裘錫圭, p. 131, as a popular form of 榦 |
+
+The text of 《說文解字》 and of 段玉裁 is the one in [MCPDict](https://github.com/osfans/MCPDict) (release of 2026-11-04). A character with the same phonetic twice (友, 比, 兢) has one series and is not listed. Analyses found only in Wiktionary, such as 青 生+井 and 靜 青+爭, are left out until a second source confirms them.
 
 ## Curated analyses
 
