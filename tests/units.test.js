@@ -69,7 +69,7 @@ describe('unit signs', () => {
     expect(['t', '100 kg', '10 kg', 'g', 'mg', '10⁻¹¹ g', 'ton'].map(unit => exponentOf(unit, 'mass'))).toEqual([6, 5, 4, 0, -3, -11, undefined])
     expect(['ha', 'a', 'ca', 'acre', '市分'].map(unit => exponentOf(unit, 'area'))).toEqual([2, 0, -2, undefined, undefined])
     expect(['10⁴', '10', '10⁻¹²'].map(unit => exponentOf(unit, 'fraction'))).toEqual([4, 1, -12])
-    expect(exponentOf('watt', 'mechanics')).toBeUndefined()
+    expect([exponentOf('watt', 'mechanics'), exponentOf('m', 'fraction'), exponentOf('', 'length')]).toEqual([undefined, undefined, undefined])
     expect([3, 1, 0, -12].map(powerOf)).toEqual(['10³', '10', '1', '10⁻¹²'])
   })
 
@@ -80,6 +80,8 @@ describe('unit signs', () => {
     const signs = Object.fromEntries(aligned.map(({ row, cells }) => [row.quantity, cells.map(cell => cell ? signOf(cell.forms[0].cell) : '')]))
     expect(columns.map((_, index) => signs.length[index] + signs.capacity[index] + signs.mass[index])).toContain('粁竏瓩')
     expect(signs.length[0]).toBe('')
+    const twice = { ...aligned[2].row, cells: ['100 kg', '10² kg'].map(unit => ({ ...aligned[2].row.cells[0], unit })) }
+    expect(alignedRows([aligned[0].row, aligned[1].row, twice]).others).toEqual([twice])
     for (const { cards } of sectionsOf(data)) for (const { rows } of cards) {
       const result = alignedRows(rows)
       expect(result.aligned.flatMap(({ cells }) => cells.filter(Boolean)).length + result.others.flatMap(({ cells }) => cells).length).toBe(rows.flatMap(({ cells }) => cells).length)

@@ -37,7 +37,7 @@ export function exponentOf(unit, quantity) {
   if (base === undefined) return undefined
   if (quantity === 'mass' && unit === 't') return 6
   const [, factor = '', minus, power = '', rest = ''] = unit.match(/^(?:(10+)(?:(⁻)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+))? ?)?(.*)$/u) ?? []
-  const prefix = rest.endsWith(base) ? PREFIXES[rest.slice(0, rest.length - base.length)] : undefined
+  const prefix = (base ? rest.endsWith(base) : !rest) ? PREFIXES[rest.slice(0, rest.length - base.length)] : undefined
   if (prefix === undefined || !unit) return undefined
   const raised = power ? Number([...power].map(digit => SUPERSCRIPTS.indexOf(digit)).join('')) * (minus ? -1 : 1) : Math.max(factor.length - 1, 0)
   return prefix + raised
@@ -98,12 +98,12 @@ export function joinedRows(lists) {
 
 /**
  * The decimal rows of a card on common columns, one for each power of ten that the card has, and the rows that have no such order.
- * A single decimal row has nothing to stand in line with and stays with the others.
+ * A row with two units of one power has no order either. A single decimal row has nothing to stand in line with and stays with the others.
  * @param {JoinedRow[]} rows
  */
 export function alignedRows(rows) {
   const placed = rows.map(row => ({ row, exponents: row.cells.map(({ unit }) => exponentOf(unit, row.quantity)) }))
-  const decimal = placed.filter(({ exponents }) => !exponents.includes(undefined))
+  const decimal = placed.filter(({ exponents }) => !exponents.includes(undefined) && new Set(exponents).size === exponents.length)
   if (decimal.length < 2) return { columns: [], aligned: [], others: rows }
   const columns = [...new Set(decimal.flatMap(({ exponents }) => /** @type {number[]} */ (exponents)))].sort((a, b) => b - a)
   return {

@@ -169,7 +169,7 @@
                 {/each}
                 {#if columns.length}
                   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-                  <div class="scroll" tabindex="0" role="region" aria-label={t('units.powers')}>
+                  <div class="scroll" tabindex="0" role="region" aria-label={listed(card.lists.map(({ proposer, part }) => part.title ?? proposer.by))}>
                     <table class="powers">
                       <thead><tr><td></td>{#each columns as column (column)}<th scope="col">{powerOf(column)}</th>{/each}</tr></thead>
                       <tbody>
@@ -184,7 +184,7 @@
                   </div>
                 {/if}
                 {#if others.length}
-                  <dl class:after={columns.length > 0}>
+                  <dl class="listed" class:after={columns.length > 0}>
                     {#each others as row (row.quantity)}
                       <div class="row">
                         <dt>{@render heading(row, card)}</dt>
@@ -322,8 +322,8 @@
 
   .card { padding: 12px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); min-width: 0; }
   .card:has(> table) { padding: 0; overflow: hidden; }
-  .scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--ui-color-border) transparent; }
-  .row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 8px; padding-block: 8px; }
+  .scroll, .card.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--ui-color-border) transparent; }
+  .row { display: grid; grid-template-columns: var(--row-label, 6.5rem) minmax(0, 1fr); gap: 8px; padding-block: 8px; }
   .row + .row { border-block-start: 1px solid var(--ui-color-border); }
   dt { font-size: var(--ui-text-sm); font-weight: 600; }
   dt small { display: block; }
@@ -334,14 +334,16 @@
   .powers { inline-size: auto; }
   .powers thead :is(th, td) { padding: 4px 0; background: transparent; text-align: center; font-weight: 400; }
   .powers tbody :is(th, td) { padding: 8px 0; vertical-align: top; }
-  .powers tbody th { position: sticky; inset-inline-start: 0; z-index: 1; min-inline-size: 5.5rem; max-inline-size: 6rem; padding-inline-end: 8px; background: var(--ui-color-surface); font-weight: 600; }
-  .powers tbody th small { display: block; word-break: keep-all; }
+  .powers :is(thead td, tbody th) { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--ui-color-surface); }
+  .powers tbody th { min-inline-size: 5.5rem; max-inline-size: 6rem; padding-inline-end: 8px; font-weight: 600; }
+  .powers tbody th small { display: block; word-break: keep-all; overflow-wrap: anywhere; }
   .powers .cell { min-inline-size: 2.7rem; margin-inline: auto; }
   .powers .forms { flex-direction: column; }
   .powers .tags { max-inline-size: 2.7rem; }
   .powers .signs { position: relative; flex-direction: column; }
   .powers .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
   .powers .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
+  dl.listed { --row-label: 5.5rem; }
   dl.after { border-block-start: 1px solid var(--ui-color-border); }
 
   .signs { display: inline-flex; align-items: center; justify-content: center; }
@@ -387,7 +389,7 @@
     dt small { display: inline; margin-inline-start: 4px; }
     .powers tbody th { min-inline-size: 3.75rem; max-inline-size: 4.25rem; padding-inline-end: 4px; }
     .powers .cell { min-inline-size: 2.3rem; }
-    :is(.compare, .powers) .sign:not(.small) { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
+    .compare .sign, .powers .sign:not(.small) { inline-size: 1.9rem; block-size: 1.9rem; font-size: 1.6rem; }
     .compare { min-inline-size: calc(6.25rem + var(--columns) * 2.2rem); }
     .compare .sign.small, .compare.wide .sign.small { inline-size: 1.5rem; block-size: 1.5rem; font-size: 1.1rem; }
     .compare .signs { position: relative; flex-direction: column; }
