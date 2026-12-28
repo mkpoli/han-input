@@ -33,7 +33,7 @@
     {#each found as row (`${row.lang}\t${row.word}\t${row.etymon}`)}
       {@const name = `${row.word} ${row.etymon}`}
       <dd>
-        <a class="etymon" lang="und-Hani" href={link(route.page, { method: route.method, c: row.etymon })} onclick={event => onpick(event, row.etymon)}>{row.etymon}</a>
+        <a class="etymon" lang="und-Hani" href={link(route.page, { ...route, c: row.etymon })} onclick={event => onpick(event, row.etymon)}>{row.etymon}</a>
         <span class="word"><span lang={row.lang}>{row.word}</span> <span class="script">{t(row.lang === 'vi' ? 'series.nom' : 'series.zhuang')}</span></span>
         {#if onlyProposed(row)}<Note label={t('etymons.proposed')} text={t('etymons.proposedNote')} tag />{/if}
         {#if row.unsettled}<Note label={t('etymons.unsettled')} text={t('etymons.unsettledNote')} tag />{/if}
