@@ -15642,7 +15642,7 @@
       "omissionEn": "由 stands as 繇 in the Mao print of the commentaries on the Changes and the Guliang",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 239：《周易・乾》孔穎達疏阮元校勘記：「毛本『由』作『繇』。按，毛作『繇』者，避所諱。」"
+      "citation": "王建《史諱辭典》（2011）p. 239：《周易・乾》孔穎達疏阮元校勘記：「毛本『由』作『繇』。按，毛作『繇』者，避所諱。」《穀梁傳・莊公元年》楊士勛疏阮元校勘記：「毛本『由』作『繇』。按，毛避所諱也。」"
     },
     {
       "id": "ming-sub-xiao-zheng",
@@ -15670,29 +15670,34 @@
       "omissionEn": "遍檢 stands as 遍舉 in the Mao print of the commentary on the preface to the Spring and Autumn Annals",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 91：《春秋序》孔穎達疏阮元校勘記：「毛本『檢』作『舉』，避明莊烈諱。」"
+      "citation": "王建《史諱辭典》（2011）p. 91：《春秋序》孔穎達疏：「但遍檢記傳，諸侯無內史之文。」阮元校勘記：「毛本『檢』作『舉』，避明莊烈諱。」"
     },
     {
       "id": "ming-sub-wei-wei",
       "char": "魏",
       "tabooForm": "委",
       "dynasty": "ming",
-      "ruler": "魏忠賢（諱與同姓）",
-      "rulerEn": "Wei Zhongxian, with whom people would not share a surname",
-      "kind": "substitution",
+      "ruler": "魏忠賢（忌惡其姓）",
+      "rulerEn": "Wei Zhongxian, whose surname was hated",
+      "kind": "component-omission",
       "omissionZh": "姓氏「魏」去「鬼」作「委」",
       "omissionEn": "The surname 魏 dropped 鬼 and became 委",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 194：陸以湉《冷廬雜識》卷二：「魏忠賢時，魏氏有去鬼而爲委者。」"
+      "citation": "王建《史諱辭典》（2011）p. 194：陸以湉《冷廬雜識》卷二：「魏忠賢時，魏氏有去鬼而爲委者。」",
+      "change": [
+        {
+          "lost": "鬼"
+        }
+      ]
     },
     {
       "id": "ming-sub-wei-zhang",
       "char": "魏",
       "tabooForm": "張",
       "dynasty": "ming",
-      "ruler": "魏忠賢（諱與同姓）",
-      "rulerEn": "Wei Zhongxian, with whom people would not share a surname",
+      "ruler": "魏忠賢（忌惡其姓）",
+      "rulerEn": "Wei Zhongxian, whose surname was hated",
       "kind": "substitution",
       "omissionZh": "河間村人姓「魏」者改姓「張」",
       "omissionEn": "The Wei 魏 of a village near Hejian took the surname 張",
@@ -15750,11 +15755,11 @@
       "tabooForm": "原",
       "category": "avoidance",
       "dynasty": "ming",
-      "ruler": "明初忌避（元字，元朝國號）",
-      "rulerEn": "Avoidance of 元, the name of the Yuan dynasty, in the early Ming",
+      "ruler": "明初忌避（元字）",
+      "rulerEn": "Avoidance of 元 in the early Ming",
       "kind": "substitution",
-      "omissionZh": "「洪武元年」作「洪武原年」",
-      "omissionEn": "洪武元年, the first year of Hongwu, stands as 洪武原年",
+      "omissionZh": "「洪武元年」作「洪武原年」；一說諱元朝國號，一說諱太祖名元璋",
+      "omissionEn": "洪武元年, the first year of Hongwu, stands as 洪武原年; explained by hatred of the Yuan dynasty or by the name of the Hongwu Emperor, Yuanzhang 元璋",
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 249：俞樾《茶香室續鈔》卷九引沈德符《野獲編・補遺》：「國初貿易文契，如吳元年、洪武元年，俱以『原』字代『元』字，蓋民間恨蒙古，不欲書其國號。」談遷《棗林雜俎・智集》：「按此避御諱（元章），如六科原士之類。」"
