@@ -5,6 +5,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import { link, route, setQuery, pageHref, setPage } from '../lib/route.svelte.js'
   import { roleGroups, focusPart, replacePhonetic } from '../lib/roles.js'
+  import { seriesFilters, seriesQuery } from '../lib/series.js'
   import { formatQieyun } from '../lib/qieyun.js'
   import { readingIpa } from '../lib/tay-ipa.js'
   import { DEFAULT_NOM_IPA_VARIETY, NOM_IPA_VARIETIES, nomReadingIpas } from '../../src/vietnamese-ipa.js'
@@ -202,7 +203,7 @@
               {#if member.others.length}
                 <span class="twice ui-hint">{t('series.twice')}
                   {#each member.others as other}
-                    {@const q = replacePhonetic(route.q, other, i18n.locale)}
+                    {@const q = onfocuspart ? seriesQuery({...seriesFilters(route.q), phonetic:other}) : replacePhonetic(route.q, other, i18n.locale)}
                     <a href={link(onfocuspart ? 'series' : '', {q})} lang="und-Hani"
                       onclick={event => { if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); if (onfocuspart) onfocuspart(other); else setQuery(q, {push:true}) }}>{other}</a>
                   {/each}

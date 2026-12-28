@@ -252,14 +252,13 @@ export function unicodeComposition([semantic, phonetic, evidence, ids, match]) {
 /** @param {string[][]} rows @param {RoleClue[]} clues @returns {UnicodeEntry[]} */
 export function unicodeCandidates(rows, clues) {
   const entries = []
-  const sound = clues.find(c => c.role === 'phonetic' && c.part)
-  const linked = sound ? communityHierarchyChildren(sound.part) : new Set()
+  const linked = new Map(clues.filter(c => c.role === 'phonetic' && c.part).map(c => [c.part, communityHierarchyChildren(c.part)]))
   for (const row of rows) {
     const both = twoPhoneticComposition(row[0])
     if (clues.some(c => c.role === 'symbol' || c.part && (both
       ? !both.parts.some(p => p.role === c.role && head(c.role, p.part) === head(c.role, c.part))
       : head(c.role, c.part) !== head(c.role, row[c.role === 'semantic' ? 1 : 2]))
-      && !(c.role === 'phonetic' && linked.size && linked.has(seriesHead(row[0]))))) continue
+      && !(c.role === 'phonetic' && linked.get(c.part)?.size && linked.get(c.part)?.has(seriesHead(row[0]))))) continue
     if (!row[0] || !isHan(row[0])) continue
     const char = row[0], composition = both ?? unicodeComposition([row[1],row[2],row[3],row[4],row[7]])
     if (!composition) continue

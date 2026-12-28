@@ -69,6 +69,9 @@ describe('characters with two phonetics', () => {
     setCommunityHierarchy([{ part:'悟', parent:'午', link:true, source:'', note:'' }])
     try {
       expect(unicodeCandidates(rows, [{ role:'phonetic', part:'午' }]).map(e => e.mappedChar)).toEqual(['啎','悟'])
+      for (const parts of [['吾','午'],['午','吾']]) {
+        expect(unicodeCandidates(rows, parts.map(part => ({ role:/** @type {const} */ ('phonetic'), part }))).map(e => e.mappedChar)).toEqual(['啎','悟'])
+      }
     } finally { setCommunityHierarchy([]) }
     expect(unicodeCandidates(rows, [{ role:'phonetic', part:'午' }]).map(e => e.mappedChar)).toEqual(['啎'])
   })

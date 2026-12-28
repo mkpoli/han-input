@@ -30,6 +30,7 @@
   import RecordTiles from '../ui/RecordTiles.svelte'
   import { roleCandidates } from '../lib/role-find.js'
   import { splitRoleQuery, roleSearch, unicodeCandidates } from '../lib/roles.js'
+  import { followRules, hierarchyRules } from '../lib/merge-rules.svelte.js'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
   import { findRecords } from '../lib/records.js'
@@ -166,6 +167,7 @@
     return () => { active = false }
   })
 
+  $effect(() => roleClues ? followRules() : undefined)
   $effect(() => {
     const components = roleClues
     const clues = components ? [] : readQuery(query)
@@ -182,6 +184,8 @@
     failed = false
     incomplete = ''
     busy = true
+    // Readers' links decide which characters a phonetic has, and may load after the first search.
+    if (components) void hierarchyRules()
     ;(async () => {
       try {
         let entry = null
