@@ -49,6 +49,11 @@
       "label": "教育部國語統一籌備委員會《國音常用字彙》附錄二，上海：商務印書館，1932，276–281頁"
     },
     {
+      "id": "notice1977",
+      "short": "〈部分計量單位名稱統一用字表〉1977",
+      "label": "中國文字改革委員會、國家標準計量局〈關於部分計量單位名稱統一用字的通知〉附表，1977年7月20日；據後出彙編重印本201–204頁（書名待查）"
+    },
+    {
       "id": "nist",
       "short": "NIST SP 811",
       "label": "NIST Special Publication 811, Appendix B",
@@ -63,7 +68,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 176,
+  "elsewhereCount": 175,
   "proposers": [
     {
       "id": "observatory",
@@ -1377,6 +1382,84 @@
               "page": "386",
               "cells": [
                 { "unit": "10⁵", "char": "丰", "variant": "⿱十万" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reform",
+      "land": "cn",
+      "by": {
+        "zh": "中國文字改革委員會、國家標準計量局",
+        "en": "Committee for Reforming the Chinese Written Language and State Bureau of Standards and Metrology"
+      },
+      "when": {
+        "zh": "1977",
+        "en": "1977"
+      },
+      "source": "notice1977",
+      "parts": [
+        {
+          "id": "cn-1977",
+          "title": {
+            "zh": "淘汰的譯名用字，下註選定的譯名",
+            "en": "Retired characters, with the adopted names"
+          },
+          "variantNote": {
+            "zh": "小字為同條並列的另一淘汰字",
+            "en": "Small sign: the other retired character of the entry"
+          },
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "203",
+              "cells": [
+                { "unit": "nautical mile", "char": "浬", "name": "海里" },
+                { "unit": "mile", "char": "哩", "name": "英里" },
+                { "unit": "fathom", "char": "㖊", "variant": "浔", "name": "英寻" },
+                { "unit": "foot", "char": "呎", "name": "英尺" },
+                { "unit": "inch", "char": "吋", "name": "英寸" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "203",
+              "cells": [
+                { "unit": "acre", "char": "𠺖", "variant": "𭈈", "name": "英亩" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "203",
+              "cells": [
+                { "unit": "l", "char": "竔", "name": "升" },
+                { "unit": "bushel", "char": "嘝", "name": "蒲式耳" },
+                { "unit": "gallon", "char": "呏", "variant": "嗧", "name": "加仑" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "203",
+              "cells": [
+                { "unit": "hundredweight", "char": "𠵆", "name": "英担", "values": [ "112 lb" ] },
+                { "unit": "stone", "char": "𠰴", "name": "英石", "values": [ "14 lb" ] },
+                { "unit": "ounce", "char": "唡", "name": "盎司" },
+                { "unit": "grain", "char": "喱", "name": "格令" }
+              ]
+            },
+            {
+              "quantity": "various",
+              "page": "204",
+              "cells": [
+                { "unit": "kilowatt", "char": "瓩", "name": "千瓦", "meaning": { "zh": "功率", "en": "power" } },
+                { "unit": "torr", "char": "乇", "name": "托", "meaning": { "zh": "壓力", "en": "pressure" } },
+                { "unit": "phon", "char": "㕫", "name": "方", "meaning": { "zh": "響度級", "en": "loudness level" } },
+                { "unit": "sone", "char": "𠳼", "name": "宋", "meaning": { "zh": "響度", "en": "loudness" } },
+                { "unit": "mel", "char": "𠸍", "name": "美", "meaning": { "zh": "音調", "en": "pitch" } },
+                { "unit": "denier", "char": "𥿝", "name": "旦", "meaning": { "zh": "纖度", "en": "fineness" } },
+                { "unit": "tex", "char": "𲸰", "name": "特", "meaning": { "zh": "纖度", "en": "fineness" } }
               ]
             }
           ]

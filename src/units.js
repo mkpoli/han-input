@@ -2,7 +2,7 @@
 // the views of /units are arrangements of it.
 
 /** @typedef {{ zh: string, en: string }} Label */
-/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light'} Quantity */
+/** @typedef {'length' | 'capacity' | 'mass' | 'area' | 'fraction' | 'mechanics' | 'electricity' | 'light' | 'various'} Quantity */
 /**
  * A sign and its unit. `readings` are as printed: the original name and the adopted name in the dictionary of 1932,
  * one kana name in the Japanese books. `unsure` is a doubt of the source, `unclear` a blurred print. `deduced` marks a value that follows from the rule of its list only.
@@ -16,7 +16,7 @@
 /** @typedef {{ id: string, short: string, label: string, url?: string, modern?: boolean }} UnitSource */
 /** @typedef {{ sources: UnitSource[], elsewhereCount: number, proposers: Proposer[] }} UnitDataset */
 
-export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light'])
+export const QUANTITIES = /** @type {const} */ (['length', 'capacity', 'mass', 'area', 'fraction', 'mechanics', 'electricity', 'light', 'various'])
 
 /** The columns of the side-by-side view. */
 export const COMPARED = /** @type {const} */ ({

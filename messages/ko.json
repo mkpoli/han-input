@@ -1325,6 +1325,7 @@
   "units.quantity.mechanics": "역학",
   "units.quantity.electricity": "전기",
   "units.quantity.light": "광학",
+  "units.quantity.various": "여러 분야",
   "units.other": "야드파운드법, 해리, 돈쭝(匁)",
   "units.page": "{page}쪽",
   "units.pages": "{page}쪽",
