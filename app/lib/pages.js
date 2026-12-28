@@ -21,6 +21,7 @@ export const PAGE_FILES = {
   taboo: () => import('../pages/Taboo.svelte'),
   music: () => import('../pages/Music.svelte'),
   units: () => import('../pages/Units.svelte'),
+  peoples: () => import('../pages/Peoples.svelte'),
   radicals: () => import('../pages/Radicals.svelte'),
   variation: () => import('../pages/Variation.svelte'),
   dialects: () => import('../pages/Dialects.svelte'),
