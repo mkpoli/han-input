@@ -64,6 +64,16 @@ Discord discussion of 2026-10-27, and the works themselves were not read.
 | [ids-input](https://github.com/mkpoli/ids-input) (the [IDS Workshop](https://ids.mkpo.li/)'s editor), commit `bef09af2`, with the tables it bundles: BabelStone IDS (2025-06-27), [Yi Bai IDS](https://github.com/yi-bai/ids) (commit `2f5edf58`), its component names, forms and palette, and its character vocabulary from Unihan 18.0.0 and KANJIDIC2 | Find's IDS search, the characters a description names and those written with it, and the **Compose IDS** editor | ids-input MIT; Yi Bai IDS MIT; BabelStone IDS public domain; the character vocabulary CC BY-SA 4.0 as a whole (KANJIDIC2, EDRDG), its Unihan rows Unicode License v3. Licences of each table are in the package's `data/README.md` |
 | [han-compose](https://github.com/mkpoli/han-compose), MIT; outlines from Noto Sans CJK JP and Plangothic (SIL OFL 1.1), with KanjiVG-assisted cuts (CC BY-SA 3.0) | draws an IDS as sans-serif outlines; the three composed CNS rows in `app/fonts/cns-composed.woff2` | MIT code; the drawn glyphs carry the fonts' OFL and, for KanjiVG cuts, CC BY-SA 3.0 |
 
+**方塊白文**
+
+`data/baiwen.json` holds 389 entries for 353 made characters from 韋韌《〈雲龍白曲殘本〉文字整理與研究》 (社會科學文獻出版社, 2017), tables 4-5 to 4-15, pp. 108–135, read from the page images. `page` is the printed page and `at` the table and row. Readings, meanings and components are as printed; the traditional form of a meaning is a conversion. `ids` describes the printed glyph, and `char` is the Unicode character with the same description in the IDS corpus of ids-input.
+
+- Left out: 4-5 nos. 10, 20 and 41, whose glyph cell is empty in the book, 4-5 no. 82, whose glyph is not clear on the scan, and 4-12 no. 18 (硬), which repeats the glyph of no. 6.
+- 4-5 no. 96 is printed `Tui` without a tone; the entry has tui.
+- 4-12 no. 19 (随) repeats the glyph of no. 7 in the table; the entry follows the example on p. 124, ⿰口隨.
+- Where the component column and the glyph differ, both are kept as printed: 4-9 no. 3 (glyph 茶 beside 毒, column 毒 only), 4-6 no. 73 (glyph 按, column 安), no. 114 (glyph 默, column 墨), 4-7 no. 4 (glyph 迤, column 拖), and 4-6 no. 76 (glyph 生, column 牛).
+- Table 4-15 lists further uses of characters in the other tables. Only the uses marked 假借 or 通假 are entries of their own.
+
 **訓讀**
 
 The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip/hanji-iongji-guantsik/) distinguishes 訓用字 from other uses of 替, including sound loans. It calls 人 *lâng* a 訓用字 and suggests 農 or 儂 as its 本字. For 田 *tshân* it gives 塍 as the original and calls 田 a substitute. The more specific classification as 訓用 remains a proposal.
