@@ -150,9 +150,9 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 | English Wiktionary, wiktextract extract of 2026-11-04 | Zhuang entries, and senses of English entries translated into both Zhuang and Chinese | CC BY-SA 4.0 | meanings, characters |
 | Chinese Wiktionary, dump of 2026-11-01 | the 壯語 sections | CC BY-SA 4.0 | meanings in Chinese, characters |
 
-[`scripts/import_sawndip_words.mjs`](../scripts/import_sawndip_words.mjs) builds [`data/sawndip-words.json`](../data/sawndip-words.json) from Wiktionary; the page joins it to the table by the spelling of the word. The dictionary has 3,379 words and 16,574 pairs of word and character. 966 words have a meaning, 682 of them in Chinese; the others say that these sources give none.
+[`scripts/import_sawndip_words.mjs`](../scripts/import_sawndip_words.mjs) builds [`data/sawndip-words.json`](../data/sawndip-words.json) from Wiktionary; the page joins it to the table by the spelling of the word. The dictionary has 3,379 words and 16,574 pairs of word and character. 897 words have a meaning, 588 of them in Chinese; the others say that these sources give none.
 
-**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English sense that also lists the Zhuang word are shown. A Zhuang word with several senses may then have only one of them in Chinese. Definition lines that only point to another word are left out.
+**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English word are shown if that English word is one of the meanings of the Zhuang word, or, for a word the English edition does not define, if it is the only Zhuang word listed there. A Zhuang word with several senses may then have only one of them in Chinese. Definition lines that only point to another word, or define a compound, are left out.
 
 **Which character writes which sense.** The table gives a character and a spelling, so words that sound alike share one entry: *dou* is "we" and "door". A meaning stands under a single character only where a Wiktionary page states it for that character.
 

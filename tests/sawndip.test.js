@@ -37,8 +37,17 @@ describe('reading Wiktionary', () => {
     ])
   })
   test('uses a shared translation only where the Chinese edition has no definition', () => {
-    expect(buildSawndipWords([], [['raemx', ['# [[水]]']]], [{ za: ['raemx', 'dah'], zh: ['河', '江'] }]))
+    expect(buildSawndipWords([], [['raemx', ['# [[水]]']]], [{ head: 'river', za: ['dah'], zh: ['河', '江'] }, { head: 'water', za: ['raemx'], zh: ['水', '水分'] }]))
       .toEqual([{ word: 'dah', zh: ['河，江'] }, { word: 'raemx', zh: ['水'] }])
+  })
+  test('leaves out a translation that is wider than the word', () => {
+    const [beix] = buildSawndipWords([{ word: 'beix', senses: [{ glosses: ['older sibling'] }] }], [],
+      [{ head: 'brother', za: ['beix', 'nuengx'], zh: ['哥哥', '弟弟'] }])
+    expect(beix).toEqual({ word: 'beix', en: ['older sibling'] })
+  })
+  test('keeps nested definitions, and leaves a compound to its own entry', () => {
+    expect(buildSawndipWords([], [['aen', ['# {{lb|za|量詞}}', '## 张（桌子，椅子）', '#[[aenvih]] 因为', '# {{zhushi|方|方言词}} [[gaiq]] 块']]]))
+      .toEqual([{ word: 'aen', zh: ['张（桌子，椅子）', '（方言词）gaiq 块'] }])
   })
 })
 
@@ -55,6 +64,13 @@ describe('the dictionary', () => {
     expect(found('black')).toEqual(['ndaem meaning'])
     expect(found('宁', new Map([['宁', new Set(['坾'])]]))).toEqual(['ndaem part'])
     expect(found('种', new Map(), text => text.replaceAll('種', '种'))).toEqual(['ndaem meaning'])
+  })
+  test('stored meanings stay with their own word', () => {
+    const zhOf = word => (words.find(row => row.word === word)?.zh ?? []).join()
+    expect(zhOf('beix')).not.toMatch(/弟|妹/)
+    expect(zhOf('aen')).not.toMatch(/因为|姻缘/)
+    expect(zhOf('aen')).toContain('张（桌子，椅子）')
+    expect(zhOf('raemx')).toBe('水')
   })
   test('every stored word has a meaning or a character', () => {
     expect(words.length).toBeGreaterThan(900)

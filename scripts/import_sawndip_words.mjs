@@ -30,7 +30,7 @@ if (process.argv[2] === '--read') {
   if (!root) throw new Error('--read needs the folder of the dumps')
   /** @type {object[]} */
   const english = []
-  /** @type {{ za: string[], zh: string[] }[]} */
+  /** @type {{ head: string, za: string[], zh: string[] }[]} */
   const linked = []
   await read('zcat', join(root, ENGLISH), line => {
     if (!line.includes('"lang_code": "za"')) return
@@ -46,7 +46,7 @@ if (process.argv[2] === '--read') {
       // The traditional form stands before the simplified one.
       row[lang === 'za' ? 'za' : 'zh'].add(word.split(' /')[0])
     }
-    for (const { za, zh } of senses.values()) if (za.size && zh.size) linked.push({ za: [...za], zh: [...zh] })
+    for (const { za, zh } of senses.values()) if (za.size && zh.size) linked.push({ head: entry.word, za: [...za], zh: [...zh] })
   })
   /** @type {[string, string[]][]} */
   const chinese = []

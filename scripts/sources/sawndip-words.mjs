@@ -28,6 +28,9 @@ export function plainDefinition(line) {
   return text.replace(/==.*$/, '').replace(/^[#\s]+/, '').replace(/'{2,}|&[a-z]+;/g, '').replace(/\s+/g, ' ').replace(/^（）/, '').replace(/） /g, '）').trim()
 }
 
+/** The single meanings a gloss lists, without remarks, articles or "to". @param {string} gloss */
+export const glossParts = gloss => gloss.toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;]/).map(part => part.trim().replace(/^(?:to|an?|the) |\.$/g, ''))
+
 /** The word a page says its character writes, with the meaning stated there.
  * @param {string} line @returns {{ word: string, gloss: string } | null} */
 export function chineseForm(line) {
@@ -48,7 +51,7 @@ export function englishForm(gloss) {
 /**
  * @param {{ word: string, senses?: { glosses?: string[] }[], forms?: { form?: string, tags?: string[] }[] }[]} english
  * @param {[string, string[]][]} chinese a page title and the lines of its Zhuang section
- * @param {{ za: string[], zh: string[] }[]} linked senses whose translations list both languages
+ * @param {{ head: string, za: string[], zh: string[] }[]} linked senses of English words whose translations list both languages
  * @returns {SawndipWord[]}
  */
 export function buildSawndipWords(english, chinese, linked = []) {
@@ -82,18 +85,26 @@ export function buildSawndipWords(english, chinese, linked = []) {
   }
   for (const [title, lines] of chinese) {
     for (const line of lines) {
-      if (!/^#[^:*#]/.test(line)) continue
+      if (!/^#+[^:*#]/.test(line)) continue
       if (!isWord(title)) { writes(title, chineseForm(line), 'zh'); continue }
       if (/\{\{[^{}|]*(?:form|spelling)[^{}|]* of\|/.test(line)) continue
       const text = plainDefinition(line)
+      // A line that opens with a longer word defines that compound.
+      const opening = /^[a-z]+/.exec(text)?.[0] ?? ''
+      if (opening !== title && opening.includes(title)) continue
       // A line without Han characters outside its labels only points to another word.
       if (/\p{Script=Han}/u.test(text.replace(/（[^）]*）/g, ''))) at(title).zh.add(text)
     }
   }
-  // A sense of the English edition that translates into both languages explains a word the Chinese edition does not define.
+  // The Chinese translations of an English word explain a Zhuang word that means just that word. One English word can
+  // stand for several Zhuang ones, as "brother" does for the older and the younger, so the two meanings have to agree.
   const defined = new Set([...words].filter(([, row]) => row.zh.size).map(([word]) => word))
-  for (const { za, zh } of linked) {
-    for (const word of za) if (zh.length && isWord(word) && !defined.has(word)) at(word).zh.add(zh.join('，'))
+  for (const { head, za, zh } of linked) {
+    for (const word of za) {
+      if (!zh.length || !isWord(word) || defined.has(word)) continue
+      const en = words.get(word)?.en
+      if (en?.size ? [...en].some(gloss => glossParts(gloss).includes(head.toLowerCase())) : za.length === 1) at(word).zh.add(zh.join('，'))
+    }
   }
   return [...words].map(([word, row]) => ({
     word,
