@@ -79,7 +79,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(taizong.join('').replace(/(.)\1+/gu, '$1')).toBe('世民')
     const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
     expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
-    expect(sorted.filter(e => e.ruler.startsWith('宋英宗')).map(e => e.char).join('')).toBe('曙戍樹署署豎')
+    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍樹署豎')
     expect(sorted.filter(e => e.dynasty === 'japan').map(e => e.char).join('')).toBe('遐智英兼惠統睦')
     // The order holds whatever order the entries come in.
     const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
@@ -98,7 +98,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('derives related characters from the character each entry avoids', () => {
     const relatedOf = relatedChars(DATA.entries)
     const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
-    expect(of('song-shu')).toBe('戍署樹豎')
+    expect(of('song-shu')).toBe('戍署樹豎薯喻')
     expect(of('song-gou')).toBe('購拘勾溝句')
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
@@ -852,6 +852,12 @@ describe('taboo-character reference dataset and helpers', () => {
     const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
     const forms = char => song.filter(e => e.char === char).map(e => e.tabooForm).join('')
     expect(['匡', '胤', '義', '恒', '通'].map(forms)).toEqual(['康主王羌正輔規定刊糾光興章莊弼', '裔嗣生允', '德定平武化信仁宜儀順訓乂毅', '常泰鎮', '同崇承中宣達安正'])
+  })
+
+  test('gives the characters that replaced the names of 仁宗, 英宗 and his father', () => {
+    const song = DATA.entries.filter(e => e.id.startsWith('song-sub-'))
+    const forms = char => song.filter(e => e.char === char && /宋仁宗|宋英宗|濮/.test(e.ruler)).map(e => e.tabooForm).join('')
+    expect(['禎', '貞', '徵', '讓', '曙', '樹'].map(forms)).toEqual(['惠祺祥真貞', '正真簡賢昌', '承聘證正貞澄祉成幣', '遜避責謹', '曉旭林', '木植立林暮'])
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
