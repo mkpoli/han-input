@@ -154,6 +154,30 @@ The works WOLD cites, such as Wang Li 1948, are given as it prints them and were
 
 **Where the sources disagree.** Wiktionary holds that *sắt* is not directly related to 鐵, which WOLD gives. WOLD derives *chị* from 姐, *gói* from 寡, *tha* from 舍 and *thấy* from 睇, where Wiktionary has 姊, 裹, 赦 and 視. Both etymons are listed, unsettled, with the characters of the Wiktionary entry.
 
+## Sawndip dictionary
+
+[/sawndip](https://han.mkpo.li/sawndip) lists Zhuang words in the orthography of 1982 with the characters (古壯字, Sawndip) that write them and their meanings. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-28; [#607](https://github.com/mkpoli/han-input/issues/607)).
+
+| Source | Read | Terms | Used for |
+| --- | --- | --- | --- |
+| [DracoLoong, Sawndip table](https://github.com/DracoLoong/sawndip-tables), 2026-01-11 | the table behind [/m/sawndip](https://han.mkpo.li/m/sawndip) | GPL-3.0 | characters and spellings |
+| English Wiktionary, wiktextract extract of 2026-11-04 | Zhuang entries, and senses of English entries translated into both Zhuang and Chinese | CC BY-SA 4.0 | meanings, characters |
+| Chinese Wiktionary, dump of 2026-11-01 | the 壯語 sections | CC BY-SA 4.0 | meanings in Chinese, characters |
+
+[`scripts/import_sawndip_words.mjs`](../scripts/import_sawndip_words.mjs) builds [`data/sawndip-words.json`](../data/sawndip-words.json) from Wiktionary; the page joins it to the table by the spelling of the word. The dictionary has 3,379 words and 16,574 pairs of word and character. 897 words have a meaning, 588 of them in Chinese; the others say that these sources give none.
+
+**Chinese meanings** come from the Chinese edition. Where it does not define a word, the Chinese translations of an English word are shown if that English word is one of the meanings of the Zhuang word, or, for a word the English edition does not define, if it is the only Zhuang word listed there. Its other senses follow in English, set smaller.
+
+**Both Chinese scripts.** Wiktionary mixes traditional and simplified characters. Each meaning is stored in both, converted word by word with OpenCC ([`scripts/sources/han-scripts.mjs`](../scripts/sources/han-scripts.mjs)), and shown in the script of the page; each converted line was read through. A text already in traditional characters is kept as written, so the page for 𱍹 *doemh* reads 「用水灌乾了的田」 as Wiktionary has it.
+
+Definition lines that only point to another word, or define a compound, are left out.
+
+**Which character writes which sense.** The table gives a character and a spelling, so words that sound alike share one entry: *dou* is "we" and "door". A meaning stands under a single character only where a Wiktionary page states it for that character.
+
+**Characters without a code** are given in Wiktionary by their parts and drawn from them. The IPA is derived from the spelling and stands for the standard pronunciation, see below.
+
+**Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
