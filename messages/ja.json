@@ -1421,6 +1421,8 @@
   "music.scale.degree": "音度（1＝宮、do）",
   "music.scale.lu": "十二律",
   "music.scale.note": "西洋音名",
+  "music.tunings": "南管の管位",
+  "music.key": "調",
   "music.pitchDots": "字の上下の点は、その譜の中での高い・低いオクターブを示します。",
   "music.pitchUnplaced": "出典に音高のない譜字が{n}字あり、一覧に載せています。",
   "music.empty": "条件に合う譜字がありません。",
