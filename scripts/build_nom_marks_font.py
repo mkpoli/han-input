@@ -3,7 +3,7 @@
 # dependencies = ["fonttools[woff]>=4.50"]
 # ///
 # The Nôm reading marks U+16FF0 (cá) and U+16FF1 (nháy) combine with a character into one drawing. This
-# cuts from Nom Na Tong 5.20 (MIT) the characters the nomnatong scheme writes with a mark, with their
+# cuts from Nom Na Tong 5.21 (MIT) the characters the nomnatong scheme writes with a mark, with their
 # combined forms.
 #   uv run scripts/build_nom_marks_font.py
 import hashlib, json, os
@@ -11,7 +11,7 @@ from fontTools.subset import Options, Subsetter, load_font, save_font
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE = os.environ.get('HAN_INPUT_CACHE') or os.path.join(ROOT, 'cache')
-NAME = 'NomNaTong-Regular-5.20.ttf'
+NAME = 'NomNaTong-Regular-5.21.ttf'
 with open(os.path.join(ROOT, 'scripts', 'sources', 'nomnatong.json'), encoding='utf-8') as file:
     pinned = json.load(file)[NAME]['sha256']
 path = os.path.join(CACHE, 'nomnatong', NAME)

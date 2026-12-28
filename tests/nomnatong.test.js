@@ -15,7 +15,7 @@ describe('the Nom Na Tong scheme', () => {
       expect(text).toMatch(/^\p{Script=Han}[\u{16FF0}\u{16FF1}]?$/u)
       expect(ids[slot]).toBeUndefined()
     }
-    expect(Object.values(ids).filter(Boolean)).toHaveLength(2449)
+    expect(Object.values(ids).filter(Boolean)).toHaveLength(3524)
   })
   test('follows each published source', () => {
     /** @param {string} text */
@@ -40,9 +40,35 @@ describe('the Nom Na Tong scheme', () => {
     expect(pua.convert('\u{F1634}\u{F0004}\u{F0761}', 'nomnatong', names, { writeIds: true }))
       .toEqual({ text: '\u{31357}⿺冘下\u{F0761}', converted: 1, unmapped: 1, ambiguous: 0, described: 1, conflicts: [] })
   })
+  test('names the characters added in 5.21, also where the notes use a private-use component', () => {
+    expect(pua.convert('\u{F2FAB}\u{F31D5}', 'nomnatong', names, { writeIds: true }).text).toBe('⿰星箒⿰⿱𭕄竜望')
+    expect(ids['\u{F0579}']).toBe('⿰𧾷⿻一井')
+    expect(ids['\u{F2DBA}']).toBe('⿰手⿰矢斗') // printed ⿰手 and U+F20EE
+    expect(ids['\u{F2E1D}']).toBe('⿰冫顔') // as drawn; the notes print ⿰忄顔
+    for (const text of [...Object.values(scheme.mappings), ...Object.values(ids)]) expect([...text].some(isPuaChar)).toBe(false)
+  })
+  test('writes no code that Unicode 18 leaves unassigned', () => {
+    // 5.21 moves this slot to U+2FB45.
+    expect(pua.convert('\u{F0761}', 'nomnatong', names).text).toBe('\u{F0761}')
+    expect([...Object.values(scheme.mappings), ...Object.values(ids)].join('')).not.toMatch(/[\u{2FA20}-\u{2FFFF}]/u)
+  })
+  test('reads the codes 5.21 gives ahead of Unicode as the slots they stand for', () => {
+    const aliases = Object.entries(scheme.aliases ?? {})
+    expect(aliases).toHaveLength(20)
+    for (const [code, slot] of aliases) {
+      for (const id of ['nomnatong', 'all']) for (const writeIds of [false, true]) {
+        const result = pua.convert(code, id, names, { writeIds })
+        expect(result.converted).toBe(0)
+        expect(result.text).toBe(writeIds && ids[slot] ? ids[slot] : slot)
+      }
+    }
+    expect(pua.convert('\u{2FB45}', 'nomnatong', names)).toEqual({ text: '\u{F0761}', converted: 0, unmapped: 1, ambiguous: 0, conflicts: [] })
+    expect(pua.convert('\u{2FADC}', 'nomnatong', names, { writeIds: true }).text).toBe(ids['\u{F1F1F}'])
+    expect(pua.convert('\u{2FB45}', 'moe', names).text).toBe('\u{2FB45}')
+  })
   test('lists described and derived slots in the table', () => {
     const rows = pua.table('nomnatong', names)
-    expect(rows).toHaveLength(2362 + 2449)
+    expect(rows).toHaveLength(2362 + 3524)
     expect(rows.find(row => row.legacy === '\u{F0004}')).toEqual({ legacy: '\u{F0004}', standard: '', source: 'nomnatong', ids: '⿺冘下' })
     expect(rows.filter(row => row.derived)).toHaveLength(3)
   })
