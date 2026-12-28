@@ -1401,6 +1401,7 @@
   "variation.grounds": "同形の根拠",
   "variation.close": "比較を閉じる",
   "variation.ground.plain": "このシーケンスをもつフォントとGlyphWikiが、いずれも基底字のグリフを使う",
+  "variation.atMost": "最大{count}",
   "variation.ground.shared": "複数のコレクションが同じシーケンスを登録",
   "variation.plain": "基底字",
   "variation.registered": "登録字形表",

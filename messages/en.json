@@ -1401,6 +1401,7 @@
   "variation.grounds": "How sameness is judged",
   "variation.close": "Close comparison",
   "variation.ground.plain": "The fonts that have the sequence, and GlyphWiki, use the glyph of the plain character",
+  "variation.atMost": "up to {count}",
   "variation.ground.shared": "Several collections register this sequence",
   "variation.plain": "Plain",
   "variation.registered": "Chart of registered forms",

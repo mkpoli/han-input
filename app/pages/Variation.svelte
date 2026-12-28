@@ -89,7 +89,7 @@
       <dl class="counts">
         <div><dt>{t('variation.count.sequences')}</dt><dd>{number(counts.sequences)}</dd></div>
         <div><dt>{t('variation.count.characters')}</dt><dd>{number(counts.characters)}</dd></div>
-        <div><dt>{t('variation.count.forms')}</dt><dd>{number(counts.forms)}</dd></div>
+        <div><dt>{t('variation.count.forms')}</dt><dd>{t('variation.atMost', { count: number(counts.forms) })}</dd></div>
         <div><dt>{t('variation.same')}</dt><dd>{number(counts.same.font[0])}</dd></div>
         <div><dt>{t('variation.sameWiki')}</dt><dd>{number(counts.same.glyphwiki[0])}</dd></div>
         <div><dt>{t('variation.sameDescription')}</dt><dd>{number(counts.same.description[0])}</dd></div>

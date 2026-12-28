@@ -53,6 +53,13 @@
     const found = comparedOutlines(held[0], held[1])
     return found && { names: held.map(({ name }) => name), font: FONTS[found.witness], a: outline(found.a), b: outline(found.b) }
   })
+  /** @type {HTMLElement | undefined} */
+  let compare = $state()
+  // On a narrow screen the comparison stands above the cards and does not follow them, so it is brought into view.
+  $effect(() => {
+    if (!pair || !compare || !matchMedia('(max-width: 720px)').matches) return
+    compare.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  })
   /** @param {string} collection */
   const collectionName = collection => collection === 'Standardized' ? t('variation.standardized') : collection
 </script>
@@ -71,11 +78,11 @@
   <h2 id={`${uid}-head`}>
     <button type="button" class="base ui-script" lang="und-Hani" onclick={() => choose(char)}>{char}</button>
     <span class="ui-mono code">U+{(char.codePointAt(0) ?? 0).toString(16).toUpperCase()}</span>
-    <span class="tally">{t('variation.tally', { sequences: row[1], forms: row[2] })}</span>
+    <span class="tally">{t('variation.tally', { sequences: row[1], forms: row[2] > 1 ? t('variation.atMost', { count: row[2] }) : row[2] })}</span>
   </h2>
 
   {#if pair}
-    <div class="compare" role="group" aria-label={t('variation.compare')}>
+    <div class="compare" bind:this={compare} role="group" aria-label={t('variation.compare')}>
       <svg class="over" viewBox="0 0 1000 1000" role="img" aria-label={`${char} ${pair.names.join(' / ')}`}>
         <clipPath id={`${uid}-clip`}><path d={pair.a} /></clipPath>
         <path class="a" d={pair.a} /><path class="b" d={pair.b} /><path class="both" d={pair.b} clip-path={`url(#${uid}-clip)`} />
@@ -172,6 +179,7 @@
   .mark.wiki{border-color:var(--group);color:var(--group)}
   .mark.weak{border-style:dashed}
   .compare{position:sticky;inset-block-start:0;z-index:2;display:flex;align-items:center;gap:var(--ui-space-md);margin-block-end:var(--gap);padding:var(--ui-space-sm);border:1px solid var(--ui-color-border-strong);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);font-size:var(--ui-text-sm)}
+  @media (max-width:720px){.compare{position:static;scroll-margin-block-start:var(--ui-space-sm)}}
   .over{flex:none;inline-size:clamp(7.5rem,24vw,15rem);block-size:auto;aspect-ratio:1}
   .compare ul{flex:1;min-inline-size:0;margin:0;padding:0;list-style:none;line-height:1.7}
   .compare i{display:inline-block;inline-size:.8em;block-size:.8em;margin-inline-end:.4em;border-radius:2px}

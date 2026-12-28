@@ -1401,6 +1401,7 @@
   "variation.grounds": "同形依据",
   "variation.close": "关闭比较",
   "variation.ground.plain": "含有此序列的字体与GlyphWiki皆用基底字的字形",
+  "variation.atMost": "至多{count}",
   "variation.ground.shared": "多个字形集登记同一序列",
   "variation.plain": "基底字",
   "variation.registered": "登记字形表",

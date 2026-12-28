@@ -1401,6 +1401,7 @@
   "variation.grounds": "동형 근거",
   "variation.close": "비교 닫기",
   "variation.ground.plain": "이 시퀀스를 지닌 글꼴과 GlyphWiki가 모두 기본 글자의 글리프를 사용",
+  "variation.atMost": "최대 {count}",
   "variation.ground.shared": "여러 컬렉션이 같은 시퀀스를 등록",
   "variation.plain": "기본 글자",
   "variation.registered": "등록 자형표",
