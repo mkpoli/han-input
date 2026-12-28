@@ -70,8 +70,10 @@ def pinned(path: Path, sha256: str) -> Path:
 
 def source(cache: Path, name: str) -> Path:
     file, url, sha256 = SOURCES[name]
-    path = cache / file
+    # Inside the ignored folder: a new file elsewhere in the cache would call for a full data build.
+    path = cache / "variation-sequences/sources" / file
     if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(url, headers={"User-Agent": "han-input-build/1.0"})
         path.write_bytes(urllib.request.urlopen(request, timeout=300).read())
     return pinned(path, sha256)
