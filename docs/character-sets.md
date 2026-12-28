@@ -26,6 +26,7 @@ A member is a string of one or more code points. GB 12052 writes 1,718 archaic H
 | Ext.C1 withdrawn · J | One J-source character dropped from the CJK C1 candidate by IRGN1198, printed as C1 no. 08772 and JMK65904 without a glyph |
 | Ext.A removed · J | One J-source ideograph, A-2360, removed from Japan's CJK A proposal revision 5 in IRGN424; the document prints no glyph |
 | UNC withdrawn · UTC | 16 UTC-source rows from IRGN1525, withdrawn from the UNC proposal; the document prints each glyph as private-use text |
+| CNS planes 3 to 7, 9 and 10 | 全字庫's mapping of 2026-08-05, with ten cells from its live site; see [CNS planes](#cns-planes) |
 | CNS11643全字庫 | All 123 exact registration-source labels from the 2026-08-05 bulk release, across Han, other scripts and symbols |
 | GB/T 12052-1989 | The standard's printed 94×94 table: 682 symbols, 3,424 first-level Hangul and 1,873 second-level rows, 94 of them 吏讀字. The set lists 5,954 distinct characters; 23 positions repeat a glyph, 1,718 archaic syllables are jamo sequences, and two 吏讀字 positions have no scalar |
 | Unihan G sources | 13 publication-level G source codes from Unicode 18.0.0 `kIRG_GSource`, each a set of assigned characters; `GZ·U` is the encoded GZ source while `gz` is 字統's broader snapshot |
@@ -50,6 +51,20 @@ WS2024 carries the tag Ext. K (planned), 擴K（預定） in Traditional Chinese
 
 Sets with unencoded rows link to their records; 50 字統網 sets carry IDS descriptions this way. Proposal sets with unencoded forms link to their source rows.
 
+## CNS planes
+
+字統 lists CNS 11643 plane by plane. T3 to T7, T9 and TA take each cell's character from 全字庫's
+[MapingTables.zip](https://www.cns11643.gov.tw/opendata/MapingTables.zip) of 2026-08-05 instead, through
+`scripts/sources/charsets-cns-planes.mjs`:
+
+- 字統 prints the ordinary character for a compatibility ideograph, such as 免 at 3-2452 for U+2F80E. The official character is used.
+- 58 cells that 全字庫 no longer holds are left out. Its site shows 55 of them as 「同字形」 with another cell, and has no page for 6-2963 刻
+  and two cells of plane 9.
+- Ten cells follow the live site as read on 2026-12-29, which is newer than the file. Unihan `kIRG_TSource` agrees with eight of them and is
+  silent on 10-255C and 10-616A. At 6-334A both the file and the site have 𥘲, and Unihan has U+2F953.
+- Where 全字庫 has only a private-use code, 字統's character stays. It is an editorial identification.
+
+T1 and T2 already agreed. T11 and later planes follow 字統.
 
 ## Official tables
 
@@ -90,7 +105,7 @@ Five older sets changed with this import:
 
 The character page lists the tables that hold a character. It reads `app/public/charsets/tables/index.json` and one shard of 1,024 code points.
 
-Three files of the collection are left out. Its GBK and Johab lists come from a program's code pages and hold 20,902 and 4,256
+Four tables of the collection are left out. Its GBK and Johab lists come from a program's code pages and hold 20,902 and 4,256
 characters, and its TCVN 6909 is the sum of the four Vietnamese sets already here. Its `人名用漢字表`, dated 1951 in its index, holds the current table.
 
 ## CNS source categories
