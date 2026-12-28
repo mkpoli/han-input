@@ -800,6 +800,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.map(e => e.char).join('')).toBe('汀廓曠蒼龍基英瑤')
   })
 
+  test('orders the Jin rows from 司馬懿 to 桓彝', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'jin')
+    expect([...new Set(rows.map(e => e.avoids ?? e.char))].join('')).toBe('懿師昭炎毗鄴紹岳昱春彝')
+    expect(rows.filter(e => e.char === '昭').map(e => e.tabooForm).join('')).toBe('明韶邵曜顯宣')
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
