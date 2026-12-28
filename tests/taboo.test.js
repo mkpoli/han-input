@@ -736,6 +736,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { query: '⿻㇄十' }).map(e => e.id)).toEqual(['tang-shi'])
   })
 
+  test('lists the late Ming names by reign, down to the Hongguang Emperor', () => {
+    const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'ming')
+    expect([...new Set(rows.map(e => e.ruler.slice(0, 3)))]).toEqual(['明成祖', '明神宗', '明光宗', '明熹宗', '明思宗', '明安宗'])
+    const forms = rows.map(e => e.char + (e.tabooForm ?? e.ids))
+    expect(forms).toEqual(expect.arrayContaining(['鈞銁', '鈞均', '鈞禹', '常嘗', '洛雒', '校較', '校挍', '檢簡', '檢撿', '松嵩', '淞⿰氵嵩']))
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
