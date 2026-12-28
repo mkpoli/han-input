@@ -222,6 +222,31 @@ For *sáu* it gives 𬙞 *bảy* "seven" under 南斗; the print has 𦒹 "six" 
 竹内与之助 1988 names Génibrel 1898 and 大南國音字彙 among its sources, so it is no independent witness beside them.
 Nguyễn Trãi Quốc Âm Từ Điển has words of the 15th century in characters from a print of 1868; its spellings date from 1868.
 
+## Names of peoples
+
+`data/peoples.json` holds the written names of peoples shown on `/peoples`, in the groups of the table 民族稱呼 by
+NGWU YOH (Glyph Atlas chat, 2026-12-27). A name stands in a group only with a source and its page or leaf. The
+others are under `wanted`, with the reason when something was found.
+
+- `now` gives the present name of a group where a source connects one of its names with it. The profiles of the 56 peoples
+  give 罗罗 and 罗武 as self-designations of the 彝, 倮黑 as an old name of the 拉祜, 索伦 of the 鄂溫克, 百夷 of the 傣, 木佬 of the 仫佬,
+  僮 of the 壯, 莫徭 as related to the 瑤 in origin, and 傈僳 as a name of the 傈僳 in use since the Tang. 楊福泉 2013 has 麼些 and 摩梭 as the old names
+  of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
+  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯. The profiles are
+  popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
+  collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
+  was found. Six groups have no `now`, since no source was found.
+- The derogatory forms are historical spellings. The order of August 1939 against such names is described in 楊思機,
+  〈民國時期改正西南地區蟲獸偏旁族類命名詳論〉, 《民族研究》 2014, no. 6; the order that sent out the table of corrected
+  names is in 《國民政府公報》 渝字第294號, 1940-09-18, p. 13.
+- The table of 1940 is cited after its transcription on Chinese Wikipedia (revision 95697560, CC BY-SA). The file at
+  國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
+- The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
+  copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
+- Own names and readings are given only from a source. The readings are those of the table of 1940
+  as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.
+
 ## Tày, Zhuang and Bouyei
 
 The Tày Nôm dictionary gives each headword a Quốc Ngữ reading; [`data/tay-nom.json`](../data/tay-nom.json) keeps all 2,774 entries as the Foundation prints them, and the site indexes one reading per encoded character (2,639 distinct character–reading pairs over 1,988 characters, from 3,262 aligned headword syllables). The card of a character sets that reading beside its Sawndip (Zhuang) code and its Bouyei code, so the same character can be read out in any of the three. Only a character each table lists has a counterpart: the tables state three languages' own readings and do not derive one spelling from another's phonology.
@@ -245,6 +270,37 @@ Glyph Atlas #中文, 2026-12-18; [glyph-atlas#2752](https://github.com/mkpoli/gl
 Both relations are readings of the sources, not proof that the forms are one character. IWDS calls most
 of its groups unifiable, and a compatibility mapping only states that one code point stands for another;
 neither makes the glyphs identical in every font.
+
+## Variation sequences
+
+`scripts/build_variation_sequences.py` builds the table of every registered sequence of a base character and a variation selector:
+29,642 of the Ideographic Variation Database and 1,002 standardized ones of CJK compatibility ideographs.
+
+| Source | Version | Terms | Use |
+| --- | --- | --- | --- |
+| [Ideographic Variation Database](https://www.unicode.org/ivd/) | 2026-08-03 | [Unicode terms of use](https://www.unicode.org/copyright.html) | Sequences, collections, identifiers |
+| [StandardizedVariants.txt](https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt) | 18.0.0 | Unicode License v3 | Standardized sequences |
+| [Jigmo](https://kamichikoichi.github.io/jigmo/) | 2025-09-12 | CC0 1.0 | Outlines of the GlyphWiki glyphs |
+| [GlyphWiki](https://glyphwiki.org/) | dump of 2026-11-15 | [free to use, change and pass on](https://glyphwiki.org/wiki/GlyphWiki:データ・記事のライセンス) | The glyph of each sequence; outlines of seven that Jigmo lacks |
+| [Noto Serif CJK](https://github.com/notofonts/noto-cjk) | 2.002 | © 2017–2023 Adobe, [SIL OFL 1.1](../LICENSE-NotoSerifCJK.txt) | Outlines for Adobe-Japan1 and KRName; which sequences share a glyph |
+| [IPAmj Mincho](https://moji.or.jp/mojikiban/font/) | 006.01 | IPA Font License 1.0 | Which sequences share a glyph; no outline is copied |
+| [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
+| ids-input | the pinned commit | see its `data/README.md` | Descriptions |
+
+Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
+[charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
+
+Nom Na Tong has 1,192 sequences of its own; 898 are not in the database. The font assigns its selectors itself, so the
+other 294 can show a form other than the registered one. The table lists them apart and leaves them out of every count.
+
+Two sequences of a character are called the same on one of three grounds, each named:
+
+- **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
+- **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
+- **One description** (752 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+
+The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
+Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.
 
 ## Search by meaning
 

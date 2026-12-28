@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ciVerdict, copyDictionaryShards, copySealCuts, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -59,6 +59,12 @@ test('refuses a staged data directory without methods, varieties, dictionary sha
     expect(dataProblem(data)).toBe('data/seal-sheets has no sheets')
     mkdirSync(join(data, 'seal-sheets'))
     writeFileSync(join(data, 'seal-sheets', 'sheet-000.webp'), '')
+    expect(dataProblem(data)).toBe('data/vs/index.json.gz is missing')
+    mkdirSync(join(data, 'vs'))
+    writeFileSync(join(data, 'vs', 'index.json.gz'), '')
+    expect(dataProblem(data)).toBe('data/vs/f has no blocks')
+    mkdirSync(join(data, 'vs', 'f'))
+    writeFileSync(join(data, 'vs', 'f', '8f.json.gz'), '')
     expect(dataProblem(data)).toBe('data/roles.tsv.gz is missing')
     writeFileSync(join(data, 'roles.tsv.gz'), 'pairs')
     expect(dataProblem(data)).toBe(null)
@@ -177,5 +183,22 @@ test('keeps the recently used data builds and the staging of running deploys', (
     expect(readdirSync(join(cache, 'scratch')).sort()).toEqual(['other', 'r2-stage-22'])
   } finally {
     rmSync(cache, { recursive: true, force: true })
+  }
+})
+
+test('the table of variation sequences is staged whole, or the deploy stops', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-vs-'))
+  const cache = join(root, 'cache'), data = join(root, 'data'), src = join(cache, 'variation-sequences')
+  try {
+    expect(copyVariationSequences(cache, data)).toContain('missing from cache')
+    mkdirSync(join(src, 'f'), { recursive: true })
+    writeFileSync(join(src, 'index.json.gz'), 'index')
+    expect(copyVariationSequences(cache, data)).toContain('has no blocks')
+    writeFileSync(join(src, 'f', '8f.json.gz'), 'block')
+    expect(copyVariationSequences(cache, data)).toBe(null)
+    expect(readFileSync(join(data, 'vs', 'index.json.gz'), 'utf8')).toBe('index')
+    expect(readFileSync(join(data, 'vs', 'f', '8f.json.gz'), 'utf8')).toBe('block')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
   }
 })
