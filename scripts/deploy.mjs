@@ -23,6 +23,8 @@ const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
 const DATA = join(ROOT, 'app', 'public', 'data')
+/** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
+export const NO_RECORDS = 75
 const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
 const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
@@ -332,6 +334,20 @@ function run(command, args) {
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
 
+/**
+ * Brings the stored list of /abbreviations up to the compendium's present records, and checks it. False when the compendium
+ * does not answer, so that its outage does not hold this site; any other failure stops the deploy.
+ * @param {(args: string[]) => number | null} [script] runs the build script and gives its exit code
+ */
+export function renewAbbreviations(script = args => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit' }).status) {
+  for (const args of [[], ['--check']]) {
+    const status = script(args)
+    if (status === NO_RECORDS) return false
+    if (status !== 0) throw new Error('the records were read, but the stored list of /abbreviations could not be brought up to date')
+  }
+  return true
+}
+
 /** @param {Array<[string, string[]]>} commands */
 async function runParallel(commands) {
   const results = await Promise.all(commands.map(([command, args]) => new Promise(resolve => {
@@ -436,8 +452,10 @@ if (import.meta.main) {
   process.on('exit', restore)
   // A signal ends the process without an exit event unless it is handled.
   for (const signal of /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])) process.on(signal, () => process.exit(1))
-  run('bun', ['scripts/build_abbreviation_glyphs.mjs'])
-  run('bun', ['scripts/build_abbreviation_glyphs.mjs', '--check'])
+  let renewed = false
+  try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
+  const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
+  if (!renewed) console.error(outage)
   run('bun', ['run', 'build'])
   restore()
   process.off('exit', restore)
@@ -460,7 +478,7 @@ if (import.meta.main) {
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
-    if (live?.commit === head) { console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`); process.exit(0) }
+    if (live?.commit === head) { if (!renewed) console.error(outage); console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`); process.exit(0) }
     await new Promise(resolve => setTimeout(resolve, 3000))
   }
   console.error(`\nuploaded, but ${SITE}/data/build.json does not name ${head.slice(0, 9)} yet`)

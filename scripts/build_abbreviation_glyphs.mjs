@@ -1,6 +1,7 @@
 // Run with bun scripts/build_abbreviation_glyphs.mjs after bumping han-compose, or to take in new records of the
 // Rare Character Compendium; every deploy runs it too. Only forms without a drawing by the present composer are drawn.
-// With --check nothing is written, and the script fails when the stored list is older than the records. Stores the list of /abbreviations as rows ready to show, and its serif drawings, so the page
+// With --check nothing is written, and the script fails when the stored list is older than the records. When the
+// compendium does not answer, nothing is written either and the exit code is NO_RECORDS. Stores the list of /abbreviations as rows ready to show, and its serif drawings, so the page
 // needs neither the compendium's whole index, nor the composer, nor the fonts of the extension blocks. The drawings of
 // the first screen travel with the rows. A form without a drawing here is shown as text.
 import { readFile, writeFile } from 'node:fs/promises'
@@ -9,12 +10,23 @@ import { COMPOSER_BASE, clearComposeCache, composeGlyph } from '../app/lib/compo
 import { descriptionsOf } from '../app/lib/data.js'
 import { loadRccDataset } from '../app/lib/rcc-data.js'
 import packageJson from '../package.json' with { type: 'json' }
+import { NO_RECORDS } from './deploy.mjs'
 
 const SITE = 'https://han.mkpo.li'
 const nativeFetch = globalThis.fetch
 globalThis.fetch = /** @type {typeof fetch} */ ((input, init) => nativeFetch(typeof input === 'string' && input.startsWith('/') ? SITE + input : input, init))
 
-const { entries: all, generatedAt } = await loadRccDataset()
+/** The compendium's records, or null when it gives none after four tries. */
+async function readRecords() {
+  for (const wait of [5, 15, 30, 0]) {
+    try { return await loadRccDataset() } catch (error) { console.error(`the Rare Character Compendium gave no records: ${error instanceof Error ? error.message : error}`) }
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait * 1000))
+  }
+  return null
+}
+const records = await readRecords()
+if (!records) process.exit(NO_RECORDS)
+const { entries: all, generatedAt } = records
 const entries = abbreviationEntries(all).map(abbreviationRecord)
 const ROWS = new URL('../app/lib/abbreviation-rows.json', import.meta.url)
 const GLYPHS = new URL('../app/lib/abbreviation-glyphs.json', import.meta.url)
