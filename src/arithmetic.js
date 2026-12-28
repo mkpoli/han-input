@@ -49,9 +49,9 @@ export const ARITHMETIC_SIGNS = [
 ]
 
 // `<` and `>` name the enclosing part and leave the kind of enclosure open. These parts take the kind they
-// have in ids-input's corpus. Any other gives ⿺ on the left, as 尾 and 辶 do in the paper's other cases of
+// have in ids-input's corpus; 両, which encloses nothing there, follows NGWU YOH (2026-12-28). Any other gives ⿺ on the left, as 尾 and 辶 do in the paper's other cases of
 // `<`, and ⿹ on the right, as 飞 does in its two cases of `>`.
-const ENCLOSURE = new Map([['⿸', '疒广厂尸户戶戸虍鹿麻辰'], ['⿵', '門门鬥冂几戊齊'], ['⿷', '匚匸'], ['⿴', '囗衣行'],
+const ENCLOSURE = new Map([['⿸', '疒广厂尸户戶戸虍鹿麻辰'], ['⿵', '門门鬥冂几戊齊両兩两'], ['⿷', '匚匸'], ['⿴', '囗衣行'],
   ['⿹', '勹气戈弋飞'], ['⿺', '辶⻌⻍⻎廴走尾風风鬼毛尢麥鼠']]
   .flatMap(([sign, parts]) => [...parts].map(part => /** @type {[string, string]} */ ([part, sign]))))
 

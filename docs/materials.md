@@ -97,7 +97,7 @@ uses for its list of 139 characters. `+` is left-right, `/` above-below and `\` 
 the middle of the first; the one example is 行\市, read as `⿲彳市亍`, and other first parts give `⿴`.
 `<` says that the left part encloses the right and `>` the reverse. The paper prints none of these
 characters, so the kind of enclosure is inferred: a part takes the kind it has in ids-input's corpus (疒
-`⿸`, 門 `⿵`). Any other gives `⿺` with `<`, as 尾 and 辶 do in the paper's other cases, and `⿹` with `>`, as
+`⿸`, 門 `⿵`). 両 encloses nothing there; its `⿵` is NGWU YOH's reading (Glyph Atlas chat, 2026-12-28). Any other gives `⿺` with `<`, as 尾 and 辶 do in the paper's other cases, and `⿹` with `>`, as
 飞 does. `vt` says that a part loses its left side, "etc.", when joined; the paper also writes 乄 as 爲 vt. Its four cases are written out (钱 as 戋, 懷 as 褱, 能 as ⿱匕匕, 爲 as 乄), of which only
 乄 is printed; any other shortened part gets `〾`. The paper has no formula with two signs, so the
 precedence above is applied.
