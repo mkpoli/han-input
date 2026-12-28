@@ -4687,23 +4687,16 @@
       "id": "vietnam-tayson-ping-mark",
       "char": "平",
       "tabooForm": "",
-      "ids": "⿱巛平",
       "witnessImg": "/taboo/ngo-1997-vietnam-tayson-ping.webp",
       "dynasty": "vietnam-new-nguyen",
       "ruler": "西山光中帝阮惠（又名阮光平）",
       "rulerEn": "Nguyễn Huệ (Emperor Quang Trung), also named Nguyễn Quang Bình",
       "kind": "component-substitution",
-      "change": [
-        {
-          "part": "平",
-          "to": "⿱巛平"
-        }
-      ],
       "omissionZh": "字上加波浪形三點；西山朝碑刻、刊本多不避",
       "omissionEn": "Three joined dots in the shape of a wave are added above; most Tây Sơn steles and books leave the character as it is",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 111：1796年追封詩索神敕（麊泠縣二徵夫人祠藏）「平殘之績著洋洋」，「平」字上加三點，相連如波浪；p. 112：1793年金英縣務本社《後佛碑記》（N°7004）人名「富平」同。p. 183：此種加點如三點相連成波浪形，只見於西山景盛年間數道敕封，與阮朝加「巛」之「加樣」有別。"
     },
     {
       "id": "vietnam-tayson-fu",
@@ -4716,11 +4709,11 @@
       "ruler": "舊阮（阮主）之姓「阮福」",
       "rulerEn": "Nguyễn Phúc, the family name of the Nguyễn lords",
       "kind": "substitution",
-      "omissionZh": "地名「嘉福」改「嘉祿」，「福演」改「富演」；一説避阮惠別名「福」",
-      "omissionEn": "The place names 嘉福 and 福演 became 嘉祿 and 富演; another account gives 福 as a name used by Nguyễn Huệ",
+      "omissionZh": "地名「嘉福」改「嘉祿」，「福祿」改「富祿」，「福演」改「富演」；一説避阮惠別名「福」",
+      "omissionEn": "The place names 嘉福, 福祿 and 福演 became 嘉祿, 富祿 and 富演; another account gives 福 as a name used by Nguyễn Huệ",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「嘉福」爲「嘉祿」、「永福」爲「永祿」、「真福」（原書漢字誤排「真富」）爲「真祿」、「福演」爲「富演」，引《大南一統志》等；p. 108–109：以爲出於憎惡阮主之姓「阮福」，與陳垣所謂「惡意避諱」同類；又引張國用《退食記聞》：「龍福」改「龍富」，因阮惠假名「福」。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 107：西山朝改「嘉福」爲「嘉祿」、「福祿」爲Phú Lộc（富祿，原書只記讀音；嘉隆初復舊名）、「永福」爲「永祿」、「真福」（原書漢字誤排「真富」）爲「真祿」、「福演」爲「富演」，引《大南一統志》等；p. 108–109：以爲出於憎惡阮主之姓「阮福」，與陳垣所謂「惡意避諱」同類；又引張國用《退食記聞》：「龍福」改「龍富」，因阮惠假名「福」。"
     },
     {
       "id": "vietnam-tayson-fu-bell",

@@ -57,7 +57,8 @@ describe('taboo-character reference dataset and helpers', () => {
       }
       if (steps.length > 1) expect(steps.map(s => stepKind(e, s))).toContain(e.kind)
       if (e.kind === 'component-omission') expect(lost).not.toBe('')
-      if (e.kind === 'component-substitution') expect(steps.some(s => s.to)).toBe(true)
+      // A form shown only by its picture has no parts to name.
+      if (e.kind === 'component-substitution' && (e.tabooForm || e.ids)) expect(steps.some(s => s.to)).toBe(true)
       if (['substitution', 'decomposition', 'blank'].includes(e.kind)) expect(steps).toEqual([])
       if (e.avoids) expect(e.avoids).not.toBe(e.char)
       // The method, the avoided character and the taboo form have their own fields.
@@ -440,7 +441,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('lists the Tây Sơn taboos before the Nguyễn dynasty that followed', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'vietnam-new-nguyen')
-    expect(rows.map(e => e.char + (e.tabooForm || e.ids)).join(' ')).toBe('平憑 平⿱巛平 福祿 福⿱一⿰礻⿱口田')
+    expect(rows.map(e => e.char + (e.tabooForm || e.ids || '')).join(' ')).toBe('平憑 平 福祿 福⿱一⿰礻⿱口田')
     expect(TABOO_DYNASTIES.indexOf('vietnam-new-nguyen')).toBe(TABOO_DYNASTIES.indexOf('vietnam-nguyen') - 1)
   })
 
