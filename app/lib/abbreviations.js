@@ -5,6 +5,10 @@
 
 import { glyphSequence } from './compose.js'
 
+/** Rows on one page of the list, and the parts offered before more are asked for. */
+export const PAGE_SIZE = 60
+export const PART_LIMIT = 24
+
 /** The compendium's 略字・簡化字 category and its subcategories. */
 export const ABBREVIATION_TAGS = /** @type {const} */ (['abbreviation', 'shinjitai', 'shinjitai-extended', 'simplified-cn', 'simplified-cn-2', 'yakja', 'ryakuji'])
 
@@ -36,7 +40,8 @@ const VARIATION_ANY = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu
 /** @typedef {{ abbr: string, full: string }} Pair */
 /** @typedef {{ kind: 'component' | 'whole' | 'same', pairs: Pair[], abbrIds: string, fullIds: string }} Alignment */
 /** @typedef {{ char: string, kind: string, evidence: string, alignment: Alignment | null }} Target */
-/** @typedef {{ entry: import('./rcc-data.js').RccEntry, categories: ('abbreviation' | 'simplified')[], regions: string[], targets: Target[] }} Row */
+/** @typedef {Pick<import('./rcc-data.js').RccEntry, 'id' | 'code' | 'ids' | 'allIds' | 'mappedChar' | 'description' | 'tags' | 'relations'>} AbbreviationEntry */
+/** @typedef {{ entry: AbbreviationEntry, categories: ('abbreviation' | 'simplified')[], regions: string[], targets: Target[] }} Row */
 /** @typedef {Map<string, string>} Spellings a spelling of a numbered or unencoded form, to the form's id */
 
 /** Split a description into parts: operators, `{n}`, `&…;` entities and characters with their selectors. @param {string} ids */
@@ -180,10 +185,17 @@ export function regionsOf(tags) {
   return REGIONS.map(([id]) => id).filter(id => set.has(id))
 }
 
-/** The records filed under 略字・簡化字. @param {import('./rcc-data.js').RccEntry[]} entries */
+/** The records filed under 略字・簡化字. @template {{ tags: string[] }} T @param {T[]} entries @returns {T[]} */
 export function abbreviationEntries(entries) {
   return entries.filter(entry => entry.tags.some(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag))))
 }
+
+/** The parts of a record this page uses, in one shape for the stored copy and the live one. @param {import('./rcc-data.js').RccEntry} entry @returns {AbbreviationEntry} */
+export const abbreviationRecord = ({ id, code, ids, allIds, mappedChar, description, tags, relations }) => ({
+  id, code, ids, allIds, mappedChar, description,
+  tags: tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)) || REGION_OF_TAG.has(tag)),
+  relations: relations.filter(item => TARGET_KINDS.has(item.kind)),
+})
 
 /** The page's categories a record belongs to. A form the simplified characters took over from the abbreviations is filed under
  * both, and belongs to both. @param {string[]} tags @returns {('abbreviation' | 'simplified')[]} */
@@ -197,7 +209,7 @@ export function categoriesOf(tags) {
 }
 
 /** The characters a record stands for, once each: a relation to a description or a record code is left out.
- * @param {import('./rcc-data.js').RccEntry} entry */
+ * @param {AbbreviationEntry} entry */
 export function targetsOf(entry) {
   const kept = entry.relations.filter(item => TARGET_KINDS.has(item.kind) && item.char !== entry.mappedChar && [...item.char.replace(VARIATION_ANY, '')].length === 1)
   return kept.filter((item, at) => kept.findIndex(other => other.char === item.char) === at)
@@ -205,7 +217,7 @@ export function targetsOf(entry) {
 
 /**
  * One row per abbreviation, with each character it stands for aligned against that character's descriptions.
- * @param {import('./rcc-data.js').RccEntry[]} entries @param {Map<string, string[]>} descriptions @param {Spellings} spellings @returns {Row[]}
+ * @param {AbbreviationEntry[]} entries @param {Map<string, string[]>} descriptions @param {Spellings} spellings @returns {Row[]}
  */
 export function abbreviationRows(entries, descriptions, spellings) {
   return abbreviationEntries(entries).map(entry => ({
@@ -214,6 +226,24 @@ export function abbreviationRows(entries, descriptions, spellings) {
     regions: regionsOf(entry.tags),
     targets: targetsOf(entry).map(item => ({ ...item, alignment: bestAlignment(entry.allIds, descriptions.get(item.char) ?? [], spellings) })),
   }))
+}
+
+/** The spellings that can match a part of these rows: every name of each form written in them. A spelling left out names
+ * a form no row holds. @param {Row[]} rows @param {Spellings} spellings @returns {Spellings} */
+export function spellingsIn(rows, spellings) {
+  /** @type {Set<string>} */
+  const ids = new Set()
+  /** @param {Node} node */
+  const walk = node => {
+    const id = spellings.get(writeIds(node))
+    if (id) ids.add(id)
+    if (typeof node !== 'string') node.parts.forEach(walk)
+  }
+  for (const { entry, targets } of rows) {
+    const texts = [...entry.allIds, ...targets.flatMap(({ alignment }) => alignment ? [alignment.abbrIds, alignment.fullIds, ...alignment.pairs.flatMap(pair => [pair.abbr, pair.full])] : [])]
+    for (const text of texts) walk(parseIds(text) ?? text)
+  }
+  return new Map([...spellings].filter(([, id]) => ids.has(id)))
 }
 
 /** Whether a character lies in the supplementary ideographic planes, where a system seldom has it and the site's font is a megabyte per block. @param {string} char */

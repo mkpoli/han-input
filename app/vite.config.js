@@ -52,8 +52,9 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     target: 'es2022',
-    // The IDS editor fetches its tables as files of their own, gzip ones included.
-    assetsInlineLimit: file => file.includes('ids-input') ? false : undefined,
+    // The IDS editor fetches its tables as files of their own, gzip ones included. A font stays a file, so that it is
+    // fetched only when a character needs it.
+    assetsInlineLimit: file => file.includes('ids-input') || file.endsWith('.woff2') ? false : undefined,
   },
   // The IDS editor's description search runs in a module worker that imports the adapter.
   worker: { format: 'es' },
