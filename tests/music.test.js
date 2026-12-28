@@ -36,6 +36,7 @@ describe('music notation dataset', () => {
       ).toBe(true)
       expect(sources.has(entry.sourceId), `unknown source ${entry.sourceId}`).toBe(true)
       expect(Boolean(entry.char || entry.ids), `missing char and ids on ${entry.id}`).toBe(true)
+      for (const part of entry.components ?? []) expect([...part], `component of ${entry.id} opens no card`).toHaveLength(1)
       for (const ref of entry.refs ?? []) expect(sources.has(ref), `unknown source ${ref}`).toBe(true)
       expect(entry.pitch.length).toBeGreaterThan(0)
       expect(Boolean(entry.roleZh), `one-sided description on ${entry.id}`).toBe(Boolean(entry.roleEn))
@@ -71,7 +72,7 @@ describe('music notation dataset', () => {
   })
 
   test('records the 23 Nanguan signs of Yang 2015 fig. 1 in pitch order', () => {
-    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' })
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan' }).filter(e => e.sourceId === 'yang-2015')
     expect(signs.map(e => e.char ?? e.ids)).toEqual([
       '⿱艹工', '𦬩', '⿰乂𦬩', '⿰貝⿻日乚', '⿻日乚', '下', '⿰貝乂',
       '乂', '⿰方乂', '工', '六', '⿱罒六', '⿰貝士', '士', '一', '⿺毛一', '𪜧',
@@ -79,6 +80,47 @@ describe('music notation dataset', () => {
     ])
     expect(signs.find(e => e.char === '乂')?.pitch).toBe('1 (do)')
     expect(filterMusicEntries(dataset.entries, { system: 'gongche', query: '乂' })).toEqual([])
+  })
+
+  test('records the 39 signs of 吳世忠 with the pitches of his staff', () => {
+    const signs = filterMusicEntries(dataset.entries, { system: 'nanguan', subsystem: 'quanzhou' })
+    expect(signs).toHaveLength(39)
+    expect(new Set(signs.map(e => e.ids ?? e.char)).size).toBe(39)
+    expect(signs.every(e => e.sourceId === 'wu-shizhong-nanyin')).toBe(true)
+    /** @type {Map<string, string[]>} */
+    const byPitch = new Map()
+    for (const sign of signs) {
+      const pitch = sign.pitch.split(' ')[0]
+      byPitch.set(pitch, [...byPitch.get(pitch) ?? [], sign.reading])
+    }
+    expect([...byPitch].map(([pitch, names]) => [pitch, names.join(' ')])).toEqual([
+      ['2̣', '冇工'],
+      ['3̣', '冇六 冇五六'],
+      ['4̣', '冇四六'],
+      ['♯4̣', '倍士 貝士'],
+      ['5̣', '思'],
+      ['6̣', '下 三線下 母線下'],
+      ['7̣', '貝乂 三線貝乂 母線貝乂'],
+      ['1', '乂 三線乂 母線乂'],
+      ['♯1', '全乂'],
+      ['2', '工 入工 三線工'],
+      ['3', '六 五空六 入六 三線六'],
+      ['4', '四空六'],
+      ['♯4', '倍思'],
+      ['5', '思 入思'],
+      ['6', '一 入一'],
+      ['♭7', '毛𪜧'],
+      ['7', '五𪜧 入𪜧'],
+      ['1̇', '四𪜧'],
+      ['2̇', '高工'],
+      ['3̇', '極六'],
+      ['5̇', '極思'],
+      ['6̇', '極一'],
+      ['7̇', '極𪜧'],
+    ])
+    // The reverse of Yang 2015, where 士 is the middle and 思 the low note; the table reads both 思.
+    expect(signs.filter(e => e.reading === '思').map(e => e.char ?? e.ids)).toEqual(['士', '⿻日乚'])
+    expect(signs.find(e => e.ids === '⿰亻⿻日乚')?.reading).toBe('極思')
   })
 
   test('records attested five-tone signs and Tianwenge Qinpu Ext-J ligatures', () => {
