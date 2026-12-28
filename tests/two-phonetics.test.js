@@ -33,6 +33,9 @@ describe('characters with two phonetics', () => {
     expect(found('吾')).toEqual(['啎','悟'])
     expect(found('午', 'semantic')).not.toContain('啎')
     expect(found('韭', 'semantic')).toContain('䪢')
+    // A part can carry both the meaning and the sound.
+    expect(found('子', 'semantic')).toContain('孳')
+    expect(found('子')).toContain('孳')
   })
 
   test('replace the built row once', () => {
