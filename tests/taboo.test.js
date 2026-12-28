@@ -866,6 +866,14 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(['桓', '丸', '構', '句', '慎', '惇', '墩', '廓'].map(forms)).toEqual(['威常歡相植垣', '元圓', '儲措搆基造', '勾鉤絇苟', '謹梁真切甚順', '博崇亨孝', '堆村坡', '郭闊先'])
   })
 
+  test('keeps the private taboos of the Song after its emperors and its shunned words last', () => {
+    const song = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'song')
+    const place = song.map(e => entryCategory(e) === 'avoidance' ? 2 : e.id.startsWith('song-sub-private-') ? 1 : 0)
+    expect(place).toEqual([...place].sort())
+    expect(song.filter(e => e.ruler.startsWith('蘇序')).map(e => e.char + e.tabooForm)).toEqual(['序說', '序敘', '序引'])
+    expect(song.filter(e => e.ruler.includes('天字')).map(e => e.tabooForm)).toEqual(['大', '元', '軒'])
+  })
+
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {
     expect([...TABOO_CATEGORIES]).toEqual(['naming', 'avoidance'])
     const catCounts = countByCategory(DATA.entries)
