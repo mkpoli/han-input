@@ -459,6 +459,8 @@ if (import.meta.main) {
   if (!renewed) console.error(outage)
   // The site is built before the bucket changes, so a build that fails leaves the live data alone.
   run('bun', ['run', 'build'])
+  // A signal that came while a step ran is answered only when the event loop turns.
+  await new Promise(resolve => setTimeout(resolve, 50))
   restore()
   process.off('exit', restore)
   for (const signal of SIGNALS) process.off(signal, stopped)
