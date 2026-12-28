@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, notesOf, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, notesOf, sectionsOf, signOf } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -36,6 +36,27 @@ describe('unit signs', () => {
       expect(rows.length).toBeGreaterThan(1)
       for (const { columns } of rows) expect(columns).toHaveLength(COMPARED[quantity].length)
     }
+  })
+  test('joined lists keep every sign and the lists that have it', () => {
+    for (const ids of data.joins) for (const id of ids) expect(lists.some(list => list.id === id), id).toBe(true)
+    const cards = sectionsOf(data).flatMap(section => section.cards)
+    expect(cards.flatMap(card => card.lists.map(({ part }) => part.id)).sort()).toEqual(lists.map(({ id }) => id).sort())
+    for (const { rows, lists: own } of cards) for (const { part } of own) for (const { quantity, cells } of part.rows) for (const cell of cells) {
+      const shown = rows.find(row => row.quantity === quantity)?.cells.find(({ unit }) => unit === cell.unit)
+      expect(shown?.forms.filter(form => form.lists.includes(part)).map(form => signOf(form.cell)), `${part.id} ${cell.unit}`).toEqual([signOf(cell)])
+    }
+  })
+  test('the three Japanese lists are one section without conflicting signs', () => {
+    const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
+    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])
+    const [{ rows }] = japan[0].cards
+    expect(rows.every(({ cells }) => cells.every(({ forms }) => forms.length === 1))).toBe(true)
+    expect(rows.map(({ cells }) => cells.map(({ unit }) => unit))).toEqual([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm', 'µm'], ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'], ['t', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['ha', 'a', 'ca']])
+    expect(rows[1].cells[0].forms[0].unsure.map(({ id }) => id)).toEqual(['jp-1891'])
+  })
+  test('lists 2 and 3 of 1928 differ in the hectare only', () => {
+    const card = sectionsOf(data).flatMap(section => section.cards).find(({ id }) => id === 'cn-1928-2')
+    expect(card?.rows.flatMap(({ cells }) => cells.filter(({ forms }) => forms.length > 1).map(({ unit }) => unit))).toEqual(['ha'])
   })
   test('the kana view puts both books in the row of a sign, in the order of size', () => {
     const { books, rows } = kanaRows(data, 'length')

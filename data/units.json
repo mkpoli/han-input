@@ -69,6 +69,21 @@
     }
   ],
   "elsewhereCount": 175,
+  "joins": [
+    [
+      "jp-1891",
+      "jp-1899",
+      "jp-1924"
+    ],
+    [
+      "cn-1928-2",
+      "cn-1928-3"
+    ],
+    [
+      "cn-1928-4",
+      "cn-1928-ii"
+    ]
+  ],
   "proposers": [
     {
       "id": "observatory",
@@ -782,12 +797,12 @@
         {
           "id": "cn-1928-ii",
           "title": {
-            "zh": "第二原理，沿用市制名",
-            "en": "Second principle, market unit names"
+            "zh": "第二原理（二），沿用市制名",
+            "en": "Second principle (II), market unit names"
           },
           "mark": {
             "zh": "二",
-            "en": "second principle"
+            "en": "II"
           },
           "compare": true,
           "rows": [
