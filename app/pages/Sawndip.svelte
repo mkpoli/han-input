@@ -174,6 +174,7 @@
     <a href="http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf">Gregerson & Edmondson 1998</a> ·
     <a href="https://doi.org/10.16726/j.cnki.bsxb.2022.06.018">{t('sawndip.liShenglan')}</a> ·
     {t('sawndip.langSonSource')} ·
+    {t('sawndip.wangYuzhou')} ·
     <a lang="zh" href="https://github.com/osfans/MCPDict">漢字音典</a> ·
     <a lang="zh" href="https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D">字統網</a>（<span lang="zh">荔波《布依方塊古文字》</span>） ·
     <a lang="vi" href="https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en">Từ điển chữ Nôm Tày</a>, Hoàng Triều Ân 2003, © VNPF

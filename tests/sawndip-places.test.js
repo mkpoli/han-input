@@ -2,7 +2,7 @@ import { MAP, SPOTS, project } from '../scripts/sources/sawndip-map.mjs'
 import { expect, test } from 'bun:test'
 import places from '../data/sawndip-places.json'
 import { AREAS, PLACES, SENSES, buildSawndipPlaces, initialOf, quocNgu } from '../scripts/sources/sawndip-places.mjs'
-import { joinSawndip } from '../app/lib/sawndip.js'
+import { findSawndip, joinSawndip } from '../app/lib/sawndip.js'
 
 const row = (Language_ID, Parameter_ID, Form) => ({ Language_ID, Parameter_ID, Form })
 const eye = (rows, bouyei = [], tay = []) => buildSawndipPlaces(rows, () => undefined, bouyei, tay).find(sense => sense.word === 'da')
@@ -13,7 +13,7 @@ test('initials stop at a vowel, a nasal vowel included', () => {
 
 test('places are grouped by initial, and an initial without a phonetic gets a line of its own', () => {
   const { lines } = eye([row('837', '45_eye', 'ta1'), row('839', '45_eye', 'ta1'), row('842', '45_eye', 'ha1'), row('842', '15_bone', 'duk7')])
-  expect(lines.find(line => line.at.includes('t')).readings).toEqual([['ta1', ['837', '839']]])
+  expect(lines.find(line => line.at.includes('t')).readings).toEqual([['ta1', ['837', '839', 'weiya']]])
   expect(lines.find(line => line.at.includes('h'))).toEqual({ at: ['h'], readings: [['ha1', ['842']]], by: [] })
 })
 
@@ -32,6 +32,17 @@ test('a word with places keeps its characters', () => {
   const [entry] = joinSawndip([{ code: 'da', chars: ['他'] }], [], [places.find(sense => sense.word === 'da')])
   expect(entry.senses).toHaveLength(1)
   expect(entry.forms.map(item => item.form)).toEqual(['他'])
+})
+
+test('Bouyei and Tày characters beside the readings are found, after the characters of the word', () => {
+  const rows = joinSawndip([{ code: 'da', chars: ['他'] }, { code: 'dah', chars: ['𱲬'] }], [], [places.find(sense => sense.word === 'da')])
+  expect(findSawndip(rows, '𱲬').map(({ row }) => row.word)).toEqual(['dah', 'da'])
+})
+
+test('Weiya stands among the Zhuang places with the page of its source', () => {
+  const sense = places.find(item => item.word === 'dai')
+  expect(sense.lines.find(line => line.at.includes('t')).readings[0][1]).toContain('weiya')
+  expect(sense.pages).toEqual({ weiya: 41 })
 })
 
 test('Sino-Vietnamese keystrokes become Quốc ngữ', () => {

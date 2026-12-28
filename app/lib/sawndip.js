@@ -3,7 +3,7 @@ import { hasHan } from '../../src/script.js'
 
 /** @typedef {import('../../scripts/sources/sawndip-words.mjs').SawndipWord} SawndipWord */
 /** @typedef {{ form: string, sources: ('table' | 'wiktionary')[], note?: import('../../scripts/sources/sawndip-words.mjs').SawndipNote }} SawndipForm */
-/** @typedef {{ word: string, en: string[], zh: string[], hans: string[], rest: string[], forms: SawndipForm[], senses?: PlacedSense[] }} SawndipEntry `senses` has the readings by place, with the characters judged to go with them */
+/** @typedef {{ word: string, en: string[], zh: string[], hans: string[], rest: string[], forms: SawndipForm[], senses?: PlacedSense[], kin?: string[] }} SawndipEntry `kin` lists the Bouyei and Tày characters beside the readings. `senses` has the readings by place, with the characters judged to go with them */
 /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedSense} PlacedSense */
 /** @typedef {'form' | 'meaning' | 'part'} SawndipMatch */
 
@@ -44,6 +44,8 @@ export function joinSawndip(table, words, places = []) {
   for (const sense of places) {
     const row = entry(sense.word)
     ;(row.senses ??= []).push(sense)
+    const beside = [...sense.bouyei?.forms ?? [], ...sense.tay?.flatMap(item => item.entries.map(([form]) => form)) ?? []]
+    row.kin = [...new Set([...row.kin ?? [], ...beside.flatMap(form => (/[⿰-⿿㇯]/u.test(form) ? [form] : [...form].filter(hasHan)))])]
   }
   return [...entries.values()].filter(row => row.forms.length)
     .map(({ at: _, ...row }) => ({ ...row, forms: row.forms.sort((a, b) => Number(isDescription(a.form)) - Number(isDescription(b.form))) }))
@@ -78,12 +80,13 @@ function match(row, term, holders, simple) {
     if (row.word === asked) return ['form', 9]
     if (row.word.split(' ').includes(asked)) return ['form', 6]
   } else if (row.forms.some(item => item.form === term)) return ['form', 9]
+  else if (row.kin?.includes(term)) return ['form', 5]
   const notes = row.forms.flatMap(item => (item.note ? [item.note.en, item.note.zh, item.note.hans ?? ''] : []))
   const meanings = [...row.en, ...row.zh, ...row.hans, ...notes].map(text => simple(plain(text)))
   if (meanings.some(text => text.replace(/（[^）]*）|\([^)]*\)/g, '').split(/[，、；,;。]+/).some(part => part.trim().replace(/^(?:to|a|an|the) |的$/g, '') === asked))) return ['meaning', han ? 10 : 8]
   if (han ? meanings.some(text => text.includes(asked)) : meanings.some(text => text.split(/[^\p{L}\p{N}]+/u).includes(asked))) return ['meaning', 4]
   if (!han) return row.word.startsWith(asked) ? ['form', 3] : null
-  return row.forms.some(({ form }) => holders.has(form) || (isDescription(form) && form.includes(term))) ? ['part', 2] : null
+  return [...row.forms.map(({ form }) => form), ...row.kin ?? []].some(form => holders.has(form) || (isDescription(form) && form.includes(term))) ? ['part', 2] : null
 }
 
 /** The rows that answer every term, best first, each with the way it answers the first.

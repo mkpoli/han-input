@@ -3,6 +3,7 @@
   import { AREAS, PLACES } from '../../scripts/sources/sawndip-places.mjs'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import SawndipMap from './SawndipMap.svelte'
+  import Tip from './Tip.svelte'
 
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedPhonetic} PlacedPhonetic */
   /** @typedef {import('../../scripts/sources/sawndip-places.mjs').PlacedLine} PlacedLine */
@@ -53,11 +54,11 @@
 </script>
 
 {#snippet reading(/** @type {string} */ text)}<span class="reading" lang="und-fonipa">{#each pieces(text) as piece}{#if /^\d/.test(piece)}<sup>{piece}</sup>{:else}{piece}{/if}{/each}</span>{/snippet}
-{#snippet branch(/** @type {boolean} */ north, /** @type {string} */ name, /** @type {string | undefined} */ note)}<span class="branch" class:help={note} title={note}>{t(north ? 'sawndip.north' : 'sawndip.south')}·{name}</span>{' '}{/snippet}
+{#snippet branch(/** @type {boolean} */ north, /** @type {string} */ name, /** @type {string | undefined} */ note)}{@const text = `${t(north ? 'sawndip.north' : 'sawndip.south')}·${name}`}<span class="branch">{#if note}<Tip {note}>{text}</Tip>{:else}{text}{/if}</span>{' '}{/snippet}
 {#snippet known(/** @type {string[]} */ list)}{#each list as form (form)}{@const item = byForm.get(form)}{@render character(item ?? { form, sources: [] })}{/each}{/snippet}
 {#snippet abroad(/** @type {string} */ name, /** @type {string} */ area, /** @type {string} */ source, /** @type {[string, [string, number]][]} */ list, /** @type {string | undefined} */ note)}
-  <tr role="row"><th scope="row" role="rowheader">{#if note}<span class="help" title={note}>{name}</span>{:else}{name}{/if}</th>
-    <td role="cell"><span class="area"><span class="branch">{area}</span>{' '}{#each list as [place, [said, page]] (place)}<span class="item help" title={`${source}, p. ${page}`}>{place}&nbsp;{@render reading(said)}</span>{' '}{/each}</span></td>
+  <tr role="row"><th scope="row" role="rowheader">{#if note}<Tip {note}>{name}</Tip>{:else}{name}{/if}</th>
+    <td role="cell"><span class="area"><span class="branch">{area}</span>{' '}{#each list as [place, [said, page]] (place)}<span class="item"><Tip note={`${source}, p. ${page}`}>{place}&nbsp;{@render reading(said)}</Tip></span>{' '}{/each}</span></td>
     <td role="cell" class="none">—</td><td role="cell" class="none">—</td><td role="cell" class="none">—</td></tr>
 {/snippet}
 
@@ -67,7 +68,7 @@
     <th scope="col" role="columnheader">{t('sawndip.initial')}</th>
     <th scope="col" role="columnheader">{t('sawndip.readings')}</th>
     <th scope="col" role="columnheader">{t('sawndip.phonetic')}</th>
-    <th scope="col" role="columnheader"><span class="help" title={t('sawndip.inferredHelp')}>{t('sawndip.where')}</span></th>
+    <th scope="col" role="columnheader"><Tip note={t('sawndip.inferredHelp')}>{t('sawndip.where')}</Tip></th>
     <th scope="col" role="columnheader">{t('sawndip.local')}</th>
   </tr></thead>
   {#each senses as sense (sense.en)}
@@ -76,7 +77,7 @@
         <tr role="row">
           {#if !at}<th class="word" scope="rowgroup" role="rowheader" rowspan={sense.lines.length + [sense.kun, sense.bouyei, sense.giay, sense.tay, sense.jinlong ?? sense.haLang, sense.langSon, sense.caoLan].filter(Boolean).length}><button type="button" title={t('sawndip.map')} aria-haspopup="dialog" onclick={() => { mapped = sense }}><b>{sense[han]}</b> <span lang="za">{sense.word}</span></button></th>{/if}
           <th scope="row" role="rowheader">{headOf(line)}</th>
-          <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han], undefined)}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<span class="help" title={t('sawndip.disputedHelp')}>{PLACES[place][han]}</span>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
+          <td role="cell">{#each areasOf(line) as { id, area, readings } (id)}<span class="area">{@render branch(area.north, area[han], undefined)}{#each readings as { form, here } (form)}<span class="item">{#each here as place, at (place)}{at ? comma : ''}{#if PLACES[place].disputed}<Tip note={t('sawndip.disputedHelp')}>{PLACES[place][han]}</Tip>{:else if sense.pages?.[place]}<Tip note={`${t('sawndip.wangYuzhou')}, p. ${sense.pages[place]}`}>{PLACES[place][han]}</Tip>{:else}{PLACES[place][han]}{/if}{/each}&nbsp;{@render reading(form)}</span>{' '}{/each}</span>{:else}—{/each}</td>
           <td role="cell">{#each line.by as item (item.char)}<span class="item">{item.char}{colon}{#each item.said as [kind, variety, said] (kind)}<span class="said" title={variety}>{t(`sawndip.${kind}`)} {@render reading(said)}</span>{' '}{:else}—{/each}</span>{' '}{:else}<span class="none">—</span>{/each}</td>
           <td role="cell">{#each verdicts(line) as group (group[0].char)}{@const { off, open, unsure } = group[0]}
             <span class="verdict">{#if line.by.length > group.length}{group.map(item => item.char).join(comma)}{colon}{/if}{#if unsure}{t('sawndip.unsure')}{:else if off}{placesOf(line)}{stop}<span class="off">{t('sawndip.differs', { parts: off.map(part => t(`sawndip.part.${part}`)).join(comma) })}</span>{:else}<b class="fit">{placesOf(line)}</b>{/if}{#if open}{stop}{t('sawndip.open')}{/if}</span>
@@ -126,7 +127,6 @@
   th,td{text-align:start;vertical-align:middle;padding:var(--ui-space-xs) var(--ui-space-sm);border:0;border-block-end:1px solid var(--ui-color-border)}
   tbody th{font-weight:inherit}
   thead th{background:var(--ui-color-surface-sunken);color:var(--ui-color-ink);font-weight:700}
-  .help{cursor:help;text-decoration:underline dotted;text-underline-offset:.25em}
   .word button{font:inherit;color:inherit;text-align:start;background:none;border:0;padding:var(--ui-space-xs) 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ui-color-accent);text-underline-offset:.3em}
   .word button:hover{color:var(--ui-color-accent-ink)}
   .word :is(b,span),.reading{white-space:nowrap}
@@ -144,7 +144,10 @@
   .chars :global(.drawn svg){inline-size:1.6rem;block-size:1.6rem}
   @media(max-width:900px){
     table,tbody{display:block}
-    thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
+    thead,thead tr{display:block}
+    thead th{display:block;padding-block:var(--ui-space-xs)}
+    thead th:not(:nth-child(5)){position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
+    thead th:nth-child(5){inline-size:auto}
     tbody tr{display:grid;grid-template-columns:4.5rem minmax(0,1fr);border-block-end:1px solid var(--ui-color-border);padding-block:var(--ui-space-xs)}
     tbody :is(th,td){border:0;padding:0;grid-column:2;inline-size:auto}
     tbody th:not(.word){grid-column:1}
