@@ -13,7 +13,7 @@ const ROOT = new URL('..', import.meta.url).pathname
 const PUBLIC = join(ROOT, 'app/public')
 const mark = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8')
 const face = (/** @type {string} */ name) =>
-  readFileSync(join(PUBLIC, 'fonts', name)).toString('base64')
+  readFileSync(join(PUBLIC, '..', 'fonts', name)).toString('base64')
 
 function browserPath() {
   if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH

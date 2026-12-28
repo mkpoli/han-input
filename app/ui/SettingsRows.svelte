@@ -26,7 +26,12 @@
     <span class="ui-label">{t('lang.label')}</span>
     <span class="ui-select-wrap">
       <select class="ui-select" value={i18n.locale}
-        onchange={(/** @type {Event & { currentTarget: HTMLSelectElement }} */ event) => setLocale(/** @type {any} */ (event.currentTarget.value))}>
+        onchange={async (/** @type {Event & { currentTarget: HTMLSelectElement }} */ event) => {
+          const select = event.currentTarget
+          await setLocale(/** @type {any} */ (select.value))
+          // A language that could not be fetched leaves the present one, and the box says so.
+          select.value = i18n.locale
+        }}>
         {#each LOCALES as locale (locale.key)}<option value={locale.key} lang={locale.key}>{locale.name}</option>{/each}
       </select>
     </span>

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, cellsOf, comparedRows, drawnSigns, kanaRows, notesOf, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -37,12 +37,92 @@ describe('unit signs', () => {
       for (const { columns } of rows) expect(columns).toHaveLength(COMPARED[quantity].length)
     }
   })
-  test('the kana view puts both books in the row of a sign, in the order of size', () => {
+  test('joined lists keep every sign and the lists that have it', () => {
+    for (const ids of data.joins) for (const id of ids) expect(lists.some(list => list.id === id), id).toBe(true)
+    const cards = sectionsOf(data).flatMap(section => section.cards)
+    expect(cards.flatMap(card => card.lists.map(({ part }) => part.id)).sort()).toEqual(lists.map(({ id }) => id).sort())
+    for (const { rows, lists: own } of cards) for (const { part } of own) for (const { quantity, cells } of part.rows) for (const cell of cells) {
+      const shown = rows.find(row => row.quantity === quantity)?.cells.find(({ unit }) => unit === cell.unit)
+      expect(shown?.forms.filter(form => form.lists.includes(part)).map(form => signOf(form.cell)), `${part.id} ${cell.unit}`).toEqual([signOf(cell)])
+    }
+  })
+  test('joined lists hold plain signs and keep the order of their units', () => {
+    const joined = data.joins.flat()
+    expect(new Set(joined).size).toBe(joined.length)
+    for (const { lists: own, rows } of sectionsOf(data).flatMap(section => section.cards).filter(card => card.lists.length > 1)) for (const { part } of own) for (const { quantity, cells } of part.rows) {
+      for (const cell of cells) for (const key of /** @type {const} */ (['name', 'meaning', 'values', 'variant', 'deduced', 'unclear'])) expect(cell[key], `${part.id} ${cell.unit}`).toBeUndefined()
+      const units = rows.find(row => row.quantity === quantity)?.cells.map(({ unit }) => unit) ?? []
+      expect(units.filter(unit => cells.some(cell => cell.unit === unit))).toEqual(cells.map(({ unit }) => unit))
+    }
+  })
+  test('the side-by-side view has one row for joined lists and names those with the quantity', () => {
+    const named = (/** @type {keyof typeof COMPARED} */ quantity) => comparedRows(data, quantity).map(({ lists: own }) => own.map(({ part }) => part.id)).filter(ids => /^(jp|cn-1928-[4i])/.test(ids[0]))
+    expect(named('length')).toEqual([['jp-1891', 'jp-1899', 'jp-1924'], ['cn-1928-4', 'cn-1928-ii']])
+    expect(named('area')).toEqual([['jp-1899'], ['cn-1928-4']])
+  })
+  test('a section names every proposer of its cards', () => {
+    const section = sectionsOf({ ...data, joins: [['cn-1932-other', 'cn-1950']] }).find(({ id }) => id === 'education')
+    expect(section?.proposers.map(({ id }) => id)).toEqual(['education', 'physicists'])
+  })
+  test('a unit has the power of ten of its quantity', () => {
+    expect(['km', 'm', 'mm', 'µm', 'Mm', '10 km', '10⁻⁴ m', 'nautical mile', 'fathom'].map(unit => exponentOf(unit, 'length'))).toEqual([3, 0, -3, -6, 6, 4, -4, undefined, undefined])
+    expect(['t', '100 kg', '10 kg', 'g', 'mg', '10⁻¹¹ g', 'ton'].map(unit => exponentOf(unit, 'mass'))).toEqual([6, 5, 4, 0, -3, -11, undefined])
+    expect(['ha', 'a', 'ca', 'acre', '市分'].map(unit => exponentOf(unit, 'area'))).toEqual([2, 0, -2, undefined, undefined])
+    expect(['10⁴', '10', '10⁻¹²'].map(unit => exponentOf(unit, 'fraction'))).toEqual([4, 1, -12])
+    expect([exponentOf('watt', 'mechanics'), exponentOf('m', 'fraction'), exponentOf('', 'length')]).toEqual([undefined, undefined, undefined])
+    expect([3, 1, 0, -12].map(powerOf)).toEqual(['10³', '10', '1', '10⁻¹²'])
+  })
+
+  test('the decimal rows of a card stand in line and leave gaps', () => {
+    const { columns, aligned, others } = alignedRows(sectionsOf(data)[0].cards[0].rows)
+    expect(columns).toEqual([6, 3, 2, 1, 0, -1, -2, -3, -6])
+    expect(others).toEqual([])
+    const signs = Object.fromEntries(aligned.map(({ row, cells }) => [row.quantity, cells.map(cell => cell ? signOf(cell.forms[0].cell) : '')]))
+    expect(columns.map((_, index) => signs.length[index] + signs.capacity[index] + signs.mass[index])).toContain('粁竏瓩')
+    expect(signs.length[0]).toBe('')
+    const twice = { ...aligned[2].row, cells: ['100 kg', '10² kg'].map(unit => ({ ...aligned[2].row.cells[0], unit })) }
+    expect(alignedRows([aligned[0].row, aligned[1].row, twice]).others).toEqual([twice])
+    for (const { cards } of sectionsOf(data)) for (const { rows } of cards) {
+      const result = alignedRows(rows)
+      expect(result.aligned.flatMap(({ cells }) => cells.filter(Boolean)).length + result.others.flatMap(({ cells }) => cells).length).toBe(rows.flatMap(({ cells }) => cells).length)
+    }
+  })
+
+  test('the three Japanese lists are one section without conflicting signs', () => {
+    const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
+    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])
+    const [{ rows }] = japan[0].cards
+    expect(rows.every(({ cells }) => cells.every(({ forms }) => forms.length === 1))).toBe(true)
+    expect(rows.map(({ cells }) => cells.map(({ unit }) => unit))).toEqual([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm', 'µm'], ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'], ['t', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['ha', 'a', 'ca']])
+    expect(rows[1].cells[0].forms[0].unsure.map(({ id }) => id)).toEqual(['jp-1891'])
+  })
+  test('lists 2 and 3 of 1928 differ in the hectare only', () => {
+    const card = sectionsOf(data).flatMap(section => section.cards).find(({ id }) => id === 'cn-1928-2')
+    expect(card?.rows.flatMap(({ cells }) => cells.filter(({ forms }) => forms.length > 1).map(({ unit }) => unit))).toEqual(['ha'])
+  })
+  test('the kana view joins the books that agree on a sign, in the order of size', () => {
     const { books, rows } = kanaRows(data, 'length')
+    const named = (/** @type {string} */ unit) => rows.filter(({ cell }) => cell.unit === unit).map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])
     expect(books.map(({ id }) => id)).toEqual(['takebayashi', 'kageyama'])
     expect(rows[0].cell.unit).toBe('km')
-    expect(rows[0].kana.map(cell => cell?.readings?.[0])).toEqual(['キロメートル', 'キロメートル'])
-    expect(rows.find(({ cell }) => cell.unit === 'hm')?.kana[1]).toBeUndefined()
+    expect(named('km')).toEqual([['キロメートル', 'takebayashi', 'kageyama']])
+    expect(named('hm')).toEqual([['ヘクメートル', 'takebayashi']])
+  })
+  test('books that print a sign differently have a row each', () => {
+    const changed = structuredClone(data)
+    const cell = changed.proposers.find(({ id }) => id === 'kageyama')?.parts[0].rows[0].cells[0]
+    if (!cell) throw new Error('no cell')
+    cell.readings = ['キロメトル']
+    expect(kanaRows(changed, 'length').rows.filter(row => row.cell.unit === 'km').map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])).toEqual([['キロメートル', 'takebayashi'], ['キロメトル', 'kageyama']])
+  })
+  test('misprinted kana are corrected and kept as printed', () => {
+    const wrong = cellsOf(data).filter(cell => cell.corrected)
+    expect(wrong.map(cell => [cell.unit, cell.readings?.[0], cell.corrected])).toEqual([['hm', 'ヘクメートル', 'ヘクトメートル'], ['hg', 'ヘクトグテム', 'ヘクトグラム'], ['ca', 'センチアートル', 'センチアール']])
+  })
+  test('the lists of 1928 are numbered from 甲 to 庚', () => {
+    const own = data.proposers.find(({ id }) => id === 'xu-wu')?.parts ?? []
+    expect(own.map(({ mark }) => mark?.zh).join('')).toBe('甲乙丙丁戊己庚')
+    for (const { title, mark } of own) expect(title?.zh.startsWith(`${mark?.zh}、`)).toBe(true)
   })
   test('names the marks and variants a table shows', () => {
     const shown = (/** @type {string} */ id) => { const part = lists.find(list => list.id === id); if (!part) throw new Error(id); return [{ part, cells: part.rows.flatMap(({ cells }) => cells) }] }
@@ -54,6 +134,20 @@ describe('unit signs', () => {
   test('the list of 1908 has its seven signs for each quantity', () => {
     const list = lists.find(({ id }) => id === 'cn-1908')
     expect(list?.rows.map(({ cells }) => cells.length)).toEqual([7, 7, 7])
+  })
+  test('the lists of 1934 have the signs for area and the milligram', () => {
+    const cells = lists.find(({ id }) => id === 'cn-1934')?.rows.flatMap(row => row.cells) ?? []
+    const signs = Object.fromEntries(cells.map(cell => [cell.unit, signOf(cell)]))
+    expect([signs.ha, signs.a, signs.ca, signs.mg]).toEqual(['𩓩', '𤲾', '𬪿', '𠒭'])
+    for (const id of ['cn-1929', 'cn-1933']) expect(lists.find(list => list.id === id)?.rows.flatMap(row => row.cells).find(cell => cell.unit === 'mg')?.char, id).toBe('𠒭')
+    const named = lists.find(({ id }) => id === 'cn-1934-system')?.rows.flatMap(row => row.cells) ?? []
+    expect(named.filter(cell => cell.meaning).map(({ unit }) => unit)).toEqual(['sthène', 'dyne', 'joule', 'erg', 'watt', 'pièze', 'ohm', 'ampere', 'volt', 'coulomb', 'farad', 'henry', 'calorie'])
+  })
+  test('the table of 1977 gives the adopted name of every retired character', () => {
+    const cells = lists.find(({ id }) => id === 'cn-1977')?.rows.flatMap(row => row.cells) ?? []
+    expect(cells).toHaveLength(20)
+    expect(cells.every(({ char, name }) => char && name)).toBe(true)
+    expect(cells.find(({ unit }) => unit === 'kilowatt')?.char).toBe('瓩')
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

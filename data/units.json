@@ -33,6 +33,11 @@
       "label": "吳承洛〈度量衡標準制法定名稱簡單化之研究〉，《工業標準與度量衡》1卷7期，1935，15–45頁"
     },
     {
+      "id": "bureau1934",
+      "short": "《大數小數命名標準研究意見書》1934",
+      "label": "實業部全國度量衡局《大數小數命名標準研究意見書》，1934，71–80頁"
+    },
+    {
       "id": "dongfang",
       "short": "《東方雜誌》32卷3號，1935",
       "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
@@ -49,6 +54,11 @@
       "label": "教育部國語統一籌備委員會《國音常用字彙》附錄二，上海：商務印書館，1932，276–281頁"
     },
     {
+      "id": "notice1977",
+      "short": "〈部分計量單位名稱統一用字表〉1977",
+      "label": "中國文字改革委員會、國家標準計量局〈關於部分計量單位名稱統一用字的通知〉附表，1977年7月20日；據後出彙編重印本201–204頁（書名待查）"
+    },
+    {
       "id": "nist",
       "short": "NIST SP 811",
       "label": "NIST Special Publication 811, Appendix B",
@@ -63,7 +73,22 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 176,
+  "elsewhereCount": 147,
+  "joins": [
+    [
+      "jp-1891",
+      "jp-1899",
+      "jp-1924"
+    ],
+    [
+      "cn-1928-2",
+      "cn-1928-3"
+    ],
+    [
+      "cn-1928-4",
+      "cn-1928-ii"
+    ]
+  ],
   "proposers": [
     {
       "id": "observatory",
@@ -144,7 +169,7 @@
               "page": "45",
               "cells": [
                 { "unit": "km", "char": "粁", "readings": [ "キロメートル" ] },
-                { "unit": "hm", "char": "粨", "readings": [ "ヘクメートル" ], "readingNote": "sic" },
+                { "unit": "hm", "char": "粨", "readings": [ "ヘクメートル" ], "corrected": "ヘクトメートル" },
                 { "unit": "dam", "char": "籵", "readings": [ "デカメートル" ] },
                 { "unit": "m", "char": "米", "readings": [ "メートル" ] },
                 { "unit": "dm", "char": "粉", "readings": [ "デシメートル" ] },
@@ -168,7 +193,7 @@
               "page": "45",
               "cells": [
                 { "unit": "kg", "char": "瓩", "readings": [ "キログラム" ] },
-                { "unit": "hg", "char": "瓸", "readings": [ "ヘクトグテム" ], "readingNote": "sic" },
+                { "unit": "hg", "char": "瓸", "readings": [ "ヘクトグテム" ], "corrected": "ヘクトグラム" },
                 { "unit": "dag", "char": "瓧", "readings": [ "デカグラム" ] },
                 { "unit": "g", "char": "瓦", "readings": [ "グラム" ] },
                 { "unit": "dg", "char": "瓰", "readings": [ "デシグラム" ] },
@@ -180,9 +205,9 @@
               "quantity": "area",
               "page": "45",
               "cells": [
-                { "unit": "ha", "char": "𡩛", "readings": [ "ヘクタール" ], "readingNote": "blotted" },
+                { "unit": "ha", "char": "𡩛", "readings": [ "ヘクタール" ], "blotted": true },
                 { "unit": "a", "char": "安", "readings": [ "アール" ] },
-                { "unit": "ca", "char": "𡪸", "readings": [ "センチアートル" ], "readingNote": "sic" }
+                { "unit": "ca", "char": "𡪸", "readings": [ "センチアートル" ], "corrected": "センチアール" }
               ]
             }
           ]
@@ -426,8 +451,8 @@
         {
           "id": "cn-1928-a",
           "title": {
-            "zh": "假定（甲），「分」作十分之一",
-            "en": "Trial A, 分 as one tenth"
+            "zh": "甲、假定，「分」作十分之一（原編號甲）",
+            "en": "A. Trial, 分 as one tenth (numbered 甲)"
           },
           "mark": {
             "zh": "甲",
@@ -470,8 +495,8 @@
         {
           "id": "cn-1928-b",
           "title": {
-            "zh": "假定（乙），「分」作百分之一",
-            "en": "Trial B, 分 as one hundredth"
+            "zh": "乙、假定，「分」作百分之一（原編號乙）",
+            "en": "B. Trial, 分 as one hundredth (numbered 乙)"
           },
           "mark": {
             "zh": "乙",
@@ -517,12 +542,12 @@
         {
           "id": "cn-1928-1",
           "title": {
-            "zh": "權度名稱問題之討論（1）",
-            "en": "Discussion of unit names (1)"
+            "zh": "丙、權度名稱問題之討論（原編號1）",
+            "en": "C. Discussion of unit names (numbered 1)"
           },
           "mark": {
-            "zh": "1",
-            "en": "1"
+            "zh": "丙",
+            "en": "C"
           },
           "compare": true,
           "rows": [
@@ -582,12 +607,12 @@
         {
           "id": "cn-1928-2",
           "title": {
-            "zh": "同上（2），「分」作百分之一",
-            "en": "Discussion (2), 分 as one hundredth"
+            "zh": "丁、權度名稱問題之討論，「分」作百分之一（原編號2）",
+            "en": "D. Discussion of unit names, 分 as one hundredth (numbered 2)"
           },
           "mark": {
-            "zh": "2",
-            "en": "2"
+            "zh": "丁",
+            "en": "D"
           },
           "compare": true,
           "rows": [
@@ -647,12 +672,12 @@
         {
           "id": "cn-1928-3",
           "title": {
-            "zh": "同上（3），長度與容量同（2）",
-            "en": "Discussion (3), length and capacity as in (2)"
+            "zh": "戊、權度名稱問題之討論，長度與容量同丁（原編號3）",
+            "en": "E. Discussion of unit names, length and capacity as in D (numbered 3)"
           },
           "mark": {
-            "zh": "3",
-            "en": "3"
+            "zh": "戊",
+            "en": "E"
           },
           "compare": true,
           "rows": [
@@ -712,12 +737,12 @@
         {
           "id": "cn-1928-4",
           "title": {
-            "zh": "同上（4），用市制名",
-            "en": "Discussion (4), with market unit names"
+            "zh": "己、權度名稱問題之討論，用市制名（原編號4）",
+            "en": "F. Discussion of unit names, with market unit names (numbered 4)"
           },
           "mark": {
-            "zh": "4",
-            "en": "4"
+            "zh": "己",
+            "en": "F"
           },
           "compare": true,
           "rows": [
@@ -753,7 +778,7 @@
               "cells": [
                 { "unit": "t", "ids": "⿺克屯" },
                 { "unit": "100 kg", "ids": "⿺克石" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "ids": "⿺克錢" },
@@ -777,12 +802,12 @@
         {
           "id": "cn-1928-ii",
           "title": {
-            "zh": "第二原理，沿用市制名",
-            "en": "Second principle, market unit names"
+            "zh": "庚、第二原理，沿用市制名（原編號二）",
+            "en": "G. Second principle, market unit names (numbered 二)"
           },
           "mark": {
-            "zh": "二",
-            "en": "second principle"
+            "zh": "庚",
+            "en": "G"
           },
           "compare": true,
           "rows": [
@@ -818,7 +843,7 @@
               "cells": [
                 { "unit": "t", "ids": "⿺克屯" },
                 { "unit": "100 kg", "ids": "⿺克石" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
@@ -884,14 +909,14 @@
               "page": "21",
               "cells": [
                 { "unit": "100 kg", "char": "𠓏" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
                 { "unit": "g", "char": "兝" },
                 { "unit": "dg", "char": "兣" },
                 { "unit": "cg", "char": "兞" },
-                { "unit": "mg", "ids": "⿺克糸" }
+                { "unit": "mg", "char": "𠒭" }
               ]
             },
             {
@@ -1077,14 +1102,14 @@
               "cells": [
                 { "unit": "t", "char": "𠓎" },
                 { "unit": "100 kg", "char": "𠓏" },
-                { "unit": "10 kg", "ids": "⿺克⿱角大" },
+                { "unit": "10 kg", "char": "𠓈" },
                 { "unit": "kg", "char": "𠒙" },
                 { "unit": "hg", "ids": "⿺克兩" },
                 { "unit": "dag", "char": "𠒲" },
                 { "unit": "g", "char": "兝" },
                 { "unit": "dg", "char": "兣" },
                 { "unit": "cg", "char": "兞" },
-                { "unit": "mg", "ids": "⿺克糸" },
+                { "unit": "mg", "char": "𠒭" },
                 { "unit": "µg", "ids": "⿺克微" }
               ]
             },
@@ -1208,6 +1233,184 @@
               "page": "39",
               "cells": [
                 { "unit": "ca", "char": "𫮈", "tone": "level-or-rising" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bureau-1934",
+      "land": "cn",
+      "by": {
+        "zh": "全國度量衡局",
+        "en": "National Bureau of Weights and Measures"
+      },
+      "when": {
+        "zh": "1934",
+        "en": "1934"
+      },
+      "source": "bureau1934",
+      "parts": [
+        {
+          "id": "cn-1934",
+          "title": {
+            "zh": "縮寫譯名法",
+            "en": "Abbreviated names"
+          },
+          "mark": {
+            "zh": "縮寫",
+            "en": "abbreviated"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "74–75",
+              "cells": [
+                { "unit": "km", "char": "粴" },
+                { "unit": "hm", "char": "粌" },
+                { "unit": "dam", "char": "粀" },
+                { "unit": "m", "char": "粎" },
+                { "unit": "dm", "char": "籿" },
+                { "unit": "cm", "char": "粉" },
+                { "unit": "mm", "char": "糎" },
+                { "unit": "10⁻⁴ m", "char": "粍" },
+                { "unit": "10⁻⁵ m", "ids": "⿰米糸", "unclear": true },
+                { "unit": "10⁻⁶ m", "ids": "⿰米忽" },
+                { "unit": "10⁻⁷ m", "ids": "⿰米𢼸" },
+                { "unit": "10⁻⁸ m", "char": "䊱" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "75–76",
+              "cells": [
+                { "unit": "kl", "char": "𥪕" },
+                { "unit": "hl", "char": "䇉" },
+                { "unit": "dal", "char": "䇆" },
+                { "unit": "l", "char": "竔" },
+                { "unit": "dl", "char": "𥩻" },
+                { "unit": "cl", "char": "𥩘" },
+                { "unit": "ml", "char": "𥪳" },
+                { "unit": "10⁻⁴ l", "char": "竓" },
+                { "unit": "10⁻⁵ l", "ids": "⿰立糸", "unclear": true },
+                { "unit": "10⁻⁶ l", "ids": "⿰立勿" },
+                { "unit": "10⁻⁷ l", "ids": "⿰立𢼸" },
+                { "unit": "10⁻⁸ l", "ids": "⿰立韱" },
+                { "unit": "10⁻⁹ l", "char": "竗" },
+                { "unit": "10⁻¹⁰ l", "ids": "⿰立鹿" },
+                { "unit": "10⁻¹¹ l", "char": "竢" },
+                { "unit": "10⁻¹² l", "ids": "⿰立眇" },
+                { "unit": "10⁻¹³ l", "ids": "⿰立莫" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "77–78",
+              "cells": [
+                { "unit": "t", "char": "𠓎" },
+                { "unit": "100 kg", "char": "𠓏" },
+                { "unit": "10 kg", "char": "𠓈" },
+                { "unit": "kg", "char": "𠒙" },
+                { "unit": "hg", "ids": "⿺克兩" },
+                { "unit": "dag", "char": "𠒲" },
+                { "unit": "g", "char": "兝" },
+                { "unit": "dg", "char": "兣" },
+                { "unit": "cg", "char": "兞" },
+                { "unit": "mg", "char": "𠒭" },
+                { "unit": "10⁻⁴ g", "ids": "⿺克勿" },
+                { "unit": "10⁻⁵ g", "ids": "⿺克𡵂" },
+                { "unit": "10⁻⁶ g", "ids": "⿺克⿱从韭" },
+                { "unit": "10⁻⁷ g", "ids": "⿺克少" },
+                { "unit": "10⁻⁸ g", "ids": "⿺克鹿" },
+                { "unit": "10⁻⁹ g", "ids": "⿺克矣" },
+                { "unit": "10⁻¹⁰ g", "ids": "⿺克眇" },
+                { "unit": "10⁻¹¹ g", "ids": "⿺克莫" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "78–79",
+              "cells": [
+                { "unit": "ha", "char": "𩓩" },
+                { "unit": "a", "char": "𤲾" },
+                { "unit": "ca", "char": "𬪿" },
+                { "unit": "10⁻⁴ a", "ids": "⿰亞糸", "unclear": true },
+                { "unit": "10⁻⁶ a", "ids": "⿰亞𢼸" },
+                { "unit": "10⁻⁸ a", "ids": "⿰亞少" },
+                { "unit": "10⁻¹⁰ a", "ids": "⿰亞矣" },
+                { "unit": "10⁻¹² a", "ids": "⿰亞莫" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1934-system",
+          "title": {
+            "zh": "系統譯名法",
+            "en": "Systematic names"
+          },
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "74",
+              "cells": [
+                { "unit": "m", "ids": "⿰公尺" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "76",
+              "cells": [
+                { "unit": "l", "ids": "⿰公升" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "77–78",
+              "cells": [
+                { "unit": "t", "ids": "⿰公敦" },
+                { "unit": "100 kg", "ids": "⿰公詹" },
+                { "unit": "g", "ids": "⿰公分" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "79",
+              "cells": [
+                { "unit": "a", "ids": "⿰公亩" }
+              ]
+            },
+            {
+              "quantity": "mechanics",
+              "page": "71–72",
+              "cells": [
+                { "unit": "sthène", "ids": "⿰公史", "meaning": { "zh": "力", "en": "force" } },
+                { "unit": "dyne", "ids": "⿰公台", "meaning": { "zh": "力", "en": "force" } },
+                { "unit": "joule", "ids": "⿰公焦", "meaning": { "zh": "工作", "en": "work" } },
+                { "unit": "erg", "ids": "⿰公兒", "meaning": { "zh": "工作", "en": "work" } },
+                { "unit": "watt", "ids": "⿰公瓦", "meaning": { "zh": "能率", "en": "power" } },
+                { "unit": "pièze", "ids": "⿰公皮", "meaning": { "zh": "壓力", "en": "pressure" } }
+              ]
+            },
+            {
+              "quantity": "electricity",
+              "page": "72–73",
+              "cells": [
+                { "unit": "ohm", "ids": "⿰公區", "meaning": { "zh": "電阻", "en": "resistance" } },
+                { "unit": "ampere", "ids": "⿰公安", "meaning": { "zh": "電流", "en": "current" } },
+                { "unit": "volt", "ids": "⿰公伏", "meaning": { "zh": "電壓", "en": "voltage" } },
+                { "unit": "coulomb", "ids": "⿰公庫", "meaning": { "zh": "電量", "en": "charge" } },
+                { "unit": "farad", "ids": "⿰公去", "meaning": { "zh": "電容", "en": "capacitance" } },
+                { "unit": "henry", "ids": "⿰公亨", "meaning": { "zh": "電感", "en": "inductance" } }
+              ]
+            },
+            {
+              "quantity": "various",
+              "page": "73",
+              "cells": [
+                { "unit": "calorie", "ids": "⿰火卡", "meaning": { "zh": "熱量", "en": "heat" } }
               ]
             }
           ]
@@ -1377,6 +1580,85 @@
               "page": "386",
               "cells": [
                 { "unit": "10⁵", "char": "丰", "variant": "⿱十万" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reform",
+      "land": "cn",
+      "by": {
+        "zh": "中國文字改革委員會、國家標準計量局",
+        "en": "Committee for Reforming the Chinese Written Language and State Bureau of Standards and Metrology"
+      },
+      "when": {
+        "zh": "1977",
+        "en": "1977"
+      },
+      "source": "notice1977",
+      "parts": [
+        {
+          "id": "cn-1977",
+          "nameLang": "zh-Hans",
+          "title": {
+            "zh": "淘汰的譯名用字，下註選定的譯名",
+            "en": "Retired characters, with the adopted names"
+          },
+          "variantNote": {
+            "zh": "小字為同條並列的另一淘汰字",
+            "en": "Small sign: the other retired character of the entry"
+          },
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "203",
+              "cells": [
+                { "unit": "nautical mile", "char": "浬", "name": "海里" },
+                { "unit": "mile", "char": "哩", "name": "英里" },
+                { "unit": "fathom", "char": "㖊", "variant": "浔", "name": "英寻" },
+                { "unit": "foot", "char": "呎", "name": "英尺" },
+                { "unit": "inch", "char": "吋", "name": "英寸" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "203",
+              "cells": [
+                { "unit": "acre", "char": "𠺖", "variant": "𭈈", "name": "英亩" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "203",
+              "cells": [
+                { "unit": "l", "char": "竔", "name": "升" },
+                { "unit": "bushel", "char": "嘝", "name": "蒲式耳" },
+                { "unit": "gallon", "char": "呏", "variant": "嗧", "name": "加仑" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "203",
+              "cells": [
+                { "unit": "hundredweight", "char": "𠵆", "name": "英担", "values": [ "112 lb" ] },
+                { "unit": "stone", "char": "𠰴", "name": "英石", "values": [ "14 lb" ] },
+                { "unit": "ounce", "char": "唡", "name": "盎司" },
+                { "unit": "grain", "char": "喱", "name": "格令" }
+              ]
+            },
+            {
+              "quantity": "various",
+              "page": "204",
+              "cells": [
+                { "unit": "kilowatt", "char": "瓩", "name": "千瓦", "meaning": { "zh": "功率", "en": "power" } },
+                { "unit": "torr", "char": "乇", "name": "托", "meaning": { "zh": "壓力", "en": "pressure" } },
+                { "unit": "phon", "char": "㕫", "name": "方", "meaning": { "zh": "響度級", "en": "loudness level" } },
+                { "unit": "sone", "char": "𠳼", "name": "宋", "meaning": { "zh": "響度", "en": "loudness" } },
+                { "unit": "mel", "char": "𠸍", "name": "美", "meaning": { "zh": "音調", "en": "pitch" } },
+                { "unit": "denier", "char": "𥿝", "name": "旦", "meaning": { "zh": "纖度", "en": "fineness" } },
+                { "unit": "tex", "char": "𲸰", "name": "特", "meaning": { "zh": "纖度", "en": "fineness" } }
               ]
             }
           ]

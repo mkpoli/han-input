@@ -7,7 +7,7 @@
 A slice of build_fonts.py weighs about a megabyte, and a page with a few dozen scattered characters needs most
 slices. The faces here claim the same families with exact ranges, and app/app.css imports them after app/fonts.css,
 so the browser takes them first; a character added since comes from its slice. Each character is in one file only.
-Writes app/public/fonts/page-*.woff2 and app/page-fonts.css. Needs cache/jigmo (see build_fonts.py). Run
+Writes app/fonts/page-*.woff2 and app/page-fonts.css. Needs cache/jigmo (see build_fonts.py). Run
 bun scripts/survey_page_characters.mjs, then uv run scripts/build_page_fonts.py; tests/page-fonts.test.js says when the data has outgrown the fonts.
 """
 import gzip
@@ -18,7 +18,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "app/public/fonts"
+OUT = ROOT / "app/fonts"
 SITE = "https://han.mkpo.li"
 
 
@@ -58,7 +58,7 @@ def shown(group: str) -> str:
 
 # A character of several groups goes to the first, so the small groups come first.
 GROUPS = {
-    "common": local("taboo.json") + local("music.json") + local("units.json") + text(live("/data/ids-components.json")),
+    "common": local("taboo.json") + local("music.json") + local("units.json") + local("peoples.json") + text(live("/data/ids-components.json")),
     "radicals": local("radical-forms.json"),
     "dialects": text(live("/charsets/dialect_rows.json")),
     "sounds": rhyme_heads() + text(live("/data/phonetic-candidates.json")) + phonetic_parts(),
@@ -111,5 +111,5 @@ for group, body in GROUPS.items():
         font.flavor = "woff2"
         font.save(OUT / name)
         print(name, len(chosen), "characters", (OUT / name).stat().st_size, "bytes")
-        lines.append(f"@font-face {{ font-family: '{family}'; src: url('/fonts/{name}') format('woff2'); font-display: swap; unicode-range: {unicode_range(chosen)}; }}")
+        lines.append(f"@font-face {{ font-family: '{family}'; src: url('./fonts/{name}') format('woff2'); font-display: swap; unicode-range: {unicode_range(chosen)}; }}")
 (ROOT / "app/page-fonts.css").write_text("\n".join(lines) + "\n", encoding="utf-8")

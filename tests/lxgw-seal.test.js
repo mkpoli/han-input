@@ -45,12 +45,12 @@ describe('LXGW Seal coverage', () => {
 
   test('declares the exact unicode-range, valid WOFF2 file, and OFL licence', () => {
     const css = readFileSync(join(ROOT, 'app/fonts.css'), 'utf8')
-    const face = css.match(/@font-face\s*\{\s*font-family:\s*'LXGW Seal';\s*src:\s*url\('\/fonts\/lxgw-seal\.woff2'\)\s*format\('woff2'\);[^}]*unicode-range:\s*([^;]+);/)
+    const face = css.match(/@font-face\s*\{\s*font-family:\s*'LXGW Seal';\s*src:\s*url\('\.\/fonts\/lxgw-seal\.woff2'\)\s*format\('woff2'\);[^}]*unicode-range:\s*([^;]+);/)
     expect(face).not.toBeNull()
     const cssChars = expandUnicodeRange(face?.[1] ?? '').map(cp => String.fromCodePoint(cp))
     expect(cssChars).toEqual(LXGW_SEAL_CHARS)
 
-    const bytes = readFileSync(join(ROOT, 'app/public/fonts/lxgw-seal.woff2'))
+    const bytes = readFileSync(join(ROOT, 'app/fonts/lxgw-seal.woff2'))
     expect(bytes.subarray(0, 4).toString('ascii')).toBe('wOF2')
     expect(bytes.length).toBeGreaterThan(10000)
 
