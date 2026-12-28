@@ -85,7 +85,7 @@ export function isArithmetic(text, notation) {
   if (!hasSign && !(allowed.includes('vietnamese') && text.search(SHORT_MARK) >= 0)) return false
   return chars.every(char => {
     const plain = WIDE.get(char) ?? char
-    return signs.has(plain) || /\s/u.test(char) || COMPONENT.test(char) || (allowed.includes('general') && '?[]()'.includes(char)) || (allowed.includes('korean') && (MARKER.has(char) || '(){}[]'.includes(char))) || (allowed.includes('vietnamese') && '(){}（）｛｝'.includes(char))
+    return signs.has(plain) || /\s/u.test(char) || COMPONENT.test(char) || (allowed.includes('general') && '?[]()（）'.includes(char)) || (allowed.includes('korean') && (MARKER.has(char) || '(){}[]（）｛｝［］'.includes(char))) || (allowed.includes('vietnamese') && '(){}（）｛｝'.includes(char))
   })
 }
 
@@ -259,6 +259,7 @@ function toIds(node, notation) {
 function toParts(node) {
   if ('char' in node) return node.unknown ? [] : [node.char]
   if (node.op === 'minus') return toParts(node.left)
+  if (node.op === 'greater') return [...toParts(node.right), ...toParts(node.left)]
   if (node.op === 'short') return [...shortened(node) ?? ''].filter(char => COMPONENT.test(char))
   if (node.op === 'backslash' && opensAround(node)) return ['彳', ...toParts(node.right), '亍']
   if (node.op === 'replace') return [...toParts(node.left), ...toParts(node.added)]

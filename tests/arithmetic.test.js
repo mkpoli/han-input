@@ -61,6 +61,8 @@ describe('arithmetic composition', () => {
     expect(convertArithmetic('木林', 'vietnamese').problems[0]?.code).toBe('trailing')
     expect(convertArithmetic('米＋钱ＶＴ', 'vietnamese').ids).toBe('⿰米戋')
     expect(isArithmetic('＊｛亻＋光｝', 'vietnamese')).toBe(true)
+    expect(convertArithmetic('日>勹', 'vietnamese')).toMatchObject({ ids: '⿹勹日', parts: ['勹', '日'] })
+    for (const [text, notation] of /** @type {const} */ ([['（日/月）', 'korean'], ['［日+月］', 'korean'], ['（日*月）', 'general']])) expect(isArithmetic(text, notation)).toBe(true)
   })
 
   test('keeps the result parts and the deleted part apart', () => {
