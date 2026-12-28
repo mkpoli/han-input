@@ -1415,7 +1415,6 @@
   "music.scale.note": "西洋音名",
   "music.tunings": "南管管位",
   "music.key": "音調",
-  "music.tuningPitches": "；音高據",
   "music.pitchDots": "字上、字下的點表示在該譜中高、低的八度。",
   "music.pitchUnplaced": "另有{n}個譜字的來源沒有給出音高，見列表。",
   "music.empty": "無符合條件的譜字。",

@@ -1415,7 +1415,6 @@
   "music.scale.note": "Note names",
   "music.tunings": "Tunings of nanguan (管位)",
   "music.key": "Key",
-  "music.tuningPitches": "; pitches after ",
   "music.pitchDots": "Dots above or below a sign mark a higher or lower octave within its own notation.",
   "music.pitchUnplaced": "{n} signs whose source gives no pitch are in the list.",
   "music.empty": "No notation signs match the current filter.",

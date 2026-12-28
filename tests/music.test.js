@@ -140,7 +140,7 @@ describe('music notation dataset', () => {
       const place = placePitch(pitch)?.places[0]
       return place ? place.octave * 12 + place.step : NaN
     })
-    expect(steps).toEqual([...steps].sort((a, b) => a - b))
+    expect(steps.every((step, i) => Number.isFinite(step) && (i === 0 || step > steps[i - 1]))).toBe(true)
     const known = new Set(dataset.sources.map(s => s.id))
     expect(known.has(table.sourceId) && known.has(table.pitchSourceId)).toBe(true)
     // 工 and 一 stand still in every tuning; 六, 思 and 乂 with their octaves move.

@@ -14,13 +14,14 @@
 </script>
 
 {#snippet cite(/** @type {import('../../src/music.js').MusicSource | undefined} */ src)}
-  {#if src}<a href={src.url} title={src.label} target="_blank" rel="noopener noreferrer">{src.shortLabel}</a>{/if}
+  {#if src}<a lang="zh-Hant" href={src.url} title={src.label} target="_blank" rel="noopener noreferrer">{src.shortLabel}</a>{/if}
 {/snippet}
 
 <section>
   <h2 id="tunings">{t('music.tunings')}</h2>
-  <div class="wrap">
-    <table aria-labelledby="tunings">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="wrap" tabindex="0" role="region" aria-labelledby="tunings">
+    <table>
       <thead>
         <tr>
           <th scope="col">{t('music.pitchName')}</th>
@@ -43,6 +44,7 @@
                     class:selected={route.c === entry.char}
                     lang="zh-Hant"
                     title={entry.reading}
+                    aria-label={`${entry.char} ${entry.reading} ${pitch}`}
                     onclick={() => { if (entry.char) open(entry.char) }}
                   >{entry.char}</button>
                 {:else if entry?.ids}
@@ -51,8 +53,9 @@
                     href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    lang="zh-Hant"
                     title={entry.reading}
-                    aria-label={entry.reading}
+                    aria-label={`${entry.reading} ${pitch}`}
                   ><span class="drawn"><RccGlyph ids={entry.ids} path={drawings && (drawings[entry.ids] ?? '')} size="sm" /></span></a>
                 {/if}
               </td>
@@ -62,7 +65,10 @@
       </tbody>
     </table>
   </div>
-  <p class="note">{@render cite(source)}{t('music.tuningPitches')}{@render cite(pitchSource)}</p>
+  <dl class="note">
+    <div><dt>{t('music.col.source')}</dt><dd>{@render cite(source)}</dd></div>
+    <div><dt>{t('music.pitchName')}</dt><dd>{@render cite(pitchSource)}</dd></div>
+  </dl>
 </section>
 
 <style>
@@ -78,13 +84,16 @@
     font-weight: 600;
   }
   .wrap {
-    overflow: hidden;
+    overflow-x: auto;
     border: 1px solid var(--ui-color-border);
     border-radius: var(--ui-radius-md);
     background: var(--ui-color-surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-color-border) transparent;
   }
   table {
     width: 100%;
+    min-width: 16.5rem;
     table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
@@ -158,9 +167,19 @@
     block-size: 1.7rem;
   }
   .note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
     margin: 0;
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
+  }
+  .note div {
+    display: flex;
+    gap: 6px;
+  }
+  .note dd {
+    margin: 0;
   }
   .note a {
     color: var(--ui-color-accent);
