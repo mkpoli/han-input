@@ -105,7 +105,7 @@
   .shape{white-space:nowrap}
   .drawings{display:inline-grid;vertical-align:middle;grid-template-columns:repeat(2,max-content);inline-size:max-content}
   .drawn{display:block;inline-size:30px;block-size:30px;margin:3px}
-  .tag{display:inline-block;max-inline-size:7em;padding-inline:3px;vertical-align:middle;white-space:normal;text-wrap:balance;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
+  .tag{display:inline-block;word-break:keep-all;max-inline-size:7em;padding-inline:3px;vertical-align:middle;white-space:normal;text-wrap:balance;color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .examples{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--ui-space-md)}
   .pair{display:inline-flex;align-items:center;white-space:nowrap}
   .arrow{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
