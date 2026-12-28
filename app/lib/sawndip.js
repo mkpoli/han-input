@@ -95,7 +95,8 @@ function match(row, term, holders, simple) {
  * @returns {{ row: SawndipEntry, by: SawndipMatch | '' }[]} */
 export function findSawndip(rows, text, parts = new Map(), simple = value => value) {
   const terms = sawndipTerms(text)
-  if (!terms.length) return rows.map(row => ({ row, by: '' }))
+  // Words with readings by place come first while nothing is asked for.
+  if (!terms.length) return [...rows.filter(row => row.senses), ...rows.filter(row => !row.senses)].map(row => ({ row, by: '' }))
   return rows.flatMap(row => {
     const found = terms.map(term => match(row, term, parts.get(term) ?? new Set(), simple))
     if (found.some(item => !item)) return []

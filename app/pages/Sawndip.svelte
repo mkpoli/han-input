@@ -7,7 +7,7 @@
   import { follow, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
-  import SawndipPlaces from '../ui/SawndipPlaces.svelte'
+  import SawndipTable from '../ui/SawndipTable.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { findSawndip, isDescription, loadSawndip, sawndipTerms } from '../lib/sawndip.js'
 
@@ -95,7 +95,7 @@
   {/if}
 {/snippet}
 
-{#snippet character(/** @type {SawndipForm} */ item, /** @type {SawndipEntry} */ row, /** @type {{ lang: string, list: string[], rest: string[] }} */ meanings)}
+{#snippet written(/** @type {SawndipForm} */ item, /** @type {SawndipEntry} */ row, /** @type {{ lang: string, list: string[], rest: string[] }} */ meanings)}
   {@const note = noteOf(item.note, meanings, row)}
   <span class="form">
     {@render glyph(item, row)}
@@ -134,37 +134,19 @@
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
   {:else}
-    <!-- The phone layout sets display on the rows, which can take their table roles away. -->
-    <!-- svelte-ignore a11y_no_redundant_roles -->
-    <table role="table" aria-label={t('sawndip.title')}>
-      <thead role="rowgroup"><tr role="row">
-        <th scope="col" role="columnheader">{t('etymons.word')}</th>
-        <th scope="col" role="columnheader">{t('sawndip.meaning')}</th>
-        <th scope="col" role="columnheader">{t('etymons.characters')}</th>
-      </tr></thead>
-      <tbody role="rowgroup">
-        {#each shown as { row } (row.word)}
-          {@const meanings = meaningsOf(row)}
-          {@const ipa = ipaOf(row.word)}
-          <tr role="row">
-            <th scope="row" role="rowheader"><span class="word" lang="za">{row.word}</span>{#if ipa}<span class="ui-hint ipa" lang="za-fonipa">{ipa}</span>{/if}</th>
-            <td class="meaning" role="cell">
-              {#if meanings.list.length + meanings.rest.length > 1}<ol>{#each meanings.list as text (text)}<li lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{text}</li>{/each}{#each meanings.rest as text (text)}<li lang="en" class="other">{text}</li>{/each}</ol>
-              {:else if meanings.list.length}<span lang={meanings.lang} class:other={chinese && meanings.lang === 'en'}>{meanings.list[0]}</span>
-              {:else}<span class="ui-hint">{t('sawndip.noMeaning')}</span>{/if}
-            </td>
-            <td class="chars" role="cell"><div>{#each unplaced(row) as item (item.form)}{@render character(item, row, meanings)}{/each}</div></td>
-          </tr>
-          {#if row.senses}
-            <tr role="row" class="places"><td role="cell" colspan="3">
-              <SawndipPlaces senses={row.senses} forms={row.forms}>
-                {#snippet character(item)}{@render glyph(item, row)}{/snippet}
-              </SawndipPlaces>
-            </td></tr>
-          {/if}
-        {/each}
-      </tbody>
-    </table>
+    <SawndipTable rows={shown.map(({ row }) => row)} {ipaOf} {unplaced}>
+      {#snippet character(item, row)}{@render glyph(item, row)}{/snippet}
+      {#snippet meaning(row)}
+        {@const { lang, list: first, rest } = meaningsOf(row)}
+        {#if first.length + rest.length > 1}<ol>{#each first as text (text)}<li {lang} class:other={chinese && lang === 'en'}>{text}</li>{/each}{#each rest as text (text)}<li lang="en" class="other">{text}</li>{/each}</ol>
+        {:else if first.length}<span class="one" {lang} class:other={chinese && lang === 'en'}>{first[0]}</span>
+        {:else}<span class="ui-hint one">{t('sawndip.noMeaning')}</span>{/if}
+      {/snippet}
+      {#snippet rest(row)}
+        {@const meanings = meaningsOf(row)}
+        <div class="forms">{#each unplaced(row) as item (item.form)}{@render written(item, row, meanings)}{/each}</div>
+      {/snippet}
+    </SawndipTable>
     {#if list.length > limit}<button class="ui-button more" type="button" onclick={() => { limit += PAGE }}>{t('etymons.more', { count: Math.min(PAGE, list.length - limit) })}</button>{/if}
   {/if}
   <p class="ui-hint credits">
@@ -184,34 +166,14 @@
 <style>
   .controls{display:grid;gap:var(--ui-space-sm);margin-block-end:var(--ui-space-lg)}
   input[type=search]{inline-size:100%;min-inline-size:0}
-  table{border-collapse:collapse;inline-size:100%;table-layout:fixed}
-  th,td{text-align:start;vertical-align:top;padding:var(--ui-space-sm) var(--ui-space-md) var(--ui-space-sm) 0;overflow-wrap:anywhere}
-  thead th{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
-  thead th:first-child{inline-size:18%}
-  thead th:nth-child(2){inline-size:30%}
-  tbody tr{border-block-start:1px solid var(--ui-color-border)}
-  tbody th{font-weight:inherit}
-  .word{font-size:var(--ui-text-lg)}
-  .ipa{display:block}
-  ol{margin:0;padding-inline-start:1.4em}
-  .meaning{line-height:1.5}
+  ol{margin:0;padding-inline-start:1.4em;line-height:1.5}
   .other{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
-  .chars>div{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-sm)}
+  .forms{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) 0}
   .form{display:inline-grid;justify-items:center;align-content:start;max-inline-size:5rem}
   .glyph{position:relative;display:grid;place-items:center;min-inline-size:2.5rem;min-block-size:2.75rem;font:1.75rem/1 var(--ui-font-script);color:var(--ui-color-ink);text-decoration:none;border-radius:var(--ui-radius-sm)}
   .glyph:hover,.glyph[aria-current=true]{background:var(--ui-color-accent-soft)}
   .drawn{display:block;inline-size:2.1rem;block-size:2.1rem}
   .note{font-size:var(--ui-text-xs);line-height:1.3;text-align:center;color:var(--ui-color-ink-soft)}
-  .places td{padding-block:0 var(--ui-space-lg);border:0}
-  tbody tr.places{border:0}
   .more{margin-block-start:var(--ui-space-md)}
   .credits{margin-block-start:var(--ui-space-xl)}
-  @media(max-width:640px){
-    table,tbody{display:block}
-    thead{position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}
-    tbody tr{display:grid;gap:var(--ui-space-xs);padding-block:var(--ui-space-sm)}
-    tbody :is(th,td){padding:0}
-    .ipa{display:inline;margin-inline-start:var(--ui-space-sm)}
-    td:not(:has(*)){display:none}
-  }
 </style>

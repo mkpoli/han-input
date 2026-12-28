@@ -176,7 +176,7 @@ Definition lines that only point to another word, or define a compound, are left
 
 **Characters without a code** are given in Wiktionary by their parts and drawn from them. The IPA is derived from the spelling and stands for the standard pronunciation, see below.
 
-**Readings by place** stand under 22 words, one line for each initial (requested by NGWU YOH, Glyph Atlas chat, `#zh`, 2026-12-28; [#622](https://github.com/mkpoli/han-input/issues/622)). [`scripts/import_sawndip_places.mjs`](../scripts/import_sawndip_places.mjs) builds [`data/sawndip-places.json`](../data/sawndip-places.json).
+The dictionary is one table of six columns: word, initial, readings, phonetic, where it fits, characters (form set by NGWU YOH, Glyph Atlas chat, `#zh`, 2026-12-28 18:02 and 22:20). **Readings by place** are given for 22 words, one line for each initial ([#622](https://github.com/mkpoli/han-input/issues/622)); these words come first when nothing is searched for. The other words have the standard reading, derived from the spelling, and empty cells for initial, phonetic and place. [`scripts/import_sawndip_places.mjs`](../scripts/import_sawndip_places.mjs) builds [`data/sawndip-places.json`](../data/sawndip-places.json).
 
 | Source | Read | Terms | Used for |
 | --- | --- | --- | --- |
@@ -185,7 +185,7 @@ Definition lines that only point to another word, or define a compound, are left
 | [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D), from Libo 《布依方塊古文字》 | romanization table | no blanket licence located | Bouyei characters |
 | [Từ điển chữ Nôm Tày](https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en), Hoàng Triều Ân (ed.), 2003 | single entries, linked | © Vietnamese Nôm Preservation Foundation; non-commercial use with attribution and a link | Tày characters |
 
-**The place of a Zhuang character is inferred.** No source at hand names it. The choice in [`scripts/sources/sawndip-places.mjs`](../scripts/sources/sawndip-places.mjs) compares the initial, vowel, final and tone of the phonetic with the readings of each place, and names the part that differs. Tone is not counted for a phonetic in m-, n- or l-. Characters not judged stay in the main entry.
+**The place of a Zhuang character is inferred.** No source at hand names it. The choice in [`scripts/sources/sawndip-places.mjs`](../scripts/sources/sawndip-places.mjs) compares the initial, vowel, final and tone of the phonetic with the readings of each place, and names the part that differs. Tone is not counted for a phonetic in m-, n- or l-. Characters not judged stand on the last line of the word.
 
 **Vernaculars.** Each place carries its vernacular (土語) and its branch, northern or southern, after 《壯語方言研究》 as reported by [English](https://en.wikipedia.org/wiki/Zhuang_languages) and [Chinese](https://zh.wikipedia.org/wiki/壮语) Wikipedia (read 2026-12-28); the book itself was not at hand. The two differ on 崇左: 邕南 in the English article, 左江 in the Chinese one. The page follows the first, which fits the numbering of the survey points, and says so on hover. Bouyei stands with the northern branch and Tày with the southern one, as NGWU YOH asked (same chat and day).
 
