@@ -90,9 +90,9 @@
     tabRefs[target]?.focus()
   }
 
-  /** @param {string} system */
-  function systemLang(system) {
-    if (system === 'hogaku') return 'ja'
+  /** @param {import('../../src/music.js').MusicEntry} entry */
+  function signLang({ system, subsystem }) {
+    if (system === 'hogaku' || subsystem === 'sho') return 'ja'
     if (system === 'lulu') return 'ko-Hani'
     return 'zh-Hant'
   }
@@ -196,7 +196,7 @@
     class="panel-wrap"
   >
     {#if view === 'pitch'}
-      <PitchTables entries={filtered} {drawings} langOf={systemLang} />
+      <PitchTables entries={filtered} {drawings} langOf={signLang} />
     {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div
@@ -219,7 +219,7 @@
         <tbody>
           {#each filtered as entry (entry.id)}
             {@const role = useZhRole ? entry.roleZh : entry.roleEn}
-            {@const lang = systemLang(entry.system)}
+            {@const lang = signLang(entry)}
             <tr
               class:selected={!!entry.char && route.c === entry.char}
               class:clickable={!!entry.char}
