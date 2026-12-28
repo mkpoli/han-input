@@ -676,8 +676,8 @@ describe('taboo-character reference dataset and helpers', () => {
       顒: '禺容', 琰: '炎琬', 奕: '亦', 淳: '純澂', 湉: '恬', 儀: '怡宜輿禮典威',
     }
     for (const [char, forms] of Object.entries(table)) {
-      const entry = DATA.entries.find(e => e.char === char && e.sourceId === 'huang-2024' && e.kind === 'substitution')
-      expect(allTabooForms(entry).join('')).toBe(forms)
+      const entries = DATA.entries.filter(e => e.char === char && e.dynasty === 'qing' && e.kind === 'substitution' && e.citation.includes('黃一農《清代避諱研究'))
+      expect(entries.flatMap(e => allTabooForms(e)).sort()).toEqual([...forms].sort())
       expect(entry.citation).toContain('圖表12.1')
     }
   })
