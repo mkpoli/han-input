@@ -15,7 +15,11 @@ export function loadPage(name) {
   if (running) return running
   const load = PAGE_FILES[name]
   if (!load) return Promise.resolve()
-  const next = load().then(file => { have = { ...have, [name]: file.default } }, () => { have = { ...have, [name]: null } })
+  const page = /** @type {{ hanInputShown?: boolean, hanInputGap?: () => boolean }} */ (globalThis)
+  const next = load().then(file => { have = { ...have, [name]: file.default }; page.hanInputShown = true }, () => {
+    // While the first page is missing, the visit may have met a deploy: the page loads again soon (`deploy-gap.js`).
+    if (!page.hanInputGap?.()) have = { ...have, [name]: null }
+  })
     .finally(() => pending.delete(name))
   pending.set(name, next)
   return next

@@ -239,7 +239,7 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(referenceIds).toHaveLength(115)
   for (const id of referenceIds) expect(catalogue.some(row => row.id === id)).toBe(true)
   for (const input of sources.inputs) expect(input.sha256).toMatch(/^[a-f0-9]{64}$/)
-  expect(catalogue.length).toBe(349)
+  expect(catalogue.length).toBe(366)
   expect(catalogue.filter(row => row.group === 'Dictionary editions')).toHaveLength(53)
   expect(catalogue.find(row => row.id === 'block_seal')?.chars).toBe(11328)
   for (const id of ['irgn', 'l2', 'g_fzk', '1k8myqp9o8zxkvdpbqdhrfs6yfx5bk2t']) expect(catalogue.some(row => row.id === id)).toBe(false)
@@ -270,7 +270,7 @@ test('snapshot covers every source catalogue and counts match unique scalars', (
   expect(idsFile.records).toHaveLength(gzhs.records.count)
   expect(idsFile.records[0].kind).toBe('ids')
   const ziSets = catalogue.filter(row => row.source.name === '字統網')
-  expect(ziSets).toHaveLength(107)
+  expect(ziSets).toHaveLength(105)
   const ziPages = {
     g0: 'https://zi.tools/?secondary=character_set&set=G0',
     swjz: 'https://zi.tools/?secondary=character_set&set=zhuan',

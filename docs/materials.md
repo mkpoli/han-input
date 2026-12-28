@@ -200,6 +200,37 @@ Definition lines that only point to another word, or define a compound, are left
 
 **Characters without a code** are given in Wiktionary by their parts and drawn from them. The IPA is derived from the spelling and stands for the standard pronunciation, see below.
 
+The dictionary is one table of six columns: word, initial, readings, phonetic, where it fits, characters (form set by NGWU YOH, Glyph Atlas chat, `#zh`, 2026-12-28 18:02 and 22:20). **Readings by place** are given for 22 words, one line for each initial ([#622](https://github.com/mkpoli/han-input/issues/622)); these words come first when nothing is searched for. The other words have the standard reading, derived from the spelling, and empty cells for initial, phonetic and place. [`scripts/import_sawndip_places.mjs`](../scripts/import_sawndip_places.mjs) builds [`data/sawndip-places.json`](../data/sawndip-places.json).
+
+| Source | Read | Terms | Used for |
+| --- | --- | --- | --- |
+| [Austronesian Basic Vocabulary Database](https://abvd.eva.mpg.de/austronesian/), [CLDF edition](https://github.com/lexibank/abvd), from 張均如 et al., 《壯語方言研究》, 1999 | nineteen Zhuang places, Bouyei of Wangmo and Tày of Cao Bằng | CC BY 4.0 | readings by place |
+| [漢字音典 (MCPDict)](https://github.com/osfans/MCPDict) 20261104 | Pinghua, Mandarin and Zhuang varieties of Guangxi, and Sino-Vietnamese | repository MIT; no separate terms checked for each variety | Chinese readings of the phonetic |
+| [字統網, G布依](https://zi.tools/?secondary=character_set&set=G%E5%B8%83%E4%BE%9D), from Libo 《布依方塊古文字》 | romanization table | no blanket licence located | Bouyei characters |
+| [Từ điển chữ Nôm Tày](https://nomfoundation.org/nom-tools/Tu-Dien-Chu-Nom-Tay?uiLang=en), Hoàng Triều Ân (ed.), 2003 | single entries, linked | © Vietnamese Nôm Preservation Foundation; non-commercial use with attribution and a link | Tày characters |
+
+**The place of a Zhuang character is inferred.** No source at hand names it. The choice in [`scripts/sources/sawndip-places.mjs`](../scripts/sources/sawndip-places.mjs) compares the initial, vowel, final and tone of the phonetic with the readings of each place, and names the part that differs. Tone is not counted for a phonetic in m-, n- or l-. Characters not judged stand on the last line of the word.
+
+**Vernaculars.** Each place carries its vernacular (土語) and its branch, northern or southern, after 《壯語方言研究》 as reported by [English](https://en.wikipedia.org/wiki/Zhuang_languages) and [Chinese](https://zh.wikipedia.org/wiki/壮语) Wikipedia (read 2026-12-28); the book itself was not at hand. The two differ on 崇左: 邕南 in the English article, 左江 in the Chinese one. The page follows the first, which fits the numbering of the survey points, and says so on hover. Bouyei stands with the northern branch and Tày with the southern one, as NGWU YOH asked (same chat and day).
+
+**文馬 and 土佬** (asked by NGWU YOH, same chat, 2026-12-28 19:34). The 文馬 point is Dazhai, Heimo township (黑末大寨), and ABVD (list 847) gives its speakers as 土族. 土僚, 土老, 土族 and 濮岱 are names of one group in [Wikipedia](https://en.wikipedia.org/wiki/Dai_Zhuang_language), after Johnson 2011. Johnson's four dialects (搭頭土, 平頭土, 尖頭土, 偏頭土) have no further readings here.
+
+**Bouyei, Tày and Nùng by vernacular** (NGWU YOH, same chat, 2026-12-28 19:10). Wangmo and Libo both belong to the first Bouyei vernacular, that of southern Guizhou ([Wikipedia](https://en.wikipedia.org/wiki/Bouyei_language), after Snyder 2008). Tày has the readings of Cao Bằng, from the word list of Hoàng Văn Ma in ABVD (list 689); for "to see" and "to walk" it has other words than the dictionary, which are left out. The tone numbers of Cao Bằng are those of its list and do not match the Zhuang ones. No readings by place are at hand for the second and third Bouyei vernaculars or for the kinds of Nùng. ABVD files Gedney's Lungchow under Nùng; it is close to 龍州 here and not shown again.
+
+**Cao Lan and Giáy** (Cao Lan requested by NGWU YOH, same chat, 2026-12-28 19:19) are single readings cited with their page from Kenneth J. Gregerson and Jerold A. Edmondson, ["Some puzzles in Cao Lan"](http://sealang.net/sala/archives/pdf8/gregerson1998puzzles.pdf), The International Conference on Tai Studies, 1998, 151–163, read on the page images. The Cao Lan speaker was from Kim Phú, Yên Sơn, Tuyên Quang; the Giáy is that of Lào Cai. The paper puts Cao Lan between Northern and Central Tai; David Strecker, ["The classification of the Caolan languages"](http://sealang.net/sala/archives/pdf8/strecker1985classification.pdf), 1985, 479–492, puts it with Northern Tai. Page 154 gives pitches and pages 159–161 tone classes, both kept as printed. The paper says that Cao Lan is written with Chinese characters but gives none.
+
+**Tày of Jinlong and Hạ Lang** (papers sent by NGWU YOH, `#welcome`, 2026-12-28 19:43, issue #628) are single readings cited with their page from 李勝蘭, [〈廣西壯語金龍岱話與越南下琅岱語語音比較研究〉](https://doi.org/10.16726/j.cnki.bsxb.2022.06.018), 《百色學院學報》 35.6, 2022, 51–59, read on the page images. Jinlong is a town of 龍州, whose speakers call themselves 布傣 (p. 51). The two Hạ Lang speakers had lived in Jinlong since they married there in 2013 and 2015 (p. 51), so their speech may stand closer to it than that of Hạ Lang itself.
+
+**Weiya** (未牙), a village under 八達 in 壩美, in the north of 廣南, speaks the northern vernacular 桂邊. Its readings are single words cited with their page from 王玉周, 《壯語桂邊土語未牙話語音研究》, master's thesis, 2022, shared by NGWU YOH (歡迎 room, 2026-12-28; [han-input#628](https://github.com/mkpoli/han-input/issues/628)). The tables of the thesis give tone classes; 頭 and 野獸 come from its word list, which gives pitches. 花 *va¹* and 蚊子 *nɛŋ²* are other words than the Zhuang ones here and are left out. Its point stands at 八達.
+
+**Nùng of Lạng Sơn** (諒山) is cited with its page from 《越南岱儂語與中國壯語南部方言語音比較研究》, a master's thesis under 韋樹關 whose file names no author or year, shared by NGWU YOH (歡迎 room, 2026-12-28; [han-input#628](https://github.com/mkpoli/han-input/issues/628)). Its Nùng readings are those of 蒲春春, 《越南諒山儂語參考語法》 (2011), on the Nùng Cháo of Lạng Sơn. It gives pitches in the word lists and tone classes in the comparison tables, and writes *b*, *d* for ʔb, ʔd; both are kept as printed. 月 *bɯːn⁴⁴* may be "month" and is left out, as is *pai¹* 走, another word than the Zhuang one.
+
+**Map.** A press on a word opens its places on a map (requested by NGWU YOH, same chat, 2026-12-28 18:52). Coast, borders and rivers come from [Natural Earth](https://www.naturalearthdata.com/) 5.1.2 (public domain; `bun scripts/import_sawndip_map.mjs` writes `data/sawndip-map.json`). Points stand at county or city seats after [GeoNames](https://www.geonames.org/) (CC BY 4.0, read 2026-12-28), since the survey villages are known by name only; 邕南 stands at 邕寧, 文馬 at 文山 and 未牙 at 八達. The legend gives the characters whose phonetic goes with an initial, without the undecided and differing ones. The Tày dictionary names no place, so its point is Cao Bằng, whose readings are in ABVD.
+
+**Readings of a phonetic.** Four readings of a phonetic are shown: Pinghua, Liujia (六甲話 of Sanjiang; requested by NGWU YOH, same chat, 2026-12-28 22:49), Mandarin and Sino-Vietnamese, with the Zhuang of Guigang where its reading of the Chinese character decides (Sino-Vietnamese from 漢越辭典摘引, through 漢字音典; the last requested by NGWU YOH, same chat and day). The Liujia readings are those of 古宜 (《三江六甲话同音字汇》), else 程村 (《三江六甲话研究》), else 黃牌 (《广西三江黄牌村六甲话音系》), as 漢字音典 gives them; the books were not seen. They stand for comparison and do not enter the verdict on the place. A Chinese character read as the Zhuang word of its meaning (訓讀) says nothing about the place and has a line of its own.
+
+**Bouyei** characters are matched by spelling. The table has no meanings, so some may write another word of the same sound. **Tày** characters were chosen by the definition of their entry.
+
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
 ## Names of peoples
@@ -212,7 +243,9 @@ others are under `wanted`, with the reason when something was found.
   give 罗罗 and 罗武 as self-designations of the 彝, 倮黑 as an old name of the 拉祜, 索伦 of the 鄂溫克, 百夷 of the 傣, 木佬 of the 仫佬,
   僮 of the 壯, 莫徭 as related to the 瑤 in origin, and 傈僳 as a name of the 傈僳 in use since the Tang. 楊福泉 2013 has 麼些 and 摩梭 as the old names
   of the peoples now called 納西 and 納; 摩梭 as a present name follows NGWU YOH. 楊思機 2014 has 狪 as 侗 and 犵狫 as 仡佬,
-  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯. The profiles are
+  《人民日報海外版》 has 仲家 as 布依, the Guizhou platform 佯僙 as 毛南, and Academia Sinica 俍, 沙 and 儂 as 壯.
+  Chinese Wikipedia (revision 74614635) gives Người Mường as
+  the Vietnamese name of the 芒族, and the Chinese foreign ministry's page on Vietnam has 芒族 among the peoples. The profiles are
   popular texts and name no sources of their own. An empty `names` means unsettled: 僚 is given as an early or
   collective name for several peoples, 伶 is a self-designation of the 仫佬 and 仡伶 an old name of the 侗, and for 烏滸 no source for a single successor
   was found. Six groups have no `now`, since no source was found.
@@ -223,6 +256,10 @@ others are under `wanted`, with the reason when something was found.
   國史館, 014-011300-0078, was not seen, and some of its 66 entries are missing in the transcription.
 - The local histories and 《皇清職貢圖》 are cited after the electronic texts of Kanripo (CC BY-SA), which follow the 四庫全書
   copy; the printed leaf was not compared. 《雲南通志》 of 1736 was read on the scan.
+- Four names were read on pictures at the IRG review pages, named by NGWU YOH on 2026-12-28: 玀𲮌 in the 雍正 print of 《廣西通志》
+  (WS2021 02371), 玀𲯅 in the 乾隆 《大理府志》 (02443), 𲭻狫 in three verse passages (02348) and 𱎺 for Muong in an article of 1965
+  (WS2017 00130). That 玀𲯅 and 玀𲮌 are 羅婺 is the comment of Huang Junliang at 02443. The page of 02348 lists four books without
+  saying which picture is from which, so the pictures are cited by number.
 - 徐松石 (1939) prints the forms with 彳; which group each belongs to follows from its phonetic part.
 - Own names and readings are given only from a source. The readings are those of the table of 1940
   as transcribed, including 羅婺 and 倮儸 with ㄌㄨㄛˇ for 羅 and 儸 and the dot ˙ on the old entering tone.
@@ -250,6 +287,12 @@ Glyph Atlas #中文, 2026-12-18; [glyph-atlas#2752](https://github.com/mkpoli/gl
 Both relations are readings of the sources, not proof that the forms are one character. IWDS calls most
 of its groups unifiable, and a compatibility mapping only states that one code point stands for another;
 neither makes the glyphs identical in every font.
+
+## Radical shapes
+
+`scripts/build_radical_forms.mjs` writes `data/radical-forms.json` from two lists. CJKVI's `radical-variants.txt` names variants of the radicals; the strokes and separate characters it also files under a radical, such as 甲 under 田, are left out. Unihan’s `kSimplifiedVariant` adds the simplified label where CJKVI has none. The UCV list (IRG N2978) groups shapes of components in general, look-alikes included, so its shapes are picked one by one in the script. Shapes that are characters with a reading of their own in Unihan, such as 𡕒 (kuà) under 夂, are left out by a fixed list in the script; a few remain as examples, such as 𦘒 under 聿. Shapes of 羽, 艹 and 辶 that share a code point are drawn side by side from GlyphWiki's outlines of the UCV entries.
+
+A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` corpus that differ in the radical alone, no description in common, both characters under that radical in Unihan, and a source in `han-variants` that records them as variants. Single examples only contain the shape. Pairs stand before single examples, since they show the change itself. Up to four examples are chosen: common pairs, common single characters, then rare pairs and rare single characters, by Unihan’s `kGradeLevel`, the first level of 通用規範漢字表 and 常用漢字.
 
 ## Variation sequences
 
