@@ -626,6 +626,36 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 265–266：《左傳・哀公二十四年》「孝、惠娶於商」，杜預注：「商，宋也。」《經典釋文》：「定公名宋，是哀公之父，故釁夏爲諱而稱『商』也。」《經史避名匯考》卷二七從其說，並及《左傳》他處與《商頌》。"
     },
     {
+      "id": "zhou-xiaobai",
+      "char": "白",
+      "tabooForm": "皓",
+      "dynasty": "zhou",
+      "ruler": "齊桓公姜小白",
+      "rulerEn": "Duke Huan of Qi (Jiang Xiaobai)",
+      "avoids": "小白",
+      "omissionZh": "博戲的「五白」改稱「五皓」",
+      "omissionEn": "五白, “five whites”, a throw in the game of liubo, was called 五皓",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "wang-2011",
+      "citation": "王建《史諱辭典》（2011）p. 66：《顏氏家訓・風操》：「凡避諱者，皆須得其同訓以代換：桓公名白，博有五皓之稱。」"
+    },
+    {
+      "id": "zhou-chen-tian",
+      "char": "陳",
+      "tabooForm": "田",
+      "category": "avoidance",
+      "dynasty": "zhou",
+      "ruler": "陳完（不欲稱故國之號）",
+      "rulerEn": "Chen Wan, who would not use the name of the state he had left",
+      "omissionZh": "奔齊後姓氏「陳」改「田」",
+      "omissionEn": "After his flight to Qi the surname 陳 became 田",
+      "kind": "substitution",
+      "evidence": "secondary",
+      "sourceId": "wang-2011",
+      "citation": "王建《史諱辭典》（2011）p. 184：《史記・田敬仲完世家》：「敬仲之如齊，以陳字爲田氏。」張守節正義：「敬仲既奔齊，不欲稱本國故號，故改陳字爲田氏。」"
+    },
+    {
       "id": "qin-chu",
       "char": "楚",
       "tabooForm": "荊",

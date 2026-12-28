@@ -760,7 +760,7 @@ describe('taboo-character reference dataset and helpers', () => {
   test('opens with the names avoided in the states of Zhou', () => {
     expect(TABOO_DYNASTIES[0]).toBe('zhou')
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'zhou')
-    expect(rows.map(e => e.char + e.tabooForm)).toEqual(['徒城', '空城', '宋商'])
+    expect(rows.map(e => e.char + e.tabooForm)).toEqual(['徒城', '空城', '白皓', '宋商', '陳田'])
   })
 
   test('puts Western Xia between Liao and Jin, with 明 written 顯', () => {
