@@ -5,7 +5,7 @@
   import { open, route } from '../lib/route.svelte.js'
   import { pitchTables } from '../../src/music-pitch.js'
 
-  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], drawings: Record<string, string> | null, langOf: (system: string) => string }} */
+  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], drawings: Record<string, string> | null, langOf: (entry: import('../../src/music.js').MusicEntry) => string }} */
   let { entries, drawings, langOf } = $props()
 
   const view = $derived(pitchTables(entries))
@@ -46,7 +46,7 @@
                         {#snippet face()}
                           {#if table.scale !== 'note'}<span class="dots" aria-hidden="true">{octave > 0 ? dots(octave) : ''}</span>{/if}
                           {#if char}
-                            <span class="glyph" lang={langOf(entry.system)}>{char}</span>
+                            <span class="glyph" lang={langOf(entry)}>{char}</span>
                           {:else}
                             <span class="glyph drawn"><RccGlyph {ids} path={drawings && (drawings[ids ?? ''] ?? '')} size="sm" /></span>
                           {/if}
