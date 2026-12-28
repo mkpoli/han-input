@@ -43,7 +43,7 @@
   // Some characters' descriptions could not be read, so their correspondences are missing.
   let incomplete = $state(false)
   let retry = $state(0)
-  let page = $state(1)
+  let chosenPage = $state(1)
   let partLimit = $state(PART_LIMIT)
   let edits = $state.raw(/** @type {Edit[]} */ ([]))
   let editing = $state(false)
@@ -121,8 +121,10 @@
   const shown = $derived(filterRows(rows, filters, spellings))
   const general = $derived(filters.part ? generalPairs(edits, same, filters.part) : [])
   const pages = $derived(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)))
+  // The live records can shorten the list under the reader.
+  const page = $derived(Math.min(chosenPage, pages))
   const visible = $derived(shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE))
-  $effect(() => { void route.q; page = 1; partLimit = PART_LIMIT })
+  $effect(() => { void route.q; chosenPage = 1; partLimit = PART_LIMIT })
   // The category, region and kind filters narrow the parts on offer; the part itself does not.
   const offered = $derived(correspondences(filterRows(rows, {...filters, part: ''}, spellings), spellings, filters.part))
   const visibleParts = $derived.by(() => {
@@ -361,7 +363,7 @@
         </li>
       {/each}
     </ul>
-    {#if pages > 1}<Pager {page} {pages} onchange={next => { page = next }} />{/if}
+    {#if pages > 1}<Pager {page} {pages} onchange={next => { chosenPage = next }} />{/if}
   {/if}
 </div>
 

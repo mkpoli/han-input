@@ -137,6 +137,13 @@ export function communityHierarchyParents(part, rules = communityRules) {
   return [...state.entries()].filter(([, linked]) => linked).map(([parent]) => parent)
 }
 
+/** Characters that readers' rules link to one phonetic, as series heads.
+ * @param {string} parent */
+export function communityHierarchyChildren(parent, rules = communityRules) {
+  const target = seriesHead(parent)
+  return new Set(rules.map(rule => seriesHead(rule.part)).filter(part => communityHierarchyParents(part, rules).includes(target)))
+}
+
 /** Add the levels of 《集韻聲系》. A link is left out when an editor has set the phonetic
  * of the character, when readers unlinked the pair, or when it would close a loop.
  * @param {HierarchyGraph} edges changed in place
