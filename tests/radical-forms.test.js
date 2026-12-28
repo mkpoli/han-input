@@ -29,6 +29,8 @@ describe('radical shapes', () => {
     // 阝 stands on the right under 邑 and on the left under 阜; 月 on the left in 肚, below in 背.
     expect([places(163, '阝'), places(170, '阝')]).toEqual([['right'], ['left']])
     expect(places(130, '月')).toEqual(['left', 'bottom'])
+    // Most descriptions of these two carry regional marks.
+    expect([places(113, '𥘅'), places(129, '肀')]).toEqual([['left'], ['top']])
     // Its few characters do not agree on a place.
     expect(places(168, '长')).toEqual([])
     // Too few characters to count, but CJKVI records a place.
