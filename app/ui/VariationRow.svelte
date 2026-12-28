@@ -30,6 +30,15 @@
 
   /** The forms picked to compare, by selector; a third takes the place of the first. @type {string[]} */
   let picked = $state([])
+  $effect(() => { void onlyDifferent; picked = [] })
+  /** @type {HTMLElement | undefined} */
+  let section = $state()
+  function closePair() {
+    picked = []
+    section?.querySelector('button')?.focus()
+  }
+  /** @param {'font' | 'glyphwiki'} ground @param {number} number */
+  const hue = (ground, number) => `var(--ui-color-chart-${(number * 5 + (ground === 'font' ? 6 : 0) - 5) % 12 + 1})`
   /** @param {string} key */
   function pick(key) {
     picked = picked.includes(key) ? picked.filter(other => other !== key) : [...picked, key].slice(-2)
@@ -58,7 +67,7 @@
   </button>
 {/snippet}
 
-<section class="char" aria-labelledby={`${uid}-head`}>
+<section class="char" bind:this={section} aria-labelledby={`${uid}-head`}>
   <h2 id={`${uid}-head`}>
     <button type="button" class="base ui-script" lang="und-Hani" onclick={() => choose(char)}>{char}</button>
     <span class="ui-mono code">U+{(char.codePointAt(0) ?? 0).toString(16).toUpperCase()}</span>
@@ -77,7 +86,7 @@
         <li><i class="both"></i>{t('variation.common')}</li>
         <li class="font">{pair.a === pair.b ? t('variation.identical', { font: pair.font }) : pair.font}</li>
       </ul>
-      <button type="button" class="ui-button" data-variant="quiet" data-size="sm" onclick={() => { picked = [] }}>{t('seal.close')}</button>
+      <button type="button" class="ui-button" data-variant="quiet" data-size="sm" onclick={closePair}>{t('variation.close')}</button>
     </div>
   {/if}
 
@@ -85,38 +94,38 @@
     <div class="forms">
       <article class="form">
         <header><b>{t('variation.plain')}</b>{@render copyButton(char, t('variation.plain'))}</header>
-        <button type="button" class="picture" disabled={entry.plain === null} aria-pressed={picked.includes(PLAIN)} aria-label={t('variation.pick', { name: t('variation.plain') })} onclick={() => pick(PLAIN)}>{@render picture(outline(entry.plain))}</button>
-        <span class="origin">GlyphWiki</span>
+        <button type="button" class="picture" disabled={entry.plain === null} aria-pressed={picked.includes(PLAIN)} aria-label={t('variation.pick', { name: t('variation.plain') })} onclick={() => pick(PLAIN)}>{#if entry.plain === null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(entry.plain))}{/if}</button>
+        <span class="origin">{entry.plain === null ? '' : 'GlyphWiki'}</span>
       </article>
       {#each forms as { sequence, others } (sequence.vs)}
         {@const name = nameOf(sequence.vs)}
-        {@const group = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).slice(0, 1))[0]}
-        <article class="form" class:grouped={group} style:--group={group ? `var(--ui-color-chart-${(group * 5 - 5) % 12 + 1})` : undefined}>
+        {@const group = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).slice(0, 1).map(number => hue(ground, number)))[0]}
+        <article class="form" class:grouped={group} style:--group={group}>
           <header>
             <b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>
             {@render copyButton(withSelector(char, sequence.vs), name)}
           </header>
-          {#if others.length}<span class="others">＝{others.map(nameOf).join('、')}</span>{/if}
-          <button type="button" class="picture" disabled={sequence.wiki == null} aria-pressed={picked.includes(sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(sequence.vs)}>
+          {#if others.length}<span class="others">= {others.map(nameOf).join(' ')}</span>{/if}
+          <button type="button" class="picture" disabled={sequence.wiki == null && !sequence.font} aria-pressed={picked.includes(sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(sequence.vs)}>
             {#if sequence.wiki == null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(sequence.wiki))}{/if}
           </button>
           <span class="origin">{#if sequence.glyph}<a href={`https://glyphwiki.org/wiki/${sequence.glyph}`} target="_blank" rel="noopener noreferrer">GlyphWiki</a>{/if}</span>
           <div class="registered">
             {#if sequence.font}
               {@render picture(outline(sequence.font[1]))}
-              <span>{t('variation.registered')}<br />{FONTS[sequence.font[0]]}</span>
+              <span>{FONTS[sequence.font[0]]}</span>
             {:else}
-              <a href={chartUrl(index.ivd, index.collections[sequence.in[0][0]], sequence.in[0][1])} target="_blank" rel="noopener noreferrer">{t('variation.chart')}</a>
+              <span>{t('variation.chart')}</span>
             {/if}
           </div>
           <ul class="in">
-            {#each sequence.in as [collection, id] (`${collection} ${id}`)}<li><span>{collectionName(index.collections[collection])}</span> <span class="ui-mono">{id}</span></li>{/each}
+            {#each sequence.in as [collection, id] (`${collection} ${id}`)}<li><a href={chartUrl(index.ivd, index.collections[collection], id)} target="_blank" rel="noopener noreferrer" title={t('variation.registered')}>{collectionName(index.collections[collection])}</a> <span class="ui-mono">{id}</span></li>{/each}
           </ul>
           <div class="marks">
-            {#each sequence.same?.font ?? [] as number (number)}<span class="mark same" title={t('variation.ground.font')}>{t('variation.same')}<b>{number}</b></span>{/each}
-            {#each sequence.same?.glyphwiki ?? [] as number (number)}<span class="mark wiki" title={t('variation.ground.glyphwiki')}>{t('variation.sameWiki')}<b>{number}</b></span>{/each}
-            {#each sequence.same?.description ?? [] as number (number)}<span class="mark weak" title={t('variation.ground.description')}>{t('variation.sameDescription')}<b>{number}</b></span>{/each}
-            {#if sequence.in.length > 1}<span class="mark" title={t('variation.ground.shared')}>{t('variation.shared')}</span>{/if}
+            {#each sequence.same?.font ?? [] as number (number)}<span class="mark same" style:--group={hue('font', number)}>{t('variation.same')}<b>{number}</b></span>{/each}
+            {#each sequence.same?.glyphwiki ?? [] as number (number)}<span class="mark wiki" style:--group={hue('glyphwiki', number)}>{t('variation.sameWiki')}<b>{number}</b></span>{/each}
+            {#each sequence.same?.description ?? [] as number (number)}<span class="mark weak">{t('variation.sameDescription')}<b>{number}</b></span>{/each}
+            {#if sequence.in.length > 1}<span class="mark">{t('variation.shared')}</span>{/if}
             {#if sequence.plain}<span class="mark" title={sequence.plain.map(witness => FONTS[witness]).join(' · ')}>{t('variation.samePlain')}</span>{/if}
           </div>
         </article>

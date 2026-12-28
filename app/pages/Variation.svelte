@@ -6,10 +6,18 @@
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { KANGXI_RADICALS } from '../../src/radicals.js'
-  import { filterRows, parseQuery, partQuery } from '../../src/variation.js'
+  import { filterRows, parseQuery, partQuery, queryText } from '../../src/variation.js'
 
   const CHUNK = 8
   const FORMS = [2, 3, 5, 10, 20]
+  const GROUNDS = /** @type {const} */ ([
+    ['variation.same', 'variation.ground.font'],
+    ['variation.sameWiki', 'variation.ground.glyphwiki'],
+    ['variation.sameDescription', 'variation.ground.description'],
+    ['variation.samePlain', 'variation.ground.plain'],
+    ['variation.shared', 'variation.ground.shared'],
+    ['variation.count.forms', 'variation.ground.forms'],
+  ])
 
   let index = $state.raw(/** @type {import('../../src/variation.js').Index | null} */ (null))
   let failed = $state(false)
@@ -25,17 +33,19 @@
   let onlyDifferent = $state(false)
 
   const asked = $derived(parseQuery(route.q))
-  /** @type {{ char: string, holders: ReadonlySet<string> | null }} */
+  const inPart = $derived(queryText(route.q) !== route.q)
+  /** @type {{ char: string, holders: ReadonlySet<string> | null, failed?: boolean }} */
   let part = $state.raw({ char: '', holders: null })
+  const partChar = $derived(asked.part)
   $effect(() => {
-    const char = asked.part
-    if (!char || part.char === char) return
-    part = { char, holders: null }
-    findPart(char).then(found => { if (part.char === char) part = { char, holders: new Set([char, ...found]) } }, () => { if (part.char === char) part = { char, holders: new Set() } })
+    const char = partChar
+    if (!char) return
+    let active = true
+    findPart(char).then(found => { if (active) part = { char, holders: new Set([char, ...found]) } }, () => { if (active) part = { char, holders: new Set(), failed: true } })
+    return () => { active = false }
   })
   const waiting = $derived(Boolean(asked.part) && (part.char !== asked.part || !part.holders))
   const nothingAsked = $derived(Boolean(route.q.trim()) && !asked.part && !asked.chars.length)
-  const typed = $derived(asked.part || route.q)
   const single = $derived(asked.part || (asked.chars.length === 1 ? asked.chars[0] : ''))
 
   const rows = $derived(!index || waiting || nothingAsked ? [] : filterRows(index.chars, {
@@ -77,19 +87,25 @@
       <dl class="counts">
         <div><dt>{t('variation.count.sequences')}</dt><dd>{number(counts.sequences)}</dd></div>
         <div><dt>{t('variation.count.characters')}</dt><dd>{number(counts.characters)}</dd></div>
-        <div title={t('variation.ground.forms')}><dt>{t('variation.count.forms')}</dt><dd>{number(counts.forms)}</dd></div>
-        <div title={t('variation.ground.font')}><dt>{t('variation.same')}</dt><dd>{number(counts.same.font[0])}</dd></div>
-        <div title={t('variation.ground.glyphwiki')}><dt>{t('variation.sameWiki')}</dt><dd>{number(counts.same.glyphwiki[0])}</dd></div>
-        <div title={t('variation.ground.description')}><dt>{t('variation.sameDescription')}</dt><dd>{number(counts.same.description[0])}</dd></div>
+        <div><dt>{t('variation.count.forms')}</dt><dd>{number(counts.forms)}</dd></div>
+        <div><dt>{t('variation.same')}</dt><dd>{number(counts.same.font[0])}</dd></div>
+        <div><dt>{t('variation.sameWiki')}</dt><dd>{number(counts.same.glyphwiki[0])}</dd></div>
+        <div><dt>{t('variation.sameDescription')}</dt><dd>{number(counts.same.description[0])}</dd></div>
         <div><dt>{t('variation.without')}</dt><dd>{number(counts.without)}</dd></div>
       </dl>
+      <details class="grounds">
+        <summary>{t('variation.grounds')}</summary>
+        <dl>
+          {#each GROUNDS as [label, ground] (label)}<div><dt>{t(label)}</dt><dd>{t(ground)}</dd></div>{/each}
+        </dl>
+      </details>
     {/if}
   </header>
 
   <div class="tools">
-    <input class="ui-input search ui-script" type="search" data-primary lang="und-Hani" value={typed} placeholder={t('variation.search')} aria-label={t('variation.search')}
-      oninput={event => setQuery(asked.part && event.currentTarget.value ? partQuery(event.currentTarget.value) : event.currentTarget.value)} />
-    <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" checked={Boolean(asked.part)} disabled={!single} onchange={() => setQuery(asked.part ? asked.part : partQuery(single))} />{t('variation.asPart')}</label>
+    <input class="ui-input search ui-script" type="search" data-primary lang="und-Hani" value={queryText(route.q)} placeholder={t('variation.search')} aria-label={t('variation.search')}
+      oninput={event => setQuery(inPart && event.currentTarget.value ? partQuery(event.currentTarget.value) : event.currentTarget.value)} />
+    <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" checked={inPart} disabled={!single && !inPart} onchange={() => setQuery(inPart ? asked.part : partQuery(single))} />{t('variation.asPart')}</label>
     <select class="ui-select" aria-label={t('variation.collection')} bind:value={collection}>
       <option value="-1">{t('variation.allCollections')}</option>
       {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{name === 'Standardized' ? t('variation.standardized') : name}</option>{/each}
@@ -107,10 +123,10 @@
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
     <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={onlyDifferent} />{t('variation.onlyDifferent')}</label>
-    {#if index && !waiting}<span class="ui-count found" role="status">{t('variation.found', { count: number(rows.length) })}</span>{/if}
+    <span class="ui-count found" role="status">{index && !waiting ? t('variation.found', { count: number(rows.length) }) : ''}</span>
   </div>
 
-  {#if failed}
+  {#if failed || (asked.part && part.char === asked.part && part.failed)}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else if index}
     {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {onlyDifferent} />{/each}
@@ -135,6 +151,12 @@
   .counts div{display:flex;flex-direction:column-reverse}
   .counts dt{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .counts dd{margin:0;font-size:var(--ui-text-lg);font-variant-numeric:tabular-nums}
+  .grounds{margin-block-start:var(--ui-space-sm);font-size:var(--ui-text-sm)}
+  .grounds summary{inline-size:fit-content;color:var(--ui-color-ink-muted);cursor:pointer}
+  .grounds dl{display:grid;gap:4px;margin:var(--ui-space-xs) 0 0}
+  .grounds dl div{display:flex;flex-wrap:wrap;gap:0 var(--ui-space-sm)}
+  .grounds dt{min-inline-size:9em;font-weight:600}
+  .grounds dd{margin:0;color:var(--ui-color-ink-soft)}
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm);margin-block-start:var(--ui-space-md)}
   .search{inline-size:min(18rem,100%)}
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}

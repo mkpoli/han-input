@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, selectorNumber, withSelector } from '../src/variation.js'
+import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withSelector } from '../src/variation.js'
 
 test('names selectors and writes sequences', () => {
   expect([selectorNumber('FE00'), selectorNumber('E0100'), selectorNumber('E01EF')]).toEqual([1, 17, 256])
@@ -14,6 +14,8 @@ test('a query names characters, code points or a part', () => {
   expect(parseQuery('U+110000 abc')).toEqual({ chars: [], part: '' })
   expect(parseQuery(partQuery('辶'))).toEqual({ chars: [], part: '辶' })
   expect(parseQuery('part:')).toEqual({ chars: [], part: '' })
+  expect([parseQuery('part: 辶').part, parseQuery('part:辶⺿').part, parseQuery('part:a').part]).toEqual(['辶', '⺿', ''])
+  expect([queryText('part:辶'), queryText('辶')]).toEqual(['辶', '辶'])
 })
 
 test('filters by collection, radical, strokes, part and number of forms', () => {
@@ -43,6 +45,14 @@ test('folds forms on the grounds of a font or GlyphWiki, never on a description'
   expect(foldForms(sequences).map(form => [form.sequence.vs, form.others])).toEqual([
     ['E0100', ['E0102', 'E0103']], ['E0101', []], ['E0104', []],
   ])
+})
+
+test('one sequence joins two forms on two grounds', () => {
+  expect(foldForms([
+    { vs: 'E0100', in: [], same: { font: [1] } },
+    { vs: 'E0101', in: [], same: { glyphwiki: [2] } },
+    { vs: 'E0102', in: [], same: { font: [1], glyphwiki: [2] } },
+  ])).toEqual([{ sequence: { vs: 'E0100', in: [], same: { font: [1] } }, others: ['E0101', 'E0102'] }])
 })
 
 test('compares outlines of one font only', () => {

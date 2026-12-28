@@ -31,6 +31,7 @@ export const withSelector = (char, code) => char + String.fromCodePoint(parseInt
 const isSelector = point => (point >= 0xFE00 && point <= 0xFE0F) || (point >= 0xE0100 && point <= 0xE01EF)
 
 const PART = 'part:'
+const IDEOGRAPH = /[\p{Ideographic}\u2E80-\u2FDF\u31C0-\u31EF]/u
 
 /**
  * What a query asks for: characters typed or given by code point, or the characters holding a part.
@@ -38,7 +39,7 @@ const PART = 'part:'
  */
 export function parseQuery(query) {
   const text = query.trim()
-  if (text.startsWith(PART)) return { chars: [], part: [...text.slice(PART.length)][0] ?? '' }
+  if (text.startsWith(PART)) return { chars: [], part: [...text.slice(PART.length)].filter(char => IDEOGRAPH.test(char)).at(-1) ?? '' }
   /** @type {string[]} */
   const chars = []
   const rest = text.replace(/(?:U\+|&#x|\\u\{?)([0-9A-F]{4,6})[;}]?/gi, (_, hex) => {
@@ -50,6 +51,9 @@ export function parseQuery(query) {
   }
   return { chars, part: '' }
 }
+
+/** The text of a query without the mark of a part search. @param {string} query */
+export const queryText = query => query.startsWith(PART) ? query.slice(PART.length) : query
 
 /** @param {string} char */
 export const partQuery = char => PART + char
@@ -85,17 +89,28 @@ export const FOLDING = /** @type {const} */ (['font', 'glyphwiki'])
  * @param {Sequence[]} sequences @returns {{ sequence: Sequence, others: string[] }[]}
  */
 export function foldForms(sequences) {
-  /** @type {{ sequence: Sequence, others: string[], marks: Set<string> }[]} */
-  const forms = []
+  /** @type {{ held: Sequence[], marks: Set<string> }[]} */
+  let forms = []
   for (const sequence of sequences) {
-    const marks = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).map(number => `${ground}${number}`))
-    const first = forms.find(form => marks.some(mark => form.marks.has(mark)))
-    if (first) {
-      first.others.push(sequence.vs)
-      for (const mark of marks) first.marks.add(mark)
-    } else forms.push({ sequence, others: [], marks: new Set(marks) })
+    const marks = new Set(FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).map(number => `${ground}${number}`)))
+    // One sequence can join two forms kept apart until now: by the font to the one, by GlyphWiki to the other.
+    const joined = forms.filter(form => [...marks].some(mark => form.marks.has(mark)))
+    if (!joined.length) {
+      forms.push({ held: [sequence], marks })
+      continue
+    }
+    for (const form of joined) {
+      if (form !== joined[0]) joined[0].held.push(...form.held)
+      for (const mark of form.marks) marks.add(mark)
+    }
+    joined[0].held.push(sequence)
+    joined[0].marks = marks
+    forms = forms.filter(form => form === joined[0] || !joined.includes(form))
   }
-  return forms.map(({ sequence, others }) => ({ sequence, others }))
+  return forms.map(({ held }) => {
+    const order = [...held].sort((a, b) => sequences.indexOf(a) - sequences.indexOf(b))
+    return { sequence: order[0], others: order.slice(1).map(({ vs }) => vs) }
+  })
 }
 
 /**
