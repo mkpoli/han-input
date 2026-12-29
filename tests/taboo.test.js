@@ -385,11 +385,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds.length).toBeGreaterThanOrEqual(70)
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
-    expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd'])
+    expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd', 'song-xuan-moe-6621'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
     // One sequence is shown one way: with its registered number and as a drawing, since fonts may ignore the selector.
     for (const e of ivdEntries) {
-      expect(e.ivd).toMatch(/^(Moji_Joho MJ\d{6}|CAAPH J\d{4})$/)
+      expect(e.ivd).toMatch(/^(Moji_Joho MJ\d{6}|CAAPH J\d{4}|Hanyo-Denshi TK\d{8})$/)
       expect(drawnFormIds(e, e.tabooForm)).toBe(e.ids)
     }
     expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
@@ -604,7 +604,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(content('page:/taboo', 'taboo-bad', { ...valid, source: '' })).toBeNull()
 
     // Finds IRG N3010R #19 and Moji_Joho IVD sequences by selector hex, IVD collection ID, and shared peer
-    expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd', 'song-xuan-moe-6621'])
+    expect(filterTabooEntries(DATA.entries, { query: 'TK01038300' }).map(e => e.id)).toEqual(['song-xuan-moe-6621'])
     expect(filterTabooEntries(DATA.entries, { query: 'CAAPH' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-both', 'qing-xuan-221b0-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2494E' }).map(e => e.id)).toEqual(['qing-yan'])
