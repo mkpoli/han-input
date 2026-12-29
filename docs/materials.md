@@ -388,18 +388,18 @@ A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` co
 | [IPAmj Mincho](https://moji.or.jp/mojikiban/font/) | 006.01 | IPA Font License 1.0 | Which sequences share a glyph; no outline is copied |
 | [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
 | ids-input | the pinned commit | see its `data/README.md` | Descriptions |
-
-| [han-compose](https://github.com/mkpoli/han-compose) | commit `4cd856510d` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,775 sequences |
+| [han-compose](https://github.com/mkpoli/han-compose) | commits `4cd856510d` and, for the forms with ⺝, `e70d6c0505` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,783 sequences |
 
 Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
 [charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
 
-`data/variation-drawings.json.gz` holds 1,473 outlines that han-compose drew from the descriptions. The table shows them,
+`data/variation-drawings.json.gz` holds 1,480 outlines that han-compose drew from the descriptions. The table shows them,
 marked han-compose, in place of the GlyphWiki glyph; sequences with one glyph there share a drawing. A drawing was a
 candidate if it is composed of several parts, the strokes of its thinnest part are on average at least 0.7 times as wide
 as those of its heaviest, and its shape is nearer to the glyph of its sequence than to the character's other forms by a
 set margin. The 1,580 candidates were looked at one by one beside that glyph (2026-12-29) and 113 left out: a part
 visibly too thin (59), another form (50), parts badly set (4). Where one drawing serves two glyphs, both were looked at.
+Eight sequences (seven outlines) with 月 on an upright leg, such as 膂 U+E0100, were drawn again from a description with ⺝ and looked at alike.
 Each is stored under the digest of its glyph, so the table returns to GlyphWiki where that glyph changes. Two forms are
 laid over each other in one font or in GlyphWiki's glyphs, never in these drawings.
 
@@ -410,7 +410,7 @@ Two sequences of a character are called the same on one of three grounds, each n
 
 - **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
 - **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
-- **One description** (801 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+- **One description** (874 sequences): only the ideographic descriptions agree, which leaves finer differences open.
 
 The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
 Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.
