@@ -59,15 +59,67 @@ export function config(env) {
   return { issuer: issuer.href, clientId: env.ATLAS_CLIENT_ID, secret: env.ATLAS_CLIENT_SECRET, db: env.DB }
 }
 
-/** The provider's endpoints, each on the issuer's own origin. @param {string} issuer @param {typeof fetch} [fetcher] @returns {Promise<Metadata>} */
-export async function metadata(issuer, fetcher = fetch) {
-  const response = await fetcher(`${issuer}/.well-known/openid-configuration`, { redirect: 'manual' })
-  if (!response.ok) throw new Error('Discovery failed')
-  const data = /** @type {Metadata} */ (await response.json())
-  if (data.issuer !== issuer) throw new Error('Issuer mismatch')
+const METADATA_TTL_SECONDS = 600
+const METADATA_TTL_MS = METADATA_TTL_SECONDS * 1000
+/** Cached validated OIDC discovery documents per issuer (default `fetch` only). @type {Map<string, { data: Metadata, expiresAt: number }>} */
+const metadataCache = new Map()
+
+/** Validate an OIDC discovery document so every endpoint stays on the issuer's own origin. @param {string} issuer @param {unknown} raw @returns {Metadata} */
+function parseMetadata(issuer, raw) {
+  const data = /** @type {Metadata} */ (raw)
+  if (!data || data.issuer !== issuer) throw new Error('Issuer mismatch')
   for (const endpoint of [data.authorization_endpoint, data.token_endpoint, data.jwks_uri]) {
     const url = new URL(endpoint)
     if (url.origin !== new URL(issuer).origin || url.username || url.password || url.hash) throw new Error('Invalid endpoint')
+  }
+  return { issuer: data.issuer, authorization_endpoint: data.authorization_endpoint, token_endpoint: data.token_endpoint, jwks_uri: data.jwks_uri }
+}
+
+/** Drop cached OIDC discovery documents (for tests). */
+export function clearMetadataCache() {
+  metadataCache.clear()
+}
+
+/** The provider's endpoints, each on the issuer's own origin. Cached per issuer in memory and Cloudflare's edge cache when using default `fetch`.
+ * @param {string} issuer @param {typeof fetch} [fetcher] @param {{ now?: number, useCache?: boolean }} [options] @returns {Promise<Metadata>} */
+export async function metadata(issuer, fetcher = fetch, options = {}) {
+  const useCache = options.useCache ?? (fetcher === fetch)
+  const now = options.now ?? Date.now()
+  if (useCache) {
+    const cached = metadataCache.get(issuer)
+    if (cached && cached.expiresAt > now) return cached.data
+  }
+  const discoveryUrl = `${issuer}/.well-known/openid-configuration`
+  const edgeCache = useCache && typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
+  const cacheKey = edgeCache ? new Request(discoveryUrl, { method: 'GET' }) : null
+  if (edgeCache && cacheKey) {
+    try {
+      const hit = await edgeCache.match(cacheKey)
+      if (hit?.ok) {
+        const expiresAt = Number(hit.headers.get('x-expires-at'))
+        if (Number.isFinite(expiresAt) && expiresAt > now) {
+          const data = parseMetadata(issuer, await hit.json())
+          if (metadataCache.size >= 8 && !metadataCache.has(issuer)) metadataCache.clear()
+          metadataCache.set(issuer, { data, expiresAt })
+          return data
+        }
+      }
+    } catch { /* ignore edge cache read failures and fall through to origin */ }
+  }
+  const response = await fetcher(discoveryUrl, { redirect: 'manual' })
+  if (!response.ok) throw new Error('Discovery failed')
+  const data = parseMetadata(issuer, await response.json())
+  if (useCache) {
+    const expiresAt = now + METADATA_TTL_MS
+    if (metadataCache.size >= 8 && !metadataCache.has(issuer)) metadataCache.clear()
+    metadataCache.set(issuer, { data, expiresAt })
+    if (edgeCache && cacheKey) {
+      try {
+        await edgeCache.put(cacheKey, Response.json(data, {
+          headers: { 'cache-control': `public, max-age=${METADATA_TTL_SECONDS}`, 'x-expires-at': String(expiresAt) },
+        }))
+      } catch { /* ignore edge cache write failures */ }
+    }
   }
   return data
 }
