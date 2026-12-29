@@ -57,7 +57,8 @@ const charsetsVersion = () => {
 export default defineConfig({
   root: import.meta.dirname,
   base: '/',
-  define: { __CHARSETS_VERSION__: charsetsVersion() },
+  // `scripts/deploy.mjs` names the version of the data it uploads; a local build has none.
+  define: { __CHARSETS_VERSION__: charsetsVersion(), __DATA_VERSION__: JSON.stringify(process.env.HAN_INPUT_DATA_VERSION ?? '') },
   plugins: [svelte(), preloadPages()],
   build: {
     outDir: '../dist',

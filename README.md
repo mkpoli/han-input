@@ -109,6 +109,11 @@ fresh worktree of `main` build. The cache keeps the three data builds used most 
 `app/public/_headers` sets how long a browser keeps each file: a year for the scripts, styles and fonts in `/assets/`,
 whose names change with their content, and an hour for the pictures and tables with fixed names.
 
+The files under `/data/` lie in an R2 bucket, each once under the digest of its bytes, with a list of files for each version of
+the data. The pages ask for `/data/<file>?v=<version>`, so a page never meets files of another build, and a deploy writes only
+the files that changed. The bucket keeps a version for a week after it was last
+served, for pages opened before a later deploy.
+
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,
 and writes `app/public/charsets/glyphs/` plus one records file per set.

@@ -7,6 +7,7 @@
   import { G_SOURCES, noteOf } from '../lib/sources.js'
   import { rccSearchUrl } from '../lib/rcc.js'
   import { loadPua } from '../../src/pua.js'
+  import { dataUrl } from '../../src/data-url.js'
   /** @type {import('../lib/data.js').Method[]} */
   let methods = $state([])
   /** @type {{ id: string, name: string, url: string, licence: string, attribution?: string, version?: string }[]} */
@@ -14,9 +15,9 @@
   loadMethods().then(list => { methods = list })
   /** @type {{ id: string, name: string, licence: string, attribution?: string }[]} */
   let order = $state([])
-  fetch('/data/order.json').then(response => response.ok ? response.json() : { sources: [] })
+  fetch(dataUrl('order.json')).then(response => response.ok ? response.json() : { sources: [] })
     .then(doc => { order = doc.sources ?? [] }).catch(() => {})
-  fetch('/data/ids.json').then(response => response.ok ? response.json() : { sources: [] })
+  fetch(dataUrl('ids.json')).then(response => response.ok ? response.json() : { sources: [] })
     .then(doc => { writing = doc.sources ?? [] }).catch(() => {})
   /** @type {{ name: string, url: string, licence: string }[]} */
   let variantSources = $state([])
