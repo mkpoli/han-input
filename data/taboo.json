@@ -12058,8 +12058,9 @@
     {
       "id": "song-xuan-moe-6621",
       "char": "昡",
-      "tabooForm": "",
+      "tabooForm": "昡󠄂",
       "ids": "⿰日𤣥",
+      "ivd": "Hanyo-Denshi TK01038300",
       "dynasty": "song",
       "ruler": "宋聖祖趙玄朗（從「玄」字）",
       "rulerEn": "Zhao Xuanlang (Song Shengzu, 玄 component)",
@@ -12074,7 +12075,7 @@
       "avoids": "玄",
       "evidence": "secondary",
       "sourceId": "moe-variants",
-      "citation": "教育部《異體字字典》B01533-002（2024）〔關鍵文獻〕《類篇・日部》：「此形為避北宋太祖始祖趙玄朗諱而省。」"
+      "citation": "教育部《異體字字典》B01533-002（2024）〔關鍵文獻〕《類篇・日部》：「此形為避北宋太祖始祖趙玄朗諱而省。」此形收錄於 IVD ⟨6621,E0102⟩ Hanyo-Denshi TK01038300。"
     },
     {
       "id": "song-xuan-moe-59b6",
