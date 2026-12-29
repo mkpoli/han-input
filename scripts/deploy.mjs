@@ -445,17 +445,17 @@ if (import.meta.main) {
   const r2Digest = r2DataDigest(digest, CACHE)
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
-  // The versions in the bucket: which build the newest was made from, when each was last served, and their file lists.
+  // The versions in the bucket: which build the newest was made from, which one the site is known to serve, when each was last served, and their file lists.
   const versionsDir = join(CACHE, '.r2-versions')
   mkdirSync(versionsDir, { recursive: true })
   const stateFile = join(versionsDir, 'state.json')
-  /** @returns {{ digest: string, version: string, used: Record<string, number> }} */
-  const readState = () => existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', used: {} }
+  /** @returns {{ digest: string, version: string, live: string, used: Record<string, number> }} */
+  const readState = () => existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', live: '', used: {} }
   // Read again before each change, since another deploy may have written it.
   const note = (/** @type {Partial<ReturnType<typeof readState>>} */ change) => {
     const now = readState()
     // The version served until now counts as used too: its week starts when it is replaced.
-    const next = { ...now, ...change, used: { ...now.used, ...(state.version && { [state.version]: Date.now() }), [version]: Date.now() } }
+    const next = { ...now, ...change, used: { ...now.used, ...(state.live && { [state.live]: Date.now() }), [version]: Date.now() } }
     writeFileSync(`${stateFile}.${process.pid}`, JSON.stringify(next))
     renameSync(`${stateFile}.${process.pid}`, stateFile)
     return next
@@ -547,7 +547,7 @@ if (import.meta.main) {
   /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
   const clearBucket = () => {
     const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
-    const keep = versionsToKeep(note({}).used, version, Date.now())
+    const keep = versionsToKeep(note({ live: version }).used, version, Date.now())
     const outdated = outdatedData(lists, keep)
     if (!outdated.length) return
     const listing = join(versionsDir, 'outdated.txt')
