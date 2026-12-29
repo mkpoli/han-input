@@ -2,10 +2,10 @@
 // hyphen-joined when a set member is a jamo sequence),
 // the page's query in `?q=`, Find's character set in `?set=` with one of its levels in `?level=`, and the page of a browsed set in `?p=`.
 
-import { NAV } from './paths.js'
+import { NAV, NAV_SECTIONS, navGroupOf } from './paths.js'
 import { localeOf } from './seo.js'
 import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
-export { NAV }
+export { NAV, NAV_SECTIONS, navGroupOf }
 
 /** @typedef {{ page: string, method: string, q: string, c: string, set: string, level: number, p: number, tables: string[] }} Route */
 

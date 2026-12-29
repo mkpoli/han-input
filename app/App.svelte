@@ -2,7 +2,7 @@
   // The frame: a dark rail of pages down the side, the finder in the middle, the card of the open
   // character on the right (a sheet on a phone), and the text being written docked along the bottom.
   import { onMount, tick, untrack } from 'svelte'
-  import { NAV, backDetailOr, go, route } from './lib/route.svelte.js'
+  import { NAV_SECTIONS, navGroupOf, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
   import { pageRoom, cardRoom, inDialectSet } from './lib/wiki.svelte.js'
   import { pageMetadata } from './lib/title.js'
@@ -28,6 +28,13 @@
   applyTheme()
   let settings = $state(false)
   let mobile = $state(matchMedia('(max-width: 900px)').matches)
+  let railHeight = $state(0)
+  /** @type {Record<string, boolean>} */
+  let openGroups = $state({})
+  /** @type {string | null} */
+  let mobileGroup = $state(null)
+  /** @type {HTMLElement} */
+  let railEl
   /** @type {HTMLDialogElement} */
   let sheet
   /** @type {HTMLElement} */
@@ -146,13 +153,52 @@
     : (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c ? dialectCard
     : ui.record && !route.c ? proposalCard : null)
   const current = $derived(OWNER[route.page] ?? route.page)
+  const activeGroup = $derived(navGroupOf(current))
+
+  $effect(() => {
+    if (activeGroup) untrack(() => { openGroups[activeGroup] = true })
+  })
+
+  $effect(() => {
+    if (!mobile) mobileGroup = null
+  })
+
+  $effect(() => {
+    if (!mobile) return
+    void current
+    void tick().then(() => {
+      const target = railEl?.querySelector('.nav-link[aria-current="page"], .group-toggle.has-active')
+      if (target instanceof HTMLElement) target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    })
+  })
+
+  /** @param {string} id */
+  function toggleGroup(id) {
+    if (mobile) {
+      settings = false
+      mobileGroup = mobileGroup === id ? null : id
+    } else {
+      openGroups[id] = !openGroups[id]
+    }
+  }
 
   /** @param {MouseEvent} event @param {string} page */
   function nav(event, page) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     event.preventDefault()
+    mobileGroup = null
+    settings = false
     ui.dialect = ''
     go(page)
+  }
+
+  /** @param {PointerEvent} event */
+  function outsideClick(event) {
+    if (!mobileGroup && !settings) return
+    const target = event.target
+    if (target instanceof Node && railEl?.contains(target)) return
+    mobileGroup = null
+    settings = false
   }
 
   /** @param {KeyboardEvent} event */
@@ -162,24 +208,78 @@
       const input = /** @type {HTMLElement | null} */ (document.querySelector('[data-primary]'))
       if (input) { event.preventDefault(); input.focus() }
     }
-    if (event.key === 'Escape') settings = false
+    if (event.key === 'Escape') {
+      settings = false
+      if (mobileGroup) {
+        const closed = mobileGroup
+        mobileGroup = null
+        const trigger = railEl?.querySelector(`button[data-group="${closed}"]`)
+        if (trigger instanceof HTMLElement) trigger.focus()
+      }
+    }
   }
 </script>
 
-<svelte:window onkeydown={keys} />
+<svelte:window onkeydown={keys} onpointerdown={outsideClick} />
 
 <div class="shell" bind:this={shell}>
-  <nav class="rail" aria-label={t('nav.label')}>
+  <nav class="rail" bind:this={railEl} bind:clientHeight={railHeight} style:--rail-h="{railHeight}px" aria-label={t('nav.label')}>
     <div class="site">
       <SiteSelect home={event => nav(event, '')}><span class="seal ui-script" aria-hidden="true">字</span></SiteSelect>
     </div>
-    <div class="pages">
-      {#each NAV as entry (entry.path)}
-        <a href="/{entry.path}" class:on={current === entry.path} aria-current={current === entry.path ? 'page' : undefined} onpointerenter={() => loadPage(entry.path)} onfocus={() => loadPage(entry.path)} onclick={event => nav(event, entry.path)}>{t(entry.label)}</a>
+    <ul class="pages">
+      {#each NAV_SECTIONS as section (section.kind === 'link' ? section.path : section.id)}
+        {#if section.kind === 'link'}
+          <li class="nav-item" class:nav-bottom={section.path === 'about'}>
+            <a
+              class="nav-link"
+              href="/{section.path}"
+              class:on={current === section.path}
+              aria-current={current === section.path ? 'page' : undefined}
+              onpointerenter={() => loadPage(section.path)}
+              onfocus={() => loadPage(section.path)}
+              onclick={event => nav(event, section.path)}
+            >{t(section.label)}</a>
+          </li>
+        {:else}
+          {@const open = mobile ? mobileGroup === section.id : Boolean(openGroups[section.id])}
+          {@const hasActive = activeGroup === section.id}
+          <li class="nav-group" class:open class:has-active={hasActive}>
+            <button
+              type="button"
+              class="group-toggle"
+              class:has-active={hasActive}
+              data-group={section.id}
+              aria-expanded={open}
+              aria-controls="nav-group-{section.id}"
+              onclick={() => toggleGroup(section.id)}
+            >
+              <span class="group-label">{t(section.label)}</span>
+              <svg class="chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul id="nav-group-{section.id}" class="subpages" hidden={!open}>
+              {#each section.items as entry (entry.path)}
+                <li>
+                  <a
+                    class="sub-link"
+                    href="/{entry.path}"
+                    class:on={current === entry.path}
+                    aria-current={current === entry.path ? 'page' : undefined}
+                    onpointerenter={() => loadPage(entry.path)}
+                    onfocus={() => loadPage(entry.path)}
+                    onclick={event => nav(event, entry.path)}
+                  >{t(entry.label)}</a>
+                </li>
+              {/each}
+            </ul>
+          </li>
+        {/if}
       {/each}
-    </div>
+    </ul>
     <div class="settings">
-      <button class="gear" type="button" aria-label={t('settings.label')} title={t('settings.label')} aria-expanded={settings} onclick={() => { settings = !settings }}>
+      <button class="gear" type="button" aria-label={t('settings.label')} title={t('settings.label')} aria-expanded={settings} onclick={() => { mobileGroup = null; settings = !settings }}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
       {#if settings}<div class="pop ui-popover" role="dialog" aria-label={t('settings.label')}><SettingsRows /></div>{/if}
@@ -222,14 +322,27 @@
 </div>
 
 <style>
-  .shell{--rail-w:104px;--card-w:440px;--dock-h:56px;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr) var(--card-w);grid-template-rows:minmax(0,1fr) var(--dock-h);block-size:100dvh}
-  .rail{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;background:var(--p-rail);color:var(--p-rail-ink);padding-block:var(--ui-space-lg)}
+  .shell{--rail-w:148px;--card-w:440px;--dock-h:56px;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr) var(--card-w);grid-template-rows:minmax(0,1fr) var(--dock-h);block-size:100dvh}
+  .rail{--ui-color-focus:var(--p-rail-ink);grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;background:var(--p-rail);color:var(--p-rail-ink);padding-block:var(--ui-space-lg)}
+  .rail :is(a,button):focus-visible{outline-offset:-2px}
   .site{position:relative;display:flex;justify-content:center}
   .seal{display:grid;place-items:center;inline-size:48px;block-size:48px;border-radius:2px;background:var(--p-seal);color:#fff8f2;font-size:34px;line-height:1;text-decoration:none}
-  .pages{display:flex;flex-direction:column;gap:2px;margin-block-start:var(--ui-space-2xl)}
-  .pages a{padding:var(--ui-space-sm) var(--ui-space-sm);color:var(--p-rail-soft);text-decoration:none;font-size:var(--ui-text-sm);text-align:center;border-inline-start:3px solid transparent;line-height:1.25}
-  .pages a:hover{color:var(--p-rail-ink);background:color-mix(in srgb,var(--p-rail-active) 55%,transparent)}
-  .pages a.on{color:#fff;background:var(--p-rail-active);border-inline-start-color:var(--p-seal);font-weight:var(--ui-weight-semibold)}
+  .pages{list-style:none;margin:var(--ui-space-xl) 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .nav-item,.nav-group{display:flex;flex-direction:column}
+  .nav-bottom{margin-block-start:var(--ui-space-xs);padding-block-start:var(--ui-space-xs);border-block-start:1px solid color-mix(in srgb,var(--p-rail-soft) 22%,transparent)}
+  .nav-link,.group-toggle{display:flex;align-items:center;inline-size:100%;min-block-size:32px;padding:var(--ui-space-xs) var(--ui-space-md);color:var(--p-rail-soft);text-decoration:none;font-size:var(--ui-text-sm);font-weight:var(--ui-weight-medium);border:0;border-inline-start:3px solid transparent;background:none;text-align:start;line-height:1.25}
+  .group-toggle{justify-content:space-between;gap:var(--ui-space-2xs)}
+  .nav-link:hover,.group-toggle:hover{color:var(--p-rail-ink);background:color-mix(in srgb,var(--p-rail-active) 55%,transparent)}
+  .nav-link[aria-current='page']{color:#fff;background:var(--p-rail-active);border-inline-start-color:var(--p-seal);font-weight:var(--ui-weight-semibold)}
+  .group-toggle.has-active{color:#fff;font-weight:var(--ui-weight-semibold)}
+  .nav-group.has-active:not(.open) > .group-toggle{background:color-mix(in srgb,var(--p-rail-active) 65%,transparent);border-inline-start-color:var(--p-seal)}
+  .chevron{flex:none;opacity:.72;rotate:-90deg;transition:rotate var(--ui-duration-fast) var(--ui-ease),opacity var(--ui-duration-fast) var(--ui-ease)}
+  .nav-group.open > .group-toggle .chevron{rotate:0deg;opacity:1}
+  .subpages{list-style:none;margin:2px 0 var(--ui-space-2xs);padding:2px 0;background:color-mix(in srgb,#000 18%,transparent)}
+  .subpages[hidden]{display:none}
+  .sub-link{display:flex;align-items:center;min-block-size:28px;padding:5px var(--ui-space-sm) 5px var(--ui-space-xl);color:var(--p-rail-soft);text-decoration:none;font-size:var(--ui-text-xs);line-height:1.3;border-inline-start:3px solid transparent}
+  .sub-link:hover{color:var(--p-rail-ink);background:color-mix(in srgb,var(--p-rail-active) 50%,transparent)}
+  .sub-link[aria-current='page']{color:#fff;background:var(--p-rail-active);border-inline-start-color:var(--p-seal);font-weight:var(--ui-weight-semibold)}
   .settings{position:relative;margin-block-start:auto;align-self:center}
   .gear{display:grid;place-items:center;inline-size:40px;block-size:40px;border:0;border-radius:var(--ui-radius-sm);background:none;color:var(--p-rail-soft);cursor:pointer}
   .gear:hover{color:var(--p-rail-ink);background:var(--p-rail-active)}
@@ -248,17 +361,29 @@
   .dock{grid-column:2 / span 2;grid-row:2;min-inline-size:0}
   .toast{position:fixed;left:50%;bottom:calc(var(--dock-h) + var(--ui-space-lg));transform:translateX(-50%);z-index:var(--ui-z-toast);pointer-events:none}
   @media (min-width:901px){.pages{min-block-size:0;overflow-y:auto}}
-  @media (max-width:1200px){.shell{--card-w:360px;--rail-w:88px}}
+  @media (max-width:1200px){.shell{--card-w:360px;--rail-w:132px}}
   @media (max-width:900px){
     .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dock-h) auto}
-    .rail{grid-column:1;grid-row:3;flex-direction:row;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-xs) calc(var(--ui-space-2xs) + env(safe-area-inset-bottom));min-inline-size:0}
+    .rail{grid-column:1;grid-row:3;flex-direction:row;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-xs) calc(var(--ui-space-2xs) + env(safe-area-inset-bottom));min-inline-size:0;z-index:var(--ui-z-menu)}
     .site{display:none}
-    .pages{flex-direction:row;flex:1;margin:0;overflow-x:auto;scrollbar-width:none}
-    .pages a{flex:none;padding:var(--ui-space-xs) var(--ui-space-sm);border-inline-start:0;border-block-end:2px solid transparent;white-space:nowrap}
-    .pages a.on{border-block-end-color:var(--p-seal)}
+    .pages{flex-direction:row;flex:1;align-items:stretch;gap:2px;margin:0;overflow-x:auto;scrollbar-width:none}
+    .nav-item,.nav-group{flex:none;flex-direction:row}
+    .nav-bottom{margin-block-start:0;padding-block-start:0;border-block-start:0;margin-inline-start:var(--ui-space-2xs);padding-inline-start:var(--ui-space-2xs);border-inline-start:1px solid color-mix(in srgb,var(--p-rail-soft) 24%,transparent)}
+    .nav-link,.group-toggle{inline-size:auto;min-block-size:36px;padding:var(--ui-space-xs) var(--ui-space-sm);border-inline-start:0;border-block-end:2px solid transparent;white-space:nowrap}
+    .nav-link[aria-current='page'],.group-toggle.has-active{border-block-end-color:var(--p-seal);color:#fff;background:var(--p-rail-active);font-weight:var(--ui-weight-semibold)}
+    .nav-group.has-active:not(.open) > .group-toggle{border-inline-start-color:transparent;border-block-end-color:var(--p-seal)}
+    .group-toggle[aria-expanded='true']{color:#fff;background:var(--p-rail-active)}
+    .chevron{rotate:180deg}
+    .nav-group.open > .group-toggle .chevron{rotate:0deg}
+    .subpages:not([hidden]){position:fixed;inset-inline:0;inset-block-end:var(--rail-h,48px);z-index:var(--ui-z-menu);display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--ui-space-2xs);margin:0;padding:var(--ui-space-sm) var(--ui-space-md);max-block-size:min(45dvh,280px);overflow-y:auto;background:var(--p-rail);border-block-start:1px solid color-mix(in srgb,var(--p-rail-soft) 26%,transparent);box-shadow:0 -8px 24px var(--ui-shadow-color-2)}
+    .sub-link{min-block-size:36px;padding:var(--ui-space-xs) var(--ui-space-md);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-sm)}
     .settings{margin:0}
     .pop{inset-inline-start:auto;inset-inline-end:0;inset-block-end:calc(100% + var(--ui-space-sm));inline-size:min(320px,calc(100vw - 32px))}
     .finder{grid-column:1;padding:var(--ui-space-xl) var(--ui-space-lg)}
     .dock{grid-column:1;grid-row:2}
+  }
+  @media (forced-colors:active){
+    .nav-link[aria-current='page'],.sub-link[aria-current='page'],.group-toggle.has-active{border-color:Highlight}
+    .subpages:not([hidden]){border:1px solid CanvasText}
   }
 </style>
