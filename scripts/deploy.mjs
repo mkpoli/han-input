@@ -416,16 +416,18 @@ export function dataProblem(dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page, the commit mark it was built from, and the list
- * of Glyph Atlas images named there.
- * @param {string} dist @param {string} commit
+ * What is wrong with a built site, or null: the page, the commit mark it was built from, the list of Glyph Atlas images
+ * named there, and the version of the data its scripts ask for.
+ * @param {string} dist @param {string} commit @param {string} version
  */
-export function distProblem(dist, commit) {
+export function distProblem(dist, commit, version) {
   if (!existsSync(join(dist, 'index.html'))) return 'dist/index.html is missing'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
   const mark = JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8'))
   if (mark.commit !== commit) return 'dist/data/build.json names another commit'
   if (!mark.atlas_images?.count) return 'dist/data/build.json names no list of Glyph Atlas images'
+  const assets = join(dist, 'assets')
+  if (!existsSync(assets) || !readdirSync(assets).some(name => name.endsWith('.js') && readFileSync(join(assets, name), 'utf8').includes(`?v=${version}`))) return `no script in dist/assets asks for version ${version} of the data`
   return null
 }
 
@@ -434,10 +436,10 @@ export function migrationsWait(listing) {
   return !listing.includes('No migrations to apply')
 }
 
-/** @param {string} command @param {string[]} args @param {number} [timeout] */
-function run(command, args, timeout) {
+/** @param {string} command @param {string[]} args @param {Record<string, string>} [env] variables for this command alone @param {number} [timeout] */
+function run(command, args, env = {}, timeout) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
-  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', timeout })
+  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env }, timeout })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
 
@@ -596,8 +598,7 @@ if (import.meta.main) {
   try { renewed = renewAbbreviations(drawAbbreviations) } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
-  process.env.HAN_INPUT_DATA_VERSION = version
-  run('bun', ['run', 'build'])
+  run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })
   // A signal that came while a step ran is answered only when the event loop turns.
   await new Promise(resolve => setTimeout(resolve, 50))
   restore()
@@ -616,7 +617,7 @@ if (import.meta.main) {
   const images = await releaseMark(`${SITE}/data/`, imageList)
   mkdirSync(join(dist, 'data'), { recursive: true })
   writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: head, atlas_images: images }))
-  const broken = distProblem(dist, head)
+  const broken = distProblem(dist, head, version)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
   console.log(`\n${images.count} Glyph Atlas images listed in ${images.path}`)
   if (!dry) {
@@ -648,7 +649,7 @@ if (import.meta.main) {
   }
   if (!sync && !dry) note({})
   if (!sinceStands(images.since, started, Date.now())) { console.error('\ndeploy stopped: it took too long for the time in its image list; run it again'); process.exit(1) }
-  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])], UPLOAD_MAX_MS)
+  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])], {}, UPLOAD_MAX_MS)
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
   /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */

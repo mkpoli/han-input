@@ -74,17 +74,22 @@ test('refuses a staged data directory without methods, varieties, dictionary sha
 test('refuses a built site without its page or the mark of its commit', () => {
   const dist = mkdtempSync(join(tmpdir(), 'han-input-dist-'))
   try {
-    expect(distProblem(dist, main)).toBe('dist/index.html is missing')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/index.html is missing')
     writeFileSync(join(dist, 'index.html'), '<!doctype html>')
     mkdirSync(join(dist, 'data'))
-    expect(distProblem(dist, main)).toBe('dist/data/build.json is missing')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/data/build.json is missing')
     // A mark left by a build of another commit is not this one's.
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
-    expect(distProblem(dist, main)).toBe('dist/data/build.json names another commit')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/data/build.json names another commit')
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main }))
-    expect(distProblem(dist, main)).toBe('dist/data/build.json names no list of Glyph Atlas images')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/data/build.json names no list of Glyph Atlas images')
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main, atlas_images: { path: 'atlas-images-0.txt.gz', sha256: '0', count: 2 } }))
-    expect(distProblem(dist, main)).toBe(null)
+    // A site built without the version of its data would ask for whatever is present.
+    mkdirSync(join(dist, 'assets'))
+    writeFileSync(join(dist, 'assets', 'index.js'), 'fetch(`/data/${e}`)')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toContain('asks for version aaaaaaaaaaa1')
+    writeFileSync(join(dist, 'assets', 'index.js'), 'fetch(`/data/${e}?v=aaaaaaaaaaa1`)')
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe(null)
   } finally { rmSync(dist, { recursive: true, force: true }) }
 })
 
@@ -198,7 +203,7 @@ test('a version stays for a week after it was last served, and the present one a
 
 test('the data goes up after the build and before the worker, which gets its version', () => {
   const source = readFileSync(join(import.meta.dirname, '../scripts/deploy.mjs'), 'utf8')
-  const places = ["HAN_INPUT_DATA_VERSION = version", "run('bun', ['run', 'build'])", "run('rclone', ['copyto', listFile", "for (const part of ['o', 'v']) run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
+  const places = ["run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })", "run('rclone', ['copyto', listFile", "for (const part of ['o', 'v']) run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
   expect(places).not.toContain(-1)
   expect([...places].sort((a, b) => a - b)).toEqual(places)
 })
