@@ -115,6 +115,7 @@
 </div>
 
 <style>
+  .ui-section{container:thanh-hoa/inline-size}
   h2{font-size:var(--ui-text-xl);margin-block:0 var(--ui-space-md)}
   h2 .ui-hint{font-weight:400}
   h3{margin-block:0 var(--ui-space-sm)}
@@ -132,7 +133,7 @@
   .text p{margin:0}
   details{margin-block-start:var(--ui-space-sm)}
   summary{inline-size:fit-content;min-block-size:2.75rem;align-content:center;cursor:pointer;color:var(--ui-color-accent)}
-  .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr));gap:var(--ui-space-xl) var(--ui-space-lg);align-items:start;margin-block-end:var(--ui-space-xl)}
+  .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:var(--ui-space-xl) var(--ui-space-lg);align-items:start;margin-block-end:var(--ui-space-xl)}
   table{border-collapse:collapse;table-layout:fixed;inline-size:100%}
   caption{text-align:start;margin-block-end:var(--ui-space-xs)}
   th,td{padding:var(--ui-space-xs) 0;text-align:center;font-weight:400}
@@ -141,13 +142,13 @@
   tbody tr{border-block-start:1px solid var(--ui-color-border)}
   thead tr:first-child td{inline-size:24%}
   tbody th{text-align:start;padding-inline-start:0}
-  .pair{display:grid;grid-template-columns:repeat(2,3rem);justify-content:center;gap:var(--ui-space-xs)}
-  .cell{display:block;inline-size:3rem;block-size:3rem}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,3rem));justify-content:center;gap:var(--ui-space-xs)}
+  .cell{display:block;inline-size:100%;aspect-ratio:1}
   .written{display:block;min-block-size:1.75rem;line-height:1.75rem;font-size:var(--ui-text-sm)}
   .form{font-size:var(--ui-text-lg)}
   .sources{font-size:var(--ui-text-sm)}
   .sources ul{padding-inline-start:1.2em;margin-block:var(--ui-space-sm) 0}
-  @media(max-width:760px){.songs>li,.note{grid-template-columns:minmax(0,1fr);gap:var(--ui-space-md)}}
+  @container thanh-hoa (max-width:36rem){.songs>li,.note{grid-template-columns:minmax(0,1fr);gap:var(--ui-space-md)}}
   @media (prefers-color-scheme:dark){:global(:root:not([data-theme='light'])) .ink{filter:invert(1)}}
   :global(:root[data-theme='dark']) .ink{filter:invert(1)}
 </style>
