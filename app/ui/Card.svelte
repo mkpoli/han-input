@@ -6,6 +6,7 @@
   // also shows the dialect list's rows for the character, since comparing them is that page's purpose.
   import { tick } from 'svelte'
   import { codesOf, deriveStructuralVariants, descriptionsOf, loadHanVariants, loadMethods, loadVariants, loadVarieties, readingsOf } from '../lib/data.js'
+  import { dataUrl } from '../../src/data-url.js'
   import { readingTree } from '../lib/classification.js'
   import { linksFor } from '../lib/links.js'
   import { matchRccByCode } from '../lib/rcc.js'
@@ -179,7 +180,7 @@
   loadMethods().then(list => { methods = list })
   // The card is empty on most page loads, and the variety list is a megabyte; it waits for a
   // character to open.
-  fetch('/data/ids-components.json', /** @type {RequestInit} */ ({ priority: 'low' }))
+  fetch(dataUrl('ids-components.json'), /** @type {RequestInit} */ ({ priority: 'low' }))
     .then(response => response.ok ? response.json() : { numbers: {}, entities: {} })
     .then(doc => { components = doc }).catch(() => {})
   $effect(() => {

@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
-import { atlasImageKeys, atlasImageList, releaseMark, servedListProblem } from '../scripts/atlas-images.mjs'
+import { atlasImageKeys, atlasImageList, readKeys, releaseMark, servedListProblem } from '../scripts/atlas-images.mjs'
 
 const key = (/** @type {string} */ digit) => digit.repeat(64)
 
@@ -30,6 +30,14 @@ test('lists the images of dictionary cuts and every address written out, once an
     writeFileSync(join(data, 'q', 'broken.gz'), 'not gzip')
     expect(() => atlasImageKeys([data])).toThrow()
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('reads a stored list back', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'han-input-keys-'))
+  try {
+    writeFileSync(join(dir, 'keys.gz'), atlasImageList([key('a'), key('b')]).body)
+    expect(readKeys(join(dir, 'keys.gz'))).toEqual([key('a'), key('b')])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
 test('hashes the list as the file served and refuses an empty one', () => {

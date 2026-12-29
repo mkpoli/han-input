@@ -141,11 +141,62 @@ describe('worker', () => {
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('<link rel="canonical" href="https://han.mkpo.li/methods">')
   })
-  test('serves /data/* shards from R2 when DATA is bound and keeps /data/build.json on ASSETS', async () => {
-    const objects = new Map([
-      ['methods.json', { body: '[{"id":"cangjie5"}]', size: 19, httpEtag: '"m1"' }],
-      ['q/a7.gz', { body: 'gz-bytes', size: 8, httpEtag: '"q1"' }],
-    ])
+  /** A bucket as `scripts/deploy.mjs` fills it. @param {Record<string, Record<string, string>>} versions the text of each file */
+  const bucketOf = versions => {
+    /** @type {Map<string, string>} */
+    const objects = new Map()
+    for (const [version, files] of Object.entries(versions)) {
+      objects.set(`v/${version}.json`, JSON.stringify(Object.fromEntries(Object.entries(files).map(([path, body]) => [path, `d-${body}`]))))
+      for (const body of Object.values(files)) objects.set(`o/d-${body}`, body)
+    }
+    const read = async (/** @type {string} */ key) => {
+      const body = objects.get(key)
+      return body === undefined ? null : { body, size: body.length, text: async () => body }
+    }
+    return { get: read, head: read }
+  }
+  const dataAt = (/** @type {string} */ path, /** @type {object} */ bindings, /** @type {RequestInit} */ init = {}) =>
+    worker.fetch(new Request(`https://han.mkpo.li/data/${path}`, init), /** @type {any} */ ({ ...env, ...bindings }))
+
+  test('a page gets the files of its own version of the data, before and after a deploy', async () => {
+    /** @type {Map<string, Response>} */
+    const kept = new Map()
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'caches')
+    Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: {
+      /** @param {Request} request */
+      async match(request) { return kept.get(request.url)?.clone() },
+      /** @param {Request} request @param {Response} response */
+      async put(request, response) { kept.set(request.url, response) },
+    } } })
+    try {
+      const [v1, v2] = ['aaaaaaaaaaa1', 'aaaaaaaaaaa2']
+      const DATA = bucketOf({ [v1]: { 'a.gz': 'first', 'gone.gz': 'gone' }, [v2]: { 'a.gz': 'second' } })
+      // The second turn is answered from the edge cache.
+      for (const turn of [1, 2]) for (const DATA_VERSION of [v1, v2]) {
+        const older = await dataAt(`a.gz?v=${v1}`, { DATA, DATA_VERSION })
+        expect([turn, await older.text(), older.headers.get('cache-control')]).toEqual([turn, 'first', 'public, max-age=31536000, immutable'])
+        expect(await (await dataAt(`a.gz?v=${v2}`, { DATA, DATA_VERSION })).text()).toBe('second')
+        expect((await dataAt(`gone.gz?v=${v1}`, { DATA, DATA_VERSION })).status).toBe(200)
+        expect((await dataAt(`gone.gz?v=${v2}`, { DATA, DATA_VERSION })).status).toBe(404)
+      }
+      // Without a version, or with one the bucket has dropped, a page gets the present data and asks again next time.
+      for (const path of ['a.gz', 'a.gz?v=aaaaaaaaaaa0', 'a.gz?v=../x']) {
+        const present = await dataAt(path, { DATA, DATA_VERSION: v2 })
+        expect([await present.text(), present.headers.get('cache-control')]).toEqual(['second', 'no-cache'])
+      }
+      expect([...kept.keys()].every(key => /\?v=aaaaaaaaaaa[12]$/.test(key))).toBe(true)
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'caches', before)
+      else Reflect.deleteProperty(globalThis, 'caches')
+    }
+  })
+  test('a version dropped from the bucket after its list was read gives way to the present data', async () => {
+    const bucket = bucketOf({ ccccccccccc1: { 'a.gz': 'one' }, ccccccccccc2: { 'a.gz': 'two' } })
+    const bindings = { DATA: { ...bucket, get: async (/** @type {string} */ key) => key === 'o/d-one' ? null : bucket.get(key) }, DATA_VERSION: 'ccccccccccc2' }
+    const response = await dataAt('a.gz?v=ccccccccccc1', bindings)
+    expect([await response.text(), response.headers.get('cache-control')]).toEqual(['two', 'no-cache'])
+  })
+  test('serves /data/* from R2 when the worker has a version of the data and keeps /data/build.json on ASSETS', async () => {
     const r2Env = {
       ASSETS: {
         /** @param {Request} request */
@@ -156,35 +207,25 @@ describe('worker', () => {
           return env.ASSETS.fetch(request)
         },
       },
-      DATA: {
-        /** @param {string} key */
-        async get(key) { return objects.get(key) ?? null },
-        /** @param {string} key */
-        async head(key) {
-          const obj = objects.get(key)
-          return obj ? { size: obj.size, httpEtag: obj.httpEtag } : null
-        },
-      },
+      DATA: bucketOf({ bbbbbbbbbbb1: { 'methods.json': 'methods', 'q/a7.gz': 'gz-bytes' } }),
+      DATA_VERSION: 'bbbbbbbbbbb1',
     }
-    const methods = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json'), r2Env)
+    const methods = await dataAt('methods.json?v=bbbbbbbbbbb1', r2Env)
     expect(methods.status).toBe(200)
     expect(methods.headers.get('content-type')).toBe('application/json; charset=utf-8')
-    expect(methods.headers.get('etag')).toBe('"m1"')
-    expect(await methods.text()).toBe('[{"id":"cangjie5"}]')
-
-    const notModified = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '"old", "m1"' } }), r2Env)
-    expect(notModified.status).toBe(304)
-
-    const wildcard = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json', { headers: { 'if-none-match': '*' } }), r2Env)
-    expect(wildcard.status).toBe(304)
-
-    const head = await worker.fetch(new Request('https://han.mkpo.li/data/q/a7.gz', { method: 'HEAD' }), r2Env)
+    expect(methods.headers.get('etag')).toBe('"d-methods"')
+    expect(await methods.text()).toBe('methods')
+    for (const tag of ['"old", "d-methods"', '*']) {
+      const same = await dataAt('methods.json', r2Env, { headers: { 'if-none-match': tag } })
+      expect(same.status).toBe(304)
+      expect(same.headers.get('cache-control')).toBe('no-cache')
+    }
+    const head = await dataAt('q/a7.gz', r2Env, { method: 'HEAD' })
     expect(head.status).toBe(200)
     expect(head.headers.get('content-type')).toBe('application/gzip')
+    expect(head.headers.get('content-length')).toBe('8')
     expect(await head.text()).toBe('')
-
-    const missing = await worker.fetch(new Request('https://han.mkpo.li/data/nope.gz'), r2Env)
-    expect(missing.status).toBe(404)
+    for (const path of ['nope.gz', '%E0%A4%A', 'v/bbbbbbbbbbb1.json']) expect((await dataAt(path, r2Env)).status).toBe(404)
 
     const build = await worker.fetch(new Request('https://han.mkpo.li/data/build.json'), r2Env)
     expect(build.status).toBe(200)
@@ -200,20 +241,20 @@ describe('worker', () => {
       async put(request, response) { stored.set(request.url, response) },
     } } })
     try {
-      const objects = new Set(['q/a7.gz', 'atlas-images-0a.txt.gz'])
-      const r2Env = { ...env, DATA: {
+      const objects = new Set(['v/eeeeeeeeeee1.json', 'o/d1', 'atlas-images-0a.txt.gz'])
+      const r2Env = { ...env, DATA_VERSION: 'eeeeeeeeeee1', DATA: {
         /** @param {string} key */
-        async get(key) { return objects.has(key) ? { body: 'gz', size: 2, httpEtag: '"e"' } : null },
+        async get(key) { return objects.has(key) ? { body: 'gz', size: 2, text: async () => '{"q/a7.gz":"d1"}' } : null },
         async head() { return null },
       } }
       const get = (/** @type {string} */ key) => worker.fetch(new Request(`https://han.mkpo.li/data/${key}`), r2Env)
-      await get('q/a7.gz')
+      await get('q/a7.gz?v=eeeeeeeeeee1')
       const list = await get('atlas-images-0a.txt.gz')
       expect(list.headers.get('cache-control')).toBe('no-store')
       expect(list.headers.get('content-encoding')).toBe(null)
-      expect([...stored.keys()]).toEqual(['https://han.mkpo.li/data/q/a7.gz'])
+      expect([...stored.keys()]).toEqual(['https://han.mkpo.li/data/q/a7.gz?v=eeeeeeeeeee1'])
       objects.clear()
-      expect((await get('q/a7.gz')).status).toBe(200)
+      expect((await get('q/a7.gz?v=eeeeeeeeeee1')).status).toBe(200)
       expect((await get('atlas-images-0a.txt.gz')).status).toBe(404)
     } finally {
       if (before) Object.defineProperty(globalThis, 'caches', before)

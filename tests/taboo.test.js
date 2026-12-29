@@ -103,7 +103,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
-    expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎')
+    expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎蕃酋寇賊僞漢羌殊')
     expect(of('taiping-hun')).toBe('鬼魁魏魄愧媿塊槐')
     // Every character listed has its own entry in the same tradition.
     for (const e of DATA.entries) {
@@ -385,11 +385,11 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds.length).toBeGreaterThanOrEqual(70)
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
-    expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd'])
+    expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd', 'song-xuan-moe-6621'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
     // One sequence is shown one way: with its registered number and as a drawing, since fonts may ignore the selector.
     for (const e of ivdEntries) {
-      expect(e.ivd).toMatch(/^(Moji_Joho MJ\d{6}|CAAPH J\d{4})$/)
+      expect(e.ivd).toMatch(/^(Moji_Joho MJ\d{6}|CAAPH J\d{4}|Hanyo-Denshi TK\d{8})$/)
       expect(drawnFormIds(e, e.tabooForm)).toBe(e.ids)
     }
     expect(hasIvdForm({ tabooForm: '一\uFE00' })).toBe(false)
@@ -604,7 +604,8 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(content('page:/taboo', 'taboo-bad', { ...valid, source: '' })).toBeNull()
 
     // Finds IRG N3010R #19 and Moji_Joho IVD sequences by selector hex, IVD collection ID, and shared peer
-    expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
+    expect(filterTabooEntries(DATA.entries, { query: 'E0102' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd', 'song-xuan-moe-6621'])
+    expect(filterTabooEntries(DATA.entries, { query: 'TK01038300' }).map(e => e.id)).toEqual(['song-xuan-moe-6621'])
     expect(filterTabooEntries(DATA.entries, { query: 'CAAPH' }).map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xian-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'MJ056823' }).map(e => e.id)).toEqual(['qing-xuan-both', 'qing-xuan-221b0-ivd'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2494E' }).map(e => e.id)).toEqual(['qing-yan'])
@@ -897,6 +898,13 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(listed.filter((form, i) => listed.indexOf(form) !== i)).toEqual([])
     const rulers = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qing').map(e => e.ruler)
     expect(rulers.indexOf('福康安')).toBeGreaterThan(rulers.lastIndexOf('清末帝溥儀（宣統）'))
+  })
+
+  test('gives the words changed in books printed under the Qing', () => {
+    const words = DATA.entries.filter(e => e.id.startsWith('qing-word-'))
+    const forms = char => words.filter(e => e.char === char).map(e => e.tabooForm).join('')
+    expect(['虜', '胡', '戎', '夷'].map(forms)).toEqual(['邊部重地境晉幕人塞外王釁勇北戎', '邊部虎麻人蕃符糊', '北兵方軍', '蕃裔𡰥'])
+    expect(words.every(e => e.category === 'avoidance' && e.citation.includes('王建《史諱辭典》'))).toBe(true)
   })
 
   test('separates naming taboos (避諱) and non-naming avoidance taboos (忌避)', () => {

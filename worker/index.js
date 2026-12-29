@@ -100,54 +100,88 @@ function matchesIfNoneMatch(header, etag) {
   return tags.some(tag => norm(tag) === target)
 }
 
+/** @typedef {{ get: (key: string) => Promise<any>, head: (key: string) => Promise<any> }} Bucket */
+
+/** The file lists read so far. @type {Map<string, Promise<Map<string, string> | null>>} */
+const lists = new Map()
+
 /**
- * Serve static `/data/*` shards from R2 (`env.DATA`) with Cloudflare edge caching.
+ * The files of one version of the data: the digest of each by its path, or null for a version the bucket does not hold.
+ * @param {Bucket} bucket @param {string} version
+ */
+function filesOf(bucket, version) {
+  let list = lists.get(version)
+  if (!list) {
+    list = bucket.get(`v/${version}.json`).then(async object => object ? new Map(Object.entries(JSON.parse(await object.text()))) : null)
+    lists.set(version, list)
+    // A list that is missing now may be there later, and only a few lists are worth their memory.
+    list.then(files => { if (!files) lists.delete(version) }, () => lists.delete(version))
+    for (const old of lists.keys()) { if (lists.size <= 4) break; lists.delete(old) }
+  }
+  return list
+}
+
+const noData = () => new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } })
+
+/**
+ * Serve `/data/*` from R2 (`env.DATA`) with Cloudflare edge caching. The bucket holds each file once, as `o/<digest>`, and
+ * for each version of the data a list of its files, `v/<version>.json` (`scripts/deploy.mjs` writes both).
+ * `/data/<file>?v=<version>` never changes, so it is kept for good. An address without a version, or with one the bucket no
+ * longer holds, gets the present data and is not kept.
  * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
- * The list of Glyph Atlas images is never cached: a deploy withdraws it before it changes the data.
- * @param {Request} request
- * @param {{ DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+ * The list of Glyph Atlas images lies at the root of the bucket and is never cached: a deploy withdraws it first.
+ * @param {Request} request @param {Bucket} bucket @param {string} present the version this worker was deployed with
  * @param {{ waitUntil?: (promise: Promise<unknown>) => void } | undefined} ctx
  * @param {URL} url
  */
-async function serveR2Data(request, env, ctx, url) {
-  const key = decodeURIComponent(url.pathname.slice('/data/'.length))
-  if (!key || key.includes('..') || key.startsWith('/')) {
-    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
+async function serveR2Data(request, bucket, present, ctx, url) {
+  let path = ''
+  try { path = decodeURIComponent(url.pathname.slice('/data/'.length)) } catch { return noData() }
+  if (path.startsWith('atlas-images-')) {
+    const list = request.method === 'HEAD' ? await bucket.head(path) : await bucket.get(path)
+    if (!list) return noData()
+    return new Response(request.method === 'HEAD' ? null : list.body, { headers: { 'content-type': contentTypeOf(path), 'cache-control': 'no-store' } })
   }
-  const uncached = key.startsWith('atlas-images-')
-  const cache = !uncached && typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
-  const cacheKey = request.method === 'GET' ? new Request(url.origin + url.pathname, { method: 'GET' }) : null
-  if (cache && cacheKey) {
-    const cached = await cache.match(cacheKey)
-    if (cached) {
-      const etag = cached.headers.get('etag')
-      if (matchesIfNoneMatch(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers: { etag: etag ?? '' } })
-      return cached
-    }
+  const asked = url.searchParams.get('v') ?? ''
+  const cache = typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
+  const keyOf = (/** @type {string} */ version) => new Request(`${url.origin}${url.pathname}?v=${version}`, { method: 'GET' })
+  const named = /^[0-9a-f]{12}$/.test(asked)
+  const answer = (/** @type {Response} */ response, /** @type {string} */ version) => {
+    const headers = new Headers(response.headers)
+    if (version !== asked) headers.set('cache-control', 'no-cache')
+    if (matchesIfNoneMatch(request.headers.get('if-none-match'), headers.get('etag'))) return new Response(null, { status: 304, headers })
+    return new Response(request.method === 'HEAD' ? null : response.body, { status: 200, headers })
   }
-  const bucket = /** @type {{ get: (key: string) => Promise<any>, head: (key: string) => Promise<any> }} */ (env.DATA)
-  const object = request.method === 'HEAD' ? await bucket.head(key) : await bucket.get(key)
-  if (!object) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
-  const headers = new Headers({
-    'content-type': object.httpMetadata?.contentType ?? contentTypeOf(key),
-    'cache-control': uncached ? 'no-store' : 'public, max-age=3600, stale-while-revalidate=86400',
-  })
-  if (object.httpEtag) headers.set('etag', object.httpEtag)
+  const own = named ? await cache?.match(keyOf(asked)) : undefined
+  if (own) return answer(own, asked)
+  const askedFiles = named ? await filesOf(bucket, asked) : null
+  const version = askedFiles ? asked : present
+  const cached = version === asked ? undefined : await cache?.match(keyOf(version))
+  if (cached) return answer(cached, version)
+  const digest = (askedFiles ?? await filesOf(bucket, present))?.get(path)
+  if (!digest) return noData()
+  const object = request.method === 'HEAD' ? await bucket.head(`o/${digest}`) : await bucket.get(`o/${digest}`)
+  if (!object) {
+    // The bucket has dropped this version since its list was read.
+    if (version === present) return noData()
+    lists.delete(version)
+    return serveR2Data(request, bucket, present, ctx, new URL(url.pathname, url))
+  }
+  const headers = new Headers({ 'content-type': contentTypeOf(path), 'cache-control': 'public, max-age=31536000, immutable', etag: `"${digest}"` })
   if (typeof object.size === 'number') headers.set('content-length', String(object.size))
-  if (matchesIfNoneMatch(request.headers.get('if-none-match'), object.httpEtag)) return new Response(null, { status: 304, headers })
   const response = new Response(request.method === 'HEAD' ? null : object.body, { status: 200, headers })
-  if (cache && cacheKey) {
-    const put = cache.put(cacheKey, response.clone())
+  if (cache && request.method === 'GET') {
+    const put = cache.put(keyOf(version), response.clone())
     if (ctx?.waitUntil) ctx.waitUntil(put)
     else await put
   }
-  return response
+  return answer(response, version)
 }
 
 export default {
   /**
    * @param {Request} request
-   * @param {import("./wiki.js").Bindings & import("./auth.js").AuthBindings & { ASSETS: { fetch: (request: Request) => Promise<Response> }, ACCOUNT_READS: import('@cloudflare/workers-types').RateLimit, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> } }} env
+   * @param {import("./wiki.js").Bindings & import("./auth.js").AuthBindings & { ASSETS: { fetch: (request: Request) => Promise<Response> }, ACCOUNT_READS: import('@cloudflare/workers-types').RateLimit, DATA?: { get: (key: string) => Promise<any>, head: (key: string) => Promise<any> }, DATA_VERSION?: string }} env
    * @param {{ waitUntil?: (promise: Promise<unknown>) => void }} [ctx]
    * @returns {Promise<Response>}
    */
@@ -172,8 +206,8 @@ export default {
       if (!index.ok) return index
       return responseFor(request, index, '', '/', lang, index.status)
     }
-    if (reads && env.DATA && url.pathname.startsWith('/data/') && url.pathname !== '/data/build.json') {
-      return serveR2Data(request, env, ctx, url)
+    if (reads && env.DATA && env.DATA_VERSION && url.pathname.startsWith('/data/') && url.pathname !== '/data/build.json') {
+      return serveR2Data(request, env.DATA, env.DATA_VERSION, ctx, url)
     }
     const response = await env.ASSETS.fetch(request)
     if (response.status !== 404 || !reads) return response

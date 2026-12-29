@@ -24,7 +24,7 @@
   /** @typedef {import('../lib/abbreviations.js').Pair} Pair */
   /** @typedef {import('../lib/abbreviation-edits.js').Edit} Edit */
   /** @typedef {import('../lib/abbreviation-edits.js').Draft} Draft */
-  const categories = /** @type {const} */ (['abbreviation', 'simplified', 'all'])
+  const categories = /** @type {const} */ (['abbreviation', 'simplified', 'invented', 'all'])
   const kinds = /** @type {const} */ (['all', 'component', 'whole'])
 
   const filters = $derived(abbreviationFilters(route.q))
@@ -134,8 +134,8 @@
   })
   const categoryCounts = $derived.by(() => {
     const found = filterRows(rows, {...filters, category: 'all'}, spellings)
-    const count = (/** @type {'abbreviation' | 'simplified'} */ key) => found.filter(row => row.categories.includes(key)).length
-    return { abbreviation: count('abbreviation'), simplified: count('simplified'), all: found.length }
+    const count = (/** @type {import('../lib/abbreviations.js').Category} */ key) => found.filter(row => row.categories.includes(key)).length
+    return { abbreviation: count('abbreviation'), simplified: count('simplified'), invented: count('invented'), all: found.length }
   })
   const regionCounts = $derived.by(() => {
     /** @type {Map<string, number>} */

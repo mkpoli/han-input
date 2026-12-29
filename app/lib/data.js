@@ -12,6 +12,7 @@ import { charShardKey } from '../../src/dictionary-trace.js'
 import { parseSealCutIndex } from '../../src/seal-cuts.js'
 import { hasHan, SIMPLIFIED } from '../../src/script.js'
 import { blockOf } from '../../src/variation.js'
+import { dataUrl } from '../../src/data-url.js'
 
 /** @typedef {'high' | 'low'} FetchPriority */
 
@@ -20,7 +21,7 @@ import { blockOf } from '../../src/variation.js'
 async function readGz(path, priority, required = false) {
   /** @type {RequestInit & { priority?: FetchPriority }} */
   const init = priority ? { priority } : {}
-  const response = await fetch(`/data/${path}`, init)
+  const response = await fetch(dataUrl(path), init)
   // A missing file is answered with the app's own page, so that is what a miss looks like.
   if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) {
     if (required) throw new Error(`Search data unavailable: ${path}`)
@@ -52,13 +53,13 @@ function once(load) {
 /** @type {Promise<Method[]> | null} */
 let methods = null
 /** @returns {Promise<Method[]>} */
-export const loadMethods = () => (methods ??= fetch('/data/methods.json').then(response => /** @type {Promise<Method[]>} */ (response.json())).then(disambiguateMethodNames))
+export const loadMethods = () => (methods ??= fetch(dataUrl('methods.json')).then(response => /** @type {Promise<Method[]>} */ (response.json())).then(disambiguateMethodNames))
 
 /** @typedef {[part:string, head:string, tradition:string, tier:'A'|'B'|'C', exact:number, toneless:number, partMembers:number, headMembers:number, shared:string]} PhoneticCandidate */
 /** @type {Promise<PhoneticCandidate[]> | undefined} */
 let phoneticCandidates
 /** Suggested phonetic merges from the data build, strongest first. */
-export const loadPhoneticCandidates = () => (phoneticCandidates ??= fetch('/data/phonetic-candidates.json').then(response => {
+export const loadPhoneticCandidates = () => (phoneticCandidates ??= fetch(dataUrl('phonetic-candidates.json')).then(response => {
   if (!response.ok || !(response.headers.get('content-type') ?? '').includes('json')) throw new Error('unavailable')
   return response.json()
 }).catch(error => { phoneticCandidates = undefined; throw error }))
@@ -219,7 +220,7 @@ export const loadVariants = priority => (variants ??= readGz('variants.json.gz',
 
 const hanVariantStore = createVariantStore(async block => {
   try {
-    const response = await fetch(`/data/variants/${block}.tsv`)
+    const response = await fetch(dataUrl(`variants/${block}.tsv`))
     if (response.status === 404 || !response.ok) {
       await response.body?.cancel().catch(() => {})
       return null
@@ -329,7 +330,7 @@ async function loadTable(path, file = schemeFile) {
 /** @type {Promise<Variety[]> | null} */
 let varieties = null
 /** Every variety in 漢字音典. @param {FetchPriority} [priority] @returns {Promise<Variety[]>} */
-export const loadVarieties = priority => (varieties ??= fetch('/data/varieties.json', /** @type {RequestInit} */ (priority ? { priority } : {})).then(response => response.json()))
+export const loadVarieties = priority => (varieties ??= fetch(dataUrl('varieties.json'), /** @type {RequestInit} */ (priority ? { priority } : {})).then(response => response.json()))
 
 /** @typedef {{ n: number, form: string, chars: string[] }} ReadingHit */
 

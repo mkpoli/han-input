@@ -8,8 +8,8 @@ import { join } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { parseRawCuts } from '../src/dictionary-trace.js'
 
-// `since` is when this list replaced another. Cached pages of the release before show its images for up
-// to 25 hours more (`cache-control` of `/data/*` in `worker/index.js`), so an image may go only after that.
+// A page opened before a deploy goes on with its own version of the data for a week, so the list holds the images of
+// every version still served (`deploy.mjs`). `since` is when this list replaced another.
 
 // The file name carries the time too: a list once withdrawn never returns under its old name, so no older
 // mark becomes valid again.
@@ -19,6 +19,9 @@ import { parseRawCuts } from '../src/dictionary-trace.js'
 const ADDRESS = /\/atlas\/media\/([0-9a-f]{64})\.webp/g
 const TEXT = /\.(?:html|js|mjs|css|json|tsv|txt|svg|xml|webmanifest)(?:\.gz)?$/
 const SHARD = /(?:^|\/)q\/[^/]+\.gz$/
+
+/** Whether a file is one that images are looked for in. @param {string} file */
+export const mayShowImages = file => SHARD.test(file) || TEXT.test(file)
 
 /** Adds every image address written out in `text`. @param {string} text @param {Set<string>} keys */
 function addAddresses(text, keys) {
@@ -53,8 +56,8 @@ export function atlasImageKeys(roots) {
     for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
       if (!entry.isFile()) continue
       const file = join(entry.parentPath, entry.name)
+      if (!mayShowImages(file)) continue
       const shard = SHARD.test(file)
-      if (!shard && !TEXT.test(entry.name)) continue
       const raw = readFileSync(file)
       const text = (entry.name.endsWith('.gz') ? gunzipSync(raw) : raw).toString('utf8')
       if (shard) addCuts(JSON.parse(text), keys)
@@ -74,6 +77,9 @@ export function atlasImageList(keys) {
   const sha256 = createHash('sha256').update(body).digest('hex')
   return { body, sha256, count: keys.length }
 }
+
+/** The keys of a list stored as `atlasImageList` writes it. @param {string} file */
+export const readKeys = file => gunzipSync(readFileSync(file)).toString().trim().split('\n')
 
 /**
  * What is wrong with the list a site serves, or null when it is the one its mark names.

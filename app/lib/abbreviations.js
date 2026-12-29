@@ -10,14 +10,18 @@ export const PAGE_SIZE = 60
 export const PART_LIMIT = 24
 
 /** The compendium's 略字・簡化字 category and its subcategories. */
-export const ABBREVIATION_TAGS = /** @type {const} */ (['abbreviation', 'shinjitai', 'shinjitai-extended', 'simplified-cn', 'simplified-cn-2', 'yakja', 'ryakuji'])
+export const ABBREVIATION_TAGS = /** @type {const} */ (['abbreviation', 'shinjitai', 'shinjitai-extended', 'simplified-cn', 'simplified-cn-2', 'simplified-sg', 'yakja', 'ryakuji'])
 
-/** The subcategories of the simplified characters of mainland China. */
-const SIMPLIFIED_TAGS = new Set(['simplified-cn', 'simplified-cn-2'])
+/** The subcategories of the simplified characters of a scheme: mainland China, Singapore and Malaysia. */
+const SIMPLIFIED_TAGS = new Set(['simplified-cn', 'simplified-cn-2', 'simplified-sg'])
+/** The compendium's tag of a form somebody proposed, in no scheme and no attested use. */
+const INVENTED_TAG = '擬造字'
+
+/** The categories of the page. @typedef {'abbreviation' | 'simplified' | 'invented'} Category */
 
 /** The compendium's region tags in its own order, by the id the page's query uses, and the
  * subcategories that imply one (unencoded-db migrations/0026_typed_tags.sql). */
-export const REGIONS = /** @type {const} */ ([['jp', '日本'], ['vn', '越南'], ['cn', '大陸'], ['kr', '韓國'], ['tw', '臺灣']])
+export const REGIONS = /** @type {const} */ ([['jp', '日本'], ['vn', '越南'], ['cn', '大陸'], ['kr', '韓國'], ['tw', '臺灣'], ['sg', '新加坡'], ['my', '馬來西亞']])
 const REGION_OF_TAG = new Map(/** @type {[string, string][]} */ (REGIONS.map(([id, tag]) => [tag, id])))
 const IMPLIED_REGION = /** @type {Record<string, string>} */ ({
   shinjitai: 'jp', 'shinjitai-extended': 'jp', ryakuji: 'jp',
@@ -41,7 +45,7 @@ const VARIATION_ANY = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu
 /** @typedef {{ kind: 'component' | 'whole' | 'same', pairs: Pair[], abbrIds: string, fullIds: string }} Alignment */
 /** @typedef {{ char: string, kind: string, evidence: string, alignment: Alignment | null }} Target */
 /** @typedef {Pick<import('./rcc-data.js').RccEntry, 'id' | 'code' | 'ids' | 'allIds' | 'mappedChar' | 'description' | 'tags' | 'relations'>} AbbreviationEntry */
-/** @typedef {{ entry: AbbreviationEntry, categories: ('abbreviation' | 'simplified')[], regions: string[], targets: Target[] }} Row */
+/** @typedef {{ entry: AbbreviationEntry, categories: Category[], regions: string[], targets: Target[] }} Row */
 /** @typedef {Map<string, string>} Spellings a spelling of a numbered or unencoded form, to the form's id */
 
 /** Split a description into parts: operators, `{n}`, `&…;` entities and characters with their selectors. @param {string} ids */
@@ -193,18 +197,21 @@ export function abbreviationEntries(entries) {
 /** The parts of a record this page uses, in one shape for the stored copy and the live one. @param {import('./rcc-data.js').RccEntry} entry @returns {AbbreviationEntry} */
 export const abbreviationRecord = ({ id, code, ids, allIds, mappedChar, description, tags, relations }) => ({
   id, code, ids, allIds, mappedChar, description,
-  tags: tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)) || REGION_OF_TAG.has(tag)),
+  tags: tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)) || REGION_OF_TAG.has(tag) || tag === INVENTED_TAG),
   relations: relations.filter(item => TARGET_KINDS.has(item.kind)),
 })
 
 /** The page's categories a record belongs to. A form the simplified characters took over from the abbreviations is filed under
- * both, and belongs to both. @param {string[]} tags @returns {('abbreviation' | 'simplified')[]} */
+ * both, and belongs to both. A proposed form is no abbreviation in use, so it stands apart from both unless a scheme has it.
+ * @param {string[]} tags @returns {Category[]} */
 export function categoriesOf(tags) {
   const filed = tags.filter(tag => ABBREVIATION_TAGS.includes(/** @type {any} */ (tag)))
-  /** @type {('abbreviation' | 'simplified')[]} */
+  const invented = tags.includes(INVENTED_TAG)
+  /** @type {Category[]} */
   const out = []
-  if (filed.some(tag => !SIMPLIFIED_TAGS.has(tag))) out.push('abbreviation')
+  if (filed.some(tag => !SIMPLIFIED_TAGS.has(tag) && !(invented && tag === 'abbreviation'))) out.push('abbreviation')
   if (filed.some(tag => SIMPLIFIED_TAGS.has(tag))) out.push('simplified')
+  if (invented && !out.length) out.push('invented')
   return out
 }
 
@@ -273,7 +280,7 @@ export function drawnForms(rows) {
   return [...out]
 }
 
-/** @typedef {{ part: string, category: 'abbreviation' | 'simplified' | 'all', region: string, kind: 'all' | 'component' | 'whole' }} Filters */
+/** @typedef {{ part: string, category: Category | 'all', region: string, kind: 'all' | 'component' | 'whole' }} Filters */
 
 /** Read the page's query: a part, then `category:`, `region:` and `kind:` tokens. @param {string} q @returns {Filters} */
 export function abbreviationFilters(q) {
@@ -282,7 +289,7 @@ export function abbreviationFilters(q) {
   for (const token of q.trim().split(/\s+/u).filter(Boolean)) {
     const [name, value] = token.includes(':') ? [token.slice(0, token.indexOf(':')), token.slice(token.indexOf(':') + 1)] : ['', token]
     if (name === 'region' && (REGION_OF_TAG.has(value) || REGIONS.some(([id]) => id === value) || value === NO_REGION)) out.region = REGION_OF_TAG.get(value) ?? value
-    else if (name === 'category' && (value === 'simplified' || value === 'all')) out.category = value
+    else if (name === 'category' && (value === 'simplified' || value === 'invented' || value === 'all')) out.category = value
     else if (name === 'kind' && (value === 'component' || value === 'whole')) out.kind = value
     else if (!name) out.part = value
   }

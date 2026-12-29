@@ -103,13 +103,19 @@ bun run deploy --dry-run    # build any checkout and check the upload without ma
 `bun run deploy` uploads only a checkout that is `origin/main` with nothing uncommitted. It runs the
 checks, empties `app/public/data/` and builds the data and the readings into it, builds the site and
 uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. That mark also
-names the list of every Glyph Atlas image the release shows (`/data/atlas-images-<hash>-<time>.txt.gz`), which
-Glyph Atlas reads before it removes an image; `scripts/atlas-images.mjs` builds it at every deploy. The data comes from files that are not in the repository,
+names the list of every Glyph Atlas image this release and the older data still served show
+(`/data/atlas-images-<hash>-<time>.txt.gz`), which Glyph Atlas reads before it removes an image;
+`scripts/atlas-images.mjs` builds it at every deploy. The data comes from files that are not in the repository,
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 
 `app/public/_headers` sets how long a browser keeps each file: a year for the scripts, styles and fonts in `/assets/`,
 whose names change with their content, and an hour for the pictures and tables with fixed names.
+
+The files under `/data/` lie in an R2 bucket, each once under the digest of its bytes, with a list of files for each version of
+the data. The pages ask for `/data/<file>?v=<version>`, so a page never meets files of another build, and a deploy writes only
+the files that changed. The bucket keeps a version for a week after it was last
+served, for pages opened before a later deploy.
 
 The proposal sets carry the glyphs printed in their IRG documents. `bun scripts/import_irg_records.mjs`
 cuts them from the pinned PDFs (poppler and ImageMagick), matches each to the codes printed beside it,

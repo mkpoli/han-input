@@ -1,3 +1,5 @@
+import { dataUrl } from './data-url.js'
+
 // Pure helpers for Small Seal (U+3D000–U+3FC3F) edition cuts and full-table filtering.
 
 /**
@@ -86,7 +88,7 @@ export function smallSealHex(char) {
 
 /** Relative URL for a Small Seal WebP sprite sheet. @param {number} sheetIdx */
 export function sealSheetUrl(sheetIdx) {
-  return `/data/seal-sheets/sheet-${String(sheetIdx).padStart(3, '0')}.webp`
+  return dataUrl(`seal-sheets/sheet-${String(sheetIdx).padStart(3, '0')}.webp`)
 }
 
 /**

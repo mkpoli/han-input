@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds, runLocked, sinceStands } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds, runLocked, sinceStands, storedImageKeys, versionsToKeep } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -12,11 +12,12 @@ test('uploads only merged main as it stands', () => {
   expect(deployProblem({ head: main, main, dirty: [' M src/strokes.js', '?? notes.txt'] })).toBe('the checkout has uncommitted changes:  M src/strokes.js, ?? notes.txt')
 })
 
-test('takes --dry-run, --rebuild-data, and --local-checks and refuses anything else', () => {
+test('takes --dry-run, --rebuild-data, --sync-data, and --local-checks and refuses anything else', () => {
   expect(optionsOf([])).toEqual({ dry: false })
   expect(optionsOf(['--dry-run'])).toEqual({ dry: true })
   expect(optionsOf(['--rebuild-data'])).toEqual({ dry: false, rebuildData: true })
-  expect(optionsOf(['--dry-run', '--rebuild-data'])).toEqual({ dry: true, rebuildData: true })
+  expect(optionsOf(['--sync-data'])).toEqual({ dry: false, syncData: true })
+  expect(optionsOf(['--dry-run', '--rebuild-data', '--sync-data'])).toEqual({ dry: true, rebuildData: true, syncData: true })
   expect(optionsOf(['--local-checks'])).toEqual({ dry: false, localChecks: true })
   // A mistyped flag must not fall through to an upload.
   for (const arg of ['--dryrun', '--dry', '-n', 'main']) expect(optionsOf([arg])).toEqual({ unknown: arg })
@@ -137,17 +138,61 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'data', 'variants.json'), '{}')
     writeFileSync(join(cache, 'Unihan.zip'), 'abc')
     const base = dataInputDigest(repo, cache)
-    // Font, built-data, deploy lock, and Vite-only data/dictionary-graph.json
+    // Font, built-data, deploy lock, R2 version notes, and Vite-only data/dictionary-graph.json
     // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
     writeFileSync(join(cache, '.deploy-lock'), '1')
+    mkdirSync(join(cache, '.r2-versions'))
+    writeFileSync(join(cache, '.r2-versions', 'state.json'), 'abc')
     writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
     expect(dataInputDigest(repo, cache)).toBe(base)
     // Editing a build script or cache input invalidates the digest.
     writeFileSync(join(repo, 'scripts', 'build.mjs'), 'v2')
     expect(dataInputDigest(repo, cache)).not.toBe(base)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('the bucket holds each file once and a list for each version', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-version-'))
+  const dir = join(root, 'data')
+  try {
+    mkdirSync(join(dir, 's'), { recursive: true })
+    writeFileSync(join(dir, 'methods.json'), '[1]')
+    writeFileSync(join(dir, 's', 'a.gz'), 'gz')
+    writeFileSync(join(dir, 's', 'b.gz'), 'gz')
+    const first = layOutData(dir, join(root, 'one'))
+    const list = JSON.parse(readFileSync(join(root, 'one', 'v', `${first}.json`), 'utf8'))
+    expect(first).toMatch(/^[0-9a-f]{12}$/)
+    expect(Object.keys(list)).toEqual(['methods.json', 's/a.gz', 's/b.gz'])
+    expect(list['s/a.gz']).toBe(list['s/b.gz'])
+    expect(readdirSync(join(root, 'one', 'o')).sort()).toEqual([...new Set(Object.values(list))].sort())
+    // The time of a file and the mark of a finished build do not make a new version.
+    writeFileSync(join(dir, '.complete'), 'x')
+    utimesSync(join(dir, 'methods.json'), 1, 1)
+    expect(layOutData(dir, join(root, 'two'))).toBe(first)
+    writeFileSync(join(dir, 's', 'a.gz'), 'g2')
+    expect(layOutData(dir, join(root, 'three'))).not.toBe(first)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('files that a kept version names stay in the bucket', () => {
+  const lists = { new: { a: '1', b: '3' }, old: { a: '1', b: '2' }, gone: { a: '0', b: '2', c: '1' } }
+  expect(outdatedData(lists, ['new', 'old'])).toEqual(['v/gone.json', 'o/0'])
+  expect(outdatedData(lists, ['new', 'old', 'gone'])).toEqual([])
+})
+
+test('a version stays for a week after it was last served, and the present one always', () => {
+  const day = 24 * 3600 * 1000
+  expect(versionsToKeep({ a: 0, b: 2 * day, c: 9 * day }, 'c', 9 * day - 1)).toEqual(['b', 'c'])
+  expect(versionsToKeep({ a: 0, b: day }, 'a', 30 * day)).toEqual(['a'])
+})
+
+test('the data goes up after the build and before the worker, which gets its version', () => {
+  const source = readFileSync(join(import.meta.dirname, '../scripts/deploy.mjs'), 'utf8')
+  const places = ["HAN_INPUT_DATA_VERSION = version", "run('bun', ['run', 'build'])", "run('rclone', ['copyto', listFile", "for (const part of ['o', 'v']) run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
+  expect(places).not.toContain(-1)
+  expect([...places].sort((a, b) => a - b)).toEqual(places)
 })
 
 test('linkOrCopyTree links nested files and skips .complete markers', () => {
@@ -201,6 +246,25 @@ test('lets one deploy hold the cache at a time and frees it when the holder is g
     expect(existsSync(join(cache, '.deploy-lock'))).toBe(true)
     expect(runLocked(cache, ['true'])).toBe(0)
   } finally { rmSync(cache, { recursive: true, force: true }) }
+})
+
+test('reads the images of an older version of the data from the files the bucket holds', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-stored-'))
+  try {
+    const data = join(root, 'data'), bucket = join(root, 'bucket'), key = 'ab'.repeat(32)
+    mkdirSync(join(data, 'q'), { recursive: true })
+    writeFileSync(join(data, 'q', 'a7.gz'), Bun.gzipSync(JSON.stringify({ 東: { _ga: { guangyun: [[key, '', 'gy-song']] } } })))
+    writeFileSync(join(data, 'font.woff2'), 'x')
+    const version = layOutData(data, bucket)
+    const files = JSON.parse(readFileSync(join(bucket, 'v', `${version}.json`), 'utf8'))
+    const copy = (/** @type {string} */ list) => {
+      expect(readFileSync(list, 'utf8')).toBe(`o/${files['q/a7.gz']}\n`)
+      linkOrCopyTree(join(bucket, 'o'), join(root, 'work', 'o'))
+    }
+    expect(storedImageKeys(files, join(root, 'work'), copy)).toEqual([key])
+    // An object the bucket no longer has stops the deploy instead of shortening the list.
+    expect(() => storedImageKeys({ ...files, 'q/b0.gz': 'gone' }, join(root, 'work2'), () => linkOrCopyTree(join(bucket, 'o'), join(root, 'work2', 'o')))).toThrow()
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
 test('stops a deploy that hung after it dated its image list', () => {

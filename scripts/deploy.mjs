@@ -1,20 +1,21 @@
 // Deploys the site: a clean build of merged main, uploaded with wrangler.
-//   bun run deploy                 build the site and its data, then upload what changed
+//   bun run deploy                 build the site (syncing R2 data only when inputs change), then upload
 //   bun run deploy --dry-run       build, and let wrangler check the upload without making it
 //   bun run deploy --rebuild-data  force rebuilding data even when the cache digest matches
+//   bun run deploy --sync-data     force syncing cached data to R2 even when the synced digest matches
 //   bun run deploy --local-checks  run tests, type checks, and i18n here instead of reading CI
 // Merged main has already passed CI, so the deploy reads CI's verdict for the commit rather than
 // repeating the checks; it waits for a run still in progress and refuses a failed one.
 // The built site carries the commit it was built from at /data/build.json (served from ASSETS), with
 // the hash of the list of Glyph Atlas images the release shows (`atlas-images.mjs`).
 // Static `/data/*` shards (~26,000 files, ~330 MB) live in the `han-input-data` R2 bucket and are
-// compared with it by `rclone` at every deploy, keeping `wrangler deploy` down to ~200 assets. The list of
-// images is only as true as the bucket, so the bucket itself is asked, never a note of the last upload.
+// synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets. The list of
+// images covers every version of the data the bucket still holds, since a page opened before a deploy keeps its own.
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
-import { atlasImageKeys, atlasImageList, releaseMark, servedListProblem } from './atlas-images.mjs'
+import { dirname, join, relative } from 'node:path'
+import { atlasImageKeys, atlasImageList, mayShowImages, readKeys, releaseMark, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -29,11 +30,13 @@ const LOCK_HELD = 75
 /** How long after the list was dated the site may still go up, and how long that upload may take. */
 const LIST_TIME_MAX_MS = 2 * 60 * 60_000
 const UPLOAD_MAX_MS = 60 * 60_000
+/** How long the bucket keeps a version of the data after it was last served, for pages opened before a later deploy. */
+const VERSION_KEPT_MS = 7 * 24 * 3600 * 1000
 const DATA = join(ROOT, 'app', 'public', 'data')
 /** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
 export const NO_RECORDS = 75
 const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
-const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', '.r2-versions', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
@@ -52,15 +55,16 @@ export function deployProblem({ head, main, dirty }) {
  * What the command was asked to do. An argument it does not know is refused, so a mistyped
  * `--dry-run` does not upload.
  * @param {string[]} args
- * @returns {{ dry: boolean, rebuildData?: boolean, localChecks?: boolean } | { unknown: string }}
+ * @returns {{ dry: boolean, rebuildData?: boolean, syncData?: boolean, localChecks?: boolean } | { unknown: string }}
  */
 export function optionsOf(args) {
-  const known = ['--dry-run', '--rebuild-data', '--local-checks']
+  const known = ['--dry-run', '--rebuild-data', '--sync-data', '--local-checks']
   const unknown = args.find(arg => !known.includes(arg))
   if (unknown !== undefined) return { unknown }
   return {
     dry: args.includes('--dry-run'),
     ...(args.includes('--rebuild-data') ? { rebuildData: true } : {}),
+    ...(args.includes('--sync-data') ? { syncData: true } : {}),
     ...(args.includes('--local-checks') ? { localChecks: true } : {}),
   }
 }
@@ -234,6 +238,83 @@ export function dataInputDigest(root, cacheDir) {
 }
 
 /**
+ * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`,
+ * so updating prebuilt shards triggers an R2 sync without invalidating the `build.mjs` cache.
+ * @param {string} buildDigest @param {string} cacheDir
+ */
+export function r2DataDigest(buildDigest, cacheDir) {
+  const hash = createHash('sha256')
+  hash.update(`build:${buildDigest}\0`)
+  for (const sub of ['dictionary-q', 'seal-cuts', 'variation-sequences']) {
+    for (const file of walkFiles(join(cacheDir, sub))) {
+      if (file.startsWith(join(cacheDir, 'variation-sequences', 'sources'))) continue
+      const info = statSync(file)
+      hash.update(`${relative(cacheDir, file)}\0${info.size}\0${Math.trunc(info.mtimeMs)}\0`)
+    }
+  }
+  return hash.digest('hex').slice(0, 24)
+}
+
+/**
+ * Lays a staged `/data` directory out as the bucket holds it: each file once as `o/<digest of its bytes>`, and the list of the
+ * version's files as `v/<version>.json`. Builds with the same data share the version, so the copies browsers hold stay good.
+ * @param {string} dir @param {string} dest @returns {string} the version
+ */
+export function layOutData(dir, dest) {
+  mkdirSync(join(dest, 'o'), { recursive: true })
+  mkdirSync(join(dest, 'v'), { recursive: true })
+  /** @type {Record<string, string>} */
+  const files = {}
+  for (const file of walkFiles(dir).map(file => relative(dir, file)).filter(file => !file.startsWith('.')).sort()) {
+    const digest = createHash('sha256').update(readFileSync(join(dir, file))).digest('hex').slice(0, 32)
+    files[file] = digest
+    const to = join(dest, 'o', digest)
+    if (existsSync(to)) continue
+    try { linkSync(join(dir, file), to) } catch { cpSync(join(dir, file), to) }
+  }
+  const list = JSON.stringify(files)
+  const version = createHash('sha256').update(list).digest('hex').slice(0, 12)
+  writeFileSync(join(dest, 'v', `${version}.json`), list)
+  return version
+}
+
+/**
+ * What the bucket no longer needs: the lists of the versions not to keep, and the files that only those name.
+ * @param {Record<string, Record<string, string>>} lists the file list of each version in the bucket
+ * @param {string[]} keep
+ */
+export function outdatedData(lists, keep) {
+  const old = Object.keys(lists).filter(version => !keep.includes(version))
+  const used = new Set(keep.flatMap(version => Object.values(lists[version] ?? {})))
+  const files = new Set(old.flatMap(version => Object.values(lists[version] ?? {})).filter(digest => !used.has(digest)))
+  return [...old.map(version => `v/${version}.json`), ...[...files].map(digest => `o/${digest}`)]
+}
+
+/**
+ * The image keys in the files of a version as the bucket holds them.
+ * @param {Record<string, string>} files the version's file list @param {string} dir an empty place to work in
+ * @param {(list: string) => void} copy brings the objects named in the file `list` from the bucket into `dir`
+ */
+export function storedImageKeys(files, dir, copy) {
+  const wanted = Object.entries(files).filter(([file]) => mayShowImages(file))
+  const list = join(dir, 'files.txt')
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(list, `${[...new Set(wanted.map(([, digest]) => `o/${digest}`))].join('\n')}\n`)
+  copy(list)
+  for (const [file, digest] of wanted) {
+    const to = join(dir, 'data', file)
+    mkdirSync(dirname(to), { recursive: true })
+    linkSync(join(dir, 'o', digest), to)
+  }
+  return atlasImageKeys([join(dir, 'data')])
+}
+
+/** The versions to keep once `present` is live. @param {Record<string, number>} used when each was last served @param {string} present @param {number} now */
+export function versionsToKeep(used, present, now) {
+  return Object.keys(used).filter(version => version === present || now - used[version] < VERSION_KEPT_MS)
+}
+
+/**
  * Copies prebuilt dictionary trace and Glyph Atlas scan shards (`*.gz`) from the cache into
  * `app/public/data/q`, or returns an error string when the cache is missing them.
  * @param {string} cacheDir @param {string} dataDir
@@ -389,7 +470,7 @@ const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd
 
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
-  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, and --local-checks are the only ones`); process.exit(2) }
+  if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, --sync-data, and --local-checks are the only ones`); process.exit(2) }
   if (process.env.HAN_INPUT_DEPLOY_LOCKED !== '1') {
     const status = runLocked(CACHE, [process.execPath, ...process.argv.slice(1)], { ...process.env, HAN_INPUT_DEPLOY_LOCKED: '1' })
     if (status === null) console.error('deploy refused: another deploy is running; run this again when it has ended')
@@ -398,6 +479,7 @@ if (import.meta.main) {
   const started = Date.now()
   const dry = options.dry
   const rebuildData = Boolean(options.rebuildData)
+  const syncData = Boolean(options.syncData)
   run('git', ['fetch', '--quiet', 'origin', 'main'])
   const head = git('rev-parse', 'HEAD'), main = git('rev-parse', 'origin/main')
   const problem = deployProblem({ head, main, dirty: git('status', '--porcelain', '--untracked-files=all').split('\n').filter(Boolean) })
@@ -417,10 +499,37 @@ if (import.meta.main) {
     await requireCi(head)
   }
 
-  // Build static data once per input digest.
+  // Build static data once per input digest and sync to R2 only when inputs change.
   const digest = dataInputDigest(ROOT, CACHE)
+  const r2Digest = r2DataDigest(digest, CACHE)
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
+  // The versions in the bucket: which build the newest was made from, which one the site is known to serve, when each was last served, and their file lists.
+  const versionsDir = join(CACHE, '.r2-versions')
+  mkdirSync(versionsDir, { recursive: true })
+  const stateFile = join(versionsDir, 'state.json')
+  /** @returns {{ digest: string, version: string, live: string, used: Record<string, number> }} */
+  const readState = () => existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', live: '', used: {} }
+  // Read again before each change, since another deploy may have written it.
+  const note = (/** @type {Partial<ReturnType<typeof readState>>} */ change) => {
+    const now = readState()
+    // The version served until now counts as used too: its week starts when it is replaced.
+    const next = { ...now, ...change, used: { ...now.used, ...(state.live && { [state.live]: Date.now() }), [version]: Date.now() } }
+    writeFileSync(`${stateFile}.${process.pid}`, JSON.stringify(next))
+    renameSync(`${stateFile}.${process.pid}`, stateFile)
+    return next
+  }
+  const state = readState()
+  let version = state.version
+  /** Where the image keys of a version are kept. @param {string} version */
+  const keysFile = version => join(versionsDir, `${version}.images.gz`)
+  /** Reads the image keys of a version from the bucket, for one that went up before they were noted. @param {string} version */
+  const bucketKeys = version => {
+    const dir = join(CACHE, 'scratch', `r2-stage-${process.pid}-${version}`)
+    process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
+    return storedImageKeys(JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8')), dir,
+      list => run('rclone', ['copy', R2_REMOTE, dir, '--files-from-raw', list, '--no-traverse', '--transfers', '32', '--checkers', '32']))
+  }
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -442,6 +551,27 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
+  const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
+  const r2Layout = `${r2Stage}-layout`
+  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version))
+  if (sync) {
+    const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
+    clear()
+    process.on('exit', clear)
+    linkOrCopyTree(cachedData, r2Stage)
+    const shardProblem = copyDictionaryShards(CACHE, r2Stage)
+    if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
+    const sealProblem = copySealCuts(CACHE, r2Stage)
+    if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
+    const sequencesProblem = copyVariationSequences(CACHE, r2Stage, join(ROOT, 'node_modules/ids-input/data/variant-descriptions.tsv.gz'))
+    if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
+    const stageProblem = dataProblem(r2Stage)
+    if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
+    version = layOutData(r2Stage, r2Layout)
+  } else {
+    console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
+  }
+
   // The site carries the compendium's records as of now, with a drawing for each new form. The checkout gets its own files back.
   const kept = ABBREVIATION_FILES.map(file => /** @type {const} */ ([file, readFileSync(file)]))
   const restore = () => { for (const [file, body] of kept) writeFileSync(file, body) }
@@ -457,7 +587,7 @@ if (import.meta.main) {
   try { renewed = renewAbbreviations(drawAbbreviations) } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
-  // The site is built before the bucket changes, so a build that fails leaves the live data alone.
+  process.env.HAN_INPUT_DATA_VERSION = version
   run('bun', ['run', 'build'])
   // A signal that came while a step ran is answered only when the event loop turns.
   await new Promise(resolve => setTimeout(resolve, 50))
@@ -465,16 +595,14 @@ if (import.meta.main) {
   process.off('exit', restore)
   for (const signal of SIGNALS) process.off(signal, stopped)
   const dist = join(ROOT, 'dist')
-  const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
-  rmSync(r2Stage, { recursive: true, force: true })
-  linkOrCopyTree(cachedData, r2Stage)
-  const stageProblem = copyDictionaryShards(CACHE, r2Stage) ?? copySealCuts(CACHE, r2Stage)
-    ?? copyVariationSequences(CACHE, r2Stage, join(ROOT, 'node_modules/ids-input/data/variant-descriptions.tsv.gz')) ?? dataProblem(r2Stage)
-  if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
 
-  // Read from the very files the bucket is made to hold, so the list and the data are of one release.
-  const imageKeys = atlasImageKeys([r2Stage, dist])
-  if (!imageKeys.length) { console.error('deploy stopped: the list of Glyph Atlas images is empty'); process.exit(1) }
+  // The images of this release: its site, and its data as staged here or as noted when that data went up.
+  const ownKeys = new Set(atlasImageKeys(sync ? [r2Stage, dist] : [dist]))
+  if (!ownKeys.size) { console.error('deploy stopped: this release shows no Glyph Atlas image'); process.exit(1) }
+  if (existsSync(keysFile(version))) for (const key of readKeys(keysFile(version))) ownKeys.add(key)
+  // Pages opened before this deploy go on with their own version of the data for a week, so its images are in use too.
+  const served = versionsToKeep({ ...state.used, ...(state.live && { [state.live]: started }) }, version, started).filter(other => other !== version)
+  const imageKeys = [...new Set([...ownKeys, ...served.flatMap(other => existsSync(keysFile(other)) ? readKeys(keysFile(other)) : bucketKeys(other))])].sort()
   const imageList = atlasImageList(imageKeys)
   const images = await releaseMark(`${SITE}/data/`, imageList)
   mkdirSync(join(dist, 'data'), { recursive: true })
@@ -483,21 +611,14 @@ if (import.meta.main) {
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
   console.log(`\n${images.count} Glyph Atlas images listed in ${images.path}`)
   if (!dry) {
-    // The list of the previous release goes before its data does: until the new mark is live, Glyph Atlas
-    // finds no list and removes nothing.
+    writeFileSync(keysFile(version), atlasImageList([...ownKeys].sort()).body)
+    // The list of the previous release goes first: until the new mark is live, Glyph Atlas finds no list and removes nothing.
     const listFile = join(CACHE, 'scratch', `atlas-images-${process.pid}.txt.gz`)
     writeFileSync(listFile, imageList.body)
     run('rclone', ['copyto', listFile, `${R2_REMOTE}/${images.path}`, '--checksum'])
     rmSync(listFile, { force: true })
     run('rclone', ['delete', R2_REMOTE, '--max-depth', '1', '--filter', `- /${images.path}`, '--filter', '+ /atlas-images-*.txt.gz', '--filter', '- *'])
   }
-
-  const sync = ['sync', r2Stage, R2_REMOTE, '--checksum', '--exclude', '/atlas-images-*.txt.gz', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s']
-  // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
-  // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
-  if (dry) console.log(`\ndry run: would run rclone ${sync.join(' ')}`)
-  else run('rclone', sync)
-  rmSync(r2Stage, { recursive: true, force: true })
 
   // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
   const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
@@ -506,9 +627,34 @@ if (import.meta.main) {
   process.stdout.write(listed.stdout ?? '')
   if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
   if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
+  // The files of the versions in use stay as they are, so the pages still served are not touched by the upload.
+  if (sync && dry) console.log(`\ndry run: would copy ${r2Layout} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
+  if (sync && !dry) {
+    // Noted before the upload, so that the files of a deploy that stops halfway are known.
+    cpSync(join(r2Layout, 'v', `${version}.json`), join(versionsDir, `${version}.json`))
+    note({})
+    // The list goes up after its files, so that no worker meets a list whose files are missing.
+    for (const part of ['o', 'v']) run('rclone', ['copy', join(r2Layout, part), `${R2_REMOTE}/${part}`, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+    note({ digest: r2Digest, version })
+  }
+  if (!sync && !dry) note({})
   if (!sinceStands(images.since, started, Date.now())) { console.error('\ndeploy stopped: it took too long for the time in its image list; run it again'); process.exit(1) }
-  run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])], UPLOAD_MAX_MS)
+  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])], UPLOAD_MAX_MS)
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
+
+  /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
+  const clearBucket = () => {
+    const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
+    const keep = versionsToKeep(note({ live: version }).used, version, Date.now())
+    const outdated = outdatedData(lists, keep)
+    if (!outdated.length) return
+    const listing = join(versionsDir, 'outdated.txt')
+    writeFileSync(listing, `${outdated.join('\n')}\n`)
+    const { status } = spawnSync('rclone', ['delete', R2_REMOTE, '--files-from-raw', listing, '--no-traverse', '--checkers', '32'], { stdio: 'inherit' })
+    if (status !== 0) { console.error(`\n${outdated.length} outdated data files stay in the bucket until the next deploy`); return }
+    for (const version of Object.keys(lists)) if (!keep.includes(version)) for (const file of [join(versionsDir, `${version}.json`), keysFile(version)]) rmSync(file, { force: true })
+    console.log(`\nremoved ${outdated.length} outdated data files from the bucket`)
+  }
 
   // The upload is live when the site serves this deploy's mark: the commit, and the list as it was named here.
   for (let attempt = 0; attempt < 20; attempt++) {
@@ -518,6 +664,7 @@ if (import.meta.main) {
       const list = await fetch(`${SITE}/data/${images.path}`).catch(() => null)
       const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images) : `${images.path} is not served`
       if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
+      clearBucket()
       if (!renewed) console.error(outage)
       console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
       process.exit(0)

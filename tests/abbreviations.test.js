@@ -113,6 +113,18 @@ describe('rows', () => {
     expect(categoriesOf(['yakja'])).toEqual(['abbreviation'])
     expect(categoriesOf(['大陸'])).toEqual([])
   })
+  test('Singapore and Malaysia have simplified characters and a region of their own', () => {
+    expect(categoriesOf(['simplified-sg', '新加坡'])).toEqual(['simplified'])
+    expect(categoriesOf(['abbreviation', 'simplified-sg'])).toEqual(['abbreviation', 'simplified'])
+    expect(regionsOf(['simplified-sg', '馬來西亞'])).toEqual(['my'])
+  })
+  test('a proposed form is neither, unless a scheme or a regional use has it', () => {
+    expect(categoriesOf(['abbreviation', '擬造字', '大陸'])).toEqual(['invented'])
+    expect(categoriesOf(['abbreviation', 'simplified-cn-2', '擬造字'])).toEqual(['simplified'])
+    expect(categoriesOf(['ryakuji', '擬造字'])).toEqual(['abbreviation'])
+    const made = abbreviationRows([entry(8, '⿰饣卤', ['abbreviation', '擬造字'], [])], new Map(), spellings)
+    for (const [q, n] of /** @type {[string, number][]} */ ([['', 0], ['category:simplified', 0], ['category:invented', 1], ['category:all', 1]])) expect(filterRows(made, abbreviationFilters(q), spellings), q).toHaveLength(n)
+  })
   test('a form taken over from the abbreviations belongs to both categories', () => {
     expect(categoriesOf(['simplified-cn', 'abbreviation'])).toEqual(['abbreviation', 'simplified'])
     expect(categoriesOf(['ryakuji', 'simplified-cn'])).toEqual(['abbreviation', 'simplified'])

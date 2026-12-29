@@ -9,7 +9,7 @@
 
 /** @typedef {'korean' | 'general' | 'vietnamese'} Notation */
 /** @typedef {'plus' | 'minus' | 'star' | 'slash' | 'at' | 'backslash' | 'less' | 'greater'} Operator */
-/** @typedef {{ code: 'empty' | 'expected-operand' | 'unexpected' | 'unclosed' | 'trailing' | 'foreign-sign', at: number }} Problem */
+/** @typedef {{ code: 'empty' | 'expected-operand' | 'unexpected' | 'unclosed' | 'trailing' | 'foreign-sign' | 'outside', at: number }} Problem */
 
 export const NOTATIONS = /** @type {const} */ (['korean', 'general', 'vietnamese'])
 
@@ -63,6 +63,8 @@ const WIDE = new Map([['＋', '+'], ['－', '-'], ['／', '/'], ['＊', '*'], ['
 /** Every sign of one character; a notation reports those it does not have. */
 const SIGNS = new Set(ARITHMETIC_SIGNS.flatMap(item => item.signs.map(sign => sign.char)).filter(char => char.length === 1))
 const MARKER = new Set(['▼', '▽'])
+/** A sign of any notation. A question mark also stands in running text. @param {string} char */
+const isSign = char => char !== '?' && char !== '？' && SIGNS.has(WIDE.get(char) ?? char)
 const COMPONENT = /[\p{Script=Han}\p{Co}]/u
 
 /** @param {string} notation */
@@ -94,17 +96,24 @@ export function isArithmetic(text, notation) {
 
 /** @typedef {{ type: 'operand', char: string, unknown?: boolean } | { type: 'operator', id: Operator } | { type: 'open' } | { type: 'close' } | { type: 'short' } | { type: 'foreign' }} Token */
 
-/** @param {string} text @param {Notation} notation @returns {{ tokens: Token[], marker: boolean, separator: boolean, text: string }} */
+/** In CBETA's notation [] holds one formula in running text. More brackets, or a sign outside them, make a formula that
+ * cannot be read whole. @param {string} text @param {Notation} notation @returns {{ tokens: Token[], marker: boolean, separator: boolean, text: string, problem?: Problem }} */
 function tokenize(text, notation) {
   let body = text
   let separator = false
+  /** @type {Problem | undefined} */
+  let problem
   if (notation === 'general') {
     const start = body.indexOf('[')
-    const end = start >= 0 ? body.indexOf(']', start + 1) : -1
+    const end = body.indexOf(']')
     if (start >= 0 && end > start) {
+      const extra = [...body.matchAll(/./gsu)].find(({ 0: char, index }) => index !== start && index !== end
+        && ('[]'.includes(char) || ((index < start || index > end) && (MARKER.has(char) || isSign(char)))))
+      if (extra) problem = { code: 'outside', at: extra.index }
       body = body.slice(start + 1, end)
       separator = true
-    }
+    } else if (end >= 0) problem = { code: 'unexpected', at: end }
+    else if (start >= 0) problem = { code: 'unclosed', at: start }
   }
   if (notation === 'vietnamese') body = body.replace(PLACEHOLDER, '')
   body = body.replace(SHORT_MARK, '\0')
@@ -129,7 +138,7 @@ function tokenize(text, notation) {
     if (SIGNS.has(plain) || MARKER.has(char)) { tokens.push({ type: 'foreign' }); continue }
     tokens.push({ type: 'operand', char })
   }
-  return { tokens, marker, separator, text: body }
+  return { tokens, marker, separator, text: body, problem }
 }
 
 /** @typedef {{ op: Operator, left: Node, right: Node } | { op: 'replace', left: Node, removed: Node, added: Node } | { op: 'short', part: Node } | { char: string, unknown?: boolean }} Node */
@@ -320,8 +329,9 @@ function notesList(found, notation, variant, separator) {
 /** Convert an arithmetic formula to IDS. `*`/`@`/`+` map to the closest IDS relation; the notes say
  * where the source leaves the position open. @param {string} text @param {Notation} [notation] @returns {ArithmeticConversion} */
 export function convertArithmetic(text, notation = 'korean') {
-  const { tokens, marker, separator } = tokenize(text, notation)
+  const { tokens, marker, separator, problem } = tokenize(text, notation)
   try {
+    if (problem) throw new ArithmeticError(problem.code, problem.at)
     const node = parse(tokens, notation)
     /** @type {Set<string>} */
     const found = new Set()

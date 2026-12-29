@@ -109,6 +109,15 @@ describe('arithmetic composition', () => {
       expect(result.problems[0]?.code).toBe(code)
     }
   })
+
+  test('reports what the brackets of a CBETA formula leave out', () => {
+    for (const [text, code] of [['[日]*[月]', 'outside'], ['[日*月]/皿', 'outside'], ['皿＊[日*月]', 'outside'], ['[目*侯]羅[口*羅]', 'outside'], ['[[日*月]/皿]', 'outside'], ['[日', 'unclosed'], ['羅[目*侯', 'unclosed'], ['日*月]', 'unexpected'], [']日*月[', 'unexpected'], ['[[日*月]', 'outside'], ['[日*月]\\皿', 'outside'], ['日＜[日*月]', 'outside'], ['▼[日*月]', 'outside']]) {
+      expect(convertArithmetic(text, 'general')).toMatchObject({ ids: '', parts: [], problems: [{ code }] })
+    }
+    expect(convertArithmetic('皿＊[日*月]', 'general').problems[0].at).toBe(1)
+    expect(convertArithmetic('[日*月]', 'general')).toMatchObject({ ids: '⿰日月', problems: [] })
+    for (const text of ['羅[目*侯]羅？', '（[目*侯]）']) expect(convertArithmetic(text, 'general')).toMatchObject({ ids: '⿰目侯', problems: [] })
+  })
 })
 
 test('detects an arithmetic query without taking codes or dates', () => {
