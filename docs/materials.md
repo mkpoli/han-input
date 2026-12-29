@@ -394,13 +394,14 @@ A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` co
 Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
 [charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
 
-`data/variation-drawings.json.gz` holds 1,473 drawings by han-compose from the descriptions, which the table shows in
-place of the GlyphWiki glyph and names. A drawing is there if it is composed of several parts, its thinnest part has
-strokes at least 0.7 times as wide as its heaviest, its shape is nearer to the GlyphWiki glyph of the sequence than to those of the character's other
-forms by a set margin, and it was found to have the registered form when looked at beside that glyph (2026-12-29). Of
-1,580 looked at so, 113 were left out: a part too thin (59), another form (50) or parts badly set (4). Each drawing is
-stored under the digest of the glyph it was compared with, so the table returns to GlyphWiki where that glyph changes.
-Forms are compared with each other on the GlyphWiki glyphs only.
+`data/variation-drawings.json.gz` holds 1,473 outlines that han-compose drew from the descriptions. The table shows them,
+marked han-compose, in place of the GlyphWiki glyph; sequences with one glyph there share a drawing. A drawing was a
+candidate if it is composed of several parts, the strokes of its thinnest part are on average at least 0.7 times as wide
+as those of its heaviest, and its shape is nearer to the glyph of its sequence than to the character's other forms by a
+set margin. The 1,580 candidates were looked at one by one beside that glyph (2026-12-29) and 113 left out: a part
+visibly too thin (59), another form (50), parts badly set (4). Where one drawing serves two glyphs, both were looked at.
+Each is stored under the digest of its glyph, so the table returns to GlyphWiki where that glyph changes. Two forms are
+laid over each other in one font or in GlyphWiki's glyphs, never in these drawings.
 
 Nom Na Tong has 1,192 sequences of its own; 898 are not in the database. The font assigns its selectors itself, so the
 other 294 can show a form other than the registered one. The table lists them apart and leaves them out of every count.

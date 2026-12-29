@@ -81,7 +81,7 @@ test('shows the approved drawing, and compares on the GlyphWiki glyph', () => {
 test('every stored drawing is a filled outline inside the box', () => {
   const { drawings } = JSON.parse(new TextDecoder().decode(Bun.gunzipSync(readFileSync(new URL('../data/variation-drawings.json.gz', import.meta.url)))))
   const wrong = Object.entries(drawings).flatMap(([char, forms]) => Object.entries(forms).filter(([digest, path]) =>
-    [...char].length !== 1 || !/^[0-9a-f]{12}$/.test(digest) || !/^M[MLQCZ\d -]+Z$/.test(path) || path.match(/-?\d+/g).some((/** @type {string} */ at) => Number(at) < -60 || Number(at) > 1060)).map(() => char))
+    [...char].length !== 1 || !/^[0-9a-f]{12}$/.test(digest) || !/^M[MLQCZ\d -]+Z$/.test(path) || (path.match(/-?\d+/g) ?? ['NaN']).some((/** @type {string} */ at) => !(Number(at) >= -60 && Number(at) <= 1060))).map(() => char))
   expect(wrong).toEqual([])
 })
 
