@@ -223,6 +223,18 @@ export function r2DataDigest(buildDigest, cacheDir) {
 }
 
 /**
+ * The version of a staged `/data` directory, from the names and bytes of its files: builds with the same data share it, so the
+ * copies browsers hold stay good. @param {string} dir
+ */
+export function dataVersion(dir) {
+  const hash = createHash('sha256')
+  for (const file of walkFiles(dir).map(file => relative(dir, file)).filter(file => !file.startsWith('.')).sort()) {
+    hash.update(`${file}\0`).update(createHash('sha256').update(readFileSync(join(dir, file))).digest())
+  }
+  return hash.digest('hex').slice(0, 12)
+}
+
+/**
  * Copies prebuilt dictionary trace and Glyph Atlas scan shards (`*.gz`) from the cache into
  * `app/public/data/q`, or returns an error string when the cache is missing them.
  * @param {string} cacheDir @param {string} dataDir
@@ -404,7 +416,8 @@ if (import.meta.main) {
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
   const syncedFile = join(CACHE, '.r2-synced-digest')
-  const lastSynced = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim() : ''
+  // The digest of what the bucket holds and the version of its files.
+  const [lastSynced = '', syncedVersion = ''] = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim().split(' ') : []
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -426,9 +439,12 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
-  if (syncData || rebuildData || lastSynced !== r2Digest) {
-    const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
+  let version = syncedVersion
+  const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
+  const sync = syncData || rebuildData || lastSynced !== r2Digest || !syncedVersion
+  if (sync) {
     rmSync(r2Stage, { recursive: true, force: true })
+    process.on('exit', () => rmSync(r2Stage, { recursive: true, force: true }))
     linkOrCopyTree(cachedData, r2Stage)
     const shardProblem = copyDictionaryShards(CACHE, r2Stage)
     if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
@@ -438,15 +454,7 @@ if (import.meta.main) {
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
-    if (dry) {
-      console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest})`)
-    } else {
-      // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
-      // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
-      run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
-      writeFileSync(syncedFile, `${r2Digest}\n`)
-    }
-    rmSync(r2Stage, { recursive: true, force: true })
+    version = dataVersion(r2Stage)
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
   }
@@ -461,6 +469,7 @@ if (import.meta.main) {
   try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
+  process.env.HAN_INPUT_DATA_VERSION = version
   run('bun', ['run', 'build'])
   restore()
   process.off('exit', restore)
@@ -476,7 +485,15 @@ if (import.meta.main) {
   process.stdout.write(listed.stdout ?? '')
   if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
   if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
-  run('bunx', [WRANGLER, 'deploy', ...(dry ? ['--dry-run'] : [])])
+  // The data goes up last, so that the pages still served meet the new files only for the moments before the new worker is live.
+  if (sync && dry) console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
+  if (sync && !dry) {
+    // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
+    // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
+    run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+    writeFileSync(syncedFile, `${r2Digest} ${version}\n`)
+  }
+  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
   // The upload is live when the site serves this commit's mark.

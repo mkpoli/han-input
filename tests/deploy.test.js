@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, dataVersion, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -147,6 +147,29 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'scripts', 'build.mjs'), 'v2')
     expect(dataInputDigest(repo, cache)).not.toBe(base)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('the version of the data follows names and bytes, whatever the time of a file', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-version-'))
+  try {
+    mkdirSync(join(root, 's'))
+    writeFileSync(join(root, 'methods.json'), '[1]')
+    writeFileSync(join(root, 's', 'a.gz'), 'gz')
+    const first = dataVersion(root)
+    expect(first).toMatch(/^[0-9a-f]{12}$/)
+    writeFileSync(join(root, '.complete'), 'x')
+    utimesSync(join(root, 'methods.json'), 1, 1)
+    expect(dataVersion(root)).toBe(first)
+    writeFileSync(join(root, 's', 'a.gz'), 'g2')
+    expect(dataVersion(root)).not.toBe(first)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('the data goes up after the build and before the worker, which gets its version', () => {
+  const source = readFileSync(join(import.meta.dirname, '../scripts/deploy.mjs'), 'utf8')
+  const places = ["HAN_INPUT_DATA_VERSION = version", "run('bun', ['run', 'build'])", "run('rclone'", "'deploy', '--var'"].map(part => source.indexOf(part))
+  expect(places).not.toContain(-1)
+  expect([...places].sort((a, b) => a - b)).toEqual(places)
 })
 
 test('linkOrCopyTree links nested files and skips .complete markers', () => {

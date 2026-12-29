@@ -141,6 +141,35 @@ describe('worker', () => {
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('<link rel="canonical" href="https://han.mkpo.li/methods">')
   })
+  test('the edge keeps the data files of two builds apart', async () => {
+    /** @type {Map<string, Response>} */
+    const kept = new Map()
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'caches')
+    Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: {
+      /** @param {Request} request */
+      async match(request) { return kept.get(request.url)?.clone() },
+      /** @param {Request} request @param {Response} response */
+      async put(request, response) { kept.set(request.url, response) },
+    } } })
+    try {
+      let body = 'first'
+      const bucket = { ...env, DATA: { async get() { return { body, size: body.length, httpEtag: `"${body}"` } }, async head() { return null } } }
+      const ask = async (/** @type {string} */ version, /** @type {string} */ asked) =>
+        (await worker.fetch(new Request(`https://han.mkpo.li/data/a.gz?v=${asked}`), { ...bucket, DATA_VERSION: version })).text()
+      expect(await ask('v1', 'v1')).toBe('first')
+      body = 'second'
+      // A new page meets a worker of the old build: answered from the bucket, not kept.
+      expect(await ask('v1', 'v2')).toBe('second')
+      expect([...kept.keys()]).toEqual(['https://han.mkpo.li/data/a.gz?v=v1'])
+      expect(await ask('v2', 'v2')).toBe('second')
+      // A page opened before the deploy still gets its file.
+      expect(await ask('v2', 'v1')).toBe('second')
+      expect([...kept.keys()]).toEqual(['https://han.mkpo.li/data/a.gz?v=v1', 'https://han.mkpo.li/data/a.gz?v=v2'])
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'caches', before)
+      else Reflect.deleteProperty(globalThis, 'caches')
+    }
+  })
   test('serves /data/* shards from R2 when DATA is bound and keeps /data/build.json on ASSETS', async () => {
     const objects = new Map([
       ['methods.json', { body: '[{"id":"cangjie5"}]', size: 19, httpEtag: '"m1"' }],
@@ -185,6 +214,17 @@ describe('worker', () => {
 
     const missing = await worker.fetch(new Request('https://han.mkpo.li/data/nope.gz'), r2Env)
     expect(missing.status).toBe(404)
+
+    // Only the data of the build this worker belongs to is kept; a page of another build is answered from the bucket.
+    const versioned = { ...r2Env, DATA_VERSION: 'v2' }
+    const own = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json?v=v2'), versioned)
+    expect(own.headers.get('cache-control')).toContain('max-age=3600')
+    const older = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json?v=v1'), versioned)
+    expect(older.status).toBe(200)
+    expect(older.headers.get('cache-control')).toBe('no-cache')
+    expect(await older.text()).toBe('[{"id":"cangjie5"}]')
+    const plain = await worker.fetch(new Request('https://han.mkpo.li/data/methods.json'), versioned)
+    expect(plain.headers.get('cache-control')).toContain('max-age=3600')
 
     const build = await worker.fetch(new Request('https://han.mkpo.li/data/build.json'), r2Env)
     expect(build.status).toBe(200)
