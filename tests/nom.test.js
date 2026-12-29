@@ -22,10 +22,10 @@ describe('the Nôm table', () => {
       expect(book.imprint.length).toBeGreaterThan(1)
     }
   })
-  test('gives one character, or the parts of one without a code, and a place for every book of every word, with 1761 where it was read', () => {
+  test('gives one character, or the parts of one without a code, and a place for every book of every word, with 1761 and 1898 where they were read', () => {
     for (const row of data.words) for (const book of data.books) {
       const use = row.uses[book.id]
-      if (!use && book.id === 'chi-nam') continue
+      if (!use && ['chi-nam', 'genibrel'].includes(book.id)) continue
       if (use.ids) {
         expect(use.char).toBeUndefined()
         expect(use.ids).toMatch(/^[⿰-⿻]\p{Script=Han}+/u)
@@ -50,6 +50,11 @@ describe('the Nôm table', () => {
       ['cày', '𦓿', '掑'], ['con', '𡥵', '昆'], ['đêm', '𣈘', '店'],
       ['đứa', '𠀲', '丁'], ['khản', '𠸦', '看'], ['người', '𠊛', '𠊚'], ['sân', '𡑝', '\u{31614}'], ['trong', '𥪝', '冲'],
     ])
+  })
+  test('keeps the characters in which Génibrel differs from 大南國音字彙, and the places not read', () => {
+    const read = data.words.filter(row => row.uses.genibrel)
+    expect(read.filter(row => row.uses.genibrel.char !== row.uses['quoc-am'].char).map(row => row.word + row.uses.genibrel.char)).toEqual(['cày𦓿', 'giữa𡧲', 'hùm𧳘'])
+    expect(data.words.filter(row => !row.uses.genibrel).map(row => row.word)).toEqual(['bếp', 'bước', 'mặt', 'ngồi', 'sân'])
   })
   test('keeps the characters of 1761 that no longer stand in 1851', () => {
     const older = data.words.filter(row => row.uses['chi-nam'] && row.uses['chi-nam'].char !== row.uses['nhat-dung'].char)
