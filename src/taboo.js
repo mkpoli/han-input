@@ -418,13 +418,11 @@ export function codePointHex(ch) {
  * @returns {boolean}
  */
 export function hasIvdForm(entry) {
-  return allTabooForms(entry).some(f =>
-    [...f].some(c => {
-      const cp = c.codePointAt(0) ?? 0
-      return cp >= 0xe0100 && cp <= 0xe01ef
-    }),
-  )
+  return allTabooForms(entry).some(isIvdSequence)
 }
+
+/** @param {string} form */
+const isIvdSequence = form => /[\u{E0100}-\u{E01EF}]/u.test(form)
 
 /**
  * Return the taboo category for an entry, defaulting to `'naming'` (名諱避諱).
@@ -614,7 +612,8 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
     if (category !== 'all' && entryCategory(entry) !== category) return false
     if (dynasty !== 'all' && entry.dynasty !== dynasty && TABOO_DYNASTY_PARENTS[entry.dynasty] !== dynasty) return false
     if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
-    if (filter === 'encoded' && !forms.length) return false
+    // A variation sequence is a shape registered for a character, which has no code of its own.
+    if (filter === 'encoded' && !forms.some(form => !isIvdSequence(form))) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
     if (filter === 'witness' && !entry.witnessImg) return false
     if (!q) return true
