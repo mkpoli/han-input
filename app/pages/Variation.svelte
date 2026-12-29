@@ -154,7 +154,6 @@
       <a href={`https://www.unicode.org/Public/${index.ucd}/ucd/StandardizedVariants.txt`} target="_blank" rel="noopener noreferrer">Unicode {index.ucd}</a>
       <a href="https://glyphwiki.org/" target="_blank" rel="noopener noreferrer">GlyphWiki</a>
       <a href="https://kamichikoichi.github.io/jigmo/" target="_blank" rel="noopener noreferrer">Jigmo (CC0)</a>
-      <a href="https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md" target="_blank" rel="noopener noreferrer">han-compose, KanjiVG (CC BY-SA 3.0)</a>
       <a href="https://github.com/mkpoli/han-input/blob/main/LICENSE-NotoSerifCJK.txt" target="_blank" rel="noopener noreferrer">Noto Serif CJK © Adobe (OFL)</a>
       <a href="https://github.com/nomfoundation/font/releases/tag/v5.21" target="_blank" rel="noopener noreferrer">Nom Na Tong 5.21 (MIT)</a>
       <a href="https://747.codeberg.page/vsselector/" target="_blank" rel="noopener noreferrer" lang="ja">異体字セレクタセレクタ</a>
