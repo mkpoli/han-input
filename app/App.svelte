@@ -22,6 +22,7 @@
   const traditionNotes = () => import('./ui/TraditionNotes.svelte')
   const dialectCard = () => import('./ui/DialectCard.svelte')
   const proposalCard = () => import('./ui/ProposalCard.svelte')
+  const musicCard = () => import('./ui/MusicCard.svelte')
 
   $effect(() => route.page === 'notfound' ? undefined : pageRoom().connect())
   $effect(() => cardRoom()?.connect())
@@ -120,7 +121,7 @@
   function dismissSheet() {
     backDetailOr(() => {
       if (ui.record && !route.c) closeRecord()
-      else { ui.dialect = ''; hideSheet() }
+      else { ui.dialect = ''; ui.music = null; hideSheet() }
     })
   }
 
@@ -144,6 +145,7 @@
   /** What stands in the card's place on some pages, each a script file of its own. @type {(() => Promise<{ default: import('svelte').Component<any> }>) | null} */
   const sidePanel = $derived(notesInCard ? traditionNotes
     : (route.page === 'dialects' || inDialectSet()) && ui.dialect && !route.c ? dialectCard
+    : route.page === 'music' && ui.music && !route.c ? musicCard
     : ui.record && !route.c ? proposalCard : null)
   const current = $derived(OWNER[route.page] ?? route.page)
 
@@ -152,6 +154,7 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     event.preventDefault()
     ui.dialect = ''
+    ui.music = null
     go(page)
   }
 

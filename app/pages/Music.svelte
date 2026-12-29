@@ -5,7 +5,8 @@
   import RccGlyph from '../ui/RccGlyph.svelte'
   import TuningTable from '../ui/TuningTable.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { open, route, setQuery } from '../lib/route.svelte.js'
+  import { route, setQuery } from '../lib/route.svelte.js'
+  import { choose, showMusic, ui } from '../lib/ui.svelte.js'
   import {
     MUSIC_GROUPS,
     MUSIC_SUBSYSTEMS,
@@ -96,6 +97,18 @@
     if (system === 'hogaku' || subsystem === 'sho') return 'ja'
     if (system === 'lulu') return 'ko-Hani'
     return 'zh-Hant'
+  }
+
+  /** @param {import('../../src/music.js').MusicEntry} entry */
+  function selectEntry(entry) {
+    if (entry.char) {
+      choose(entry.char)
+    } else if (entry.ids) {
+      const sources = [entry.sourceId, ...(entry.refs ?? [])]
+        .map(id => sourcesById.get(id))
+        .filter(/** @param {import('../../src/music.js').MusicSource | undefined} src @returns {src is import('../../src/music.js').MusicSource} */ src => !!src)
+      showMusic(entry, sources)
+    }
   }
 </script>
 
@@ -197,9 +210,9 @@
     class="panel-wrap"
   >
     {#if view === 'pitch'}
-      <PitchTables entries={filtered} {drawings} langOf={signLang} />
+      <PitchTables entries={filtered} {drawings} langOf={signLang} onSelect={selectEntry} />
       {#if activeSystem === 'nanguan' && ['all', 'quanzhou'].includes(activeSubsystem) && !query}
-        <TuningTable entries={dataset.entries} sources={sourcesById} {drawings} />
+        <TuningTable entries={dataset.entries} sources={sourcesById} {drawings} onSelect={selectEntry} />
       {/if}
     {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -225,9 +238,9 @@
             {@const role = useZhRole ? entry.roleZh : entry.roleEn}
             {@const lang = signLang(entry)}
             <tr
-              class:selected={!!entry.char && route.c === entry.char}
-              class:clickable={!!entry.char}
-              onclick={() => { if (entry.char) open(entry.char) }}
+              class:selected={entry.char ? route.c === entry.char : !route.c && ui.music?.entry.id === entry.id}
+              class:clickable={!!(entry.char || entry.ids)}
+              onclick={() => selectEntry(entry)}
             >
               <th scope="row">
                 <div class="char-cell">
@@ -236,26 +249,23 @@
                       type="button"
                       class="glyph-btn"
                       {lang}
-                      onclick={e => { e.stopPropagation(); if (entry.char) open(entry.char) }}
+                      onclick={e => { e.stopPropagation(); selectEntry(entry) }}
                     >
                       <span class="glyph-main">{entry.char}</span>
                       <span class="cp ui-mono">{codePointHex(entry.char)}</span>
                     </button>
                   {:else if entry.ids}
-                    <a
+                    <button
+                      type="button"
                       class="composed-link"
-                      href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={t('music.idsLabel')}
                       aria-label={`${entry.pitch} (${entry.ids})`}
-                      onclick={e => e.stopPropagation()}
+                      onclick={e => { e.stopPropagation(); selectEntry(entry) }}
                     >
                       <span class="composed-box">
                         <RccGlyph ids={entry.ids} path={drawings && (drawings[entry.ids] ?? '')} size="sm" />
                       </span>
                       <span class="ids-chip">{entry.ids}</span>
-                    </a>
+                    </button>
                     <span class="unencoded-tag">{t('music.unencoded')}</span>
                   {/if}
                   {#if entry.variants?.length}
@@ -265,7 +275,7 @@
                           type="button"
                           class="var-chip"
                           {lang}
-                          onclick={e => { e.stopPropagation(); open(v) }}
+                          onclick={e => { e.stopPropagation(); choose(v) }}
                         >{v}</button>
                       {/each}
                     </div>
@@ -277,7 +287,7 @@
                           type="button"
                           class="var-chip"
                           {lang}
-                          onclick={e => { e.stopPropagation(); open(comp) }}
+                          onclick={e => { e.stopPropagation(); choose(comp) }}
                         >{comp}</button>
                       {/each}
                     </div>
@@ -549,8 +559,14 @@
     display: grid;
     gap: 4px;
     justify-items: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: start;
     text-decoration: none;
     color: inherit;
+    cursor: pointer;
   }
   .composed-box {
     display: block;

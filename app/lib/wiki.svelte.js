@@ -198,6 +198,7 @@ export const dialectRoom = () => sharedDialects ?? page
 const cardTopic = $derived.by(() => {
   if (route.c) return 'char:' + route.c
   if ((route.page === 'dialects' || inDialectSet()) && ui.dialect) return 'char:' + ui.dialect
+  if (route.page === 'music' && ui.music?.entry.ids) return 'char:' + ui.music.entry.ids
   const held = ui.record
   if (!held) return null
   const row = held.record
