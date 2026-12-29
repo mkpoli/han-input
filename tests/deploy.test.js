@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, dataVersion, deployProblem, distProblem, linkOrCopyTree, migrationsWait, optionsOf, pruneBuilds } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -140,7 +140,8 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
-    writeFileSync(join(cache, '.r2-synced-digest'), 'abc')
+    mkdirSync(join(cache, '.r2-versions'))
+    writeFileSync(join(cache, '.r2-versions', 'state.json'), 'abc')
     writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
     expect(dataInputDigest(repo, cache)).toBe(base)
     // Editing a build script or cache input invalidates the digest.
@@ -149,25 +150,38 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('the version of the data follows names and bytes, whatever the time of a file', () => {
+test('the bucket holds each file once and a list for each version', () => {
   const root = mkdtempSync(join(tmpdir(), 'han-input-version-'))
+  const dir = join(root, 'data')
   try {
-    mkdirSync(join(root, 's'))
-    writeFileSync(join(root, 'methods.json'), '[1]')
-    writeFileSync(join(root, 's', 'a.gz'), 'gz')
-    const first = dataVersion(root)
+    mkdirSync(join(dir, 's'), { recursive: true })
+    writeFileSync(join(dir, 'methods.json'), '[1]')
+    writeFileSync(join(dir, 's', 'a.gz'), 'gz')
+    writeFileSync(join(dir, 's', 'b.gz'), 'gz')
+    const first = layOutData(dir, join(root, 'one'))
+    const list = JSON.parse(readFileSync(join(root, 'one', 'v', `${first}.json`), 'utf8'))
     expect(first).toMatch(/^[0-9a-f]{12}$/)
-    writeFileSync(join(root, '.complete'), 'x')
-    utimesSync(join(root, 'methods.json'), 1, 1)
-    expect(dataVersion(root)).toBe(first)
-    writeFileSync(join(root, 's', 'a.gz'), 'g2')
-    expect(dataVersion(root)).not.toBe(first)
+    expect(Object.keys(list)).toEqual(['methods.json', 's/a.gz', 's/b.gz'])
+    expect(list['s/a.gz']).toBe(list['s/b.gz'])
+    expect(readdirSync(join(root, 'one', 'o')).sort()).toEqual([...new Set(Object.values(list))].sort())
+    // The time of a file and the mark of a finished build do not make a new version.
+    writeFileSync(join(dir, '.complete'), 'x')
+    utimesSync(join(dir, 'methods.json'), 1, 1)
+    expect(layOutData(dir, join(root, 'two'))).toBe(first)
+    writeFileSync(join(dir, 's', 'a.gz'), 'g2')
+    expect(layOutData(dir, join(root, 'three'))).not.toBe(first)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('files that a kept version names stay in the bucket', () => {
+  const lists = { new: { a: '1', b: '3' }, old: { a: '1', b: '2' }, gone: { a: '0', b: '2', c: '1' } }
+  expect(outdatedData(lists, ['new', 'old'])).toEqual(['v/gone.json', 'o/0'])
+  expect(outdatedData(lists, ['new', 'old', 'gone'])).toEqual([])
 })
 
 test('the data goes up after the build and before the worker, which gets its version', () => {
   const source = readFileSync(join(import.meta.dirname, '../scripts/deploy.mjs'), 'utf8')
-  const places = ["HAN_INPUT_DATA_VERSION = version", "run('bun', ['run', 'build'])", "run('rclone'", "'deploy', '--var'"].map(part => source.indexOf(part))
+  const places = ["HAN_INPUT_DATA_VERSION = version", "run('bun', ['run', 'build'])", "run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
   expect(places).not.toContain(-1)
   expect([...places].sort((a, b) => a - b)).toEqual(places)
 })

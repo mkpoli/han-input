@@ -22,11 +22,13 @@ const REPO = 'mkpoli/han-input'
 const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
+/** How many versions of the data the bucket keeps, for pages opened before a deploy. */
+const KEPT_VERSIONS = 4
 const DATA = join(ROOT, 'app', 'public', 'data')
 /** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
 export const NO_RECORDS = 75
 const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
-const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-synced-digest', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-versions', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
@@ -223,15 +225,38 @@ export function r2DataDigest(buildDigest, cacheDir) {
 }
 
 /**
- * The version of a staged `/data` directory, from the names and bytes of its files: builds with the same data share it, so the
- * copies browsers hold stay good. @param {string} dir
+ * Lays a staged `/data` directory out as the bucket holds it: each file once as `o/<digest of its bytes>`, and the list of the
+ * version's files as `v/<version>.json`. Builds with the same data share the version, so the copies browsers hold stay good.
+ * @param {string} dir @param {string} dest @returns {string} the version
  */
-export function dataVersion(dir) {
-  const hash = createHash('sha256')
+export function layOutData(dir, dest) {
+  mkdirSync(join(dest, 'o'), { recursive: true })
+  mkdirSync(join(dest, 'v'), { recursive: true })
+  /** @type {Record<string, string>} */
+  const files = {}
   for (const file of walkFiles(dir).map(file => relative(dir, file)).filter(file => !file.startsWith('.')).sort()) {
-    hash.update(`${file}\0`).update(createHash('sha256').update(readFileSync(join(dir, file))).digest())
+    const digest = createHash('sha256').update(readFileSync(join(dir, file))).digest('hex').slice(0, 32)
+    files[file] = digest
+    const to = join(dest, 'o', digest)
+    if (existsSync(to)) continue
+    try { linkSync(join(dir, file), to) } catch { cpSync(join(dir, file), to) }
   }
-  return hash.digest('hex').slice(0, 12)
+  const list = JSON.stringify(files)
+  const version = createHash('sha256').update(list).digest('hex').slice(0, 12)
+  writeFileSync(join(dest, 'v', `${version}.json`), list)
+  return version
+}
+
+/**
+ * What the bucket no longer needs once a version is live: the lists of all versions but the last few that were live, and the
+ * files that only those name. @param {Record<string, Record<string, string>>} lists the file list of each version in the bucket
+ * @param {string[]} live the versions that were live, newest first
+ */
+export function outdatedData(lists, live) {
+  const old = Object.keys(lists).filter(version => !live.includes(version))
+  const used = new Set(live.flatMap(version => Object.values(lists[version] ?? {})))
+  const files = new Set(old.flatMap(version => Object.values(lists[version] ?? {})).filter(digest => !used.has(digest)))
+  return [...old.map(version => `v/${version}.json`), ...[...files].map(digest => `o/${digest}`)]
 }
 
 /**
@@ -415,9 +440,12 @@ if (import.meta.main) {
   const r2Digest = r2DataDigest(digest, CACHE)
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
-  const syncedFile = join(CACHE, '.r2-synced-digest')
-  // The digest of what the bucket holds and the version of its files.
-  const [lastSynced = '', syncedVersion = ''] = existsSync(syncedFile) ? readFileSync(syncedFile, 'utf8').trim().split(' ') : []
+  // The versions in the bucket: the digest each was built from in `state`, their file lists beside it.
+  const versionsDir = join(CACHE, '.r2-versions')
+  mkdirSync(versionsDir, { recursive: true })
+  const stateFile = join(versionsDir, 'state.json')
+  /** @type {{ digest: string, version: string, live: string[] }} */
+  const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', live: [] }
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -439,12 +467,14 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
-  let version = syncedVersion
+  let version = state.version
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
-  const sync = syncData || rebuildData || lastSynced !== r2Digest || !syncedVersion
+  const r2Layout = `${r2Stage}-layout`
+  const sync = syncData || rebuildData || state.digest !== r2Digest
   if (sync) {
-    rmSync(r2Stage, { recursive: true, force: true })
-    process.on('exit', () => rmSync(r2Stage, { recursive: true, force: true }))
+    const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
+    clear()
+    process.on('exit', clear)
     linkOrCopyTree(cachedData, r2Stage)
     const shardProblem = copyDictionaryShards(CACHE, r2Stage)
     if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
@@ -454,7 +484,7 @@ if (import.meta.main) {
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
-    version = dataVersion(r2Stage)
+    version = layOutData(r2Stage, r2Layout)
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
   }
@@ -485,22 +515,43 @@ if (import.meta.main) {
   process.stdout.write(listed.stdout ?? '')
   if (listed.status !== 0) { console.error('\ndeploy stopped: the waiting migrations could not be listed'); process.exit(listed.status ?? 1) }
   if (!dry && migrationsWait(listed.stdout)) run('bunx', [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--remote'])
-  // The data goes up last, so that the pages still served meet the new files only for the moments before the new worker is live.
-  if (sync && dry) console.log(`\ndry run: would sync ${r2Stage} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
+  // The files of the versions in use stay as they are, so the pages still served are not touched by the upload.
+  if (sync && dry) console.log(`\ndry run: would copy ${r2Layout} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
   if (sync && !dry) {
-    // A rebuilt shard has a new modification time; compared by time, rclone would rewrite the time of
-    // every unchanged shard with a server-side copy, one billed write each. Size and MD5 decide instead.
-    run('rclone', ['sync', r2Stage, R2_REMOTE, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
-    writeFileSync(syncedFile, `${r2Digest} ${version}\n`)
+    // The list goes up after its files, so that no worker meets a list whose files are missing.
+    for (const part of ['o', 'v']) run('rclone', ['copy', join(r2Layout, part), `${R2_REMOTE}/${part}`, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
+    cpSync(join(r2Layout, 'v', `${version}.json`), join(versionsDir, `${version}.json`))
+    Object.assign(state, { digest: r2Digest, version })
+    writeFileSync(stateFile, JSON.stringify(state))
   }
   run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
+
+  /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
+  const clearBucket = () => {
+    const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
+    const outdated = outdatedData(lists, state.live)
+    if (!outdated.length) return
+    const listing = join(versionsDir, 'outdated.txt')
+    writeFileSync(listing, `${outdated.join('\n')}\n`)
+    const { status } = spawnSync('rclone', ['delete', R2_REMOTE, '--files-from-raw', listing, '--no-traverse', '--checkers', '32'], { stdio: 'inherit' })
+    if (status !== 0) { console.error(`\n${outdated.length} outdated data files stay in the bucket until the next deploy`); return }
+    for (const version of Object.keys(lists)) if (!state.live.includes(version)) rmSync(join(versionsDir, `${version}.json`))
+    console.log(`\nremoved ${outdated.length} outdated data files from the bucket`)
+  }
 
   // The upload is live when the site serves this commit's mark.
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
-    if (live?.commit === head) { if (!renewed) console.error(outage); console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`); process.exit(0) }
+    if (live?.commit === head) {
+      state.live = [version, ...state.live.filter(old => old !== version)].slice(0, KEPT_VERSIONS)
+      writeFileSync(stateFile, JSON.stringify(state))
+      clearBucket()
+      if (!renewed) console.error(outage)
+      console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
+      process.exit(0)
+    }
     await new Promise(resolve => setTimeout(resolve, 3000))
   }
   console.error(`\nuploaded, but ${SITE}/data/build.json does not name ${head.slice(0, 9)} yet`)
