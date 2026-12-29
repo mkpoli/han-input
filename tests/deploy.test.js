@@ -270,8 +270,9 @@ test('reads the images of an older version of the data from the files the bucket
       linkOrCopyTree(join(bucket, 'o'), join(root, 'work', 'o'))
     }
     expect(storedImageKeys(files, join(root, 'work'), copy)).toEqual([key])
-    // An object the bucket no longer has stops the deploy instead of shortening the list.
-    expect(() => storedImageKeys({ ...files, 'q/b0.gz': 'gone' }, join(root, 'work2'), () => linkOrCopyTree(join(bucket, 'o'), join(root, 'work2', 'o')))).toThrow()
+    // A removal that broke off halfway leaves the list naming files that are gone, and the deploy still goes on.
+    expect(storedImageKeys({ ...files, 'q/b0.gz': 'gone' }, join(root, 'work2'), () => linkOrCopyTree(join(bucket, 'o'), join(root, 'work2', 'o')))).toEqual([key])
+    expect(storedImageKeys({ 'q/b0.gz': 'gone' }, join(root, 'work3'), () => {})).toEqual([])
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 

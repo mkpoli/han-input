@@ -291,7 +291,7 @@ export function outdatedData(lists, keep) {
 }
 
 /**
- * The image keys in the files of a version as the bucket holds them.
+ * The image keys in the files of a version as the bucket holds them. A file that a removal broken off halfway took out is shown by no page any more.
  * @param {Record<string, string>} files the version's file list @param {string} dir an empty place to work in
  * @param {(list: string) => void} copy brings the objects named in the file `list` from the bucket into `dir`
  */
@@ -302,10 +302,12 @@ export function storedImageKeys(files, dir, copy) {
   writeFileSync(list, `${[...new Set(wanted.map(([, digest]) => `o/${digest}`))].join('\n')}\n`)
   copy(list)
   for (const [file, digest] of wanted) {
-    const to = join(dir, 'data', file)
+    const from = join(dir, 'o', digest), to = join(dir, 'data', file)
+    if (!existsSync(from)) continue
     mkdirSync(dirname(to), { recursive: true })
-    linkSync(join(dir, 'o', digest), to)
+    linkSync(from, to)
   }
+  mkdirSync(join(dir, 'data'), { recursive: true })
   return atlasImageKeys([join(dir, 'data')])
 }
 
