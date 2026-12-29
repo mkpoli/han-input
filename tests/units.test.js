@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf, unitStep } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -177,6 +177,39 @@ describe('unit signs', () => {
       return cell ? signOf(cell.forms[0].cell) : undefined
     }
     expect([at('cn-1950', '10⁵'), at('cn-1909', '10⁴'), at('cn-5th', '10⁻¹'), at('cn-1935-zheng', '10⁻¹⁰')]).toEqual(['丰', '⿱乂萬', '⿰十分', '⿺毛少'])
+  })
+  test('imperial unit pairs expose exact multipliers in ascending or descending order', () => {
+    expect([
+      unitStep('inch', 'foot', 'length')?.label,
+      unitStep('foot', 'yard', 'length')?.label,
+      unitStep('yard', 'chain', 'length')?.label,
+      unitStep('chain', 'mile', 'length')?.label,
+      unitStep('mile', 'nautical mile', 'length'),
+    ]).toEqual(['×12', '×3', '×22', '×80', undefined])
+    expect([
+      unitStep('mile', 'foot', 'length')?.label,
+      unitStep('foot', 'inch', 'length')?.label,
+      unitStep('mile', 'fathom', 'length')?.label,
+      unitStep('fathom', 'foot', 'length')?.label,
+    ]).toEqual(['×5280', '×12', '×880', '×6'])
+    expect(unitStep('mile', 'foot', 'length')?.equation).toBe('1 mile = 5280 feet')
+    expect([
+      unitStep('gill', 'pint', 'capacity')?.label,
+      unitStep('pint', 'quart', 'capacity')?.label,
+      unitStep('quart', 'gallon', 'capacity')?.label,
+      unitStep('gallon', 'peck', 'capacity')?.label,
+      unitStep('peck', 'bushel', 'capacity')?.label,
+      unitStep('bushel', 'gallon', 'capacity')?.label,
+      unitStep('l', 'bushel', 'capacity'),
+    ]).toEqual(['×4', '×2', '×4', 'UK ×2', '×4', 'UK ×8', undefined])
+    expect([
+      unitStep('ounce', 'pound', 'mass')?.label,
+      unitStep('pound', 'hundredweight', 'mass')?.label,
+      unitStep('hundredweight', 'ton', 'mass')?.label,
+      unitStep('hundredweight', 'stone', 'mass')?.label,
+      unitStep('stone', 'ounce', 'mass')?.label,
+      unitStep('pennyweight', 'scruple', 'mass'),
+    ]).toEqual(['avdp ×16', 'UK ×112 · US ×100', '×20', 'UK ×8', 'avdp ×224', undefined])
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

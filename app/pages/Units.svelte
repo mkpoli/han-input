@@ -3,7 +3,7 @@
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { COMPARED, alignedRows, cellsOf, comparedRows, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf } from '../../src/units.js'
+  import { COMPARED, alignedRows, cellsOf, comparedRows, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf, unitStep } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
   /** @typedef {import('../../src/units.js').Label} Label */
@@ -188,7 +188,7 @@
                     {#each others as row (row.quantity)}
                       <div class="row">
                         <dt>{@render heading(row, card)}</dt>
-                        <dd>{#each row.cells as cell (cell.unit)}{@render signOfUnit(cell, row, card)}{/each}</dd>
+                        <dd>{#each row.cells as cell, index (cell.unit)}{@const step = index > 0 ? unitStep(row.cells[index - 1].unit, cell.unit, row.quantity) : undefined}{#if step}<span class="linked"><span class="step" title={step.equation}><span class="factor" aria-hidden="true">{step.label}</span><span class="sr-only">{step.equation}</span><span class="line" aria-hidden="true"></span></span>{@render signOfUnit(cell, row, card)}</span>{:else}{@render signOfUnit(cell, row, card)}{/if}{/each}</dd>
                       </div>
                     {/each}
                   </dl>
@@ -329,6 +329,11 @@
   dt small { display: block; }
   dd { display: flex; flex-wrap: wrap; gap: 10px 6px; }
   .cell { display: grid; justify-items: center; align-content: start; min-inline-size: 3.25rem; text-align: center; }
+  .linked { display: inline-flex; align-items: start; gap: 6px; }
+  .step { display: inline-grid; justify-items: center; align-content: start; gap: 3px; padding-block-start: 0.45rem; min-inline-size: 2.1rem; color: var(--ui-color-ink-muted); }
+  .step .factor { font-size: 0.6875rem; line-height: 1; white-space: nowrap; }
+  .step .line { inline-size: 100%; block-size: 1px; background: var(--ui-color-border-strong, var(--ui-color-ink-muted)); opacity: 0.65; }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .unit, .note { font-size: var(--ui-text-xs); line-height: 1.35; color: var(--ui-color-ink-muted); }
 
   .powers { inline-size: auto; }
