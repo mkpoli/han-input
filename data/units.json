@@ -18,6 +18,11 @@
       "url": "https://dl.ndl.go.jp/pid/970485/1/73"
     },
     {
+      "id": "lobscheid",
+      "short": "羅存德《英華字典》1866–1869",
+      "label": "羅存德（Wilhelm Lobscheid）《英華字典》（English and Chinese Dictionary, with the Punti and Mandarin Pronunciation），香港：Daily Press Office，1866–1869，Sesqui條"
+    },
+    {
       "id": "society",
       "short": "中國化學會歐洲支會戊申年報告1908",
       "label": "中國化學會歐洲支會〈萬國通用之度量衡譯名〉，戊申年報告（手寫本），1908，65頁；重刊於實業部全國度量衡局《大數小數命名標準研究意見書》，1934，67頁"
@@ -67,6 +72,11 @@
       "id": "notice1977",
       "short": "〈部分計量單位名稱統一用字表〉1977",
       "label": "中國文字改革委員會、國家標準計量局〈關於部分計量單位名稱統一用字的通知〉附表，1977年7月20日；據後出彙編重印本201–204頁（書名待查）"
+    },
+    {
+      "id": "moea2023",
+      "short": "《法定度量衡單位及前綴詞》2023",
+      "label": "中華民國經濟部《法定度量衡單位及前綴詞》（原名《法定度量衡單位及其所用之倍數、分數之名稱、定義及代號》），2023年10月31日經標字第11253500430號公告修正"
     },
     {
       "id": "nist",
@@ -272,6 +282,32 @@
                 { "unit": "kg", "char": "瓩", "readings": [ "キログラム" ] },
                 { "unit": "g", "char": "瓦", "readings": [ "グラム" ] },
                 { "unit": "mg", "char": "瓱", "readings": [ "ミリグラム" ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobscheid",
+      "land": "cn",
+      "by": {
+        "zh": "羅存德",
+        "en": "Wilhelm Lobscheid"
+      },
+      "when": {
+        "zh": "1866–1869",
+        "en": "1866–1869"
+      },
+      "source": "lobscheid",
+      "parts": [
+        {
+          "id": "cn-1866-lobscheid",
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "1.5", "ids": "⿱⿰五分三", "name": "一个半", "meaning": { "zh": "sesqui-（一倍半）", "en": "sesqui- (one and a half)" } }
               ]
             }
           ]
@@ -1855,6 +1891,32 @@
                 { "unit": "mel", "char": "𠸍", "name": "美", "meaning": { "zh": "音調", "en": "pitch" } },
                 { "unit": "denier", "char": "𥿝", "name": "旦", "meaning": { "zh": "纖度", "en": "fineness" } },
                 { "unit": "tex", "char": "𲸰", "name": "特", "meaning": { "zh": "纖度", "en": "fineness" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moea",
+      "land": "cn",
+      "by": {
+        "zh": "經濟部",
+        "en": "Ministry of Economic Affairs (ROC)"
+      },
+      "when": {
+        "zh": "2023",
+        "en": "2023"
+      },
+      "source": "moea2023",
+      "parts": [
+        {
+          "id": "cn-2023-moea",
+          "rows": [
+            {
+              "quantity": "various",
+              "cells": [
+                { "unit": "rad", "char": "弳", "meaning": { "zh": "平面角", "en": "plane angle" } }
               ]
             }
           ]
