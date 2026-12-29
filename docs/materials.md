@@ -258,6 +258,7 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 | 指南玉音解義, HM.2225 | 1761, 「皇朝景興二十二年次辛巳孟春穀日」 at the end of the preface; title page 「明鑑板」 | image of the scan | [archive.org](https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia), public domain mark; the page links to the same images at [Việt Điển 858](https://viet-dien.com/read/858/1) |
 | 日用常談 | 1851, 「嗣德四年春月新鐫」, 「同文齋藏板」; copy R.1726. The preface has the earlier date 「嗣德元年孟冬月吉日新刊」 (1848) | image of the scan | [Việt Điển 860](https://viet-dien.com/read/860/1), CC BY 4.0 |
 | 大南國音字彙 (Đại Nam quấc âm tự vị), Huình Tịnh Của | 1895 (vol. 1) and 1896 (vol. 2), Saigon, Imprimerie Rey, Curiol & Cie | printed page | [Vietnamese Wikisource](https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf), CC BY-SA 4.0 |
+| 大越國音漢字法釋集成 (Dictionnaire annamite-français), J. F. M. Génibrel, second edition | 1898, Saigon, Imprimerie de la Mission à Tân Định | printed page | [archive.org](https://archive.org/details/DictionnaireAnnamiteFrancaisGenbirel), a Google scan of the copy at the University of California; public domain by age |
 | 大南國語, 阮文珊 | 1899, 「成泰己亥年孟秋鐫」, 「文江多牛文山堂藏板」 | image of the scan | [Việt Điển 859](https://viet-dien.com/read/859/1), CC BY 4.0 |
 
 **What is entered.** A word enters when its character was seen on the page image in 日用常談, 大南國音字彙 and 大南國語, and in the first and the last of them by at least one separate reading as well. 指南玉音解義 is added to a word on the same terms, and its place stays empty until then. Except for 大南國音字彙 the books print no modern spelling: the word is a reading of the gloss under the Chinese headword, which is shown beside the page. One place is given for each book, so another spelling elsewhere in the same book is possible.
@@ -281,7 +282,9 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 | *sân* | 𡑝 | 𱘔 |
 | *trong* | 𥪝 | 冲 |
 
-*Giữa* is 𡧲 in 日用常談 and 𡨌 in the two later books. The Nôm Foundation's edition also has 𡧲.
+*Giữa* is 𡧲 in 日用常談 and Génibrel, and 𡨌 in 大南國音字彙 and 大南國語. The Nôm Foundation's edition also has 𡧲. *Hùm* is 𧳘 in Génibrel alone, and 𤞻 in the others.
+
+**Génibrel 1898.** The letter *n* beside a character marks a vernacular word; the headwords are in modern spelling, so the word is the book's own. Pages were found through the text layer of the scan and read on the image, with one separate reading of each character. Where that reading differed in a part, a second reader saw the picture once, and the shape was compared with characters the book prints elsewhere: 臥 (p. 526) for *nằm*, 內 (p. 498) for *núi*, and 多 in *đi* (p. 211) for *đá*. Two prints differ in small ways from the encoded character shown: *mây* has 辶 around 雨 and 米, and *núi* has a further stroke at the head of 內. *Trong* "in" is the second sense of 冲 (the first is "clear"), and *xây* "build" the second of 𡏦 (the first is "turn"). *Bếp* (p. 32), *bước* (p. 57), *mặt* (p. 443), *ngồi* (p. 532) and *sân* (p. 692) stay empty, because the readings disagree in one part. Read 2026-12-27 to 2026-12-29; asked for by NGWU YOH.
 
 **A second reading of 日用常談.** The [Nôm Foundation's edition](https://nomfoundation.org/nom-tools/Nhat-dung-thuong-dam-Dictionary/Table-of-contents?uiLang=vn) transcribes the same copy, R.1726 (Lê Văn Cường; checked 2026-12-27), so it checks the reading and is no second witness.
 Of the 47 words, 44 were found there and 42 have the same character.
