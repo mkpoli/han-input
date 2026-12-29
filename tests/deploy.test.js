@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds, runLocked, sinceStands, storedImageKeys, versionsToKeep } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, notedVersions, optionsOf, outdatedData, pruneBuilds, runLocked, sinceStands, storedImageKeys, versionsToKeep } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -180,6 +180,14 @@ test('files that a kept version names stay in the bucket', () => {
   const lists = { new: { a: '1', b: '3' }, old: { a: '1', b: '2' }, gone: { a: '0', b: '2', c: '1' } }
   expect(outdatedData(lists, ['new', 'old'])).toEqual(['v/gone.json', 'o/0'])
   expect(outdatedData(lists, ['new', 'old', 'gone'])).toEqual([])
+})
+
+test('the versions noted are those with a file list', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'han-input-versions-'))
+  try {
+    for (const name of ['state.json', 'outdated.txt', '13d24ba77876.json', '13d24ba77876.images.gz', 'aaaaaaaaaaa1.images.gz']) writeFileSync(join(dir, name), '')
+    expect(notedVersions(dir)).toEqual(['13d24ba77876'])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
 test('a version stays for a week after it was last served, and the present one always', () => {

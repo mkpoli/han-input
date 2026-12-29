@@ -309,6 +309,11 @@ export function storedImageKeys(files, dir, copy) {
   return atlasImageKeys([join(dir, 'data')])
 }
 
+/** The versions the bucket may still hold: a version's file list goes from here only once its files are out of the bucket. @param {string} dir */
+export function notedVersions(dir) {
+  return readdirSync(dir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => name.slice(0, 12))
+}
+
 /** The versions to keep once `present` is live. @param {Record<string, number>} used when each was last served @param {string} present @param {number} now */
 export function versionsToKeep(used, present, now) {
   return Object.keys(used).filter(version => version === present || now - used[version] < VERSION_KEPT_MS)
@@ -527,8 +532,10 @@ if (import.meta.main) {
   const bucketKeys = version => {
     const dir = join(CACHE, 'scratch', `r2-stage-${process.pid}-${version}`)
     process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
-    return storedImageKeys(JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8')), dir,
+    const keys = storedImageKeys(JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8')), dir,
       list => run('rclone', ['copy', R2_REMOTE, dir, '--files-from-raw', list, '--no-traverse', '--transfers', '32', '--checkers', '32']))
+    if (!dry && keys.length) writeFileSync(keysFile(version), atlasImageList(keys).body)
+    return keys
   }
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
@@ -598,11 +605,11 @@ if (import.meta.main) {
 
   // The images of this release: its site, and its data as staged here or as noted when that data went up.
   const ownKeys = new Set(atlasImageKeys(sync ? [r2Stage, dist] : [dist]))
-  if (!ownKeys.size) { console.error('deploy stopped: this release shows no Glyph Atlas image'); process.exit(1) }
   if (existsSync(keysFile(version))) for (const key of readKeys(keysFile(version))) ownKeys.add(key)
-  // Pages opened before this deploy go on with their own version of the data for a week, so its images are in use too.
-  const served = versionsToKeep({ ...state.used, ...(state.live && { [state.live]: started }) }, version, started).filter(other => other !== version)
-  const imageKeys = [...new Set([...ownKeys, ...served.flatMap(other => existsSync(keysFile(other)) ? readKeys(keysFile(other)) : bucketKeys(other))])].sort()
+  if (!ownKeys.size) { console.error('deploy stopped: this release shows no Glyph Atlas image'); process.exit(1) }
+  // Pages opened before this deploy go on with their own version of the data, so the images of every version still in the bucket are in use too.
+  const others = notedVersions(versionsDir).filter(other => other !== version)
+  const imageKeys = [...new Set([...ownKeys, ...others.flatMap(other => existsSync(keysFile(other)) ? readKeys(keysFile(other)) : bucketKeys(other))])].sort()
   const imageList = atlasImageList(imageKeys)
   const images = await releaseMark(`${SITE}/data/`, imageList)
   mkdirSync(join(dist, 'data'), { recursive: true })
@@ -644,7 +651,7 @@ if (import.meta.main) {
 
   /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
   const clearBucket = () => {
-    const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
+    const lists = Object.fromEntries(notedVersions(versionsDir).map(version => [version, JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8'))]))
     const keep = versionsToKeep(note({ live: version }).used, version, Date.now())
     const outdated = outdatedData(lists, keep)
     if (!outdated.length) return
