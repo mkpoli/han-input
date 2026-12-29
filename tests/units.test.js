@@ -143,6 +143,14 @@ describe('unit signs', () => {
     const named = lists.find(({ id }) => id === 'cn-1934-system')?.rows.flatMap(row => row.cells) ?? []
     expect(named.filter(cell => cell.meaning).map(({ unit }) => unit)).toEqual(['sthène', 'dyne', 'joule', 'erg', 'watt', 'pièze', 'ohm', 'ampere', 'volt', 'coulomb', 'farad', 'henry', 'calorie'])
   })
+  test('the lists of 1935 name gram and centimetre apart and fractions down to 10⁻¹²', () => {
+    const cells = (/** @type {string} */ id) => Object.fromEntries((lists.find(list => list.id === id)?.rows ?? []).flatMap(row => row.cells).map(cell => [cell.unit, signOf(cell)]))
+    const legal = cells('cn-1935-legal')
+    expect([legal.cm, legal.g, legal.dg, legal.cg, legal.mg]).toEqual(['⿰公分', '⿲公彳分', '⿲公彳厘', '⿲公彳毫', '⿲公彳糸'])
+    expect(legal.ml).toBeUndefined()
+    expect(cells('cn-1935-sound').ml).toBe('𥪳')
+    expect(Object.keys(cells('cn-1935-zheng'))).toHaveLength(12)
+  })
   test('the table of 1977 gives the adopted name of every retired character', () => {
     const cells = lists.find(({ id }) => id === 'cn-1977')?.rows.flatMap(row => row.cells) ?? []
     expect(cells).toHaveLength(20)

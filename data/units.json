@@ -38,6 +38,16 @@
       "label": "實業部全國度量衡局《大數小數命名標準研究意見書》，1934，71–80頁"
     },
     {
+      "id": "supplement1935",
+      "short": "《大數小數命名標準研究意見書》補充意見1935",
+      "label": "實業部全國度量衡局《大數小數命名標準研究意見書補充意見及新勘誤表》，南京，1935，3–4頁"
+    },
+    {
+      "id": "report1935",
+      "short": "〈法定度量衡標準制單位定義與名稱確立之緣由〉1935",
+      "label": "〈法定度量衡標準制單位定義與名稱確立之緣由〉（實業部全國度量衡局向行政院審查會報告詞），《工業標準與度量衡》1卷8期，1935，17–18頁"
+    },
+    {
       "id": "dongfang",
       "short": "《東方雜誌》32卷3號，1935",
       "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
@@ -73,7 +83,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 147,
+  "elsewhereCount": 120,
   "joins": [
     [
       "jp-1891",
@@ -1411,6 +1421,192 @@
               "page": "73",
               "cells": [
                 { "unit": "calorie", "ids": "⿰火卡", "meaning": { "zh": "熱量", "en": "heat" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zheng",
+      "land": "cn",
+      "by": {
+        "zh": "鄭禮明",
+        "en": "Zheng Liming"
+      },
+      "when": {
+        "zh": "1935",
+        "en": "1935"
+      },
+      "source": "supplement1935",
+      "parts": [
+        {
+          "id": "cn-1935-zheng",
+          "title": {
+            "zh": "小數命名",
+            "en": "Names of decimals"
+          },
+          "rows": [
+            {
+              "quantity": "fraction",
+              "page": "3–4",
+              "cells": [
+                { "unit": "10⁻¹", "char": "毛" },
+                { "unit": "10⁻²", "char": "分" },
+                { "unit": "10⁻³", "char": "厘" },
+                { "unit": "10⁻⁴", "ids": "⿺毛厘" },
+                { "unit": "10⁻⁵", "ids": "⿰分厘" },
+                { "unit": "10⁻⁶", "char": "忽" },
+                { "unit": "10⁻⁷", "ids": "⿺毛忽" },
+                { "unit": "10⁻⁸", "ids": "⿰分忽" },
+                { "unit": "10⁻⁹", "char": "少" },
+                { "unit": "10⁻¹⁰", "ids": "⿺毛少" },
+                { "unit": "10⁻¹¹", "ids": "⿰分少" },
+                { "unit": "10⁻¹²", "ids": "⿰厘少" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bureau-1935",
+      "land": "cn",
+      "by": {
+        "zh": "全國度量衡局",
+        "en": "National Bureau of Weights and Measures"
+      },
+      "when": {
+        "zh": "1935",
+        "en": "1935"
+      },
+      "source": "report1935",
+      "parts": [
+        {
+          "id": "cn-1935-legal",
+          "title": {
+            "zh": "法定名稱縮寫為一字法（可採用）",
+            "en": "Legal names written as one character (may be adopted)"
+          },
+          "mark": {
+            "zh": "一字",
+            "en": "one character"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "18",
+              "cells": [
+                { "unit": "km", "ids": "⿰公里", "name": "公里" },
+                { "unit": "hm", "ids": "⿰公引", "name": "公引" },
+                { "unit": "dam", "ids": "⿰公丈", "name": "公丈" },
+                { "unit": "m", "ids": "⿰公尺", "name": "公尺" },
+                { "unit": "dm", "ids": "⿰公寸", "name": "公寸" },
+                { "unit": "cm", "ids": "⿰公分", "name": "公分" },
+                { "unit": "mm", "ids": "⿰公厘", "name": "公釐" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "18",
+              "cells": [
+                { "unit": "kl", "ids": "⿰公秉", "name": "公秉" },
+                { "unit": "hl", "ids": "⿰公石", "name": "公石" },
+                { "unit": "dal", "ids": "⿰公斗", "name": "公斗" },
+                { "unit": "l", "ids": "⿰公升", "name": "公升" },
+                { "unit": "dl", "ids": "⿰公合", "name": "公合" },
+                { "unit": "cl", "ids": "⿰公勺", "name": "公勺" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "17–18",
+              "cells": [
+                { "unit": "t", "ids": "⿰公敦", "name": "公鐓" },
+                { "unit": "100 kg", "ids": "⿰公詹", "name": "公擔" },
+                { "unit": "10 kg", "ids": "⿰公𩶷", "name": "公衡" },
+                { "unit": "kg", "ids": "⿰公斤", "name": "公斤" },
+                { "unit": "hg", "ids": "⿰公兩", "name": "公兩" },
+                { "unit": "dag", "ids": "⿰公戔", "name": "公錢" },
+                { "unit": "g", "ids": "⿲公彳分", "name": "公分" },
+                { "unit": "dg", "ids": "⿲公彳厘", "name": "公釐" },
+                { "unit": "cg", "ids": "⿲公彳毫", "name": "公毫" },
+                { "unit": "mg", "ids": "⿲公彳糸", "name": "公絲" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "18",
+              "cells": [
+                { "unit": "ha", "ids": "⿰公頃", "name": "公頃" },
+                { "unit": "a", "ids": "⿰公亩", "name": "公畝" },
+                { "unit": "ca", "ids": "⿰公𫮈", "name": "公釐" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1935-sound",
+          "title": {
+            "zh": "依照法定名稱順序加西音簡字縮寫法（可不採用）",
+            "en": "Western sound part in the order of the legal names (need not be adopted)"
+          },
+          "mark": {
+            "zh": "西音",
+            "en": "Western sound"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "18",
+              "cells": [
+                { "unit": "km", "char": "粴" },
+                { "unit": "hm", "char": "粌" },
+                { "unit": "dam", "char": "粀" },
+                { "unit": "m", "char": "粎" },
+                { "unit": "dm", "char": "籿" },
+                { "unit": "cm", "char": "粉" },
+                { "unit": "mm", "char": "糎" }
+              ]
+            },
+            {
+              "quantity": "capacity",
+              "page": "18",
+              "cells": [
+                { "unit": "kl", "char": "𥪕" },
+                { "unit": "hl", "char": "䇉" },
+                { "unit": "dal", "char": "䇆" },
+                { "unit": "l", "char": "竔" },
+                { "unit": "dl", "char": "𥩻" },
+                { "unit": "cl", "char": "𥩘" },
+                { "unit": "ml", "char": "𥪳" }
+              ]
+            },
+            {
+              "quantity": "mass",
+              "page": "17–18",
+              "cells": [
+                { "unit": "t", "char": "𠓎" },
+                { "unit": "100 kg", "char": "𠓏" },
+                { "unit": "10 kg", "char": "𠓈" },
+                { "unit": "kg", "char": "𠒙" },
+                { "unit": "hg", "ids": "⿺克兩" },
+                { "unit": "dag", "char": "𠒲" },
+                { "unit": "g", "char": "兝" },
+                { "unit": "dg", "char": "兣" },
+                { "unit": "cg", "char": "兞" },
+                { "unit": "mg", "char": "𠒭" }
+              ]
+            },
+            {
+              "quantity": "area",
+              "page": "18",
+              "cells": [
+                { "unit": "ha", "char": "𩓩" },
+                { "unit": "a", "char": "𤲾" },
+                { "unit": "ca", "char": "𬪿" }
               ]
             }
           ]
