@@ -182,14 +182,30 @@
     }
   }
 
+  /** @param {string} id */
+  function focusGroupTrigger(id) {
+    const trigger = railEl?.querySelector(`button[data-group="${id}"]`)
+    if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true })
+  }
+
   /** @param {MouseEvent} event @param {string} page */
   function nav(event, page) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     event.preventDefault()
+    const closed = mobileGroup
+    const fromSubmenu = Boolean(closed && document.activeElement instanceof Node && railEl?.querySelector(`#nav-group-${closed}`)?.contains(document.activeElement))
     mobileGroup = null
     settings = false
     ui.dialect = ''
     go(page)
+    if (closed && fromSubmenu) focusGroupTrigger(closed)
+  }
+
+  /** @param {FocusEvent} event */
+  function railFocusOut(event) {
+    if (!mobile || !mobileGroup) return
+    const next = event.relatedTarget
+    if (next instanceof Node && !railEl?.contains(next)) mobileGroup = null
   }
 
   /** @param {PointerEvent} event */
@@ -213,8 +229,7 @@
       if (mobileGroup) {
         const closed = mobileGroup
         mobileGroup = null
-        const trigger = railEl?.querySelector(`button[data-group="${closed}"]`)
-        if (trigger instanceof HTMLElement) trigger.focus()
+        focusGroupTrigger(closed)
       }
     }
   }
@@ -223,7 +238,7 @@
 <svelte:window onkeydown={keys} onpointerdown={outsideClick} />
 
 <div class="shell" bind:this={shell}>
-  <nav class="rail" bind:this={railEl} bind:clientHeight={railHeight} style:--rail-h="{railHeight}px" aria-label={t('nav.label')}>
+  <nav class="rail" bind:this={railEl} bind:clientHeight={railHeight} style:--rail-h="{railHeight}px" onfocusout={railFocusOut} aria-label={t('nav.label')}>
     <div class="site">
       <SiteSelect home={event => nav(event, '')}><span class="seal ui-script" aria-hidden="true">字</span></SiteSelect>
     </div>
@@ -323,8 +338,8 @@
 
 <style>
   .shell{--rail-w:148px;--card-w:440px;--dock-h:56px;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr) var(--card-w);grid-template-rows:minmax(0,1fr) var(--dock-h);block-size:100dvh}
-  .rail{--ui-color-focus:var(--p-rail-ink);grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;background:var(--p-rail);color:var(--p-rail-ink);padding-block:var(--ui-space-lg)}
-  .rail :is(a,button):focus-visible{outline-offset:-2px}
+  .rail{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;background:var(--p-rail);color:var(--p-rail-ink);padding-block:var(--ui-space-lg)}
+  .pages :is(a,button):focus-visible,.gear:focus-visible{outline-color:var(--p-rail-ink);outline-offset:-2px}
   .site{position:relative;display:flex;justify-content:center}
   .seal{display:grid;place-items:center;inline-size:48px;block-size:48px;border-radius:2px;background:var(--p-seal);color:#fff8f2;font-size:34px;line-height:1;text-decoration:none}
   .pages{list-style:none;margin:var(--ui-space-xl) 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
