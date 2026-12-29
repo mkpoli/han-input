@@ -58,7 +58,7 @@ describe('unit signs', () => {
   test('the side-by-side view has one row for joined lists and names those with the quantity', () => {
     const named = (/** @type {keyof typeof COMPARED} */ quantity) => comparedRows(data, quantity).map(({ lists: own }) => own.map(({ part }) => part.id)).filter(ids => /^(jp|cn-1928-[4i])/.test(ids[0]))
     expect(named('length')).toEqual([['jp-1891', 'jp-1899', 'jp-1924'], ['cn-1928-4', 'cn-1928-ii']])
-    expect(named('area')).toEqual([['jp-1899'], ['cn-1928-4']])
+    expect(named('area')).toEqual([['jp-1899'], ['jp-1933-iwaya'], ['cn-1928-4']])
   })
   test('a section names every proposer of its cards', () => {
     const section = sectionsOf({ ...data, joins: [['cn-1932-other', 'cn-1950']] }).find(({ id }) => id === 'education')
@@ -90,7 +90,7 @@ describe('unit signs', () => {
 
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
-    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])
+    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama'], ['iwaya']])
     const [{ rows }] = japan[0].cards
     expect(rows.every(({ cells }) => cells.every(({ forms }) => forms.length === 1))).toBe(true)
     expect(rows.map(({ cells }) => cells.map(({ unit }) => unit))).toEqual([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm', 'µm'], ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'], ['t', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['ha', 'a', 'ca']])
@@ -162,6 +162,11 @@ describe('unit signs', () => {
     expect(lobscheid.find(({ unit }) => unit === '1.5')?.ids).toBe('⿱⿰五分三')
     const moea = lists.find(({ id }) => id === 'cn-2023-moea')?.rows.flatMap(row => row.cells) ?? []
     expect(moea.find(({ unit }) => unit === 'rad')?.char).toBe('弳')
+  })
+  test('includes the 1933 Iwaya gazetteer area units with kiloare ⿰亞千 (WS2024 00090)', () => {
+    const cells = Object.fromEntries((lists.find(({ id }) => id === 'jp-1933-iwaya')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(cells).toEqual({ ka: '⿰亞千', ha: '𫡷', a: '亞' })
+    expect(exponentOf('ka', 'area')).toBe(3)
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

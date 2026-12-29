@@ -18,6 +18,12 @@
       "url": "https://dl.ndl.go.jp/pid/970485/1/73"
     },
     {
+      "id": "iwaya1933",
+      "short": "《岩屋村誌》1933",
+      "label": "京都府与謝郡岩屋村《岩屋村誌》（永浜宇平編），1933，4頁",
+      "url": "https://dl.ndl.go.jp/pid/1208576/1/20"
+    },
+    {
       "id": "lobscheid",
       "short": "羅存德《英華字典》1866–1869",
       "label": "羅存德（Wilhelm Lobscheid）《英華字典》（English and Chinese Dictionary, with the Punti and Mandarin Pronunciation），香港：Daily Press Office，1866–1869，Sesqui條"
@@ -93,7 +99,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 120,
+  "elsewhereCount": 118,
   "joins": [
     [
       "jp-1891",
@@ -282,6 +288,36 @@
                 { "unit": "kg", "char": "瓩", "readings": [ "キログラム" ] },
                 { "unit": "g", "char": "瓦", "readings": [ "グラム" ] },
                 { "unit": "mg", "char": "瓱", "readings": [ "ミリグラム" ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iwaya",
+      "land": "jp",
+      "by": {
+        "zh": "《岩屋村誌》",
+        "en": "Iwaya Village Gazetteer"
+      },
+      "when": {
+        "zh": "1933",
+        "en": "1933"
+      },
+      "source": "iwaya1933",
+      "parts": [
+        {
+          "id": "jp-1933-iwaya",
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "area",
+              "page": "4",
+              "cells": [
+                { "unit": "ka", "ids": "⿰亞千" },
+                { "unit": "ha", "char": "𫡷" },
+                { "unit": "a", "char": "亞" }
               ]
             }
           ]
