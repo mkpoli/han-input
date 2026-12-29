@@ -79,4 +79,35 @@ describe('searching', () => {
     expect(words('mây sân').sort()).toEqual(['mây', 'sân'])
     expect(words('')).toHaveLength(data.words.length)
   })
+  test('finds a word by characters attested in the modern dictionaries', () => {
+    expect(words('三')).toContain('ba')
+    expect(words('𡓋')).toContain('đuôi')
+  })
+})
+
+describe('modern Nôm dictionaries', () => {
+  test('record exact-headword coverage across all five modern dictionaries', () => {
+    const counts = Object.fromEntries(data.lookups.map(site => [
+      site.id,
+      data.words.filter(row => row.modern?.[site.id]?.entries.length).length,
+    ]))
+    expect(counts).toEqual({ btcn: 46, takeuchi: 47, giup: 47, tdcndg: 47, qatd: 37 })
+  })
+  test('contain no raw private-use code points in char or ids fields', () => {
+    const puaRe = /[\uE000-\uF8FF\u{F0000}-\u{10FFFF}]/u
+    const unresolved = []
+    for (const row of data.words) {
+      for (const [siteId, use] of Object.entries(row.modern ?? {})) {
+        for (const entry of use.entries) {
+          if (entry.char) expect(entry.char, `${row.word}/${siteId}`).not.toMatch(puaRe)
+          if (entry.ids) expect(entry.ids, `${row.word}/${siteId}`).not.toMatch(puaRe)
+          if (!entry.char && !entry.ids) {
+            expect(entry.pua).toMatch(/^U\+F[0-9A-F]{4}$/)
+            unresolved.push(`${row.word}/${siteId}/${entry.pua}`)
+          }
+        }
+      }
+    }
+    expect(unresolved).toEqual(['nằm/tdcndg/U+F1DFA'])
+  })
 })

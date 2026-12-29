@@ -9,8 +9,13 @@ import { wordScore } from './etymons.js'
 /** @typedef {{ char?: string, ids?: string, n: number, head?: string, vol?: number, page?: number,
  *   text?: string, textAt?: { n: number, page?: number } }} NomUse
  * `text` quotes the book's own definition; `textAt` is its place when that is another page. */
-/** @typedef {{ word: string, gloss?: Record<string, string>, uses: Record<string, NomUse> }} NomWord */
-/** Dictionaries of modern date, linked and not copied. @typedef {{ title: string, lang: string, by: string, url: string }} NomLookup */
+/** One attested Nôm spelling in a modern dictionary.
+ * @typedef {{ char?: string, ids?: string, pua?: string, variant?: boolean, marker?: string }} NomModernEntry */
+/** A word's entry in one modern dictionary.
+ * @typedef {{ head: string, entries: NomModernEntry[] }} NomModernUse */
+/** @typedef {{ word: string, gloss?: Record<string, string>, uses: Record<string, NomUse>, modern?: Record<string, NomModernUse> }} NomWord */
+/** Modern Nôm dictionaries queried via nomfoundation.org.
+ * @typedef {{ id: string, title: string, lang: string, by: string, url: string }} NomLookup */
 /** @typedef {{ books: NomBook[], lookups: NomLookup[], words: NomWord[] }} NomTable */
 
 /** @type {Promise<NomTable> | undefined} */
@@ -27,7 +32,8 @@ export function findNom(words, text) {
   if (!terms.length) return words
   /** @param {NomWord} row @param {string} term */
   const score = (row, term) => /\p{Script=Han}/u.test(term)
-    ? Object.values(row.uses).some(use => use.char === term || use.ids?.includes(term)) ? 5 : 0
+    ? (Object.values(row.uses).some(use => use.char === term || use.ids?.includes(term))
+      || Object.values(row.modern ?? {}).some(use => use.entries.some(entry => entry.char?.includes(term) || entry.ids?.includes(term)))) ? 5 : 0
     : wordScore(row.word, term)
   return words.map(row => ({ row, best: Math.max(...terms.map(term => score(row, term))) }))
     .filter(({ best }) => best > 0)
