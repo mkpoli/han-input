@@ -47,6 +47,45 @@ export function exponentOf(unit, quantity) {
 /** A power of ten as a heading. @param {number} exponent */
 export const powerOf = exponent => exponent === 0 ? '1' : exponent === 1 ? '10' : `10${exponent < 0 ? '⁻' : ''}${[...String(Math.abs(exponent))].map(digit => SUPERSCRIPTS[Number(digit)]).join('')}`
 
+/** Exact multipliers between adjacent imperial / US customary units of the same quantity, ordered smaller → larger. */
+const IMPERIAL_STEPS = /** @type {Partial<Record<Quantity, Record<string, string>>>} */ ({
+  length: {
+    'inch>foot': '×12',
+    'foot>yard': '×3',
+    'yard>chain': '×22',
+    'chain>mile': '×80',
+    'foot>fathom': '×6',
+    'fathom>mile': '×880',
+    'foot>mile': '×5280',
+  },
+  capacity: {
+    'gill>pint': '×4',
+    'pint>quart': '×2',
+    'quart>gallon': '×4',
+    'gallon>peck': '×2',
+    'peck>bushel': '×4',
+    'gallon>bushel': '×8',
+  },
+  mass: {
+    'ounce>pound': '×16',
+    'pound>hundredweight': '×112/100',
+    'hundredweight>ton': '×20',
+    'stone>hundredweight': '×8',
+    'ounce>stone': '×224',
+  },
+})
+
+/**
+ * Multiplier label between two adjacent imperial units in either ascending or descending order, or undefined when they
+ * are not directly linked within one system.
+ * @param {string} from @param {string} to @param {Quantity} quantity
+ */
+export function unitStep(from, to, quantity) {
+  const table = IMPERIAL_STEPS[quantity]
+  if (!table) return undefined
+  return table[`${from}>${to}`] ?? table[`${to}>${from}`]
+}
+
 /** The marks and small signs that need a word of explanation below a table. @param {{ part: UnitList, cells: (UnitCell | undefined)[] }[]} shown */
 export const notesOf = shown => ({
   deduced: shown.some(({ cells }) => cells.some(cell => cell?.deduced)),
