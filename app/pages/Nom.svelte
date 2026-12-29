@@ -116,6 +116,7 @@
   <p class="ui-hint credits">
     <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
     <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
+    <a href="https://commons.wikimedia.org/wiki/File:Dictionarium_Anamitico-Latinum.pdf">Wikimedia Commons</a> ·
     <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0) ·
     <a href="https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas">Wiktionary</a> (CC BY-SA 4.0)
   </p>

@@ -55,6 +55,10 @@ describe('the Nôm table', () => {
     const differs = data.words.filter(row => row.uses.genibrel.char !== row.uses['quoc-am'].char)
     expect(differs.map(row => row.word + row.uses.genibrel.char)).toEqual(['bước北', 'cày𦓿', 'giữa𡧲', 'hùm𧳘'])
   })
+  test('has the characters of Génibrel 1898 in Taberd 1838, except for giữa', () => {
+    const differs = data.words.filter(row => row.uses.taberd.char !== row.uses.genibrel.char)
+    expect(differs.map(row => row.word + row.uses.taberd.char)).toEqual(['giữa𡨌'])
+  })
   test('keeps the characters of 1761 that no longer stand in 1851', () => {
     const older = data.words.filter(row => row.uses['chi-nam'] && row.uses['chi-nam'].char !== row.uses['nhat-dung'].char)
     expect(older.map(row => row.word + row.uses['chi-nam'].char)).toEqual(['ba巴', 'con昆', 'dài曳', 'trong中'])
