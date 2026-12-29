@@ -385,6 +385,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds.length).toBeGreaterThanOrEqual(70)
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
+    const encodedIds = new Set(filterTabooEntries(DATA.entries, { filter: 'encoded' }).map(e => e.id))
+    expect(ivdEntries.filter(e => encodedIds.has(e.id))).toEqual([])
+    // A row with a form of each kind stands under both.
+    const both = [{ ...ivdEntries[0], altForms: ['玄'] }]
+    expect(filterTabooEntries(both, { filter: 'encoded' })).toEqual(both)
+    expect(filterTabooEntries(both, { filter: 'ivd' })).toEqual(both)
     expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd', 'song-xuan-moe-6621'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
     // One sequence is shown one way: with its registered number and as a drawing, since fonts may ignore the selector.
