@@ -389,8 +389,18 @@ A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` co
 | [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
 | ids-input | the pinned commit | see its `data/README.md` | Descriptions |
 
+| [han-compose](https://github.com/mkpoli/han-compose) | commit `4cd856510d` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,776 sequences |
+
 Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
 [charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
+
+`data/variation-drawings.json.gz` holds 1,474 drawings by han-compose from the descriptions, which the table shows in
+place of the GlyphWiki glyph and names. A drawing is there if it is composed of several parts, its thinnest part has
+strokes at least 0.7 times as wide as its heaviest, its shape is nearer to the GlyphWiki glyph of the sequence than to those of the character's other
+forms by a set margin, and it was found to have the registered form when looked at beside that glyph (2026-12-29). Of
+1,580 looked at so, 113 were left out: a part too thin (59), another form (50) or parts badly set (4). Each drawing is
+stored under the digest of the glyph it was compared with, so the table returns to GlyphWiki where that glyph changes.
+Forms are compared with each other on the GlyphWiki glyphs only.
 
 Nom Na Tong has 1,192 sequences of its own; 898 are not in the database. The font assigns its selectors itself, so the
 other 294 can show a form other than the registered one. The table lists them apart and leaves them out of every count.
@@ -399,7 +409,7 @@ Two sequences of a character are called the same on one of three grounds, each n
 
 - **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
 - **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
-- **One description** (752 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+- **One description** (801 sequences): only the ideographic descriptions agree, which leaves finer differences open.
 
 The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
 Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.

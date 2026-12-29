@@ -4,7 +4,7 @@
   import { loadVariationBlock, loadVariationIndex } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
   import { link } from '../lib/route.svelte.js'
-  import { WITNESS_NAMES, selectorNumber, withOwn, withSelector } from '../../src/variation.js'
+  import { WITNESS_NAMES, selectorNumber, shownOutline, withOwn, withSelector } from '../../src/variation.js'
 
   /** @type {{ char: string, onvisit: (event: MouseEvent) => void }} */
   let { char, onvisit } = $props()
@@ -28,7 +28,7 @@
     const block = held?.char === char ? held.block : null
     const entry = block?.chars[char]
     if (!block || !entry) return []
-    const registered = entry.sequences.map(({ vs, wiki, font }) => ({ vs, at: wiki ?? font?.[1], font: '' }))
+    const registered = entry.sequences.map(({ vs, wiki, drawn, font }) => ({ vs, at: shownOutline({ drawn, wiki }) ?? font?.[1], font: '' }))
     const own = (entry.own ?? []).filter(({ vs }) => !registered.some(form => form.vs === vs)).map(({ vs, font }) => ({ vs, at: /** @type {number | undefined} */ (font[1]), font: WITNESS_NAMES[font[0]] }))
     return [...registered, ...own].map(({ vs, at, font }) => ({ vs, font, name: `VS${selectorNumber(vs)}`, path: at === undefined ? '' : block.outlines[at] }))
   })

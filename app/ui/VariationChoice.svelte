@@ -2,7 +2,7 @@
   // One sequence of a text, with the forms of its character to choose from.
   import { loadVariationBlock } from '../lib/data.js'
   import { t } from '../lib/i18n.svelte.js'
-  import { WITNESS_NAMES, selectorNumber } from '../../src/variation.js'
+  import { WITNESS_NAMES, selectorNumber, shownOutline } from '../../src/variation.js'
 
   /** @type {{ row: { char: string, vs: string, count: number }, index: import('../../src/variation.js').Index, known: boolean, onuse: (vs: string) => void }} */
   let { row, index, known, onuse } = $props()
@@ -26,8 +26,8 @@
     const path = (/** @type {number | null | undefined} */ at) => (at == null ? '' : block?.outlines[at] ?? '')
     /** @type {Choice[]} */
     const list = [{ vs: '', name: nameOf(''), path: path(entry?.plain), note: '', own: false }]
-    for (const { vs, wiki, font, in: held } of entry?.sequences ?? []) {
-      list.push({ vs, name: nameOf(vs), path: path(wiki ?? font?.[1]), note: held.map(([at, id]) => `${index.collections[at] === 'Standardized' ? t('variation.standardized') : index.collections[at]} ${id}`).join(' · '), own: false })
+    for (const { vs, wiki, drawn, font, in: held } of entry?.sequences ?? []) {
+      list.push({ vs, name: nameOf(vs), path: path(shownOutline({ drawn, wiki }) ?? font?.[1]), note: held.map(([at, id]) => `${index.collections[at] === 'Standardized' ? t('variation.standardized') : index.collections[at]} ${id}`).join(' · '), own: false })
     }
     for (const { vs, font } of entry?.own ?? []) {
       if (!list.some(choice => choice.vs === vs)) list.push({ vs, name: nameOf(vs), path: path(font[1]), note: WITNESS_NAMES[font[0]], own: true })
