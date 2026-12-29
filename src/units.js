@@ -47,38 +47,42 @@ export function exponentOf(unit, quantity) {
 /** A power of ten as a heading. @param {number} exponent */
 export const powerOf = exponent => exponent === 0 ? '1' : exponent === 1 ? '10' : `10${exponent < 0 ? '⁻' : ''}${[...String(Math.abs(exponent))].map(digit => SUPERSCRIPTS[Number(digit)]).join('')}`
 
-/** Exact multipliers between adjacent imperial / US customary units of the same quantity, ordered smaller → larger. */
-const IMPERIAL_STEPS = /** @type {Partial<Record<Quantity, Record<string, string>>>} */ ({
+/**
+ * Exact multipliers between adjacent imperial / US customary units of the same quantity, ordered smaller → larger.
+ * `label` is shown above the connector line; `equation` gives the direction-independent screen-reader text.
+ * @typedef {{ label: string, equation: string }} UnitStep
+ */
+const IMPERIAL_STEPS = /** @type {Partial<Record<Quantity, Record<string, UnitStep>>>} */ ({
   length: {
-    'inch>foot': '×12',
-    'foot>yard': '×3',
-    'yard>chain': '×22',
-    'chain>mile': '×80',
-    'foot>fathom': '×6',
-    'fathom>mile': '×880',
-    'foot>mile': '×5280',
+    'inch>foot': { label: '×12', equation: '1 foot = 12 inches' },
+    'foot>yard': { label: '×3', equation: '1 yard = 3 feet' },
+    'yard>chain': { label: '×22', equation: '1 chain = 22 yards' },
+    'chain>mile': { label: '×80', equation: '1 mile = 80 chains' },
+    'foot>fathom': { label: '×6', equation: '1 fathom = 6 feet' },
+    'fathom>mile': { label: '×880', equation: '1 mile = 880 fathoms' },
+    'foot>mile': { label: '×5280', equation: '1 mile = 5280 feet' },
   },
   capacity: {
-    'gill>pint': '×4',
-    'pint>quart': '×2',
-    'quart>gallon': '×4',
-    'gallon>peck': '×2',
-    'peck>bushel': '×4',
-    'gallon>bushel': '×8',
+    'gill>pint': { label: '×4', equation: '1 pint = 4 gills' },
+    'pint>quart': { label: '×2', equation: '1 quart = 2 pints' },
+    'quart>gallon': { label: '×4', equation: '1 gallon = 4 quarts' },
+    'gallon>peck': { label: 'UK ×2', equation: '1 imperial peck = 2 imperial gallons' },
+    'peck>bushel': { label: '×4', equation: '1 bushel = 4 pecks' },
+    'gallon>bushel': { label: 'UK ×8', equation: '1 imperial bushel = 8 imperial gallons' },
   },
   mass: {
-    'ounce>pound': '×16',
-    'pound>hundredweight': '×112/100',
-    'hundredweight>ton': '×20',
-    'stone>hundredweight': '×8',
-    'ounce>stone': '×224',
+    'ounce>pound': { label: 'avdp ×16', equation: '1 avoirdupois pound = 16 avoirdupois ounces' },
+    'pound>hundredweight': { label: 'UK ×112 · US ×100', equation: '1 hundredweight = 112 pounds (UK) or 100 pounds (US)' },
+    'hundredweight>ton': { label: '×20', equation: '1 ton = 20 hundredweight' },
+    'stone>hundredweight': { label: 'UK ×8', equation: '1 imperial hundredweight = 8 stone' },
+    'ounce>stone': { label: 'avdp ×224', equation: '1 stone = 224 avoirdupois ounces' },
   },
 })
 
 /**
- * Multiplier label between two adjacent imperial units in either ascending or descending order, or undefined when they
+ * Multiplier between two adjacent imperial units in either ascending or descending order, or undefined when they
  * are not directly linked within one system.
- * @param {string} from @param {string} to @param {Quantity} quantity
+ * @param {string} from @param {string} to @param {Quantity} quantity @returns {UnitStep | undefined}
  */
 export function unitStep(from, to, quantity) {
   const table = IMPERIAL_STEPS[quantity]
