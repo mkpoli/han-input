@@ -388,7 +388,6 @@ A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` co
 | [IPAmj Mincho](https://moji.or.jp/mojikiban/font/) | 006.01 | IPA Font License 1.0 | Which sequences share a glyph; no outline is copied |
 | [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
 | ids-input | the pinned commit | see its `data/README.md` | Descriptions |
-
 | [han-compose](https://github.com/mkpoli/han-compose) | commits `4cd856510d` and, for the forms with ⺝, `e70d6c0505` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,783 sequences |
 
 Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
@@ -400,7 +399,7 @@ candidate if it is composed of several parts, the strokes of its thinnest part a
 as those of its heaviest, and its shape is nearer to the glyph of its sequence than to the character's other forms by a
 set margin. The 1,580 candidates were looked at one by one beside that glyph (2026-12-29) and 113 left out: a part
 visibly too thin (59), another form (50), parts badly set (4). Where one drawing serves two glyphs, both were looked at.
-Eight forms with 月 on an upright leg, such as 膂 U+E0100, were drawn again from a description with ⺝ and looked at alike.
+Eight sequences (seven outlines) with 月 on an upright leg, such as 膂 U+E0100, were drawn again from a description with ⺝ and looked at alike.
 Each is stored under the digest of its glyph, so the table returns to GlyphWiki where that glyph changes. Two forms are
 laid over each other in one font or in GlyphWiki's glyphs, never in these drawings.
 
