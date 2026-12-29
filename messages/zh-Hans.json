@@ -1373,6 +1373,8 @@
   "thanhHoa.gloss": "译",
   "thanhHoa.note": "书中说明",
   "thanhHoa.print": "刻本",
+  "thanhHoa.hand": "抄本",
+  "thanhHoa.page": "{page}页",
   "thanhHoa.words": "词表",
   "thanhHoa.chinese": "中文翻译（AI）",
   "thanhHoa.sources": "出处",

@@ -1,8 +1,10 @@
 /** @typedef {{ src: string, w: number, h: number }} Cut A cut of the print, black on clear, under `/thanh-hoa/`. */
 /** @typedef {{ id: string, leaf: string, page: string, local: Cut, gloss?: Cut, vi: string[], zh: string[] }} Song
  * `local` is the text in the local speech, `gloss` the book's own 譯 into Vietnamese, `vi` the 1973 edition's Quốc Ngữ. */
-/** @typedef {{ zh: string, vi: string, read?: string, song?: number, page?: string, at: number, by?: number }} Word
- * `at` and `by` are the cells of the local character and of its gloss on the sheet. */
+/** @typedef {{ zh: string, vi: string, read?: string, song?: number, page?: string, local: Spelling, gloss: Spelling }} Word
+ * `local` is the word in the local speech, `gloss` the Vietnamese beside it. */
+/** @typedef {{ print?: number, hand?: number, form?: string, unsure?: boolean }} Spelling
+ * `print` and `hand` are cells on the sheet, from the print and from the manuscript. `form` is the encoded character of the print, or its components where it has none. */
 /** @typedef {{ id: string, han: string, vi: string, songs: Song[], note?: Song, words: Word[], sheet: Cut }} District */
 
 export const CELL = 100
@@ -12,6 +14,18 @@ export function cellAt(sheet, n) {
   const across = sheet.w / CELL, down = sheet.h / CELL
   const x = across > 1 ? n % across / (across - 1) : 0, y = down > 1 ? Math.floor(n / across) / (down - 1) : 0
   return { size: `${across * 100}% ${down * 100}%`, position: `${+(x * 100).toFixed(4)}% ${+(y * 100).toFixed(4)}%` }
+}
+
+/** The words of a district by song, or by page where the book glosses them. @param {Word[]} words */
+export function wordGroups(words) {
+  /** @type {{ key: string, song?: number, page?: string, words: Word[] }[]} */
+  const groups = []
+  for (const word of words) {
+    const key = `${word.song ?? ''}/${word.page ?? ''}`
+    if (groups.at(-1)?.key !== key) groups.push({ key, song: word.song, page: word.page, words: [] })
+    groups.at(-1)?.words.push(word)
+  }
+  return groups
 }
 
 /** @type {Promise<District[]> | undefined} */

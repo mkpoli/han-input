@@ -1373,6 +1373,8 @@
   "thanhHoa.gloss": "ベトナム語訳（譯）",
   "thanhHoa.note": "書中の説明",
   "thanhHoa.print": "刻本",
+  "thanhHoa.hand": "写本",
+  "thanhHoa.page": "{page}頁",
   "thanhHoa.words": "語彙",
   "thanhHoa.chinese": "中国語訳（AI）",
   "thanhHoa.sources": "出典",

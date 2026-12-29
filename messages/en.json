@@ -1373,6 +1373,8 @@
   "thanhHoa.gloss": "Vietnamese gloss (譯)",
   "thanhHoa.note": "Note in the book",
   "thanhHoa.print": "Print",
+  "thanhHoa.hand": "Manuscript",
+  "thanhHoa.page": "Page {page}",
   "thanhHoa.words": "Words",
   "thanhHoa.chinese": "Chinese translation (AI)",
   "thanhHoa.sources": "Sources",

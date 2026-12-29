@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync } from 'node:fs'
 import districts from '../data/thanh-hoa.json' with { type: 'json' }
-import { CELL, cellAt } from '../app/lib/thanh-hoa.js'
+import { CELL, cellAt, wordGroups } from '../app/lib/thanh-hoa.js'
 
 describe('the songs of 清化觀風', () => {
   const texts = districts.flatMap(district => [...district.songs, ...district.note ? [district.note] : []])
@@ -15,10 +15,15 @@ describe('the songs of 清化觀風', () => {
   })
   test('each word points to its own cells inside the sheet', () => {
     for (const { words, sheet } of districts) {
-      const cells = words.flatMap(word => [word.at, ...'by' in word && word.by !== undefined ? [word.by] : []])
+      const spellings = /** @type {import('../app/lib/thanh-hoa.js').Word[]} */ (words).flatMap(word => [word.local, word.gloss])
+      const cells = spellings.flatMap(({ print, hand }) => [print, hand]).filter(cell => cell !== undefined)
+      for (const { form, unsure } of spellings) expect(Boolean(unsure) && !form).toBe(false)
       expect(new Set(cells).size).toBe(cells.length)
       expect(Math.max(...cells)).toBeLessThan(sheet.w * sheet.h / CELL ** 2)
     }
+  })
+  test('the words stand by song in one district and by page in the other', () => {
+    expect(districts.map(({ words }) => wordGroups(/** @type {any} */ (words)).map(group => group.song ?? group.page))).toEqual([['83', '84', '85'], [1, 2, 3, 4, 5, 6, 7]])
   })
   test('a cell is placed by row and column', () => {
     const sheet = { src: '', w: 400, h: 300 }

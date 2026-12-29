@@ -207,7 +207,7 @@
     "Chấm chấm là cụm bông chanh, uần anh ăn ở dùng cùng kha cả đêm nay chỉ tráng, đêm để bậu thở than đều thương tiếng nhớ. Nhớ lâu cho thay ngày ô độn (thấy) cho bõ tối ngày ố gặp."
    ],
    "zh": [
-    "點點簇簇，是一叢檸檬花；兄弟姊妹們〔？〕，今夜留下陪kha，玩到chỉ tráng，讓bậu在夜裡訴說愛意與思念。思念長長，好抵過那些ô độn（即看不見）的日子，補償那些ố（即不）相逢的夜晚〔？〕。"
+    "點點簇簇，是一叢檸檬花；兄弟姊妹們〔？〕，今夜留下陪kha，玩到chỉ tráng，讓bậu在夜裡訴說愛意與思念。思念長長，好抵過那些ô độn（即看不見）的日子，補償那些整日ố（即不）相逢的日子〔？〕。"
    ]
   },
   {
@@ -223,7 +223,7 @@
     "Uần anh ăn ở cùng kha, dụng cho nên cửa, dụng cho nên nhà, trước nữa về nuôi cha kha (là già), bố cản mẹ cùng kha, sau nuôi năm ba bài uần muộn (là con út, là quí đệ)."
    ],
    "zh": [
-    "兄弟姊妹們〔？〕，留下與kha相伴，dụng到成家，dụng到立戶〔？〕；先回去奉養年老的父親，kha（即老），父母與kha〔？〕，再養育三五個年幼的uần muộn（即幼子、令弟）〔？〕。"
+    "兄弟姊妹們〔？〕，留下與kha相伴，dụng到成家，dụng到立戶〔？〕；先回去奉養年老的父親，kha（即老），父母與kha〔？〕，再養育三五個年幼的uần muộn（即幼子、季弟）〔？〕。"
    ]
   },
   {
@@ -265,174 +265,342 @@
    "read": "nan",
    "vi": "cây cau",
    "page": "83",
-   "at": 0,
-   "by": 1
+   "local": {
+    "print": 0,
+    "hand": 1,
+    "form": "囊"
+   },
+   "gloss": {
+    "print": 2,
+    "hand": 3,
+    "form": "核槔"
+   }
   },
   {
    "zh": "拴",
    "read": "đinh",
    "vi": "buộc",
    "page": "83",
-   "at": 2,
-   "by": 3
+   "local": {
+    "print": 4,
+    "hand": 5,
+    "form": "釘"
+   },
+   "gloss": {
+    "print": 6,
+    "hand": 7,
+    "form": "𫃚"
+   }
   },
   {
    "zh": "牛欄",
    "read": "khanh",
    "vi": "chuồng trâu",
    "page": "83",
-   "at": 4,
-   "by": 5
+   "local": {
+    "print": 8,
+    "hand": 9,
+    "form": "坑"
+   },
+   "gloss": {
+    "print": 10,
+    "hand": 11,
+    "form": "𤛠",
+    "unsure": true
+   }
   },
   {
    "zh": "兒子",
    "read": "đá",
    "vi": "con trai",
    "page": "84",
-   "at": 6,
-   "by": 7
+   "local": {
+    "print": 12,
+    "hand": 13,
+    "form": "𥒥"
+   },
+   "gloss": {
+    "print": 14,
+    "hand": 15,
+    "form": "𡥵𤳇"
+   }
   },
   {
    "zh": "女兒",
    "read": "mái",
    "vi": "con gái",
    "page": "84",
-   "at": 8,
-   "by": 9
+   "local": {
+    "print": 16,
+    "hand": 17,
+    "form": "𠃅"
+   },
+   "gloss": {
+    "print": 18,
+    "hand": 19,
+    "form": "𡥵𡛔"
+   }
   },
   {
    "zh": "得",
    "read": "kiết（cấn thiết）",
    "vi": "được",
    "page": "84",
-   "at": 10,
-   "by": 11
+   "local": {
+    "print": 20,
+    "hand": 21,
+    "form": "按"
+   },
+   "gloss": {
+    "print": 22,
+    "hand": 23,
+    "form": "特"
+   }
   },
   {
    "zh": "弟、妹",
    "read": "ồn",
    "vi": "em",
    "page": "84",
-   "at": 12,
-   "by": 13
+   "local": {
+    "print": 24,
+    "hand": 25,
+    "form": "媪"
+   },
+   "gloss": {
+    "print": 26,
+    "hand": 27,
+    "form": "㛪"
+   }
   },
   {
    "zh": "（房屋）間",
    "read": "quang",
    "vi": "gian nhà",
    "page": "84",
-   "at": 14,
-   "by": 15
+   "local": {
+    "print": 28,
+    "hand": 29,
+    "form": "挄"
+   },
+   "gloss": {
+    "print": 30,
+    "hand": 31,
+    "form": "間茹"
+   }
   },
   {
    "zh": "不、沒有",
    "read": "ố（cố thiết）",
    "vi": "không",
    "page": "85",
-   "at": 16,
-   "by": 17
+   "local": {
+    "print": 32,
+    "hand": 33,
+    "form": "悪"
+   },
+   "gloss": {
+    "print": 34,
+    "hand": 35,
+    "form": "空"
+   }
   },
   {
    "zh": "多少",
    "read": "hà",
    "vi": "nhiêu",
    "page": "85",
-   "at": 18,
-   "by": 19
+   "local": {
+    "print": 36,
+    "hand": 37,
+    "form": "⿰何𡿨"
+   },
+   "gloss": {
+    "print": 38,
+    "hand": 39,
+    "form": "饒"
+   }
   },
   {
    "zh": "人",
    "read": "bậu",
    "vi": "người",
    "page": "85",
-   "at": 20,
-   "by": 21
+   "local": {
+    "print": 40,
+    "hand": 41,
+    "form": "蔀"
+   },
+   "gloss": {
+    "print": 42,
+    "hand": 43,
+    "form": "𠊛"
+   }
   },
   {
    "zh": "咱們",
    "read": "kha",
    "vi": "ta",
    "page": "85",
-   "at": 22,
-   "by": 23
+   "local": {
+    "print": 44,
+    "hand": 45,
+    "form": "⿰哥𡿨"
+   },
+   "gloss": {
+    "print": 46,
+    "hand": 47,
+    "form": "些"
+   }
   },
   {
    "zh": "玩",
    "read": "dụng",
    "vi": "chơi",
    "page": "85",
-   "at": 24,
-   "by": 25
+   "local": {
+    "print": 48,
+    "hand": 49,
+    "form": "⿰用𡿨"
+   },
+   "gloss": {
+    "print": 50,
+    "hand": 51,
+    "form": "𨔈"
+   }
   },
   {
    "zh": "到；亮",
    "read": "chỉ；tráng",
    "vi": "至；sáng",
    "page": "85",
-   "at": 26,
-   "by": 27
+   "local": {
+    "print": 52,
+    "hand": 53,
+    "form": "止壯"
+   },
+   "gloss": {
+    "print": 54,
+    "hand": 55,
+    "form": "至𤎜"
+   }
   },
   {
    "zh": "看見",
    "read": "độn",
    "vi": "thấy",
    "page": "85",
-   "at": 28,
-   "by": 29
+   "local": {
+    "print": 56,
+    "hand": 57,
+    "form": "遁"
+   },
+   "gloss": {
+    "print": 58,
+    "hand": 59,
+    "form": "𧡊"
+   }
   },
   {
    "zh": "老",
    "read": "kha",
    "vi": "già",
    "page": "85",
-   "at": 30,
-   "by": 31
+   "local": {
+    "print": 60,
+    "hand": 61,
+    "form": "柯"
+   },
+   "gloss": {
+    "print": 62,
+    "hand": 63,
+    "form": "𫅷",
+    "unsure": true
+   }
   },
   {
    "zh": "最小的弟妹",
    "read": "uần muộn",
    "vi": "con út",
    "page": "85",
-   "at": 32,
-   "by": 33
+   "local": {
+    "print": 64,
+    "hand": 65,
+    "form": "愠悶"
+   },
+   "gloss": {
+    "print": 66,
+    "hand": 67,
+    "form": "季弟"
+   }
   },
   {
    "zh": "隔間的門",
    "read": "cái",
    "vi": "cửa ngăn",
    "page": "85",
-   "at": 34,
-   "by": 35
+   "local": {
+    "print": 68,
+    "hand": 69,
+    "form": "葢"
+   },
+   "gloss": {
+    "print": 70,
+    "hand": 71,
+    "form": "𨷯垠"
+   }
   },
   {
    "zh": "叫",
    "read": "hốc",
    "vi": "kêu",
    "page": "85",
-   "at": 36,
-   "by": 37
+   "local": {
+    "print": 72,
+    "hand": 73
+   },
+   "gloss": {
+    "print": 74,
+    "hand": 75
+   }
   },
   {
    "zh": "告訴",
    "read": "nhắp",
    "vi": "bảo",
    "page": "85",
-   "at": 38,
-   "by": 39
+   "local": {
+    "print": 76,
+    "hand": 77,
+    "form": "叭"
+   },
+   "gloss": {
+    "print": 78,
+    "hand": 79,
+    "form": "保"
+   }
   },
   {
    "zh": "鉦（鑼）",
    "read": "thường",
    "vi": "chiêng",
    "page": "85",
-   "at": 40,
-   "by": 41
+   "local": {
+    "print": 80,
+    "hand": 81,
+    "form": "鏛"
+   },
+   "gloss": {
+    "print": 82,
+    "hand": 83,
+    "form": "𨨨"
+   }
   }
  ],
  "sheet": {
   "src": "words-nx",
   "w": 1200,
-  "h": 400
+  "h": 700
  }
 },
 {
@@ -621,583 +789,1245 @@
    "zh": "哥、我（男）",
    "vi": "anh",
    "song": 1,
-   "at": 0,
-   "by": 1
+   "local": {
+    "print": 0,
+    "hand": 1,
+    "form": "愛"
+   },
+   "gloss": {
+    "print": 2,
+    "hand": 3,
+    "form": "英"
+   }
   },
   {
    "zh": "聽",
    "vi": "nghe",
    "song": 1,
-   "at": 2,
-   "by": 3
+   "local": {
+    "print": 4,
+    "hand": 5,
+    "form": "⿰耳莽",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 6,
+    "hand": 7,
+    "form": "𦖑"
+   }
   },
   {
    "zh": "愁",
    "vi": "sầu",
    "song": 1,
-   "at": 4,
-   "by": 5
+   "local": {
+    "print": 8,
+    "hand": 9,
+    "form": "⿰臭𡿨"
+   },
+   "gloss": {
+    "print": 10,
+    "hand": 11,
+    "form": "愁"
+   }
   },
   {
    "zh": "疼愛",
    "vi": "thương",
    "song": 1,
-   "at": 6,
-   "by": 7
+   "local": {
+    "print": 12,
+    "hand": 13,
+    "form": "昌"
+   },
+   "gloss": {
+    "print": 14,
+    "hand": 15,
+    "form": "傷"
+   }
   },
   {
    "zh": "日",
    "vi": "ngày",
    "song": 1,
-   "at": 8,
-   "by": 9
+   "local": {
+    "print": 16,
+    "hand": 17,
+    "form": "艾"
+   },
+   "gloss": {
+    "print": 18,
+    "hand": 19,
+    "form": "𣈜"
+   }
   },
   {
    "zh": "市場",
    "vi": "chợ",
    "song": 1,
-   "at": 10,
-   "by": 11
+   "local": {
+    "print": 20,
+    "hand": 21,
+    "form": "渚"
+   },
+   "gloss": {
+    "print": 22,
+    "hand": 23,
+    "form": "𢄂"
+   }
   },
   {
    "zh": "路",
    "vi": "đường",
    "song": 1,
-   "at": 12,
-   "by": 13
+   "local": {
+    "print": 24,
+    "hand": 25,
+    "form": "塟"
+   },
+   "gloss": {
+    "print": 26,
+    "hand": 27,
+    "form": "塘"
+   }
   },
   {
    "zh": "蔞葉",
    "vi": "trầu",
    "song": 1,
-   "at": 14,
-   "by": 15
+   "local": {
+    "print": 28,
+    "hand": 29,
+    "form": "住"
+   },
+   "gloss": {
+    "print": 30,
+    "hand": 31,
+    "form": "芙"
+   }
   },
   {
    "zh": "檳榔",
    "vi": "cau",
    "song": 1,
    "read": "nan",
-   "at": 16,
-   "by": 17
+   "local": {
+    "print": 32,
+    "hand": 33,
+    "form": "囊"
+   },
+   "gloss": {
+    "print": 34,
+    "hand": 35,
+    "form": "槔"
+   }
   },
   {
    "zh": "咱們",
    "vi": "ta",
    "song": 1,
    "read": "kha",
-   "at": 18,
-   "by": 19
+   "local": {
+    "print": 36,
+    "hand": 37,
+    "form": "哥"
+   },
+   "gloss": {
+    "print": 38,
+    "hand": 39,
+    "form": "些"
+   }
   },
   {
    "zh": "都",
    "vi": "đều",
    "song": 1,
-   "at": 20,
-   "by": 21
+   "local": {
+    "print": 40,
+    "hand": 41,
+    "form": "肖"
+   },
+   "gloss": {
+    "print": 42,
+    "hand": 43,
+    "form": "條"
+   }
   },
   {
    "zh": "拿",
    "vi": "cầm",
    "song": 1,
-   "at": 22
+   "local": {
+    "print": 44,
+    "hand": 45,
+    "form": "禁"
+   },
+   "gloss": {
+    "hand": 46,
+    "form": "扲"
+   }
   },
   {
    "zh": "天",
    "vi": "trời",
    "song": 1,
-   "at": 23,
-   "by": 24
+   "local": {
+    "print": 47,
+    "hand": 48,
+    "form": "⿱天發"
+   },
+   "gloss": {
+    "print": 49,
+    "hand": 50,
+    "form": "𡗶"
+   }
   },
   {
    "zh": "（雨）大",
    "vi": "dào",
    "song": 1,
-   "at": 25,
-   "by": 26
+   "local": {
+    "print": 51,
+    "hand": 52,
+    "form": "教"
+   },
+   "gloss": {
+    "print": 53,
+    "hand": 54,
+    "form": "𩆍",
+    "unsure": true
+   }
   },
   {
    "zh": "斗笠",
    "vi": "nón",
    "song": 1,
-   "at": 27,
-   "by": 28
+   "local": {
+    "print": 55,
+    "hand": 56
+   },
+   "gloss": {
+    "print": 57,
+    "hand": 58,
+    "form": "𥶄"
+   }
   },
   {
    "zh": "你、自己",
    "vi": "mình",
    "song": 1,
-   "at": 29,
-   "by": 30
+   "local": {
+    "print": 59,
+    "hand": 60,
+    "form": "供"
+   },
+   "gloss": {
+    "print": 61,
+    "hand": 62,
+    "form": "𨉟"
+   }
   },
   {
    "zh": "和",
    "vi": "với",
    "song": 2,
-   "at": 31,
-   "by": 32
+   "local": {
+    "print": 63,
+    "hand": 64,
+    "form": "汶"
+   },
+   "gloss": {
+    "print": 65,
+    "hand": 66,
+    "form": "買"
+   }
   },
   {
    "zh": "姨",
    "vi": "dì",
    "song": 2,
-   "at": 33,
-   "by": 34
+   "local": {
+    "print": 67,
+    "hand": 68,
+    "form": "齊"
+   },
+   "gloss": {
+    "print": 69,
+    "hand": 70,
+    "form": "姨"
+   }
   },
   {
    "zh": "去",
    "vi": "đi",
    "song": 2,
-   "at": 35,
-   "by": 36
+   "local": {
+    "print": 71,
+    "hand": 72,
+    "form": "卑"
+   },
+   "gloss": {
+    "print": 73,
+    "hand": 74,
+    "form": "𠫾"
+   }
   },
   {
    "zh": "玩",
    "vi": "chơi",
    "song": 2,
    "read": "dụng",
-   "at": 37,
-   "by": 38
+   "local": {
+    "print": 75,
+    "hand": 76,
+    "form": "⿰用𡿨"
+   },
+   "gloss": {
+    "print": 77,
+    "hand": 78,
+    "form": "制"
+   }
   },
   {
    "zh": "互相",
    "vi": "nhau",
    "song": 2,
-   "at": 39,
-   "by": 40
+   "local": {
+    "print": 79,
+    "hand": 80,
+    "form": "妸"
+   },
+   "gloss": {
+    "print": 81,
+    "hand": 82,
+    "form": "饒"
+   }
   },
   {
    "zh": "什麼",
    "vi": "chi",
    "song": 2,
-   "at": 41,
-   "by": 42
+   "local": {
+    "print": 83,
+    "hand": 84,
+    "form": "怒"
+   },
+   "gloss": {
+    "print": 85,
+    "hand": 86,
+    "form": "之"
+   }
   },
   {
    "zh": "成",
    "vi": "nên",
    "song": 2,
-   "at": 43,
-   "by": 44
+   "local": {
+    "print": 87,
+    "hand": 88,
+    "form": "⿰演𡿨"
+   },
+   "gloss": {
+    "print": 89,
+    "hand": 90,
+    "form": "𢧚"
+   }
   },
   {
    "zh": "門",
    "vi": "cửa",
    "song": 2,
-   "at": 45,
-   "by": 46
+   "local": {
+    "print": 91,
+    "hand": 92,
+    "form": "𨷯"
+   },
+   "gloss": {
+    "print": 93,
+    "hand": 94,
+    "form": "𨷯"
+   }
   },
   {
    "zh": "家",
    "vi": "nhà",
    "song": 2,
-   "at": 47,
-   "by": 48
+   "local": {
+    "print": 95,
+    "hand": 96,
+    "form": "牙"
+   },
+   "gloss": {
+    "print": 97,
+    "hand": 98,
+    "form": "茹"
+   }
   },
   {
    "zh": "這裡",
    "vi": "đây",
    "song": 2,
-   "at": 49,
-   "by": 50
+   "local": {
+    "print": 99,
+    "hand": 100,
+    "form": "宰"
+   },
+   "gloss": {
+    "print": 101,
+    "hand": 102,
+    "form": "低"
+   }
   },
   {
    "zh": "咱們",
    "vi": "ta",
    "song": 2,
-   "at": 51,
-   "by": 52
+   "local": {
+    "print": 103,
+    "hand": 104,
+    "form": "啊"
+   },
+   "gloss": {
+    "print": 105,
+    "hand": 106,
+    "form": "些"
+   }
   },
   {
    "zh": "地方（man）",
    "vi": "man",
    "song": 2,
-   "at": 53,
-   "by": 54
+   "local": {
+    "print": 107,
+    "hand": 108,
+    "form": "⿰亻莽",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 109,
+    "hand": 110,
+    "form": "𠉋"
+   }
   },
   {
    "zh": "回",
    "vi": "về",
    "song": 2,
-   "at": 55,
-   "by": 56
+   "local": {
+    "print": 111,
+    "hand": 112,
+    "form": "遠"
+   },
+   "gloss": {
+    "print": 113,
+    "hand": 114,
+    "form": "衛"
+   }
   },
   {
    "zh": "人",
    "vi": "người",
    "song": 2,
-   "at": 57,
-   "by": 58
+   "local": {
+    "print": 115,
+    "hand": 116,
+    "form": "艾"
+   },
+   "gloss": {
+    "print": 117,
+    "hand": 118,
+    "form": "𠊚"
+   }
   },
   {
    "zh": "遇見",
    "vi": "gặp",
    "song": 2,
-   "at": 59,
-   "by": 60
+   "local": {
+    "print": 119,
+    "hand": 120,
+    "form": "欽"
+   },
+   "gloss": {
+    "print": 121,
+    "hand": 122,
+    "form": "﨤"
+   }
   },
   {
    "zh": "高興",
    "vi": "vui",
    "song": 2,
-   "at": 61,
-   "by": 62
+   "local": {
+    "print": 123,
+    "hand": 124,
+    "form": "灰"
+   },
+   "gloss": {
+    "print": 125,
+    "hand": 126,
+    "form": "𢝙"
+   }
   },
   {
    "zh": "說、道",
    "vi": "rằng",
    "song": 2,
-   "at": 63,
-   "by": 64
+   "local": {
+    "print": 127,
+    "hand": 128
+   },
+   "gloss": {
+    "print": 129,
+    "hand": 130,
+    "form": "浪"
+   }
   },
   {
    "zh": "那",
    "vi": "đó",
    "song": 2,
-   "at": 65,
-   "by": 66
+   "local": {
+    "print": 131,
+    "hand": 132,
+    "form": "哆"
+   },
+   "gloss": {
+    "print": 133,
+    "hand": 134,
+    "form": "帝"
+   }
   },
   {
    "zh": "妻",
    "vi": "vợ",
    "song": 2,
-   "at": 67,
-   "by": 68
+   "local": {
+    "print": 135,
+    "hand": 136,
+    "form": "妑"
+   },
+   "gloss": {
+    "print": 137,
+    "hand": 138,
+    "form": "⿰女畨",
+    "unsure": true
+   }
   },
   {
    "zh": "夫",
    "vi": "chồng",
    "song": 2,
-   "at": 69,
-   "by": 70
+   "local": {
+    "print": 139,
+    "hand": 140,
+    "form": "⿰扌衆"
+   },
+   "gloss": {
+    "print": 141,
+    "hand": 142,
+    "form": "𫯳"
+   }
   },
   {
    "zh": "月",
    "vi": "tháng",
    "song": 3,
-   "at": 71,
-   "by": 72
+   "local": {
+    "print": 143,
+    "hand": 144,
+    "form": "𰯑",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 145,
+    "hand": 146,
+    "form": "𣎃"
+   }
   },
   {
    "zh": "燦爛",
    "vi": "rỡ rỡ",
    "song": 3,
-   "at": 73,
-   "by": 74
+   "local": {
+    "print": 147,
+    "hand": 148,
+    "form": "呂呂"
+   },
+   "gloss": {
+    "print": 149,
+    "hand": 150,
+    "form": "焒焒"
+   }
   },
   {
    "zh": "誰",
    "vi": "ai",
    "song": 3,
-   "at": 75,
-   "by": 76
+   "local": {
+    "print": 151,
+    "hand": 152,
+    "form": "盆"
+   },
+   "gloss": {
+    "print": 153,
+    "hand": 154,
+    "form": "埃"
+   }
   },
   {
    "zh": "遠",
    "vi": "xa",
    "song": 3,
-   "at": 77,
-   "by": 78
+   "local": {
+    "print": 155,
+    "hand": 156,
+    "form": "車"
+   },
+   "gloss": {
+    "print": 157,
+    "hand": 158,
+    "form": "賒"
+   }
   },
   {
    "zh": "不",
    "vi": "chẳng",
    "song": 3,
-   "at": 79,
-   "by": 80
+   "local": {
+    "print": 159,
+    "hand": 160,
+    "form": "庒",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 161,
+    "hand": 162,
+    "form": "極"
+   }
   },
   {
    "zh": "到",
    "vi": "đến",
    "song": 3,
-   "at": 81,
-   "by": 82
+   "local": {
+    "print": 163,
+    "hand": 164
+   },
+   "gloss": {
+    "print": 165,
+    "hand": 166,
+    "form": "典"
+   }
   },
   {
    "zh": "你（女）",
    "vi": "em",
    "song": 3,
-   "at": 83,
-   "by": 84
+   "local": {
+    "print": 167,
+    "hand": 168,
+    "form": "媪"
+   },
+   "gloss": {
+    "print": 169,
+    "hand": 170,
+    "form": "㛪"
+   }
   },
   {
    "zh": "久",
    "vi": "lâu",
    "song": 3,
-   "at": 85,
-   "by": 86
+   "local": {
+    "print": 171,
+    "hand": 172,
+    "form": "炉"
+   },
+   "gloss": {
+    "print": 173,
+    "hand": 174,
+    "form": "数"
+   }
   },
   {
    "zh": "年",
    "vi": "năm",
    "song": 3,
-   "at": 87,
-   "by": 88
+   "local": {
+    "print": 175,
+    "hand": 176,
+    "form": "笠"
+   },
+   "gloss": {
+    "print": 177,
+    "hand": 178,
+    "form": "𢆥"
+   }
   },
   {
    "zh": "聲音",
    "vi": "tiếng",
    "song": 3,
-   "at": 89,
-   "by": 90
+   "local": {
+    "print": 179,
+    "hand": 180,
+    "form": "⿰言呈"
+   },
+   "gloss": {
+    "print": 181,
+    "hand": 182,
+    "form": "㗂"
+   }
   },
   {
    "zh": "心",
    "vi": "lòng",
    "song": 4,
-   "at": 91,
-   "by": 92
+   "local": {
+    "print": 183,
+    "hand": 184,
+    "form": "弄"
+   },
+   "gloss": {
+    "print": 185,
+    "hand": 186,
+    "form": "𢚸"
+   }
   },
   {
    "zh": "出",
    "vi": "ra",
    "song": 4,
-   "at": 93,
-   "by": 94
+   "local": {
+    "print": 187,
+    "hand": 188,
+    "form": "車"
+   },
+   "gloss": {
+    "print": 189,
+    "hand": 190,
+    "form": "⿱罗出",
+    "unsure": true
+   }
   },
   {
    "zh": "花",
    "vi": "hoa",
    "song": 4,
-   "at": 95,
-   "by": 96
+   "local": {
+    "print": 191,
+    "hand": 192,
+    "form": "荱"
+   },
+   "gloss": {
+    "print": 193,
+    "hand": 194,
+    "form": "花"
+   }
   },
   {
    "zh": "家",
    "vi": "nhà",
    "song": 4,
-   "at": 97,
-   "by": 98
+   "local": {
+    "print": 195,
+    "hand": 196,
+    "form": "亇"
+   },
+   "gloss": {
+    "print": 197,
+    "hand": 198,
+    "form": "茹"
+   }
   },
   {
    "zh": "開（花）",
    "vi": "nở",
    "song": 4,
-   "at": 99,
-   "by": 100
+   "local": {
+    "print": 199,
+    "hand": 200,
+    "form": "⿰典𡿨",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 201,
+    "hand": 202,
+    "form": "𦬑"
+   }
   },
   {
    "zh": "可惜",
    "vi": "tiếc",
    "song": 4,
-   "at": 101,
-   "by": 102
+   "local": {
+    "print": 203,
+    "hand": 204,
+    "form": "達"
+   },
+   "gloss": {
+    "print": 205,
+    "hand": 206,
+    "form": "惜"
+   }
   },
   {
    "zh": "（可惜）啊",
    "vi": "thay",
    "song": 4,
-   "at": 103,
-   "by": 104
+   "local": {
+    "print": 207,
+    "hand": 208,
+    "form": "差"
+   },
+   "gloss": {
+    "print": 209,
+    "hand": 210,
+    "form": "台"
+   }
   },
   {
    "zh": "枝",
    "vi": "cành",
    "song": 4,
-   "at": 105,
-   "by": 106
+   "local": {
+    "print": 211,
+    "hand": 212,
+    "form": "記"
+   },
+   "gloss": {
+    "print": 213,
+    "hand": 214,
+    "form": "梗"
+   }
   },
   {
    "zh": "十",
    "vi": "mười",
    "song": 4,
-   "at": 107,
-   "by": 108
+   "local": {
+    "print": 215,
+    "hand": 216,
+    "form": "枚"
+   },
+   "gloss": {
+    "print": 217,
+    "hand": 218,
+    "form": "𨑮"
+   }
   },
   {
    "zh": "親切",
    "vi": "thiết",
    "song": 5,
-   "at": 109,
-   "by": 110
+   "local": {
+    "print": 219,
+    "hand": 220,
+    "form": "挈"
+   },
+   "gloss": {
+    "print": 221,
+    "hand": 222,
+    "form": "切"
+   }
   },
   {
    "zh": "繅（絲）",
    "vi": "ươm",
    "song": 5,
-   "at": 111,
-   "by": 112
+   "local": {
+    "print": 223,
+    "hand": 224,
+    "form": "掩"
+   },
+   "gloss": {
+    "print": 225,
+    "hand": 226,
+    "form": "淹"
+   }
   },
   {
    "zh": "日",
    "vi": "ngày",
    "song": 5,
-   "at": 113,
-   "by": 114
+   "local": {
+    "print": 227,
+    "hand": 228,
+    "form": "⿰日既"
+   },
+   "gloss": {
+    "print": 229,
+    "hand": 230,
+    "form": "𣈜"
+   }
   },
   {
    "zh": "晴、日曬",
    "vi": "nắng",
    "song": 5,
-   "at": 115,
-   "by": 116
+   "local": {
+    "print": 231,
+    "hand": 232,
+    "form": "滕"
+   },
+   "gloss": {
+    "print": 233,
+    "hand": 234,
+    "form": "𣌝"
+   }
   },
   {
    "zh": "線",
    "vi": "chỉ",
    "song": 5,
-   "at": 117,
-   "by": 118
+   "local": {
+    "print": 235,
+    "hand": 236,
+    "form": "夷"
+   },
+   "gloss": {
+    "print": 237,
+    "hand": 238,
+    "form": "紙"
+   }
   },
   {
    "zh": "白",
    "vi": "trắng",
    "song": 5,
-   "at": 119,
-   "by": 120
+   "local": {
+    "print": 239,
+    "hand": 240,
+    "form": "𤽸"
+   },
+   "gloss": {
+    "print": 241,
+    "hand": 242,
+    "form": "𤽸"
+   }
   },
   {
    "zh": "你（女）",
    "vi": "em",
    "song": 5,
-   "at": 121,
-   "by": 122
+   "local": {
+    "print": 243,
+    "hand": 244,
+    "form": "禁"
+   },
+   "gloss": {
+    "print": 245,
+    "hand": 246,
+    "form": "㛪"
+   }
   },
   {
    "zh": "父",
    "vi": "cha",
    "song": 5,
-   "at": 123,
-   "by": 124
+   "local": {
+    "print": 247,
+    "hand": 248,
+    "form": "布"
+   },
+   "gloss": {
+    "print": 249,
+    "hand": 250,
+    "form": "吒"
+   }
   },
   {
    "zh": "嫁",
    "vi": "gả",
    "song": 5,
-   "at": 125,
-   "by": 126
+   "local": {
+    "print": 251,
+    "hand": 252,
+    "form": "妸"
+   },
+   "gloss": {
+    "print": 253,
+    "hand": 254,
+    "form": "可"
+   }
   },
   {
    "zh": "母",
    "vi": "mẹ",
    "song": 5,
-   "at": 127,
-   "by": 128
+   "local": {
+    "print": 255,
+    "hand": 256,
+    "form": "嫺"
+   },
+   "gloss": {
+    "print": 257,
+    "hand": 258,
+    "form": "媄"
+   }
   },
   {
    "zh": "丟下",
    "vi": "bỏ",
    "song": 5,
-   "at": 129,
-   "by": 130
+   "local": {
+    "print": 259,
+    "hand": 260,
+    "form": "落"
+   },
+   "gloss": {
+    "print": 261,
+    "hand": 262,
+    "form": "補"
+   }
   },
   {
    "zh": "錢",
    "vi": "tiền",
    "song": 5,
-   "at": 131,
-   "by": 132
+   "local": {
+    "print": 263,
+    "hand": 264,
+    "form": "戦"
+   },
+   "gloss": {
+    "print": 265,
+    "hand": 266,
+    "form": "錢"
+   }
   },
   {
    "zh": "臉",
    "vi": "mặt",
    "song": 5,
-   "at": 133,
-   "by": 134
+   "local": {
+    "print": 267,
+    "hand": 268,
+    "form": "眜"
+   },
+   "gloss": {
+    "print": 269,
+    "hand": 270,
+    "form": "⿰耒面"
+   }
   },
   {
    "zh": "眉",
    "vi": "mày",
    "song": 5,
-   "at": 135,
-   "by": 136
+   "local": {
+    "print": 271,
+    "hand": 272,
+    "form": "媚"
+   },
+   "gloss": {
+    "print": 273,
+    "hand": 274,
+    "form": "眉"
+   }
   },
   {
    "zh": "賢惠",
    "vi": "hiền",
    "song": 5,
-   "at": 137,
-   "by": 138
+   "local": {
+    "print": 275,
+    "hand": 276,
+    "form": "顕"
+   },
+   "gloss": {
+    "print": 277,
+    "hand": 278,
+    "form": "賢"
+   }
   },
   {
    "zh": "這樣",
    "vi": "vậy",
    "song": 6,
-   "at": 139,
-   "by": 140
+   "local": {
+    "print": 279,
+    "hand": 280,
+    "form": "𬾳"
+   },
+   "gloss": {
+    "print": 281,
+    "hand": 282,
+    "form": "丕"
+   }
   },
   {
    "zh": "玩",
    "vi": "chơi",
    "song": 6,
-   "at": 141,
-   "by": 142
+   "local": {
+    "print": 283,
+    "hand": 284,
+    "form": "𪽝"
+   },
+   "gloss": {
+    "print": 285,
+    "hand": 286,
+    "form": "制"
+   }
   },
   {
    "zh": "母",
    "vi": "mẹ",
    "song": 6,
-   "at": 143,
-   "by": 144
+   "local": {
+    "print": 287,
+    "hand": 288,
+    "form": "⿰扌閑",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 289,
+    "hand": 290,
+    "form": "媄"
+   }
   },
   {
    "zh": "漸漸",
    "vi": "dần",
    "song": 6,
-   "at": 145,
-   "by": 146
+   "local": {
+    "print": 291,
+    "hand": 292,
+    "form": "趂"
+   },
+   "gloss": {
+    "print": 293,
+    "hand": 294,
+    "form": "寅"
+   }
   },
   {
    "zh": "了",
    "vi": "rồi",
    "song": 6,
-   "at": 147,
-   "by": 148
+   "local": {
+    "print": 295,
+    "hand": 296,
+    "form": "𦇒",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 297,
+    "hand": 298,
+    "form": "耒"
+   }
   },
   {
    "zh": "害羞",
    "vi": "thẹn",
    "song": 6,
-   "at": 149,
-   "by": 150
+   "local": {
+    "print": 299,
+    "hand": 300,
+    "form": "虎"
+   },
+   "gloss": {
+    "print": 301,
+    "hand": 302,
+    "form": "𢢆"
+   }
   },
   {
    "zh": "知道",
    "vi": "biết",
    "song": 7,
-   "at": 151,
-   "by": 152
+   "local": {
+    "print": 303,
+    "hand": 304,
+    "form": "⿰耒面"
+   },
+   "gloss": {
+    "print": 305,
+    "hand": 306,
+    "form": "别"
+   }
   },
   {
    "zh": "樹",
    "vi": "cây",
    "song": 7,
-   "at": 153,
-   "by": 154
+   "local": {
+    "print": 307,
+    "hand": 308,
+    "form": "斤"
+   },
+   "gloss": {
+    "print": 309,
+    "hand": 310,
+    "form": "核"
+   }
   },
   {
    "zh": "軟",
    "vi": "mềm",
    "song": 7,
-   "at": 155,
-   "by": 156
+   "local": {
+    "print": 311,
+    "hand": 312,
+    "form": "⿰砭𡿨"
+   },
+   "gloss": {
+    "print": 313,
+    "hand": 314
+   }
   },
   {
    "zh": "到",
    "vi": "đến",
    "song": 7,
-   "at": 157,
-   "by": 158
+   "local": {
+    "print": 315,
+    "hand": 316,
+    "form": "辰"
+   },
+   "gloss": {
+    "print": 317,
+    "hand": 318,
+    "form": "旦"
+   }
   },
   {
    "zh": "地",
    "vi": "đất",
    "song": 7,
-   "at": 159,
-   "by": 160
+   "local": {
+    "print": 319,
+    "hand": 320,
+    "form": "⿰必𡿨"
+   },
+   "gloss": {
+    "print": 321,
+    "hand": 322,
+    "form": "坦"
+   }
   },
   {
    "zh": "高興",
    "vi": "vui",
    "song": 7,
-   "at": 161,
-   "by": 162
+   "local": {
+    "print": 323,
+    "hand": 324,
+    "form": "灰"
+   },
+   "gloss": {
+    "print": 325,
+    "hand": 326,
+    "form": "𢝙"
+   }
   }
  ],
  "sheet": {
   "src": "words-nl",
   "w": 1200,
-  "h": 1400
+  "h": 2800
  }
 }
 ]

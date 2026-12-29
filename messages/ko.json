@@ -1373,6 +1373,8 @@
   "thanhHoa.gloss": "베트남어 역(譯)",
   "thanhHoa.note": "책 속 설명",
   "thanhHoa.print": "목판본",
+  "thanhHoa.hand": "필사본",
+  "thanhHoa.page": "{page}쪽",
   "thanhHoa.words": "어휘",
   "thanhHoa.chinese": "중국어 번역(AI)",
   "thanhHoa.sources": "출처",
