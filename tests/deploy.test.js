@@ -245,7 +245,8 @@ test('keeps the recently used data builds and the staging of running deploys', (
   }
 })
 
-test('lets one deploy hold the cache at a time and frees it when the holder is gone', async () => {
+// The deploy needs flock (util-linux); a machine without it can still run the other tests.
+test.skipIf(!Bun.which('flock'))('lets one deploy hold the cache at a time and frees it when the holder is gone', async () => {
   const cache = mkdtempSync(join(tmpdir(), 'han-input-lock-'))
   try {
     expect(runLocked(cache, ['true'])).toBe(0)

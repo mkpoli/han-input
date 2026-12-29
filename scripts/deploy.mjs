@@ -671,6 +671,8 @@ if (import.meta.main) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
     if (live?.commit === head && live.atlas_images?.path === images.path && live.atlas_images.sha256 === images.sha256) {
+      // This version is live from here on, also when a check below fails.
+      note({ live: version })
       const list = await fetch(`${SITE}/data/${images.path}`).catch(() => null)
       const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images) : `${images.path} is not served`
       if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
