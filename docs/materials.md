@@ -249,6 +249,15 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
+## Songs of Thanh Hóa
+
+[/thanh-hoa](https://han.mkpo.li/thanh-hoa) sets out the songs of 如春州 and 玉勒州 in 王維貞 (Vương Duy Trinh), 《清化觀風》. The table is [`data/thanh-hoa.json`](../data/thanh-hoa.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, 2026-12-29; [#671](https://github.com/mkpoli/han-input/issues/671)).
+
+- **Pictures.** Cut from the facsimile of the woodblock print of 成泰甲辰 (1904), leaves 48a–50b and 52a–54b, in *Thanh Hóa quan phong*, transcribed and translated by Nguyễn Duy Tiếu, Sài Gòn, 1973. Remains of the page frame are taken out. The edition's own re-set copy of the local text differs from the print and is not used.
+- **Quốc Ngữ.** Pp. 83–85 and 87–89 of the same edition, as printed, without its leaf marks. For 如春州 it reads the local text itself. For 玉勒州 it reads only the 譯, so a local character has a reading there only where 如春州 has the same character. Worn accents were settled against the 1904 text: *cản* (幹, p. 85), *chí* (至, p. 85), *khô* (枯, p. 87).
+- **Words.** For 如春州 the 21 glosses in the print. For 玉勒州 the pairs come from the place of a word in the song and in its 譯; the print itself confirms three (艾, 牙, 渚). Phrases of unequal length give only the words that are certain.
+- **Chinese.** The word meanings are this site's. The translations of the songs are by AI, corrected against the glosses; 〔？〕 marks a doubtful passage.
+
 ## Nôm spellings by dictionary
 
 [/nom](https://han.mkpo.li/nom) shows how dated dictionaries write a Vietnamese word in Chữ Nôm, oldest book first. The table is [`data/nom-words.json`](../data/nom-words.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-26; [#497](https://github.com/mkpoli/han-input/issues/497)).
