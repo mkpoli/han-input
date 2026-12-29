@@ -399,7 +399,7 @@ Two sequences of a character are called the same on one of three grounds, each n
 
 - **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
 - **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
-- **One description** (752 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+- **One description** (874 sequences): only the ideographic descriptions agree, which leaves finer differences open.
 
 The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
 Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.
