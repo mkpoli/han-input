@@ -359,13 +359,15 @@ export function dataProblem(dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page and the commit mark it was built from.
- * @param {string} dist @param {string} commit
+ * What is wrong with a built site, or null: the page, the commit mark it was built from, and the version of the data its scripts ask for.
+ * @param {string} dist @param {string} commit @param {string} version
  */
-export function distProblem(dist, commit) {
+export function distProblem(dist, commit, version) {
   if (!existsSync(join(dist, 'index.html'))) return 'dist/index.html is missing'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
   if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
+  const assets = join(dist, 'assets')
+  if (!existsSync(assets) || !readdirSync(assets).some(name => name.endsWith('.js') && readFileSync(join(assets, name), 'utf8').includes(`?v=${version}`))) return `no script in dist/assets asks for version ${version} of the data`
   return null
 }
 
@@ -374,10 +376,10 @@ export function migrationsWait(listing) {
   return !listing.includes('No migrations to apply')
 }
 
-/** @param {string} command @param {string[]} args */
-function run(command, args) {
+/** @param {string} command @param {string[]} args @param {Record<string, string>} [env] variables for this command alone */
+function run(command, args, env = {}) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
-  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' })
+  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env } })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
 
@@ -514,14 +516,13 @@ if (import.meta.main) {
   try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
-  process.env.HAN_INPUT_DATA_VERSION = version
-  run('bun', ['run', 'build'])
+  run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })
   restore()
   process.off('exit', restore)
   const distData = join(ROOT, 'dist', 'data')
   mkdirSync(distData, { recursive: true })
   writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
-  const broken = distProblem(join(ROOT, 'dist'), head)
+  const broken = distProblem(join(ROOT, 'dist'), head, version)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
   // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
   const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
