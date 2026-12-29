@@ -46,7 +46,7 @@
   {:else}
     <h2 id="nom-dated" class="ui-label section-head">{t('nom.dated')}</h2>
     <!-- The phone layout sets display on the rows, which can take their table roles away. -->
-    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="nom-dated">
+    <div class="table-wrap" role="region" aria-labelledby="nom-dated">
       <!-- svelte-ignore a11y_no_redundant_roles -->
       <table role="table" aria-labelledby="nom-dated">
         <thead role="rowgroup"><tr role="row">
@@ -99,14 +99,14 @@
     </div>
 
     <h2 id="nom-modern" class="ui-label section-head">{t('nom.modern')}</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="nom-modern">
+    <div class="table-wrap" role="region" aria-labelledby="nom-modern">
       <!-- svelte-ignore a11y_no_redundant_roles -->
       <table class="modern-table" role="table" aria-labelledby="nom-modern">
         <thead role="rowgroup"><tr role="row">
           <th scope="col" role="columnheader">{t('etymons.word')}</th>
           {#each table.lookups as site (site.id)}
             <th scope="col" role="columnheader">
-              <a class="dict-head" lang={site.lang} href={site.url} target="_blank" rel="noopener noreferrer">{site.title}</a>
+              <span lang={site.lang}>{site.title}</span>
               <span class="edition" lang={site.lang}>{site.by}</span>
             </th>
           {/each}
@@ -121,7 +121,7 @@
                 <td role="cell">
                   {#if use?.entries.length}
                     <span class="book" aria-hidden="true">
-                      <a class="dict-head" lang={site.lang} href={site.url} target="_blank" rel="noopener noreferrer">{site.title}</a>
+                      <span lang={site.lang}>{site.title}</span>
                       <span class="edition" lang={site.lang}>{site.by}</span>
                     </span>
                     <div class="modern-list">
@@ -135,6 +135,13 @@
                               href={link('nom', { q: route.q, c: char })}
                               aria-current={route.c === char ? 'true' : undefined}
                               onclick={event => follow(event, () => choose(char))}>{entry.variant ? `(${char})` : char}</a>
+                          {:else if entry.ids?.startsWith('〾')}
+                            <a class="glyph ids-variant"
+                              lang="und-Hani"
+                              aria-label={`${entry.ids} ${row.word}, ${site.title}${entry.pua ? `, NomNaTong ${entry.pua}` : ''}${entry.marker ? ` ${entry.marker}` : ''}`}
+                              title={entry.pua ? `${entry.ids} (NomNaTong ${entry.pua})` : entry.ids}
+                              href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
+                              target="_blank" rel="noopener noreferrer">{entry.ids}</a>
                           {:else if entry.ids}
                             <a class="glyph"
                               aria-label={`${entry.ids} ${row.word}, ${site.title}${entry.pua ? `, NomNaTong ${entry.pua}` : ''}${entry.marker ? ` ${entry.marker}` : ''}`}
@@ -204,8 +211,6 @@
   thead th{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   thead th:first-child{inline-size:22%}
   .modern-table thead th:first-child{inline-size:18%}
-  .dict-head{color:inherit;text-decoration:none}
-  .dict-head:hover{color:var(--ui-color-accent-ink);text-decoration:underline}
   thead .year{display:block;font-weight:inherit}
   .year{font-variant-numeric:tabular-nums}
   tbody tr{border-block-start:1px solid var(--ui-color-border)}
@@ -224,6 +229,7 @@
   .modern-table .glyph{min-inline-size:2.2rem;min-block-size:2.2rem;margin-inline-start:0;font-size:1.55rem}
   .modern-table .drawn{inline-size:1.85rem;block-size:1.85rem}
   .modern-item.variant .glyph{color:var(--ui-color-ink-soft);font-size:1.3rem}
+  .modern-table .ids-variant{font-size:1.25rem;padding-inline:var(--ui-space-3xs);white-space:nowrap}
   .marker{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted);line-height:1.1}
   .pua-unresolved{display:inline-flex;align-items:center;min-block-size:2rem;padding:0 var(--ui-space-2xs);border:1px dashed var(--ui-color-border-strong);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);color:var(--ui-color-ink-soft);font-size:var(--ui-text-2xs);white-space:nowrap}
   .editions{margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-sm)}

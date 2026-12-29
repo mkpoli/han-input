@@ -28,13 +28,20 @@ export const loadNom = () => (pending ??= import('../../data/nom-words.json')
 /** Words that match any typed spelling or character, best first. @param {NomWord[]} words @param {string} text */
 export function findNom(words, text) {
   const terms = text.split(/[\s,，、;；]+/u).filter(Boolean)
-    .flatMap(term => term.match(/\p{Script=Han}|\P{Script=Han}+/gu) ?? [])
+    .flatMap(term => term.match(/\p{Script=Han}[\u{16FF0}\u{16FF1}]?|\P{Script=Han}+/gu) ?? [])
   if (!terms.length) return words
+  /** @param {NomModernEntry} entry @param {string} term @param {boolean} marked */
+  const matchesModern = (entry, term, marked) => marked
+    ? entry.char === term
+    : entry.char === term || Boolean(entry.char?.startsWith(term)) || Boolean(entry.ids?.includes(term))
   /** @param {NomWord} row @param {string} term */
-  const score = (row, term) => /\p{Script=Han}/u.test(term)
-    ? (Object.values(row.uses).some(use => use.char === term || use.ids?.includes(term))
-      || Object.values(row.modern ?? {}).some(use => use.entries.some(entry => entry.char?.includes(term) || entry.ids?.includes(term)))) ? 5 : 0
-    : wordScore(row.word, term)
+  const score = (row, term) => {
+    if (!/\p{Script=Han}/u.test(term)) return wordScore(row.word, term)
+    const marked = /[\u{16FF0}\u{16FF1}]/u.test(term)
+    const hit = (!marked && Object.values(row.uses).some(use => use.char === term || use.ids?.includes(term)))
+      || Object.values(row.modern ?? {}).some(use => use.entries.some(entry => matchesModern(entry, term, marked)))
+    return hit ? 5 : 0
+  }
   return words.map(row => ({ row, best: Math.max(...terms.map(term => score(row, term))) }))
     .filter(({ best }) => best > 0)
     .sort((a, b) => b.best - a.best)

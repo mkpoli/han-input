@@ -82,6 +82,9 @@ describe('searching', () => {
   test('finds a word by characters attested in the modern dictionaries', () => {
     expect(words('三')).toContain('ba')
     expect(words('𡓋')).toContain('đuôi')
+    expect(words('來\u{16FF1}')).toContain('dài')
+    expect(words('無\u{16FF1}')).not.toContain('dài')
+    expect(words('來\u{16FF0}')).not.toContain('dài')
   })
 })
 
