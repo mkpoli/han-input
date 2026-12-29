@@ -168,5 +168,15 @@ describe('unit signs', () => {
     expect(cells).toEqual({ ka: '⿰亞千', ha: '𫡷', a: '亞' })
     expect(exponentOf('ka', 'area')).toBe(3)
   })
+  test('the side-by-side view includes multiples and fractions across powers of ten', () => {
+    const rows = comparedRows(data, 'fraction')
+    expect(rows.map(({ id }) => id)).toEqual(['cn-1909', 'cn-5th', 'cn-1935-zheng', 'cn-1950'])
+    const at = (/** @type {string} */ id, /** @type {string} */ unit) => {
+      const col = COMPARED.fraction.indexOf(/** @type {any} */ (unit))
+      const cell = rows.find(row => row.id === id)?.columns[col]
+      return cell ? signOf(cell.forms[0].cell) : undefined
+    }
+    expect([at('cn-1950', '10⁵'), at('cn-1909', '10⁴'), at('cn-5th', '10⁻¹'), at('cn-1935-zheng', '10⁻¹⁰')]).toEqual(['丰', '⿱乂萬', '⿰十分', '⿺毛少'])
+  })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })
