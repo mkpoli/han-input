@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
-import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withOwn, withSelector } from '../src/variation.js'
+import { readFileSync } from 'node:fs'
+import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, shownOutline, withOwn, withSelector } from '../src/variation.js'
 
 test('names selectors and writes sequences', () => {
   expect([selectorNumber('FE00'), selectorNumber('E0100'), selectorNumber('E01EF')]).toEqual([1, 17, 256])
@@ -69,6 +70,19 @@ test('compares outlines of one font only', () => {
   expect(comparedOutlines({ wiki: 1, font: ['noto-jp', 2] }, { wiki: 3, font: ['noto-jp', 4] })).toEqual({ witness: 'noto-jp', a: 2, b: 4 })
   expect(comparedOutlines({ wiki: 1, font: ['noto-jp', 2] }, { wiki: 3 })).toEqual({ witness: 'glyphwiki', a: 1, b: 3 })
   expect(comparedOutlines({ wiki: null }, { wiki: 3 })).toBe(null)
+})
+
+test('shows the approved drawing, and compares on the GlyphWiki glyph', () => {
+  expect([shownOutline({ drawn: 0, wiki: 3 }), shownOutline({ wiki: 3 }), shownOutline({})]).toEqual([0, 3, undefined])
+  const drawn = { wiki: 1, drawn: 5 }
+  expect(comparedOutlines(drawn, { wiki: 3 })).toEqual({ witness: 'glyphwiki', a: 1, b: 3 })
+})
+
+test('every stored drawing is a filled outline inside the box', () => {
+  const { drawings } = JSON.parse(new TextDecoder().decode(Bun.gunzipSync(readFileSync(new URL('../data/variation-drawings.json.gz', import.meta.url)))))
+  const wrong = Object.entries(drawings).flatMap(([char, forms]) => Object.entries(forms).filter(([digest, path]) =>
+    [...char].length !== 1 || !/^[0-9a-f]{12}$/.test(digest) || !/^M[MLQCZ\d -]+Z$/.test(path) || (path.match(/-?\d+/g) ?? ['NaN']).some((/** @type {string} */ at) => !(Number(at) >= -60 && Number(at) <= 1060))).map(() => char))
+  expect(wrong).toEqual([])
 })
 
 test('links the chart that shows the registered form', () => {

@@ -4,7 +4,7 @@
   import { copy } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { FOLDING, WITNESS_NAMES, chartUrl, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
+  import { COMPOSER_NAME, FOLDING, WITNESS_NAMES, chartUrl, comparedOutlines, foldForms, selectorNumber, shownOutline, withSelector } from '../../src/variation.js'
 
   /** @typedef {import('../../src/variation.js').Sequence} Sequence */
   /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, onlyDifferent: boolean }} */
@@ -120,9 +120,9 @@
           </header>
           {#if others.length}<span class="others">= {others.map(nameOf).join(' ')}</span>{/if}
           <button type="button" class="picture" disabled={sequence.wiki == null && !sequence.font} aria-pressed={picked.includes(sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(sequence.vs)}>
-            {#if sequence.wiki == null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(sequence.wiki))}{/if}
+            {#if sequence.wiki == null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(shownOutline(sequence)))}{/if}
           </button>
-          <span class="origin">{#if sequence.glyph}<a href={`https://glyphwiki.org/wiki/${sequence.glyph}`} target="_blank" rel="noopener noreferrer">GlyphWiki</a>{/if}</span>
+          <span class="origin">{#if sequence.drawn != null}<a href="https://github.com/mkpoli/han-compose" target="_blank" rel="noopener noreferrer">{COMPOSER_NAME}</a>{:else if sequence.glyph}<a href={`https://glyphwiki.org/wiki/${sequence.glyph}`} target="_blank" rel="noopener noreferrer">GlyphWiki</a>{/if}</span>
           <div class="registered">
             {#if sequence.font}
               {@render picture(outline(sequence.font[1]))}

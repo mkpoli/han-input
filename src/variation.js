@@ -6,14 +6,14 @@
 /** @typedef {{ vs: string, font: [Witness, number], registered?: 1, plain?: Witness[] }} OwnSequence a sequence a font assigns itself */
 /** @typedef {{ id: Witness, name: string, version: string, sequences: number, unregistered: number, chars: string }} OwnFont */
 /**
- * @typedef {{ vs: string, in: [number, string][], wiki?: number, glyph?: string, dump?: 1, font?: [Witness, number],
+ * @typedef {{ vs: string, in: [number, string][], wiki?: number, drawn?: number, glyph?: string, dump?: 1, font?: [Witness, number],
  *   ids?: string, loose?: 1, same?: Partial<Record<Ground, number[]>>, plain?: Witness[] }} Sequence
  */
 /** @typedef {{ outlines: string[], chars: Record<string, { plain: number | null, sequences: Sequence[], own?: OwnSequence[] }> }} Block */
 /** @typedef {[char: string, sequences: number, forms: number, collections: number]} IndexRow */
 /**
  * @typedef {{ ivd: string, ucd: string, collections: string[], chars: IndexRow[], fonts: OwnFont[],
- *   counts: { sequences: number, characters: number, registrations: number, forms: number, glyphwiki: number, font: number,
+ *   counts: { sequences: number, characters: number, registrations: number, forms: number, glyphwiki: number, drawn: number, font: number,
  *     without: number, shared: number, plain: number, same: Record<Ground, [sequences: number, groups: number]> } }} Index
  */
 
@@ -33,6 +33,9 @@ export const blockOf = char => ((char.codePointAt(0) ?? 0) >> 8).toString(16)
 
 /** The names of what a form is drawn from. @type {Record<Witness, string>} */
 export const WITNESS_NAMES = { 'noto-jp': 'Noto Serif CJK JP', 'noto-kr': 'Noto Serif CJK KR', ipamj: 'IPAmj Mincho', glyphwiki: 'GlyphWiki', nomnatong: 'Nom Na Tong' }
+
+/** The name an approved drawing is marked with. */
+export const COMPOSER_NAME = 'han-compose'
 
 /** The number a selector is called by: U+FE00 is VS1 and U+E0100 VS17. @param {string} code */
 export function selectorNumber(code) {
@@ -142,6 +145,10 @@ export function comparedOutlines(a, b) {
   if (a.wiki != null && b.wiki != null) return { witness: 'glyphwiki', a: a.wiki, b: b.wiki }
   return null
 }
+
+/** The outline a sequence is shown with: the approved drawing, else the GlyphWiki glyph. Two forms are never compared on a drawing.
+ * @param {Pick<Sequence, 'drawn' | 'wiki'>} sequence */
+export const shownOutline = ({ drawn, wiki }) => drawn ?? wiki
 
 /** Where the registered form of a sequence can be seen: the chart of its collection, or the code chart of its compatibility ideograph.
  * @param {string} edition @param {string} collection @param {string} name */
