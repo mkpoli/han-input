@@ -389,12 +389,12 @@ A pair of examples, such as 蛗 and 𧋰, has descriptions in the `ids-input` co
 | [Nom Na Tong](https://github.com/nomfoundation/font/releases/tag/v5.21) | 5.21 | [MIT](../LICENSE-NomNaTong.txt) | Its own sequences and their outlines |
 | ids-input | the pinned commit | see its `data/README.md` | Descriptions |
 
-| [han-compose](https://github.com/mkpoli/han-compose) | commit `4cd856510d` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,776 sequences |
+| [han-compose](https://github.com/mkpoli/han-compose) | commit `4cd856510d` | Parts from Noto Serif CJK JP and WenJin Mincho (SIL OFL 1.1) and Jigmo (CC0 1.0); drawings with cuts along [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel) CC BY-SA 3.0 ([notices](https://github.com/mkpoli/han-compose/blob/main/docs/licensing.md)) | Outlines of 1,775 sequences |
 
 Noto Serif CJK draws 14,718 sequences of Adobe-Japan1 and KRName. The others have the GlyphWiki glyph and the
 [charts of the database](https://www.unicode.org/ivd/data/2026-08-03/).
 
-`data/variation-drawings.json.gz` holds 1,474 drawings by han-compose from the descriptions, which the table shows in
+`data/variation-drawings.json.gz` holds 1,473 drawings by han-compose from the descriptions, which the table shows in
 place of the GlyphWiki glyph and names. A drawing is there if it is composed of several parts, its thinnest part has
 strokes at least 0.7 times as wide as its heaviest, its shape is nearer to the GlyphWiki glyph of the sequence than to those of the character's other
 forms by a set margin, and it was found to have the registered form when looked at beside that glyph (2026-12-29). Of
