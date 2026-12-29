@@ -404,7 +404,7 @@
   "composition.arithmetic.problem.unclosed": "括号没有闭合。",
   "composition.arithmetic.problem.trailing": "式子末尾还有多余内容。",
   "composition.arithmetic.problem.foreign-sign": "式子里有不属于这种记法的符号。",
-  "composition.arithmetic.problem.outside": "只能读一对[]中的构字式；括号外还有符号或括号。",
+  "composition.arithmetic.problem.outside": "只能读一对[]，其外只能是普通文字。",
   "composition.arithmetic.source.korean": "韩国历史数据库〈破字搜索〉说明",
   "composition.arithmetic.source.general": "CBETA〈一般构字式基本规则〉",
   "composition.arithmetic.source.vietnamese": "Nguyễn Quang Hồng，“Khái lược về chữ Nôm Ngạn”(2007)",

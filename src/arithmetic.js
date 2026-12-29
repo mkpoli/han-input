@@ -63,6 +63,8 @@ const WIDE = new Map([['＋', '+'], ['－', '-'], ['／', '/'], ['＊', '*'], ['
 /** Every sign of one character; a notation reports those it does not have. */
 const SIGNS = new Set(ARITHMETIC_SIGNS.flatMap(item => item.signs.map(sign => sign.char)).filter(char => char.length === 1))
 const MARKER = new Set(['▼', '▽'])
+/** A sign of any notation. A question mark also stands in running text. @param {string} char */
+const isSign = char => char !== '?' && char !== '？' && SIGNS.has(WIDE.get(char) ?? char)
 const COMPONENT = /[\p{Script=Han}\p{Co}]/u
 
 /** @param {string} notation */
@@ -103,15 +105,15 @@ function tokenize(text, notation) {
   let problem
   if (notation === 'general') {
     const start = body.indexOf('[')
-    const end = body.indexOf(']', start + 1)
-    if (start >= 0 && end >= 0) {
-      const inside = body.slice(start + 1, end)
-      const outside = body.slice(0, start) + body.slice(end + 1)
-      if (inside.includes('[') || [...outside].some(char => '[]'.includes(char) || operatorOf(notation, WIDE.get(char) ?? char))) problem = { code: 'outside', at: end }
-      body = inside
+    const end = body.indexOf(']')
+    if (start >= 0 && end > start) {
+      const extra = [...body.matchAll(/./gsu)].find(({ 0: char, index }) => index !== start && index !== end
+        && ('[]'.includes(char) || ((index < start || index > end) && (MARKER.has(char) || isSign(char)))))
+      if (extra) problem = { code: 'outside', at: extra.index }
+      body = body.slice(start + 1, end)
       separator = true
-    } else if (start >= 0) problem = { code: 'unclosed', at: start }
-    else if (end >= 0) problem = { code: 'unexpected', at: end }
+    } else if (end >= 0) problem = { code: 'unexpected', at: end }
+    else if (start >= 0) problem = { code: 'unclosed', at: start }
   }
   if (notation === 'vietnamese') body = body.replace(PLACEHOLDER, '')
   body = body.replace(SHORT_MARK, '\0')
