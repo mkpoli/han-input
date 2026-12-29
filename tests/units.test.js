@@ -157,5 +157,11 @@ describe('unit signs', () => {
     expect(cells.every(({ char, name }) => char && name)).toBe(true)
     expect(cells.find(({ unit }) => unit === 'kilowatt')?.char).toBe('瓩')
   })
+  test('includes Lobscheid sesqui- (R+204A) and the radian character 弳', () => {
+    const lobscheid = lists.find(({ id }) => id === 'cn-1866-lobscheid')?.rows.flatMap(row => row.cells) ?? []
+    expect(lobscheid.find(({ unit }) => unit === '1.5')?.ids).toBe('⿱⿰五分三')
+    const moea = lists.find(({ id }) => id === 'cn-2023-moea')?.rows.flatMap(row => row.cells) ?? []
+    expect(moea.find(({ unit }) => unit === 'rad')?.char).toBe('弳')
+  })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })
