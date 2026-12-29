@@ -404,6 +404,7 @@
   "composition.arithmetic.problem.unclosed": "括弧が閉じていません。",
   "composition.arithmetic.problem.trailing": "式の後に余分な文字があります。",
   "composition.arithmetic.problem.foreign-sign": "この記法にない記号があります。",
+  "composition.arithmetic.problem.outside": "読めるのは一組の[]の中の式だけです。その外にも記号か括弧があります。",
   "composition.arithmetic.source.korean": "韓国歴史データベース「破字検索」の説明",
   "composition.arithmetic.source.general": "CBETA「一般組字式基本規則」",
   "composition.arithmetic.source.vietnamese": "Nguyễn Quang Hồng「Khái lược về chữ Nôm Ngạn」(2007)",
