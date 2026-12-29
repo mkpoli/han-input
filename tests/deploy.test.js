@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds, versionsToKeep } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -177,6 +177,12 @@ test('files that a kept version names stay in the bucket', () => {
   const lists = { new: { a: '1', b: '3' }, old: { a: '1', b: '2' }, gone: { a: '0', b: '2', c: '1' } }
   expect(outdatedData(lists, ['new', 'old'])).toEqual(['v/gone.json', 'o/0'])
   expect(outdatedData(lists, ['new', 'old', 'gone'])).toEqual([])
+})
+
+test('a version stays for a week after it was last served, and the present one always', () => {
+  const day = 24 * 3600 * 1000
+  expect(versionsToKeep({ a: 0, b: 2 * day, c: 9 * day }, 'c', 9 * day - 1)).toEqual(['b', 'c'])
+  expect(versionsToKeep({ a: 0, b: day }, 'a', 30 * day)).toEqual(['a'])
 })
 
 test('the data goes up after the build and before the worker, which gets its version', () => {

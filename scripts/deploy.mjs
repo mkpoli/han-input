@@ -22,8 +22,8 @@ const REPO = 'mkpoli/han-input'
 const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
-/** How many versions of the data the bucket keeps, for pages opened before a deploy. */
-const KEPT_VERSIONS = 4
+/** How long the bucket keeps a version of the data after it was last served, for pages opened before a later deploy. */
+const VERSION_KEPT_MS = 7 * 24 * 3600 * 1000
 const DATA = join(ROOT, 'app', 'public', 'data')
 /** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
 export const NO_RECORDS = 75
@@ -248,15 +248,20 @@ export function layOutData(dir, dest) {
 }
 
 /**
- * What the bucket no longer needs once a version is live: the lists of all versions but the last few that were live, and the
- * files that only those name. @param {Record<string, Record<string, string>>} lists the file list of each version in the bucket
- * @param {string[]} live the versions that were live, newest first
+ * What the bucket no longer needs: the lists of the versions not to keep, and the files that only those name.
+ * @param {Record<string, Record<string, string>>} lists the file list of each version in the bucket
+ * @param {string[]} keep
  */
-export function outdatedData(lists, live) {
-  const old = Object.keys(lists).filter(version => !live.includes(version))
-  const used = new Set(live.flatMap(version => Object.values(lists[version] ?? {})))
+export function outdatedData(lists, keep) {
+  const old = Object.keys(lists).filter(version => !keep.includes(version))
+  const used = new Set(keep.flatMap(version => Object.values(lists[version] ?? {})))
   const files = new Set(old.flatMap(version => Object.values(lists[version] ?? {})).filter(digest => !used.has(digest)))
   return [...old.map(version => `v/${version}.json`), ...[...files].map(digest => `o/${digest}`)]
+}
+
+/** The versions to keep once `present` is live. @param {Record<string, number>} used when each was last served @param {string} present @param {number} now */
+export function versionsToKeep(used, present, now) {
+  return Object.keys(used).filter(version => version === present || now - used[version] < VERSION_KEPT_MS)
 }
 
 /**
@@ -440,12 +445,23 @@ if (import.meta.main) {
   const r2Digest = r2DataDigest(digest, CACHE)
   const cachedData = join(CACHE, '.built-data', digest)
   const cachedReady = join(cachedData, '.complete')
-  // The versions in the bucket: the digest each was built from in `state`, their file lists beside it.
+  // The versions in the bucket: which build the newest was made from, when each was last served, and their file lists.
   const versionsDir = join(CACHE, '.r2-versions')
   mkdirSync(versionsDir, { recursive: true })
   const stateFile = join(versionsDir, 'state.json')
-  /** @type {{ digest: string, version: string, live: string[] }} */
-  const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', live: [] }
+  /** @returns {{ digest: string, version: string, used: Record<string, number> }} */
+  const readState = () => existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { digest: '', version: '', used: {} }
+  // Read again before each change, since another deploy may have written it.
+  const note = (/** @type {Partial<ReturnType<typeof readState>>} */ change) => {
+    const now = readState()
+    // The version served until now counts as used too: its week starts when it is replaced.
+    const next = { ...now, ...change, used: { ...now.used, ...(state.version && { [state.version]: Date.now() }), [version]: Date.now() } }
+    writeFileSync(`${stateFile}.${process.pid}`, JSON.stringify(next))
+    renameSync(`${stateFile}.${process.pid}`, stateFile)
+    return next
+  }
+  const state = readState()
+  let version = state.version
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -467,7 +483,6 @@ if (import.meta.main) {
   const pruned = pruneBuilds(CACHE, digest)
   if (pruned.length) console.log(`\nremoved ${pruned.length} old data builds and staging directories`)
 
-  let version = state.version
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   const r2Layout = `${r2Stage}-layout`
   const sync = syncData || rebuildData || state.digest !== r2Digest
@@ -518,25 +533,28 @@ if (import.meta.main) {
   // The files of the versions in use stay as they are, so the pages still served are not touched by the upload.
   if (sync && dry) console.log(`\ndry run: would copy ${r2Layout} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
   if (sync && !dry) {
+    // Noted before the upload, so that the clean-up of a deploy running beside this one leaves these files alone.
+    cpSync(join(r2Layout, 'v', `${version}.json`), join(versionsDir, `${version}.json`))
+    note({})
     // The list goes up after its files, so that no worker meets a list whose files are missing.
     for (const part of ['o', 'v']) run('rclone', ['copy', join(r2Layout, part), `${R2_REMOTE}/${part}`, '--checksum', '--transfers', '32', '--checkers', '32', '--fast-list', '--stats', '15s'])
-    cpSync(join(r2Layout, 'v', `${version}.json`), join(versionsDir, `${version}.json`))
-    Object.assign(state, { digest: r2Digest, version })
-    writeFileSync(stateFile, JSON.stringify(state))
+    note({ digest: r2Digest, version })
   }
+  if (!sync && !dry) note({})
   run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])])
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
   /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
   const clearBucket = () => {
     const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
-    const outdated = outdatedData(lists, state.live)
+    const keep = versionsToKeep(note({}).used, version, Date.now())
+    const outdated = outdatedData(lists, keep)
     if (!outdated.length) return
     const listing = join(versionsDir, 'outdated.txt')
     writeFileSync(listing, `${outdated.join('\n')}\n`)
     const { status } = spawnSync('rclone', ['delete', R2_REMOTE, '--files-from-raw', listing, '--no-traverse', '--checkers', '32'], { stdio: 'inherit' })
     if (status !== 0) { console.error(`\n${outdated.length} outdated data files stay in the bucket until the next deploy`); return }
-    for (const version of Object.keys(lists)) if (!state.live.includes(version)) rmSync(join(versionsDir, `${version}.json`))
+    for (const version of Object.keys(lists)) if (!keep.includes(version)) rmSync(join(versionsDir, `${version}.json`))
     console.log(`\nremoved ${outdated.length} outdated data files from the bucket`)
   }
 
@@ -545,8 +563,6 @@ if (import.meta.main) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
     if (live?.commit === head) {
-      state.live = [version, ...state.live.filter(old => old !== version)].slice(0, KEPT_VERSIONS)
-      writeFileSync(stateFile, JSON.stringify(state))
       clearBucket()
       if (!renewed) console.error(outage)
       console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
