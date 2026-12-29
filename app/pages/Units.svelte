@@ -27,7 +27,7 @@
   const metric = lists.find(({ id }) => id === 'cn-1932')
   const other = lists.find(({ id }) => id === 'cn-1932-other')
   const toned = lists.find(({ id }) => id === 'cn-7th')
-  const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) }))
+  const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) })).filter(({ rows }) => rows.length > 0)
   const LANDS = /** @type {const} */ (['jp', 'cn'])
   const TONES = /** @type {const} */ (['departing', 'level-or-rising'])
 
@@ -366,7 +366,7 @@
   .compare { table-layout: fixed; min-inline-size: calc(11rem + var(--columns) * 4.3rem); }
   .compare thead td { inline-size: 11rem; }
   .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
-  .compare.wide { min-inline-size: 45.5rem; }
+  .compare.wide { min-inline-size: calc(11rem + var(--columns) * 3.45rem); }
   .compare.wide .sign { inline-size: 2.1rem; }
   .compare.wide .sign.small { inline-size: 1.1rem; font-size: 1.1rem; }
   .compare tbody th { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; background: var(--ui-color-surface); line-height: 1.35; }
@@ -396,7 +396,7 @@
     .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
     .compare thead td { inline-size: 6.25rem; }
     .compare tbody th { inline-size: 6.25rem; font-size: var(--ui-text-xs); }
-    .compare.wide { min-inline-size: 36rem; }
+    .compare.wide { min-inline-size: calc(6.25rem + var(--columns) * 2.95rem); }
     .readings :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
     .readings :is(th, td):first-child { inline-size: 14%; }
     .readings :is(th, td):nth-child(2) { inline-size: 15%; }

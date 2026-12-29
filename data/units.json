@@ -433,6 +433,7 @@
             "zh": "米突法",
             "en": "Metric system"
           },
+          "compare": true,
           "rows": [
             {
               "quantity": "fraction",
@@ -1518,6 +1519,7 @@
             "zh": "小數命名",
             "en": "Names of decimals"
           },
+          "compare": true,
           "rows": [
             {
               "quantity": "fraction",
@@ -1838,6 +1840,7 @@
       "parts": [
         {
           "id": "cn-1950",
+          "compare": true,
           "variantNote": {
             "zh": "小字為並列的另一候選字",
             "en": "Small sign: the other candidate"

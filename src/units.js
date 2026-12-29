@@ -25,6 +25,7 @@ export const COMPARED = /** @type {const} */ ({
   capacity: ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'],
   mass: ['t', '100 kg', '10 kg', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'],
   area: ['ha', 'a', 'ca'],
+  fraction: ['10⁵', '10⁴', '10³', '10²', '10', '10⁻¹', '10⁻²', '10⁻³', '10⁻⁴', '10⁻⁵', '10⁻⁶', '10⁻⁷', '10⁻⁸', '10⁻⁹', '10⁻¹⁰', '10⁻¹¹', '10⁻¹²'],
 })
 
 const BASES = /** @type {Partial<Record<Quantity, string>>} */ ({ length: 'm', capacity: 'l', mass: 'g', area: 'a', fraction: '' })
