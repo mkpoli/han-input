@@ -1727,5 +1727,14 @@
   "krRhymes.col.attest": "古代諺文書信・日記實證用例",
   "krRhymes.sokTag": "俗",
   "krRhymes.empty": "找不到符合條件的條目。",
-  "krRhymes.sourcesHeading": "收錄韻書（僅取東音・東俗音）"
+  "krRhymes.sourcesHeading": "收錄韻書（僅取東音・東俗音）",
+  "shiwen.xilian.title": "分家反切系聯與五組混切",
+  "shiwen.xilian.author": "反切家",
+  "shiwen.xilian.fq": "反切數",
+  "shiwen.xilian.initClasses": "聲類",
+  "shiwen.xilian.finalClasses": "韻類",
+  "shiwen.xilian.mixedEntries": "混切例證",
+  "shiwen.xilian.mixedChains": "跨組系聯",
+  "shiwen.xilian.none": "未見混切",
+  "shiwen.xilian.allClear": "分立"
 }

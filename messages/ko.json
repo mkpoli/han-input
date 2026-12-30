@@ -1727,5 +1727,14 @@
   "krRhymes.col.attest": "언간·일기 실증 용례",
   "krRhymes.sokTag": "속",
   "krRhymes.empty": "일치하는 항목이 없습니다.",
-  "krRhymes.sourcesHeading": "수록 운서(동음·동속음 한정)"
+  "krRhymes.sourcesHeading": "수록 운서(동음·동속음 한정)",
+  "shiwen.xilian.title": "注家別 反切系聯 및 五組 混切",
+  "shiwen.xilian.author": "反切家",
+  "shiwen.xilian.fq": "反切數",
+  "shiwen.xilian.initClasses": "聲類",
+  "shiwen.xilian.finalClasses": "韻類",
+  "shiwen.xilian.mixedEntries": "混切 例證",
+  "shiwen.xilian.mixedChains": "跨組 系聯",
+  "shiwen.xilian.none": "混切 없음",
+  "shiwen.xilian.allClear": "區別"
 }

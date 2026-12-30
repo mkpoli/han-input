@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/shiwen-authors.json' with { type: 'json' }
+import rawXilian from '../data/shiwen-xilian.json' with { type: 'json' }
 import { CATEGORIES, classicsOf, filterAuthors, filterReadings, migrationArc } from '../src/shiwen.js'
 
 const data = /** @type {import('../src/shiwen.js').ShiwenDataset} */ (/** @type {unknown} */ (rawData))
@@ -59,5 +60,23 @@ describe('Jingdian Shiwen commentators dataset and filters', () => {
   test('migrationArc returns a valid quadratic SVG path', () => {
     const d = migrationArc(100, 200, 300, 400, 1)
     expect(d).toMatch(/^M[\d.-]+,[\d.-]+ Q[\d.-]+,[\d.-]+ [\d.-]+,[\d.-]+$/)
+  })
+
+  test('per-author fanqie 系聯 covers all 5 initial pairs with attested entries', () => {
+    expect(rawXilian.pairs.map(p => p.id)).toEqual(['duan-zhi', 'jing-zhuang', 'bang-fei', 'cong-xie', 'chuan-chan'])
+    expect(rawXilian.authors.length).toBe(38)
+
+    const xumiao = rawXilian.authors.find(a => a.id === 'xumiao')
+    expect(xumiao).toBeDefined()
+    expect(xumiao?.pairs['bang-fei'].directCount).toBeGreaterThanOrEqual(30)
+    expect(xumiao?.pairs['duan-zhi'].directCount).toBeGreaterThanOrEqual(1)
+    expect(xumiao?.pairs['duan-zhi'].entries.some(e => e.w === '擿' && e.r === '吐歴反')).toBe(true)
+
+    const xieqiao = rawXilian.authors.find(a => a.id === 'xieqiao')
+    expect(xieqiao?.pairs['chuan-chan'].directCount).toBeGreaterThanOrEqual(1)
+    expect(xieqiao?.pairs['chuan-chan'].entries.some(e => e.w === '椉' && e.r === '市證反')).toBe(true)
+
+    const ludeming = rawXilian.authors.find(a => a.id === 'ludeming')
+    expect(ludeming?.pairs['cong-xie'].entries.some(e => e.w === '繒' && e.r === '似陵反')).toBe(true)
   })
 })
