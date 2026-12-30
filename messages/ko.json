@@ -1822,5 +1822,11 @@
   "trilingual.source.pinghua": "평화",
   "trilingual.source.vietnamese": "베트남어·쯔놈",
   "trilingual.source.wiktionary": "표준장어",
-  "trilingual.source.surveys": "장동 실사음"
+  "trilingual.source.surveys": "장동 실사음",
+  "trilingual.note.moon": "《三千字》는 月을 tháng(달·월분)으로 풀며, 천체 달은 trăng / giăng입니다.",
+  "trilingual.sourceDesc.sanqianzi": "오시임(吳時任) 《三千字》(字學纂要), 베트남어 위키문헌 Tam thiên tự 대조.",
+  "trilingual.sourceDesc.pinghua": "LeiMaau 《南寧亭子平話單字讀音表(總表)》(2019, MIT, 漢字音典 MCPDict 20261104 경유). 1급 이외는 추정음 가능으로 표기.",
+  "trilingual.sourceDesc.vietnamese": "하노이·사이공 IPA는 Kirby (2011)(src/vietnamese-ipa.js), 쯔놈과 남북 분기는 data/nom-words.json·data/nom-dialects.json(de Rhodes 1651, Génibrel 1898, 어보 2021) 출처.",
+  "trilingual.sourceDesc.wiktionary": "표준장어 표기·뜻풀이·고장자는 영어·중국어 Wiktionary(CC BY-SA 4.0) 출처로 항목·라이선스 링크를 병기하며, 무명 IPA는 src/bouyei-zhuang.js로 산출.",
+  "trilingual.sourceDesc.surveys": "표준장어와 분리 수록: ABVD, Li Fang-kuei (1956), Từ điển chữ Nôm Tày (2003, VNPF), Gregerson & Edmondson (1998), 포춘춘(2011), 왕우주(2022), 이생란(2022)."
 }

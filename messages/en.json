@@ -1822,5 +1822,11 @@
   "trilingual.source.pinghua": "Pinghua",
   "trilingual.source.vietnamese": "Vietnamese & Nôm",
   "trilingual.source.wiktionary": "Standard Zhuang",
-  "trilingual.source.surveys": "Tai-Kadai surveys"
+  "trilingual.source.surveys": "Tai-Kadai surveys",
+  "trilingual.note.moon": "Tam thiên tự glosses 月 as tháng (month); the moon is trăng / giăng.",
+  "trilingual.sourceDesc.sanqianzi": "Ngô Thì Nhậm, Tam thiên tự (《三千字》), checked against Vietnamese Wikisource.",
+  "trilingual.sourceDesc.pinghua": "LeiMaau, Nanning Tingzi Pinghua reading table (2019, MIT) via MCPDict 20261104; entries above level 1 are flagged as possibly derived.",
+  "trilingual.sourceDesc.vietnamese": "Hanoi/Saigon IPA follows Kirby (2011) (src/vietnamese-ipa.js); Chữ Nôm and dialect splits come from data/nom-words.json and data/nom-dialects.json (de Rhodes 1651, Génibrel 1898, Yubao 2021).",
+  "trilingual.sourceDesc.wiktionary": "Standard Zhuang spellings, glosses, and Sawndip forms come from English and Chinese Wiktionary (CC BY-SA 4.0) with entry and license links; Wuming IPA is computed via src/bouyei-zhuang.js.",
+  "trilingual.sourceDesc.surveys": "Kept separate from Standard Zhuang: ABVD, Li Fang-kuei (1956), Từ điển chữ Nôm Tày (2003, VNPF), Gregerson & Edmondson (1998), Pu Chunchun (2011), Wang Yuzhou (2022), and Li Shenglan (2022)."
 }

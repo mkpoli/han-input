@@ -16,7 +16,9 @@ import trilingualData from '../data/trilingual.json' with { type: 'json' }
  *   senseZh?: string,
  *   senseEn?: string,
  *   multiWord?: boolean,
+ *   dialectal?: boolean,
  *   source: 'wiktionary',
+ *   wiktEdition: 'en' | 'zh',
  * }} ZhuangItem
  *
  * @typedef {{
@@ -42,7 +44,7 @@ import trilingualData from '../data/trilingual.json' with { type: 'json' }
  *     rhyme?: string,
  *     nom?: string[],
  *     nomBooks?: number,
- *     note?: string,
+ *     noteKey?: string,
  *     dialects?: ViDialectRow[],
  *   },
  *   zhuang: ZhuangItem[],
@@ -108,7 +110,7 @@ export function filterTrilingual(entries, { filter = 'all', query = '' } = {}) {
       entry.vi.ipaHanoi,
       entry.vi.ipaSaigon,
       entry.vi.rhyme ?? '',
-      entry.vi.note ?? '',
+      entry.vi.noteKey ?? '',
       ...(entry.vi.nom ?? []),
       ...(entry.vi.dialects?.flatMap(d => [d.reading, d.source ?? '']) ?? []),
       ...entry.zhuang.flatMap(z => [z.word, z.ipa, z.senseZh ?? '', z.senseEn ?? '', ...(z.forms ?? [])]),

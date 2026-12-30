@@ -78,6 +78,8 @@ for (const [word, sound, tone, zh, page] of wumingRaw) {
  *   placeConcept?: string,
  *   formsOnly?: string[],
  *   skipWuming?: boolean,
+ *   wiktEdition?: 'en' | 'zh',
+ *   dialectal?: boolean,
  * }} ZhuangSpec
  *
  * @typedef {{
@@ -89,7 +91,7 @@ for (const [word, sound, tone, zh, page] of wumingRaw) {
  *   sv: string,
  *   vi: string,
  *   rhyme?: string,
- *   viNote?: string,
+ *   viNoteKey?: string,
  *   nomDialectId?: string,
  *   zhuang: ZhuangSpec[],
  * }} EntrySpec
@@ -174,11 +176,11 @@ const SPECS = [
   { index: 30, section: 'opening', char: '冠', en: 'cap, hat', sv: 'quan', vi: 'mũ', rhyme: '-u',
     zhuang: [{ word: 'mauh', senseZh: '帽子', senseEn: 'hat, cap' }] },
   { index: 31, section: 'opening', char: '足', en: 'enough, sufficient', sv: 'túc', vi: 'đủ', rhyme: '-u',
-    zhuang: [{ word: 'cuk', senseZh: '足、足夠', senseEn: 'enough, sufficient' }] },
+    zhuang: [{ word: 'cuk', senseZh: '足、足夠', senseEn: 'enough, sufficient', formsOnly: [] }] },
   { index: 32, section: 'opening', char: '多', en: 'many, much', sv: 'đa', vi: 'nhiều', rhyme: '-iêu',
     zhuang: [{ word: 'lai', senseZh: '多、許多', senseEn: 'many, much' }] },
   { index: 33, section: 'opening', char: '愛', en: 'love', sv: 'ái', vi: 'yêu', rhyme: '-iêu',
-    zhuang: [{ word: 'ndiep', senseZh: '愛、疼愛', senseEn: 'to love' }] },
+    zhuang: [{ word: 'ndiep', senseZh: '愛、疼愛', senseEn: 'to love', wiktEdition: 'zh' }] },
   { index: 34, section: 'opening', char: '憎', en: 'hate, detest', sv: 'tăng', vi: 'ghét', rhyme: '-ét',
     zhuang: [] },
   { index: 35, section: 'opening', char: '識', en: 'know, recognize', sv: 'thức', vi: 'biết', rhyme: '-ét',
@@ -192,7 +194,7 @@ const SPECS = [
   { index: 39, section: 'opening', char: '易', en: 'easy', sv: 'dị', vi: 'dễ', rhyme: '-ễ',
     zhuang: [] },
   { index: 40, section: 'opening', char: '難', en: 'difficult', sv: 'nan', vi: 'khôn', rhyme: '-ôn',
-    zhuang: [{ word: 'nanz', senseZh: '難', senseEn: 'difficult' }] },
+    zhuang: [{ word: 'nanz', senseZh: '難', senseEn: 'difficult', formsOnly: [] }] },
 
   // Part 2: 《三千字》附壯侗方言點實調字例（15字，與第22字「走」合共16條實調詞）
   { index: 119, section: 'survey', char: '石', en: 'stone', sv: 'thạch', vi: 'đá',
@@ -212,8 +214,15 @@ const SPECS = [
   { index: 422, section: 'survey', char: '尾', en: 'tail', sv: 'vĩ', vi: 'đuôi',
     zhuang: [{ word: 'rieng', senseZh: '尾巴', senseEn: 'tail', placeConcept: 'tail' }] },
   { index: 427, section: 'survey', char: '月', en: 'month, moon', sv: 'nguyệt', vi: 'tháng', nomDialectId: 'moon',
-    viNote: '《三千字》釋月為 tháng（月份）；月亮作 trăng / giăng',
-    zhuang: [{ word: 'ndwen', senseZh: '月亮、月', senseEn: 'moon, month', placeConcept: 'moon' }] },
+    viNoteKey: 'trilingual.note.moon',
+    zhuang: [{
+      word: 'ndwen',
+      senseZh: '月份（量詞；名詞「月亮／月份」為方言義）',
+      senseEn: 'month (classifier; noun "moon/month" dialectal)',
+      dialectal: true,
+      placeConcept: 'moon',
+      formsOnly: ['⿰月天', '𬚻', '𰗅', '脌'],
+    }] },
   { index: 478, section: 'survey', char: '飛', en: 'fly', sv: 'phi', vi: 'bay',
     zhuang: [{ word: 'mbin', senseZh: '飛', senseEn: 'to fly', placeConcept: 'to fly' }] },
   { index: 792, section: 'survey', char: '骨', en: 'bone', sv: 'cốt', vi: 'xương',
@@ -369,7 +378,9 @@ const entries = SPECS.map(spec => {
       ...(z.senseZh ? { senseZh: z.senseZh } : {}),
       ...(z.senseEn ? { senseEn: z.senseEn } : {}),
       ...(z.multiWord ? { multiWord: true } : {}),
+      ...(z.dialectal ? { dialectal: true } : {}),
       source: 'wiktionary',
+      wiktEdition: z.wiktEdition ?? 'en',
     }
   })
 
@@ -393,7 +404,7 @@ const entries = SPECS.map(spec => {
       ipaSaigon: vietnameseToIpa(spec.vi, 'saigon') ?? '',
       ...(spec.rhyme ? { rhyme: spec.rhyme } : {}),
       ...(nomChars.length ? { nom: nomChars, nomBooks: bookCount } : {}),
-      ...(spec.viNote ? { note: spec.viNote } : {}),
+      ...(spec.viNoteKey ? { noteKey: spec.viNoteKey } : {}),
       ...(viDialects?.length ? { dialects: viDialects } : {}),
     },
     zhuang: zhuangItems,
@@ -406,7 +417,7 @@ const payload = {
     sanqianzi: '吳時任《三千字》（字學纂要），據越南語維基文庫 Tam thiên tự 核對',
     pinghua: 'LeiMaau《南寧亭子平話單字讀音表（總表）》（2019，MIT），經漢字音典 MCPDict 20261104；表內 1 級以外標為「可能為推導」',
     vietnamese: '越南語國語字與音標依 Kirby (2011) 河內／西貢音系（src/vietnamese-ipa.js）；喃字與南北方言分歧取自本站 data/nom-words.json、data/nom-dialects.json（含 de Rhodes 1651、Génibrel 1898、語保 2021）',
-    wiktionary: '標準壯語拉丁壯文、詞義與部分古壯字取自英文維基詞典（English Wiktionary, CC BY-SA 4.0），武鳴音標依 src/bouyei-zhuang.js 推算並標註 Wiktionary 來源',
+    wiktionary: '標準壯語拉丁壯文、詞義與部分古壯字取自英文及中文維基詞典（English & Chinese Wiktionary, CC BY-SA 4.0），武鳴音標依 src/bouyei-zhuang.js 推算並附詞條與授權連結',
     surveys: '壯侗實調分列於標準壯語之外，取自 ABVD、Li Fang-kuei (1956) 武鳴馬頭、Từ điển chữ Nôm Tày (2003, VNPF)、Gregerson & Edmondson (1998)、蒲春春 (2011)、王宇宙 (2022)、李生蘭 (2022)',
   },
   entries,

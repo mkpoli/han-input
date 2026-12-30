@@ -1822,5 +1822,11 @@
   "trilingual.source.pinghua": "平話",
   "trilingual.source.vietnamese": "ベトナム語・チュノム",
   "trilingual.source.wiktionary": "標準壮語",
-  "trilingual.source.surveys": "壮侗調査音"
+  "trilingual.source.surveys": "壮侗調査音",
+  "trilingual.note.moon": "『三千字』は「月」をtháng（月・暦月）と訓じ、天体の月はtrăng / giăng。",
+  "trilingual.sourceDesc.sanqianzi": "呉時任『三千字』（字学纂要）。ベトナム語版WikisourceのTam thiên tựを参照。",
+  "trilingual.sourceDesc.pinghua": "LeiMaau『南寧亭子平話単字読音表（総表）』（2019、MIT、漢字音典MCPDict 20261104経由）。1級以外は「推定音の恐れ」と注記。",
+  "trilingual.sourceDesc.vietnamese": "ハノイ・サイゴン音はKirby (2011)（src/vietnamese-ipa.js）、チュノムと南北差はdata/nom-words.json・data/nom-dialects.json（de Rhodes 1651、Génibrel 1898、語保2021）による。",
+  "trilingual.sourceDesc.wiktionary": "標準壮語の綴り・語釈・古壮字は英語版・中国語版Wiktionary（CC BY-SA 4.0）により項目とライセンスへリンク。武鳴IPAはsrc/bouyei-zhuang.jsで算出。",
+  "trilingual.sourceDesc.surveys": "標準壮語とは別欄に収録：ABVD、Li Fang-kuei (1956)、Từ điển chữ Nôm Tày (2003, VNPF)、Gregerson & Edmondson (1998)、蒲春春(2011)、王宇宙(2022)、李生蘭(2022)。"
 }

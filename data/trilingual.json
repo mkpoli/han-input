@@ -3,7 +3,7 @@
     "sanqianzi": "吳時任《三千字》（字學纂要），據越南語維基文庫 Tam thiên tự 核對",
     "pinghua": "LeiMaau《南寧亭子平話單字讀音表（總表）》（2019，MIT），經漢字音典 MCPDict 20261104；表內 1 級以外標為「可能為推導」",
     "vietnamese": "越南語國語字與音標依 Kirby (2011) 河內／西貢音系（src/vietnamese-ipa.js）；喃字與南北方言分歧取自本站 data/nom-words.json、data/nom-dialects.json（含 de Rhodes 1651、Génibrel 1898、語保 2021）",
-    "wiktionary": "標準壯語拉丁壯文、詞義與部分古壯字取自英文維基詞典（English Wiktionary, CC BY-SA 4.0），武鳴音標依 src/bouyei-zhuang.js 推算並標註 Wiktionary 來源",
+    "wiktionary": "標準壯語拉丁壯文、詞義與部分古壯字取自英文及中文維基詞典（English & Chinese Wiktionary, CC BY-SA 4.0），武鳴音標依 src/bouyei-zhuang.js 推算並附詞條與授權連結",
     "surveys": "壯侗實調分列於標準壯語之外，取自 ABVD、Li Fang-kuei (1956) 武鳴馬頭、Từ điển chữ Nôm Tày (2003, VNPF)、Gregerson & Edmondson (1998)、蒲春春 (2011)、王宇宙 (2022)、李生蘭 (2022)"
   },
   "entries": [
@@ -62,7 +62,8 @@
           ],
           "senseZh": "天（天空）",
           "senseEn": "sky",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         },
         {
           "word": "ngoenz",
@@ -75,7 +76,8 @@
           ],
           "senseZh": "天（日、白天）",
           "senseEn": "day",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -108,7 +110,8 @@
           ],
           "senseZh": "地、泥土",
           "senseEn": "earth, soil",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         },
         {
           "word": "dieg",
@@ -121,7 +124,8 @@
           ],
           "senseZh": "地、地方",
           "senseEn": "land, place",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -156,7 +160,8 @@
           ],
           "senseZh": "抬、舉",
           "senseEn": "to lift, carry",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -217,7 +222,8 @@
           ],
           "senseZh": "子、孩子",
           "senseEn": "child, son",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -260,7 +266,8 @@
           ],
           "senseZh": "孫、外孫",
           "senseEn": "grandchild",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -300,7 +307,8 @@
           "ipa": "lok̚˧",
           "senseZh": "六",
           "senseEn": "six",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -334,7 +342,8 @@
           "ipa": "θaːm˨˦",
           "senseZh": "三",
           "senseEn": "three",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -380,7 +389,8 @@
           ],
           "senseZh": "房屋、家",
           "senseEn": "house, home",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -413,7 +423,8 @@
           "ipa": "kuːk̚˧˥",
           "senseZh": "國、地區",
           "senseEn": "country",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -483,7 +494,8 @@
           ],
           "senseZh": "後、背後",
           "senseEn": "back, behind",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -534,7 +546,8 @@
           ],
           "senseZh": "水牛",
           "senseEn": "water buffalo",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         },
         {
           "word": "moz",
@@ -547,7 +560,8 @@
           ],
           "senseZh": "黃牛、牛",
           "senseEn": "cattle, ox",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -591,7 +605,8 @@
           ],
           "senseZh": "馬",
           "senseEn": "horse",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -651,7 +666,8 @@
           ],
           "senseZh": "牙、齒",
           "senseEn": "tooth",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -689,7 +705,8 @@
           ],
           "senseZh": "不、無、沒有",
           "senseEn": "not, without",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -724,7 +741,8 @@
           ],
           "senseZh": "有、擁有",
           "senseEn": "to have",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -759,7 +777,8 @@
           ],
           "senseZh": "狗",
           "senseEn": "dog",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -799,7 +818,8 @@
           ],
           "senseZh": "羊、山羊",
           "senseEn": "sheep, goat",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -828,7 +848,8 @@
           "ipa": "maː˨˦",
           "senseZh": "歸、返回",
           "senseEn": "to return",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -863,7 +884,8 @@
           ],
           "senseZh": "走、步行",
           "senseEn": "to walk",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -998,7 +1020,8 @@
           ],
           "senseZh": "去",
           "senseEn": "to go",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1041,7 +1064,8 @@
           ],
           "senseZh": "來",
           "senseEn": "to come",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1080,7 +1104,8 @@
           ],
           "senseZh": "女（雌、女性）",
           "senseEn": "female",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         },
         {
           "word": "meh",
@@ -1093,7 +1118,8 @@
           ],
           "senseZh": "母、女性",
           "senseEn": "mother, woman",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1128,7 +1154,8 @@
           ],
           "senseZh": "男、男子",
           "senseEn": "male, man",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         },
         {
           "word": "daeg",
@@ -1140,7 +1167,8 @@
           ],
           "senseZh": "雄、男",
           "senseEn": "male",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1178,7 +1206,8 @@
           "ipa": "θaːi˨˦",
           "senseZh": "帶、腰帶",
           "senseEn": "belt, ribbon",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1214,7 +1243,8 @@
           ],
           "senseZh": "帽子",
           "senseEn": "hat, cap",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1242,15 +1272,10 @@
         {
           "word": "cuk",
           "ipa": "ɕuk̚˥",
-          "forms": [
-            "𮇟",
-            "𭎣",
-            "𥭽",
-            "搐"
-          ],
           "senseZh": "足、足夠",
           "senseEn": "enough, sufficient",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1285,7 +1310,8 @@
           ],
           "senseZh": "多、許多",
           "senseEn": "many, much",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1314,7 +1340,8 @@
           "ipa": "ɗiːp̚˧˥",
           "senseZh": "愛、疼愛",
           "senseEn": "to love",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "zh"
         }
       ]
     },
@@ -1371,7 +1398,8 @@
           ],
           "senseZh": "知道、識",
           "senseEn": "to know",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1407,7 +1435,8 @@
           ],
           "senseZh": "知道",
           "senseEn": "to know",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1442,7 +1471,8 @@
           ],
           "senseZh": "樹、木",
           "senseEn": "tree, wood",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1471,7 +1501,8 @@
           "ipa": "ɣaːk̚˧",
           "senseZh": "樹根",
           "senseEn": "root",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1521,15 +1552,10 @@
         {
           "word": "nanz",
           "ipa": "naːn˧˩",
-          "forms": [
-            "𭅥",
-            "𱍾",
-            "⿱难久",
-            "⿱麻久"
-          ],
           "senseZh": "難",
           "senseEn": "difficult",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ]
     },
@@ -1567,7 +1593,8 @@
           ],
           "senseZh": "石頭",
           "senseEn": "stone",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1660,7 +1687,8 @@
           ],
           "senseZh": "樹林",
           "senseEn": "forest",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1753,7 +1781,8 @@
           ],
           "senseZh": "眼睛",
           "senseEn": "eye",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1852,7 +1881,8 @@
           ],
           "senseZh": "頭",
           "senseEn": "head",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -1943,7 +1973,8 @@
           ],
           "senseZh": "頭髮",
           "senseEn": "hair",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2025,7 +2056,8 @@
           ],
           "senseZh": "看見",
           "senseEn": "to see",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2107,7 +2139,8 @@
           ],
           "senseZh": "肩",
           "senseEn": "shoulder",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2200,7 +2233,8 @@
           ],
           "senseZh": "尾巴",
           "senseEn": "tail",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2265,7 +2299,7 @@
         "word": "tháng",
         "ipaHanoi": "tʰaːŋ˧˦",
         "ipaSaigon": "tʰaːŋ˦˥",
-        "note": "《三千字》釋月為 tháng（月份）；月亮作 trăng / giăng",
+        "noteKey": "trilingual.note.moon",
         "dialects": [
           {
             "kind": "old",
@@ -2295,12 +2329,14 @@
           "forms": [
             "⿰月天",
             "𬚻",
-            "𦙖",
-            "𰗅"
+            "𰗅",
+            "脌"
           ],
-          "senseZh": "月亮、月",
-          "senseEn": "moon, month",
-          "source": "wiktionary"
+          "senseZh": "月份（量詞；名詞「月亮／月份」為方言義）",
+          "senseEn": "month (classifier; noun \"moon/month\" dialectal)",
+          "dialectal": true,
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2370,7 +2406,8 @@
           ],
           "senseZh": "飛",
           "senseEn": "to fly",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2460,7 +2497,8 @@
           ],
           "senseZh": "骨",
           "senseEn": "bone",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2564,7 +2602,8 @@
           ],
           "senseZh": "蛋",
           "senseEn": "egg",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2655,7 +2694,8 @@
           ],
           "senseZh": "紅",
           "senseEn": "red",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2749,7 +2789,8 @@
           ],
           "senseZh": "花",
           "senseEn": "flower",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [
@@ -2848,7 +2889,8 @@
           ],
           "senseZh": "腳",
           "senseEn": "leg",
-          "source": "wiktionary"
+          "source": "wiktionary",
+          "wiktEdition": "en"
         }
       ],
       "surveys": [

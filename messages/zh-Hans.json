@@ -1822,5 +1822,11 @@
   "trilingual.source.pinghua": "平话",
   "trilingual.source.vietnamese": "京语与喃字",
   "trilingual.source.wiktionary": "标准壮语",
-  "trilingual.source.surveys": "壮侗实调"
+  "trilingual.source.surveys": "壮侗实调",
+  "trilingual.note.moon": "《三千字》释月为tháng（月份）；月亮作trăng / giăng。",
+  "trilingual.sourceDesc.sanqianzi": "吴时任《三千字》（字学纂要），据越南语维基文库Tam thiên tự核对。",
+  "trilingual.sourceDesc.pinghua": "LeiMaau《南宁亭子平话单字读音表（总表）》（2019，MIT），经汉字音典MCPDict 20261104；表内1级以外标为“可能为推导”。",
+  "trilingual.sourceDesc.vietnamese": "河内／西贡音标依Kirby (2011)（src/vietnamese-ipa.js）；喃字与南北分歧取自data/nom-words.json、data/nom-dialects.json（含de Rhodes 1651、Génibrel 1898、语保2021）。",
+  "trilingual.sourceDesc.wiktionary": "标准壮语拼写、释义与部分古壮字取自英文及中文维基词典（CC BY-SA 4.0）并附词条与授权链接；武鸣音标依src/bouyei-zhuang.js推算。",
+  "trilingual.sourceDesc.surveys": "分列于标准壮语之外，取自ABVD、Li Fang-kuei (1956)武鸣马头、Từ điển chữ Nôm Tày (2003, VNPF)、Gregerson & Edmondson (1998)、蒲春春(2011)、王宇宙(2022)、李生兰(2022)。"
 }

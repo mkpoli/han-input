@@ -3,7 +3,6 @@
   import {
     TRILINGUAL_ENTRIES,
     TRILINGUAL_FILTERS,
-    TRILINGUAL_SOURCES,
     filterTrilingual,
     trilingualCounts,
   } from '../../src/trilingual.js'
@@ -18,8 +17,16 @@
   let activeFilter = $state('all')
 
   const counts = trilingualCounts(TRILINGUAL_ENTRIES)
-  const isEnglish = $derived(i18n.locale === 'en')
+  const isZh = $derived(i18n.locale.startsWith('zh'))
   const filtered = $derived(filterTrilingual(TRILINGUAL_ENTRIES, { filter: activeFilter, query }))
+
+  /** @param {'en' | 'zh'} edition @param {string} word */
+  function wiktUrl(edition, word) {
+    const encoded = encodeURIComponent(word)
+    return edition === 'zh'
+      ? `https://zh.wiktionary.org/wiki/${encoded}`
+      : `https://en.wiktionary.org/wiki/${encoded}#Zhuang`
+  }
 
   /** @param {string} kind */
   function dialectLabel(kind) {
@@ -145,8 +152,8 @@
                   <span title={t('trilingual.saigon')}>{t('trilingual.saigonShort')} /{entry.vi.ipaSaigon}/</span>
                 {/if}
               </div>
-              {#if entry.vi.note}
-                <p class="cell-note">{entry.vi.note}</p>
+              {#if entry.vi.noteKey}
+                <p class="cell-note">{t(entry.vi.noteKey)}</p>
               {/if}
               {#if entry.vi.dialects?.length}
                 <ul class="sub-list">
@@ -181,15 +188,19 @@
                           </span>
                         {/if}
                       </div>
-                      {#if entry.zhuang.length > 1 || z.multiWord}
+                      {#if entry.zhuang.length > 1 || z.multiWord || z.dialectal}
                         <div class="za-sense">
-                          <span>{isEnglish ? (z.senseEn ?? z.senseZh) : (z.senseZh ?? z.senseEn)}</span>
+                          <span>{isZh ? (z.senseZh ?? z.senseEn) : (z.senseEn ?? z.senseZh)}</span>
                           {#if z.multiWord}<span class="tag">{t('trilingual.multiWord')}</span>{/if}
                         </div>
                       {/if}
+                      <span class="wikt-badge" title={t('trilingual.wiktBadgeTitle')}>
+                        <a href={wiktUrl(z.wiktEdition, z.word)} target="_blank" rel="noopener noreferrer">{z.wiktEdition === 'zh' ? 'zh.wiktionary' : 'en.wiktionary'}</a>
+                        ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                      </span>
                     </div>
                   {/each}
-                  <span class="wikt-badge" title={t('trilingual.wiktBadgeTitle')}>Wiktionary · CC BY-SA 4.0</span>
                 </div>
               {:else}
                 <span class="dash" aria-label={t('trilingual.unattested')}>—</span>
@@ -230,7 +241,7 @@
       {#each SOURCE_KEYS as key (key)}
         <li>
           <span class="src-label">{t(`trilingual.source.${key}`)}</span>
-          <span class="src-text">{TRILINGUAL_SOURCES[key]}</span>
+          <span class="src-text">{t(`trilingual.sourceDesc.${key}`)}</span>
         </li>
       {/each}
     </ul>
@@ -365,10 +376,12 @@
   .za-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; line-height: 1.4; }
   .za-sense { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
   .wikt-badge {
-    justify-self: start; display: inline-block; padding: 1px 6px; border-radius: 3px;
+    justify-self: start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
+    padding: 1px 6px; border-radius: 3px;
     font-size: 0.66rem; font-weight: 600; letter-spacing: 0.01em;
     color: var(--wikt-fg); background: var(--wikt-bg); border: 1px solid var(--wikt-bd);
   }
+  .wikt-badge a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   .survey-cell { min-width: 160px; }
   .sub-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--ui-text-xs); line-height: 1.4; }
