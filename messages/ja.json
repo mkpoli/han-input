@@ -1771,5 +1771,14 @@
   "krRhymes.col.attest": "古ハングル書簡・日記実証用例",
   "krRhymes.sokTag": "俗",
   "krRhymes.empty": "該当する項目がありません。",
-  "krRhymes.sourcesHeading": "収録韻書（東音・東俗音のみ）"
+  "krRhymes.sourcesHeading": "収録韻書（東音・東俗音のみ）",
+  "shiwen.xilian.title": "注家別反切系聯・五組混切",
+  "shiwen.xilian.author": "反切家",
+  "shiwen.xilian.fq": "反切数",
+  "shiwen.xilian.initClasses": "声類",
+  "shiwen.xilian.finalClasses": "韻類",
+  "shiwen.xilian.mixedEntries": "混切用例",
+  "shiwen.xilian.mixedChains": "跨組系聯",
+  "shiwen.xilian.none": "混切なし",
+  "shiwen.xilian.allClear": "なし"
 }

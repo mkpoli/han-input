@@ -1771,5 +1771,14 @@
   "krRhymes.col.attest": "Old Hangul attestations",
   "krRhymes.sokTag": "俗",
   "krRhymes.empty": "No matching entries.",
-  "krRhymes.sourcesHeading": "Included rhyme books (東音 / 東俗音 only)"
+  "krRhymes.sourcesHeading": "Included rhyme books (東音 / 東俗音 only)",
+  "shiwen.xilian.title": "Per-Author Fanqie Chaining & Initial Mixing",
+  "shiwen.xilian.author": "Commentator",
+  "shiwen.xilian.fq": "Fanqie",
+  "shiwen.xilian.initClasses": "Initial classes",
+  "shiwen.xilian.finalClasses": "Final classes",
+  "shiwen.xilian.mixedEntries": "Supporting fanqie",
+  "shiwen.xilian.mixedChains": "Linked chains",
+  "shiwen.xilian.none": "No cross-pair mixing",
+  "shiwen.xilian.allClear": "None"
 }

@@ -1,5 +1,6 @@
 <script>
   import rawData from '../../data/shiwen-authors.json' with { type: 'json' }
+  import rawXilian from '../../data/shiwen-xilian.json' with { type: 'json' }
   import { t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
   import {
@@ -10,12 +11,22 @@
     migrationArc,
   } from '../../src/shiwen.js'
 
+  /** @typedef {{ c: string, v: string, h: string, w: string, u: string, r: string, n: string, wSide: string, uSide: string, wPos: string, uPos: string }} XilianEntry */
+  /** @typedef {{ directCount: number, chainCount: number, entries: XilianEntry[], chains: { a: string[], b: string[], size: number }[] }} XilianPairResult */
+  /** @typedef {{ id: string, name: string, cat: import('../../src/shiwen.js').AuthorCategory, fqCount: number, cleanFqCount: number, initClassCount: number, finalClassCount: number, pairs: Record<string, XilianPairResult> }} XilianAuthor */
+  /** @typedef {{ method: string, pairs: { id: string, label: string, aLabel: string, bLabel: string }[], authors: XilianAuthor[] }} XilianDataset */
+
   const data = /** @type {import('../../src/shiwen.js').ShiwenDataset} */ (/** @type {unknown} */ (rawData))
+  const xilian = /** @type {XilianDataset} */ (/** @type {unknown} */ (rawXilian))
+  const xilianById = new Map(xilian.authors.map(a => [a.id, a]))
+  const xilianPairs = xilian.pairs
 
   /** @type {'all' | import('../../src/shiwen.js').AuthorCategory} */
   let category = $state('all')
   /** @type {string} */
   let selectedId = $state('xumiao')
+  /** @type {string | null} */
+  let activePairId = $state(null)
   /** @type {import('../../src/shiwen.js').ReadingKindFilter} */
   let readingKind = $state('all')
   /** @type {string} */
@@ -30,6 +41,8 @@
   const visibleAuthors = $derived(filterAuthors(data.authors, category))
   const visibleSet = $derived(new Set(visibleAuthors.map(a => a.id)))
   const selected = $derived(byId.get(selectedId) ?? data.authors[0])
+  const selectedXilian = $derived(xilianById.get(selected.id) ?? null)
+  const visibleXilian = $derived(xilian.authors.filter(a => visibleSet.has(a.id) && xilianPairs.some(p => a.pairs[p.id].directCount > 0 || a.pairs[p.id].chainCount > 0)))
   const classics = $derived(classicsOf(selected.readings))
   const shownReadings = $derived(filterReadings(selected.readings, readingKind, classicFilter, query))
 
@@ -41,9 +54,10 @@
     unknown: data.authors.filter(a => a.cat === 'unknown').length,
   }
 
-  /** @param {string} id @param {boolean} [scroll] */
-  function selectAuthor(id, scroll = false) {
+  /** @param {string} id @param {boolean} [scroll] @param {string | null} [pairId] */
+  function selectAuthor(id, scroll = false, pairId = null) {
     selectedId = id
+    activePairId = pairId
     classicFilter = 'all'
     readingKind = 'all'
     query = ''
@@ -314,6 +328,58 @@
     </aside>
   </div>
 
+  <section class="card xilian-card" aria-label={t('shiwen.xilian.title')}>
+    <div class="xilian-head">
+      <h2>{t('shiwen.xilian.title')}</h2>
+      <span class="ui-count">{visibleXilian.length} / {rawXilian.authors.length}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="xilian-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('shiwen.xilian.author')}</th>
+            <th scope="col">{t('shiwen.xilian.fq')}</th>
+            <th scope="col">{t('shiwen.xilian.initClasses')}</th>
+            <th scope="col">{t('shiwen.xilian.finalClasses')}</th>
+            {#each xilianPairs as pair (pair.id)}
+              <th scope="col" lang="zh-Hant">{pair.label}</th>
+            {/each}
+          </tr>
+        </thead>
+        <tbody>
+          {#each visibleXilian as xa (xa.id)}
+            <tr class:active-row={selectedId === xa.id}>
+              <td>
+                <button type="button" class="xl-author" onclick={() => selectAuthor(xa.id, true, null)}>
+                  <span class={`swatch swatch-${xa.cat}`} aria-hidden="true"></span>
+                  <span lang="zh-Hant">{xa.name}</span>
+                </button>
+              </td>
+              <td class="num">{xa.fqCount}</td>
+              <td class="num">{xa.initClassCount}</td>
+              <td class="num">{xa.finalClassCount}</td>
+              {#each xilianPairs as pair (pair.id)}
+                {@const cell = xa.pairs[pair.id]}
+                <td class="num">
+                  {#if cell.directCount > 0 || cell.chainCount > 0}
+                    <button
+                      type="button"
+                      class="mix-pill"
+                      class:active={selectedId === xa.id && activePairId === pair.id}
+                      onclick={() => selectAuthor(xa.id, true, pair.id)}
+                    >{cell.directCount}{#if cell.chainCount > 0}<small>/{cell.chainCount}</small>{/if}</button>
+                  {:else}
+                    <span class="clear-dot">—</span>
+                  {/if}
+                </td>
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="card readings-panel" bind:this={readingsEl} aria-live="polite">
     <div class="author-head">
       <div class="author-meta">
@@ -328,8 +394,90 @@
       <div class="author-stats">
         <span>{t('shiwen.kind.fq')}: <b>{selected.fqCount}</b></span>
         <span>{t('shiwen.kind.zy')}: <b>{selected.zyCount}</b></span>
+        {#if selectedXilian}
+          <span>{t('shiwen.xilian.initClasses')}: <b>{selectedXilian.initClassCount}</b></span>
+          <span>{t('shiwen.xilian.finalClasses')}: <b>{selectedXilian.finalClassCount}</b></span>
+        {/if}
       </div>
     </div>
+
+    {#if selectedXilian}
+      <div class="pair-strip" role="toolbar" aria-label={t('shiwen.xilian.title')}>
+        {#each xilianPairs as pair (pair.id)}
+          {@const pr = selectedXilian.pairs[pair.id]}
+          {@const mixed = pr.directCount > 0 || pr.chainCount > 0}
+          <button
+            type="button"
+            class="pair-flag"
+            class:mixed
+            class:active={activePairId === pair.id}
+            aria-pressed={activePairId === pair.id}
+            onclick={() => (activePairId = activePairId === pair.id ? null : pair.id)}
+          >
+            <span lang="zh-Hant">{pair.label}</span>
+            {#if mixed}
+              <b>{pr.directCount}</b>
+            {:else}
+              <span class="clear-lbl">{t('shiwen.xilian.allClear')}</span>
+            {/if}
+          </button>
+        {/each}
+      </div>
+
+      {#if activePairId}
+        {@const pairMeta = xilianPairs.find(p => p.id === activePairId)}
+        {@const pr = selectedXilian.pairs[activePairId]}
+        {#if pairMeta && pr}
+          <div class="mix-detail">
+            <div class="mix-detail-head">
+              <strong lang="zh-Hant">{pairMeta.label}（{pairMeta.aLabel} ↔ {pairMeta.bLabel}）</strong>
+              <span class="ui-count">{t('shiwen.xilian.mixedEntries')}: {pr.directCount} · {t('shiwen.xilian.mixedChains')}: {pr.chainCount}</span>
+            </div>
+            {#if pr.chains.length > 0}
+              <div class="chain-list">
+                {#each pr.chains as ch, ci (ci)}
+                  <span class="chain-pill" lang="zh-Hant">
+                    {pairMeta.aLabel}[{ch.a.join('')}] ↔ {pairMeta.bLabel}[{ch.b.join('')}]
+                  </span>
+                {/each}
+              </div>
+            {/if}
+            {#if pr.entries.length > 0}
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('shiwen.col.classic')}</th>
+                      <th scope="col">{t('shiwen.col.headword')}</th>
+                      <th scope="col">{t('shiwen.col.reading')}</th>
+                      <th scope="col">{t('shiwen.col.note')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {#each pr.entries as item, idx (`${item.c}-${item.h}-${item.r}-${idx}`)}
+                      <tr>
+                        <td class="col-c" lang="zh-Hant">{item.c}<small>{item.v}</small></td>
+                        <td class="col-h" lang="zh-Hant">
+                          <button type="button" class="sign" onclick={() => choose(item.w)}>{item.h}</button>
+                          <small class="pos-tag">{item.wPos}</small>
+                        </td>
+                        <td class="col-r" lang="zh-Hant">
+                          <button type="button" class="sign" onclick={() => choose(item.u)}>{item.r}</button>
+                          <small class="pos-tag">{item.uPos}</small>
+                        </td>
+                        <td class="col-n" lang="zh-Hant">{item.n}</td>
+                      </tr>
+                    {/each}
+                  </tbody>
+                </table>
+              </div>
+            {:else if pr.chains.length === 0}
+              <p class="empty-msg">{t('shiwen.xilian.none')}</p>
+            {/if}
+          </div>
+        {/if}
+      {/if}
+    {/if}
 
     <div class="filter-bar">
       <div class="seg" role="group" aria-label={t('shiwen.filterKind')}>
@@ -572,6 +720,60 @@
   .ktag-zy { background: light-dark(#e4f3ec, #17362a); color: var(--sw-wu); }
 
   .empty-msg { font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); padding: 12px 0; }
+  .xilian-card { padding: 14px 16px; display: grid; gap: 10px; }
+  .xilian-head { display: flex; align-items: baseline; gap: 8px; }
+  .xilian-head h2 { font-size: var(--ui-text-base); font-weight: 700; }
+  .xilian-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .xilian-table tr.active-row { background: var(--p-active); }
+  .xl-author {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 2px 0;
+  }
+  .xl-author:hover { color: var(--ui-color-accent); }
+  .mix-pill {
+    display: inline-flex; align-items: baseline; gap: 1px;
+    padding: 1px 7px; border-radius: 999px;
+    border: 1px solid light-dark(#d97706, #b45309);
+    background: light-dark(#fef3c7, #3b2406);
+    color: light-dark(#92400e, #fcd34d);
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .mix-pill small { font-weight: 400; opacity: 0.8; font-size: 10px; }
+  .mix-pill.active { border-color: var(--ui-color-accent); outline: 1px solid var(--ui-color-accent); }
+  .clear-dot { color: var(--ui-color-ink-muted); opacity: 0.45; }
+
+  .pair-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pair-flag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--ui-color-border);
+    background: var(--ui-color-surface); color: var(--ui-color-ink);
+    font-size: var(--ui-text-xs); cursor: pointer;
+  }
+  .pair-flag.mixed {
+    border-color: light-dark(#d97706, #b45309);
+    background: light-dark(#fffbeb, #2a1a05);
+    color: light-dark(#92400e, #fcd34d);
+  }
+  .pair-flag.active { border-color: var(--ui-color-accent); box-shadow: 0 0 0 1px var(--ui-color-accent); }
+  .clear-lbl { color: var(--ui-color-ink-muted); font-size: 11px; }
+
+  .mix-detail {
+    padding: 10px 12px; border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--ui-color-border);
+    background: var(--ui-color-surface-subtle, var(--ui-color-surface));
+    display: grid; gap: 8px;
+  }
+  .mix-detail-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--ui-text-sm); }
+  .chain-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chain-pill {
+    padding: 2px 8px; border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--ui-color-border);
+    background: var(--ui-color-surface);
+    font-size: var(--ui-text-xs); font-family: var(--ui-font-script);
+  }
+  .pos-tag { margin-inline-start: 4px; font-size: 11px; font-family: var(--ui-font-sans, sans-serif); color: var(--ui-color-ink-muted); }
+
   .source-card { padding: 10px 14px; }
   .source-card summary { cursor: pointer; font-weight: 600; font-size: var(--ui-text-sm); }
   .src-note { margin-top: 8px; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); line-height: 1.55; }
