@@ -4,6 +4,7 @@
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import RccGlyph from './RccGlyph.svelte'
+  import NomDialectMap from './NomDialectMap.svelte'
   import { dialectGlyphs, findNomDialects, loadNomDialects } from '../lib/nom-dialects.js'
 
   /** @type {{ query?: string }} */
@@ -13,6 +14,7 @@
   let failed = $state(false)
   /** @type {import('../lib/nom-dialects.js').DialectGroupId | 'all'} */
   let activeGroup = $state('all')
+  let mappedWord = $state.raw(/** @type {import('../lib/nom-dialects.js').DialectWord | null} */ (null))
 
   function load() {
     failed = false
@@ -118,6 +120,11 @@
                         <span lang={word.gloss[i18n.locale] ? i18n.locale : 'en'}>
                           {word.gloss[i18n.locale] ?? word.gloss.en}
                         </span>
+                        <button type="button" class="map-btn"
+                          aria-label={t('nom.dialects.mapTitle', { word: word.gloss[i18n.locale] ?? word.gloss.en })}
+                          onclick={() => { mappedWord = word }}>
+                          {t('nom.dialects.map')}
+                        </button>
                       </th>
                     {/if}
                     <td class="kind-cell" data-kind={row.kind}>
@@ -235,10 +242,13 @@
       <p>{t('nom.dialects.notes.marks')}</p>
     </aside>
   {/if}
+  {#if mappedWord}
+    <NomDialectMap word={mappedWord} onclose={() => { mappedWord = null }} />
+  {/if}
 </section>
 
 <style>
-  .dialects{margin-block-start:var(--ui-space-2xl);padding-block-start:var(--ui-space-lg);border-block-start:1px solid var(--ui-color-border-strong)}
+  .dialects{margin-block-start:0}
   .head{margin-block-end:var(--ui-space-md)}
   .section-head{margin:0 0 var(--ui-space-2xs)}
   .intro{margin:0;font-size:var(--ui-text-sm)}
@@ -260,6 +270,8 @@
   tbody tr{border-block-start:1px solid var(--ui-color-border)}
   tbody tr.word-start{border-block-start:2px solid var(--ui-color-border-strong)}
   .word-cell{font-weight:600;font-size:var(--ui-text-md);vertical-align:top;padding-block-start:var(--ui-space-sm);white-space:nowrap}
+  .map-btn{display:block;margin-block-start:var(--ui-space-2xs);padding:2px var(--ui-space-xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface);color:var(--ui-color-accent-ink);font:inherit;font-size:var(--ui-text-xs);font-weight:500;cursor:pointer}
+  .map-btn:hover{background:var(--ui-color-accent-soft);border-color:var(--ui-color-accent)}
   .kind-cell{white-space:nowrap}
   .badge{display:inline-block;padding:1px var(--ui-space-xs);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-xs);font-weight:600;background:var(--ui-color-surface-sunken);color:var(--ui-color-ink-soft);border:1px solid var(--ui-color-border)}
   .badge[data-kind=north],.badge[data-kind=old-nh],.badge[data-kind=old-d],.badge[data-kind=dialect-d]{color:var(--ui-color-chart-1);border-color:color-mix(in oklab,var(--ui-color-chart-1) 35%,var(--ui-color-border))}

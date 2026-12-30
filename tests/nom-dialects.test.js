@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import data from '../data/nom-dialects.json' with { type: 'json' }
-import { dialectGlyphs, findNomDialects } from '../app/lib/nom-dialects.js'
+import mapData from '../data/nom-dialect-map.json' with { type: 'json' }
+import { dialectGlyphs, findNomDialects, mapPointsOf } from '../app/lib/nom-dialects.js'
+import { SPOTS } from '../scripts/sources/nom-dialect-map.mjs'
 
 describe('Nôm dialect-split comparison table', () => {
   test('covers all five phonological split groups and 30 attested words', () => {
@@ -77,5 +79,22 @@ describe('dialect search filtering', () => {
     expect(glyphs).toContain('𢁋')
     expect(glyphs).toContain('𨤰')
     expect(glyphs).not.toContain('⿰俞陆')
+  })
+
+  test('maps attested dialect rows to valid geographic spots and basemap geometry', () => {
+    expect(mapData.land.length).toBeGreaterThan(100)
+    expect(mapData.borders.length).toBeGreaterThan(100)
+    for (const word of data.words) {
+      const pts = mapPointsOf(word)
+      expect(pts.length, word.id).toBeGreaterThan(0)
+      for (const pt of pts) {
+        expect(SPOTS[pt.spotId], `${word.id}/${pt.spotId}`).toBeDefined()
+        expect(pt.reading, `${word.id}/${pt.spotId}`).toBeTruthy()
+      }
+    }
+    const sky = mapPointsOf(data.words.find(w => w.id === 'sky'))
+    expect(sky.map(p => p.spotId)).toEqual(['south', 'north', 'jing', 'hoabinh', 'bi', 'sonla', 'thanhhoa'])
+    const six = mapPointsOf(data.words.find(w => w.id === 'six'))
+    expect(six.map(p => p.spotId)).toEqual(['jing', 'hoabinh', 'bi', 'sonla', 'thanhhoa'])
   })
 })
