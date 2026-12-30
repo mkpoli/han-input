@@ -2944,7 +2944,8 @@
       "sourceId": "bian-2017",
       "citation": "顧炎武《金石文字記》卷五（《中國避諱學史》p. 239 引，又見《歷代避諱字彙典》p. 115）：唐國子學石經凡經中「虎」及從虎之「虓」「號」「虢」「饕」等字皆缺末筆，原書所載缺筆字形未編碼。",
       "witnessImg": "/taboo/ref-21.webp",
-      "ids": "㇯虎乚"
+      "ids": "㇯虎乚",
+      "rcc": "R+21E3"
     },
     {
       "id": "tang-yuan",
@@ -3008,7 +3009,8 @@
         }
       ],
       "evidence": "secondary",
-      "savedRev": 11
+      "savedRev": 11,
+      "rcc": "R+21E4"
     },
     {
       "id": "tang-min",
@@ -3027,7 +3029,8 @@
       ],
       "sourceId": "bian-2017",
       "citation": "《刊正九經三傳沿革例》（《中國避諱學史》p. 141引）：「唐太宗諱世民，若單言民，則闕斜鉤。」亦見《開成石經》、敦煌《春秋左氏抄》。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（印作缺斜鉤）。",
-      "witnessImg": "/taboo/ref-20.webp"
+      "witnessImg": "/taboo/ref-20.webp",
+      "rcc": "R+21E5"
     },
     {
       "id": "tang-min-min",
@@ -3070,7 +3073,8 @@
       "sourceId": "bian-2015",
       "citation": "羅振玉《敦煌古籍敘錄》（《漢字與避諱》p. 100引）：「《修文殿御覽》殘卷『虎』『民』『治』諸字缺筆，而『隆』字則否，知其繕寫之歲，尚在開、天之前。」又竇懷永《敦煌文獻避諱研究》（2013）p. 244引P.2536、P.3742《二教論》「多者名曰『治頭』」、P.2526（治作⿰氵㇯台一），書影取P.2526《修文殿御覽》。P.3742另一處作⿰冫㇯台一。",
       "ids": "⿰氵㇯台一",
-      "witnessImg": "/taboo/dou-2013-tang-zhi.webp"
+      "witnessImg": "/taboo/dou-2013-tang-zhi.webp",
+      "rcc": "R+21E6"
     },
     {
       "id": "tang-dan",
@@ -3133,7 +3137,8 @@
       ],
       "avoids": "旦",
       "sourceId": "longkan-goryeo-1929",
-      "citation": "《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷一金部上聲：字頭「𨭖」注「正」，「日」中無橫，音之展反，擊也。IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉以此字為避唐睿宗李旦諱而缺筆。"
+      "citation": "《龍龕手鏡》高麗本（京城帝國大學法文學部影印，1929）卷一金部上聲：字頭「𨭖」注「正」，「日」中無橫，音之展反，擊也。IRG N3010R #15（2026）引〈論六朝俗字與唐諱字形〉以此字為避唐睿宗李旦諱而缺筆。",
+      "rcc": "R+21E7"
     },
     {
       "id": "tang-dan-tan-metal-mian",
@@ -3213,7 +3218,8 @@
       "avoids": "玄",
       "sourceId": "irg-n3010r",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲三十二霰，葉三十四下：許縣切小韻「絢」下注「上同」之「絃」字頭缺末筆作「⿰糹𤣥」。IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。",
-      "witnessImg": "/taboo/guangyun-shaoxing-xian.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-xian.webp",
+      "rcc": "R+197E"
     },
     {
       "id": "song-xuan-bow",
@@ -3235,7 +3241,8 @@
       ],
       "avoids": "玄",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「弦」，作「⿰弓𤣥」；書影取自《論衡校釋》現代排印本。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「弦」，作「⿰弓𤣥」；書影取自《論衡校釋》現代排印本。",
+      "rcc": "R+21E8"
     },
     {
       "id": "song-xuan-gun",
@@ -3257,7 +3264,8 @@
       ],
       "avoids": "玄",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「鮌」，作「⿰魚𤣥」；書影取自《論衡校釋》現代排印本。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「鮌」，作「⿰魚𤣥」；書影取自《論衡校釋》現代排印本。",
+      "rcc": "R+21E9"
     },
     {
       "id": "song-lang",
@@ -3278,7 +3286,8 @@
       "sourceId": "bian-2015",
       "citation": "陸心源《皕宋樓藏書志》（《漢字與避諱》p. 99引）：《資治通鑑考異》中「朗」「匡」「胤」「敬」「貞」「恒」諸字皆缺筆避諱；向熹《漢語避諱研究》（2016）p. 21 附書影（朗作⿰良⺆）。",
       "witnessImg": "/taboo/ref-58.webp",
-      "ids": "⿰良⺆"
+      "ids": "⿰良⺆",
+      "rcc": "R+21EA"
     },
     {
       "id": "song-lang-moe",
@@ -3322,7 +3331,8 @@
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）附錄 p. 141：「曾祖趙珽，珽缺筆。」",
       "witnessImg": "/taboo/ref-66.webp",
-      "ids": "⿰王⿺㇯廴乀壬"
+      "ids": "⿰王⿺㇯廴乀壬",
+      "rcc": "R+21EB"
     },
     {
       "id": "song-jing",
@@ -3342,7 +3352,8 @@
       "sourceId": "kehong-goryeo",
       "citation": "《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第43幅：「暎蔽，上於敬反」，「敬」缺「攵」末筆作「⿰苟㇯攵乀」；第64、80幅同。高田時雄（2010，《敦煌寫本研究年報》4，p. 7）以爲此本缺筆承自宋初底本。向熹《漢語避諱研究》（2016）p. 21 亦錄此形；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
       "witnessImg": "/taboo/kehong-jing.webp",
-      "ids": "⿰苟㇯攵乀"
+      "ids": "⿰苟㇯攵乀",
+      "rcc": "R+21EC"
     },
     {
       "id": "song-jing-jing",
@@ -3363,7 +3374,8 @@
       "avoids": "敬",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「竟」字頭缺末筆作「㇯竟乚」，與同小韻「敬」同音。IRG N3010R #17/#18（2026）另引《論衡校釋》p. 1298：宋槧本《論衡》「竟」亦缺末筆。",
-      "witnessImg": "/taboo/guangyun-shaoxing-jing-end.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-end.webp",
+      "rcc": "R+21ED"
     },
     {
       "id": "song-jing-mirror",
@@ -3385,7 +3397,8 @@
       "avoids": "敬",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：居慶切小韻「鏡」字頭缺末筆作「⿰釒㇯竟乚」，與同小韻「敬」同音。注文中「鏡」字亦同。",
-      "witnessImg": "/taboo/guangyun-shaoxing-jing-mirror.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-mirror.webp",
+      "rcc": "R+21EF"
     },
     {
       "id": "song-jing-border",
@@ -3437,7 +3450,8 @@
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「殷」字頭缺末筆作「⿰㐆㇯殳乀」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）；向熹《漢語避諱研究》（2016）p. 21 附書影（殷作⿰㐆㇯殳乀）。《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第59幅「殷勤」、第102幅「上居殷反」，「殷」亦缺末筆。",
       "witnessImg": "/taboo/guangyun-shaoxing-yin.webp",
-      "ids": "⿰㐆㇯殳乀"
+      "ids": "⿰㐆㇯殳乀",
+      "rcc": "R+21EE"
     },
     {
       "id": "song-yin-heart",
@@ -3459,7 +3473,8 @@
       "avoids": "殷",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷一上平聲二十一欣，書影第116幅：於斤切小韻「慇」字頭所從「殷」缺末筆，作「⿱⿰㐆㇯殳乀心」。",
-      "witnessImg": "/taboo/guangyun-shaoxing-yin-heart.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-yin-heart.webp",
+      "rcc": "R+21F1"
     },
     {
       "id": "song-kuang",
@@ -3508,7 +3523,8 @@
         }
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（匡作⿸⿾𠃍干）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（匡作⿸⿾𠃍干）。",
+      "rcc": "R+21F0"
     },
     {
       "id": "song-25b9f",
@@ -3553,7 +3569,8 @@
       "avoids": "匡",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「筐」字頭所從「匡」缺底橫作「⿱𥫗⿸⿾𠃍王」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「筐」，作「⿱𥫗⿸⿾𠃍王」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-basket.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-basket.webp",
+      "rcc": "R+21F2"
     },
     {
       "id": "song-yin",
@@ -3591,7 +3608,8 @@
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 38。又張惟驤《歷代諱字譜》（自序1928）卷上葉27上「炅」：「宋太宗名炅，缺筆作〔⿱日㇯火乀〕」，書影取自卷下葉32上。",
       "ids": "⿱日㇯火乀",
-      "witnessImg": "/taboo/zhang-1928-song-jiong.webp"
+      "witnessImg": "/taboo/zhang-1928-song-jiong.webp",
+      "rcc": "R+21F3"
     },
     {
       "id": "song-heng",
@@ -3631,7 +3649,8 @@
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「禎」字頭缺末筆作「⿰礻㇯貞丶」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因禎字連及貞、楨、徵。」；又張惟驤《歷代諱字譜》（自序1928）卷下葉11下「〔⿰礻㇯貞丶〕」：「宋仁宗名禎，缺筆作〔⿰礻㇯貞丶〕」。",
       "ids": "⿰礻㇯貞丶",
-      "witnessImg": "/taboo/guangyun-shaoxing-zhen-altar.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-altar.webp",
+      "rcc": "R+21F4"
     },
     {
       "id": "song-zhen-variant",
@@ -3673,7 +3692,8 @@
       ],
       "avoids": "禎",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。",
+      "rcc": "R+21F5"
     },
     {
       "id": "song-zhen-zheng",
@@ -3695,7 +3715,8 @@
       ],
       "avoids": "禎",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「徵」，作「⿲彳⿳山一王㇯攵乀」；書影取自《論衡校釋》現代排印本。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「徵」，作「⿲彳⿳山一王㇯攵乀」；書影取自《論衡校釋》現代排印本。",
+      "rcc": "R+21F6"
     },
     {
       "id": "song-zhen-post",
@@ -3717,7 +3738,8 @@
           "lost": "丶",
           "at": "last"
         }
-      ]
+      ],
+      "rcc": "R+21F7"
     },
     {
       "id": "song-zhen-water",
@@ -3739,7 +3761,8 @@
       "avoids": "禎",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：陟盈切小韻「湞」字頭缺末筆作「⿰氵㇯貞丶」。",
-      "witnessImg": "/taboo/guangyun-shaoxing-zhen-water.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-water.webp",
+      "rcc": "R+21F8"
     },
     {
       "id": "song-zhen-person",
@@ -3761,7 +3784,8 @@
       "avoids": "禎",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：丑貞切小韻「偵」字頭缺末筆作「⿰亻㇯貞丶」。",
-      "witnessImg": "/taboo/guangyun-shaoxing-zhen-person.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-person.webp",
+      "rcc": "R+21FC"
     },
     {
       "id": "song-zhen-red",
@@ -3783,7 +3807,8 @@
       "avoids": "禎",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十四清，葉三十一上：丑貞切小韻「赬」字頭缺末筆作「⿰赤㇯貞丶」。",
-      "witnessImg": "/taboo/guangyun-shaoxing-zhen-red.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-zhen-red.webp",
+      "rcc": "R+21F9"
     },
     {
       "id": "song-shu",
@@ -3803,7 +3828,8 @@
       ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因曙字連及署、樹、豎。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉34上「曙」：「宋英宗名曙，缺筆作〔⿰日⿱罒㇯者二〕」。",
-      "witnessImg": "/taboo/zhang-1928-song-shu.webp"
+      "witnessImg": "/taboo/zhang-1928-song-shu.webp",
+      "rcc": "R+21FA"
     },
     {
       "id": "song-shu-shu",
@@ -3872,7 +3898,8 @@
           "at": "last"
         }
       ],
-      "witnessImg": "/taboo/guangyun-jusong-naj-shu-tree.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-shu-tree.webp",
+      "rcc": "R+21FF"
     },
     {
       "id": "song-shu-upright",
@@ -3909,7 +3936,8 @@
       "omissionZh": "所缺兩筆據兩書所印字形",
       "omissionEn": "The two missing strokes are read from the forms printed in both books",
       "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「讓」；書影取自《論衡校釋》現代排印本。張惟驤《歷代諱字譜》（自序1928）卷上葉39上「讓」：「宋英宗父濮安懿王名允讓，諱曰遜，又缺筆作〔⿰言㇯襄⿰丿乀〕」。",
-      "savedRev": 13
+      "savedRev": 13,
+      "rcc": "R+21FB"
     },
     {
       "id": "song-xu",
@@ -3929,7 +3957,8 @@
       "sourceId": "bian-2015",
       "citation": "卞仁海《漢字與避諱》（2015）p. 38、p. 95。又張惟驤《歷代諱字譜》（自序1928）卷上葉44上「頊」：「宋神宗名頊，缺筆作〔⿰王㇯頁丶〕」。",
       "ids": "⿰王㇯頁丶",
-      "witnessImg": "/taboo/zhang-1928-song-xu.webp"
+      "witnessImg": "/taboo/zhang-1928-song-xu.webp",
+      "rcc": "R+21FD"
     },
     {
       "id": "song-xu-zhezong",
@@ -3985,7 +4014,8 @@
       ],
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「桓」字頭右旁「亘」缺末橫作「⿰木⿱一日」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「桓」，作「⿰木⿱一日」。卞仁海《漢字與避諱》（2015）p. 38亦錄此形。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-huan.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-huan.webp",
+      "rcc": "R+21FE"
     },
     {
       "id": "song-huan-wan",
@@ -4006,7 +4036,8 @@
       ],
       "avoids": "桓",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「完」，作「㇯完乚」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「完」字頭亦缺末筆豎彎鉤作「㇯完乚」。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「完」，作「㇯完乚」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「完」字頭亦缺末筆豎彎鉤作「㇯完乚」。",
+      "rcc": "R+2200"
     },
     {
       "id": "song-wan",
@@ -4045,7 +4076,8 @@
       ],
       "sourceId": "bian-2017",
       "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為後一形。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「構」字頭亦缺「冓」中豎作「⿰木㇯冓丨」。",
-      "witnessImg": "/taboo/zhang-1928-song-gou.webp"
+      "witnessImg": "/taboo/zhang-1928-song-gou.webp",
+      "rcc": "R+2201"
     },
     {
       "id": "song-gou-frame",
@@ -4066,7 +4098,8 @@
         }
       ],
       "sourceId": "zhang-1928",
-      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為前一形。"
+      "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為前一形。",
+      "rcc": "R+2202"
     },
     {
       "id": "song-gou-buy",
@@ -4088,7 +4121,8 @@
           "at": "inner"
         }
       ],
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-buy.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-buy.webp",
+      "rcc": "R+2203"
     },
     {
       "id": "song-gou-seize",
@@ -4122,7 +4156,8 @@
       ],
       "avoids": "昚",
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）p. 228：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「慎」，作「⿰忄㇯眞丶」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷四去聲二十一震，書影第22幅：時刃切小韻「慎」字頭亦缺末點作「⿰忄㇯真丶」（乾道五年當朝宋孝宗御諱）。"
+      "citation": "卞仁海《中國避諱學史》（2017）p. 228：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「慎」，作「⿰忄㇯眞丶」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷四去聲二十一震，書影第22幅：時刃切小韻「慎」字頭亦缺末點作「⿰忄㇯真丶」（乾道五年當朝宋孝宗御諱）。",
+      "rcc": "R+2204"
     },
     {
       "id": "song-dun",
@@ -4161,7 +4196,8 @@
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）p. 228：南宋寧宗名擴，避嫌名「廓」缺筆。又張惟驤《歷代諱字譜》（自序1928）卷上葉45下「擴」：「宋寧宗名擴，缺筆作〔⿰扌㇯廣丶〕」，書影取自卷下葉48下。",
       "ids": "⿰扌㇯廣丶",
-      "witnessImg": "/taboo/zhang-1928-song-kuo.webp"
+      "witnessImg": "/taboo/zhang-1928-song-kuo.webp",
+      "rcc": "R+2205"
     },
     {
       "id": "song-kuo-wall",
@@ -4194,7 +4230,8 @@
       "sourceId": "bian-2017",
       "citation": "卞仁海《中國避諱學史》（2017）p. 178：沈德符見《新唐書》「誠」字缺筆斷為南宋刊本；p. 228：錢大昕見「筠」缺筆斷為理宗朝鈔本。",
       "witnessImg": "/taboo/ref-68.webp",
-      "ids": "⿰日勹"
+      "ids": "⿰日勹",
+      "rcc": "R+2206"
     },
     {
       "id": "song-yun-sincere",
@@ -4524,7 +4561,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔㇯允丶〕」：「金世宗太子顯宗名允恭，諱允作〔㇯允丶〕」",
-      "witnessImg": "/taboo/zhang-1928-jurchen-jin-yun.webp"
+      "witnessImg": "/taboo/zhang-1928-jurchen-jin-yun.webp",
+      "rcc": "R+2212"
     },
     {
       "id": "jurchen-jin-chong",
@@ -4546,7 +4584,8 @@
       "avoids": "允",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉4下「充」：「金世宗太子顯宗名允恭，充作〔㇯充丶〕」",
-      "witnessImg": "/taboo/zhang-1928-jurchen-jin-chong.webp"
+      "witnessImg": "/taboo/zhang-1928-jurchen-jin-chong.webp",
+      "rcc": "R+2213"
     },
     {
       "id": "jurchen-jin-tong",
@@ -4568,7 +4607,8 @@
       "avoids": "允",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉31上「統」：「金世宗太子顯宗名允恭，統作〔⿰糹㇯充丶〕」",
-      "witnessImg": "/taboo/zhang-1928-jurchen-jin-tong.webp"
+      "witnessImg": "/taboo/zhang-1928-jurchen-jin-tong.webp",
+      "rcc": "R+2207"
     },
     {
       "id": "jurchen-jin-yan",
@@ -4697,7 +4737,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄缺首末兩點）。字形收錄於 Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄缺首末兩點）。字形收錄於 Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823。",
+      "rcc": "R+2214"
     },
     {
       "id": "qing-xuan-si",
@@ -4717,7 +4758,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄作⿱𠫓厶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（玄作⿱𠫓厶）。",
+      "rcc": "R+2208"
     },
     {
       "id": "qing-xuan-seal",
@@ -4751,7 +4793,8 @@
       ],
       "avoids": "玄",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+      "citation": "IRG N3010R #19（2026）引《歷代避諱字彙典》p. 317：避宋始祖趙玄朗、清聖祖玄燁諱，收錄於 IVD ⟨7D43,E0102⟩ CAAPH J8084。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。",
+      "rcc": "R+197E"
     },
     {
       "id": "qing-xuan-221b0-ivd",
@@ -4773,7 +4816,8 @@
       "sourceId": "irg-n3010r",
       "citation": "《清代避諱研究：e考據的學術實踐》p. 465；Unicode IVD ⟨221B0,E0101⟩ Moji_Joho MJ056823（避清聖祖玄燁諱）。",
       "witnessImg": "/taboo/ref-01.webp",
-      "ids": "㇯𢆰丶"
+      "ids": "㇯𢆰丶",
+      "rcc": "R+2214"
     },
     {
       "id": "qing-25fac",
@@ -4886,7 +4930,8 @@
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（燁作㇯𤍞艹）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（燁作㇯𤍞艹）。",
+      "rcc": "R+2209"
     },
     {
       "id": "qing-yin",
@@ -4944,7 +4989,8 @@
       "sourceId": "huang-2024",
       "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉；pp. 63–65：此為「缺右側」之形，缺筆疑至康熙朝始見；起筆作「彳」等異體已見於明萬曆至清順治間方志。《京都大學人文科學研究所所藏石刻拓本資料》：北魏寇臻墓誌（506，NAN0080X）、皇甫驎墓誌（515，NAN0153X）「胤」字左已作「彳」，右「乚」不缺。異體之源由森林里的愚人指出（2026-12-25）。",
       "omissionZh": "「彳」旁為舊有異體，北魏已見",
-      "omissionEn": "The 彳 at the left is an older variant, found since the Northern Wei"
+      "omissionEn": "The 彳 at the left is an older variant, found since the Northern Wei",
+      "rcc": "R+1500"
     },
     {
       "id": "qing-yin-gun",
@@ -4970,7 +5016,8 @@
       "omissionEn": "The last stroke lacks its turn and hook; Huang Yi-Long suspects an unfinished cutting and no taboo",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿲彳⿱幺月丨）。又p. 62：康熙十二年《高唐州志》僅見一處（缺末筆的曲鉤；卷11，頁15），疑是「刻字不完全或雕版上的筆劃脫漏」。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿲彳⿱幺月丨）。又p. 62：康熙十二年《高唐州志》僅見一處（缺末筆的曲鉤；卷11，頁15），疑是「刻字不完全或雕版上的筆劃脫漏」。",
+      "rcc": "R+220A"
     },
     {
       "id": "qing-yin-pie",
@@ -4992,7 +5039,8 @@
       "omissionEn": "The small 丿 at the upper right belongs to older variants, which add it above the last stroke",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿰𦙍丿）。又p. 63：「胤」之異體有「將末筆上加一撇」者。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿰𦙍丿）。又p. 63：「胤」之異體有「將末筆上加一撇」者。",
+      "rcc": "R+220B"
     },
     {
       "id": "qing-yin-yu-pie",
@@ -5018,7 +5066,8 @@
       "omissionEn": "The small 丿 at the upper right belongs to older variants, which add it above the last stroke",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿲亻育丿）。又p. 63：「胤」之異體有「將末筆上加一撇」者。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿲亻育丿）。又p. 63：「胤」之異體有「將末筆上加一撇」者。",
+      "rcc": "R+2215"
     },
     {
       "id": "qing-yin-yu",
@@ -5042,7 +5091,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿰彳育）。又p. 63：康熙朝志書有「缺右側」者66字，作⿰彳⿱幺月或此形，如康熙四十七年《平陽府志》30字全作此形（注8）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（胤作⿰彳育）。又p. 63：康熙朝志書有「缺右側」者66字，作⿰彳⿱幺月或此形，如康熙四十七年《平陽府志》30字全作此形（注8）。",
+      "rcc": "R+220C"
     },
     {
       "id": "qing-zhen",
@@ -5106,7 +5156,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（禛作⿰衤㇯眞丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（禛作⿰衤㇯眞丶）。",
+      "rcc": "R+2216"
     },
     {
       "id": "qing-hong",
@@ -5162,7 +5213,8 @@
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作⿸厤㇯日一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作⿸厤㇯日一）。",
+      "rcc": "R+2217"
     },
     {
       "id": "qing-li-heart",
@@ -5363,7 +5415,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作⿸厂⿱林玉）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曆作⿸厂⿱林玉）。",
+      "rcc": "R+2218"
     },
     {
       "id": "qing-yong",
@@ -5383,7 +5436,8 @@
       "sourceId": "bian-2017",
       "citation": "《南省公餘錄》卷四（《中國避諱學史》pp. 249–250引）：「仁宗睿皇帝聖諱，上一字右旁之下敬缺二筆。」",
       "witnessImg": "/taboo/ref-10.webp",
-      "ids": "⿰禺㇯頁⿰丿丶"
+      "ids": "⿰禺㇯頁⿰丿丶",
+      "rcc": "R+220D"
     },
     {
       "id": "qing-yan",
@@ -5423,7 +5477,8 @@
         }
       ],
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（琰作⿰王⿱火㇯火乀）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（琰作⿰王⿱火㇯火乀）。",
+      "rcc": "R+220E"
     },
     {
       "id": "qing-min",
@@ -5491,7 +5546,8 @@
       "evidence": "secondary",
       "omissionZh": "咸豐四年上諭：內廷、宮殿名目等抬寫之處用此形",
       "omissionEn": "An edict of 1854 sets this form for raised lines naming the inner court and palaces",
-      "savedRev": 19
+      "savedRev": 19,
+      "rcc": "R+2219"
     },
     {
       "id": "qing-ning-xin",
@@ -5569,7 +5625,8 @@
       "omissionEn": "In older books",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉十二上「玄」：「舊本書有書作𢆯、𬺤、⿳亠口厶者，後不用。」",
-      "witnessImg": "/taboo/zhang-1928-xuan-kou.webp"
+      "witnessImg": "/taboo/zhang-1928-xuan-kou.webp",
+      "rcc": "R+220F"
     },
     {
       "id": "qing-yin-water",
@@ -5591,7 +5648,8 @@
       "avoids": "胤",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉三十七上：「清世宗名胤禛，諱胤，兼避湚，缺筆作⿰氵𦙍。」",
-      "witnessImg": "/taboo/zhang-1928-yin-water.webp"
+      "witnessImg": "/taboo/zhang-1928-yin-water.webp",
+      "rcc": "R+221A"
     },
     {
       "id": "qing-zhu-ramie",
@@ -5780,7 +5838,8 @@
       "sourceId": "bian-2017",
       "citation": "清光緒朝諭旨（《中國避諱學史》p. 211引）：「將御名上一字，仍舊書寫，毋庸改避，下一字着缺寫末一筆」。",
       "witnessImg": "/taboo/ref-18.webp",
-      "ids": "⿰氵⿰忄㇯舌一"
+      "ids": "⿰氵⿰忄㇯舌一",
+      "rcc": "R+2210"
     },
     {
       "id": "sage-qiu",
@@ -5831,7 +5890,8 @@
       "omissionZh": "字形近「斤」（U+65A4），或可認同",
       "omissionEn": "The shape resembles 斤 (U+65A4) and may be unifiable with it",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㇯丘一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（丘作㇯丘一）。",
+      "rcc": "R+2211"
     },
     {
       "id": "sage-qiu-gu",
@@ -6146,7 +6206,8 @@
       "omissionEn": "The short top stroke of 畐 is gone, and one long stroke covers the whole character; most Tây Sơn steles and books leave the character as it is",
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 112：1800年嘉林縣富市社大楊寺鐘銘人名「楊福永」，「福」字避諱。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 112：1800年嘉林縣富市社大楊寺鐘銘人名「楊福永」，「福」字避諱。",
+      "rcc": "R+221B"
     },
     {
       "id": "vietnam-ying",
@@ -6594,7 +6655,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "ngo-1997",
-      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》喃譯，「刀」筆畫出頭成「力」，「利」作⿰禾力。"
+      "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 66引《大報父母恩重經》喃譯，「刀」筆畫出頭成「力」，「利」作⿰禾力。",
+      "rcc": "R+0E11"
     },
     {
       "id": "vietnam-le-tran",
@@ -7569,7 +7631,8 @@
       "sourceId": "ngo-1997",
       "citation": "吳德壽《越南歷代避諱之研究及字例》（1997）p. 52引白鶴通聖觀鐘銘「同流附舶，乘興入南」，「南」字內部缺短豎；《大越史記全書》（1885）本紀全書卷之八：順宗八年（1395）二月二十日「却月字南字諱，許用依舊」。",
       "omissionZh": "興隆七年（1299）詔：臨文減畫；1395年解禁",
-      "omissionEn": "A decree of 1299 has it written with strokes left out; allowed again in 1395"
+      "omissionEn": "A decree of 1299 has it written with strokes left out; allowed again in 1395",
+      "rcc": "R+221C"
     },
     {
       "id": "vietnam-tran-thua-blank",
@@ -8468,7 +8531,8 @@
           "lost": "乀",
           "at": "last"
         }
-      ]
+      ],
+      "rcc": "R+221D"
     },
     {
       "id": "japan-ying",
@@ -8490,7 +8554,8 @@
           "lost": "乀",
           "at": "last"
         }
-      ]
+      ],
+      "rcc": "R+221E"
     },
     {
       "id": "japan-zhi",
@@ -8513,7 +8578,8 @@
           "lost": "一",
           "at": "last"
         }
-      ]
+      ],
+      "rcc": "R+221F"
     },
     {
       "id": "japan-jian",
@@ -8536,7 +8602,8 @@
           "lost": "乀",
           "at": "last"
         }
-      ]
+      ],
+      "rcc": "R+2220"
     },
     {
       "id": "japan-hui",
@@ -8559,7 +8626,8 @@
       "omissionZh": "文政元年（1818）朝廷始缺畫；明治元年布告第821號行於全國，明治五年廢止",
       "omissionEn": "Omitted at court from 1818, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。朝廷缺畫始年據林大樹〈近世後期の天皇避諱欠画令〉（2015）。又見《古事類苑》姓名部九「名中」（1900）p. 766引《二條家番所日記》文政元年（1818）五月十九日，「惠」「兼」二字印作缺筆。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（惠作⿱叀㇯心丶），並錄明治五年正月廿七日廢止令。朝廷缺畫始年據林大樹〈近世後期の天皇避諱欠画令〉（2015）。又見《古事類苑》姓名部九「名中」（1900）p. 766引《二條家番所日記》文政元年（1818）五月十九日，「惠」「兼」二字印作缺筆。",
+      "rcc": "R+2221"
     },
     {
       "id": "japan-tong",
@@ -8582,7 +8650,8 @@
       "omissionZh": "嘉永元年始缺畫；明治元年布告第821號行於全國，明治五年廢止",
       "omissionEn": "Omitted from 1848, ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作⿰糹㇯充乚），並錄明治五年正月廿七日廢止令。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：「統」字「第１０画を欠く」，避孝明天皇諱統仁。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（統作⿰糹㇯充乚），並錄明治五年正月廿七日廢止令。西尾市岩瀬文庫古典籍書誌データベース《墓碑考》（1846）備考：「統」字「第１０画を欠く」，避孝明天皇諱統仁。",
+      "rcc": "R+2222"
     },
     {
       "id": "japan-mu",
@@ -8605,7 +8674,8 @@
       "omissionZh": "明治元年布告第821號行於全國，明治五年廢止",
       "omissionEn": "Ordered nationwide by Proclamation No. 821 of 1868 and rescinded in 1872",
       "sourceId": "ndl-zushoryo-1887",
-      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（睦作⿰目⿳土儿十），並錄明治五年正月廿七日廢止令。"
+      "citation": "宮内省図書寮《図書寮記録》巻三「平闕書式」（1887；NDL pid/789216/1/8）印載明治元年十月九日欠畫字樣（睦作⿰目⿳土儿十），並錄明治五年正月廿七日廢止令。",
+      "rcc": "R+2223"
     },
     {
       "id": "japan-tokugawa-kang",
@@ -8684,7 +8754,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings; 家 occurs in the names of most of the shoguns",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「家」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「家」。原書未指明是哪一代將軍。",
+      "rcc": "R+2224"
     },
     {
       "id": "japan-tokugawa-form-kang",
@@ -8706,7 +8777,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「康」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「康」。原書未指明是哪一代將軍。",
+      "rcc": "R+2225"
     },
     {
       "id": "japan-tokugawa-form-ji",
@@ -8728,7 +8800,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「吉」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「吉」。原書未指明是哪一代將軍。",
+      "rcc": "R+2226"
     },
     {
       "id": "japan-tokugawa-form-zong",
@@ -8750,7 +8823,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「宗」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「宗」。原書未指明是哪一代將軍。",
+      "rcc": "R+2227"
     },
     {
       "id": "japan-tokugawa-form-zhong",
@@ -8772,7 +8846,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings; the last horizontal but one is missing",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「重」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「重」。原書未指明是哪一代將軍。",
+      "rcc": "R+2228"
     },
     {
       "id": "japan-tokugawa-form-zhi",
@@ -8795,7 +8870,8 @@
       "omissionEn": "Omitted by Confucian scholars of the Edo period in their writings",
       "evidence": "secondary",
       "sourceId": "kojiruien-seimei",
-      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「治」。原書未指明是哪一代將軍。"
+      "citation": "《古事類苑》姓名部九「名中」（1900）p. 764引《安齋隨筆》前編七「忌君諱字省點畫」：「近頃儒學の徒、文を著すに、家を〔缺筆〕とし（中略）將軍家の御諱を憚て、點畫を省くと也」，「將軍家」下注「德川氏」，所列六字中有「治」。原書未指明是哪一代將軍。",
+      "rcc": "R+21E6"
     },
     {
       "id": "japan-tokugawa-form-qi",
@@ -8839,7 +8915,8 @@
       "avoids": "燁",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曄作⿰日㇯華丨）。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（「曄ノ字ヲ缺畫シテ」下印缺筆字）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（曄作⿰日㇯華丨）。又見《古事類苑》姓名部九「名中」（1900）p. 763引《文用例證》中（「曄ノ字ヲ缺畫シテ」下印缺筆字）。",
+      "rcc": "R+2229"
     },
     {
       "id": "qing-zhen-alt",
@@ -8860,7 +8937,8 @@
       "avoids": "禛",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（真作⿱直丿）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（真作⿱直丿）。",
+      "rcc": "R+222A"
     },
     {
       "id": "qing-zhen-shizong",
@@ -8882,7 +8960,8 @@
       "avoids": "禛",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（禎作⿰礻㇯貞丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（禎作⿰礻㇯貞丶）。",
+      "rcc": "R+21F4"
     },
     {
       "id": "qing-zhen-loyal",
@@ -8925,7 +9004,8 @@
       "avoids": "弘",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（宏作⿱宀㇯厷丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（宏作⿱宀㇯厷丶）。",
+      "rcc": "R+222B"
     },
     {
       "id": "qing-yong-dot",
@@ -8946,7 +9026,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（顒作⿰禺㇯頁丶）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（顒作⿰禺㇯頁丶）。",
+      "rcc": "R+222C"
     },
     {
       "id": "qing-ning-ding",
@@ -8969,7 +9050,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（寧作㇯𡨴丁）。",
+      "rcc": "R+222D"
     },
     {
       "id": "qing-yi",
@@ -8990,7 +9072,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（奕作⿱亦㇯大乀）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（奕作⿱亦㇯大乀）。",
+      "rcc": "R+222E"
     },
     {
       "id": "qing-zhu",
@@ -9011,7 +9094,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（詝作⿰言㝉）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（詝作⿰言㝉）。",
+      "rcc": "R+222F"
     },
     {
       "id": "qing-tian-xin",
@@ -9033,7 +9117,8 @@
       "avoids": "湉",
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（恬作⿰忄㇯舌一）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（恬作⿰忄㇯舌一）。",
+      "rcc": "R+2230"
     },
     {
       "id": "qing-yi-puyi",
@@ -9053,7 +9138,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（儀作⿰亻㇯義丿）。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（儀作⿰亻㇯義丿）。",
+      "rcc": "R+2231"
     },
     {
       "id": "qing-xuan-yuan",
@@ -9157,7 +9243,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "huang-2024",
-      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（礽作⿰㇯礻丶乃）。又p. 64：康熙三十八年《徽州府志》兩見「王大礽」之「礽」作此形。"
+      "citation": "黃一農《清代避諱研究：e考據的學術實踐》（2024）p. 465，圖表12.1〈清代諱改字略覽〉（礽作⿰㇯礻丶乃）。又p. 64：康熙三十八年《徽州府志》兩見「王大礽」之「礽」作此形。",
+      "rcc": "R+2232"
     },
     {
       "id": "qing-reng-yi",
@@ -9326,7 +9413,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（號作⿰号㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（號作⿰号㇯虎乚）。",
+      "rcc": "R+2233"
     },
     {
       "id": "tang-hu-xi",
@@ -9348,7 +9436,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虩作⿰𡭴㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虩作⿰𡭴㇯虎乚）。",
+      "rcc": "R+2234"
     },
     {
       "id": "tang-hu-guo",
@@ -9370,7 +9459,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虢作⿰寽㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虢作⿰寽㇯虎乚）。",
+      "rcc": "R+2235"
     },
     {
       "id": "tang-hu-biao-water",
@@ -9392,7 +9482,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（滮作⿰氵⿺㇯虎乚彡）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（滮作⿰氵⿺㇯虎乚彡）。",
+      "rcc": "R+2236"
     },
     {
       "id": "tang-hu-ti-bird",
@@ -9414,7 +9505,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（鷉作⿰⿸𠂆㇯虎乚鳥）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（鷉作⿰⿸𠂆㇯虎乚鳥）。",
+      "rcc": "R+2237"
     },
     {
       "id": "tang-hu-chi",
@@ -9436,7 +9528,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（篪作⿱𥫗⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（篪作⿱𥫗⿸𠂆㇯虎乚）。",
+      "rcc": "R+2238"
     },
     {
       "id": "tang-hu-xiao",
@@ -9458,7 +9551,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虓作⿰九㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虓作⿰九㇯虎乚）。",
+      "rcc": "R+2239"
     },
     {
       "id": "tang-hu-zhan",
@@ -9480,7 +9574,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虣作⿰武㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虣作⿰武㇯虎乚）。",
+      "rcc": "R+223A"
     },
     {
       "id": "tang-hu-hu-jade",
@@ -9502,7 +9597,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（琥作⿰王㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（琥作⿰王㇯虎乚）。",
+      "rcc": "R+223B"
     },
     {
       "id": "tang-hu-biao",
@@ -9524,7 +9620,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（彪作⿺㇯虎乚彡）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（彪作⿺㇯虎乚彡）。",
+      "rcc": "R+223C"
     },
     {
       "id": "tang-hu-di",
@@ -9546,7 +9643,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（遞作⿺辶⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（遞作⿺辶⿸𠂆㇯虎乚）。",
+      "rcc": "R+223D"
     },
     {
       "id": "tang-hu-si-wood",
@@ -9568,7 +9666,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（榹作⿰木⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（榹作⿰木⿸𠂆㇯虎乚）。",
+      "rcc": "R+223E"
     },
     {
       "id": "tang-hu-zhan-hu",
@@ -9590,7 +9689,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虦作⿰戔㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虦作⿰戔㇯虎乚）。",
+      "rcc": "R+223F"
     },
     {
       "id": "tang-hu-han",
@@ -9612,7 +9712,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（甝作⿺㇯虎乚甘）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（甝作⿺㇯虎乚甘）。",
+      "rcc": "R+2240"
     },
     {
       "id": "tang-hu-shu-hu",
@@ -9634,7 +9735,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虪作⿰㇯虎乚儵）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虪作⿰㇯虎乚儵）。",
+      "rcc": "R+2241"
     },
     {
       "id": "tang-hu-ti-shi",
@@ -9656,7 +9758,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（褫作⿰衤⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（褫作⿰衤⿸𠂆㇯虎乚）。",
+      "rcc": "R+2242"
     },
     {
       "id": "tang-hu-si-bug",
@@ -9678,7 +9781,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（螔作⿰虫⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（螔作⿰虫⿸𠂆㇯虎乚）。",
+      "rcc": "R+2243"
     },
     {
       "id": "tang-hu-tao",
@@ -9700,7 +9804,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（饕作⿱⿰号㇯虎乚食）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（饕作⿱⿰号㇯虎乚食）。",
+      "rcc": "R+2244"
     },
     {
       "id": "tang-hu-zan",
@@ -9724,7 +9829,8 @@
       "omissionEn": "In both 虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（贙作⿱⿰㇯虎乚㇯虎乚貝）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（贙作⿱⿰㇯虎乚㇯虎乚貝）。",
+      "rcc": "R+2245"
     },
     {
       "id": "tang-hu-si",
@@ -9746,7 +9852,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虒作⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（虒作⿸𠂆㇯虎乚）。",
+      "rcc": "R+2246"
     },
     {
       "id": "tang-hu-ti-mouth",
@@ -9768,7 +9875,8 @@
       "avoids": "虎",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（嗁作⿰口⿸𠂆㇯虎乚）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（嗁作⿰口⿸𠂆㇯虎乚）。",
+      "rcc": "R+2247"
     },
     {
       "id": "tang-yuan-yin",
@@ -9790,7 +9898,8 @@
       "avoids": "淵",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（婣作⿰女㇯𣶒丨）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（婣作⿰女㇯𣶒丨）。",
+      "rcc": "R+2248"
     },
     {
       "id": "tang-shi-yi",
@@ -9812,7 +9921,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（勩作⿰⿱𠃒貝力）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（勩作⿰⿱𠃒貝力）。",
+      "rcc": "R+2249"
     },
     {
       "id": "tang-shi-xie",
@@ -9834,7 +9944,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（紲作⿰糹𠃒）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（紲作⿰糹𠃒）。",
+      "rcc": "R+224A"
     },
     {
       "id": "tang-shi-xie-ge",
@@ -9856,7 +9967,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（靾作⿰革𠃒）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（靾作⿰革𠃒）。",
+      "rcc": "R+224B"
     },
     {
       "id": "tang-min-water",
@@ -9878,7 +9990,8 @@
       "avoids": "民",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（泯作⿰氵㇯民乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（泯作⿰氵㇯民乀）。",
+      "rcc": "R+224C"
     },
     {
       "id": "tang-yu",
@@ -9899,7 +10012,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（豫作⿰予㇯象⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（豫作⿰予㇯象⿰丿乀）。",
+      "rcc": "R+224D"
     },
     {
       "id": "tang-kuo",
@@ -9920,7 +10034,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（适作⿺辶㇯舌一）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（适作⿺辶㇯舌一）。",
+      "rcc": "R+224E"
     },
     {
       "id": "tang-song",
@@ -9941,7 +10056,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（誦作⿰訁㇯甬丨）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（誦作⿰訁㇯甬丨）。",
+      "rcc": "R+224F"
     },
     {
       "id": "tang-heng-tu",
@@ -9963,7 +10079,8 @@
       "avoids": "恒",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（𡍷作⿰土𢘆）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（𡍷作⿰土𢘆）。",
+      "rcc": "R+2250"
     },
     {
       "id": "tang-zhan",
@@ -9984,7 +10101,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（湛作⿰氵㇯甚⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（湛作⿰氵㇯甚⿰丿乀）。",
+      "rcc": "R+2251"
     },
     {
       "id": "tang-zhan-shen-grass",
@@ -10006,7 +10124,8 @@
       "avoids": "湛",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（葚作⿱艹㇯甚⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（葚作⿱艹㇯甚⿰丿乀）。",
+      "rcc": "R+2252"
     },
     {
       "id": "tang-zhan-shen-wood",
@@ -10028,7 +10147,8 @@
       "avoids": "湛",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（椹作⿰木㇯甚⿰丿乀）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（椹作⿰木㇯甚⿰丿乀）。",
+      "rcc": "R+2253"
     },
     {
       "id": "qing-xuan-fire",
@@ -10050,7 +10170,8 @@
       "avoids": "玄",
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（炫作⿰火𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。",
+      "rcc": "R+2254"
     },
     {
       "id": "qing-xuan-bow",
@@ -10072,7 +10193,8 @@
       "avoids": "玄",
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。《康熙字典》字頭亦作⿰弓𤣥。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（弦作⿰弓𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。《康熙字典》字頭亦作⿰弓𤣥。",
+      "rcc": "R+21E8"
     },
     {
       "id": "qing-xuan-eye",
@@ -10094,7 +10216,8 @@
       "avoids": "玄",
       "evidence": "secondary",
       "sourceId": "huang-benji",
-      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。"
+      "citation": "清・黃本驥《黃本驥集》（2009）p. 320，從「玄」缺末點字例（眩作⿰目𤣥）。王彥坤《歷代避諱字彙典》（2009）p. 319亦列此字，謂清人書中依例缺「玄」字末點。",
+      "rcc": "R+2255"
     },
     {
       "id": "qing-xuan-horse",
@@ -10116,7 +10239,8 @@
       "avoids": "玄",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自字統網「字形演化」所收《康熙字典》。",
-      "witnessImg": "/taboo/kangxi-1716-horse.webp"
+      "witnessImg": "/taboo/kangxi-1716-horse.webp",
+      "rcc": "R+2256"
     },
     {
       "id": "qing-xuan-boat",
@@ -10138,7 +10262,8 @@
       "avoids": "玄",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自字統網「字形演化」所收《康熙字典》。",
-      "witnessImg": "/taboo/kangxi-1716-boat.webp"
+      "witnessImg": "/taboo/kangxi-1716-boat.webp",
+      "rcc": "R+2257"
     },
     {
       "id": "qing-xuan-ill",
@@ -10160,7 +10285,8 @@
       "avoids": "玄",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自字統網「字形演化」所收《康熙字典》。",
-      "witnessImg": "/taboo/kangxi-1716-ill.webp"
+      "witnessImg": "/taboo/kangxi-1716-ill.webp",
+      "rcc": "R+2258"
     },
     {
       "id": "qing-xuan-water",
@@ -10203,7 +10329,8 @@
       "avoids": "玄",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自字統網「字形演化」所收《康熙字典》。",
-      "witnessImg": "/taboo/kangxi-1716-metal.webp"
+      "witnessImg": "/taboo/kangxi-1716-metal.webp",
+      "rcc": "R+2259"
     },
     {
       "id": "qing-xuan-gun",
@@ -10225,7 +10352,8 @@
       ],
       "avoids": "玄",
       "sourceId": "kangxi-1716",
-      "citation": "《康熙字典》（1716）字頭「鮌」缺「玄」字末點作⿰魚𤣥。書影取自字統網「字形演化」。"
+      "citation": "《康熙字典》（1716）字頭「鮌」缺「玄」字末點作⿰魚𤣥。書影取自字統網「字形演化」。",
+      "rcc": "R+21E9"
     },
     {
       "id": "qing-xuan-go",
@@ -10247,7 +10375,8 @@
       "avoids": "玄",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 319：清人書中，凡遇「弦、絃、眩、䮄、舷、痃、泫、鉉、炫、衒」一類字，依例缺其「玄」字末點。原書列字而未附缺筆字形，書影取自字統網「字形演化」所收《康熙字典》。",
-      "witnessImg": "/taboo/kangxi-1716-go.webp"
+      "witnessImg": "/taboo/kangxi-1716-go.webp",
+      "rcc": "R+225A"
     },
     {
       "id": "qing-xuan-lead",
@@ -10268,7 +10397,8 @@
       "avoids": "玄",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉13上「牽」：「清聖祖名玄燁，諱玄，牽字書作〔⿱⿳𠫓冖厶牛〕」。",
-      "witnessImg": "/taboo/zhang-1928-qing-xuan-lead.webp"
+      "witnessImg": "/taboo/zhang-1928-qing-xuan-lead.webp",
+      "rcc": "R+225B"
     },
     {
       "id": "qing-xuan-moe-7386",
@@ -10311,7 +10441,8 @@
       "avoids": "玄",
       "sourceId": "kangxi-1780",
       "citation": "《康熙字典》（安永九年〔1780〕淺野彌兵衞等刊，日本國立國會圖書館藏837-1）午集上玉部五畫葉十：字頭「玹」右旁缺末點。日本翻刻本沿用清諱。",
-      "witnessImg": "/taboo/kangxi-1780-xuan-jade.webp"
+      "witnessImg": "/taboo/kangxi-1780-xuan-jade.webp",
+      "rcc": "R+225C"
     },
     {
       "id": "five-dynasties-cha",
@@ -10331,7 +10462,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24引《十駕齋養新錄》卷一五：後蜀石刻《詩經》殘本，「察」字皆缺下部「小」，「蓋避知祥祖諱」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 24引《十駕齋養新錄》卷一五：後蜀石刻《詩經》殘本，「察」字皆缺下部「小」，「蓋避知祥祖諱」。",
+      "rcc": "R+225D"
     },
     {
       "id": "five-dynasties-cheng",
@@ -10352,7 +10484,8 @@
       "avoids": "誠",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15上「成」：「後梁烈祖名誠，兼避成，以完字代，經典缺筆作〔㇯成丿〕」",
-      "witnessImg": "/taboo/zhang-1928-five-dynasties-cheng.webp"
+      "witnessImg": "/taboo/zhang-1928-five-dynasties-cheng.webp",
+      "rcc": "R+225E"
     },
     {
       "id": "five-dynasties-cheng-wall",
@@ -10373,7 +10506,8 @@
       "avoids": "誠",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉17下「城」：「後梁烈祖名誠，兼避城，以墻字、垣字代，經典缺筆作〔⿰土㇯成丿〕」",
-      "witnessImg": "/taboo/zhang-1928-five-dynasties-cheng-wall.webp"
+      "witnessImg": "/taboo/zhang-1928-five-dynasties-cheng-wall.webp",
+      "rcc": "R+225F"
     },
     {
       "id": "five-dynasties-wu",
@@ -10394,7 +10528,8 @@
       "avoids": "茂",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41上「戊」：「後梁敬祖名茂，兼避戊，諱戊曰武，又缺筆作〔㇯戊丿〕」",
-      "witnessImg": "/taboo/zhang-1928-five-dynasties-wu.webp"
+      "witnessImg": "/taboo/zhang-1928-five-dynasties-wu.webp",
+      "rcc": "R+2260"
     },
     {
       "id": "five-dynasties-fu",
@@ -10415,7 +10550,8 @@
       "avoids": "怤",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉5上「夫」：「……或稱光祿大、御史大，或缺筆作〔㇯夫乀〕」",
-      "witnessImg": "/taboo/zhang-1928-five-dynasties-fu.webp"
+      "witnessImg": "/taboo/zhang-1928-five-dynasties-fu.webp",
+      "rcc": "R+2261"
     },
     {
       "id": "five-dynasties-sub-mao-wu",
@@ -11124,7 +11260,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 150（敬省「口」作㇯敬口）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 150（敬省「口」作㇯敬口）。",
+      "rcc": "R+2262"
     },
     {
       "id": "song-kuang-yi",
@@ -11151,7 +11288,8 @@
       "avoids": "匡",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（邼作⿰⿸⿾𠃍一阝）。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（邼作⿰⿸⿾𠃍一阝）。",
+      "rcc": "R+2263"
     },
     {
       "id": "song-dun-dun",
@@ -11173,7 +11311,8 @@
       "avoids": "惇",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉5下「敦」：「宋光宗名惇，兼避敦，缺筆作〔⿰享㇯攵乀〕」書影取自卷下葉11上。",
-      "witnessImg": "/taboo/zhang-1928-song-dun-dun.webp"
+      "witnessImg": "/taboo/zhang-1928-song-dun-dun.webp",
+      "rcc": "R+2264"
     },
     {
       "id": "song-hong-hong",
@@ -11194,7 +11333,8 @@
       "avoids": "弘",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉15下「泓」：「宋宣祖名弘殷，諱弘，泓字書作〔⿰氵𢎪〕」。字形依維基文庫《歷代諱字譜》錄文（oldid=2371314），並與書影核對。",
-      "witnessImg": "/taboo/zhang-1928-song-hong-hong.webp"
+      "witnessImg": "/taboo/zhang-1928-song-hong-hong.webp",
+      "rcc": "R+2265"
     },
     {
       "id": "song-hong-silk",
@@ -11215,7 +11355,8 @@
       "avoids": "弘",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉18下「紭」：「宋宣祖名弘殷，諱弘，書紭作〔⿰糹𢎪〕」",
-      "witnessImg": "/taboo/zhang-1928-song-hong-silk.webp"
+      "witnessImg": "/taboo/zhang-1928-song-hong-silk.webp",
+      "rcc": "R+2266"
     },
     {
       "id": "song-jing-jing-horse",
@@ -11237,7 +11378,8 @@
       "avoids": "敬",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷二下平聲十二庚，葉二十八下：舉卿切小韻「驚」字頭缺末筆作「⿱⿰苟㇯攵乀馬」。張惟驤《歷代諱字譜》（自序1928）卷上葉19上「驚」：「宋翼祖名敬，驚字缺筆作〔⿱⿰苟㇯攵乀馬〕」",
-      "witnessImg": "/taboo/guangyun-shaoxing-jing-horse.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-horse.webp",
+      "rcc": "R+2267"
     },
     {
       "id": "song-jing-person",
@@ -11259,7 +11401,8 @@
       "avoids": "敬",
       "sourceId": "guangyun-shaoxing",
       "citation": "《大宋重修廣韻》（宋紹興刻本，國家圖書館藏善本11277）卷四去聲四十三映，葉四十六上：渠敬切小韻「儆」字頭缺末筆作「⿰亻⿰苟㇯攵乀」。",
-      "witnessImg": "/taboo/guangyun-shaoxing-jing-person.webp"
+      "witnessImg": "/taboo/guangyun-shaoxing-jing-person.webp",
+      "rcc": "R+2268"
     },
     {
       "id": "song-gou-gou",
@@ -11301,7 +11444,8 @@
       "avoids": "構",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉21上「溝」：「宋高宗名構，兼避溝，缺筆作〔⿰氵㇯冓丨〕」",
-      "witnessImg": "/taboo/zhang-1928-song-gou-ditch.webp"
+      "witnessImg": "/taboo/zhang-1928-song-gou-ditch.webp",
+      "rcc": "R+2269"
     },
     {
       "id": "song-tiao",
@@ -11322,7 +11466,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉31下「朓」：「宋僖祖名朓，缺筆作〔字形見書影〕」",
-      "witnessImg": "/taboo/zhang-1928-song-tiao.webp"
+      "witnessImg": "/taboo/zhang-1928-song-tiao.webp",
+      "rcc": "R+226A"
     },
     {
       "id": "song-xian-xian",
@@ -11343,7 +11488,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉27上「㬎」：「宋恭宗名㬎，缺筆作〔⿱日⿰幺幺〕」書影取自卷下葉31下。",
-      "witnessImg": "/taboo/zhang-1928-song-xian-xian.webp"
+      "witnessImg": "/taboo/zhang-1928-song-xian-xian.webp",
+      "rcc": "R+226B"
     },
     {
       "id": "song-rui",
@@ -11364,7 +11510,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉33下「叡」：「宋度宗名叡，缺筆作〔⿰睿㇯又乀〕」",
-      "witnessImg": "/taboo/zhang-1928-song-rui.webp"
+      "witnessImg": "/taboo/zhang-1928-song-rui.webp",
+      "rcc": "R+226C"
     },
     {
       "id": "song-kuang-top",
@@ -11385,7 +11532,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162引《經史避名匯考》卷一九：荀洵《上宣公奏議劄子》，「匡」字缺首筆。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162引《經史避名匯考》卷一九：荀洵《上宣公奏議劄子》，「匡」字缺首筆。",
+      "rcc": "R+226D"
     },
     {
       "id": "song-yin-left",
@@ -11406,7 +11554,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。",
+      "rcc": "R+226E"
     },
     {
       "id": "song-shen-two",
@@ -11512,7 +11661,8 @@
       "avoids": "玄",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 317引《經史避名匯考》卷一九：宋高宗石經《中庸》「敬大臣則不眩」，「亦缺末筆，宋版並然」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 317引《經史避名匯考》卷一九：宋高宗石經《中庸》「敬大臣則不眩」，「亦缺末筆，宋版並然」。",
+      "rcc": "R+2255"
     },
     {
       "id": "song-xuan-moe-27f0f",
@@ -15849,7 +15999,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」",
-      "witnessImg": "/taboo/zhang-1928-song-ji.webp"
+      "witnessImg": "/taboo/zhang-1928-song-ji.webp",
+      "rcc": "R+226F"
     },
     {
       "id": "song-ji-shi",
@@ -15889,7 +16040,8 @@
       "avoids": "禎",
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396引《經史避名匯考》卷二〇：宋石經《禮記・中庸》「久則徵」「杞不足徵也」，「諸『徵』字俱缺中下筆」。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 396引《經史避名匯考》卷二〇：宋石經《禮記・中庸》「久則徵」「杞不足徵也」，「諸『徵』字俱缺中下筆」。",
+      "rcc": "R+2270"
     },
     {
       "id": "qing-jibi-yi-sub",
@@ -17214,7 +17366,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉1下「基」：「唐玄宗名隆基，諱基曰本，或曰根，又缺筆作〔⿱其十〕，或省作其」",
-      "witnessImg": "/taboo/zhang-1928-tang-ji.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-ji.webp",
+      "rcc": "R+2271"
     },
     {
       "id": "tang-long",
@@ -17234,7 +17387,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉1下「隆」：「唐玄宗名隆基，諱隆曰盛，又缺筆作〔⿰阝⿳夂一㇯生丨〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-long.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-long.webp",
+      "rcc": "R+2272"
     },
     {
       "id": "tang-chun",
@@ -17255,7 +17409,8 @@
       ],
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉7上「純」：「唐憲宗名純，經籍缺筆作〔⿰糹㇯屯乚〕」書影取自卷下葉11上。",
-      "witnessImg": "/taboo/zhang-1928-tang-chun.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-chun.webp",
+      "rcc": "R+2273"
     },
     {
       "id": "tang-tun",
@@ -17276,7 +17431,8 @@
       "avoids": "純",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9下「屯」：「唐憲宗名純，屯省作〔⿻二乚〕」書影取自卷下葉11上。",
-      "witnessImg": "/taboo/zhang-1928-tang-tun.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-tun.webp",
+      "rcc": "R+2274"
     },
     {
       "id": "tang-zhun",
@@ -17297,7 +17453,8 @@
       "avoids": "純",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉9下「肫」：「唐憲宗名純，肫缺筆作〔⿰月⿻⿱一凵丨〕」書影取自卷下葉11上。",
-      "witnessImg": "/taboo/zhang-1928-tang-zhun.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-zhun.webp",
+      "rcc": "R+2275"
     },
     {
       "id": "tang-chan",
@@ -17434,7 +17591,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉28上「景」：「唐睿宗名旦，書景作〔⿱口京〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-jing.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-jing.webp",
+      "rcc": "R+2276"
     },
     {
       "id": "tang-dan-ji",
@@ -17456,7 +17614,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉30下「暨」：「唐睿宗名旦，書暨作〔⿱既𬺣〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-ji.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-ji.webp",
+      "rcc": "R+2277"
     },
     {
       "id": "tang-dan-dan-ren",
@@ -17478,7 +17637,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰亻𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-dan-ren.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-dan-ren.webp",
+      "rcc": "R+2278"
     },
     {
       "id": "tang-dan-tan",
@@ -17500,7 +17660,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰土𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-tan.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-tan.webp",
+      "rcc": "R+2279"
     },
     {
       "id": "tang-dan-da",
@@ -17522,7 +17683,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉48上「〔⿰忄𬺣〕」：「唐睿宗名旦，怛字書作〔⿰忄𬺣〕」",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-da.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-da.webp",
+      "rcc": "R+227A"
     },
     {
       "id": "tang-dan-dan-lin",
@@ -17544,7 +17706,8 @@
       "avoids": "旦",
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉24下「亶」：「唐睿宗名旦，亶避嫌書作〔⿱㐭𬺣〕，又作〔⿱面且〕」書影取自卷下葉30下。",
-      "witnessImg": "/taboo/zhang-1928-tang-dan-dan-lin.webp"
+      "witnessImg": "/taboo/zhang-1928-tang-dan-dan-lin.webp",
+      "rcc": "R+227B"
     },
     {
       "id": "tang-dan-dan-mian",
@@ -21327,7 +21490,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（蝶作〔⿰虫𣏋〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（蝶作〔⿰虫𣏋〕）。",
+      "rcc": "R+227C"
     },
     {
       "id": "tang-shi-die-earth",
@@ -21453,7 +21617,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2578《開蒙要訓》（䭎作〔⿰飠𣏋〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2578《開蒙要訓》（䭎作〔⿰飠𣏋〕）。",
+      "rcc": "R+227D"
     },
     {
       "id": "tang-shi-die-wood",
@@ -21495,7 +21660,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引S.1774《天福七年某寺法律智定等交割常住什物點檢歷狀》（𣜿作〔⿰木𦯧〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引S.1774《天福七年某寺法律智定等交割常住什物點檢歷狀》（𣜿作〔⿰木𦯧〕）。",
+      "rcc": "R+227E"
     },
     {
       "id": "tang-shi-zha-fire",
@@ -21600,7 +21766,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（屟作〔⿸尸𣏋〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（屟作〔⿸尸𣏋〕）。",
+      "rcc": "R+227F"
     },
     {
       "id": "tang-shi-shi-shell",
@@ -21621,7 +21788,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（貰作〔⿱𠫓貝〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（貰作〔⿱𠫓貝〕）。",
+      "rcc": "R+2280"
     },
     {
       "id": "tang-shi-yi-wood",
@@ -21729,7 +21897,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 226，第四章第三節「敦煌文獻避諱字形舉隅」引S.2999《太上道本通微妙經》卷十（棄作〔⿱𠫓⿱龷木〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 226，第四章第三節「敦煌文獻避諱字形舉隅」引S.2999《太上道本通微妙經》卷十（棄作〔⿱𠫓⿱龷木〕）。",
+      "rcc": "R+2281"
     },
     {
       "id": "tang-shi-ye-omit",
@@ -21773,7 +21942,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引散0668D+P.2347《老子道德經》（惵作〔⿰忄⿱龷木〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引散0668D+P.2347《老子道德經》（惵作〔⿰忄⿱龷木〕）。",
+      "rcc": "R+2282"
     },
     {
       "id": "tang-shi-die-hand-omit",
@@ -21795,7 +21965,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（揲作〔⿰扌⿱龷木〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（揲作〔⿰扌⿱龷木〕）。",
+      "rcc": "R+2283"
     },
     {
       "id": "tang-shi-xie-water-omit",
@@ -21839,7 +22010,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引S.76VA《長興五年正月一日陳魯修牒》（牒作〔⿰片⿱龷木〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 230，第四章第三節「敦煌文獻避諱字形舉隅」引S.76VA《長興五年正月一日陳魯修牒》（牒作〔⿰片⿱龷木〕）。",
+      "rcc": "R+2284"
     },
     {
       "id": "tang-shi-zha-flesh-omit",
@@ -21883,7 +22055,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引P.2717《字寶碎金》（煠作〔⿰火⿱龷木〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引P.2717《字寶碎金》（煠作〔⿰火⿱龷木〕）。",
+      "rcc": "R+2285"
     },
     {
       "id": "tang-shi-gou-walk-omit",
@@ -21907,7 +22080,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（遘作〔⿺辶⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（遘作〔⿺辶⿱龷冉〕）。",
+      "rcc": "R+2286"
     },
     {
       "id": "tang-shi-gou-walk",
@@ -21930,7 +22104,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（遘作〔⿺辶⿱𠫓冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（遘作〔⿺辶⿱𠫓冉〕）。",
+      "rcc": "R+2287"
     },
     {
       "id": "tang-shi-gou-water-omit",
@@ -21954,7 +22129,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（溝作〔⿰氵⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（溝作〔⿰氵⿱龷冉〕）。",
+      "rcc": "R+2288"
     },
     {
       "id": "tang-shi-gou-water",
@@ -21977,7 +22153,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（溝作〔⿰氵⿱𠫓冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（溝作〔⿰氵⿱𠫓冉〕）。",
+      "rcc": "R+2289"
     },
     {
       "id": "tang-shi-gou-speech-omit",
@@ -22001,7 +22178,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.610《啟顏錄》（講作〔⿰訁⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.610《啟顏錄》（講作〔⿰訁⿱龷冉〕）。",
+      "rcc": "R+228A"
     },
     {
       "id": "tang-shi-gou-speech",
@@ -22024,7 +22202,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（講作〔⿰訁⿱𠫓冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（講作〔⿰訁⿱𠫓冉〕）。",
+      "rcc": "R+228B"
     },
     {
       "id": "tang-shi-gou-woman-omit",
@@ -22048,7 +22227,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（媾作〔⿰女⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（媾作〔⿰女⿱龷冉〕）。",
+      "rcc": "R+228C"
     },
     {
       "id": "tang-shi-gou-woman",
@@ -22071,7 +22251,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（媾作〔⿰女⿱𠫓冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（媾作〔⿰女⿱𠫓冉〕）。",
+      "rcc": "R+228D"
     },
     {
       "id": "tang-shi-gou-wood-omit",
@@ -22095,7 +22276,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（構作〔⿰木⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（構作〔⿰木⿱龷冉〕）。",
+      "rcc": "R+228E"
     },
     {
       "id": "tang-shi-gou-wood",
@@ -22142,7 +22324,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（購作〔⿰貝⿱龷冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（購作〔⿰貝⿱龷冉〕）。",
+      "rcc": "R+228F"
     },
     {
       "id": "tang-shi-gou-wei",
@@ -22188,7 +22371,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（鞲作〔⿰革⿱𠫓冉〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（鞲作〔⿰革⿱𠫓冉〕）。",
+      "rcc": "R+2290"
     },
     {
       "id": "tang-shi-gou-see",
@@ -22211,7 +22395,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（覯作〔⿰⿱𠫓冉見〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（覯作〔⿰⿱𠫓冉見〕）。",
+      "rcc": "R+2291"
     },
     {
       "id": "tang-shi-gou-strength",
@@ -22234,7 +22419,8 @@
       "omissionEn": "The top of 冓 is written 世 in the popular form",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（𠢉作〔⿰⿱𠫓冉力〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（𠢉作〔⿰⿱𠫓冉力〕）。",
+      "rcc": "R+2292"
     },
     {
       "id": "tang-shi-gou-cloth",
@@ -22326,7 +22512,8 @@
       "avoids": "世",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》等（泄作⿰冫曳）。竇氏謂俗寫「氵」旁與「冫」旁混用。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 227，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》等（泄作⿰冫曳）。竇氏謂俗寫「氵」旁與「冫」旁混用。",
+      "rcc": "R+2293"
     },
     {
       "id": "tang-min-di-dot",
@@ -22347,7 +22534,8 @@
       "avoids": "民",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引S.2832《文樣》等（泯作⿰氵⿻氏丶）。原書與「汦」並列，此形「氏」旁多一點。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 241，第四章第三節「敦煌文獻避諱字形舉隅」引S.2832《文樣》等（泯作⿰氵⿻氏丶）。原書與「汦」並列，此形「氏」旁多一點。",
+      "rcc": "R+2294"
     },
     {
       "id": "tang-min-hun-upper",
@@ -22368,7 +22556,8 @@
       "avoids": "民",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引上圖119《佛說父母恩重經》（㛰作⿱⿰女氏日）。竇氏謂「婚」又有上下異構字形，故亦相應避諱改形。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引上圖119《佛說父母恩重經》（㛰作⿱⿰女氏日）。竇氏謂「婚」又有上下異構字形，故亦相應避諱改形。",
+      "rcc": "R+2295"
     },
     {
       "id": "tang-min-nong",
@@ -22390,7 +22579,8 @@
       "avoids": "民",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（農作⿱田㇯民乀）。「農」俗寫作⿱田民，下部「民」缺筆。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（農作⿱田㇯民乀）。「農」俗寫作⿱田民，下部「民」缺筆。",
+      "rcc": "R+2296"
     },
     {
       "id": "tang-zhi-ice",
@@ -22411,7 +22601,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 244，第四章第三節「敦煌文獻避諱字形舉隅」引P.3742《二教論》「不治而不亂」（治作⿰冫㇯台一）。竇氏謂俗寫「氵」旁與「冫」旁常混用；同卷「治頭」作⿰氵㇯台一。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 244，第四章第三節「敦煌文獻避諱字形舉隅」引P.3742《二教論》「不治而不亂」（治作⿰冫㇯台一）。竇氏謂俗寫「氵」旁與「冫」旁常混用；同卷「治頭」作⿰氵㇯台一。",
+      "rcc": "R+2297"
     },
     {
       "id": "tang-ji-two",
@@ -22432,7 +22623,8 @@
       ],
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引P.2607（基作⿱其二）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 249，第四章第三節「敦煌文獻避諱字形舉隅」引P.2607（基作⿱其二）。",
+      "rcc": "R+2298"
     },
     {
       "id": "tang-min-hun-woman",
@@ -22495,7 +22687,8 @@
       "avoids": "民",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（氓作⿰亡⿻氏丶）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（氓作⿰亡⿻氏丶）。",
+      "rcc": "R+2299"
     },
     {
       "id": "tang-bing",
@@ -22516,7 +22709,8 @@
       "avoids": "昞",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 222，第四章第三節「敦煌文獻避諱字形舉隅」引P.2536《春秋穀梁經傳集解》（丙作〔㇯丙丶〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 222，第四章第三節「敦煌文獻避諱字形舉隅」引P.2536《春秋穀梁經傳集解》（丙作〔㇯丙丶〕）。",
+      "rcc": "R+229A"
     },
     {
       "id": "tang-bing-bing",
@@ -22555,7 +22749,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（妲作〔⿰女𬺣〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（妲作〔⿰女𬺣〕）。",
+      "rcc": "R+229B"
     },
     {
       "id": "tang-dan-shan",
@@ -22577,7 +22772,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.4660《故燉煌陰處士邈真讚并序》（擅作〔⿰扌⿱㐭𬺣〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.4660《故燉煌陰處士邈真讚并序》（擅作〔⿰扌⿱㐭𬺣〕）。",
+      "rcc": "R+229C"
     },
     {
       "id": "tang-dan-tan-wood",
@@ -22599,7 +22795,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（檀作〔⿰木⿱㐭𬺣〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 246，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（檀作〔⿰木⿱㐭𬺣〕）。",
+      "rcc": "R+229D"
     },
     {
       "id": "tang-dan-tan-altar",
@@ -22621,7 +22818,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（壇作〔⿰土⿱㐭𬺣〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（壇作〔⿰土⿱㐭𬺣〕）。",
+      "rcc": "R+229E"
     },
     {
       "id": "tang-dan-zhan-bird",
@@ -22643,7 +22841,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（鸇作〔⿰⿱㐭𬺣鳥〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（鸇作〔⿰⿱㐭𬺣鳥〕）。",
+      "rcc": "R+229F"
     },
     {
       "id": "tang-dan-zhou",
@@ -22665,7 +22864,8 @@
       "avoids": "旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3371《太玄真一本際經》護國品（晝作〔⿱聿𬺣〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3371《太玄真一本際經》護國品（晝作〔⿱聿𬺣〕）。",
+      "rcc": "R+22A0"
     },
     {
       "id": "tang-dan-tan-cloth",
@@ -22704,7 +22904,8 @@
       "omissionEn": "The top of 景 has the same popular shape as 旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（影作〔⿰⿱口亰彡〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（影作〔⿰⿱口亰彡〕）。",
+      "rcc": "R+22A1"
     },
     {
       "id": "tang-dan-hao",
@@ -22728,7 +22929,8 @@
       "omissionEn": "The top of 景 has the same popular shape as 旦",
       "evidence": "secondary",
       "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（顥作〔⿰⿱口亰頁〕）。"
+      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（顥作〔⿰⿱口亰頁〕）。",
+      "rcc": "R+22A2"
     },
     {
       "id": "tang-ji-ji",
@@ -25794,7 +25996,8 @@
       "dynasty": "taiping",
       "ruler": "嫌忌（鬼）",
       "rulerEn": "Dislike of ghosts (鬼)",
-      "sourceId": "shi-wu-1993"
+      "sourceId": "shi-wu-1993",
+      "rcc": "R+0CA2"
     },
     {
       "id": "taiping-kuai",
@@ -26016,7 +26219,8 @@
       "avoids": "桓",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十二元，書影第39幅：雨元切小韻「垣」字頭右旁「亘」缺末橫作「⿰土㇯亘一」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-yuan-wall.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-yuan-wall.webp",
+      "rcc": "R+22A3"
     },
     {
       "id": "song-huan-water",
@@ -26038,7 +26242,8 @@
       "avoids": "桓",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「洹」字頭右旁「亘」缺末橫作「⿰氵㇯亘一」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-huan-water.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-huan-water.webp",
+      "rcc": "R+22A4"
     },
     {
       "id": "song-kuang-eye",
@@ -26060,7 +26265,8 @@
       "avoids": "匡",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「眶」字頭所從「匡」缺底橫作「⿰目⿸⿾𠃍王」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-eye.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-eye.webp",
+      "rcc": "R+22A5"
     },
     {
       "id": "song-kuang-frame",
@@ -26082,7 +26288,8 @@
       "avoids": "匡",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「框」字頭所從「匡」缺底橫作「⿰木⿸⿾𠃍王」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-frame.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-frame.webp",
+      "rcc": "R+22A6"
     },
     {
       "id": "song-kuang-fear",
@@ -26104,7 +26311,8 @@
       "avoids": "匡",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「恇」字頭所從「匡」缺底橫作「⿰忄⿸⿾𠃍王」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-fear.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-fear.webp",
+      "rcc": "R+22A7"
     },
     {
       "id": "song-kuang-help",
@@ -26126,7 +26334,8 @@
       "avoids": "匡",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「劻」字頭所從「匡」缺底橫作「⿰⿸⿾𠃍王力」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-help.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-help.webp",
+      "rcc": "R+22A8"
     },
     {
       "id": "song-shu-guard-dot",
@@ -26147,7 +26356,8 @@
       "avoids": "曙",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲十遇，書影第11幅：傷遇切小韻「戍」字頭缺中點作「㇯戍丶」（如「戊」狀）。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-shu-guard.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-shu-guard.webp",
+      "rcc": "R+22A9"
     },
     {
       "id": "song-gou-meet",
@@ -26169,7 +26379,8 @@
       "avoids": "構",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「遘」字頭所從「冓」缺中豎作「⿺辶㇯冓丨」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-meet.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-meet.webp",
+      "rcc": "R+22AA"
     },
     {
       "id": "song-gou-marry",
@@ -26191,7 +26402,8 @@
       "avoids": "構",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「媾」字頭所從「冓」缺中豎作「⿰女㇯冓丨」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-marry.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-marry.webp",
+      "rcc": "R+22AB"
     },
     {
       "id": "song-gou-see",
@@ -26213,7 +26425,8 @@
       "avoids": "構",
       "sourceId": "guangyun-jusong-naj",
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「覯」字頭所從「冓」缺中豎作「⿰㇯冓丨見」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-see.webp"
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-see.webp",
+      "rcc": "R+22AC"
     }
   ]
 }
