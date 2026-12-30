@@ -33,7 +33,7 @@
 
 {#snippet spelling(/** @type {import('../lib/thanh-hoa.js').Cut} */ sheet, /** @type {import('../lib/thanh-hoa.js').Spelling} */ word, /** @type {string} */ reading)}
   <span class="pair">{@render glyph(sheet, word.print, t('thanhHoa.print'))}{@render glyph(sheet, word.hand, t('thanhHoa.hand'))}</span>
-  <span class="written"><span class="form ui-script" lang="und-Hani">{word.form ?? ''}</span>{#if word.unsure}<span class="ui-hint">〔？〕</span>{/if} <span lang="vi">{reading}</span></span>
+  <span class="written"><span class="form ui-script" lang="und-Hani">{word.form ?? ''}</span>{#if word.unsure}<span class="ui-hint">〔？〕</span>{/if}{#if word.handForm}<span class="ui-hint">／</span><span class="form ui-script" lang="und-Hani">{word.handForm}</span>{#if word.handUnsure}<span class="ui-hint">〔？〕</span>{/if}{/if} <span lang="vi">{reading}</span></span>
 {/snippet}
 
 {#snippet text(/** @type {import('../lib/thanh-hoa.js').Song} */ song)}

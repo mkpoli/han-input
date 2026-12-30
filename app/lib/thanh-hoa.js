@@ -3,8 +3,8 @@
  * `local` is the text in the local speech, `gloss` the book's own 譯 into Vietnamese, `vi` the 1973 edition's Quốc Ngữ. */
 /** @typedef {{ zh: string, vi: string, read?: string, song?: number, page?: string, local: Spelling, gloss: Spelling }} Word
  * `local` is the word in the local speech, `gloss` the Vietnamese beside it. */
-/** @typedef {{ print?: number, hand?: number, form?: string, unsure?: boolean }} Spelling
- * `print` and `hand` are cells on the sheet, from the print and from the manuscript. `form` is the encoded character of the print, or its components where it has none. */
+/** @typedef {{ print?: number, hand?: number, form?: string, unsure?: boolean, handForm?: string, handUnsure?: boolean }} Spelling
+ * `print` and `hand` are cells on the sheet, from the print and from the manuscript. `form` is the encoded character of the print, or its components where it has none; `handForm` records the manuscript's character when it differs from the print. */
 /** @typedef {{ id: string, han: string, vi: string, songs: Song[], note?: Song, words: Word[], sheet: Cut }} District */
 
 export const CELL = 100

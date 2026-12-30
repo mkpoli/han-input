@@ -748,7 +748,8 @@
    "gloss": {
     "print": 6,
     "hand": 7,
-    "form": "連"
+    "form": "連",
+    "handForm": "蓮"
    }
   },
   {
@@ -1428,7 +1429,8 @@
    "local": {
     "print": 28,
     "hand": 29,
-    "form": "住"
+    "form": "住",
+    "handForm": "任"
    },
    "gloss": {
     "print": 30,
@@ -1675,7 +1677,8 @@
    "gloss": {
     "print": 93,
     "hand": 94,
-    "form": "𨷯"
+    "form": "𨷯",
+    "handForm": "𨷶"
    }
   },
   {
@@ -2129,7 +2132,8 @@
    "gloss": {
     "print": 213,
     "hand": 214,
-    "form": "梗"
+    "form": "梗",
+    "handForm": "枝"
    }
   },
   {
@@ -2778,7 +2782,8 @@
    "local": {
     "print": 32,
     "hand": 33,
-    "form": "慍"
+    "form": "慍",
+    "handForm": "慢"
    },
    "gloss": {
     "print": 34,
