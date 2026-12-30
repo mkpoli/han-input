@@ -17,7 +17,15 @@ describe('the songs of 清化觀風', () => {
     for (const { words, sheet } of districts) {
       const spellings = /** @type {import('../app/lib/thanh-hoa.js').Word[]} */ (words).flatMap(word => [word.local, word.gloss])
       const cells = spellings.flatMap(({ print, hand }) => [print, hand]).filter(cell => cell !== undefined)
-      for (const { form, unsure } of spellings) expect(Boolean(unsure) && !form).toBe(false)
+      for (const { form, unsure, hand, handForm, handUnsure } of spellings) {
+        expect(Boolean(unsure) && !form).toBe(false)
+        expect(Boolean(handUnsure) && !handForm).toBe(false)
+        if (handForm !== undefined) {
+          expect(handForm.length).toBeGreaterThan(0)
+          expect(handForm).not.toBe(form)
+          expect(hand).not.toBeUndefined()
+        }
+      }
       expect(new Set(cells).size).toBe(cells.length)
       expect(Math.max(...cells)).toBeLessThan(sheet.w * sheet.h / CELL ** 2)
     }
