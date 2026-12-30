@@ -172,6 +172,9 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(e.citation).toContain(e.ids)
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
     }
+    for (const id of ['song-gou-buy', 'song-gou-meet', 'song-gou-marry', 'song-gou-see', 'song-shu-guard-dot']) {
+      expect(DATA.entries.find(e => e.id === id)?.change?.[0]?.at).toBe('inner')
+    }
   })
 
   test('stores a drawing for every taboo form unified with its regular character or without a code point', () => {

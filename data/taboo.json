@@ -4080,7 +4080,7 @@
         {
           "part": "冓",
           "lost": "丨",
-          "at": "last"
+          "at": "inner"
         }
       ],
       "witnessImg": "/taboo/guangyun-jusong-naj-gou-buy.webp"
@@ -26127,7 +26127,7 @@
       "change": [
         {
           "lost": "丶",
-          "at": "last"
+          "at": "inner"
         }
       ],
       "avoids": "曙",
@@ -26149,7 +26149,7 @@
         {
           "part": "冓",
           "lost": "丨",
-          "at": "last"
+          "at": "inner"
         }
       ],
       "avoids": "構",
@@ -26171,7 +26171,7 @@
         {
           "part": "冓",
           "lost": "丨",
-          "at": "last"
+          "at": "inner"
         }
       ],
       "avoids": "構",
@@ -26193,7 +26193,7 @@
         {
           "part": "冓",
           "lost": "丨",
-          "at": "last"
+          "at": "inner"
         }
       ],
       "avoids": "構",
