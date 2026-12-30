@@ -64,6 +64,11 @@
       "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
     },
     {
+      "id": "huaxue1937",
+      "short": "陸貫一《化學》1937",
+      "label": "陸貫一〈有機化物中文命名法之新途徑〉，中國化學會《化學》，1937，表甲–表乙"
+    },
+    {
       "id": "physics",
       "short": "《中國物理學報》7卷5期，1950",
       "label": "〈中國物理學會對大小數命名法及度量衡制的意見書〉，《中國物理學報》7卷5期，1950，386頁",
@@ -99,7 +104,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 118,
+  "elsewhereCount": 114,
   "joins": [
     [
       "jp-1891",
@@ -1819,6 +1824,69 @@
                 { "unit": "ampere", "ids": "⿰公安", "deduced": true },
                 { "unit": "abampere", "ids": "⿺辶安" },
                 { "unit": "statampere", "ids": "⿺乚安" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-guanyi",
+      "land": "cn",
+      "by": {
+        "zh": "陸貫一",
+        "en": "Lu Guanyi"
+      },
+      "when": {
+        "zh": "1937",
+        "en": "1937"
+      },
+      "source": "huaxue1937",
+      "parts": [
+        {
+          "id": "cn-1937-lu",
+          "title": {
+            "zh": "表甲 新字（十進十退之綜合數字）",
+            "en": "Table A: new decimal prefix signs"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "10⁶", "ids": "⿷匚六", "name": "讀嘎" },
+                { "unit": "10⁴", "ids": "⿷匚四", "name": "讀挨" },
+                { "unit": "10³", "ids": "⿷匚三", "name": "讀羅" },
+                { "unit": "10²", "ids": "⿷匚二", "name": "讀拖" },
+                { "unit": "10", "char": "𰀄", "name": "讀楷" },
+                { "unit": "10⁰", "ids": "⿱一乚", "name": "讀單" },
+                { "unit": "10⁻¹", "ids": "⿸厂一", "name": "讀抬" },
+                { "unit": "10⁻²", "ids": "⿸厂二", "name": "讀孫" },
+                { "unit": "10⁻³", "ids": "⿸厂三", "name": "讀覓" },
+                { "unit": "10⁻⁶", "ids": "⿸厂六", "name": "讀邁" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1937-lu-zhong",
+          "title": {
+            "zh": "表甲 中式（演取原型）",
+            "en": "Table A: Chinese-style exponent prototypes"
+          },
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "10⁶", "ids": "⿺十六" },
+                { "unit": "10⁴", "ids": "⿺十四" },
+                { "unit": "10³", "ids": "⿺十三" },
+                { "unit": "10²", "ids": "⿺十二" },
+                { "unit": "10", "ids": "⿺十一" },
+                { "unit": "10⁻¹", "ids": "⿸十一" },
+                { "unit": "10⁻²", "ids": "⿸十二" },
+                { "unit": "10⁻³", "ids": "⿸十三" },
+                { "unit": "10⁻⁶", "ids": "⿸十六" }
               ]
             }
           ]
