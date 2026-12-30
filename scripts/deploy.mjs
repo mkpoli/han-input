@@ -566,12 +566,12 @@ if (import.meta.main) {
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   const r2Layout = `${r2Stage}-layout`
   // Scans that Glyph Atlas withdrew leave the pages here. Without its list they only show as missing, so
-  // that is a warning; a shard that cannot be rewritten stops the deploy.
+  // that is a warning; a shard that cannot be rewritten stops the deploy. Any non-empty withdrawn list
+  // re-stages the data so newly withdrawn scans are dropped and restored scans come back on the next deploy.
   /** @type {Set<string>} */
   let withdrawn = new Set()
   try { withdrawn = readWithdrawn() } catch (error) { console.error(`\nwarning: the images Glyph Atlas withdrew are not known: ${error instanceof Error ? error.message : error}`) }
-  const hasWithdrawn = withdrawn.size > 0 && existsSync(keysFile(version)) && readKeys(keysFile(version)).some(key => withdrawn.has(key))
-  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version)) || hasWithdrawn
+  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version)) || withdrawn.size > 0
   if (sync) {
     const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
     clear()
