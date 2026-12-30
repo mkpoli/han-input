@@ -1,4 +1,5 @@
 import { fold } from '../../src/fold.js'
+import { hasIdsOperator, matchesIdsText, splitNomMark } from './ids-query.js'
 
 /** @typedef {'bl' | 'ml' | 's' | 'tl' | 'nh-d'} DialectGroupId */
 /** @typedef {'ambiguous-l' | 'dual-ngwu' | 'dual-analogy' | 'jing-ngwu' | 'nh-d-shared'} DialectCharNote */
@@ -59,15 +60,25 @@ function haystack(word) {
  * @param {DialectWord[]} words
  * @param {string} text
  * @param {DialectGroupId | 'all'} [group]
+ * @param {import('./ids-query.js').IdsMatchMap} [idsMatches]
  */
-export function findNomDialects(words, text, group = 'all') {
+export function findNomDialects(words, text, group = 'all', idsMatches = new Map()) {
   const base = group === 'all' ? words : words.filter(w => w.group === group)
   const terms = text.split(/[\s,，、;；]+/u).filter(Boolean)
   if (!terms.length) return base
   return base.filter(word => {
     const raw = haystack(word)
     const folded = norm(raw)
-    return terms.some(term => (/\p{Script=Han}/u.test(term) ? raw.includes(term) : folded.includes(norm(term))))
+    return terms.some(term => {
+      if (hasIdsOperator(term)) {
+        const { base } = splitNomMark(term)
+        if (word.rows.some(row => (row.chars ?? []).some(c => Boolean(c.ids && matchesIdsText(c.ids, base))))) return true
+        const resolved = idsMatches.get(base)
+        if (!resolved) return false
+        return word.rows.some(row => (row.chars ?? []).some(c => Boolean(c.char && (resolved.described.has(c.char) || resolved.contains.has(c.char)))))
+      }
+      return /\p{Script=Han}/u.test(term) ? raw.includes(term) : folded.includes(norm(term))
+    })
   })
 }
 

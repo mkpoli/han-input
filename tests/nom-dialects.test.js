@@ -97,4 +97,11 @@ describe('dialect search filtering', () => {
     const six = mapPointsOf(data.words.find(w => w.id === 'six'))
     expect(six.map(p => p.spotId)).toEqual(['jing', 'hoabinh', 'bi', 'sonla', 'thanhhoa'])
   })
+
+  test('finds dialect words by resolved IDS matches and direct unencoded IDS (including wildcards)', () => {
+    const idsMatches = new Map([['⿰車𠦳', { described: new Set(['𨤰']), contains: new Set() }]])
+    expect(findNomDialects(data.words, '⿰車𠦳', 'all', idsMatches).length).toBeGreaterThan(0)
+    expect(findNomDialects(data.words, '⿰俞陆', 'all').length).toBeGreaterThan(0)
+    expect(findNomDialects(data.words, '⿰俞⬚', 'all').length).toBeGreaterThan(0)
+  })
 })
