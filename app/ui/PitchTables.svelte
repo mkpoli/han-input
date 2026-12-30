@@ -2,11 +2,12 @@
   // The filtered signs of the notation catalogue as one table per pitch scale: pitches down, notations across.
   import RccGlyph from './RccGlyph.svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { open, route } from '../lib/route.svelte.js'
+  import { route } from '../lib/route.svelte.js'
+  import { ui } from '../lib/ui.svelte.js'
   import { pitchTables } from '../../src/music-pitch.js'
 
-  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], drawings: Record<string, string> | null, langOf: (entry: import('../../src/music.js').MusicEntry) => string }} */
-  let { entries, drawings, langOf } = $props()
+  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], drawings: Record<string, string> | null, langOf: (entry: import('../../src/music.js').MusicEntry) => string, onSelect: (entry: import('../../src/music.js').MusicEntry) => void }} */
+  let { entries, drawings, langOf, onSelect } = $props()
 
   const view = $derived(pitchTables(entries))
 
@@ -53,24 +54,15 @@
                           {#if table.scale === 'note'}<span class="octave">{name}{octave}</span>
                           {:else}<span class="dots" aria-hidden="true">{octave < 0 ? dots(octave) : ''}</span>{/if}
                         {/snippet}
-                        {#if char}
+                        {#if char || ids}
                           <button
                             type="button"
                             class="sign"
-                            class:selected={route.c === char}
-                            title={entry.pitch}
-                            aria-label={`${char} ${entry.pitch}`}
-                            onclick={() => open(char)}
+                            class:selected={char ? route.c === char : !route.c && ui.music?.entry.id === entry.id}
+                            title={char ? entry.pitch : `${ids} ${entry.pitch}`}
+                            aria-label={char ? `${char} ${entry.pitch}` : `${ids} ${entry.pitch}`}
+                            onclick={() => onSelect(entry)}
                           >{@render face()}</button>
-                        {:else if ids}
-                          <a
-                            class="sign"
-                            href={`https://ids.mkpo.li/${encodeURIComponent(ids)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={`${ids} ${entry.pitch}`}
-                            aria-label={`${ids} ${entry.pitch}`}
-                          >{@render face()}</a>
                         {/if}
                       {/each}
                     </div>
