@@ -312,19 +312,19 @@ export function copySealCuts(cacheDir, dataDir) {
 
 /**
  * Copies the prebuilt table of variation sequences from the cache into `app/public/data/vs`, or
- * returns an error string when it is missing or was built from other descriptions or drawings than
- * the installed ones. `scripts/build_variation_sequences.py` builds it.
- * @param {string} cacheDir @param {string} dataDir @param {string[]} inputs paths of the installed descriptions and of the drawings
+ * returns an error string when it is missing or was built from other descriptions than the installed
+ * ids-input has. `scripts/build_variation_sequences.py` builds it.
+ * @param {string} cacheDir @param {string} dataDir @param {string} descriptions path of the installed descriptions
  */
-export function copyVariationSequences(cacheDir, dataDir, inputs) {
+export function copyVariationSequences(cacheDir, dataDir, descriptions) {
   const src = join(cacheDir, 'variation-sequences')
   if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
   const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
   if (!files.length) return `table of variation sequences has no blocks: ${join(src, 'f')}`
-  const stamp = join(src, 'inputs.sha256')
+  const stamp = join(src, 'descriptions.sha256')
   const built = existsSync(stamp) ? readFileSync(stamp, 'utf8').trim() : ''
-  if (built !== createHash('sha256').update(Buffer.concat(inputs.map(path => readFileSync(path)))).digest('hex'))
-    return 'table of variation sequences was built from other descriptions or drawings: run scripts/build_variation_sequences.py'
+  if (built !== createHash('sha256').update(readFileSync(descriptions)).digest('hex'))
+    return 'table of variation sequences was built from another version of ids-input: run scripts/build_variation_sequences.py'
   const dest = join(dataDir, 'vs')
   mkdirSync(join(dest, 'f'), { recursive: true })
   for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {
@@ -497,7 +497,7 @@ if (import.meta.main) {
     if (shardProblem) { console.error(`deploy stopped: ${shardProblem}`); process.exit(1) }
     const sealProblem = copySealCuts(CACHE, r2Stage)
     if (sealProblem) { console.error(`deploy stopped: ${sealProblem}`); process.exit(1) }
-    const sequencesProblem = copyVariationSequences(CACHE, r2Stage, [join(ROOT, 'node_modules/ids-input/data/variant-descriptions.tsv.gz'), join(ROOT, 'data/variation-drawings.json.gz')])
+    const sequencesProblem = copyVariationSequences(CACHE, r2Stage, join(ROOT, 'node_modules/ids-input/data/variant-descriptions.tsv.gz'))
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
