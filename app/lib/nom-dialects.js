@@ -19,7 +19,7 @@ import { fold } from '../../src/fold.js'
  *   rows: DialectRow[],
  * }} DialectWord */
 /** @typedef {{ id: DialectGroupId, formula: string }} DialectGroup */
-/** @typedef {{ viet: string, wiki: string, survey: string, examples: string }} JingInitialRow */
+/** @typedef {{ viet: string, wiki?: string, wikiKey?: string, survey?: string, surveyKey?: string, examples: string }} JingInitialRow */
 /** @typedef {{
  *   groups: DialectGroup[],
  *   jingInitials: JingInitialRow[],
@@ -67,7 +67,7 @@ export function findNomDialects(words, text, group = 'all') {
   return base.filter(word => {
     const raw = haystack(word)
     const folded = norm(raw)
-    return terms.every(term => (/\p{Script=Han}/u.test(term) ? raw.includes(term) : folded.includes(norm(term))))
+    return terms.some(term => (/\p{Script=Han}/u.test(term) ? raw.includes(term) : folded.includes(norm(term))))
   })
 }
 

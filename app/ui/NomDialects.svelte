@@ -220,8 +220,8 @@
             {#each data.jingInitials as item (item.viet)}
               <tr>
                 <th scope="row" class="ini">{item.viet}</th>
-                <td>{item.wiki}</td>
-                <td class="jing-val">{item.survey}</td>
+                <td>{item.wikiKey ? t(item.wikiKey) : item.wiki}</td>
+                <td class="jing-val">{item.surveyKey ? t(item.surveyKey) : item.survey}</td>
                 <td>{item.examples}</td>
               </tr>
             {/each}

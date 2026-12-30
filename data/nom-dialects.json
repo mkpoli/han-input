@@ -26,25 +26,25 @@
       "viet": "s-",
       "wiki": "tʰ-",
       "survey": "tʰ-",
-      "examples": "六 tʰaːu³⁵、早 tʰəːm³¹⁵、深 tʰəu⁵⁵、書 tʰat³⁵"
+      "examples": "六 tʰaːu³⁵, 早 tʰəːm³¹⁵, 深 tʰəu⁵⁵, 書 tʰat³⁵"
     },
     {
       "viet": "tr-",
-      "wiki": "t-，部分 j-",
+      "wikiKey": "nom.dialects.jingInitials.trWiki",
       "survey": "t-",
-      "examples": "蛋 tɯŋ³⁵、竹 tɛ⁵⁵、水牛 təu⁵⁵"
+      "examples": "蛋 tɯŋ³⁵, 竹 tɛ⁵⁵, 水牛 təu⁵⁵"
     },
     {
       "viet": "gi-",
       "wiki": "j-",
       "survey": "j-",
-      "examples": "鞋 jai²¹、風 jo³⁵"
+      "examples": "鞋 jai²¹, 風 jo³⁵"
     },
     {
       "viet": "r-",
       "wiki": "j-",
-      "survey": "r-（與維基說不合）",
-      "examples": "牙 raŋ⁵⁵、蛇 ran³⁵、菜 raːu⁵⁵"
+      "surveyKey": "nom.dialects.jingInitials.rSurvey",
+      "examples": "牙 raŋ⁵⁵, 蛇 ran³⁵, 菜 raːu⁵⁵"
     }
   ],
   "words": [

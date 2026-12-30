@@ -68,6 +68,7 @@ describe('dialect search filtering', () => {
     expect(findNomDialects(data.words, '𨤰').map(w => w.id)).toEqual(['reason'])
     expect(findNomDialects(data.words, '道理').map(w => w.id)).toEqual(['reason'])
     expect(findNomDialects(data.words, 'tʰaːu').map(w => w.id)).toEqual(['six'])
+    expect(findNomDialects(data.words, 'trời, sáu').map(w => w.id)).toEqual(['sky', 'six'])
     expect(findNomDialects(data.words, '', 'bl')).toHaveLength(6)
   })
 
