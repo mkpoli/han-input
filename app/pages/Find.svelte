@@ -293,8 +293,9 @@
           return
         }
         if (clues.length === 1) {
+          let streaming = true
           const applySingle = (/** @type {import('../lib/search.js').Answer} */ item) => {
-            if (!active) return
+            if (!active || !streaming) return
             const filtered = membership ? filterAnswer(item, membership, selected) : item
             const nextChars = answerChars(filtered)
             const hasAnything = nextChars.length > 0 || filtered.hits.length > 0 || filtered.pua.length > 0
@@ -308,7 +309,12 @@
               loadingMore = true
             }
           }
-          const final = await answerProgressive(clues[0], applySingle)
+          let final
+          try {
+            final = await answerProgressive(clues[0], applySingle)
+          } finally {
+            streaming = false
+          }
           if (!active) return
           const filtered = membership ? filterAnswer(final, membership, selected) : final
           within = membership

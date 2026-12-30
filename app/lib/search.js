@@ -104,7 +104,8 @@ export async function answerProgressive(clue, onUpdate) {
   const out = emptyAnswer(clue)
   /** @type {Map<string, import('./data.js').CharRow> | null} */
   let rows = null
-  const emit = () => { if (onUpdate) onUpdate(snapshotAnswer(out, rows)) }
+  let settled = false
+  const emit = () => { if (!settled && onUpdate) onUpdate(snapshotAnswer(out, rows)) }
 
   const charsPromise = loadChars().then(loaded => {
     rows = loaded
@@ -112,7 +113,11 @@ export async function answerProgressive(clue, onUpdate) {
     return loaded
   })
 
-  await Promise.all([lookUp(clue, out, emit, charsPromise), charsPromise])
+  try {
+    await Promise.all([lookUp(clue, out, emit, charsPromise), charsPromise])
+  } finally {
+    settled = true
+  }
   return snapshotAnswer(out, rows)
 }
 
