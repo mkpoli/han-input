@@ -215,7 +215,23 @@ describe('unit signs', () => {
       const cell = rows.find(row => row.id === id)?.columns[col]
       return cell ? signOf(cell.forms[0].cell) : undefined
     }
-    expect([at('cn-1934-fraction', '10⁶'), at('cn-1934-fraction', '10⁴'), at('cn-1937-lu', '10⁶'), at('cn-1950', '10⁵'), at('cn-1909', '10⁴'), at('cn-1937-lu', '10⁰'), at('cn-5th', '10⁻¹'), at('cn-1937-lu', '10⁻⁶'), at('cn-1935-zheng', '10⁻¹⁰')]).toEqual(['佻', '𮯵', '⿷匚六', '丰', '⿱乂萬', '⿱一乚', '⿰十分', '⿸厂六', '⿺毛少'])
+    expect([
+      at('cn-1934-fraction', '10³³'),
+      at('cn-1934-fraction', '10¹⁵'),
+      at('cn-1934-fraction', '10⁶'),
+      at('cn-1934-fraction', '10⁴'),
+      at('cn-1937-lu', '10⁶'),
+      at('cn-1950', '10⁵'),
+      at('cn-1909', '10⁴'),
+      at('cn-1937-lu', '10⁰'),
+      at('cn-5th', '10⁻¹'),
+      at('cn-1937-lu', '10⁻⁶'),
+      at('cn-1935-zheng', '10⁻¹⁰'),
+      at('cn-1934-fraction', '10⁻²⁴'),
+      at('cn-1934-fraction', '10⁻³⁶'),
+    ]).toEqual(['𰂟', '⿰亻𠂔', '佻', '𮯵', '⿷匚六', '丰', '⿱乂萬', '⿱一乚', '⿰十分', '⿸厂六', '⿺毛少', '⿰間分', '⿰⿱千亟分'])
+    const exponents = COMPARED.fraction.map(unit => exponentOf(unit, 'fraction'))
+    expect(exponents.every((value, index) => typeof value === 'number' && (index === 0 || value < /** @type {number} */ (exponents[index - 1])))).toBe(true)
   })
   test('imperial unit pairs expose exact multipliers in ascending or descending order', () => {
     expect([
