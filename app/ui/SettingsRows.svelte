@@ -7,7 +7,30 @@
 
   loadAccount()
   const signIn = $derived(signInHref())
+  let signingIn = $state(false)
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let signInReset
+
+  function resetSignIn() {
+    clearTimeout(signInReset)
+    signInReset = undefined
+    signingIn = false
+  }
+
+  $effect(() => () => clearTimeout(signInReset))
+
+  /** @param {MouseEvent} event */
+  function startSignIn(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    if (signingIn) { event.preventDefault(); return }
+    signingIn = true
+    clearTimeout(signInReset)
+    // Recover if the user cancels navigation with browser Stop or the request stalls out.
+    signInReset = setTimeout(resetSignIn, 15_000)
+  }
 </script>
+
+<svelte:window onpageshow={resetSignIn} />
 
 <div class="settings-rows">
   <label class="settings-row">
@@ -44,7 +67,7 @@
         <span class="person"><span class="name">{account.person.name || t('account.unnamed')}</span>
           <button type="button" class="ui-button" data-size="sm" onclick={signOut}>{t('account.signOut')}</button></span>
       {:else}
-        <a class="ui-button" data-size="sm" href={signIn}>{t('account.signIn')}</a>
+        <a class="ui-button" class:signing-in={signingIn} data-size="sm" href={signIn} aria-busy={signingIn || undefined} onclick={startSignIn}>{t('account.signIn')}{#if signingIn}…{/if}</a>
       {/if}
     </div>
   {/if}
@@ -56,6 +79,7 @@
   .settings-row:last-child{border-bottom:0}
   .settings-row > :global(.ui-select-wrap){inline-size:100%}
   .settings-row > a{justify-self:start}
+  .settings-row > a.signing-in{opacity:.65;cursor:progress}
   .person{display:flex;align-items:center;justify-content:space-between;gap:var(--ui-space-sm);min-width:0}
   .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
