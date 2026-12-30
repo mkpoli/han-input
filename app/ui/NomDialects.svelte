@@ -7,8 +7,8 @@
   import NomDialectMap from './NomDialectMap.svelte'
   import { dialectGlyphs, findNomDialects, loadNomDialects } from '../lib/nom-dialects.js'
 
-  /** @type {{ query?: string }} */
-  let { query = '' } = $props()
+  /** @type {{ query?: string, idsMatches?: import('../lib/ids-query.js').IdsMatchMap, idsLoading?: boolean }} */
+  let { query = '', idsMatches = new Map(), idsLoading = false } = $props()
 
   let data = $state.raw(/** @type {import('../lib/nom-dialects.js').NomDialectsTable | null} */ (null))
   let failed = $state(false)
@@ -22,7 +22,7 @@
   }
   load()
 
-  const filtered = $derived(data ? findNomDialects(data.words, query, activeGroup) : [])
+  const filtered = $derived(data ? findNomDialects(data.words, query, activeGroup, idsMatches) : [])
   const grouped = $derived.by(() => {
     if (!data) return []
     const byId = new Map(data.groups.map(g => [g.id, /** @type {import('../lib/nom-dialects.js').DialectWord[]} */ ([])]))
@@ -81,10 +81,10 @@
     <div class="filters" role="group" aria-label={t('nom.dialects.filter')}>
       <button type="button" class="pill" class:on={activeGroup === 'all'} aria-pressed={activeGroup === 'all'}
         onclick={() => { activeGroup = 'all' }}>
-        {t('nom.dialects.all')} <span class="count">{findNomDialects(data.words, query, 'all').length}</span>
+        {t('nom.dialects.all')} <span class="count">{findNomDialects(data.words, query, 'all', idsMatches).length}</span>
       </button>
       {#each data.groups as g (g.id)}
-        {@const n = findNomDialects(data.words, query, g.id).length}
+        {@const n = findNomDialects(data.words, query, g.id, idsMatches).length}
         <button type="button" class="pill" class:on={activeGroup === g.id} aria-pressed={activeGroup === g.id}
           onclick={() => { activeGroup = g.id }}>
           <span class="formula">{g.formula}</span> <span class="count">{n}</span>
@@ -93,7 +93,7 @@
     </div>
 
     {#if !grouped.length}
-      <p role="status" class="ui-hint">{t('find.none')}</p>
+      <p role="status" class="ui-hint">{idsLoading ? t('charset.loading') : t('find.none')}</p>
     {:else}
       {#each grouped as { group, words } (group.id)}
         <h3 class="group-head">{t(`nom.dialects.group.${group.id}`)}</h3>

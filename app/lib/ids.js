@@ -24,10 +24,10 @@ export const STRUCTURE_LIMIT = 600
  * The characters a description names exactly, and those whose descriptions hold its structure,
  * closest first. An empty slot (⬚) matches any part.
  * Characters outside the site's scripts are left out.
- * @param {string} sequence @param {{ signal?: AbortSignal }} [options]
+ * @param {string} sequence @param {{ signal?: AbortSignal, limit?: number }} [options]
  * @returns {Promise<{ described: string[], contains: string[] }>}
  */
-export async function findByDescription(sequence, { signal } = {}) {
+export async function findByDescription(sequence, { signal, limit = STRUCTURE_LIMIT } = {}) {
   const text = sequence.trim()
   // Operators and open slots alone name nothing yet.
   if (!/[^\u2FF0-\u2FFF\u31EF⬚＋？?\s]/u.test(text)) return { described: [], contains: [] }
@@ -35,10 +35,26 @@ export async function findByDescription(sequence, { signal } = {}) {
   // descriptions name it. A table that cannot be read is an error, not an empty answer.
   const [exact, found] = await Promise.all([
     adapter.encoded?.(text, { signal, exact: true }) ?? [],
-    adapter.findByIds?.(text, { limit: STRUCTURE_LIMIT, signal }) ?? null,
+    adapter.findByIds?.(text, { limit, signal }) ?? null,
   ])
   const described = [...new Set(exact)].filter(char => [...char].length === 1 && inScope(char))
   const named = new Set(described)
   const contains = [...new Set((found?.hits ?? []).map(hit => hit.char))].filter(char => !named.has(char) && inScope(char))
   return { described, contains }
+}
+
+/**
+ * Resolves each IDS search term to its exact (`described`) and structural (`contains`) character sets.
+ * Uses an unbounded structural limit by default so downstream dictionary filters do not drop rare characters.
+ * @param {string[]} terms @param {{ signal?: AbortSignal, limit?: number }} [options]
+ * @returns {Promise<import('./ids-query.js').IdsMatchMap>}
+ */
+export async function resolveIdsTerms(terms, { signal, limit = Number.MAX_SAFE_INTEGER } = {}) {
+  const unique = [...new Set(terms.filter(Boolean))]
+  if (!unique.length) return new Map()
+  const entries = await Promise.all(unique.map(async term => {
+    const { described, contains } = await findByDescription(term, { signal, limit })
+    return /** @type {const} */ ([term, { described: new Set(described), contains: new Set(contains) }])
+  }))
+  return new Map(entries)
 }

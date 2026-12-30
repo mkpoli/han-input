@@ -7,10 +7,16 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
   import NomDialects from '../ui/NomDialects.svelte'
+  import { idsQueryTerms } from '../lib/ids-query.js'
   import { findNom, loadNom, scanUrl } from '../lib/nom.js'
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
   let failed = $state(false)
+  let composing = $state(false)
+  let idsMatches = $state.raw(/** @type {import('../lib/ids-query.js').IdsMatchMap} */ (new Map()))
+  let idsLoading = $state(false)
+  let idsFailed = $state(false)
+  let idsAsked = $state(0)
   /** @type {readonly ('dated' | 'modern' | 'dialects')[]} */
   const TABS = ['dated', 'modern', 'dialects']
   const tabFromHash = () => {
@@ -49,7 +55,21 @@
   }
   load()
 
-  const list = $derived(findNom(table?.words ?? [], route.q))
+  $effect(() => {
+    const terms = idsQueryTerms(route.q)
+    void idsAsked
+    idsFailed = false
+    if (!terms.length) { idsMatches = new Map(); idsLoading = false; return }
+    const controller = new AbortController()
+    idsLoading = true
+    void import('../lib/ids.js')
+      .then(({ resolveIdsTerms }) => resolveIdsTerms(terms, { signal: controller.signal }))
+      .then(found => { if (!controller.signal.aborted) { idsMatches = found; idsLoading = false } })
+      .catch(() => { if (!controller.signal.aborted) { idsMatches = new Map(); idsLoading = false; idsFailed = true } })
+    return () => controller.abort()
+  })
+
+  const list = $derived(findNom(table?.words ?? [], route.q, idsMatches))
   $effect(() => {
     void loadGlyphs(list.flatMap(row => [
       ...Object.values(row.uses).flatMap(use => use.char ?? []),
@@ -64,10 +84,29 @@
     <p class="ui-page-intro">{t('nom.intro')}</p>
   </header>
 
-  <input class="ui-input" type="search" data-primary spellcheck="false" autocomplete="off" autocapitalize="off"
-    aria-label={t('nom.search')} placeholder={t('nom.search')} value={route.q}
-    oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
-    oncompositionend={event => setQuery(event.currentTarget.value)} />
+  <div class="controls">
+    <input class="ui-input" type="search" data-primary spellcheck="false" autocomplete="off" autocapitalize="off"
+      aria-label={t('nom.search')} placeholder={t('nom.search')} value={route.q}
+      oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
+      oncompositionend={event => setQuery(event.currentTarget.value)} />
+    <div class="box-tools">
+      <button class="ui-button" data-size="sm" type="button" aria-pressed={composing} aria-controls="ids-builder" onclick={() => composing = !composing}>{t('find.compose')}</button>
+    </div>
+    {#if composing}
+      <div id="ids-builder">
+        {#await import('../ui/IdsBuilder.svelte')}
+          <p class="ui-hint" role="status">{t('charset.loading')}</p>
+        {:then { default: IdsBuilder }}
+          <IdsBuilder query={route.q} onchange={text => setQuery(text)} />
+        {:catch}
+          <p class="ui-hint" role="alert">{t('charset.error')}</p>
+        {/await}
+      </div>
+    {/if}
+    {#if idsFailed && (tab === 'dialects' || !failed)}
+      <p role="status" class="ui-hint">{t('find.compose')}: {t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={() => { idsAsked += 1 }}>{t('charset.retry')}</button></p>
+    {/if}
+  </div>
 
   <div class="nom-tabs" role="tablist" aria-label={t('nom.jump')}>
     <button id="nom-tab-dated" type="button" role="tab" aria-selected={tab === 'dated'} aria-controls="nom-panel-dated"
@@ -83,11 +122,11 @@
 
   {#if tab === 'dialects'}
     <div id="nom-panel-dialects" role="tabpanel" aria-labelledby="nom-tab-dialects">
-      <NomDialects query={route.q} />
+      <NomDialects query={route.q} {idsMatches} {idsLoading} />
     </div>
   {:else if failed}
     <p role="status" class="ui-hint">{t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={load}>{t('charset.retry')}</button></p>
-  {:else if !table}
+  {:else if !table || (idsLoading && !list.length)}
     <p role="status" class="ui-hint">{t('charset.loading')}</p>
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
@@ -252,7 +291,10 @@
 </div>
 
 <style>
-  input[type=search]{inline-size:100%;min-inline-size:0;margin-block-end:var(--ui-space-sm)}
+  .controls{display:grid;gap:var(--ui-space-sm);margin-block-end:var(--ui-space-md)}
+  input[type=search]{inline-size:100%;min-inline-size:0}
+  .box-tools{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
+  .box-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   .nom-tabs{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs);margin-block-end:var(--ui-space-lg);border-block-end:1px solid var(--ui-color-border);padding-block-end:var(--ui-space-sm)}
   .nom-tabs button{display:inline-flex;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-soft);font:inherit;font-size:var(--ui-text-sm);cursor:pointer}
   .nom-tabs button:hover{background:var(--ui-color-surface-hover);color:var(--ui-color-ink)}

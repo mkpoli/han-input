@@ -86,6 +86,22 @@ describe('searching', () => {
     expect(words('無\u{16FF1}')).not.toContain('dài')
     expect(words('來\u{16FF0}')).not.toContain('dài')
   })
+  test('finds a word by IDS without splitting the description into single characters', () => {
+    const idsMatches = new Map([
+      ['⿰土𠃓', { described: new Set(['𡑝']), contains: new Set(['𡓋']) }],
+      ['⿰口⬚', { described: new Set(), contains: new Set(['𠸦']) }],
+      ['⿻木从', { described: new Set(['來']), contains: new Set() }],
+    ])
+    expect(findNom(data.words, '⿰土𠃓', idsMatches).map(row => row.word)).toEqual(['sân', 'đuôi'])
+    expect(findNom(data.words, '⿰口⬚', idsMatches).map(row => row.word)).toEqual(['hai', 'khản'])
+    // Wildcards also match unencoded IDS descriptions directly.
+    expect(findNom(data.words, '⿰本⬚').map(row => row.word)).toContain('bốn')
+    // Trailing Nôm reading marks distinguish U+16FF1 from U+16FF0.
+    expect(findNom(data.words, '⿻木从\u{16FF1}', idsMatches).map(row => row.word)).toContain('dài')
+    expect(findNom(data.words, '⿻木从\u{16FF0}', idsMatches).map(row => row.word)).not.toContain('dài')
+    // Without resolved characters, an IDS query matches only direct unencoded IDS forms (not single component characters like 土).
+    expect(findNom(data.words, '⿰土𠃓')).toEqual([])
+  })
 })
 
 describe('modern Nôm dictionaries', () => {
