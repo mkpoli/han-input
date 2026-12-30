@@ -47,7 +47,18 @@
       "go": [
         {
           "kana": "わじょう",
-          "parts": [{ "k": "和", "r": "わ", "s": "go" }, { "k": "尚", "r": "じょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "和",
+              "r": "わ",
+              "s": "go"
+            },
+            {
+              "k": "尚",
+              "r": "じょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "High-ranking Buddhist priest (Hossō, Shingon, Ritsu sects)",
             "ja": "法相宗・真言宗・律宗などの高僧の尊称",
@@ -60,7 +71,18 @@
       "kan": [
         {
           "kana": "かしょう",
-          "parts": [{ "k": "和", "r": "か", "s": "kan" }, { "k": "尚", "r": "しょう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "和",
+              "r": "か",
+              "s": "kan"
+            },
+            {
+              "k": "尚",
+              "r": "しょう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Buddhist master (Tendai, Kegon sects)",
             "ja": "天台宗・華厳宗などの高僧の尊称",
@@ -73,7 +95,18 @@
       "to": [
         {
           "kana": "おしょう",
-          "parts": [{ "k": "和", "r": "お", "s": "to" }, { "k": "尚", "r": "しょう", "s": "to" }],
+          "parts": [
+            {
+              "k": "和",
+              "r": "お",
+              "s": "to"
+            },
+            {
+              "k": "尚",
+              "r": "しょう",
+              "s": "to"
+            }
+          ],
           "gloss": {
             "en": "Buddhist priest, temple head (Zen, Jōdo sects; general)",
             "ja": "禅宗・浄土宗の住職、一般に僧侶の敬称",
@@ -89,7 +122,18 @@
       "go": [
         {
           "kana": "ゆいごん",
-          "parts": [{ "k": "遺", "r": "ゆい", "s": "go" }, { "k": "言", "r": "ごん", "s": "go" }],
+          "parts": [
+            {
+              "k": "遺",
+              "r": "ゆい",
+              "s": "go"
+            },
+            {
+              "k": "言",
+              "r": "ごん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Last words, dying wish, will (general)",
             "ja": "死に際して言い残すことば（一般語）",
@@ -102,7 +146,18 @@
       "kan": [
         {
           "kana": "いげん",
-          "parts": [{ "k": "遺", "r": "い", "s": "kan" }, { "k": "言", "r": "げん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "遺",
+              "r": "い",
+              "s": "kan"
+            },
+            {
+              "k": "言",
+              "r": "げん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Words left behind by predecessors, testament (literary)",
             "ja": "先人の残したことば（文語的）",
@@ -115,7 +170,18 @@
       "mixed": [
         {
           "kana": "いごん",
-          "parts": [{ "k": "遺", "r": "い", "s": "kan" }, { "k": "言", "r": "ごん", "s": "go" }],
+          "parts": [
+            {
+              "k": "遺",
+              "r": "い",
+              "s": "kan"
+            },
+            {
+              "k": "言",
+              "r": "ごん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Legal will, testament (Civil Code term)",
             "ja": "民法上の正式な遺言（法律用語）",
@@ -131,7 +197,18 @@
       "go": [
         {
           "kana": "こんにち",
-          "parts": [{ "k": "今", "r": "こん", "s": "go" }, { "k": "日", "r": "にち", "s": "go" }],
+          "parts": [
+            {
+              "k": "今",
+              "r": "こん",
+              "s": "go"
+            },
+            {
+              "k": "日",
+              "r": "にち",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Today, these days, nowadays",
             "ja": "きょう、現在・現代",
@@ -141,23 +218,21 @@
           }
         }
       ],
-      "kan": [
-        {
-          "kana": "きんじつ",
-          "parts": [{ "k": "今", "r": "きん", "s": "kan" }, { "k": "日", "r": "じつ", "s": "kan" }],
-          "gloss": {
-            "en": "Today (archaic literary / kanbun reading)",
-            "ja": "きょう（漢文訓読・古語）",
-            "zhHant": "今日（漢文訓讀・古語）",
-            "zhHans": "今日（汉文训读・古语）",
-            "ko": "오늘(한문 훈독·고어)"
-          }
-        }
-      ],
       "mixed": [
         {
           "kana": "こんじつ",
-          "parts": [{ "k": "今", "r": "こん", "s": "go" }, { "k": "日", "r": "じつ", "s": "kan" }],
+          "parts": [
+            {
+              "k": "今",
+              "r": "こん",
+              "s": "go"
+            },
+            {
+              "k": "日",
+              "r": "じつ",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "This day (classical / epistolary)",
             "ja": "この日（雅語・書簡語）",
@@ -173,7 +248,18 @@
       "kan": [
         {
           "kana": "めいちょう",
-          "parts": [{ "k": "明", "r": "めい", "s": "kan" }, { "k": "朝", "r": "ちょう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "めい",
+              "s": "kan"
+            },
+            {
+              "k": "朝",
+              "r": "ちょう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Tomorrow morning; enlightened reign",
             "ja": "あすの朝；聖明の御代",
@@ -186,7 +272,18 @@
       "mixed": [
         {
           "kana": "みょうちょう",
-          "parts": [{ "k": "明", "r": "みょう", "s": "go" }, { "k": "朝", "r": "ちょう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "みょう",
+              "s": "go"
+            },
+            {
+              "k": "朝",
+              "r": "ちょう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Tomorrow morning (standard spoken/formal)",
             "ja": "あすの朝（通常の読み）",
@@ -199,7 +296,18 @@
       "to": [
         {
           "kana": "みんちょう",
-          "parts": [{ "k": "明", "r": "みん", "s": "to" }, { "k": "朝", "r": "ちょう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "みん",
+              "s": "to"
+            },
+            {
+              "k": "朝",
+              "r": "ちょう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Ming dynasty; Minchō serif typeface",
             "ja": "中国の明王朝；明朝体",
@@ -215,7 +323,18 @@
       "kan": [
         {
           "kana": "きょうとう",
-          "parts": [{ "k": "強", "r": "きょう", "s": "kan" }, { "k": "盗", "r": "とう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "強",
+              "r": "きょう",
+              "s": "kan"
+            },
+            {
+              "k": "盗",
+              "r": "とう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Bandit, brigand (classical Chinese reading)",
             "ja": "おいはぎ・盗賊（漢文読み）",
@@ -228,7 +347,18 @@
       "mixed": [
         {
           "kana": "ごうとう",
-          "parts": [{ "k": "強", "r": "ごう", "s": "go" }, { "k": "盗", "r": "とう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "強",
+              "r": "ごう",
+              "s": "go"
+            },
+            {
+              "k": "盗",
+              "r": "とう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Robbery, robber (standard modern term)",
             "ja": "暴行・脅迫による強奪（一般・法律用語）",
@@ -241,7 +371,18 @@
       "to": [
         {
           "kana": "がんどう",
-          "parts": [{ "k": "強", "r": "がん", "s": "to" }, { "k": "盗", "r": "どう", "s": "go" }],
+          "parts": [
+            {
+              "k": "強",
+              "r": "がん",
+              "s": "to"
+            },
+            {
+              "k": "盗",
+              "r": "どう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Robber; Edo bull's-eye lantern (gandō-jōchin)",
             "ja": "強盗；強盗提灯（がんどうぢょうちん）",
@@ -257,7 +398,18 @@
       "go": [
         {
           "kana": "ぎょうじゃ",
-          "parts": [{ "k": "行", "r": "ぎょう", "s": "go" }, { "k": "者", "r": "じゃ", "s": "go" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "ぎょう",
+              "s": "go"
+            },
+            {
+              "k": "者",
+              "r": "じゃ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Ascetic practitioner, mountain hermit (Shugendō)",
             "ja": "仏道・修験道の修行者",
@@ -270,7 +422,18 @@
       "to": [
         {
           "kana": "あんじゃ",
-          "parts": [{ "k": "行", "r": "あん", "s": "to" }, { "k": "者", "r": "じゃ", "s": "go" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "あん",
+              "s": "to"
+            },
+            {
+              "k": "者",
+              "r": "じゃ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Zen monastery attendant performing temple duties",
             "ja": "禅宗寺院で雑務に従事する修行者",
@@ -286,7 +449,18 @@
       "kan": [
         {
           "kana": "こうきゅう",
-          "parts": [{ "k": "行", "r": "こう", "s": "kan" }, { "k": "宮", "r": "きゅう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "こう",
+              "s": "kan"
+            },
+            {
+              "k": "宮",
+              "r": "きゅう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Temporary imperial palace on a journey",
             "ja": "行幸先の仮御所（漢音読み）",
@@ -299,7 +473,18 @@
       "to": [
         {
           "kana": "あんぐう",
-          "parts": [{ "k": "行", "r": "あん", "s": "to" }, { "k": "宮", "r": "ぐう", "s": "kanyo" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "あん",
+              "s": "to"
+            },
+            {
+              "k": "宮",
+              "r": "ぐう",
+              "s": "kanyo"
+            }
+          ],
           "gloss": {
             "en": "Temporary imperial palace (historical Japanese usage)",
             "ja": "天皇行幸の際の仮宮（歴史的慣用）",
@@ -315,7 +500,18 @@
       "kan": [
         {
           "kana": "こうとう",
-          "parts": [{ "k": "行", "r": "こう", "s": "kan" }, { "k": "灯", "r": "とう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "こう",
+              "s": "kan"
+            },
+            {
+              "k": "灯",
+              "r": "とう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Portable lamp (literary Chinese reading)",
             "ja": "携帯用の灯火（漢音読み）",
@@ -328,7 +524,18 @@
       "to": [
         {
           "kana": "あんどん",
-          "parts": [{ "k": "行", "r": "あん", "s": "to" }, { "k": "灯", "r": "どん", "s": "to" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "あん",
+              "s": "to"
+            },
+            {
+              "k": "灯",
+              "r": "どん",
+              "s": "to"
+            }
+          ],
           "gloss": {
             "en": "Paper-framed oil lamp (traditional Japanese lantern)",
             "ja": "木枠に紙を張った伝統的な照明具",
@@ -340,59 +547,52 @@
       ]
     },
     {
-      "word": "暖簾",
-      "kan": [
-        {
-          "kana": "だんれん",
-          "parts": [{ "k": "暖", "r": "だん", "s": "kan" }, { "k": "簾", "r": "れん", "s": "kan" }],
-          "gloss": {
-            "en": "Thermal doorway curtain (classical reading)",
-            "ja": "防寒用の垂れ幕（漢音読み）",
-            "zhHant": "禦寒門簾（漢音讀法）",
-            "zhHans": "御寒门帘（汉音读法）",
-            "ko": "방한용 문발(한음)"
-          }
-        }
-      ],
-      "to": [
-        {
-          "kana": "のれん",
-          "parts": [{ "k": "暖", "r": "の", "s": "to" }, { "k": "簾", "r": "れん", "s": "to" }],
-          "gloss": {
-            "en": "Shop entrance curtain; business reputation / goodwill",
-            "ja": "店頭に掛ける布；店の信用・老舗の看板",
-            "zhHant": "店鋪布簾；商號信譽、老字號招牌",
-            "zhHans": "店铺布帘；商号信誉、老字号招牌",
-            "ko": "가게 입구의 천 발; 노포의 신용·명성"
-          }
-        }
-      ]
-    },
-    {
       "word": "看経",
-      "mixed": [
-        {
-          "kana": "かんきょう",
-          "parts": [{ "k": "看", "r": "かん", "s": "kan" }, { "k": "経", "r": "きょう", "s": "go" }],
-          "gloss": {
-            "en": "Silent or vocal reading of Buddhist sutras",
-            "ja": "経文を目で見て読むこと",
-            "zhHant": "披覽誦讀佛經",
-            "zhHans": "披览诵读佛经",
-            "ko": "불경을 눈으로 보고 읽음"
-          }
-        }
-      ],
       "to": [
         {
           "kana": "かんきん",
-          "parts": [{ "k": "看", "r": "かん", "s": "kan" }, { "k": "経", "r": "きん", "s": "to" }],
+          "parts": [
+            {
+              "k": "看",
+              "r": "かん",
+              "s": "kan"
+            },
+            {
+              "k": "経",
+              "r": "きん",
+              "s": "to"
+            }
+          ],
           "gloss": {
             "en": "Sutra chanting in Zen monasteries",
             "ja": "禅宗で声に出して読経すること",
             "zhHant": "禪宗出聲誦經",
             "zhHans": "禅宗出声诵经",
             "ko": "선종에서 소리 내어 독경함"
+          }
+        }
+      ],
+      "go": [
+        {
+          "kana": "かんきょう",
+          "parts": [
+            {
+              "k": "看",
+              "r": "かん",
+              "s": "go"
+            },
+            {
+              "k": "経",
+              "r": "きょう",
+              "s": "go"
+            }
+          ],
+          "gloss": {
+            "en": "Silent or vocal reading of Buddhist sutras",
+            "ja": "経文を目で見て読むこと",
+            "zhHant": "披覽誦讀佛經",
+            "zhHans": "披览诵读佛经",
+            "ko": "불경을 눈으로 보고 읽음"
           }
         }
       ]
@@ -402,7 +602,18 @@
       "kan": [
         {
           "kana": "ぼうし",
-          "parts": [{ "k": "帽", "r": "ぼう", "s": "kan" }, { "k": "子", "r": "し", "s": "kan" }],
+          "parts": [
+            {
+              "k": "帽",
+              "r": "ぼう",
+              "s": "kan"
+            },
+            {
+              "k": "子",
+              "r": "し",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Hat, cap (general)",
             "ja": "頭にかぶる被り物（一般語）",
@@ -415,7 +626,18 @@
       "to": [
         {
           "kana": "もうす",
-          "parts": [{ "k": "帽", "r": "もう", "s": "go" }, { "k": "子", "r": "す", "s": "to" }],
+          "parts": [
+            {
+              "k": "帽",
+              "r": "もう",
+              "s": "go"
+            },
+            {
+              "k": "子",
+              "r": "す",
+              "s": "to"
+            }
+          ],
           "gloss": {
             "en": "Hood or winter headcloth worn by Zen monks",
             "ja": "禅僧が防寒などにかぶる頭巾・被り物",
@@ -431,7 +653,18 @@
       "mixed": [
         {
           "kana": "ふうれい",
-          "parts": [{ "k": "風", "r": "ふう", "s": "go" }, { "k": "鈴", "r": "れい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "風",
+              "r": "ふう",
+              "s": "go"
+            },
+            {
+              "k": "鈴",
+              "r": "れい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Temple eaves bell rung by the wind (fūtakus)",
             "ja": "寺院の軒先に吊るす風鐸・鈴（古称）",
@@ -444,7 +677,18 @@
       "to": [
         {
           "kana": "ふうりん",
-          "parts": [{ "k": "風", "r": "ふう", "s": "go" }, { "k": "鈴", "r": "りん", "s": "to" }],
+          "parts": [
+            {
+              "k": "風",
+              "r": "ふう",
+              "s": "go"
+            },
+            {
+              "k": "鈴",
+              "r": "りん",
+              "s": "to"
+            }
+          ],
           "gloss": {
             "en": "Summer wind chime (standard)",
             "ja": "夏に軒先に吊るす風鈴（一般語）",
@@ -460,7 +704,18 @@
       "go": [
         {
           "kana": "にんげん",
-          "parts": [{ "k": "人", "r": "にん", "s": "go" }, { "k": "間", "r": "げん", "s": "go" }],
+          "parts": [
+            {
+              "k": "人",
+              "r": "にん",
+              "s": "go"
+            },
+            {
+              "k": "間",
+              "r": "げん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Human being; originally the human realm in Buddhism",
             "ja": "ひと、人類（原義は仏教の人の世）",
@@ -473,7 +728,18 @@
       "kan": [
         {
           "kana": "じんかん",
-          "parts": [{ "k": "人", "r": "じん", "s": "kan" }, { "k": "間", "r": "かん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "人",
+              "r": "じん",
+              "s": "kan"
+            },
+            {
+              "k": "間",
+              "r": "かん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "The human world, secular society (literary)",
             "ja": "人の世、世間（漢語・文語）",
@@ -489,7 +755,18 @@
       "go": [
         {
           "kana": "きょうだい",
-          "parts": [{ "k": "兄", "r": "きょう", "s": "go" }, { "k": "弟", "r": "だい", "s": "go" }],
+          "parts": [
+            {
+              "k": "兄",
+              "r": "きょう",
+              "s": "go"
+            },
+            {
+              "k": "弟",
+              "r": "だい",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Brothers, siblings (general)",
             "ja": "あにとおとうと、きょうだい（一般語）",
@@ -502,7 +779,18 @@
       "kan": [
         {
           "kana": "けいてい",
-          "parts": [{ "k": "兄", "r": "けい", "s": "kan" }, { "k": "弟", "r": "てい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "兄",
+              "r": "けい",
+              "s": "kan"
+            },
+            {
+              "k": "弟",
+              "r": "てい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Elder and younger brother (literary / formal)",
             "ja": "兄と弟（文語・漢籍）",
@@ -518,7 +806,18 @@
       "go": [
         {
           "kana": "なんにょ",
-          "parts": [{ "k": "男", "r": "なん", "s": "go" }, { "k": "女", "r": "にょ", "s": "go" }],
+          "parts": [
+            {
+              "k": "男",
+              "r": "なん",
+              "s": "go"
+            },
+            {
+              "k": "女",
+              "r": "にょ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Men and women (in idioms like 老若男女)",
             "ja": "おとことおんな（老若男女・善男善女など）",
@@ -531,7 +830,18 @@
       "kan": [
         {
           "kana": "だんじょ",
-          "parts": [{ "k": "男", "r": "だん", "s": "kan" }, { "k": "女", "r": "じょ", "s": "kan" }],
+          "parts": [
+            {
+              "k": "男",
+              "r": "だん",
+              "s": "kan"
+            },
+            {
+              "k": "女",
+              "r": "じょ",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Men and women, both sexes (general)",
             "ja": "男性と女性（一般語）",
@@ -547,7 +857,18 @@
       "go": [
         {
           "kana": "おんじょう",
-          "parts": [{ "k": "音", "r": "おん", "s": "go" }, { "k": "声", "r": "じょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "音",
+              "r": "おん",
+              "s": "go"
+            },
+            {
+              "k": "声",
+              "r": "じょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Voice, chanting voice (Buddhist / classical)",
             "ja": "声・読経の声（仏教語・古語）",
@@ -560,7 +881,18 @@
       "mixed": [
         {
           "kana": "おんせい",
-          "parts": [{ "k": "音", "r": "おん", "s": "go" }, { "k": "声", "r": "せい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "音",
+              "r": "おん",
+              "s": "go"
+            },
+            {
+              "k": "声",
+              "r": "せい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Speech sound, audio (standard modern term)",
             "ja": "人間の発する音、オーディオ（一般・言語学）",
@@ -576,7 +908,18 @@
       "go": [
         {
           "kana": "こんりゅう",
-          "parts": [{ "k": "建", "r": "こん", "s": "go" }, { "k": "立", "r": "りゅう", "s": "go" }],
+          "parts": [
+            {
+              "k": "建",
+              "r": "こん",
+              "s": "go"
+            },
+            {
+              "k": "立",
+              "r": "りゅう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Erection of a Buddhist temple, pagoda, or hall",
             "ja": "寺院・仏堂・塔などを建てること",
@@ -589,7 +932,18 @@
       "kan": [
         {
           "kana": "けんりつ",
-          "parts": [{ "k": "建", "r": "けん", "s": "kan" }, { "k": "立", "r": "りつ", "s": "kanyo" }],
+          "parts": [
+            {
+              "k": "建",
+              "r": "けん",
+              "s": "kan"
+            },
+            {
+              "k": "立",
+              "r": "りつ",
+              "s": "kanyo"
+            }
+          ],
           "gloss": {
             "en": "Founding, establishing (a state, system, or building)",
             "ja": "国家・制度・建物などを築き立てること",
@@ -605,7 +959,18 @@
       "go": [
         {
           "kana": "じょうじゅ",
-          "parts": [{ "k": "成", "r": "じょう", "s": "go" }, { "k": "就", "r": "じゅ", "s": "go" }],
+          "parts": [
+            {
+              "k": "成",
+              "r": "じょう",
+              "s": "go"
+            },
+            {
+              "k": "就",
+              "r": "じゅ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Fulfillment of a wish or prayer (Buddhist / general)",
             "ja": "願いや計画がかなうこと（心願成就など）",
@@ -618,7 +983,18 @@
       "kan": [
         {
           "kana": "せいしゅう",
-          "parts": [{ "k": "成", "r": "せい", "s": "kan" }, { "k": "就", "r": "しゅう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "成",
+              "r": "せい",
+              "s": "kan"
+            },
+            {
+              "k": "就",
+              "r": "しゅう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Accomplishment, completion (classical Chinese reading)",
             "ja": "物事をなしとげること（漢文読み）",
@@ -634,7 +1010,18 @@
       "go": [
         {
           "kana": "りやく",
-          "parts": [{ "k": "利", "r": "り", "s": "go" }, { "k": "益", "r": "やく", "s": "go" }],
+          "parts": [
+            {
+              "k": "利",
+              "r": "り",
+              "s": "go"
+            },
+            {
+              "k": "益",
+              "r": "やく",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Divine favor, spiritual grace (ご利益)",
             "ja": "神仏の与える恵み（ご利益）",
@@ -647,7 +1034,18 @@
       "kan": [
         {
           "kana": "りえき",
-          "parts": [{ "k": "利", "r": "り", "s": "kan" }, { "k": "益", "r": "えき", "s": "kan" }],
+          "parts": [
+            {
+              "k": "利",
+              "r": "り",
+              "s": "kan"
+            },
+            {
+              "k": "益",
+              "r": "えき",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Profit, benefit, advantage",
             "ja": "もうけ、ためになること（経済・一般）",
@@ -663,7 +1061,18 @@
       "go": [
         {
           "kana": "くふう",
-          "parts": [{ "k": "工", "r": "く", "s": "go" }, { "k": "夫", "r": "ふう", "s": "kanyo" }],
+          "parts": [
+            {
+              "k": "工",
+              "r": "く",
+              "s": "go"
+            },
+            {
+              "k": "夫",
+              "r": "ふう",
+              "s": "kanyo"
+            }
+          ],
           "gloss": {
             "en": "Devising, ingenuity; originally Zen mental discipline",
             "ja": "よい方法を考え出すこと（原義は禅の修行）",
@@ -676,7 +1085,18 @@
       "kan": [
         {
           "kana": "こうふ",
-          "parts": [{ "k": "工", "r": "こう", "s": "kan" }, { "k": "夫", "r": "ふ", "s": "kan" }],
+          "parts": [
+            {
+              "k": "工",
+              "r": "こう",
+              "s": "kan"
+            },
+            {
+              "k": "夫",
+              "r": "ふ",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Laborer, construction or railway worker",
             "ja": "土木・工事などに従事する作業員",
@@ -692,7 +1112,18 @@
       "go": [
         {
           "kana": "じねん",
-          "parts": [{ "k": "自", "r": "じ", "s": "go" }, { "k": "然", "r": "ねん", "s": "go" }],
+          "parts": [
+            {
+              "k": "自",
+              "r": "じ",
+              "s": "go"
+            },
+            {
+              "k": "然",
+              "r": "ねん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Spontaneous, of itself (Buddhist / archaic: 自然法爾)",
             "ja": "おのずからそうなること（仏教語・古語）",
@@ -705,7 +1136,18 @@
       "kan": [
         {
           "kana": "しぜん",
-          "parts": [{ "k": "自", "r": "し", "s": "kan" }, { "k": "然", "r": "ぜん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "自",
+              "r": "し",
+              "s": "kan"
+            },
+            {
+              "k": "然",
+              "r": "ぜん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Nature, the natural world; natural",
             "ja": "山川草木などの自然界；ありのまま",
@@ -721,7 +1163,18 @@
       "go": [
         {
           "kana": "きょうもん",
-          "parts": [{ "k": "経", "r": "きょう", "s": "go" }, { "k": "文", "r": "もん", "s": "go" }],
+          "parts": [
+            {
+              "k": "経",
+              "r": "きょう",
+              "s": "go"
+            },
+            {
+              "k": "文",
+              "r": "もん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Text of a Buddhist sutra",
             "ja": "仏教の経典の文章",
@@ -734,7 +1187,18 @@
       "kan": [
         {
           "kana": "けいぶん",
-          "parts": [{ "k": "経", "r": "けい", "s": "kan" }, { "k": "文", "r": "ぶん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "経",
+              "r": "けい",
+              "s": "kan"
+            },
+            {
+              "k": "文",
+              "r": "ぶん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Text of Confucian classics",
             "ja": "儒教の経書の文章",
@@ -750,7 +1214,18 @@
       "go": [
         {
           "kana": "もんじょ",
-          "parts": [{ "k": "文", "r": "もん", "s": "go" }, { "k": "書", "r": "じょ", "s": "go" }],
+          "parts": [
+            {
+              "k": "文",
+              "r": "もん",
+              "s": "go"
+            },
+            {
+              "k": "書",
+              "r": "じょ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Historical / archival document (古文書)",
             "ja": "歴史資料としての書き付け（古文書など）",
@@ -763,7 +1238,18 @@
       "kan": [
         {
           "kana": "ぶんしょ",
-          "parts": [{ "k": "文", "r": "ぶん", "s": "kan" }, { "k": "書", "r": "しょ", "s": "kan" }],
+          "parts": [
+            {
+              "k": "文",
+              "r": "ぶん",
+              "s": "kan"
+            },
+            {
+              "k": "書",
+              "r": "しょ",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Document, written record (general / administrative)",
             "ja": "公私の書類・記録（一般語）",
@@ -779,7 +1265,18 @@
       "go": [
         {
           "kana": "ごんぎょう",
-          "parts": [{ "k": "言", "r": "ごん", "s": "go" }, { "k": "行", "r": "ぎょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "言",
+              "r": "ごん",
+              "s": "go"
+            },
+            {
+              "k": "行",
+              "r": "ぎょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Speech and deeds (archaic / Buddhist)",
             "ja": "ことばとおこない（古語）",
@@ -792,7 +1289,18 @@
       "kan": [
         {
           "kana": "げんこう",
-          "parts": [{ "k": "言", "r": "げん", "s": "kan" }, { "k": "行", "r": "こう", "s": "kan" }],
+          "parts": [
+            {
+              "k": "言",
+              "r": "げん",
+              "s": "kan"
+            },
+            {
+              "k": "行",
+              "r": "こう",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Words and actions (言行一致)",
             "ja": "ことばと行動（言行一致など）",
@@ -808,7 +1316,18 @@
       "go": [
         {
           "kana": "ぎょうにん",
-          "parts": [{ "k": "行", "r": "ぎょう", "s": "go" }, { "k": "人", "r": "にん", "s": "go" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "ぎょう",
+              "s": "go"
+            },
+            {
+              "k": "人",
+              "r": "にん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Buddhist ascetic, mendicant practitioner",
             "ja": "仏道修行をする人、修験者",
@@ -821,7 +1340,18 @@
       "kan": [
         {
           "kana": "こうじん",
-          "parts": [{ "k": "行", "r": "こう", "s": "kan" }, { "k": "人", "r": "じん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "行",
+              "r": "こう",
+              "s": "kan"
+            },
+            {
+              "k": "人",
+              "r": "じん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Passerby, traveler on the road",
             "ja": "道を行く人、旅人",
@@ -837,7 +1367,18 @@
       "go": [
         {
           "kana": "みょうにち",
-          "parts": [{ "k": "明", "r": "みょう", "s": "go" }, { "k": "日", "r": "にち", "s": "go" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "みょう",
+              "s": "go"
+            },
+            {
+              "k": "日",
+              "r": "にち",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Tomorrow (formal)",
             "ja": "あす、あした（丁寧・改まった表現）",
@@ -850,7 +1391,18 @@
       "kan": [
         {
           "kana": "めいじつ",
-          "parts": [{ "k": "明", "r": "めい", "s": "kan" }, { "k": "日", "r": "じつ", "s": "kan" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "めい",
+              "s": "kan"
+            },
+            {
+              "k": "日",
+              "r": "じつ",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "The next day, tomorrow (literary / kanbun)",
             "ja": "あくる日（漢文・文語）",
@@ -866,7 +1418,18 @@
       "go": [
         {
           "kana": "みょうじょう",
-          "parts": [{ "k": "明", "r": "みょう", "s": "go" }, { "k": "星", "r": "じょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "みょう",
+              "s": "go"
+            },
+            {
+              "k": "星",
+              "r": "じょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Venus (morning/evening star), luminary",
             "ja": "金星（明けの明星・宵の明星）",
@@ -879,7 +1442,18 @@
       "kan": [
         {
           "kana": "めいせい",
-          "parts": [{ "k": "明", "r": "めい", "s": "kan" }, { "k": "星", "r": "せい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "明",
+              "r": "めい",
+              "s": "kan"
+            },
+            {
+              "k": "星",
+              "r": "せい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Bright star; famous figure",
             "ja": "明るく輝く星；著名人",
@@ -895,7 +1469,18 @@
       "go": [
         {
           "kana": "みょうもく",
-          "parts": [{ "k": "名", "r": "みょう", "s": "go" }, { "k": "目", "r": "もく", "s": "go" }],
+          "parts": [
+            {
+              "k": "名",
+              "r": "みょう",
+              "s": "go"
+            },
+            {
+              "k": "目",
+              "r": "もく",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Classical term, title; Buddhist/court terminology",
             "ja": "名称・有職故実や仏教の語彙（古語）",
@@ -908,7 +1493,18 @@
       "mixed": [
         {
           "kana": "めいもく",
-          "parts": [{ "k": "名", "r": "めい", "s": "kan" }, { "k": "目", "r": "もく", "s": "go" }],
+          "parts": [
+            {
+              "k": "名",
+              "r": "めい",
+              "s": "kan"
+            },
+            {
+              "k": "目",
+              "r": "もく",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Pretext, nominal label (standard modern term)",
             "ja": "表向きの理由・名義（一般語）",
@@ -924,7 +1520,18 @@
       "go": [
         {
           "kana": "みょうじ",
-          "parts": [{ "k": "名", "r": "みょう", "s": "go" }, { "k": "字", "r": "じ", "s": "go" }],
+          "parts": [
+            {
+              "k": "名",
+              "r": "みょう",
+              "s": "go"
+            },
+            {
+              "k": "字",
+              "r": "じ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Family name, surname",
             "ja": "家名、姓（苗字）",
@@ -937,7 +1544,18 @@
       "mixed": [
         {
           "kana": "めいじ",
-          "parts": [{ "k": "名", "r": "めい", "s": "kan" }, { "k": "字", "r": "じ", "s": "go" }],
+          "parts": [
+            {
+              "k": "名",
+              "r": "めい",
+              "s": "kan"
+            },
+            {
+              "k": "字",
+              "r": "じ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Personal name and courtesy name (名と字)",
             "ja": "名（いみな）と字（あざな）",
@@ -953,7 +1571,18 @@
       "go": [
         {
           "kana": "だいみょう",
-          "parts": [{ "k": "大", "r": "だい", "s": "go" }, { "k": "名", "r": "みょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "だい",
+              "s": "go"
+            },
+            {
+              "k": "名",
+              "r": "みょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Feudal lord (daimyō)",
             "ja": "中世・近世の有力な領主",
@@ -966,7 +1595,18 @@
       "kan": [
         {
           "kana": "たいめい",
-          "parts": [{ "k": "大", "r": "たい", "s": "kan" }, { "k": "名", "r": "めい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "たい",
+              "s": "kan"
+            },
+            {
+              "k": "名",
+              "r": "めい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Great reputation, illustrious name",
             "ja": "すぐれた名声、高い評判",
@@ -982,7 +1622,18 @@
       "go": [
         {
           "kana": "だいにん",
-          "parts": [{ "k": "大", "r": "だい", "s": "go" }, { "k": "人", "r": "にん", "s": "go" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "だい",
+              "s": "go"
+            },
+            {
+              "k": "人",
+              "r": "にん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Adult (in legal/statistical terms vs 小人)",
             "ja": "おとな（小人に対する語）",
@@ -995,7 +1646,18 @@
       "kan": [
         {
           "kana": "たいじん",
-          "parts": [{ "k": "大", "r": "たい", "s": "kan" }, { "k": "人", "r": "じん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "たい",
+              "s": "kan"
+            },
+            {
+              "k": "人",
+              "r": "じん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Magnanimous person, person of high virtue",
             "ja": "徳が高く度量の大きい人",
@@ -1011,7 +1673,18 @@
       "go": [
         {
           "kana": "だいじ",
-          "parts": [{ "k": "大", "r": "だい", "s": "go" }, { "k": "事", "r": "じ", "s": "go" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "だい",
+              "s": "go"
+            },
+            {
+              "k": "事",
+              "r": "じ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Important, precious; serious matter",
             "ja": "大切なこと、重大な出来事",
@@ -1024,7 +1697,18 @@
       "mixed": [
         {
           "kana": "たいじ",
-          "parts": [{ "k": "大", "r": "たい", "s": "kan" }, { "k": "事", "r": "じ", "s": "go" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "たい",
+              "s": "kan"
+            },
+            {
+              "k": "事",
+              "r": "じ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Great enterprise, momentous event",
             "ja": "大きな事業・一大事",
@@ -1040,7 +1724,18 @@
       "kan": [
         {
           "kana": "たいか",
-          "parts": [{ "k": "大", "r": "たい", "s": "kan" }, { "k": "家", "r": "か", "s": "kan" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "たい",
+              "s": "kan"
+            },
+            {
+              "k": "家",
+              "r": "か",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Great master, authority in an art or field",
             "ja": "学問・芸術などのすぐれた権威",
@@ -1053,7 +1748,18 @@
       "mixed": [
         {
           "kana": "たいけ",
-          "parts": [{ "k": "大", "r": "たい", "s": "kan" }, { "k": "家", "r": "け", "s": "go" }],
+          "parts": [
+            {
+              "k": "大",
+              "r": "たい",
+              "s": "kan"
+            },
+            {
+              "k": "家",
+              "r": "け",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Wealthy, distinguished family",
             "ja": "家柄・財力のある名家",
@@ -1069,7 +1775,18 @@
       "go": [
         {
           "kana": "しょうたい",
-          "parts": [{ "k": "正", "r": "しょう", "s": "go" }, { "k": "体", "r": "たい", "s": "go" }],
+          "parts": [
+            {
+              "k": "正",
+              "r": "しょう",
+              "s": "go"
+            },
+            {
+              "k": "体",
+              "r": "たい",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "True identity, true form; consciousness",
             "ja": "本来の姿・素性；正気",
@@ -1082,7 +1799,18 @@
       "mixed": [
         {
           "kana": "せいたい",
-          "parts": [{ "k": "正", "r": "せい", "s": "kan" }, { "k": "体", "r": "たい", "s": "go" }],
+          "parts": [
+            {
+              "k": "正",
+              "r": "せい",
+              "s": "kan"
+            },
+            {
+              "k": "体",
+              "r": "たい",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Standard form (script / typography: 正体字)",
             "ja": "標準の字体・正しい形式",
@@ -1098,7 +1826,18 @@
       "go": [
         {
           "kana": "しょうじき",
-          "parts": [{ "k": "正", "r": "しょう", "s": "go" }, { "k": "直", "r": "じき", "s": "go" }],
+          "parts": [
+            {
+              "k": "正",
+              "r": "しょう",
+              "s": "go"
+            },
+            {
+              "k": "直",
+              "r": "じき",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Honest, frank, straightforward",
             "ja": "うそ偽りのないこと、率直",
@@ -1111,7 +1850,18 @@
       "kan": [
         {
           "kana": "せいちょく",
-          "parts": [{ "k": "正", "r": "せい", "s": "kan" }, { "k": "直", "r": "ちょく", "s": "kan" }],
+          "parts": [
+            {
+              "k": "正",
+              "r": "せい",
+              "s": "kan"
+            },
+            {
+              "k": "直",
+              "r": "ちょく",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Upright, righteous (literary)",
             "ja": "正しくまっすぐなこと（文語）",
@@ -1127,7 +1877,18 @@
       "go": [
         {
           "kana": "しょうじょう",
-          "parts": [{ "k": "清", "r": "しょう", "s": "go" }, { "k": "浄", "r": "じょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "清",
+              "r": "しょう",
+              "s": "go"
+            },
+            {
+              "k": "浄",
+              "r": "じょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Ritual / spiritual purity (六根清浄)",
             "ja": "煩悩やけがれのないこと（仏教語）",
@@ -1140,7 +1901,18 @@
       "mixed": [
         {
           "kana": "せいじょう",
-          "parts": [{ "k": "清", "r": "せい", "s": "kan" }, { "k": "浄", "r": "じょう", "s": "go" }],
+          "parts": [
+            {
+              "k": "清",
+              "r": "せい",
+              "s": "kan"
+            },
+            {
+              "k": "浄",
+              "r": "じょう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Clean, pure (空気清浄機, hygiene)",
             "ja": "きれいで澄んでいること（一般語）",
@@ -1156,7 +1928,18 @@
       "go": [
         {
           "kana": "こんじき",
-          "parts": [{ "k": "金", "r": "こん", "s": "go" }, { "k": "色", "r": "じき", "s": "go" }],
+          "parts": [
+            {
+              "k": "金",
+              "r": "こん",
+              "s": "go"
+            },
+            {
+              "k": "色",
+              "r": "じき",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Radiant gold (Buddhist statues, 金色夜叉)",
             "ja": "黄金の輝き（仏像や雅語）",
@@ -1169,7 +1952,18 @@
       "kan": [
         {
           "kana": "きんしょく",
-          "parts": [{ "k": "金", "r": "きん", "s": "kan" }, { "k": "色", "r": "しょく", "s": "kan" }],
+          "parts": [
+            {
+              "k": "金",
+              "r": "きん",
+              "s": "kan"
+            },
+            {
+              "k": "色",
+              "r": "しょく",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Gold color (general)",
             "ja": "こがねいろ（一般語）",
@@ -1185,7 +1979,18 @@
       "go": [
         {
           "kana": "おうごん",
-          "parts": [{ "k": "黄", "r": "おう", "s": "go" }, { "k": "金", "r": "ごん", "s": "go" }],
+          "parts": [
+            {
+              "k": "黄",
+              "r": "おう",
+              "s": "go"
+            },
+            {
+              "k": "金",
+              "r": "ごん",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Gold, golden (黄金時代, standard)",
             "ja": "こがね、金（黄金時代など一般語）",
@@ -1198,7 +2003,18 @@
       "kan": [
         {
           "kana": "こうきん",
-          "parts": [{ "k": "黄", "r": "こう", "s": "kan" }, { "k": "金", "r": "きん", "s": "kan" }],
+          "parts": [
+            {
+              "k": "黄",
+              "r": "こう",
+              "s": "kan"
+            },
+            {
+              "k": "金",
+              "r": "きん",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Gold metal (literary / classical Chinese)",
             "ja": "こがね（漢文・文語）",
@@ -1214,7 +2030,18 @@
       "go": [
         {
           "kana": "びゃくえ",
-          "parts": [{ "k": "白", "r": "びゃく", "s": "go" }, { "k": "衣", "r": "え", "s": "go" }],
+          "parts": [
+            {
+              "k": "白",
+              "r": "びゃく",
+              "s": "go"
+            },
+            {
+              "k": "衣",
+              "r": "え",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "White garment worn by pilgrims, priests, or the deceased",
             "ja": "巡礼者・神職・死者の着る白い衣",
@@ -1227,7 +2054,18 @@
       "kan": [
         {
           "kana": "はくい",
-          "parts": [{ "k": "白", "r": "はく", "s": "kan" }, { "k": "衣", "r": "い", "s": "kan" }],
+          "parts": [
+            {
+              "k": "白",
+              "r": "はく",
+              "s": "kan"
+            },
+            {
+              "k": "衣",
+              "r": "い",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "White lab coat, doctor's or nurse's coat",
             "ja": "医師・研究者・調理師などの白い上着",
@@ -1240,29 +2078,51 @@
     },
     {
       "word": "黒白",
-      "mixed": [
-        {
-          "kana": "こくびゃく",
-          "parts": [{ "k": "黒", "r": "こく", "s": "kan" }, { "k": "白", "r": "びゃく", "s": "go" }],
-          "gloss": {
-            "en": "Right and wrong, good and evil (黒白を争う)",
-            "ja": "善悪・正邪の別（黒白をつける）",
-            "zhHant": "是非善惡（如爭辯黑白）",
-            "zhHans": "是非善恶（如争辩黑白）",
-            "ko": "시비선악(흑백을 가리다)"
-          }
-        }
-      ],
       "kan": [
         {
           "kana": "こくはく",
-          "parts": [{ "k": "黒", "r": "こく", "s": "kan" }, { "k": "白", "r": "はく", "s": "kan" }],
+          "parts": [
+            {
+              "k": "黒",
+              "r": "こく",
+              "s": "kan"
+            },
+            {
+              "k": "白",
+              "r": "はく",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Black and white (monochrome / literal colors)",
             "ja": "黒色と白色（色彩）",
             "zhHant": "黑色與白色（色彩）",
             "zhHans": "黑色与白色（色彩）",
             "ko": "검은색과 흰색(색채)"
+          }
+        }
+      ],
+      "go": [
+        {
+          "kana": "こくびゃく",
+          "parts": [
+            {
+              "k": "黒",
+              "r": "こく",
+              "s": "go"
+            },
+            {
+              "k": "白",
+              "r": "びゃく",
+              "s": "go"
+            }
+          ],
+          "gloss": {
+            "en": "Right and wrong, good and evil (黒白を争う)",
+            "ja": "善悪・正邪の別（黒白をつける）",
+            "zhHant": "是非善惡（如爭辯黑白）",
+            "zhHans": "是非善恶（如争辩黑白）",
+            "ko": "시비선악(흑백을 가리다)"
           }
         }
       ]
@@ -1272,7 +2132,18 @@
       "go": [
         {
           "kana": "ずつう",
-          "parts": [{ "k": "頭", "r": "ず", "s": "go" }, { "k": "痛", "r": "つう", "s": "go" }],
+          "parts": [
+            {
+              "k": "頭",
+              "r": "ず",
+              "s": "go"
+            },
+            {
+              "k": "痛",
+              "r": "つう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Headache (standard)",
             "ja": "あたまの痛み（一般語）",
@@ -1285,7 +2156,18 @@
       "mixed": [
         {
           "kana": "とうつう",
-          "parts": [{ "k": "頭", "r": "とう", "s": "kan" }, { "k": "痛", "r": "つう", "s": "go" }],
+          "parts": [
+            {
+              "k": "頭",
+              "r": "とう",
+              "s": "kan"
+            },
+            {
+              "k": "痛",
+              "r": "つう",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Cephalalgia, headache (medical / formal)",
             "ja": "頭痛（医学・文語的）",
@@ -1301,7 +2183,18 @@
       "go": [
         {
           "kana": "うむ",
-          "parts": [{ "k": "有", "r": "う", "s": "go" }, { "k": "無", "r": "む", "s": "go" }],
+          "parts": [
+            {
+              "k": "有",
+              "r": "う",
+              "s": "go"
+            },
+            {
+              "k": "無",
+              "r": "む",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Presence or absence; yes or no (有無を言わさず)",
             "ja": "あるかないか（一般語）",
@@ -1314,7 +2207,18 @@
       "mixed": [
         {
           "kana": "ゆうむ",
-          "parts": [{ "k": "有", "r": "ゆう", "s": "kan" }, { "k": "無", "r": "む", "s": "go" }],
+          "parts": [
+            {
+              "k": "有",
+              "r": "ゆう",
+              "s": "kan"
+            },
+            {
+              "k": "無",
+              "r": "む",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Existence and non-existence (有無相通ず)",
             "ja": "あるものとないもの（有無相通ず）",
@@ -1327,29 +2231,51 @@
     },
     {
       "word": "変化",
-      "mixed": [
-        {
-          "kana": "へんげ",
-          "parts": [{ "k": "変", "r": "へん", "s": "kan" }, { "k": "化", "r": "げ", "s": "go" }],
-          "gloss": {
-            "en": "Apparition, shapeshifting spirit (Buddhist / folklore)",
-            "ja": "神仏の化身、妖怪・化け物",
-            "zhHant": "神佛化身、妖怪變化",
-            "zhHans": "神佛化身、妖怪变化",
-            "ko": "신불의 화신, 요괴·둔갑"
-          }
-        }
-      ],
       "kan": [
         {
           "kana": "へんか",
-          "parts": [{ "k": "変", "r": "へん", "s": "kan" }, { "k": "化", "r": "か", "s": "kan" }],
+          "parts": [
+            {
+              "k": "変",
+              "r": "へん",
+              "s": "kan"
+            },
+            {
+              "k": "化",
+              "r": "か",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Change, alteration, transformation",
             "ja": "状態や性質が変わること（一般語）",
             "zhHant": "變化、改變（一般用語）",
             "zhHans": "变化、改变（一般用语）",
             "ko": "변화(일반어)"
+          }
+        }
+      ],
+      "go": [
+        {
+          "kana": "へんげ",
+          "parts": [
+            {
+              "k": "変",
+              "r": "へん",
+              "s": "go"
+            },
+            {
+              "k": "化",
+              "r": "げ",
+              "s": "go"
+            }
+          ],
+          "gloss": {
+            "en": "Apparition, shapeshifting spirit (Buddhist / folklore)",
+            "ja": "神仏の化身、妖怪・化け物",
+            "zhHant": "神佛化身、妖怪變化",
+            "zhHans": "神佛化身、妖怪变化",
+            "ko": "신불의 화신, 요괴·둔갑"
           }
         }
       ]
@@ -1359,7 +2285,18 @@
       "go": [
         {
           "kana": "ないげ",
-          "parts": [{ "k": "内", "r": "ない", "s": "go" }, { "k": "外", "r": "げ", "s": "go" }],
+          "parts": [
+            {
+              "k": "内",
+              "r": "ない",
+              "s": "go"
+            },
+            {
+              "k": "外",
+              "r": "げ",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Inside and outside; Buddhist vs non-Buddhist texts",
             "ja": "うちとそと；仏典（内典）と外典",
@@ -1372,7 +2309,18 @@
       "mixed": [
         {
           "kana": "ないがい",
-          "parts": [{ "k": "内", "r": "ない", "s": "go" }, { "k": "外", "r": "がい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "内",
+              "r": "ない",
+              "s": "go"
+            },
+            {
+              "k": "外",
+              "r": "がい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Domestic and foreign; approximately (一般語)",
             "ja": "国内と国外；およそ前後（一般語）",
@@ -1388,7 +2336,18 @@
       "go": [
         {
           "kana": "きょうない",
-          "parts": [{ "k": "境", "r": "きょう", "s": "go" }, { "k": "内", "r": "ない", "s": "go" }],
+          "parts": [
+            {
+              "k": "境",
+              "r": "きょう",
+              "s": "go"
+            },
+            {
+              "k": "内",
+              "r": "ない",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "Within a territory or boundary (literary)",
             "ja": "領地・境界のうち（古語・文語）",
@@ -1401,7 +2360,18 @@
       "kan": [
         {
           "kana": "けいだい",
-          "parts": [{ "k": "境", "r": "けい", "s": "kan" }, { "k": "内", "r": "だい", "s": "kan" }],
+          "parts": [
+            {
+              "k": "境",
+              "r": "けい",
+              "s": "kan"
+            },
+            {
+              "k": "内",
+              "r": "だい",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Shrine or temple precincts / grounds",
             "ja": "神社・寺院の敷地内（一般語）",
@@ -1417,7 +2387,18 @@
       "go": [
         {
           "kana": "いちご",
-          "parts": [{ "k": "一", "r": "いち", "s": "go" }, { "k": "期", "r": "ご", "s": "go" }],
+          "parts": [
+            {
+              "k": "一",
+              "r": "いち",
+              "s": "go"
+            },
+            {
+              "k": "期",
+              "r": "ご",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "One's whole lifetime (一期一会)",
             "ja": "生まれてから死ぬまでの一生（一期一会）",
@@ -1430,7 +2411,18 @@
       "kan": [
         {
           "kana": "いっき",
-          "parts": [{ "k": "一", "r": "いっ", "s": "kan" }, { "k": "期", "r": "き", "s": "kan" }],
+          "parts": [
+            {
+              "k": "一",
+              "r": "いっ",
+              "s": "kan"
+            },
+            {
+              "k": "期",
+              "r": "き",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "One term, first period / phase",
             "ja": "ひと区切りの期間、第1期",
@@ -1446,7 +2438,18 @@
       "go": [
         {
           "kana": "まつご",
-          "parts": [{ "k": "末", "r": "まつ", "s": "go" }, { "k": "期", "r": "ご", "s": "go" }],
+          "parts": [
+            {
+              "k": "末",
+              "r": "まつ",
+              "s": "go"
+            },
+            {
+              "k": "期",
+              "r": "ご",
+              "s": "go"
+            }
+          ],
           "gloss": {
             "en": "One's dying moment (末期の水)",
             "ja": "臨終のきわ（末期の水）",
@@ -1459,7 +2462,18 @@
       "mixed": [
         {
           "kana": "まっき",
-          "parts": [{ "k": "末", "r": "まっ", "s": "go" }, { "k": "期", "r": "き", "s": "kan" }],
+          "parts": [
+            {
+              "k": "末",
+              "r": "まっ",
+              "s": "go"
+            },
+            {
+              "k": "期",
+              "r": "き",
+              "s": "kan"
+            }
+          ],
           "gloss": {
             "en": "Final period, terminal stage",
             "ja": "時代や病気などの終わりの時期",

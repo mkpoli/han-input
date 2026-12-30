@@ -9,12 +9,12 @@
     glossKey,
   } from '../../src/doublets.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { open, route } from '../lib/route.svelte.js'
+  import { open, route, setQuery } from '../lib/route.svelte.js'
 
   /** @typedef {import('../../src/doublets.js').DoubletColumn} DoubletColumn */
   /** @typedef {import('../../src/doublets.js').DoubletReading} DoubletReading */
 
-  let query = $state('')
+  const query = $derived(route.q)
   /** @type {'all' | DoubletColumn} */
   let column = $state('all')
 
@@ -78,7 +78,8 @@
         class="ui-input search-input"
         type="search"
         data-primary
-        bind:value={query}
+        value={query}
+        oninput={e => setQuery(e.currentTarget.value)}
         placeholder={t('doublets.searchPlaceholder')}
         aria-label={t('doublets.searchPlaceholder')}
       />
@@ -134,11 +135,14 @@
                             title={stratumBreakdown(item)}
                           >{item.kana}</span>
                         {:else}
-                          <span
-                            class="kana-segmented"
-                            lang="ja"
-                            title={stratumBreakdown(item)}
-                          >{#each item.parts as part, pi (`${item.kana}-${pi}`)}<span class="seg" data-stratum={part.s}>{part.r}</span>{/each}</span>
+                          <div class="segmented-wrap">
+                            <span
+                              class="kana-segmented"
+                              lang="ja"
+                              title={stratumBreakdown(item)}
+                            >{#each item.parts as part, pi (`${item.kana}-${pi}`)}<span class="seg" data-stratum={part.s}>{part.r}</span>{/each}</span>
+                            <span class="stratum-tag">{item.parts.map(p => t(`doublets.morpheme.${p.s}`)).join(' + ')}</span>
+                          </div>
                         {/if}
                         <span class="gloss">{item.gloss[gKey]}</span>
                       </div>
@@ -458,6 +462,17 @@
   .kana-segmented .seg[data-stratum='kan'] { color: var(--st-kan-fg); background: var(--st-kan-bg); }
   .kana-segmented .seg[data-stratum='to'] { color: var(--st-to-fg); background: var(--st-to-bg); }
   .kana-segmented .seg[data-stratum='kanyo'] { color: var(--st-kanyo-fg); background: var(--st-kanyo-bg); }
+  .segmented-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .stratum-tag {
+    font-size: 0.68rem;
+    color: var(--ui-color-ink-muted);
+    white-space: nowrap;
+  }
 
   .gloss {
     font-size: var(--ui-text-xs);
