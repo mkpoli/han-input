@@ -17,6 +17,7 @@ import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, ren
 import { dirname, join, relative } from 'node:path'
 import { atlasImageKeys, atlasImageList, mayShowImages, readKeys, releaseMark, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
+import { dropWithdrawn, readWithdrawn } from './withdrawn-images.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
 const SITE = 'https://han.mkpo.li'
@@ -564,7 +565,13 @@ if (import.meta.main) {
 
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   const r2Layout = `${r2Stage}-layout`
-  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version))
+  // Scans that Glyph Atlas withdrew leave the pages here. Without its list they only show as missing, so
+  // that is a warning; a shard that cannot be rewritten stops the deploy. Any non-empty withdrawn list
+  // re-stages the data so newly withdrawn scans are dropped and restored scans come back on the next deploy.
+  /** @type {Set<string>} */
+  let withdrawn = new Set()
+  try { withdrawn = readWithdrawn() } catch (error) { console.error(`\nwarning: the images Glyph Atlas withdrew are not known: ${error instanceof Error ? error.message : error}`) }
+  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version)) || withdrawn.size > 0
   if (sync) {
     const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
     clear()
@@ -578,6 +585,9 @@ if (import.meta.main) {
     if (sequencesProblem) { console.error(`deploy stopped: ${sequencesProblem}`); process.exit(1) }
     const stageProblem = dataProblem(r2Stage)
     if (stageProblem) { console.error(`deploy stopped: ${stageProblem}`); process.exit(1) }
+    const { named, unknown, scans, contexts, bare } = dropWithdrawn(r2Stage, withdrawn)
+    console.log(`\nwithdrawn Glyph Atlas images: ${named} still named here, ${scans} scans and ${contexts} contexts dropped, ${bare} dictionary entries left without a scan`)
+    if (unknown) console.error(`warning: ${unknown} of them could not be looked up and stay`)
     version = layOutData(r2Stage, r2Layout)
   } else {
     console.log(`\nR2 data bucket already synced for digest ${r2Digest}`)
