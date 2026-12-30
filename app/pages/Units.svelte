@@ -369,7 +369,7 @@
   thead th, thead td { padding: 8px; background: var(--ui-color-canvas); font-size: var(--ui-text-xs); font-weight: 600; color: var(--ui-color-ink-muted); text-align: start; }
   tbody th, tbody td { padding: 6px 8px; border-block-start: 1px solid var(--ui-color-border); font-size: var(--ui-text-sm); font-weight: 400; text-align: start; }
   .compare { table-layout: fixed; min-inline-size: calc(11rem + var(--columns) * 4.3rem); }
-  .compare thead td { inline-size: 11rem; }
+  .compare thead td { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; }
   .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
   .compare.wide { min-inline-size: calc(11rem + var(--columns) * 3.45rem); }
   .compare.wide .sign { inline-size: 2.1rem; }
