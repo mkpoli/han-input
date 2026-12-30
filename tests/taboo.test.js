@@ -68,6 +68,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(cleanTabooChange([{ to: '氏' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', at: 'somewhere' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', to: '一' }])).toBeNull()
+    // Every shape-altering entry with structured change steps has an IDS description.
+    for (const e of DATA.entries) {
+      if (['stroke-omission', 'component-substitution', 'component-omission'].includes(e.kind) && (e.change?.length ?? 0) > 0) {
+        expect(e.ids, e.id).toBeTruthy()
+      }
+    }
   })
 
   test('orders entries by tradition, ruler and character avoided', () => {
@@ -79,7 +85,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(taizong.join('').replace(/(.)\1+/gu, '$1')).toBe('世民')
     const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
     expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
-    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍樹署豎')
+    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍戍樹署豎')
     expect(sorted.filter(e => e.dynasty === 'japan').map(e => e.char).join('')).toBe('遐智英兼惠統睦')
     // The order holds whatever order the entries come in.
     const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
@@ -99,7 +105,7 @@ describe('taboo-character reference dataset and helpers', () => {
     const relatedOf = relatedChars(DATA.entries)
     const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
     expect(of('song-shu')).toBe('戍署樹豎薯喻')
-    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯')
+    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯媾')
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
@@ -116,7 +122,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(forms).toEqual([
       ['𡩬', '㇯寧亅', 'stroke-omission'],
       ['', '⿱⿱宀⿱丆皿一', 'stroke-omission'],
-      ['𡨴', '', 'component-substitution'],
+      ['𡨴', '⿱⿱宀⿱丆皿丁', 'component-substitution'],
       ['甯', '', 'substitution'],
       ['', '⿱⿰巜巜⿰⿱⿱心皿丁宀', 'component-substitution'],
       ['', '㇯𡨴丁', 'component-omission'],
@@ -159,6 +165,21 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const e of rows) {
       expect(e.citation).toStartWith('《大宋重修廣韻》')
       expect(e.citation).toContain(e.ids)
+    }
+  })
+
+  test('shows the 1169 Jusong Guangyun print for every form cited from it', () => {
+    const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-jusong-naj-'))
+    expect(rows.map(e => e.char).sort().join('')).toBe([...'垣桓洹匡筐眶框恇劻恒樹戍遘媾覯購'].sort().join(''))
+    for (const e of rows) {
+      expect(e.sourceId).toBe('guangyun-jusong-naj')
+      expect(e.evidence).toBe('primary')
+      expect(e.citation).toStartWith('《鉅宋廣韻》')
+      expect(e.citation).toContain(e.ids)
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+    }
+    for (const id of ['song-gou-buy', 'song-gou-meet', 'song-gou-marry', 'song-gou-see', 'song-shu-guard-dot']) {
+      expect(DATA.entries.find(e => e.id === id)?.change?.[0]?.at).toBe('inner')
     }
   })
 
@@ -385,6 +406,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(witnessIds.length).toBeGreaterThanOrEqual(70)
     expect(filterTabooEntries(DATA.entries, { filter: 'encoded' }).every(e => Boolean(e.tabooForm))).toBe(true)
     const ivdEntries = filterTabooEntries(DATA.entries, { filter: 'ivd' })
+    const encodedIds = new Set(filterTabooEntries(DATA.entries, { filter: 'encoded' }).map(e => e.id))
+    expect(ivdEntries.filter(e => encodedIds.has(e.id))).toEqual([])
+    // A row with a form of each kind stands under both.
+    const both = [{ ...ivdEntries[0], altForms: ['玄'] }]
+    expect(filterTabooEntries(both, { filter: 'encoded' })).toEqual(both)
+    expect(filterTabooEntries(both, { filter: 'ivd' })).toEqual(both)
     expect(ivdEntries.map(e => e.id)).toEqual(['song-xian-ivd', 'qing-xuan-both', 'qing-xian-ivd', 'qing-xuan-221b0-ivd', 'song-xuan-moe-6621'])
     expect(ivdEntries.every(e => hasIvdForm(e))).toBe(true)
     // One sequence is shown one way: with its registered number and as a drawing, since fonts may ignore the selector.
@@ -1049,5 +1076,21 @@ describe('taboo-character reference dataset and helpers', () => {
     // Methods whose forms are unknown share one row per character, ruler and source.
     const bare = DATA.entries.filter(e => !e.tabooForm && !e.ids && !e.witnessImg).map(e => [e.char, e.dynasty, e.ruler, e.sourceId].join())
     expect(new Set(bare).size).toBe(bare.length)
+  })
+
+  test('links all 213 Rare Character Compendium records with valid R+XXXX codes and makes them searchable', () => {
+    const linked = DATA.entries.filter(e => e.rcc)
+    expect(linked).toHaveLength(213)
+    for (const e of linked) {
+      expect(e.rcc, e.id).toMatch(/^R\+[0-9A-F]{4,}$/)
+    }
+    expect(DATA.entries.find(e => e.id === 'song-xian-ivd').rcc).toBe('R+197E')
+    const hitsUpper = filterTabooEntries(DATA.entries, { query: 'R+197E' }).map(e => e.id)
+    const hitsLower = filterTabooEntries(DATA.entries, { query: 'r+197e' }).map(e => e.id)
+    expect(hitsUpper).toContain('song-xian-ivd')
+    expect(hitsLower).toEqual(hitsUpper)
+    const base = DATA.entries.find(e => e.id === 'song-xian-ivd')
+    expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBe('R+197E')
+    expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, ids: '⿰糹玄', dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBeUndefined()
   })
 })

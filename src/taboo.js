@@ -45,6 +45,7 @@
  *   altForms?: string[],
  *   ids?: string,
  *   formIds?: Record<string, string>,
+ *   rcc?: string,
  *   ivd?: string,
  *   category?: TabooCategory,
  *   evidence?: TabooEvidenceTier,
@@ -418,13 +419,11 @@ export function codePointHex(ch) {
  * @returns {boolean}
  */
 export function hasIvdForm(entry) {
-  return allTabooForms(entry).some(f =>
-    [...f].some(c => {
-      const cp = c.codePointAt(0) ?? 0
-      return cp >= 0xe0100 && cp <= 0xe01ef
-    }),
-  )
+  return allTabooForms(entry).some(isIvdSequence)
 }
+
+/** @param {string} form */
+const isIvdSequence = form => /[\u{E0100}-\u{E01EF}]/u.test(form)
 
 /**
  * Return the taboo category for an entry, defaulting to `'naming'` (名諱避諱).
@@ -447,6 +446,7 @@ export function applyTabooRevision(orig, id, data) {
   const sameForm = orig?.char === data.char && orig.tabooForm === data.tabooForm
   const ids = data.ids ?? (sameForm ? orig.ids : undefined)
   const formIds = data.formIds ?? (sameForm ? orig.formIds : undefined)
+  const rcc = sameForm && ids === orig?.ids ? orig?.rcc : undefined
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
   const script = data.script ?? orig?.script
@@ -459,6 +459,7 @@ export function applyTabooRevision(orig, id, data) {
     ...(data.altForms?.length ? { altForms: data.altForms } : {}),
     ...(ids ? { ids } : {}),
     ...(formIds ? { formIds } : {}),
+    ...(rcc ? { rcc } : {}),
     ...(category ? { category } : {}),
     ...(evidence ? { evidence } : {}),
     ...(script ? { script } : {}),
@@ -614,7 +615,8 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
     if (category !== 'all' && entryCategory(entry) !== category) return false
     if (dynasty !== 'all' && entry.dynasty !== dynasty && TABOO_DYNASTY_PARENTS[entry.dynasty] !== dynasty) return false
     if (kind !== 'all' && !entryKinds(entry).some(k => k === kind)) return false
-    if (filter === 'encoded' && !forms.length) return false
+    // A variation sequence is a shape registered for a character, which has no code of its own.
+    if (filter === 'encoded' && !forms.some(form => !isIvdSequence(form))) return false
     if (filter === 'ivd' && !hasIvdForm(entry)) return false
     if (filter === 'witness' && !entry.witnessImg) return false
     if (!q) return true
@@ -628,6 +630,7 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
       forms.some(f => f.includes(query.trim())) ||
       (entry.ids?.includes(query.trim()) ?? false) ||
       Object.values(entry.formIds ?? {}).some(v => v.includes(query.trim())) ||
+      (entry.rcc?.toLowerCase().includes(q) ?? false) ||
       (entry.ivd?.toLowerCase().includes(q) ?? false) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||

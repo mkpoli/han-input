@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, partLevels, partRun, readClue, readQuery } from '../app/lib/search.js'
+import { GROUP_CHARS, GROUP_HITS, answerChars, groupPages, initialAnswer, partLevels, partRun, readClue, readQuery } from '../app/lib/search.js'
 
 describe('readClue', () => {
   test('reads a private-use code point as its slot, whatever scheme it belongs to', () => {
@@ -129,5 +129,27 @@ describe('partRun', () => {
   })
   test('leaves one part, a description and any other clue alone', () => {
     for (const query of ['竹', '⿰氵青', '竹 12畫', '竹 river', 'か竹', '']) expect(run(query)).toBeNull()
+  })
+})
+
+describe('initialAnswer', () => {
+  test('returns immediate character result for a single Han text query', () => {
+    const ans = initialAnswer(readClue('剛', true))
+    expect(ans).not.toBeNull()
+    expect(ans?.chars).toEqual(['剛'])
+    expect(ans?.hits).toEqual([])
+    expect(ans?.variants).toEqual([])
+  })
+
+  test('returns immediate character result for a Unicode code point query', () => {
+    const ans = initialAnswer(readClue('U+525B', true))
+    expect(ans).not.toBeNull()
+    expect(ans?.chars).toEqual(['剛'])
+  })
+
+  test('returns null for code, RCC, and IDS clues that require async lookup', () => {
+    expect(initialAnswer(readClue('jnd', true))).toBeNull()
+    expect(initialAnswer(readClue('R+0004', true))).toBeNull()
+    expect(initialAnswer(readClue('⿰氵青', true))).toBeNull()
   })
 })

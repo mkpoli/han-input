@@ -9,6 +9,7 @@
   import { loadGlyphs } from '../lib/fonts.js'
   import SawndipTable from '../ui/SawndipTable.svelte'
   import RccGlyph from '../ui/RccGlyph.svelte'
+  import { idsQueryTerms } from '../lib/ids-query.js'
   import { findSawndip, isDescription, loadSawndip, sawndipTerms } from '../lib/sawndip.js'
 
   /** @typedef {import('../lib/sawndip.js').SawndipEntry} SawndipEntry */
@@ -24,6 +25,11 @@
   let partsFailed = $state(false)
   let partsAsked = $state(0)
   let parts = $state.raw(/** @type {Map<string, ReadonlySet<string>>} */ (new Map()))
+  let composing = $state(false)
+  let idsMatches = $state.raw(/** @type {import('../lib/ids-query.js').IdsMatchMap} */ (new Map()))
+  let idsLoading = $state(false)
+  let idsFailed = $state(false)
+  let idsAsked = $state(0)
   function load() {
     failed = false
     loadSawndip().then(list => { rows = list }).catch(() => { failed = true })
@@ -44,9 +50,22 @@
       .then(found => { if (current) parts = new Map(found) }).catch(() => { if (current) { parts = new Map(); partsFailed = true } })
     return () => { current = false }
   })
+  $effect(() => {
+    const terms = idsQueryTerms(route.q)
+    void idsAsked
+    idsFailed = false
+    if (!terms.length) { idsMatches = new Map(); idsLoading = false; return }
+    const controller = new AbortController()
+    idsLoading = true
+    void import('../lib/ids.js')
+      .then(({ resolveIdsTerms }) => resolveIdsTerms(terms, { signal: controller.signal }))
+      .then(found => { if (!controller.signal.aborted) { idsMatches = found; idsLoading = false } })
+      .catch(() => { if (!controller.signal.aborted) { idsMatches = new Map(); idsLoading = false; idsFailed = true } })
+    return () => controller.abort()
+  })
   $effect.pre(() => { void route.q; limit = PAGE; by = '' })
 
-  const matches = $derived(findSawndip(rows ?? [], route.q, parts, simple))
+  const matches = $derived(findSawndip(rows ?? [], route.q, parts, simple, idsMatches))
   const list = $derived(by ? matches.filter(item => item.by === by) : matches)
   const shown = $derived(list.slice(0, limit))
   $effect(() => { void loadGlyphs(shown.flatMap(({ row }) => row.forms.flatMap(item => (isDescription(item.form) ? [] : item.form)))) })
@@ -114,6 +133,23 @@
       aria-label={t('sawndip.search')} placeholder={t('sawndip.search')} value={route.q}
       oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
       oncompositionend={event => setQuery(event.currentTarget.value)} />
+    <div class="box-tools">
+      <button class="ui-button" data-size="sm" type="button" aria-pressed={composing} aria-controls="ids-builder" onclick={() => composing = !composing}>{t('find.compose')}</button>
+    </div>
+    {#if composing}
+      <div id="ids-builder">
+        {#await import('../ui/IdsBuilder.svelte')}
+          <p class="ui-hint" role="status">{t('charset.loading')}</p>
+        {:then { default: IdsBuilder }}
+          <IdsBuilder query={route.q} onchange={text => setQuery(text)} />
+        {:catch}
+          <p class="ui-hint" role="alert">{t('charset.error')}</p>
+        {/await}
+      </div>
+    {/if}
+    {#if idsFailed && !failed}
+      <p role="status" class="ui-hint">{t('find.compose')}: {t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={() => { idsAsked += 1 }}>{t('charset.retry')}</button></p>
+    {/if}
     {#if route.q.trim()}
       <div class="ui-chip-row" role="group" aria-label={t('sawndip.search')}>
         <button type="button" class="ui-chip" aria-pressed={!by} onclick={() => { by = '' }}>{t('roles.all')}<span class="ui-count">{rows ? matches.length : '…'}</span></button>
@@ -129,7 +165,7 @@
 
   {#if failed}
     <p role="status" class="ui-hint">{t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={load}>{t('charset.retry')}</button></p>
-  {:else if !rows}
+  {:else if !rows || (idsLoading && !list.length)}
     <p role="status" class="ui-hint">{t('charset.loading')}</p>
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
@@ -167,6 +203,8 @@
 <style>
   .controls{display:grid;gap:var(--ui-space-sm);margin-block-end:var(--ui-space-lg)}
   input[type=search]{inline-size:100%;min-inline-size:0}
+  .box-tools{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
+  .box-tools button[aria-pressed='true']{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink)}
   ol{margin:0;padding-inline-start:1.4em;line-height:1.5}
   .other{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .forms{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) 0}

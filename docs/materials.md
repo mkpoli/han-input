@@ -108,6 +108,7 @@ The [Ministry’s 漢字用字原則](https://sutian.moe.edu.tw/zh-hant/piantsip
 | 越南、柬埔寨、老撾潮州話 (152 characters) | 陳曉錦〈越南、柬埔寨、老撾三國潮州話訓讀現象比較〉,《廣東技術師範學院學報》2009年第4期, 79–84. |
 | 成都石板灘客家話 (49 characters, 50 readings) | 朴正俸、宋伶俐、官玉〈成都石板灘客家方言的訓讀字〉, 2025年第17期（總第390期）, 17–21, [DOI](https://doi.org/10.14014/j.cnki.cn11-2597/g2.2025.17.018). Readings follow the first table; differences in the second are noted. |
 | 雲龍白語 (64 characters, 65 readings) | 韋韌《〈雲龍白曲殘本〉文字整理與研究》, 社會科學文獻出版社, 2017: table 4-3, pp. 101–103, and 見 from p. 100. Characters of a manuscript song book in 方塊白文 collected at 寶豐, 雲龍 in 1958, which the book classes as 訓讀字; some of these readings are close to the Chinese ones, and the classing is the book's. Characters keep the form printed there (头, 审, 銕). |
+| 臺灣台語《臺日大辭典》 (95 characters, 101 readings) | 小川尚義主幹《臺日大辭典》（臺灣總督府，1931–1932，上下卷），經 [ChhoeTaigi](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase) 林俊育台文譯本核對原卷頁碼與白話字讀音，並對照教育部《臺灣台語常用詞辭典》推薦用字；選錄單字詞頭中以義借用之訓用字例，本字欄僅列辭典異用字、非替本字或原書語源註記所見者，教育部本身標「替」者僅於釋義註記推薦用字（[#785](https://github.com/mkpoli/han-input/issues/785)）。 |
 
 The rows from printed studies are in `app/public/hun/cited.json`, one reading per line with its page. A dash stands
 where a paper lists the character without a reading. Characters printed in simplified form are given in traditional form.
@@ -249,6 +250,17 @@ The dictionary is one table of six columns: word, initial, readings, phonetic, w
 
 **Not used.** 《古壯字字典》 (1989) and 《古壯字大字典》 (2024) are not copied. DracoLoong names both among the sources of the table.
 
+## Songs of Thanh Hóa
+
+[/thanh-hoa](https://han.mkpo.li/thanh-hoa) sets out the songs of 如春州, 常春州, 玉勒州, and 良政州 in 王維貞 (Vương Duy Trinh), 《清化觀風》. The table is [`data/thanh-hoa.json`](../data/thanh-hoa.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, 2026-12-29; [#671](https://github.com/mkpoli/han-input/issues/671)) and extended with 常春州 and 良政州 ([#765](https://github.com/mkpoli/han-input/issues/765)).
+
+- **Pictures.** Cut from the facsimile of the woodblock print of 成泰甲辰 (1904), leaves 48a–54b and 55a–56b, in *Thanh Hóa quan phong*, transcribed and translated by Nguyễn Duy Tiếu, Sài Gòn, 1973. Remains of the page frame are taken out. The edition's own re-set copy of the local text differs from the print and is not used.
+- **Quốc Ngữ.** Pp. 83–90 of the same edition, as printed, without its leaf marks. For 如春州 it reads the local text itself. For 常春州, 玉勒州, and 良政州 it reads only the 譯 (and the Kinh verse), so a local character has a reading there only where 如春州 has the same character. Worn accents were settled against the 1904 text: *cản* (幹, p. 85), *chí* (至, p. 85), *khô* (枯, p. 87).
+- **Words.** For 如春州 the 21 glosses in the print. For 常春州, 玉勒州, and 良政州 the pairs come from the place of a word in the song and in its 譯; the print itself confirms three in 玉勒州 (艾, 牙, 渚) and `超` = `芹` (rượu cần) in 良政州. Phrases of unequal length give only the words that are certain.
+- **Manuscript.** The second picture of each word comes from the manuscript of the same book in the National Library of Vietnam, R.1930, photographed by the Vietnamese Nôm Preservation Foundation ([NLVNPF-0052](https://lib.nomfoundation.org/collection/1/volume/54/)). The reader's orange strokes are taken out.
+- **Encoded characters.** They follow the shape in the print, looked up by components in the corpus of `ids-input`; a character without a code point is written as components. Where the manuscript writes a different character from the print, both are shown (`刻本／抄本`). 〔？〕 marks a shape read with doubt, and a shape that could not be read is blank. The hook at the upper right of 悪 has no counterpart in the encoded form.
+- **Chinese.** The word meanings are this site's. The translations of the songs are by AI, corrected against the glosses; 〔？〕 marks a doubtful passage.
+
 ## Nôm spellings by dictionary
 
 [/nom](https://han.mkpo.li/nom) shows how dated dictionaries write a Vietnamese word in Chữ Nôm, oldest book first. The table is [`data/nom-words.json`](../data/nom-words.json), entered by hand. Requested by NGWU YOH (Glyph Atlas chat, `#zh`, 2026-12-26; [#497](https://github.com/mkpoli/han-input/issues/497)).
@@ -388,7 +400,7 @@ Two sequences of a character are called the same on one of three grounds, each n
 
 - **One font, one glyph** (268 sequences): Noto Serif CJK or IPAmj Mincho maps both to one glyph.
 - **One glyph in GlyphWiki** (11,175 sequences): its editors gave both one glyph.
-- **One description** (752 sequences): only the ideographic descriptions agree, which leaves finer differences open.
+- **One description** (874 sequences): only the ideographic descriptions agree, which leaves finer differences open.
 
 The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
 Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.

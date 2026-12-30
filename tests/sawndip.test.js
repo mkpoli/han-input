@@ -110,6 +110,16 @@ describe('the dictionary', () => {
     expect(found('宁', new Map([['宁', new Set(['坾'])]]))).toEqual(['ndaem part'])
     expect(found('种', new Map(), text => text.replaceAll('種', '种'))).toEqual(['ndaem meaning'])
   })
+  test('finds by IDS directly, with wildcards, and through resolved structure matches', () => {
+    const idsMatches = new Map([
+      ['⿰土宁', { described: new Set(['坾']), contains: new Set() }],
+      ['⿰氵⬚', { described: new Set(), contains: new Set(['淰', '淋']) }],
+    ])
+    expect(findSawndip(rows, '⿰水林').map(({ row, by }) => `${row.word} ${by}`)).toEqual(['raemx form'])
+    expect(findSawndip(rows, '⿰水⬚').map(({ row, by }) => `${row.word} ${by}`)).toEqual(['raemx part'])
+    expect(findSawndip(rows, '⿰土宁', new Map(), v => v, idsMatches).map(({ row, by }) => `${row.word} ${by}`)).toEqual(['ndaem form'])
+    expect(findSawndip(rows, '⿰氵⬚', new Map(), v => v, idsMatches).map(({ row, by }) => `${row.word} ${by}`)).toEqual(['raemx part'])
+  })
   test('finds a meaning by its simplified text', () => {
     const buh = joinSawndip([{ code: 'buh', chars: ['布'] }], [{ word: 'buh', zh: ['衣著'], hans: ['衣着'] }])
     expect(findSawndip(buh, '衣着').map(({ row }) => row.word)).toEqual(['buh'])
