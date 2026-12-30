@@ -81,10 +81,14 @@
 <div class="taboo-page">
   <header class="page-head">
     <div class="title-row">
-      <h1>{t('taboo.title')}</h1>
-      <button type="button" class="ui-button" data-size="sm" onclick={() => openEditor(null)}>＋ {t('taboo.addEntry')}</button>
-      <Wiki />
-      <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
+      <div class="title-main">
+        <h1>{t('taboo.title')}</h1>
+        <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
+      </div>
+      <div class="title-actions">
+        <button type="button" class="ui-button" data-size="sm" onclick={() => openEditor(null)}>＋ {t('taboo.addEntry')}</button>
+        <Wiki />
+      </div>
     </div>
     <p class="intro">{t('taboo.intro')}</p>
 
@@ -468,8 +472,22 @@
   }
   .title-row {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+  .title-main {
+    display: flex;
     align-items: baseline;
     gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .title-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
   }
   h1 {
     margin: 0;
@@ -484,6 +502,8 @@
   }
   .count-pill {
     margin-inline-start: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
   }
   .category-row {
@@ -990,17 +1010,88 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
+      min-width: 0;
       background: var(--ui-color-canvas);
       border-bottom: 1px solid var(--ui-color-border);
+      padding: 6px 10px;
+    }
+    .char-cell {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+    .char-cell .related {
+      margin-top: 0;
+      margin-inline-start: auto;
+    }
+    tbody td,
+    .form-cell,
+    .ruler-cell,
+    .omission-cell,
+    .source-cell {
+      min-width: 0;
     }
     tbody td {
       border-bottom: 0;
       padding: 5px 10px;
+      overflow-wrap: anywhere;
     }
     td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
     td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
     td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
-    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
+    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
+  }
+
+  @media (max-width: 680px) {
+    .taboo-page {
+      gap: var(--ui-space-sm);
+    }
+    .page-head {
+      gap: 6px;
+    }
+    .title-main {
+      flex: 1 1 100%;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .search-input {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-width: 0;
+    }
+    .toolbar select {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+    }
+    .toolbar select:last-child {
+      grid-column: 1 / -1;
+    }
+    .table-wrapper {
+      max-block-size: none;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .table-wrapper tbody tr {
+      border: 1px solid var(--ui-color-border);
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-color-surface);
+      margin-block-end: 10px;
+      padding-bottom: 4px;
+      overflow: hidden;
+    }
+    .table-wrapper tbody tr:last-child {
+      margin-block-end: 0;
+    }
+    .table-wrapper tbody th {
+      position: static;
+    }
   }
 
   @container taboo-sources (width < 560px) {
@@ -1025,8 +1116,13 @@
     .sources-table tbody td,
     .sources-table tbody .src-work {
       width: auto;
+      min-width: 0;
       padding: 1px 10px;
       border: 0;
+      overflow-wrap: anywhere;
+    }
+    .sources-table .src-link-col {
+      white-space: normal;
     }
     .sources-table td:empty {
       display: none;
