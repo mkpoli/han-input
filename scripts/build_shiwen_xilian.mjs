@@ -56,8 +56,8 @@ function posSummary(ch) {
 
 /**
  * Pick the target character (被切字) from lemma `h` for fanqie `u + l`.
- * For multi-character lemmas (e.g. 王札子 + 側乙反), prefer a character whose
- * Guangyun rhyme or entering tone matches `l` so we don't misattribute to the final char.
+ * For multi-character lemmas (e.g. 辟名 + 芳石反, 王札子 + 側乙反), require rhyme+tone
+ * (or unique tone) match against `l`; return null if ambiguous rather than misattributing.
  * @param {string} h @param {string} l
  */
 function pickTargetChar(h, l) {
@@ -65,16 +65,17 @@ function pickTargetChar(h, l) {
   if (!chars.length) return null
   if (chars.length === 1) return chars[0]
   const lPos = positions(l)
-  if (lPos.length) {
-    const lRhymes = new Set(lPos.map(p => p.韻))
-    const lTones = new Set(lPos.map(p => p.聲))
-    const byRhyme = chars.filter(c => positions(c).some(p => lRhymes.has(p.韻)))
-    if (byRhyme.length === 1) return byRhyme[0]
-    if (byRhyme.length > 1) return byRhyme[byRhyme.length - 1]
-    const byTone = chars.filter(c => positions(c).some(p => lTones.has(p.聲)))
-    if (byTone.length === 1) return byTone[0]
-  }
-  return chars[chars.length - 1]
+  if (!lPos.length) return null
+  const lRhymeTones = new Set(lPos.map(p => `${p.韻}:${p.聲}`))
+  const byRhymeTone = chars.filter(c => positions(c).some(p => lRhymeTones.has(`${p.韻}:${p.聲}`)))
+  if (byRhymeTone.length === 1) return byRhymeTone[0]
+  const lRhymes = new Set(lPos.map(p => p.韻))
+  const byRhyme = chars.filter(c => positions(c).some(p => lRhymes.has(p.韻)))
+  if (byRhyme.length === 1) return byRhyme[0]
+  const lTones = new Set(lPos.map(p => p.聲))
+  const byTone = chars.filter(c => positions(c).some(p => lTones.has(p.聲)))
+  if (byTone.length === 1) return byTone[0]
+  return null
 }
 
 /** Check if the note explicitly states a textual variant (`本作X` / `本亦作X`) that may explain the reading. */
@@ -85,10 +86,13 @@ function noteVariant(note) {
 
 /**
  * Build Union-Find connected components for one axis (upper or lower) using only
- * entries where `w` has a single distinct speller in this author (avoids 又音誤聯).
+ * entries where `w` has a single distinct speller in this author (avoids 又音誤聯)
+ * and, for initial chains, excluding spellers that are polyphonic across multiple
+ * initials in 《廣韻》 (avoids false bridges such as 丁 linking 端 and 知).
  * @param {Array<{ w: string, speller: string }>} pairs
+ * @param {boolean} [guardPolyphonicSpeller]
  */
-function buildChains(pairs) {
+function buildChains(pairs, guardPolyphonicSpeller = false) {
   /** @type {Map<string, Set<string>>} */
   const byW = new Map()
   for (const { w, speller } of pairs) {
@@ -112,6 +116,10 @@ function buildChains(pairs) {
     if (ra !== rb) parent.set(ra, rb)
   }
   for (const { w, speller } of pairs) {
+    if (guardPolyphonicSpeller) {
+      const spInitials = new Set(positions(speller).map(p => p.母))
+      if (spInitials.size > 1) continue
+    }
     find(speller)
     find(w)
     if ((byW.get(w)?.size ?? 0) === 1) unite(speller, w)
@@ -141,19 +149,22 @@ for (const author of raw.authors) {
   }
   if (!fqs.length) continue
 
-  // Exclude textual-variant readings (`本作X` where X's initial matches `u`) from chaining & strict 混切
+  // Exclude textual-variant readings (`本作X`) ONLY when w itself does NOT match u's initial
+  // while the variant character X does, and the note does not attribute `本作X` to another author.
   const cleanFqs = fqs.filter(e => {
     if (!e.variant) return true
+    const wPos = positions(e.w)
     const vPos = positions(e.variant)
     const uPos = positions(e.u)
     if (!vPos.length || !uPos.length) return true
     const uInitials = new Set(uPos.map(p => p.母))
-    // If the variant character shares the exact initial of 上字, the fanqie is for the variant, not headword w
+    // Keep if headword w already shares the speller's initial (e.g. 徐邈 汾水 扶云反 despite 司馬崔本作盆水)
+    if (wPos.some(p => uInitials.has(p.母))) return true
     return !vPos.some(p => uInitials.has(p.母))
   })
 
-  const initChains = buildChains(cleanFqs.map(e => ({ w: e.w, speller: e.u })))
-  const finalChains = buildChains(cleanFqs.map(e => ({ w: e.w, speller: e.l })))
+  const initChains = buildChains(cleanFqs.map(e => ({ w: e.w, speller: e.u })), true)
+  const finalChains = buildChains(cleanFqs.map(e => ({ w: e.w, speller: e.l })), false)
 
   /** @type {Record<string, { directCount: number, chainCount: number, entries: any[], chains: any[] }>} */
   const pairs = {}

@@ -64,13 +64,14 @@ describe('Jingdian Shiwen commentators dataset and filters', () => {
 
   test('per-author fanqie 系聯 covers all 5 initial pairs with attested entries', () => {
     expect(rawXilian.pairs.map(p => p.id)).toEqual(['duan-zhi', 'jing-zhuang', 'bang-fei', 'cong-xie', 'chuan-chan'])
-    expect(rawXilian.authors.length).toBe(38)
+    expect(rawXilian.authors.length).toBe(35)
 
     const xumiao = rawXilian.authors.find(a => a.id === 'xumiao')
     expect(xumiao).toBeDefined()
     expect(xumiao?.pairs['bang-fei'].directCount).toBeGreaterThanOrEqual(30)
-    expect(xumiao?.pairs['duan-zhi'].directCount).toBeGreaterThanOrEqual(1)
-    expect(xumiao?.pairs['duan-zhi'].entries.some(e => e.w === '擿' && e.r === '吐歴反')).toBe(true)
+
+    const guopu = rawXilian.authors.find(a => a.id === 'guopu')
+    expect(guopu?.pairs['duan-zhi'].directCount).toBeGreaterThanOrEqual(3)
 
     const xieqiao = rawXilian.authors.find(a => a.id === 'xieqiao')
     expect(xieqiao?.pairs['chuan-chan'].directCount).toBeGreaterThanOrEqual(1)
@@ -78,5 +79,7 @@ describe('Jingdian Shiwen commentators dataset and filters', () => {
 
     const ludeming = rawXilian.authors.find(a => a.id === 'ludeming')
     expect(ludeming?.pairs['cong-xie'].entries.some(e => e.w === '繒' && e.r === '似陵反')).toBe(true)
+    // Polyphonic speller 丁 must not create a false 端知 chain in 陸德明
+    expect(ludeming?.pairs['duan-zhi'].chainCount).toBe(0)
   })
 })
