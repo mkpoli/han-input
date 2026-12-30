@@ -16,6 +16,7 @@ export const PAGE_FILES = {
   abbreviations: () => import('../pages/Abbreviations.svelte'),
   rhymes: () => import('../pages/Rhymes.svelte'),
   dictionaries: () => import('../pages/Dictionaries.svelte'),
+  shiwen: () => import('../pages/Shiwen.svelte'),
   traditions: () => import('../pages/Traditions.svelte'),
   seal: () => import('../pages/SealTable.svelte'),
   taboo: () => import('../pages/Taboo.svelte'),
