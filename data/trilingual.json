@@ -1,0 +1,2930 @@
+{
+  "sources": {
+    "sanqianzi": "吳時任《三千字》（字學纂要），據越南語維基文庫 Tam thiên tự 核對",
+    "pinghua": "LeiMaau《南寧亭子平話單字讀音表（總表）》（2019，MIT），經漢字音典 MCPDict 20261104；表內 1 級以外標為「可能為推導」",
+    "vietnamese": "越南語國語字與音標依 Kirby (2011) 河內／西貢音系（src/vietnamese-ipa.js）；喃字與南北方言分歧取自本站 data/nom-words.json、data/nom-dialects.json（含 de Rhodes 1651、Génibrel 1898、語保 2021）",
+    "wiktionary": "標準壯語拉丁壯文、詞義與部分古壯字取自英文維基詞典（English Wiktionary, CC BY-SA 4.0），武鳴音標依 src/bouyei-zhuang.js 推算並標註 Wiktionary 來源",
+    "surveys": "壯侗實調分列於標準壯語之外，取自 ABVD、Li Fang-kuei (1956) 武鳴馬頭、Từ điển chữ Nôm Tày (2003, VNPF)、Gregerson & Edmondson (1998)、蒲春春 (2011)、王宇宙 (2022)、李生蘭 (2022)"
+  },
+  "entries": [
+    {
+      "index": 1,
+      "section": "opening",
+      "char": "天",
+      "en": "sky, heaven",
+      "pinghua": {
+        "readings": [
+          "tʰin1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "thiên",
+        "svIpa": "tʰiən˧˧",
+        "word": "trời",
+        "ipaHanoi": "tɕəːj˨˩",
+        "ipaSaigon": "ʈəːj˨˩",
+        "nom": [
+          "𡗶"
+        ],
+        "nomBooks": 5,
+        "dialects": [
+          {
+            "kind": "old",
+            "reading": "blời",
+            "source": "de Rhodes 1651, col. 45"
+          },
+          {
+            "kind": "south",
+            "reading": "trời"
+          },
+          {
+            "kind": "north",
+            "reading": "giời",
+            "source": "Génibrel 1898, p. 274"
+          },
+          {
+            "kind": "jing",
+            "reading": "jəːi²¹（老天爺 ʔoŋ⁵⁵jəːi²¹）；tɕəːi²¹（天氣）",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "mbwn",
+          "ipa": "ɓɯn˨˦",
+          "forms": [
+            "𭑆",
+            "𭑙",
+            "𭑇",
+            "𮦗"
+          ],
+          "senseZh": "天（天空）",
+          "senseEn": "sky",
+          "source": "wiktionary"
+        },
+        {
+          "word": "ngoenz",
+          "ipa": "ŋon˧˩",
+          "forms": [
+            "𭥓",
+            "昋",
+            "昙",
+            "艮"
+          ],
+          "senseZh": "天（日、白天）",
+          "senseEn": "day",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "section": "opening",
+      "char": "地",
+      "en": "earth, land",
+      "pinghua": {
+        "readings": [
+          "ti6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "địa",
+        "svIpa": "ɗiə˧˨ʔ",
+        "word": "đất",
+        "ipaHanoi": "ɗət̚˧˦",
+        "ipaSaigon": "ɗək̚˦˥",
+        "rhyme": "-ất"
+      },
+      "zhuang": [
+        {
+          "word": "namh",
+          "ipa": "naːm˧",
+          "forms": [
+            "𡎜",
+            "南"
+          ],
+          "senseZh": "地、泥土",
+          "senseEn": "earth, soil",
+          "source": "wiktionary"
+        },
+        {
+          "word": "dieg",
+          "ipa": "tiːk̚˧",
+          "forms": [
+            "𭏢",
+            "𫭩",
+            "𭤵",
+            "𭍽"
+          ],
+          "senseZh": "地、地方",
+          "senseEn": "land, place",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "section": "opening",
+      "char": "舉",
+      "en": "lift, raise",
+      "pinghua": {
+        "readings": [
+          "ky2"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "cử",
+        "svIpa": "kɨ˧˩",
+        "word": "cất",
+        "ipaHanoi": "kət̚˧˦",
+        "ipaSaigon": "kək̚˦˥",
+        "rhyme": "-ất"
+      },
+      "zhuang": [
+        {
+          "word": "yaeuj",
+          "ipa": "jau˥",
+          "forms": [
+            "𭠞",
+            "𭠥",
+            "拞",
+            "𭠗"
+          ],
+          "senseZh": "抬、舉",
+          "senseEn": "to lift, carry",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "section": "opening",
+      "char": "存",
+      "en": "remain, exist",
+      "pinghua": {
+        "readings": [
+          "tʃon4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tồn",
+        "svIpa": "ton˨˩",
+        "word": "còn",
+        "ipaHanoi": "kɔn˨˩",
+        "ipaSaigon": "kɔŋ˨˩",
+        "rhyme": "-on"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 5,
+      "section": "opening",
+      "char": "子",
+      "en": "child, son",
+      "pinghua": {
+        "readings": [
+          "tʃi2"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tử",
+        "svIpa": "tɨ˧˩",
+        "word": "con",
+        "ipaHanoi": "kɔn˧˧",
+        "ipaSaigon": "kɔŋ˧˧",
+        "rhyme": "-on",
+        "nom": [
+          "昆",
+          "𡥵"
+        ],
+        "nomBooks": 6
+      },
+      "zhuang": [
+        {
+          "word": "lwg",
+          "ipa": "lɯk̚˧",
+          "forms": [
+            "𭒹",
+            "叻",
+            "仂",
+            "力"
+          ],
+          "senseZh": "子、孩子",
+          "senseEn": "child, son",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "lɯk6",
+          "source": "Li Fang-kuei 1956, p. 294"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "section": "opening",
+      "char": "孫",
+      "en": "grandchild",
+      "pinghua": {
+        "readings": [
+          "ɬun1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tôn",
+        "svIpa": "ton˧˧",
+        "word": "cháu",
+        "ipaHanoi": "tɕaw˧˦",
+        "ipaSaigon": "caw˦˥",
+        "rhyme": "-áu"
+      },
+      "zhuang": [
+        {
+          "word": "lan",
+          "ipa": "laːn˨˦",
+          "forms": [
+            "𭓀",
+            "𰌮",
+            "𭓎",
+            "𬞕"
+          ],
+          "senseZh": "孫、外孫",
+          "senseEn": "grandchild",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "section": "opening",
+      "char": "六",
+      "en": "six",
+      "pinghua": {
+        "readings": [
+          "lœk8a"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "lục",
+        "svIpa": "lʊwk͡p̚˧˨ʔ",
+        "word": "sáu",
+        "ipaHanoi": "saw˧˦",
+        "ipaSaigon": "ʂaw˦˥",
+        "rhyme": "-áu",
+        "nom": [
+          "𦒹"
+        ],
+        "nomBooks": 5,
+        "dialects": [
+          {
+            "kind": "jing",
+            "reading": "tʰaːu³⁵",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "loeg",
+          "ipa": "lok̚˧",
+          "senseZh": "六",
+          "senseEn": "six",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "section": "opening",
+      "char": "三",
+      "en": "three",
+      "pinghua": {
+        "readings": [
+          "ɬam1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tam",
+        "svIpa": "taːm˧˧",
+        "word": "ba",
+        "ipaHanoi": "ɓaː˧˧",
+        "ipaSaigon": "ɓaː˧˧",
+        "rhyme": "-a",
+        "nom": [
+          "巴",
+          "𠀧"
+        ],
+        "nomBooks": 6
+      },
+      "zhuang": [
+        {
+          "word": "sam",
+          "ipa": "θaːm˨˦",
+          "senseZh": "三",
+          "senseEn": "three",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "section": "opening",
+      "char": "家",
+      "en": "house, home",
+      "pinghua": {
+        "readings": [
+          "ka1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "gia",
+        "svIpa": "zaː˧˧",
+        "word": "nhà",
+        "ipaHanoi": "ɲaː˨˩",
+        "ipaSaigon": "ɲaː˨˩",
+        "rhyme": "-a",
+        "dialects": [
+          {
+            "kind": "south",
+            "reading": "nhà"
+          },
+          {
+            "kind": "jing",
+            "reading": "ȵa²¹",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "ranz",
+          "ipa": "ɣaːn˧˩",
+          "forms": [
+            "𭓨",
+            "兰",
+            "䒟",
+            "苒"
+          ],
+          "senseZh": "房屋、家",
+          "senseEn": "house, home",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "section": "opening",
+      "char": "國",
+      "en": "country, state",
+      "pinghua": {
+        "readings": [
+          "kok7b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "quốc",
+        "svIpa": "kuək̚˧˦",
+        "word": "nước",
+        "ipaHanoi": "nɨək̚˧˦",
+        "ipaSaigon": "nɨək̚˦˥",
+        "rhyme": "-ước",
+        "nom": [
+          "渃"
+        ],
+        "nomBooks": 6
+      },
+      "zhuang": [
+        {
+          "word": "guek",
+          "ipa": "kuːk̚˧˥",
+          "senseZh": "國、地區",
+          "senseEn": "country",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "section": "opening",
+      "char": "前",
+      "en": "front, before",
+      "pinghua": {
+        "readings": [
+          "tʃin4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tiền",
+        "svIpa": "tiən˨˩",
+        "word": "trước",
+        "ipaHanoi": "tɕɨək̚˧˦",
+        "ipaSaigon": "ʈɨək̚˦˥",
+        "rhyme": "-ước",
+        "dialects": [
+          {
+            "kind": "old",
+            "reading": "tlước",
+            "source": "de Rhodes 1651, col. 816"
+          },
+          {
+            "kind": "south",
+            "reading": "trước"
+          },
+          {
+            "kind": "jing",
+            "reading": "tɯək³⁵（先）",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": []
+    },
+    {
+      "index": 12,
+      "section": "opening",
+      "char": "後",
+      "en": "back, after",
+      "pinghua": {
+        "readings": [
+          "hɐu2",
+          "hɐu6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "hậu",
+        "svIpa": "həw˧˨ʔ",
+        "word": "sau",
+        "ipaHanoi": "saw˧˧",
+        "ipaSaigon": "ʂaw˧˧",
+        "rhyme": "-au"
+      },
+      "zhuang": [
+        {
+          "word": "laeng",
+          "ipa": "laŋ˨˦",
+          "forms": [
+            "𬙙"
+          ],
+          "senseZh": "後、背後",
+          "senseEn": "back, behind",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "section": "opening",
+      "char": "牛",
+      "en": "ox, buffalo",
+      "pinghua": {
+        "readings": [
+          "ȵɐu4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "ngưu",
+        "svIpa": "ŋiw˧˧",
+        "word": "trâu",
+        "ipaHanoi": "tɕəw˧˧",
+        "ipaSaigon": "ʈəw˧˧",
+        "rhyme": "-au",
+        "dialects": [
+          {
+            "kind": "old",
+            "reading": "tlâu",
+            "source": "de Rhodes 1651, col. 807"
+          },
+          {
+            "kind": "south",
+            "reading": "trâu"
+          },
+          {
+            "kind": "jing",
+            "reading": "təu⁵⁵",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "vaiz",
+          "ipa": "vaːi˧˩",
+          "forms": [
+            "犩",
+            "𤘢",
+            "𤜄",
+            "𤘹"
+          ],
+          "senseZh": "水牛",
+          "senseEn": "water buffalo",
+          "source": "wiktionary"
+        },
+        {
+          "word": "moz",
+          "ipa": "moː˧˩",
+          "forms": [
+            "𭷱",
+            "磨",
+            "𬌫",
+            "獏"
+          ],
+          "senseZh": "黃牛、牛",
+          "senseEn": "cattle, ox",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "xwai2",
+          "source": "Li Fang-kuei 1956, p. 294"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "section": "opening",
+      "char": "馬",
+      "en": "horse",
+      "pinghua": {
+        "readings": [
+          "ma3",
+          "ma5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "mã",
+        "svIpa": "maː˦ˀ˥",
+        "word": "ngựa",
+        "ipaHanoi": "ŋɨə˧˨ʔ",
+        "ipaSaigon": "ŋɨə˨˩˨",
+        "rhyme": "-ựa"
+      },
+      "zhuang": [
+        {
+          "word": "max",
+          "ipa": "maː˦˨",
+          "forms": [
+            "犸",
+            "獁",
+            "馬",
+            "马"
+          ],
+          "senseZh": "馬",
+          "senseEn": "horse",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "section": "opening",
+      "char": "距",
+      "en": "cock spur",
+      "pinghua": {
+        "readings": [
+          "ky5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "cự",
+        "svIpa": "kɨ˧˨ʔ",
+        "word": "cựa",
+        "ipaHanoi": "kɨə˧˨ʔ",
+        "ipaSaigon": "kɨə˨˩˨",
+        "rhyme": "-ựa"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 16,
+      "section": "opening",
+      "char": "牙",
+      "en": "tooth",
+      "pinghua": {
+        "readings": [
+          "ȵa4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "nha",
+        "svIpa": "ɲaː˧˧",
+        "word": "răng",
+        "ipaHanoi": "zaŋ˧˧",
+        "ipaSaigon": "ɹaŋ˧˧",
+        "rhyme": "-ăng",
+        "nom": [
+          "𪘵"
+        ],
+        "nomBooks": 5
+      },
+      "zhuang": [
+        {
+          "word": "heuj",
+          "ipa": "heːu˥",
+          "forms": [
+            "𭷐",
+            "𰠣",
+            "𭷑",
+            "啨"
+          ],
+          "senseZh": "牙、齒",
+          "senseEn": "tooth",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "section": "opening",
+      "char": "無",
+      "en": "not, without",
+      "pinghua": {
+        "readings": [
+          "fu4",
+          "mo3",
+          "mo4",
+          "mu4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "vô",
+        "svIpa": "vo˧˧",
+        "word": "chăng",
+        "ipaHanoi": "tɕaŋ˧˧",
+        "ipaSaigon": "caŋ˧˧",
+        "rhyme": "-ăng"
+      },
+      "zhuang": [
+        {
+          "word": "mbouj",
+          "ipa": "ɓou˥",
+          "forms": [
+            "否",
+            "冇",
+            "芪",
+            "布"
+          ],
+          "senseZh": "不、無、沒有",
+          "senseEn": "not, without",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "section": "opening",
+      "char": "有",
+      "en": "have, exist",
+      "pinghua": {
+        "readings": [
+          "jɐu5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "hữu",
+        "svIpa": "hiw˦ˀ˥",
+        "word": "có",
+        "ipaHanoi": "kɔ˧˦",
+        "ipaSaigon": "kɔ˦˥",
+        "rhyme": "-ó"
+      },
+      "zhuang": [
+        {
+          "word": "miz",
+          "ipa": "miː˧˩",
+          "forms": [
+            "眉",
+            "𥸬",
+            "𠷯",
+            "𱢺"
+          ],
+          "senseZh": "有、擁有",
+          "senseEn": "to have",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "section": "opening",
+      "char": "犬",
+      "en": "dog",
+      "pinghua": {
+        "readings": [
+          "hyn2"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "khuyển",
+        "svIpa": "xwiən˧˩",
+        "word": "chó",
+        "ipaHanoi": "tɕɔ˧˦",
+        "ipaSaigon": "cɔ˦˥",
+        "rhyme": "-ó"
+      },
+      "zhuang": [
+        {
+          "word": "ma",
+          "ipa": "maː˨˦",
+          "forms": [
+            "犸",
+            "獁",
+            "𬌫",
+            "𬍄"
+          ],
+          "senseZh": "狗",
+          "senseEn": "dog",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "ma1",
+          "source": "Li Fang-kuei 1956, p. 293"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "section": "opening",
+      "char": "羊",
+      "en": "sheep, goat",
+      "pinghua": {
+        "readings": [
+          "jiɐŋ4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "dương",
+        "svIpa": "zɨəŋ˧˧",
+        "word": "dê",
+        "ipaHanoi": "ze˧˧",
+        "ipaSaigon": "jej˧˧",
+        "rhyme": "-ê"
+      },
+      "zhuang": [
+        {
+          "word": "yiengz",
+          "ipa": "jiːŋ˧˩",
+          "forms": [
+            "𦍕"
+          ],
+          "senseZh": "羊、山羊",
+          "senseEn": "sheep, goat",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "section": "opening",
+      "char": "歸",
+      "en": "return home",
+      "pinghua": {
+        "readings": [
+          "kʷɐi1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "qui",
+        "svIpa": "kwi˧˧",
+        "word": "về",
+        "ipaHanoi": "ve˨˩",
+        "ipaSaigon": "vej˨˩",
+        "rhyme": "-ê"
+      },
+      "zhuang": [
+        {
+          "word": "ma",
+          "ipa": "maː˨˦",
+          "senseZh": "歸、返回",
+          "senseEn": "to return",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "section": "opening",
+      "char": "走",
+      "en": "walk, run",
+      "pinghua": {
+        "readings": [
+          "tʃɐu2"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tẩu",
+        "svIpa": "təw˧˩",
+        "word": "chạy",
+        "ipaHanoi": "tɕaj˧˨ʔ",
+        "ipaSaigon": "caj˨˩˨",
+        "rhyme": "-ạy"
+      },
+      "zhuang": [
+        {
+          "word": "byaij",
+          "ipa": "pʲaːi˥",
+          "forms": [
+            "𨃅",
+            "䠊",
+            "𬦱",
+            "派"
+          ],
+          "senseZh": "走、步行",
+          "senseEn": "to walk",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "plai3",
+          "source": "Li Fang-kuei 1956, p. 296"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "連山、上林等3點",
+          "reading": "pjaːi3",
+          "source": "ABVD; 王宇宙 2022, p. 21"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴",
+          "reading": "plaːi3",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "貴港",
+          "reading": "praːi3",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "來賓",
+          "reading": "pɣaːi3",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "phiải",
+          "forms": [
+            "𨃅"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "pəəi3",
+          "source": "Gregerson & Edmondson 1998, p. 160"
+        },
+        {
+          "group": "giay",
+          "place": "老街（熱依）",
+          "reading": "pjaai3",
+          "source": "Gregerson & Edmondson 1998, p. 160"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "section": "opening",
+      "char": "拜",
+      "en": "bow, worship",
+      "pinghua": {
+        "readings": [
+          "pai2",
+          "pai3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "bái",
+        "svIpa": "ɓaːj˧˦",
+        "word": "lạy",
+        "ipaHanoi": "laj˧˨ʔ",
+        "ipaSaigon": "laj˨˩˨",
+        "rhyme": "-ạy"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 24,
+      "section": "opening",
+      "char": "跪",
+      "en": "kneel",
+      "pinghua": {
+        "readings": [
+          "kʷɐi6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "quỵ",
+        "svIpa": "kwi˧˨ʔ",
+        "word": "quỳ",
+        "ipaHanoi": "kwi˨˩",
+        "ipaSaigon": "wɪj˨˩",
+        "rhyme": "-i"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 25,
+      "section": "opening",
+      "char": "去",
+      "en": "go",
+      "pinghua": {
+        "readings": [
+          "hy3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "khứ",
+        "svIpa": "xɨ˧˦",
+        "word": "đi",
+        "ipaHanoi": "ɗi˧˧",
+        "ipaSaigon": "ɗɪj˧˧",
+        "rhyme": "-i",
+        "nom": [
+          "𠫾"
+        ],
+        "nomBooks": 5
+      },
+      "zhuang": [
+        {
+          "word": "bae",
+          "ipa": "pai˨˦",
+          "forms": [
+            "𭆛",
+            "丕",
+            "批",
+            "䢙"
+          ],
+          "senseZh": "去",
+          "senseEn": "to go",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "poi1",
+          "source": "Li Fang-kuei 1956, p. 296"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "section": "opening",
+      "char": "來",
+      "en": "come",
+      "pinghua": {
+        "readings": [
+          "lai4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "lai",
+        "svIpa": "laːj˧˧",
+        "word": "lại",
+        "ipaHanoi": "laːj˧˨ʔ",
+        "ipaSaigon": "laːj˨˩˨",
+        "rhyme": "-ai"
+      },
+      "zhuang": [
+        {
+          "word": "daeuj",
+          "ipa": "tau˥",
+          "forms": [
+            "䢏",
+            "斗",
+            "﨣",
+            "𧻿"
+          ],
+          "senseZh": "來",
+          "senseEn": "to come",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "section": "opening",
+      "char": "女",
+      "en": "female, woman",
+      "pinghua": {
+        "readings": [
+          "ny5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "nữ",
+        "svIpa": "nɨ˦ˀ˥",
+        "word": "gái",
+        "ipaHanoi": "ɣaːj˧˦",
+        "ipaSaigon": "ɣaːj˦˥",
+        "rhyme": "-ai",
+        "nom": [
+          "𡛔"
+        ],
+        "nomBooks": 5
+      },
+      "zhuang": [
+        {
+          "word": "mbwk",
+          "ipa": "ɓɯk̚˥",
+          "forms": [
+            "𫱆",
+            "𭓏",
+            "娝",
+            "逼"
+          ],
+          "senseZh": "女（雌、女性）",
+          "senseEn": "female",
+          "source": "wiktionary"
+        },
+        {
+          "word": "meh",
+          "ipa": "meː˧",
+          "forms": [
+            "𭑫",
+            "姆",
+            "𫰤",
+            "𭒛"
+          ],
+          "senseZh": "母、女性",
+          "senseEn": "mother, woman",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "section": "opening",
+      "char": "男",
+      "en": "male, man",
+      "pinghua": {
+        "readings": [
+          "nam4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "nam",
+        "svIpa": "naːm˧˧",
+        "word": "trai",
+        "ipaHanoi": "tɕaːj˧˧",
+        "ipaSaigon": "ʈaːj˧˧",
+        "rhyme": "-ai"
+      },
+      "zhuang": [
+        {
+          "word": "sai",
+          "ipa": "θaːi˨˦",
+          "forms": [
+            "𪟞",
+            "𰌜",
+            "𭓑",
+            "𭓁"
+          ],
+          "senseZh": "男、男子",
+          "senseEn": "male, man",
+          "source": "wiktionary"
+        },
+        {
+          "word": "daeg",
+          "ipa": "tak̚˧",
+          "forms": [
+            "𢛳",
+            "特",
+            "㝵"
+          ],
+          "senseZh": "雄、男",
+          "senseEn": "male",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "tɑk6",
+          "source": "Li Fang-kuei 1956, p. 299"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "section": "opening",
+      "char": "帶",
+      "en": "belt, sash",
+      "pinghua": {
+        "readings": [
+          "tai3",
+          "nai3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "đái",
+        "svIpa": "ɗaːj˧˦",
+        "word": "đai",
+        "ipaHanoi": "ɗaːj˧˧",
+        "ipaSaigon": "ɗaːj˧˧",
+        "rhyme": "-ai"
+      },
+      "zhuang": [
+        {
+          "word": "sai",
+          "ipa": "θaːi˨˦",
+          "senseZh": "帶、腰帶",
+          "senseEn": "belt, ribbon",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "section": "opening",
+      "char": "冠",
+      "en": "cap, hat",
+      "pinghua": {
+        "readings": [
+          "kun1",
+          "kun3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "quan",
+        "svIpa": "kwaːn˧˧",
+        "word": "mũ",
+        "ipaHanoi": "mu˦ˀ˥",
+        "ipaSaigon": "mʊw˨˩˦",
+        "rhyme": "-u"
+      },
+      "zhuang": [
+        {
+          "word": "mauh",
+          "ipa": "maːu˧",
+          "forms": [
+            "𫷀",
+            "冐",
+            "𰟀",
+            "𤆬"
+          ],
+          "senseZh": "帽子",
+          "senseEn": "hat, cap",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "section": "opening",
+      "char": "足",
+      "en": "enough, sufficient",
+      "pinghua": {
+        "readings": [
+          "ɬœk7b",
+          "tʃœk7b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "túc",
+        "svIpa": "tʊwk͡p̚˧˦",
+        "word": "đủ",
+        "ipaHanoi": "ɗu˧˩",
+        "ipaSaigon": "ɗʊw˨˩˦",
+        "rhyme": "-u"
+      },
+      "zhuang": [
+        {
+          "word": "cuk",
+          "ipa": "ɕuk̚˥",
+          "forms": [
+            "𮇟",
+            "𭎣",
+            "𥭽",
+            "搐"
+          ],
+          "senseZh": "足、足夠",
+          "senseEn": "enough, sufficient",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "section": "opening",
+      "char": "多",
+      "en": "many, much",
+      "pinghua": {
+        "readings": [
+          "to1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "đa",
+        "svIpa": "ɗaː˧˧",
+        "word": "nhiều",
+        "ipaHanoi": "ɲiəw˨˩",
+        "ipaSaigon": "ɲiw˨˩",
+        "rhyme": "-iêu"
+      },
+      "zhuang": [
+        {
+          "word": "lai",
+          "ipa": "laːi˨˦",
+          "forms": [
+            "𫯓",
+            "來",
+            "𡥧",
+            "𡃤"
+          ],
+          "senseZh": "多、許多",
+          "senseEn": "many, much",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "section": "opening",
+      "char": "愛",
+      "en": "love",
+      "pinghua": {
+        "readings": [
+          "ai3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "ái",
+        "svIpa": "ʔaːj˧˦",
+        "word": "yêu",
+        "ipaHanoi": "ʔiəw˧˧",
+        "ipaSaigon": "ʔiw˧˧",
+        "rhyme": "-iêu"
+      },
+      "zhuang": [
+        {
+          "word": "ndiep",
+          "ipa": "ɗiːp̚˧˥",
+          "senseZh": "愛、疼愛",
+          "senseEn": "to love",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "section": "opening",
+      "char": "憎",
+      "en": "hate, detest",
+      "pinghua": {
+        "readings": [
+          "tʃɐŋ1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tăng",
+        "svIpa": "taŋ˧˧",
+        "word": "ghét",
+        "ipaHanoi": "ɣɛt̚˧˦",
+        "ipaSaigon": "ɣɛk̚˦˥",
+        "rhyme": "-ét"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 35,
+      "section": "opening",
+      "char": "識",
+      "en": "know, recognize",
+      "pinghua": {
+        "readings": [
+          "ʃek7b",
+          "tʃi3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "thức",
+        "svIpa": "tʰɨk̚˧˦",
+        "word": "biết",
+        "ipaHanoi": "ɓiət̚˧˦",
+        "ipaSaigon": "ɓiək̚˦˥",
+        "rhyme": "-ét"
+      },
+      "zhuang": [
+        {
+          "word": "rox",
+          "ipa": "ɣoː˦˨",
+          "forms": [
+            "𮀊",
+            "𥎵",
+            "⿰矢嚕",
+            "𰦘"
+          ],
+          "senseZh": "知道、識",
+          "senseEn": "to know",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "section": "opening",
+      "char": "知",
+      "en": "know, be aware",
+      "pinghua": {
+        "readings": [
+          "tʃi1",
+          "tʃi3"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "tri",
+        "svIpa": "tɕi˧˧",
+        "word": "hay",
+        "ipaHanoi": "haj˧˧",
+        "ipaSaigon": "haj˧˧",
+        "rhyme": "-ay"
+      },
+      "zhuang": [
+        {
+          "word": "rox",
+          "ipa": "ɣoː˦˨",
+          "forms": [
+            "𮀊",
+            "𥎵",
+            "⿰矢嚕",
+            "𰦘"
+          ],
+          "senseZh": "知道",
+          "senseEn": "to know",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "section": "opening",
+      "char": "木",
+      "en": "tree, wood",
+      "pinghua": {
+        "readings": [
+          "mœk8a"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "mộc",
+        "svIpa": "məwk͡p̚˧˨ʔ",
+        "word": "cây",
+        "ipaHanoi": "kəj˧˧",
+        "ipaSaigon": "kəj˧˧",
+        "rhyme": "-ay"
+      },
+      "zhuang": [
+        {
+          "word": "faex",
+          "ipa": "fai˦˨",
+          "forms": [
+            "𣔉",
+            "㭑",
+            "𭩼",
+            "柫"
+          ],
+          "senseZh": "樹、木",
+          "senseEn": "tree, wood",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "section": "opening",
+      "char": "根",
+      "en": "root",
+      "pinghua": {
+        "readings": [
+          "kɐn1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "căn",
+        "svIpa": "kan˧˧",
+        "word": "rễ",
+        "ipaHanoi": "ze˦ˀ˥",
+        "ipaSaigon": "ɹej˨˩˦",
+        "rhyme": "-ễ"
+      },
+      "zhuang": [
+        {
+          "word": "rag",
+          "ipa": "ɣaːk̚˧",
+          "senseZh": "樹根",
+          "senseEn": "root",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "section": "opening",
+      "char": "易",
+      "en": "easy",
+      "pinghua": {
+        "readings": [
+          "hek7b",
+          "ji6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "dị",
+        "svIpa": "zi˧˨ʔ",
+        "word": "dễ",
+        "ipaHanoi": "ze˦ˀ˥",
+        "ipaSaigon": "jej˨˩˦",
+        "rhyme": "-ễ"
+      },
+      "zhuang": []
+    },
+    {
+      "index": 40,
+      "section": "opening",
+      "char": "難",
+      "en": "difficult",
+      "pinghua": {
+        "readings": [
+          "nan4",
+          "nan6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "nan",
+        "svIpa": "naːn˧˧",
+        "word": "khôn",
+        "ipaHanoi": "xon˧˧",
+        "ipaSaigon": "kʰoŋ˧˧",
+        "rhyme": "-ôn"
+      },
+      "zhuang": [
+        {
+          "word": "nanz",
+          "ipa": "naːn˧˩",
+          "forms": [
+            "𭅥",
+            "𱍾",
+            "⿱难久",
+            "⿱麻久"
+          ],
+          "senseZh": "難",
+          "senseEn": "difficult",
+          "source": "wiktionary"
+        }
+      ]
+    },
+    {
+      "index": 119,
+      "section": "survey",
+      "char": "石",
+      "en": "stone",
+      "pinghua": {
+        "readings": [
+          "ʃek8b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "thạch",
+        "svIpa": "tʰajk̟̚˧˨ʔ",
+        "word": "đá",
+        "ipaHanoi": "ɗaː˧˦",
+        "ipaSaigon": "ɗaː˦˥",
+        "nom": [
+          "𥒥"
+        ],
+        "nomBooks": 5
+      },
+      "zhuang": [
+        {
+          "word": "rin",
+          "ipa": "ɣin˨˦",
+          "forms": [
+            "𬒞",
+            "𰧄",
+            "𮀡",
+            "砛"
+          ],
+          "senseZh": "石頭",
+          "senseEn": "stone",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "rin1",
+          "source": "Li Fang-kuei 1956, p. 301"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "扶綏、廣南等4點",
+          "reading": "thin1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保、文馬",
+          "reading": "thən2",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "靖西、崇左",
+          "reading": "thən1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "上思",
+          "reading": "then1",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "thin",
+          "forms": [
+            "𬑾"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "thin1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "thən1",
+          "source": "Gregerson & Edmondson 1998, p. 159"
+        },
+        {
+          "group": "giay",
+          "place": "老街（熱依）",
+          "reading": "ðin1",
+          "source": "Gregerson & Edmondson 1998, p. 159"
+        }
+      ]
+    },
+    {
+      "index": 206,
+      "section": "survey",
+      "char": "林",
+      "en": "forest, woods",
+      "pinghua": {
+        "readings": [
+          "lɐm4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "lâm",
+        "svIpa": "ləm˧˧",
+        "word": "rừng",
+        "ipaHanoi": "zɨŋ˨˩",
+        "ipaSaigon": "ɹɨŋ˨˩"
+      },
+      "zhuang": [
+        {
+          "word": "ndoeng",
+          "ipa": "ɗoŋ˨˦",
+          "forms": [
+            "岽",
+            "崬",
+            "崠",
+            "𮅎"
+          ],
+          "senseZh": "樹林",
+          "senseEn": "forest",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴、貴港等5點",
+          "reading": "doŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "龍州、寧明等3點",
+          "reading": "duŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、未牙",
+          "reading": "dɔŋ1",
+          "source": "ABVD; 王宇宙 2022, p. 67"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "靖西、硯山",
+          "reading": "dɔːŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "ndongl [ʔdoŋ24]",
+          "forms": [
+            "𭩫",
+            "⿰月仝",
+            "⿱仝心"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "đông",
+          "forms": [
+            "棟",
+            "埬"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "ʔdoŋ1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "ʔdoŋ55 mai21",
+          "source": "李生蘭 2022, p. 57"
+        }
+      ]
+    },
+    {
+      "index": 235,
+      "section": "survey",
+      "char": "目",
+      "en": "eye",
+      "pinghua": {
+        "readings": [
+          "mœk8a"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "mục",
+        "svIpa": "mʊwk͡p̚˧˨ʔ",
+        "word": "mắt",
+        "ipaHanoi": "mat̚˧˦",
+        "ipaSaigon": "mak̚˦˥"
+      },
+      "zhuang": [
+        {
+          "word": "da",
+          "ipa": "taː˨˦",
+          "forms": [
+            "𥅂",
+            "𭾚",
+            "𰥗",
+            "𰥎"
+          ],
+          "senseZh": "眼睛",
+          "senseEn": "eye",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "貴港、來賓等4點",
+          "reading": "ta1",
+          "source": "ABVD; 王宇宙 2022, p. 41"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "扶綏、廣南等9點",
+          "reading": "tha1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "tha2",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "文馬",
+          "reading": "tho2",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "dal [lək42 ta24]",
+          "forms": [
+            "𰖂",
+            "⿱艹当",
+            "𭾚"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "tha",
+          "forms": [
+            "𱲬",
+            "他"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "tha1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "tha1",
+          "source": "蒲春春 2011, p. 62"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "tha42",
+          "source": "Gregerson & Edmondson 1998, p. 154"
+        }
+      ]
+    },
+    {
+      "index": 237,
+      "section": "survey",
+      "char": "頭",
+      "en": "head",
+      "pinghua": {
+        "readings": [
+          "tɐu4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "đầu",
+        "svIpa": "ɗəw˨˩",
+        "word": "đầu",
+        "ipaHanoi": "ɗəw˨˩",
+        "ipaSaigon": "ɗəw˨˩"
+      },
+      "zhuang": [
+        {
+          "word": "gyaeuj",
+          "ipa": "kʲau˥",
+          "forms": [
+            "九",
+            "久",
+            "位",
+            "柳"
+          ],
+          "senseZh": "頭",
+          "senseEn": "head",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "連山、上林",
+          "reading": "kjau3",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "貴港",
+          "reading": "krau3",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "來賓",
+          "reading": "kɣau3",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "扶綏、欽州等4點",
+          "reading": "lau3",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "jauc [tɕau52]",
+          "forms": [
+            "⿰贝九"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "thua",
+          "forms": [
+            "𫮐",
+            "頭"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "thuo1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "ʔbau24",
+          "source": "李生蘭 2022, p. 56"
+        }
+      ]
+    },
+    {
+      "index": 239,
+      "section": "survey",
+      "char": "髮",
+      "en": "hair",
+      "pinghua": {
+        "readings": [
+          "fat7b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "phát",
+        "svIpa": "faːt̚˧˦",
+        "word": "tóc",
+        "ipaHanoi": "tawk͡p̚˧˦",
+        "ipaSaigon": "tawk͡p̚˦˥"
+      },
+      "zhuang": [
+        {
+          "word": "byoem",
+          "ipa": "pʲom˨˦",
+          "forms": [
+            "𭯞",
+            "𰚬",
+            "𱥞",
+            "⿱髟品"
+          ],
+          "senseZh": "頭髮",
+          "senseEn": "hair",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴",
+          "reading": "plom1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新",
+          "reading": "sum1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "phjɔːm2",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南",
+          "reading": "phɔm1",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "phiôm",
+          "forms": [
+            "𬴫"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "phjom1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "phjum1",
+          "source": "蒲春春 2011, p. 62"
+        }
+      ]
+    },
+    {
+      "index": 276,
+      "section": "survey",
+      "char": "見",
+      "en": "see",
+      "pinghua": {
+        "readings": [
+          "kin3",
+          "jyn6"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "kiến",
+        "svIpa": "kiən˧˦",
+        "word": "thấy",
+        "ipaHanoi": "tʰəj˧˦",
+        "ipaSaigon": "tʰəj˦˥"
+      },
+      "zhuang": [
+        {
+          "word": "raen",
+          "ipa": "ɣan˨˦",
+          "forms": [
+            "𰴑",
+            "⿺見文",
+            "倫",
+            "𬑆"
+          ],
+          "senseZh": "看見",
+          "senseEn": "to see",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "hɑn1",
+          "source": "Li Fang-kuei 1956, p. 293"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、隆安等3點",
+          "reading": "then1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "扶綏、欽州",
+          "reading": "thin1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "靖西、硯山",
+          "reading": "than1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "than2",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "hăn / thăn",
+          "forms": [
+            "𬢀",
+            "欣"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "han44",
+          "source": "蒲春春 2011, p. 12"
+        }
+      ]
+    },
+    {
+      "index": 322,
+      "section": "survey",
+      "char": "肩",
+      "en": "shoulder",
+      "pinghua": {
+        "readings": [
+          "kyn1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "kiên",
+        "svIpa": "kiən˧˧",
+        "word": "vai",
+        "ipaHanoi": "vaːj˧˧",
+        "ipaSaigon": "vaːj˧˧"
+      },
+      "zhuang": [
+        {
+          "word": "mbaq",
+          "ipa": "ɓaː˧˥",
+          "forms": [
+            "𭨼",
+            "𮌙",
+            "𰯜",
+            "⿰肩罢"
+          ],
+          "senseZh": "肩",
+          "senseEn": "shoulder",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴馬頭",
+          "reading": "ʔba5",
+          "source": "Li Fang-kuei 1956, p. 294"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴、廣南等12點",
+          "reading": "ba5",
+          "source": "ABVD; 王宇宙 2022, p. 27"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新、德保",
+          "reading": "ba6",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "連山",
+          "reading": "pa5",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "文馬",
+          "reading": "bo5",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "mbas [paŋ42 ʔba35]",
+          "forms": [
+            "𭨼",
+            "𭠻"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "ba5",
+          "source": "蒲春春 2011, p. 49"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "ʔba42",
+          "source": "Gregerson & Edmondson 1998, p. 154"
+        }
+      ]
+    },
+    {
+      "index": 422,
+      "section": "survey",
+      "char": "尾",
+      "en": "tail",
+      "pinghua": {
+        "readings": [
+          "me1",
+          "mi5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "vĩ",
+        "svIpa": "vi˦ˀ˥",
+        "word": "đuôi",
+        "ipaHanoi": "ɗuəj˧˧",
+        "ipaSaigon": "ɗuj˧˧",
+        "nom": [
+          "𡳪"
+        ],
+        "nomBooks": 5
+      },
+      "zhuang": [
+        {
+          "word": "rieng",
+          "ipa": "ɣiːŋ˨˦",
+          "forms": [
+            "𭯢",
+            "𭯙",
+            "𰎅",
+            "⿺尾羊"
+          ],
+          "senseZh": "尾巴",
+          "senseEn": "tail",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴",
+          "reading": "ɣiəŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "貴港",
+          "reading": "rɯːŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "來賓",
+          "reading": "ɣɯːŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新、龍州等3點",
+          "reading": "haːŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "thaːŋ53",
+          "source": "李生蘭 2022, p. 56"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "thuŋ1",
+          "source": "Gregerson & Edmondson 1998, p. 159"
+        },
+        {
+          "group": "giay",
+          "place": "老街（熱依）",
+          "reading": "ðɯŋ1",
+          "source": "Gregerson & Edmondson 1998, p. 159"
+        }
+      ]
+    },
+    {
+      "index": 427,
+      "section": "survey",
+      "char": "月",
+      "en": "month, moon",
+      "pinghua": {
+        "readings": [
+          "ȵyt8a"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "nguyệt",
+        "svIpa": "ŋwiət̚˧˨ʔ",
+        "word": "tháng",
+        "ipaHanoi": "tʰaːŋ˧˦",
+        "ipaSaigon": "tʰaːŋ˦˥",
+        "note": "《三千字》釋月為 tháng（月份）；月亮作 trăng / giăng",
+        "dialects": [
+          {
+            "kind": "old",
+            "reading": "blang",
+            "source": "de Rhodes 1651, col. 40"
+          },
+          {
+            "kind": "south",
+            "reading": "trăng"
+          },
+          {
+            "kind": "north",
+            "reading": "giăng",
+            "source": "Génibrel 1898, p. 266"
+          },
+          {
+            "kind": "jing",
+            "reading": "tɕaːŋ⁵⁵（ʔoŋ⁵⁵tɕaːŋ⁵⁵）",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "ndwen",
+          "ipa": "ɗɯːn˨˦",
+          "forms": [
+            "⿰月天",
+            "𬚻",
+            "𦙖",
+            "𰗅"
+          ],
+          "senseZh": "月亮、月",
+          "senseEn": "moon, month",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "貴港、來賓等4點",
+          "reading": "dɯːn1",
+          "source": "ABVD; 王宇宙 2022, p. 33"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保、靖西等3點",
+          "reading": "duːn1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴",
+          "reading": "dɯən1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南",
+          "reading": "doːn1",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "ndianl [ðoŋ33 ʔdiɛn4]",
+          "forms": [
+            "⿱天月",
+            "虬"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        }
+      ]
+    },
+    {
+      "index": 478,
+      "section": "survey",
+      "char": "飛",
+      "en": "fly",
+      "pinghua": {
+        "readings": [
+          "fi1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "phi",
+        "svIpa": "fi˧˧",
+        "word": "bay",
+        "ipaHanoi": "ɓaj˧˧",
+        "ipaSaigon": "ɓaj˧˧"
+      },
+      "zhuang": [
+        {
+          "word": "mbin",
+          "ipa": "ɓin˨˦",
+          "forms": [
+            "𬼬",
+            "𰁋",
+            "⿰貧飞",
+            "𬼢"
+          ],
+          "senseZh": "飛",
+          "senseEn": "to fly",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴、貴港等6點",
+          "reading": "bin1",
+          "source": "ABVD; 王宇宙 2022, p. 22"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保、硯山",
+          "reading": "ban2",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、上思",
+          "reading": "ben1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "文馬、崇左",
+          "reading": "bən1",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "mbinl [ʔbin24]",
+          "forms": [
+            "𬼬"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "bân",
+          "forms": [
+            "𫗌"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "金龍（岱）",
+          "reading": "ʔbin53",
+          "source": "李生蘭 2022, p. 52"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "bin1",
+          "source": "蒲春春 2011, p. 49"
+        }
+      ]
+    },
+    {
+      "index": 792,
+      "section": "survey",
+      "char": "骨",
+      "en": "bone",
+      "pinghua": {
+        "readings": [
+          "kʷɐt7b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "cốt",
+        "svIpa": "kot̚˧˦",
+        "word": "xương",
+        "ipaHanoi": "sɨəŋ˧˧",
+        "ipaSaigon": "sɨəŋ˧˧"
+      },
+      "zhuang": [
+        {
+          "word": "ndok",
+          "ipa": "ɗoːk̚˧˥",
+          "forms": [
+            "骼",
+            "𮪳",
+            "𮪰",
+            "𬴒"
+          ],
+          "senseZh": "骨",
+          "senseEn": "bone",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "連山",
+          "reading": "loːk9",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴、貴港等6點",
+          "reading": "doːk9",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、龍州等3點",
+          "reading": "duk7",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新",
+          "reading": "duk10",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "đúc",
+          "forms": [
+            "骨",
+            "𬴓"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "ʔduk3",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "ʔduk55",
+          "source": "李生蘭 2022, p. 57"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "ʔdok",
+          "source": "Gregerson & Edmondson 1998, p. 156"
+        }
+      ]
+    },
+    {
+      "index": 883,
+      "section": "survey",
+      "char": "卵",
+      "en": "egg",
+      "pinghua": {
+        "readings": [
+          "lun5"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "noãn",
+        "svIpa": "nwaːn˦ˀ˥",
+        "word": "trứng",
+        "ipaHanoi": "tɕɨŋ˧˦",
+        "ipaSaigon": "ʈɨŋ˦˥",
+        "dialects": [
+          {
+            "kind": "old",
+            "reading": "tlứng，或 trứng",
+            "source": "de Rhodes 1651, col. 815"
+          },
+          {
+            "kind": "south",
+            "reading": "trứng"
+          },
+          {
+            "kind": "jing",
+            "reading": "tɯŋ³⁵",
+            "source": "語保 2021 防城港"
+          }
+        ]
+      },
+      "zhuang": [
+        {
+          "word": "gyaeq",
+          "ipa": "kʲai˧˥",
+          "forms": [
+            "㖒",
+            "𮕊",
+            "𰳢",
+            "⿰蛋鳮"
+          ],
+          "senseZh": "蛋",
+          "senseEn": "egg",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "靖西、龍州等3點",
+          "reading": "khjai5",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、硯山",
+          "reading": "tɕhai5",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "連山、上林",
+          "reading": "kjai5",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "khjai6",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "jais [tɕɐi35]",
+          "forms": [
+            "⿱〇一"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "xáy",
+          "forms": [
+            "界"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "sɐj3",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "金龍（岱）",
+          "reading": "ɬai55",
+          "source": "李生蘭 2022, p. 54"
+        }
+      ]
+    },
+    {
+      "index": 926,
+      "section": "survey",
+      "char": "紅",
+      "en": "red",
+      "pinghua": {
+        "readings": [
+          "kœŋ1",
+          "hœŋ4"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "hồng",
+        "svIpa": "həwŋ͡m˨˩",
+        "word": "đỏ",
+        "ipaHanoi": "ɗɔ˧˩",
+        "ipaSaigon": "ɗɔ˨˩˦"
+      },
+      "zhuang": [
+        {
+          "word": "nding",
+          "ipa": "ɗiŋ˨˦",
+          "forms": [
+            "𬻤",
+            "𬮟",
+            "炩",
+            "焛"
+          ],
+          "senseZh": "紅",
+          "senseEn": "red",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "武鳴、貴港等4點",
+          "reading": "diŋ1",
+          "source": "ABVD; 王宇宙 2022, p. 57"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "廣南、靖西等4點",
+          "reading": "deːŋ1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新",
+          "reading": "deːŋ1′",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "deːŋ2",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "ndingl [ʔdiŋ24]",
+          "forms": [
+            "⿺色并"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "đeng",
+          "forms": [
+            "𧹙"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "ʔdɛŋ1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "金龍（岱）",
+          "reading": "ʔdɛŋ53",
+          "source": "李生蘭 2022, p. 53"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "ʔdɛːŋ53",
+          "source": "李生蘭 2022, p. 56"
+        }
+      ]
+    },
+    {
+      "index": 1001,
+      "section": "survey",
+      "char": "花",
+      "en": "flower",
+      "pinghua": {
+        "readings": [
+          "wa1"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "hoa",
+        "svIpa": "hwaː˧˧",
+        "word": "hoa",
+        "ipaHanoi": "hwaː˧˧",
+        "ipaSaigon": "hwaː˧˧"
+      },
+      "zhuang": [
+        {
+          "word": "ndok",
+          "ipa": "ɗoːk̚˧˥",
+          "forms": [
+            "𫇥",
+            "⿰若朵"
+          ],
+          "senseZh": "花",
+          "senseEn": "flower",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "龍州、崇左",
+          "reading": "bjoːk7",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "寧明",
+          "reading": "bjoːk9",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "上思",
+          "reading": "boːk9",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新",
+          "reading": "ʔjoːk10",
+          "source": "ABVD"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "bioóc",
+          "forms": [
+            "𫇥"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "ʔbjɔk3",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "金龍（岱）",
+          "reading": "joːk33",
+          "source": "李生蘭 2022, p. 52"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "joːk35",
+          "source": "李生蘭 2022, p. 55"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "bjok35",
+          "source": "蒲春春 2011, p. 11"
+        },
+        {
+          "group": "giay",
+          "place": "老街（熱依）",
+          "reading": "ʔdok9 va2",
+          "source": "Gregerson & Edmondson 1998, p. 161"
+        }
+      ]
+    },
+    {
+      "index": 1061,
+      "section": "survey",
+      "char": "腳",
+      "en": "leg, foot",
+      "pinghua": {
+        "readings": [
+          "kiɐk7b"
+        ],
+        "level": 1
+      },
+      "vi": {
+        "sv": "cước",
+        "svIpa": "kɨək̚˧˦",
+        "word": "chân",
+        "ipaHanoi": "tɕən˧˧",
+        "ipaSaigon": "cəŋ˧˧"
+      },
+      "zhuang": [
+        {
+          "word": "ga",
+          "ipa": "kaː˨˦",
+          "forms": [
+            "𮛑",
+            "胩",
+            "跏",
+            "軻"
+          ],
+          "senseZh": "腳",
+          "senseEn": "leg",
+          "source": "wiktionary"
+        }
+      ],
+      "surveys": [
+        {
+          "group": "zhuang-survey",
+          "place": "貴港、來賓等5點",
+          "reading": "ka1",
+          "source": "ABVD; 王宇宙 2022, p. 48"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "大新、廣南等5點",
+          "reading": "kha1",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "德保",
+          "reading": "kha2",
+          "source": "ABVD"
+        },
+        {
+          "group": "zhuang-survey",
+          "place": "文馬",
+          "reading": "kho2",
+          "source": "ABVD"
+        },
+        {
+          "group": "bouyei",
+          "place": "望謨（布依）",
+          "reading": "gal [ka24]",
+          "forms": [
+            "𮛑"
+          ],
+          "source": "ABVD 望謨; zi.tools 布依字表"
+        },
+        {
+          "group": "tay",
+          "place": "岱語（Nôm Tày）",
+          "reading": "kha",
+          "forms": [
+            "𬦡"
+          ],
+          "source": "Từ điển chữ Nôm Tày (2003, VNPF)"
+        },
+        {
+          "group": "tay",
+          "place": "高平（岱）",
+          "reading": "kha1",
+          "source": "ABVD 高平"
+        },
+        {
+          "group": "tay",
+          "place": "金龍（岱）",
+          "reading": "kha53",
+          "source": "李生蘭 2022, p. 52"
+        },
+        {
+          "group": "tay",
+          "place": "下琅（岱）",
+          "reading": "kha53",
+          "source": "李生蘭 2022, p. 55"
+        },
+        {
+          "group": "nung",
+          "place": "諒山（儂）",
+          "reading": "kha1",
+          "source": "蒲春春 2011, p. 49"
+        },
+        {
+          "group": "caolan",
+          "place": "宣光（高欄）",
+          "reading": "ha",
+          "source": "Gregerson & Edmondson 1998, p. 155"
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   sawndip: ['sawndip.title', 'sawndip.seo'],
   baiwen: ['baiwen.title', 'baiwen.seo'],
   nom: ['nom.title', 'nom.seo'],
+  trilingual: ['trilingual.title', 'trilingual.seo'],
   'thanh-hoa': ['thanhHoa.title', 'thanhHoa.seo'],
   gukja: ['gukja.title', 'gukja.seo'],
   convert: ['convert.title', 'convert.seo'],

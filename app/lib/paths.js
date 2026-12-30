@@ -27,6 +27,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'sawndip', label: 'nav.sawndip' },
   { path: 'baiwen', label: 'nav.baiwen' },
   { path: 'nom', label: 'nav.nom' },
+  { path: 'trilingual', label: 'nav.trilingual' },
   { path: 'thanh-hoa', label: 'nav.thanhHoa' },
   { path: 'gukja', label: 'nav.gukja' },
   { path: 'convert', label: 'nav.convert' },
