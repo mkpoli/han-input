@@ -94,5 +94,7 @@ describe('dialect search filtering', () => {
     }
     const sky = mapPointsOf(data.words.find(w => w.id === 'sky'))
     expect(sky.map(p => p.spotId)).toEqual(['south', 'north', 'jing', 'hoabinh', 'bi', 'sonla', 'thanhhoa'])
+    const six = mapPointsOf(data.words.find(w => w.id === 'six'))
+    expect(six.map(p => p.spotId)).toEqual(['jing', 'hoabinh', 'bi', 'sonla', 'thanhhoa'])
   })
 })

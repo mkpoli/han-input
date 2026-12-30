@@ -11,8 +11,37 @@
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
   let failed = $state(false)
-  /** @type {'dated' | 'modern' | 'dialects'} */
-  let tab = $state(typeof location !== 'undefined' && location.hash === '#nom-dialects' ? 'dialects' : typeof location !== 'undefined' && location.hash === '#nom-modern' ? 'modern' : 'dated')
+  /** @type {readonly ('dated' | 'modern' | 'dialects')[]} */
+  const TABS = ['dated', 'modern', 'dialects']
+  const tabFromHash = () => {
+    if (typeof location === 'undefined') return 'dated'
+    if (location.hash === '#nom-dialects') return 'dialects'
+    if (location.hash === '#nom-modern') return 'modern'
+    return 'dated'
+  }
+  let tab = $state(/** @type {'dated' | 'modern' | 'dialects'} */ (tabFromHash()))
+  /** @param {'dated' | 'modern' | 'dialects'} next @param {boolean} [focus] */
+  function selectTab(next, focus = false) {
+    tab = next
+    if (typeof history !== 'undefined' && typeof location !== 'undefined') {
+      const hash = next === 'dated' ? '' : `#nom-${next}`
+      history.replaceState(null, '', `${location.pathname}${location.search}${hash}`)
+    }
+    if (focus) document.getElementById(`nom-tab-${next}`)?.focus()
+  }
+  /** @param {KeyboardEvent} event @param {number} idx */
+  function onTabKey(event, idx) {
+    if (event.key === 'ArrowRight') { event.preventDefault(); selectTab(TABS[(idx + 1) % TABS.length], true) }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); selectTab(TABS[(idx + TABS.length - 1) % TABS.length], true) }
+    else if (event.key === 'Home') { event.preventDefault(); selectTab(TABS[0], true) }
+    else if (event.key === 'End') { event.preventDefault(); selectTab(TABS[TABS.length - 1], true) }
+  }
+  $effect(() => {
+    if (typeof window === 'undefined') return
+    const onHash = () => { tab = tabFromHash() }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  })
   const wide = new MediaQuery('min-width: 641px')
   function load() {
     failed = false
@@ -41,16 +70,19 @@
     oncompositionend={event => setQuery(event.currentTarget.value)} />
 
   <div class="nom-tabs" role="tablist" aria-label={t('nom.jump')}>
-    <button type="button" role="tab" aria-selected={tab === 'dated'} class:on={tab === 'dated'}
-      onclick={() => { tab = 'dated' }}>{t('nom.dated')}</button>
-    <button type="button" role="tab" aria-selected={tab === 'modern'} class:on={tab === 'modern'}
-      onclick={() => { tab = 'modern' }}>{t('nom.modern')}</button>
-    <button type="button" role="tab" aria-selected={tab === 'dialects'} class:on={tab === 'dialects'}
-      onclick={() => { tab = 'dialects' }}>{t('nom.dialects.title')}</button>
+    <button id="nom-tab-dated" type="button" role="tab" aria-selected={tab === 'dated'} aria-controls="nom-panel-dated"
+      tabindex={tab === 'dated' ? 0 : -1} class:on={tab === 'dated'}
+      onclick={() => selectTab('dated')} onkeydown={e => onTabKey(e, 0)}>{t('nom.dated')}</button>
+    <button id="nom-tab-modern" type="button" role="tab" aria-selected={tab === 'modern'} aria-controls="nom-panel-modern"
+      tabindex={tab === 'modern' ? 0 : -1} class:on={tab === 'modern'}
+      onclick={() => selectTab('modern')} onkeydown={e => onTabKey(e, 1)}>{t('nom.modern')}</button>
+    <button id="nom-tab-dialects" type="button" role="tab" aria-selected={tab === 'dialects'} aria-controls="nom-panel-dialects"
+      tabindex={tab === 'dialects' ? 0 : -1} class:on={tab === 'dialects'}
+      onclick={() => selectTab('dialects')} onkeydown={e => onTabKey(e, 2)}>{t('nom.dialects.title')}</button>
   </div>
 
   {#if tab === 'dialects'}
-    <div role="tabpanel">
+    <div id="nom-panel-dialects" role="tabpanel" aria-labelledby="nom-tab-dialects">
       <NomDialects query={route.q} />
     </div>
   {:else if failed}
@@ -60,7 +92,7 @@
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
   {:else if tab === 'dated'}
-    <div role="tabpanel">
+    <div id="nom-panel-dated" role="tabpanel" aria-labelledby="nom-tab-dated">
     <h2 id="nom-dated" class="ui-label section-head">{t('nom.dated')}</h2>
     <!-- The phone layout sets display on the rows, which can take their table roles away. -->
     <div class="table-wrap" role="region" aria-labelledby="nom-dated">
@@ -129,7 +161,7 @@
     </section>
     </div>
   {:else}
-    <div role="tabpanel">
+    <div id="nom-panel-modern" role="tabpanel" aria-labelledby="nom-tab-modern">
     <h2 id="nom-modern" class="ui-label section-head">{t('nom.modern')}</h2>
     <div class="table-wrap" role="region" aria-labelledby="nom-modern">
       <!-- svelte-ignore a11y_no_redundant_roles -->

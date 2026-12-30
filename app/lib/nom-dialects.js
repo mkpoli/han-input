@@ -110,7 +110,7 @@ export function mapPointsOf(word) {
   for (const row of word.rows) {
     if (row.kind === 'north' && row.reading) {
       points.push({ spotId: 'north', kind: 'north', reading: compactReading(row.reading), source: row.source })
-    } else if ((row.kind === 'south' || row.kind === 'standard') && row.reading) {
+    } else if (row.kind === 'south' && row.reading) {
       points.push({ spotId: 'south', kind: 'south', reading: compactReading(row.reading), source: row.source })
     } else if (row.kind === 'jing' && row.reading) {
       points.push({ spotId: 'jing', kind: 'jing', reading: compactReading(row.reading), source: row.source })

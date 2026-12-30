@@ -108,10 +108,9 @@
           {#if row.reading || chars.length || hasMuong}
             <li>
               <div class="row-head">
-                {#if row.kind === 'north' || row.kind === 'south' || row.kind === 'standard' || row.kind === 'jing' || row.kind === 'muong' || row.kind === 'phongnha' || row.kind === 'dialect-d'}
-                  {@const shapeKind = row.kind === 'standard' ? 'south' : row.kind}
+                {#if row.kind === 'north' || row.kind === 'south' || row.kind === 'jing' || row.kind === 'muong' || row.kind === 'phongnha' || row.kind === 'dialect-d'}
                   <svg class="sign" viewBox="-10 -10 20 20" aria-hidden="true">
-                    <path class="mark" class:hollow={shapeKind === 'south'} data-kind={shapeKind} d={SHAPES[shapeKind]} />
+                    <path class="mark" class:hollow={row.kind === 'south'} data-kind={row.kind} d={SHAPES[row.kind]} />
                   </svg>
                 {/if}
                 <span class="label" data-kind={row.kind}>{t(`nom.dialects.row.${row.label}`)}</span>
