@@ -235,9 +235,8 @@
   .toolbar select { width: auto; max-width: 240px; }
 
   .table-wrapper {
-    overflow: auto;
+    overflow: clip;
     max-inline-size: 100%;
-    max-block-size: min(70vh, 760px);
     container: kr-rhymes-table / inline-size;
     border: 1px solid var(--ui-color-border);
     border-radius: var(--ui-radius-md);
@@ -336,7 +335,7 @@
     .title-main { flex: 1 1 100%; }
     .toolbar { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .search-input, .toolbar select { width: 100%; max-width: none; min-width: 0; }
-    .table-wrapper { max-block-size: none; overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .table-wrapper { overflow: visible; border: 0; border-radius: 0; background: transparent; }
     .table-wrapper tbody tr {
       border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md);
       background: var(--ui-color-surface); margin-block-end: 10px; padding-bottom: 4px;

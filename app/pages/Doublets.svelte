@@ -328,9 +328,8 @@
   }
 
   .table-wrapper {
-    overflow: auto;
+    overflow: clip;
     max-inline-size: 100%;
-    max-block-size: min(70vh, 760px);
     container: doublets-table / inline-size;
     border: 1px solid var(--ui-color-border);
     border-radius: var(--ui-radius-md);
@@ -562,7 +561,6 @@
       margin-inline-start: 0;
     }
     .table-wrapper {
-      max-block-size: none;
       overflow: visible;
       border: 0;
       border-radius: 0;
