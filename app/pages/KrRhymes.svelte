@@ -11,7 +11,8 @@
     rowReadingColors,
   } from '../../src/kr-rhymes.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { open, route, setQuery } from '../lib/route.svelte.js'
+  import { route, setQuery } from '../lib/route.svelte.js'
+  import { choose } from '../lib/ui.svelte.js'
 
   /** @typedef {import('../../src/kr-rhymes.js').KrRhymeGroup} KrRhymeGroup */
   /** @typedef {import('../../src/kr-rhymes.js').KrRhymeFeature} KrRhymeFeature */
@@ -109,7 +110,7 @@
                   class="char-btn"
                   class:active={route.c === entry.char}
                   lang="zh-Hant"
-                  onclick={() => open(entry.char)}
+                  onclick={() => choose(entry.char)}
                 >{entry.char}</button>
                 <span class="meta">{entry.meta}</span>
               </div>
