@@ -124,9 +124,10 @@ AUTHORS = [
 ]
 
 CJK = r'[\u3400-\u9FFF\U00020000-\U0003FFFF]'
-NON_OP = r'[\u3400-\u9FFF\U00020000-\U0003FFFF](?<!音)(?<!反)(?<!切)'
-PAT_FANQIE = re.compile(rf'({CJK}{{0,2}}{NON_OP})(?:又|亦)?(?:音)?({CJK}{{2}}[反切])')
-PAT_ZHIYIN = re.compile(rf'({CJK}{{0,2}}{NON_OP})(?:又|亦)?音({CJK})(?![反切]|{CJK}[反切])')
+NON_OP = r'[\u3400-\u9FFF\U00020000-\U0003FFFF](?<!音)(?<!反)(?<!切)(?<!又)(?<!亦)'
+FQ_HEAD = r'[\u3400-\u9FFF\U00020000-\U0003FFFF](?<!云)(?<!曰)(?<!謂)(?<!為)(?<!作)(?<!音)'
+PAT_FANQIE = re.compile(rf'({CJK}{{0,2}}{NON_OP})(?:又|亦)?(?:音)?({FQ_HEAD}{CJK}[反切])')
+PAT_ZHIYIN = re.compile(rf'({CJK}{{0,2}}{NON_OP})(?:又|亦)?音({CJK})(?![反切]|{CJK}[反切]|禮)')
 PAT_DU = re.compile(rf'({CJK}{{0,2}}{NON_OP})(?:又|亦)?讀(?:為|如)({CJK})')
 
 # Build alias lookup supporting multiple candidates per single-char surname disambiguated by classic
@@ -140,7 +141,7 @@ def resolve_author(prefix, classic):
         if len(prefix) >= n:
             cand = prefix[-n:]
             if cand in ALIAS_MAP:
-                if n == 1 and len(prefix) >= 2 and prefix[-2] in "音讀為":
+                if n == 1 and len(prefix) >= 2 and prefix[-2] in "音讀為作":
                     continue
                 # Prefer classic-matched entry, then unrestricted entry
                 for aid, cabbr in ALIAS_MAP[cand]:
@@ -171,21 +172,18 @@ for classic, vol, title in LEAF_PAGES:
     for hw, note in entries:
         if any(k in hw for k in ("音義", "釋文", "四庫", "全書", "陸德")):
             continue
-        if lu_count < 18:
-            m0 = re.match(rf'^({CJK}{{2}}[反切])', note)
-            m1 = re.match(rf'^音({CJK})(?![反切])', note)
-            if m0:
-                key = ("ludeming", classic, hw, m0.group(1))
-                if key not in seen_keys:
-                    seen_keys.add(key)
-                    readings_by_author["ludeming"].append({"c": classic, "v": vol, "h": hw, "r": m0.group(1), "k": "fq", "n": note[:64]})
-                    lu_count += 1
-            elif m1 and m1.group(1) not in "義反切云曰同":
-                key = ("ludeming", classic, hw, "音" + m1.group(1))
-                if key not in seen_keys:
-                    seen_keys.add(key)
-                    readings_by_author["ludeming"].append({"c": classic, "v": vol, "h": hw, "r": "音" + m1.group(1), "k": "zy", "n": note[:64]})
-                    lu_count += 1
+        m0 = re.match(rf'^({FQ_HEAD}{CJK}[反切])', note)
+        m1 = re.match(rf'^音({CJK})(?![反切]|{CJK}[反切]|禮)', note)
+        if m0:
+            key = ("ludeming", classic, hw, m0.group(1))
+            if key not in seen_keys:
+                seen_keys.add(key)
+                readings_by_author["ludeming"].append({"c": classic, "v": vol, "h": hw, "r": m0.group(1), "k": "fq", "n": note[:64]})
+        elif m1 and m1.group(1) not in "義反切云曰同":
+            key = ("ludeming", classic, hw, "音" + m1.group(1))
+            if key not in seen_keys:
+                seen_keys.add(key)
+                readings_by_author["ludeming"].append({"c": classic, "v": vol, "h": hw, "r": "音" + m1.group(1), "k": "zy", "n": note[:64]})
 
         for m in PAT_FANQIE.finditer(note):
             pref, fq = m.group(1), m.group(2)

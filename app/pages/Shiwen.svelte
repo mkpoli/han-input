@@ -351,7 +351,9 @@
         placeholder={t('shiwen.searchPlaceholder')}
         bind:value={query}
       />
-      <span class="ui-count">{shownReadings.length} / {selected.totalReadings}</span>
+      <span class="ui-count">
+        {shownReadings.length} / {selected.readings.length}{#if selected.readings.length < selected.totalReadings} ({t('shiwen.sampledOf')} {selected.totalReadings}){/if}
+      </span>
     </div>
 
     {#if shownReadings.length === 0}
@@ -398,8 +400,8 @@
 
   <details class="card source-card">
     <summary>{t('shiwen.sources')}</summary>
-    <p class="src-note" lang="zh-Hant">
-      底本：<a href={data.edition.sourceUrl} target="_blank" rel="noopener noreferrer">{data.edition.title}</a>（維基文庫開放校對本，已抽檢 {data.edition.volumeCount} 卷，共 {data.edition.totalExtracted} 條標名音切：{data.edition.volumes.join('、')}）。
+    <p class="src-note">
+      {t('shiwen.editionLabel')}: <a href={data.edition.sourceUrl} target="_blank" rel="noopener noreferrer" lang="zh-Hant">{data.edition.title}</a> ({data.edition.volumeCount} · {data.edition.totalExtracted}) — <span lang="zh-Hant">{data.edition.volumes.join('、')}</span>.
     </p>
     <p class="src-note">{t('shiwen.sourceNote')}</p>
   </details>

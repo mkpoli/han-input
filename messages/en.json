@@ -1678,5 +1678,7 @@
   "shiwen.noReadingsInSample": "No attributed readings for this commentator in the currently extracted volumes.",
   "shiwen.noMatches": "No readings match the current filter.",
   "shiwen.sources": "Edition & biographical sources",
-  "shiwen.sourceNote": "Biographical origins and Qiao migrations are verified against Hou Hanshu, Sanguozhi, Jinshu, Songshu, Liangshu, Chenshu, Zhoushu, Weishu, Jiu Tangshu, and Jingdian Shiwen Xulu. Unattested counties (Liu Changzong, Shi Qian, Xie Qiao) are kept separate."
+  "shiwen.sourceNote": "Biographical origins and Qiao migrations are verified against Hou Hanshu, Sanguozhi, Jinshu, Songshu, Liangshu, Chenshu, Zhoushu, Weishu, Jiu Tangshu, and Jingdian Shiwen Xulu. Unattested counties (Liu Changzong, Shi Qian, Xie Qiao) are kept separate.",
+  "shiwen.sampledOf": "sample of",
+  "shiwen.editionLabel": "Edition"
 }
