@@ -16,6 +16,7 @@ export const PAGE_FILES = {
   phonetics: () => import('../pages/Phonetics.svelte'),
   abbreviations: () => import('../pages/Abbreviations.svelte'),
   rhymes: () => import('../pages/Rhymes.svelte'),
+  'kr-rhymes': () => import('../pages/KrRhymes.svelte'),
   dictionaries: () => import('../pages/Dictionaries.svelte'),
   shiwen: () => import('../pages/Shiwen.svelte'),
   traditions: () => import('../pages/Traditions.svelte'),
