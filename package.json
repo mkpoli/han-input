@@ -18,9 +18,9 @@
     "postinstall": "node scripts/prepare-composer.mjs"
   },
   "dependencies": {
-    "han-compose": "github:mkpoli/han-compose#5dd8ee9635a22d32f771482bd2688fdc1e07214e",
+    "han-compose": "github:mkpoli/han-compose#be63e0b58f933e3f5261fc7d47ec0c6009b4e959",
     "han-variants": "github:mkpoli/han-variants#31ec3da38533aa55bf7f7d233075e3afddb331cf",
-    "ids-input": "github:mkpoli/ids-input#23d98c662b1dbe10df852443f3bb4c017c75972a"
+    "ids-input": "github:mkpoli/ids-input#d3d0d0a5bbf282e494bd1b89bc6aa12062eb60e4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260819.1",

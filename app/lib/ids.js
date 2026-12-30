@@ -29,8 +29,8 @@ export const STRUCTURE_LIMIT = 600
  */
 export async function findByDescription(sequence, { signal, limit = STRUCTURE_LIMIT } = {}) {
   const text = sequence.trim()
-  // Operators and open slots alone name nothing yet.
-  if (!/[^\u2FF0-\u2FFF\u31EF⬚＋？?\s]/u.test(text)) return { described: [], contains: [] }
+  // Operators, operator notes (e.g. ⿿[90]), and open slots alone name nothing yet.
+  if (!/[^\u2FF0-\u2FFF\u31EF〾⬚＋？?\s]/u.test(text.replace(/(?<=[⿰-⿿㇯〾])\[[^\]]*\]/gu, ''))) return { described: [], contains: [] }
   // A modifier narrows the description to one character (⿻[1:]丨日 is 甲, ⿻丨日 申), so only exact
   // descriptions name it. A table that cannot be read is an error, not an empty answer.
   const [exact, found] = await Promise.all([
