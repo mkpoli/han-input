@@ -12,7 +12,7 @@
     { id: 'hans', href: 'https://hans.glyphatlas.org/', logo: '/sites/han-simplified.svg', name: '簡化字譜' },
     { id: 'tangut', href: 'https://tangut.mkpo.li/', logo: '/sites/tangut.svg', name: 'Tangut Input' },
     { id: 'jurchen', href: 'https://jurchen.mkpo.li/', logo: '/sites/jurchen.svg', name: 'Jurchen Input' },
-    { id: 'han', href: '/', logo: '/favicon.svg', name: 'Han Input' },
+    { id: 'han', href: '/', logo: '/favicon.svg', name: '漢字苑' },
     { id: 'ids', href: 'https://ids.mkpo.li/', logo: '/sites/ids.svg', name: 'IDS Workshop' },
   ]
   const more = $derived(`https://moji.mkpo.li/${i18n.locale === 'en' ? '' : `${i18n.locale}/`}`)
