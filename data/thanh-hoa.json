@@ -604,6 +604,538 @@
  }
 },
 {
+ "id": "tx",
+ "han": "常春州",
+ "vi": "Thường-Xuân",
+ "songs": [
+  {
+   "id": "tx1",
+   "leaf": "50b–51a",
+   "page": "86",
+   "local": {
+    "src": "tx1",
+    "w": 170,
+    "h": 1158
+   },
+   "gloss": {
+    "src": "tx1k",
+    "w": 170,
+    "h": 1173
+   },
+   "vi": [
+    "Mời ông thần sang ở trên làng, nhà người ở trên trình, mời người ở xa xích lại gần, ở dưới thời mời lên chiếu, lại ngồi trên chiếu, người vô thì mời ăn cơm uống rượu, người về bảo hộ cho."
+   ],
+   "zh": [
+    "請神明降臨村中，尊府高踞庭上，請在遠處者移步近前，在下座者請登席，再請席上就坐，尊駕進來則請用飯飲酒，尊駕回駕請加保佑。"
+   ]
+  },
+  {
+   "id": "tx2",
+   "leaf": "51a",
+   "page": "86",
+   "local": {
+    "src": "tx2",
+    "w": 80,
+    "h": 1173
+   },
+   "gloss": {
+    "src": "tx2k",
+    "w": 167,
+    "h": 1173
+   },
+   "vi": [
+    "Uống rượu đánh niêu bạt, thi rượu thì đánh trống chiêng, có bậu tô thì đánh cho vui vẻ.",
+    "Trở lên hai bài là tế thần ăn uống làm vui."
+   ],
+   "zh": [
+    "飲酒敲擊鐃鈸，賽酒則擊鼓敲鉦，有同伴歡聚〔？〕則敲打助興。",
+    "以上兩首為祭神飲宴作樂之歌。"
+   ]
+  },
+  {
+   "id": "tx3",
+   "leaf": "51a–51b",
+   "page": "86",
+   "local": {
+    "src": "tx3",
+    "w": 170,
+    "h": 1173
+   },
+   "gloss": {
+    "src": "tx3k",
+    "w": 161,
+    "h": 1165
+   },
+   "vi": [
+    "Nàng đến nhà tôi có đèn không, có đèn lồng không, không có chi mà ăn uống, có nước lã cho nàng uống đỡ nhọc, có bánh sen khô cho nàng ăn rồi hỏi thăm."
+   ],
+   "zh": [
+    "姑娘到我家來，可有燈嗎？可有燈籠嗎？家裡沒什麼吃喝的東西，只有涼水給姑娘解乏，只有乾蓮子餅給姑娘吃了再敘話問候。"
+   ]
+  },
+  {
+   "id": "tx4",
+   "leaf": "51b",
+   "page": "86",
+   "local": {
+    "src": "tx4",
+    "w": 158,
+    "h": 1165
+   },
+   "gloss": {
+    "src": "tx4k",
+    "w": 169,
+    "h": 1165
+   },
+   "vi": [
+    "Như rái dưới nước thì tốn cá, như con chuột vô ruộng thì tốn lúa, như tôi đến nhà thì tốn cơm rượu lợn gà.",
+    "Trở lên hai bài là trai gái."
+   ],
+   "zh": [
+    "好比水獺入水則耗魚，好比田鼠進田則耗稻，好比我上門來則耗費飯酒豬雞。",
+    "以上兩首為男女對唱。"
+   ]
+  },
+  {
+   "id": "tx5",
+   "leaf": "51b–52a",
+   "page": "86",
+   "local": {
+    "src": "tx5",
+    "w": 76,
+    "h": 1165
+   },
+   "gloss": {
+    "src": "tx5k",
+    "w": 81,
+    "h": 1168
+   },
+   "vi": [
+    "Nước cạn thì về biển, ma chết thì về mộ, quan tài táng xuống đất.",
+    "Bài nấy là khi tống táng."
+   ],
+   "zh": [
+    "水涸則歸海，亡魂則歸墓，棺木安葬入土。",
+    "此首為送葬時所唱。"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "zh": "在",
+   "vi": "ở",
+   "song": 1,
+   "local": {
+    "print": 0,
+    "hand": 1,
+    "form": "油"
+   },
+   "gloss": {
+    "print": 2,
+    "hand": 3,
+    "form": "於"
+   }
+  },
+  {
+   "zh": "上",
+   "vi": "trên",
+   "song": 1,
+   "local": {
+    "print": 4,
+    "hand": 5,
+    "form": "姅"
+   },
+   "gloss": {
+    "print": 6,
+    "hand": 7,
+    "form": "連"
+   }
+  },
+  {
+   "zh": "村",
+   "vi": "làng",
+   "song": 1,
+   "local": {
+    "print": 8,
+    "hand": 9,
+    "form": "斑"
+   },
+   "gloss": {
+    "print": 10,
+    "hand": 11,
+    "form": "廊"
+   }
+  },
+  {
+   "zh": "家",
+   "vi": "nhà",
+   "song": 1,
+   "local": {
+    "print": 12,
+    "hand": 13,
+    "form": "官"
+   },
+   "gloss": {
+    "print": 14,
+    "hand": 15,
+    "form": "茹"
+   }
+  },
+  {
+   "zh": "人",
+   "vi": "người",
+   "song": 1,
+   "local": {
+    "print": 16,
+    "hand": 17,
+    "form": "殘"
+   },
+   "gloss": {
+    "print": 18,
+    "hand": 19,
+    "form": "得"
+   }
+  },
+  {
+   "zh": "庭",
+   "vi": "trình",
+   "song": 1,
+   "local": {
+    "print": 20,
+    "hand": 21,
+    "form": "芷"
+   },
+   "gloss": {
+    "print": 22,
+    "hand": 23,
+    "form": "諟"
+   }
+  },
+  {
+   "zh": "喝",
+   "vi": "uống",
+   "song": 2,
+   "local": {
+    "print": 24,
+    "hand": 25,
+    "form": "旣"
+   },
+   "gloss": {
+    "print": 26,
+    "hand": 27,
+    "form": "𠯆"
+   }
+  },
+  {
+   "zh": "酒",
+   "vi": "rượu",
+   "song": 2,
+   "local": {
+    "print": 28,
+    "hand": 29,
+    "form": "婁"
+   },
+   "gloss": {
+    "print": 30,
+    "hand": 31,
+    "form": "𨢇"
+   }
+  },
+  {
+   "zh": "打",
+   "vi": "đánh",
+   "song": 2,
+   "local": {
+    "print": 32,
+    "hand": 33,
+    "form": "習"
+   },
+   "gloss": {
+    "print": 34,
+    "hand": 35,
+    "form": "打"
+   }
+  },
+  {
+   "zh": "鉦",
+   "vi": "chiêng",
+   "song": 2,
+   "local": {
+    "print": 36,
+    "hand": 37,
+    "form": "拱"
+   },
+   "gloss": {
+    "print": 38,
+    "hand": 39,
+    "form": "鉦"
+   }
+  },
+  {
+   "zh": "有",
+   "vi": "có",
+   "song": 2,
+   "local": {
+    "print": 40,
+    "hand": 41,
+    "form": "眉"
+   },
+   "gloss": {
+    "print": 42,
+    "hand": 43,
+    "form": "固"
+   }
+  },
+  {
+   "zh": "家",
+   "vi": "nhà",
+   "song": 3,
+   "local": {
+    "print": 44,
+    "hand": 45,
+    "form": "欣"
+   },
+   "gloss": {
+    "print": 46,
+    "hand": 47,
+    "form": "茹"
+   }
+  },
+  {
+   "zh": "不",
+   "vi": "không",
+   "song": 3,
+   "local": {
+    "print": 48,
+    "hand": 49,
+    "form": "透"
+   },
+   "gloss": {
+    "print": 50,
+    "hand": 51,
+    "form": "空"
+   }
+  },
+  {
+   "zh": "水",
+   "vi": "nước",
+   "song": 3,
+   "local": {
+    "print": 52,
+    "hand": 53,
+    "form": "稔"
+   },
+   "gloss": {
+    "print": 54,
+    "hand": 55,
+    "form": "渃"
+   }
+  },
+  {
+   "zh": "白水",
+   "vi": "lã",
+   "song": 3,
+   "local": {
+    "print": 56,
+    "hand": 57,
+    "form": "佐"
+   },
+   "gloss": {
+    "print": 58,
+    "hand": 59,
+    "form": "沼"
+   }
+  },
+  {
+   "zh": "餅",
+   "vi": "bánh",
+   "song": 3,
+   "local": {
+    "print": 60,
+    "hand": 61,
+    "form": "噤"
+   },
+   "gloss": {
+    "print": 62,
+    "hand": 63,
+    "form": "餅"
+   }
+  },
+  {
+   "zh": "給",
+   "vi": "cho",
+   "song": 3,
+   "local": {
+    "print": 64,
+    "hand": 65,
+    "form": "𣘃",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 66,
+    "hand": 67,
+    "form": "朱"
+   }
+  },
+  {
+   "zh": "吃",
+   "vi": "ăn",
+   "song": 3,
+   "local": {
+    "print": 68,
+    "hand": 69,
+    "form": "矯"
+   },
+   "gloss": {
+    "print": 70,
+    "hand": 71,
+    "form": "安"
+   }
+  },
+  {
+   "zh": "如",
+   "vi": "như",
+   "song": 4,
+   "local": {
+    "print": 72,
+    "hand": 73,
+    "form": "去"
+   },
+   "gloss": {
+    "print": 74,
+    "hand": 75,
+    "form": "如"
+   }
+  },
+  {
+   "zh": "田",
+   "vi": "ruộng",
+   "song": 4,
+   "local": {
+    "print": 76,
+    "hand": 77,
+    "form": "那"
+   },
+   "gloss": {
+    "print": 78,
+    "hand": 79,
+    "form": "𤲃"
+   }
+  },
+  {
+   "zh": "我",
+   "vi": "tôi",
+   "song": 4,
+   "local": {
+    "print": 80,
+    "hand": 81,
+    "form": "奏"
+   },
+   "gloss": {
+    "print": 82,
+    "hand": 83,
+    "form": "碎"
+   }
+  },
+  {
+   "zh": "雞",
+   "vi": "gà",
+   "song": 4,
+   "local": {
+    "print": 84,
+    "hand": 85,
+    "form": "𦭌",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 86,
+    "hand": 87,
+    "form": "鷄"
+   }
+  },
+  {
+   "zh": "乾涸",
+   "vi": "cạn",
+   "song": 5,
+   "local": {
+    "print": 88,
+    "hand": 89,
+    "form": "亨"
+   },
+   "gloss": {
+    "print": 90,
+    "hand": 91,
+    "form": "汧"
+   }
+  },
+  {
+   "zh": "海",
+   "vi": "biển",
+   "song": 5,
+   "local": {
+    "print": 92,
+    "hand": 93,
+    "form": "罷"
+   },
+   "gloss": {
+    "print": 94,
+    "hand": 95,
+    "form": "波"
+   }
+  },
+  {
+   "zh": "鬼",
+   "vi": "ma",
+   "song": 5,
+   "local": {
+    "print": 96,
+    "hand": 97,
+    "form": "匪"
+   },
+   "gloss": {
+    "print": 98,
+    "hand": 99,
+    "form": "麻"
+   }
+  },
+  {
+   "zh": "死",
+   "vi": "chết",
+   "song": 5,
+   "local": {
+    "print": 100,
+    "hand": 101,
+    "form": "載"
+   },
+   "gloss": {
+    "print": 102,
+    "hand": 103,
+    "form": "薨"
+   }
+  },
+  {
+   "zh": "墓",
+   "vi": "mộ",
+   "song": 5,
+   "local": {
+    "print": 104,
+    "hand": 105,
+    "form": "囂"
+   },
+   "gloss": {
+    "print": 106,
+    "hand": 107,
+    "form": "墓"
+   }
+  }
+ ],
+ "sheet": {
+  "src": "words-tx",
+  "w": 1200,
+  "h": 900
+ }
+},
+{
  "id": "nl",
  "han": "玉勒州",
  "vi": "Ngọc-Lặc",
@@ -2028,6 +2560,700 @@
   "src": "words-nl",
   "w": 1200,
   "h": 2800
+ }
+},
+{
+ "id": "lc",
+ "han": "良政州",
+ "vi": "Lương-Chánh",
+ "songs": [
+  {
+   "id": "lc1",
+   "leaf": "55a–55b",
+   "page": "89",
+   "local": {
+    "src": "lc1",
+    "w": 430,
+    "h": 1146
+   },
+   "gloss": {
+    "src": "lc1k",
+    "w": 593,
+    "h": 1150
+   },
+   "vi": [
+    "Già dê già giá, là tiếng kêu mời, cũng như thầy tăng khi lễ Phật, trước đánh tiếng rằng Nam mô A-di-đà Phật, rượu siêu là rượu cần.",
+    "Nay tôi mời thần thánh các ngài, tầm an được con lợn, bưng ra lúc bây giờ, mời ngài trở mặt lại lên giường cao chiếu rộng, mời ngài trở mặt mời ngồi, giờ nầy xin âm dương với ngài, cho một đồng sấp một đồng ngã, keo mô ngài cho keo nấy, thứ nhứt keo đi, thứ nhì keo lại, ngài trở mặt lại, ngài ngửa mặt trông, nước trầu mâm cỗ, lợn cái lợn đực, cơm nếp tháng năm, cơm chiêm tháng mười, chén rượu siêu cùng chén rượu chợ, thờ phụng hương hoa, mời ngài ăn ngài uống, để ngài binh hộ con cháu tôi. Mời ngài..."
+   ],
+   "zh": [
+    "「Già dê già giá」為呼請之聲，猶如僧人禮佛前先唱「南無阿彌陀佛」；「rượu siêu」即竿酒。",
+    "今我敬請諸位神聖，祈安備得豬隻〔？〕，此時端出奉上，請諸位轉面上高床廣席，請諸位轉面入座；此時向諸位擲筶求陰陽杯，賜一俯一仰，所求哪杯即賜哪杯，第一杯去，第二杯來，請諸位轉面回顧、仰面垂看：茶水檳榔筵席、母豬公豬、五月糯米飯、十月占稻飯、竿酒與市酒各一盞，敬奉香花，請諸位享用飲食，庇佑我子孫。敬請諸位……"
+   ]
+  },
+  {
+   "id": "lc2",
+   "leaf": "55b–56a",
+   "page": "90",
+   "local": {
+    "src": "lc2",
+    "w": 264,
+    "h": 1154
+   },
+   "gloss": {
+    "src": "lc2k",
+    "w": 339,
+    "h": 1154
+   },
+   "vi": [
+    "Thương nhau lắm không bỏ nhau được, thương nhau lắm tới nhà thăm em, còn thương anh bước lên nhà, nhai cau ăn trầu. Còn thương anh vào làng thăm anh, còn thương đến em ăn trầu với em, còn thương đến nhau ăn trầu thăm nhau, mưa quanh mặt nước tìm đến vực cá, vía trai tới đó lại trở về không. Thương anh lắm lắm."
+   ],
+   "zh": [
+    "相愛甚深難以相捨，相愛甚深登門看妹；尚念郎君便步入屋中，嚼檳榔吃荖葉。尚念郎君則入村探望，尚念妹子則與妹同嚼檳榔，彼此相念便共嚼檳榔相探；雨繞水面尋至魚淵，男兒魂魄到了那裡卻又空手而歸〔？〕。愛郎深切。"
+   ]
+  },
+  {
+   "id": "lc3",
+   "leaf": "56a–56b",
+   "page": "90",
+   "local": {
+    "src": "lc3",
+    "w": 378,
+    "h": 1154
+   },
+   "vi": [
+    "Tôi nhớ ngày nọ vong ốm vong đau, cơm ăn chẳng được cho mặt sầu rượi rượi, cho cháu con tan tác, đi bói đi khoa, giúp lấy cha già để cho mạnh khoẻ, những ngày còn bé cậy mẹ cậy cha, phải năm cha già cậy con cậy cháu, vậy có thi rằng:",
+    "Non nước đàn trường tôi tới đây.",
+    "Tôi đi mở bội một án nầy.",
+    "Bước tới đêm vong tôi liên giáo,",
+    "Nhà vong phú quí thọ vinh hoa."
+   ],
+   "zh": [
+    "我記得那日亡親生病臥痛，飯食難進，愁容滿面，令子孫離散，於是求卜作科儀，祈助老父康健；年幼時倚仗父母，值老父垂暮之年則倚仗兒孫，故有詩云：",
+    "山水壇場我至此，",
+    "我來開壇設此案〔？〕。",
+    "步入亡靈之夜連誦科教〔？〕，",
+    "願主家富貴壽榮華。"
+   ]
+  }
+ ],
+ "note": {
+  "id": "lc-note",
+  "leaf": "56b",
+  "page": "90",
+  "local": {
+   "src": "lc-note",
+   "w": 301,
+   "h": 1153
+  },
+  "vi": [
+   "Bài trên lời chúc sự thần, xin đài âm dương; bài thứ hai trai gái hát du xuân, trai uống rượu cần, gái thì đánh chiêng, đánh còng làm vui; bài thứ ba thì hai đứa trẻ con, chừng mười lăm mười tám tuổi, mỗi đứa cầm một cái chèo, ngồi trông mặt nhau mà hát, là ngày tết hát nhà thờ Lang."
+  ],
+  "zh": [
+   "上首為祝祭神明、祈求陰陽杯之辭；第二首為男女遊春對歌，男子飲竿酒，女子敲鉦擊鑼作樂；第三首由兩名十五至十八歲的少年，各持一枝船槳，面對面而坐對唱，係年節時於郎（土司）家祠堂所唱。"
+  ]
+ },
+ "words": [
+  {
+   "zh": "今",
+   "vi": "nay",
+   "song": 1,
+   "local": {
+    "print": 0,
+    "hand": 1,
+    "form": "欺"
+   },
+   "gloss": {
+    "print": 2,
+    "hand": 3,
+    "form": "𠉞"
+   }
+  },
+  {
+   "zh": "請",
+   "vi": "mời",
+   "song": 1,
+   "local": {
+    "print": 4,
+    "hand": 5,
+    "form": "嗊"
+   },
+   "gloss": {
+    "print": 6,
+    "hand": 7,
+    "form": "呶"
+   }
+  },
+  {
+   "zh": "聖",
+   "vi": "thánh",
+   "song": 1,
+   "local": {
+    "print": 8,
+    "hand": 9,
+    "form": "千"
+   },
+   "gloss": {
+    "print": 10,
+    "hand": 11,
+    "form": "聖"
+   }
+  },
+  {
+   "zh": "您",
+   "vi": "ngài",
+   "song": 1,
+   "local": {
+    "print": 12,
+    "hand": 13,
+    "form": "凱"
+   },
+   "gloss": {
+    "print": 14,
+    "hand": 15,
+    "form": "𠆳"
+   }
+  },
+  {
+   "zh": "豬",
+   "vi": "lợn",
+   "song": 1,
+   "local": {
+    "print": 16,
+    "hand": 17,
+    "form": "棍"
+   },
+   "gloss": {
+    "print": 18,
+    "hand": 19,
+    "form": "𤞼"
+   }
+  },
+  {
+   "zh": "來",
+   "vi": "lại",
+   "song": 1,
+   "local": {
+    "print": 20,
+    "hand": 21,
+    "form": "俚"
+   },
+   "gloss": {
+    "print": 22,
+    "hand": 23,
+    "form": "吏"
+   }
+  },
+  {
+   "zh": "床",
+   "vi": "giường",
+   "song": 1,
+   "local": {
+    "print": 24,
+    "hand": 25,
+    "form": "章"
+   },
+   "gloss": {
+    "print": 26,
+    "hand": 27,
+    "form": "床"
+   }
+  },
+  {
+   "zh": "席",
+   "vi": "chiếu",
+   "song": 1,
+   "local": {
+    "print": 28,
+    "hand": 29,
+    "form": "朝"
+   },
+   "gloss": {
+    "print": 30,
+    "hand": 31,
+    "form": "詔"
+   }
+  },
+  {
+   "zh": "寬",
+   "vi": "rộng",
+   "song": 1,
+   "local": {
+    "print": 32,
+    "hand": 33,
+    "form": "慍"
+   },
+   "gloss": {
+    "print": 34,
+    "hand": 35,
+    "form": "𢌌"
+   }
+  },
+  {
+   "zh": "坐",
+   "vi": "ngồi",
+   "song": 1,
+   "local": {
+    "print": 36,
+    "hand": 37,
+    "form": "𩓩",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 38,
+    "hand": 39,
+    "form": "𡌦"
+   }
+  },
+  {
+   "zh": "此",
+   "vi": "nầy",
+   "song": 1,
+   "local": {
+    "print": 40,
+    "hand": 41,
+    "form": "你"
+   },
+   "gloss": {
+    "print": 42,
+    "hand": 43,
+    "form": "尼"
+   }
+  },
+  {
+   "zh": "求",
+   "vi": "xin",
+   "song": 1,
+   "local": {
+    "print": 44,
+    "hand": 45,
+    "form": "𠱋",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 46,
+    "hand": 47,
+    "form": "吀"
+   }
+  },
+  {
+   "zh": "覆",
+   "vi": "sấp",
+   "song": 1,
+   "local": {
+    "print": 48,
+    "hand": 49,
+    "form": "泣"
+   },
+   "gloss": {
+    "print": 50,
+    "hand": 51,
+    "form": "𢆥",
+    "unsure": true
+   }
+  },
+  {
+   "zh": "哪",
+   "vi": "mô",
+   "song": 1,
+   "local": {
+    "print": 52,
+    "hand": 53,
+    "form": "奴"
+   },
+   "gloss": {
+    "print": 54,
+    "hand": 55,
+    "form": "模"
+   }
+  },
+  {
+   "zh": "第",
+   "vi": "thứ",
+   "song": 1,
+   "local": {
+    "print": 56,
+    "hand": 57,
+    "form": "使"
+   },
+   "gloss": {
+    "print": 58,
+    "hand": 59,
+    "form": "次"
+   }
+  },
+  {
+   "zh": "一",
+   "vi": "nhứt",
+   "song": 1,
+   "local": {
+    "print": 60,
+    "hand": 61,
+    "form": "櫛"
+   },
+   "gloss": {
+    "print": 62,
+    "hand": 63,
+    "form": "一"
+   }
+  },
+  {
+   "zh": "去",
+   "vi": "đi",
+   "song": 1,
+   "local": {
+    "print": 64,
+    "hand": 65,
+    "form": "卑"
+   },
+   "gloss": {
+    "print": 66,
+    "hand": 67,
+    "form": "𠫾"
+   }
+  },
+  {
+   "zh": "二",
+   "vi": "nhì",
+   "song": 1,
+   "local": {
+    "print": 68,
+    "hand": 69,
+    "form": "姨"
+   },
+   "gloss": {
+    "print": 70,
+    "hand": 71,
+    "form": "二"
+   }
+  },
+  {
+   "zh": "仰",
+   "vi": "ngửa",
+   "song": 1,
+   "local": {
+    "print": 72,
+    "hand": 73,
+    "form": "疎"
+   },
+   "gloss": {
+    "print": 74,
+    "hand": 75,
+    "form": "語",
+    "unsure": true
+   }
+  },
+  {
+   "zh": "母",
+   "vi": "cái",
+   "song": 1,
+   "local": {
+    "print": 76,
+    "hand": 77,
+    "form": "滇"
+   },
+   "gloss": {
+    "print": 78,
+    "hand": 79,
+    "form": "丐"
+   }
+  },
+  {
+   "zh": "公",
+   "vi": "đực",
+   "song": 1,
+   "local": {
+    "print": 80,
+    "hand": 81,
+    "form": "𣴜",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 82,
+    "hand": 83,
+    "form": "特"
+   }
+  },
+  {
+   "zh": "糯",
+   "vi": "nếp",
+   "song": 1,
+   "local": {
+    "print": 84,
+    "hand": 85,
+    "form": "疊"
+   },
+   "gloss": {
+    "print": 86,
+    "hand": 87,
+    "form": "𥹘",
+    "unsure": true
+   }
+  },
+  {
+   "zh": "月",
+   "vi": "tháng",
+   "song": 1,
+   "local": {
+    "print": 88,
+    "hand": 89,
+    "form": "䐵",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 90,
+    "hand": 91,
+    "form": "𦝄",
+    "unsure": true
+   }
+  },
+  {
+   "zh": "占稻",
+   "vi": "chiêm",
+   "song": 1,
+   "local": {
+    "print": 92,
+    "hand": 93,
+    "form": "𠊚",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 94,
+    "hand": 95,
+    "form": "𥹅",
+    "unsure": true
+   }
+  },
+  {
+   "zh": "竿酒",
+   "vi": "cần",
+   "song": 1,
+   "local": {
+    "print": 96,
+    "hand": 97,
+    "form": "超"
+   },
+   "gloss": {
+    "print": 98,
+    "hand": 99,
+    "form": "芹"
+   }
+  },
+  {
+   "zh": "吃",
+   "vi": "ăn",
+   "song": 1,
+   "local": {
+    "print": 100,
+    "hand": 101,
+    "form": "印"
+   },
+   "gloss": {
+    "print": 102,
+    "hand": 103,
+    "form": "安"
+   }
+  },
+  {
+   "zh": "喝",
+   "vi": "uống",
+   "song": 1,
+   "local": {
+    "print": 104,
+    "hand": 105,
+    "form": "𪚜",
+    "unsure": true
+   },
+   "gloss": {
+    "print": 106,
+    "hand": 107,
+    "form": "𠯆"
+   }
+  },
+  {
+   "zh": "讓",
+   "vi": "để",
+   "song": 1,
+   "local": {
+    "print": 108,
+    "hand": 109,
+    "form": "宰"
+   },
+   "gloss": {
+    "print": 110,
+    "hand": 111,
+    "form": "底"
+   }
+  },
+  {
+   "zh": "孫",
+   "vi": "cháu",
+   "song": 1,
+   "local": {
+    "print": 112,
+    "hand": 113,
+    "form": "最"
+   },
+   "gloss": {
+    "print": 114,
+    "hand": 115,
+    "form": "召"
+   }
+  },
+  {
+   "zh": "愛",
+   "vi": "thương",
+   "song": 2,
+   "local": {
+    "print": 116,
+    "hand": 117,
+    "form": "黑"
+   },
+   "gloss": {
+    "print": 118,
+    "hand": 119,
+    "form": "傷"
+   }
+  },
+  {
+   "zh": "哥",
+   "vi": "anh",
+   "song": 2,
+   "local": {
+    "print": 120,
+    "hand": 121,
+    "form": "齋"
+   },
+   "gloss": {
+    "print": 122,
+    "hand": 123,
+    "form": "英"
+   }
+  },
+  {
+   "zh": "探望",
+   "vi": "thăm",
+   "song": 2,
+   "local": {
+    "print": 124,
+    "hand": 125,
+    "form": "緘"
+   },
+   "gloss": {
+    "print": 126,
+    "hand": 127,
+    "form": "探"
+   }
+  },
+  {
+   "zh": "妹",
+   "vi": "em",
+   "song": 2,
+   "local": {
+    "print": 128,
+    "hand": 129,
+    "form": "嫩"
+   },
+   "gloss": {
+    "print": 130,
+    "hand": 131,
+    "form": "掩"
+   }
+  },
+  {
+   "zh": "還",
+   "vi": "còn",
+   "song": 2,
+   "local": {
+    "print": 132,
+    "hand": 133,
+    "form": "仍"
+   },
+   "gloss": {
+    "print": 134,
+    "hand": 135,
+    "form": "群"
+   }
+  },
+  {
+   "zh": "檳榔",
+   "vi": "cau",
+   "song": 2,
+   "local": {
+    "print": 136,
+    "hand": 137,
+    "form": "莫"
+   },
+   "gloss": {
+    "print": 138,
+    "hand": 139,
+    "form": "槔"
+   }
+  },
+  {
+   "zh": "吃",
+   "vi": "ăn",
+   "song": 2,
+   "local": {
+    "print": 140,
+    "hand": 141,
+    "form": "堅"
+   },
+   "gloss": {
+    "print": 142,
+    "hand": 143,
+    "form": "安"
+   }
+  },
+  {
+   "zh": "荖葉",
+   "vi": "trầu",
+   "song": 2,
+   "local": {
+    "print": 144,
+    "hand": 145,
+    "form": "于"
+   },
+   "gloss": {
+    "print": 146,
+    "hand": 147,
+    "form": "蔞"
+   }
+  },
+  {
+   "zh": "水",
+   "vi": "nước",
+   "song": 2,
+   "local": {
+    "print": 148,
+    "hand": 149,
+    "form": "稔"
+   },
+   "gloss": {
+    "print": 150,
+    "hand": 151,
+    "form": "渃"
+   }
+  },
+  {
+   "zh": "魂魄",
+   "vi": "vía",
+   "song": 2,
+   "local": {
+    "print": 152,
+    "hand": 153,
+    "form": "寛"
+   },
+   "gloss": {
+    "print": 154,
+    "hand": 155,
+    "form": "倄"
+   }
+  }
+ ],
+ "sheet": {
+  "src": "words-lc",
+  "w": 1200,
+  "h": 1300
  }
 }
 ]
