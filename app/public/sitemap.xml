@@ -1450,4 +1450,49 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/peoples"/>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://han.mkpo.li/shiwen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/shiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/shiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/shiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/shiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/shiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/shiwen"/>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/shiwen?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/shiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/shiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/shiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/shiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/shiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/shiwen"/>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/shiwen?lang=zh-Hans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/shiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/shiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/shiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/shiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/shiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/shiwen"/>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/shiwen?lang=zh-Hant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/shiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/shiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/shiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/shiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/shiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/shiwen"/>
+  </url>
+  <url>
+    <loc>https://han.mkpo.li/shiwen?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.mkpo.li/shiwen"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://han.mkpo.li/shiwen?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://han.mkpo.li/shiwen?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://han.mkpo.li/shiwen?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://han.mkpo.li/shiwen?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://han.mkpo.li/shiwen"/>
+  </url>
 </urlset>
