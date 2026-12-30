@@ -1,5 +1,5 @@
 <script>
-  // The songs of two districts in 清化觀風 (1904): the local text and its 譯 from the print, the words also from a manuscript, the Quốc Ngữ of 1973, a Chinese translation.
+  // The songs of four districts in 清化觀風 (1904): the local text and its 譯 from the print, the words also from a manuscript, the Quốc Ngữ of 1973, a Chinese translation.
   import { t } from '../lib/i18n.svelte.js'
   import { cellAt, loadThanhHoa, wordGroups } from '../lib/thanh-hoa.js'
 

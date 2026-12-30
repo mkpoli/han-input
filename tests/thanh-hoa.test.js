@@ -5,8 +5,8 @@ import { CELL, cellAt, wordGroups } from '../app/lib/thanh-hoa.js'
 
 describe('the songs of 清化觀風', () => {
   const texts = districts.flatMap(district => [...district.songs, ...district.note ? [district.note] : []])
-  test('both districts are there, each song with its text and a translation line for line', () => {
-    expect(districts.map(district => [district.han, district.songs.length])).toEqual([['如春州', 11], ['玉勒州', 8]])
+  test('all four districts are there, each song with its text and a translation line for line', () => {
+    expect(districts.map(district => [district.han, district.songs.length])).toEqual([['如春州', 11], ['常春州', 5], ['玉勒州', 8], ['良政州', 3]])
     for (const song of texts) expect([song.id, song.zh.length]).toEqual([song.id, song.vi.length])
   })
   test('every cut named in the table is in the repository', () => {
@@ -22,8 +22,8 @@ describe('the songs of 清化觀風', () => {
       expect(Math.max(...cells)).toBeLessThan(sheet.w * sheet.h / CELL ** 2)
     }
   })
-  test('the words stand by song in one district and by page in the other', () => {
-    expect(districts.map(({ words }) => wordGroups(/** @type {any} */ (words)).map(group => group.song ?? group.page))).toEqual([['83', '84', '85'], [1, 2, 3, 4, 5, 6, 7]])
+  test('the words stand by page in 如春州 and by song in the other districts', () => {
+    expect(districts.map(({ words }) => wordGroups(/** @type {any} */ (words)).map(group => group.song ?? group.page))).toEqual([['83', '84', '85'], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7], [1, 2]])
   })
   test('a cell is placed by row and column', () => {
     const sheet = { src: '', w: 400, h: 300 }
