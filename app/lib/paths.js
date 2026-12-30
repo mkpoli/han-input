@@ -1,40 +1,113 @@
-// The pages in the rail, and the shapes of the detail routes below them. The worker uses the same
-// list to tell an app route from a mistyped address.
+// The pages in the rail, grouped into two levels, and the shapes of the detail routes below them.
+// The worker uses the flat `NAV` list to tell an app route from a mistyped address.
 
-export const NAV = /** @type {const} */ ([
-  { path: '', label: 'nav.find' },
-  { path: 'methods', label: 'nav.methods' },
-  { path: 'readings', label: 'nav.readings' },
-  { path: 'doublets', label: 'nav.doublets' },
-  { path: 'series', label: 'roles.series' },
-  { path: 'phonetics', label: 'nav.phonetics' },
-  { path: 'abbreviations', label: 'nav.abbreviations' },
-  { path: 'rhymes', label: 'nav.rhymes' },
-  { path: 'kr-rhymes', label: 'nav.krRhymes' },
-  { path: 'dictionaries', label: 'nav.dictionaries' },
-  { path: 'shiwen', label: 'nav.shiwen' },
-  { path: 'traditions', label: 'nav.traditions' },
-  { path: 'seal', label: 'nav.seal' },
-  { path: 'taboo', label: 'nav.taboo' },
-  { path: 'music', label: 'nav.music' },
-  { path: 'units', label: 'nav.units' },
-  { path: 'peoples', label: 'nav.peoples' },
-  { path: 'radicals', label: 'nav.radicals' },
-  { path: 'variation', label: 'nav.variation' },
-  { path: 'dialects', label: 'nav.dialects' },
-  { path: 'hun', label: 'nav.hun' },
-  { path: 'etymons', label: 'nav.etymons' },
-  { path: 'sawndip', label: 'nav.sawndip' },
-  { path: 'baiwen', label: 'nav.baiwen' },
-  { path: 'nom', label: 'nav.nom' },
-  { path: 'trilingual', label: 'nav.trilingual' },
-  { path: 'thanh-hoa', label: 'nav.thanhHoa' },
-  { path: 'gukja', label: 'nav.gukja' },
-  { path: 'convert', label: 'nav.convert' },
-  { path: 'composition', label: 'nav.composition' },
-  { path: 'bouyei-zhuang', label: 'nav.bouyeiZhuang' },
-  { path: 'about', label: 'nav.about' },
-])
+/**
+ * @typedef {{ readonly path: string, readonly label: string }} NavItem
+ * @typedef {{ readonly kind: 'link', readonly path: string, readonly label: string }} NavLinkSection
+ * @typedef {{ readonly kind: 'group', readonly id: string, readonly label: string, readonly items: readonly NavItem[] }} NavGroupSection
+ * @typedef {NavLinkSection | NavGroupSection} NavSection
+ */
+
+/** @type {readonly NavSection[]} */
+export const NAV_SECTIONS = [
+  { kind: 'link', path: '', label: 'nav.find' },
+  {
+    kind: 'group',
+    id: 'lookup',
+    label: 'nav.group.lookup',
+    items: [
+      { path: 'methods', label: 'nav.methods' },
+      { path: 'readings', label: 'nav.readings' },
+      { path: 'doublets', label: 'nav.doublets' },
+      { path: 'radicals', label: 'nav.radicals' },
+      { path: 'hun', label: 'nav.hun' },
+      { path: 'etymons', label: 'nav.etymons' },
+    ],
+  },
+  {
+    kind: 'group',
+    id: 'phonology',
+    label: 'nav.group.phonology',
+    items: [
+      { path: 'series', label: 'roles.series' },
+      { path: 'phonetics', label: 'nav.phonetics' },
+      { path: 'rhymes', label: 'nav.rhymes' },
+      { path: 'kr-rhymes', label: 'nav.krRhymes' },
+      { path: 'shiwen', label: 'nav.shiwen' },
+    ],
+  },
+  {
+    kind: 'group',
+    id: 'forms',
+    label: 'nav.group.forms',
+    items: [
+      { path: 'dictionaries', label: 'nav.dictionaries' },
+      { path: 'traditions', label: 'nav.traditions' },
+      { path: 'seal', label: 'nav.seal' },
+      { path: 'abbreviations', label: 'nav.abbreviations' },
+      { path: 'taboo', label: 'nav.taboo' },
+      { path: 'variation', label: 'nav.variation' },
+    ],
+  },
+  {
+    kind: 'group',
+    id: 'domains',
+    label: 'nav.group.domains',
+    items: [
+      { path: 'music', label: 'nav.music' },
+      { path: 'units', label: 'nav.units' },
+      { path: 'peoples', label: 'nav.peoples' },
+    ],
+  },
+  {
+    kind: 'group',
+    id: 'regional',
+    label: 'nav.group.regional',
+    items: [
+      { path: 'dialects', label: 'nav.dialects' },
+      { path: 'sawndip', label: 'nav.sawndip' },
+      { path: 'baiwen', label: 'nav.baiwen' },
+      { path: 'nom', label: 'nav.nom' },
+      { path: 'trilingual', label: 'nav.trilingual' },
+      { path: 'thanh-hoa', label: 'nav.thanhHoa' },
+      { path: 'gukja', label: 'nav.gukja' },
+    ],
+  },
+  {
+    kind: 'group',
+    id: 'tools',
+    label: 'nav.group.tools',
+    items: [
+      { path: 'convert', label: 'nav.convert' },
+      { path: 'composition', label: 'nav.composition' },
+      { path: 'bouyei-zhuang', label: 'nav.bouyeiZhuang' },
+    ],
+  },
+  { kind: 'link', path: 'about', label: 'nav.about' },
+]
+
+/** @type {readonly NavItem[]} */
+export const NAV = NAV_SECTIONS.flatMap(section =>
+  section.kind === 'group' ? section.items : [{ path: section.path, label: section.label }]
+)
+
+/** @type {Map<string, string>} */
+const GROUP_BY_PATH = new Map(
+  NAV_SECTIONS.flatMap(section =>
+    section.kind === 'group'
+      ? section.items.map(item => /** @type {[string, string]} */ ([item.path, section.id]))
+      : []
+  )
+)
+
+/**
+ * The category id that owns a rail page, or `null` for top-level pages (`''`, `'about'`) and unknown paths.
+ * @param {string} page
+ * @returns {string | null}
+ */
+export function navGroupOf(page) {
+  return GROUP_BY_PATH.get(page) ?? null
+}
 
 /** @type {Set<string>} */
 const PAGES = new Set(NAV.map(entry => entry.path).filter(Boolean))
