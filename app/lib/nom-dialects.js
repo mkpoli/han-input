@@ -84,3 +84,47 @@ export function dialectGlyphs(words) {
   }
   return out
 }
+
+/**
+ * A single plotted point on the dialect-split map for one word.
+ * @typedef {{
+ *   spotId: 'north' | 'south' | 'jing' | 'phongnha' | 'hoabinh' | 'bi' | 'sonla' | 'thanhhoa' | 'northCentral' | 'central',
+ *   kind: 'north' | 'south' | 'jing' | 'phongnha' | 'muong' | 'dialect-d',
+ *   reading: string,
+ *   source?: string,
+ * }} DialectMapPoint
+ */
+
+/** Shortens parenthetical glosses for crisp SVG map labels while keeping IPA/readings intact. @param {string} text */
+const compactReading = text => text.replace(/（[^）]*）/g, '').split('；')[0].trim()
+
+/**
+ * Derives geographic plot points for one dialect word from its attested rows.
+ * Only rows with an attested reading (or Mường site reading) are plotted.
+ * @param {DialectWord} word
+ * @returns {DialectMapPoint[]}
+ */
+export function mapPointsOf(word) {
+  /** @type {DialectMapPoint[]} */
+  const points = []
+  for (const row of word.rows) {
+    if (row.kind === 'north' && row.reading) {
+      points.push({ spotId: 'north', kind: 'north', reading: compactReading(row.reading), source: row.source })
+    } else if ((row.kind === 'south' || row.kind === 'standard') && row.reading) {
+      points.push({ spotId: 'south', kind: 'south', reading: compactReading(row.reading), source: row.source })
+    } else if (row.kind === 'jing' && row.reading) {
+      points.push({ spotId: 'jing', kind: 'jing', reading: compactReading(row.reading), source: row.source })
+    } else if (row.kind === 'phongnha' && row.reading) {
+      points.push({ spotId: 'phongnha', kind: 'phongnha', reading: compactReading(row.reading), source: row.source })
+    } else if (row.kind === 'dialect-d' && row.reading) {
+      const spotId = row.source?.includes('中北') ? 'northCentral' : 'central'
+      points.push({ spotId, kind: 'dialect-d', reading: compactReading(row.reading), source: row.source })
+    } else if (row.kind === 'muong' && row.muong) {
+      for (const site of /** @type {const} */ (['hoabinh', 'bi', 'sonla', 'thanhhoa'])) {
+        const val = row.muong[site]
+        if (val) points.push({ spotId: site, kind: 'muong', reading: compactReading(val), source: row.source })
+      }
+    }
+  }
+  return points
+}

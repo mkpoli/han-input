@@ -11,6 +11,8 @@
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
   let failed = $state(false)
+  /** @type {'dated' | 'modern' | 'dialects'} */
+  let tab = $state(typeof location !== 'undefined' && location.hash === '#nom-dialects' ? 'dialects' : typeof location !== 'undefined' && location.hash === '#nom-modern' ? 'modern' : 'dated')
   const wide = new MediaQuery('min-width: 641px')
   function load() {
     failed = false
@@ -38,13 +40,27 @@
     oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
     oncompositionend={event => setQuery(event.currentTarget.value)} />
 
-  {#if failed}
+  <div class="nom-tabs" role="tablist" aria-label={t('nom.jump')}>
+    <button type="button" role="tab" aria-selected={tab === 'dated'} class:on={tab === 'dated'}
+      onclick={() => { tab = 'dated' }}>{t('nom.dated')}</button>
+    <button type="button" role="tab" aria-selected={tab === 'modern'} class:on={tab === 'modern'}
+      onclick={() => { tab = 'modern' }}>{t('nom.modern')}</button>
+    <button type="button" role="tab" aria-selected={tab === 'dialects'} class:on={tab === 'dialects'}
+      onclick={() => { tab = 'dialects' }}>{t('nom.dialects.title')}</button>
+  </div>
+
+  {#if tab === 'dialects'}
+    <div role="tabpanel">
+      <NomDialects query={route.q} />
+    </div>
+  {:else if failed}
     <p role="status" class="ui-hint">{t('charset.error')} <button class="ui-button" data-size="sm" type="button" onclick={load}>{t('charset.retry')}</button></p>
   {:else if !table}
     <p role="status" class="ui-hint">{t('charset.loading')}</p>
   {:else if !list.length}
     <p role="status" class="ui-hint">{t('find.none')}</p>
-  {:else}
+  {:else if tab === 'dated'}
+    <div role="tabpanel">
     <h2 id="nom-dated" class="ui-label section-head">{t('nom.dated')}</h2>
     <!-- The phone layout sets display on the rows, which can take their table roles away. -->
     <div class="table-wrap" role="region" aria-labelledby="nom-dated">
@@ -98,7 +114,22 @@
         </tbody>
       </table>
     </div>
-
+    <section class="editions" aria-labelledby="nom-editions">
+      <h2 id="nom-editions" class="ui-label">{t('nom.editions')}</h2>
+      <dl>
+        {#each table.books as book (book.id)}
+          <dt><a lang="zh-Hant" href={scanUrl(book, { n: 1, vol: 1 })} target="_blank" rel="noopener noreferrer">{book.title}</a> <span class="year">{book.year}</span></dt>
+          <dd class="ui-hint">{#each book.imprint as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}</dd>
+          {#each book.unread ?? [] as other (other.copy.join())}
+            <dd class="ui-hint unread"><span>{t('nom.unread')}</span>{#each other.copy as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}
+              <a href={other.url} target="_blank" rel="noopener noreferrer">{other.source}</a></dd>
+          {/each}
+        {/each}
+      </dl>
+    </section>
+    </div>
+  {:else}
+    <div role="tabpanel">
     <h2 id="nom-modern" class="ui-label section-head">{t('nom.modern')}</h2>
     <div class="table-wrap" role="region" aria-labelledby="nom-modern">
       <!-- svelte-ignore a11y_no_redundant_roles -->
@@ -168,22 +199,6 @@
         </tbody>
       </table>
     </div>
-    <section class="editions" aria-labelledby="nom-editions">
-      <h2 id="nom-editions" class="ui-label">{t('nom.editions')}</h2>
-      <dl>
-        {#each table.books as book (book.id)}
-          <dt><a lang="zh-Hant" href={scanUrl(book, { n: 1, vol: 1 })} target="_blank" rel="noopener noreferrer">{book.title}</a> <span class="year">{book.year}</span></dt>
-          <dd class="ui-hint">{#each book.imprint as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}</dd>
-          {#each book.unread ?? [] as other (other.copy.join())}
-            <dd class="ui-hint unread"><span>{t('nom.unread')}</span>{#each other.copy as part (part)}<span lang={/\p{Script=Han}/u.test(part) ? 'zh-Hant' : undefined}>{part}</span>{/each}
-              <a href={other.url} target="_blank" rel="noopener noreferrer">{other.source}</a></dd>
-          {/each}
-        {/each}
-      </dl>
-    </section>
-  {/if}
-  <NomDialects query={route.q} />
-  {#if table}
     <section class="lookups" aria-labelledby="nom-lookups">
       <h2 id="nom-lookups" class="ui-label">{t('nom.lookups')}</h2>
       <ul>
@@ -192,6 +207,7 @@
         {/each}
       </ul>
     </section>
+    </div>
   {/if}
   <p class="ui-hint credits">
     <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
@@ -204,7 +220,11 @@
 </div>
 
 <style>
-  input[type=search]{inline-size:100%;min-inline-size:0;margin-block-end:var(--ui-space-lg)}
+  input[type=search]{inline-size:100%;min-inline-size:0;margin-block-end:var(--ui-space-sm)}
+  .nom-tabs{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs);margin-block-end:var(--ui-space-lg);border-block-end:1px solid var(--ui-color-border);padding-block-end:var(--ui-space-sm)}
+  .nom-tabs button{display:inline-flex;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-soft);font:inherit;font-size:var(--ui-text-sm);cursor:pointer}
+  .nom-tabs button:hover{background:var(--ui-color-surface-hover);color:var(--ui-color-ink)}
+  .nom-tabs button.on{background:var(--ui-color-accent);color:var(--ui-color-on-accent);border-color:var(--ui-color-accent);font-weight:600}
   .section-head{margin-block:var(--ui-space-lg) var(--ui-space-xs)}
   .section-head:first-of-type{margin-block-start:0}
   .table-wrap{overflow-x:auto;max-inline-size:100%}
