@@ -10,6 +10,7 @@ export const NAV = /** @type {const} */ ([
   { path: 'phonetics', label: 'nav.phonetics' },
   { path: 'abbreviations', label: 'nav.abbreviations' },
   { path: 'rhymes', label: 'nav.rhymes' },
+  { path: 'kr-rhymes', label: 'nav.krRhymes' },
   { path: 'dictionaries', label: 'nav.dictionaries' },
   { path: 'shiwen', label: 'nav.shiwen' },
   { path: 'traditions', label: 'nav.traditions' },
