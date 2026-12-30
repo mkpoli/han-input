@@ -68,6 +68,12 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(cleanTabooChange([{ to: '氏' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', at: 'somewhere' }])).toBeNull()
     expect(cleanTabooChange([{ lost: '丶', to: '一' }])).toBeNull()
+    // Every shape-altering entry with structured change steps has an IDS description.
+    for (const e of DATA.entries) {
+      if (['stroke-omission', 'component-substitution', 'component-omission'].includes(e.kind) && (e.change?.length ?? 0) > 0) {
+        expect(e.ids, e.id).toBeTruthy()
+      }
+    }
   })
 
   test('orders entries by tradition, ruler and character avoided', () => {
@@ -116,7 +122,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(forms).toEqual([
       ['𡩬', '㇯寧亅', 'stroke-omission'],
       ['', '⿱⿱宀⿱丆皿一', 'stroke-omission'],
-      ['𡨴', '', 'component-substitution'],
+      ['𡨴', '⿱⿱宀⿱丆皿丁', 'component-substitution'],
       ['甯', '', 'substitution'],
       ['', '⿱⿰巜巜⿰⿱⿱心皿丁宀', 'component-substitution'],
       ['', '㇯𡨴丁', 'component-omission'],
