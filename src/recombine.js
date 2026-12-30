@@ -6,7 +6,7 @@
 const SPLIT = new Set('⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿼⿽㇯')
 const ARITY = /** @type {Record<string, number>} */ ({ '⿲': 3, '⿳': 3, '⿾': 1, '⿿': 1, '〾': 1 })
 const OPERATORS = new Set('⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽⿾⿿〾㇯')
-const TOKEN = /\{\d+\}|&[^;]+;|./gsu
+const TOKEN = /\{\d+\}|&[^;]+;|[⿰-⿿㇯〾](?:\[[^\]]*\])?|./gsu
 
 /** @typedef {{ text: string, from: number }} Element */
 
@@ -27,7 +27,8 @@ export function operandsOf(notation) {
     let need = 1
     while (need > 0 && at < tokens.length) {
       const token = tokens[at++]
-      need += OPERATORS.has(token) ? (ARITY[token] ?? 2) - 1 : -1
+      const head = token[0]
+      need += OPERATORS.has(head) ? (ARITY[head] ?? 2) - 1 : -1
     }
     return tokens.slice(start, at).join('')
   }
@@ -37,7 +38,7 @@ export function operandsOf(notation) {
 }
 
 /** The parts a description names at any nesting, each once. @param {string} notation @returns {string[]} */
-export const leavesOf = notation => [...new Set((notation.match(TOKEN) ?? []).filter(token => !OPERATORS.has(token)))]
+export const leavesOf = notation => [...new Set((notation.match(TOKEN) ?? []).filter(token => !OPERATORS.has(token[0])))]
 
 /** An operand written out as a description of its own has no character to search by. @param {string} operand */
 const single = operand => [...operand].length === 1 && !OPERATORS.has(operand)
