@@ -4,6 +4,7 @@
   import { tabooMethod } from '../lib/taboo-method.js'
   import { citationParts } from '../../src/taboo-citation.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
+  import { RCC_ORIGIN, rccLocale } from '../lib/rcc.js'
   import rawData from '../../data/taboo.json' with { type: 'json' }
   import moeTaboo from '../../data/moe-taboo.json' with { type: 'json' }
   import glyphPaths from '../lib/taboo-glyphs.json' with { type: 'json' }
@@ -294,6 +295,16 @@
                     title={t('taboo.idsLabel')}
                     onclick={e => e.stopPropagation()}
                   >{wIds}</a>
+                {/if}
+                {#if entry.rcc}
+                  <a
+                    class="rcc-chip ui-mono"
+                    href={`${RCC_ORIGIN}/${rccLocale(i18n.locale)}/${entry.rcc}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={t('rcc.name')}
+                    onclick={e => e.stopPropagation()}
+                  >{entry.rcc}</a>
                 {/if}
               </div>
             </td>
@@ -756,6 +767,21 @@
   .ids-chip:hover {
     border-color: var(--ui-color-accent);
     text-decoration: underline;
+  }
+  .rcc-chip {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border: 1px solid var(--ui-color-accent);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-color-accent-soft);
+    color: var(--ui-color-accent-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .rcc-chip:hover {
+    background: var(--ui-color-accent);
+    color: var(--ui-color-on-accent);
   }
 
   .ruler-cell {

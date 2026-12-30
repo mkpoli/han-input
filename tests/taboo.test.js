@@ -1077,4 +1077,19 @@ describe('taboo-character reference dataset and helpers', () => {
     const bare = DATA.entries.filter(e => !e.tabooForm && !e.ids && !e.witnessImg).map(e => [e.char, e.dynasty, e.ruler, e.sourceId].join())
     expect(new Set(bare).size).toBe(bare.length)
   })
+
+  test('links all 213 Rare Character Compendium records with valid R+XXXX codes and makes them searchable', () => {
+    const linked = DATA.entries.filter(e => e.rcc)
+    expect(linked).toHaveLength(213)
+    for (const e of linked) {
+      expect(e.rcc, e.id).toMatch(/^R\+[0-9A-F]{4,}$/)
+    }
+    expect(DATA.entries.find(e => e.id === 'song-xian-ivd').rcc).toBe('R+197E')
+    const hitsUpper = filterTabooEntries(DATA.entries, { query: 'R+197E' }).map(e => e.id)
+    const hitsLower = filterTabooEntries(DATA.entries, { query: 'r+197e' }).map(e => e.id)
+    expect(hitsUpper).toContain('song-xian-ivd')
+    expect(hitsLower).toEqual(hitsUpper)
+    const base = DATA.entries.find(e => e.id === 'song-xian-ivd')
+    expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBe('R+197E')
+  })
 })
