@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { guifanCodes, jinmeiCodes, KNOWN_LEVELS, OFFICIAL_SETS, officialCodes, PAGE_SETS, tableRows } from '../scripts/sources/charsets-official.mjs'
 import { roleCandidates } from '../app/lib/role-find.js'
-import { tablesOf } from '../app/lib/char-tables.js'
+import { compactTableTags, tablesOf } from '../app/lib/char-tables.js'
 
 const base = new URL('../app/public/charsets/', import.meta.url)
 const text = (/** @type {string} */ file) => readFileSync(new URL(file, base), 'utf8')
@@ -132,5 +132,16 @@ describe('on the pages', () => {
     expect((await levelMembers(set, 1, all)).size).toBe(80)
     expect((await levelMembers(set, 0, all)).size).toBe(1026)
     expect((await levelMembers(set, 9, all)).size).toBe(1026)
+  })
+  test('compactTableTags picks at most one representative tag per region with g_tg level labels', async () => {
+    serve()
+    const east = await tablesOf('東')
+    const eastTags = compactTableTags(east)
+    expect(eastTags.map(tag => tag.row.id)).toEqual(['g_tg', 't_a', 'h_cy', 'j_jy', 'k_gy', 'cjk_808'])
+    expect(eastTags.find(tag => tag.row.id === 'g_tg')?.labels.zh).toBe('通規附')
+    const country = await tablesOf('国')
+    const countryTags = compactTableTags(country)
+    expect(countryTags.find(tag => tag.row.id === 'g_tg')?.labels.zh).toBe('通規一')
+    expect(compactTableTags([])).toEqual([])
   })
 })
