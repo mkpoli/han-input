@@ -196,15 +196,26 @@ describe('unit signs', () => {
     })
     expect(['10⁶', '10⁰'].map(unit => exponentOf(unit, 'fraction'))).toEqual([6, 0])
   })
+  test('includes the 1934 bureau multipliers (10³³–10) and 1935 errata fractions (10⁻¹–10⁻³⁶)', () => {
+    const cells = Object.fromEntries((lists.find(({ id }) => id === 'cn-1934-fraction')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(Object.keys(cells)).toHaveLength(51)
+    expect([cells['10³³'], cells['10³⁰'], cells['10²⁷'], cells['10²⁴'], cells['10²¹'], cells['10¹⁸'], cells['10¹⁵'], cells['10¹²'], cells['10⁹'], cells['10⁶'], cells['10⁴']]).toEqual([
+      '𰂟', '儎', '佂', '僴', '傋', '儴', '⿰亻𠂔', '侅', '倞', '佻', '𮯵',
+    ])
+    expect([cells['10⁻¹³'], cells['10⁻¹⁵'], cells['10⁻¹⁷'], cells['10⁻²⁴'], cells['10⁻³⁰'], cells['10⁻³⁴'], cells['10⁻³⁶']]).toEqual([
+      '⿰⿱十亥分', '⿰𠂔分', '⿰⿱百𠂔分', '⿰間分', '⿰⿱土車分', '⿰⿱十亟分', '⿰⿱千亟分',
+    ])
+    expect(['10³³', '10⁻³⁶'].map(unit => exponentOf(unit, 'fraction'))).toEqual([33, -36])
+  })
   test('the side-by-side view includes multiples and fractions across powers of ten', () => {
     const rows = comparedRows(data, 'fraction')
-    expect(rows.map(({ id }) => id)).toEqual(['cn-1909', 'cn-5th', 'cn-1935-zheng', 'cn-1937-lu', 'cn-1950'])
+    expect(rows.map(({ id }) => id)).toEqual(['cn-1909', 'cn-5th', 'cn-1934-fraction', 'cn-1935-zheng', 'cn-1937-lu', 'cn-1950'])
     const at = (/** @type {string} */ id, /** @type {string} */ unit) => {
       const col = COMPARED.fraction.indexOf(/** @type {any} */ (unit))
       const cell = rows.find(row => row.id === id)?.columns[col]
       return cell ? signOf(cell.forms[0].cell) : undefined
     }
-    expect([at('cn-1937-lu', '10⁶'), at('cn-1950', '10⁵'), at('cn-1909', '10⁴'), at('cn-1937-lu', '10⁰'), at('cn-5th', '10⁻¹'), at('cn-1937-lu', '10⁻⁶'), at('cn-1935-zheng', '10⁻¹⁰')]).toEqual(['⿷匚六', '丰', '⿱乂萬', '⿱一乚', '⿰十分', '⿸厂六', '⿺毛少'])
+    expect([at('cn-1934-fraction', '10⁶'), at('cn-1934-fraction', '10⁴'), at('cn-1937-lu', '10⁶'), at('cn-1950', '10⁵'), at('cn-1909', '10⁴'), at('cn-1937-lu', '10⁰'), at('cn-5th', '10⁻¹'), at('cn-1937-lu', '10⁻⁶'), at('cn-1935-zheng', '10⁻¹⁰')]).toEqual(['佻', '𮯵', '⿷匚六', '丰', '⿱乂萬', '⿱一乚', '⿰十分', '⿸厂六', '⿺毛少'])
   })
   test('imperial unit pairs expose exact multipliers in ascending or descending order', () => {
     expect([
