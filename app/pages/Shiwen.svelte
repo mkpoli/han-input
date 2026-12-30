@@ -11,9 +11,15 @@
     migrationArc,
   } from '../../src/shiwen.js'
 
+  /** @typedef {{ c: string, v: string, h: string, w: string, u: string, r: string, n: string, wSide: string, uSide: string, wPos: string, uPos: string }} XilianEntry */
+  /** @typedef {{ directCount: number, chainCount: number, entries: XilianEntry[], chains: { a: string[], b: string[], size: number }[] }} XilianPairResult */
+  /** @typedef {{ id: string, name: string, cat: import('../../src/shiwen.js').AuthorCategory, fqCount: number, cleanFqCount: number, initClassCount: number, finalClassCount: number, pairs: Record<string, XilianPairResult> }} XilianAuthor */
+  /** @typedef {{ method: string, pairs: { id: string, label: string, aLabel: string, bLabel: string }[], authors: XilianAuthor[] }} XilianDataset */
+
   const data = /** @type {import('../../src/shiwen.js').ShiwenDataset} */ (/** @type {unknown} */ (rawData))
-  const xilianById = new Map(rawXilian.authors.map(a => [a.id, a]))
-  const xilianPairs = rawXilian.pairs
+  const xilian = /** @type {XilianDataset} */ (/** @type {unknown} */ (rawXilian))
+  const xilianById = new Map(xilian.authors.map(a => [a.id, a]))
+  const xilianPairs = xilian.pairs
 
   /** @type {'all' | import('../../src/shiwen.js').AuthorCategory} */
   let category = $state('all')
@@ -36,7 +42,7 @@
   const visibleSet = $derived(new Set(visibleAuthors.map(a => a.id)))
   const selected = $derived(byId.get(selectedId) ?? data.authors[0])
   const selectedXilian = $derived(xilianById.get(selected.id) ?? null)
-  const visibleXilian = $derived(rawXilian.authors.filter(a => visibleSet.has(a.id) && xilianPairs.some(p => a.pairs[p.id].directCount > 0 || a.pairs[p.id].chainCount > 0)))
+  const visibleXilian = $derived(xilian.authors.filter(a => visibleSet.has(a.id) && xilianPairs.some(p => a.pairs[p.id].directCount > 0 || a.pairs[p.id].chainCount > 0)))
   const classics = $derived(classicsOf(selected.readings))
   const shownReadings = $derived(filterReadings(selected.readings, readingKind, classicFilter, query))
 

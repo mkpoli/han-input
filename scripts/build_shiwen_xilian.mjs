@@ -78,7 +78,7 @@ function pickTargetChar(h, l) {
   return null
 }
 
-/** Check if the note explicitly states a textual variant (`本作X` / `本亦作X`) that may explain the reading. */
+/** Check if the note explicitly states a textual variant (`本作X` / `本亦作X`) that may explain the reading. @param {string} note */
 function noteVariant(note) {
   const m = note.match(/(?:本亦作|本作|又作)(\p{Script=Han})/u)
   return m ? m[1] : null
