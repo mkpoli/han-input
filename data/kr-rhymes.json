@@ -7,7 +7,9 @@
       "titleEn": "Dongguk Jeong'un",
       "author": "申叔舟等",
       "scope": "純東音",
-      "note": "六卷；古漢音規範東音，保存 ㆁ・ㆆ・ㅿ 及全濁雙母"
+      "note": "六卷；古漢音規範東音，保存 ㆁ・ㆆ・ㅿ 及全濁雙母",
+      "scopeEn": "Pure 東音",
+      "noteEn": "6 vols; normative Sino-Korean readings preserving ㆁ, ㆆ, ㅿ, and voiced double-initials"
     },
     {
       "id": "hdje",
@@ -16,7 +18,9 @@
       "titleEn": "Hwadong Jeong'eum Tongseok Un'go",
       "author": "朴性源",
       "scope": "左欄東音＋天頭東俗音",
-      "note": "僅錄左欄東音與天頭「東俗」註（排除右欄華音）；原刊 CNTS-00047992802"
+      "note": "僅錄左欄東音與天頭「東俗」註（排除右欄華音）；原刊 CNTS-00047992802",
+      "scopeEn": "Left-col 東音 + head-note 東俗音",
+      "noteEn": "Records only left-column 東音 and top-margin 東俗音 (excluding Chinese readings); CNTS-00047992802"
     },
     {
       "id": "sush",
@@ -25,7 +29,9 @@
       "titleEn": "Samun Seonghwi",
       "author": "洪啓禧",
       "scope": "圈標東音",
-      "note": "僅錄圈標東音（排除下註華音）；原刊 CNTS-00047982044"
+      "note": "僅錄圈標東音（排除下註華音）；原刊 CNTS-00047982044",
+      "scopeEn": "Circled 東音",
+      "noteEn": "Records only circled 東音 (excluding Chinese readings below); CNTS-00047982044"
     },
     {
       "id": "gjju",
@@ -34,147 +40,767 @@
       "titleEn": "Eojeong Gyujang Jeon'un",
       "author": "李德懋等",
       "scope": "圈標東音",
-      "note": "四聲並排，僅錄圈標東音（排除框標華音）；原刊 CNTS-00082400018"
+      "note": "四聲並排，僅錄圈標東音（排除框標華音）；原刊 CNTS-00082400018",
+      "scopeEn": "Circled 東音",
+      "noteEn": "Four-tone parallel layout; records only circled 東音 (excluding boxed Chinese readings); CNTS-00082400018"
     }
   ],
   "attestSources": [
-    { "id": "ym1586", "year": "1586", "work": "安東李應台墓諺簡（원이 엄마 편지）", "workEn": "Andong Yi Eung-tae Tomb Letter (1586)" },
-    { "id": "bj1636", "year": "1636–1640", "work": "丙子日記（南平曹氏）", "workEn": "Byeongja Ilgi (1636–1640)" },
-    { "id": "hj1795", "year": "1795", "work": "한듕만록（閑中錄・古本系未口蓋音化）", "workEn": "Hanjungmallok (1795 pre-palatalization recension)" },
-    { "id": "hj19c", "year": "19c", "work": "한중록（閑中錄・後期口蓋音化本）", "workEn": "Hanjungnok (19c palatalized recension)" }
+    {
+      "id": "ym1586",
+      "year": "1586",
+      "work": "安東李應台墓諺簡（원이 엄마 편지）",
+      "workEn": "Andong Yi Eung-tae Tomb Letter (1586)"
+    },
+    {
+      "id": "bj1636",
+      "year": "1636–1640",
+      "work": "丙子日記（南平曹氏・維基文庫舊諺文底本）",
+      "workEn": "Byeongja Ilgi (1636–1640, Wikisource Old Hangul)"
+    },
+    {
+      "id": "hjws",
+      "year": "c. 1795+",
+      "work": "한듕만록（《閑中錄》維基文庫 1–3 卷舊諺文底本，原底本未註）",
+      "workEn": "Hanjungmallok (Wikisource vols. 1–3 Old Hangul text; manuscript recension unspecified)"
+    }
   ],
   "entries": [
-    { "char": "公", "group": "dong1", "meta": "見・平", "hdje": "공", "sush": "공", "gjju": "공", "attest": [
-      { "src": "hj1795", "form": "공쥬", "gloss": "公主" },
-      { "src": "hj1795", "form": "공ᄉᆞ", "gloss": "公事" }
-    ]},
-    { "char": "空", "group": "dong1", "meta": "溪・平", "hdje": "공", "sush": "공", "gjju": "공", "attest": [] },
-    { "char": "東", "group": "dong1", "meta": "端・平", "hdje": "동", "sush": "동", "gjju": "동", "attest": [
-      { "src": "bj1636", "form": "동ᄒᆡ", "gloss": "東海" },
-      { "src": "hj1795", "form": "동궁", "gloss": "東宮" },
-      { "src": "hj1795", "form": "동교", "gloss": "東郊" }
-    ]},
-    { "char": "同", "group": "dong1", "meta": "定・平", "hdje": "동", "sush": "동", "gjju": "동", "attest": [
-      { "src": "hj1795", "form": "동긔", "gloss": "同氣" },
-      { "src": "hj1795", "form": "동ᄉᆡᆼ", "gloss": "同生" }
-    ]},
-    { "char": "穜", "group": "dong1", "meta": "定・平", "hdje": "동", "hdjeSok": "종", "gjju": "동", "features": ["sok"], "attest": [] },
-    { "char": "中", "group": "dong1", "meta": "知・平去", "hdje": "듕", "sush": "듕", "gjju": "듕", "features": ["palatal"], "attest": [
-      { "src": "bj1636", "form": "로듕", "gloss": "路中" },
-      { "src": "hj1795", "form": "한듕만록・궁듕・몽듕", "gloss": "閑中漫錄・宮中・夢中（0例중）" },
-      { "src": "hj19c", "form": "한중록・궁중", "gloss": "口蓋音化 듕→중" }
-    ]},
-    { "char": "忠", "group": "dong1", "meta": "徹・平", "hdje": "튱", "sush": "튱", "gjju": "튱", "features": ["palatal"], "attest": [
-      { "src": "hj1795", "form": "단튱・튱신・튱근", "gloss": "丹忠・忠臣・忠勤（0例충）" },
-      { "src": "hj19c", "form": "충신", "gloss": "口蓋音化 튱→충" }
-    ]},
-    { "char": "通", "group": "dong1", "meta": "透・平", "hdje": "통", "sush": "통", "gjju": "통", "attest": [
-      { "src": "hj1795", "form": "ᄋᆡ통・원통", "gloss": "哀痛・冤痛（同聲母去聲）" }
-    ]},
-    { "char": "弓", "group": "dong1", "meta": "見・平", "hdje": "궁", "sush": "궁", "gjju": "궁", "attest": [
-      { "src": "bj1636", "form": "무궁", "gloss": "無窮（同韻）" },
-      { "src": "hj1795", "form": "동궁・궁듕", "gloss": "東宮・宮中（同小韻）" }
-    ]},
-    { "char": "籠", "group": "dong1", "meta": "來・平上", "hdje": "롱", "sush": "롱", "gjju": "롱", "attest": [
-      { "src": "hj1795", "form": "희롱", "gloss": "戲弄（詞中保存ㄹ）" }
-    ]},
-    { "char": "蒙", "group": "dong1", "meta": "明・平", "hdje": "몽", "sush": "몽", "gjju": "몽", "attest": [
-      { "src": "hj1795", "form": "동몽・몽ᄆᆡ", "gloss": "童蒙・蒙昧" }
-    ]},
-    { "char": "夢", "group": "dong1", "meta": "明・去", "hdje": "몽", "sush": "몽", "gjju": "몽", "attest": [
-      { "src": "hj1795", "form": "몽듕・이몽", "gloss": "夢中・異夢" }
-    ]},
-    { "char": "鳳", "group": "dong1", "meta": "奉・去", "hdje": "봉", "sush": "봉", "gjju": "봉", "attest": [
-      { "src": "hj1795", "form": "뇽봉지ᄌᆡ・난봉", "gloss": "龍鳳之姿・鸞鳳" }
-    ]},
-    { "char": "風", "group": "dong1", "meta": "幫・平", "hdje": "풍", "sush": "풍", "gjju": "풍", "attest": [
-      { "src": "bj1636", "form": "쳥풍", "gloss": "清風" },
-      { "src": "hj1795", "form": "병풍・풍우ᄃᆡ셜", "gloss": "屏風・風雨大雪" }
-    ]},
-    { "char": "送", "group": "dong1", "meta": "心・去", "hdje": "송", "sush": "송", "gjju": "송", "attest": [] },
-    { "char": "總", "group": "dong1", "meta": "精・上", "hdje": "총", "sush": "총", "gjju": "총", "attest": [
-      { "src": "hj1795", "form": "총명", "gloss": "聰明／總明" }
-    ]},
-    { "char": "穀", "group": "dong1", "meta": "見・入", "gjju": "곡", "attest": [
-      { "src": "bj1636", "form": "곡셕", "gloss": "穀石" },
-      { "src": "hj1795", "form": "젼곡갑병", "gloss": "錢穀甲兵" }
-    ]},
-    { "char": "屋", "group": "dong1", "meta": "影・入", "gjju": "옥", "attest": [] },
-    { "char": "六", "group": "dong1", "meta": "來・入", "gjju": "륙", "attest": [
-      { "src": "bj1636", "form": "십뉵일", "gloss": "十六日（鼻音化 륙→뉵）" }
-    ]},
-    { "char": "肉", "group": "dong1", "meta": "日・入", "gjju": "육", "features": ["zloss"], "attest": [] },
-
-    { "char": "冬", "group": "dong2", "meta": "端・平", "hdje": "동", "sush": "동", "attest": [] },
-    { "char": "農", "group": "dong2", "meta": "泥・平", "hdje": "농", "attest": [
-      { "src": "bj1636", "form": "농소", "gloss": "農所" }
-    ]},
-    { "char": "宗", "group": "dong2", "meta": "精・平", "hdje": "종", "sush": "종", "attest": [] },
-    { "char": "重", "group": "dong2", "meta": "澄・平去", "hdje": "듕", "sush": "듕", "features": ["palatal"], "attest": [
-      { "src": "bj1636", "form": "듕ᄒᆞᆫ", "gloss": "重ᄒᆞᆫ" },
-      { "src": "hj1795", "form": "ᄋᆡ듕・귀듕", "gloss": "愛重・貴重（未口蓋音化）" }
-    ]},
-    { "char": "龍", "group": "dong2", "meta": "來・平", "hdje": "룡", "attest": [
-      { "src": "bj1636", "form": "뇽인", "gloss": "龍仁（頭音 ㄹ→ㄴ）" },
-      { "src": "hj1795", "form": "뇽봉지ᄌᆡ・뇽몽", "gloss": "龍鳳之姿・龍夢" }
-    ]},
-    { "char": "松", "group": "dong2", "meta": "邪・平", "hdje": "숑", "attest": [] },
-    { "char": "舂", "group": "dong2", "meta": "審・平", "hdje": "숑", "hdjeSok": "용", "features": ["sok"], "attest": [] },
-    { "char": "憧", "group": "dong2", "meta": "澄・平", "hdje": "동", "hdjeSok": "동", "features": ["sok"], "attest": [] },
-    { "char": "瘇", "group": "dong2", "meta": "照・上", "hdje": "죵", "hdjeSok": "종", "features": ["sok"], "attest": [] },
-    { "char": "容", "group": "dong2", "meta": "喩・平", "hdje": "용", "sush": "용", "attest": [
-      { "src": "hj1795", "form": "덕용・셔용", "gloss": "德容・恕容" }
-    ]},
-    { "char": "封", "group": "dong2", "meta": "幫・平", "hdje": "봉", "sush": "봉", "attest": [
-      { "src": "hj1795", "form": "ᄎᆡᆨ봉・봉셔", "gloss": "冊封・封書" }
-    ]},
-    { "char": "奉", "group": "dong2", "meta": "奉・上", "hdje": "봉", "sush": "봉", "attest": [] },
-    { "char": "宋", "group": "dong2", "meta": "心・去", "hdje": "송", "sush": "송", "attest": [] },
-    { "char": "統", "group": "dong2", "meta": "透・去", "hdje": "통", "sush": "통", "attest": [] },
-
-    { "char": "事", "group": "araea", "meta": "牀・去", "features": ["araea"], "attest": [
-      { "src": "hj1795", "form": "공ᄉᆞ・가ᄉᆞ・당연지ᄉᆞ", "gloss": "公事・家事・當然之事（1795仍存ㆍ）" }
-    ]},
-    { "char": "子", "group": "araea", "meta": "精・上", "features": ["araea"], "attest": [
-      { "src": "ym1586", "form": "자식", "gloss": "子息（1586已見ㅏ混用）" },
-      { "src": "hj1795", "form": "부ᄌᆞ・녀ᄌᆞ", "gloss": "父子・女子（1795保守綴仍作ㆍ）" }
-    ]},
-    { "char": "思", "group": "araea", "meta": "心・平", "features": ["araea"], "attest": [
-      { "src": "hj1795", "form": "ᄉᆞ려", "gloss": "思慮（1795仍存ㆍ）" }
-    ]},
-    { "char": "自", "group": "araea", "meta": "從・去", "features": ["araea"], "attest": [
-      { "src": "hj1795", "form": "ᄌᆞ연", "gloss": "自然（1795仍存ㆍ）" }
-    ]},
-
-    { "char": "人", "group": "rimu", "meta": "日・平", "features": ["zloss"], "attest": [
-      { "src": "hj1795", "form": "션인・부인", "gloss": "先人・夫人（ㅿ已完全零聲母化）" }
-    ]},
-    { "char": "日", "group": "rimu", "meta": "日・入", "features": ["zloss"], "attest": [
-      { "src": "bj1636", "form": "십뉵일", "gloss": "十六日（1636已零聲母化）" },
-      { "src": "hj1795", "form": "일긔・일시", "gloss": "日記・一時" }
-    ]},
-    { "char": "如", "group": "rimu", "meta": "日・平", "features": ["zloss"], "attest": [
-      { "src": "hj1795", "form": "여ᄎᆞ・여의", "gloss": "如此・如意" }
-    ]},
-    { "char": "然", "group": "rimu", "meta": "日・平", "features": ["zloss"], "attest": [
-      { "src": "hj1795", "form": "ᄌᆞ연・당연", "gloss": "自然・當然" }
-    ]},
-
-    { "char": "登", "group": "dgju1", "meta": "端・平", "dgju": "드ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "德", "group": "dgju1", "meta": "端・入", "dgju": "득〮", "features": ["dgju"], "attest": [] },
-    { "char": "騰", "group": "dgju1", "meta": "定・平", "dgju": "뜨ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "特", "group": "dgju1", "meta": "定・入", "dgju": "뜩〮", "features": ["dgju"], "attest": [] },
-    { "char": "能", "group": "dgju1", "meta": "泥・平", "dgju": "느ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "崩", "group": "dgju1", "meta": "幫・平", "dgju": "브ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "北", "group": "dgju1", "meta": "幫・入", "dgju": "븍〮", "features": ["dgju"], "attest": [] },
-    { "char": "朋", "group": "dgju1", "meta": "並・平", "dgju": "쁘ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "墨", "group": "dgju1", "meta": "明・入", "dgju": "믁〮", "features": ["dgju"], "attest": [] },
-    { "char": "增", "group": "dgju1", "meta": "精・平", "dgju": "즈ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "層", "group": "dgju1", "meta": "從・平", "dgju": "쯔ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "僧", "group": "dgju1", "meta": "心・平", "dgju": "스ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "應", "group": "dgju1", "meta": "影・平", "dgju": "ᅙᅳᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "興", "group": "dgju1", "meta": "曉・平", "dgju": "흐ᇰ", "features": ["dgju"], "attest": [] },
-    { "char": "黑", "group": "dgju1", "meta": "曉・入", "dgju": "흑〮", "features": ["dgju"], "attest": [] },
-    { "char": "凝", "group": "dgju1", "meta": "疑・平", "dgju": "ᅌᅳᇰ", "features": ["dgju"], "attest": [] }
+    {
+      "char": "公",
+      "group": "dong1",
+      "meta": "見・平",
+      "hdje": "공",
+      "sush": "공",
+      "gjju": "공",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "공쥬",
+          "gloss": "公主"
+        },
+        {
+          "src": "hjws",
+          "form": "공ᄉᆞ",
+          "gloss": "公事"
+        }
+      ]
+    },
+    {
+      "char": "空",
+      "group": "dong1",
+      "meta": "溪・平",
+      "hdje": "공",
+      "sush": "공",
+      "gjju": "공",
+      "attest": []
+    },
+    {
+      "char": "東",
+      "group": "dong1",
+      "meta": "端・平",
+      "hdje": "동",
+      "sush": "동",
+      "gjju": "동",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "동ᄒᆡ",
+          "gloss": "東海"
+        },
+        {
+          "src": "hjws",
+          "form": "동궁",
+          "gloss": "東宮"
+        },
+        {
+          "src": "hjws",
+          "form": "동교",
+          "gloss": "東郊"
+        }
+      ]
+    },
+    {
+      "char": "同",
+      "group": "dong1",
+      "meta": "定・平",
+      "hdje": "동",
+      "sush": "동",
+      "gjju": "동",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "동긔",
+          "gloss": "同氣"
+        },
+        {
+          "src": "hjws",
+          "form": "동ᄉᆡᆼ",
+          "gloss": "同生"
+        }
+      ]
+    },
+    {
+      "char": "穜",
+      "group": "dong1",
+      "meta": "定・平",
+      "hdje": "동",
+      "hdjeSok": "종",
+      "gjju": "동",
+      "features": [
+        "sok"
+      ],
+      "attest": []
+    },
+    {
+      "char": "中",
+      "group": "dong1",
+      "meta": "知・平去",
+      "hdje": "듕",
+      "sush": "듕",
+      "gjju": "듕",
+      "features": [
+        "palatal"
+      ],
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "로듕",
+          "gloss": "路中"
+        },
+        {
+          "src": "hjws",
+          "form": "한듕만록・궁듕・몽듕",
+          "gloss": "閑中漫錄・宮中・夢中"
+        }
+      ]
+    },
+    {
+      "char": "忠",
+      "group": "dong1",
+      "meta": "知・平",
+      "hdje": "튱",
+      "sush": "튱",
+      "gjju": "튱",
+      "features": [
+        "palatal"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "단튱・튱신・튱근",
+          "gloss": "丹忠・忠臣・忠勤"
+        }
+      ]
+    },
+    {
+      "char": "通",
+      "group": "dong1",
+      "meta": "透・平",
+      "hdje": "통",
+      "sush": "통",
+      "gjju": "통",
+      "attest": []
+    },
+    {
+      "char": "弓",
+      "group": "dong1",
+      "meta": "見・平",
+      "hdje": "궁",
+      "sush": "궁",
+      "gjju": "궁",
+      "attest": []
+    },
+    {
+      "char": "籠",
+      "group": "dong1",
+      "meta": "來・平上",
+      "hdje": "롱",
+      "sush": "롱",
+      "gjju": "롱",
+      "attest": []
+    },
+    {
+      "char": "蒙",
+      "group": "dong1",
+      "meta": "明・平",
+      "hdje": "몽",
+      "sush": "몽",
+      "gjju": "몽",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "동몽・몽ᄆᆡ",
+          "gloss": "童蒙・蒙昧"
+        }
+      ]
+    },
+    {
+      "char": "夢",
+      "group": "dong1",
+      "meta": "明・去",
+      "hdje": "몽",
+      "sush": "몽",
+      "gjju": "몽",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "몽듕・이몽",
+          "gloss": "夢中・異夢"
+        }
+      ]
+    },
+    {
+      "char": "鳳",
+      "group": "dong1",
+      "meta": "奉・去",
+      "hdje": "봉",
+      "sush": "봉",
+      "gjju": "봉",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "뇽봉지ᄌᆡ・난봉",
+          "gloss": "龍鳳之姿・鸞鳳"
+        }
+      ]
+    },
+    {
+      "char": "風",
+      "group": "dong1",
+      "meta": "幫・平",
+      "hdje": "풍",
+      "sush": "풍",
+      "gjju": "풍",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "쳥풍",
+          "gloss": "清風"
+        },
+        {
+          "src": "hjws",
+          "form": "병풍・풍우ᄃᆡ셜",
+          "gloss": "屏風・風雨大雪"
+        }
+      ]
+    },
+    {
+      "char": "送",
+      "group": "dong1",
+      "meta": "心・去",
+      "hdje": "송",
+      "sush": "송",
+      "gjju": "송",
+      "attest": []
+    },
+    {
+      "char": "總",
+      "group": "dong1",
+      "meta": "精・上",
+      "hdje": "총",
+      "sush": "총",
+      "gjju": "총",
+      "attest": []
+    },
+    {
+      "char": "穀",
+      "group": "dong1",
+      "meta": "見・入",
+      "gjju": "곡",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "곡셕",
+          "gloss": "穀石"
+        },
+        {
+          "src": "hjws",
+          "form": "젼곡갑병",
+          "gloss": "錢穀甲兵"
+        }
+      ]
+    },
+    {
+      "char": "屋",
+      "group": "dong1",
+      "meta": "影・入",
+      "gjju": "옥",
+      "attest": []
+    },
+    {
+      "char": "六",
+      "group": "dong1",
+      "meta": "來・入",
+      "gjju": "륙",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "십뉵일",
+          "gloss": "十六日（鼻音化 륙→뉵）"
+        }
+      ]
+    },
+    {
+      "char": "肉",
+      "group": "dong1",
+      "meta": "日・入",
+      "gjju": "육",
+      "features": [
+        "zloss"
+      ],
+      "attest": []
+    },
+    {
+      "char": "冬",
+      "group": "dong2",
+      "meta": "端・平",
+      "hdje": "동",
+      "sush": "동",
+      "attest": []
+    },
+    {
+      "char": "農",
+      "group": "dong2",
+      "meta": "泥・平",
+      "hdje": "농",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "농소",
+          "gloss": "農所"
+        }
+      ]
+    },
+    {
+      "char": "宗",
+      "group": "dong2",
+      "meta": "精・平",
+      "hdje": "종",
+      "sush": "종",
+      "attest": []
+    },
+    {
+      "char": "重",
+      "group": "dong2",
+      "meta": "澄・平去",
+      "hdje": "듕",
+      "sush": "듕",
+      "features": [
+        "palatal"
+      ],
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "듕ᄒᆞᆫ",
+          "gloss": "重ᄒᆞᆫ"
+        },
+        {
+          "src": "hjws",
+          "form": "ᄋᆡ듕・귀듕",
+          "gloss": "愛重・貴重（未口蓋音化）"
+        }
+      ]
+    },
+    {
+      "char": "龍",
+      "group": "dong2",
+      "meta": "來・平",
+      "hdje": "룡",
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "뇽인",
+          "gloss": "龍仁（頭音 ㄹ→ㄴ）"
+        },
+        {
+          "src": "hjws",
+          "form": "뇽봉지ᄌᆡ・뇽몽",
+          "gloss": "龍鳳之姿・龍夢"
+        }
+      ]
+    },
+    {
+      "char": "松",
+      "group": "dong2",
+      "meta": "邪・平",
+      "hdje": "숑",
+      "attest": []
+    },
+    {
+      "char": "舂",
+      "group": "dong2",
+      "meta": "審・平",
+      "hdje": "숑",
+      "hdjeSok": "용",
+      "features": [
+        "sok"
+      ],
+      "attest": []
+    },
+    {
+      "char": "憧",
+      "group": "dong2",
+      "meta": "澄・平",
+      "hdje": "동",
+      "hdjeSok": "동",
+      "features": [
+        "sok"
+      ],
+      "attest": []
+    },
+    {
+      "char": "瘇",
+      "group": "dong2",
+      "meta": "照・上",
+      "hdje": "죵",
+      "hdjeSok": "종",
+      "features": [
+        "sok"
+      ],
+      "attest": []
+    },
+    {
+      "char": "容",
+      "group": "dong2",
+      "meta": "喩・平",
+      "hdje": "용",
+      "sush": "용",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "덕용・셔용",
+          "gloss": "德容・恕容"
+        }
+      ]
+    },
+    {
+      "char": "封",
+      "group": "dong2",
+      "meta": "幫・平",
+      "hdje": "봉",
+      "sush": "봉",
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "ᄎᆡᆨ봉・봉셔",
+          "gloss": "冊封・封書"
+        }
+      ]
+    },
+    {
+      "char": "奉",
+      "group": "dong2",
+      "meta": "奉・上",
+      "hdje": "봉",
+      "sush": "봉",
+      "attest": []
+    },
+    {
+      "char": "宋",
+      "group": "dong2",
+      "meta": "心・去",
+      "hdje": "송",
+      "sush": "송",
+      "attest": []
+    },
+    {
+      "char": "統",
+      "group": "dong2",
+      "meta": "透・去",
+      "hdje": "통",
+      "sush": "통",
+      "attest": []
+    },
+    {
+      "char": "事",
+      "group": "araea",
+      "meta": "牀・去",
+      "features": [
+        "araea"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "공ᄉᆞ・가ᄉᆞ・당연지ᄉᆞ",
+          "gloss": "公事・家事・當然之事（仍存ㆍ）"
+        }
+      ]
+    },
+    {
+      "char": "子",
+      "group": "araea",
+      "meta": "精・上",
+      "features": [
+        "araea"
+      ],
+      "attest": [
+        {
+          "src": "ym1586",
+          "form": "자식",
+          "gloss": "子息（1586已見ㅏ混用）"
+        },
+        {
+          "src": "hjws",
+          "form": "부ᄌᆞ・녀ᄌᆞ",
+          "gloss": "父子・女子（仍作ㆍ）"
+        }
+      ]
+    },
+    {
+      "char": "思",
+      "group": "araea",
+      "meta": "心・平",
+      "features": [
+        "araea"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "ᄉᆞ려",
+          "gloss": "思慮（仍存ㆍ）"
+        }
+      ]
+    },
+    {
+      "char": "自",
+      "group": "araea",
+      "meta": "從・去",
+      "features": [
+        "araea"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "ᄌᆞ연",
+          "gloss": "自然（仍存ㆍ）"
+        }
+      ]
+    },
+    {
+      "char": "人",
+      "group": "rimu",
+      "meta": "日・平",
+      "features": [
+        "zloss"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "션인・부인",
+          "gloss": "先人・夫人（ㅿ已完全零聲母化）"
+        }
+      ]
+    },
+    {
+      "char": "日",
+      "group": "rimu",
+      "meta": "日・入",
+      "features": [
+        "zloss"
+      ],
+      "attest": [
+        {
+          "src": "bj1636",
+          "form": "십뉵일",
+          "gloss": "十六日"
+        },
+        {
+          "src": "hjws",
+          "form": "일긔",
+          "gloss": "日記"
+        }
+      ]
+    },
+    {
+      "char": "如",
+      "group": "rimu",
+      "meta": "日・平",
+      "features": [
+        "zloss"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "여ᄎᆞ・여의",
+          "gloss": "如此・如意"
+        }
+      ]
+    },
+    {
+      "char": "然",
+      "group": "rimu",
+      "meta": "日・平",
+      "features": [
+        "zloss"
+      ],
+      "attest": [
+        {
+          "src": "hjws",
+          "form": "ᄌᆞ연・당연",
+          "gloss": "自然・當然"
+        }
+      ]
+    },
+    {
+      "char": "登",
+      "group": "dgju1",
+      "meta": "端・平",
+      "dgju": "드ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "德",
+      "group": "dgju1",
+      "meta": "端・入",
+      "dgju": "득〮",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "騰",
+      "group": "dgju1",
+      "meta": "定・平",
+      "dgju": "뜨ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "特",
+      "group": "dgju1",
+      "meta": "定・入",
+      "dgju": "뜩〮",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "能",
+      "group": "dgju1",
+      "meta": "泥・平",
+      "dgju": "느ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "崩",
+      "group": "dgju1",
+      "meta": "幫・平",
+      "dgju": "브ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "北",
+      "group": "dgju1",
+      "meta": "幫・入",
+      "dgju": "븍〮",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "朋",
+      "group": "dgju1",
+      "meta": "並・平",
+      "dgju": "쁘ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "墨",
+      "group": "dgju1",
+      "meta": "明・入",
+      "dgju": "믁〮",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "增",
+      "group": "dgju1",
+      "meta": "精・平",
+      "dgju": "즈ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "層",
+      "group": "dgju1",
+      "meta": "從・平",
+      "dgju": "쯔ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "僧",
+      "group": "dgju1",
+      "meta": "心・平",
+      "dgju": "스ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "應",
+      "group": "dgju1",
+      "meta": "影・平",
+      "dgju": "ᅙᅳᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "興",
+      "group": "dgju1",
+      "meta": "曉・平",
+      "dgju": "흐ᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "黑",
+      "group": "dgju1",
+      "meta": "曉・入",
+      "dgju": "흑〮",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    },
+    {
+      "char": "凝",
+      "group": "dgju1",
+      "meta": "疑・平",
+      "dgju": "ᅌᅳᇰ",
+      "features": [
+        "dgju"
+      ],
+      "attest": []
+    }
   ]
 }

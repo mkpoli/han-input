@@ -72,17 +72,17 @@ export function groupCounts(entries = KR_RHYME_ENTRIES) {
 export function filterKrRhymes(entries, opts = {}) {
   const group = opts.group ?? 'all'
   const feature = opts.feature ?? 'all'
-  const q = (opts.query ?? '').trim().toLowerCase()
+  const q = (opts.query ?? '').trim().normalize('NFD').toLowerCase()
   return entries.filter(e => {
     if (group !== 'all' && e.group !== group) return false
     if (feature !== 'all' && !(e.features?.includes(feature))) return false
     if (!q) return true
-    if (e.char.toLowerCase().includes(q) || e.meta.toLowerCase().includes(q)) return true
+    if (e.char.normalize('NFD').toLowerCase().includes(q) || e.meta.normalize('NFD').toLowerCase().includes(q)) return true
     for (const r of [e.dgju, e.hdje, e.hdjeSok, e.sush, e.gjju]) {
-      if (r && r.toLowerCase().includes(q)) return true
+      if (r && r.normalize('NFD').toLowerCase().includes(q)) return true
     }
     for (const a of e.attest) {
-      if (a.form.toLowerCase().includes(q) || a.gloss.toLowerCase().includes(q)) return true
+      if (a.form.normalize('NFD').toLowerCase().includes(q) || a.gloss.normalize('NFD').toLowerCase().includes(q)) return true
     }
     return false
   })

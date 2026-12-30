@@ -183,7 +183,7 @@
         <li>
           <span class="src-year">{b.year}</span>
           <span class="src-title">{isEnglish ? `${b.titleEn} (${b.title})` : `《${b.title}》`}</span>
-          <span class="src-meta">{b.author} · {b.scope} — {b.note}</span>
+          <span class="src-meta">{b.author} · {isEnglish ? `${b.scopeEn} — ${b.noteEn}` : `${b.scope} — ${b.note}`}</span>
         </li>
       {/each}
     </ul>
@@ -303,7 +303,17 @@
 
   @container kr-rhymes-table (width < 720px) {
     table, thead, tbody, tr, th, td { display: block; }
-    thead { display: none; }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
     tbody tr { border-bottom: 2px solid var(--ui-color-border); padding-bottom: 6px; }
     .char-cell {
       position: sticky; inset-block-start: 0; z-index: 2; min-width: 0;

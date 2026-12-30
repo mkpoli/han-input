@@ -45,6 +45,7 @@ describe('Korean rhyme books 東音/東俗音 dataset and helpers', () => {
       expect(counts.get(g)).toBeGreaterThan(0)
     }
     expect(filterKrRhymes(KR_RHYME_ENTRIES, { query: '한듕만록' }).map(e => e.char)).toEqual(['中'])
+    expect(filterKrRhymes(KR_RHYME_ENTRIES, { query: '\u1103\u1173\u11F0' }).map(e => e.char)).toEqual(['登'])
     expect(filterKrRhymes(KR_RHYME_ENTRIES, { feature: 'sok' }).length).toBeGreaterThanOrEqual(3)
     expect(filterKrRhymes(KR_RHYME_ENTRIES, { group: 'dgju1' }).length).toBe(16)
   })
