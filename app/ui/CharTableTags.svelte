@@ -22,16 +22,18 @@
 </script>
 
 {#if tags.length}
-  <div class="table-tags" role="list" aria-label={t('card.tables')}>
+  <ul class="table-tags" aria-label={t('card.tables')}>
     {#each tags as { row, labels } (row.id)}
-      <a class="table-tag" role="listitem" href={link('', { set: row.id, level: row.level })} title={fullTitle(row)} onclick={event => browse(event, row)}>{nameOf(labels)}</a>
+      <li><a class="table-tag" href={link('', { set: row.id, level: row.level })} title={fullTitle(row)} onclick={event => browse(event, row)}>{nameOf(labels)}</a></li>
     {/each}
-  </div>
+  </ul>
 {/if}
 
 <style>
-  .table-tags{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-inline-size:0}
+  .table-tags{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:-2px;padding:2px;list-style:none;overflow-x:auto;scrollbar-width:none;min-inline-size:0}
   .table-tags::-webkit-scrollbar{display:none}
-  .table-tag{flex:none;padding:1px 6px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-canvas);color:var(--ui-color-ink-soft);font-size:var(--ui-text-2xs);line-height:1.5;white-space:nowrap;text-decoration:none}
+  .table-tags li{flex:none;display:flex}
+  .table-tag{padding:1px 6px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-canvas);color:var(--ui-color-ink-soft);font-size:var(--ui-text-2xs);line-height:1.5;white-space:nowrap;text-decoration:none}
   .table-tag:hover{border-color:var(--ui-color-border-strong);color:var(--ui-color-ink);background:var(--ui-color-surface-hover)}
+  .table-tag:focus-visible{outline-offset:-1px}
 </style>
