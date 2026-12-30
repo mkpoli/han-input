@@ -79,7 +79,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(taizong.join('').replace(/(.)\1+/gu, '$1')).toBe('世民')
     const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
     expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
-    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍樹署豎')
+    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍戍樹署豎')
     expect(sorted.filter(e => e.dynasty === 'japan').map(e => e.char).join('')).toBe('遐智英兼惠統睦')
     // The order holds whatever order the entries come in.
     const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
@@ -99,7 +99,7 @@ describe('taboo-character reference dataset and helpers', () => {
     const relatedOf = relatedChars(DATA.entries)
     const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
     expect(of('song-shu')).toBe('戍署樹豎薯喻')
-    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯')
+    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯媾')
     expect(of('song-huan')).toBe(of('song-huan-omit'))
     expect(of('qing-xuan')).toContain('牽')
     expect(of('song-shu-tree')).toBe('')
@@ -159,6 +159,21 @@ describe('taboo-character reference dataset and helpers', () => {
     for (const e of rows) {
       expect(e.citation).toStartWith('《大宋重修廣韻》')
       expect(e.citation).toContain(e.ids)
+    }
+  })
+
+  test('shows the 1169 Jusong Guangyun print for every form cited from it', () => {
+    const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-jusong-naj-'))
+    expect(rows.map(e => e.char).sort().join('')).toBe([...'垣桓洹匡筐眶框恇劻恒樹戍遘媾覯購'].sort().join(''))
+    for (const e of rows) {
+      expect(e.sourceId).toBe('guangyun-jusong-naj')
+      expect(e.evidence).toBe('primary')
+      expect(e.citation).toStartWith('《鉅宋廣韻》')
+      expect(e.citation).toContain(e.ids)
+      expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
+    }
+    for (const id of ['song-gou-buy', 'song-gou-meet', 'song-gou-marry', 'song-gou-see', 'song-shu-guard-dot']) {
+      expect(DATA.entries.find(e => e.id === id)?.change?.[0]?.at).toBe('inner')
     }
   })
 
