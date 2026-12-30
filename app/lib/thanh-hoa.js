@@ -18,12 +18,13 @@ export function cellAt(sheet, n) {
 
 /** The words of a district by song, or by page where the book glosses them. @param {Word[]} words */
 export function wordGroups(words) {
-  /** @type {{ key: string, song?: number, page?: string, words: Word[] }[]} */
+  /** @type {{ key: string, song?: number, page?: string, words: (Word & { index: number })[] }[]} */
   const groups = []
-  for (const word of words) {
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i]
     const key = `${word.song ?? ''}/${word.page ?? ''}`
     if (groups.at(-1)?.key !== key) groups.push({ key, song: word.song, page: word.page, words: [] })
-    groups.at(-1)?.words.push(word)
+    groups.at(-1)?.words.push({ ...word, index: i + 1 })
   }
   return groups
 }
