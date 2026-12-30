@@ -359,7 +359,6 @@
     text-align: left;
     font-size: var(--ui-text-xs);
     font-weight: 600;
-    white-space: nowrap;
   }
   thead th[data-stratum='go'] { color: var(--st-go-fg); border-bottom-color: var(--st-go-bd); }
   thead th[data-stratum='kan'] { color: var(--st-kan-fg); border-bottom-color: var(--st-kan-bd); }
@@ -414,7 +413,7 @@
   }
 
   .reading-cell {
-    min-width: 145px;
+    min-width: 120px;
   }
   .reading-list {
     display: grid;
