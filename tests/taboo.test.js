@@ -1091,5 +1091,6 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(hitsLower).toEqual(hitsUpper)
     const base = DATA.entries.find(e => e.id === 'song-xian-ivd')
     expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBe('R+197E')
+    expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, ids: '⿰糹玄', dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBeUndefined()
   })
 })
