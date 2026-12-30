@@ -129,6 +129,7 @@ const noData = () => new Response('Not found', { status: 404, headers: { 'conten
  * `/data/<file>?v=<version>` never changes, so it is kept for good. An address without a version, or with one the bucket no
  * longer holds, gets the present data and is not kept.
  * `/data/build.json` stays in `env.ASSETS` so it always reflects the deployed commit.
+ * The list of Glyph Atlas images lies at the root of the bucket and is never cached: a deploy withdraws it first.
  * @param {Request} request @param {Bucket} bucket @param {string} present the version this worker was deployed with
  * @param {{ waitUntil?: (promise: Promise<unknown>) => void } | undefined} ctx
  * @param {URL} url
@@ -136,6 +137,11 @@ const noData = () => new Response('Not found', { status: 404, headers: { 'conten
 async function serveR2Data(request, bucket, present, ctx, url) {
   let path = ''
   try { path = decodeURIComponent(url.pathname.slice('/data/'.length)) } catch { return noData() }
+  if (path.startsWith('atlas-images-')) {
+    const list = request.method === 'HEAD' ? await bucket.head(path) : await bucket.get(path)
+    if (!list) return noData()
+    return new Response(request.method === 'HEAD' ? null : list.body, { headers: { 'content-type': contentTypeOf(path), 'cache-control': 'no-store' } })
+  }
   const asked = url.searchParams.get('v') ?? ''
   const cache = typeof caches !== 'undefined' && 'default' in caches ? /** @type {Cache} */ (caches.default) : null
   const keyOf = (/** @type {string} */ version) => new Request(`${url.origin}${url.pathname}?v=${version}`, { method: 'GET' })

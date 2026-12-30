@@ -4,7 +4,9 @@
 // compendium does not answer, nothing is written either and the exit code is NO_RECORDS. Stores the list of /abbreviations as rows ready to show, and its serif drawings, so the page
 // needs neither the compendium's whole index, nor the composer, nor the fonts of the extension blocks. The drawings of
 // the first screen travel with the rows. A form without a drawing here is shown as text.
+import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { PAGE_SIZE, PART_LIMIT, abbreviationEntries, abbreviationFilters, abbreviationRecord, abbreviationRows, changedEntries, correspondences, drawnForms, filterRows, inExtension, parseSpellings, spellingsIn, targetsOf } from '../app/lib/abbreviations.js'
 import { COMPOSER_BASE, clearComposeCache, composeGlyph } from '../app/lib/compose.js'
 import { descriptionsOf } from '../app/lib/data.js'
@@ -14,7 +16,16 @@ import { NO_RECORDS } from './deploy.mjs'
 
 const SITE = 'https://han.mkpo.li'
 const nativeFetch = globalThis.fetch
-globalThis.fetch = /** @type {typeof fetch} */ ((input, init) => nativeFetch(typeof input === 'string' && input.startsWith('/') ? SITE + input : input, init))
+// A deploy names the folder of the data it is about to publish: the live site still has the data of the release before.
+const DATA = process.env.HAN_INPUT_DATA
+if (DATA && !existsSync(join(DATA, 'i'))) throw new Error(`${DATA} holds no descriptions`)
+/** @param {string} path */
+const siteFile = async path => {
+  if (!DATA || !path.startsWith('/data/')) return nativeFetch(SITE + path)
+  const file = Bun.file(join(DATA, decodeURIComponent(path.slice('/data/'.length).split('?')[0])))
+  return await file.exists() ? new Response(file) : new Response(null, { status: 404 })
+}
+globalThis.fetch = /** @type {typeof fetch} */ ((input, init) => typeof input === 'string' && input.startsWith('/') ? siteFile(input) : nativeFetch(input, init))
 
 /** The compendium's records, or null when it gives none after four tries. */
 async function readRecords() {

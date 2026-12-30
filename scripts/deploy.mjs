@@ -6,13 +6,16 @@
 //   bun run deploy --local-checks  run tests, type checks, and i18n here instead of reading CI
 // Merged main has already passed CI, so the deploy reads CI's verdict for the commit rather than
 // repeating the checks; it waits for a run still in progress and refuses a failed one.
-// The built site carries the commit it was built from at /data/build.json (served from ASSETS).
+// The built site carries the commit it was built from at /data/build.json (served from ASSETS), with
+// the hash of the list of Glyph Atlas images the release shows (`atlas-images.mjs`).
 // Static `/data/*` shards (~26,000 files, ~330 MB) live in the `han-input-data` R2 bucket and are
-// synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets.
+// synced via `rclone` only when data inputs change, keeping `wrangler deploy` down to ~200 assets. The list of
+// images covers every version of the data the bucket still holds, since a page opened before a deploy keeps its own.
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
+import { atlasImageKeys, atlasImageList, mayShowImages, readKeys, releaseMark, servedListProblem } from './atlas-images.mjs'
 import { CACHE } from './lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -22,13 +25,18 @@ const REPO = 'mkpoli/han-input'
 const CI_CHECK = 'verify'
 const CI_WAIT_MS = 15 * 60_000
 const R2_REMOTE = 'r2:han-input-data'
+/** The exit status that says another deploy holds the lock. */
+const LOCK_HELD = 75
+/** How long after the list was dated the site may still go up, and how long that upload may take. */
+const LIST_TIME_MAX_MS = 2 * 60 * 60_000
+const UPLOAD_MAX_MS = 60 * 60_000
 /** How long the bucket keeps a version of the data after it was last served, for pages opened before a later deploy. */
 const VERSION_KEPT_MS = 7 * 24 * 3600 * 1000
 const DATA = join(ROOT, 'app', 'public', 'data')
 /** The exit code of `build_abbreviation_glyphs.mjs` when the Rare Character Compendium does not answer. */
 export const NO_RECORDS = 75
 const ABBREVIATION_FILES = ['abbreviation-rows.json', 'abbreviation-glyphs.json'].map(name => join(ROOT, 'app', 'lib', name))
-const IGNORED_CACHE_DIRS = new Set(['.built-data', '.r2-versions', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
+const IGNORED_CACHE_DIRS = new Set(['.built-data', '.deploy-lock', '.r2-versions', 'scratch', 'sealie', 'lxgw-seal', 'jigmo', 'noto', 'cns', 'dictionary-q', 'seal-cuts', 'variation-sequences'])
 /** How many finished data builds stay in the cache, so switching back to recent inputs needs no rebuild. */
 const KEPT_BUILDS = 3
 const IGNORED_DATA_FILES = new Set(['dictionary-graph.json'])
@@ -167,6 +175,29 @@ export function pruneBuilds(cache, current, { keep = KEPT_BUILDS, running = isRu
   return removed
 }
 
+/**
+ * Runs a command that holds the cache to itself, or returns null when another deploy holds it: two at
+ * once would leave the data of one beside the list of the other. The system drops the lock when the
+ * command ends, however it ends; an upload it started may outlive it when the command alone is killed.
+ * @param {string} cache @param {string[]} command @param {NodeJS.ProcessEnv} [env]
+ * @returns {number | null} the exit status
+ */
+export function runLocked(cache, command, env = process.env) {
+  mkdirSync(cache, { recursive: true })
+  const { status, error } = spawnSync('flock', ['--nonblock', '--conflict-exit-code', String(LOCK_HELD), join(cache, '.deploy-lock'), ...command], { stdio: 'inherit', env })
+  if (error) throw error
+  return status === LOCK_HELD ? null : status ?? 1
+}
+
+/**
+ * Whether the time a list counts from still stands when the site goes up. A deploy that hung for long
+ * would give Glyph Atlas a time long before the list was live.
+ * @param {string} since @param {number} started when this deploy began @param {number} now
+ */
+export function sinceStands(since, started, now) {
+  return Date.parse(since) < started || now - Date.parse(since) <= LIST_TIME_MAX_MS
+}
+
 /** @param {string} dir @param {Set<string>} [skip] @returns {string[]} */
 function walkFiles(dir, skip = new Set()) {
   if (!existsSync(dir)) return []
@@ -257,6 +288,32 @@ export function outdatedData(lists, keep) {
   const used = new Set(keep.flatMap(version => Object.values(lists[version] ?? {})))
   const files = new Set(old.flatMap(version => Object.values(lists[version] ?? {})).filter(digest => !used.has(digest)))
   return [...old.map(version => `v/${version}.json`), ...[...files].map(digest => `o/${digest}`)]
+}
+
+/**
+ * The image keys in the files of a version as the bucket holds them. A file that a removal broken off halfway took out is shown by no page any more.
+ * @param {Record<string, string>} files the version's file list @param {string} dir an empty place to work in
+ * @param {(list: string) => void} copy brings the objects named in the file `list` from the bucket into `dir`
+ */
+export function storedImageKeys(files, dir, copy) {
+  const wanted = Object.entries(files).filter(([file]) => mayShowImages(file))
+  const list = join(dir, 'files.txt')
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(list, `${[...new Set(wanted.map(([, digest]) => `o/${digest}`))].join('\n')}\n`)
+  copy(list)
+  for (const [file, digest] of wanted) {
+    const from = join(dir, 'o', digest), to = join(dir, 'data', file)
+    if (!existsSync(from)) continue
+    mkdirSync(dirname(to), { recursive: true })
+    linkSync(from, to)
+  }
+  mkdirSync(join(dir, 'data'), { recursive: true })
+  return atlasImageKeys([join(dir, 'data')])
+}
+
+/** The versions the bucket may still hold: a version's file list goes from here only once its files are out of the bucket. @param {string} dir */
+export function notedVersions(dir) {
+  return readdirSync(dir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => name.slice(0, 12))
 }
 
 /** The versions to keep once `present` is live. @param {Record<string, number>} used when each was last served @param {string} present @param {number} now */
@@ -359,13 +416,16 @@ export function dataProblem(dataDir) {
 }
 
 /**
- * What is wrong with a built site, or null: the page, the commit mark it was built from, and the version of the data its scripts ask for.
+ * What is wrong with a built site, or null: the page, the commit mark it was built from, the list of Glyph Atlas images
+ * named there, and the version of the data its scripts ask for.
  * @param {string} dist @param {string} commit @param {string} version
  */
 export function distProblem(dist, commit, version) {
   if (!existsSync(join(dist, 'index.html'))) return 'dist/index.html is missing'
   if (!existsSync(join(dist, 'data/build.json'))) return 'dist/data/build.json is missing'
-  if (JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8')).commit !== commit) return 'dist/data/build.json names another commit'
+  const mark = JSON.parse(readFileSync(join(dist, 'data/build.json'), 'utf8'))
+  if (mark.commit !== commit) return 'dist/data/build.json names another commit'
+  if (!mark.atlas_images?.count) return 'dist/data/build.json names no list of Glyph Atlas images'
   const assets = join(dist, 'assets')
   if (!existsSync(assets) || !readdirSync(assets).some(name => name.endsWith('.js') && readFileSync(join(assets, name), 'utf8').includes(`?v=${version}`))) return `no script in dist/assets asks for version ${version} of the data`
   return null
@@ -376,19 +436,19 @@ export function migrationsWait(listing) {
   return !listing.includes('No migrations to apply')
 }
 
-/** @param {string} command @param {string[]} args @param {Record<string, string>} [env] variables for this command alone */
-function run(command, args, env = {}) {
+/** @param {string} command @param {string[]} args @param {Record<string, string>} [env] variables for this command alone @param {number} [timeout] */
+function run(command, args, env = {}, timeout) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
-  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env } })
+  const { status } = spawnSync(command, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env }, timeout })
   if (status !== 0) { console.error(`\ndeploy stopped: ${command} ${args[0]} failed`); process.exit(status ?? 1) }
 }
 
 /**
  * Brings the stored list of /abbreviations up to the compendium's present records, and checks it. False when the compendium
  * does not answer, so that its outage does not hold this site; any other failure stops the deploy.
- * @param {(args: string[]) => number | null} [script] runs the build script and gives its exit code
+ * @param {(args: string[]) => number | null} script runs the build script and gives its exit code
  */
-export function renewAbbreviations(script = args => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit' }).status) {
+export function renewAbbreviations(script) {
   for (const args of [[], ['--check']]) {
     const status = script(args)
     if (status === NO_RECORDS) return false
@@ -420,6 +480,12 @@ const git = (/** @type {string[]} */ ...args) => execFileSync('git', args, { cwd
 if (import.meta.main) {
   const options = optionsOf(process.argv.slice(2))
   if ('unknown' in options) { console.error(`deploy refused: ${options.unknown} is not an option; --dry-run, --rebuild-data, --sync-data, and --local-checks are the only ones`); process.exit(2) }
+  if (process.env.HAN_INPUT_DEPLOY_LOCKED !== '1') {
+    const status = runLocked(CACHE, [process.execPath, ...process.argv.slice(1)], { ...process.env, HAN_INPUT_DEPLOY_LOCKED: '1' })
+    if (status === null) console.error('deploy refused: another deploy is running; run this again when it has ended')
+    process.exit(status ?? 1)
+  }
+  const started = Date.now()
   const dry = options.dry
   const rebuildData = Boolean(options.rebuildData)
   const syncData = Boolean(options.syncData)
@@ -464,6 +530,17 @@ if (import.meta.main) {
   }
   const state = readState()
   let version = state.version
+  /** Where the image keys of a version are kept. @param {string} version */
+  const keysFile = version => join(versionsDir, `${version}.images.gz`)
+  /** Reads the image keys of a version from the bucket, for one that went up before they were noted. @param {string} version */
+  const bucketKeys = version => {
+    const dir = join(CACHE, 'scratch', `r2-stage-${process.pid}-${version}`)
+    process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
+    const keys = storedImageKeys(JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8')), dir,
+      list => run('rclone', ['copy', R2_REMOTE, dir, '--files-from-raw', list, '--no-traverse', '--transfers', '32', '--checkers', '32']))
+    if (!dry && keys.length) writeFileSync(keysFile(version), atlasImageList(keys).body)
+    return keys
+  }
   rmSync(DATA, { recursive: true, force: true })
   if (rebuildData || !existsSync(cachedReady)) {
     mkdirSync(DATA, { recursive: true })
@@ -487,7 +564,7 @@ if (import.meta.main) {
 
   const r2Stage = join(CACHE, 'scratch', `r2-stage-${process.pid}`)
   const r2Layout = `${r2Stage}-layout`
-  const sync = syncData || rebuildData || state.digest !== r2Digest
+  const sync = syncData || rebuildData || state.digest !== r2Digest || !existsSync(keysFile(version))
   if (sync) {
     const clear = () => { for (const dir of [r2Stage, r2Layout]) rmSync(dir, { recursive: true, force: true }) }
     clear()
@@ -510,20 +587,49 @@ if (import.meta.main) {
   const kept = ABBREVIATION_FILES.map(file => /** @type {const} */ ([file, readFileSync(file)]))
   const restore = () => { for (const [file, body] of kept) writeFileSync(file, body) }
   process.on('exit', restore)
-  // A signal ends the process without an exit event unless it is handled.
-  for (const signal of /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])) process.on(signal, () => process.exit(1))
+  // A signal ends the process without an exit event unless it is handled. Only until the files are back: later a signal ends the deploy at once.
+  const SIGNALS = /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])
+  const stopped = () => process.exit(1)
+  for (const signal of SIGNALS) process.on(signal, stopped)
   let renewed = false
-  try { renewed = renewAbbreviations() } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
+  // Drawn from the data of this release, which is not live yet.
+  const env = { ...process.env, HAN_INPUT_DATA: cachedData }
+  const drawAbbreviations = (/** @type {string[]} */ args) => spawnSync('bun', ['scripts/build_abbreviation_glyphs.mjs', ...args], { cwd: ROOT, stdio: 'inherit', env }).status
+  try { renewed = renewAbbreviations(drawAbbreviations) } catch (error) { console.error(`\ndeploy stopped: ${/** @type {Error} */ (error).message}`); process.exit(1) }
   const outage = `\n${'!'.repeat(80)}\nWARNING: the Rare Character Compendium did not answer. /abbreviations goes out with the\nlist stored on ${JSON.parse(readFileSync(ABBREVIATION_FILES[0], 'utf8')).date}. Deploy again once it answers.\n${'!'.repeat(80)}`
   if (!renewed) console.error(outage)
   run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })
+  // A signal that came while a step ran is answered only when the event loop turns.
+  await new Promise(resolve => setTimeout(resolve, 50))
   restore()
   process.off('exit', restore)
-  const distData = join(ROOT, 'dist', 'data')
-  mkdirSync(distData, { recursive: true })
-  writeFileSync(join(distData, 'build.json'), JSON.stringify({ commit: head }))
-  const broken = distProblem(join(ROOT, 'dist'), head, version)
+  for (const signal of SIGNALS) process.off(signal, stopped)
+  const dist = join(ROOT, 'dist')
+
+  // The images of this release: its site, and its data as staged here or as noted when that data went up.
+  const ownKeys = new Set(atlasImageKeys(sync ? [r2Stage, dist] : [dist]))
+  if (existsSync(keysFile(version))) for (const key of readKeys(keysFile(version))) ownKeys.add(key)
+  if (!ownKeys.size) { console.error('deploy stopped: this release shows no Glyph Atlas image'); process.exit(1) }
+  // Pages opened before this deploy go on with their own version of the data, so the images of every version still in the bucket are in use too.
+  const others = notedVersions(versionsDir).filter(other => other !== version)
+  const imageKeys = [...new Set([...ownKeys, ...others.flatMap(other => existsSync(keysFile(other)) ? readKeys(keysFile(other)) : bucketKeys(other))])].sort()
+  const imageList = atlasImageList(imageKeys)
+  const images = await releaseMark(`${SITE}/data/`, imageList)
+  mkdirSync(join(dist, 'data'), { recursive: true })
+  writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: head, atlas_images: images }))
+  const broken = distProblem(dist, head, version)
   if (broken) { console.error(`deploy stopped: ${broken}`); process.exit(1) }
+  console.log(`\n${images.count} Glyph Atlas images listed in ${images.path}`)
+  if (!dry) {
+    writeFileSync(keysFile(version), atlasImageList([...ownKeys].sort()).body)
+    // The list of the previous release goes first: until the new mark is live, Glyph Atlas finds no list and removes nothing.
+    const listFile = join(CACHE, 'scratch', `atlas-images-${process.pid}.txt.gz`)
+    writeFileSync(listFile, imageList.body)
+    run('rclone', ['copyto', listFile, `${R2_REMOTE}/${images.path}`, '--checksum'])
+    rmSync(listFile, { force: true })
+    run('rclone', ['delete', R2_REMOTE, '--max-depth', '1', '--filter', `- /${images.path}`, '--filter', '+ /atlas-images-*.txt.gz', '--filter', '- *'])
+  }
+
   // The schema goes first, so the new worker never meets a table it does not know. With nothing waiting, no write is asked for.
   const listing = [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote']
   console.log(`\n$ bunx ${listing.join(' ')}`)
@@ -534,7 +640,7 @@ if (import.meta.main) {
   // The files of the versions in use stay as they are, so the pages still served are not touched by the upload.
   if (sync && dry) console.log(`\ndry run: would copy ${r2Layout} to ${R2_REMOTE} (digest ${r2Digest}, version ${version})`)
   if (sync && !dry) {
-    // Noted before the upload, so that the clean-up of a deploy running beside this one leaves these files alone.
+    // Noted before the upload, so that the files of a deploy that stops halfway are known.
     cpSync(join(r2Layout, 'v', `${version}.json`), join(versionsDir, `${version}.json`))
     note({})
     // The list goes up after its files, so that no worker meets a list whose files are missing.
@@ -542,12 +648,13 @@ if (import.meta.main) {
     note({ digest: r2Digest, version })
   }
   if (!sync && !dry) note({})
-  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])])
+  if (!sinceStands(images.since, started, Date.now())) { console.error('\ndeploy stopped: it took too long for the time in its image list; run it again'); process.exit(1) }
+  run('bunx', [WRANGLER, 'deploy', '--var', `DATA_VERSION:${version}`, ...(dry ? ['--dry-run'] : [])], {}, UPLOAD_MAX_MS)
   if (dry) { console.log(`\ndry run finished: ${head.slice(0, 9)} builds; nothing was uploaded`); process.exit(0) }
 
   /** Takes the outdated versions out of the bucket. The site is live by then, so a failure only leaves them for the next deploy. */
   const clearBucket = () => {
-    const lists = Object.fromEntries(readdirSync(versionsDir).filter(name => /^[0-9a-f]{12}\.json$/.test(name)).map(name => [name.slice(0, 12), JSON.parse(readFileSync(join(versionsDir, name), 'utf8'))]))
+    const lists = Object.fromEntries(notedVersions(versionsDir).map(version => [version, JSON.parse(readFileSync(join(versionsDir, `${version}.json`), 'utf8'))]))
     const keep = versionsToKeep(note({ live: version }).used, version, Date.now())
     const outdated = outdatedData(lists, keep)
     if (!outdated.length) return
@@ -555,15 +662,20 @@ if (import.meta.main) {
     writeFileSync(listing, `${outdated.join('\n')}\n`)
     const { status } = spawnSync('rclone', ['delete', R2_REMOTE, '--files-from-raw', listing, '--no-traverse', '--checkers', '32'], { stdio: 'inherit' })
     if (status !== 0) { console.error(`\n${outdated.length} outdated data files stay in the bucket until the next deploy`); return }
-    for (const version of Object.keys(lists)) if (!keep.includes(version)) rmSync(join(versionsDir, `${version}.json`))
+    for (const version of Object.keys(lists)) if (!keep.includes(version)) for (const file of [join(versionsDir, `${version}.json`), keysFile(version)]) rmSync(file, { force: true })
     console.log(`\nremoved ${outdated.length} outdated data files from the bucket`)
   }
 
-  // The upload is live when the site serves this commit's mark.
+  // The upload is live when the site serves this deploy's mark: the commit, and the list as it was named here.
   for (let attempt = 0; attempt < 20; attempt++) {
     const response = await fetch(`${SITE}/data/build.json?${Date.now()}`).catch(() => null)
     const live = response?.ok ? await response.json().catch(() => null) : null
-    if (live?.commit === head) {
+    if (live?.commit === head && live.atlas_images?.path === images.path && live.atlas_images.sha256 === images.sha256) {
+      // This version is live from here on, also when a check below fails.
+      note({ live: version })
+      const list = await fetch(`${SITE}/data/${images.path}`).catch(() => null)
+      const problem = list?.ok ? servedListProblem({ headers: list.headers, bytes: new Uint8Array(await list.arrayBuffer()) }, images) : `${images.path} is not served`
+      if (problem) { console.error(`\nuploaded ${head.slice(0, 9)}, but ${problem}`); process.exit(1) }
       clearBucket()
       if (!renewed) console.error(outage)
       console.log(`\ndeployed ${head.slice(0, 9)} to ${SITE}`)
