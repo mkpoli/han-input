@@ -1,0 +1,749 @@
+{
+  "groups": [
+    {
+      "id": "bl",
+      "formula": "bl- → tr- / gi-"
+    },
+    {
+      "id": "ml",
+      "formula": "ml- → l- / nh-"
+    },
+    {
+      "id": "s",
+      "formula": "s- → tʰ- / kʰ-"
+    },
+    {
+      "id": "tl",
+      "formula": "tl- → tr-"
+    },
+    {
+      "id": "nh-d",
+      "formula": "nh- / d-"
+    }
+  ],
+  "jingInitials": [
+    {
+      "viet": "s-",
+      "wiki": "tʰ-",
+      "survey": "tʰ-",
+      "examples": "六 tʰaːu³⁵、早 tʰəːm³¹⁵、深 tʰəu⁵⁵、書 tʰat³⁵"
+    },
+    {
+      "viet": "tr-",
+      "wiki": "t-，部分 j-",
+      "survey": "t-",
+      "examples": "蛋 tɯŋ³⁵、竹 tɛ⁵⁵、水牛 təu⁵⁵"
+    },
+    {
+      "viet": "gi-",
+      "wiki": "j-",
+      "survey": "j-",
+      "examples": "鞋 jai²¹、風 jo³⁵"
+    },
+    {
+      "viet": "r-",
+      "wiki": "j-",
+      "survey": "r-（與維基說不合）",
+      "examples": "牙 raŋ⁵⁵、蛇 ran³⁵、菜 raːu⁵⁵"
+    }
+  ],
+  "words": [
+    {
+      "id": "sky",
+      "group": "bl",
+      "gloss": { "zh-Hant": "天", "zh-Hans": "天", "en": "sky, heaven", "ja": "天、空", "ko": "하늘" },
+      "rows": [
+        { "kind": "old", "label": "old", "reading": "blời", "source": "de Rhodes 1651, col. 45", "chars": [] },
+        { "kind": "south", "label": "south", "reading": "trời", "chars": [] },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "giời",
+          "source": "Génibrel 1898, p. 274",
+          "chars": [
+            { "char": "𤈪", "phonetic": "戒 giới" },
+            { "char": "𤋽", "phonetic": "界 giới" }
+          ]
+        },
+        { "kind": "jing", "label": "jing", "reading": "jəːi²¹（老天爺 ʔoŋ⁵⁵jəːi²¹）；tɕəːi²¹（天氣）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "pləːj²", "bi": "tləːj²", "sonla": "bləːj²", "thanhhoa": "ʈəːj²" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "moon",
+      "group": "bl",
+      "gloss": { "zh-Hant": "月", "zh-Hans": "月", "en": "moon", "ja": "月", "ko": "달" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old",
+          "reading": "blang",
+          "source": "de Rhodes 1651, col. 40",
+          "chars": [{ "char": "𢁋", "phonetic": "巴 ba＋陵 lăng" }]
+        },
+        { "kind": "south", "label": "south", "reading": "trăng", "chars": [] },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "giăng",
+          "source": "Génibrel 1898, p. 266",
+          "chars": [{ "char": "𢬥", "phonetic": "江 giang" }]
+        },
+        { "kind": "jing", "label": "jing", "reading": "tɕaːŋ⁵⁵（ʔoŋ⁵⁵tɕaːŋ⁵⁵）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "klaŋ¹", "bi": "tlaŋ", "sonla": "plaŋ¹", "thanhhoa": "ʈaŋ¹" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "boy",
+      "group": "bl",
+      "gloss": { "zh-Hant": "男孩", "zh-Hans": "男孩", "en": "boy, male", "ja": "男の子", "ko": "사내아이" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old",
+          "reading": "blai",
+          "source": "de Rhodes 1651, col. 38",
+          "chars": [{ "char": "𤳆", "phonetic": "來 lai" }]
+        },
+        { "kind": "south", "label": "south", "reading": "trai", "chars": [] },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "giai",
+          "source": "Génibrel 1898, p. 257",
+          "chars": [
+            { "char": "佳", "phonetic": "佳 giai" },
+            { "char": "𪟦", "phonetic": "佳 giai" },
+            { "char": "𫦻", "phonetic": "皆 giai" }
+          ]
+        },
+        { "kind": "jing", "label": "jing", "reading": "jaːi⁵⁵（kɔn⁵⁵jaːi⁵⁵）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "fruit",
+      "group": "bl",
+      "gloss": { "zh-Hant": "果", "zh-Hans": "果", "en": "fruit", "ja": "果物", "ko": "열매" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old",
+          "reading": "blái",
+          "source": "de Rhodes 1651, col. 38",
+          "chars": [
+            { "char": "𢁑", "phonetic": "巴 ba＋賴 lại" },
+            { "char": "𣡚", "phonetic": "賴 lại" },
+            { "char": "𬃻", "phonetic": "吏 lại" }
+          ]
+        },
+        { "kind": "south", "label": "south", "reading": "trái", "chars": [] },
+        { "kind": "north", "label": "north", "reading": "giái", "source": "Wiktionary", "chars": [] },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "plaːj³", "bi": "tlaːj³", "sonla": "plaːj³", "thanhhoa": "tlaːj³" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "betel",
+      "group": "bl",
+      "gloss": { "zh-Hant": "蔞葉", "zh-Hans": "蒌叶", "en": "betel leaf", "ja": "キンマ", "ko": "구장엽" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old",
+          "reading": "blàu",
+          "source": "de Rhodes 1651, col. 41",
+          "chars": [
+            { "char": "蔞", "phonetic": "蔞 lâu" },
+            { "char": "𣞾", "phonetic": "蔞 lâu" }
+          ]
+        },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "trầu",
+          "chars": [{ "char": "𦺓", "phonetic": "朝 triều" }]
+        },
+        { "kind": "north", "label": "north", "reading": "giầu", "source": "Génibrel 1898, p. 268", "chars": [] },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong", "muong": { "bi": "tlù（Wiktionary）", "thanhhoa": "ʈuː²（釋義作檳榔）" }, "source": "Ferlus / Wiktionary" }
+      ]
+    },
+    {
+      "id": "plant",
+      "group": "bl",
+      "gloss": { "zh-Hant": "種植", "zh-Hans": "种植", "en": "to plant", "ja": "植える", "ko": "심다" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old",
+          "reading": "blòu᷄",
+          "source": "de Rhodes 1651, col. 46",
+          "chars": [{ "char": "櫳", "phonetic": "龍 long" }]
+        },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "trồng",
+          "chars": [{ "char": "𣑺", "phonetic": "虫 trùng" }]
+        },
+        { "kind": "north", "label": "north", "reading": "giồng", "source": "Wiktionary", "chars": [] },
+        { "kind": "jing", "label": "jing", "reading": "joŋ²¹（種菜 joŋ²¹raːu⁵⁵）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "loːŋ¹", "bi": "tloːŋ¹", "sonla": "bloːŋ¹", "thanhhoa": "ʈoːŋ¹" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "word",
+      "group": "ml",
+      "gloss": { "zh-Hant": "話語", "zh-Hans": "话语", "en": "word, speech", "ja": "言葉", "ko": "말씀" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlời", "source": "de Rhodes 1651, col. 470", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lời",
+          "chars": [{ "char": "唎", "phonetic": "利 lợi" }]
+        },
+        { "kind": "north", "label": "north", "reading": "nhời", "source": "Génibrel 1898, p. 566", "chars": [] },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "reason",
+      "group": "ml",
+      "gloss": { "zh-Hant": "道理", "zh-Hans": "道理", "en": "reason, logic", "ja": "道理、わけ", "ko": "도리" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlẽ", "source": "de Rhodes 1651, col. 469", "chars": [] },
+        { "kind": "old-nh", "label": "old-mnh", "reading": "mnhẽ", "source": "de Rhodes 1651, col. 471", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lẽ",
+          "chars": [
+            { "char": "𨤰", "phonetic": "理 lí", "note": "dual-ngwu" },
+            { "char": "𥙧", "phonetic": "礼 lễ", "note": "dual-ngwu" },
+            { "char": "𨤧", "phonetic": "里 lí", "note": "dual-analogy" },
+            { "char": "𠲥", "phonetic": "礼 lễ" },
+            { "char": "理", "phonetic": "理 lí", "note": "ambiguous-l" }
+          ]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhẽ",
+          "source": "Génibrel 1898, p. 556",
+          "chars": [
+            { "char": "𨤰", "phonetic": "尓 nhĩ", "note": "dual-ngwu" },
+            { "char": "𥙧", "phonetic": "尓 nhĩ", "note": "dual-ngwu" },
+            { "char": "𨤧", "phonetic": "尓 nhĩ", "note": "dual-analogy" }
+          ]
+        },
+        { "kind": "jing", "label": "jing", "reading": "nhẽ（nhẽ nào，課本拼寫）", "source": "阮蘇蘭等 2019, p. 185" },
+        { "kind": "muong", "label": "muong", "muong": { "bi": "lẽ（Wiktionary，借自越南語）" }, "source": "Wiktionary" }
+      ]
+    },
+    {
+      "id": "mistake",
+      "group": "ml",
+      "gloss": { "zh-Hant": "弄錯", "zh-Hans": "弄错", "en": "mistaken, wrong", "ja": "間違う", "ko": "잘못하다" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlầm", "source": "de Rhodes 1651, col. 468", "chars": [] },
+        { "kind": "old-l", "label": "old-l", "reading": "lầm", "source": "de Rhodes 1651, col. 468", "chars": [] },
+        { "kind": "old-nh", "label": "old-mnh", "reading": "mnhầm", "source": "de Rhodes 1651, col. 468", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lầm",
+          "chars": [
+            { "char": "啉", "phonetic": "林 lâm", "note": "ambiguous-l" },
+            { "char": "惏", "phonetic": "林 lâm" }
+          ]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhầm",
+          "source": "Génibrel 1898, p. 553",
+          "chars": [
+            { "char": "𢗖", "phonetic": "壬 nhâm" },
+            { "char": "任", "phonetic": "任 nhậm" }
+          ]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "big",
+      "group": "ml",
+      "gloss": { "zh-Hant": "大", "zh-Hans": "大", "en": "big, large", "ja": "大きい", "ko": "크다" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlớn", "source": "de Rhodes 1651, col. 471", "chars": [] },
+        { "kind": "old-l", "label": "old-l", "reading": "lớn", "source": "de Rhodes 1651, col. 471", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lớn",
+          "chars": [{ "char": "𡘯", "phonetic": "吝 lận" }]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhớn",
+          "source": "Wiktionary",
+          "chars": [
+            { "char": "𡙵", "phonetic": "眼 nhãn" },
+            { "char": "𱜛", "phonetic": "眼 nhãn" }
+          ]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "pickup",
+      "group": "ml",
+      "gloss": { "zh-Hant": "撿、摘", "zh-Hans": "捡、摘", "en": "to pick up", "ja": "拾う、摘む", "ko": "줍다" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlặt", "source": "de Rhodes 1651, col. 469", "chars": [] },
+        { "kind": "old-nh", "label": "old-mnh", "reading": "mnhạt", "source": "de Rhodes 1651, col. 469", "chars": [] },
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhạt", "source": "de Rhodes 1651, col. 469", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lặt",
+          "chars": [{ "char": "栗", "phonetic": "栗 lật" }]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhặt",
+          "source": "Génibrel 1898, p. 553",
+          "chars": [
+            { "char": "日", "phonetic": "日 nhật" },
+            { "char": "抇", "phonetic": "日 nhật" }
+          ]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "bland",
+      "group": "ml",
+      "gloss": { "zh-Hant": "味淡", "zh-Hans": "味淡", "en": "bland, unsalted", "ja": "味が薄い", "ko": "싱겁다" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlạt", "source": "de Rhodes 1651, col. 469", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lạt",
+          "chars": [
+            { "char": "𤁕", "phonetic": "辣 lạt", "note": "ambiguous-l" },
+            { "char": "溂", "phonetic": "剌 lạt" }
+          ]
+        },
+        { "kind": "north", "label": "north", "reading": "nhạt", "source": "Génibrel 1898, p. 550", "chars": [] },
+        { "kind": "jing", "label": "jing", "reading": "ȵaːt²¹", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "miss",
+      "group": "ml",
+      "gloss": { "zh-Hant": "錯過", "zh-Hans": "错过", "en": "to miss", "ja": "逃す", "ko": "놓치다" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlở", "source": "de Rhodes 1651, col. 470", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lỡ",
+          "chars": [{ "char": "𢙲", "phonetic": "吕 lữ" }]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhỡ",
+          "source": "Génibrel 1898, p. 566",
+          "chars": [{ "char": "𨀾", "phonetic": "汝 nhữ" }]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "soot",
+      "group": "ml",
+      "gloss": { "zh-Hant": "煤煙", "zh-Hans": "煤烟", "en": "soot", "ja": "煤", "ko": "그을음" },
+      "rows": [
+        { "kind": "old", "label": "old-ml", "reading": "mlọ", "source": "de Rhodes 1651, col. 418", "chars": [] },
+        { "kind": "old-l", "label": "old-l", "reading": "lọ", "source": "de Rhodes 1651, col. 418", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lọ",
+          "chars": [{ "char": "路", "phonetic": "路 lộ" }]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhọ",
+          "source": "Wiktionary",
+          "chars": [{ "char": "孺", "phonetic": "孺 nhụ" }]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "jasmine",
+      "group": "ml",
+      "gloss": { "zh-Hant": "茉莉", "zh-Hans": "茉莉", "en": "jasmine", "ja": "ジャスミン", "ko": "재스민" },
+      "rows": [
+        { "kind": "old", "label": "old", "reading": "", "chars": [] },
+        {
+          "kind": "south",
+          "label": "south",
+          "reading": "lài",
+          "chars": [{ "char": "萊", "phonetic": "萊 lai" }]
+        },
+        {
+          "kind": "north",
+          "label": "north",
+          "reading": "nhài",
+          "source": "Wiktionary",
+          "chars": [{ "char": "𦹹", "phonetic": "涯 nhai" }]
+        },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "six",
+      "group": "s",
+      "gloss": { "zh-Hant": "六", "zh-Hans": "六", "en": "six", "ja": "六", "ko": "여섯" },
+      "rows": [
+        {
+          "kind": "standard",
+          "label": "viet",
+          "reading": "sáu",
+          "chars": [{ "char": "𦒹", "phonetic": "—" }]
+        },
+        {
+          "kind": "jing",
+          "label": "jing",
+          "reading": "tʰaːu³⁵",
+          "source": "語保 2021 防城港",
+          "chars": [{ "ids": "⿰俞陆", "phonetic": "偷 thâu（省作俞）", "note": "jing-ngwu" }]
+        },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "kʰaw³", "bi": "kʰaw³", "sonla": "faw³", "thanhhoa": "kʰaw³" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "hundred",
+      "group": "tl",
+      "gloss": { "zh-Hant": "百", "zh-Hans": "百", "en": "hundred", "ja": "百", "ko": "백" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old-tl",
+          "reading": "tlăm",
+          "source": "de Rhodes 1651, col. 802",
+          "chars": [{ "char": "𤾓", "phonetic": "林 lâm" }]
+        },
+        { "kind": "south", "label": "now-tr", "reading": "trăm", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha" },
+        { "kind": "jing", "label": "jing", "reading": "tam⁵⁵（一百 mot²¹tam⁵⁵）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "bi": "tlăm（Wiktionary）" }, "source": "Wiktionary" }
+      ]
+    },
+    {
+      "id": "white",
+      "group": "tl",
+      "gloss": { "zh-Hant": "白", "zh-Hans": "白", "en": "white", "ja": "白", "ko": "희다" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old-tl",
+          "reading": "tláng",
+          "source": "de Rhodes 1651, col. 805",
+          "chars": [{ "char": "𱱽", "phonetic": "朗 lãng" }]
+        },
+        {
+          "kind": "south",
+          "label": "now-tr",
+          "reading": "trắng",
+          "chars": [{ "char": "𤽸", "phonetic": "壯 tráng" }]
+        },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʈăŋ³²⁴", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "taŋ³⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "bi": "tlẳng（Wiktionary）" }, "source": "Wiktionary" }
+      ]
+    },
+    {
+      "id": "egg",
+      "group": "tl",
+      "gloss": { "zh-Hant": "蛋", "zh-Hans": "蛋", "en": "egg", "ja": "卵", "ko": "알" },
+      "rows": [
+        { "kind": "old", "label": "old-tl", "reading": "tlứng，或 trứng", "source": "de Rhodes 1651, col. 815", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-tr",
+          "reading": "trứng",
+          "chars": [
+            { "char": "𫧾", "phonetic": "壯 tráng" },
+            { "char": "𠨡", "phonetic": "壯 tráng" }
+          ]
+        },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʈɯŋ³²⁴", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "tɯŋ³⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "kləŋ³", "bi": "tləːŋ³", "sonla": "kləŋ³", "thanhhoa": "kləŋ³" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "buffalo",
+      "group": "tl",
+      "gloss": { "zh-Hant": "水牛", "zh-Hans": "水牛", "en": "water buffalo", "ja": "水牛", "ko": "물소" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old-tl",
+          "reading": "tlâu",
+          "source": "de Rhodes 1651, col. 807",
+          "chars": [
+            { "char": "𤛠", "phonetic": "婁 lâu" },
+            { "char": "㺏", "phonetic": "婁 lâu" }
+          ]
+        },
+        { "kind": "south", "label": "now-tr", "reading": "trâu", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʈɤ̆w⁴⁵", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "təu⁵⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "kluː¹", "bi": "tluː¹", "sonla": "kluː¹", "thanhhoa": "ʈuː¹" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "python",
+      "group": "tl",
+      "gloss": { "zh-Hant": "蟒蛇", "zh-Hans": "蟒蛇", "en": "python", "ja": "ニシキヘビ", "ko": "비단뱀" },
+      "rows": [
+        { "kind": "old", "label": "old-tl", "reading": "tlan", "source": "de Rhodes 1651, col. 803", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-tr",
+          "reading": "trăn",
+          "chars": [{ "char": "螓", "phonetic": "秦 tần" }]
+        },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʈăn⁴⁵", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "kan¹", "bi": "tlan¹", "sonla": "klan¹", "thanhhoa": "ʈan¹" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "before",
+      "group": "tl",
+      "gloss": { "zh-Hant": "前、先", "zh-Hans": "前、先", "en": "before, first", "ja": "前、先", "ko": "앞, 먼저" },
+      "rows": [
+        {
+          "kind": "old",
+          "label": "old-tl",
+          "reading": "tlước",
+          "source": "de Rhodes 1651, col. 816",
+          "chars": [
+            { "char": "𠓀", "phonetic": "畧 lược" },
+            { "char": "𨎠", "phonetic": "畧 lược" },
+            { "char": "𫏾", "phonetic": "畧 lược" }
+          ]
+        },
+        { "kind": "south", "label": "now-tr", "reading": "trước", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʈɯək²⁴", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "tɯək³⁵（先）", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "bi": "tlước（Wiktionary）" }, "source": "Wiktionary" }
+      ]
+    },
+    {
+      "id": "house",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "家", "zh-Hans": "家", "en": "house, home", "ja": "家", "ko": "집" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhà", "source": "de Rhodes 1651, col. 543", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dà", "source": "de Rhodes 1651, col. 543「或 dà，同」", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhà",
+          "chars": [
+            { "char": "茹", "phonetic": "如 như" },
+            { "char": "芽", "phonetic": "牙 nha" }
+          ]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "dà", "source": "中北部", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʑa³²", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "ȵa²¹", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "ɲaː²", "bi": "ɲaː²", "sonla": "ɲaː²", "thanhhoa": "ɲaː²" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "chew",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "嚼", "zh-Hans": "嚼", "en": "to chew", "ja": "噛む", "ko": "씹다" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhai", "source": "de Rhodes 1651, col. 545", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dai", "source": "de Rhodes 1651, col. 545", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhai",
+          "chars": [
+            { "char": "啀", "phonetic": "厓 nhai" },
+            { "char": "涯", "phonetic": "厓 nhai" }
+          ]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʑaj⁴⁵", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "raːi⁵⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "jump",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "跳", "zh-Hans": "跳", "en": "to jump", "ja": "跳ぶ", "ko": "뛰다" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhảy", "source": "de Rhodes 1651, col. 545", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dảy", "source": "de Rhodes 1651, col. 545「見 dảy」", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhảy",
+          "chars": [
+            { "char": "䟢", "phonetic": "尓 nhĩ" },
+            { "char": "𬦮", "phonetic": "耳 nhĩ" },
+            { "char": "𧻭", "phonetic": "曳 duệ", "note": "nh-d-shared" },
+            { "char": "𧿆", "phonetic": "已 dĩ", "note": "nh-d-shared" }
+          ]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʑăj²ˀ，也讀 ɲăj²ˀ", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "rai²¹³", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "ɲaj⁵" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "spider",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "蜘蛛", "zh-Hans": "蜘蛛", "en": "spider", "ja": "蜘蛛", "ko": "거미" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhện", "source": "de Rhodes 1651, col. 550", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dện", "source": "de Rhodes 1651, col. 550「見 dện」", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhện",
+          "chars": [{ "char": "蝒", "phonetic": "面 diện", "note": "nh-d-shared" }]
+        },
+        {
+          "kind": "dialect-d",
+          "label": "dialect-d",
+          "reading": "dện",
+          "source": "中北、北部",
+          "chars": [{ "char": "蝒", "phonetic": "面 diện" }]
+        },
+        { "kind": "phongnha", "label": "phongnha" },
+        { "kind": "jing", "label": "jing", "reading": "reːn²¹³", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "zeːɲ⁴", "sonla": "zeːɲ⁴", "thanhhoa": "zeːɲ⁴" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "pullout",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "拔", "zh-Hans": "拔", "en": "to pull out, uproot", "ja": "抜く", "ko": "뽑다" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhổ", "source": "de Rhodes 1651, col. 553", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dổ", "source": "de Rhodes 1651, col. 174, 553「同」", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhổ",
+          "chars": [
+            { "char": "𢯚", "phonetic": "乳 nhũ" },
+            { "char": "𢭵", "phonetic": "努 nỗ" }
+          ]
+        },
+        {
+          "kind": "dialect-d",
+          "label": "dialect-d",
+          "reading": "dổ",
+          "source": "中北、北部",
+          "chars": [
+            { "char": "扗", "phonetic": "土 thổ" },
+            { "char": "擼", "phonetic": "魯 lỗ", "note": "nh-d-shared" }
+          ]
+        },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ɲo²ˀ（除草）", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "ro³¹⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "porcupine",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "豪豬", "zh-Hans": "豪猪", "en": "porcupine", "ja": "ヤマアラシ", "ko": "호저" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dím", "source": "de Rhodes 1651, col. 173", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhím",
+          "chars": [{ "char": "𤝫", "phonetic": "冉 nhiễm" }]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "dím", "source": "中部", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ʑim³²⁴", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "rim³⁵", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong", "muong": { "hoabinh": "ɲiːm³", "sonla": "ɲiːm³", "thanhhoa": "ɲiːm³" }, "source": "Ferlus (SEAlang)" }
+      ]
+    },
+    {
+      "id": "small",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "小", "zh-Hans": "小", "en": "small", "ja": "小さい", "ko": "작다" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhỏ", "source": "de Rhodes 1651, col. 553", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dỏ", "source": "de Rhodes 1651, col. 175, 553「同」", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhỏ",
+          "chars": [
+            { "char": "乳", "phonetic": "乳 nhũ" },
+            { "char": "𡮈", "phonetic": "乳 nhũ" }
+          ]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha", "reading": "ɲɔ²ˀ", "source": "Michaud et al. 2015" },
+        { "kind": "jing", "label": "jing", "reading": "ȵɔ²¹³", "source": "語保 2021 防城港" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    },
+    {
+      "id": "ache",
+      "group": "nh-d",
+      "gloss": { "zh-Hant": "痛", "zh-Hans": "痛", "en": "ache, pain", "ja": "痛む", "ko": "아프다" },
+      "rows": [
+        { "kind": "old-nh", "label": "old-nh", "reading": "nhức", "source": "de Rhodes 1651, col. 557", "chars": [] },
+        { "kind": "old-d", "label": "old-d", "reading": "dức", "source": "de Rhodes 1651, col. 557", "chars": [] },
+        {
+          "kind": "south",
+          "label": "now-nh",
+          "reading": "nhức",
+          "chars": [{ "char": "𧥾", "phonetic": "弋 dặc", "note": "nh-d-shared" }]
+        },
+        { "kind": "dialect-d", "label": "dialect-d", "reading": "", "chars": [] },
+        { "kind": "phongnha", "label": "phongnha" },
+        { "kind": "jing", "label": "jing" },
+        { "kind": "muong", "label": "muong" }
+      ]
+    }
+  ]
+}

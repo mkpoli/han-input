@@ -6,6 +6,7 @@
   import { choose } from '../lib/ui.svelte.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import RccGlyph from '../ui/RccGlyph.svelte'
+  import NomDialects from '../ui/NomDialects.svelte'
   import { findNom, loadNom, scanUrl } from '../lib/nom.js'
 
   let table = $state.raw(/** @type {import('../lib/nom.js').NomTable | null} */ (null))
@@ -181,6 +182,7 @@
       </dl>
     </section>
   {/if}
+  <NomDialects query={route.q} />
   {#if table}
     <section class="lookups" aria-labelledby="nom-lookups">
       <h2 id="nom-lookups" class="ui-label">{t('nom.lookups')}</h2>
