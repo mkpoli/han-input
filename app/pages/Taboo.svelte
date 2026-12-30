@@ -78,20 +78,20 @@
   }
 </script>
 
-<div class="taboo-page">
-  <header class="page-head">
-    <div class="title-row">
-      <div class="title-main">
-        <h1>{t('taboo.title')}</h1>
-        <span class="ui-count count-pill">{filtered.length} / {entries.length}</span>
-      </div>
-      <div class="title-actions">
+<div class="ui-page taboo-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="ui-page-title-row">
+      <h1 class="ui-page-title">{t('taboo.title')}</h1>
+      <div class="ui-page-actions">
+        <span class="ui-count">{filtered.length} / {entries.length}</span>
         <button type="button" class="ui-button" data-size="sm" onclick={() => openEditor(null)}>＋ {t('taboo.addEntry')}</button>
         <Wiki />
       </div>
     </div>
-    <p class="intro">{t('taboo.intro')}</p>
+    <p class="ui-page-intro">{t('taboo.intro')}</p>
+  </header>
 
+  <div class="ui-filter-bar">
     <div class="ui-chip-row category-row" role="group" aria-label={t('taboo.categoryLabel')}>
       <button
         type="button"
@@ -109,7 +109,7 @@
       {/each}
     </div>
 
-    <div class="toolbar">
+    <div class="ui-filter-row toolbar">
       <input
         class="ui-input search-input"
         type="search"
@@ -154,18 +154,18 @@
         <option value="witness">{t('taboo.filter.witness')}</option>
       </select>
     </div>
-  </header>
+  </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     tabindex="0"
     role="region"
     aria-labelledby="taboo-table-caption"
-    class="table-wrapper"
+    class="ui-table-wrap table-wrapper"
     style={`--label-2:${JSON.stringify(t('taboo.col.form'))};--label-3:${JSON.stringify(t('taboo.col.ruler'))};--label-4:${JSON.stringify(t('taboo.col.omission'))};--label-5:${JSON.stringify(t('taboo.col.source'))}`}
   >
-    <table>
-      <caption id="taboo-table-caption" class="sr-only">{t('taboo.title')}</caption>
+    <table class="ui-table">
+      <caption id="taboo-table-caption" class="ui-visually-hidden">{t('taboo.title')}</caption>
       <thead>
         <tr>
           <th scope="col">{t('taboo.col.char')}</th>
@@ -394,10 +394,10 @@
     </table>
   </div>
 
-  <section class="sources-box" aria-label={t('taboo.sourcesTitle')}>
+  <section class="ui-sources sources-box" aria-label={t('taboo.sourcesTitle')}>
     <h2 class="ui-label">{t('taboo.sourcesTitle')}</h2>
-    <div class="sources-table-wrap">
-      <table class="sources-table">
+    <div class="ui-table-wrap sources-table-wrap">
+      <table class="ui-table sources-table">
         <thead>
           <tr>
             <th scope="col">{t('taboo.srcCol.author')}</th>
@@ -450,78 +450,6 @@
 </div>
 
 <style>
-  .taboo-page {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ui-space-md);
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-  .page-head {
-    display: grid;
-    gap: 8px;
-  }
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-  }
-  .title-main {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .title-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--ui-text-xl, 1.35rem);
-    line-height: 1.25;
-  }
-  .intro {
-    margin: 0;
-    font-size: var(--ui-text-sm);
-    color: var(--ui-color-ink-muted);
-    max-width: 68ch;
-  }
-  .count-pill {
-    margin-inline-start: auto;
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .category-row {
-    gap: 6px;
-  }
-  .category-row .ui-chip {
-    min-block-size: 28px;
-  }
-  .category-row .ui-chip[aria-pressed='true'] {
-    border-color: var(--ui-color-accent);
-    box-shadow: inset 0 0 0 1px var(--ui-color-accent);
-  }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-  }
   .search-input {
     width: 220px;
   }
@@ -531,13 +459,9 @@
   }
 
   .table-wrapper {
-    overflow: auto;
+    overflow-x: auto;
     max-inline-size: 100%;
-    max-block-size: min(68vh, 720px);
     container: taboo-entries / inline-size;
-    border: 1px solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
-    background: var(--ui-color-surface);
   }
   .table-wrapper:focus-visible {
     outline: 2px solid var(--ui-color-accent);
@@ -1050,12 +974,6 @@
   @media (max-width: 680px) {
     .taboo-page {
       gap: var(--ui-space-sm);
-    }
-    .page-head {
-      gap: 6px;
-    }
-    .title-main {
-      flex: 1 1 100%;
     }
     .toolbar {
       display: grid;

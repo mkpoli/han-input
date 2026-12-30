@@ -35,28 +35,28 @@
   }
 </script>
 
-<div class="doublets-page">
-  <header class="page-head">
-    <div class="title-row">
-      <div class="title-main">
-        <h1>{t('doublets.title')}</h1>
-        <span class="ui-count count-pill">{filtered.length} / {DOUBLETS.length}</span>
-      </div>
-      <div class="title-actions">
+<div class="ui-page doublets-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="ui-page-title-row">
+      <h1 class="ui-page-title">{t('doublets.title')}</h1>
+      <div class="ui-page-actions">
+        <span class="ui-count">{filtered.length} / {DOUBLETS.length}</span>
         <Wiki />
       </div>
     </div>
-    <p class="intro">{t('doublets.intro')}</p>
+    <p class="ui-page-intro">{t('doublets.intro')}</p>
+  </header>
 
-    <div class="legend-row" aria-label={t('doublets.legendLabel')}>
-      <span class="legend-item"><span class="swatch" data-stratum="go"></span>{t('doublets.col.go')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="kan"></span>{t('doublets.col.kan')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="to"></span>{t('doublets.col.to')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="kanyo"></span>{t('doublets.morpheme.kanyo')}</span>
+  <div class="ui-filter-bar">
+    <div class="ui-legend" aria-label={t('doublets.legendLabel')}>
+      <span class="ui-legend-item"><span class="ui-dot" data-tone="indigo"></span>{t('doublets.col.go')}</span>
+      <span class="ui-legend-item"><span class="ui-dot" data-tone="vermilion"></span>{t('doublets.col.kan')}</span>
+      <span class="ui-legend-item"><span class="ui-dot" data-tone="jade"></span>{t('doublets.col.to')}</span>
+      <span class="ui-legend-item"><span class="ui-dot" data-tone="slate"></span>{t('doublets.morpheme.kanyo')}</span>
     </div>
 
-    <div class="controls">
-      <div class="ui-chip-row filter-chips" role="group" aria-label={t('doublets.filterLabel')}>
+    <div class="ui-filter-row">
+      <div class="ui-chip-row" role="group" aria-label={t('doublets.filterLabel')}>
         <button
           type="button"
           class="ui-chip"
@@ -84,18 +84,18 @@
         aria-label={t('doublets.searchPlaceholder')}
       />
     </div>
-  </header>
+  </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     tabindex="0"
     role="region"
     aria-labelledby="doublets-table-caption"
-    class="table-wrapper"
+    class="ui-table-wrap table-wrapper"
     style={`--label-go:${JSON.stringify(t('doublets.col.go'))};--label-kan:${JSON.stringify(t('doublets.col.kan'))};--label-mixed:${JSON.stringify(t('doublets.col.mixed'))};--label-to:${JSON.stringify(t('doublets.col.to'))}`}
   >
-    <table>
-      <caption id="doublets-table-caption" class="sr-only">{t('doublets.title')}</caption>
+    <table class="ui-table">
+      <caption id="doublets-table-caption" class="ui-visually-hidden">{t('doublets.title')}</caption>
       <thead>
         <tr>
           <th scope="col" class="col-word">{t('doublets.col.word')}</th>
@@ -163,9 +163,9 @@
     </table>
   </div>
 
-  <section class="sources-box" aria-labelledby="doublets-sources-heading">
-    <h2 id="doublets-sources-heading" class="ui-section-title">{t('doublets.sourcesHeading')}</h2>
-    <ul class="sources-list">
+  <section class="ui-sources" aria-labelledby="doublets-sources-heading">
+    <h2 id="doublets-sources-heading" class="ui-label">{t('doublets.sourcesHeading')}</h2>
+    <ul class="ui-sources-list">
       {#each DOUBLET_SOURCES as src (src.id)}
         <li>
           <span class="src-work" lang={isEnglish ? 'en' : 'ja'}>{isEnglish ? src.workEn : src.work}</span>
@@ -178,150 +178,23 @@
 
 <style>
   .doublets-page {
-    --st-go-fg: #344ec9;
-    --st-go-bg: #eef2ff;
-    --st-go-bd: #c7d2fe;
+    --st-go-fg: var(--ui-tint-indigo-ink);
+    --st-go-bg: var(--ui-tint-indigo-bg);
+    --st-go-bd: var(--ui-tint-indigo-border);
 
-    --st-kan-fg: #b43d12;
-    --st-kan-bg: #fff1eb;
-    --st-kan-bd: #f8cbb8;
+    --st-kan-fg: var(--ui-tint-vermilion-ink);
+    --st-kan-bg: var(--ui-tint-vermilion-bg);
+    --st-kan-bd: var(--ui-tint-vermilion-border);
 
-    --st-to-fg: #136f45;
-    --st-to-bg: #eaf7f0;
-    --st-to-bd: #b7e2cb;
+    --st-to-fg: var(--ui-tint-jade-ink);
+    --st-to-bg: var(--ui-tint-jade-bg);
+    --st-to-bd: var(--ui-tint-jade-border);
 
-    --st-kanyo-fg: var(--ui-color-ink-muted);
-    --st-kanyo-bg: var(--ui-color-canvas);
-    --st-kanyo-bd: var(--ui-color-border);
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--ui-space-md);
+    --st-kanyo-fg: var(--ui-tint-slate-ink);
+    --st-kanyo-bg: var(--ui-tint-slate-bg);
+    --st-kanyo-bd: var(--ui-tint-slate-border);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .doublets-page {
-      --st-go-fg: #a5b8ff;
-      --st-go-bg: rgba(92, 124, 250, 0.16);
-      --st-go-bd: rgba(145, 167, 255, 0.36);
-
-      --st-kan-fg: #ffa680;
-      --st-kan-bg: rgba(232, 89, 12, 0.18);
-      --st-kan-bd: rgba(255, 166, 128, 0.36);
-
-      --st-to-fg: #7ce0b0;
-      --st-to-bg: rgba(25, 135, 84, 0.2);
-      --st-to-bd: rgba(124, 224, 176, 0.36);
-    }
-  }
-  :global(:root[data-theme='dark']) .doublets-page {
-    --st-go-fg: #a5b8ff;
-    --st-go-bg: rgba(92, 124, 250, 0.16);
-    --st-go-bd: rgba(145, 167, 255, 0.36);
-
-    --st-kan-fg: #ffa680;
-    --st-kan-bg: rgba(232, 89, 12, 0.18);
-    --st-kan-bd: rgba(255, 166, 128, 0.36);
-
-    --st-to-fg: #7ce0b0;
-    --st-to-bg: rgba(25, 135, 84, 0.2);
-    --st-to-bd: rgba(124, 224, 176, 0.36);
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .page-head {
-    display: grid;
-    gap: 8px;
-  }
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-  }
-  .title-main {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .title-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--ui-text-xl, 1.35rem);
-    line-height: 1.25;
-  }
-  .count-pill {
-    margin-inline-start: auto;
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .intro {
-    margin: 0;
-    font-size: var(--ui-text-sm);
-    color: var(--ui-color-ink-muted);
-    max-width: 72ch;
-  }
-
-  .legend-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
-    font-size: var(--ui-text-xs);
-    color: var(--ui-color-ink-muted);
-  }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .swatch {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    border: 1px solid var(--ui-color-border);
-  }
-  .swatch[data-stratum='go'] { background: var(--st-go-bg); border-color: var(--st-go-fg); }
-  .swatch[data-stratum='kan'] { background: var(--st-kan-bg); border-color: var(--st-kan-fg); }
-  .swatch[data-stratum='to'] { background: var(--st-to-bg); border-color: var(--st-to-fg); }
-  .swatch[data-stratum='kanyo'] { background: var(--st-kanyo-bg); border-color: var(--st-kanyo-fg); }
-
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-  }
-  .filter-chips {
-    gap: 6px;
-  }
-  .filter-chips .ui-chip {
-    min-block-size: 28px;
-  }
-  .filter-chips .ui-chip[aria-pressed='true'] {
-    border-color: var(--ui-color-accent);
-    box-shadow: inset 0 0 0 1px var(--ui-color-accent);
-  }
   .search-input {
     width: 240px;
     margin-inline-start: auto;
@@ -329,56 +202,11 @@
 
   .table-wrapper {
     overflow: clip;
-    max-inline-size: 100%;
     container: doublets-table / inline-size;
-    border: 1px solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
-    background: var(--ui-color-surface);
-  }
-  .table-wrapper:focus-visible {
-    outline: 2px solid var(--ui-color-accent);
-    outline-offset: -2px;
-  }
-
-  table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: var(--ui-text-sm);
-  }
-  thead {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-  }
-  thead th {
-    background: var(--ui-color-surface);
-    color: var(--ui-color-ink);
-    border-bottom: 2px solid var(--ui-color-border);
-    padding: 9px 10px;
-    text-align: left;
-    font-size: var(--ui-text-xs);
-    font-weight: 600;
   }
   thead th[data-stratum='go'] { color: var(--st-go-fg); border-bottom-color: var(--st-go-bd); }
   thead th[data-stratum='kan'] { color: var(--st-kan-fg); border-bottom-color: var(--st-kan-bd); }
   thead th[data-stratum='to'] { color: var(--st-to-fg); border-bottom-color: var(--st-to-bd); }
-
-  tbody th,
-  tbody td {
-    border-bottom: 1px solid var(--ui-color-border);
-    padding: 8px 10px;
-    vertical-align: top;
-    background: var(--ui-color-surface);
-  }
-  tbody tr:last-child th,
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  tbody tr:hover th,
-  tbody tr:hover td {
-    background: var(--ui-color-canvas);
-  }
 
   .word-cell {
     position: sticky;
@@ -386,7 +214,7 @@
     z-index: 1;
     width: 88px;
     min-width: 80px;
-    text-align: left;
+    background: var(--ui-color-surface);
     font-weight: 600;
   }
   .word-chars {
@@ -487,22 +315,6 @@
     color: var(--ui-color-ink-muted);
   }
 
-  .sources-box {
-    display: grid;
-    gap: 6px;
-    padding-top: var(--ui-space-xs);
-  }
-  .sources-box h2 {
-    margin: 0;
-  }
-  .sources-list {
-    margin: 0;
-    padding-inline-start: 18px;
-    display: grid;
-    gap: 4px;
-    font-size: var(--ui-text-xs);
-    color: var(--ui-color-ink-muted);
-  }
   .src-work {
     font-weight: 600;
     color: var(--ui-color-ink);
@@ -548,12 +360,6 @@
   @media (max-width: 680px) {
     .doublets-page {
       gap: var(--ui-space-sm);
-    }
-    .page-head {
-      gap: 6px;
-    }
-    .title-main {
-      flex: 1 1 100%;
     }
     .search-input {
       width: 100%;

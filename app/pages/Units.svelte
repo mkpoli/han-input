@@ -131,18 +131,19 @@
   {:else if item}<span lang="zh-Hant" title={item.label}>{item.short}</span>{/if}
 {/snippet}
 
-<div class="units-page">
-  <header>
-    <div class="title-row">
-      <h1>{t('units.title')}</h1>
+<div class="ui-page units-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="ui-page-title-row">
+      <h1 class="ui-page-title">{t('units.title')}</h1>
       <span class="ui-count">{total}</span>
     </div>
-    <div class="tablist" role="tablist" aria-label={t('units.view')}>
+    <div class="ui-tabs" role="tablist" aria-label={t('units.view')}>
       {#each VIEWS as id, index (id)}
         <button
           bind:this={tabs[id]}
           type="button"
           role="tab"
+          class="ui-tab"
           id={`units-tab-${id}`}
           aria-controls="units-panel"
           aria-selected={view === id}
@@ -289,9 +290,9 @@
     {/if}
   </div>
 
-  <details>
+  <details class="ui-sources">
     <summary class="ui-label">{t('units.sources')} ({dataset.sources.length})</summary>
-    <ul>
+    <ul class="ui-sources-list">
       {#each dataset.sources as item (item.id)}
         <li>{#if item.modern}{t('units.modern')}{colon}{/if}{#if item.url}<a href={item.url} lang={item.modern ? 'en' : 'zh-Hant'} target="_blank" rel="noopener noreferrer">{item.label}</a>{:else}<span lang="zh-Hant">{item.label}</span>{/if}</li>
       {/each}
@@ -300,25 +301,16 @@
 </div>
 
 <style>
-  .units-page { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; display: grid; gap: 24px; min-width: 0; }
-  .panel, section { display: grid; gap: 12px; min-width: 0; }
-  .panel { gap: 24px; }
-  .title-row { display: flex; align-items: baseline; gap: 12px; }
-  .title-row .ui-count { margin-inline-start: auto; }
-  h1, h2, h3, h4, p, dl, dd { margin: 0; }
-  h1 { font-size: var(--ui-text-xl); font-weight: 600; }
-  h2 { font-size: 1.125rem; font-weight: 600; }
-  h2.land { padding-block-end: 6px; font-size: 1.25rem; border-block-end: 2px solid var(--ui-color-accent); }
-  h3 { font-size: 1.05rem; font-weight: 600; }
-  h4 { font-size: var(--ui-text-sm); font-weight: 600; margin-block-end: 6px; }
-  h4 small { margin-inline-start: 6px; }
+  .units-page { padding-block-end: var(--ui-space-4xl); }
+  .panel, section { display: grid; gap: var(--ui-space-lg); min-width: 0; }
+  .panel { gap: var(--ui-space-3xl); }
+  h2, h3, h4, p, dl, dd { margin: 0; }
+  h2 { font-family: var(--ui-font-serif); font-size: var(--ui-text-lg); font-weight: var(--ui-weight-semibold); }
+  h2.land { padding-block-end: var(--ui-space-xs); font-size: var(--ui-text-xl); border-block-end: 2px solid var(--ui-color-accent); }
+  h3 { font-size: var(--ui-text-md); font-weight: var(--ui-weight-semibold); }
+  h4 { font-size: var(--ui-text-sm); font-weight: var(--ui-weight-semibold); margin-block-end: var(--ui-space-xs); }
+  h4 small { margin-inline-start: var(--ui-space-xs); }
   small { font-size: var(--ui-text-xs); font-weight: 400; color: var(--ui-color-ink-muted); }
-
-  .tablist { display: flex; gap: 2px; margin-block-start: 12px; overflow-x: auto; border-block-end: 1px solid var(--ui-color-border); scrollbar-width: none; }
-  .tablist button { flex: none; padding: 8px 12px; border: 0; border-block-end: 3px solid transparent; background: transparent; color: var(--ui-color-ink-muted); font: inherit; font-size: var(--ui-text-sm); cursor: pointer; }
-  .tablist button:hover { color: var(--ui-color-ink); }
-  .tablist button[aria-selected='true'] { color: var(--ui-color-accent); border-color: var(--ui-color-accent); }
-  .tablist button:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: -2px; }
 
   .card { padding: 12px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); min-width: 0; }
   .card:has(> table) { padding: 0; overflow: hidden; }

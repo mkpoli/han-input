@@ -86,6 +86,38 @@
   --ui-color-accent-ink: var(--p-accent-ink);
   --ui-color-on-accent: var(--p-on-accent);
 
+  /* Semantic categorical tints (traditional pigment-calibrated light/dark pairs for strata,
+     dialect origins, dynasties, and phonological groups). Every ink clears 4.5:1 on its bg. */
+  --ui-tint-indigo-bg: light-dark(#e6eef9, #182942);
+  --ui-tint-indigo-border: light-dark(#b7cde8, #324f78);
+  --ui-tint-indigo-ink: light-dark(#1a4173, #9cc4f0);
+  --ui-tint-indigo-dot: light-dark(#245796, #7cb0e8);
+
+  --ui-tint-jade-bg: light-dark(#e4f3ec, #142c22);
+  --ui-tint-jade-border: light-dark(#a9d7c2, #2b5946);
+  --ui-tint-jade-ink: light-dark(#155c3c, #7ad3a8);
+  --ui-tint-jade-dot: light-dark(#1d734c, #5ec496);
+
+  --ui-tint-vermilion-bg: light-dark(#fbede8, #361d17);
+  --ui-tint-vermilion-border: light-dark(#ecc0b2, #6d3a2c);
+  --ui-tint-vermilion-ink: light-dark(#9c2f16, #f5a68e);
+  --ui-tint-vermilion-dot: light-dark(#b5362a, #e88972);
+
+  --ui-tint-ochre-bg: light-dark(#fbf1e1, #322411);
+  --ui-tint-ochre-border: light-dark(#e7cb9d, #664c24);
+  --ui-tint-ochre-ink: light-dark(#834b09, #ecc078);
+  --ui-tint-ochre-dot: light-dark(#a8620c, #e2ac54);
+
+  --ui-tint-plum-bg: light-dark(#f2ebf8, #2a1d38);
+  --ui-tint-plum-border: light-dark(#d4bfe6, #573d70);
+  --ui-tint-plum-ink: light-dark(#5d2f85, #cea8ef);
+  --ui-tint-plum-dot: light-dark(#703d9c, #ba8ee3);
+
+  --ui-tint-slate-bg: var(--ui-color-surface-sunken);
+  --ui-tint-slate-border: var(--ui-color-border-strong);
+  --ui-tint-slate-ink: var(--ui-color-ink-soft);
+  --ui-tint-slate-dot: var(--ui-color-ink-muted);
+
   /* Chart categories. Twelve hues at one lightness, so small slices stay apart instead of
      fading into the pale end of a ramp. */
   --ui-color-chart-1: light-dark(oklch(47% 0.095 255), oklch(74% 0.105 255));

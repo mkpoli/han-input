@@ -95,23 +95,23 @@
   const yuzhangQiao = data.authors.filter(a => a.cat === 'qiao' && a.qmx !== undefined && a.qix === undefined)
 </script>
 
-<div class="shiwen-page">
-  <header class="page-head">
-    <div class="title-row">
-      <h1>{t('shiwen.title')}</h1>
+<div class="ui-page shiwen-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="ui-page-title-row">
+      <h1 class="ui-page-title">{t('shiwen.title')}</h1>
       <span class="ui-count">{data.authors.length}</span>
     </div>
-    <p class="subtitle">{t('shiwen.intro')}</p>
+    <p class="ui-page-intro">{t('shiwen.intro')}</p>
   </header>
 
-  <div class="cat-bar" role="toolbar" aria-label={t('shiwen.filterCategory')}>
-    <button type="button" class="cat-pill" class:active={category === 'all'} aria-pressed={category === 'all'} onclick={() => (category = 'all')}>
-      {t('shiwen.cat.all')} <span class="cnt">{categoryCounts.all}</span>
+  <div class="ui-chip-row" role="group" aria-label={t('shiwen.filterCategory')}>
+    <button type="button" class="ui-chip" aria-pressed={category === 'all'} onclick={() => (category = 'all')}>
+      {t('shiwen.cat.all')} <span class="ui-count">{categoryCounts.all}</span>
     </button>
     {#each CATEGORIES as cat (cat)}
-      <button type="button" class="cat-pill cat-{cat}" class:active={category === cat} aria-pressed={category === cat} onclick={() => (category = cat)}>
+      <button type="button" class="ui-chip" aria-pressed={category === cat} onclick={() => (category = cat)}>
         <span class="swatch swatch-{cat}" aria-hidden="true"></span>
-        {t(`shiwen.cat.${cat}`)} <span class="cnt">{categoryCounts[cat]}</span>
+        {t(`shiwen.cat.${cat}`)} <span class="ui-count">{categoryCounts[cat]}</span>
       </button>
     {/each}
   </div>
@@ -557,41 +557,19 @@
 
 <style>
   .shiwen-page {
-    --sw-north: light-dark(#1e4d7b, #6ea8e0);
-    --sw-wu: light-dark(#1c6b4a, #5ec496);
-    --sw-qiao: light-dark(#b93822, #ee7e66);
-    --sw-unknown: light-dark(#6c5b7b, #b6a2c9);
+    --sw-north: var(--ui-tint-indigo-dot);
+    --sw-wu: var(--ui-tint-jade-dot);
+    --sw-qiao: var(--ui-tint-vermilion-dot);
+    --sw-unknown: var(--ui-tint-plum-dot);
     --sw-ocean: light-dark(#dce8ef, #10202e);
     --sw-land: light-dark(#f5efe2, #1b242e);
-    --sw-land-stroke: light-dark(#8a9aa5, #3a4c5e);
+    --sw-land-stroke: var(--ui-color-border-strong);
     --sw-river: light-dark(#7aa4be, #3d6b8a);
     --sw-lake: light-dark(#c5dce9, #173044);
     --sw-halo: light-dark(#f5efe2, #1b242e);
-
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 20px 24px 48px;
-    display: grid;
-    gap: 14px;
-    min-width: 0;
+    max-inline-size: 1360px;
+    padding-block-end: var(--ui-space-4xl);
   }
-
-  .title-row { display: flex; align-items: baseline; gap: 12px; }
-  .title-row .ui-count { margin-inline-start: auto; }
-  h1, h2, p { margin: 0; }
-  h1 { font-size: var(--ui-text-xl); font-weight: 600; }
-  .subtitle { margin-top: 6px; font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); line-height: 1.55; }
-
-  .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cat-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 11px; border-radius: 999px;
-    border: 1px solid var(--ui-color-border);
-    background: var(--ui-color-surface); color: var(--ui-color-ink);
-    font-size: var(--ui-text-sm); cursor: pointer;
-  }
-  .cat-pill.active { border-color: var(--ui-color-accent); background: var(--p-active); font-weight: 600; }
-  .cat-pill .cnt { font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
 
   .swatch { width: 9px; height: 9px; display: inline-block; flex: none; }
   .swatch-north { border-radius: 50%; background: var(--sw-north); }
@@ -715,28 +693,28 @@
   }
   .sign:hover { background: var(--p-hover); color: var(--ui-color-accent); }
 
-  .ktag { padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .ktag-fq { background: light-dark(#e6eff8, #1a3047); color: var(--sw-north); }
-  .ktag-zy { background: light-dark(#e4f3ec, #17362a); color: var(--sw-wu); }
+  .ktag { padding: 1px 6px; border-radius: var(--ui-radius-xs); font-size: var(--ui-text-2xs); font-weight: 600; white-space: nowrap; }
+  .ktag-fq { background: var(--ui-tint-indigo-bg); color: var(--ui-tint-indigo-ink); }
+  .ktag-zy { background: var(--ui-tint-jade-bg); color: var(--ui-tint-jade-ink); }
 
   .empty-msg { font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); padding: 12px 0; }
   .xilian-card { padding: 14px 16px; display: grid; gap: 10px; }
   .xilian-head { display: flex; align-items: baseline; gap: 8px; }
-  .xilian-head h2 { font-size: var(--ui-text-base); font-weight: 700; }
+  .xilian-head h2 { font-size: var(--ui-text-md); font-weight: 700; }
   .xilian-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .xilian-table tr.active-row { background: var(--p-active); }
+  .xilian-table tr.active-row { background: var(--ui-color-accent-soft); }
   .xl-author {
     display: inline-flex; align-items: center; gap: 6px;
     border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 2px 0;
   }
-  .xl-author:hover { color: var(--ui-color-accent); }
+  .xl-author:hover { color: var(--ui-color-accent-ink); }
   .mix-pill {
     display: inline-flex; align-items: baseline; gap: 1px;
-    padding: 1px 7px; border-radius: 999px;
-    border: 1px solid light-dark(#d97706, #b45309);
-    background: light-dark(#fef3c7, #3b2406);
-    color: light-dark(#92400e, #fcd34d);
-    font-size: 12px; font-weight: 600; cursor: pointer;
+    padding: 1px 7px; border-radius: var(--ui-radius-pill);
+    border: 1px solid var(--ui-tint-ochre-border);
+    background: var(--ui-tint-ochre-bg);
+    color: var(--ui-tint-ochre-ink);
+    font-size: var(--ui-text-xs); font-weight: 600; cursor: pointer;
   }
   .mix-pill small { font-weight: 400; opacity: 0.8; font-size: 10px; }
   .mix-pill.active { border-color: var(--ui-color-accent); outline: 1px solid var(--ui-color-accent); }
@@ -745,15 +723,15 @@
   .pair-strip { display: flex; flex-wrap: wrap; gap: 6px; }
   .pair-flag {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 999px;
+    padding: 4px 10px; border-radius: var(--ui-radius-pill);
     border: 1px solid var(--ui-color-border);
     background: var(--ui-color-surface); color: var(--ui-color-ink);
     font-size: var(--ui-text-xs); cursor: pointer;
   }
   .pair-flag.mixed {
-    border-color: light-dark(#d97706, #b45309);
-    background: light-dark(#fffbeb, #2a1a05);
-    color: light-dark(#92400e, #fcd34d);
+    border-color: var(--ui-tint-ochre-border);
+    background: var(--ui-tint-ochre-bg);
+    color: var(--ui-tint-ochre-ink);
   }
   .pair-flag.active { border-color: var(--ui-color-accent); box-shadow: 0 0 0 1px var(--ui-color-accent); }
   .clear-lbl { color: var(--ui-color-ink-muted); font-size: 11px; }

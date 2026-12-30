@@ -69,15 +69,15 @@
     oninput={event => { if (!(event instanceof InputEvent && event.isComposing)) setQuery(event.currentTarget.value) }}
     oncompositionend={event => setQuery(event.currentTarget.value)} />
 
-  <div class="nom-tabs" role="tablist" aria-label={t('nom.jump')}>
-    <button id="nom-tab-dated" type="button" role="tab" aria-selected={tab === 'dated'} aria-controls="nom-panel-dated"
-      tabindex={tab === 'dated' ? 0 : -1} class:on={tab === 'dated'}
+  <div class="ui-tabs" role="tablist" aria-label={t('nom.jump')}>
+    <button id="nom-tab-dated" class="ui-tab" type="button" role="tab" aria-selected={tab === 'dated'} aria-controls="nom-panel-dated"
+      tabindex={tab === 'dated' ? 0 : -1}
       onclick={() => selectTab('dated')} onkeydown={e => onTabKey(e, 0)}>{t('nom.dated')}</button>
-    <button id="nom-tab-modern" type="button" role="tab" aria-selected={tab === 'modern'} aria-controls="nom-panel-modern"
-      tabindex={tab === 'modern' ? 0 : -1} class:on={tab === 'modern'}
+    <button id="nom-tab-modern" class="ui-tab" type="button" role="tab" aria-selected={tab === 'modern'} aria-controls="nom-panel-modern"
+      tabindex={tab === 'modern' ? 0 : -1}
       onclick={() => selectTab('modern')} onkeydown={e => onTabKey(e, 1)}>{t('nom.modern')}</button>
-    <button id="nom-tab-dialects" type="button" role="tab" aria-selected={tab === 'dialects'} aria-controls="nom-panel-dialects"
-      tabindex={tab === 'dialects' ? 0 : -1} class:on={tab === 'dialects'}
+    <button id="nom-tab-dialects" class="ui-tab" type="button" role="tab" aria-selected={tab === 'dialects'} aria-controls="nom-panel-dialects"
+      tabindex={tab === 'dialects' ? 0 : -1}
       onclick={() => selectTab('dialects')} onkeydown={e => onTabKey(e, 2)}>{t('nom.dialects.title')}</button>
   </div>
 
@@ -241,22 +241,20 @@
     </section>
     </div>
   {/if}
-  <p class="ui-hint credits">
-    <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
-    <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Dictionarium_Anamitico-Latinum.pdf">Wikimedia Commons</a> ·
-    <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0) ·
-    <a href="https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas">Wiktionary</a> (CC BY-SA 4.0) ·
-    <a href="https://nomfoundation.org/">Vietnamese Nôm Preservation Foundation</a>
-  </p>
+  <div class="ui-sources credits">
+    <p>
+      <a href="https://archive.org/details/chi-nam-ngoc-am-giai-nghia-hia">Internet Archive</a> ·
+      <a lang="vi" href="https://viet-dien.com/">Việt Điển</a> (CC BY 4.0) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Dictionarium_Anamitico-Latinum.pdf">Wikimedia Commons</a> ·
+      <a href="https://vi.wikisource.org/wiki/M%E1%BB%A5c_l%E1%BB%A5c:%C4%90%E1%BA%A1i_Nam_qu%E1%BA%A5c_%C3%A2m_t%E1%BB%B1_v%E1%BB%8B_1.pdf">Wikisource</a> (CC BY-SA 4.0) ·
+      <a href="https://en.wiktionary.org/wiki/Category:Vietnamese_lemmas">Wiktionary</a> (CC BY-SA 4.0) ·
+      <a href="https://nomfoundation.org/">Vietnamese Nôm Preservation Foundation</a>
+    </p>
+  </div>
 </div>
 
 <style>
-  input[type=search]{inline-size:100%;min-inline-size:0;margin-block-end:var(--ui-space-sm)}
-  .nom-tabs{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs);margin-block-end:var(--ui-space-lg);border-block-end:1px solid var(--ui-color-border);padding-block-end:var(--ui-space-sm)}
-  .nom-tabs button{display:inline-flex;align-items:center;padding:var(--ui-space-2xs) var(--ui-space-md);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);color:var(--ui-color-ink-soft);font:inherit;font-size:var(--ui-text-sm);cursor:pointer}
-  .nom-tabs button:hover{background:var(--ui-color-surface-hover);color:var(--ui-color-ink)}
-  .nom-tabs button.on{background:var(--ui-color-accent);color:var(--ui-color-on-accent);border-color:var(--ui-color-accent);font-weight:600}
+  input[type=search]{inline-size:100%;min-inline-size:0}
   .section-head{margin-block:var(--ui-space-lg) var(--ui-space-xs)}
   .section-head:first-of-type{margin-block-start:0}
   .table-wrap{overflow-x:auto;max-inline-size:100%}

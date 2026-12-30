@@ -28,67 +28,67 @@
   const filtered = $derived(filterKrRhymes(KR_RHYME_ENTRIES, { group, feature, query }))
 </script>
 
-<div class="kr-rhymes-page">
-  <header class="page-head">
-    <div class="title-row">
-      <div class="title-main">
-        <h1>{t('krRhymes.title')}</h1>
-        <span class="ui-count count-pill">{filtered.length} / {KR_RHYME_ENTRIES.length}</span>
-      </div>
-      <div class="title-actions">
+<div class="ui-page kr-rhymes-page" data-width="wide">
+  <header class="ui-page-head">
+    <div class="ui-page-title-row">
+      <h1 class="ui-page-title">{t('krRhymes.title')}</h1>
+      <div class="ui-page-actions">
+        <span class="ui-count">{filtered.length} / {KR_RHYME_ENTRIES.length}</span>
         <Wiki />
       </div>
     </div>
-    <p class="intro">{t('krRhymes.intro')}</p>
+    <p class="ui-page-intro">{t('krRhymes.intro')}</p>
+  </header>
 
-    <div class="controls">
-      <div class="ui-chip-row group-chips" role="group" aria-label={t('krRhymes.groupLabel')}>
+  <div class="ui-filter-bar">
+    <div class="ui-chip-row" role="group" aria-label={t('krRhymes.groupLabel')}>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={group === 'all'}
+        onclick={() => { group = 'all' }}
+      >{t('krRhymes.filter.all')} <span class="ui-count">{KR_RHYME_ENTRIES.length}</span></button>
+      {#each KR_RHYME_GROUPS as g (g)}
         <button
           type="button"
           class="ui-chip"
-          aria-pressed={group === 'all'}
-          onclick={() => { group = 'all' }}
-        >{t('krRhymes.filter.all')} <span class="ui-count">{KR_RHYME_ENTRIES.length}</span></button>
-        {#each KR_RHYME_GROUPS as g (g)}
-          <button
-            type="button"
-            class="ui-chip"
-            aria-pressed={group === g}
-            onclick={() => { group = g }}
-          >{t(`krRhymes.group.${g}`)} <span class="ui-count">{counts.get(g) ?? 0}</span></button>
-        {/each}
-      </div>
+          aria-pressed={group === g}
+          onclick={() => { group = g }}
+        >{t(`krRhymes.group.${g}`)} <span class="ui-count">{counts.get(g) ?? 0}</span></button>
+      {/each}
+    </div>
 
-      <div class="toolbar">
-        <input
-          class="ui-input search-input"
-          type="search"
-          data-primary
-          value={query}
-          oninput={e => setQuery(e.currentTarget.value)}
-          placeholder={t('krRhymes.searchPlaceholder')}
-          aria-label={t('krRhymes.searchPlaceholder')}
-        />
+    <div class="ui-filter-row">
+      <input
+        class="ui-input search-input"
+        type="search"
+        data-primary
+        value={query}
+        oninput={e => setQuery(e.currentTarget.value)}
+        placeholder={t('krRhymes.searchPlaceholder')}
+        aria-label={t('krRhymes.searchPlaceholder')}
+      />
+      <span class="ui-select-wrap">
         <select class="ui-select" aria-label={t('krRhymes.featureLabel')} bind:value={feature}>
           <option value="all">{t('krRhymes.feature.all')}</option>
           {#each KR_RHYME_FEATURES as f (f)}
             <option value={f}>{t(`krRhymes.feature.${f}`)}</option>
           {/each}
         </select>
-      </div>
+      </span>
     </div>
-  </header>
+  </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     tabindex="0"
     role="region"
     aria-labelledby="kr-rhymes-caption"
-    class="table-wrapper"
+    class="ui-table-wrap table-wrapper"
     style={`--l-dgju:${JSON.stringify(t('krRhymes.col.dgju'))};--l-hdje:${JSON.stringify(t('krRhymes.col.hdje'))};--l-sush:${JSON.stringify(t('krRhymes.col.sush'))};--l-gjju:${JSON.stringify(t('krRhymes.col.gjju'))};--l-attest:${JSON.stringify(t('krRhymes.col.attest'))}`}
   >
-    <table>
-      <caption id="kr-rhymes-caption" class="sr-only">{t('krRhymes.title')}</caption>
+    <table class="ui-table">
+      <caption id="kr-rhymes-caption" class="ui-visually-hidden">{t('krRhymes.title')}</caption>
       <thead>
         <tr>
           <th scope="col">{t('krRhymes.col.char')}</th>
@@ -177,9 +177,9 @@
     </table>
   </div>
 
-  <section class="sources-box" aria-labelledby="kr-rhymes-sources">
-    <h2 id="kr-rhymes-sources" class="ui-section-title">{t('krRhymes.sourcesHeading')}</h2>
-    <ul class="sources-list">
+  <section class="ui-sources" aria-labelledby="kr-rhymes-sources">
+    <h2 id="kr-rhymes-sources" class="ui-label">{t('krRhymes.sourcesHeading')}</h2>
+    <ul class="ui-sources-list">
       {#each KR_RHYME_BOOKS as b (b.id)}
         <li>
           <span class="src-year">{b.year}</span>
@@ -193,91 +193,31 @@
 
 <style>
   .kr-rhymes-page {
-    --p0-fg: #136f45; --p0-bg: #eaf7f0; --p0-bd: #b7e2cb;
-    --p1-fg: #b43d12; --p1-bg: #fff1eb; --p1-bd: #f8cbb8;
-    --p2-fg: #344ec9; --p2-bg: #eef2ff; --p2-bd: #c7d2fe;
-    --p3-fg: #6d3492; --p3-bg: #f5ebfc; --p3-bd: #dfc3f2;
-    display: flex;
-    flex-direction: column;
-    gap: var(--ui-space-md);
+    --p0-fg: var(--ui-tint-jade-ink); --p0-bg: var(--ui-tint-jade-bg); --p0-bd: var(--ui-tint-jade-border);
+    --p1-fg: var(--ui-tint-vermilion-ink); --p1-bg: var(--ui-tint-vermilion-bg); --p1-bd: var(--ui-tint-vermilion-border);
+    --p2-fg: var(--ui-tint-indigo-ink); --p2-bg: var(--ui-tint-indigo-bg); --p2-bd: var(--ui-tint-indigo-border);
+    --p3-fg: var(--ui-tint-plum-ink); --p3-bg: var(--ui-tint-plum-bg); --p3-bd: var(--ui-tint-plum-border);
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .kr-rhymes-page {
-      --p0-fg: #7ce0b0; --p0-bg: rgba(25, 135, 84, 0.2); --p0-bd: rgba(124, 224, 176, 0.36);
-      --p1-fg: #ffa680; --p1-bg: rgba(232, 89, 12, 0.18); --p1-bd: rgba(255, 166, 128, 0.36);
-      --p2-fg: #a5b8ff; --p2-bg: rgba(92, 124, 250, 0.16); --p2-bd: rgba(145, 167, 255, 0.36);
-      --p3-fg: #d7a6ff; --p3-bg: rgba(147, 51, 234, 0.18); --p3-bd: rgba(215, 166, 255, 0.36);
-    }
-  }
-  :global(:root[data-theme='dark']) .kr-rhymes-page {
-    --p0-fg: #7ce0b0; --p0-bg: rgba(25, 135, 84, 0.2); --p0-bd: rgba(124, 224, 176, 0.36);
-    --p1-fg: #ffa680; --p1-bg: rgba(232, 89, 12, 0.18); --p1-bd: rgba(255, 166, 128, 0.36);
-    --p2-fg: #a5b8ff; --p2-bg: rgba(92, 124, 250, 0.16); --p2-bd: rgba(145, 167, 255, 0.36);
-    --p3-fg: #d7a6ff; --p3-bg: rgba(147, 51, 234, 0.18); --p3-bd: rgba(215, 166, 255, 0.36);
-  }
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
-  }
-  .page-head { display: grid; gap: 8px; }
-  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-  .title-main { display: flex; align-items: baseline; gap: 10px; flex: 1 1 auto; min-width: 0; }
-  .title-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  h1 { margin: 0; font-size: var(--ui-text-xl, 1.35rem); line-height: 1.25; }
-  .count-pill { margin-inline-start: auto; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-  .intro { margin: 0; font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); max-width: 74ch; }
-  .controls { display: grid; gap: 8px; }
-  .group-chips { gap: 6px; }
-  .group-chips .ui-chip { min-block-size: 28px; }
-  .group-chips .ui-chip[aria-pressed='true'] { border-color: var(--ui-color-accent); box-shadow: inset 0 0 0 1px var(--ui-color-accent); }
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .search-input { width: 240px; }
-  .toolbar select { width: auto; max-width: 240px; }
-
   .table-wrapper {
     overflow: clip;
-    max-inline-size: 100%;
     container: kr-rhymes-table / inline-size;
-    border: 1px solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
-    background: var(--ui-color-surface);
   }
-  .table-wrapper:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: -2px; }
-  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--ui-text-sm); }
-  thead { position: sticky; inset-block-start: 0; z-index: 2; }
-  thead th {
-    background: var(--ui-color-surface);
-    color: var(--ui-color-ink);
-    border-bottom: 2px solid var(--ui-color-border);
-    padding: 8px 10px;
-    text-align: left;
-    font-size: var(--ui-text-xs);
-    font-weight: 600;
-  }
-  tbody th, tbody td {
-    border-bottom: 1px solid var(--ui-color-border);
-    padding: 8px 10px;
-    vertical-align: top;
-    background: var(--ui-color-surface);
-  }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:hover th, tbody tr:hover td { background: var(--ui-color-canvas); }
-
-  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 68px; text-align: left; font-weight: 400; }
+  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 68px; background: var(--ui-color-surface); }
   .char-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
   .char-btn {
-    border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ui-color-ink);
+    border: 1px solid transparent; border-radius: var(--ui-radius-xs); background: transparent; color: var(--ui-color-ink);
     font-family: var(--ui-font-script); font-size: 1.4rem; line-height: 1.15; font-weight: 600; padding: 1px 4px; cursor: pointer;
   }
-  .char-btn:hover, .char-btn.active { border-color: var(--ui-color-accent); background: var(--ui-color-canvas); }
+  .char-btn:hover, .char-btn.active { border-color: var(--ui-color-accent); background: var(--ui-color-accent-soft); }
   .meta { font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); white-space: nowrap; }
 
   .rd-cell { min-width: 72px; }
   .rd-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .sok-wrap { display: inline-flex; align-items: center; gap: 3px; }
-  .sok-tag { font-size: 0.68rem; color: var(--ui-color-ink-muted); }
+  .sok-tag { font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
   .pill {
-    display: inline-block; padding: 1px 7px; border-radius: 4px;
+    display: inline-block; padding: 1px var(--ui-space-xs); border-radius: var(--ui-radius-xs);
     border: 1px solid var(--ui-color-border); font-size: 0.96rem; font-weight: 600; line-height: 1.35; white-space: nowrap;
   }
   .pill[data-c='0'] { color: var(--p0-fg); background: var(--p0-bg); border-color: var(--p0-bd); }
@@ -287,20 +227,17 @@
   .dash { color: var(--ui-color-ink-muted); opacity: 0.45; }
 
   .attest-cell { min-width: 180px; }
-  .attest-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--ui-text-xs); line-height: 1.45; }
-  .att-year { font-weight: 600; color: var(--ui-color-accent); margin-inline-end: 4px; font-variant-numeric: tabular-nums; }
+  .attest-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--ui-space-2xs); font-size: var(--ui-text-xs); line-height: 1.45; }
+  .att-year { font-weight: 600; color: var(--ui-color-accent-ink); margin-inline-end: 4px; font-variant-numeric: tabular-nums; }
   .att-work { color: var(--ui-color-ink-muted); margin-inline-end: 5px; }
   .att-form { font-weight: 600; color: var(--ui-color-ink); margin-inline-end: 4px; }
   .att-gloss { color: var(--ui-color-ink-muted); }
   .empty-msg { text-align: center; padding: var(--ui-space-xl); color: var(--ui-color-ink-muted); }
 
-  .sources-box { display: grid; gap: 6px; padding-top: var(--ui-space-xs); }
-  .sources-box h2 { margin: 0; }
-  .sources-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
-  .src-year { font-weight: 600; color: var(--ui-color-accent); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
+  .src-year { font-weight: 600; color: var(--ui-color-accent-ink); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
   .src-title { font-weight: 600; color: var(--ui-color-ink); margin-inline-end: 6px; }
 
-  @container kr-rhymes-table (width < 820px) {
+  @container kr-rhymes-table (width < 600px) {
     table, thead, tbody, tr, th, td { display: block; }
     thead {
       position: absolute;
@@ -328,12 +265,8 @@
     .attest-cell[data-col='attest']::before { content: var(--l-attest); font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 2px; }
   }
 
-  @media (max-width: 680px) {
-    .kr-rhymes-page { gap: var(--ui-space-sm); }
-    .page-head { gap: 6px; }
-    .title-main { flex: 1 1 100%; }
-    .toolbar { display: grid; grid-template-columns: 1fr; gap: 6px; }
-    .search-input, .toolbar select { width: 100%; max-width: none; min-width: 0; }
+  @media (max-width: 600px) {
+    .search-input { width: 100%; max-width: none; min-width: 0; }
     .table-wrapper { overflow: visible; border: 0; border-radius: 0; background: transparent; }
     .table-wrapper tbody tr {
       border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md);

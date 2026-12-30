@@ -28,6 +28,21 @@
   gap: var(--ui-space-xs);
 }
 
+.ui-page-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm) var(--ui-space-lg);
+}
+
+.ui-page-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-space-xs);
+}
+
 .ui-page-title {
   font-family: var(--ui-font-serif);
   font-size: var(--ui-text-2xl);
@@ -40,6 +55,69 @@
   font-size: var(--ui-text-md);
   line-height: var(--ui-leading-loose);
 }
+
+.ui-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+}
+
+.ui-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+}
+
+.ui-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-xs) var(--ui-space-lg);
+  color: var(--ui-color-ink-soft);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+}
+
+.ui-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+  padding-block-start: var(--ui-space-lg);
+  border-block-start: 1px solid var(--ui-color-border);
+  color: var(--ui-color-ink-soft);
+  font-size: var(--ui-text-xs);
+  line-height: 1.6;
+}
+
+.ui-sources-list {
+  display: grid;
+  gap: var(--ui-space-2xs);
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.ui-dialog {
+  margin: auto;
+  padding: var(--ui-space-xl);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-ink);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  inline-size: min(36rem, 94vw);
+  max-block-size: 90dvh;
+  overflow: auto;
+  font-size: var(--ui-text-sm);
+  box-shadow: var(--ui-shadow-2);
+}
+
+.ui-dialog:modal { overscroll-behavior: contain; }
+.ui-dialog::backdrop { background: var(--ui-color-overlay); overflow: hidden; overscroll-behavior: contain; }
 
 .ui-section {
   display: flex;
@@ -362,9 +440,9 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: var(--ui-space-2xs) var(--ui-space-lg);
+  padding: var(--ui-space-sm) var(--ui-space-lg);
   border-block-end: 1px solid var(--ui-color-border-strong);
-  background: var(--ui-color-surface);
+  background: color-mix(in srgb, var(--ui-color-surface-sunken) 55%, var(--ui-color-surface));
   color: var(--ui-color-ink-muted);
   font-size: var(--ui-text-2xs);
   font-weight: var(--ui-weight-semibold);
