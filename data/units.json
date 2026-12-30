@@ -18,6 +18,17 @@
       "url": "https://dl.ndl.go.jp/pid/970485/1/73"
     },
     {
+      "id": "iwaya1933",
+      "short": "《岩屋村誌》1933",
+      "label": "京都府与謝郡岩屋村《岩屋村誌》（永浜宇平編），1933，4頁",
+      "url": "https://dl.ndl.go.jp/pid/1208576/1/20"
+    },
+    {
+      "id": "lobscheid",
+      "short": "羅存德《英華字典》1866–1869",
+      "label": "羅存德（Wilhelm Lobscheid）《英華字典》（English and Chinese Dictionary, with the Punti and Mandarin Pronunciation），香港：Daily Press Office，1866–1869，Sesqui條"
+    },
+    {
       "id": "society",
       "short": "中國化學會歐洲支會戊申年報告1908",
       "label": "中國化學會歐洲支會〈萬國通用之度量衡譯名〉，戊申年報告（手寫本），1908，65頁；重刊於實業部全國度量衡局《大數小數命名標準研究意見書》，1934，67頁"
@@ -35,7 +46,7 @@
     {
       "id": "bureau1934",
       "short": "《大數小數命名標準研究意見書》1934",
-      "label": "實業部全國度量衡局《大數小數命名標準研究意見書》，1934，71–80頁"
+      "label": "實業部全國度量衡局《大數小數命名標準研究意見書》，1934，71–80頁（併參全國度量衡局《中國大數小數倍數分數特種計量及度量衡幣和圓量命名系統標準表》及1935年《補充意見及新勘誤表》）"
     },
     {
       "id": "supplement1935",
@@ -51,6 +62,11 @@
       "id": "dongfang",
       "short": "《東方雜誌》32卷3號，1935",
       "label": "周昌壽等〈度量衡問題〉，《東方雜誌》32卷3號，1935，61–103頁"
+    },
+    {
+      "id": "huaxue1937",
+      "short": "陸貫一《化學》1937",
+      "label": "陸貫一〈有機化物中文命名法之新途徑〉，中國化學會《化學》，1937，表甲–表乙"
     },
     {
       "id": "physics",
@@ -69,6 +85,11 @@
       "label": "中國文字改革委員會、國家標準計量局〈關於部分計量單位名稱統一用字的通知〉附表，1977年7月20日；據後出彙編重印本201–204頁（書名待查）"
     },
     {
+      "id": "moea2023",
+      "short": "《法定度量衡單位及前綴詞》2023",
+      "label": "中華民國經濟部《法定度量衡單位及前綴詞》（原名《法定度量衡單位及其所用之倍數、分數之名稱、定義及代號》），2023年10月31日經標字第11253500430號公告修正"
+    },
+    {
       "id": "nist",
       "short": "NIST SP 811",
       "label": "NIST Special Publication 811, Appendix B",
@@ -83,7 +104,7 @@
       "modern": true
     }
   ],
-  "elsewhereCount": 120,
+  "elsewhereCount": 106,
   "joins": [
     [
       "jp-1891",
@@ -279,6 +300,62 @@
       ]
     },
     {
+      "id": "iwaya",
+      "land": "jp",
+      "by": {
+        "zh": "《岩屋村誌》",
+        "en": "Iwaya Village Gazetteer"
+      },
+      "when": {
+        "zh": "1933",
+        "en": "1933"
+      },
+      "source": "iwaya1933",
+      "parts": [
+        {
+          "id": "jp-1933-iwaya",
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "area",
+              "page": "4",
+              "cells": [
+                { "unit": "ka", "ids": "⿰亞千" },
+                { "unit": "ha", "char": "𫡷" },
+                { "unit": "a", "char": "亞" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobscheid",
+      "land": "cn",
+      "by": {
+        "zh": "羅存德",
+        "en": "Wilhelm Lobscheid"
+      },
+      "when": {
+        "zh": "1866–1869",
+        "en": "1866–1869"
+      },
+      "source": "lobscheid",
+      "parts": [
+        {
+          "id": "cn-1866-lobscheid",
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "1.5", "ids": "⿱⿰五分三", "name": "一个半", "meaning": { "zh": "sesqui-（一倍半）", "en": "sesqui- (one and a half)" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "chemists",
       "land": "cn",
       "by": {
@@ -361,6 +438,7 @@
             "zh": "米突法",
             "en": "Metric system"
           },
+          "compare": true,
           "rows": [
             {
               "quantity": "fraction",
@@ -1424,6 +1502,76 @@
               ]
             }
           ]
+        },
+        {
+          "id": "cn-1934-fraction",
+          "title": {
+            "zh": "倍數與分數（併錄標準表與1935年勘誤）",
+            "en": "Multiples and fractions (with standard chart and 1935 errata)"
+          },
+          "mark": {
+            "zh": "倍數與分數",
+            "en": "multiples & fractions"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "10³³", "char": "𰂟", "name": "讀極" },
+                { "unit": "10³⁰", "char": "儎", "name": "讀載" },
+                { "unit": "10²⁷", "char": "佂", "name": "讀正" },
+                { "unit": "10²⁴", "char": "僴", "name": "讀澗" },
+                { "unit": "10²¹", "char": "傋", "name": "讀溝" },
+                { "unit": "10¹⁸", "char": "儴", "name": "讀壤" },
+                { "unit": "10¹⁵", "ids": "⿰亻𠂔", "name": "讀秭" },
+                { "unit": "10¹²", "char": "侅", "name": "讀垓" },
+                { "unit": "10⁹", "char": "倞", "name": "讀京" },
+                { "unit": "10⁶", "char": "佻", "name": "讀兆" },
+                { "unit": "10⁵", "char": "億" },
+                { "unit": "10⁴", "char": "𮯵", "name": "讀萬" },
+                { "unit": "10³", "char": "仟" },
+                { "unit": "10²", "char": "佰" },
+                { "unit": "10", "char": "什" },
+                { "unit": "10⁻¹", "ids": "⿰十分" },
+                { "unit": "10⁻²", "ids": "⿰百分" },
+                { "unit": "10⁻³", "char": "𲓡" },
+                { "unit": "10⁻⁴", "ids": "⿰万分" },
+                { "unit": "10⁻⁵", "ids": "⿰意分" },
+                { "unit": "10⁻⁶", "char": "𲑮" },
+                { "unit": "10⁻⁷", "ids": "⿰⿱十兆分" },
+                { "unit": "10⁻⁸", "ids": "⿰⿱百兆分" },
+                { "unit": "10⁻⁹", "ids": "⿰京分" },
+                { "unit": "10⁻¹⁰", "ids": "⿰⿱十京分" },
+                { "unit": "10⁻¹¹", "ids": "⿰⿱百京分" },
+                { "unit": "10⁻¹²", "ids": "⿰亥分" },
+                { "unit": "10⁻¹³", "ids": "⿰⿱十亥分" },
+                { "unit": "10⁻¹⁴", "ids": "⿰⿱百亥分" },
+                { "unit": "10⁻¹⁵", "ids": "⿰𠂔分" },
+                { "unit": "10⁻¹⁶", "ids": "⿰⿱十𠂔分" },
+                { "unit": "10⁻¹⁷", "ids": "⿰⿱百𠂔分" },
+                { "unit": "10⁻¹⁸", "ids": "⿰襄分" },
+                { "unit": "10⁻¹⁹", "ids": "⿰⿱十襄分" },
+                { "unit": "10⁻²⁰", "ids": "⿰⿱百襄分" },
+                { "unit": "10⁻²¹", "ids": "⿰冓分" },
+                { "unit": "10⁻²²", "ids": "⿰⿱十冓分" },
+                { "unit": "10⁻²³", "ids": "⿰⿱百冓分" },
+                { "unit": "10⁻²⁴", "ids": "⿰間分" },
+                { "unit": "10⁻²⁵", "ids": "⿰⿱十間分" },
+                { "unit": "10⁻²⁶", "ids": "⿰⿱百間分" },
+                { "unit": "10⁻²⁷", "ids": "⿰正分" },
+                { "unit": "10⁻²⁸", "ids": "⿰⿱十正分" },
+                { "unit": "10⁻²⁹", "ids": "⿰⿱百正分" },
+                { "unit": "10⁻³⁰", "ids": "⿰⿱土車分" },
+                { "unit": "10⁻³¹", "ids": "⿰⿱十⿱土車分" },
+                { "unit": "10⁻³²", "ids": "⿰⿱百⿱土車分" },
+                { "unit": "10⁻³³", "ids": "⿰亟分" },
+                { "unit": "10⁻³⁴", "ids": "⿰⿱十亟分" },
+                { "unit": "10⁻³⁵", "ids": "⿰⿱百亟分" },
+                { "unit": "10⁻³⁶", "ids": "⿰⿱千亟分" }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1446,6 +1594,7 @@
             "zh": "小數命名",
             "en": "Names of decimals"
           },
+          "compare": true,
           "rows": [
             {
               "quantity": "fraction",
@@ -1752,6 +1901,69 @@
       ]
     },
     {
+      "id": "lu-guanyi",
+      "land": "cn",
+      "by": {
+        "zh": "陸貫一",
+        "en": "Lu Guanyi"
+      },
+      "when": {
+        "zh": "1937",
+        "en": "1937"
+      },
+      "source": "huaxue1937",
+      "parts": [
+        {
+          "id": "cn-1937-lu",
+          "title": {
+            "zh": "表甲 新字（十進十退之綜合數字）",
+            "en": "Table A: new decimal prefix signs"
+          },
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "10⁶", "ids": "⿷匚六", "name": "讀嘎" },
+                { "unit": "10⁴", "ids": "⿷匚四", "name": "讀挨" },
+                { "unit": "10³", "ids": "⿷匚三", "name": "讀羅" },
+                { "unit": "10²", "ids": "⿷匚二", "name": "讀拖" },
+                { "unit": "10", "char": "𰀄", "name": "讀楷" },
+                { "unit": "10⁰", "ids": "⿱一乚", "name": "讀單" },
+                { "unit": "10⁻¹", "ids": "⿸厂一", "name": "讀抬" },
+                { "unit": "10⁻²", "ids": "⿸厂二", "name": "讀孫" },
+                { "unit": "10⁻³", "ids": "⿸厂三", "name": "讀覓" },
+                { "unit": "10⁻⁶", "ids": "⿸厂六", "name": "讀邁" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn-1937-lu-zhong",
+          "title": {
+            "zh": "表甲 中式（演取原型）",
+            "en": "Table A: Chinese-style exponent prototypes"
+          },
+          "rows": [
+            {
+              "quantity": "fraction",
+              "cells": [
+                { "unit": "10⁶", "ids": "⿺十六" },
+                { "unit": "10⁴", "ids": "⿺十四" },
+                { "unit": "10³", "ids": "⿺十三" },
+                { "unit": "10²", "ids": "⿺十二" },
+                { "unit": "10", "ids": "⿺十一" },
+                { "unit": "10⁻¹", "ids": "⿸十一" },
+                { "unit": "10⁻²", "ids": "⿸十二" },
+                { "unit": "10⁻³", "ids": "⿸十三" },
+                { "unit": "10⁻⁶", "ids": "⿸十六" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "physicists",
       "land": "cn",
       "by": {
@@ -1766,6 +1978,7 @@
       "parts": [
         {
           "id": "cn-1950",
+          "compare": true,
           "variantNote": {
             "zh": "小字為並列的另一候選字",
             "en": "Small sign: the other candidate"
@@ -1855,6 +2068,32 @@
                 { "unit": "mel", "char": "𠸍", "name": "美", "meaning": { "zh": "音調", "en": "pitch" } },
                 { "unit": "denier", "char": "𥿝", "name": "旦", "meaning": { "zh": "纖度", "en": "fineness" } },
                 { "unit": "tex", "char": "𲸰", "name": "特", "meaning": { "zh": "纖度", "en": "fineness" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moea",
+      "land": "cn",
+      "by": {
+        "zh": "經濟部",
+        "en": "Ministry of Economic Affairs (ROC)"
+      },
+      "when": {
+        "zh": "2023",
+        "en": "2023"
+      },
+      "source": "moea2023",
+      "parts": [
+        {
+          "id": "cn-2023-moea",
+          "rows": [
+            {
+              "quantity": "various",
+              "cells": [
+                { "unit": "rad", "char": "弳", "meaning": { "zh": "平面角", "en": "plane angle" } }
               ]
             }
           ]

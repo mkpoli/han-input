@@ -1,5 +1,5 @@
 <script>
-  // The songs of two districts in 清化觀風 (1904): the local text and its 譯 from the print, the words also from a manuscript, the Quốc Ngữ of 1973, a Chinese translation.
+  // The songs of four districts in 清化觀風 (1904): the local text and its 譯 from the print, the words also from a manuscript, the Quốc Ngữ of 1973, a Chinese translation.
   import { t } from '../lib/i18n.svelte.js'
   import { cellAt, loadThanhHoa, wordGroups } from '../lib/thanh-hoa.js'
 
@@ -33,7 +33,7 @@
 
 {#snippet spelling(/** @type {import('../lib/thanh-hoa.js').Cut} */ sheet, /** @type {import('../lib/thanh-hoa.js').Spelling} */ word, /** @type {string} */ reading)}
   <span class="pair">{@render glyph(sheet, word.print, t('thanhHoa.print'))}{@render glyph(sheet, word.hand, t('thanhHoa.hand'))}</span>
-  <span class="written"><span class="form ui-script" lang="und-Hani">{word.form ?? ''}</span>{#if word.unsure}<span class="ui-hint">〔？〕</span>{/if} <span lang="vi">{reading}</span></span>
+  <span class="written"><span class="form ui-script" lang="und-Hani">{word.form ?? ''}</span>{#if word.unsure}<span class="ui-hint">〔？〕</span>{/if}{#if word.handForm}<span class="ui-hint">／</span><span class="form ui-script" lang="und-Hani">{word.handForm}</span>{#if word.handUnsure}<span class="ui-hint">〔？〕</span>{/if}{/if} <span lang="vi">{reading}</span></span>
 {/snippet}
 
 {#snippet text(/** @type {import('../lib/thanh-hoa.js').Song} */ song)}
@@ -89,9 +89,12 @@
                 <tr class="ui-hint" aria-hidden="true"><td></td>{#each [0, 1] as side (side)}<td><span class="pair"><span>{t('thanhHoa.print')}</span><span>{t('thanhHoa.hand')}</span></span></td>{/each}</tr>
               </thead>
               <tbody>
-                {#each group.words as word (word)}
-                  <tr>
-                    <th scope="row" lang="zh-Hant">{word.zh}</th>
+                {#each group.words as word (word.index)}
+                  <tr id={`th-${district.id}-${word.index}`}>
+                    <th scope="row">
+                      <a class="num ui-hint" href={`#th-${district.id}-${word.index}`}>{word.index}</a>
+                      <span lang="zh-Hant">{word.zh}</span>
+                    </th>
                     <td>{@render spelling(district.sheet, word.local, word.read ?? '')}</td>
                     <td>{@render spelling(district.sheet, word.gloss, word.vi)}</td>
                   </tr>
@@ -140,8 +143,11 @@
   thead :is(th,td){padding-block:0}
   thead .ui-hint{font-size:var(--ui-text-xs)}
   tbody tr{border-block-start:1px solid var(--ui-color-border)}
-  thead tr:first-child td{inline-size:24%}
-  tbody th{text-align:start;padding-inline-start:0}
+  tbody tr:target{background:color-mix(in oklch,var(--ui-color-accent) 10%,transparent)}
+  thead tr:first-child td{inline-size:28%}
+  tbody th{text-align:start;padding-inline:0 var(--ui-space-xs)}
+  .num{display:inline-block;min-inline-size:2ch;margin-inline-end:var(--ui-space-xs);font-size:var(--ui-text-xs);font-variant-numeric:tabular-nums;text-decoration:none}
+  .num:hover,.num:focus-visible{color:var(--ui-color-accent);text-decoration:underline}
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,3rem));justify-content:center;gap:var(--ui-space-xs)}
   .cell{display:block;inline-size:100%;aspect-ratio:1}
   .written{display:block;min-block-size:1.75rem;line-height:1.75rem;font-size:var(--ui-text-sm)}

@@ -18,6 +18,7 @@ export const NAV_SECTIONS = [
     items: [
       { path: 'methods', label: 'nav.methods' },
       { path: 'readings', label: 'nav.readings' },
+      { path: 'doublets', label: 'nav.doublets' },
       { path: 'radicals', label: 'nav.radicals' },
       { path: 'hun', label: 'nav.hun' },
       { path: 'etymons', label: 'nav.etymons' },
@@ -31,6 +32,8 @@ export const NAV_SECTIONS = [
       { path: 'series', label: 'roles.series' },
       { path: 'phonetics', label: 'nav.phonetics' },
       { path: 'rhymes', label: 'nav.rhymes' },
+      { path: 'kr-rhymes', label: 'nav.krRhymes' },
+      { path: 'shiwen', label: 'nav.shiwen' },
     ],
   },
   {
@@ -65,6 +68,7 @@ export const NAV_SECTIONS = [
       { path: 'sawndip', label: 'nav.sawndip' },
       { path: 'baiwen', label: 'nav.baiwen' },
       { path: 'nom', label: 'nav.nom' },
+      { path: 'trilingual', label: 'nav.trilingual' },
       { path: 'thanh-hoa', label: 'nav.thanhHoa' },
       { path: 'gukja', label: 'nav.gukja' },
     ],

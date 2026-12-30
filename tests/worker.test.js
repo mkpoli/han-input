@@ -231,4 +231,34 @@ describe('worker', () => {
     expect(build.status).toBe(200)
     expect(await build.text()).toBe('{"commit":"abc"}')
   })
+  test('caches data shards at the edge and never the list of Glyph Atlas images', async () => {
+    const stored = new Map()
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'caches')
+    Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: {
+      /** @param {Request} request */
+      async match(request) { return stored.get(request.url)?.clone() },
+      /** @param {Request} request @param {Response} response */
+      async put(request, response) { stored.set(request.url, response) },
+    } } })
+    try {
+      const objects = new Set(['v/eeeeeeeeeee1.json', 'o/d1', 'atlas-images-0a.txt.gz'])
+      const r2Env = { ...env, DATA_VERSION: 'eeeeeeeeeee1', DATA: {
+        /** @param {string} key */
+        async get(key) { return objects.has(key) ? { body: 'gz', size: 2, text: async () => '{"q/a7.gz":"d1"}' } : null },
+        async head() { return null },
+      } }
+      const get = (/** @type {string} */ key) => worker.fetch(new Request(`https://han.mkpo.li/data/${key}`), r2Env)
+      await get('q/a7.gz?v=eeeeeeeeeee1')
+      const list = await get('atlas-images-0a.txt.gz')
+      expect(list.headers.get('cache-control')).toBe('no-store')
+      expect(list.headers.get('content-encoding')).toBe(null)
+      expect([...stored.keys()]).toEqual(['https://han.mkpo.li/data/q/a7.gz?v=eeeeeeeeeee1'])
+      objects.clear()
+      expect((await get('q/a7.gz?v=eeeeeeeeeee1')).status).toBe(200)
+      expect((await get('atlas-images-0a.txt.gz')).status).toBe(404)
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'caches', before)
+      else Reflect.deleteProperty(globalThis, 'caches')
+    }
+  })
 })

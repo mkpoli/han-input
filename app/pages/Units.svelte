@@ -3,7 +3,7 @@
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { COMPARED, alignedRows, cellsOf, comparedRows, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf } from '../../src/units.js'
+  import { COMPARED, alignedRows, cellsOf, comparedRows, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf, unitStep } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
   /** @typedef {import('../../src/units.js').Label} Label */
@@ -27,7 +27,7 @@
   const metric = lists.find(({ id }) => id === 'cn-1932')
   const other = lists.find(({ id }) => id === 'cn-1932-other')
   const toned = lists.find(({ id }) => id === 'cn-7th')
-  const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) }))
+  const kana = quantities.map(quantity => ({ quantity, ...kanaRows(dataset, quantity) })).filter(({ rows }) => rows.length > 0)
   const LANDS = /** @type {const} */ (['jp', 'cn'])
   const TONES = /** @type {const} */ (['departing', 'level-or-rising'])
 
@@ -188,7 +188,7 @@
                     {#each others as row (row.quantity)}
                       <div class="row">
                         <dt>{@render heading(row, card)}</dt>
-                        <dd>{#each row.cells as cell (cell.unit)}{@render signOfUnit(cell, row, card)}{/each}</dd>
+                        <dd>{#each row.cells as cell, index (cell.unit)}{@const step = index > 0 ? unitStep(row.cells[index - 1].unit, cell.unit, row.quantity) : undefined}{#if step}<span class="linked"><span class="step" title={step.equation}><span class="factor" aria-hidden="true">{step.label}</span><span class="sr-only">{step.equation}</span><span class="line" aria-hidden="true"></span></span>{@render signOfUnit(cell, row, card)}</span>{:else}{@render signOfUnit(cell, row, card)}{/if}{/each}</dd>
                       </div>
                     {/each}
                   </dl>
@@ -329,6 +329,11 @@
   dt small { display: block; }
   dd { display: flex; flex-wrap: wrap; gap: 10px 6px; }
   .cell { display: grid; justify-items: center; align-content: start; min-inline-size: 3.25rem; text-align: center; }
+  .linked { display: inline-flex; align-items: start; gap: 6px; }
+  .step { display: inline-grid; justify-items: center; align-content: start; gap: 3px; padding-block-start: 0.45rem; min-inline-size: 2.1rem; color: var(--ui-color-ink-muted); }
+  .step .factor { font-size: 0.6875rem; line-height: 1; white-space: nowrap; }
+  .step .line { inline-size: 100%; block-size: 1px; background: var(--ui-color-border-strong, var(--ui-color-ink-muted)); opacity: 0.65; }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .unit, .note { font-size: var(--ui-text-xs); line-height: 1.35; color: var(--ui-color-ink-muted); }
 
   .powers { inline-size: auto; }
@@ -364,9 +369,9 @@
   thead th, thead td { padding: 8px; background: var(--ui-color-canvas); font-size: var(--ui-text-xs); font-weight: 600; color: var(--ui-color-ink-muted); text-align: start; }
   tbody th, tbody td { padding: 6px 8px; border-block-start: 1px solid var(--ui-color-border); font-size: var(--ui-text-sm); font-weight: 400; text-align: start; }
   .compare { table-layout: fixed; min-inline-size: calc(11rem + var(--columns) * 4.3rem); }
-  .compare thead td { inline-size: 11rem; }
+  .compare thead td { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; }
   .compare td, .compare thead th { padding-inline: 2px; text-align: center; white-space: nowrap; }
-  .compare.wide { min-inline-size: 45.5rem; }
+  .compare.wide { min-inline-size: calc(11rem + var(--columns) * 3.45rem); }
   .compare.wide .sign { inline-size: 2.1rem; }
   .compare.wide .sign.small { inline-size: 1.1rem; font-size: 1.1rem; }
   .compare tbody th { position: sticky; inset-inline-start: 0; z-index: 1; inline-size: 11rem; background: var(--ui-color-surface); line-height: 1.35; }
@@ -396,7 +401,7 @@
     .compare .signs .mark { position: absolute; inset-block-start: -4px; inset-inline-end: -2px; }
     .compare thead td { inline-size: 6.25rem; }
     .compare tbody th { inline-size: 6.25rem; font-size: var(--ui-text-xs); }
-    .compare.wide { min-inline-size: 36rem; }
+    .compare.wide { min-inline-size: calc(6.25rem + var(--columns) * 2.95rem); }
     .readings :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
     .readings :is(th, td):first-child { inline-size: 14%; }
     .readings :is(th, td):nth-child(2) { inline-size: 15%; }

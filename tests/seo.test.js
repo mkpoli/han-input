@@ -54,6 +54,10 @@ describe('page SEO', () => {
       locale: 'ja',
     })
     expect(seoOf('', '/', 'en').url).toBe('https://han.mkpo.li/')
+    expect(seoOf('', '/', 'zh-Hant').title).toStartWith('漢字苑 — ')
+    expect(seoOf('', '/', 'zh-Hans').title).toStartWith('汉字苑 — ')
+    expect(seoOf('', '/', 'ja').title).toStartWith('漢字苑 — ')
+    expect(seoOf('', '/', 'ko').title).toStartWith('漢字苑 — ')
     expect(seoOf('', '/', 'xx')).toEqual(seoOf('', '/'))
   })
   test('keeps a detail route’s address under the head of its page', () => {

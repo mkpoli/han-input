@@ -1,5 +1,6 @@
 import { loadRequiredScheme } from './data.js'
 import { hasHan } from '../../src/script.js'
+import { hasIdsOperator, matchesIdsText } from './ids-query.js'
 
 /** @typedef {import('../../scripts/sources/sawndip-words.mjs').SawndipWord} SawndipWord */
 /** @typedef {{ form: string, sources: ('table' | 'wiktionary')[], note?: import('../../scripts/sources/sawndip-words.mjs').SawndipNote }} SawndipForm */
@@ -75,10 +76,17 @@ const plain = text => text.normalize('NFC').toLowerCase()
 /**
  * How a row answers one term: the kind of match and its strength, strongest first.
  * @param {SawndipEntry} row @param {string} term @param {ReadonlySet<string>} holders characters written with the term as a part
- * @param {(text: string) => string} simple
+ * @param {(text: string) => string} simple @param {import('./ids-query.js').IdsTermMatch | undefined} idsHit
  * @returns {[SawndipMatch, number] | null}
  */
-function match(row, term, holders, simple) {
+function match(row, term, holders, simple, idsHit) {
+  if (hasIdsOperator(term)) {
+    if (row.forms.some(item => item.form === term || Boolean(idsHit?.described.has(item.form)))) return ['form', 9]
+    if (row.kin?.some(form => form === term || Boolean(idsHit?.described.has(form)))) return ['form', 5]
+    return [...row.forms.map(({ form }) => form), ...row.kin ?? []].some(
+      form => (isDescription(form) && matchesIdsText(form, term)) || Boolean(idsHit?.contains.has(form)),
+    ) ? ['part', 2] : null
+  }
   const asked = simple(plain(term))
   const han = hasHan(term)
   if (!han) {
@@ -96,14 +104,14 @@ function match(row, term, holders, simple) {
 
 /** The rows that answer every term, best first, each with the way it answers the first.
  * @param {SawndipEntry[]} rows @param {string} text @param {Map<string, ReadonlySet<string>>} [parts] holders of each character asked for
- * @param {(text: string) => string} [simple]
+ * @param {(text: string) => string} [simple] @param {import('./ids-query.js').IdsMatchMap} [idsMatches]
  * @returns {{ row: SawndipEntry, by: SawndipMatch | '' }[]} */
-export function findSawndip(rows, text, parts = new Map(), simple = value => value) {
+export function findSawndip(rows, text, parts = new Map(), simple = value => value, idsMatches = new Map()) {
   const terms = sawndipTerms(text)
   // Words with readings by place come first while nothing is asked for.
   if (!terms.length) return [...rows.filter(row => row.senses), ...rows.filter(row => !row.senses)].map(row => ({ row, by: '' }))
   return rows.flatMap(row => {
-    const found = terms.map(term => match(row, term, parts.get(term) ?? new Set(), simple))
+    const found = terms.map(term => match(row, term, parts.get(term) ?? new Set(), simple, idsMatches.get(term)))
     if (found.some(item => !item)) return []
     const hits = /** @type {[SawndipMatch, number][]} */ (found)
     return [{ row, by: hits[0][0], total: hits.reduce((sum, [, score]) => sum + score, 0) }]

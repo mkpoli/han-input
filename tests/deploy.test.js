@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, optionsOf, outdatedData, pruneBuilds, versionsToKeep } from '../scripts/deploy.mjs'
+import { NO_RECORDS, renewAbbreviations, ciVerdict, copyDictionaryShards, copySealCuts, copyVariationSequences, dataInputDigest, dataProblem, deployProblem, distProblem, layOutData, linkOrCopyTree, migrationsWait, notedVersions, optionsOf, outdatedData, pruneBuilds, runLocked, sinceStands, storedImageKeys, versionsToKeep } from '../scripts/deploy.mjs'
 
 const main = 'c4ab02f0000000000000000000000000000000ff'
 
@@ -82,6 +82,8 @@ test('refuses a built site without its page or the mark of its commit', () => {
     writeFileSync(join(dist, 'data', 'build.json'), '{"commit":"7c945f1000000000000000000000000000000000"}')
     expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/data/build.json names another commit')
     writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main }))
+    expect(distProblem(dist, main, 'aaaaaaaaaaa1')).toBe('dist/data/build.json names no list of Glyph Atlas images')
+    writeFileSync(join(dist, 'data', 'build.json'), JSON.stringify({ commit: main, atlas_images: { path: 'atlas-images-0.txt.gz', sha256: '0', count: 2 } }))
     // A site built without the version of its data would ask for whatever is present.
     mkdirSync(join(dist, 'assets'))
     writeFileSync(join(dist, 'assets', 'index.js'), 'fetch(`/data/${e}`)')
@@ -141,10 +143,11 @@ test('dataInputDigest changes when data inputs change and ignores font/built cac
     writeFileSync(join(repo, 'data', 'variants.json'), '{}')
     writeFileSync(join(cache, 'Unihan.zip'), 'abc')
     const base = dataInputDigest(repo, cache)
-    // Font, built-data, R2 sync marker caches, and Vite-only data/dictionary-graph.json
+    // Font, built-data, deploy lock, R2 version notes, and Vite-only data/dictionary-graph.json
     // do not affect build.mjs / build_readings.mjs outputs.
     writeFileSync(join(cache, 'sealie', 'Sealie-Regular.ttf'), 'new-font')
     writeFileSync(join(cache, '.built-data', 'old', '.complete'), 'x')
+    writeFileSync(join(cache, '.deploy-lock'), '1')
     mkdirSync(join(cache, '.r2-versions'))
     writeFileSync(join(cache, '.r2-versions', 'state.json'), 'abc')
     writeFileSync(join(repo, 'data', 'dictionary-graph.json'), '{"books":[]}')
@@ -184,6 +187,14 @@ test('files that a kept version names stay in the bucket', () => {
   expect(outdatedData(lists, ['new', 'old', 'gone'])).toEqual([])
 })
 
+test('the versions noted are those with a file list', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'han-input-versions-'))
+  try {
+    for (const name of ['state.json', 'outdated.txt', '13d24ba77876.json', '13d24ba77876.images.gz', 'aaaaaaaaaaa1.images.gz']) writeFileSync(join(dir, name), '')
+    expect(notedVersions(dir)).toEqual(['13d24ba77876'])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
 test('a version stays for a week after it was last served, and the present one always', () => {
   const day = 24 * 3600 * 1000
   expect(versionsToKeep({ a: 0, b: 2 * day, c: 9 * day }, 'c', 9 * day - 1)).toEqual(['b', 'c'])
@@ -192,7 +203,7 @@ test('a version stays for a week after it was last served, and the present one a
 
 test('the data goes up after the build and before the worker, which gets its version', () => {
   const source = readFileSync(join(import.meta.dirname, '../scripts/deploy.mjs'), 'utf8')
-  const places = ["run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })", "run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
+  const places = ["run('bun', ['run', 'build'], { HAN_INPUT_DATA_VERSION: version })", "run('rclone', ['copyto', listFile", "for (const part of ['o', 'v']) run('rclone'", "'deploy', '--var'", 'clearBucket()'].map(part => source.indexOf(part))
   expect(places).not.toContain(-1)
   expect([...places].sort((a, b) => a - b)).toEqual(places)
 })
@@ -234,26 +245,70 @@ test('keeps the recently used data builds and the staging of running deploys', (
   }
 })
 
+// The deploy needs flock (util-linux); a machine without it can still run the other tests.
+test.skipIf(!Bun.which('flock'))('lets one deploy hold the cache at a time and frees it when the holder is gone', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'han-input-lock-'))
+  try {
+    expect(runLocked(cache, ['true'])).toBe(0)
+    expect(runLocked(cache, ['sh', '-c', 'exit 3'])).toBe(3)
+    const holder = Bun.spawn(['flock', '--no-fork', join(cache, '.deploy-lock'), 'sh', '-c', 'echo held; exec sleep 30'], { stdout: 'pipe' })
+    await holder.stdout.getReader().read()
+    expect(runLocked(cache, ['true'])).toBe(null)
+    // A deploy that is killed leaves the file, and the lock with it is gone.
+    holder.kill('SIGKILL')
+    await holder.exited
+    expect(existsSync(join(cache, '.deploy-lock'))).toBe(true)
+    expect(runLocked(cache, ['true'])).toBe(0)
+  } finally { rmSync(cache, { recursive: true, force: true }) }
+})
+
+test('reads the images of an older version of the data from the files the bucket holds', () => {
+  const root = mkdtempSync(join(tmpdir(), 'han-input-stored-'))
+  try {
+    const data = join(root, 'data'), bucket = join(root, 'bucket'), key = 'ab'.repeat(32)
+    mkdirSync(join(data, 'q'), { recursive: true })
+    writeFileSync(join(data, 'q', 'a7.gz'), Bun.gzipSync(JSON.stringify({ 東: { _ga: { guangyun: [[key, '', 'gy-song']] } } })))
+    writeFileSync(join(data, 'font.woff2'), 'x')
+    const version = layOutData(data, bucket)
+    const files = JSON.parse(readFileSync(join(bucket, 'v', `${version}.json`), 'utf8'))
+    const copy = (/** @type {string} */ list) => {
+      expect(readFileSync(list, 'utf8')).toBe(`o/${files['q/a7.gz']}\n`)
+      linkOrCopyTree(join(bucket, 'o'), join(root, 'work', 'o'))
+    }
+    expect(storedImageKeys(files, join(root, 'work'), copy)).toEqual([key])
+    // A removal that broke off halfway leaves the list naming files that are gone, and the deploy still goes on.
+    expect(storedImageKeys({ ...files, 'q/b0.gz': 'gone' }, join(root, 'work2'), () => linkOrCopyTree(join(bucket, 'o'), join(root, 'work2', 'o')))).toEqual([key])
+    expect(storedImageKeys({ 'q/b0.gz': 'gone' }, join(root, 'work3'), () => {})).toEqual([])
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('stops a deploy that hung after it dated its image list', () => {
+  const started = Date.parse('2026-12-26T00:00:00Z'), hour = 60 * 60_000
+  const own = '2026-12-26T00:05:00Z'
+  expect(sinceStands(own, started, started + hour)).toBe(true)
+  expect(sinceStands(own, started, started + 5 * hour)).toBe(false)
+  // The time of an unchanged list comes from an earlier deploy and stands.
+  expect(sinceStands('2026-12-01T00:00:00Z', started, started + 5 * hour)).toBe(true)
+})
+
 test('the table of variation sequences is staged whole, or the deploy stops', () => {
   const root = mkdtempSync(join(tmpdir(), 'han-input-vs-'))
   const cache = join(root, 'cache'), data = join(root, 'data'), src = join(cache, 'variation-sequences')
   const descriptions = join(root, 'variant-descriptions.tsv.gz')
-  const drawings = join(root, 'variation-drawings.json.gz'), inputs = [descriptions, drawings]
   writeFileSync(descriptions, 'new')
-  writeFileSync(drawings, 'drawn')
   try {
-    expect(copyVariationSequences(cache, data, inputs)).toContain('missing from cache')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('missing from cache')
     mkdirSync(join(src, 'f'), { recursive: true })
     writeFileSync(join(src, 'index.json.gz'), 'index')
-    expect(copyVariationSequences(cache, data, inputs)).toContain('has no blocks')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('has no blocks')
     writeFileSync(join(src, 'f', '8f.json.gz'), 'block')
-    // No stamp, or the stamp of older inputs: the table is out of date.
-    expect(copyVariationSequences(cache, data, inputs)).toContain('other descriptions or drawings')
-    writeFileSync(join(src, 'inputs.sha256'), new Bun.CryptoHasher('sha256').update('olddrawn').digest('hex') + '\n')
-    expect(copyVariationSequences(cache, data, inputs)).toContain('other descriptions or drawings')
+    // No stamp, or the stamp of older descriptions: the table is out of date.
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('old').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toContain('another version of ids-input')
     expect(existsSync(join(data, 'vs'))).toBe(false)
-    writeFileSync(join(src, 'inputs.sha256'), new Bun.CryptoHasher('sha256').update('newdrawn').digest('hex') + '\n')
-    expect(copyVariationSequences(cache, data, inputs)).toBe(null)
+    writeFileSync(join(src, 'descriptions.sha256'), new Bun.CryptoHasher('sha256').update('new').digest('hex') + '\n')
+    expect(copyVariationSequences(cache, data, descriptions)).toBe(null)
     expect(readFileSync(join(data, 'vs', 'index.json.gz'), 'utf8')).toBe('index')
     expect(readFileSync(join(data, 'vs', 'f', '8f.json.gz'), 'utf8')).toBe('block')
   } finally {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { d1 } from './d1.js'
-import { callback, nextPage, parseFlow, personOf, session, signIn, signOut, verifyIdToken } from '../worker/auth.js'
+import { callback, clearMetadataCache, metadata, nextPage, parseFlow, personOf, session, signIn, signOut, verifyIdToken } from '../worker/auth.js'
 
 const ORIGIN = 'https://han.mkpo.li'
 const ISSUER = 'https://glyphatlas.org/api/auth'
@@ -117,5 +117,27 @@ describe('sign-in', () => {
     }), bindings)
     expect(out.status).toBe(204)
     expect(await personOf(signedIn, bindings)).toBeNull()
+  })
+
+  test('caches OIDC discovery metadata until TTL expires', async () => {
+    clearMetadataCache()
+    let calls = 0
+    const fetcher = /** @type {typeof fetch} */ (async () => {
+      calls++
+      return Response.json({
+        issuer: ISSUER,
+        authorization_endpoint: `${ISSUER}/oauth2/authorize`,
+        token_endpoint: `${ISSUER}/oauth2/token`,
+        jwks_uri: `${ISSUER}/jwks`,
+      })
+    })
+    const t0 = 1_700_000_000_000
+    const first = await metadata(ISSUER, fetcher, { now: t0, useCache: true })
+    const second = await metadata(ISSUER, fetcher, { now: t0 + 5 * 60_000, useCache: true })
+    expect(second).toEqual(first)
+    expect(calls).toBe(1)
+    await metadata(ISSUER, fetcher, { now: t0 + 11 * 60_000, useCache: true })
+    expect(calls).toBe(2)
+    clearMetadataCache()
   })
 })

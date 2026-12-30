@@ -38,8 +38,6 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTCollection, TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-#: Drawings of han-compose looked at one by one beside the GlyphWiki picture; docs/materials.md says how.
-DRAWINGS = ROOT / "data/variation-drawings.json.gz"
 DESCRIPTIONS = ROOT / "node_modules/ids-input/data/variant-descriptions.tsv.gz"
 IVD_EDITION = "2026-08-03"
 UCD = "18.0.0"
@@ -179,12 +177,6 @@ def drawn_by_kage(names: list[str], dump: dict[str, str]) -> dict[str, str]:
     return paths
 
 
-def drawing_of(drawings: dict[str, dict[str, str]], char: str, picture: str | None) -> str | None:
-    """The drawing approved for a character's form, found by the picture it was compared with: one that changed has none."""
-    held = drawings.get(char)
-    return held.get(hashlib.sha256(picture.encode()).hexdigest()[:12]) if held and picture else None
-
-
 def groups(members: dict[tuple[int, int], object], apart) -> list[list[tuple[int, int]]]:
     """The sequences of one character that share a value, unless `apart` finds two of them drawn differently."""
     held = collections.defaultdict(list)
@@ -210,7 +202,6 @@ def main() -> None:
                 text, description, how, _ = line.rstrip("\n").split("\t")
                 descriptions[ord(text[0]), ord(text[1])] = (description, how)
     dump = glyphwiki(args.glyphwiki)
-    drawings = json.loads(gzip.decompress(DRAWINGS.read_bytes()))["drawings"]
 
     collection = TTCollection(pinned(args.noto, NOTO_SHA256), lazy=True).fonts
     noto = {"noto-jp": Face(collection[0]), "noto-kr": Face(collection[1])}
@@ -305,9 +296,6 @@ def main() -> None:
             row["glyph"] = wiki[key]
             if key in from_dump:
                 row["dump"] = 1
-            if drawing := drawing_of(drawings, chr(base), pictures[key]):
-                row["drawn"] = keep(block, drawing)
-                counted["drawn"] += 1
             counted["glyphwiki"] += 1
         else:
             counted["without"] += 1
@@ -353,7 +341,7 @@ def main() -> None:
         write(out / "f" / f"{block:x}.json.gz", value)
     counts = {"sequences": len(rows), "characters": len(index), "registrations": sum(map(len, rows.values())),
               "forms": sum(1 for held in index.values() for *_, repeated in held if not repeated),
-              **{name: counted[name] for name in ("glyphwiki", "drawn", "font", "without")},
+              **{name: counted[name] for name in ("glyphwiki", "font", "without")},
               "shared": sum(1 for entries in rows.values() if len(entries) > 1),
               "same": {ground: [len({key for group in held for key in group}), len(held)] for ground, held in same.items()},
               "plain": sum(1 for key in rows if plain(key))}
@@ -362,8 +350,8 @@ def main() -> None:
         # Character, how many sequences, how many forms, and the collections as bits.
         "chars": [[chr(base), len(held), sum(1 for *_, repeated in held if not repeated), sum({1 << bit for _, mask, _ in held for bit in range(16) if mask >> bit & 1})]
                   for base, held in index.items()]})
-    # scripts/deploy.mjs compares it with the installed ids-input and the drawings, and stops at a table built from others.
-    (out / "inputs.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes() + DRAWINGS.read_bytes()).hexdigest() + "\n")
+    # scripts/deploy.mjs compares it with the installed ids-input and stops at a table built from other descriptions.
+    (out / "descriptions.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes()).hexdigest() + "\n")
     print(json.dumps(counts, indent=2))
     print(json.dumps(fonts))
     size = sum(path.stat().st_size for path in out.rglob("*.gz"))

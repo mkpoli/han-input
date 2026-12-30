@@ -13,6 +13,12 @@ const WITHOUT_DOT = {
   '㇯𢆰丶': { from: '𤣥', dot: 0 },
 }
 
+// The composer drops the top-left stroke instead of the final lower-right 乀 on 乘.
+/** @type {Record<string, { from: string, stroke: number }>} */
+const WITHOUT_STROKE = {
+  '㇯乘乀': { from: '乘', stroke: 7 },
+}
+
 // The composer has no part for 民 without its last two strokes. GlyphWiki glyphs are free to reuse.
 /** @type {Record<string, string>} */
 const GLYPHWIKI = { '㇯愍𫠠': 'u22693-g' }
@@ -53,6 +59,15 @@ for (const ids of wanted) {
 }
 // A cut leaves broken strokes, so an unencoded form that needs one keeps its IDS alone.
 for (const ids of new Set(entries.map(unencodedIds).filter(Boolean))) {
+  const drop = WITHOUT_STROKE[ids]
+  if (drop) {
+    const drawing = await composeGlyph(drop.from, { timeoutMs: 120_000 })
+    if (!drawing?.d) throw new Error(`Expected a drawing for ${ids}`)
+    const outlines = drawing.d.split(/(?=M)/)
+    outlines.splice(drop.stroke, 1)
+    paths[ids] = outlines.join('').trim()
+    continue
+  }
   const drawing = await composeGlyph(ids, { timeoutMs: 120_000 })
   if (!drawing?.d) throw new Error(`Expected a drawing for ${ids}`)
   if (drawing.cut) console.log(`left undrawn: ${ids}`)

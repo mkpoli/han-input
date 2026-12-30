@@ -2,11 +2,12 @@
   // The signs that each tuning (管位) of 南管 uses, one row per pitch.
   import RccGlyph from './RccGlyph.svelte'
   import { t } from '../lib/i18n.svelte.js'
-  import { open, route } from '../lib/route.svelte.js'
+  import { route } from '../lib/route.svelte.js'
+  import { ui } from '../lib/ui.svelte.js'
   import { tuningTable } from '../../src/music-tunings.js'
 
-  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], sources: ReadonlyMap<string, import('../../src/music.js').MusicSource>, drawings: Record<string, string> | null }} */
-  let { entries, sources, drawings } = $props()
+  /** @type {{ entries: readonly import('../../src/music.js').MusicEntry[], sources: ReadonlyMap<string, import('../../src/music.js').MusicSource>, drawings: Record<string, string> | null, onSelect: (entry: import('../../src/music.js').MusicEntry) => void }} */
+  let { entries, sources, drawings, onSelect } = $props()
 
   const table = $derived(tuningTable(entries))
   const source = $derived(sources.get(table.sourceId))
@@ -37,26 +38,16 @@
             {#each table.tunings as tuning (tuning.name)}
               {@const entry = tuning.signs[index]}
               <td>
-                {#if entry?.char}
+                {#if entry?.char || entry?.ids}
                   <button
                     type="button"
                     class="sign"
-                    class:selected={route.c === entry.char}
+                    class:selected={entry.char ? route.c === entry.char : !route.c && ui.music?.entry.id === entry.id}
                     lang="zh-Hant"
                     title={entry.reading}
-                    aria-label={`${entry.char} ${entry.reading} ${pitch}`}
-                    onclick={() => { if (entry.char) open(entry.char) }}
-                  >{entry.char}</button>
-                {:else if entry?.ids}
-                  <a
-                    class="sign"
-                    href={`https://ids.mkpo.li/${encodeURIComponent(entry.ids)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    lang="zh-Hant"
-                    title={entry.reading}
-                    aria-label={`${entry.reading} ${pitch}`}
-                  ><span class="drawn"><RccGlyph ids={entry.ids} path={drawings && (drawings[entry.ids] ?? '')} size="sm" /></span></a>
+                    aria-label={entry.char ? `${entry.char} ${entry.reading} ${pitch}` : `${entry.ids} ${entry.reading} ${pitch}`}
+                    onclick={() => onSelect(entry)}
+                  >{#if entry.char}{entry.char}{:else}<span class="drawn"><RccGlyph ids={entry.ids} path={drawings && (drawings[entry.ids ?? ''] ?? '')} size="sm" /></span>{/if}</button>
                 {/if}
               </td>
             {/each}

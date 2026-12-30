@@ -1,6 +1,6 @@
-# Han Input
+# 漢字苑 (Han Input)
 
-A site for finding a Chinese character through whatever you know about it: a code in any input method,
+**漢字苑** (Simplified: 汉字苑; short: 字苑; colloquial: 字苑網; English: Han Input) is a site for finding a Chinese character through whatever you know about it: a code in any input method,
 a reading in any variety, a part, a stroke count, a meaning. Several clues combine until one character
 remains. The card of a character shows it under every method and how it is written, and links on to 字統網
 and the other sites that say more.
@@ -102,7 +102,11 @@ bun run deploy --dry-run    # build any checkout and check the upload without ma
 
 `bun run deploy` uploads only a checkout that is `origin/main` with nothing uncommitted. It runs the
 checks, empties `app/public/data/` and builds the data and the readings into it, builds the site and
-uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. The data comes from files that are not in the repository,
+uploads it with wrangler, then waits until the site's `/data/build.json` names the commit. That mark also
+names the list of every Glyph Atlas image this release and the older data still served show
+(`/data/atlas-images-<hash>-<time>.txt.gz`), which Glyph Atlas reads before it removes an image;
+`scripts/atlas-images.mjs` builds it at every deploy. Scans that Glyph Atlas has withdrawn are
+taken off the dictionary pages in the same step (`scripts/withdrawn-images.mjs`). The data comes from files that are not in the repository,
 so it runs where the cache is; `HAN_INPUT_CACHE=<dir>` names a cache outside the checkout, which lets a
 fresh worktree of `main` build. The cache keeps the three data builds used most recently.
 

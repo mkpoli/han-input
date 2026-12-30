@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf } from '../src/units.js'
+import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf, unitStep } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -58,7 +58,7 @@ describe('unit signs', () => {
   test('the side-by-side view has one row for joined lists and names those with the quantity', () => {
     const named = (/** @type {keyof typeof COMPARED} */ quantity) => comparedRows(data, quantity).map(({ lists: own }) => own.map(({ part }) => part.id)).filter(ids => /^(jp|cn-1928-[4i])/.test(ids[0]))
     expect(named('length')).toEqual([['jp-1891', 'jp-1899', 'jp-1924'], ['cn-1928-4', 'cn-1928-ii']])
-    expect(named('area')).toEqual([['jp-1899'], ['cn-1928-4']])
+    expect(named('area')).toEqual([['jp-1899'], ['jp-1933-iwaya'], ['cn-1928-4']])
   })
   test('a section names every proposer of its cards', () => {
     const section = sectionsOf({ ...data, joins: [['cn-1932-other', 'cn-1950']] }).find(({ id }) => id === 'education')
@@ -90,7 +90,7 @@ describe('unit signs', () => {
 
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
-    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama']])
+    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama'], ['iwaya']])
     const [{ rows }] = japan[0].cards
     expect(rows.every(({ cells }) => cells.every(({ forms }) => forms.length === 1))).toBe(true)
     expect(rows.map(({ cells }) => cells.map(({ unit }) => unit))).toEqual([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm', 'µm'], ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'], ['t', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['ha', 'a', 'ca']])
@@ -156,6 +156,115 @@ describe('unit signs', () => {
     expect(cells).toHaveLength(20)
     expect(cells.every(({ char, name }) => char && name)).toBe(true)
     expect(cells.find(({ unit }) => unit === 'kilowatt')?.char).toBe('瓩')
+  })
+  test('includes Lobscheid sesqui- (R+204A) and the radian character 弳', () => {
+    const lobscheid = lists.find(({ id }) => id === 'cn-1866-lobscheid')?.rows.flatMap(row => row.cells) ?? []
+    expect(lobscheid.find(({ unit }) => unit === '1.5')?.ids).toBe('⿱⿰五分三')
+    const moea = lists.find(({ id }) => id === 'cn-2023-moea')?.rows.flatMap(row => row.cells) ?? []
+    expect(moea.find(({ unit }) => unit === 'rad')?.char).toBe('弳')
+  })
+  test('includes the 1933 Iwaya gazetteer area units with kiloare ⿰亞千 (WS2024 00090)', () => {
+    const cells = Object.fromEntries((lists.find(({ id }) => id === 'jp-1933-iwaya')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(cells).toEqual({ ka: '⿰亞千', ha: '𫡷', a: '亞' })
+    expect(exponentOf('ka', 'area')).toBe(3)
+  })
+  test('includes the 1937 Lu Guanyi Table A decimal prefix signs and Chinese-style prototypes', () => {
+    const newSigns = Object.fromEntries((lists.find(({ id }) => id === 'cn-1937-lu')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(newSigns).toEqual({
+      '10⁶': '⿷匚六',
+      '10⁴': '⿷匚四',
+      '10³': '⿷匚三',
+      '10²': '⿷匚二',
+      '10': '𰀄',
+      '10⁰': '⿱一乚',
+      '10⁻¹': '⿸厂一',
+      '10⁻²': '⿸厂二',
+      '10⁻³': '⿸厂三',
+      '10⁻⁶': '⿸厂六',
+    })
+    const prototypes = Object.fromEntries((lists.find(({ id }) => id === 'cn-1937-lu-zhong')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(prototypes).toEqual({
+      '10⁶': '⿺十六',
+      '10⁴': '⿺十四',
+      '10³': '⿺十三',
+      '10²': '⿺十二',
+      '10': '⿺十一',
+      '10⁻¹': '⿸十一',
+      '10⁻²': '⿸十二',
+      '10⁻³': '⿸十三',
+      '10⁻⁶': '⿸十六',
+    })
+    expect(['10⁶', '10⁰'].map(unit => exponentOf(unit, 'fraction'))).toEqual([6, 0])
+  })
+  test('includes the 1934 bureau multipliers (10³³–10) and 1935 errata fractions (10⁻¹–10⁻³⁶)', () => {
+    const cells = Object.fromEntries((lists.find(({ id }) => id === 'cn-1934-fraction')?.rows.flatMap(row => row.cells) ?? []).map(cell => [cell.unit, signOf(cell)]))
+    expect(Object.keys(cells)).toHaveLength(51)
+    expect([cells['10³³'], cells['10³⁰'], cells['10²⁷'], cells['10²⁴'], cells['10²¹'], cells['10¹⁸'], cells['10¹⁵'], cells['10¹²'], cells['10⁹'], cells['10⁶'], cells['10⁴']]).toEqual([
+      '𰂟', '儎', '佂', '僴', '傋', '儴', '⿰亻𠂔', '侅', '倞', '佻', '𮯵',
+    ])
+    expect([cells['10⁻¹³'], cells['10⁻¹⁵'], cells['10⁻¹⁷'], cells['10⁻²⁴'], cells['10⁻³⁰'], cells['10⁻³⁴'], cells['10⁻³⁶']]).toEqual([
+      '⿰⿱十亥分', '⿰𠂔分', '⿰⿱百𠂔分', '⿰間分', '⿰⿱土車分', '⿰⿱十亟分', '⿰⿱千亟分',
+    ])
+    expect(['10³³', '10⁻³⁶'].map(unit => exponentOf(unit, 'fraction'))).toEqual([33, -36])
+  })
+  test('the side-by-side view includes multiples and fractions across powers of ten', () => {
+    const rows = comparedRows(data, 'fraction')
+    expect(rows.map(({ id }) => id)).toEqual(['cn-1909', 'cn-5th', 'cn-1934-fraction', 'cn-1935-zheng', 'cn-1937-lu', 'cn-1950'])
+    const at = (/** @type {string} */ id, /** @type {string} */ unit) => {
+      const col = COMPARED.fraction.indexOf(/** @type {any} */ (unit))
+      const cell = rows.find(row => row.id === id)?.columns[col]
+      return cell ? signOf(cell.forms[0].cell) : undefined
+    }
+    expect([
+      at('cn-1934-fraction', '10³³'),
+      at('cn-1934-fraction', '10¹⁵'),
+      at('cn-1934-fraction', '10⁶'),
+      at('cn-1934-fraction', '10⁴'),
+      at('cn-1937-lu', '10⁶'),
+      at('cn-1950', '10⁵'),
+      at('cn-1909', '10⁴'),
+      at('cn-1937-lu', '10⁰'),
+      at('cn-5th', '10⁻¹'),
+      at('cn-1937-lu', '10⁻⁶'),
+      at('cn-1935-zheng', '10⁻¹⁰'),
+      at('cn-1934-fraction', '10⁻²⁴'),
+      at('cn-1934-fraction', '10⁻³⁶'),
+    ]).toEqual(['𰂟', '⿰亻𠂔', '佻', '𮯵', '⿷匚六', '丰', '⿱乂萬', '⿱一乚', '⿰十分', '⿸厂六', '⿺毛少', '⿰間分', '⿰⿱千亟分'])
+    const exponents = COMPARED.fraction.map(unit => exponentOf(unit, 'fraction'))
+    expect(exponents.every((value, index) => typeof value === 'number' && (index === 0 || value < /** @type {number} */ (exponents[index - 1])))).toBe(true)
+  })
+  test('imperial unit pairs expose exact multipliers in ascending or descending order', () => {
+    expect([
+      unitStep('inch', 'foot', 'length')?.label,
+      unitStep('foot', 'yard', 'length')?.label,
+      unitStep('yard', 'chain', 'length')?.label,
+      unitStep('chain', 'mile', 'length')?.label,
+      unitStep('mile', 'nautical mile', 'length'),
+    ]).toEqual(['×12', '×3', '×22', '×80', undefined])
+    expect([
+      unitStep('mile', 'foot', 'length')?.label,
+      unitStep('foot', 'inch', 'length')?.label,
+      unitStep('mile', 'fathom', 'length')?.label,
+      unitStep('fathom', 'foot', 'length')?.label,
+    ]).toEqual(['×5280', '×12', '×880', '×6'])
+    expect(unitStep('mile', 'foot', 'length')?.equation).toBe('1 mile = 5280 feet')
+    expect([
+      unitStep('gill', 'pint', 'capacity')?.label,
+      unitStep('pint', 'quart', 'capacity')?.label,
+      unitStep('quart', 'gallon', 'capacity')?.label,
+      unitStep('gallon', 'peck', 'capacity')?.label,
+      unitStep('peck', 'bushel', 'capacity')?.label,
+      unitStep('bushel', 'gallon', 'capacity')?.label,
+      unitStep('l', 'bushel', 'capacity'),
+    ]).toEqual(['×4', '×2', '×4', 'UK ×2', '×4', 'UK ×8', undefined])
+    expect([
+      unitStep('ounce', 'pound', 'mass')?.label,
+      unitStep('pound', 'hundredweight', 'mass')?.label,
+      unitStep('hundredweight', 'ton', 'mass')?.label,
+      unitStep('hundredweight', 'stone', 'mass')?.label,
+      unitStep('stone', 'ounce', 'mass')?.label,
+      unitStep('pennyweight', 'scruple', 'mass'),
+    ]).toEqual(['avdp ×16', 'UK ×112 · US ×100', '×20', 'UK ×8', 'avdp ×224', undefined])
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })

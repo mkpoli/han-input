@@ -9,7 +9,7 @@
   import { tick, untrack } from 'svelte'
   import { route, setQuery, setCharset, setLevel, setPage, pageHref, link, go } from '../lib/route.svelte.js'
   import { loadCharsets, loadCharset, loadCharsetCodes, levelMembers, loadRecords, filterAnswer, compareCodes, isPrivateUse } from '../lib/charsets.js'
-  import { answer, groupHits, holdingRun, intersect, partLevels, partRun, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
+  import { answer, answerChars, answerProgressive, groupHits, holdingRun, initialAnswer, intersect, partLevels, partRun, readQuery, recombineClue, tallyReadings } from '../lib/search.js'
   import { loadMethods, loadRoleRows, nestedPart } from '../lib/data.js'
   import { loadGlyphs } from '../lib/fonts.js'
   import { isHan } from '../../src/fold.js'
@@ -33,6 +33,7 @@
   import { followRules, hierarchyRules } from '../lib/merge-rules.svelte.js'
   import ComponentSeries from '../ui/ComponentSeries.svelte'
   import RccTiles from '../ui/RccTiles.svelte'
+  import SearchSkeleton from '../ui/SearchSkeleton.svelte'
   import { findRecords } from '../lib/records.js'
 
   const EXAMPLES = ['ユタヘヘミ', 'jnd', 'luong', '端一東平', '30407', 'tsɿ', '氵 12畫', '口匕', 'river ジ', 'chữ', 'a-1', 'a672', 'U+5B57', '氵+青', '日*月', '⿱⿰木木⬚']
@@ -97,6 +98,9 @@
   const allCharsets = $derived(withRccCharset(charsets, rccDataset))
   const chosen = $derived(allCharsets.find(set => set.id === route.set))
   let busy = $state(false)
+  let loadingMore = $state(false)
+  let liveStatus = $state('')
+  let lastStatusMessage = ''
   let failed = $state(false)
   let incomplete = $state('')
   let catalogueFailed = $state(false)
@@ -167,6 +171,17 @@
     return () => { active = false }
   })
 
+  $effect(() => {
+    if (busy || loadingMore) {
+      const message = t('charset.loading')
+      const next = message === lastStatusMessage ? `${message}\u00A0` : message
+      lastStatusMessage = next
+      liveStatus = next
+    } else {
+      liveStatus = ''
+    }
+  })
+
   $effect(() => roleClues ? followRules() : undefined)
   $effect(() => {
     const components = roleClues
@@ -184,7 +199,18 @@
     records = null
     failed = false
     incomplete = ''
-    busy = true
+    loadingMore = false
+    // Paint synchronous single-clue character results on the very first frame without waiting for network fetches.
+    const immediate = !components && !selected && clues.length === 1 ? initialAnswer(clues[0]) : null
+    if (immediate) {
+      within = null
+      answers = [immediate]
+      common = answerChars(immediate)
+      busy = false
+      loadingMore = true
+    } else {
+      busy = Boolean(components || selected || clues.length)
+    }
     // Readers' links decide which characters a phonetic has, and may load after the first search.
     if (components) void hierarchyRules()
     ;(async () => {
@@ -266,6 +292,40 @@
           }
           return
         }
+        if (clues.length === 1) {
+          let streaming = true
+          const applySingle = (/** @type {import('../lib/search.js').Answer} */ item) => {
+            if (!active || !streaming) return
+            const filtered = membership ? filterAnswer(item, membership, selected) : item
+            const nextChars = answerChars(filtered)
+            const hasAnything = nextChars.length > 0 || filtered.hits.length > 0 || filtered.pua.length > 0
+              || filtered.described.length > 0 || filtered.contains.length > 0 || filtered.variants.length > 0
+              || filtered.parts.length > 0 || filtered.meaning.length > 0 || filtered.readings.length > 0
+            within = membership
+            answers = [filtered]
+            common = nextChars
+            if (hasAnything) {
+              busy = false
+              loadingMore = true
+            }
+          }
+          let final
+          try {
+            final = await answerProgressive(clues[0], applySingle)
+          } finally {
+            streaming = false
+          }
+          if (!active) return
+          const filtered = membership ? filterAnswer(final, membership, selected) : final
+          within = membership
+          answers = [filtered]
+          common = answerChars(filtered)
+          busy = false
+          loadingMore = false
+          // Records arrive after the characters, so the first query does not wait for the record index.
+          findRecords(clues, selected ?? '').then(hits => { if (active) recordHits = hits }).catch(() => {})
+          return
+        }
         const found = await Promise.all(clues.map(answer))
         if (!active) return
         const filtered = membership ? found.map(item => filterAnswer(item, membership, selected)) : found
@@ -282,7 +342,10 @@
       } catch {
         if (active) failed = true
       } finally {
-        if (active) busy = false
+        if (active) {
+          busy = false
+          loadingMore = false
+        }
       }
     })()
     return () => { active = false }
@@ -436,7 +499,7 @@
     }
   }
   const hasLocalHits = $derived(common.length > 0 || groups.length > 0 || !!single?.pua.length || !!single?.described.length || !!single?.contains.length || heldChars.length > 0 || recordHits.length > 0)
-  const empty = $derived(!busy && !rccBusy && !holding && answers.length > 0 && !hasLocalHits && !rccCode && !rccHits.length)
+  const empty = $derived(!busy && !loadingMore && !rccBusy && !holding && answers.length > 0 && !hasLocalHits && !rccCode && !rccHits.length)
   const rccFallbackQuery = $derived.by(() => {
     if (!empty || route.set || !single) return ''
     if (rccQueryIds.length) return rccQueryIds[0]
@@ -568,13 +631,15 @@
     </div>
   {/if}
 
+  <p class="sr-only" role="status">{liveStatus}</p>
+
   {#if failed}
     <div class="ui-section" role="alert">
       <p class="ui-hint">{t('charset.error')}</p>
       <button class="ui-button" data-size="sm" type="button" onclick={() => retry++}>{t('charset.retry')}</button>
     </div>
   {:else if busy}
-    <p class="ui-hint" role="status">{t('charset.loading')}</p>
+    <SearchSkeleton sections={2} tiles={10} />
   {:else if roleClues}
     {#if incomplete}
       <div role="status" class="ui-hint">
@@ -767,10 +832,14 @@
       </section>
     {/if}
     <MethodGroups groups={prefixGroups} {methods} {query} heading={t('find.codePrefix')} />
+    {#if loadingMore}
+      <SearchSkeleton sections={1} tiles={6} compact />
+    {/if}
   {/if}
 </div>
 
 <style>
+  .sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
   .search-field{position:relative}
   .search-icon{position:absolute;inset-inline-start:var(--ui-space-xl);inset-block-start:50%;transform:translateY(-50%);color:var(--ui-color-ink-muted);pointer-events:none}
   .box{block-size:var(--ui-control-h-xl);padding-inline-start:44px;font-size:22px;background:var(--ui-color-surface);border-radius:var(--ui-radius-xl)}

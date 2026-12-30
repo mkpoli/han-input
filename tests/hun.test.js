@@ -356,7 +356,28 @@ test('every reading from a printed study names its page and can be edited like a
   }
   const chars = rows => new Set(rows.map(row => row.char)).size
   expect(chars(cited.filter(row => row.id.startsWith('cited-zihui-')))).toBe(124)
-  expect(chars(cited.filter(row => !row.id.startsWith('cited-zihui-')))).toBe(407)
+  expect(chars(cited.filter(row => !row.id.startsWith('cited-zihui-')))).toBe(451)
+})
+
+test('includes verified 訓用字 from 《臺日大辭典》 with original volume and page citations', () => {
+  const taijit = cited.filter(row => row.id.startsWith('cited-taijit-'))
+  expect(taijit).toHaveLength(101)
+  expect(new Set(taijit.map(row => row.char)).size).toBe(95)
+  for (const row of taijit) {
+    expect(row.dialect).toBe('臺灣台語')
+    expect(row.source).toMatch(/《臺日大辭典》.*[上下]卷\d+頁$/)
+    expect(row.url).toMatch(/^https:\/\/chhoe\.taigi\.info\/TaijitToaSutian\/\d+$/)
+  }
+  expect(taijit.find(row => row.id === 'cited-taijit-56735')).toBeUndefined()
+  expect(taijit.find(row => row.id === 'cited-taijit-56734')).toMatchObject({ char: '事', reading: 'tāi' })
+  for (const id of ['cited-taijit-41046', 'cited-taijit-41194', 'cited-taijit-42852', 'cited-taijit-45579']) {
+    expect(taijit.find(row => row.id === id)?.original).toBeUndefined()
+  }
+  expect(taijit.find(row => row.id === 'cited-taijit-26420')?.gloss).toContain('應該')
+  expect(taijit.find(row => row.char === '高' && row.reading === 'koâiⁿ')).toMatchObject({ original: '懸' })
+  expect(taijit.find(row => row.char === '嘴' && row.reading === 'chhùi')).toMatchObject({ original: '喙' })
+  expect(taijit.find(row => row.char === '匿' && row.reading === 'bih')).toMatchObject({ original: '覕' })
+  expect(taijit.find(row => row.char === '在' && row.reading === 'tī')).toMatchObject({ original: '佇' })
 })
 
 test('readings of a manuscript in 方塊白文 keep the printed character and its page', () => {
@@ -387,4 +408,25 @@ test('one character finds the characters of an entry and leaves titles of source
   expect(hits.some(entry => entry.char === '緩')).toBe(false)
   expect(searchHun(rows, '儂', '').map(entry => entry.char)).toEqual(['人'])
   expect(searchHun(rows, '林倫倫', '')).toHaveLength(20)
+})
+
+test('includes verified historical Korean and regional Korean dialect kun-readings', () => {
+  const kr = readings.filter(row => row.id.startsWith('kr-'))
+  expect(kr.length).toBeGreaterThanOrEqual(45)
+  for (const row of kr) expect(validDraft(row)).toBe(true)
+  const dong = searchHun(readings, '洞', '').find(entry => entry.char === '洞')
+  expect(dong?.rows.map(row => [row.dialect, row.reading])).toEqual([
+    ['朝鮮中世語', '골'],
+    ['朝鮮語（忠清・內陸方言）', '실／골'],
+    ['朝鮮語（中部方言）', '마을／말'],
+    ['朝鮮語（中部方言）', '골／굴'],
+    ['朝鮮語（江原方言）', '말'],
+    ['朝鮮語（南部方言）', '마실'],
+    ['朝鮮語（北部方言）', '골'],
+    ['朝鮮語（北部方言）', '말・몰・모울'],
+    ['朝鮮語（濟州方言）', '모실・마슬'],
+  ])
+  expect(searchHun(readings, '谷', '朝鮮語（忠清・內陸方言）')[0]?.rows[0]?.reading).toBe('실')
+  expect(searchHun(readings, '오름', '朝鮮語（濟州方言）')[0]?.char).toBe('岳')
+  expect(searchHun(readings, '高伊', '高麗語（借字・方言）')[0]?.char).toBe('貓')
 })

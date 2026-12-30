@@ -25,6 +25,13 @@ export const COMPARED = /** @type {const} */ ({
   capacity: ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'],
   mass: ['t', '100 kg', '10 kg', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'],
   area: ['ha', 'a', 'ca'],
+  fraction: [
+    '10³³', '10³⁰', '10²⁷', '10²⁴', '10²¹', '10¹⁸', '10¹⁵', '10¹²', '10⁹',
+    '10⁶', '10⁵', '10⁴', '10³', '10²', '10', '10⁰',
+    '10⁻¹', '10⁻²', '10⁻³', '10⁻⁴', '10⁻⁵', '10⁻⁶', '10⁻⁷', '10⁻⁸', '10⁻⁹', '10⁻¹⁰', '10⁻¹¹', '10⁻¹²',
+    '10⁻¹³', '10⁻¹⁴', '10⁻¹⁵', '10⁻¹⁶', '10⁻¹⁷', '10⁻¹⁸', '10⁻¹⁹', '10⁻²⁰', '10⁻²¹', '10⁻²²', '10⁻²³', '10⁻²⁴',
+    '10⁻²⁵', '10⁻²⁶', '10⁻²⁷', '10⁻²⁸', '10⁻²⁹', '10⁻³⁰', '10⁻³¹', '10⁻³²', '10⁻³³', '10⁻³⁴', '10⁻³⁵', '10⁻³⁶',
+  ],
 })
 
 const BASES = /** @type {Partial<Record<Quantity, string>>} */ ({ length: 'm', capacity: 'l', mass: 'g', area: 'a', fraction: '' })
@@ -45,6 +52,49 @@ export function exponentOf(unit, quantity) {
 
 /** A power of ten as a heading. @param {number} exponent */
 export const powerOf = exponent => exponent === 0 ? '1' : exponent === 1 ? '10' : `10${exponent < 0 ? '⁻' : ''}${[...String(Math.abs(exponent))].map(digit => SUPERSCRIPTS[Number(digit)]).join('')}`
+
+/**
+ * Exact multipliers between adjacent imperial / US customary units of the same quantity, ordered smaller → larger.
+ * `label` is shown above the connector line; `equation` gives the direction-independent screen-reader text.
+ * @typedef {{ label: string, equation: string }} UnitStep
+ */
+const IMPERIAL_STEPS = /** @type {Partial<Record<Quantity, Record<string, UnitStep>>>} */ ({
+  length: {
+    'inch>foot': { label: '×12', equation: '1 foot = 12 inches' },
+    'foot>yard': { label: '×3', equation: '1 yard = 3 feet' },
+    'yard>chain': { label: '×22', equation: '1 chain = 22 yards' },
+    'chain>mile': { label: '×80', equation: '1 mile = 80 chains' },
+    'foot>fathom': { label: '×6', equation: '1 fathom = 6 feet' },
+    'fathom>mile': { label: '×880', equation: '1 mile = 880 fathoms' },
+    'foot>mile': { label: '×5280', equation: '1 mile = 5280 feet' },
+  },
+  capacity: {
+    'gill>pint': { label: '×4', equation: '1 pint = 4 gills' },
+    'pint>quart': { label: '×2', equation: '1 quart = 2 pints' },
+    'quart>gallon': { label: '×4', equation: '1 gallon = 4 quarts' },
+    'gallon>peck': { label: 'UK ×2', equation: '1 imperial peck = 2 imperial gallons' },
+    'peck>bushel': { label: '×4', equation: '1 bushel = 4 pecks' },
+    'gallon>bushel': { label: 'UK ×8', equation: '1 imperial bushel = 8 imperial gallons' },
+  },
+  mass: {
+    'ounce>pound': { label: 'avdp ×16', equation: '1 avoirdupois pound = 16 avoirdupois ounces' },
+    'pound>hundredweight': { label: 'UK ×112 · US ×100', equation: '1 hundredweight = 112 pounds (UK) or 100 pounds (US)' },
+    'hundredweight>ton': { label: '×20', equation: '1 ton = 20 hundredweight' },
+    'stone>hundredweight': { label: 'UK ×8', equation: '1 imperial hundredweight = 8 stone' },
+    'ounce>stone': { label: 'avdp ×224', equation: '1 stone = 224 avoirdupois ounces' },
+  },
+})
+
+/**
+ * Multiplier between two adjacent imperial units in either ascending or descending order, or undefined when they
+ * are not directly linked within one system.
+ * @param {string} from @param {string} to @param {Quantity} quantity @returns {UnitStep | undefined}
+ */
+export function unitStep(from, to, quantity) {
+  const table = IMPERIAL_STEPS[quantity]
+  if (!table) return undefined
+  return table[`${from}>${to}`] ?? table[`${to}>${from}`]
+}
 
 /** The marks and small signs that need a word of explanation below a table. @param {{ part: UnitList, cells: (UnitCell | undefined)[] }[]} shown */
 export const notesOf = shown => ({

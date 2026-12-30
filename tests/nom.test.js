@@ -79,4 +79,54 @@ describe('searching', () => {
     expect(words('mây sân').sort()).toEqual(['mây', 'sân'])
     expect(words('')).toHaveLength(data.words.length)
   })
+  test('finds a word by characters attested in the modern dictionaries', () => {
+    expect(words('三')).toContain('ba')
+    expect(words('𡓋')).toContain('đuôi')
+    expect(words('來\u{16FF1}')).toContain('dài')
+    expect(words('無\u{16FF1}')).not.toContain('dài')
+    expect(words('來\u{16FF0}')).not.toContain('dài')
+  })
+  test('finds a word by IDS without splitting the description into single characters', () => {
+    const idsMatches = new Map([
+      ['⿰土𠃓', { described: new Set(['𡑝']), contains: new Set(['𡓋']) }],
+      ['⿰口⬚', { described: new Set(), contains: new Set(['𠸦']) }],
+      ['⿻木从', { described: new Set(['來']), contains: new Set() }],
+    ])
+    expect(findNom(data.words, '⿰土𠃓', idsMatches).map(row => row.word)).toEqual(['sân', 'đuôi'])
+    expect(findNom(data.words, '⿰口⬚', idsMatches).map(row => row.word)).toEqual(['hai', 'khản'])
+    // Wildcards also match unencoded IDS descriptions directly.
+    expect(findNom(data.words, '⿰本⬚').map(row => row.word)).toContain('bốn')
+    // Trailing Nôm reading marks distinguish U+16FF1 from U+16FF0.
+    expect(findNom(data.words, '⿻木从\u{16FF1}', idsMatches).map(row => row.word)).toContain('dài')
+    expect(findNom(data.words, '⿻木从\u{16FF0}', idsMatches).map(row => row.word)).not.toContain('dài')
+    // Without resolved characters, an IDS query matches only direct unencoded IDS forms (not single component characters like 土).
+    expect(findNom(data.words, '⿰土𠃓')).toEqual([])
+  })
+})
+
+describe('modern Nôm dictionaries', () => {
+  test('record exact-headword coverage across all five modern dictionaries', () => {
+    const counts = Object.fromEntries(data.lookups.map(site => [
+      site.id,
+      data.words.filter(row => row.modern?.[site.id]?.entries.length).length,
+    ]))
+    expect(counts).toEqual({ btcn: 46, takeuchi: 47, giup: 47, tdcndg: 47, qatd: 37 })
+  })
+  test('contain no raw private-use code points in char or ids fields', () => {
+    const puaRe = /[\uE000-\uF8FF\u{F0000}-\u{10FFFF}]/u
+    const unresolved = []
+    for (const row of data.words) {
+      for (const [siteId, use] of Object.entries(row.modern ?? {})) {
+        for (const entry of use.entries) {
+          if (entry.char) expect(entry.char, `${row.word}/${siteId}`).not.toMatch(puaRe)
+          if (entry.ids) expect(entry.ids, `${row.word}/${siteId}`).not.toMatch(puaRe)
+          if (!entry.char && !entry.ids) {
+            expect(entry.pua).toMatch(/^U\+F[0-9A-F]{4}$/)
+            unresolved.push(`${row.word}/${siteId}/${entry.pua}`)
+          }
+        }
+      }
+    }
+    expect(unresolved).toEqual(['nằm/tdcndg/U+F1DFA'])
+  })
 })
