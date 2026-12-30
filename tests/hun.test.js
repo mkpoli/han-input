@@ -388,3 +388,24 @@ test('one character finds the characters of an entry and leaves titles of source
   expect(searchHun(rows, '儂', '').map(entry => entry.char)).toEqual(['人'])
   expect(searchHun(rows, '林倫倫', '')).toHaveLength(20)
 })
+
+test('includes verified historical Korean and regional Korean dialect kun-readings', () => {
+  const kr = readings.filter(row => row.id.startsWith('kr-'))
+  expect(kr.length).toBeGreaterThanOrEqual(45)
+  for (const row of kr) expect(validDraft(row)).toBe(true)
+  const dong = searchHun(readings, '洞', '').find(entry => entry.char === '洞')
+  expect(dong?.rows.map(row => [row.dialect, row.reading])).toEqual([
+    ['朝鮮中世語', '골'],
+    ['朝鮮語（忠清・內陸方言）', '실／골'],
+    ['朝鮮語（中部方言）', '마을／말'],
+    ['朝鮮語（中部方言）', '골／굴'],
+    ['朝鮮語（江原方言）', '말'],
+    ['朝鮮語（南部方言）', '마실'],
+    ['朝鮮語（北部方言）', '골'],
+    ['朝鮮語（北部方言）', '말・몰・모울'],
+    ['朝鮮語（濟州方言）', '모실・마슬'],
+  ])
+  expect(searchHun(readings, '谷', '朝鮮語（忠清・內陸方言）')[0]?.rows[0]?.reading).toBe('실')
+  expect(searchHun(readings, '오름', '朝鮮語（濟州方言）')[0]?.char).toBe('岳')
+  expect(searchHun(readings, '高伊', '高麗語（借字・方言）')[0]?.char).toBe('貓')
+})
