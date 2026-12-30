@@ -575,6 +575,19 @@
       "editionEn": "Tōhō Gakuhō (Kyoto) 81",
       "year": "2007",
       "url": "https://hdl.handle.net/2433/71051"
+    },
+    {
+      "id": "guangyun-jusong-naj",
+      "dynasty": "南宋",
+      "dynastyEn": "Southern Song",
+      "author": "陳彭年等",
+      "authorEn": "Chen Pengnian et al.",
+      "work": "鉅宋廣韻",
+      "workEn": "Jusong Guangyun (1169 woodblock print)",
+      "edition": "宋乾道五年（1169）建寧府黃三八郎刻本，日本國立公文書館（內閣文庫）藏完本",
+      "editionEn": "1169 (Qiandao 5) Jianning Huang Sanbalang woodblock print, National Archives of Japan (Naikaku Bunko)",
+      "year": "1169",
+      "url": "https://www.digital.archives.go.jp/file/2324014"
     }
   ],
   "entries": [
@@ -3462,8 +3475,10 @@
       ],
       "omissionZh": "字形據G源GKJ-00102；同碼位SAT-60036作⿷匚干",
       "omissionEn": "Shape after the G-source glyph GKJ-00102; SAT-60036 at the same code point is ⿷匚干",
-      "sourceId": "bian-2015",
-      "citation": "周廣業《經史避名彙考》卷一（《漢字與避諱》pp. 37–38引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「匡」字頭外框缺底橫作「⿸⿾𠃍王」。周廣業《經史避名彙考》卷一（《漢字與避諱》pp. 37–38引）；IRG N3010R #20 引《漢語避諱研究》p. 21 著錄「𭅖」（U+2D156）。",
+      "evidence": "primary",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang.webp"
     },
     {
       "id": "song-kuang-ref",
@@ -3519,7 +3534,7 @@
       "char": "筐",
       "tabooForm": "",
       "ids": "⿱𥫗⿸⿾𠃍王",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋太祖趙匡胤（從「匡」字）",
       "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
@@ -3532,8 +3547,9 @@
         }
       ],
       "avoids": "匡",
-      "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「筐」，作「⿱𥫗⿸⿾𠃍王」。"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「筐」字頭所從「匡」缺底橫作「⿱𥫗⿸⿾𠃍王」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「筐」，作「⿱𥫗⿸⿾𠃍王」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-basket.webp"
     },
     {
       "id": "song-yin",
@@ -3587,8 +3603,10 @@
           "at": "last"
         }
       ],
-      "sourceId": "bian-2015",
-      "citation": "卞仁海《漢字與避諱》（2015）p. 38、p. 95；IRG N3010R #6 著錄「𢘆」（U+22606）。"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十七登，書影第28幅：胡登切小韻「恒」字頭右旁「亘」缺末橫作「⿰忄㇯亘一」。卞仁海《漢字與避諱》（2015）p. 38、p. 95；IRG N3010R #6 著錄「𢘆」（U+22606）。",
+      "evidence": "primary",
+      "witnessImg": "/taboo/guangyun-jusong-naj-heng.webp"
     },
     {
       "id": "song-zhen",
@@ -3833,14 +3851,23 @@
       "id": "song-shu-tree",
       "char": "樹",
       "tabooForm": "",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋英宗趙曙",
       "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
       "kind": "stroke-omission",
       "avoids": "曙",
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因曙字連及署、樹、豎。」"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲十遇，書影第11幅：常句切小韻「樹」字頭右旁「寸」缺點作「⿲木壴㇯寸丶」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因曙字連及署、樹、豎。」",
+      "ids": "⿲木壴㇯寸丶",
+      "change": [
+        {
+          "part": "寸",
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "witnessImg": "/taboo/guangyun-jusong-naj-shu-tree.webp"
     },
     {
       "id": "song-shu-upright",
@@ -3939,7 +3966,7 @@
       "char": "桓",
       "tabooForm": "",
       "ids": "⿰木⿱一日",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋欽宗趙桓",
       "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
@@ -3948,11 +3975,12 @@
         {
           "part": "亘",
           "lost": "一",
-          "at": "lower"
+          "at": "last"
         }
       ],
-      "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「桓」，作「⿰木⿱一日」。卞仁海《漢字與避諱》（2015）p. 38亦錄此形。"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「桓」字頭右旁「亘」缺末橫作「⿰木⿱一日」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「桓」，作「⿰木⿱一日」。卞仁海《漢字與避諱》（2015）p. 38亦錄此形。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-huan.webp"
     },
     {
       "id": "song-huan-wan",
@@ -3973,7 +4001,7 @@
       ],
       "avoids": "桓",
       "sourceId": "irg-n3010r",
-      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「完」，作「㇯完乚」；書影取自《論衡校釋》現代排印本。"
+      "citation": "IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「完」，作「㇯完乚」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「完」字頭亦缺末筆豎彎鉤作「㇯完乚」。"
     },
     {
       "id": "song-wan",
@@ -4011,7 +4039,7 @@
         }
       ],
       "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為後一形。",
+      "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」；又張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為後一形。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「構」字頭亦缺「冓」中豎作「⿰木㇯冓丨」。",
       "witnessImg": "/taboo/zhang-1928-song-gou.webp"
     },
     {
@@ -4039,14 +4067,23 @@
       "id": "song-gou-buy",
       "char": "購",
       "tabooForm": "",
-      "evidence": "secondary",
+      "evidence": "primary",
       "dynasty": "song",
       "ruler": "宋高宗趙構",
       "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
       "kind": "stroke-omission",
       "avoids": "構",
-      "sourceId": "bian-2017",
-      "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」"
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「購」字頭右旁「冓」缺中豎作「⿰貝㇯冓丨」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」",
+      "ids": "⿰貝㇯冓丨",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-buy.webp"
     },
     {
       "id": "song-gou-seize",
@@ -4080,7 +4117,7 @@
       ],
       "avoids": "昚",
       "sourceId": "bian-2017",
-      "citation": "卞仁海《中國避諱學史》（2017）p. 228：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「慎」，作「⿰忄㇯眞丶」；書影取自《論衡校釋》現代排印本。"
+      "citation": "卞仁海《中國避諱學史》（2017）p. 228：南宋孝宗名昚，避異體「慎」作缺筆（錢大昕考《宋太宗實錄》南宋鈔本例）；IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「慎」，作「⿰忄㇯眞丶」；書影取自《論衡校釋》現代排印本。 《鉅宋廣韻》（1169，日本國立公文書館藏）卷四去聲二十一震，書影第22幅：時刃切小韻「慎」字頭亦缺末點作「⿰忄㇯真丶」（乾道五年當朝宋孝宗御諱）。"
     },
     {
       "id": "song-dun",
@@ -25944,6 +25981,225 @@
       "evidence": "secondary",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 81：《史諱舉例》卷二引胡欽華《天南紀事》：「吳三桂帝滇，諱『襄』爲『廂』，諱『三』爲『參』，諱『桂』爲『貴』。遂改桂林爲建林府，桂陽爲南平州，桂東爲義昌縣。」"
+    },
+    {
+      "id": "song-huan-yuan-wall",
+      "char": "垣",
+      "tabooForm": "",
+      "ids": "⿰土㇯亘一",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓（嫌名）",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "亘",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "桓",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十二元，書影第39幅：雨元切小韻「垣」字頭右旁「亘」缺末橫作「⿰土㇯亘一」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-yuan-wall.webp"
+    },
+    {
+      "id": "song-huan-water",
+      "char": "洹",
+      "tabooForm": "",
+      "ids": "⿰氵㇯亘一",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋欽宗趙桓（嫌名）",
+      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "亘",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "桓",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「洹」字頭右旁「亘」缺末橫作「⿰氵㇯亘一」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-huan-water.webp"
+    },
+    {
+      "id": "song-kuang-eye",
+      "char": "眶",
+      "tabooForm": "",
+      "ids": "⿰目⿸⿾𠃍王",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匡",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "匡",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「眶」字頭所從「匡」缺底橫作「⿰目⿸⿾𠃍王」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-eye.webp"
+    },
+    {
+      "id": "song-kuang-frame",
+      "char": "框",
+      "tabooForm": "",
+      "ids": "⿰木⿸⿾𠃍王",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匡",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "匡",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「框」字頭所從「匡」缺底橫作「⿰木⿸⿾𠃍王」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-frame.webp"
+    },
+    {
+      "id": "song-kuang-fear",
+      "char": "恇",
+      "tabooForm": "",
+      "ids": "⿰忄⿸⿾𠃍王",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匡",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "匡",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「恇」字頭所從「匡」缺底橫作「⿰忄⿸⿾𠃍王」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-fear.webp"
+    },
+    {
+      "id": "song-kuang-help",
+      "char": "劻",
+      "tabooForm": "",
+      "ids": "⿰⿸⿾𠃍王力",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋太祖趙匡胤（從「匡」字）",
+      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "匡",
+          "lost": "一",
+          "at": "last"
+        }
+      ],
+      "avoids": "匡",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「劻」字頭所從「匡」缺底橫作「⿰⿸⿾𠃍王力」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-help.webp"
+    },
+    {
+      "id": "song-shu-guard-dot",
+      "char": "戍",
+      "tabooForm": "",
+      "ids": "㇯戍丶",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋英宗趙曙（嫌名）",
+      "rulerEn": "Zhao Shu (Emperor Yingzong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "lost": "丶",
+          "at": "last"
+        }
+      ],
+      "avoids": "曙",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲十遇，書影第11幅：傷遇切小韻「戍」字頭缺中點作「㇯戍丶」（如「戊」狀）。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-shu-guard.webp"
+    },
+    {
+      "id": "song-gou-meet",
+      "char": "遘",
+      "tabooForm": "",
+      "ids": "⿺辶㇯冓丨",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋高宗趙構（嫌名）",
+      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "構",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「遘」字頭所從「冓」缺中豎作「⿺辶㇯冓丨」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-meet.webp"
+    },
+    {
+      "id": "song-gou-marry",
+      "char": "媾",
+      "tabooForm": "",
+      "ids": "⿰女㇯冓丨",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋高宗趙構（嫌名）",
+      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "構",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「媾」字頭所從「冓」缺中豎作「⿰女㇯冓丨」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-marry.webp"
+    },
+    {
+      "id": "song-gou-see",
+      "char": "覯",
+      "tabooForm": "",
+      "ids": "⿰㇯冓丨見",
+      "evidence": "primary",
+      "dynasty": "song",
+      "ruler": "宋高宗趙構（嫌名）",
+      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
+      "kind": "stroke-omission",
+      "change": [
+        {
+          "part": "冓",
+          "lost": "丨",
+          "at": "last"
+        }
+      ],
+      "avoids": "構",
+      "sourceId": "guangyun-jusong-naj",
+      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「覯」字頭所從「冓」缺中豎作「⿰㇯冓丨見」。",
+      "witnessImg": "/taboo/guangyun-jusong-naj-gou-see.webp"
     }
   ]
 }
