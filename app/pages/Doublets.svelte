@@ -328,9 +328,8 @@
   }
 
   .table-wrapper {
-    overflow: auto;
+    overflow: clip;
     max-inline-size: 100%;
-    max-block-size: min(70vh, 760px);
     container: doublets-table / inline-size;
     border: 1px solid var(--ui-color-border);
     border-radius: var(--ui-radius-md);
@@ -360,7 +359,6 @@
     text-align: left;
     font-size: var(--ui-text-xs);
     font-weight: 600;
-    white-space: nowrap;
   }
   thead th[data-stratum='go'] { color: var(--st-go-fg); border-bottom-color: var(--st-go-bd); }
   thead th[data-stratum='kan'] { color: var(--st-kan-fg); border-bottom-color: var(--st-kan-bd); }
@@ -415,7 +413,7 @@
   }
 
   .reading-cell {
-    min-width: 145px;
+    min-width: 120px;
   }
   .reading-list {
     display: grid;
@@ -562,7 +560,6 @@
       margin-inline-start: 0;
     }
     .table-wrapper {
-      max-block-size: none;
       overflow: visible;
       border: 0;
       border-radius: 0;
