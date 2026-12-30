@@ -728,7 +728,7 @@
    "local": {
     "print": 0,
     "hand": 1,
-    "form": "油"
+    "form": "𢂎"
    },
    "gloss": {
     "print": 2,
@@ -748,7 +748,8 @@
    "gloss": {
     "print": 6,
     "hand": 7,
-    "form": "連"
+    "form": "連",
+    "handForm": "蓮"
    }
   },
   {
@@ -823,7 +824,7 @@
    "gloss": {
     "print": 26,
     "hand": 27,
-    "form": "𠯆"
+    "form": "𲕌"
    }
   },
   {
@@ -943,7 +944,7 @@
    "gloss": {
     "print": 58,
     "hand": 59,
-    "form": "沼"
+    "form": "𣳮"
    }
   },
   {
@@ -968,8 +969,7 @@
    "local": {
     "print": 64,
     "hand": 65,
-    "form": "𣘃",
-    "unsure": true
+    "form": "𧯶"
    },
    "gloss": {
     "print": 66,
@@ -989,7 +989,7 @@
    "gloss": {
     "print": 70,
     "hand": 71,
-    "form": "安"
+    "form": "咹"
    }
   },
   {
@@ -1019,7 +1019,7 @@
    "gloss": {
     "print": 78,
     "hand": 79,
-    "form": "𤲃"
+    "form": "𪽞"
    }
   },
   {
@@ -1044,8 +1044,7 @@
    "local": {
     "print": 84,
     "hand": 85,
-    "form": "𦭌",
-    "unsure": true
+    "form": "𦓿"
    },
    "gloss": {
     "print": 86,
@@ -1065,7 +1064,7 @@
    "gloss": {
     "print": 90,
     "hand": 91,
-    "form": "汧"
+    "form": "𣴓"
    }
   },
   {
@@ -1110,7 +1109,7 @@
    "gloss": {
     "print": 102,
     "hand": 103,
-    "form": "薨"
+    "form": "𣩂"
    }
   },
   {
@@ -1430,7 +1429,8 @@
    "local": {
     "print": 28,
     "hand": 29,
-    "form": "住"
+    "form": "住",
+    "handForm": "任"
    },
    "gloss": {
     "print": 30,
@@ -1677,7 +1677,8 @@
    "gloss": {
     "print": 93,
     "hand": 94,
-    "form": "𨷯"
+    "form": "𨷯",
+    "handForm": "𨷶"
    }
   },
   {
@@ -2131,7 +2132,8 @@
    "gloss": {
     "print": 213,
     "hand": 214,
-    "form": "梗"
+    "form": "梗",
+    "handForm": "枝"
    }
   },
   {
@@ -2665,7 +2667,7 @@
    "gloss": {
     "print": 2,
     "hand": 3,
-    "form": "𠉞"
+    "form": "𫢩"
    }
   },
   {
@@ -2680,7 +2682,7 @@
    "gloss": {
     "print": 6,
     "hand": 7,
-    "form": "呶"
+    "form": "𠶣"
    }
   },
   {
@@ -2710,7 +2712,7 @@
    "gloss": {
     "print": 14,
     "hand": 15,
-    "form": "𠆳"
+    "form": "𫣅"
    }
   },
   {
@@ -2780,7 +2782,8 @@
    "local": {
     "print": 32,
     "hand": 33,
-    "form": "慍"
+    "form": "慍",
+    "handForm": "慢"
    },
    "gloss": {
     "print": 34,
@@ -2795,13 +2798,12 @@
    "local": {
     "print": 36,
     "hand": 37,
-    "form": "𩓩",
-    "unsure": true
+    "form": "𡾵"
    },
    "gloss": {
     "print": 38,
     "hand": 39,
-    "form": "𡌦"
+    "form": "𡎥"
    }
   },
   {
@@ -2826,8 +2828,7 @@
    "local": {
     "print": 44,
     "hand": 45,
-    "form": "𠱋",
-    "unsure": true
+    "form": "𠼳"
    },
    "gloss": {
     "print": 46,
@@ -2847,8 +2848,7 @@
    "gloss": {
     "print": 50,
     "hand": 51,
-    "form": "𢆥",
-    "unsure": true
+    "form": "戢"
    }
   },
   {
@@ -2938,8 +2938,7 @@
    "gloss": {
     "print": 74,
     "hand": 75,
-    "form": "語",
-    "unsure": true
+    "form": "𠑕"
    }
   },
   {
@@ -2964,8 +2963,7 @@
    "local": {
     "print": 80,
     "hand": 81,
-    "form": "𣴜",
-    "unsure": true
+    "form": "⿰氵棘"
    },
    "gloss": {
     "print": 82,
@@ -2985,7 +2983,7 @@
    "gloss": {
     "print": 86,
     "hand": 87,
-    "form": "𥹘",
+    "form": "⿰米癹",
     "unsure": true
    }
   },
@@ -2996,14 +2994,12 @@
    "local": {
     "print": 88,
     "hand": 89,
-    "form": "䐵",
-    "unsure": true
+    "form": "𰯑"
    },
    "gloss": {
     "print": 90,
     "hand": 91,
-    "form": "𦝄",
-    "unsure": true
+    "form": "𣎃"
    }
   },
   {
@@ -3013,14 +3009,12 @@
    "local": {
     "print": 92,
     "hand": 93,
-    "form": "𠊚",
-    "unsure": true
+    "form": "𤾓"
    },
    "gloss": {
     "print": 94,
     "hand": 95,
-    "form": "𥹅",
-    "unsure": true
+    "form": "䊱"
    }
   },
   {
@@ -3050,7 +3044,7 @@
    "gloss": {
     "print": 102,
     "hand": 103,
-    "form": "安"
+    "form": "咹"
    }
   },
   {
@@ -3060,13 +3054,12 @@
    "local": {
     "print": 104,
     "hand": 105,
-    "form": "𪚜",
-    "unsure": true
+    "form": "螉"
    },
    "gloss": {
     "print": 106,
     "hand": 107,
-    "form": "𠯆"
+    "form": "𲕌"
    }
   },
   {
@@ -3096,7 +3089,7 @@
    "gloss": {
     "print": 114,
     "hand": 115,
-    "form": "召"
+    "form": "招"
    }
   },
   {
@@ -3141,7 +3134,7 @@
    "gloss": {
     "print": 126,
     "hand": 127,
-    "form": "探"
+    "form": "𠶀"
    }
   },
   {
@@ -3156,7 +3149,7 @@
    "gloss": {
     "print": 130,
     "hand": 131,
-    "form": "掩"
+    "form": "㛪"
    }
   },
   {
@@ -3201,7 +3194,7 @@
    "gloss": {
     "print": 142,
     "hand": 143,
-    "form": "安"
+    "form": "咹"
    }
   },
   {
@@ -3216,7 +3209,7 @@
    "gloss": {
     "print": 146,
     "hand": 147,
-    "form": "蔞"
+    "form": "籌"
    }
   },
   {
@@ -3241,12 +3234,12 @@
    "local": {
     "print": 152,
     "hand": 153,
-    "form": "寛"
+    "form": "寬"
    },
    "gloss": {
     "print": 154,
     "hand": 155,
-    "form": "倄"
+    "form": "𠉜"
    }
   }
  ],

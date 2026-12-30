@@ -17,13 +17,27 @@ describe('the songs of 清化觀風', () => {
     for (const { words, sheet } of districts) {
       const spellings = /** @type {import('../app/lib/thanh-hoa.js').Word[]} */ (words).flatMap(word => [word.local, word.gloss])
       const cells = spellings.flatMap(({ print, hand }) => [print, hand]).filter(cell => cell !== undefined)
-      for (const { form, unsure } of spellings) expect(Boolean(unsure) && !form).toBe(false)
+      for (const { form, unsure, hand, handForm, handUnsure } of spellings) {
+        expect(Boolean(unsure) && !form).toBe(false)
+        expect(Boolean(handUnsure) && !handForm).toBe(false)
+        if (handForm !== undefined) {
+          expect(handForm.length).toBeGreaterThan(0)
+          expect(handForm).not.toBe(form)
+          expect(hand).not.toBeUndefined()
+        }
+      }
       expect(new Set(cells).size).toBe(cells.length)
       expect(Math.max(...cells)).toBeLessThan(sheet.w * sheet.h / CELL ** 2)
     }
   })
   test('the words stand by page in 如春州 and by song in the other districts', () => {
     expect(districts.map(({ words }) => wordGroups(/** @type {any} */ (words)).map(group => group.song ?? group.page))).toEqual([['83', '84', '85'], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7], [1, 2]])
+  })
+  test('wordGroups numbers every word continuously from 1 within each district', () => {
+    for (const { words } of districts) {
+      const indices = wordGroups(/** @type {any} */ (words)).flatMap(group => group.words.map(word => word.index))
+      expect(indices).toEqual(Array.from({ length: words.length }, (_, i) => i + 1))
+    }
   })
   test('a cell is placed by row and column', () => {
     const sheet = { src: '', w: 400, h: 300 }

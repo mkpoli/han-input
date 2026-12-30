@@ -10,6 +10,7 @@ export const PAGE_FILES = {
   m: () => import('../pages/Method.svelte'),
   v: () => import('../pages/Method.svelte'),
   readings: () => import('../pages/Readings.svelte'),
+  doublets: () => import('../pages/Doublets.svelte'),
   'bouyei-forms': () => import('../pages/BouyeiForms.svelte'),
   series: () => import('../pages/Series.svelte'),
   phonetics: () => import('../pages/Phonetics.svelte'),
