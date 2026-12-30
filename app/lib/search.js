@@ -49,43 +49,110 @@ export function readQuery(query) {
   return terms.map(term => readClue(term, terms.length === 1))
 }
 
-/** @param {Clue} clue @returns {Promise<Answer>} */
-export async function answer(clue) {
-  const found = await lookUp(clue)
-  // Commonest first, since a table's own order is often by code point.
-  const rows = await loadChars()
-  const rank = (/** @type {string} */ char) => rows.get(char)?.rank ?? 1e10
-  for (const hit of [...found.hits, ...found.readings]) hit.chars.sort((a, b) => rank(a) - rank(b))
-  for (const shape of [...found.shapes, ...found.partVariants, ...found.similarParts]) shape.chars.sort((a, b) => rank(a) - rank(b))
-  return found
+/** @param {Clue} clue @returns {Answer} */
+function emptyAnswer(clue) {
+  return { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], described: [], contains: [], chars: [] }
 }
 
-/** @param {Clue} clue @returns {Promise<Answer>} */
-async function lookUp(clue) {
-  /** @type {Answer} */
-  const out = { clue, hits: [], readings: [], meaning: [], parts: [], partVariants: [], similarParts: [], shapes: [], variants: [], pua: [], described: [], contains: [], chars: [] }
+/**
+ * Synchronous first answer when the query already names concrete characters (such as a single Han
+ * character or Unicode code point), so the page can paint immediately before any network fetch.
+ * @param {Clue} clue @returns {Answer | null}
+ */
+export function initialAnswer(clue) {
   if (clue.kind === 'point') {
+    const out = emptyAnswer(clue)
     if (clue.value !== undefined && clue.value <= 0x10FFFF) out.chars = [String.fromCodePoint(clue.value)]
     return out
   }
-  if (clue.kind === 'rcc') return out
+  if (clue.kind === 'text') {
+    const out = emptyAnswer(clue)
+    out.chars = [...clue.text].filter(inScope)
+    return out.chars.length ? out : null
+  }
+  return null
+}
+
+/** @param {Answer} found @param {Map<string, import('./data.js').CharRow> | null} rows @returns {Answer} */
+function snapshotAnswer(found, rows) {
+  const rank = rows ? (/** @type {string} */ char) => rows.get(char)?.rank ?? 1e10 : null
+  /** @param {string[]} list */
+  const order = list => (rank && list.length > 1 ? [...list].sort((a, b) => rank(a) - rank(b)) : [...list])
+  return {
+    ...found,
+    hits: found.hits.map(hit => ({ ...hit, chars: order(hit.chars) })),
+    readings: found.readings.map(hit => ({ ...hit, chars: order(hit.chars) })),
+    meaning: [...found.meaning],
+    parts: [...found.parts],
+    partVariants: found.partVariants.map(shape => ({ ...shape, chars: order(shape.chars) })),
+    similarParts: found.similarParts.map(shape => ({ ...shape, chars: order(shape.chars) })),
+    shapes: found.shapes.map(shape => ({ ...shape, chars: order(shape.chars) })),
+    variants: [...found.variants],
+    pua: [...found.pua],
+    described: [...found.described],
+    contains: [...found.contains],
+    chars: [...found.chars],
+  }
+}
+
+/**
+ * Look up one clue, running independent data fetches in parallel and calling `onUpdate` as each
+ * group settles so the page can render progressively instead of waiting for the slowest bucket.
+ * @param {Clue} clue @param {(partial: Answer) => void} [onUpdate] @returns {Promise<Answer>}
+ */
+export async function answerProgressive(clue, onUpdate) {
+  const out = emptyAnswer(clue)
+  /** @type {Map<string, import('./data.js').CharRow> | null} */
+  let rows = null
+  const emit = () => { if (onUpdate) onUpdate(snapshotAnswer(out, rows)) }
+
+  const charsPromise = loadChars().then(loaded => {
+    rows = loaded
+    if (out.hits.length || out.readings.length || out.shapes.length || out.partVariants.length || out.similarParts.length) emit()
+    return loaded
+  })
+
+  await Promise.all([lookUp(clue, out, emit, charsPromise), charsPromise])
+  return snapshotAnswer(out, rows)
+}
+
+/** @param {Clue} clue @returns {Promise<Answer>} */
+export async function answer(clue) {
+  return answerProgressive(clue)
+}
+
+/**
+ * @param {Clue} clue
+ * @param {Answer} out
+ * @param {() => void} emit
+ * @param {Promise<Map<string, import('./data.js').CharRow>>} charsPromise
+ */
+async function lookUp(clue, out, emit, charsPromise) {
+  if (clue.kind === 'point') {
+    if (clue.value !== undefined && clue.value <= 0x10FFFF) out.chars = [String.fromCodePoint(clue.value)]
+    emit()
+    return
+  }
+  if (clue.kind === 'rcc') return
   if (clue.kind === 'ids') {
     const { findByDescription } = await import('./ids.js')
     const found = await findByDescription(clue.text)
     out.described = found.described
     out.contains = found.contains
     out.chars = [...found.described, ...found.contains]
-    return out
+    emit()
+    return
   }
   if (clue.kind === 'pua') {
     out.pua = await puaReadings(clue.char ? [clue.char] : [], clue.code ?? '')
     // A slot no scheme reads is still a code point, shown as it is.
     out.chars = out.pua.length ? puaChars(out.pua) : clue.char ? [clue.char] : []
-    return out
+    emit()
+    return
   }
   if (clue.kind === 'arithmetic') {
     const formulas = NOTATIONS.map(notation => convertArithmetic(clue.text, notation)).filter(formula => formula.ids && formula.parts.length)
-    if (!formulas.length) return out
+    if (!formulas.length) return
     const formula = formulas.sort((a, b) => b.parts.length - a.parts.length)[0]
     const parts = formula.parts
     const runs = []
@@ -101,62 +168,126 @@ async function lookUp(clue) {
     if (!chars.length && parts.length === 1 && isHan(parts[0])) chars = [parts[0]]
     out.shapes = chars.length ? [{ text: parts.join(''), chars, exact: true }] : []
     out.chars = chars
-    return out
+    emit()
+    return
   }
   if (clue.kind === 'strokes') {
-    const rows = await loadChars()
+    const rows = await charsPromise
     out.chars = [...rows].filter(([, row]) => row.strokes === clue.value).map(([char]) => char)
-    return out
+    emit()
+    return
   }
   if (clue.kind === 'part') {
     // A character also names what is filed under it, as 安 does あ and 一 does its Nüshu. Sources
     // spell a part in more than one way, so the other spellings count here too.
-    const [parts, hits, variants, hanLinks] = await Promise.all([findPart(clue.text), findCodes(clue.text), loadVariants(), loadHanVariants(clue.text)])
-    out.parts = parts
-    out.variants = mergeHanVariants(characterVariants(clue.text, variants), hanLinks)
-    const groups = await partGroups(clue.text, parts, variants)
-    out.partVariants = groups.parts
-    out.similarParts = groups.similar
-    out.hits = hits.filter(hit => hit.exact)
-    out.chars = [...new Set([...parts, ...out.partVariants.flatMap(group => group.chars), ...out.hits.flatMap(hit => hit.chars)])]
-    return out
+    const updatePartChars = () => {
+      out.chars = [...new Set([...out.parts, ...out.partVariants.flatMap(group => group.chars), ...out.hits.flatMap(hit => hit.chars)])]
+    }
+    const partsPromise = findPart(clue.text).then(parts => {
+      out.parts = parts
+      updatePartChars()
+      emit()
+      return parts
+    })
+    const hitsPromise = findCodes(clue.text).then(hits => {
+      out.hits = hits.filter(hit => hit.exact)
+      updatePartChars()
+      emit()
+    })
+    const variantsPromise = loadVariants()
+    const hanVariantsPromise = Promise.all([variantsPromise, loadHanVariants(clue.text)]).then(([variants, hanLinks]) => {
+      out.variants = mergeHanVariants(characterVariants(clue.text, variants), hanLinks)
+      emit()
+    })
+    const groupsPromise = Promise.all([partsPromise, variantsPromise]).then(async ([parts, variants]) => {
+      const groups = await partGroups(clue.text, parts, variants)
+      out.partVariants = groups.parts
+      out.similarParts = groups.similar
+      updatePartChars()
+      emit()
+    })
+    await Promise.all([partsPromise, hitsPromise, hanVariantsPromise, groupsPromise])
+    return
   }
   if (clue.kind === 'scoped') {
     out.hits = (await findCodes(clue.code ?? '')).filter(hit => hit.method === clue.method)
     out.chars = [...new Set(out.hits.flatMap(hit => hit.chars))]
-    return out
+    emit()
+    return
   }
   if (clue.kind === 'text') {
     const chars = [...clue.text]
     out.chars = chars.filter(inScope)
-    out.hits = await findCodes(clue.text)
-    const variants = await loadVariants()
+    if (out.chars.length) emit()
+
+    const hitsPromise = findCodes(clue.text).then(hits => {
+      out.hits = hits
+      if (hits.length) emit()
+    })
+    const meaningPromise = findMeaning(clue.text).then(meaning => {
+      out.meaning = meaning
+      if (meaning.length) emit()
+    })
+    /** @type {Promise<void>[]} */
+    const tasks = [hitsPromise, meaningPromise]
     if (chars.length === 1) {
-      out.parts = await findPart(clue.text)
-      const groups = await partGroups(clue.text, out.parts, variants)
-      out.partVariants = groups.parts
-      out.similarParts = groups.similar
-      out.variants = mergeHanVariants(characterVariants(clue.text, variants), await loadHanVariants(clue.text))
+      const partsPromise = findPart(clue.text).then(parts => {
+        out.parts = parts
+        if (parts.length) emit()
+        return parts
+      })
+      const variantsPromise = loadVariants()
+      const hanVariantsPromise = Promise.all([variantsPromise, loadHanVariants(clue.text)]).then(([variants, hanLinks]) => {
+        out.variants = mergeHanVariants(characterVariants(clue.text, variants), hanLinks)
+        if (out.variants.length) emit()
+      })
+      const groupsPromise = Promise.all([partsPromise, variantsPromise]).then(async ([parts, variants]) => {
+        const groups = await partGroups(clue.text, parts, variants)
+        out.partVariants = groups.parts
+        out.similarParts = groups.similar
+        if (groups.parts.length || groups.similar.length) emit()
+      })
+      tasks.push(partsPromise.then(() => {}), hanVariantsPromise, groupsPromise)
     } else if (chars.length <= 3 && chars.every(isHan)) {
       // Two or three parts in a row are also a way of writing a character; the run is shown beside
       // any code of the same spelling, since a method may use Han characters as its codes.
-      out.shapes = await shapesOf(clue.text, variants)
+      tasks.push(loadVariants().then(async variants => {
+        out.shapes = await shapesOf(clue.text, variants)
+        if (out.shapes.length) emit()
+      }))
     }
-    out.meaning = await findMeaning(clue.text)
-    return out
+    await Promise.all(tasks)
+    return
   }
   // Hex in a private-use area may be a code point, and a CNS code names a CNS slot; either is also
   // tried as a code, since methods use letters and digits.
   const slot = puaSlot(clue.text)
   const schemeCode = /^\d{1,2}-[0-9A-Fa-f]{4}$/.test(clue.text) ? clue.text : ''
-  const [hits, meaning, readings, pua] = await Promise.all([findCodes(clue.text), findMeaning(clue.text), findReadings(clue.text),
-    slot || schemeCode ? puaReadings(slot ? [slot] : [], schemeCode) : []])
-  out.hits = hits
-  out.meaning = meaning
-  out.readings = readings
-  out.pua = pua
-  out.chars = [...new Set([...hits.flatMap(hit => hit.chars), ...meaning, ...readings.flatMap(hit => hit.chars), ...puaChars(pua)])]
-  return out
+  const updateCodeChars = () => {
+    out.chars = [...new Set([...out.hits.flatMap(hit => hit.chars), ...out.meaning, ...out.readings.flatMap(hit => hit.chars), ...puaChars(out.pua)])]
+  }
+  await Promise.all([
+    findCodes(clue.text).then(hits => {
+      out.hits = hits
+      updateCodeChars()
+      if (hits.length) emit()
+    }),
+    findMeaning(clue.text).then(meaning => {
+      out.meaning = meaning
+      updateCodeChars()
+      if (meaning.length) emit()
+    }),
+    findReadings(clue.text).then(readings => {
+      out.readings = readings
+      updateCodeChars()
+      if (readings.length) emit()
+    }),
+    (slot || schemeCode ? puaReadings(slot ? [slot] : [], schemeCode) : Promise.resolve([])).then(pua => {
+      out.pua = pua
+      updateCodeChars()
+      if (pua.length) emit()
+    }),
+  ])
 }
 
 /** Every scheme's reading of the given slots and of the slots a scheme code names. @param {string[]} slots @param {string} code */
@@ -240,21 +371,24 @@ export function groupPages(groups, budget = 240) {
 
 /** The other spellings of a part, then the parts that only resemble it. @param {string} part @param {string[]} exact @param {import('../../src/variants.js').Variants} variants */
 async function partGroups(part, exact, variants) {
+  const partRows = [...(variants.component[part] ?? [])].sort((a, b) => (a.component.codePointAt(0) ?? 0) - (b.component.codePointAt(0) ?? 0))
+  const similarRows = [...fuzzyComponents(part, variants)].sort((a, b) => (a.component.codePointAt(0) ?? 0) - (b.component.codePointAt(0) ?? 0))
+  const uniqueComponents = [...new Set([...partRows, ...similarRows].map(row => row.component))]
+  const fetched = new Map(await Promise.all(uniqueComponents.map(async component => /** @type {const} */ ([component, await findPart(component)]))))
   const seen = new Set(exact)
-  /** @param {import('../../src/variants.js').ComponentVariant[]} rows @returns {Promise<Shape[]>} */
-  const gather = async rows => {
+  /** @param {import('../../src/variants.js').ComponentVariant[]} rows @returns {Shape[]} */
+  const collect = rows => {
     /** @type {Shape[]} */
     const out = []
-    const sorted = [...rows].sort((a, b) => (a.component.codePointAt(0) ?? 0) - (b.component.codePointAt(0) ?? 0))
-    for (const row of sorted) {
-      const chars = (await findPart(row.component)).filter(char => !seen.has(char))
+    for (const row of rows) {
+      const chars = (fetched.get(row.component) ?? []).filter(char => !seen.has(char))
       if (!chars.length) continue
       for (const char of chars) seen.add(char)
       out.push({ text: row.component, chars, exact: false })
     }
     return out
   }
-  return { parts: await gather(variants.component[part] ?? []), similar: await gather(fuzzyComponents(part, variants)) }
+  return { parts: collect(partRows), similar: collect(similarRows) }
 }
 
 /** The characters sources write with a run of parts, one group per spelling. @param {string} text @param {import('../../src/variants.js').Variants} variants */
