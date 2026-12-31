@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 import { NAV, NAV_SECTIONS, isAppPath, navGroupOf, pageOf } from '../app/lib/paths.js'
 
 describe('navigation structure', () => {
-  test('flattens all 32 unique pages from two-level sections', () => {
-    expect(NAV.length).toBe(32)
+  test('flattens all 33 unique pages from two-level sections', () => {
+    expect(NAV.length).toBe(33)
     const paths = NAV.map(entry => entry.path)
-    expect(new Set(paths).size).toBe(32)
+    expect(new Set(paths).size).toBe(33)
   })
 
   test('keeps Find first and Sources last as top-level links', () => {

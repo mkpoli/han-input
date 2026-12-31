@@ -22,6 +22,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   radicals: ['radicals.title', 'radicals.seo'],
   variation: ['variation.title', 'variation.seo'],
   dialects: ['dialects.title', 'dialects.seo'],
+  atlas: ['atlas.title', 'atlas.seo'],
   hun: ['hun.title', 'hun.seo'],
   etymons: ['etymons.title', 'etymons.seo'],
   sawndip: ['sawndip.title', 'sawndip.seo'],

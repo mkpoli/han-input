@@ -1,0 +1,1092 @@
+{
+  "tabs": [
+    "korea",
+    "japan"
+  ],
+  "korea": {
+    "maps": [
+      {
+        "id": "kr-valley",
+        "geo": "korea",
+        "chars": [
+          "洞",
+          "谷",
+          "室",
+          "實"
+        ],
+        "legend": [
+          {
+            "key": "gol-high",
+            "tone": "amber"
+          },
+          {
+            "key": "gol-general",
+            "tone": "sand"
+          },
+          {
+            "key": "sil-core",
+            "tone": "teal"
+          },
+          {
+            "key": "gol-sil-mixed",
+            "tone": "striped"
+          }
+        ],
+        "regions": {
+          "KP-08": "gol-high",
+          "KP-09": "gol-high",
+          "KP-13": "gol-high",
+          "KP-10": "gol-high",
+          "KP-04": "gol-high",
+          "KP-03": "gol-high",
+          "KP-02": "gol-high",
+          "KP-07": "gol-high",
+          "KP-01": "gol-general",
+          "KP-05": "gol-general",
+          "KP-06": "gol-general",
+          "KR-11": "gol-general",
+          "KR-28": "gol-general",
+          "KR-41": "gol-general",
+          "KR-48": "gol-general",
+          "KR-26": "gol-general",
+          "KR-31": "gol-general",
+          "KR-49": "gol-general",
+          "KR-43": "sil-core",
+          "KR-44": "sil-core",
+          "KR-30": "sil-core",
+          "KR-50": "sil-core",
+          "KR-45": "sil-core",
+          "KR-46": "sil-core",
+          "KR-29": "sil-core",
+          "KR-42": "gol-sil-mixed",
+          "KR-47": "gol-sil-mixed",
+          "KR-27": "gol-sil-mixed"
+        },
+        "pins": [
+          {
+            "id": "onseong",
+            "lon": 130,
+            "lat": 42.95,
+            "tone": "amber",
+            "label": "穩城・咸北",
+            "reading": "古作谷 고작골",
+            "note": "朝・日平行文獻",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "pyongyang",
+            "lon": 125.75,
+            "lat": 39.03,
+            "tone": "amber",
+            "label": "平壤・西北",
+            "reading": "七谷 칠골 / 石洞 Tol-gol",
+            "note": "小藤・金澤 (1903)",
+            "chars": [
+              "谷",
+              "洞"
+            ]
+          },
+          {
+            "id": "kaesong",
+            "lon": 126.56,
+            "lat": 37.97,
+            "tone": "sand",
+            "label": "開城・京畿",
+            "reading": "加莫洞 가막골",
+            "note": "《龍飛御天歌》1447",
+            "chars": [
+              "洞"
+            ]
+          },
+          {
+            "id": "yongsan",
+            "lon": 126.97,
+            "lat": 37.53,
+            "tone": "sand",
+            "label": "漢城・龍山",
+            "reading": "배다리골・작작골",
+            "note": "龍山舊洞名",
+            "chars": [
+              "洞"
+            ]
+          },
+          {
+            "id": "gangwon",
+            "lon": 128.4,
+            "lat": 37.75,
+            "tone": "striped",
+            "label": "江原山間",
+            "reading": "골/굴 高密度；局部 실>일",
+            "note": "江原・慶北交錯帶",
+            "chars": [
+              "谷",
+              "洞"
+            ]
+          },
+          {
+            "id": "jincheon",
+            "lon": 127.44,
+            "lat": 36.86,
+            "tone": "teal",
+            "label": "忠北・鎮川",
+            "reading": "楡谷 늘읍실・東谷 동실",
+            "note": "《朝鮮地誌資料》1911",
+            "chars": [
+              "谷",
+              "實"
+            ]
+          },
+          {
+            "id": "yecheon",
+            "lon": 128.45,
+            "lat": 36.65,
+            "tone": "striped",
+            "label": "慶北・醴泉",
+            "reading": "金塘室 금당실",
+            "note": "嶺南內陸 실 聚落",
+            "chars": [
+              "室"
+            ]
+          },
+          {
+            "id": "daejeon",
+            "lon": 127.38,
+            "lat": 36.35,
+            "tone": "teal",
+            "label": "大田・忠南",
+            "reading": "屯谷洞 두니실 / 둔골",
+            "note": "실・골 並存",
+            "chars": [
+              "谷",
+              "洞"
+            ]
+          },
+          {
+            "id": "hwasun",
+            "lon": 127,
+            "lat": 35.06,
+            "tone": "teal",
+            "label": "全南・和順潭陽",
+            "reading": "湖南內陸山間 ~실 聚落",
+            "note": "李敦柱湖南地名研究",
+            "chars": [
+              "谷",
+              "室"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kr-village",
+        "geo": "korea",
+        "chars": [
+          "村",
+          "洞"
+        ],
+        "legend": [
+          {
+            "key": "north-mal",
+            "tone": "blue"
+          },
+          {
+            "key": "central-maeul",
+            "tone": "amber"
+          },
+          {
+            "key": "chungbuk-trans",
+            "tone": "coral"
+          },
+          {
+            "key": "east-mixed",
+            "tone": "teal"
+          },
+          {
+            "key": "south-masil",
+            "tone": "rose"
+          },
+          {
+            "key": "jeju-mosil",
+            "tone": "purple"
+          }
+        ],
+        "regions": {
+          "KP-01": "north-mal",
+          "KP-02": "north-mal",
+          "KP-03": "north-mal",
+          "KP-04": "north-mal",
+          "KP-05": "north-mal",
+          "KP-06": "north-mal",
+          "KP-07": "north-mal",
+          "KP-08": "north-mal",
+          "KP-09": "north-mal",
+          "KP-10": "north-mal",
+          "KP-13": "north-mal",
+          "KR-11": "central-maeul",
+          "KR-28": "central-maeul",
+          "KR-41": "central-maeul",
+          "KR-43": "chungbuk-trans",
+          "KR-42": "east-mixed",
+          "KR-47": "east-mixed",
+          "KR-27": "east-mixed",
+          "KR-44": "south-masil",
+          "KR-30": "south-masil",
+          "KR-50": "south-masil",
+          "KR-45": "south-masil",
+          "KR-46": "south-masil",
+          "KR-29": "south-masil",
+          "KR-48": "south-masil",
+          "KR-26": "south-masil",
+          "KR-31": "south-masil",
+          "KR-49": "jeju-mosil"
+        },
+        "pins": [
+          {
+            "id": "north",
+            "lon": 126.9,
+            "lat": 40.3,
+            "tone": "blue",
+            "label": "西北・東北（平・咸・黃）",
+            "reading": "말・몰・모울",
+            "note": "小倉進平 (1944)",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "central",
+            "lon": 127.05,
+            "lat": 37.55,
+            "tone": "amber",
+            "label": "中部（京畿・嶺西・忠北北）",
+            "reading": "마을（地名縮約 ~말）",
+            "note": "標準語型（ㅿ脫落）",
+            "chars": [
+              "村",
+              "洞"
+            ]
+          },
+          {
+            "id": "yeongdong",
+            "lon": 129,
+            "lat": 37.45,
+            "tone": "teal",
+            "label": "江原嶺東・慶北東岸",
+            "reading": "말・마실 並行",
+            "note": "縮約型與保留ㅅ音並行",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "south",
+            "lon": 127.5,
+            "lat": 35.6,
+            "tone": "rose",
+            "label": "南部（忠南・全羅・慶尚）",
+            "reading": "마실（全南西南兼見 모실）",
+            "note": "保留中世 ㅿ > ㅅ 音",
+            "chars": [
+              "村",
+              "洞"
+            ]
+          },
+          {
+            "id": "jeju",
+            "lon": 126.55,
+            "lat": 33.38,
+            "tone": "purple",
+            "label": "濟州島",
+            "reading": "모실・마슬",
+            "note": "國立國語院《지역어 지도》",
+            "chars": [
+              "村"
+            ]
+          }
+        ]
+      }
+    ],
+    "kunRows": [
+      {
+        "id": "kr-1",
+        "category": "terrain",
+        "hanzi": "山",
+        "chars": [
+          "山"
+        ],
+        "ancient": "達（三史37 僧山＝所勿達）",
+        "goryeo": "",
+        "middle": "城山 잣뫼（龍歌1447）；뫼（字會1527）",
+        "modern1911": "斜山 빗길뫼（1911）",
+        "contemporary": "뫼（古・地名）／산",
+        "evolution": "古代達系與中世뫼異源並存"
+      },
+      {
+        "id": "kr-2",
+        "category": "terrain",
+        "hanzi": "城",
+        "chars": [
+          "城"
+        ],
+        "ancient": "忽・己・伐・火（三史）；サシ（書紀）",
+        "goryeo": "",
+        "middle": "城山 잣뫼・奚關城 ᄒᆑᆫ찻・泥城 ᄒᆞᆰ셔ᇰ（龍歌）；잣（字會）",
+        "modern1911": "城坪 ᄌᆡᆺ들・城垈 셩터（1911）",
+        "contemporary": "잣・재（地名）／성",
+        "evolution": "書紀サシ→中世잣→近代ᄌᆡᆺ一脈相承"
+      },
+      {
+        "id": "kr-3",
+        "category": "terrain",
+        "hanzi": "峴・峙・岾",
+        "chars": [
+          "峴",
+          "峙",
+          "岾"
+        ],
+        "ancient": "波兮・波衣（三史37 三峴＝密波兮）",
+        "goryeo": "",
+        "middle": "牛峴 쇼재・鐵峴 쇠재・泥峴 ᄒᆞᆰ고개（龍歌）；鳥嶺＝草岾（勝覽）；고개（字會）",
+        "modern1911": "石峴 돌고ᄀᆡ・牛峴 쇠고ᄀᆡ・梨峙 ᄇᆡ치（ペッチェ）・雁城峴 기러ᄌᆡ（1911）",
+        "contemporary": "고개／재",
+        "evolution": "1447年已並行재與고개兩讀；梨峙ペッチェ之チェ即固有語재（舊綴ᄌᆡ，同기러ᄌᆡ・싸리ᄌᆡ고ᄀᆡ，參 @hima_nandane 2026-12-30）"
+      },
+      {
+        "id": "kr-4",
+        "category": "terrain",
+        "hanzi": "水",
+        "chars": [
+          "水"
+        ],
+        "ancient": "買（三史37 水城＝買忽）；百濟 勿 *mir（三史36）",
+        "goryeo": "",
+        "middle": "믈（龍歌2・字會1527）",
+        "modern1911": "",
+        "contemporary": "물",
+        "evolution": "百濟勿(*mir)→中世믈→現代물"
+      },
+      {
+        "id": "kr-5",
+        "category": "terrain",
+        "hanzi": "川",
+        "chars": [
+          "川"
+        ],
+        "ancient": "買（三史37 深川＝伏斯買）；百濟 奈/乃 *nay・乃利 *neri（書紀久麻那利）",
+        "goryeo": "",
+        "middle": "내（龍歌2・字會1527）",
+        "modern1911": "",
+        "contemporary": "내",
+        "evolution": "百濟奈/乃(*nay)→中世내→現代내"
+      },
+      {
+        "id": "kr-6",
+        "category": "terrain",
+        "hanzi": "海",
+        "chars": [
+          "海"
+        ],
+        "ancient": "新羅 波珍 *patol（波珍湌＝海干，三史38）；百濟 餘 *namu",
+        "goryeo": "",
+        "middle": "바ᄅᆞᆯ（龍歌2,20）；바다（字會1527）",
+        "modern1911": "",
+        "contemporary": "바다",
+        "evolution": "波珍(*patol)→바ᄅᆞᆯ／바다"
+      },
+      {
+        "id": "kr-7",
+        "category": "terrain",
+        "hanzi": "浦",
+        "chars": [
+          "浦"
+        ],
+        "ancient": "百濟・新羅沿海地名",
+        "goryeo": "",
+        "middle": "石浦 돌개・合浦 합개・圉仍浦 이ᅀᅵᇰ개（龍歌）；薪浦＝鈒浦（勝覽26）",
+        "modern1911": "",
+        "contemporary": "개（갯벌）",
+        "evolution": "1447年穩定訓讀개"
+      },
+      {
+        "id": "kr-8",
+        "category": "terrain",
+        "hanzi": "津",
+        "chars": [
+          "津"
+        ],
+        "ancient": "三國渡口地名",
+        "goryeo": "沙平渡＝沙里津（勝覽3）",
+        "middle": "麻屯津 머툰ᄂᆞᄅᆞ（龍歌1447）",
+        "modern1911": "",
+        "contemporary": "나루",
+        "evolution": "ᄂᆞᄅᆞ→나루"
+      },
+      {
+        "id": "kr-9",
+        "category": "terrain",
+        "hanzi": "灘",
+        "chars": [
+          "灘"
+        ],
+        "ancient": "三國川灘地名",
+        "goryeo": "",
+        "middle": "歧灘 가린여흘（龍歌1447）",
+        "modern1911": "",
+        "contemporary": "여울",
+        "evolution": "여흘→여울（ㅎ脫落）"
+      },
+      {
+        "id": "kr-10",
+        "category": "terrain",
+        "hanzi": "島",
+        "chars": [
+          "島"
+        ],
+        "ancient": "百濟 斯麻 *syama（武寧王誌石・書紀 セマ）",
+        "goryeo": "",
+        "middle": "赤島 블근셤・威化島 울헤셤（龍歌1447）；섬（字會1527）",
+        "modern1911": "",
+        "contemporary": "섬",
+        "evolution": "斯麻(*syama)／セマ→셤→섬"
+      },
+      {
+        "id": "kr-11",
+        "category": "terrain",
+        "hanzi": "石",
+        "chars": [
+          "石"
+        ],
+        "ancient": "百濟 珍惡 *tərak（三史36 石山＝珍惡山）",
+        "goryeo": "",
+        "middle": "石浦 돌개（龍歌1447）；돌（字會1527）",
+        "modern1911": "石峴 돌고ᄀᆡ・石項峙 돌목이고ᄀᆡ（1911）",
+        "contemporary": "돌",
+        "evolution": "珍惡(*tərak)→돌"
+      },
+      {
+        "id": "kr-12",
+        "category": "terrain",
+        "hanzi": "巖",
+        "chars": [
+          "巖"
+        ],
+        "ancient": "高句麗 巴衣（三史35,37 孔巖＝齊次巴衣）",
+        "goryeo": "",
+        "middle": "巖房 바횟바ᇰ（龍歌1447）；바회（字會1527）",
+        "modern1911": "虎岩 븜바위（1911）",
+        "contemporary": "바위",
+        "evolution": "巴衣→바회→바위"
+      },
+      {
+        "id": "kr-13",
+        "category": "terrain",
+        "hanzi": "谷・洞",
+        "chars": [
+          "谷",
+          "洞"
+        ],
+        "ancient": "高句麗 旦・呑・頓（三史37）；百濟 實 *sir（百濟語研究）",
+        "goryeo": "",
+        "middle": "加莫洞 가막골・滓甓洞 ᄌᆡᄫᅧᆨ골（龍歌1447）；골（字會1527）",
+        "modern1911": "楡谷 늘읍실・東谷 동실・大實 큰실（1911）",
+        "contemporary": "골／실（地名）",
+        "evolution": "골與실（百濟*sir系）並存至近現代"
+      },
+      {
+        "id": "kr-14",
+        "category": "terrain",
+        "hanzi": "坪・野",
+        "chars": [
+          "坪",
+          "野"
+        ],
+        "ancient": "百濟 突・珍 *təra（百濟語研究）",
+        "goryeo": "",
+        "middle": "드르（中世語）",
+        "modern1911": "城坪 ᄌᆡᆺ들（1911）",
+        "contemporary": "들",
+        "evolution": "地名「坪」對應固有詞들"
+      },
+      {
+        "id": "kr-15",
+        "category": "terrain",
+        "hanzi": "串・遷",
+        "chars": [
+          "串",
+          "遷"
+        ],
+        "ancient": "新羅方言以水崖石路稱「遷」（勝覽6）",
+        "goryeo": "",
+        "middle": "登山串 두ᇰ산곶・晴林串 암림곶（龍歌）；引目串（實錄）／引月串（勝覽，串135處・遷158處）",
+        "modern1911": "",
+        "contemporary": "곶／벼랑길（遷）",
+        "evolution": "朝鮮固有地名用字代表"
+      },
+      {
+        "id": "kr-16",
+        "category": "quality",
+        "hanzi": "大",
+        "chars": [
+          "大"
+        ],
+        "ancient": "新羅 大舍＝韓舍（三史38）；百濟 大山＝翰山 *han；書紀 コム／コニ",
+        "goryeo": "韓州（高麗史）",
+        "middle": "大，方言與漢・韓・干同音義（勝覽9）；큰（光千1575）",
+        "modern1911": "大實 큰실（1911）",
+        "contemporary": "한（地名）／큰",
+        "evolution": "한系（古地名）與큰系（近代）銜接"
+      },
+      {
+        "id": "kr-17",
+        "category": "quality",
+        "hanzi": "京・都",
+        "chars": [
+          "京",
+          "都"
+        ],
+        "ancient": "新羅 徐耶伐・徐伐（三史・勝覽21）",
+        "goryeo": "東京・松京",
+        "middle": "京・城 셔ᄫᅳᆯ（龍歌35,98）；方言王京通謂徐耶伐（勝覽21）",
+        "modern1911": "京城府（1917）",
+        "contemporary": "서울",
+        "evolution": "徐耶伐→셔ᄫᅳᆯ→서울"
+      },
+      {
+        "id": "kr-18",
+        "category": "quality",
+        "hanzi": "赤",
+        "chars": [
+          "赤"
+        ],
+        "ancient": "高句麗 沙非・百濟 所比 *supi（三史36–37）",
+        "goryeo": "",
+        "middle": "赤島 블근셤（龍歌1447）；블글（光千1575）",
+        "modern1911": "",
+        "contemporary": "붉은",
+        "evolution": "古夫餘系*supi與韓系블글異源"
+      },
+      {
+        "id": "kr-19",
+        "category": "quality",
+        "hanzi": "新",
+        "chars": [
+          "新"
+        ],
+        "ancient": "百濟 沙 *say・新羅 沙尸（三史36）",
+        "goryeo": "",
+        "middle": "새（光千1575）",
+        "modern1911": "",
+        "contemporary": "새",
+        "evolution": "沙(*say)→새"
+      },
+      {
+        "id": "kr-20",
+        "category": "quality",
+        "hanzi": "二・百",
+        "chars": [
+          "二",
+          "百"
+        ],
+        "ancient": "百濟 豆肹 *tuhir（二）・溫 *on（百）；高句麗 途學・新羅 二肹",
+        "goryeo": "",
+        "middle": "둘（二）・온（百，字會1527・光千1575）",
+        "modern1911": "",
+        "contemporary": "둘／온（古語）",
+        "evolution": "百濟數詞直承中世語"
+      },
+      {
+        "id": "kr-21",
+        "category": "nature",
+        "hanzi": "鐵・金",
+        "chars": [
+          "鐵",
+          "金"
+        ],
+        "ancient": "高句麗 毛乙・素那／金川・蓋金＝蘇文（スミ）；百濟 實 *səy（鐵）・仇知 *kuti（金銅）",
+        "goryeo": "",
+        "middle": "鐵峴 쇠재（龍歌1447）；쇠（字會1527）",
+        "modern1911": "",
+        "contemporary": "쇠（鐵）／구리（銅）",
+        "evolution": "百濟*səy→쇠；仇知(*kuti)→구리"
+      },
+      {
+        "id": "kr-22",
+        "category": "nature",
+        "hanzi": "泥",
+        "chars": [
+          "泥"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "泥峴 ᄒᆞᆰ고개・泥城 ᄒᆞᆰ셔ᇰ（龍歌1447）",
+        "modern1911": "",
+        "contemporary": "흙",
+        "evolution": "ᄒᆞᆰ→흙"
+      },
+      {
+        "id": "kr-23",
+        "category": "nature",
+        "hanzi": "橋・竹",
+        "chars": [
+          "橋",
+          "竹"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "鶴橋 학ᄃᆞ리・善竹 션ᄯᅢ（龍歌1447）；ᄃᆞ리・대（字會1527）",
+        "modern1911": "",
+        "contemporary": "다리／대",
+        "evolution": "1447年明文訓讀"
+      },
+      {
+        "id": "kr-24",
+        "category": "nature",
+        "hanzi": "薪・迲",
+        "chars": [
+          "薪",
+          "迲"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "薪浦＝鈒浦，薪・鈒方言相類（勝覽26）；迲＝合玆乙阿為訓，束草若薪（勝覽8）",
+        "modern1911": "",
+        "contemporary": "섭（薪）",
+        "evolution": "薪訓섭與鈒音삽相近；迲為朝鮮造字"
+      },
+      {
+        "id": "kr-25",
+        "category": "flora",
+        "hanzi": "熊",
+        "chars": [
+          "熊"
+        ],
+        "ancient": "高句麗 功木（三史37）；百濟 固麻 *koma（周書・三史）",
+        "goryeo": "公州（熊津）",
+        "middle": "곰（字會1527）",
+        "modern1911": "",
+        "contemporary": "곰",
+        "evolution": "功木・固麻(*koma)→곰"
+      },
+      {
+        "id": "kr-26",
+        "category": "flora",
+        "hanzi": "牛",
+        "chars": [
+          "牛"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "牛峴 쇼재（龍歌1447）",
+        "modern1911": "牛峴 쇠고ᄀᆡ（1911）",
+        "contemporary": "소",
+        "evolution": "쇼재→쇠고ᄀᆡ→소"
+      },
+      {
+        "id": "kr-27",
+        "category": "flora",
+        "hanzi": "貓",
+        "chars": [
+          "貓"
+        ],
+        "ancient": "",
+        "goryeo": "高伊部曲：高伊者，方言猫也（高麗史57）",
+        "middle": "古伊部曲（世宗實錄）；괴（字會1527）",
+        "modern1911": "",
+        "contemporary": "고양이（괴）",
+        "evolution": "高麗方言高伊→中世괴→現代고양이"
+      },
+      {
+        "id": "kr-28",
+        "category": "flora",
+        "hanzi": "鳥・草・梨",
+        "chars": [
+          "鳥",
+          "草",
+          "梨"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "鳥嶺＝草岾（勝覽14,29，同讀새재）；藤梨＝炟艾（勝覽4，다래）；梨 ᄇᆡ（字會）",
+        "modern1911": "梨峙 ᄇᆡ치（ペッチェ）・ᄇᆡ터（1911）",
+        "contemporary": "새／다래／배",
+        "evolution": "同音訓讀새재與近代ペッチェ實例"
+      },
+      {
+        "id": "kr-29",
+        "category": "body",
+        "hanzi": "項",
+        "chars": [
+          "項"
+        ],
+        "ancient": "高句麗 獐項口＝古斯也忽次（三史37）",
+        "goryeo": "",
+        "middle": "목（字會1527）",
+        "modern1911": "鳩項 비둘목・石項峙 돌목이고ᄀᆡ（1911）",
+        "contemporary": "목",
+        "evolution": "山口・地峽均稱목（項）"
+      },
+      {
+        "id": "kr-30",
+        "category": "title",
+        "hanzi": "王・干・使者",
+        "chars": [
+          "王",
+          "干",
+          "使",
+          "者"
+        ],
+        "ancient": "新羅 居西干・角干＝舒發翰；高句麗 使者↔奢・兄↔支・鬱折＝主簿；書紀 コキシ／セシム",
+        "goryeo": "",
+        "middle": "居西干，方言尊長之稱（勝覽21）；僧首→矢乃（世宗實錄）",
+        "modern1911": "",
+        "contemporary": "임금・님（-간殘留）",
+        "evolution": "古代官稱多屬固有音寫，中世後漢化"
+      }
+    ]
+  },
+  "japan": {
+    "maps": [
+      {
+        "id": "jp-valley",
+        "geo": "japan",
+        "chars": [
+          "谷",
+          "沢"
+        ],
+        "legend": [
+          {
+            "key": "east-sawa",
+            "tone": "teal"
+          },
+          {
+            "key": "kanto-ya",
+            "tone": "amber"
+          },
+          {
+            "key": "chubu-mixed",
+            "tone": "striped"
+          },
+          {
+            "key": "west-tani",
+            "tone": "rose"
+          }
+        ],
+        "regions": {
+          "JP-01": "east-sawa",
+          "JP-02": "east-sawa",
+          "JP-03": "east-sawa",
+          "JP-04": "east-sawa",
+          "JP-05": "east-sawa",
+          "JP-06": "east-sawa",
+          "JP-07": "east-sawa",
+          "JP-08": "east-sawa",
+          "JP-09": "east-sawa",
+          "JP-10": "east-sawa",
+          "JP-15": "east-sawa",
+          "JP-19": "east-sawa",
+          "JP-20": "east-sawa",
+          "JP-11": "kanto-ya",
+          "JP-12": "kanto-ya",
+          "JP-13": "kanto-ya",
+          "JP-14": "kanto-ya",
+          "JP-16": "chubu-mixed",
+          "JP-17": "chubu-mixed",
+          "JP-18": "chubu-mixed",
+          "JP-21": "chubu-mixed",
+          "JP-22": "chubu-mixed",
+          "JP-23": "chubu-mixed",
+          "JP-24": "west-tani",
+          "JP-25": "west-tani",
+          "JP-26": "west-tani",
+          "JP-27": "west-tani",
+          "JP-28": "west-tani",
+          "JP-29": "west-tani",
+          "JP-30": "west-tani",
+          "JP-31": "west-tani",
+          "JP-32": "west-tani",
+          "JP-33": "west-tani",
+          "JP-34": "west-tani",
+          "JP-35": "west-tani",
+          "JP-36": "west-tani",
+          "JP-37": "west-tani",
+          "JP-38": "west-tani",
+          "JP-39": "west-tani",
+          "JP-40": "west-tani",
+          "JP-41": "west-tani",
+          "JP-42": "west-tani",
+          "JP-43": "west-tani",
+          "JP-44": "west-tani",
+          "JP-45": "west-tani",
+          "JP-46": "west-tani",
+          "JP-47": "west-tani"
+        },
+        "pins": [
+          {
+            "id": "tohoku-yachi",
+            "lon": 140.1,
+            "lat": 39.7,
+            "tone": "teal",
+            "label": "東北・秋田",
+            "reading": "沢 さわ / 谷地 やち",
+            "note": "東日本山地・低濕地呼稱",
+            "chars": [
+              "沢",
+              "谷"
+            ]
+          },
+          {
+            "id": "karuizawa",
+            "lon": 138.6,
+            "lat": 36.35,
+            "tone": "teal",
+            "label": "長野・北關東",
+            "reading": "軽井沢 かるいざわ",
+            "note": "糸魚川靜岡構造線以東 沢 優勢",
+            "chars": [
+              "沢"
+            ]
+          },
+          {
+            "id": "shibuya",
+            "lon": 139.7,
+            "lat": 35.66,
+            "tone": "amber",
+            "label": "東京・南關東",
+            "reading": "渋谷 しぶや・世田谷 せたがや",
+            "note": "關東台地 谷＝や 讀法",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "kamakura-chiba",
+            "lon": 140.12,
+            "lat": 35.3,
+            "tone": "amber",
+            "label": "相模・房總",
+            "reading": "谷戸 やと / 谷津 やつ",
+            "note": "柳田國男『地名の研究』",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "kinki-tani",
+            "lon": 135.5,
+            "lat": 34.7,
+            "tone": "rose",
+            "label": "近畿・西日本",
+            "reading": "谷 たに・だに",
+            "note": "鏡味完二・明克『地名の語源』",
+            "chars": [
+              "谷"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jp-machi",
+        "geo": "japan",
+        "chars": [
+          "町",
+          "村"
+        ],
+        "legend": [
+          {
+            "key": "all-machi",
+            "tone": "blue"
+          },
+          {
+            "key": "mostly-machi",
+            "tone": "teal"
+          },
+          {
+            "key": "mixed",
+            "tone": "amber"
+          },
+          {
+            "key": "mostly-cho",
+            "tone": "coral"
+          },
+          {
+            "key": "all-cho",
+            "tone": "rose"
+          }
+        ],
+        "regions": {
+          "JP-07": "all-machi",
+          "JP-08": "all-machi",
+          "JP-09": "all-machi",
+          "JP-10": "all-machi",
+          "JP-11": "all-machi",
+          "JP-12": "all-machi",
+          "JP-13": "all-machi",
+          "JP-14": "all-machi",
+          "JP-15": "all-machi",
+          "JP-16": "all-machi",
+          "JP-44": "all-machi",
+          "JP-02": "mostly-machi",
+          "JP-06": "mostly-machi",
+          "JP-20": "mostly-machi",
+          "JP-40": "mostly-machi",
+          "JP-43": "mostly-machi",
+          "JP-03": "mixed",
+          "JP-04": "mixed",
+          "JP-05": "mixed",
+          "JP-17": "mixed",
+          "JP-01": "mostly-cho",
+          "JP-19": "mostly-cho",
+          "JP-22": "mostly-cho",
+          "JP-32": "mostly-cho",
+          "JP-41": "mostly-cho",
+          "JP-18": "all-cho",
+          "JP-21": "all-cho",
+          "JP-23": "all-cho",
+          "JP-24": "all-cho",
+          "JP-25": "all-cho",
+          "JP-26": "all-cho",
+          "JP-27": "all-cho",
+          "JP-28": "all-cho",
+          "JP-29": "all-cho",
+          "JP-30": "all-cho",
+          "JP-31": "all-cho",
+          "JP-33": "all-cho",
+          "JP-34": "all-cho",
+          "JP-35": "all-cho",
+          "JP-36": "all-cho",
+          "JP-37": "all-cho",
+          "JP-38": "all-cho",
+          "JP-39": "all-cho",
+          "JP-42": "all-cho",
+          "JP-45": "all-cho",
+          "JP-46": "all-cho",
+          "JP-47": "all-cho"
+        },
+        "pins": [
+          {
+            "id": "hokkaido-mori",
+            "lon": 140.58,
+            "lat": 42.1,
+            "tone": "coral",
+            "label": "北海道・森町",
+            "reading": "もりまち（129町中唯一まち）",
+            "note": "其餘128町均讀ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "iwate-miyagi",
+            "lon": 141.15,
+            "lat": 39.2,
+            "tone": "amber",
+            "label": "岩手・宮城",
+            "reading": "まち / ちょう 混在",
+            "note": "岩手 9ちょう・6まち；宮城 11まち・9ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "kanto-machi",
+            "lon": 139.6,
+            "lat": 36.1,
+            "tone": "blue",
+            "label": "關東全都縣",
+            "reading": "全町 まち",
+            "note": "茨城・栃木・群馬・埼玉・千葉・東京・神奈川",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "shizuoka-mori",
+            "lon": 137.93,
+            "lat": 34.84,
+            "tone": "coral",
+            "label": "靜岡・森町",
+            "reading": "もりまち（12町中唯一まち）",
+            "note": "其餘11町均讀ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "fukuoka-onga",
+            "lon": 130.67,
+            "lat": 33.85,
+            "tone": "teal",
+            "label": "福岡・北九州",
+            "reading": "28町まち / 遠賀町 おんがちょう",
+            "note": "西日本罕見まち優勢區",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "okinawa-son",
+            "lon": 127.7,
+            "lat": 26.3,
+            "inset": true,
+            "tone": "rose",
+            "label": "沖繩・南九州",
+            "reading": "町全ちょう；沖繩19村全そん",
+            "note": "鳥取・岡山・德島・宮崎・沖繩村全讀そん",
+            "chars": [
+              "町",
+              "村"
+            ]
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "jp-tani-sawa",
+        "chars": [
+          "谷",
+          "沢"
+        ],
+        "east": "沢（さわ／ざわ）；南關東 谷（や・やつ・やと）、東北 谷地（やち）",
+        "west": "谷（たに／だに）佔絕對優勢",
+        "boundary": "フォッサマグナ（糸魚川靜岡構造線）〜中部山岳交錯帶",
+        "examples": "軽井沢・渋谷・熊谷・谷津・谷戸 ↔ 鹿ヶ谷（ししがたに）・谷町（たにまち）・大谷（おおたに）",
+        "source": "鏡味完二・鏡味明克『地名の語源』；柳田國男『地名の研究』；山口恵一郎『地名を考える』"
+      },
+      {
+        "id": "jp-machi",
+        "chars": [
+          "町"
+        ],
+        "east": "まち優勢（關東7都縣・福島・新潟・富山全まち；北海道128/129・山梨7/8・靜岡11/12為ちょう）",
+        "west": "ちょう優勢（東海3縣・近畿・四國全ちょう；福岡28/29・熊本20/23・大分3/3為まち）",
+        "boundary": "中部（長野・富山まち優勢 ↔ 岐阜・福井・愛知全ちょう）；東北岩手・宮城混在",
+        "examples": "森町（北海道・靜岡 もりまち）、遠賀町（福岡 おんがちょう）、大町町（佐賀 おおまちちょう）",
+        "source": "総務省全国地方公共団体コード；西日本新聞（2016-04-08）"
+      },
+      {
+        "id": "jp-mura",
+        "chars": [
+          "村"
+        ],
+        "east": "北海道〜近畿全域一律訓讀 むら（無 そん 例）",
+        "west": "中國・四國・九州・沖繩部分音讀 そん（鳥取・岡山・德島・宮崎・沖繩全そん；鹿兒島混在）",
+        "boundary": "近畿以東全むら ↔ 山陰・山陽・四國・南九州・沖繩出現そん",
+        "examples": "檜原村（ひのはらむら）↔ 恩納村（おんなそん）・椎葉村（しいばそん）",
+        "source": "総務省全国地方公共団体コード"
+      },
+      {
+        "id": "jp-hara",
+        "chars": [
+          "原"
+        ],
+        "east": "はら・わら（關東・東北・中部平原地名多讀はら）",
+        "west": "九州北部〜南部多見 ばる（原田 はるだ・新原 しんばる・南原 はる）",
+        "boundary": "九州（福岡・佐賀・長崎・熊本・大分・宮崎・鹿兒島）集中的な「ばる／はる」讀法",
+        "examples": "秋葉原（あきはばら）・相模原（さがみはら）↔ 福岡 原（はる）・前原（まえばる）・原鶴（はらづる）",
+        "source": "鏡味完二・鏡味明克『地名の語源』；九州地名研究"
+      }
+    ]
+  }
+}

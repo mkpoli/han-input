@@ -28,6 +28,7 @@ export const PAGE_FILES = {
   radicals: () => import('../pages/Radicals.svelte'),
   variation: () => import('../pages/Variation.svelte'),
   dialects: () => import('../pages/Dialects.svelte'),
+  atlas: () => import('../pages/Atlas.svelte'),
   hun: () => import('../pages/Hun.svelte'),
   etymons: () => import('../pages/Etymons.svelte'),
   sawndip: () => import('../pages/Sawndip.svelte'),
