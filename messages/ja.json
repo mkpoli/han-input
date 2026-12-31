@@ -1905,7 +1905,7 @@
   "atlas.japan.row.jp-tani-sawa.west": "谷（たに・だに）が圧倒的優勢",
   "atlas.japan.row.jp-tani-sawa.boundary": "フォッサマグナ（糸魚川静岡構造線）〜中部山岳交錯帯",
   "atlas.japan.row.jp-machi.east": "まち優勢（関東7都県・福島・新潟・富山は全まち、北海道128/129・山梨7/8・静岡11/12はちょう）",
-  "atlas.japan.row.jp-machi.west": "ちょう優勢（東海3県・近畿・四国・沖縄は全ちょう、島根は川本町のみまち、福岡29/30・熊本20/23・大分3/3はまち）",
+  "atlas.japan.row.jp-machi.west": "ちょう優勢（東海3県・近畿・四国・沖縄は全ちょう、島根は川本町のみまち、福岡28/29・熊本20/23・大分3/3はまち）",
   "atlas.japan.row.jp-machi.boundary": "中部境界（長野・富山まち優勢と岐阜・福井・愛知全ちょう）、岩手・宮城混在",
   "atlas.japan.row.jp-mura.east": "北海道〜近畿全域で一律訓読むら（そん例なし）",
   "atlas.japan.row.jp-mura.west": "鳥取・岡山・徳島・宮崎・沖縄は全村そん、鹿児島はむら・そん混在",

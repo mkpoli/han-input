@@ -112,10 +112,14 @@ const japanRegions = file.features
   .map((/** @type {any} */ f) => {
     const id = /** @type {string} */ (f.properties.iso_3166_2)
     if (id === 'JP-47') {
+      const filterOki = (/** @type {Point[]} */ coords) => {
+        const [lon, lat] = coords[0]
+        return lon >= 123.5 && lon <= 128.5 && lat >= 24.0 && lat <= 27.1
+      }
       return {
         id,
         name: /** @type {string} */ (f.properties.name),
-        d: geomToPath(f.geometry, okiOffset, { minArea: 1.5, tol: 0.5 }),
+        d: geomToPath(f.geometry, okiOffset, { minArea: 1.5, tol: 0.5, filterRing: filterOki }),
       }
     }
     // Keep main islands for Tokyo/Kagoshima (exclude distant Ogasawara/Amami outside frame)

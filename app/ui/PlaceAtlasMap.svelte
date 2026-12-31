@@ -150,7 +150,21 @@
         <strong class="pin-place">{selectedPin.label}</strong>
         <span class="pin-note">{selectedPin.note}</span>
       </div>
-      <div class="pin-reading">{selectedPin.reading}</div>
+      <div class="pin-reading-row">
+        <div class="pin-reading">{selectedPin.reading}</div>
+        {#if selectedPin.chars?.length}
+          <div class="char-links" aria-label={t('atlas.characters')}>
+            {#each selectedPin.chars as ch (ch)}
+              <button
+                type="button"
+                class="char-chip"
+                class:active={route.c === ch}
+                onclick={() => open(ch)}
+              >{ch}</button>
+            {/each}
+          </div>
+        {/if}
+      </div>
       <div class="pin-pills">
         {#each projectedPins as pin (pin.id)}
           <button
@@ -367,6 +381,13 @@
   .pin-note {
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
+  }
+  .pin-reading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-sm);
+    flex-wrap: wrap;
   }
   .pin-reading {
     font-size: var(--ui-text-md);
