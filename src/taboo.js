@@ -180,7 +180,7 @@ const SUCCESSION = {
   'sixteen-kingdoms': ['後趙明帝', '後趙武帝', '後燕成武帝', '後秦武昭帝', '後秦文桓帝'],
   'northern-dynasties': ['北魏道武帝', '北魏太武帝', '北魏恭宗', '北魏獻文帝', '北魏孝文帝', '北魏宣武帝', '北魏孝明帝', '北魏孝武帝', '北齊文宣帝', '北齊神武帝', '北齊廢帝', '北周文帝', '北周武帝', '北周宣帝'],
   zhou: ['晉僖侯', '宋武公', '齊桓公', '魯定公'],
-  yuan: ['元修《宋史》', '表章回避字樣'],
+  yuan: ['元太祖', '元太宗', '元睿宗', '元定宗', '元憲宗', '元世祖', '元裕宗', '元順宗', '元成宗', '元武宗', '元仁宗', '元英宗', '元修《宋史》', '元代忌避', '表章回避字樣'],
   jin: ['晉宣帝', '晉景帝', '晉文帝', '晉武帝', '晉東海王世子', '晉愍帝', '晉明帝', '晉康帝', '晉簡文帝司馬昱', '晉簡文帝母', '桓彝'],
   'southern-dynasties': ['劉宋明帝', '劉宋後廢帝', '劉宋順帝', '齊宣帝', '齊高帝', '齊明帝之兄', '齊明帝', '梁武帝之曾祖', '梁文帝', '梁武帝', '梁昭明太子', '梁簡文帝', '梁敬帝', '侯景之祖', '侯景', '陳景帝', '陳武帝', '陳後主'],
   sui: ['隋太祖', '隋文帝', '隋太子', '隋煬帝'],
@@ -506,7 +506,7 @@ export function withSavedEdits(entries, heads) {
 }
 
 /** Periods whose shunned words fall into separate groups, each named by the reason given in `ruler`. */
-const SHUNNED_BY_REASON = new Set(['qin', 'song', 'ming', 'taiping'])
+const SHUNNED_BY_REASON = new Set(['qin', 'song', 'yuan', 'ming', 'taiping'])
 
 /**
  * List the characters avoided along with each entry's character: those whose entries name it as the character
