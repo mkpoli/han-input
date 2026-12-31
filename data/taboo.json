@@ -639,6 +639,18 @@
       "year": "2019",
       "pages": "pp. 18–24",
       "pagesEn": "pp. 18–24"
+    },
+    {
+      "id": "han-1994",
+      "author": "韓小忙",
+      "authorEn": "Han Xiaomang",
+      "work": "西夏避諱制度初探",
+      "workEn": "A Preliminary Study of the Western Xia Naming Taboo System (Xixia Bihui Zhidu Chutan)",
+      "edition": "寧夏社會科學1994年第5期（總第66期）",
+      "editionEn": "Social Sciences in Ningxia 1994, No. 5 (Issue 66)",
+      "pages": "第59–63頁",
+      "pagesEn": "pp. 59–63",
+      "year": "1994"
     }
   ],
   "entries": [
@@ -4549,7 +4561,7 @@
       "omissionEn": "Li Deming 李德明 stands as 李德昭 in the History of Liao",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 102–103：《遼史・聖宗本紀五》標點本校勘記以為避穆宗諱；王建按：諱「明」者應爲景宗"
+      "citation": "王建《史諱辭典》（2011）p. 102–103：《遼史・聖宗本紀五》標點本校勘記以為避穆宗諱；王建按：諱「明」者應爲景宗。亦見韓小忙〈西夏避諱制度初探〉（1994）p. 59（《遼史》避諱寫西夏李德明作「德昭」）。"
     },
     {
       "id": "liao-sub-zhong-shan",
@@ -4664,7 +4676,22 @@
       "omissionZh": "宋年號「明道」改「顯道」；范仲淹致元昊書稱後唐明宗爲「顯宗」",
       "omissionEn": "The Song era 明道 became 顯道, and 范仲淹, writing to Yuanhao, called 明宗 of Later Tang 顯宗",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 204：《宋史・外國傳一》：「初，宋改元明道，元昊避父諱，稱顯道於國中。」《日知錄》卷二三：「趙元昊以父名德明，改宋明道年號爲顯道。而范文正與元昊書，亦改後唐明宗爲顯宗。」又《續資治通鑑長編》卷一一一：「元昊避父名，輒稱顯道於國中。」"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 204：《宋史・外國傳一》：「初，宋改元明道，元昊避父諱，稱顯道於國中。」《日知錄》卷二三：「趙元昊以父名德明，改宋明道年號爲顯道。而范文正與元昊書，亦改後唐明宗爲顯宗。」又《續資治通鑑長編》卷一一一：「元昊避父名，輒稱顯道於國中。」亦見韓小忙〈西夏避諱制度初探〉（1994）p. 59、61（元昊避父德明諱改宋「明道」為「顯道」；另《天盛年改舊定新律令》第28條載直呼皇帝名諱者處斬，p. 59–60）。"
+    },
+    {
+      "id": "xixia-kai-guang",
+      "char": "開",
+      "tabooForm": "廣",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "xixia",
+      "ruler": "西夏景宗李元昊（忌避後晉破亡年號「開運」）",
+      "rulerEn": "Emperor Jingzong (Li Yuanhao, avoiding Later Jin's fallen era name Kaiyun)",
+      "kind": "substitution",
+      "omissionZh": "年號「開運」與五代後晉破亡年號雷同，忌避改稱「廣運」",
+      "omissionEn": "The era name 開運 matched the Later Jin reign in which it fell and was changed to 廣運",
+      "sourceId": "han-1994",
+      "citation": "韓小忙〈西夏避諱制度初探〉（1994）p. 59、61：據《宋史》卷四八五〈夏國傳上〉，公元1034年元昊改顯道三年為開運元年，以「開運」為五代石晉破亡之年號，遂隱諱改稱「廣運」。"
     },
     {
       "id": "jurchen-jin-yun",
@@ -18685,7 +18712,7 @@
       "omissionEn": "Li Yiyin 李彝殷 became 李彝興",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 104：《宋史・夏國傳》：「李彝興，夏州人也……本名彝殷，避宋宣祖諱，改『殷』爲『興』。」"
+      "citation": "王建《史諱辭典》（2011）p. 104：《宋史・夏國傳》：「李彝興，夏州人也……本名彝殷，避宋宣祖諱，改『殷』爲『興』。」亦見韓小忙〈西夏避諱制度初探〉（1994）p. 59、60–61（夏州李氏為宋宣祖避諱）。"
     },
     {
       "id": "song-sub-kuang-kang",
@@ -18980,7 +19007,7 @@
       "omissionEn": "Li Guangrui 李光睿 became 李克睿",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 103：《宋史・夏國傳》：「（李）克睿初名光睿，避太宗諱改『光』爲『克』。」"
+      "citation": "王建《史諱辭典》（2011）p. 103：《宋史・夏國傳》：「（李）克睿初名光睿，避太宗諱改『光』爲『克』。」亦見韓小忙〈西夏避諱制度初探〉（1994）p. 59、60（夏州李氏為宋太宗避諱）。"
     },
     {
       "id": "song-sub-yi-de",
