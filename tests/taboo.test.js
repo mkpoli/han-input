@@ -511,7 +511,25 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('lists the Western Han names in order of succession, private names last', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'western-han')
-    expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗詢奭禁驁欣衎長談')
+    expect(rows.map(e => e.char).join('')).toBe('邦雉盈楹恒啓徹弗茀詢詢奭禁驁欣衎長談')
+  })
+
+  test('includes Hanshu taboo entries cited to Poon (2019) and parses article titles cleanly', async () => {
+    const { citationParts } = await import('../src/taboo-citation.js')
+    const src = DATA.sources.find(s => s.id === 'poon-2019')
+    expect(src?.author).toBe('潘銘基')
+    expect(src?.year).toBe('2019')
+    const poon = DATA.entries.filter(e => e.sourceId === 'poon-2019')
+    expect(poon.map(e => `${e.char}->${e.tabooForm}`)).toEqual(['茀->孛', '詢->存', '莊->裝', '彪->叔皮'])
+    for (const e of poon) {
+      expect(e.citation).toMatch(/（2019）p\. \d+/)
+      const [first] = citationParts(e.citation)
+      expect(first.work).toBe('潘銘基〈《漢書》所見避諱資料研究〉（2019）')
+      expect(first.locus).toMatch(/^p\. \d+/)
+    }
+    const xunCun = poon.find(e => e.id === 'western-han-xun-cun')
+    expect(xunCun?.omissionZh).toContain('或為')
+    expect(xunCun?.omissionEn).toContain('possibly')
   })
 
   test('lists the Xin taboos between the two Han periods', () => {
