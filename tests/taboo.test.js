@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { citationParts } from '../src/taboo-citation.js'
 import {
   TABOO_CATEGORIES,
   TABOO_DYNASTIES,
@@ -1125,5 +1126,39 @@ describe('taboo-character reference dataset and helpers', () => {
     const base = DATA.entries.find(e => e.id === 'song-xian-ivd')
     expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBe('R+197E')
     expect(applyTabooRevision(base, base.id, { kind: 'taboo', char: base.char, tabooForm: base.tabooForm, ids: '⿰糹玄', dynasty: base.dynasty, ruler: base.ruler, rulerEn: base.rulerEn, rule: base.kind, source: base.citation }).rcc).toBeUndefined()
+  })
+
+  test('cites Liu and Yang (2021) on Southern Song Imperial Stone Classics taboo entries', () => {
+    const src = DATA.sources.find(s => s.id === 'liu-yang-2021')
+    expect(src).toBeDefined()
+    expect(src?.year).toBe('2021')
+    expect(src?.isbn).toBe('978-7-5531-1452-1')
+    const sourcesById = new Map(DATA.sources.map(s => [s.id, s]))
+    // Search by ISBN (present only in DATA.sources) to verify structured sourceId linkage.
+    const linked = filterTabooEntries(DATA.entries, { query: '978-7-5531-1452-1', sourcesById }).map(e => e.id)
+    expect(linked).toEqual(['song-sub-jing-qin', 'song-sub-rang-ze'])
+    const enriched = [
+      'song-kuang-ref',
+      'song-zhen-ref',
+      'song-jing-kou',
+      'song-yin-left',
+      'song-sub-jing-qin',
+      'song-sub-yin-shang',
+      'song-sub-kuang-zheng',
+      'song-sub-heng-chang',
+      'song-sub-zhen-zheng',
+      'song-sub-zheng-zheng-wei',
+      'song-sub-rang-xun',
+      'song-sub-rang-ze',
+      'song-sub-huan-wei',
+    ]
+    for (const id of enriched) {
+      const entry = DATA.entries.find(e => e.id === id)
+      const parts = citationParts(entry.citation)
+      expect(parts, id).toHaveLength(2)
+      expect(parts[1].work, id).toBe('劉相、楊立英《後學衡》（2021）')
+      expect(parts[1].locus, id).toMatch(/^第三輯 pp?\. \d+/)
+      expect(parts[1].body.length, id).toBeGreaterThan(0)
+    }
   })
 })
