@@ -64,6 +64,7 @@ export const NAV_SECTIONS = [
     id: 'regional',
     label: 'nav.group.regional',
     items: [
+      { path: 'atlas', label: 'nav.atlas' },
       { path: 'dialects', label: 'nav.dialects' },
       { path: 'sawndip', label: 'nav.sawndip' },
       { path: 'baiwen', label: 'nav.baiwen' },
