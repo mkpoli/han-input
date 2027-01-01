@@ -59,7 +59,7 @@ export function citationParts(citation) {
     const text = citation.slice(start, cuts[n]?.[0] ?? citation.length).replace(/^又/, '')
     const [colon] = outside(text, '：')
     const head = colon === undefined ? text : text.slice(0, colon)
-    const [, work, locus] = head.match(/^((?:[^《（]|（\d{4}）)*《[^》]*》(?:（[^（）《]*）)?(?:、[^《（]*《[^》]*》(?:（[^（）《]*）)?)*|[^《（]+(?=（))(.*)$/s) ?? [, head, '']
+    const [, work, locus] = head.match(/^((?:[^《〈（]|（\d{4}）)*(?:〈[^〉]*〉|《[^》]*》)(?:（[^（）《〈]*）)?(?:、[^《〈（]*(?:〈[^〉]*〉|《[^》]*》)(?:（[^（）《〈]*）)?)*|[^《〈（]+(?=（))(.*)$/s) ?? [, head, '']
     return { work: work.replace(/。$/, ''), locus: locus.trim().replace(/。$/, ''), body: colon === undefined ? [] : bodyOf(text.slice(colon + 1)) }
   })
 }
