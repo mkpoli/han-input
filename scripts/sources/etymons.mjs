@@ -1,5 +1,7 @@
 // Reads the Han etymon that a source states for a Vietnamese or Zhuang word.
 
+import { compareSyllables, syllable } from './syllable-order.mjs'
+
 /** @typedef {'vi' | 'za'} Lang */
 /** @typedef {{ lang: Lang, word: string, pos?: string, text: string, forms: string[], glosses: string[] }} WiktionaryEntry */
 /** @typedef {{ id: string, age: string, reference?: string }} WoldNote */
@@ -8,8 +10,9 @@
  * `text` is Wiktionary's etymology section, and a row without one rests on WOLD alone. `alt` holds the
  * other written forms of the etymon, `pinghua` its readings in the Tingzi Pinghua of Nanning,
  * `rare` set when the table may have derived them from Middle Chinese. `proposals` names the articles whose
- * author proposes the etymon.
- * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[], rare?: true, proposals?: ProposalId[] }} EtymonEntry
+ * author proposes the etymon. `sv` holds the Sino-Vietnamese readings that the etymology section gives for the etymon, and
+ * `rhyme` is the rhyme and tone of the word, see `syllable-order.mjs`.
+ * @typedef {{ lang: Lang, word: string, etymon: string, alt?: string, gloss: string, chars: string[], text?: string, unsettled?: true, wold?: WoldNote, pinghua?: string[], rare?: true, proposals?: ProposalId[], sv?: string[], rhyme?: string }} EtymonEntry
  */
 
 // WOLD words whose etymon Wiktionary does not state. WOLD lists no characters, so each comes from the
@@ -173,6 +176,21 @@ export function readWold(forms, borrowings, meanings) {
   })
 }
 
+/** The Sino-Vietnamese readings that the etymology section gives for the etymon, as in 風 ("wind", SV: *phong*),
+ * 辮/編 (SV: *biện*) or 示 (*thị*, "altar").
+ * @param {EtymonEntry} row @returns {string[]} */
+export function sinoVietnamese({ word, etymon, alt = '', text = '' }) {
+  if (new RegExp(`^Sino-Vietnamese word from ${etymon}`, 'u').test(text)) return [word]
+  for (const { 1: given, index } of text.matchAll(/SV:?\s*([^);”]+)/gu)) {
+    const named = text.slice(0, index).match(/\p{Script=Han}(?:\/\p{Script=Han})*/gu)?.at(-1) ?? ''
+    if (![...etymon + alt].some(char => named.includes(char))) continue
+    const readings = given.split(/[,/]| or /u).map(part => part.trim()).filter(part => syllable(part, 'vi'))
+    if (readings.length) return readings
+  }
+  const bare = new RegExp(`${etymon} \\((\\p{Script=Latin}[\\p{Script=Latin}\\p{M}]*), “`, 'u').exec(text)?.[1]
+  return bare && syllable(bare, 'vi') ? [bare] : []
+}
+
 /**
  * @param {{ entries: WiktionaryEntry[], forms: string, borrowings: string, meanings: string, variants: string, pinghua: Map<string, string[]>, common: ReadonlySet<string> }} input
  */
@@ -236,6 +254,11 @@ export function buildEtymons({ entries, forms, borrowings, meanings, variants, p
     if (row) { row.proposals = [...row.proposals ?? [], by]; continue }
     rows.set(`proposed\t${word}\t${etymon}`, { lang: 'za', word, etymon, ...altOf(etymon), gloss, chars: [char], ...readingOf(etymon), proposals: [by] })
   }
-  const list = [...rows.values()].sort((a, b) => a.lang.localeCompare(b.lang) || a.word.localeCompare(b.word, 'vi') || a.etymon.localeCompare(b.etymon))
+  const list = [...rows.values()].map(row => {
+    const sv = row.lang === 'vi' ? sinoVietnamese(row) : []
+    const rhyme = syllable(row.word, row.lang)?.rhyme
+    if (!rhyme) throw new Error(`no rhyme for ${row.word}`)
+    return { ...row, ...(sv.length ? { sv } : {}), rhyme }
+  }).sort((a, b) => a.lang.localeCompare(b.lang) || compareSyllables(a.word, b.word, a.lang) || a.word.localeCompare(b.word, 'vi') || a.etymon.localeCompare(b.etymon))
   return { entries: list, skipped }
 }

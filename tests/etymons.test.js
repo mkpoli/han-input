@@ -3,6 +3,7 @@ import data from '../data/etymons.json' with { type: 'json' }
 import { etymonFilters, etymonQuery, etymonsOf, findEtymons, onlyProposed, PROPOSAL_SOURCES, wiktionaryUrl } from '../app/lib/etymons.js'
 import { isHan } from '../src/fold.js'
 import { buildEtymons, PROPOSED, RIVALS, statedEtymons, WOLD_ONLY } from '../scripts/sources/etymons.mjs'
+import { compareSyllables, syllable } from '../scripts/sources/syllable-order.mjs'
 
 const rows = data.entries
 const etymons = text => statedEtymons(text).map(item => item.etymon)
@@ -53,7 +54,7 @@ describe('reading an etymology section', () => {
         entry('ngói', '瓦', ['𤬪'], 'tile'), entry('ngói', '瓦', ['𪇋'], 'turtle dove'), entry('bện', '辮/編', ['絆', '辮'], 'to plait'),
         entry('mong', '望', ['懞'], 'to hope'), entry('cầu', '橋', ['梂'], 'bridge'), { lang: 'za', word: 'bit', text: 'From Chinese 筆 (MC pit).', forms: ['筆', '笔', '𣭈', 'bit'], glosses: ['pen'] },
         { lang: 'za', word: 'yiuh', text: 'From Chinese 鷂 (MC yewH).', forms: ['鷂', '𪀕'], glosses: ['hawk'] }] })
-    expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'] })
+    expect(entries.find(row => row.word === 'bit')).toEqual({ lang: 'za', word: 'bit', etymon: '筆', alt: '笔', gloss: 'pen', chars: ['𣭈'], text: 'From Chinese 筆 (MC pit).', pinghua: ['pɐt7b'], rhyme: 'it' })
     // A character outside level 1 of the table keeps its reading, marked.
     expect(entries.find(row => row.word === 'yiuh')).toMatchObject({ etymon: '鷂', pinghua: ['jiu6'], rare: true })
     /** @param {string} word */
@@ -84,7 +85,7 @@ describe('the table', () => {
       expect(PROPOSAL_SOURCES[by].url).toStartWith('https://')
     }
     expect(rows.filter(row => row.proposals).length).toBe(PROPOSED.length)
-    expect(rows.filter(row => row.proposals && !onlyProposed(row)).map(row => row.word)).toEqual(['baed', 'beuq', 'bingz', 'biz'])
+    expect(rows.filter(row => row.proposals && !onlyProposed(row)).map(row => row.word)).toEqual(['baed', 'beuq', 'biz', 'bingz'])
   })
   test('has the words the sources are known to derive', () => {
     const of = word => rows.filter(row => row.word === word).map(row => row.etymon)
@@ -128,6 +129,32 @@ describe('search', () => {
   })
   test('links the section of the word in its language', () => {
     expect(wiktionaryUrl({ word: 'giếng', lang: 'vi' })).toBe('https://en.wiktionary.org/wiki/gi%E1%BA%BFng#Vietnamese')
+  })
+})
+
+describe('order of the etymon table', () => {
+  const sorted = (/** @type {string[]} */ list, /** @type {'vi' | 'za'} */ lang) => list.toSorted((a, b) => compareSyllables(a, b, lang))
+  test('rhyme first, then tone, then initial', () => {
+    expect(sorted(['đống', 'phong', 'chúng', 'trung', 'đông', 'bông', 'long'], 'vi')).toEqual(['phong', 'long', 'bông', 'đông', 'đống', 'trung', 'chúng'])
+    expect(sorted(['doengz', 'gak', 'boeng', 'gag', 'doeng', 'bak'], 'za')).toEqual(['bak', 'gak', 'gag', 'boeng', 'doeng', 'doengz'])
+    // Zhuang r is a velar fricative.
+    expect(sorted(['haemx', 'raemx', 'caemx'], 'za')).toEqual(['caemx', 'raemx', 'haemx'])
+  })
+  test('one rhyme for two spellings, and nothing for text that is no syllable', () => {
+    expect(syllable('kỵ', 'vi')?.rhyme).toBe('ị')
+    expect(syllable('giếng', 'vi')?.rhyme).toBe(syllable('tiếng', 'vi')?.rhyme)
+    expect(syllable('yên', 'vi')?.rhyme).toBe(syllable('tiên', 'vi')?.rhyme)
+    expect(syllable('quyển', 'vi')?.rhyme).toBe(syllable('chuyển', 'vi')?.rhyme)
+    expect(syllable('quả', 'vi')?.rhyme).toBe('ỏa')
+    expect(syllable('gag', 'za')?.rhyme).toBe('ag')
+    expect(syllable('xả lại', 'vi')).toBeNull()
+  })
+  test('each rhyme with its tone stands in one place', () => {
+    const runs = data.entries.map(row => `${row.lang} ${row.rhyme}`).filter((name, i, all) => name !== all[i - 1])
+    expect(new Set(runs).size).toBe(runs.length)
+    expect(data.entries.find(row => row.word === 'bùng')?.sv).toEqual(['phong'])
+    expect(data.entries.find(row => row.word === 'bện')?.sv).toEqual(['biện'])
+    expect(data.entries.find(row => row.word === 'thờ' && row.etymon === '示')?.sv).toEqual(['thị'])
   })
 })
 

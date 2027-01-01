@@ -83,7 +83,10 @@
         <th scope="col" role="columnheader">{t('hun.sourceLabel')}</th>
       </tr></thead>
       <tbody role="rowgroup">
-        {#each shown as row (`${row.lang}\t${row.word}\t${row.etymon}\t${row.text ?? ''}`)}
+        {#each shown as row, index (`${row.lang}\t${row.word}\t${row.etymon}\t${row.text ?? ''}`)}
+          {#if !filters.text && (!index || row.lang !== shown[index - 1].lang || row.rhyme !== shown[index - 1].rhyme)}
+            <tr class="rhyme" role="row"><th colspan="4" scope="rowgroup" role="rowheader" lang={row.lang}>{row.rhyme}</th></tr>
+          {/if}
           <tr role="row">
             <th scope="row" role="rowheader">
               <span class="word" lang={row.lang}>{row.word}</span>
@@ -92,6 +95,7 @@
             <td class="chars" role="cell">{#each row.chars as char (char)}{@render glyph(char, false)}{/each}</td>
             <td class="etymon" role="cell">
               {@render glyph(row.etymon, true, onlyProposed(row))}
+              {#if row.sv}<span class="ui-hint">{t('etymons.sinoViet')} <span lang="vi">{row.sv.join(' · ')}</span></span>{/if}
               {#if onlyProposed(row)}<Note label={t('etymons.proposed')} text={t('etymons.proposedNote')} tag />{/if}
               {#if row.unsettled}<Note label={t('etymons.unsettled')} text={t('etymons.unsettledNote')} tag />{/if}
               {#if row.pinghua}<span class="ui-hint"><Note label={t('etymons.pinghua')} text={t('etymons.pinghuaNote')} /> <span lang="und-Latn">{row.pinghua.join(' · ')}</span>{#if row.rare}{' '}<Note label={t('etymons.rare')} text={t('etymons.rareNote')} tag />{/if}</span>{/if}
@@ -149,6 +153,7 @@
   .source>div{display:grid;gap:var(--ui-space-xs);font-size:var(--ui-text-sm)}
   .source>div>span{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
   .gloss{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+  .rhyme th{padding-block:var(--ui-space-md) var(--ui-space-xs);text-align:start;font:600 var(--ui-text-lg)/1.4 var(--ui-font-script);color:var(--ui-color-ink)}
   .quote-toggle{min-block-size:1.5rem;justify-self:start;display:inline-flex;align-items:center;gap:var(--ui-space-xs);padding:0;border:0;background:none;color:var(--ui-color-accent-ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .quote-toggle svg{transition:rotate 120ms}
   .quote-toggle[aria-expanded=true] svg{rotate:180deg}
