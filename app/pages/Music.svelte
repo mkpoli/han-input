@@ -219,7 +219,7 @@
     {#if view === 'pitch'}
       <PitchTables entries={filtered} {drawings} langOf={signLang} onSelect={selectEntry} />
       {#if activeSystem === 'nanguan' && ['all', 'quanzhou'].includes(activeSubsystem) && !query}
-        <TuningTable entries={dataset.entries} sources={sourcesById} {drawings} onSelect={selectEntry} />
+        <TuningTable {entries} sources={sourcesById} {drawings} onSelect={selectEntry} />
       {/if}
     {:else}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
