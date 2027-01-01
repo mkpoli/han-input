@@ -612,6 +612,21 @@
       "pages": "第104–112頁",
       "pagesEn": "pp. 104–112",
       "year": "2019"
+    },
+    {
+      "id": "liu-yang-2021",
+      "author": "劉相、楊立英",
+      "authorEn": "Liu Xiang and Yang Liying",
+      "work": "從南宋《御書石經》諱例看宋代避諱慣例",
+      "workEn": "Cong Nansong Yushu Shijing Huili Kan Songdai Bihui Guanli [Song-Dynasty Taboo Conventions Seen from the Southern Song Imperial Stone Classics]",
+      "edition": "《後學衡》第三輯",
+      "editionEn": "Houxueheng, vol. 3",
+      "publisher": "巴蜀書社",
+      "publisherEn": "Bashu Shushe",
+      "year": "2021",
+      "pages": "第183–198頁",
+      "pagesEn": "pp. 183–198",
+      "isbn": "978-7-5531-1452-1"
     }
   ],
   "entries": [
@@ -3620,7 +3635,7 @@
         }
       ],
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（匡作⿸⿾𠃍干）。",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 162（匡作⿸⿾𠃍干）。又劉相、楊立英《後學衡》（2021）第三輯 pp. 187–191、193：據阮元《兩浙金石志》，南宋《御書石經》《毛詩》《春秋左傳》《論語》刻石「匡」皆並缺「匚」底橫與「王」末橫。",
       "rcc": "R+21F0"
     },
     {
@@ -3789,7 +3804,7 @@
       ],
       "avoids": "禎",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 394（貞作㇯貞二）。又劉相、楊立英《後學衡》（2021）第三輯 pp. 186–187、189：南宋《御書石經》《周易》《尚書》《毛詩》《春秋左傳》刻石「貞」缺第五、第六畫。",
       "rcc": "R+21F5"
     },
     {
@@ -11357,7 +11372,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 150（敬省「口」作㇯敬口）。",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 150（敬省「口」作㇯敬口）。又劉相、楊立英《後學衡》（2021）第三輯 pp. 186、188–189、192–193：南宋《御書石經》《周易》《尚書》《毛詩》《中庸》《春秋左傳》及《論語》第五、六石「敬」皆缺「口」部。",
       "rcc": "R+2262"
     },
     {
@@ -11651,7 +11666,7 @@
       ],
       "evidence": "secondary",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 340：宋石經《尚書・禹貢》「九江孔殷」、《論語・衛靈公篇》「乘殷之輅」，「殷」字缺筆如此。又劉相、楊立英《後學衡》（2021）第三輯 pp. 186–189、193：《周易》《尚書》《毛詩》《中庸》《論語》刻石「殷」皆缺第六畫。",
       "rcc": "R+226E"
     },
     {
@@ -18285,8 +18300,8 @@
       "omissionZh": "宋石經《論語》「敬事」作「欽事」",
       "omissionEn": "The Song stone classics have 欽事 for 敬事 in the Analects",
       "evidence": "secondary",
-      "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 145：《論語・學而》阮元校勘記：「宋石經避廟諱，『敬』作『欽』。」"
+      "sourceId": "liu-yang-2021",
+      "citation": "王建《史諱辭典》（2011）p. 145：《論語・學而》阮元校勘記：「宋石經避廟諱，『敬』作『欽』。」又劉相、楊立英《後學衡》（2021）第三輯 pp. 192–195、197：據阮元《兩浙金石志》，南宋《御書石經》《論語》第一、二、四石與《孟子》第三、八、九、十、十一石「敬」並改作「欽」，前五經以缺筆為主而《論語》《孟子》以改字為主，作者據以印證後二經為憲聖皇后吳氏所書。"
     },
     {
       "id": "song-sub-jing-yan",
@@ -18587,7 +18602,7 @@
       "omissionEn": "The Song stone classics have 商人 for 殷人 in the Mencius, and the district 殷城 became 商城",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 159：《孟子・滕文公上》阮元校勘記：「石經『殷』諱作『商』。」"
+      "citation": "王建《史諱辭典》（2011）p. 159：《孟子・滕文公上》阮元校勘記：「石經『殷』諱作『商』。」又劉相、楊立英《後學衡》（2021）第三輯 pp. 192–195：南宋《御書石經》《論語》第一、四石及《孟子》第四、五、八、十一石「殷」改作「商」。"
     },
     {
       "id": "song-sub-yin-shang-shui",
@@ -18728,7 +18743,7 @@
       "omissionEn": "The Song stone classics have 正 for 匡 in the Mencius",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 262：《孟子・滕文公上》阮元校勘記：「石經『匡』諱作『正』。」"
+      "citation": "王建《史諱辭典》（2011）p. 262：《孟子・滕文公上》阮元校勘記：「石經『匡』諱作『正』。」又劉相、楊立英《後學衡》（2021）第三輯 p. 194：南宋《御書石經》《孟子》第五石《滕文公上》「匡之直之」改作「正」。"
     },
     {
       "id": "song-sub-kuang-fu",
@@ -19164,7 +19179,7 @@
       "omissionEn": "The Song stone classics have 常心 for 恒心 in the Mencius",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 19：《孟子・滕文公上》阮元校勘記：「石經『恒』諱作『常』。」"
+      "citation": "王建《史諱辭典》（2011）p. 19：《孟子・滕文公上》阮元校勘記：「石經『恒』諱作『常』。」又劉相、楊立英《後學衡》（2021）第三輯 pp. 193–194：南宋《御書石經》《論語》第三石《述而》及《孟子》第五、十石「恒」改作「常」。"
     },
     {
       "id": "song-sub-heng-tai",
@@ -19431,7 +19446,7 @@
       "omissionEn": "The reign title 貞觀 stands as 正觀",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 263：陳垣《史諱舉例》卷三：「宋人書『貞觀』年號或爲『正觀』……避仁宗嫌名改。」"
+      "citation": "王建《史諱辭典》（2011）p. 263：陳垣《史諱舉例》卷三：「宋人書『貞觀』年號或爲『正觀』……避仁宗嫌名改。」又劉相、楊立英《後學衡》（2021）第三輯 p. 194：南宋《御書石經》《孟子》第七石《萬章上》「主司城貞子」亦改作「正」。"
     },
     {
       "id": "song-sub-zhen-zhen-guan",
@@ -19596,7 +19611,7 @@
       "omissionEn": "Wei Zheng 魏徵 stands as 魏正",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 195：馬永卿《嬾真子錄》卷一「《魏徵傳》」勞平甫校：「原本作『正』，避宋諱，今改。」"
+      "citation": "王建《史諱辭典》（2011）p. 195：馬永卿《嬾真子錄》卷一「《魏徵傳》」勞平甫校：「原本作『正』，避宋諱，今改。」又劉相、楊立英《後學衡》（2021）第三輯 p. 194：據阮元《兩浙金石志》，南宋《御書石經》《孟子》第十石《告子下》「徵於色」改作「正」（按《孟子校勘記》作「證」）。"
     },
     {
       "id": "song-sub-zheng-zhen",
@@ -19699,7 +19714,7 @@
       "omissionEn": "The Song stone classics have 遜 for 讓 in the Analects",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 221：《論語・學而》阮元校勘記：「宋石經避諱，『讓』作『遜』。」"
+      "citation": "王建《史諱辭典》（2011）p. 221：《論語・學而》阮元校勘記：「宋石經避諱，『讓』作『遜』。」又劉相、楊立英《後學衡》（2021）第三輯 pp. 192–195：南宋《御書石經》《論語》第一、二、三石及《孟子》第三、十一石「讓」改作「遜」。"
     },
     {
       "id": "song-sub-rang-bi",
@@ -19723,11 +19738,11 @@
       "ruler": "濮安懿王趙允讓（宋英宗生父）",
       "rulerEn": "Zhao Yunrang, Prince An'yi of Pu (birth father of Emperor Yingzong of Song)",
       "kind": "substitution",
-      "omissionZh": "宋高宗御書石經《孟子》「讓」作「責」",
-      "omissionEn": "責 stands for 讓 in the Mencius of the stone classics in Emperor Gaozong's hand",
+      "omissionZh": "南宋《御書石經》《孟子》「讓」作「責」",
+      "omissionEn": "責 stands for 讓 in the Mencius of the Southern Song Imperial Stone Classics",
       "evidence": "secondary",
-      "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 253：陳垣《史諱舉例》卷二：「宋高宗御書石經《孟子》『無辭遜之心』、『掊克在位則有責』……讓改爲遜或爲責。」"
+      "sourceId": "liu-yang-2021",
+      "citation": "王建《史諱辭典》（2011）p. 253：陳垣《史諱舉例》卷二：「宋高宗御書石經《孟子》『無辭遜之心』、『掊克在位則有責』……讓改爲遜或爲責。」又劉相、楊立英《後學衡》（2021）第三輯 pp. 194、197：南宋《御書石經》《孟子》第十石《告子下》「則有讓」改作「責」，作者歸為憲聖皇后吳氏所書。"
     },
     {
       "id": "song-sub-rang-jin",
@@ -20018,7 +20033,7 @@
       "omissionEn": "Duke Huan of Qi 齊桓公 stands as 齊威公",
       "evidence": "secondary",
       "sourceId": "wang-2011",
-      "citation": "王建《史諱辭典》（2011）p. 193：劉錫信《歷代諱名考・諡號》：「宋欽宗諱桓，宋人於前代諡『桓』者皆稱曰『威』，如齊桓公作威公之類。」"
+      "citation": "王建《史諱辭典》（2011）p. 193：劉錫信《歷代諱名考・諡號》：「宋欽宗諱桓，宋人於前代諡『桓』者皆稱曰『威』，如齊桓公作威公之類。」又劉相、楊立英《後學衡》（2021）第三輯 p. 194：南宋《御書石經》《孟子》第三石《公孫丑下》「桓公之於管仲」、第十石《告子下》「桓公為盛」並改作「威」。"
     },
     {
       "id": "song-sub-huan-chang",
