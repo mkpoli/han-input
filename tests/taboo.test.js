@@ -825,10 +825,21 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(rows.map(e => e.char + e.tabooForm)).toEqual(['徒城', '空城', '白皓', '宋商', '陳田'])
   })
 
-  test('puts Western Xia between Liao and Jin, with 明 written 顯', () => {
+  test('puts Western Xia between Liao and Jin, with 明 written 顯 and 開運 changed to 廣運', async () => {
+    const { citationParts } = await import('../src/taboo-citation.js')
     const at = TABOO_DYNASTIES.indexOf('xixia')
     expect(TABOO_DYNASTIES.slice(at - 1, at + 2)).toEqual(['liao', 'xixia', 'jurchen-jin'])
-    expect(DATA.entries.filter(e => e.dynasty === 'xixia').map(e => e.char + e.tabooForm)).toEqual(['明顯'])
+    expect(sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'xixia').map(e => e.char + e.tabooForm)).toEqual(['明顯', '開廣'])
+    const src = DATA.sources.find(s => s.id === 'han-1994')
+    expect(src?.author).toBe('韓小忙')
+    expect(src?.year).toBe('1994')
+    const kai = DATA.entries.find(e => e.id === 'xixia-kai-guang')
+    expect(kai?.sourceId).toBe('han-1994')
+    expect(kai?.category).toBe('avoidance')
+    expect(kai?.citation).toContain('p. 59、61')
+    const [first] = citationParts(kai.citation)
+    expect(first.work).toBe('韓小忙〈西夏避諱制度初探〉（1994）')
+    expect(first.locus).toBe('p. 59、61')
   })
 
   test('lists the characters 元典章 keeps out of memorials, none with a replacement', () => {
