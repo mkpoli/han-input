@@ -902,6 +902,7 @@
   "wiki.saved": "已發布",
   "wiki.sent": "建議已提交",
   "wiki.locked": "此處已停用編輯。",
+  "wiki.signIn": "請先登入再編輯。",
   "wiki.latest": "最新版本",
   "wiki.rebase": "將我的修改套用至此版本",
   "wiki.draftChanged": "此草稿已在其他分頁中修改。你編輯的版本仍在目前分頁中開啟。",

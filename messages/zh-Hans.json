@@ -902,6 +902,7 @@
   "wiki.saved": "已发布",
   "wiki.sent": "建议已提交",
   "wiki.locked": "此处已禁用编辑。",
+  "wiki.signIn": "请先登录再编辑。",
   "wiki.latest": "最新版本",
   "wiki.rebase": "将我的修改应用到此版本",
   "wiki.draftChanged": "此草稿已在其他标签页中修改。你编辑的版本仍在当前标签页中打开。",

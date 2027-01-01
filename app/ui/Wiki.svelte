@@ -3,6 +3,8 @@
   import { tick } from 'svelte'
   import { t, i18n } from '../lib/i18n.svelte.js'
   import { pageRoom, explicitSubmit, wikiError } from '../lib/wiki.svelte.js'
+  import { account, loadAccount, signInHref } from '../lib/account.svelte.js'
+  import { ACCOUNT_TOPICS } from '../../src/wiki.js'
   import { say } from '../lib/clip.svelte.js'
   import RevisionBody from './RevisionBody.svelte'
   import { importedRevision } from '../lib/imported.svelte.js'
@@ -11,9 +13,13 @@
   /** @type {{ room?:import('../lib/wiki.svelte.js').Room, title?:string, revisionsOnly?:boolean, fields?:[string,string][] }} */
   let { room: provided, title = '', revisionsOnly = false, fields = [] } = $props()
   const room = $derived(provided ?? pageRoom())
+  const restricted = $derived(ACCOUNT_TOPICS.has(room.topic))
+  const canWrite = $derived(!restricted || !!account.person)
+  $effect(() => { if (restricted) void loadAccount() })
   let dialog = $state(/** @type {HTMLDialogElement | undefined} */ (undefined))
   let tab = $state('')
   let error = $state('')
+  let signedOut = $state(false)
   let busy = $state(false)
   let field = $state('')
   let text = $state('')
@@ -52,6 +58,7 @@
     const started = session
     busy = true
     error = ''
+    signedOut = false
     try {
       await current.write(change)
       if (started !== session || room !== current || !dialog?.open) return
@@ -61,6 +68,8 @@
       }
     } catch (e) {
       if (started === session && room === current && dialog?.open) error = wikiError(e)
+      signedOut = e instanceof Error && e.message === 'wiki.signIn'
+      if (signedOut) void loadAccount({ force: true })
     } finally { if (started === session) busy = false }
   }
 
@@ -77,8 +86,12 @@
 
 <div class="actions">
   {#if !revisionsOnly}
-    <button type="button" class="ui-button" data-size="sm" onclick={() => show('post')}>＋ {t('wiki.post')}</button>
-    <button type="button" class="ui-button" data-size="sm" data-variant="quiet" onclick={() => show('suggest')}>{t('wiki.suggest')}</button>
+    {#if canWrite}
+      <button type="button" class="ui-button" data-size="sm" onclick={() => show('post')}>＋ {t('wiki.post')}</button>
+      <button type="button" class="ui-button" data-size="sm" data-variant="quiet" onclick={() => show('suggest')}>{t('wiki.suggest')}</button>
+    {:else if account.offered}
+      <a class="ui-button" data-size="sm" href={signInHref()}>✎ {t('wiki.edit')}</a>
+    {/if}
     {#if room.posts.length}
       <button type="button" class="ui-button" data-size="sm" onclick={() => show('posts')}>{t('wiki.posts')} · {room.posts.length}</button>
     {/if}
@@ -146,7 +159,7 @@
               <details><summary>{t('wiki.original')}</summary><RevisionBody data={originalEntry} /></details>
             {/if}
           {/if}
-          {#if room.ready}
+          {#if room.ready && canWrite}
             <div class="actions">
               {#if tab === 'posts'}
                 <button class="ui-button" data-size="sm" type="button" onclick={() => show('post',row)}>{t('wiki.edit')}</button>
@@ -170,7 +183,7 @@
         <button type="button" class="ui-button" onclick={() => room.older()}>{t('wiki.more')}</button>
       {/if}
     {/if}
-    {#if (error && !conflict) || room.error || room.failed}<p role="alert">{error || wikiError(room.error)}</p>{/if}
+    {#if (error && !conflict) || room.error || room.failed}<p role="alert">{error || wikiError(room.error)}{#if signedOut && error}{' '}<a href={signInHref()} target="_blank" rel="noopener">{t('account.signIn')}</a>{/if}</p>{/if}
   </dialog>
 {/key}
 

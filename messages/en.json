@@ -902,6 +902,7 @@
   "wiki.saved": "Published",
   "wiki.sent": "Suggestion submitted",
   "wiki.locked": "Editing is disabled here.",
+  "wiki.signIn": "Sign in to edit.",
   "wiki.latest": "Latest revision",
   "wiki.rebase": "Apply my changes to this revision",
   "wiki.draftChanged": "This draft changed in another tab. Your version is still open.",
