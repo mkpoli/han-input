@@ -16,58 +16,24 @@
         ],
         "legend": [
           {
-            "key": "gol-high",
-            "tone": "amber"
+            "key": "gol",
+            "tone": "amber",
+            "shape": "circle"
           },
           {
-            "key": "gol-general",
-            "tone": "sand"
-          },
-          {
-            "key": "sil-core",
-            "tone": "teal"
-          },
-          {
-            "key": "gol-sil-mixed",
-            "tone": "striped"
+            "key": "sil",
+            "tone": "teal",
+            "shape": "diamond"
           }
         ],
-        "regions": {
-          "KP-08": "gol-high",
-          "KP-09": "gol-high",
-          "KP-13": "gol-high",
-          "KP-10": "gol-high",
-          "KP-04": "gol-high",
-          "KP-03": "gol-high",
-          "KP-02": "gol-high",
-          "KP-07": "gol-high",
-          "KP-01": "gol-general",
-          "KP-05": "gol-general",
-          "KP-06": "gol-general",
-          "KR-11": "gol-general",
-          "KR-28": "gol-general",
-          "KR-41": "gol-general",
-          "KR-48": "gol-general",
-          "KR-26": "gol-general",
-          "KR-31": "gol-general",
-          "KR-49": "gol-general",
-          "KR-43": "sil-core",
-          "KR-44": "sil-core",
-          "KR-30": "sil-core",
-          "KR-50": "sil-core",
-          "KR-45": "sil-core",
-          "KR-46": "sil-core",
-          "KR-29": "sil-core",
-          "KR-42": "gol-sil-mixed",
-          "KR-47": "gol-sil-mixed",
-          "KR-27": "gol-sil-mixed"
-        },
         "pins": [
           {
             "id": "onseong",
             "lon": 130,
             "lat": 42.95,
-            "tone": "amber",
+            "types": [
+              "gol"
+            ],
             "label": "穩城・咸北",
             "reading": "古作谷 고작골",
             "note": "朝・日平行文獻",
@@ -79,8 +45,10 @@
             "id": "pyongyang",
             "lon": 125.75,
             "lat": 39.03,
-            "tone": "amber",
-            "label": "平壤・西北",
+            "types": [
+              "gol"
+            ],
+            "label": "平壤・平南",
             "reading": "七谷 칠골 / 石洞 Tol-gol",
             "note": "小藤・金澤 (1903)",
             "chars": [
@@ -92,7 +60,9 @@
             "id": "kaesong",
             "lon": 126.56,
             "lat": 37.97,
-            "tone": "sand",
+            "types": [
+              "gol"
+            ],
             "label": "開城・京畿",
             "reading": "加莫洞 가막골",
             "note": "《龍飛御天歌》1447",
@@ -104,7 +74,9 @@
             "id": "yongsan",
             "lon": 126.97,
             "lat": 37.53,
-            "tone": "sand",
+            "types": [
+              "gol"
+            ],
             "label": "漢城・龍山",
             "reading": "배다리골・작작골",
             "note": "龍山舊洞名",
@@ -113,25 +85,14 @@
             ]
           },
           {
-            "id": "gangwon",
-            "lon": 128.4,
-            "lat": 37.75,
-            "tone": "striped",
-            "label": "江原山間",
-            "reading": "골/굴 高密度；局部 실>일",
-            "note": "江原・慶北交錯帶",
-            "chars": [
-              "谷",
-              "洞"
-            ]
-          },
-          {
             "id": "jincheon",
             "lon": 127.44,
             "lat": 36.86,
-            "tone": "teal",
+            "types": [
+              "sil"
+            ],
             "label": "忠北・鎮川",
-            "reading": "楡谷 늘읍실・東谷 동실",
+            "reading": "楡谷 늘읍실・東谷 동실・大實 큰실",
             "note": "《朝鮮地誌資料》1911",
             "chars": [
               "谷",
@@ -142,7 +103,9 @@
             "id": "yecheon",
             "lon": 128.45,
             "lat": 36.65,
-            "tone": "striped",
+            "types": [
+              "sil"
+            ],
             "label": "慶北・醴泉",
             "reading": "金塘室 금당실",
             "note": "嶺南內陸 실 聚落",
@@ -154,10 +117,13 @@
             "id": "daejeon",
             "lon": 127.38,
             "lat": 36.35,
-            "tone": "teal",
+            "types": [
+              "sil",
+              "gol"
+            ],
             "label": "大田・忠南",
             "reading": "屯谷洞 두니실 / 둔골",
-            "note": "실・골 並存",
+            "note": "同地並存",
             "chars": [
               "谷",
               "洞"
@@ -167,7 +133,9 @@
             "id": "hwasun",
             "lon": 127,
             "lat": 35.06,
-            "tone": "teal",
+            "types": [
+              "sil"
+            ],
             "label": "全南・和順潭陽",
             "reading": "湖南內陸山間 ~실 聚落",
             "note": "李敦柱湖南地名研究",
@@ -187,79 +155,78 @@
         ],
         "legend": [
           {
-            "key": "north-mal",
-            "tone": "blue"
+            "key": "mal",
+            "tone": "blue",
+            "shape": "circle"
           },
           {
-            "key": "central-maeul",
-            "tone": "amber"
+            "key": "maeul",
+            "tone": "amber",
+            "shape": "square"
           },
           {
-            "key": "chungbuk-trans",
-            "tone": "coral"
+            "key": "masil",
+            "tone": "rose",
+            "shape": "diamond"
           },
           {
-            "key": "east-mixed",
-            "tone": "teal"
-          },
-          {
-            "key": "south-masil",
-            "tone": "rose"
-          },
-          {
-            "key": "jeju-mosil",
-            "tone": "purple"
+            "key": "mosil",
+            "tone": "purple",
+            "shape": "triangle"
           }
         ],
-        "regions": {
-          "KP-01": "north-mal",
-          "KP-02": "north-mal",
-          "KP-03": "north-mal",
-          "KP-04": "north-mal",
-          "KP-05": "north-mal",
-          "KP-06": "north-mal",
-          "KP-07": "north-mal",
-          "KP-08": "north-mal",
-          "KP-09": "north-mal",
-          "KP-10": "north-mal",
-          "KP-13": "north-mal",
-          "KR-11": "central-maeul",
-          "KR-28": "central-maeul",
-          "KR-41": "central-maeul",
-          "KR-43": "chungbuk-trans",
-          "KR-42": "east-mixed",
-          "KR-47": "east-mixed",
-          "KR-27": "east-mixed",
-          "KR-44": "south-masil",
-          "KR-30": "south-masil",
-          "KR-50": "south-masil",
-          "KR-45": "south-masil",
-          "KR-46": "south-masil",
-          "KR-29": "south-masil",
-          "KR-48": "south-masil",
-          "KR-26": "south-masil",
-          "KR-31": "south-masil",
-          "KR-49": "jeju-mosil"
-        },
         "pins": [
           {
-            "id": "north",
-            "lon": 126.9,
-            "lat": 40.3,
-            "tone": "blue",
-            "label": "西北・東北（平・咸・黃）",
-            "reading": "말・몰・모울",
+            "id": "hamhung",
+            "lon": 127.54,
+            "lat": 39.92,
+            "types": [
+              "mal"
+            ],
+            "label": "咸興・咸南",
+            "reading": "말・몰",
             "note": "小倉進平 (1944)",
             "chars": [
               "村"
             ]
           },
           {
-            "id": "central",
-            "lon": 127.05,
+            "id": "pyongyang-v",
+            "lon": 125.75,
+            "lat": 39.03,
+            "types": [
+              "mal"
+            ],
+            "label": "平壤・平南",
+            "reading": "말・모울",
+            "note": "小倉進平 (1944)",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "haeju",
+            "lon": 125.71,
+            "lat": 38.04,
+            "types": [
+              "mal"
+            ],
+            "label": "海州・黃海",
+            "reading": "말",
+            "note": "小倉進平 (1944)",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "seoul-v",
+            "lon": 127,
             "lat": 37.55,
-            "tone": "amber",
-            "label": "中部（京畿・嶺西・忠北北）",
+            "types": [
+              "maeul",
+              "mal"
+            ],
+            "label": "首爾・京畿",
             "reading": "마을（地名縮約 ~말）",
             "note": "標準語型（ㅿ脫落）",
             "chars": [
@@ -268,36 +235,103 @@
             ]
           },
           {
-            "id": "yeongdong",
-            "lon": 129,
-            "lat": 37.45,
-            "tone": "teal",
-            "label": "江原嶺東・慶北東岸",
-            "reading": "말・마실 並行",
-            "note": "縮約型與保留ㅅ音並行",
+            "id": "gangneung",
+            "lon": 128.9,
+            "lat": 37.75,
+            "types": [
+              "mal",
+              "masil"
+            ],
+            "label": "江陵・嶺東",
+            "reading": "말 / 마실 並行",
+            "note": "國立國語院《지역어 지도》",
             "chars": [
               "村"
             ]
           },
           {
-            "id": "south",
-            "lon": 127.5,
-            "lat": 35.6,
-            "tone": "rose",
-            "label": "南部（忠南・全羅・慶尚）",
-            "reading": "마실（全南西南兼見 모실）",
+            "id": "cheongju",
+            "lon": 127.49,
+            "lat": 36.64,
+            "types": [
+              "maeul",
+              "masil"
+            ],
+            "label": "清州・忠北",
+            "reading": "마을 / 마실 過渡帶",
+            "note": "國立國語院《지역어 지도》",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "gongju",
+            "lon": 127.12,
+            "lat": 36.45,
+            "types": [
+              "masil"
+            ],
+            "label": "公州・忠南",
+            "reading": "마실",
             "note": "保留中世 ㅿ > ㅅ 音",
+            "chars": [
+              "村"
+            ]
+          },
+          {
+            "id": "daegu",
+            "lon": 128.6,
+            "lat": 35.87,
+            "types": [
+              "masil",
+              "mal"
+            ],
+            "label": "大邱・慶北",
+            "reading": "마실 / 말 並行",
+            "note": "國立國語院《지역어 지도》",
             "chars": [
               "村",
               "洞"
             ]
           },
           {
+            "id": "gwangju",
+            "lon": 126.85,
+            "lat": 35.16,
+            "types": [
+              "masil",
+              "mosil"
+            ],
+            "label": "光州・全南",
+            "reading": "마실（西南兼見 모실）",
+            "note": "國立國語院《지역어 지도》",
+            "chars": [
+              "村",
+              "洞"
+            ]
+          },
+          {
+            "id": "busan",
+            "lon": 129.07,
+            "lat": 35.18,
+            "types": [
+              "masil"
+            ],
+            "label": "釜山・慶南",
+            "reading": "마실",
+            "note": "國立國語院《지역어 지도》",
+            "chars": [
+              "村"
+            ]
+          },
+          {
             "id": "jeju",
             "lon": 126.55,
             "lat": 33.38,
-            "tone": "purple",
-            "label": "濟州島",
+            "types": [
+              "mosil"
+            ],
+            "label": "濟州・濟州島",
             "reading": "모실・마슬",
             "note": "國立國語院《지역어 지도》",
             "chars": [
@@ -756,129 +790,230 @@
         ],
         "legend": [
           {
-            "key": "east-sawa",
-            "tone": "teal"
+            "key": "sawa",
+            "tone": "teal",
+            "shape": "circle"
           },
           {
-            "key": "kanto-ya",
-            "tone": "amber"
+            "key": "ya",
+            "tone": "amber",
+            "shape": "square"
           },
           {
-            "key": "chubu-mixed",
-            "tone": "striped"
+            "key": "yatsu-yato",
+            "tone": "coral",
+            "shape": "diamond"
           },
           {
-            "key": "west-tani",
-            "tone": "rose"
+            "key": "yachi",
+            "tone": "blue",
+            "shape": "triangle"
+          },
+          {
+            "key": "tani",
+            "tone": "rose",
+            "shape": "circle"
           }
         ],
-        "regions": {
-          "JP-01": "east-sawa",
-          "JP-02": "east-sawa",
-          "JP-03": "east-sawa",
-          "JP-04": "east-sawa",
-          "JP-05": "east-sawa",
-          "JP-06": "east-sawa",
-          "JP-07": "east-sawa",
-          "JP-08": "east-sawa",
-          "JP-09": "east-sawa",
-          "JP-10": "east-sawa",
-          "JP-15": "east-sawa",
-          "JP-19": "east-sawa",
-          "JP-20": "east-sawa",
-          "JP-11": "kanto-ya",
-          "JP-12": "kanto-ya",
-          "JP-13": "kanto-ya",
-          "JP-14": "kanto-ya",
-          "JP-16": "chubu-mixed",
-          "JP-17": "chubu-mixed",
-          "JP-18": "chubu-mixed",
-          "JP-21": "chubu-mixed",
-          "JP-22": "chubu-mixed",
-          "JP-23": "chubu-mixed",
-          "JP-24": "west-tani",
-          "JP-25": "west-tani",
-          "JP-26": "west-tani",
-          "JP-27": "west-tani",
-          "JP-28": "west-tani",
-          "JP-29": "west-tani",
-          "JP-30": "west-tani",
-          "JP-31": "west-tani",
-          "JP-32": "west-tani",
-          "JP-33": "west-tani",
-          "JP-34": "west-tani",
-          "JP-35": "west-tani",
-          "JP-36": "west-tani",
-          "JP-37": "west-tani",
-          "JP-38": "west-tani",
-          "JP-39": "west-tani",
-          "JP-40": "west-tani",
-          "JP-41": "west-tani",
-          "JP-42": "west-tani",
-          "JP-43": "west-tani",
-          "JP-44": "west-tani",
-          "JP-45": "west-tani",
-          "JP-46": "west-tani",
-          "JP-47": "west-tani"
-        },
         "pins": [
           {
-            "id": "tohoku-yachi",
+            "id": "sapporo",
+            "lon": 141.35,
+            "lat": 43.06,
+            "types": [
+              "sawa"
+            ],
+            "label": "札幌・北海道",
+            "reading": "発寒沢・藤野沢 さわ",
+            "note": "北日本沢優勢",
+            "chars": [
+              "沢"
+            ]
+          },
+          {
+            "id": "akita",
             "lon": 140.1,
-            "lat": 39.7,
-            "tone": "teal",
-            "label": "東北・秋田",
+            "lat": 39.72,
+            "types": [
+              "sawa",
+              "yachi"
+            ],
+            "label": "秋田・東北",
             "reading": "沢 さわ / 谷地 やち",
-            "note": "東日本山地・低濕地呼稱",
+            "note": "東北山地・低濕地呼稱",
             "chars": [
               "沢",
               "谷"
             ]
           },
           {
+            "id": "sendai",
+            "lon": 140.87,
+            "lat": 38.27,
+            "types": [
+              "sawa",
+              "yachi"
+            ],
+            "label": "仙台・宮城",
+            "reading": "沢 さわ / 谷地 やち",
+            "note": "柳田國男『地名の研究』",
+            "chars": [
+              "沢",
+              "谷"
+            ]
+          },
+          {
+            "id": "yuzawa",
+            "lon": 138.81,
+            "lat": 36.93,
+            "types": [
+              "sawa"
+            ],
+            "label": "湯澤・新潟",
+            "reading": "湯沢 ゆざわ",
+            "note": "糸魚川靜岡構造線以東",
+            "chars": [
+              "沢"
+            ]
+          },
+          {
             "id": "karuizawa",
             "lon": 138.6,
             "lat": 36.35,
-            "tone": "teal",
-            "label": "長野・北關東",
+            "types": [
+              "sawa"
+            ],
+            "label": "輕井澤・長野",
             "reading": "軽井沢 かるいざわ",
-            "note": "糸魚川靜岡構造線以東 沢 優勢",
+            "note": "鏡味完二・明克『地名の語源』",
             "chars": [
               "沢"
+            ]
+          },
+          {
+            "id": "kumagaya",
+            "lon": 139.39,
+            "lat": 36.15,
+            "types": [
+              "ya"
+            ],
+            "label": "熊谷・埼玉",
+            "reading": "熊谷 くまがや",
+            "note": "關東 谷＝や",
+            "chars": [
+              "谷"
             ]
           },
           {
             "id": "shibuya",
             "lon": 139.7,
             "lat": 35.66,
-            "tone": "amber",
-            "label": "東京・南關東",
-            "reading": "渋谷 しぶや・世田谷 せたがや",
+            "types": [
+              "ya"
+            ],
+            "label": "東京・武藏野",
+            "reading": "渋谷 しぶや・世田谷 せたがや・四谷 よつや",
             "note": "關東台地 谷＝や 讀法",
             "chars": [
               "谷"
             ]
           },
           {
-            "id": "kamakura-chiba",
-            "lon": 140.12,
-            "lat": 35.3,
-            "tone": "amber",
-            "label": "相模・房總",
-            "reading": "谷戸 やと / 谷津 やつ",
-            "note": "柳田國男『地名の研究』",
+            "id": "narashino",
+            "lon": 140.03,
+            "lat": 35.68,
+            "types": [
+              "yatsu-yato"
+            ],
+            "label": "習志野・千葉",
+            "reading": "谷津 やつ",
+            "note": "房總・下總台地",
             "chars": [
               "谷"
             ]
           },
           {
-            "id": "kinki-tani",
-            "lon": 135.5,
-            "lat": 34.7,
-            "tone": "rose",
-            "label": "近畿・西日本",
-            "reading": "谷 たに・だに",
+            "id": "kamakura",
+            "lon": 139.55,
+            "lat": 35.32,
+            "types": [
+              "yatsu-yato"
+            ],
+            "label": "鎌倉・神奈川",
+            "reading": "谷戸 やと",
+            "note": "相模・三浦丘陵（柳田國男）",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "kanazawa",
+            "lon": 136.66,
+            "lat": 36.56,
+            "types": [
+              "sawa",
+              "tani"
+            ],
+            "label": "金澤・石川",
+            "reading": "金沢 かなざわ / 谷 たに",
+            "note": "中部 沢・谷 交錯帶",
+            "chars": [
+              "沢",
+              "谷"
+            ]
+          },
+          {
+            "id": "kyoto",
+            "lon": 135.77,
+            "lat": 35.01,
+            "types": [
+              "tani"
+            ],
+            "label": "京都・近畿",
+            "reading": "鹿ヶ谷 ししがたに",
+            "note": "西日本 谷＝たに",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "osaka",
+            "lon": 135.51,
+            "lat": 34.68,
+            "types": [
+              "tani"
+            ],
+            "label": "大阪・近畿",
+            "reading": "谷町 たにまち",
             "note": "鏡味完二・明克『地名の語源』",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "hiroshima",
+            "lon": 132.45,
+            "lat": 34.39,
+            "types": [
+              "tani"
+            ],
+            "label": "廣島・中國",
+            "reading": "大谷 おおたに・長谷 ながたに",
+            "note": "西日本 谷＝たに 優勢",
+            "chars": [
+              "谷"
+            ]
+          },
+          {
+            "id": "fukuoka-v",
+            "lon": 130.4,
+            "lat": 33.59,
+            "types": [
+              "tani"
+            ],
+            "label": "福岡・九州",
+            "reading": "谷 たに・だに",
+            "note": "九州 谷＝たに 優勢",
             "chars": [
               "谷"
             ]
@@ -894,145 +1029,369 @@
         ],
         "legend": [
           {
-            "key": "all-machi",
-            "tone": "blue"
+            "key": "machi",
+            "tone": "blue",
+            "shape": "circle"
           },
           {
-            "key": "mostly-machi",
-            "tone": "teal"
-          },
-          {
-            "key": "mixed",
-            "tone": "amber"
-          },
-          {
-            "key": "mostly-cho",
-            "tone": "coral"
-          },
-          {
-            "key": "all-cho",
-            "tone": "rose"
+            "key": "cho",
+            "tone": "rose",
+            "shape": "diamond"
           }
         ],
-        "regions": {
-          "JP-07": "all-machi",
-          "JP-08": "all-machi",
-          "JP-09": "all-machi",
-          "JP-10": "all-machi",
-          "JP-11": "all-machi",
-          "JP-12": "all-machi",
-          "JP-13": "all-machi",
-          "JP-14": "all-machi",
-          "JP-15": "all-machi",
-          "JP-16": "all-machi",
-          "JP-44": "all-machi",
-          "JP-02": "mostly-machi",
-          "JP-06": "mostly-machi",
-          "JP-20": "mostly-machi",
-          "JP-40": "mostly-machi",
-          "JP-43": "mostly-machi",
-          "JP-03": "mixed",
-          "JP-04": "mixed",
-          "JP-05": "mixed",
-          "JP-17": "mixed",
-          "JP-01": "mostly-cho",
-          "JP-19": "mostly-cho",
-          "JP-22": "mostly-cho",
-          "JP-32": "mostly-cho",
-          "JP-41": "mostly-cho",
-          "JP-18": "all-cho",
-          "JP-21": "all-cho",
-          "JP-23": "all-cho",
-          "JP-24": "all-cho",
-          "JP-25": "all-cho",
-          "JP-26": "all-cho",
-          "JP-27": "all-cho",
-          "JP-28": "all-cho",
-          "JP-29": "all-cho",
-          "JP-30": "all-cho",
-          "JP-31": "all-cho",
-          "JP-33": "all-cho",
-          "JP-34": "all-cho",
-          "JP-35": "all-cho",
-          "JP-36": "all-cho",
-          "JP-37": "all-cho",
-          "JP-38": "all-cho",
-          "JP-39": "all-cho",
-          "JP-42": "all-cho",
-          "JP-45": "all-cho",
-          "JP-46": "all-cho",
-          "JP-47": "all-cho"
-        },
         "pins": [
+          {
+            "id": "hokkaido-cho",
+            "lon": 142.3,
+            "lat": 43.4,
+            "types": [
+              "cho"
+            ],
+            "label": "北海道（他128町）",
+            "reading": "128町ちょう",
+            "note": "全129町中128町讀ちょう",
+            "chars": [
+              "町"
+            ]
+          },
           {
             "id": "hokkaido-mori",
             "lon": 140.58,
             "lat": 42.1,
-            "tone": "coral",
+            "types": [
+              "machi"
+            ],
             "label": "北海道・森町",
-            "reading": "もりまち（129町中唯一まち）",
-            "note": "其餘128町均讀ちょう",
+            "reading": "森町 もりまち",
+            "note": "北海道唯一讀まち之町",
             "chars": [
               "町"
             ]
           },
           {
-            "id": "iwate-miyagi",
+            "id": "aomori",
+            "lon": 140.74,
+            "lat": 40.82,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "青森縣",
+            "reading": "19町まち / 3町ちょう",
+            "note": "おいらせ・南部・階上為ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "iwate",
             "lon": 141.15,
-            "lat": 39.2,
-            "tone": "amber",
-            "label": "岩手・宮城",
-            "reading": "まち / ちょう 混在",
-            "note": "岩手 9ちょう・6まち；宮城 11まち・9ちょう",
+            "lat": 39.7,
+            "types": [
+              "cho",
+              "machi"
+            ],
+            "label": "岩手縣",
+            "reading": "9町ちょう / 6町まち",
+            "note": "兩讀混在",
             "chars": [
               "町"
             ]
           },
           {
-            "id": "kanto-machi",
-            "lon": 139.6,
-            "lat": 36.1,
-            "tone": "blue",
-            "label": "關東全都縣",
-            "reading": "全町 まち",
-            "note": "茨城・栃木・群馬・埼玉・千葉・東京・神奈川",
+            "id": "akita-m",
+            "lon": 140.1,
+            "lat": 39.72,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "秋田縣",
+            "reading": "6町まち / 3町ちょう",
+            "note": "美郷・三種・八峰為ちょう",
             "chars": [
               "町"
             ]
           },
           {
-            "id": "shizuoka-mori",
-            "lon": 137.93,
-            "lat": 34.84,
-            "tone": "coral",
-            "label": "靜岡・森町",
-            "reading": "もりまち（12町中唯一まち）",
-            "note": "其餘11町均讀ちょう",
+            "id": "miyagi",
+            "lon": 140.87,
+            "lat": 38.27,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "宮城縣",
+            "reading": "11町まち / 9町ちょう",
+            "note": "兩讀混在",
             "chars": [
               "町"
             ]
           },
           {
-            "id": "fukuoka-onga",
-            "lon": 130.67,
-            "lat": 33.85,
-            "tone": "teal",
-            "label": "福岡・北九州",
+            "id": "yamagata",
+            "lon": 140.34,
+            "lat": 38.24,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "山形縣",
+            "reading": "18町まち / 河北町 かほくちょう",
+            "note": "全19町中僅河北町讀ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "fukushima",
+            "lon": 140.47,
+            "lat": 37.76,
+            "types": [
+              "machi"
+            ],
+            "label": "福島縣",
+            "reading": "全31町まち",
+            "note": "總務省市町村代碼",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "kanto",
+            "lon": 139.69,
+            "lat": 35.9,
+            "aggregate": true,
+            "types": [
+              "machi"
+            ],
+            "label": "關東7都縣",
+            "reading": "全町まち（茨・栃・群・埼・千・東・神）",
+            "note": "無ちょう例",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "niigata-m",
+            "lon": 139.04,
+            "lat": 37.92,
+            "types": [
+              "machi"
+            ],
+            "label": "新潟縣",
+            "reading": "全6町まち",
+            "note": "總務省市町村代碼",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "toyama",
+            "lon": 137.21,
+            "lat": 36.7,
+            "types": [
+              "machi"
+            ],
+            "label": "富山縣",
+            "reading": "全4町まち",
+            "note": "總務省市町村代碼",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "ishikawa",
+            "lon": 136.66,
+            "lat": 36.56,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "石川縣",
+            "reading": "6町まち / 2町ちょう",
+            "note": "宝達志水・能登為ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "nagano",
+            "lon": 138.18,
+            "lat": 36.65,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "長野縣",
+            "reading": "22町まち / 阿南町 あなんちょう",
+            "note": "全23町中僅阿南町讀ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "yamanashi",
+            "lon": 138.57,
+            "lat": 35.66,
+            "types": [
+              "cho",
+              "machi"
+            ],
+            "label": "山梨縣",
+            "reading": "7町ちょう / 富士河口湖町 まち",
+            "note": "全8町中僅富士河口湖町讀まち",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "shizuoka",
+            "lon": 138.38,
+            "lat": 34.97,
+            "types": [
+              "cho",
+              "machi"
+            ],
+            "label": "靜岡縣",
+            "reading": "11町ちょう / 森町 もりまち",
+            "note": "全12町中僅森町讀まち",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "tokai-kinki",
+            "lon": 136.9,
+            "lat": 35.18,
+            "aggregate": true,
+            "types": [
+              "cho"
+            ],
+            "label": "東海・近畿",
+            "reading": "全町ちょう（岐・愛・三・滋・京・阪・兵・奈・和・福井）",
+            "note": "無まち例",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "shimane",
+            "lon": 132.55,
+            "lat": 35,
+            "types": [
+              "cho",
+              "machi"
+            ],
+            "label": "島根縣",
+            "reading": "9町ちょう / 川本町 かわもとまち",
+            "note": "中國地方唯一まち例外",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "chugoku-shikoku",
+            "lon": 133.5,
+            "lat": 34.2,
+            "aggregate": true,
+            "types": [
+              "cho"
+            ],
+            "label": "中國（除島根）・四國",
+            "reading": "全町ちょう（鳥・岡・廣・山・德・香・愛・高）",
+            "note": "鳥・岡・德村全讀そん",
+            "chars": [
+              "町",
+              "村"
+            ]
+          },
+          {
+            "id": "fukuoka",
+            "lon": 130.6,
+            "lat": 33.65,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "福岡縣",
             "reading": "28町まち / 遠賀町 おんがちょう",
-            "note": "西日本罕見まち優勢區",
+            "note": "全29町中僅遠賀町讀ちょう",
             "chars": [
               "町"
             ]
           },
           {
-            "id": "okinawa-son",
+            "id": "saga",
+            "lon": 130.15,
+            "lat": 33.25,
+            "types": [
+              "cho",
+              "machi"
+            ],
+            "label": "佐賀縣",
+            "reading": "9町ちょう / 江北町 こうほくまち",
+            "note": "全10町中僅江北町讀まち",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "oita",
+            "lon": 131.6,
+            "lat": 33.24,
+            "types": [
+              "machi"
+            ],
+            "label": "大分縣",
+            "reading": "全3町まち",
+            "note": "總務省市町村代碼",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "kumamoto",
+            "lon": 130.74,
+            "lat": 32.8,
+            "types": [
+              "machi",
+              "cho"
+            ],
+            "label": "熊本縣",
+            "reading": "20町まち / 3町ちょう",
+            "note": "あさぎり・山都・氷川為ちょう",
+            "chars": [
+              "町"
+            ]
+          },
+          {
+            "id": "south-kyushu",
+            "lon": 130.9,
+            "lat": 31.8,
+            "aggregate": true,
+            "types": [
+              "cho"
+            ],
+            "label": "宮崎・鹿兒島・長崎",
+            "reading": "全町ちょう",
+            "note": "宮崎村全そん；鹿兒島村混在",
+            "chars": [
+              "町",
+              "村"
+            ]
+          },
+          {
+            "id": "okinawa",
             "lon": 127.7,
             "lat": 26.3,
             "inset": true,
-            "tone": "rose",
-            "label": "沖繩・南九州",
-            "reading": "町全ちょう；沖繩19村全そん",
-            "note": "鳥取・岡山・德島・宮崎・沖繩村全讀そん",
+            "types": [
+              "cho"
+            ],
+            "label": "沖繩縣",
+            "reading": "全11町ちょう；全19村そん",
+            "note": "總務省市町村代碼",
             "chars": [
               "町",
               "村"
