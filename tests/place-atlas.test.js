@@ -58,12 +58,23 @@ describe('geographic toponymic atlas (/atlas)', () => {
     for (const spec of [...KOREA_MAPS, ...JAPAN_MAPS]) {
       const laid = layoutAtlasPins(spec.geo, spec.pins)
       const dots = laid.flatMap(p => p.markers.map(m => ({ id: `${p.id}:${m.key}`, x: p.x + m.dx, y: p.y })))
+      // Max marker half-extent (6.2 for diamond/triangle) + half-stroke (0.75) = 6.95 => 13.9 minimum separation
       for (let i = 0; i < dots.length; i++) {
         for (let j = i + 1; j < dots.length; j++) {
           const dist = Math.hypot(dots[j].x - dots[i].x, dots[j].y - dots[i].y)
-          expect(dist, `${spec.id} ${dots[i].id} vs ${dots[j].id}`).toBeGreaterThanOrEqual(10.0)
+          expect(dist, `${spec.id} ${dots[i].id} vs ${dots[j].id}`).toBeGreaterThanOrEqual(13.9)
         }
       }
+    }
+    // Regional aggregates are excluded from attested-site counts
+    const jpMachi = JAPAN_MAPS.find(m => m.id === 'jp-machi')
+    expect(jpMachi).toBeDefined()
+    if (jpMachi) {
+      const counts = countPinsByType(jpMachi)
+      const nonAggMachi = jpMachi.pins.filter(p => !p.aggregate && p.types.includes('machi')).length
+      const nonAggCho = jpMachi.pins.filter(p => !p.aggregate && p.types.includes('cho')).length
+      expect(counts.machi).toBe(nonAggMachi)
+      expect(counts.cho).toBe(nonAggCho)
     }
   })
 

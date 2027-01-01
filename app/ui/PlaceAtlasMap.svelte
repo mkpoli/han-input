@@ -44,7 +44,8 @@
   const pinsByType = $derived(
     spec.legend.map(item => ({
       ...item,
-      pins: spec.pins.filter(p => p.types.includes(item.key)),
+      pins: spec.pins.filter(p => !p.aggregate && p.types.includes(item.key)),
+      aggregates: spec.pins.filter(p => p.aggregate && p.types.includes(item.key)),
     })),
   )
 </script>
@@ -213,6 +214,9 @@
             {t(`atlas.legend.${spec.id}.${group.key}`)} ({group.pins.length})
           </dt>
           <dd>{group.pins.map(p => `${p.label}（${p.reading}）`).join(' · ')}</dd>
+          {#if group.aggregates.length > 0}
+            <dd class="point-aggregates">{group.aggregates.map(p => `${p.label}（${p.reading}）`).join(' · ')}</dd>
+          {/if}
         </div>
       {/each}
     </dl>

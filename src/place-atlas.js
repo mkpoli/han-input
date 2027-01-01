@@ -6,7 +6,7 @@ import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
 /** @typedef {'korea' | 'japan'} AtlasTab */
 /** @typedef {'circle' | 'diamond' | 'triangle' | 'square'} AtlasMarkerShape */
 /** @typedef {{ key: string, tone: string, shape: AtlasMarkerShape }} AtlasLegendItem */
-/** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
+/** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, aggregate?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
 /** @typedef {{ id: string, geo: 'korea' | 'japan', chars: string[], legend: AtlasLegendItem[], pins: AtlasPin[] }} AtlasMapSpec */
 /** @typedef {{ id: string, category: string, hanzi: string, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
 /** @typedef {{ id: string, chars: string[], east: string, west: string, boundary: string, examples: string, source: string }} JpAtlasRow */
@@ -38,7 +38,7 @@ export function resolveAtlasTab(raw) {
  * @param {number} [step]
  * @returns {number[]}
  */
-export function markerOffsets(count, step = 11) {
+export function markerOffsets(count, step = 14) {
   if (count <= 1) return [0]
   return Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * step)
 }
@@ -51,7 +51,7 @@ export function markerOffsets(count, step = 11) {
  * @param {{ step?: number, minDist?: number }} [opts]
  * @returns {(AtlasPin & { x: number, y: number, markers: { key: string, dx: number }[] })[]}
  */
-export function layoutAtlasPins(geo, pins, { step = 10.5, minDist = 11.5 } = {}) {
+export function layoutAtlasPins(geo, pins, { step = 14, minDist = 14.5 } = {}) {
   const spec = PLACE_ATLAS_MAPS[geo]
   const items = pins.map(pin => {
     const [x, y] = projectAtlasPoint(geo, pin.lon, pin.lat, pin.inset)
@@ -96,7 +96,8 @@ export function layoutAtlasPins(geo, pins, { step = 10.5, minDist = 11.5 } = {})
 }
 
 /**
- * Count how many attested localities carry each reading key in a map spec.
+ * Count how many attested individual localities carry each reading key in a map spec
+ * (excluding multi-prefecture regional summary records marked `aggregate: true`).
  * @param {AtlasMapSpec} spec
  * @returns {Record<string, number>}
  */
@@ -104,6 +105,7 @@ export function countPinsByType(spec) {
   /** @type {Record<string, number>} */
   const counts = Object.fromEntries(spec.legend.map(item => [item.key, 0]))
   for (const pin of spec.pins) {
+    if (pin.aggregate) continue
     for (const key of pin.types) {
       if (key in counts) counts[key]++
     }
