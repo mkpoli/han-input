@@ -485,9 +485,24 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(TABOO_DYNASTIES.indexOf('vietnam-new-nguyen')).toBe(TABOO_DYNASTIES.indexOf('vietnam-nguyen') - 1)
   })
 
-  test('opens the table with Qin, its shunned look-alike of 皇 after the names', () => {
+  test('opens the table with Qin, its avoidance entries after the naming taboos', () => {
     const rows = sortTabooEntries(DATA.entries).filter(e => e.dynasty === 'qin')
-    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('楚荊 正端 辠罪')
+    expect(rows.map(e => e.char + e.tabooForm).join(' ')).toBe('楚荊 正端 辠罪 秦')
+    expect(DATA.sources.some(s => s.id === 'chen-2025' && s.year === '2025')).toBe(true)
+    const chu = rows.find(e => e.id === 'qin-chu')
+    expect(chu?.sourceId).toBe('chen-2025')
+    expect(chu?.citation).toContain('里耶更名方')
+    const zheng = rows.find(e => e.id === 'qin-zheng')
+    expect(zheng?.citation).toContain('陳彬彬（2025）')
+    const zui = rows.find(e => e.id === 'qin-zui')
+    const qinName = rows.find(e => e.id === 'qin-qin')
+    expect(qinName?.sourceId).toBe('chen-2025')
+    expect(qinName?.kind).toBe('exclusion')
+    expect(qinName?.category).toBe('avoidance')
+    expect(qinName?.evidence).toBe('secondary')
+    const relatedOf = relatedChars(DATA.entries)
+    expect(relatedOf(zui)).not.toContain('秦')
+    expect(relatedOf(qinName)).not.toContain('辠')
   })
 
   test('offers every period in the menu, in the order of the table', () => {

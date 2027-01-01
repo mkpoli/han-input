@@ -588,6 +588,18 @@
       "editionEn": "1169 (Qiandao 5) Jianning Huang Sanbalang woodblock print, National Archives of Japan (Naikaku Bunko)",
       "year": "1169",
       "url": "https://www.digital.archives.go.jp/file/2324014"
+    },
+    {
+      "id": "chen-2025",
+      "author": "陳彬彬",
+      "authorEn": "Chen Binbin",
+      "work": "秦莊襄王避諱及相關問題研究——以《呂氏春秋》和秦簡牘為中心",
+      "workEn": "Qin Zhuangxiangwang Bihui ji Xiangguan Wenti Yanjiu [Taboo Naming of King Zhuangxiang of Qin and Related Issues: Focusing on Lüshi Chunqiu and Qin Bamboo and Wooden Slips]",
+      "edition": "《文獻》2025年第1期",
+      "editionEn": "Wenxian (The Documentation), 2025, no. 1",
+      "year": "2025",
+      "pages": "第79–97頁",
+      "pagesEn": "pp. 79–97"
     }
   ],
   "entries": [
@@ -677,10 +689,10 @@
       "ruler": "秦莊襄王嬴子楚",
       "rulerEn": "King Zhuangxiang of Qin (Ying Zichu)",
       "kind": "substitution",
-      "omissionZh": "國名「楚」稱「荊」；莊襄王之前已有稱「荊」之例，古書用「荊」未必都因避諱",
-      "omissionEn": "The state 楚 was called 荊; 荊 was already in use before his time, so it is not always a taboo",
-      "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 39：《呂氏春秋・音初篇》高誘注：「荊，楚也。秦莊王諱楚，避之曰『荊』。」《史記・秦始皇本紀》張守節《正義》：「秦號楚爲『荊』者，以莊襄王名子楚，諱之，故言『荊』也。」"
+      "omissionZh": "國名「楚」稱「荊」；《呂氏春秋》與睡虎地、里耶、岳麓、張家山簡牘證實官府文書嚴格避諱，陳彬彬推論推行於秦王政六至八年間迄秦二世元年",
+      "omissionEn": "The state 楚 was called 荊; Lüshi Chunqiu and unearthed slips (Shuihudi, Liye, Yuelu, Zhangjiashan) confirm official enforcement, which Chen dates to ca. 241–239 BCE through 209 BCE",
+      "sourceId": "chen-2025",
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 39：《呂氏春秋・音初篇》高誘注：「荊，楚也。秦莊王諱楚，避之曰『荊』。」《史記・秦始皇本紀》張守節《正義》：「秦號楚爲『荊』者，以莊襄王名子楚，諱之，故言『荊』也。」陳彬彬〈秦莊襄王避諱及相關問題研究——以《呂氏春秋》和秦簡牘為中心〉（《文獻》2025年第1期）p. 79–97：比對《呂氏春秋》十七則含「荊」故事與先秦兩漢文獻，並據睡虎地《編年紀》「廿三年，興，攻荊」、里耶更名方（AXXI 8-461）明定用「荊」、里耶簡8-135「故荊積瓦」與9-1205「一人荊」、岳麓秦簡（三）（五）（七）及張家山《奏讞書》「所取荊新地」，證實其為死諱且官方文書嚴格執行，並推論最遲始於秦王政八年（前239）。"
     },
     {
       "id": "qin-zheng",
@@ -695,7 +707,7 @@
       "omissionZh": "「正月」稱「端月」；有的《史記》傳本以「正」爲始皇本名",
       "omissionEn": "正月, the first month, was called 端月; some copies of Shiji give 正 itself as his name",
       "sourceId": "wang-2009",
-      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 401：《史記・秦楚之際月表》二世二年「端月」，《索隱》：「秦諱正，故云端月也。」《集解》引徐廣曰始皇名「一作正」。「正月」因避諱改讀「征」音之說，列爲疑誤。"
+      "citation": "王彥坤《歷代避諱字彙典》（2009）p. 401：《史記・秦楚之際月表》二世二年「端月」，《索隱》：「秦諱正，故云端月也。」《集解》引徐廣曰始皇名「一作正」。「正月」因避諱改讀「征」音之說，列爲疑誤。另參陳彬彬（2025）p. 92–93、96–97，引周家台秦二世木牘、里耶簡、岳麓簡及荊州黃山M576木觚「端月」為證。"
     },
     {
       "id": "qin-zui",
@@ -712,6 +724,21 @@
       "omissionEn": "辠, “crime”, looks like 皇 and was replaced by 罪",
       "sourceId": "wang-2009",
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 433–434：《說文解字・辛部》：「辠，犯法也。……秦以『辠』似『皇』字，改爲『罪』。」"
+    },
+    {
+      "id": "qin-qin",
+      "char": "秦",
+      "tabooForm": "",
+      "category": "avoidance",
+      "evidence": "secondary",
+      "dynasty": "qin",
+      "ruler": "秦國號（以國廢名）",
+      "rulerEn": "Qin state name (ban on personal and official names using 秦)",
+      "kind": "exclusion",
+      "omissionZh": "律令禁官吏、黔首、徒隸以國號「秦」命名，命更名，弗更者貲二甲",
+      "omissionEn": "Statutes barred officials, commoners, and convicts from using the state name 秦 as a name, ordering them to rename and fining two suits of armor for noncompliance",
+      "sourceId": "chen-2025",
+      "citation": "陳彬彬〈秦莊襄王避諱及相關問題研究——以《呂氏春秋》和秦簡牘為中心〉（《文獻》2025年第1期）p. 93–94：引里耶秦簡更名方（AXVII 8-461）「諸官為秦盡更」及《岳麓書院藏秦簡（五）》2026正「令曰：黔首徒隸名為秦者更名之，敢有、有弗更，貲二甲」，以律令禁以國號「秦」命名，合於《左傳》桓公六年「以國則廢名」。"
     },
     {
       "id": "western-han-bang",
