@@ -582,7 +582,7 @@ describe('taboo-character reference dataset and helpers', () => {
   })
 
   test('filters new traditions, IRG N3010R encoded forms, component-substitution, and shared peers', () => {
-    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘'])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage' }).map(e => e.char)).toEqual(['丘', '丘', '丘', '丘', '丘'])
     expect(filterTabooEntries(DATA.entries, { query: '邱' }).map(e => e.id)).toEqual(['sage-qiu'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+20009' }).map(e => e.id)).toEqual(['sage-qiu-omit'])
     expect(filterTabooEntries(DATA.entries, { query: 'U+2D156' }).map(e => e.id)).toEqual(['song-kuang'])
@@ -836,7 +836,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(TABOO_DYNASTIES.slice(at - 1, at + 2)).toEqual(['jurchen-jin', 'yuan', 'ming'])
     const rows = DATA.entries.filter(e => e.dynasty === 'yuan')
     expect(rows.filter(e => e.kind === 'substitution').map(e => e.char + e.tabooForm)).toEqual(['胡北', '虜敵'])
-    const listed = rows.filter(e => e.kind === 'exclusion')
+    const listed = rows.filter(e => e.kind === 'exclusion' && e.sourceId === 'yuandianzhang-2007')
     // 160 characters in the list and 19 named in its notes
     expect(listed.length).toBe(179)
     expect(new Set(listed.map(e => e.char)).size).toBe(179)
@@ -1160,5 +1160,41 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(parts[1].locus, id).toMatch(/^第三輯 pp?\. \d+/)
       expect(parts[1].body.length, id).toBeGreaterThan(0)
     }
+  })
+
+  test('cites Bai Juzheng (2019) and orders attested Yuan dynasty imperial taboos chronologically', () => {
+    const src = DATA.sources.find(s => s.id === 'bai-2019')
+    expect(src).toBeTruthy()
+    expect(src.author).toBe('白居正')
+    expect(src.year).toBe('2019')
+    const baiEntries = DATA.entries.filter(e => e.sourceId === 'bai-2019')
+    expect(baiEntries).toHaveLength(15)
+    const yuanNaming = sortTabooEntries(DATA.entries.filter(e => e.dynasty === 'yuan' && entryCategory(e) === 'naming'))
+    expect(yuanNaming.map(e => e.id)).toEqual([
+      'yuan-taizu-zhen',
+      'yuan-taizong-tai',
+      'yuan-ruizong-lei',
+      'yuan-dingzong-you',
+      'yuan-xianzong-ge',
+      'yuan-shizu-lie',
+      'yuan-yuzong-jin',
+      'yuan-shunzong-la',
+      'yuan-chengzong-er',
+      'yuan-wuzong-hai',
+      'yuan-wuzong-shan',
+      'yuan-renzong-da',
+      'yuan-yingzong-la',
+    ])
+    // Yuan avoidance groups stay separate by reason (龍 is not linked to 宋史 胡/虜 or 表章回避字樣).
+    const relatedOf = relatedChars(DATA.entries)
+    const longEntry = DATA.entries.find(e => e.id === 'yuan-shilin-long')
+    expect(longEntry?.category).toBe('avoidance')
+    expect(relatedOf(longEntry)).toEqual([])
+    expect(relatedOf(DATA.entries.find(e => e.id === 'yuan-songshi-hu'))).toEqual(['虜'])
+    // Spoken reading substitutions carry no written tabooForm and are excluded from encoded-form filters.
+    const readingEntry = DATA.entries.find(e => e.id === 'sage-qiu-yuan-reading')
+    expect(readingEntry?.tabooForm).toBe('')
+    expect(allTabooForms(readingEntry)).toEqual([])
+    expect(filterTabooEntries(DATA.entries, { dynasty: 'sage', filter: 'encoded' }).map(e => e.id)).not.toContain('sage-qiu-yuan-reading')
   })
 })
