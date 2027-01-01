@@ -31,6 +31,8 @@
   import { HUES } from '../lib/dialects.js'
   import CharErrata from './CharErrata.svelte'
   import CharTables from './CharTables.svelte'
+  import CharTableTags from './CharTableTags.svelte'
+  import { tablesOf } from '../lib/char-tables.js'
   import CardVariation from './CardVariation.svelte'
   import DialectRows from './DialectRows.svelte'
   import HunRows from './HunRows.svelte'
@@ -42,6 +44,15 @@
   const lxgwSeal = $derived(char ? hasLxgwSeal(char) : false)
   // A member may be a jamo sequence: GB 12052 spells archaic Hangul with two or three code points.
   const cp = $derived(char ? codePoints(char) : '')
+  /** @type {import('../lib/char-tables.js').CharTable[]} */
+  let tableRows = $state([])
+  $effect(() => {
+    const shown = char
+    let active = true
+    tableRows = []
+    if (shown) tablesOf(shown).then(found => { if (active) tableRows = found }, () => {})
+    return () => { active = false }
+  })
   /** @type {ReturnType<import('../../src/pua.js').Pua['of']>} */
   let puaRows = $state([])
   /** @type {import('../../src/pua.js').PuaReading[]} */
@@ -331,6 +342,7 @@
         </div>
       </div>
     </header>
+    <CharTableTags rows={tableRows} />
     {#if isHan(char)}<EtymonLine {char} onpick={follow} />{/if}
     {#if composition}<ComponentRoles {composition} {char} {methods} onmethod={(event,id) => visit(event, 'm', id)} />{/if}
     {#if room}<Wiki {room} title={char} fields={wikiFields} />{/if}
@@ -384,7 +396,6 @@
       </section>
     {/if}
 
-    <CharTables {char} />
     <CharErrata {char} onfollow={follow} />
 
     {#if variants.length || idsVariants.length}
@@ -572,6 +583,8 @@
         </dl>
       </section>
     {/each}
+
+    <CharTables {char} rows={tableRows} />
 {/snippet}
 
 <style>
