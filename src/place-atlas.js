@@ -4,9 +4,10 @@ import atlasData from '../data/place-atlas.json' with { type: 'json' }
 import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
 
 /** @typedef {'korea' | 'japan'} AtlasTab */
-/** @typedef {{ key: string, tone: string }} AtlasLegendItem */
-/** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, tone: string, label: string, reading: string, note: string, chars: string[] }} AtlasPin */
-/** @typedef {{ id: string, geo: 'korea' | 'japan', chars: string[], legend: AtlasLegendItem[], regions: Record<string, string>, pins: AtlasPin[] }} AtlasMapSpec */
+/** @typedef {'circle' | 'diamond' | 'triangle' | 'square'} AtlasMarkerShape */
+/** @typedef {{ key: string, tone: string, shape: AtlasMarkerShape }} AtlasLegendItem */
+/** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
+/** @typedef {{ id: string, geo: 'korea' | 'japan', chars: string[], legend: AtlasLegendItem[], pins: AtlasPin[] }} AtlasMapSpec */
 /** @typedef {{ id: string, category: string, hanzi: string, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
 /** @typedef {{ id: string, chars: string[], east: string, west: string, boundary: string, examples: string, source: string }} JpAtlasRow */
 
@@ -28,6 +29,86 @@ export function resolveAtlasTab(raw) {
   const clean = (raw ?? '').trim().toLowerCase()
   if (clean === 'japan' || clean === 'jp') return 'japan'
   return 'korea'
+}
+
+/**
+ * Compute horizontal offsets (in SVG units) for co-existing reading dots at one locality
+ * so paired or triple markers sit cleanly side-by-side without overlapping.
+ * @param {number} count
+ * @param {number} [step]
+ * @returns {number[]}
+ */
+export function markerOffsets(count, step = 11) {
+  if (count <= 1) return [0]
+  return Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * step)
+}
+
+/**
+ * Project pins and resolve inter-pin marker collisions deterministically so no two markers
+ * overlap across adjacent localities.
+ * @param {'korea' | 'japan'} geo
+ * @param {readonly AtlasPin[]} pins
+ * @param {{ step?: number, minDist?: number }} [opts]
+ * @returns {(AtlasPin & { x: number, y: number, markers: { key: string, dx: number }[] })[]}
+ */
+export function layoutAtlasPins(geo, pins, { step = 10.5, minDist = 11.5 } = {}) {
+  const spec = PLACE_ATLAS_MAPS[geo]
+  const items = pins.map(pin => {
+    const [x, y] = projectAtlasPoint(geo, pin.lon, pin.lat, pin.inset)
+    const offsets = markerOffsets(pin.types.length, step)
+    return {
+      ...pin,
+      x,
+      y,
+      markers: pin.types.map((key, idx) => ({ key, dx: offsets[idx] ?? 0 })),
+    }
+  })
+
+  // Iterative pairwise repulsion between markers belonging to different pins (same inset group)
+  for (let iter = 0; iter < 40; iter++) {
+    let moved = false
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j]
+        if (Boolean(a.inset) !== Boolean(b.inset)) continue
+        for (const ma of a.markers) {
+          for (const mb of b.markers) {
+            const dx = (b.x + mb.dx) - (a.x + ma.dx)
+            const dy = b.y - a.y
+            const dist = Math.hypot(dx, dy)
+            if (dist < minDist) {
+              const push = (minDist - dist) / 2 + 0.4
+              const nx = dist > 0.01 ? dx / dist : 0.7
+              const ny = dist > 0.01 ? dy / dist : 0.7
+              a.x = Math.max(8, Math.min(spec.width - 8, a.x - nx * push))
+              a.y = Math.max(8, Math.min(spec.height - 8, a.y - ny * push))
+              b.x = Math.max(8, Math.min(spec.width - 8, b.x + nx * push))
+              b.y = Math.max(8, Math.min(spec.height - 8, b.y + ny * push))
+              moved = true
+            }
+          }
+        }
+      }
+    }
+    if (!moved) break
+  }
+  return items
+}
+
+/**
+ * Count how many attested localities carry each reading key in a map spec.
+ * @param {AtlasMapSpec} spec
+ * @returns {Record<string, number>}
+ */
+export function countPinsByType(spec) {
+  /** @type {Record<string, number>} */
+  const counts = Object.fromEntries(spec.legend.map(item => [item.key, 0]))
+  for (const pin of spec.pins) {
+    for (const key of pin.types) {
+      if (key in counts) counts[key]++
+    }
+  }
+  return counts
 }
 
 /**

@@ -7,7 +7,10 @@ import {
   KOREA_MAPS,
   KR_KUN_CATEGORIES,
   PLACE_ATLAS_MAPS,
+  countPinsByType,
   filterKrKunRows,
+  layoutAtlasPins,
+  markerOffsets,
   projectAtlasPoint,
   resolveAtlasTab,
 } from '../src/place-atlas.js'
@@ -28,19 +31,38 @@ describe('geographic toponymic atlas (/atlas)', () => {
     expect(resolveAtlasTab('unknown')).toBe('korea')
   })
 
-  test('covers every Korean province (28) and Japanese prefecture (47) in Natural Earth geometry', () => {
+  test('has complete base map geometry and valid reading types on every attested dot', () => {
     expect(PLACE_ATLAS_MAPS.korea.regions).toHaveLength(28)
     expect(PLACE_ATLAS_MAPS.japan.regions).toHaveLength(47)
-    for (const spec of KOREA_MAPS) {
+    for (const spec of [...KOREA_MAPS, ...JAPAN_MAPS]) {
       const legendKeys = new Set(spec.legend.map(l => l.key))
-      for (const r of PLACE_ATLAS_MAPS.korea.regions) {
-        expect(legendKeys.has(spec.regions[r.id]), `${spec.id} missing ${r.id}`).toBe(true)
+      const counts = countPinsByType(spec)
+      for (const item of spec.legend) {
+        expect(counts[item.key], `${spec.id} legend ${item.key} has points`).toBeGreaterThan(0)
       }
+      for (const pin of spec.pins) {
+        expect(pin.types.length).toBeGreaterThan(0)
+        for (const tKey of pin.types) {
+          expect(legendKeys.has(tKey), `${spec.id} pin ${pin.id} invalid type ${tKey}`).toBe(true)
+        }
+      }
+      // Every map supports co-existing multi-reading localities
+      expect(spec.pins.some(p => p.types.length >= 2), `${spec.id} has co-existing dot site`).toBe(true)
     }
-    for (const spec of JAPAN_MAPS) {
-      const legendKeys = new Set(spec.legend.map(l => l.key))
-      for (const r of PLACE_ATLAS_MAPS.japan.regions) {
-        expect(legendKeys.has(spec.regions[r.id]), `${spec.id} missing ${r.id}`).toBe(true)
+  })
+
+  test('computes symmetric non-overlapping offsets and separates adjacent pins across all maps', () => {
+    expect(markerOffsets(1)).toEqual([0])
+    expect(markerOffsets(2, 10)).toEqual([-5, 5])
+    expect(markerOffsets(3, 10)).toEqual([-10, 0, 10])
+    for (const spec of [...KOREA_MAPS, ...JAPAN_MAPS]) {
+      const laid = layoutAtlasPins(spec.geo, spec.pins)
+      const dots = laid.flatMap(p => p.markers.map(m => ({ id: `${p.id}:${m.key}`, x: p.x + m.dx, y: p.y })))
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dist = Math.hypot(dots[j].x - dots[i].x, dots[j].y - dots[i].y)
+          expect(dist, `${spec.id} ${dots[i].id} vs ${dots[j].id}`).toBeGreaterThanOrEqual(10.0)
+        }
       }
     }
   })
