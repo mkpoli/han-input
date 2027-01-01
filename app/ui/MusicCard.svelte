@@ -2,6 +2,7 @@
   // An unencoded musical notation sign shown in place of the character card, with its IDS,
   // pitch metadata, components, RCC matches, and external links (including IDS Workshop).
   import Wiki from './Wiki.svelte'
+  import Citation from './Citation.svelte'
   import RccGlyph from './RccGlyph.svelte'
   import RccTiles from './RccTiles.svelte'
   import { cardRoom } from '../lib/wiki.svelte.js'
@@ -85,10 +86,11 @@
           <dd lang={useZhRole ? 'zh-Hant' : 'en'}>{role}</dd>
         </div>
       {/if}
-      {#if sources.length}
+      {#if entry.citation || sources.length}
         <div class="row">
           <dt>{t('music.col.source')}</dt>
           <dd class="sources">
+            {#if entry.citation}<span><Citation source={entry.citation} /></span>{/if}
             {#each sources as src (src.id)}
               {#if src.url}
                 <a href={src.url} title={src.label} target="_blank" rel="noopener noreferrer">{src.shortLabel}</a>
