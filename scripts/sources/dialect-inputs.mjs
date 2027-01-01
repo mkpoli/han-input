@@ -13,5 +13,6 @@ export async function readDialectInputs(out) {
     if (sha256(path) !== input.sha256) throw new Error(`${input.url} changed; review it and update dialect_source.json`)
     text[key] = readFileSync(path, 'utf8')
   }
-  return { fangyanzi: JSON.parse(text.fangyanzi), openIds: text.openIds }
+  const fangyanDacidian = JSON.parse(readFileSync(new URL('../../data/dialect-fangyan-dacidian.json', import.meta.url), 'utf8'))
+  return { fangyanzi: JSON.parse(text.fangyanzi), fangyanDacidian, openIds: text.openIds }
 }

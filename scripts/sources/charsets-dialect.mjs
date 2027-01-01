@@ -10,11 +10,16 @@ import { membersText } from '../charset-members.mjs'
 export const DIALECT_GROUP = 'Dialect characters'
 
 /** A source row. `readings` pairs a place with its form; a kokuji or gukja reading has no place.
- * @typedef {{ char: string, ids: string | null, group: string[], cities: string[], def: string, readings: [string, string][], note: string }} Row */
+ * @typedef {{ char: string, ids: string | null, group: string[], cities: string[], def: string, readings: [string, string][], note: string, source?: string }} Row */
 /** @typedef {{ id: string, label: string, en: string, zh: string, ja: string, ko: string, source: 'fangyanzi' | 'kokuji' | 'gukja', keep: (row: Row) => boolean, note?: string }} DialectSet */
 
 const inGroup = (/** @type {string} */ group) => (/** @type {Row} */ row) => row.group.includes(group)
-const readAt = (/** @type {string[]} */ cities) => (/** @type {Row} */ row) => row.group.includes('閩') && row.cities.some(city => cities.includes(city))
+const readAt = (/** @type {string[]} */ cities) => (/** @type {Row} */ row) =>
+  row.group.includes('閩') && row.cities.some(city => cities.some(target => city === target || city.endsWith(target)))
+
+/** @type {Record<string, string>} */
+const GROUP_ALIASES = { 吴: '吳', 晋: '晉', 赣: '贛', 粤: '粵', 闽: '閩' }
+const VALID_GROUPS = new Set(['官', '晉', '吳', '徽', '贛', '湘', '客', '粵', '閩', '平'])
 
 /** @type {DialectSet[]} */
 export const DIALECT_SETS = [
@@ -53,6 +58,63 @@ export function fangyanziRows(json) {
   }))
 }
 
+/** Curated dialect-character entries transcribed from 《漢語方言大詞典》 (許寶華、宮田一郎, 1999).
+ * @param {unknown} data data/dialect-fangyan-dacidian.json
+ * @returns {Row[]} */
+export function fangyanDacidianRows(data) {
+  if (data == null) return []
+  if (typeof data !== 'object' || !('entries' in data) || !Array.isArray(data.entries)) {
+    throw new Error('dialect-fangyan-dacidian.json entries is not an array')
+  }
+  const sourceObj = 'source' in data && data.source && typeof data.source === 'object' ? data.source : null
+  const rawCitation = sourceObj && 'citation' in sourceObj ? sourceObj.citation : undefined
+  if (rawCitation !== undefined && (typeof rawCitation !== 'string' || !rawCitation.trim())) {
+    throw new Error('Invalid citation in dialect-fangyan-dacidian.json')
+  }
+  const citation = rawCitation ?? '許寶華、宮田一郎主編《漢語方言大詞典》（中華書局，1999）'
+  return data.entries.map((entry, index) => {
+    if (!entry || typeof entry !== 'object') throw new Error(`Invalid entry at index ${index}`)
+    const char = entry.char === undefined ? '' : entry.char
+    if (typeof char !== 'string') throw new Error(`Invalid char at index ${index}`)
+    const ids = entry.ids === undefined || entry.ids === null ? null : entry.ids
+    if (ids !== null && typeof ids !== 'string') throw new Error(`Invalid ids at index ${index}`)
+    if (!char && !ids) throw new Error(`Entry at index ${index} requires char or ids`)
+    if (!Array.isArray(entry.group) || !entry.group.length) throw new Error(`Invalid group at index ${index}`)
+    const group = entry.group.map((/** @type {unknown} */ raw) => {
+      if (typeof raw !== 'string') throw new Error(`Invalid group label at index ${index}`)
+      const normalized = GROUP_ALIASES[raw] ?? raw
+      if (!VALID_GROUPS.has(normalized)) throw new Error(`Unsupported dialect group "${raw}" at index ${index}`)
+      return normalized
+    })
+    const rawReadings = entry.readings === undefined ? [] : entry.readings
+    if (!Array.isArray(rawReadings)) throw new Error(`Invalid readings at index ${index}`)
+    /** @type {[string, string][]} */
+    const readings = rawReadings.map((pair, pairIndex) => {
+      if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || typeof pair[1] !== 'string') {
+        throw new Error(`Invalid reading tuple at entry ${index}[${pairIndex}]`)
+      }
+      return [pair[0], pair[1]]
+    })
+    const def = entry.def === undefined ? '' : entry.def
+    if (typeof def !== 'string') throw new Error(`Invalid def at index ${index}`)
+    const note = entry.note === undefined ? '' : entry.note
+    if (typeof note !== 'string') throw new Error(`Invalid note at index ${index}`)
+    if (entry.page !== undefined && (!Number.isInteger(entry.page) || entry.page <= 0)) {
+      throw new Error(`Invalid page at index ${index}`)
+    }
+    return {
+      char,
+      ids,
+      group,
+      cities: readings.map(([place]) => place),
+      def,
+      readings,
+      note,
+      source: entry.page ? `${citation}，第${entry.page}頁` : citation,
+    }
+  })
+}
+
 /** The rows of one open-IDS group: the character, or its IDS when it has no code point.
  * @param {string} tsv descriptions.tsv
  * @param {string} group
@@ -75,10 +137,10 @@ export function openIdsRows(tsv, group) {
 /** @type {Record<DialectSet['source'], { name: string, url: string, licence?: string, note: string }>} */
 export const DIALECT_SOURCES = {
   fangyanzi: {
-    name: '全國漢語方言用字總表',
+    name: '全國漢語方言用字總表；《漢語方言大詞典》',
     url: 'https://github.com/ambar/fangyanzi',
     licence: 'https://github.com/ambar/fangyanzi/blob/760a0a2de3e02bb902807372556cedaef9d117f0/LICENSE',
-    note: 'The 嚴式方言字 list, as transcribed by ambar/fangyanzi; its publisher and date are unverified.',
+    note: 'The 嚴式方言字 list (ambar/fangyanzi) supplemented with verified entries from 許寶華、宮田一郎《漢語方言大詞典》（中華書局，1999）.',
   },
   kokuji: {
     name: 'IDS Workshop open IDS',
@@ -100,7 +162,7 @@ export const DIALECT_SOURCES = {
 export function identifyRows(rows) {
   const seen = new Set()
   return rows.map(row => {
-    const content = [row.char, row.ids, [...row.sets].sort(), row.def, row.readings, row.note]
+    const content = [row.char, row.ids, [...row.sets].sort(), row.def, row.readings, row.note, ...(row.source ? [row.source] : [])]
     const id = 'row-' + createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 32)
     if (seen.has(id)) throw new Error('Duplicate dialect sense ' + id)
     seen.add(id)
@@ -114,20 +176,20 @@ function pageRows(rows) {
   return /** @type {const} */ (['fangyanzi', 'kokuji', 'gukja']).flatMap(source => rows[source].map(row => ({
     char: row.char, ...(row.ids ? { ids: row.ids } : {}),
     sets: DIALECT_SETS.filter(set => set.source === source && set.keep(row)).map(set => set.id),
-    ...(row.def ? { def: row.def } : {}), ...(row.readings.length ? { readings: row.readings } : {}), ...(row.note ? { note: row.note } : {}),
+    ...(row.def ? { def: row.def } : {}), ...(row.readings.length ? { readings: row.readings } : {}), ...(row.note ? { note: row.note } : {}), ...(row.source ? { source: row.source } : {}),
   }))).filter(row => (row.char || row.ids) && row.sets.length)
 }
 
 /** Write each doculect's set and its IDS records, and append the catalogue entries.
  * @param {any[]} catalogue
- * @param {{ fangyanzi: unknown, openIds: string }} inputs
+ * @param {{ fangyanzi: unknown, fangyanDacidian?: unknown, openIds: string }} inputs
  * @param {string} out the public charsets directory
  * @param {(text: string) => string} hans
  * @returns {any[]} the appended entries */
 export function writeDialectSets(catalogue, inputs, out, hans) {
   /** @type {Record<DialectSet['source'], Row[]>} */
   const rows = {
-    fangyanzi: fangyanziRows(inputs.fangyanzi),
+    fangyanzi: [...fangyanziRows(inputs.fangyanzi), ...fangyanDacidianRows(inputs.fangyanDacidian)],
     kokuji: openIdsRows(inputs.openIds, 'kokuji'),
     gukja: openIdsRows(inputs.openIds, 'korean'),
   }
