@@ -64,9 +64,10 @@
     {#if data}
       <dl class="counts">
         <div><dt>{t('variationTopic.count.all')}</dt><dd>{number(data.counts.all)}</dd></div>
-        <div><dt>{t('variationTopic.count.fewer')}</dt><dd>{number(data.fewer.length)}</dd></div>
         <div><dt>{t('variationTopic.count.aj1')}</dt><dd>{number(data.counts.aj1OverMj)}</dd></div>
         <div><dt>{t('variationTopic.count.mj')}</dt><dd>{number(data.counts.mjOverAj1)}</dd></div>
+        <div><dt>{t('variationTopic.count.fewer')}</dt><dd>{number(data.fewer.length)}</dd></div>
+        <div><dt>{t('variationTopic.partlyTitle')}</dt><dd>{number(data.partly.length)}</dd></div>
         <div><dt>{t('variationTopic.count.absent')}</dt><dd>{number(data.absent.length)}</dd></div>
       </dl>
     {/if}
@@ -144,9 +145,10 @@
 
 <style>
   .back{inline-size:fit-content;font-size:var(--ui-text-sm)}
-  .counts{display:flex;flex-wrap:wrap;gap:var(--ui-space-sm) var(--ui-space-lg);margin:var(--ui-space-md) 0 0}
-  .counts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-inline-size:17rem}
-  .counts dt{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs);text-wrap:balance}
+  .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ui-space-md);margin:var(--ui-space-md) 0 0}
+  .counts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .counts dt{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs);overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:balance}
+  .counts dt:lang(ko){word-break:keep-all}
   .counts dd{margin:0;font-size:var(--ui-text-lg);font-variant-numeric:tabular-nums}
   section{margin-block-start:var(--ui-space-xl)}
   h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-xs) var(--ui-space-sm);margin:0;font-size:var(--ui-text-lg);font-weight:600}
