@@ -39,6 +39,14 @@
       "workEn": "A Study of Tōon",
       "publisher": "勉誠社",
       "year": "1987"
+    },
+    {
+      "id": "ninjal-okinawago",
+      "author": "国立国語研究所",
+      "work": "沖縄語辞典（国立国語研究所資料集5・第9刷）",
+      "workEn": "Okinawago Jiten (Dictionary of the Okinawan Language, NINJAL, 9th pr.)",
+      "publisher": "財務省印刷局／国立国語研究所データ集 (CC BY 4.0)",
+      "year": "1963/2001"
     }
   ],
   "entries": [
@@ -2483,6 +2491,426 @@
           }
         }
       ]
+    }
+  ],
+  "ryukyuan": [
+    {
+      "word": "人",
+      "etymon": "ひと",
+      "native": {
+        "kana": "っちゅ",
+        "phon": "Qcu",
+        "page": 444
+      },
+      "yamato": {
+        "kana": "ふぃとぅ",
+        "phon": "hwitu",
+        "register": "文",
+        "page": 241
+      },
+      "gloss": {
+        "en": "Person, human being",
+        "ja": "人、他人",
+        "zhHant": "人、他人",
+        "zhHans": "人、他人",
+        "ko": "사람, 타인"
+      }
+    },
+    {
+      "word": "一つ",
+      "etymon": "ひとつ",
+      "native": {
+        "kana": "てぃーち",
+        "phon": "tiiCi",
+        "page": 517
+      },
+      "yamato": {
+        "kana": "ふぃとぅち",
+        "phon": "hwituCi",
+        "register": "文",
+        "page": 241
+      },
+      "gloss": {
+        "en": "One",
+        "ja": "一つ、一個",
+        "zhHant": "一個、一",
+        "zhHans": "一个、一",
+        "ko": "하나, 한 개"
+      }
+    },
+    {
+      "word": "命",
+      "etymon": "いのち",
+      "native": {
+        "kana": "ぬち",
+        "phon": "nuci",
+        "page": 423
+      },
+      "yamato": {
+        "kana": "いぬち",
+        "phon": "?inuci",
+        "register": "文",
+        "page": 255
+      },
+      "gloss": {
+        "en": "Life",
+        "ja": "命",
+        "zhHant": "性命、生命",
+        "zhHans": "性命、生命",
+        "ko": "목숨, 생명"
+      }
+    },
+    {
+      "word": "涙",
+      "etymon": "なみだ",
+      "native": {
+        "kana": "なだ",
+        "phon": "nada",
+        "page": 403
+      },
+      "yamato": {
+        "kana": "なみだ",
+        "phon": "namida",
+        "register": "文",
+        "page": 408
+      },
+      "gloss": {
+        "en": "Tears",
+        "ja": "涙",
+        "zhHant": "眼淚",
+        "zhHans": "眼泪",
+        "ko": "눈물"
+      }
+    },
+    {
+      "word": "川",
+      "etymon": "かは",
+      "native": {
+        "kana": "かー",
+        "phon": "kaa",
+        "page": 297
+      },
+      "yamato": {
+        "kana": "かわ",
+        "phon": "kawa",
+        "register": "文",
+        "page": 316
+      },
+      "gloss": {
+        "en": "Well, spring (cognate with river)",
+        "ja": "井戸・湧き水（本土「川」と同源）",
+        "zhHant": "水井、泉水（與本土「川」同源）",
+        "zhHans": "水井、泉水（与本土「川」同源）",
+        "ko": "우물·샘물(본토 「川」과 동원)"
+      }
+    },
+    {
+      "word": "煙",
+      "etymon": "けぶり・けむり",
+      "native": {
+        "kana": "きぶし",
+        "phon": "kibusi",
+        "page": 319
+      },
+      "yamato": {
+        "kana": "ちむり",
+        "phon": "cimuri",
+        "register": "文",
+        "page": 156
+      },
+      "gloss": {
+        "en": "Smoke",
+        "ja": "煙",
+        "zhHant": "煙",
+        "zhHans": "烟",
+        "ko": "연기"
+      }
+    },
+    {
+      "word": "薄",
+      "etymon": "すすき",
+      "native": {
+        "kana": "ぐしち",
+        "phon": "gusici",
+        "page": 194
+      },
+      "yamato": {
+        "kana": "ししち",
+        "phon": "SiSici",
+        "register": "文",
+        "page": 485
+      },
+      "gloss": {
+        "en": "Japanese pampas grass",
+        "ja": "すすき（薄）",
+        "zhHant": "芒草（薄）",
+        "zhHans": "芒草（薄）",
+        "ko": "억새"
+      }
+    },
+    {
+      "word": "蜘蛛",
+      "etymon": "こぶ・くも",
+      "native": {
+        "kana": "くーばー",
+        "phon": "kuubaa",
+        "page": 344
+      },
+      "yamato": {
+        "kana": "くぶ",
+        "phon": "kubu",
+        "register": "文",
+        "page": 324
+      },
+      "gloss": {
+        "en": "Spider",
+        "ja": "蜘蛛",
+        "zhHant": "蜘蛛",
+        "zhHans": "蜘蛛",
+        "ko": "거미"
+      }
+    },
+    {
+      "word": "猿",
+      "etymon": "さる",
+      "native": {
+        "kana": "さーる",
+        "phon": "saaru",
+        "page": 452
+      },
+      "yamato": {
+        "kana": "さる",
+        "phon": "saru",
+        "register": "文",
+        "page": 460
+      },
+      "gloss": {
+        "en": "Monkey",
+        "ja": "猿",
+        "zhHant": "猿、猴",
+        "zhHans": "猿、猴",
+        "ko": "원숭이"
+      }
+    },
+    {
+      "word": "伊集",
+      "etymon": "いじゅ",
+      "native": {
+        "kana": "んず",
+        "phon": "?Nzu",
+        "page": 433
+      },
+      "yamato": {
+        "kana": "いず",
+        "phon": "?izu",
+        "register": "文",
+        "page": 263
+      },
+      "gloss": {
+        "en": "Iju tree (Schima wallichii)",
+        "ja": "イジュ（ツバキ科の常緑樹）",
+        "zhHant": "伊集樹（山茶科常綠樹）",
+        "zhHans": "伊集树（山茶科常绿树）",
+        "ko": "이주나무(동백나무과 상록수)"
+      }
+    },
+    {
+      "word": "如何",
+      "etymon": "いか",
+      "native": {
+        "kana": "ちゃー",
+        "phon": "caa",
+        "page": 140
+      },
+      "yamato": {
+        "kana": "いちゃ",
+        "phon": "?ica",
+        "register": "文",
+        "page": 244
+      },
+      "gloss": {
+        "en": "How, in what way",
+        "ja": "どう、いかに",
+        "zhHant": "如何、怎樣",
+        "zhHans": "如何、怎样",
+        "ko": "어떻게, 어찌"
+      }
+    },
+    {
+      "word": "如何なる",
+      "etymon": "いかなる",
+      "native": {
+        "kana": "ちゃーる",
+        "phon": "caaru",
+        "page": 141
+      },
+      "yamato": {
+        "kana": "いちゃる",
+        "phon": "?icaru",
+        "register": "文",
+        "page": 245
+      },
+      "gloss": {
+        "en": "What kind of",
+        "ja": "どんな、いかなる",
+        "zhHant": "何種、怎樣的",
+        "zhHans": "何种、怎样的",
+        "ko": "어떠한"
+      }
+    },
+    {
+      "word": "如何にしても",
+      "etymon": "いかにしても",
+      "native": {
+        "kana": "ちゃーしん",
+        "phon": "caasiN",
+        "page": 141
+      },
+      "yamato": {
+        "kana": "いかなしん",
+        "phon": "?ikanasiN",
+        "register": "文",
+        "page": 253
+      },
+      "gloss": {
+        "en": "By all means, no matter what",
+        "ja": "どうしても、いかにしても",
+        "zhHant": "無論如何、怎麼也",
+        "zhHans": "无论如何、怎么也",
+        "ko": "아무리 해도, 기어이"
+      }
+    },
+    {
+      "word": "日々",
+      "etymon": "ひび",
+      "native": {
+        "kana": "ふぃーびー",
+        "phon": "hwiibii",
+        "page": 233
+      },
+      "yamato": {
+        "kana": "ふぃび",
+        "phon": "hwibi",
+        "register": "文",
+        "page": 229
+      },
+      "gloss": {
+        "en": "Day by day, daily",
+        "ja": "日に日に、毎日",
+        "zhHant": "日復一日、每日",
+        "zhHans": "日复一日、每日",
+        "ko": "날마다, 나날이"
+      }
+    },
+    {
+      "word": "塩屋",
+      "etymon": "しほや",
+      "native": {
+        "kana": "しゅーや",
+        "phon": "sjuuja",
+        "page": 493
+      },
+      "yamato": {
+        "kana": "しゅや",
+        "phon": "sjuja",
+        "register": "文",
+        "page": 491
+      },
+      "gloss": {
+        "en": "Salt-making hut",
+        "ja": "塩屋、製塩小屋",
+        "zhHant": "鹽屋、製鹽小屋",
+        "zhHans": "盐屋、制盐小屋",
+        "ko": "소금 굽는 집"
+      }
+    },
+    {
+      "word": "脇腹",
+      "etymon": "よわら",
+      "native": {
+        "kana": "よーら",
+        "phon": "'joora",
+        "page": 283
+      },
+      "yamato": {
+        "kana": "ゆふぁら",
+        "phon": "'juhwara",
+        "register": "文",
+        "page": 286
+      },
+      "gloss": {
+        "en": "Side of the abdomen, flank",
+        "ja": "わきばら、横腹",
+        "zhHant": "脅腹、側腹",
+        "zhHans": "胁腹、侧腹",
+        "ko": "옆구리"
+      }
+    },
+    {
+      "word": "奪う",
+      "etymon": "うばふ",
+      "native": {
+        "kana": "ぼーゆん",
+        "phon": "boo=juN",
+        "page": 135
+      },
+      "yamato": {
+        "kana": "んばゆん",
+        "phon": "?Nba=juN",
+        "register": "文",
+        "page": 430
+      },
+      "gloss": {
+        "en": "To snatch, seize",
+        "ja": "奪う",
+        "zhHant": "搶奪、奪取",
+        "zhHans": "抢夺、夺取",
+        "ko": "빼앗다"
+      }
+    },
+    {
+      "word": "人優り",
+      "etymon": "ひとまさり",
+      "native": {
+        "kana": "っちゅまさい",
+        "phon": "Qcumasai",
+        "page": 444
+      },
+      "yamato": {
+        "kana": "ふぃとぅまさい",
+        "phon": "hwitumasai",
+        "register": "文",
+        "page": 242
+      },
+      "gloss": {
+        "en": "Surpassing others",
+        "ja": "人にまさること",
+        "zhHant": "勝過常人",
+        "zhHans": "胜过常人",
+        "ko": "남보다 뛰어남"
+      }
+    },
+    {
+      "word": "目の緒",
+      "etymon": "めのを",
+      "native": {
+        "kana": "みーぬうー",
+        "phon": "miinuuu",
+        "page": 376
+      },
+      "yamato": {
+        "kana": "みぬー",
+        "phon": "minuu",
+        "register": "文",
+        "page": 379
+      },
+      "gloss": {
+        "en": "Literally eye-cord (in the idiom lingering before one’s eyes)",
+        "ja": "目の緒（まぶたに浮かぶの意で用いる）",
+        "zhHant": "目之緒（用於「浮現眼前」成語）",
+        "zhHans": "目之绪（用于「浮现眼前」成语）",
+        "ko": "눈의 끈(눈앞에 아른거린다는 관용 표현)"
+      }
     }
   ]
 }
