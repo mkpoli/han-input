@@ -1,5 +1,5 @@
 <script>
-  // The characters Adobe-Japan1 registers more forms of than Hanyo-Denshi and Moji_Joho, with the forms of each collection.
+  // The characters Adobe-Japan1 registers more sequences of than Hanyo-Denshi and Moji_Joho, with the forms of each collection.
   import Wiki from '../ui/Wiki.svelte'
   import { loadVariationCollections } from '../lib/data.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
@@ -39,7 +39,7 @@
   <dl class="bands">
     {#each BANDS as band (band[0])}
       <div>
-        <dt>{band.map(at => data?.collections[at]).join(' · ')}</dt>
+        <dt>{band.filter(at => row.counts[at]).map(at => data?.collections[at]).join(' · ')}</dt>
         <dd>
           {#each formsIn(row, band) as form (form.vs)}
             <figure>
@@ -101,6 +101,18 @@
     </section>
 
     <section>
+      <h2>{t('variationTopic.partlyTitle')} <span class="ui-count">{data.partly.length}</span></h2>
+      <div class="cards partly">
+        {#each data.partly as row (row.char)}
+          <article>
+            <header>{@render character(row.char)}<span class="ui-mono code">{code(row.char)}</span>{@render tally(row)}</header>
+            {@render bands(row)}
+          </article>
+        {/each}
+      </div>
+    </section>
+
+    <section>
       <h2>{t('variationTopic.absentTitle')} <span class="ui-count">{data.absent.length}</span></h2>
       <div class="absent">
         {#each data.absent as row (row.char)}
@@ -150,6 +162,7 @@
   .tally abbr{text-decoration:none}
   .tally b{color:var(--ui-color-ink);font-variant-numeric:tabular-nums}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:var(--ui-space-sm)}
+  .partly{margin-block-start:var(--ui-space-sm)}
   .absent{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10.5rem,100%),1fr));gap:var(--ui-space-sm);margin-block-start:var(--ui-space-sm)}
   article{min-inline-size:0;padding:var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface)}
   article header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--ui-space-sm)}

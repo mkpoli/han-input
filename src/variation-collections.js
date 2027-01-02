@@ -5,7 +5,7 @@
 /** @typedef {{ char: string, counts: [aj1: number, hd: number, mj: number], sequences: Form[] }} Character */
 /**
  * @typedef {{ ivd: string, collections: string[], counts: { all: number, aj1OverMj: number, mjOverAj1: number },
- *   fewer: Character[], absent: Character[], outlines: string[] }} Compared
+ *   fewer: Character[], partly: Character[], absent: Character[], outlines: string[] }} Compared
  */
 
 /**

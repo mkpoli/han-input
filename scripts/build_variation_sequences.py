@@ -208,10 +208,11 @@ def compared(rows: dict, pictures: dict, wiki: dict) -> dict:
             for key, entries in rows.items() if key[0] == base and any(kind in COMPARED for kind, _ in entries)]}
 
     fewer = [char(base) for base, (a, h, m) in in_all.items() if a > h and a > m]
+    partly = [char(base) for base, (a, h, m) in held.items() if a > max(h, m) and bool(h) != bool(m)]
     absent = [char(base) for base, (a, h, m) in held.items() if a > 1 and not h and not m]
     return {"ivd": IVD_EDITION, "collections": COMPARED, "counts": {
         "all": len(in_all), "aj1OverMj": sum(a > m for a, _, m in in_all.values()), "mjOverAj1": sum(m > a for a, _, m in in_all.values())},
-        "fewer": fewer, "absent": absent, "outlines": list(outlines)}
+        "fewer": fewer, "partly": partly, "absent": absent, "outlines": list(outlines)}
 
 
 def main() -> None:
