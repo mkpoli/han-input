@@ -270,39 +270,19 @@
 </div>
 
 <style>
-  /* Restores the original warm-paper 《三千字》 philological table styling (tri-trial/trial4). */
+  /* Restores the 7-column horizontal 《三千字》 layout (tri-trial/trial4) using han-input's native design tokens. */
   .trilingual-page {
-    --tri-bg: #f6f3ec;
-    --tri-paper: #fffdf8;
-    --tri-ink: #25221d;
-    --tri-muted: #6f675b;
-    --tri-line: #dcd4c5;
-    --tri-vi: #9a3324;
-    --tri-zhg: #1f6157;
-    --tri-serif: 'Source Han Serif SC', 'Noto Serif CJK TC', 'MingLiU', 'Songti SC', Georgia, serif;
+    --tri-bg: var(--ui-color-canvas);
+    --tri-paper: var(--ui-color-surface);
+    --tri-ink: var(--ui-color-ink);
+    --tri-muted: var(--ui-color-ink-muted);
+    --tri-line: var(--ui-color-border);
+    --tri-vi: light-dark(#9a3324, #f08a7a);
+    --tri-zhg: light-dark(#1f6157, #68cfc1);
+    --tri-serif: 'Source Han Serif SC', 'Noto Serif CJK TC', 'MingLiU', 'Songti SC', var(--ui-font-script, 'Han Ext', serif), serif;
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-md);
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .trilingual-page {
-      --tri-bg: #181613;
-      --tri-paper: #201d19;
-      --tri-ink: #ece7dc;
-      --tri-muted: #a89f91;
-      --tri-line: #3d372e;
-      --tri-vi: #e87a6a;
-      --tri-zhg: #5ec4b6;
-    }
-  }
-  :global(:root[data-theme='dark']) .trilingual-page {
-    --tri-bg: #181613;
-    --tri-paper: #201d19;
-    --tri-ink: #ece7dc;
-    --tri-muted: #a89f91;
-    --tri-line: #3d372e;
-    --tri-vi: #e87a6a;
-    --tri-zhg: #5ec4b6;
   }
 
   .sr-only {
@@ -424,12 +404,12 @@
   .sources-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 12.5px; color: var(--tri-muted); line-height: 1.55; }
   .src-label { font-weight: 600; color: var(--tri-ink); margin-inline-end: 6px; }
 
-  @container trilingual-table (width < 660px) {
+  @container trilingual-table (width < 560px) {
     table, thead, tbody, tr, th, td { display: block; }
     thead { display: none; }
     tbody tr { border-bottom: 2px solid var(--tri-line); padding-bottom: 6px; }
     tbody tr.couplet-end { border-bottom: 3px solid var(--tri-muted); }
-    tbody th, tbody td { border-top: 0; border-left: 0; }
+    tbody th, tbody td, tbody tr.couplet-end th, tbody tr.couplet-end td { border-top: 0; border-left: 0; border-bottom: 0; }
     .char-cell {
       position: sticky; inset-block-start: 0; z-index: 2; min-width: 0;
       background: var(--tri-bg); border-bottom: 1px solid var(--tri-line); padding: 6px 10px;
