@@ -1,9 +1,11 @@
 <script>
+  import { onMount } from 'svelte'
   import rawData from '../../data/units.json' with { type: 'json' }
   import RccGlyph from '../ui/RccGlyph.svelte'
   import { i18n, t } from '../lib/i18n.svelte.js'
+  import { loadRccDataset } from '../lib/rcc-data.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { COMPARED, alignedRows, cellsOf, comparedRows, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf, unitStep } from '../../src/units.js'
+  import { COMPARED, alignedRows, cellsOf, comparedRows, countElsewhereMetrology, kanaRows, notesOf, powerOf, sectionsOf, signOf, tagOf, unitStep } from '../../src/units.js'
 
   /** @typedef {import('../../src/units.js').UnitCell} UnitCell */
   /** @typedef {import('../../src/units.js').Label} Label */
@@ -11,6 +13,15 @@
   /** Stored drawings by sequence; null until they load. @type {Record<string, string> | null} */
   let drawings = $state.raw(null)
   import('../lib/unit-glyphs.json').then(file => { drawings = file.default }, () => { drawings = {} })
+  let elsewhereCount = $state(dataset.elsewhereCount)
+  onMount(() => {
+    let alive = true
+    loadRccDataset().then(
+      rcc => { if (alive) elsewhereCount = countElsewhereMetrology(dataset, rcc.entries) },
+      () => {},
+    )
+    return () => { alive = false }
+  })
 
   const VIEWS = /** @type {const} */ (['proposer', 'compare', 'readings'])
   /** @type {typeof VIEWS[number]} */
@@ -200,7 +211,7 @@
           </section>
         {/each}
       {/each}
-      <p class="source"><a href="https://rare.glyphatlas.org/?tag=metrology" target="_blank" rel="noopener noreferrer">{t('units.elsewhere', { count: dataset.elsewhereCount })}</a></p>
+      <p class="source"><a href="https://rare.glyphatlas.org/?tag=metrology" target="_blank" rel="noopener noreferrer">{t('units.elsewhere', { count: elsewhereCount })}</a></p>
     {:else if view === 'compare'}
       {#each quantities as quantity (quantity)}
         {@const rows = comparedRows(dataset, quantity)}
