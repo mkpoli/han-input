@@ -313,24 +313,25 @@
     color: var(--tri-ink);
   }
   .table-wrapper:focus-visible { outline: 2px solid var(--tri-vi); outline-offset: -2px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: var(--tri-paper); color: var(--tri-ink); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--tri-paper); color: var(--tri-ink); }
   thead { position: sticky; inset-block-start: 0; z-index: 2; }
   thead th {
     background: var(--tri-bg);
     color: var(--tri-muted);
     border-bottom: 1px solid var(--tri-line);
-    padding: 8px 11px;
+    padding: 7px 7px;
     text-align: left;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.25;
+    white-space: normal;
   }
   thead th.kv { color: var(--tri-vi); font-weight: 700; }
   thead th.kz { color: var(--tri-zhg); font-weight: 700; }
 
   tbody th, tbody td {
     border-top: 1px solid var(--tri-line);
-    padding: 8px 11px;
+    padding: 7px 7px;
     vertical-align: middle;
     background: var(--tri-paper);
   }
@@ -344,52 +345,52 @@
   .kv { color: var(--tri-vi); }
   .kz { color: var(--tri-zhg); }
 
-  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 68px; text-align: left; font-weight: 400; }
+  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; width: 52px; min-width: 52px; text-align: left; font-weight: 400; }
   .char-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
   .char-btn {
     border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
-    font-family: var(--tri-serif); font-size: 2.25rem; line-height: 1.08; font-weight: 400; padding: 0 3px; cursor: pointer;
+    font-family: var(--tri-serif); font-size: 1.9rem; line-height: 1.08; font-weight: 400; padding: 0 2px; cursor: pointer;
   }
   .char-btn:hover, .char-btn.active { border-color: var(--tri-vi); background: var(--tri-bg); }
-  .gloss { font-size: 11px; color: var(--tri-muted); line-height: 1.25; }
+  .gloss { font-size: 10.5px; color: var(--tri-muted); line-height: 1.2; }
 
-  .reading-main { font-family: 'Charis SIL', 'Charis', Georgia, serif; font-size: 16px; font-weight: 600; color: var(--tri-ink); line-height: 1.3; }
-  .sv-cell, .ph-cell { min-width: 78px; white-space: nowrap; }
+  .reading-main { font-family: 'Charis SIL', 'Charis', Georgia, serif; font-size: 14.5px; font-weight: 600; color: var(--tri-ink); line-height: 1.28; }
+  .sv-cell, .ph-cell { min-width: 54px; white-space: nowrap; }
   .sv-cell .reading-main { display: block; }
   .rd-list { display: flex; flex-direction: column; gap: 2px; }
-  .derived-tag { display: block; font-size: 11px; color: var(--tri-muted); margin-top: 2px; }
+  .derived-tag { display: block; font-size: 10.5px; color: var(--tri-muted); margin-top: 2px; }
 
-  .nom-cell { min-width: 76px; }
-  .glyph-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .nom-cell { min-width: 52px; }
+  .glyph-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
   .big-glyph {
     border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
-    font-family: var(--tri-serif); font-size: 1.8rem; line-height: 1.15; font-weight: 400; padding: 0 3px; cursor: pointer;
+    font-family: var(--tri-serif); font-size: 1.55rem; line-height: 1.12; font-weight: 400; padding: 0 2px; cursor: pointer;
   }
   .big-glyph:hover { border-color: var(--tri-vi); background: var(--tri-bg); }
   .mid-glyph {
     border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
-    font-family: var(--tri-serif); font-size: 1.55rem; line-height: 1.15; font-weight: 400; padding: 0 2px; cursor: pointer;
+    font-family: var(--tri-serif); font-size: 1.35rem; line-height: 1.12; font-weight: 400; padding: 0 2px; cursor: pointer;
   }
   .mid-glyph:hover { border-color: var(--tri-zhg); background: var(--tri-bg); }
-  .ids-form { font-family: var(--tri-serif); font-size: 0.95rem; color: var(--tri-muted); }
-  .glyph-inline { font-family: var(--tri-serif); font-size: 1.05rem; color: var(--tri-ink); margin-inline-start: 4px; }
+  .ids-form { font-family: var(--tri-serif); font-size: 0.9rem; color: var(--tri-muted); }
+  .glyph-inline { font-family: var(--tri-serif); font-size: 1rem; color: var(--tri-ink); margin-inline-start: 3px; }
 
-  .vi-cell { min-width: 145px; }
-  .vi-head { display: flex; align-items: baseline; gap: 5px; }
-  .rhyme-mark { font-style: normal; font-weight: 700; font-size: 15px; color: var(--tri-vi); line-height: 1; }
-  .ipa, .ipa-pair { display: block; font-family: 'Charis SIL', 'Charis', ui-monospace, monospace; font-size: 12.5px; color: var(--tri-muted); line-height: 1.35; }
-  .dot-sep { margin-inline: 4px; opacity: 0.6; }
-  .cell-note { margin: 4px 0 0; font-size: 11.5px; color: var(--tri-muted); line-height: 1.35; }
+  .vi-cell { min-width: 120px; }
+  .vi-head { display: flex; align-items: baseline; gap: 4px; }
+  .rhyme-mark { font-style: normal; font-weight: 700; font-size: 14px; color: var(--tri-vi); line-height: 1; }
+  .ipa, .ipa-pair { display: block; font-family: 'Charis SIL', 'Charis', ui-monospace, monospace; font-size: 11.5px; color: var(--tri-muted); line-height: 1.3; }
+  .dot-sep { margin-inline: 3px; opacity: 0.6; }
+  .cell-note { margin: 3px 0 0; font-size: 11px; color: var(--tri-muted); line-height: 1.3; }
 
-  .za-cell { min-width: 165px; }
-  .za-stack { display: grid; gap: 6px; }
+  .za-cell { min-width: 135px; }
+  .za-stack { display: grid; gap: 5px; }
   .za-item { display: grid; gap: 2px; }
-  .za-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
-  .za-sense { font-size: 12px; color: var(--tri-muted); }
-  .wikt-cite { font-size: 11px; color: var(--tri-muted); }
+  .za-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
+  .za-sense { font-size: 11.5px; color: var(--tri-muted); }
+  .wikt-cite { font-size: 10.5px; color: var(--tri-muted); }
   .wikt-cite a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
 
-  .survey-cell { min-width: 165px; }
+  .survey-cell { min-width: 110px; }
   .sub-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.4; }
   .survey-cell .sub-list { margin-top: 0; }
   .sub-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
