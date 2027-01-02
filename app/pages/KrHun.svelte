@@ -88,38 +88,40 @@
     </div>
   </header>
 
-  <div class="table-wrap">
+  <div
+    class="table-wrap"
+    style={`--l-reading:${JSON.stringify(t('krHun.col.reading'))};--l-example:${JSON.stringify(t('krHun.col.example'))};--l-gloss:${JSON.stringify(t('krHun.col.gloss'))};--l-source:${JSON.stringify(t('krHun.col.source'))}`}
+  >
     <table>
       <caption class="sr-only">{t('krHun.title')}</caption>
       <thead>
         <tr>
-          <th scope="col">{t('krHun.col.char')}</th>
-          <th scope="col">{t('krHun.col.dialect')}</th>
-          <th scope="col">{t('krHun.col.reading')}</th>
-          <th scope="col">{t('krHun.col.example')}</th>
-          <th scope="col">{t('krHun.col.gloss')}</th>
-          <th scope="col">{t('krHun.col.source')}</th>
+          <th scope="col" class="col-char">{t('krHun.col.char')}</th>
+          <th scope="col" class="col-reading">{t('krHun.col.reading')}</th>
+          <th scope="col" class="col-example">{t('krHun.col.example')}</th>
+          <th scope="col" class="col-gloss">{t('krHun.col.gloss')}</th>
+          <th scope="col" class="col-source">{t('krHun.col.source')}</th>
         </tr>
       </thead>
       <tbody>
         {#each filtered as row (row.id)}
           <tr>
-            <td class="cell-char">
+            <th scope="row" class="cell-char">
               <a
                 class="char-btn ui-script"
                 lang="und-Hani"
                 href={link('kr-hun', { q: route.q, c: row.char })}
                 onclick={e => pickChar(e, row.char)}
               >{row.char}</a>
-            </td>
-            <td class="cell-dialect">{t(krHunDialectKey(row.dialect))}</td>
+              <span class="dialect-tag">{t(krHunDialectKey(row.dialect))}</span>
+            </th>
             <td class="cell-reading" lang="ko">{row.reading}</td>
-            <td class="cell-example">{row.example ?? '—'}</td>
-            <td class="cell-gloss">{row.gloss ?? '—'}</td>
-            <td class="cell-source">{row.source ?? '—'}</td>
+            <td class="cell-example" lang="zh-Hant">{row.example ?? '—'}</td>
+            <td class="cell-gloss" lang="zh-Hant">{row.gloss ?? '—'}</td>
+            <td class="cell-source" lang="zh-Hant">{row.source ?? '—'}</td>
           </tr>
         {:else}
-          <tr><td colspan="6" class="empty-msg">{t('krHun.empty')}</td></tr>
+          <tr><td colspan="5" class="empty-msg">{t('krHun.empty')}</td></tr>
         {/each}
       </tbody>
     </table>
@@ -136,19 +138,37 @@
   .intro { margin: 0; color: var(--ui-color-ink-soft); font-size: var(--ui-text-sm); line-height: 1.55; max-inline-size: 68ch; }
   .controls { display: grid; gap: var(--ui-space-sm); margin-block-start: var(--ui-space-xs); }
   .search-input { max-inline-size: 360px; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }
-  table { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); }
-  th, td { padding: var(--ui-space-xs) var(--ui-space-sm); border-bottom: 1px solid var(--ui-color-border); text-align: left; vertical-align: top; }
-  thead th { background: var(--ui-color-canvas); color: var(--ui-color-ink-soft); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-semibold); white-space: nowrap; }
-  tbody tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); container: kr-hun-table / inline-size; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); table-layout: fixed; }
+  th, td { padding: var(--ui-space-xs) var(--ui-space-sm); border-bottom: 1px solid var(--ui-color-border); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  thead th { background: var(--ui-color-canvas); color: var(--ui-color-ink-soft); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-semibold); line-height: 1.3; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: var(--ui-color-surface-hover); }
-  .cell-char { width: 48px; text-align: center; vertical-align: middle; }
-  .char-btn { display: inline-grid; place-items: center; min-inline-size: 36px; block-size: 36px; border-radius: var(--ui-radius-sm); font-size: 24px; line-height: 1; color: var(--ui-color-ink); text-decoration: none; }
+  .col-char { width: 18%; min-width: 96px; }
+  .col-reading { width: 12%; min-width: 64px; }
+  .col-example { width: 22%; }
+  .col-gloss { width: 26%; }
+  .col-source { width: 22%; }
+  .cell-char { font-weight: 400; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .char-btn { display: inline-grid; place-items: center; min-inline-size: 34px; block-size: 34px; border-radius: var(--ui-radius-sm); font-size: 24px; line-height: 1; color: var(--ui-color-ink); text-decoration: none; }
   .char-btn:hover { background: var(--ui-color-accent-soft); color: var(--ui-color-accent-ink); }
-  .cell-dialect { white-space: nowrap; font-size: var(--ui-text-xs); color: var(--ui-color-ink-soft); }
-  .cell-reading { font-weight: var(--ui-weight-semibold); white-space: nowrap; }
+  .dialect-tag { display: inline-block; font-size: 0.7rem; line-height: 1.25; color: var(--ui-color-ink-soft); background: var(--ui-color-canvas); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-xs); padding: 1px 5px; max-inline-size: 100%; }
+  .cell-reading { font-weight: var(--ui-weight-semibold); }
   .cell-example, .cell-gloss, .cell-source { font-size: var(--ui-text-xs); line-height: 1.5; }
   .cell-source { color: var(--ui-color-ink-soft); }
   .empty-msg { padding: var(--ui-space-xl); text-align: center; color: var(--ui-color-ink-muted); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @container kr-hun-table (width < 580px) {
+    table, thead, tbody, tr, th, td { display: block; width: auto; }
+    thead { display: none; }
+    tbody tr { border-bottom: 1px solid var(--ui-color-border); padding: var(--ui-space-xs) var(--ui-space-sm); }
+    tbody tr:last-child { border-bottom: none; }
+    th, td { border-bottom: none; padding: 3px 0; }
+    .cell-char { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 4px; }
+    .cell-reading::before { content: var(--l-reading); display: block; font-size: var(--ui-text-2xs); font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-example::before { content: var(--l-example); display: block; font-size: var(--ui-text-2xs); font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-gloss::before { content: var(--l-gloss); display: block; font-size: var(--ui-text-2xs); font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-source::before { content: var(--l-source); display: block; font-size: var(--ui-text-2xs); font-weight: 600; color: var(--ui-color-ink-muted); }
+  }
 </style>
