@@ -204,7 +204,8 @@ export const DIALECT_SOURCES = {
 export function identifyRows(rows) {
   const seen = new Set()
   return rows.map(row => {
-    const content = [row.char, row.ids, [...row.sets].sort(), row.def, row.readings, row.note, ...(row.source ? [row.source] : [])]
+    const idChar = row.ids && ENCODED_BY_IDS[row.ids] === row.char ? '' : row.char
+    const content = [idChar, row.ids, [...row.sets].sort(), row.def, row.readings, row.note, ...(row.source ? [row.source] : [])]
     const id = 'row-' + createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 32)
     if (seen.has(id)) throw new Error('Duplicate dialect sense ' + id)
     seen.add(id)
