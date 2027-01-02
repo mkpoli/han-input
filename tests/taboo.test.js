@@ -126,7 +126,7 @@ describe('taboo-character reference dataset and helpers', () => {
       ['𡨴', '⿱⿱宀⿱丆皿丁', 'component-substitution'],
       ['甯', '', 'substitution'],
       ['', '⿱⿰巜巜⿰⿱⿱心皿丁宀', 'component-substitution'],
-      ['', '㇯𡨴丁', 'component-omission'],
+      ['', '⿱宀⿱丆皿', 'component-omission'],
     ])
   })
 
@@ -1207,5 +1207,42 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(readingEntry?.tabooForm).toBe('')
     expect(allTabooForms(readingEntry)).toEqual([])
     expect(filterTabooEntries(DATA.entries, { dynasty: 'sage', filter: 'encoded' }).map(e => e.id)).not.toContain('sage-qiu-yuan-reading')
+  })
+
+  test('reflects 珍字集覽 batch-2 review outcomes and syncs qing-ning-ding IDS', () => {
+    const ning = DATA.entries.find(e => e.id === 'qing-ning-ding')
+    expect(ning?.rcc).toBe('R+222D')
+    expect(ning?.ids).toBe('⿱宀⿱丆皿')
+
+    const reviewed = DATA.entries.filter(e => e.rccReview)
+    expect(reviewed.filter(e => e.rccReview.status === 'rejected')).toHaveLength(11)
+    expect(reviewed.filter(e => e.rccReview.status === 'postponed')).toHaveLength(31)
+    expect(reviewed.filter(e => e.rccReview.status === 'drawing-issue')).toHaveLength(4)
+    for (const e of reviewed) {
+      expect(e.rcc, e.id).toMatch(/^R\+[0-9A-F]{4}$/)
+      expect(['rejected', 'postponed', 'drawing-issue']).toContain(e.rccReview.status)
+      expect(e.rccReview.reason?.length, e.id).toBeGreaterThan(0)
+    }
+
+    const rejected = DATA.entries.find(e => e.rcc === 'R+22AC')
+    expect(rejected?.rccReview?.status).toBe('rejected')
+    expect(filterTabooEntries(DATA.entries, { query: '我看不到缺失的竖笔' }).map(e => e.rcc)).toEqual([
+      'R+2203',
+      'R+22AA',
+      'R+22AB',
+      'R+22AC',
+    ])
+
+    const kept = applyTabooRevision(rejected, rejected.id, {
+      char: rejected.char,
+      tabooForm: rejected.tabooForm,
+      ids: rejected.ids,
+      dynasty: rejected.dynasty,
+      ruler: rejected.ruler,
+      rulerEn: rejected.rulerEn,
+      rule: rejected.kind,
+      citation: rejected.citation,
+    })
+    expect(kept.rccReview).toEqual(rejected.rccReview)
   })
 })
