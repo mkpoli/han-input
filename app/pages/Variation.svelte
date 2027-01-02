@@ -214,7 +214,7 @@
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
   .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
   .comparison{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
-  .tools .relation{min-inline-size:5.5rem}
+  .tools .relation{min-inline-size:5.5rem;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
   .found{margin-inline-start:auto}
   footer{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-md);margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-xs)}
 </style>
