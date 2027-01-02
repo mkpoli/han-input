@@ -10,7 +10,7 @@
  *   ids?: string, loose?: 1, same?: Partial<Record<Ground, number[]>>, plain?: Witness[] }} Sequence
  */
 /** @typedef {{ outlines: string[], chars: Record<string, { plain: number | null, sequences: Sequence[], own?: OwnSequence[] }> }} Block */
-/** @typedef {[char: string, sequences: number, forms: number, collections: number]} IndexRow */
+/** @typedef {[char: string, sequences: number, forms: number, counts: number[]]} IndexRow `counts` holds how many sequences each collection of the index registers */
 /**
  * @typedef {{ ivd: string, ucd: string, collections: string[], chars: IndexRow[], fonts: OwnFont[],
  *   counts: { sequences: number, characters: number, registrations: number, forms: number, glyphwiki: number, font: number,
@@ -24,7 +24,7 @@
 export function withOwn(index) {
   const known = new Set(index.chars.map(([char]) => char))
   const added = new Set(index.fonts.flatMap(({ chars }) => [...chars]).filter(char => !known.has(char)))
-  return [...index.chars, ...[...added].map(char => /** @type {IndexRow} */ ([char, 0, 0, 0]))]
+  return [...index.chars, ...[...added].map(char => /** @type {IndexRow} */ ([char, 0, 0, index.collections.map(() => 0)]))]
     .sort((a, b) => (a[0].codePointAt(0) ?? 0) - (b[0].codePointAt(0) ?? 0))
 }
 
@@ -74,9 +74,23 @@ export const queryText = query => query.trimStart().startsWith(PART) ? query.tri
 /** @param {string} char */
 export const partQuery = char => PART + char
 
+/** @typedef {'differ' | 'more' | 'fewer'} Relation how the count of the first collection stands to that of the second */
+/** @typedef {{ a: number, b: number, relation: Relation, both?: boolean }} Comparison `both` leaves out characters one of the two has no sequence of */
+
+/** @param {number[]} counts @param {Comparison} comparison */
+export function countsCompare(counts, { a, b, relation, both = false }) {
+  const first = counts[a] ?? 0, second = counts[b] ?? 0
+  if (both && !(first && second)) return false
+  return relation === 'more' ? first > second : relation === 'fewer' ? first < second : first !== second
+}
+
+/** The short names of the collections; the others go by their own. @type {Record<string, string>} */
+export const SHORT_NAMES = { 'Adobe-Japan1': 'AJ1', 'Hanyo-Denshi': 'HD', Moji_Joho: 'MJ' }
+
 /**
- * @typedef {{ chars?: string[], part?: ReadonlySet<string> | null, collection?: number, radical?: number, strokes?: number, forms?: number, own?: ReadonlySet<string> | null }} Filter
+ * @typedef {{ chars?: string[], part?: ReadonlySet<string> | null, collection?: number, radical?: number, strokes?: number, forms?: number, own?: ReadonlySet<string> | null, compare?: Comparison | null }} Filter
  * `own` keeps the characters a font has sequences of; without it a character of no registered sequence shows only when typed.
+ * `compare` keeps the characters two collections register different numbers of sequences of.
  * `collection` is an index into the list of collections, -1 for all; `forms` the least number of different forms.
  */
 
@@ -85,12 +99,13 @@ export const partQuery = char => PART + char
  * @param {IndexRow[]} rows @param {Filter} filter @param {(char: string) => { strokes: number, radical: string } | undefined} about
  */
 export function filterRows(rows, filter, about) {
-  const { chars = [], part = null, collection = -1, radical = 0, strokes = 0, forms = 0, own = null } = filter
-  const kept = rows.filter(([char, sequences, different, held]) => {
+  const { chars = [], part = null, collection = -1, radical = 0, strokes = 0, forms = 0, own = null, compare = null } = filter
+  const kept = rows.filter(([char, sequences, different, counts]) => {
     if (own ? !own.has(char) : !sequences && !chars.length) return false
     if (chars.length && !chars.includes(char)) return false
     if (part && !part.has(char)) return false
-    if (collection >= 0 && !(held >> collection & 1)) return false
+    if (collection >= 0 && !counts[collection]) return false
+    if (compare && !countsCompare(counts, compare)) return false
     if (different < forms) return false
     if (!radical && !strokes) return true
     const row = about(char)
