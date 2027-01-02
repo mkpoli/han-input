@@ -238,14 +238,20 @@ export function dataInputDigest(root, cacheDir) {
   return hash.digest('hex').slice(0, 24)
 }
 
+/** Builds the table of variation sequences. */
+const VARIATION_SCRIPT = join(ROOT, 'scripts/build_variation_sequences.py')
+
 /**
- * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`,
+ * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`
+ * and the script behind the last,
  * so updating prebuilt shards triggers an R2 sync without invalidating the `build.mjs` cache.
  * @param {string} buildDigest @param {string} cacheDir
  */
 export function r2DataDigest(buildDigest, cacheDir) {
   const hash = createHash('sha256')
   hash.update(`build:${buildDigest}\0`)
+  // A change of the script calls for a sync, which stops at a table the old script built.
+  hash.update(readFileSync(VARIATION_SCRIPT))
   for (const sub of ['dictionary-q', 'seal-cuts', 'variation-sequences']) {
     for (const file of walkFiles(join(cacheDir, sub))) {
       if (file.startsWith(join(cacheDir, 'variation-sequences', 'sources'))) continue
@@ -375,7 +381,7 @@ export function copySealCuts(cacheDir, dataDir) {
  * @param {string} cacheDir @param {string} dataDir @param {string} descriptions path of the installed descriptions
  * @param {string} [script] path of the script that builds the table
  */
-export function copyVariationSequences(cacheDir, dataDir, descriptions, script = join(ROOT, 'scripts/build_variation_sequences.py')) {
+export function copyVariationSequences(cacheDir, dataDir, descriptions, script = VARIATION_SCRIPT) {
   const src = join(cacheDir, 'variation-sequences')
   if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
   const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
