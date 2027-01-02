@@ -312,8 +312,7 @@ def main() -> None:
         if found := plain(key):
             row["plain"] = found
         char["sequences"].append(row)
-        mask = sum(1 << collections_used.index(kind) for kind in {kind for kind, _ in entries})
-        index[base].append((selector, mask, key in folded))
+        index[base].append(({kind for kind, _ in entries}, key in folded))
 
     fonts = []
     for name, (title, version) in OWN.items():
@@ -340,16 +339,16 @@ def main() -> None:
     for block, value in blocks.items():
         write(out / "f" / f"{block:x}.json.gz", value)
     counts = {"sequences": len(rows), "characters": len(index), "registrations": sum(map(len, rows.values())),
-              "forms": sum(1 for held in index.values() for *_, repeated in held if not repeated),
+              "forms": sum(1 for held in index.values() for _, repeated in held if not repeated),
               **{name: counted[name] for name in ("glyphwiki", "font", "without")},
               "shared": sum(1 for entries in rows.values() if len(entries) > 1),
               "same": {ground: [len({key for group in held for key in group}), len(held)] for ground, held in same.items()},
               "plain": sum(1 for key in rows if plain(key))}
     write(out / "index.json.gz", {
         "ivd": IVD_EDITION, "ucd": UCD, "collections": collections_used, "counts": counts, "fonts": fonts,
-        # Character, how many sequences, how many forms, and the collections as bits.
-        "chars": [[chr(base), len(held), sum(1 for *_, repeated in held if not repeated), sum({1 << bit for _, mask, _ in held for bit in range(16) if mask >> bit & 1})]
-                  for base, held in index.items()]})
+        # Character, how many sequences, how many forms, and how many sequences each collection registers.
+        "chars": [[chr(base), len(held), sum(1 for _, repeated in held if not repeated),
+                   [sum(1 for kinds, _ in held if name in kinds) for name in collections_used]] for base, held in index.items()]})
     # scripts/deploy.mjs compares it with the installed ids-input and stops at a table built from other descriptions.
     (out / "descriptions.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes()).hexdigest() + "\n")
     print(json.dumps(counts, indent=2))
