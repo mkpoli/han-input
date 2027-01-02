@@ -651,6 +651,18 @@
       "pages": "第59–63頁",
       "pagesEn": "pp. 59–63",
       "year": "1994"
+    },
+    {
+      "id": "jiu-wudaishi",
+      "dynasty": "北宋",
+      "dynastyEn": "Northern Song",
+      "author": "薛居正等",
+      "authorEn": "Xue Juzheng et al.",
+      "work": "舊五代史",
+      "workEn": "Old History of the Five Dynasties (Jiu Wudaishi)",
+      "year": "974",
+      "edition": "四庫全書本／中華書局點校本",
+      "editionEn": "Siku Quanshu / Zhonghua Book Company edition"
     }
   ],
   "entries": [
@@ -10886,6 +10898,22 @@
       "evidence": "secondary",
       "sourceId": "wang-2011",
       "citation": "王建《史諱辭典》（2011）p. 108：劉錫信《歷代諱名考・地理》：「梁諱成、城，改成德軍爲武順……聊城爲聊邑。」"
+    },
+    {
+      "id": "five-dynasties-sub-cheng-dapeng",
+      "char": "城",
+      "tabooForm": "",
+      "wording": "彭城郡王 → 大彭郡王",
+      "dynasty": "five-dynasties",
+      "ruler": "後梁烈祖朱誠",
+      "rulerEn": "Zhu Cheng (Later Liang, temple name Liezu)",
+      "avoids": "誠",
+      "kind": "substitution",
+      "omissionZh": "劉氏封爵「彭城郡王」作「大彭郡王」（劉隱、劉守文、劉知俊）",
+      "omissionEn": "The fief title 彭城郡王 for Liu lords became 大彭郡王 (Liu Yin, Liu Shouwen, Liu Zhijun)",
+      "evidence": "inferred",
+      "sourceId": "jiu-wudaishi",
+      "citation": "薛居正等《舊五代史》卷一三五〈劉陟傳〉：「梁開平初……封大彭郡王」（《資治通鑑》卷二六六開平元年五月己卯作「大彭王」，胡三省注指其取彭城劉氏之望）；同書卷四〈太祖紀四〉開平三年四月甲寅：「同州節度使劉知俊封大彭郡王」（《五代會要》卷十一亦載開平二年五月封劉守文為大彭郡王）。原史未明言避諱，但後梁避烈祖朱誠諱兼避同音「城」字，三例彭城劉氏封號皆省「城」稱古名「大彭」，故推定為兼避。"
     },
     {
       "id": "five-dynasties-sub-cheng-feng",
