@@ -137,8 +137,8 @@
       <option value="0">{t('variation.anyForms')}</option>
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
-    <div class="ui-chip-row" role="group" aria-label={t('variation.view')}>
-      {#each VIEWS as [id, label] (id)}<button type="button" class="ui-chip" aria-pressed={view === id} onclick={() => { view = id }}>{t(label)}</button>{/each}
+    <div class="ui-segmented views" role="radiogroup" aria-label={t('variation.view')}>
+      {#each VIEWS as [id, label] (id)}<label class="ui-segment"><input type="radio" name="variation-view" value={id} bind:group={view} /><span class="ui-segment-face">{t(label)}</span></label>{/each}
     </div>
     <span class="ui-count found" role="status">{index && !waiting && !partFailed ? t('variation.found', { count: number(rows.length) }) : ''}</span>
   </div>
@@ -180,6 +180,7 @@
   .search{inline-size:min(18rem,100%)}
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
   .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
+  .views{flex-wrap:wrap}
   .found{margin-inline-start:auto}
   footer{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-md);margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-xs)}
 </style>
