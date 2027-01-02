@@ -1,4 +1,5 @@
 import { catalogue } from '../app/lib/hun-catalogue.js'
+import { krHunCatalogue } from '../app/lib/kr-hun-catalogue.js'
 import { draftOf, fields, MAX_IMPORT_DRAFTS, mergeDrafts, sameDraft, validDraft } from '../app/lib/hun.js'
 import { personOf } from './auth.js'
 
@@ -12,7 +13,7 @@ const BATCH_CHUNK = 100
 const ID_PATTERN = /^[\w-]{1,100}$/
 const MOE_ID_PATTERN = /^moe-\d{1,20}$/
 const CONTROL_CHARS = /[\u0000-\u0008\u000a-\u001f\u007f]/
-const catalogueById = new Map(catalogue.map(row => [row.id, row]))
+const catalogueById = new Map([...catalogue, ...krHunCatalogue].map(row => [row.id, row]))
 
 const headers = { 'cache-control': 'no-store' }
 /** @param {number} status @param {unknown} [body] */

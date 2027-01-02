@@ -20,7 +20,7 @@ test('a query names characters, code points or a part', () => {
 
 test('filters by collection, radical, strokes, part and number of forms', () => {
   /** @type {import('../src/variation.js').IndexRow[]} */
-  const rows = [['令', 4, 2, 0b101], ['葛', 10, 10, 0b101], ['辻', 6, 4, 0b1], ['邊', 21, 21, 0b100]]
+  const rows = [['令', 4, 2, [2, 0, 2]], ['葛', 10, 10, [7, 0, 3]], ['辻', 6, 4, [6, 0, 0]], ['邊', 21, 21, [0, 0, 21]]]
   /** @type {Record<string, { strokes: number, radical: string }>} */
   const known = { 令: { strokes: 5, radical: '9.3' }, 葛: { strokes: 12, radical: '140.9' }, 辻: { strokes: 6, radical: "162'.2" }, 邊: { strokes: 19, radical: '162.15' } }
   const shown = (/** @type {import('../src/variation.js').Filter} */ filter) => filterRows(rows, filter, char => known[char]).map(([char]) => char).join('')
@@ -31,10 +31,14 @@ test('filters by collection, radical, strokes, part and number of forms', () => 
   expect(shown({ radical: 162, strokes: 6 })).toBe('辻')
   expect(shown({ forms: 5 })).toBe('葛邊')
   expect(shown({ part: new Set(['辻', '葛']) })).toBe('葛辻')
+  expect(shown({ compare: { a: 0, b: 2, relation: 'differ' } })).toBe('葛辻邊')
+  expect(shown({ compare: { a: 0, b: 2, relation: 'more' } })).toBe('葛辻')
+  expect(shown({ compare: { a: 0, b: 2, relation: 'fewer' } })).toBe('邊')
+  expect(shown({ compare: { a: 0, b: 2, relation: 'differ', both: true } })).toBe('葛')
 })
 
 test('a font’s own sequences stay out unless asked for', () => {
-  const index = /** @type {any} */ ({ chars: [['令', 4, 2, 1], ['葛', 10, 10, 1]], fonts: [{ id: 'nomnatong', chars: '㐌葛' }] })
+  const index = /** @type {any} */ ({ collections: ['Adobe-Japan1'], chars: [['令', 4, 2, [4]], ['葛', 10, 10, [10]]], fonts: [{ id: 'nomnatong', chars: '㐌葛' }] })
   const rows = withOwn(index)
   expect(rows.map(([char, sequences]) => [char, sequences])).toEqual([['㐌', 0], ['令', 4], ['葛', 10]])
   const shown = (/** @type {import('../src/variation.js').Filter} */ filter) => filterRows(rows, filter, () => undefined).map(([char]) => char).join('')

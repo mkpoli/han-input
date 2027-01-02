@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import rawData from '../data/units.json' with { type: 'json' }
 import glyphs from '../app/lib/unit-glyphs.json' with { type: 'json' }
-import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf, unitStep } from '../src/units.js'
+import { COMPARED, QUANTITIES, alignedRows, cellsOf, comparedRows, countElsewhereMetrology, drawnSigns, exponentOf, kanaRows, notesOf, powerOf, sectionsOf, signOf, unitStep } from '../src/units.js'
 
 const data = /** @type {import('../src/units.js').UnitDataset} */ (rawData)
 const lists = data.proposers.flatMap(({ parts }) => parts)
@@ -114,6 +114,16 @@ describe('unit signs', () => {
     if (!cell) throw new Error('no cell')
     cell.readings = ['キロメトル']
     expect(kanaRows(changed, 'length').rows.filter(row => row.cell.unit === 'km').map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])).toEqual([['キロメートル', 'takebayashi'], ['キロメトル', 'kageyama']])
+  })
+  test('counts live RCC metrology entries not already listed on /units', () => {
+    const sample = [
+      { tags: ['metrology'], mappedChar: '粁', ids: '⿰米千', allIds: ['⿰米千'] }, // already on /units by char
+      { tags: ['metrology'], mappedChar: '', ids: '⿰亞十', allIds: ['⿰亞十'] }, // already on /units by ids
+      { tags: ['metrology'], mappedChar: '', ids: '⿰米𠀀', allIds: ['⿰米𠀀'] }, // not on /units
+      { tags: ['metrology', 'other'], mappedChar: '𠀀', ids: null, allIds: [] }, // not on /units
+      { tags: ['taboo'], mappedChar: '', ids: '⿰米億', allIds: ['⿰米億'] }, // wrong tag
+    ]
+    expect(countElsewhereMetrology(data, sample)).toBe(2)
   })
   test('misprinted kana are corrected and kept as printed', () => {
     const wrong = cellsOf(data).filter(cell => cell.corrected)

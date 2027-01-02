@@ -4,8 +4,10 @@
     DOUBLET_COLUMNS,
     DOUBLET_SOURCES,
     DOUBLETS,
+    RYUKYUAN_DOUBLETS,
     columnCounts,
     filterDoublets,
+    filterRyukyuanDoublets,
     glossKey,
   } from '../../src/doublets.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
@@ -15,6 +17,12 @@
   /** @typedef {import('../../src/doublets.js').DoubletReading} DoubletReading */
 
   const query = $derived(route.q)
+  /** @type {'sino' | 'ryukyuan'} */
+  let tab = $state(
+    typeof location !== 'undefined' && new URLSearchParams(location.search).get('tab') === 'ryukyuan'
+      ? 'ryukyuan'
+      : 'sino',
+  )
   /** @type {'all' | DoubletColumn} */
   let column = $state('all')
 
@@ -23,6 +31,18 @@
   const gKey = $derived(glossKey(locale))
   const isEnglish = $derived(locale === 'en')
   const filtered = $derived(filterDoublets(DOUBLETS, { query, column }))
+  const filteredRyukyuan = $derived(filterRyukyuanDoublets(RYUKYUAN_DOUBLETS, query))
+
+  /** @param {'sino' | 'ryukyuan'} next */
+  function selectTab(next) {
+    tab = next
+    if (typeof history !== 'undefined' && typeof location !== 'undefined') {
+      const url = new URL(location.href)
+      if (next === 'ryukyuan') url.searchParams.set('tab', 'ryukyuan')
+      else url.searchParams.delete('tab')
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash)
+    }
+  }
 
   /** @param {DoubletReading} r @returns {boolean} */
   function isUniformStratum(r) {
@@ -40,39 +60,66 @@
     <div class="title-row">
       <div class="title-main">
         <h1>{t('doublets.title')}</h1>
-        <span class="ui-count count-pill">{filtered.length} / {DOUBLETS.length}</span>
+        <span class="ui-count count-pill">
+          {tab === 'ryukyuan' ? `${filteredRyukyuan.length} / ${RYUKYUAN_DOUBLETS.length}` : `${filtered.length} / ${DOUBLETS.length}`}
+        </span>
       </div>
       <div class="title-actions">
         <Wiki />
       </div>
     </div>
-    <p class="intro">{t('doublets.intro')}</p>
 
-    <div class="legend-row" aria-label={t('doublets.legendLabel')}>
-      <span class="legend-item"><span class="swatch" data-stratum="go"></span>{t('doublets.col.go')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="kan"></span>{t('doublets.col.kan')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="to"></span>{t('doublets.col.to')}</span>
-      <span class="legend-item"><span class="swatch" data-stratum="kanyo"></span>{t('doublets.morpheme.kanyo')}</span>
+    <div class="ui-chip-row tab-row" role="group" aria-label={t('doublets.tabLabel')}>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={tab === 'sino'}
+        onclick={() => selectTab('sino')}
+      >{t('doublets.tab.sino')} <span class="ui-count">{DOUBLETS.length}</span></button>
+      <button
+        type="button"
+        class="ui-chip"
+        aria-pressed={tab === 'ryukyuan'}
+        onclick={() => selectTab('ryukyuan')}
+      >{t('doublets.tab.ryukyuan')} <span class="ui-count">{RYUKYUAN_DOUBLETS.length}</span></button>
     </div>
 
+    <p class="intro">{tab === 'ryukyuan' ? t('doublets.ryukyuan.intro') : t('doublets.intro')}</p>
+
+    {#if tab === 'sino'}
+      <div class="legend-row" aria-label={t('doublets.legendLabel')}>
+        <span class="legend-item"><span class="swatch" data-stratum="go"></span>{t('doublets.col.go')}</span>
+        <span class="legend-item"><span class="swatch" data-stratum="kan"></span>{t('doublets.col.kan')}</span>
+        <span class="legend-item"><span class="swatch" data-stratum="to"></span>{t('doublets.col.to')}</span>
+        <span class="legend-item"><span class="swatch" data-stratum="kanyo"></span>{t('doublets.morpheme.kanyo')}</span>
+      </div>
+    {:else}
+      <div class="legend-row" aria-label={t('doublets.legendLabel')}>
+        <span class="legend-item"><span class="swatch" data-stratum="to"></span>{t('doublets.ryukyuan.col.native')}</span>
+        <span class="legend-item"><span class="swatch" data-stratum="go"></span>{t('doublets.ryukyuan.col.yamato')}</span>
+      </div>
+    {/if}
+
     <div class="controls">
-      <div class="ui-chip-row filter-chips" role="group" aria-label={t('doublets.filterLabel')}>
-        <button
-          type="button"
-          class="ui-chip"
-          aria-pressed={column === 'all'}
-          onclick={() => { column = 'all' }}
-        >{t('doublets.filter.all')} <span class="ui-count">{DOUBLETS.length}</span></button>
-        {#each DOUBLET_COLUMNS as col (col)}
+      {#if tab === 'sino'}
+        <div class="ui-chip-row filter-chips" role="group" aria-label={t('doublets.filterLabel')}>
           <button
             type="button"
             class="ui-chip"
-            data-stratum={col}
-            aria-pressed={column === col}
-            onclick={() => { column = col }}
-          >{t(`doublets.col.${col}`)} <span class="ui-count">{counts.get(col) ?? 0}</span></button>
-        {/each}
-      </div>
+            aria-pressed={column === 'all'}
+            onclick={() => { column = 'all' }}
+          >{t('doublets.filter.all')} <span class="ui-count">{DOUBLETS.length}</span></button>
+          {#each DOUBLET_COLUMNS as col (col)}
+            <button
+              type="button"
+              class="ui-chip"
+              data-stratum={col}
+              aria-pressed={column === col}
+              onclick={() => { column = col }}
+            >{t(`doublets.col.${col}`)} <span class="ui-count">{counts.get(col) ?? 0}</span></button>
+          {/each}
+        </div>
+      {/if}
 
       <input
         class="ui-input search-input"
@@ -86,6 +133,7 @@
     </div>
   </header>
 
+  {#if tab === 'sino'}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     tabindex="0"
@@ -162,6 +210,68 @@
       </tbody>
     </table>
   </div>
+  {:else}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div
+    tabindex="0"
+    role="region"
+    aria-labelledby="ryukyuan-doublets-caption"
+    class="table-wrapper ryukyuan-wrapper"
+    style={`--label-native:${JSON.stringify(t('doublets.ryukyuan.col.native'))};--label-yamato:${JSON.stringify(t('doublets.ryukyuan.col.yamato'))};--label-gloss:${JSON.stringify(t('doublets.ryukyuan.col.gloss'))}`}
+  >
+    <table class="ryukyuan-table">
+      <caption id="ryukyuan-doublets-caption" class="sr-only">{t('doublets.tab.ryukyuan')}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="col-word">{t('doublets.ryukyuan.col.etymon')}</th>
+          <th scope="col" class="col-stratum" data-stratum="to">{t('doublets.ryukyuan.col.native')}</th>
+          <th scope="col" class="col-stratum" data-stratum="go">{t('doublets.ryukyuan.col.yamato')}</th>
+          <th scope="col">{t('doublets.ryukyuan.col.gloss')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each filteredRyukyuan as entry (entry.word)}
+          <tr>
+            <th scope="row" class="word-cell">
+              <div class="word-chars" lang="ja">
+                {#each [...entry.word] as ch, idx (`${entry.word}-${idx}`)}
+                  <button
+                    type="button"
+                    class="char-btn"
+                    class:active={route.c === ch}
+                    onclick={() => open(ch)}
+                  >{ch}</button>
+                {/each}
+              </div>
+              <div class="etymon-note ui-mono">{entry.etymon}</div>
+            </th>
+            <td class="reading-cell" data-col="native">
+              <div class="reading-item">
+                <span class="kana-pill" data-stratum="to" lang="ryu">{entry.native.kana}</span>
+                <span class="ryu-meta ui-mono">{entry.native.phon} · p.{entry.native.page}</span>
+              </div>
+            </td>
+            <td class="reading-cell" data-col="yamato">
+              <div class="reading-item">
+                <span class="kana-pill" data-stratum="go" lang="ryu">{entry.yamato.kana}</span>
+                <span class="ryu-meta ui-mono">
+                  {entry.yamato.phon}{#if entry.yamato.register} ({t('doublets.ryukyuan.literary')}){/if} · p.{entry.yamato.page}
+                </span>
+              </div>
+            </td>
+            <td class="reading-cell" data-col="gloss">
+              <span class="gloss">{entry.gloss[gKey]}</span>
+            </td>
+          </tr>
+        {:else}
+          <tr>
+            <td colspan="4" class="empty-msg">{t('doublets.empty')}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+  {/if}
 
   <section class="sources-box" aria-labelledby="doublets-sources-heading">
     <h2 id="doublets-sources-heading" class="ui-section-title">{t('doublets.sourcesHeading')}</h2>
@@ -495,6 +605,19 @@
   .sources-box h2 {
     margin: 0;
   }
+  .tab-row {
+    margin-bottom: var(--ui-space-xs);
+  }
+  .etymon-note {
+    font-size: var(--ui-text-2xs);
+    color: var(--ui-color-ink-muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .ryu-meta {
+    font-size: var(--ui-text-2xs);
+    color: var(--ui-color-ink-muted);
+  }
   .sources-list {
     margin: 0;
     padding-inline-start: 18px;
@@ -507,6 +630,43 @@
     font-weight: 600;
     color: var(--ui-color-ink);
     margin-inline-end: 6px;
+  }
+
+  .ryukyuan-wrapper {
+    container: ryukyuan-table / inline-size;
+  }
+  .ryukyuan-table .reading-cell {
+    min-width: 0;
+  }
+  .ryukyuan-table .word-cell {
+    min-width: 72px;
+  }
+
+  @container ryukyuan-table (width < 520px) {
+    .ryukyuan-table, .ryukyuan-table thead, .ryukyuan-table tbody, .ryukyuan-table tr, .ryukyuan-table th, .ryukyuan-table td {
+      display: block;
+    }
+    .ryukyuan-table thead {
+      display: none;
+    }
+    .ryukyuan-table tbody tr {
+      border-bottom: 2px solid var(--ui-color-border);
+      padding-bottom: 6px;
+    }
+    .ryukyuan-table .word-cell {
+      width: auto;
+      min-width: 0;
+      background: var(--ui-color-canvas);
+      border-bottom: 1px solid var(--ui-color-border);
+      padding: 6px 10px;
+    }
+    .ryukyuan-table .reading-cell {
+      border-bottom: 0;
+      padding: 5px 10px;
+    }
+    .ryukyuan-table .reading-cell[data-col='native']::before { content: var(--label-native); color: var(--st-to-fg); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
+    .ryukyuan-table .reading-cell[data-col='yamato']::before { content: var(--label-yamato); color: var(--st-go-fg); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
+    .ryukyuan-table .reading-cell[data-col='gloss']::before { content: var(--label-gloss); color: var(--ui-color-ink-muted); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
   }
 
   @container doublets-table (width < 680px) {

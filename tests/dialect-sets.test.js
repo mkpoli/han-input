@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fangyanDacidianRows, fangyanziRows, openIdsRows, writeDialectSets } from '../scripts/sources/charsets-dialect.mjs'
+import { ENCODED_BY_IDS, fangyanDacidianRows, fangyanziRows, openIdsRows, writeDialectSets } from '../scripts/sources/charsets-dialect.mjs'
 
 const base = new URL('../app/public/charsets/', import.meta.url)
 const members = (/** @type {string} */ id) => new Set(readFileSync(new URL(`${id}.txt`, base), 'utf8').split('\n').filter(Boolean))
@@ -128,4 +128,29 @@ test('writeDialectSets merges fangyanDacidian with validation, Min city matching
   } finally {
     rmSync(out, { recursive: true })
   }
+})
+
+test('promotes encoded IDS rows across dialect_rows.json and charset files (#847)', () => {
+  const page = JSON.parse(readFileSync(new URL('dialect_rows.json', base), 'utf8'))
+  // All 8 characters reported in #847 plus audited Ext J Chinese dialect & Korean gukja rows are encoded.
+  for (const [ids, char] of Object.entries(ENCODED_BY_IDS)) {
+    const matching = page.filter((/** @type {{ ids?: string }} */ row) => row.ids === ids)
+    expect(matching.length, ids).toBeGreaterThan(0)
+    for (const row of matching) {
+      expect(row.char, ids).toBe(char)
+    }
+  }
+  expect(members('dialect_wu')).toContain('𲨶')
+  expect(members('dialect_wu')).toContain('𲰵')
+  expect(members('dialect_wu')).toContain('𲓝')
+  expect(members('dialect_guan')).toContain('𲡜')
+  expect(members('dialect_guan')).toContain('鿇')
+  expect(members('dialect_guan')).toContain('𲷃')
+  expect(members('dialect_hui')).toContain('𲲡')
+  expect(members('dialect_min')).toContain('𲵵')
+  expect(members('dialect_gukja')).toContain('𲏎')
+  const catalogue = JSON.parse(readFileSync(new URL('index.json', base), 'utf8'))
+  const hui = catalogue.find((/** @type {{ id: string }} */ row) => row.id === 'dialect_hui')
+  expect(hui.unencoded).toBe(0)
+  expect(hui.records).toBeUndefined()
 })

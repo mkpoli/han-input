@@ -4,11 +4,11 @@
   import { copy } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { FOLDING, WITNESS_NAMES, chartUrl, bandsOf, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
+  import { FOLDING, SHORT_NAMES, WITNESS_NAMES, chartUrl, bandsOf, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
 
   /** @typedef {import('../../src/variation.js').Sequence} Sequence */
-  /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, view: import('../../src/variation.js').View }} */
-  let { row, index, view } = $props()
+  /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, view: import('../../src/variation.js').View, compared?: number[] }} `compared` names collections counted even at none */
+  let { row, index, view, compared = [] } = $props()
   const char = $derived(row[0])
   const uid = $props.id()
 
@@ -128,6 +128,13 @@
     <button type="button" class="base ui-script" lang="und-Hani" onclick={() => choose(char)}>{char}</button>
     <span class="ui-mono code">U+{(char.codePointAt(0) ?? 0).toString(16).toUpperCase()}</span>
     <span class="tally">{row[1] ? t('variation.tally', { sequences: row[1], forms: row[2] > 1 ? t('variation.atMost', { count: row[2] }) : row[2] }) : t('variation.unregistered')}</span>
+    {#if row[1]}
+      <ul class="tallies" aria-label={t('variation.perCollection')}>
+        {#each index.collections as collection, at (collection)}
+          {#if row[3][at] || compared.includes(at)}<li class:compared={compared.includes(at)} class:none={!row[3][at]}><abbr title={collectionName(collection)}>{SHORT_NAMES[collection] ?? collectionName(collection)}</abbr> <b>{row[3][at]}</b></li>{/if}
+        {/each}
+      </ul>
+    {/if}
   </h2>
 
   {#if pair}
@@ -190,9 +197,15 @@
 
 <style>
   .char{--gap:var(--ui-space-sm);margin-block-start:var(--ui-space-lg)}
-  h2{display:flex;align-items:baseline;gap:var(--ui-space-sm);margin:0 0 var(--ui-space-sm);font-size:var(--ui-text-sm);font-weight:400;color:var(--ui-color-ink-muted)}
+  h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--ui-space-sm);margin:0 0 var(--ui-space-sm);font-size:var(--ui-text-sm);font-weight:400;color:var(--ui-color-ink-muted)}
   .base{padding:0;border:0;background:none;color:var(--ui-color-ink);font-size:30px;line-height:1.2;cursor:pointer}
   .base:hover{color:var(--ui-color-accent-ink)}
+  .tallies{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+  .tallies li{padding:1px 6px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);font-size:var(--ui-text-xs);line-height:1.5;color:var(--ui-color-ink-soft);white-space:nowrap}
+  .tallies abbr{text-decoration:none}
+  .tallies b{margin-inline-start:2px;color:var(--ui-color-ink);font-variant-numeric:tabular-nums}
+  .tallies .compared{border-color:var(--ui-color-accent);background:var(--ui-color-accent-soft)}
+  .tallies .none{border-style:dashed}
   .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.5rem,calc(50% - var(--gap))),1fr));gap:var(--gap)}
   .form{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;min-inline-size:0;padding:var(--ui-space-xs) var(--ui-space-sm) var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   .form.grouped{border-color:var(--group);box-shadow:inset 0 3px 0 var(--group)}

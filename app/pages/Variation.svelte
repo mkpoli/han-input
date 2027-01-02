@@ -33,6 +33,12 @@
   let forms = $state('0')
   let view = $state(/** @type {import('../../src/variation.js').View} */ ('all'))
   const VIEWS = /** @type {const} */ ([['all', 'variation.view.all'], ['different', 'variation.onlyDifferent'], ['collections', 'variation.view.collections']])
+  /** The collections whose counts are compared, by their place in the index; none while `first` is -1. */
+  let first = $state('-1')
+  let second = $state('-1')
+  let relation = $state(/** @type {import('../../src/variation.js').Relation} */ ('differ'))
+  let both = $state(false)
+  const RELATIONS = /** @type {const} */ ([['differ', '≠'], ['more', '>'], ['fewer', '<']])
 
   const asked = $derived(parseQuery(route.q))
   const inPart = $derived(queryText(route.q) !== route.q)
@@ -57,6 +63,7 @@
     const font = index?.fonts.find(({ id }) => id === collection)
     return font ? new Set(font.chars) : null
   })
+  const compare = $derived(first === '-1' ? null : { a: Number(first), b: Number(second), relation, both })
   const rows = $derived(!index || waiting || nothingAsked ? [] : filterRows(all, {
     chars: asked.chars,
     part: asked.part ? part.holders : null,
@@ -65,7 +72,21 @@
     radical: Number(radical),
     strokes: Number(strokes),
     forms: own ? 0 : Number(forms),
+    compare,
   }, char => about.get(char)))
+  const collectionName = (/** @type {string} */ name) => name === 'Standardized' ? t('variation.standardized') : name
+  /** Two different collections always stand beside each other: a choice of the other’s takes its place. @param {'first' | 'second'} side @param {string} value */
+  function setSide(side, value) {
+    if (side === 'second') {
+      if (value === first) first = second
+      second = value
+      return
+    }
+    if (value === second) second = first
+    first = value
+    const names = index?.collections ?? []
+    if (value !== '-1' && second === '-1') second = String(names.indexOf(names[Number(value)] === 'Adobe-Japan1' ? 'Moji_Joho' : 'Adobe-Japan1'))
+  }
   const strokeCounts = $derived([...new Set(all.map(([char]) => about.get(char)?.strokes ?? 0))].filter(Boolean).sort((a, b) => a - b))
 
   let shown = $state(CHUNK)
@@ -122,7 +143,7 @@
     <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" checked={inPart} disabled={!single && !inPart} onchange={() => setQuery(inPart ? asked.part : partQuery(single))} />{t('variation.asPart')}</label>
     <select class="ui-select" aria-label={t('variation.collection')} bind:value={collection}>
       <option value="-1">{t('variation.allCollections')}</option>
-      {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{name === 'Standardized' ? t('variation.standardized') : name}</option>{/each}
+      {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{collectionName(name)}</option>{/each}
       {#each index?.fonts ?? [] as font (font.id)}<option value={font.id}>{font.name} {font.version}</option>{/each}
     </select>
     <select class="ui-select" aria-label={t('variation.radical')} bind:value={radical} disabled={!about.size}>
@@ -137,6 +158,21 @@
       <option value="0">{t('variation.anyForms')}</option>
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
+    <div class="comparison" role="group" aria-label={t('variation.compareCounts')}>
+      <select class="ui-select" aria-label={t('variation.firstCollection')} value={first} onchange={event => setSide('first', event.currentTarget.value)}>
+        <option value="-1">{t('variation.compareCounts')}</option>
+        {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{collectionName(name)}</option>{/each}
+      </select>
+      {#if compare}
+        <select class="ui-select relation" aria-label={t('variation.relation')} bind:value={relation}>
+          {#each RELATIONS as [id, sign] (id)}<option value={id} aria-label={t(`variation.relation.${id}`)}>{sign}</option>{/each}
+        </select>
+        <select class="ui-select" aria-label={t('variation.secondCollection')} value={second} onchange={event => setSide('second', event.currentTarget.value)}>
+          {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{collectionName(name)}</option>{/each}
+        </select>
+        <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={both} />{t('variation.inBoth')}</label>
+      {/if}
+    </div>
     <div class="ui-segmented views" role="radiogroup" aria-label={t('variation.view')}>
       {#each VIEWS as [id, label] (id)}<label class="ui-segment"><input type="radio" name="variation-view" value={id} bind:group={view} /><span class="ui-segment-face">{t(label)}</span></label>{/each}
     </div>
@@ -146,7 +182,7 @@
   {#if failed || partFailed}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else if index}
-    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {view} />{/each}
+    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {view} compared={compare ? [compare.a, compare.b] : []} />{/each}
     {#if !rows.length && !waiting}<p class="ui-hint">{t('variation.none')}</p>{/if}
     <div bind:this={end}></div>
   {/if}
@@ -181,6 +217,8 @@
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
   .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
   .views{flex-wrap:wrap}
+  .comparison{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
+  .tools .relation{min-inline-size:5.5rem;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
   .found{margin-inline-start:auto}
   footer{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-md);margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-xs)}
 </style>

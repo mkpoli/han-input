@@ -238,14 +238,20 @@ export function dataInputDigest(root, cacheDir) {
   return hash.digest('hex').slice(0, 24)
 }
 
+/** Builds the table of variation sequences. */
+const VARIATION_SCRIPT = join(ROOT, 'scripts/build_variation_sequences.py')
+
 /**
- * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`,
+ * Combined digest for the R2 data bucket: `buildDigest` plus the metadata of `dictionary-q`, `seal-cuts` and `variation-sequences`
+ * and the script behind the last,
  * so updating prebuilt shards triggers an R2 sync without invalidating the `build.mjs` cache.
  * @param {string} buildDigest @param {string} cacheDir
  */
 export function r2DataDigest(buildDigest, cacheDir) {
   const hash = createHash('sha256')
   hash.update(`build:${buildDigest}\0`)
+  // A change of the script calls for a sync, which stops at a table the old script built.
+  hash.update(readFileSync(VARIATION_SCRIPT))
   for (const sub of ['dictionary-q', 'seal-cuts', 'variation-sequences']) {
     for (const file of walkFiles(join(cacheDir, sub))) {
       if (file.startsWith(join(cacheDir, 'variation-sequences', 'sources'))) continue
@@ -370,19 +376,20 @@ export function copySealCuts(cacheDir, dataDir) {
 
 /**
  * Copies the prebuilt table of variation sequences from the cache into `app/public/data/vs`, or
- * returns an error string when it is missing or was built from other descriptions than the installed
+ * returns an error string when it is missing or was built by another script or from other descriptions than the installed
  * ids-input has. `scripts/build_variation_sequences.py` builds it.
  * @param {string} cacheDir @param {string} dataDir @param {string} descriptions path of the installed descriptions
+ * @param {string} [script] path of the script that builds the table
  */
-export function copyVariationSequences(cacheDir, dataDir, descriptions) {
+export function copyVariationSequences(cacheDir, dataDir, descriptions, script = VARIATION_SCRIPT) {
   const src = join(cacheDir, 'variation-sequences')
   if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
   const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
   if (!files.length) return `table of variation sequences has no blocks: ${join(src, 'f')}`
-  const stamp = join(src, 'descriptions.sha256')
+  const stamp = join(src, 'built-from.sha256')
   const built = existsSync(stamp) ? readFileSync(stamp, 'utf8').trim() : ''
-  if (built !== createHash('sha256').update(readFileSync(descriptions)).digest('hex'))
-    return 'table of variation sequences was built from another version of ids-input: run scripts/build_variation_sequences.py'
+  if (built !== createHash('sha256').update(readFileSync(descriptions)).update(readFileSync(script)).digest('hex'))
+    return 'table of variation sequences was built by another version of its script or of ids-input: run scripts/build_variation_sequences.py'
   const dest = join(dataDir, 'vs')
   mkdirSync(join(dest, 'f'), { recursive: true })
   for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {
