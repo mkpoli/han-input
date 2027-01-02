@@ -20,6 +20,22 @@
   const isZh = $derived(i18n.locale.startsWith('zh'))
   const filtered = $derived(filterTrilingual(TRILINGUAL_ENTRIES, { filter: activeFilter, query }))
 
+  /** Circled rhyme numbers ①–⑳ matching the original 《三千字》 layout. */
+  const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
+  const rhymeNumber = (() => {
+    /** @type {Map<string, string>} */
+    const map = new Map()
+    let n = 0
+    for (const entry of TRILINGUAL_ENTRIES) {
+      const r = entry.vi.rhyme
+      if (r && !map.has(r)) {
+        map.set(r, CIRCLED[n] ?? `(${n + 1})`)
+        n++
+      }
+    }
+    return map
+  })()
+
   /** @param {'en' | 'zh'} edition @param {string} word */
   function wiktUrl(edition, word) {
     const encoded = encodeURIComponent(word)
@@ -84,25 +100,26 @@
     role="region"
     aria-labelledby="trilingual-caption"
     class="table-wrapper"
-    style={`--l-pinghua:${JSON.stringify(t('trilingual.col.pinghua'))};--l-vi:${JSON.stringify(t('trilingual.col.vi'))};--l-zhuang:${JSON.stringify(t('trilingual.col.zhuang'))};--l-surveys:${JSON.stringify(t('trilingual.col.surveys'))}`}
+    style={`--l-sv:${JSON.stringify(t('trilingual.svLabel'))};--l-pinghua:${JSON.stringify(t('trilingual.col.pinghua'))};--l-vi:${JSON.stringify(t('trilingual.col.vi'))};--l-zhuang:${JSON.stringify(t('trilingual.col.zhuang'))};--l-surveys:${JSON.stringify(t('trilingual.col.surveys'))}`}
   >
     <table>
       <caption id="trilingual-caption" class="sr-only">{t('trilingual.title')}</caption>
       <thead>
         <tr>
           <th scope="col">{t('trilingual.col.char')}</th>
+          <th scope="col" class="kv">{t('trilingual.svLabel')}</th>
           <th scope="col">{t('trilingual.col.pinghua')}</th>
-          <th scope="col">{t('trilingual.col.vi')}</th>
-          <th scope="col">{t('trilingual.col.zhuang')}</th>
-          <th scope="col">{t('trilingual.col.surveys')}</th>
+          <th scope="col" class="sep-col kv">{t('trilingual.nomLabel')}</th>
+          <th scope="col" class="kv">{t('trilingual.col.vi')}</th>
+          <th scope="col" class="sep-col kz">{t('trilingual.col.zhuang')}</th>
+          <th scope="col" class="sep-col kz">{t('trilingual.col.surveys')}</th>
         </tr>
       </thead>
       <tbody>
         {#each filtered as entry (`${entry.index}-${entry.char}`)}
-          <tr>
+          <tr class:couplet-end={entry.index % 2 === 0}>
             <th scope="row" class="char-cell">
               <div class="char-head">
-                <span class="idx">#{entry.index}</span>
                 <button
                   type="button"
                   class="char-btn"
@@ -111,47 +128,51 @@
                   onclick={() => choose(entry.char)}
                 >{entry.char}</button>
                 <span class="gloss">{entry.en}</span>
-                {#if entry.vi.rhyme}
-                  <span class="rhyme-tag" title={t('trilingual.rhymeTitle')}>{entry.vi.rhyme}</span>
-                {/if}
               </div>
             </th>
+
+            <td class="sv-cell" data-col="sv">
+              <strong class="reading-main" lang="vi">{entry.vi.sv}</strong>
+              <small class="ipa" lang="und-fonipa">/{entry.vi.svIpa}/</small>
+            </td>
 
             <td class="ph-cell" data-col="pinghua">
               <div class="rd-list">
                 {#each entry.pinghua.readings as rd (rd)}
-                  <span class="ipa-pill" lang="und-fonipa">{rd}</span>
+                  <strong class="reading-main" lang="und-fonipa">{rd}</strong>
                 {/each}
               </div>
               {#if entry.pinghua.derived}
-                <span class="derived-tag">{t('trilingual.pinghuaDerived')}</span>
+                <small class="derived-tag">{t('trilingual.pinghuaDerived')}</small>
+              {/if}
+            </td>
+
+            <td class="nom-cell sep-col" data-col="nom">
+              {#if entry.vi.nom?.length}
+                <div class="glyph-row" lang="vi-Hani">
+                  {#each entry.vi.nom as ch (ch)}
+                    <button type="button" class="big-glyph" onclick={() => choose(ch)}>{ch}</button>
+                  {/each}
+                </div>
+              {:else}
+                <span class="dash" aria-label={t('trilingual.unattested')}>—</span>
               {/if}
             </td>
 
             <td class="vi-cell" data-col="vi">
-              <div class="vi-line">
-                <span class="sub-label">{t('trilingual.svLabel')}</span>
-                <strong lang="vi">{entry.vi.sv}</strong>
-                <span class="ipa" lang="und-fonipa">/{entry.vi.svIpa}/</span>
-              </div>
-              <div class="vi-line">
-                <span class="sub-label">{t('trilingual.nomLabel')}</span>
-                <strong class="vi-vern" lang="vi">{entry.vi.word}</strong>
-                {#if entry.vi.nom?.length}
-                  <span class="glyph-row" lang="vi-Hani">
-                    {#each entry.vi.nom as ch (ch)}
-                      <button type="button" class="mini-char" onclick={() => choose(ch)}>{ch}</button>
-                    {/each}
-                  </span>
+              <div class="vi-head">
+                <strong class="reading-main" lang="vi">{entry.vi.word}</strong>
+                {#if entry.vi.rhyme}
+                  <em class="rhyme-mark" title={`${t('trilingual.rhymeTitle')}: ${entry.vi.rhyme}`}>{rhymeNumber.get(entry.vi.rhyme) ?? entry.vi.rhyme}</em>
                 {/if}
               </div>
-              <div class="ipa-pair" lang="und-fonipa">
+              <small class="ipa-pair" lang="und-fonipa">
                 <span title={t('trilingual.hanoi')}>{t('trilingual.hanoiShort')} /{entry.vi.ipaHanoi}/</span>
                 {#if entry.vi.ipaSaigon && entry.vi.ipaSaigon !== entry.vi.ipaHanoi}
-                  <span class="sep">·</span>
+                  <span class="dot-sep">·</span>
                   <span title={t('trilingual.saigon')}>{t('trilingual.saigonShort')} /{entry.vi.ipaSaigon}/</span>
                 {/if}
-              </div>
+              </small>
               {#if entry.vi.noteKey}
                 <p class="cell-note">{t(entry.vi.noteKey)}</p>
               {/if}
@@ -159,7 +180,7 @@
                 <ul class="sub-list">
                   {#each entry.vi.dialects as d (`${d.kind}-${d.reading}`)}
                     <li>
-                      <span class="tag tag-vi">{dialectLabel(d.kind)}</span>
+                      <span class="sub-kind kv">{dialectLabel(d.kind)}</span>
                       <span class="sub-val" lang="vi">{d.reading}</span>
                       {#if d.source}<span class="sub-src">{d.source}</span>{/if}
                     </li>
@@ -168,33 +189,33 @@
               {/if}
             </td>
 
-            <td class="za-cell" data-col="zhuang" data-empty={!entry.zhuang.length ? 'true' : undefined}>
+            <td class="za-cell sep-col" data-col="zhuang" data-empty={!entry.zhuang.length ? 'true' : undefined}>
               {#if entry.zhuang.length}
                 <div class="za-stack">
                   {#each entry.zhuang as z (`${z.word}-${z.senseEn ?? ''}`)}
                     <div class="za-item">
                       <div class="za-head">
-                        <strong lang="za">{z.word}</strong>
-                        <span class="ipa" lang="und-fonipa">/{z.ipa}/</span>
                         {#if z.forms?.length}
                           <span class="glyph-row" lang="za-Hani">
                             {#each z.forms as f (f)}
                               {#if [...f].length === 1}
-                                <button type="button" class="mini-char" onclick={() => choose(f)}>{f}</button>
+                                <button type="button" class="mid-glyph" onclick={() => choose(f)}>{f}</button>
                               {:else}
                                 <span class="ids-form">{f}</span>
                               {/if}
                             {/each}
                           </span>
                         {/if}
+                        <strong class="reading-main" lang="za">{z.word}</strong>
+                        <small class="ipa" lang="und-fonipa">/{z.ipa}/</small>
                       </div>
                       {#if entry.zhuang.length > 1 || z.multiWord || z.dialectal}
                         <div class="za-sense">
                           <span>{isZh ? (z.senseZh ?? z.senseEn) : (z.senseEn ?? z.senseZh)}</span>
-                          {#if z.multiWord}<span class="tag">{t('trilingual.multiWord')}</span>{/if}
+                          {#if z.multiWord}<span class="sub-src">({t('trilingual.multiWord')})</span>{/if}
                         </div>
                       {/if}
-                      <span class="wikt-badge" title={t('trilingual.wiktBadgeTitle')}>
+                      <span class="wikt-cite" title={t('trilingual.wiktBadgeTitle')}>
                         <a href={wiktUrl(z.wiktEdition, z.word)} target="_blank" rel="noopener noreferrer">{z.wiktEdition === 'zh' ? 'zh.wiktionary' : 'en.wiktionary'}</a>
                         ·
                         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
@@ -207,12 +228,12 @@
               {/if}
             </td>
 
-            <td class="survey-cell" data-col="surveys" data-empty={!entry.surveys?.length ? 'true' : undefined}>
+            <td class="survey-cell sep-col" data-col="surveys" data-empty={!entry.surveys?.length ? 'true' : undefined}>
               {#if entry.surveys?.length}
                 <ul class="sub-list">
                   {#each entry.surveys as s (`${s.group}-${s.place}-${s.reading}`)}
                     <li>
-                      <span class="tag" data-g={s.group}>{s.place}</span>
+                      <span class="sub-kind kz">{s.place}</span>
                       <span class="sub-val" lang="und-fonipa">{s.reading}</span>
                       {#if s.forms?.length}
                         <span class="glyph-inline" lang="za-Hani">{s.forms.join(' ')}</span>
@@ -228,7 +249,7 @@
           </tr>
         {:else}
           <tr>
-            <td colspan="5" class="empty-msg">{t('trilingual.empty')}</td>
+            <td colspan="7" class="empty-msg">{t('trilingual.empty')}</td>
           </tr>
         {/each}
       </tbody>
@@ -249,31 +270,39 @@
 </div>
 
 <style>
+  /* Restores the original warm-paper 《三千字》 philological table styling (tri-trial/trial4). */
   .trilingual-page {
-    --tag-za-fg: #136f45; --tag-za-bg: #eaf7f0; --tag-za-bd: #b7e2cb;
-    --tag-by-fg: #344ec9; --tag-by-bg: #eef2ff; --tag-by-bd: #c7d2fe;
-    --tag-ty-fg: #8c3f14; --tag-ty-bg: #fff3eb; --tag-ty-bd: #f5cfb8;
-    --tag-ot-fg: #6d3492; --tag-ot-bg: #f5ebfc; --tag-ot-bd: #dfc3f2;
-    --wikt-fg: #7a4b00; --wikt-bg: #fff8e6; --wikt-bd: #ebd08c;
+    --tri-bg: #f6f3ec;
+    --tri-paper: #fffdf8;
+    --tri-ink: #25221d;
+    --tri-muted: #6f675b;
+    --tri-line: #dcd4c5;
+    --tri-vi: #9a3324;
+    --tri-zhg: #1f6157;
+    --tri-serif: 'Source Han Serif SC', 'Noto Serif CJK TC', 'MingLiU', 'Songti SC', Georgia, serif;
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-md);
   }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) .trilingual-page {
-      --tag-za-fg: #7ce0b0; --tag-za-bg: rgba(25, 135, 84, 0.2); --tag-za-bd: rgba(124, 224, 176, 0.36);
-      --tag-by-fg: #a5b8ff; --tag-by-bg: rgba(92, 124, 250, 0.16); --tag-by-bd: rgba(145, 167, 255, 0.36);
-      --tag-ty-fg: #ffb185; --tag-ty-bg: rgba(232, 89, 12, 0.18); --tag-ty-bd: rgba(255, 177, 133, 0.36);
-      --tag-ot-fg: #d7a6ff; --tag-ot-bg: rgba(147, 51, 234, 0.18); --tag-ot-bd: rgba(215, 166, 255, 0.36);
-      --wikt-fg: #f3c96b; --wikt-bg: rgba(217, 155, 24, 0.16); --wikt-bd: rgba(243, 201, 107, 0.34);
+      --tri-bg: #181613;
+      --tri-paper: #201d19;
+      --tri-ink: #ece7dc;
+      --tri-muted: #a89f91;
+      --tri-line: #3d372e;
+      --tri-vi: #e87a6a;
+      --tri-zhg: #5ec4b6;
     }
   }
   :global(:root[data-theme='dark']) .trilingual-page {
-    --tag-za-fg: #7ce0b0; --tag-za-bg: rgba(25, 135, 84, 0.2); --tag-za-bd: rgba(124, 224, 176, 0.36);
-    --tag-by-fg: #a5b8ff; --tag-by-bg: rgba(92, 124, 250, 0.16); --tag-by-bd: rgba(145, 167, 255, 0.36);
-    --tag-ty-fg: #ffb185; --tag-ty-bg: rgba(232, 89, 12, 0.18); --tag-ty-bd: rgba(255, 177, 133, 0.36);
-    --tag-ot-fg: #d7a6ff; --tag-ot-bg: rgba(147, 51, 234, 0.18); --tag-ot-bd: rgba(215, 166, 255, 0.36);
-    --wikt-fg: #f3c96b; --wikt-bg: rgba(217, 155, 24, 0.16); --wikt-bd: rgba(243, 201, 107, 0.34);
+    --tri-bg: #181613;
+    --tri-paper: #201d19;
+    --tri-ink: #ece7dc;
+    --tri-muted: #a89f91;
+    --tri-line: #3d372e;
+    --tri-vi: #e87a6a;
+    --tri-zhg: #5ec4b6;
   }
 
   .sr-only {
@@ -284,13 +313,13 @@
   .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .title-main { display: flex; align-items: baseline; gap: 10px; flex: 1 1 auto; min-width: 0; }
   .title-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  h1 { margin: 0; font-size: var(--ui-text-xl, 1.35rem); line-height: 1.25; }
+  h1 { margin: 0; font-family: var(--tri-serif); font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
   .count-pill { margin-inline-start: auto; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-  .intro { margin: 0; font-size: var(--ui-text-sm); color: var(--ui-color-ink-muted); max-width: 78ch; }
+  .intro { margin: 0; font-size: var(--ui-text-sm); color: var(--tri-muted); max-width: 78ch; }
   .controls { display: grid; gap: 8px; }
   .filter-chips { gap: 6px; }
   .filter-chips .ui-chip { min-block-size: 28px; }
-  .filter-chips .ui-chip[aria-pressed='true'] { border-color: var(--ui-color-accent); box-shadow: inset 0 0 0 1px var(--ui-color-accent); }
+  .filter-chips .ui-chip[aria-pressed='true'] { border-color: var(--tri-vi); box-shadow: inset 0 0 0 1px var(--tri-vi); }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .search-input { width: 280px; }
 
@@ -298,129 +327,121 @@
     overflow-x: auto;
     max-inline-size: 100%;
     container: trilingual-table / inline-size;
-    border: 1px solid var(--ui-color-border);
-    border-radius: var(--ui-radius-md);
-    background: var(--ui-color-surface);
+    border: 1px solid var(--tri-line);
+    border-radius: 4px;
+    background: var(--tri-paper);
+    color: var(--tri-ink);
   }
-  .table-wrapper:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: -2px; }
-  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--ui-text-sm); }
+  .table-wrapper:focus-visible { outline: 2px solid var(--tri-vi); outline-offset: -2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: var(--tri-paper); color: var(--tri-ink); }
   thead { position: sticky; inset-block-start: 0; z-index: 2; }
   thead th {
-    background: var(--ui-color-surface);
-    color: var(--ui-color-ink);
-    border-bottom: 2px solid var(--ui-color-border);
-    padding: 8px 10px;
+    background: var(--tri-bg);
+    color: var(--tri-muted);
+    border-bottom: 1px solid var(--tri-line);
+    padding: 8px 11px;
     text-align: left;
-    font-size: var(--ui-text-xs);
+    font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
   }
+  thead th.kv { color: var(--tri-vi); font-weight: 700; }
+  thead th.kz { color: var(--tri-zhg); font-weight: 700; }
+
   tbody th, tbody td {
-    border-bottom: 1px solid var(--ui-color-border);
-    padding: 8px 10px;
-    vertical-align: top;
-    background: var(--ui-color-surface);
+    border-top: 1px solid var(--tri-line);
+    padding: 8px 11px;
+    vertical-align: middle;
+    background: var(--tri-paper);
   }
+  tbody tr:first-child th, tbody tr:first-child td { border-top: 0; }
+  /* Thick horizontal rule every 2 rows for 4-character couplets of 《三千字》. */
+  tbody tr.couplet-end th, tbody tr.couplet-end td { border-bottom: 2.5px solid var(--tri-muted); }
   tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:hover th, tbody tr:hover td { background: var(--ui-color-canvas); }
+  tbody tr:hover th, tbody tr:hover td { background: var(--tri-bg); }
 
-  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 70px; text-align: left; font-weight: 400; }
+  .sep-col { border-left: 1px solid var(--tri-line); }
+  .kv { color: var(--tri-vi); }
+  .kz { color: var(--tri-zhg); }
+
+  .char-cell { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 68px; text-align: left; font-weight: 400; }
   .char-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-  .idx { font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); font-variant-numeric: tabular-nums; }
   .char-btn {
-    border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ui-color-ink);
-    font-family: var(--ui-font-script); font-size: 1.5rem; line-height: 1.15; font-weight: 600; padding: 1px 4px; cursor: pointer;
+    border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
+    font-family: var(--tri-serif); font-size: 2.25rem; line-height: 1.08; font-weight: 400; padding: 0 3px; cursor: pointer;
   }
-  .char-btn:hover, .char-btn.active { border-color: var(--ui-color-accent); background: var(--ui-color-canvas); }
-  .gloss { font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); line-height: 1.3; }
-  .rhyme-tag {
-    display: inline-block; margin-top: 2px; padding: 0 5px; border-radius: 3px;
-    font-size: 0.68rem; font-weight: 600;
-    color: var(--tag-by-fg); background: var(--tag-by-bg); border: 1px solid var(--tag-by-bd);
-  }
+  .char-btn:hover, .char-btn.active { border-color: var(--tri-vi); background: var(--tri-bg); }
+  .gloss { font-size: 11px; color: var(--tri-muted); line-height: 1.25; }
 
-  .ph-cell { min-width: 76px; }
-  .rd-list { display: flex; flex-wrap: wrap; gap: 4px; }
-  .ipa-pill {
-    display: inline-block; padding: 1px 6px; border-radius: 4px;
-    background: var(--ui-color-canvas); border: 1px solid var(--ui-color-border);
-    font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: var(--ui-text-xs);
-  }
-  .derived-tag {
-    display: inline-block; margin-top: 4px; padding: 0 5px; border-radius: 3px;
-    font-size: 0.68rem; color: var(--wikt-fg); background: var(--wikt-bg); border: 1px solid var(--wikt-bd);
-  }
+  .reading-main { font-family: 'Charis SIL', 'Charis', Georgia, serif; font-size: 16px; font-weight: 600; color: var(--tri-ink); line-height: 1.3; }
+  .sv-cell, .ph-cell { min-width: 78px; white-space: nowrap; }
+  .sv-cell .reading-main { display: block; }
+  .rd-list { display: flex; flex-direction: column; gap: 2px; }
+  .derived-tag { display: block; font-size: 11px; color: var(--tri-muted); margin-top: 2px; }
 
-  .vi-cell { min-width: 160px; }
-  .vi-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; line-height: 1.45; }
-  .sub-label { font-size: 0.68rem; color: var(--ui-color-ink-muted); min-width: 2.2em; }
-  .vi-vern { color: var(--ui-color-ink); }
-  .ipa { font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); }
-  .ipa-pair { font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: 0.72rem; color: var(--ui-color-ink-muted); margin-top: 2px; }
-  .sep { margin-inline: 4px; opacity: 0.5; }
-  .cell-note { margin: 4px 0 0; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); line-height: 1.35; }
-
-  .glyph-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
-  .mini-char {
-    border: 1px solid var(--ui-color-border); border-radius: 3px; background: var(--ui-color-canvas);
-    color: var(--ui-color-ink); font-family: var(--ui-font-script); font-size: 1.05rem; line-height: 1.15;
-    padding: 0 4px; cursor: pointer;
+  .nom-cell { min-width: 76px; }
+  .glyph-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .big-glyph {
+    border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
+    font-family: var(--tri-serif); font-size: 1.8rem; line-height: 1.15; font-weight: 400; padding: 0 3px; cursor: pointer;
   }
-  .mini-char:hover { border-color: var(--ui-color-accent); }
-  .ids-form { font-family: var(--ui-font-script); font-size: 0.85rem; color: var(--ui-color-ink-muted); padding: 0 3px; }
-  .glyph-inline { font-family: var(--ui-font-script); font-size: 0.92rem; color: var(--ui-color-ink); margin-inline-start: 4px; }
+  .big-glyph:hover { border-color: var(--tri-vi); background: var(--tri-bg); }
+  .mid-glyph {
+    border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--tri-ink);
+    font-family: var(--tri-serif); font-size: 1.55rem; line-height: 1.15; font-weight: 400; padding: 0 2px; cursor: pointer;
+  }
+  .mid-glyph:hover { border-color: var(--tri-zhg); background: var(--tri-bg); }
+  .ids-form { font-family: var(--tri-serif); font-size: 0.95rem; color: var(--tri-muted); }
+  .glyph-inline { font-family: var(--tri-serif); font-size: 1.05rem; color: var(--tri-ink); margin-inline-start: 4px; }
 
-  .za-cell { min-width: 156px; }
+  .vi-cell { min-width: 145px; }
+  .vi-head { display: flex; align-items: baseline; gap: 5px; }
+  .rhyme-mark { font-style: normal; font-weight: 700; font-size: 15px; color: var(--tri-vi); line-height: 1; }
+  .ipa, .ipa-pair { display: block; font-family: 'Charis SIL', 'Charis', ui-monospace, monospace; font-size: 12.5px; color: var(--tri-muted); line-height: 1.35; }
+  .dot-sep { margin-inline: 4px; opacity: 0.6; }
+  .cell-note { margin: 4px 0 0; font-size: 11.5px; color: var(--tri-muted); line-height: 1.35; }
+
+  .za-cell { min-width: 165px; }
   .za-stack { display: grid; gap: 6px; }
   .za-item { display: grid; gap: 2px; }
-  .za-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; line-height: 1.4; }
-  .za-sense { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); }
-  .wikt-badge {
-    justify-self: start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
-    padding: 1px 6px; border-radius: 3px;
-    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.01em;
-    color: var(--wikt-fg); background: var(--wikt-bg); border: 1px solid var(--wikt-bd);
-  }
-  .wikt-badge a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .za-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+  .za-sense { font-size: 12px; color: var(--tri-muted); }
+  .wikt-cite { font-size: 11px; color: var(--tri-muted); }
+  .wikt-cite a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
 
-  .survey-cell { min-width: 160px; }
-  .sub-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--ui-text-xs); line-height: 1.4; }
+  .survey-cell { min-width: 165px; }
+  .sub-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.4; }
   .survey-cell .sub-list { margin-top: 0; }
-  .sub-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 5px; }
-  .tag {
-    display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 0.68rem; font-weight: 600;
-    border: 1px solid var(--ui-color-border); background: var(--ui-color-canvas); color: var(--ui-color-ink-muted);
-  }
-  .tag-vi { color: var(--tag-by-fg); background: var(--tag-by-bg); border-color: var(--tag-by-bd); }
-  .tag[data-g='zhuang-survey'] { color: var(--tag-za-fg); background: var(--tag-za-bg); border-color: var(--tag-za-bd); }
-  .tag[data-g='bouyei'] { color: var(--tag-by-fg); background: var(--tag-by-bg); border-color: var(--tag-by-bd); }
-  .tag[data-g='tay'] { color: var(--tag-ty-fg); background: var(--tag-ty-bg); border-color: var(--tag-ty-bd); }
-  .tag[data-g='nung'], .tag[data-g='caolan'], .tag[data-g='giay'] { color: var(--tag-ot-fg); background: var(--tag-ot-bg); border-color: var(--tag-ot-bd); }
-  .sub-val { font-weight: 600; color: var(--ui-color-ink); }
-  .sub-src { font-size: 0.68rem; color: var(--ui-color-ink-muted); }
-  .dash { color: var(--ui-color-ink-muted); opacity: 0.45; }
-  .empty-msg { text-align: center; padding: var(--ui-space-xl); color: var(--ui-color-ink-muted); }
+  .sub-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
+  .sub-kind { font-size: 11.5px; font-weight: 700; }
+  .sub-val { font-family: 'Charis SIL', 'Charis', Georgia, serif; font-weight: 600; color: var(--tri-ink); }
+  .sub-src { font-size: 11px; color: var(--tri-muted); }
+  .dash { color: var(--tri-muted); opacity: 0.45; }
+  .empty-msg { text-align: center; padding: var(--ui-space-xl); color: var(--tri-muted); }
 
   .sources-box { display: grid; gap: 6px; padding-top: var(--ui-space-xs); }
   .sources-box h2 { margin: 0; }
-  .sources-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: var(--ui-text-xs); color: var(--ui-color-ink-muted); line-height: 1.5; }
-  .src-label { font-weight: 600; color: var(--ui-color-ink); margin-inline-end: 6px; }
+  .sources-list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 12.5px; color: var(--tri-muted); line-height: 1.55; }
+  .src-label { font-weight: 600; color: var(--tri-ink); margin-inline-end: 6px; }
 
-  @container trilingual-table (width < 620px) {
+  @container trilingual-table (width < 660px) {
     table, thead, tbody, tr, th, td { display: block; }
     thead { display: none; }
-    tbody tr { border-bottom: 2px solid var(--ui-color-border); padding-bottom: 6px; }
+    tbody tr { border-bottom: 2px solid var(--tri-line); padding-bottom: 6px; }
+    tbody tr.couplet-end { border-bottom: 3px solid var(--tri-muted); }
+    tbody th, tbody td { border-top: 0; border-left: 0; }
     .char-cell {
       position: sticky; inset-block-start: 0; z-index: 2; min-width: 0;
-      background: var(--ui-color-canvas); border-bottom: 1px solid var(--ui-color-border); padding: 6px 10px;
+      background: var(--tri-bg); border-bottom: 1px solid var(--tri-line); padding: 6px 10px;
     }
-    .char-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
-    .ph-cell, .vi-cell, .za-cell, .survey-cell { min-width: 0; border-bottom: 0; padding: 6px 10px; overflow-wrap: anywhere; }
+    .char-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+    .sv-cell, .ph-cell, .nom-cell, .vi-cell, .za-cell, .survey-cell { min-width: 0; padding: 5px 10px; overflow-wrap: anywhere; white-space: normal; }
     .za-cell[data-empty='true'], .survey-cell[data-empty='true'] { display: none; }
-    .ph-cell::before { content: var(--l-pinghua); font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 3px; }
-    .vi-cell::before { content: var(--l-vi); font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 3px; }
-    .za-cell::before { content: var(--l-zhuang); font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 3px; }
-    .survey-cell::before { content: var(--l-surveys); font-weight: 600; font-size: var(--ui-text-2xs); color: var(--ui-color-ink-muted); display: block; margin-bottom: 3px; }
+    .sv-cell::before { content: var(--l-sv); font-weight: 700; font-size: 11px; color: var(--tri-vi); margin-inline-end: 6px; }
+    .ph-cell::before { content: var(--l-pinghua); font-weight: 700; font-size: 11px; color: var(--tri-muted); margin-inline-end: 6px; }
+    .vi-cell::before { content: var(--l-vi); font-weight: 700; font-size: 11px; color: var(--tri-vi); display: block; margin-bottom: 2px; }
+    .za-cell::before { content: var(--l-zhuang); font-weight: 700; font-size: 11px; color: var(--tri-zhg); display: block; margin-bottom: 2px; }
+    .survey-cell::before { content: var(--l-surveys); font-weight: 700; font-size: 11px; color: var(--tri-zhg); display: block; margin-bottom: 2px; }
   }
 
   @media (max-width: 680px) {
@@ -431,10 +452,10 @@
     .search-input { width: 100%; min-width: 0; }
     .table-wrapper { overflow: visible; border: 0; border-radius: 0; background: transparent; }
     .table-wrapper tbody tr {
-      border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md);
-      background: var(--ui-color-surface); margin-block-end: 10px; padding-bottom: 4px;
+      border: 1px solid var(--tri-line); border-radius: 8px;
+      background: var(--tri-paper); margin-block-end: 10px; padding-bottom: 4px;
     }
     .table-wrapper tbody tr:last-child { margin-block-end: 0; }
-    .table-wrapper .char-cell { position: static; border-radius: calc(var(--ui-radius-md) - 1px) calc(var(--ui-radius-md) - 1px) 0 0; }
+    .table-wrapper .char-cell { position: static; border-radius: 7px 7px 0 0; }
   }
 </style>
