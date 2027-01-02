@@ -170,7 +170,7 @@
                     <td class="cell-middle">{row.middle || '—'}</td>
                     <td class="cell-modern">{row.modern1911 || '—'}</td>
                     <td class="cell-contemporary" lang="ko">{row.contemporary}</td>
-                    <td class="cell-evolution">{row.evolution}</td>
+                    <td class="cell-evolution" lang="zh-Hant">{row.evolution}</td>
                   </tr>
                 {:else}
                   <tr><td colspan="6" class="empty-msg">{t('atlas.empty')}</td></tr>
@@ -233,8 +233,8 @@
                     </th>
                     <td class="cell-on" lang="ko">{row.onReading}</td>
                     <td class="cell-kun" lang="ko">{row.kunReading}</td>
-                    <td class="cell-period">{row.period}</td>
-                    <td class="cell-source">{row.source}</td>
+                    <td class="cell-period" lang="zh-Hant">{row.period}</td>
+                    <td class="cell-source" lang="zh-Hant">{row.source}</td>
                   </tr>
                 {:else}
                   <tr><td colspan="5" class="empty-msg">{t('atlas.empty')}</td></tr>
@@ -461,6 +461,17 @@
     border-radius: var(--ui-radius-md);
     background: var(--ui-color-surface);
     container: atlas-table / inline-size;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
   table {
     inline-size: 100%;

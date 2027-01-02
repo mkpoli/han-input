@@ -212,7 +212,13 @@
   </div>
   {:else}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <div tabindex="0" role="region" aria-labelledby="ryukyuan-doublets-caption" class="table-wrapper">
+  <div
+    tabindex="0"
+    role="region"
+    aria-labelledby="ryukyuan-doublets-caption"
+    class="table-wrapper ryukyuan-wrapper"
+    style={`--label-native:${JSON.stringify(t('doublets.ryukyuan.col.native'))};--label-yamato:${JSON.stringify(t('doublets.ryukyuan.col.yamato'))};--label-gloss:${JSON.stringify(t('doublets.ryukyuan.col.gloss'))}`}
+  >
     <table class="ryukyuan-table">
       <caption id="ryukyuan-doublets-caption" class="sr-only">{t('doublets.tab.ryukyuan')}</caption>
       <thead>
@@ -239,13 +245,13 @@
               </div>
               <div class="etymon-note ui-mono">{entry.etymon}</div>
             </th>
-            <td class="reading-cell">
+            <td class="reading-cell" data-col="native">
               <div class="reading-item">
                 <span class="kana-pill" data-stratum="to" lang="ryu">{entry.native.kana}</span>
                 <span class="ryu-meta ui-mono">{entry.native.phon} · p.{entry.native.page}</span>
               </div>
             </td>
-            <td class="reading-cell">
+            <td class="reading-cell" data-col="yamato">
               <div class="reading-item">
                 <span class="kana-pill" data-stratum="go" lang="ryu">{entry.yamato.kana}</span>
                 <span class="ryu-meta ui-mono">
@@ -253,7 +259,7 @@
                 </span>
               </div>
             </td>
-            <td class="reading-cell">
+            <td class="reading-cell" data-col="gloss">
               <span class="gloss">{entry.gloss[gKey]}</span>
             </td>
           </tr>
@@ -624,6 +630,43 @@
     font-weight: 600;
     color: var(--ui-color-ink);
     margin-inline-end: 6px;
+  }
+
+  .ryukyuan-wrapper {
+    container: ryukyuan-table / inline-size;
+  }
+  .ryukyuan-table .reading-cell {
+    min-width: 0;
+  }
+  .ryukyuan-table .word-cell {
+    min-width: 72px;
+  }
+
+  @container ryukyuan-table (width < 520px) {
+    .ryukyuan-table, .ryukyuan-table thead, .ryukyuan-table tbody, .ryukyuan-table tr, .ryukyuan-table th, .ryukyuan-table td {
+      display: block;
+    }
+    .ryukyuan-table thead {
+      display: none;
+    }
+    .ryukyuan-table tbody tr {
+      border-bottom: 2px solid var(--ui-color-border);
+      padding-bottom: 6px;
+    }
+    .ryukyuan-table .word-cell {
+      width: auto;
+      min-width: 0;
+      background: var(--ui-color-canvas);
+      border-bottom: 1px solid var(--ui-color-border);
+      padding: 6px 10px;
+    }
+    .ryukyuan-table .reading-cell {
+      border-bottom: 0;
+      padding: 5px 10px;
+    }
+    .ryukyuan-table .reading-cell[data-col='native']::before { content: var(--label-native); color: var(--st-to-fg); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
+    .ryukyuan-table .reading-cell[data-col='yamato']::before { content: var(--label-yamato); color: var(--st-go-fg); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
+    .ryukyuan-table .reading-cell[data-col='gloss']::before { content: var(--label-gloss); color: var(--ui-color-ink-muted); font-weight: 600; font-size: var(--ui-text-2xs); display: block; margin-bottom: 2px; }
   }
 
   @container doublets-table (width < 680px) {
