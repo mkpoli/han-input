@@ -380,12 +380,12 @@
         "chars": [
           "城"
         ],
-        "ancient": "忽・己・伐・火（三史）",
+        "ancient": "高句麗 忽（三史37 水城＝買忽）",
         "goryeo": "",
-        "middle": "泥城 ᄒᆞᆰ셔ᇰ（龍歌）",
-        "modern1911": "城垈 셩터（1911）",
-        "contemporary": "성（音讀）／古地名忽・己・伐",
-        "evolution": "三國古地名音寫系（後轉音讀성）"
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（高句麗古地名忽系）",
+        "evolution": "高句麗古地名城邑語素「忽」（三史37）"
       },
       {
         "id": "kr-2b",
@@ -395,12 +395,42 @@
         "chars": [
           "城"
         ],
+        "ancient": "百濟 己（三史36 潔城＝結己・悅城＝悅己；書紀 キ）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（百濟古地名己系）",
+        "evolution": "百濟古地名城邑語素「己」（三史36・書紀）"
+      },
+      {
+        "id": "kr-2c",
+        "category": "terrain",
+        "hanzi": "城3",
+        "index": 3,
+        "chars": [
+          "城"
+        ],
+        "ancient": "新羅 伐・火（三史34 沙伐・達句火）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（新羅古地名伐・火系）",
+        "evolution": "新羅古地名城邑語素「伐・火」（三史34）"
+      },
+      {
+        "id": "kr-2d",
+        "category": "terrain",
+        "hanzi": "城4",
+        "index": 4,
+        "chars": [
+          "城"
+        ],
         "ancient": "サシ（書紀）",
         "goryeo": "",
-        "middle": "城山 잣뫼・奚關城 ᄒᆑᆫ찻（龍歌）；잣（字會）",
-        "modern1911": "城坪 ᄌᆡᆺ들（1911）",
-        "contemporary": "잣・재（地名）",
-        "evolution": "書紀サシ→中世잣→近代ᄌᆡᆺ一脈相承"
+        "middle": "城山 잣뫼・奚關城 ᄒᆑᆫ찻（龍歌）；잣（字會）；音讀 泥城 ᄒᆞᆰ셔ᇰ（龍歌）",
+        "modern1911": "城坪 ᄌᆡᆺ들（1911）；音讀 城垈 셩터（1911）",
+        "contemporary": "잣・재（地名）／성（音讀）",
+        "evolution": "書紀サシ→中世잣→近代ᄌᆡᆺ一脈相承（現代多作音讀성）"
       },
       {
         "id": "kr-3a",
