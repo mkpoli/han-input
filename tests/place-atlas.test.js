@@ -93,7 +93,7 @@ describe('geographic toponymic atlas (/atlas)', () => {
   })
 
   test('loads and filters the attested Korean place-name kun-reading rows and Japanese rows', () => {
-    expect(KOREA_KUN_ROWS).toHaveLength(45)
+    expect(KOREA_KUN_ROWS).toHaveLength(47)
     expect(JAPAN_ROWS.length).toBeGreaterThanOrEqual(5)
     expect(JAPAN_MAPS.some(m => m.id === 'jp-yama')).toBe(true)
     expect(JAPAN_ROWS.some(r => r.id === 'jp-yama' && r.chars.includes('山'))).toBe(true)
@@ -101,9 +101,11 @@ describe('geographic toponymic atlas (/atlas)', () => {
       expect(KR_KUN_CATEGORIES).toContain(row.category)
       expect(row.chars.length).toBeGreaterThan(0)
     }
-    // Same-character kun readings are split into numbered rows (山1, 山2, 谷1, 谷2, 洞1, 洞2, etc.)
+    // Same-character kun readings are split into numbered rows (山1, 山2, 城1–城4, 谷1, 谷2, 洞1, 洞2, etc.)
     const san = KOREA_KUN_ROWS.filter(r => r.chars.includes('山'))
     expect(san.map(r => [r.hanzi, r.index])).toEqual([['山1', 1], ['山2', 2]])
+    const seong = KOREA_KUN_ROWS.filter(r => r.chars.includes('城'))
+    expect(seong.map(r => [r.hanzi, r.index])).toEqual([['城1', 1], ['城2', 2], ['城3', 3], ['城4', 4]])
     const gok = KOREA_KUN_ROWS.filter(r => r.chars.includes('谷'))
     expect(gok.map(r => [r.hanzi, r.index])).toEqual([['谷1', 1], ['谷2', 2]])
     const dong = KOREA_KUN_ROWS.filter(r => r.chars.includes('洞'))
