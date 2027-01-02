@@ -44,7 +44,7 @@
           {#each formsIn(row, band) as form (form.vs)}
             <figure>
               {@render picture(form)}
-              <figcaption><b title={form.vs}>VS{selectorNumber(form.vs)}</b>{#each form.in as [at, name] (at)}<span class="ui-mono">{name}</span>{/each}</figcaption>
+              <figcaption><b title={form.vs}>VS{selectorNumber(form.vs)}</b>{#each form.in as [at, name] (at)}<span class="ui-mono" class:long={name.length > 9}>{name}</span>{/each}</figcaption>
             </figure>
           {/each}
         </dd>
@@ -171,11 +171,12 @@
   .bands > div + div{padding-block-start:var(--ui-space-xs);border-block-start:1px solid var(--ui-color-border)}
   .bands dt{font-size:var(--ui-text-xs);color:var(--ui-color-ink-muted)}
   .bands dd,.row{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs);margin:0}
-  figure{display:grid;gap:2px;inline-size:4rem;margin:0;color:var(--ui-color-ink)}
+  figure{display:grid;align-content:start;gap:2px;inline-size:4.25rem;margin:0;color:var(--ui-color-ink)}
   figure svg,.missing{display:block;inline-size:100%;aspect-ratio:1}
   figure svg path{fill:currentColor}
   .missing{display:grid;place-items:center;font-size:var(--ui-text-xs);color:var(--ui-color-ink-muted)}
   figcaption{display:grid;font-size:var(--ui-text-xs);line-height:1.35;color:var(--ui-color-ink-muted);overflow-wrap:anywhere}
+  .long{letter-spacing:-.05em}
   figcaption b{color:var(--ui-color-ink-soft)}
   .example figure{inline-size:clamp(5.5rem,28vw,9rem)}
   .lack{font-size:var(--ui-text-xs);color:var(--ui-color-ink-muted)}
