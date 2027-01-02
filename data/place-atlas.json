@@ -343,37 +343,85 @@
     ],
     "kunRows": [
       {
-        "id": "kr-1",
+        "id": "kr-1a",
         "category": "terrain",
-        "hanzi": "山",
+        "hanzi": "山1",
+        "index": 1,
         "chars": [
           "山"
         ],
         "ancient": "達（三史37 僧山＝所勿達）",
         "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（古地名達系）",
+        "evolution": "高句麗・夫餘系古地名「達」，與中世「뫼」異源"
+      },
+      {
+        "id": "kr-1b",
+        "category": "terrain",
+        "hanzi": "山2",
+        "index": 2,
+        "chars": [
+          "山"
+        ],
+        "ancient": "",
+        "goryeo": "",
         "middle": "城山 잣뫼（龍歌1447）；뫼（字會1527）",
         "modern1911": "斜山 빗길뫼（1911）",
         "contemporary": "뫼（古・地名）／산",
-        "evolution": "古代達系與中世뫼異源並存"
+        "evolution": "中世뫼→近代地名保留（現代多音讀산）"
       },
       {
-        "id": "kr-2",
+        "id": "kr-2a",
         "category": "terrain",
-        "hanzi": "城",
+        "hanzi": "城1",
+        "index": 1,
         "chars": [
           "城"
         ],
-        "ancient": "忽・己・伐・火（三史）；サシ（書紀）",
+        "ancient": "忽・己・伐・火（三史）",
         "goryeo": "",
-        "middle": "城山 잣뫼・奚關城 ᄒᆑᆫ찻・泥城 ᄒᆞᆰ셔ᇰ（龍歌）；잣（字會）",
-        "modern1911": "城坪 ᄌᆡᆺ들・城垈 셩터（1911）",
-        "contemporary": "잣・재（地名）／성",
+        "middle": "泥城 ᄒᆞᆰ셔ᇰ（龍歌）",
+        "modern1911": "城垈 셩터（1911）",
+        "contemporary": "성（音讀）／古地名忽・己・伐",
+        "evolution": "三國古地名音寫系（後轉音讀성）"
+      },
+      {
+        "id": "kr-2b",
+        "category": "terrain",
+        "hanzi": "城2",
+        "index": 2,
+        "chars": [
+          "城"
+        ],
+        "ancient": "サシ（書紀）",
+        "goryeo": "",
+        "middle": "城山 잣뫼・奚關城 ᄒᆑᆫ찻（龍歌）；잣（字會）",
+        "modern1911": "城坪 ᄌᆡᆺ들（1911）",
+        "contemporary": "잣・재（地名）",
         "evolution": "書紀サシ→中世잣→近代ᄌᆡᆺ一脈相承"
       },
       {
-        "id": "kr-3",
+        "id": "kr-3a",
         "category": "terrain",
-        "hanzi": "峴・峙・岾",
+        "hanzi": "峴1",
+        "index": 1,
+        "chars": [
+          "峴"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "泥峴 ᄒᆞᆰ고개（龍歌）；고개（字會）",
+        "modern1911": "石峴 돌고ᄀᆡ・牛峴 쇠고ᄀᆡ（1911）",
+        "contemporary": "고개",
+        "evolution": "1447年已與재並行，近現代口語主流"
+      },
+      {
+        "id": "kr-3b",
+        "category": "terrain",
+        "hanzi": "峴・峙・岾2",
+        "index": 2,
         "chars": [
           "峴",
           "峙",
@@ -381,19 +429,35 @@
         ],
         "ancient": "波兮・波衣（三史37 三峴＝密波兮）",
         "goryeo": "",
-        "middle": "牛峴 쇼재・鐵峴 쇠재・泥峴 ᄒᆞᆰ고개（龍歌）；鳥嶺＝草岾（勝覽）；고개（字會）",
-        "modern1911": "石峴 돌고ᄀᆡ・牛峴 쇠고ᄀᆡ・梨峙 ᄇᆡ치（ペッチェ）・雁城峴 기러ᄌᆡ（1911）",
-        "contemporary": "고개／재",
-        "evolution": "1447年已並行재與고개兩讀；梨峙ペッチェ之チェ即固有語재（舊綴ᄌᆡ，同기러ᄌᆡ・싸리ᄌᆡ고ᄀᆡ，參 @hima_nandane 2026-12-30）"
+        "middle": "牛峴 쇼재・鐵峴 쇠재（龍歌）；鳥嶺＝草岾（勝覽）",
+        "modern1911": "梨峙 ᄇᆡ치（ペッチェ）・雁城峴 기러ᄌᆡ（1911）",
+        "contemporary": "재",
+        "evolution": "梨峙ペッチェ之チェ即固有語재（舊綴ᄌᆡ，同기러ᄌᆡ・싸리ᄌᆡ고ᄀᆡ，參 @hima_nandane 2026-12-30）"
       },
       {
-        "id": "kr-4",
+        "id": "kr-4a",
         "category": "terrain",
-        "hanzi": "水",
+        "hanzi": "水1",
+        "index": 1,
         "chars": [
           "水"
         ],
-        "ancient": "買（三史37 水城＝買忽）；百濟 勿 *mir（三史36）",
+        "ancient": "買（三史37 水城＝買忽）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（古地名買系）",
+        "evolution": "高句麗古地名「買」（三史37）"
+      },
+      {
+        "id": "kr-4b",
+        "category": "terrain",
+        "hanzi": "水2",
+        "index": 2,
+        "chars": [
+          "水"
+        ],
+        "ancient": "百濟 勿 *mir（三史36）",
         "goryeo": "",
         "middle": "믈（龍歌2・字會1527）",
         "modern1911": "",
@@ -401,13 +465,29 @@
         "evolution": "百濟勿(*mir)→中世믈→現代물"
       },
       {
-        "id": "kr-5",
+        "id": "kr-5a",
         "category": "terrain",
-        "hanzi": "川",
+        "hanzi": "川1",
+        "index": 1,
         "chars": [
           "川"
         ],
-        "ancient": "買（三史37 深川＝伏斯買）；百濟 奈/乃 *nay・乃利 *neri（書紀久麻那利）",
+        "ancient": "買（三史37 深川＝伏斯買）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（古地名買系）",
+        "evolution": "高句麗古地名「買」兼訓水・川"
+      },
+      {
+        "id": "kr-5b",
+        "category": "terrain",
+        "hanzi": "川2",
+        "index": 2,
+        "chars": [
+          "川"
+        ],
+        "ancient": "百濟 奈/乃 *nay・乃利 *neri（書紀久麻那利）",
         "goryeo": "",
         "middle": "내（龍歌2・字會1527）",
         "modern1911": "",
@@ -513,19 +593,64 @@
         "evolution": "巴衣→바회→바위"
       },
       {
-        "id": "kr-13",
+        "id": "kr-13a",
         "category": "terrain",
-        "hanzi": "谷・洞",
+        "hanzi": "谷1",
+        "index": 1,
         "chars": [
-          "谷",
+          "谷"
+        ],
+        "ancient": "高句麗 旦・呑・頓（三史37）",
+        "goryeo": "",
+        "middle": "골（字會1527）",
+        "modern1911": "古作谷 고작골・七谷 칠골",
+        "contemporary": "골（地名）",
+        "evolution": "中部・北部以골為主，與南部실並行"
+      },
+      {
+        "id": "kr-13b",
+        "category": "terrain",
+        "hanzi": "谷2",
+        "index": 2,
+        "chars": [
+          "谷"
+        ],
+        "ancient": "百濟 實 *sir（百濟語研究）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "楡谷 늘읍실・東谷 동실・大實 큰실（1911）",
+        "contemporary": "실（地名）",
+        "evolution": "百濟*sir系沿襲至忠清・嶺南・湖南山間"
+      },
+      {
+        "id": "kr-13c",
+        "category": "terrain",
+        "hanzi": "洞1",
+        "index": 1,
+        "chars": [
           "洞"
         ],
-        "ancient": "高句麗 旦・呑・頓（三史37）；百濟 實 *sir（百濟語研究）",
+        "ancient": "",
         "goryeo": "",
-        "middle": "加莫洞 가막골・滓甓洞 ᄌᆡᄫᅧᆨ골（龍歌1447）；골（字會1527）",
-        "modern1911": "楡谷 늘읍실・東谷 동실・大實 큰실（1911）",
-        "contemporary": "골／실（地名）",
-        "evolution": "골與실（百濟*sir系）並存至近現代"
+        "middle": "加莫洞 가막골・滓甓洞 ᄌᆡᄫᅧᆨ골（龍歌1447）",
+        "modern1911": "",
+        "contemporary": "골（地名）",
+        "evolution": "山谷地形義訓讀골（龍山舊洞名亦見變體굴）"
+      },
+      {
+        "id": "kr-13d",
+        "category": "terrain",
+        "hanzi": "洞2",
+        "index": 2,
+        "chars": [
+          "洞"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "ᄆᆞᅀᆞᆯ（中世語）",
+        "modern1911": "",
+        "contemporary": "마을（地名）",
+        "evolution": "聚落義承中世ᄆᆞᅀᆞᆯ，方言依ㅿ演變作마을・말・마실・모실（國立國語院《지역어 지도》）"
       },
       {
         "id": "kr-14",
@@ -543,33 +668,62 @@
         "evolution": "地名「坪」對應固有詞들"
       },
       {
-        "id": "kr-15",
+        "id": "kr-15a",
         "category": "terrain",
-        "hanzi": "串・遷",
+        "hanzi": "串",
         "chars": [
-          "串",
+          "串"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "登山串 두ᇰ산곶・晴林串 암림곶（龍歌）；引目串（實錄）／引月串（勝覽，串135處）",
+        "modern1911": "",
+        "contemporary": "곶",
+        "evolution": "朝鮮固有地名用字代表（海岬）"
+      },
+      {
+        "id": "kr-15b",
+        "category": "terrain",
+        "hanzi": "遷",
+        "chars": [
           "遷"
         ],
         "ancient": "新羅方言以水崖石路稱「遷」（勝覽6）",
         "goryeo": "",
-        "middle": "登山串 두ᇰ산곶・晴林串 암림곶（龍歌）；引目串（實錄）／引月串（勝覽，串135處・遷158處）",
+        "middle": "勝覽收「遷」地名158處",
         "modern1911": "",
-        "contemporary": "곶／벼랑길（遷）",
-        "evolution": "朝鮮固有地名用字代表"
+        "contemporary": "벼랑길（遷）",
+        "evolution": "新羅以還固有山崖路地名用字"
       },
       {
-        "id": "kr-16",
+        "id": "kr-16a",
         "category": "quality",
-        "hanzi": "大",
+        "hanzi": "大1",
+        "index": 1,
         "chars": [
           "大"
         ],
         "ancient": "新羅 大舍＝韓舍（三史38）；百濟 大山＝翰山 *han；書紀 コム／コニ",
         "goryeo": "韓州（高麗史）",
-        "middle": "大，方言與漢・韓・干同音義（勝覽9）；큰（光千1575）",
+        "middle": "大，方言與漢・韓・干同音義（勝覽9）",
+        "modern1911": "",
+        "contemporary": "한（地名）",
+        "evolution": "古地名한系（大＝韓・翰）"
+      },
+      {
+        "id": "kr-16b",
+        "category": "quality",
+        "hanzi": "大2",
+        "index": 2,
+        "chars": [
+          "大"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "큰（光千1575）",
         "modern1911": "大實 큰실（1911）",
-        "contemporary": "한（地名）／큰",
-        "evolution": "한系（古地名）與큰系（近代）銜接"
+        "contemporary": "큰",
+        "evolution": "中世・近代形容詞큰系（光千1575・1911地誌）"
       },
       {
         "id": "kr-17",
@@ -587,18 +741,34 @@
         "evolution": "徐耶伐→셔ᄫᅳᆯ→서울"
       },
       {
-        "id": "kr-18",
+        "id": "kr-18a",
         "category": "quality",
-        "hanzi": "赤",
+        "hanzi": "赤1",
+        "index": 1,
         "chars": [
           "赤"
         ],
         "ancient": "高句麗 沙非・百濟 所比 *supi（三史36–37）",
         "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "—（古夫餘系*supi）",
+        "evolution": "古夫餘・百濟系*supi，與韓系블글異源"
+      },
+      {
+        "id": "kr-18b",
+        "category": "quality",
+        "hanzi": "赤2",
+        "index": 2,
+        "chars": [
+          "赤"
+        ],
+        "ancient": "",
+        "goryeo": "",
         "middle": "赤島 블근셤（龍歌1447）；블글（光千1575）",
         "modern1911": "",
         "contemporary": "붉은",
-        "evolution": "古夫餘系*supi與韓系블글異源"
+        "evolution": "中世블글→現代붉은"
       },
       {
         "id": "kr-19",
@@ -615,34 +785,60 @@
         "evolution": "沙(*say)→새"
       },
       {
-        "id": "kr-20",
+        "id": "kr-20a",
         "category": "quality",
-        "hanzi": "二・百",
+        "hanzi": "二",
         "chars": [
-          "二",
-          "百"
+          "二"
         ],
-        "ancient": "百濟 豆肹 *tuhir（二）・溫 *on（百）；高句麗 途學・新羅 二肹",
+        "ancient": "百濟 豆肹 *tuhir；高句麗 途學・新羅 二肹",
         "goryeo": "",
-        "middle": "둘（二）・온（百，字會1527・光千1575）",
+        "middle": "둘（字會1527・光千1575）",
         "modern1911": "",
-        "contemporary": "둘／온（古語）",
-        "evolution": "百濟數詞直承中世語"
+        "contemporary": "둘",
+        "evolution": "百濟數詞豆肹(*tuhir)直承中世둘"
       },
       {
-        "id": "kr-21",
-        "category": "nature",
-        "hanzi": "鐵・金",
+        "id": "kr-20b",
+        "category": "quality",
+        "hanzi": "百",
         "chars": [
-          "鐵",
-          "金"
+          "百"
         ],
-        "ancient": "高句麗 毛乙・素那／金川・蓋金＝蘇文（スミ）；百濟 實 *səy（鐵）・仇知 *kuti（金銅）",
+        "ancient": "百濟 溫 *on",
+        "goryeo": "",
+        "middle": "온（字會1527・光千1575）",
+        "modern1911": "",
+        "contemporary": "온（古語）",
+        "evolution": "百濟數詞溫(*on)直承中世온"
+      },
+      {
+        "id": "kr-21a",
+        "category": "nature",
+        "hanzi": "鐵",
+        "chars": [
+          "鐵"
+        ],
+        "ancient": "高句麗 毛乙・素那；百濟 實 *səy",
         "goryeo": "",
         "middle": "鐵峴 쇠재（龍歌1447）；쇠（字會1527）",
         "modern1911": "",
-        "contemporary": "쇠（鐵）／구리（銅）",
-        "evolution": "百濟*səy→쇠；仇知(*kuti)→구리"
+        "contemporary": "쇠（鐵）",
+        "evolution": "百濟*səy→中世・現代쇠"
+      },
+      {
+        "id": "kr-21b",
+        "category": "nature",
+        "hanzi": "金",
+        "chars": [
+          "金"
+        ],
+        "ancient": "高句麗 金川・蓋金＝蘇文（スミ）；百濟 仇知 *kuti（金銅）",
+        "goryeo": "",
+        "middle": "",
+        "modern1911": "",
+        "contemporary": "구리（銅）",
+        "evolution": "百濟仇知(*kuti)→現代구리"
       },
       {
         "id": "kr-22",
@@ -659,19 +855,32 @@
         "evolution": "ᄒᆞᆰ→흙"
       },
       {
-        "id": "kr-23",
+        "id": "kr-23a",
         "category": "nature",
-        "hanzi": "橋・竹",
+        "hanzi": "橋",
         "chars": [
-          "橋",
+          "橋"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "鶴橋 학ᄃᆞ리（龍歌1447）；ᄃᆞ리（字會1527）",
+        "modern1911": "",
+        "contemporary": "다리",
+        "evolution": "1447年明文訓讀ᄃᆞ리→다리"
+      },
+      {
+        "id": "kr-23b",
+        "category": "nature",
+        "hanzi": "竹",
+        "chars": [
           "竹"
         ],
         "ancient": "",
         "goryeo": "",
-        "middle": "鶴橋 학ᄃᆞ리・善竹 션ᄯᅢ（龍歌1447）；ᄃᆞ리・대（字會1527）",
+        "middle": "善竹 션ᄯᅢ（龍歌1447）；대（字會1527）",
         "modern1911": "",
-        "contemporary": "다리／대",
-        "evolution": "1447年明文訓讀"
+        "contemporary": "대",
+        "evolution": "1447年明文訓讀대"
       },
       {
         "id": "kr-24",
@@ -731,20 +940,33 @@
         "evolution": "高麗方言高伊→中世괴→現代고양이"
       },
       {
-        "id": "kr-28",
+        "id": "kr-28a",
         "category": "flora",
-        "hanzi": "鳥・草・梨",
+        "hanzi": "鳥・草",
         "chars": [
           "鳥",
-          "草",
+          "草"
+        ],
+        "ancient": "",
+        "goryeo": "",
+        "middle": "鳥嶺＝草岾（勝覽14,29，同讀새재）",
+        "modern1911": "",
+        "contemporary": "새",
+        "evolution": "異字同訓새재實例"
+      },
+      {
+        "id": "kr-28b",
+        "category": "flora",
+        "hanzi": "梨",
+        "chars": [
           "梨"
         ],
         "ancient": "",
         "goryeo": "",
-        "middle": "鳥嶺＝草岾（勝覽14,29，同讀새재）；藤梨＝炟艾（勝覽4，다래）；梨 ᄇᆡ（字會）",
+        "middle": "藤梨＝炟艾（勝覽4，다래）；梨 ᄇᆡ（字會）",
         "modern1911": "梨峙 ᄇᆡ치（ペッチェ）・ᄇᆡ터（1911）",
-        "contemporary": "새／다래／배",
-        "evolution": "同音訓讀새재與近代ペッチェ實例"
+        "contemporary": "배（藤梨 다래）",
+        "evolution": "中世ᄇᆡ→現代배（近代ペッチェ實例）"
       },
       {
         "id": "kr-29",
