@@ -24,6 +24,24 @@
       "url": "https://dl.ndl.go.jp/pid/1208576/1/20"
     },
     {
+      "id": "rare-068e",
+      "short": "珍字集覽 R+068E（書名未詳）",
+      "label": "珍字集覽 R+068E（書名未詳，經きちなす @ktgi_nsb_，2025-06-04）",
+      "url": "https://rare.glyphatlas.org/R+068E"
+    },
+    {
+      "id": "zhang1933",
+      "short": "張濟翔《科學單位》1933",
+      "label": "張濟翔《科學單位》，上海：商務印書館，1933，16、34–35、83頁",
+      "url": "http://read.nlc.cn/OutOpenBook/OpenObjectBook?aid=416&bid=62260.0"
+    },
+    {
+      "id": "yun1934",
+      "short": "《紀數法命名之研究》1934",
+      "label": "《紀數法命名之研究》，《國立武漢大學理科季刊》4卷2期，1934，12頁（引惲震、王崇植、陳中熙及顧毓秀、趙曾鈺、楊叔藝提案）",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC511-010031012010001-14_%E5%9C%8B%E7%AB%8B%E6%AD%A6%E6%BC%A2%E5%A4%A7%E5%AD%B8%E7%90%86%E7%A7%91%E5%AD%A3%E5%88%8A_%E7%AC%AC4%E5%8D%B7.pdf"
+    },
+    {
       "id": "lobscheid",
       "short": "羅存德《英華字典》1866–1869",
       "label": "羅存德（Wilhelm Lobscheid）《英華字典》（English and Chinese Dictionary, with the Punti and Mandarin Pronunciation），香港：Daily Press Office，1866–1869，Sesqui條"
@@ -323,6 +341,103 @@
                 { "unit": "ka", "ids": "⿰亞千" },
                 { "unit": "ha", "char": "𫡷" },
                 { "unit": "a", "char": "亞" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rare-068e",
+      "land": "jp",
+      "by": {
+        "zh": "珍字集覽 R+068E（書名未詳）",
+        "en": "Rare Character Compendium R+068E (source unidentified)"
+      },
+      "when": {
+        "zh": "待考",
+        "en": "undated"
+      },
+      "source": "rare-068e",
+      "parts": [
+        {
+          "id": "jp-rare-068e",
+          "rows": [
+            {
+              "quantity": "area",
+              "cells": [
+                { "unit": "daa", "ids": "⿰亞十", "readings": [ "デカアール" ], "meaning": { "zh": "十公畝（デカアール，decaare，R+068E）", "en": "decaare (10 a, R+068E)" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhang1933",
+      "land": "cn",
+      "by": {
+        "zh": "張濟翔",
+        "en": "Zhang Jixiang"
+      },
+      "when": {
+        "zh": "1933",
+        "en": "1933"
+      },
+      "source": "zhang1933",
+      "parts": [
+        {
+          "id": "cn-1933-zhang",
+          "rows": [
+            {
+              "quantity": "length",
+              "page": "16",
+              "cells": [
+                { "unit": "mil", "ids": "⿰口毛", "meaning": { "zh": "密耳（10⁻³吋，R+05EE）", "en": "mil (10⁻³ inch, R+05EE)" } }
+              ]
+            },
+            {
+              "quantity": "mechanics",
+              "page": "34–35",
+              "cells": [
+                { "unit": "kilobar", "ids": "⿺巴千", "meaning": { "zh": "千巴（kilobar，R+05ED）", "en": "kilobar (R+05ED)" } },
+                { "unit": "millibar", "ids": "⿺巴毛", "meaning": { "zh": "毫巴（millibar，R+05E0）", "en": "millibar (R+05E0)" } }
+              ]
+            },
+            {
+              "quantity": "fraction",
+              "page": "83",
+              "cells": [
+                { "unit": "10⁻⁶", "ids": "⿱分兆", "meaning": { "zh": "兆分之一（micro-，書中作「⿱分兆法拉特」，R+05EF）", "en": "micro- (10⁻⁶, attested in microfarad, R+05EF)" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yun1934",
+      "land": "cn",
+      "by": {
+        "zh": "惲震、王崇植、陳中熙",
+        "en": "Yun Zhen, Wang Chongzhi & Chen Zhongxi"
+      },
+      "when": {
+        "zh": "1934",
+        "en": "1934"
+      },
+      "source": "yun1934",
+      "parts": [
+        {
+          "id": "cn-1934-yun",
+          "compare": true,
+          "rows": [
+            {
+              "quantity": "fraction",
+              "page": "12",
+              "cells": [
+                { "unit": "10⁹", "ids": "⿱兆千", "name": "讀如挑", "meaning": { "zh": "千進法 Billion（千兆，R+148A）", "en": "short-scale billion (10⁹, R+148A)" } },
+                { "unit": "10¹²", "ids": "⿱兆兆", "name": "讀如堯／兆兆", "meaning": { "zh": "千進法 Trillion（兆兆，R+148B）", "en": "short-scale trillion (10¹², R+148B)" } }
               ]
             }
           ]
