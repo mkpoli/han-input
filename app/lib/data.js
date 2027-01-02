@@ -297,6 +297,9 @@ export const loadChars = () => (charRows ??= readGz('chars.tsv.gz').then(body =>
 let variationIndex = null
 /** The characters with registered variation sequences. */
 export const loadVariationIndex = () => (variationIndex ??= readGz('vs/index.json.gz', undefined, true).then(body => JSON.parse(body)).catch(error => { variationIndex = null; throw error }))
+/** The characters Adobe-Japan1 registers more forms of than Hanyo-Denshi and Moji_Joho. */
+export const loadVariationCollections = () => variationCollections('')
+const variationCollections = once(() => readGz('vs/collections.json.gz', undefined, true).then(body => /** @type {import('../../src/variation-collections.js').Compared} */ (JSON.parse(body))))
 const variationFile = once(block => readGz(`vs/f/${block}.json.gz`, undefined, true).then(body => /** @type {import('../../src/variation.js').Block} */ (JSON.parse(body))))
 /** The sequences and outlines of the 256 code points around a character. @param {string} char */
 export const loadVariationBlock = char => variationFile(blockOf(char))

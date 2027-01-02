@@ -39,7 +39,7 @@ const preloadPages = () => ({
         if (!file) throw new Error(`no file for the language ${locale}`)
         return [locale, file.fileName]
       }))
-      const script = `${firstLocale};let k=null;try{k=localStorage.getItem('${LOCALE_KEY}')}catch{};for(const f of [(${JSON.stringify(languages)})[firstLocale(new URLSearchParams(location.search).get('lang'),k,navigator.language)],...(${JSON.stringify(files)})[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':location.pathname.split('/').filter(Boolean)[0]??'']??[]]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
+      const script = `${firstLocale};let k=null;try{k=localStorage.getItem('${LOCALE_KEY}')}catch{};for(const f of [(${JSON.stringify(languages)})[firstLocale(new URLSearchParams(location.search).get('lang'),k,navigator.language)],...((m,p)=>m[/^\\/series\\/?$/.test(location.pathname)&&${BOUYEI_FORMS}.test(new URLSearchParams(location.search).get('q')??'')?'bouyei-forms':p.join('-')]??m[p[0]??'']??[])(${JSON.stringify(files)},location.pathname.split('/').filter(Boolean))]){const l=document.createElement('link');l.rel=f.endsWith('.css')?'preload':'modulepreload';if(l.rel=='preload')l.as='style';l.href='/'+f;document.head.append(l)}`
       return [{ tag: 'script', children: deployGapScript(), injectTo: 'head-prepend' }, { tag: 'script', children: script, injectTo: 'head' }]
     },
   },

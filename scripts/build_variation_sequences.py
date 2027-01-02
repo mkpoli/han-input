@@ -9,6 +9,7 @@ with its registrations, its description, the glyph GlyphWiki draws for it and th
 maps it to. Writes to <cache>/variation-sequences, which scripts/deploy.mjs stages under /data:
 
   vs/index.json.gz     sources, collections, counts, and one row per base character
+  vs/collections.json.gz the characters Adobe-Japan1 registers more forms of than Hanyo-Denshi and Moji_Joho
   vs/f/<block>.json.gz the sequences of 256 code points with their outlines
 
     uv run scripts/build_variation_sequences.py --glyphwiki <folder of the unpacked dump>
@@ -186,6 +187,34 @@ def groups(members: dict[tuple[int, int], object], apart) -> list[list[tuple[int
     return [group for group in held.values() if len(group) > 1 and not apart(group)]
 
 
+#: The collections the topic page compares, in the order of its counts.
+COMPARED = ("Adobe-Japan1", "Hanyo-Denshi", "Moji_Joho")
+
+
+def compared(rows: dict, pictures: dict, wiki: dict) -> dict:
+    """What the page on the three Japanese collections shows: how many characters each registers more sequences of, and
+    the forms of those only Adobe-Japan1 tells apart. `all` are the characters every one of the three has."""
+    held = collections.defaultdict(lambda: [0, 0, 0])
+    for (base, _), entries in rows.items():
+        for at in {COMPARED.index(kind) for kind, _ in entries if kind in COMPARED}:
+            held[base][at] += 1
+    in_all = {base: counts for base, counts in held.items() if all(counts)}
+    outlines: dict[str, int] = {}
+
+    def char(base: int) -> dict:
+        return {"char": chr(base), "counts": held[base], "sequences": [
+            {"vs": f"{key[1]:04X}", "in": [[COMPARED.index(kind), name] for kind, name in entries if kind in COMPARED],
+             "glyph": wiki[key], "path": outlines.setdefault(pictures[key], len(outlines)) if key in pictures else None}
+            for key, entries in rows.items() if key[0] == base and any(kind in COMPARED for kind, _ in entries)]}
+
+    fewer = [char(base) for base, (a, h, m) in in_all.items() if a > h and a > m]
+    partly = [char(base) for base, (a, h, m) in held.items() if a > max(h, m) and bool(h) != bool(m)]
+    absent = [char(base) for base, (a, h, m) in held.items() if a > 1 and not h and not m]
+    return {"ivd": IVD_EDITION, "collections": COMPARED, "counts": {
+        "all": len(in_all), "aj1OverMj": sum(a > m for a, _, m in in_all.values()), "mjOverAj1": sum(m > a for a, _, m in in_all.values())},
+        "fewer": fewer, "partly": partly, "absent": absent, "outlines": list(outlines)}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=ROOT / "cache")
@@ -349,6 +378,7 @@ def main() -> None:
         # Character, how many sequences, how many forms, and how many sequences each collection registers.
         "chars": [[chr(base), len(held), sum(1 for _, repeated in held if not repeated),
                    [sum(1 for kinds, _ in held if name in kinds) for name in collections_used]] for base, held in index.items()]})
+    write(out / "collections.json.gz", compared(rows, pictures, wiki))
     # scripts/deploy.mjs makes the same digest and stops at a table built from other descriptions or by another script.
     (out / "built-from.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes() + Path(__file__).read_bytes()).hexdigest() + "\n")
     print(json.dumps(counts, indent=2))

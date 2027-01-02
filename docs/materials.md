@@ -407,6 +407,18 @@ Two sequences of a character are called the same on one of three grounds, each n
 The first two do not count where another of these witnesses draws the two apart, or where the outlines shown differ.
 Jigmo is older than the dump, so a glyph that GlyphWiki's editors have changed since can differ from it.
 
+### Forms of the three Japanese collections
+
+The page `/variation/collections` lists the characters Adobe-Japan1 registers more sequences of than Hanyo-Denshi and Moji_Joho. It follows
+[@taka50901763](https://x.com/taka50901763), post of 2026-12-30, who named 逢 (U+9022) as an example. The address of the post itself is not recorded.
+
+The build script counts the characters. A count is the number of selectors a collection registers for a character; no sequence in a collection
+does not say that the collection unifies the forms.
+
+The grouping in `src/variation-collections.js` is editorial. It names the parts in which the registered forms differ in the
+[charts of IVD 2026-08-03](https://www.unicode.org/ivd/data/2026-08-03/). The charts of Hanyo-Denshi and Moji_Joho can draw one sequence
+differently: U+E0103 of 次, 姿, 諮 and 資 has the form of Adobe-Japan1’s U+E0100 in the first and that of U+E0102 in the second. GlyphWiki draws one of the two.
+
 ## Search by meaning
 
 Dictionaries serve only as an index here: a word to the characters it describes. Sources: Unihan's
