@@ -13,6 +13,7 @@ const PAGES = /** @type {Record<string, [string, string]>} */ ({
   'kr-rhymes': ['krRhymes.title', 'krRhymes.seo'],
   dictionaries: ['dictionaries.title', 'dictionaries.seo'],
   shiwen: ['shiwen.title', 'shiwen.seo'],
+  podu: ['podu.title', 'podu.seo'],
   traditions: ['traditions.title', 'traditions.proposalNote'],
   seal: ['seal.title', 'seal.seo'],
   taboo: ['taboo.title', 'taboo.seo'],
