@@ -7236,13 +7236,13 @@
       "ja": "官話の方言字",
       "ko": "관화 방언자"
     },
-    "chars": 128,
+    "chars": 132,
     "total": 145,
-    "encoded": 128,
-    "unencoded": 14,
+    "encoded": 132,
+    "unencoded": 10,
     "records": {
       "file": "/charsets/dialect_guan.ids.json",
-      "count": 14,
+      "count": 10,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7265,13 +7265,13 @@
       "ja": "晋語の方言字",
       "ko": "진어 방언자"
     },
-    "chars": 15,
+    "chars": 18,
     "total": 20,
-    "encoded": 15,
-    "unencoded": 5,
+    "encoded": 18,
+    "unencoded": 2,
     "records": {
       "file": "/charsets/dialect_jin.ids.json",
-      "count": 5,
+      "count": 2,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7294,13 +7294,13 @@
       "ja": "呉語の方言字",
       "ko": "오어 방언자"
     },
-    "chars": 98,
+    "chars": 104,
     "total": 108,
-    "encoded": 98,
-    "unencoded": 10,
+    "encoded": 104,
+    "unencoded": 4,
     "records": {
       "file": "/charsets/dialect_wu.ids.json",
-      "count": 10,
+      "count": 4,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7323,16 +7323,10 @@
       "ja": "徽語の方言字",
       "ko": "휘어 방언자"
     },
-    "chars": 18,
+    "chars": 19,
     "total": 19,
-    "encoded": 18,
-    "unencoded": 1,
-    "records": {
-      "file": "/charsets/dialect_hui.ids.json",
-      "count": 1,
-      "glyphs": 0
-    },
-    "recordsNote": false,
+    "encoded": 19,
+    "unencoded": 0,
     "source": {
       "name": "全國漢語方言用字總表；《漢語方言大詞典》",
       "url": "https://github.com/ambar/fangyanzi",
@@ -7381,13 +7375,13 @@
       "ja": "湘語の方言字",
       "ko": "상어 방언자"
     },
-    "chars": 21,
+    "chars": 22,
     "total": 23,
-    "encoded": 21,
-    "unencoded": 2,
+    "encoded": 22,
+    "unencoded": 1,
     "records": {
       "file": "/charsets/dialect_xiang.ids.json",
-      "count": 2,
+      "count": 1,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7468,13 +7462,13 @@
       "ja": "閩語の方言字",
       "ko": "민어 방언자"
     },
-    "chars": 115,
+    "chars": 117,
     "total": 132,
-    "encoded": 115,
-    "unencoded": 15,
+    "encoded": 117,
+    "unencoded": 13,
     "records": {
       "file": "/charsets/dialect_min.ids.json",
-      "count": 15,
+      "count": 13,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7526,13 +7520,13 @@
       "ja": "閩南語の方言字",
       "ko": "민남어 방언자"
     },
-    "chars": 27,
+    "chars": 28,
     "total": 29,
-    "encoded": 27,
-    "unencoded": 2,
+    "encoded": 28,
+    "unencoded": 1,
     "records": {
       "file": "/charsets/dialect_min_nan.ids.json",
-      "count": 2,
+      "count": 1,
       "glyphs": 0
     },
     "recordsNote": false,
@@ -7607,13 +7601,13 @@
       "ja": "朝鮮の国字",
       "ko": "국자"
     },
-    "chars": 95,
+    "chars": 105,
     "total": 116,
-    "encoded": 95,
-    "unencoded": 21,
+    "encoded": 105,
+    "unencoded": 11,
     "records": {
       "file": "/charsets/dialect_gukja.ids.json",
-      "count": 21,
+      "count": 11,
       "glyphs": 0
     },
     "recordsNote": false,

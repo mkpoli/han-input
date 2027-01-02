@@ -36,10 +36,30 @@ import raw from '../data/doublets.json' with { type: 'json' }
  * @property {string} year
  */
 
+/**
+ * @typedef {object} RyukyuanForm
+ * @property {string} kana
+ * @property {string} phon
+ * @property {string} [register]
+ * @property {number} page
+ */
+
+/**
+ * @typedef {object} RyukyuanDoubletEntry
+ * @property {string} word
+ * @property {string} etymon
+ * @property {RyukyuanForm} native
+ * @property {RyukyuanForm} yamato
+ * @property {{ en: string, ja: string, zhHant: string, zhHans: string, ko: string }} gloss
+ */
+
 export const DOUBLET_COLUMNS = /** @type {const} */ (['go', 'kan', 'mixed', 'to'])
 
 /** @type {DoubletEntry[]} */
 export const DOUBLETS = /** @type {DoubletEntry[]} */ (raw.entries)
+
+/** @type {RyukyuanDoubletEntry[]} */
+export const RYUKYUAN_DOUBLETS = /** @type {RyukyuanDoubletEntry[]} */ (raw.ryukyuan ?? [])
 
 /** @type {DoubletSource[]} */
 export const DOUBLET_SOURCES = /** @type {DoubletSource[]} */ (raw.sources)
@@ -96,4 +116,24 @@ export function filterDoublets(entries, opts = {}) {
     }
     return false
   })
+}
+
+/**
+ * Filter Ryukyuan doublet entries by search query.
+ * @param {RyukyuanDoubletEntry[]} entries
+ * @param {string} [query]
+ * @returns {RyukyuanDoubletEntry[]}
+ */
+export function filterRyukyuanDoublets(entries, query = '') {
+  const q = query.trim().toLowerCase()
+  if (!q) return entries
+  return entries.filter(entry =>
+    entry.word.toLowerCase().includes(q) ||
+    entry.etymon.toLowerCase().includes(q) ||
+    entry.native.kana.toLowerCase().includes(q) ||
+    entry.native.phon.toLowerCase().includes(q) ||
+    entry.yamato.kana.toLowerCase().includes(q) ||
+    entry.yamato.phon.toLowerCase().includes(q) ||
+    Object.values(entry.gloss).some(text => text.toLowerCase().includes(q)),
+  )
 }

@@ -38,8 +38,6 @@
  *
  * `alsoKinds` holds further methods the source reports for the same character without giving their forms.
  * `savedRev` is the last saved page edit whose content the entry already holds; edits up to it are not applied.
- * @typedef {'rejected' | 'postponed' | 'drawing-issue'} TabooRccReviewStatus
- * @typedef {{ status: TabooRccReviewStatus, reason?: string, date?: string }} TabooRccReview
  * @typedef {{
  *   id: string,
  *   char: string,
@@ -48,7 +46,6 @@
  *   ids?: string,
  *   formIds?: Record<string, string>,
  *   rcc?: string,
- *   rccReview?: TabooRccReview,
  *   ivd?: string,
  *   category?: TabooCategory,
  *   evidence?: TabooEvidenceTier,
@@ -450,7 +447,6 @@ export function applyTabooRevision(orig, id, data) {
   const ids = data.ids ?? (sameForm ? orig.ids : undefined)
   const formIds = data.formIds ?? (sameForm ? orig.formIds : undefined)
   const rcc = sameForm && ids === orig?.ids ? orig?.rcc : undefined
-  const rccReview = rcc ? orig?.rccReview : undefined
   const category = data.category ?? orig?.category
   const evidence = data.evidence ?? orig?.evidence
   const script = data.script ?? orig?.script
@@ -464,7 +460,6 @@ export function applyTabooRevision(orig, id, data) {
     ...(ids ? { ids } : {}),
     ...(formIds ? { formIds } : {}),
     ...(rcc ? { rcc } : {}),
-    ...(rccReview ? { rccReview } : {}),
     ...(category ? { category } : {}),
     ...(evidence ? { evidence } : {}),
     ...(script ? { script } : {}),
@@ -636,8 +631,6 @@ export function filterTabooEntries(entries, { query = '', category = 'all', dyna
       (entry.ids?.includes(query.trim()) ?? false) ||
       Object.values(entry.formIds ?? {}).some(v => v.includes(query.trim())) ||
       (entry.rcc?.toLowerCase().includes(q) ?? false) ||
-      (entry.rccReview?.status.toLowerCase().includes(q) ?? false) ||
-      (entry.rccReview?.reason?.toLowerCase().includes(q) ?? false) ||
       (entry.ivd?.toLowerCase().includes(q) ?? false) ||
       entry.ruler.toLowerCase().includes(q) ||
       entry.rulerEn.toLowerCase().includes(q) ||

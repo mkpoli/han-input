@@ -4,11 +4,14 @@ import {
   JAPAN_MAPS,
   JAPAN_ROWS,
   KOREA_KUN_ROWS,
+  KOREA_KUN_TO_ON_ROWS,
   KOREA_MAPS,
   KR_KUN_CATEGORIES,
   PLACE_ATLAS_MAPS,
+  VIETNAM_ATLAS,
   countPinsByType,
   filterKrKunRows,
+  filterKrKunToOnRows,
   layoutAtlasPins,
   markerOffsets,
   projectAtlasPoint,
@@ -23,11 +26,14 @@ describe('geographic toponymic atlas (/atlas)', () => {
   })
 
   test('resolves URL query tabs cleanly with korea as default', () => {
-    expect(ATLAS_TABS).toEqual(['korea', 'japan'])
+    expect(ATLAS_TABS).toEqual(['korea', 'japan', 'vietnam'])
     expect(resolveAtlasTab('')).toBe('korea')
     expect(resolveAtlasTab('korea')).toBe('korea')
     expect(resolveAtlasTab('japan')).toBe('japan')
     expect(resolveAtlasTab('JP')).toBe('japan')
+    expect(resolveAtlasTab('vietnam')).toBe('vietnam')
+    expect(resolveAtlasTab('vn')).toBe('vietnam')
+    expect(resolveAtlasTab('vi')).toBe('vietnam')
     expect(resolveAtlasTab('unknown')).toBe('korea')
   })
 
@@ -93,7 +99,7 @@ describe('geographic toponymic atlas (/atlas)', () => {
   })
 
   test('loads and filters the attested Korean place-name kun-reading rows and Japanese rows', () => {
-    expect(KOREA_KUN_ROWS).toHaveLength(45)
+    expect(KOREA_KUN_ROWS).toHaveLength(47)
     expect(JAPAN_ROWS.length).toBeGreaterThanOrEqual(5)
     expect(JAPAN_MAPS.some(m => m.id === 'jp-yama')).toBe(true)
     expect(JAPAN_ROWS.some(r => r.id === 'jp-yama' && r.chars.includes('山'))).toBe(true)
@@ -101,9 +107,11 @@ describe('geographic toponymic atlas (/atlas)', () => {
       expect(KR_KUN_CATEGORIES).toContain(row.category)
       expect(row.chars.length).toBeGreaterThan(0)
     }
-    // Same-character kun readings are split into numbered rows (山1, 山2, 谷1, 谷2, 洞1, 洞2, etc.)
+    // Same-character kun readings are split into numbered rows (山1, 山2, 城1–城4, 谷1, 谷2, 洞1, 洞2, etc.)
     const san = KOREA_KUN_ROWS.filter(r => r.chars.includes('山'))
     expect(san.map(r => [r.hanzi, r.index])).toEqual([['山1', 1], ['山2', 2]])
+    const seong = KOREA_KUN_ROWS.filter(r => r.chars.includes('城'))
+    expect(seong.map(r => [r.hanzi, r.index])).toEqual([['城1', 1], ['城2', 2], ['城3', 3], ['城4', 4]])
     const gok = KOREA_KUN_ROWS.filter(r => r.chars.includes('谷'))
     expect(gok.map(r => [r.hanzi, r.index])).toEqual([['谷1', 1], ['谷2', 2]])
     const dong = KOREA_KUN_ROWS.filter(r => r.chars.includes('洞'))
@@ -113,5 +121,45 @@ describe('geographic toponymic atlas (/atlas)', () => {
     const flora = filterKrKunRows(KOREA_KUN_ROWS, { category: 'flora' })
     expect(flora.every(r => r.category === 'flora')).toBe(true)
     expect(flora.length).toBeGreaterThan(0)
+  })
+
+  test('loads and filters the Korean kun-to-on shifted place-name list (#840)', () => {
+    expect(KOREA_KUN_TO_ON_ROWS).toHaveLength(13)
+    expect(KOREA_KUN_TO_ON_ROWS[0]?.name).toBe('大田')
+    expect(KOREA_KUN_TO_ON_ROWS[0]?.onReading).toBe('대전')
+    for (const row of KOREA_KUN_TO_ON_ROWS) {
+      expect(row.chars.length).toBeGreaterThan(0)
+      expect(row.onReading.length).toBeGreaterThan(0)
+      expect(row.kunReading.length).toBeGreaterThan(0)
+      expect(row.period.length).toBeGreaterThan(0)
+      expect(row.source.length).toBeGreaterThan(0)
+    }
+    expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '한밭').map(r => r.name)).toEqual(['大田'])
+    expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '늘읍실').map(r => r.name)).toEqual(['楡谷里'])
+  })
+
+  test('loads the 10-character Vietnam Sino-Vietnamese place-name atlas (#843)', () => {
+    expect(VIETNAM_ATLAS.characters.map(c => c.char)).toEqual(['仁', '日', '本', '福', '義', '政', '盛', '泰', '合', '安'])
+    expect(VIETNAM_ATLAS.land.some(l => l.vn && l.d.length > 0)).toBe(true)
+    const an = VIETNAM_ATLAS.characters.find(c => c.char === '安')
+    expect(an?.points.some(pt => pt[4] === '咸安' && pt[5] === 'Hàm Yên')).toBe(true)
+    expect(an?.points.some(pt => pt[4] === '鹹安')).toBe(false)
+    for (const item of VIETNAM_ATLAS.characters) {
+      expect(item.readings).toHaveLength(2)
+      const total = item.readings.reduce((s, r) => s + r.totalCount, 0)
+      expect(item.points.length).toBe(total)
+      for (const r of item.readings) {
+        expect(r.districtCount + r.communeCount).toBe(r.totalCount)
+        expect(r.examples.length).toBeGreaterThan(0)
+      }
+      for (const [x, y, ri, isDist] of item.points) {
+        expect(x).toBeGreaterThanOrEqual(0)
+        expect(x).toBeLessThanOrEqual(VIETNAM_ATLAS.width)
+        expect(y).toBeGreaterThanOrEqual(0)
+        expect(y).toBeLessThanOrEqual(VIETNAM_ATLAS.height)
+        expect([0, 1]).toContain(ri)
+        expect([0, 1]).toContain(isDist)
+      }
+    }
   })
 })

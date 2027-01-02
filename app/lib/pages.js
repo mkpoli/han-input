@@ -30,6 +30,7 @@ export const PAGE_FILES = {
   'variation-collections': () => import('../pages/VariationCollections.svelte'),
   dialects: () => import('../pages/Dialects.svelte'),
   atlas: () => import('../pages/Atlas.svelte'),
+  'kr-hun': () => import('../pages/KrHun.svelte'),
   hun: () => import('../pages/Hun.svelte'),
   etymons: () => import('../pages/Etymons.svelte'),
   sawndip: () => import('../pages/Sawndip.svelte'),

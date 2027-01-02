@@ -4,6 +4,7 @@ import { botOf } from './bot.js'
 import { accountActor, actorClaimed, actorOf, claimActor, expiredLegacyCookie, legacyActorOf, legacyCookieName } from './actors.js'
 import imported from '../app/public/charsets/dialect_rows.json' with { type: 'json' }
 import { catalogue } from '../app/lib/hun-catalogue.js'
+import { krHunCatalogue } from '../app/lib/kr-hun-catalogue.js'
 import dictionary from '../app/public/hun/readings.json' with { type: 'json' }
 import { isAppPath } from '../app/lib/paths.js'
 import sets from '../app/public/charsets/index.json' with { type: 'json' }
@@ -27,6 +28,7 @@ const setIds = new Set([...sets.map(set => set.id), 'rcc'])
 const originals = new Map(imported.map(row => [row.id, row.char || row.ids]))
 const varieties = new Set(imported.flatMap(row => row.sets))
 const references = new Map([...catalogue.map(row => [row.id, row.reference]),
+  ...krHunCatalogue.map(row => [row.id, row.reference]),
   ...dictionary.rows.map(row => ['moe-' + row.id, row.id])].map(([id, ref]) => [id, ref]))
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 const headers = { 'cache-control': 'no-store' }

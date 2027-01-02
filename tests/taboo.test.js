@@ -86,7 +86,7 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(taizong.join('').replace(/(.)\1+/gu, '$1')).toBe('世民')
     const song = sorted.filter(e => e.dynasty === 'song').map(e => e.ruler)
     expect(song.findIndex(r => r.startsWith('宋太祖'))).toBeLessThan(song.findIndex(r => r.startsWith('宋太宗')))
-    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍戍樹署豎')
+    expect(sorted.filter(e => e.ruler.startsWith('宋英宗') && e.kind !== 'substitution').map(e => e.char).join('')).toBe('曙戍署豎')
     expect(sorted.filter(e => e.dynasty === 'japan').map(e => e.char).join('')).toBe('遐智英兼惠統睦')
     // The order holds whatever order the entries come in.
     const rulers = list => [...new Set(list.map(e => `${e.dynasty} ${e.ruler.split('（')[0]}`))]
@@ -105,11 +105,9 @@ describe('taboo-character reference dataset and helpers', () => {
   test('derives related characters from the character each entry avoids', () => {
     const relatedOf = relatedChars(DATA.entries)
     const of = id => relatedOf(DATA.entries.find(e => e.id === id)).join('')
-    expect(of('song-shu')).toBe('戍署樹豎薯喻')
-    expect(of('song-gou')).toBe('購拘勾溝句姤遘覯媾')
-    expect(of('song-huan')).toBe(of('song-huan-omit'))
+    expect(of('song-shu')).toBe('戍署豎薯樹喻')
+    expect(of('song-gou')).toBe('拘勾溝句姤遘覯')
     expect(of('qing-xuan')).toContain('牽')
-    expect(of('song-shu-tree')).toBe('')
     expect(of('qing-jibi-di-sub')).toBe('夷虜胡戎蕃酋寇賊僞漢羌殊')
     expect(of('taiping-hun')).toBe('鬼魁魏魄愧媿塊槐')
     // Every character listed has its own entry in the same tradition.
@@ -171,16 +169,13 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('shows the 1169 Jusong Guangyun print for every form cited from it', () => {
     const rows = DATA.entries.filter(e => e.witnessImg?.startsWith('/taboo/guangyun-jusong-naj-'))
-    expect(rows.map(e => e.char).sort().join('')).toBe([...'垣桓洹匡筐眶框恇劻恒樹戍遘媾覯購'].sort().join(''))
+    expect(rows.map(e => e.char).sort().join('')).toBe([...'匡眶框恇劻恒'].sort().join(''))
     for (const e of rows) {
       expect(e.sourceId).toBe('guangyun-jusong-naj')
       expect(e.evidence).toBe('primary')
       expect(e.citation).toStartWith('《鉅宋廣韻》')
       expect(e.citation).toContain(e.ids)
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
-    }
-    for (const id of ['song-gou-buy', 'song-gou-meet', 'song-gou-marry', 'song-gou-see', 'song-shu-guard-dot']) {
-      expect(DATA.entries.find(e => e.id === id)?.change?.[0]?.at).toBe('inner')
     }
   })
 
@@ -222,7 +217,7 @@ describe('taboo-character reference dataset and helpers', () => {
 
   test('records the Dunhuang manuscript forms of Dou Huaiyong, chapter 4', () => {
     const dunhuang = DATA.entries.filter(e => e.sourceId === 'dou-2013' && e.citation.includes('字形舉隅'))
-    expect(dunhuang.length).toBe(69)
+    expect(dunhuang.length).toBe(68)
     for (const e of dunhuang) {
       const page = Number(e.citation.match(/p\. (\d+)，/)?.[1])
       expect(page).toBeGreaterThanOrEqual(222)
@@ -707,10 +702,8 @@ describe('taboo-character reference dataset and helpers', () => {
       expect(existsSync(join(import.meta.dir, '../app/public', e.witnessImg))).toBe(true)
       expect(e.citation).toContain('書影取自《論衡校釋》現代排印本')
     }
-    expect(DATA.entries.find(e => e.id === 'song-huan-omit')?.ids).toBe('⿰木⿱一日')
     expect(DATA.entries.find(e => e.id === 'song-huan-wan')?.ids).toBe('㇯完乚')
     expect(DATA.entries.find(e => e.id === 'song-jing-jing')?.ids).toBe('㇯竟乚')
-    expect(DATA.entries.find(e => e.id === 'song-kuang-kuang')?.ids).toBe('⿱𥫗⿸⿾𠃍王')
     expect(DATA.entries.find(e => e.id === 'song-rang')?.ids).toBe('⿰言㇯襄⿰丿乀')
     expect(DATA.entries.find(e => e.id === 'song-xuan-bow')?.ids).toBe('⿰弓𤣥')
     expect(DATA.entries.find(e => e.id === 'song-xuan-gun')?.ids).toBe('⿰魚𤣥')
@@ -1123,9 +1116,9 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(new Set(bare).size).toBe(bare.length)
   })
 
-  test('links all 213 Rare Character Compendium records with valid R+XXXX codes and makes them searchable', () => {
+  test('links all 202 Rare Character Compendium records with valid R+XXXX codes and makes them searchable', () => {
     const linked = DATA.entries.filter(e => e.rcc)
-    expect(linked).toHaveLength(213)
+    expect(linked).toHaveLength(202)
     for (const e of linked) {
       expect(e.rcc, e.id).toMatch(/^R\+[0-9A-F]{4,}$/)
     }
@@ -1209,41 +1202,28 @@ describe('taboo-character reference dataset and helpers', () => {
     expect(filterTabooEntries(DATA.entries, { dynasty: 'sage', filter: 'encoded' }).map(e => e.id)).not.toContain('sage-qiu-yuan-reading')
   })
 
-  test('reflects 珍字集覽 batch-2 review outcomes and syncs qing-ning-ding IDS', () => {
+  test('applies 珍字集覽 batch-2 review: deletes rejected entries, keeps qing-ning-ding IDS fix, leaves no rccReview labels', () => {
     const ning = DATA.entries.find(e => e.id === 'qing-ning-ding')
     expect(ning?.rcc).toBe('R+222D')
     expect(ning?.ids).toBe('⿱宀⿱丆皿')
 
-    const reviewed = DATA.entries.filter(e => e.rccReview)
-    expect(reviewed.filter(e => e.rccReview.status === 'rejected')).toHaveLength(11)
-    expect(reviewed.filter(e => e.rccReview.status === 'postponed')).toHaveLength(31)
-    expect(reviewed.filter(e => e.rccReview.status === 'drawing-issue')).toHaveLength(4)
-    for (const e of reviewed) {
-      expect(e.rcc, e.id).toMatch(/^R\+[0-9A-F]{4}$/)
-      expect(['rejected', 'postponed', 'drawing-issue']).toContain(e.rccReview.status)
-      expect(e.rccReview.reason?.length, e.id).toBeGreaterThan(0)
+    const rejectedIds = [
+      'song-kuang-kuang',
+      'song-shu-tree',
+      'song-huan-omit',
+      'song-gou-buy',
+      'tang-dan-zhou',
+      'song-huan-yuan-wall',
+      'song-huan-water',
+      'song-shu-guard-dot',
+      'song-gou-meet',
+      'song-gou-marry',
+      'song-gou-see',
+    ]
+    for (const id of rejectedIds) {
+      expect(DATA.entries.find(e => e.id === id), id).toBeUndefined()
     }
-
-    const rejected = DATA.entries.find(e => e.rcc === 'R+22AC')
-    expect(rejected?.rccReview?.status).toBe('rejected')
-    expect(filterTabooEntries(DATA.entries, { query: '我看不到缺失的竖笔' }).map(e => e.rcc)).toEqual([
-      'R+2203',
-      'R+22AA',
-      'R+22AB',
-      'R+22AC',
-    ])
-
-    const kept = applyTabooRevision(rejected, rejected.id, {
-      char: rejected.char,
-      tabooForm: rejected.tabooForm,
-      ids: rejected.ids,
-      dynasty: rejected.dynasty,
-      ruler: rejected.ruler,
-      rulerEn: rejected.rulerEn,
-      rule: rejected.kind,
-      citation: rejected.citation,
-    })
-    expect(kept.rccReview).toEqual(rejected.rccReview)
+    expect(DATA.entries.filter(e => 'rccReview' in e)).toHaveLength(0)
   })
 
   test('records Later Liang 彭城郡王 → 大彭郡王 as an inferred 城 avoidance under 朱誠', () => {

@@ -3501,12 +3501,7 @@
       "citation": "《新集藏經音義隨函錄》（高麗藏本，増上寺藏第1119冊）卷一，書影第43幅：「暎蔽，上於敬反」，「敬」缺「攵」末筆作「⿰苟㇯攵乀」；第64、80幅同。高田時雄（2010，《敦煌寫本研究年報》4，p. 7）以爲此本缺筆承自宋初底本。向熹《漢語避諱研究》（2016）p. 21 亦錄此形；《金石萃編》卷四十二（《中國避諱學史》p. 247引）載連及「竟」「境」「鏡」。",
       "witnessImg": "/taboo/kehong-jing.webp",
       "ids": "⿰苟㇯攵乀",
-      "rcc": "R+21EC",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+21EC"
     },
     {
       "id": "song-jing-jing",
@@ -3701,34 +3696,6 @@
       "omissionEn": "The regular form is ⿱𥫗匩, a variant of 筐; IRG N2958 proposes restoring it in the G-source glyph GKX-0889.11",
       "sourceId": "irg-n2958",
       "citation": "IRG N2958 pp. 3–4（GKX-0889.11，附明崇禎四年《說文長箋》卷二十三 p. 19 書影）：U+25B9F（𥮟）G 源字形為缺筆避諱形，正形「⿱𥫗匩」尚未編碼，請求歸正。"
-    },
-    {
-      "id": "song-kuang-kuang",
-      "char": "筐",
-      "tabooForm": "",
-      "ids": "⿱𥫗⿸⿾𠃍王",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋太祖趙匡胤（從「匡」字）",
-      "rulerEn": "Zhao Kuangyin (Emperor Taizu of Song, 匡 component)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "匚",
-          "lost": "一",
-          "at": "lower"
-        }
-      ],
-      "avoids": "匡",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「筐」字頭所從「匡」缺底橫作「⿱𥫗⿸⿾𠃍王」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「筐」，作「⿱𥫗⿸⿾𠃍王」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-kuang-basket.webp",
-      "rcc": "R+21F2",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效：字形与证据不匹配 The glyph did not match evidence",
-        "date": "2026-12-30"
-      }
     },
     {
       "id": "song-yin",
@@ -4037,34 +4004,6 @@
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉34下「署」：「宋英宗名曙，兼避署，改簽署為簽書」"
     },
     {
-      "id": "song-shu-tree",
-      "char": "樹",
-      "tabooForm": "",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋英宗趙曙",
-      "rulerEn": "Zhao Shu (Emperor Yingzong of Song)",
-      "kind": "stroke-omission",
-      "avoids": "曙",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲十遇，書影第11幅：常句切小韻「樹」字頭右旁「寸」缺點作「⿲木壴㇯寸丶」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因曙字連及署、樹、豎。」",
-      "ids": "⿲木壴㇯寸丶",
-      "change": [
-        {
-          "part": "寸",
-          "lost": "丶",
-          "at": "last"
-        }
-      ],
-      "witnessImg": "/taboo/guangyun-jusong-naj-shu-tree.webp",
-      "rcc": "R+21FF",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效：字形与证据不匹配 The glyph did not match evidence",
-        "date": "2026-12-30"
-      }
-    },
-    {
       "id": "song-shu-upright",
       "char": "豎",
       "tabooForm": "",
@@ -4159,33 +4098,6 @@
       "citation": "《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「紹興二年禮官言今定淵聖御名，若姓氏之類，去木為亘。」"
     },
     {
-      "id": "song-huan-omit",
-      "char": "桓",
-      "tabooForm": "",
-      "ids": "⿰木⿱一日",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋欽宗趙桓",
-      "rulerEn": "Zhao Huan (Emperor Qinzong of Song)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "亘",
-          "lost": "一",
-          "at": "last"
-        }
-      ],
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「桓」字頭右旁「亘」缺末橫作「⿰木⿱一日」。IRG N3010R #17/#18（2026）引黃暉《論衡校釋》p. 1298（附編五〈論衡版本卷帙考〉錄〈悼厂過錄楊校宋本題記〉）：宋槧本缺筆諸字中有「桓」，作「⿰木⿱一日」。卞仁海《漢字與避諱》（2015）p. 38亦錄此形。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-huan.webp",
-      "rcc": "R+21FE",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效：字形与证据不匹配 The glyph did not match evidence",
-        "date": "2026-12-30"
-      }
-    },
-    {
       "id": "song-huan-wan",
       "char": "完",
       "tabooForm": "",
@@ -4268,34 +4180,6 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉41下「構」：「宋高宗名構，諱曰結，又缺筆作〔⿰木㇯冓土〕〔⿰木㇯冓丨〕」；譜列兩形，書影為前一形。",
       "rcc": "R+2202"
-    },
-    {
-      "id": "song-gou-buy",
-      "char": "購",
-      "tabooForm": "",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋高宗趙構",
-      "rulerEn": "Zhao Gou (Emperor Gaozong of Song)",
-      "kind": "stroke-omission",
-      "avoids": "構",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「購」字頭右旁「冓」缺中豎作「⿰貝㇯冓丨」。《金石萃編》卷四十二（《中國避諱學史》p. 247引）：「因構字連及勾、購、拘。」",
-      "ids": "⿰貝㇯冓丨",
-      "change": [
-        {
-          "part": "冓",
-          "lost": "丨",
-          "at": "inner"
-        }
-      ],
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-buy.webp",
-      "rcc": "R+2203",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "我看不到缺失的竖笔在证据上的体现",
-        "date": "2026-12-30"
-      }
     },
     {
       "id": "song-gou-seize",
@@ -10087,12 +9971,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（婣作⿰女㇯𣶒丨）。",
-      "rcc": "R+2248",
-      "rccReview": {
-        "status": "drawing-issue",
-        "reason": "⿰女㇯𣶒丨 誤去他豎，待組字器修正",
-        "date": "2026-12-30"
-      }
+      "rcc": "R+2248"
     },
     {
       "id": "tang-shi-yi",
@@ -10228,12 +10107,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（适作⿺辶㇯舌一）。",
-      "rcc": "R+224E",
-      "rccReview": {
-        "status": "drawing-issue",
-        "reason": "⿺辶㇯舌一 誤去他橫，待組字器修正",
-        "date": "2026-12-30"
-      }
+      "rcc": "R+224E"
     },
     {
       "id": "tang-song",
@@ -10255,12 +10129,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 136表3-1，《開成石經》唐代避諱缺筆字例（誦作⿰訁㇯甬丨）。",
-      "rcc": "R+224F",
-      "rccReview": {
-        "status": "drawing-issue",
-        "reason": "⿰訁㇯甬丨 誤去中間豎而非末豎，待組字器修正",
-        "date": "2026-12-30"
-      }
+      "rcc": "R+224F"
     },
     {
       "id": "tang-heng-tu",
@@ -10601,12 +10470,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉13上「牽」：「清聖祖名玄燁，諱玄，牽字書作〔⿱⿳𠫓冖厶牛〕」。",
       "witnessImg": "/taboo/zhang-1928-qing-xuan-lead.webp",
-      "rcc": "R+225B",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+225B"
     },
     {
       "id": "qing-xuan-moe-7386",
@@ -10759,12 +10623,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉5上「夫」：「……或稱光祿大、御史大，或缺筆作〔㇯夫乀〕」",
       "witnessImg": "/taboo/zhang-1928-five-dynasties-fu.webp",
-      "rcc": "R+2261",
-      "rccReview": {
-        "status": "drawing-issue",
-        "reason": "㇯夫乀 誤去撇而非捺，待組字器修正",
-        "date": "2026-12-30"
-      }
+      "rcc": "R+2261"
     },
     {
       "id": "five-dynasties-sub-mao-wu",
@@ -16229,12 +16088,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉44下「佶」：「宋徽宗名佶，缺筆作〔⿰亻⿱士冂〕，高宗御書石經作仕」",
       "witnessImg": "/taboo/zhang-1928-song-ji.webp",
-      "rcc": "R+226F",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "IDS有误：IDS Wrong",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+226F"
     },
     {
       "id": "song-ji-shi",
@@ -17849,12 +17703,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷上葉30下「暨」：「唐睿宗名旦，書暨作〔⿱既𬺣〕」",
       "witnessImg": "/taboo/zhang-1928-tang-dan-ji.webp",
-      "rcc": "R+2277",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2277"
     },
     {
       "id": "tang-dan-dan-ren",
@@ -17877,12 +17726,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰亻𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
       "witnessImg": "/taboo/zhang-1928-tang-dan-dan-ren.webp",
-      "rcc": "R+2278",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2278"
     },
     {
       "id": "tang-dan-tan",
@@ -17905,12 +17749,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉30下「〔⿰土𬺣〕」：「唐睿宗名旦，但字、坦字、亶字書作〔⿰亻𬺣〕、〔⿰土𬺣〕、〔⿱㐭𬺣〕」",
       "witnessImg": "/taboo/zhang-1928-tang-dan-tan.webp",
-      "rcc": "R+2279",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "IDS有误：The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2279"
     },
     {
       "id": "tang-dan-da",
@@ -17933,12 +17772,7 @@
       "sourceId": "zhang-1928",
       "citation": "張惟驤《歷代諱字譜》（自序1928）卷下葉48上「〔⿰忄𬺣〕」：「唐睿宗名旦，怛字書作〔⿰忄𬺣〕」",
       "witnessImg": "/taboo/zhang-1928-tang-dan-da.webp",
-      "rcc": "R+227A",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "The glyph seems did not match the glyph?",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+227A"
     },
     {
       "id": "tang-dan-dan-lin",
@@ -21745,12 +21579,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引S.617《俗務要名林》（蝶作〔⿰虫𣏋〕）。",
-      "rcc": "R+227C",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+227C"
     },
     {
       "id": "tang-shi-die-earth",
@@ -21877,12 +21706,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 231，第四章第三節「敦煌文獻避諱字形舉隅」引P.2578《開蒙要訓》（䭎作〔⿰飠𣏋〕）。",
-      "rcc": "R+227D",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+227D"
     },
     {
       "id": "tang-shi-die-wood",
@@ -21925,12 +21749,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 232，第四章第三節「敦煌文獻避諱字形舉隅」引S.1774《天福七年某寺法律智定等交割常住什物點檢歷狀》（𣜿作〔⿰木𦯧〕）。",
-      "rcc": "R+227E",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+227E"
     },
     {
       "id": "tang-shi-zha-fire",
@@ -22036,12 +21855,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 233，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（屟作〔⿸尸𣏋〕）。",
-      "rcc": "R+227F",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+227F"
     },
     {
       "id": "tang-shi-shi-shell",
@@ -22063,12 +21877,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（貰作〔⿱𠫓貝〕）。",
-      "rcc": "R+2280",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2280"
     },
     {
       "id": "tang-shi-yi-wood",
@@ -22177,12 +21986,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 226，第四章第三節「敦煌文獻避諱字形舉隅」引S.2999《太上道本通微妙經》卷十（棄作〔⿱𠫓⿱龷木〕）。",
-      "rcc": "R+2281",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2281"
     },
     {
       "id": "tang-shi-ye-omit",
@@ -22250,12 +22054,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 229，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（揲作〔⿰扌⿱龷木〕）。",
-      "rcc": "R+2283",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2283"
     },
     {
       "id": "tang-shi-xie-water-omit",
@@ -22370,12 +22169,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（遘作〔⿺辶⿱龷冉〕）。",
-      "rcc": "R+2286",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2286"
     },
     {
       "id": "tang-shi-gou-walk",
@@ -22399,12 +22193,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 234，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（遘作〔⿺辶⿱𠫓冉〕）。",
-      "rcc": "R+2287",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2287"
     },
     {
       "id": "tang-shi-gou-water-omit",
@@ -22429,12 +22218,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（溝作〔⿰氵⿱龷冉〕）。",
-      "rcc": "R+2288",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2288"
     },
     {
       "id": "tang-shi-gou-water",
@@ -22458,12 +22242,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 235，第四章第三節「敦煌文獻避諱字形舉隅」引P.2528《文選》卷二（溝作〔⿰氵⿱𠫓冉〕）。",
-      "rcc": "R+2289",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2289"
     },
     {
       "id": "tang-shi-gou-speech-omit",
@@ -22512,12 +22291,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2173《御注金剛般若波羅蜜經宣演》卷上（講作〔⿰訁⿱𠫓冉〕）。",
-      "rcc": "R+228B",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+228B"
     },
     {
       "id": "tang-shi-gou-woman-omit",
@@ -22542,12 +22316,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引P.2617《周易經典釋文》（媾作〔⿰女⿱龷冉〕）。",
-      "rcc": "R+228C",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+228C"
     },
     {
       "id": "tang-shi-gou-woman",
@@ -22571,12 +22340,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 236，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（媾作〔⿰女⿱𠫓冉〕）。",
-      "rcc": "R+228D",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+228D"
     },
     {
       "id": "tang-shi-gou-wood-omit",
@@ -22601,12 +22365,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.5431《開蒙要訓》（構作〔⿰木⿱龷冉〕）。",
-      "rcc": "R+228E",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+228E"
     },
     {
       "id": "tang-shi-gou-wood",
@@ -22654,12 +22413,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.5731《時要字樣》卷下（購作〔⿰貝⿱龷冉〕）。",
-      "rcc": "R+228F",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+228F"
     },
     {
       "id": "tang-shi-gou-wei",
@@ -22706,12 +22460,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（鞲作〔⿰革⿱𠫓冉〕）。",
-      "rcc": "R+2290",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2290"
     },
     {
       "id": "tang-shi-gou-see",
@@ -22735,12 +22484,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 237，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（覯作〔⿰⿱𠫓冉見〕）。",
-      "rcc": "R+2291",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2291"
     },
     {
       "id": "tang-shi-gou-strength",
@@ -22764,12 +22508,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 238，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《正名要錄》（𠢉作〔⿰⿱𠫓冉力〕）。",
-      "rcc": "R+2292",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2292"
     },
     {
       "id": "tang-shi-gou-cloth",
@@ -23037,12 +22776,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 243，第四章第三節「敦煌文獻避諱字形舉隅」引S.388《時要字樣》（氓作⿰亡⿻氏丶）。",
-      "rcc": "R+2299",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+2299"
     },
     {
       "id": "tang-bing",
@@ -23173,12 +22907,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（壇作〔⿰土⿱㐭𬺣〕）。",
-      "rcc": "R+229E",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+229E"
     },
     {
       "id": "tang-dan-zhan-bird",
@@ -23201,40 +22930,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（鸇作〔⿰⿱㐭𬺣鳥〕）。",
-      "rcc": "R+229F",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
-    },
-    {
-      "id": "tang-dan-zhou",
-      "char": "晝",
-      "tabooForm": "",
-      "ids": "⿱聿𬺣",
-      "witnessImg": "/taboo/dou-2013-tang-dan-zhou.webp",
-      "dynasty": "tang",
-      "ruler": "唐睿宗李旦（從「旦」字）",
-      "rulerEn": "Li Dan (Emperor Ruizong of Tang, 旦 component)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "日",
-          "lost": "一",
-          "at": "middle"
-        }
-      ],
-      "avoids": "旦",
-      "evidence": "secondary",
-      "sourceId": "dou-2013",
-      "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3371《太玄真一本際經》護國品（晝作〔⿱聿𬺣〕）。",
-      "rcc": "R+22A0",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效：書影字跡過於潦草難以定形，依審核者 Roysama 要求退回（unencoded-db#708）",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+229F"
     },
     {
       "id": "tang-dan-tan-cloth",
@@ -23274,12 +22970,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 247，第四章第三節「敦煌文獻避諱字形舉隅」引P.3718《唐河西釋門范和尚寫真讚并序》（影作〔⿰⿱口亰彡〕）。",
-      "rcc": "R+22A1",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+22A1"
     },
     {
       "id": "tang-dan-hao",
@@ -23304,12 +22995,7 @@
       "evidence": "secondary",
       "sourceId": "dou-2013",
       "citation": "竇懷永《敦煌文獻避諱研究》（2013）p. 248，第四章第三節「敦煌文獻避諱字形舉隅」引P.3636《類書》（顥作〔⿰⿱口亰頁〕）。",
-      "rcc": "R+22A2",
-      "rccReview": {
-        "status": "postponed",
-        "reason": "Unclear glyph",
-        "date": "2027-01-02"
-      }
+      "rcc": "R+22A2"
     },
     {
       "id": "tang-ji-ji",
@@ -26579,62 +26265,6 @@
       "citation": "王彥坤《歷代避諱字彙典》（2009）p. 81：《史諱舉例》卷二引胡欽華《天南紀事》：「吳三桂帝滇，諱『襄』爲『廂』，諱『三』爲『參』，諱『桂』爲『貴』。遂改桂林爲建林府，桂陽爲南平州，桂東爲義昌縣。」"
     },
     {
-      "id": "song-huan-yuan-wall",
-      "char": "垣",
-      "tabooForm": "",
-      "ids": "⿰土㇯亘一",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋欽宗趙桓（嫌名）",
-      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "亘",
-          "lost": "一",
-          "at": "last"
-        }
-      ],
-      "avoids": "桓",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十二元，書影第39幅：雨元切小韻「垣」字頭右旁「亘」缺末橫作「⿰土㇯亘一」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-yuan-wall.webp",
-      "rcc": "R+22A3",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效：字形与证据不匹配 The glyph did not match evidence",
-        "date": "2026-12-30"
-      }
-    },
-    {
-      "id": "song-huan-water",
-      "char": "洹",
-      "tabooForm": "",
-      "ids": "⿰氵㇯亘一",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋欽宗趙桓（嫌名）",
-      "rulerEn": "Zhao Huan (Emperor Qinzong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "亘",
-          "lost": "一",
-          "at": "last"
-        }
-      ],
-      "avoids": "桓",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷一上平聲二十六桓，書影第43幅：胡官切小韻「洹」字頭右旁「亘」缺末橫作「⿰氵㇯亘一」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-huan-water.webp",
-      "rcc": "R+22A4",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效",
-        "date": "2026-12-30"
-      }
-    },
-    {
       "id": "song-kuang-eye",
       "char": "眶",
       "tabooForm": "",
@@ -26725,117 +26355,6 @@
       "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷二下平聲十陽，書影第19幅：去王切小韻「劻」字頭所從「匡」缺底橫作「⿰⿸⿾𠃍王力」。",
       "witnessImg": "/taboo/guangyun-jusong-naj-kuang-help.webp",
       "rcc": "R+22A8"
-    },
-    {
-      "id": "song-shu-guard-dot",
-      "char": "戍",
-      "tabooForm": "",
-      "ids": "㇯戍丶",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋英宗趙曙（嫌名）",
-      "rulerEn": "Zhao Shu (Emperor Yingzong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "lost": "丶",
-          "at": "inner"
-        }
-      ],
-      "avoids": "曙",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲十遇，書影第11幅：傷遇切小韻「戍」字頭缺中點作「㇯戍丶」（如「戊」狀）。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-shu-guard.webp",
-      "rcc": "R+22A9",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "证据无效",
-        "date": "2026-12-30"
-      }
-    },
-    {
-      "id": "song-gou-meet",
-      "char": "遘",
-      "tabooForm": "",
-      "ids": "⿺辶㇯冓丨",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋高宗趙構（嫌名）",
-      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "冓",
-          "lost": "丨",
-          "at": "inner"
-        }
-      ],
-      "avoids": "構",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「遘」字頭所從「冓」缺中豎作「⿺辶㇯冓丨」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-meet.webp",
-      "rcc": "R+22AA",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "我看不到缺失的竖笔在证据上的体现",
-        "date": "2026-12-30"
-      }
-    },
-    {
-      "id": "song-gou-marry",
-      "char": "媾",
-      "tabooForm": "",
-      "ids": "⿰女㇯冓丨",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋高宗趙構（嫌名）",
-      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "冓",
-          "lost": "丨",
-          "at": "inner"
-        }
-      ],
-      "avoids": "構",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「媾」字頭所從「冓」缺中豎作「⿰女㇯冓丨」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-marry.webp",
-      "rcc": "R+22AB",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "我看不到缺失的竖笔在证据上的体现",
-        "date": "2026-12-30"
-      }
-    },
-    {
-      "id": "song-gou-see",
-      "char": "覯",
-      "tabooForm": "",
-      "ids": "⿰㇯冓丨見",
-      "evidence": "primary",
-      "dynasty": "song",
-      "ruler": "宋高宗趙構（嫌名）",
-      "rulerEn": "Zhao Gou (Emperor Gaozong of Song, near-homophone)",
-      "kind": "stroke-omission",
-      "change": [
-        {
-          "part": "冓",
-          "lost": "丨",
-          "at": "inner"
-        }
-      ],
-      "avoids": "構",
-      "sourceId": "guangyun-jusong-naj",
-      "citation": "《鉅宋廣韻》（宋乾道五年〔1169〕刻本，日本國立公文書館藏）卷四去聲五十候，書影第40幅：古候切小韻「覯」字頭所從「冓」缺中豎作「⿰㇯冓丨見」。",
-      "witnessImg": "/taboo/guangyun-jusong-naj-gou-see.webp",
-      "rcc": "R+22AC",
-      "rccReview": {
-        "status": "rejected",
-        "reason": "我看不到缺失的竖笔在证据上的体现",
-        "date": "2026-12-30"
-      }
     },
     {
       "id": "yuan-taizu-zhen",
