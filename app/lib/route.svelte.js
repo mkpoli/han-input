@@ -2,7 +2,7 @@
 // hyphen-joined when a set member is a jamo sequence),
 // the page's query in `?q=`, Find's character set in `?set=` with one of its levels in `?level=`, and the page of a browsed set in `?p=`.
 
-import { NAV, NAV_SECTIONS, navGroupOf } from './paths.js'
+import { NAV, NAV_SECTIONS, SUBPAGES, navGroupOf } from './paths.js'
 import { localeOf } from './seo.js'
 import { pushScroll, replaceScroll, leaveScroll, restoreScroll, cancelScroll, canGoBack, canGoBackDetail } from './scroll.js'
 export { NAV, NAV_SECTIONS, navGroupOf }
@@ -23,7 +23,7 @@ function read() {
   const char = points.every(cp => cp <= 0x10FFFF && (cp < 0xD800 || cp > 0xDFFF))
     ? points.map(cp => String.fromCodePoint(cp)).join('') : ''
   const level = Number.parseInt(params.get('level') ?? '', 10)
-  const inner = pagePath.match(/^([mv])\/([\w-]+)$/)
+  const inner = pagePath.match(Object.hasOwn(SUBPAGES, pagePath) ? /^([\w-]+)\/([\w-]+)$/ : /^([mv])\/([\w-]+)$/)
   const known = NAV.some(entry => entry.path === pagePath)
   const page = inner ? inner[1] : known ? pagePath : pagePath ? 'notfound' : ''
   const tables = page === 'traditions' ? params.getAll('table') : []

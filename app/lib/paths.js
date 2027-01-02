@@ -110,11 +110,14 @@ export function navGroupOf(page) {
   return GROUP_BY_PATH.get(page) ?? null
 }
 
+/** Pages below a rail page, by their address, with the name of each one’s file and head. @type {Readonly<Record<string, string>>} */
+export const SUBPAGES = { 'variation/collections': 'variation-collections' }
+
 /** @type {Set<string>} */
 const PAGES = new Set(NAV.map(entry => entry.path).filter(Boolean))
 
 /**
- * The page a path names: a rail page, the page a detail route belongs to, or `notfound`.
+ * The page a path names: a rail page, a page below one, the page a detail route belongs to, or `notfound`.
  * @param {string} path a pathname
  * @returns {string}
  */
@@ -122,6 +125,7 @@ export function pageOf(path) {
   const clean = path.replace(/^\/+|\/+$/g, '')
   if (!clean) return ''
   if (PAGES.has(clean)) return clean
+  if (Object.hasOwn(SUBPAGES, clean)) return SUBPAGES[clean]
   const detail = /^([mv])\/[\w-]+$/.exec(clean)
   return detail ? detail[1] : 'notfound'
 }

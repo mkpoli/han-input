@@ -27,6 +27,7 @@ export const PAGE_FILES = {
   peoples: () => import('../pages/Peoples.svelte'),
   radicals: () => import('../pages/Radicals.svelte'),
   variation: () => import('../pages/Variation.svelte'),
+  'variation-collections': () => import('../pages/VariationCollections.svelte'),
   dialects: () => import('../pages/Dialects.svelte'),
   atlas: () => import('../pages/Atlas.svelte'),
   hun: () => import('../pages/Hun.svelte'),

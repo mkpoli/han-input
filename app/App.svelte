@@ -2,6 +2,7 @@
   // The frame: a dark rail of pages down the side, the finder in the middle, the card of the open
   // character on the right (a sheet on a phone), and the text being written docked along the bottom.
   import { onMount, tick, untrack } from 'svelte'
+  import { pageOf } from './lib/paths.js'
   import { NAV_SECTIONS, navGroupOf, backDetailOr, go, route } from './lib/route.svelte.js'
   import { installScroll } from './lib/scroll.js'
   import { pageRoom, cardRoom, inDialectSet } from './lib/wiki.svelte.js'
@@ -133,14 +134,13 @@
   }
 
   const showBouyeiForms = $derived(route.page === 'series' && isBouyeiFormsQuery(route.q))
-  const pageName = $derived(showBouyeiForms ? 'bouyei-forms' : route.page)
+  const pageName = $derived(showBouyeiForms ? 'bouyei-forms' : pageOf(`/${route.page}${route.method && `/${route.method}`}`))
   const Page = $derived(pageComponent(pageName))
   $effect(() => { const name = pageName; untrack(() => void loadPage(name)) })
   $effect(() => {
-    void route.method
     const { title, description } = showBouyeiForms
       ? {title:'series.forms',description:'series.formsNote'}
-      : pageMetadata(route.page)
+      : pageMetadata(pageName)
     const name = t('app.name')
     applySeo(route.page, location.pathname, {
       title: route.page === '' ? `${name} — ${t(title)}` : `${t(title)} — ${name}`,
