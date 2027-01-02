@@ -90,7 +90,7 @@ describe('unit signs', () => {
 
   test('the three Japanese lists are one section without conflicting signs', () => {
     const japan = sectionsOf(data).filter(({ land }) => land === 'jp')
-    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama'], ['iwaya']])
+    expect(japan.map(({ proposers }) => proposers.map(({ id }) => id))).toEqual([['observatory', 'takebayashi', 'kageyama'], ['iwaya'], ['rare-068e']])
     const [{ rows }] = japan[0].cards
     expect(rows.every(({ cells }) => cells.every(({ forms }) => forms.length === 1))).toBe(true)
     expect(rows.map(({ cells }) => cells.map(({ unit }) => unit))).toEqual([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm', 'µm'], ['kl', 'hl', 'dal', 'l', 'dl', 'cl', 'ml'], ['t', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['ha', 'a', 'ca']])
@@ -103,7 +103,7 @@ describe('unit signs', () => {
   test('the kana view joins the books that agree on a sign, in the order of size', () => {
     const { books, rows } = kanaRows(data, 'length')
     const named = (/** @type {string} */ unit) => rows.filter(({ cell }) => cell.unit === unit).map(row => [row.cell.readings?.[0], ...row.books.map(({ id }) => id)])
-    expect(books.map(({ id }) => id)).toEqual(['takebayashi', 'kageyama'])
+    expect(books.map(({ id }) => id)).toEqual(['takebayashi', 'kageyama', 'rare-068e'])
     expect(rows[0].cell.unit).toBe('km')
     expect(named('km')).toEqual([['キロメートル', 'takebayashi', 'kageyama']])
     expect(named('hm')).toEqual([['ヘクメートル', 'takebayashi']])
@@ -209,7 +209,7 @@ describe('unit signs', () => {
   })
   test('the side-by-side view includes multiples and fractions across powers of ten', () => {
     const rows = comparedRows(data, 'fraction')
-    expect(rows.map(({ id }) => id)).toEqual(['cn-1909', 'cn-5th', 'cn-1934-fraction', 'cn-1935-zheng', 'cn-1937-lu', 'cn-1950'])
+    expect(rows.map(({ id }) => id)).toEqual(['cn-1934-yun', 'cn-1909', 'cn-5th', 'cn-1934-fraction', 'cn-1935-zheng', 'cn-1937-lu', 'cn-1950'])
     const at = (/** @type {string} */ id, /** @type {string} */ unit) => {
       const col = COMPARED.fraction.indexOf(/** @type {any} */ (unit))
       const cell = rows.find(row => row.id === id)?.columns[col]
@@ -265,6 +265,12 @@ describe('unit signs', () => {
       unitStep('stone', 'ounce', 'mass')?.label,
       unitStep('pennyweight', 'scruple', 'mass'),
     ]).toEqual(['avdp ×16', 'UK ×112 · US ×100', '×20', 'UK ×8', 'avdp ×224', undefined])
+  })
+  test('includes decaare ⿰亞十 (#756), Zhang Jixiang 1933 four signs, and Yun Zhen 1934 兆-series (#766)', () => {
+    const signs = new Set(cellsOf(data).map(signOf))
+    for (const expected of ['⿰亞十', '⿺巴毛', '⿺巴千', '⿰口毛', '⿱分兆', '⿱兆千', '⿱兆兆']) {
+      expect(signs.has(expected), expected).toBe(true)
+    }
   })
   test('no sign is empty', () => { for (const cell of cellsOf(data)) expect(signOf(cell)).toBeTruthy() })
 })
