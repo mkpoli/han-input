@@ -184,10 +184,10 @@
       "featured": true,
       "type": "both",
       "subtype": "上聲（年歲）vs 清去（乘・則）vs 濁去（所載之物）",
-      "summaryZh": "兼具四聲別義與清濁別義的三讀格局：上聲作亥切表年歲，清去作代切表乘載及助詞「則」，濁去昨代切專指車船所載之物。粵語（zoi2/zoi3/zoi6）與漢越音（tải/tái/tại）至今仍完整三分。",
-      "summaryEn": "Three-way alternation combining tone and voicing: rising 作亥切 'year', voiceless departing 作代切 'carry, load; then', and voiced departing 昨代切 'cargo, load carried'. Cantonese (zoi2/zoi3/zoi6) and Sino-Vietnamese (tải/tái/tại) preserve all three.",
-      "imageNoteZh": "圖表三讀音義（tsʌ́j 年、tsʌ̀j 乘／則、dzʌ̀j 所載之物）與《廣韻》《集韻》《羣經音辨》及段玉裁注相合。《詩・小雅・正月》「載輸爾載」一句並見清去（則）與濁去（所載之物）。",
-      "imageNoteEn": "All three readings and glosses in the chart match Guangyun, Jiyun, Qunjing Yinbian, and Duan Yucai; Shijing '載輸爾載' juxtaposes voiceless departing (then) and voiced departing (cargo) in one clause.",
+      "summaryZh": "兼具四聲別義與清濁別義的三讀格局：上聲作亥切表年歲，清去作代切表乘載及助詞「則」，濁去昨代切《廣韻》訓「運也」、《集韻》訓「舟車運物也」，《羣經音辨》卷六與段玉裁《說文注》明確訓為「所致物／所載之物」。粵語傳統字書存三讀（zoi2/zoi3/zoi6，濁去俗作「儎」），漢越音字書亦錄tải/tái/tại三音（現代越南語常用詞如vận tải、quá tải、đăng tải已通讀tải）。",
+      "summaryEn": "Three-way alternation combining tone and voicing: rising 作亥切 'year', voiceless departing 作代切 'carry, load; then', and voiced departing 昨代切 (Guangyun '運也', Jiyun '舟車運物也', explicitly glossed 'cargo / load carried' in Qunjing Yinbian juan 6 and Duan Yucai). Traditional Cantonese dictionaries record zoi2/zoi3/zoi6 (zoi6 often written 儎) and literary Sino-Vietnamese lists tải/tái/tại, though modern everyday Vietnamese uses tải (vận tải, quá tải, đăng tải).",
+      "imageNoteZh": "圖表三讀音義（tsʌ́j年、tsʌ̀j乘／則、dzʌ̀j所載之物）成立。需細分文獻來源：昨代切《廣韻》訓「運也」、《集韻》訓「舟車運物也」，明訓「所致物／所載之物」者為《羣經音辨》卷六（「謂所致物曰載，昨代切，《書》『臭厥載』」）與段玉裁《說文注》（引《詩・正月》「載輸爾載」，《經典釋文》音才再反）。",
+      "imageNoteEn": "All three readings and glosses in the chart hold, with source attribution refined: Guangyun glosses 昨代切 as '運也' and Jiyun as '舟車運物也', while Qunjing Yinbian (juan 6) and Duan Yucai's Shuowen commentary explicitly define it as 'load carried / cargo' (citing Shijing 載輸爾載, Shiwen 才再反).",
       "readings": [
         {
           "label": "名詞・上聲",
