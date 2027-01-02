@@ -2054,5 +2054,9 @@
   "podu.lang.vietnamese": "한월음",
   "podu.evidence.dicts": "운서·자서 훈석",
   "podu.evidence.corpus": "고전 용례",
-  "podu.sourcesTitle": "출처 및 참고문헌"
+  "podu.sourcesTitle": "출처 및 참고문헌",
+  "podu.oc.ocm": "최소",
+  "podu.mcSchemeLabel": "중고음 표기 방식",
+  "podu.mcScheme.tupa": "절운병음 (TUPA)",
+  "podu.mcScheme.baxter": "Baxter"
 }

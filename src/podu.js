@@ -16,7 +16,7 @@ import poduData from '../data/podu.json' with { type: 'json' }
  * @typedef {{
  *   label: string,
  *   graph?: string,
- *   oc: { bs: string, zz: string },
+ *   oc: { ocm: string, bs: string, zz: string },
  *   mc: { fanqie: string, status: string, tupa: string, baxter: string },
  *   gloss: string,
  *   dicts: { work: string, quote: string }[],
@@ -91,6 +91,7 @@ export function filterPodu(entries, options = {}) {
         r.mc.status.toLowerCase().includes(q) ||
         r.mc.tupa.toLowerCase().includes(q) ||
         r.mc.baxter.toLowerCase().includes(q) ||
+        r.oc.ocm.toLowerCase().includes(q) ||
         r.oc.bs.toLowerCase().includes(q) ||
         r.oc.zz.toLowerCase().includes(q)
       ) {

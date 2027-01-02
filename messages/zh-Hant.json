@@ -2054,5 +2054,9 @@
   "podu.lang.vietnamese": "越南",
   "podu.evidence.dicts": "韻書・字書訓釋",
   "podu.evidence.corpus": "古籍語料實證",
-  "podu.sourcesTitle": "文獻來源與參考書目"
+  "podu.sourcesTitle": "文獻來源與參考書目",
+  "podu.oc.ocm": "最小",
+  "podu.mcSchemeLabel": "中古音拼寫方案",
+  "podu.mcScheme.tupa": "切韻拼音 (TUPA)",
+  "podu.mcScheme.baxter": "白一平 (Baxter)"
 }

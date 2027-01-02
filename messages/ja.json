@@ -2054,5 +2054,9 @@
   "podu.lang.vietnamese": "漢越音",
   "podu.evidence.dicts": "韻書・字書の訓釈",
   "podu.evidence.corpus": "古典用例",
-  "podu.sourcesTitle": "出典・参考文献"
+  "podu.sourcesTitle": "出典・参考文献",
+  "podu.oc.ocm": "最小",
+  "podu.mcSchemeLabel": "中古音表記方式",
+  "podu.mcScheme.tupa": "切韻拼音 (TUPA)",
+  "podu.mcScheme.baxter": "Baxter"
 }

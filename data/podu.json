@@ -50,6 +50,13 @@
       "note": "上古漢語六元音系統擬音"
     },
     {
+      "id": "schuessler",
+      "title": "Minimal Old Chinese and Later Han Chinese: A Companion to Grammata Serica Recensa",
+      "author": "Axel Schuessler",
+      "year": "2009",
+      "note": "最小上古音（OCM）擬音（經 OCMtab.tsv 核對）"
+    },
+    {
       "id": "downer",
       "title": "Derivation by Tone-Change in Classical Chinese",
       "author": "G. B. Downer",
@@ -89,7 +96,11 @@
     {
       "id": "shu",
       "head": "屬",
-      "chars": ["屬", "付", "附"],
+      "chars": [
+        "屬",
+        "付",
+        "附"
+      ],
       "featured": true,
       "type": "voicing",
       "subtype": "他動 vs 自動・名詞",
@@ -100,43 +111,117 @@
       "readings": [
         {
           "label": "他動・清入",
-          "oc": { "bs": "*tok", "zz": "*tjoɡ" },
-          "mc": { "fanqie": "之欲切", "status": "章三鍾入", "tupa": "tjuok", "baxter": "tsyowk" },
+          "oc": {
+            "ocm": "*tok",
+            "bs": "*tok",
+            "zz": "*tjoɡ"
+          },
+          "mc": {
+            "fanqie": "之欲切",
+            "status": "章三鍾入",
+            "tupa": "tjuok",
+            "baxter": "tsyowk"
+          },
           "gloss": "連綴、交付、託付（付屬／付囑、屬文、屬意）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "之欲切：付也，足也，會也，官眾也，儕等也，經典作屬，又音蜀。" },
-            { "work": "《說文》", "quote": "屬，連也。从尾，蜀聲。之欲切。" },
-            { "work": "《羣經音辨》", "quote": "屬，連也、付也，之欲切；附也、類也，市玉切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "之欲切：付也，足也，會也，官眾也，儕等也，經典作屬，又音蜀。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "屬，連也。从尾，蜀聲。之欲切。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "屬，連也、付也，之欲切；附也、類也，市玉切。"
+            }
           ],
           "corpus": [
-            { "source": "《左傳・隱公三年》", "text": "公疾，召大司馬孔父而屬殤公焉。", "note": "陸德明《釋文》：「屬，音燭。」託付義，他動。" },
-            { "source": "《史記・屈原賈生列傳》", "text": "屈平屬草藁未定。", "note": "連綴成文，讀之欲切（zhǔ）。" }
+            {
+              "source": "《左傳・隱公三年》",
+              "text": "公疾，召大司馬孔父而屬殤公焉。",
+              "note": "陸德明《釋文》：「屬，音燭。」託付義，他動。"
+            },
+            {
+              "source": "《史記・屈原賈生列傳》",
+              "text": "屈平屬草藁未定。",
+              "note": "連綴成文，讀之欲切（zhǔ）。"
+            }
           ],
-          "dialects": { "mandarin": "zhǔ", "cantonese": "zuk1", "wu": "tsoʔ7", "minnan": "tsiok7", "hakka": "tsuk7" },
-          "sinoxenic": { "goon": "しょく shoku", "kanon": "しょく shoku", "korean": "촉 chok", "vietnamese": "chúc" }
+          "dialects": {
+            "mandarin": "zhǔ",
+            "cantonese": "zuk1",
+            "wu": "tsoʔ7",
+            "minnan": "tsiok7",
+            "hakka": "tsuk7"
+          },
+          "sinoxenic": {
+            "goon": "しょく shoku",
+            "kanon": "しょく shoku",
+            "korean": "촉 chok",
+            "vietnamese": "chúc"
+          }
         },
         {
           "label": "自動・名詞・濁入",
-          "oc": { "bs": "*N-tok", "zz": "*djoɡ" },
-          "mc": { "fanqie": "市玉切", "status": "常三鍾入", "tupa": "djuok", "baxter": "dzyowk" },
+          "oc": {
+            "ocm": "*dok",
+            "bs": "*N-tok",
+            "zz": "*djoɡ"
+          },
+          "mc": {
+            "fanqie": "市玉切",
+            "status": "常三鍾入",
+            "tupa": "djuok",
+            "baxter": "dzyowk"
+          },
           "gloss": "附著、隸屬、部屬、親屬、類別（附屬、金屬）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "市玉切：附也，類也，又音燭。" },
-            { "work": "《集韻》", "quote": "入九燭・殊玉切：附也，類也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "市玉切：附也，類也，又音燭。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "入九燭・殊玉切：附也，類也。"
+            }
           ],
           "corpus": [
-            { "source": "《禮記・王制》", "text": "五國以為屬，屬有長。", "note": "隸屬、聯屬單位，讀市玉切（shǔ）。" },
-            { "source": "《左傳・成公二年》", "text": "下臣不幸，屬當戎行。", "note": "適值、隸屬義，讀市玉切。" }
+            {
+              "source": "《禮記・王制》",
+              "text": "五國以為屬，屬有長。",
+              "note": "隸屬、聯屬單位，讀市玉切（shǔ）。"
+            },
+            {
+              "source": "《左傳・成公二年》",
+              "text": "下臣不幸，屬當戎行。",
+              "note": "適值、隸屬義，讀市玉切。"
+            }
           ],
-          "dialects": { "mandarin": "shǔ", "cantonese": "suk6", "wu": "zoʔ8", "minnan": "siok8", "hakka": "suk8" },
-          "sinoxenic": { "goon": "ぞく zoku", "kanon": "しょく shoku", "korean": "속 sok", "vietnamese": "thuộc" }
+          "dialects": {
+            "mandarin": "shǔ",
+            "cantonese": "suk6",
+            "wu": "zoʔ8",
+            "minnan": "siok8",
+            "hakka": "suk8"
+          },
+          "sinoxenic": {
+            "goon": "ぞく zoku",
+            "kanon": "しょく shoku",
+            "korean": "속 sok",
+            "vietnamese": "thuộc"
+          }
         }
       ]
     },
     {
       "id": "fu-fu",
       "head": "付／附",
-      "chars": ["付", "附"],
+      "chars": [
+        "付",
+        "附"
+      ],
       "featured": true,
       "type": "voicing",
       "subtype": "同源異形・他動 vs 自動",
@@ -146,41 +231,104 @@
         {
           "label": "他動・清去",
           "graph": "付",
-          "oc": { "bs": "*p(r)o-s", "zz": "*pos" },
-          "mc": { "fanqie": "方遇切", "status": "幫三C虞去", "tupa": "puoh", "baxter": "pjuH" },
+          "oc": {
+            "ocm": "*poh",
+            "bs": "*p(r)o-s",
+            "zz": "*pos"
+          },
+          "mc": {
+            "fanqie": "方遇切",
+            "status": "幫三C虞去",
+            "tupa": "puoh",
+            "baxter": "pjuH"
+          },
           "gloss": "授與、交付、託付",
           "dicts": [
-            { "work": "《廣韻》", "quote": "方遇切：與也。" },
-            { "work": "《說文》", "quote": "付，與也。从寸持物對人。方遇切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "方遇切：與也。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "付，與也。从寸持物對人。方遇切。"
+            }
           ],
           "corpus": [
-            { "source": "《尚書・高宗肜日》（今文）", "text": "天既付命正厥德。", "note": "段玉裁《說文解字注》引今文尚書，上天授命，他動。" }
+            {
+              "source": "《尚書・高宗肜日》（今文）",
+              "text": "天既付命正厥德。",
+              "note": "段玉裁《說文解字注》引今文尚書，上天授命，他動。"
+            }
           ],
-          "dialects": { "mandarin": "fù", "cantonese": "fu6", "wu": "fu5", "minnan": "hù (hu5)", "hakka": "fu5" },
-          "sinoxenic": { "goon": "ふ fu", "kanon": "ふ fu", "korean": "부 bu", "vietnamese": "phó" }
+          "dialects": {
+            "mandarin": "fù",
+            "cantonese": "fu6",
+            "wu": "fu5",
+            "minnan": "hù (hu5)",
+            "hakka": "fu5"
+          },
+          "sinoxenic": {
+            "goon": "ふ fu",
+            "kanon": "ふ fu",
+            "korean": "부 bu",
+            "vietnamese": "phó"
+          }
         },
         {
           "label": "自動・濁去",
           "graph": "附",
-          "oc": { "bs": "*N-p(r)oʔ-s", "zz": "*bos" },
-          "mc": { "fanqie": "符遇切", "status": "並三C虞去", "tupa": "buoh", "baxter": "bjuH" },
+          "oc": {
+            "ocm": "*boh",
+            "bs": "*N-p(r)oʔ-s",
+            "zz": "*bos"
+          },
+          "mc": {
+            "fanqie": "符遇切",
+            "status": "並三C虞去",
+            "tupa": "buoh",
+            "baxter": "bjuH"
+          },
           "gloss": "寄附、依附、附著",
           "dicts": [
-            { "work": "《廣韻》", "quote": "符遇切：寄附。" },
-            { "work": "《集韻》", "quote": "去七遇・符遇切：近也，託也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "符遇切：寄附。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "去七遇・符遇切：近也，託也。"
+            }
           ],
           "corpus": [
-            { "source": "《左傳・僖公十四年》", "text": "皮之不存，毛將安傅（附）？", "note": "依附於其上，自動詞。" }
+            {
+              "source": "《左傳・僖公十四年》",
+              "text": "皮之不存，毛將安傅（附）？",
+              "note": "依附於其上，自動詞。"
+            }
           ],
-          "dialects": { "mandarin": "fù", "cantonese": "fu6", "wu": "vu6", "minnan": "hù (hu5)", "hakka": "fu5" },
-          "sinoxenic": { "goon": "ぶ bu", "kanon": "ふ fu", "korean": "부 bu", "vietnamese": "phụ" }
+          "dialects": {
+            "mandarin": "fù",
+            "cantonese": "fu6",
+            "wu": "vu6",
+            "minnan": "hù (hu5)",
+            "hakka": "fu5"
+          },
+          "sinoxenic": {
+            "goon": "ぶ bu",
+            "kanon": "ふ fu",
+            "korean": "부 bu",
+            "vietnamese": "phụ"
+          }
         }
       ]
     },
     {
       "id": "zai",
       "head": "載",
-      "chars": ["載", "乘"],
+      "chars": [
+        "載",
+        "乘"
+      ],
       "featured": true,
       "type": "both",
       "subtype": "上聲（年歲）vs 清去（乘・則）vs 濁去（所載之物）",
@@ -191,60 +339,171 @@
       "readings": [
         {
           "label": "名詞・上聲",
-          "oc": { "bs": "*[ts]ˤəʔ", "zz": "*ʔslɯːʔ" },
-          "mc": { "fanqie": "作亥切", "status": "精開一咍上", "tupa": "tseojq", "baxter": "tsojX" },
+          "oc": {
+            "ocm": "*tsə̂ʔ",
+            "bs": "*[ts]ˤəʔ",
+            "zz": "*ʔslɯːʔ"
+          },
+          "mc": {
+            "fanqie": "作亥切",
+            "status": "精開一咍上",
+            "tupa": "tseojq",
+            "baxter": "tsojX"
+          },
           "gloss": "年歲、歲次（唐虞曰載；記載在今音亦多讀上聲）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "作亥切：年也，出《方言》，又音再。" },
-            { "work": "《集韻》", "quote": "上五海・子亥切：年也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "作亥切：年也，出《方言》，又音再。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "上五海・子亥切：年也。"
+            }
           ],
           "corpus": [
-            { "source": "《尚書・堯典》", "text": "朕在位七十載。", "note": "年歲義，讀作亥切（zǎi）。" }
+            {
+              "source": "《尚書・堯典》",
+              "text": "朕在位七十載。",
+              "note": "年歲義，讀作亥切（zǎi）。"
+            }
           ],
-          "dialects": { "mandarin": "zǎi", "cantonese": "zoi2", "wu": "tsᴇ5", "minnan": "tsái (tsai3)", "hakka": "tsai3" },
-          "sinoxenic": { "goon": "さい sai", "kanon": "さい sai", "korean": "재 jae", "vietnamese": "tải" }
+          "dialects": {
+            "mandarin": "zǎi",
+            "cantonese": "zoi2",
+            "wu": "tsᴇ5",
+            "minnan": "tsái (tsai3)",
+            "hakka": "tsai3"
+          },
+          "sinoxenic": {
+            "goon": "さい sai",
+            "kanon": "さい sai",
+            "korean": "재 jae",
+            "vietnamese": "tải"
+          }
         },
         {
           "label": "動詞・助詞・清去",
-          "oc": { "bs": "*[ts]ˤəʔ-s", "zz": "*ʔslɯːs" },
-          "mc": { "fanqie": "作代切", "status": "精開一咍去", "tupa": "tseojh", "baxter": "tsojH" },
+          "oc": {
+            "ocm": "*tsə̂h",
+            "bs": "*[ts]ˤəʔ-s",
+            "zz": "*ʔslɯːs"
+          },
+          "mc": {
+            "fanqie": "作代切",
+            "status": "精開一咍去",
+            "tupa": "tseojh",
+            "baxter": "tsojH"
+          },
           "gloss": "乘載、裝載、事也、助詞「則」",
           "dicts": [
-            { "work": "《廣韻》", "quote": "作代切：年也，事也，則也，乘也，始也，盟辭也。" },
-            { "work": "《說文》", "quote": "載，乘也。从車，𢦔聲。作代切。" },
-            { "work": "《羣經音辨》", "quote": "載，舟車以致物也，作代切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "作代切：年也，事也，則也，乘也，始也，盟辭也。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "載，乘也。从車，𢦔聲。作代切。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "載，舟車以致物也，作代切。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・大雅・生民》", "text": "載生載育，時維后稷。", "note": "語助詞「則・乃」，讀作代切。" },
-            { "source": "《周易・坤・象傳》", "text": "地勢坤，君子以厚德載物。", "note": "承載義，動詞，讀作代切。" }
+            {
+              "source": "《詩・大雅・生民》",
+              "text": "載生載育，時維后稷。",
+              "note": "語助詞「則・乃」，讀作代切。"
+            },
+            {
+              "source": "《周易・坤・象傳》",
+              "text": "地勢坤，君子以厚德載物。",
+              "note": "承載義，動詞，讀作代切。"
+            }
           ],
-          "dialects": { "mandarin": "zài", "cantonese": "zoi3", "wu": "tsᴇ5", "minnan": "tsài (tsai5)", "hakka": "tsoi5" },
-          "sinoxenic": { "goon": "さい sai", "kanon": "さい sai", "korean": "재 jae", "vietnamese": "tái" }
+          "dialects": {
+            "mandarin": "zài",
+            "cantonese": "zoi3",
+            "wu": "tsᴇ5",
+            "minnan": "tsài (tsai5)",
+            "hakka": "tsoi5"
+          },
+          "sinoxenic": {
+            "goon": "さい sai",
+            "kanon": "さい sai",
+            "korean": "재 jae",
+            "vietnamese": "tái"
+          }
         },
         {
           "label": "受事名詞・濁去",
-          "oc": { "bs": "*[m-ts]ˤəʔ-s", "zz": "*zlɯːs" },
-          "mc": { "fanqie": "昨代切", "status": "從開一咍去", "tupa": "dzeojh", "baxter": "dzojH" },
+          "oc": {
+            "ocm": "*dzə̂h",
+            "bs": "*[m-ts]ˤəʔ-s",
+            "zz": "*zlɯːs"
+          },
+          "mc": {
+            "fanqie": "昨代切",
+            "status": "從開一咍去",
+            "tupa": "dzeojh",
+            "baxter": "dzojH"
+          },
           "gloss": "所載之物、車船運載之貨物",
           "dicts": [
-            { "work": "《廣韻》", "quote": "昨代切：運也。" },
-            { "work": "《集韻》", "quote": "去七代・昨代切：舟車運物也。" },
-            { "work": "《羣經音辨》", "quote": "謂所致物曰載，昨代切，《書》「臭厥載」。" },
-            { "work": "段玉裁《說文注》", "quote": "引申之謂所載之物曰載，如《詩》「載輸爾載」，下載音才再反是也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "昨代切：運也。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "去七代・昨代切：舟車運物也。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "謂所致物曰載，昨代切，《書》「臭厥載」。"
+            },
+            {
+              "work": "段玉裁《說文注》",
+              "quote": "引申之謂所載之物曰載，如《詩》「載輸爾載」，下載音才再反是也。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・小雅・正月》", "text": "其車既載，乃棄爾輔；載輸爾載，將伯助予。", "note": "「載輸爾載」前「載」作代切（則），後「載」才再反／昨代切（所載之物）。" },
-            { "source": "《尚書・盤庚中》", "text": "若乘舟，汝弗濟，臭厥載。", "note": "《釋文》「載，才代反」，指舟中所載貨物。" }
+            {
+              "source": "《詩・小雅・正月》",
+              "text": "其車既載，乃棄爾輔；載輸爾載，將伯助予。",
+              "note": "「載輸爾載」前「載」作代切（則），後「載」才再反／昨代切（所載之物）。"
+            },
+            {
+              "source": "《尚書・盤庚中》",
+              "text": "若乘舟，汝弗濟，臭厥載。",
+              "note": "《釋文》「載，才代反」，指舟中所載貨物。"
+            }
           ],
-          "dialects": { "mandarin": "zài", "cantonese": "zoi6", "wu": "dzᴇ6", "minnan": "tsài (tsai5)", "hakka": "tsoi5" },
-          "sinoxenic": { "goon": "ざい zai", "kanon": "さい sai", "korean": "재 jae", "vietnamese": "tại" }
+          "dialects": {
+            "mandarin": "zài",
+            "cantonese": "zoi6",
+            "wu": "dzᴇ6",
+            "minnan": "tsài (tsai5)",
+            "hakka": "tsoi5"
+          },
+          "sinoxenic": {
+            "goon": "ざい zai",
+            "kanon": "さい sai",
+            "korean": "재 jae",
+            "vietnamese": "tại"
+          }
         }
       ]
     },
     {
       "id": "qu",
       "head": "去",
-      "chars": ["去", "除", "離"],
+      "chars": [
+        "去",
+        "除",
+        "離"
+      ],
       "featured": true,
       "type": "tone",
       "subtype": "上聲（他動除去）vs 去聲（自動離開）",
@@ -255,44 +514,122 @@
       "readings": [
         {
           "label": "他動・上聲",
-          "oc": { "bs": "*[kʰ](r)aʔ", "zz": "*kʰaʔ" },
-          "mc": { "fanqie": "羌舉切", "status": "溪開三C魚上", "tupa": "khyoq", "baxter": "khjoX" },
+          "oc": {
+            "ocm": "*khaʔ",
+            "bs": "*[kʰ](r)aʔ",
+            "zz": "*kʰaʔ"
+          },
+          "mc": {
+            "fanqie": "羌舉切",
+            "status": "溪開三C魚上",
+            "tupa": "khyoq",
+            "baxter": "khjoX"
+          },
           "gloss": "除去、徹去、去掉、收藏（通「弆」）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "羌舉切：除也，《說文》从大口也，又丘據切。" },
-            { "work": "《集韻》", "quote": "上五語・口舉切：徹也，或作弆。" },
-            { "work": "《羣經音辨》", "quote": "去，除之也，羌舉切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "羌舉切：除也，《說文》从大口也，又丘據切。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "上五語・口舉切：徹也，或作弆。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "去，除之也，羌舉切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・顏淵》", "text": "必不得已而去，於斯三者何先？", "note": "《經典釋文》「去，起呂反」，除去義，他動。" },
-            { "source": "《左傳・昭公十九年》", "text": "以弆（去）其疾。", "note": "除去、藏匿，讀上聲。" }
+            {
+              "source": "《論語・顏淵》",
+              "text": "必不得已而去，於斯三者何先？",
+              "note": "《經典釋文》「去，起呂反」，除去義，他動。"
+            },
+            {
+              "source": "《左傳・昭公十九年》",
+              "text": "以弆（去）其疾。",
+              "note": "除去、藏匿，讀上聲。"
+            }
           ],
-          "dialects": { "mandarin": "qù (古上聲今併去)", "cantonese": "heoi2", "wu": "tɕʰi5", "minnan": "khì (khi5)", "hakka": "hi5" },
-          "sinoxenic": { "goon": "こ ko", "kanon": "きょ kyo", "korean": "거 geo", "vietnamese": "khử" }
+          "dialects": {
+            "mandarin": "qù (古上聲今併去)",
+            "cantonese": "heoi2",
+            "wu": "tɕʰi5",
+            "minnan": "khì (khi5)",
+            "hakka": "hi5"
+          },
+          "sinoxenic": {
+            "goon": "こ ko",
+            "kanon": "きょ kyo",
+            "korean": "거 geo",
+            "vietnamese": "khử"
+          }
         },
         {
           "label": "自動・去聲",
-          "oc": { "bs": "*[k]ʰ(r)ap-s", "zz": "*kʰas" },
-          "mc": { "fanqie": "丘倨切", "status": "溪開三C魚去", "tupa": "khyoh", "baxter": "khjoH" },
+          "oc": {
+            "ocm": "*khah",
+            "bs": "*[k]ʰ(r)ap-s",
+            "zz": "*kʰas"
+          },
+          "mc": {
+            "fanqie": "丘倨切",
+            "status": "溪開三C魚去",
+            "tupa": "khyoh",
+            "baxter": "khjoH"
+          },
           "gloss": "離開、相違、前往、距離",
           "dicts": [
-            { "work": "《廣韻》", "quote": "丘倨切：離也，又卻呂切。" },
-            { "work": "《說文》", "quote": "去，人相違也。从大，凵聲。丘據切。" },
-            { "work": "《羣經音辨》", "quote": "自離也，丘倨切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "丘倨切：離也，又卻呂切。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "去，人相違也。从大，凵聲。丘據切。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "自離也，丘倨切。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・公孫丑下》", "text": "孟子去齊，宿於晝。", "note": "離開齊國，讀去聲丘倨切。" },
-            { "source": "《詩・唐風・蟋蟀》", "text": "今我不樂，日月其除。", "note": "《廣韻》「除，遲倨切：去也，見詩」；「離，力智切：去也」，與去聲「去」同訓離去。" }
+            {
+              "source": "《孟子・公孫丑下》",
+              "text": "孟子去齊，宿於晝。",
+              "note": "離開齊國，讀去聲丘倨切。"
+            },
+            {
+              "source": "《詩・唐風・蟋蟀》",
+              "text": "今我不樂，日月其除。",
+              "note": "《廣韻》「除，遲倨切：去也，見詩」；「離，力智切：去也」，與去聲「去」同訓離去。"
+            }
           ],
-          "dialects": { "mandarin": "qù", "cantonese": "heoi3", "wu": "tɕʰy5 / tɕʰi5", "minnan": "khì (khi5)", "hakka": "hi5" },
-          "sinoxenic": { "goon": "こ ko", "kanon": "きょ kyo", "korean": "거 geo", "vietnamese": "khứ" }
+          "dialects": {
+            "mandarin": "qù",
+            "cantonese": "heoi3",
+            "wu": "tɕʰy5 / tɕʰi5",
+            "minnan": "khì (khi5)",
+            "hakka": "hi5"
+          },
+          "sinoxenic": {
+            "goon": "こ ko",
+            "kanon": "きょ kyo",
+            "korean": "거 geo",
+            "vietnamese": "khứ"
+          }
         }
       ]
     },
     {
       "id": "bie",
       "head": "別",
-      "chars": ["別", "離", "分"],
+      "chars": [
+        "別",
+        "離",
+        "分"
+      ],
       "featured": true,
       "type": "voicing",
       "subtype": "他動（清入）vs 自動（濁入）",
@@ -303,42 +640,112 @@
       "readings": [
         {
           "label": "他動・清入",
-          "oc": { "bs": "*pret", "zz": "*pred" },
-          "mc": { "fanqie": "方別切", "status": "幫三B仙入", "tupa": "pyet", "baxter": "pjet" },
+          "oc": {
+            "ocm": "*pret",
+            "bs": "*pret",
+            "zz": "*pred"
+          },
+          "mc": {
+            "fanqie": "方別切",
+            "status": "幫三B仙入",
+            "tupa": "pyet",
+            "baxter": "pjet"
+          },
           "gloss": "分別、辨別、區分、剖析",
           "dicts": [
-            { "work": "《廣韻》", "quote": "方別切：分別。" },
-            { "work": "《集韻》", "quote": "入九薛・筆別切：異也（又分別義）。" },
-            { "work": "《羣經音辨》", "quote": "別，辨也，彼列切；離也，皮列切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "方別切：分別。"
+            },
+            {
+              "work": "《集韻》",
+              "quote": "入九薛・筆別切：異也（又分別義）。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "別，辨也，彼列切；離也，皮列切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・子張》", "text": "譬諸草木，區以別矣。", "note": "《釋文》「別，彼列反」，分類區別，他動。" },
-            { "source": "《禮記・樂記》", "text": "類聚羣分，物以羣分，方以類聚……以別男女。", "note": "分辨、區別，讀方別切（幫母）。" }
+            {
+              "source": "《論語・子張》",
+              "text": "譬諸草木，區以別矣。",
+              "note": "《釋文》「別，彼列反」，分類區別，他動。"
+            },
+            {
+              "source": "《禮記・樂記》",
+              "text": "類聚羣分，物以羣分，方以類聚……以別男女。",
+              "note": "分辨、區別，讀方別切（幫母）。"
+            }
           ],
-          "dialects": { "mandarin": "bié (古清入今併陽平)", "cantonese": "bit3", "wu": "piɪʔ7", "minnan": "piat7", "hakka": "piet7" },
-          "sinoxenic": { "goon": "へち hechi", "kanon": "へつ hetsu", "korean": "별 byeol", "vietnamese": "biệt" }
+          "dialects": {
+            "mandarin": "bié (古清入今併陽平)",
+            "cantonese": "bit3",
+            "wu": "piɪʔ7",
+            "minnan": "piat7",
+            "hakka": "piet7"
+          },
+          "sinoxenic": {
+            "goon": "へち hechi",
+            "kanon": "へつ hetsu",
+            "korean": "별 byeol",
+            "vietnamese": "biệt"
+          }
         },
         {
           "label": "自動・狀態・濁入",
-          "oc": { "bs": "*N-pret", "zz": "*bred" },
-          "mc": { "fanqie": "皮列切", "status": "並三B仙入", "tupa": "byet", "baxter": "bjet" },
+          "oc": {
+            "ocm": "*bret",
+            "bs": "*N-pret",
+            "zz": "*bred"
+          },
+          "mc": {
+            "fanqie": "皮列切",
+            "status": "並三B仙入",
+            "tupa": "byet",
+            "baxter": "bjet"
+          },
           "gloss": "離別、分離、差異、另外",
           "dicts": [
-            { "work": "《廣韻》", "quote": "皮列切：異也，離也，解也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "皮列切：異也，離也，解也。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・滕文公上》", "text": "夫婦有別。", "note": "彼此有分際、差異，狀態義。" },
-            { "source": "江淹〈別賦〉", "text": "黯然銷魂者，唯別而已矣。", "note": "離別義，讀皮列切（並母）。" }
+            {
+              "source": "《孟子・滕文公上》",
+              "text": "夫婦有別。",
+              "note": "彼此有分際、差異，狀態義。"
+            },
+            {
+              "source": "江淹〈別賦〉",
+              "text": "黯然銷魂者，唯別而已矣。",
+              "note": "離別義，讀皮列切（並母）。"
+            }
           ],
-          "dialects": { "mandarin": "bié", "cantonese": "bit6", "wu": "biɪʔ8", "minnan": "piat8", "hakka": "phiet8" },
-          "sinoxenic": { "goon": "べち bechi / べつ betsu", "kanon": "へつ hetsu", "korean": "별 byeol", "vietnamese": "biệt" }
+          "dialects": {
+            "mandarin": "bié",
+            "cantonese": "bit6",
+            "wu": "biɪʔ8",
+            "minnan": "piat8",
+            "hakka": "phiet8"
+          },
+          "sinoxenic": {
+            "goon": "べち bechi / べつ betsu",
+            "kanon": "へつ hetsu",
+            "korean": "별 byeol",
+            "vietnamese": "biệt"
+          }
         }
       ]
     },
     {
       "id": "bai",
       "head": "敗",
-      "chars": ["敗"],
+      "chars": [
+        "敗"
+      ],
       "featured": false,
       "type": "voicing",
       "subtype": "他動（清去）vs 自動（濁去）",
@@ -347,39 +754,98 @@
       "readings": [
         {
           "label": "他動・清去",
-          "oc": { "bs": "*pˤra[t]-s", "zz": "*praːds" },
-          "mc": { "fanqie": "補邁切", "status": "幫開二夬去", "tupa": "paejh", "baxter": "paejH" },
+          "oc": {
+            "ocm": "*prâts",
+            "bs": "*pˤra[t]-s",
+            "zz": "*praːds"
+          },
+          "mc": {
+            "fanqie": "補邁切",
+            "status": "幫開二夬去",
+            "tupa": "paejh",
+            "baxter": "paejH"
+          },
           "gloss": "毀壞他物、擊敗敵軍",
           "dicts": [
-            { "work": "《廣韻》", "quote": "補邁切：破他曰敗。" },
-            { "work": "《羣經音辨》", "quote": "敗，毀他曰敗，補邁切；自毀曰敗，薄邁切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "補邁切：破他曰敗。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "敗，毀他曰敗，補邁切；自毀曰敗，薄邁切。"
+            }
           ],
           "corpus": [
-            { "source": "《春秋・隱公十年》", "text": "齊人、鄭人入郕……公敗宋師于菅。", "note": "《釋文》「敗，必邁反」，擊敗他軍。" }
+            {
+              "source": "《春秋・隱公十年》",
+              "text": "齊人、鄭人入郕……公敗宋師于菅。",
+              "note": "《釋文》「敗，必邁反」，擊敗他軍。"
+            }
           ],
-          "dialects": { "mandarin": "bài", "cantonese": "baai3", "wu": "pa5", "minnan": "pài (pai5)", "hakka": "pai5" },
-          "sinoxenic": { "goon": "へ he", "kanon": "はい hai", "korean": "패 pae", "vietnamese": "bại" }
+          "dialects": {
+            "mandarin": "bài",
+            "cantonese": "baai3",
+            "wu": "pa5",
+            "minnan": "pài (pai5)",
+            "hakka": "pai5"
+          },
+          "sinoxenic": {
+            "goon": "へ he",
+            "kanon": "はい hai",
+            "korean": "패 pae",
+            "vietnamese": "bại"
+          }
         },
         {
           "label": "自動・濁去",
-          "oc": { "bs": "*N-pˤra[t]-s", "zz": "*braːds" },
-          "mc": { "fanqie": "薄邁切", "status": "並開二夬去", "tupa": "baejh", "baxter": "baejH" },
+          "oc": {
+            "ocm": "*brâts",
+            "bs": "*N-pˤra[t]-s",
+            "zz": "*braːds"
+          },
+          "mc": {
+            "fanqie": "薄邁切",
+            "status": "並開二夬去",
+            "tupa": "baejh",
+            "baxter": "baejH"
+          },
           "gloss": "自破、戰敗、腐敗",
           "dicts": [
-            { "work": "《廣韻》", "quote": "薄邁切：自破曰敗。" }
+            {
+              "work": "《廣韻》",
+              "quote": "薄邁切：自破曰敗。"
+            }
           ],
           "corpus": [
-            { "source": "《左傳・莊公十年》", "text": "齊師敗績。", "note": "《釋文》「敗，如字（薄邁反）」，自敗。" }
+            {
+              "source": "《左傳・莊公十年》",
+              "text": "齊師敗績。",
+              "note": "《釋文》「敗，如字（薄邁反）」，自敗。"
+            }
           ],
-          "dialects": { "mandarin": "bài", "cantonese": "baai6", "wu": "ba6", "minnan": "pāi (pai6)", "hakka": "phai5" },
-          "sinoxenic": { "goon": "べ be", "kanon": "はい hai", "korean": "패 pae", "vietnamese": "bại" }
+          "dialects": {
+            "mandarin": "bài",
+            "cantonese": "baai6",
+            "wu": "ba6",
+            "minnan": "pāi (pai6)",
+            "hakka": "phai5"
+          },
+          "sinoxenic": {
+            "goon": "べ be",
+            "kanon": "はい hai",
+            "korean": "패 pae",
+            "vietnamese": "bại"
+          }
         }
       ]
     },
     {
       "id": "zhe",
       "head": "折",
-      "chars": ["折"],
+      "chars": [
+        "折"
+      ],
       "featured": false,
       "type": "voicing",
       "subtype": "他動（清入）vs 自動（濁入）",
@@ -388,39 +854,98 @@
       "readings": [
         {
           "label": "他動・清入",
-          "oc": { "bs": "*tet", "zz": "*ʔljed" },
-          "mc": { "fanqie": "旨熱切", "status": "章三薛入", "tupa": "tjiet", "baxter": "tsyet" },
+          "oc": {
+            "ocm": "*tet",
+            "bs": "*tet",
+            "zz": "*ʔljed"
+          },
+          "mc": {
+            "fanqie": "旨熱切",
+            "status": "章三薛入",
+            "tupa": "tjiet",
+            "baxter": "tsyet"
+          },
           "gloss": "拗折、截斷、折服",
           "dicts": [
-            { "work": "《廣韻》", "quote": "旨熱切：拗折。" },
-            { "work": "《羣經音辨》", "quote": "折，屈之也，旨熱切；自屈也，常列切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "旨熱切：拗折。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "折，屈之也，旨熱切；自屈也，常列切。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・梁惠王上》", "text": "為長者折枝。", "note": "他動詞，讀旨熱切（zhé）。" }
+            {
+              "source": "《孟子・梁惠王上》",
+              "text": "為長者折枝。",
+              "note": "他動詞，讀旨熱切（zhé）。"
+            }
           ],
-          "dialects": { "mandarin": "zhé", "cantonese": "zit3", "wu": "tsəʔ7", "minnan": "tsiat7", "hakka": "tsat7" },
-          "sinoxenic": { "goon": "せち sechi", "kanon": "せつ setsu", "korean": "절 jeol", "vietnamese": "chiết" }
+          "dialects": {
+            "mandarin": "zhé",
+            "cantonese": "zit3",
+            "wu": "tsəʔ7",
+            "minnan": "tsiat7",
+            "hakka": "tsat7"
+          },
+          "sinoxenic": {
+            "goon": "せち sechi",
+            "kanon": "せつ setsu",
+            "korean": "절 jeol",
+            "vietnamese": "chiết"
+          }
         },
         {
           "label": "自動・濁入",
-          "oc": { "bs": "*N-tet", "zz": "*ɦljed" },
-          "mc": { "fanqie": "常列切", "status": "常三薛入", "tupa": "djiet", "baxter": "dzyet" },
+          "oc": {
+            "ocm": "*det",
+            "bs": "*N-tet",
+            "zz": "*ɦljed"
+          },
+          "mc": {
+            "fanqie": "常列切",
+            "status": "常三薛入",
+            "tupa": "djiet",
+            "baxter": "dzyet"
+          },
           "gloss": "自斷、折損、虧本",
           "dicts": [
-            { "work": "《廣韻》", "quote": "常列切：斷而猶連也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "常列切：斷而猶連也。"
+            }
           ],
           "corpus": [
-            { "source": "《周易・鼎・九四》", "text": "鼎折足，覆公餗。", "note": "《釋文》「折，之設反，一音市設反」，鼎足自斷。" }
+            {
+              "source": "《周易・鼎・九四》",
+              "text": "鼎折足，覆公餗。",
+              "note": "《釋文》「折，之設反，一音市設反」，鼎足自斷。"
+            }
           ],
-          "dialects": { "mandarin": "shé", "cantonese": "sit6", "wu": "zəʔ8", "minnan": "siʔ8", "hakka": "sat8" },
-          "sinoxenic": { "goon": "ぜち zechi", "kanon": "せつ setsu", "korean": "절 jeol", "vietnamese": "thiệt / chiết" }
+          "dialects": {
+            "mandarin": "shé",
+            "cantonese": "sit6",
+            "wu": "zəʔ8",
+            "minnan": "siʔ8",
+            "hakka": "sat8"
+          },
+          "sinoxenic": {
+            "goon": "ぜち zechi",
+            "kanon": "せつ setsu",
+            "korean": "절 jeol",
+            "vietnamese": "thiệt / chiết"
+          }
         }
       ]
     },
     {
       "id": "duan",
       "head": "斷",
-      "chars": ["斷"],
+      "chars": [
+        "斷"
+      ],
       "featured": false,
       "type": "both",
       "subtype": "他動（清上／去）vs 自動（濁上）",
@@ -429,39 +954,99 @@
       "readings": [
         {
           "label": "他動・清上／清去",
-          "oc": { "bs": "*tˤo[n]ʔ / *tˤo[n]ʔ-s", "zz": "*toːnʔ / *toːns" },
-          "mc": { "fanqie": "都管切／丁貫切", "status": "端合一桓上／去", "tupa": "twanq / twanh", "baxter": "twanX / twanH" },
+          "oc": {
+            "ocm": "*tônʔ / *tôns",
+            "bs": "*tˤo[n]ʔ / *tˤo[n]ʔ-s",
+            "zz": "*toːnʔ / *toːns"
+          },
+          "mc": {
+            "fanqie": "都管切／丁貫切",
+            "status": "端合一桓上／去",
+            "tupa": "twanq / twanh",
+            "baxter": "twanX / twanH"
+          },
           "gloss": "截斷、裁決、判斷（決斷）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "都管切：截也；丁貫切：決斷。" },
-            { "work": "《羣經音辨》", "quote": "斷，絕之也，丁管切；決也，丁貫切；自絕也，徒管切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "都管切：截也；丁貫切：決斷。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "斷，絕之也，丁管切；決也，丁貫切；自絕也，徒管切。"
+            }
           ],
           "corpus": [
-            { "source": "《周易・繫辭上》", "text": "二人同心，其利斷金。", "note": "截斷他物，讀清音都管切／丁貫切。" }
+            {
+              "source": "《周易・繫辭上》",
+              "text": "二人同心，其利斷金。",
+              "note": "截斷他物，讀清音都管切／丁貫切。"
+            }
           ],
-          "dialects": { "mandarin": "duàn", "cantonese": "dyun3", "wu": "tø5", "minnan": "tuàn (tuan5)", "hakka": "ton5" },
-          "sinoxenic": { "goon": "たん tan", "kanon": "たん tan", "korean": "단 dan", "vietnamese": "đoán" }
+          "dialects": {
+            "mandarin": "duàn",
+            "cantonese": "dyun3",
+            "wu": "tø5",
+            "minnan": "tuàn (tuan5)",
+            "hakka": "ton5"
+          },
+          "sinoxenic": {
+            "goon": "たん tan",
+            "kanon": "たん tan",
+            "korean": "단 dan",
+            "vietnamese": "đoán"
+          }
         },
         {
           "label": "自動・濁上",
-          "oc": { "bs": "*N-tˤo[n]ʔ", "zz": "*doːnʔ" },
-          "mc": { "fanqie": "徒管切", "status": "定合一桓上", "tupa": "dwanq", "baxter": "dwanX" },
+          "oc": {
+            "ocm": "*dônʔ",
+            "bs": "*N-tˤo[n]ʔ",
+            "zz": "*doːnʔ"
+          },
+          "mc": {
+            "fanqie": "徒管切",
+            "status": "定合一桓上",
+            "tupa": "dwanq",
+            "baxter": "dwanX"
+          },
           "gloss": "絕也、自斷、中斷",
           "dicts": [
-            { "work": "《廣韻》", "quote": "徒管切：絕也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "徒管切：絕也。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・大雅・縣》", "text": "緜緜瓜瓞……不絕如縷（《論語》「斷斷兮」作專一）。", "note": "凡物自絕者，《釋文》皆音徒管反。" }
+            {
+              "source": "《詩・大雅・縣》",
+              "text": "緜緜瓜瓞……不絕如縷（《論語》「斷斷兮」作專一）。",
+              "note": "凡物自絕者，《釋文》皆音徒管反。"
+            }
           ],
-          "dialects": { "mandarin": "duàn", "cantonese": "tyun5 / dyun6", "wu": "dø6", "minnan": "tn̄g (tŋ6) / tuān", "hakka": "thon1 / ton3" },
-          "sinoxenic": { "goon": "だん dan", "kanon": "たん tan", "korean": "단 dan", "vietnamese": "đoạn" }
+          "dialects": {
+            "mandarin": "duàn",
+            "cantonese": "tyun5 / dyun6",
+            "wu": "dø6",
+            "minnan": "tn̄g (tŋ6) / tuān",
+            "hakka": "thon1 / ton3"
+          },
+          "sinoxenic": {
+            "goon": "だん dan",
+            "kanon": "たん tan",
+            "korean": "단 dan",
+            "vietnamese": "đoạn"
+          }
         }
       ]
     },
     {
       "id": "jian",
       "head": "見",
-      "chars": ["見", "現"],
+      "chars": [
+        "見",
+        "現"
+      ],
       "featured": false,
       "type": "voicing",
       "subtype": "他動（清去）vs 自動（濁去）",
@@ -470,41 +1055,107 @@
       "readings": [
         {
           "label": "他動・清去",
-          "oc": { "bs": "*[k]ˤen-s", "zz": "*keːns" },
-          "mc": { "fanqie": "古電切", "status": "見開四先去", "tupa": "kenh", "baxter": "kenH" },
+          "oc": {
+            "ocm": "*kêns",
+            "bs": "*[k]ˤen-s",
+            "zz": "*keːns"
+          },
+          "mc": {
+            "fanqie": "古電切",
+            "status": "見開四先去",
+            "tupa": "kenh",
+            "baxter": "kenH"
+          },
           "gloss": "看見、視也、會見",
           "dicts": [
-            { "work": "《廣韻》", "quote": "古電切：視也。" },
-            { "work": "《說文》", "quote": "見，視也。从儿从目。古電切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "古電切：視也。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "見，視也。从儿从目。古電切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・為政》", "text": "見義不為，無勇也。", "note": "視見義，讀古電切（jiàn）。" }
+            {
+              "source": "《論語・為政》",
+              "text": "見義不為，無勇也。",
+              "note": "視見義，讀古電切（jiàn）。"
+            }
           ],
-          "dialects": { "mandarin": "jiàn", "cantonese": "gin3", "wu": "tɕi5", "minnan": "kiàn / kìⁿ", "hakka": "kian5" },
-          "sinoxenic": { "goon": "けん ken", "kanon": "けん ken", "korean": "견 gyeon", "vietnamese": "kiến" }
+          "dialects": {
+            "mandarin": "jiàn",
+            "cantonese": "gin3",
+            "wu": "tɕi5",
+            "minnan": "kiàn / kìⁿ",
+            "hakka": "kian5"
+          },
+          "sinoxenic": {
+            "goon": "けん ken",
+            "kanon": "けん ken",
+            "korean": "견 gyeon",
+            "vietnamese": "kiến"
+          }
         },
         {
           "label": "自動・濁去（後作「現」）",
-          "oc": { "bs": "*N-[k]ˤen-s", "zz": "*ɡeːns" },
-          "mc": { "fanqie": "胡甸切", "status": "匣開四先去", "tupa": "ghenh", "baxter": "henH" },
+          "oc": {
+            "ocm": "*gêns",
+            "bs": "*N-[k]ˤen-s",
+            "zz": "*ɡeːns"
+          },
+          "mc": {
+            "fanqie": "胡甸切",
+            "status": "匣開四先去",
+            "tupa": "ghenh",
+            "baxter": "henH"
+          },
           "gloss": "顯露、出現、拜見（使見）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "胡甸切：露也，又古電切。" },
-            { "work": "《羣經音辨》", "quote": "見，視也，古電切；露也，胡甸切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "胡甸切：露也，又古電切。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "見，視也，古電切；露也，胡甸切。"
+            }
           ],
           "corpus": [
-            { "source": "《周易・乾・九二》", "text": "見龍在田，利見大人。", "note": "《釋文》前「見」賢遍反（出現），後「見」如字（拜見・看見）。" },
-            { "source": "《史記・項羽本紀》", "text": "圖窮而匕首見。", "note": "顯露義，讀胡甸切（xiàn）。" }
+            {
+              "source": "《周易・乾・九二》",
+              "text": "見龍在田，利見大人。",
+              "note": "《釋文》前「見」賢遍反（出現），後「見」如字（拜見・看見）。"
+            },
+            {
+              "source": "《史記・項羽本紀》",
+              "text": "圖窮而匕首見。",
+              "note": "顯露義，讀胡甸切（xiàn）。"
+            }
           ],
-          "dialects": { "mandarin": "xiàn", "cantonese": "jin6", "wu": "ɦi6", "minnan": "hiān (hian6)", "hakka": "hian5" },
-          "sinoxenic": { "goon": "げん gen", "kanon": "けん ken", "korean": "현 hyeon", "vietnamese": "hiện" }
+          "dialects": {
+            "mandarin": "xiàn",
+            "cantonese": "jin6",
+            "wu": "ɦi6",
+            "minnan": "hiān (hian6)",
+            "hakka": "hian5"
+          },
+          "sinoxenic": {
+            "goon": "げん gen",
+            "kanon": "けん ken",
+            "korean": "현 hyeon",
+            "vietnamese": "hiện"
+          }
         }
       ]
     },
     {
       "id": "jie",
       "head": "解",
-      "chars": ["解"],
+      "chars": [
+        "解"
+      ],
       "featured": false,
       "type": "voicing",
       "subtype": "他動（清上）vs 自動（濁上／去）",
@@ -513,39 +1164,98 @@
       "readings": [
         {
           "label": "他動・清上",
-          "oc": { "bs": "*kˤreʔ", "zz": "*kreːʔ" },
-          "mc": { "fanqie": "佳買切", "status": "見開二佳上", "tupa": "keeq", "baxter": "keaX" },
+          "oc": {
+            "ocm": "*krêʔ",
+            "bs": "*kˤreʔ",
+            "zz": "*kreːʔ"
+          },
+          "mc": {
+            "fanqie": "佳買切",
+            "status": "見開二佳上",
+            "tupa": "keeq",
+            "baxter": "keaX"
+          },
           "gloss": "剖判、解開、釋放",
           "dicts": [
-            { "work": "《廣韻》", "quote": "佳買切：講也，說也，脫也，散也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "佳買切：講也，說也，脫也，散也。"
+            }
           ],
           "corpus": [
-            { "source": "《莊子・養生主》", "text": "庖丁為文惠君解牛。", "note": "剖析解體，讀佳買切（jiě）。" }
+            {
+              "source": "《莊子・養生主》",
+              "text": "庖丁為文惠君解牛。",
+              "note": "剖析解體，讀佳買切（jiě）。"
+            }
           ],
-          "dialects": { "mandarin": "jiě", "cantonese": "gaai2", "wu": "ka5 / tɕia5", "minnan": "kái / kué", "hakka": "kiai3" },
-          "sinoxenic": { "goon": "け ke", "kanon": "かい kai", "korean": "해 hae", "vietnamese": "giải" }
+          "dialects": {
+            "mandarin": "jiě",
+            "cantonese": "gaai2",
+            "wu": "ka5 / tɕia5",
+            "minnan": "kái / kué",
+            "hakka": "kiai3"
+          },
+          "sinoxenic": {
+            "goon": "け ke",
+            "kanon": "かい kai",
+            "korean": "해 hae",
+            "vietnamese": "giải"
+          }
         },
         {
           "label": "自動・濁上／去",
-          "oc": { "bs": "*N-kˤreʔ", "zz": "*ɡreːʔ / *ɡreːs" },
-          "mc": { "fanqie": "胡買切／胡懈切", "status": "匣開二佳上／去", "tupa": "gheeq / gheeh", "baxter": "heaX / heaH" },
+          "oc": {
+            "ocm": "*grêʔ",
+            "bs": "*N-kˤreʔ",
+            "zz": "*ɡreːʔ / *ɡreːs"
+          },
+          "mc": {
+            "fanqie": "胡買切／胡懈切",
+            "status": "匣開二佳上／去",
+            "tupa": "gheeq / gheeh",
+            "baxter": "heaX / heaH"
+          },
           "gloss": "自散、鬆懈、曉悟、姓氏",
           "dicts": [
-            { "work": "《廣韻》", "quote": "胡買切：曉也，又姓；胡懈切：物自散解。" },
-            { "work": "《羣經音辨》", "quote": "解，判之也，佳買切；自散也，胡買切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "胡買切：曉也，又姓；胡懈切：物自散解。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "解，判之也，佳買切；自散也，胡買切。"
+            }
           ],
           "corpus": [
-            { "source": "《禮記・月令》", "text": "東風解凍。", "note": "《釋文》「解，佳買反，又戶買反」，冰自融散則讀濁。" }
+            {
+              "source": "《禮記・月令》",
+              "text": "東風解凍。",
+              "note": "《釋文》「解，佳買反，又戶買反」，冰自融散則讀濁。"
+            }
           ],
-          "dialects": { "mandarin": "xiè", "cantonese": "haai5 / haai6", "wu": "ɡa6", "minnan": "hāi (hai6)", "hakka": "hai5" },
-          "sinoxenic": { "goon": "げ ge", "kanon": "かい kai", "korean": "해 hae", "vietnamese": "giải / giới" }
+          "dialects": {
+            "mandarin": "xiè",
+            "cantonese": "haai5 / haai6",
+            "wu": "ɡa6",
+            "minnan": "hāi (hai6)",
+            "hakka": "hai5"
+          },
+          "sinoxenic": {
+            "goon": "げ ge",
+            "kanon": "かい kai",
+            "korean": "해 hae",
+            "vietnamese": "giải / giới"
+          }
         }
       ]
     },
     {
       "id": "xi",
       "head": "繫",
-      "chars": ["繫"],
+      "chars": [
+        "繫"
+      ],
       "featured": false,
       "type": "voicing",
       "subtype": "他動（清去）vs 自動（濁去）",
@@ -554,38 +1264,94 @@
       "readings": [
         {
           "label": "他動・清去",
-          "oc": { "bs": "*Cə.kˤe-s", "zz": "*keːɡs" },
-          "mc": { "fanqie": "古詣切", "status": "見開四齊去", "tupa": "kejh", "baxter": "kejH" },
+          "oc": {
+            "ocm": "*kêh",
+            "bs": "*Cə.kˤe-s",
+            "zz": "*keːɡs"
+          },
+          "mc": {
+            "fanqie": "古詣切",
+            "status": "見開四齊去",
+            "tupa": "kejh",
+            "baxter": "kejH"
+          },
           "gloss": "約束、綁縛、打結",
           "dicts": [
-            { "work": "《廣韻》", "quote": "古詣切：繫縛。" }
+            {
+              "work": "《廣韻》",
+              "quote": "古詣切：繫縛。"
+            }
           ],
           "corpus": [
-            { "source": "《史記・項羽本紀》", "text": "以繩繫頸。", "note": "綁縛動作，讀古詣切（jì）。" }
+            {
+              "source": "《史記・項羽本紀》",
+              "text": "以繩繫頸。",
+              "note": "綁縛動作，讀古詣切（jì）。"
+            }
           ],
-          "dialects": { "mandarin": "jì", "cantonese": "gai3", "wu": "tɕi5", "minnan": "kè (ke5)", "hakka": "ke1" },
-          "sinoxenic": { "goon": "け ke", "kanon": "けい kei", "korean": "계 gye", "vietnamese": "kế" }
+          "dialects": {
+            "mandarin": "jì",
+            "cantonese": "gai3",
+            "wu": "tɕi5",
+            "minnan": "kè (ke5)",
+            "hakka": "ke1"
+          },
+          "sinoxenic": {
+            "goon": "け ke",
+            "kanon": "けい kei",
+            "korean": "계 gye",
+            "vietnamese": "kế"
+          }
         },
         {
           "label": "自動・濁去",
-          "oc": { "bs": "*m-kˤek-s", "zz": "*ɡeːɡs" },
-          "mc": { "fanqie": "胡計切", "status": "匣開四齊去", "tupa": "ghejh", "baxter": "hejH" },
+          "oc": {
+            "ocm": "*gêh",
+            "bs": "*m-kˤek-s",
+            "zz": "*ɡeːɡs"
+          },
+          "mc": {
+            "fanqie": "胡計切",
+            "status": "匣開四齊去",
+            "tupa": "ghejh",
+            "baxter": "hejH"
+          },
           "gloss": "懸繫、聯屬、關係",
           "dicts": [
-            { "work": "《廣韻》", "quote": "胡計切：繫屬，又古詣切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "胡計切：繫屬，又古詣切。"
+            }
           ],
           "corpus": [
-            { "source": "《周易・繫辭》", "text": "繫辭焉而明吉凶。", "note": "《釋文》「繫，徐胡詣反，本系也」，係屬聯綴。" }
+            {
+              "source": "《周易・繫辭》",
+              "text": "繫辭焉而明吉凶。",
+              "note": "《釋文》「繫，徐胡詣反，本系也」，係屬聯綴。"
+            }
           ],
-          "dialects": { "mandarin": "xì", "cantonese": "hai6", "wu": "ɦi6", "minnan": "hē (he6)", "hakka": "hi5" },
-          "sinoxenic": { "goon": "げ ge", "kanon": "けい kei", "korean": "계 gye", "vietnamese": "hệ" }
+          "dialects": {
+            "mandarin": "xì",
+            "cantonese": "hai6",
+            "wu": "ɦi6",
+            "minnan": "hē (he6)",
+            "hakka": "hi5"
+          },
+          "sinoxenic": {
+            "goon": "げ ge",
+            "kanon": "けい kei",
+            "korean": "계 gye",
+            "vietnamese": "hệ"
+          }
         }
       ]
     },
     {
       "id": "chang",
       "head": "長",
-      "chars": ["長"],
+      "chars": [
+        "長"
+      ],
       "featured": false,
       "type": "both",
       "subtype": "濁平（長短）vs 清上（生長・尊長）vs 濁去（多餘）",
@@ -594,52 +1360,135 @@
       "readings": [
         {
           "label": "形容詞・濁平",
-          "oc": { "bs": "*Cə-[N]-traŋ", "zz": "*daŋ" },
-          "mc": { "fanqie": "直良切", "status": "澄開三陽平", "tupa": "dryang", "baxter": "drjang" },
+          "oc": {
+            "ocm": "*draŋ",
+            "bs": "*Cə-[N]-traŋ",
+            "zz": "*daŋ"
+          },
+          "mc": {
+            "fanqie": "直良切",
+            "status": "澄開三陽平",
+            "tupa": "dryang",
+            "baxter": "drjang"
+          },
           "gloss": "久遠、長短之長",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直良切：久也，遠也，常也，永也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直良切：久也，遠也，常也，永也。"
+            }
           ],
           "corpus": [
-            { "source": "《老子・第七章》", "text": "天長地久。", "note": "長久義，讀直良切（cháng）。" }
+            {
+              "source": "《老子・第七章》",
+              "text": "天長地久。",
+              "note": "長久義，讀直良切（cháng）。"
+            }
           ],
-          "dialects": { "mandarin": "cháng", "cantonese": "coeng4", "wu": "zã6", "minnan": "tiông / tn̂g", "hakka": "tshong2" },
-          "sinoxenic": { "goon": "じょう jō", "kanon": "ちょう chō", "korean": "장 jang", "vietnamese": "trường" }
+          "dialects": {
+            "mandarin": "cháng",
+            "cantonese": "coeng4",
+            "wu": "zã6",
+            "minnan": "tiông / tn̂g",
+            "hakka": "tshong2"
+          },
+          "sinoxenic": {
+            "goon": "じょう jō",
+            "kanon": "ちょう chō",
+            "korean": "장 jang",
+            "vietnamese": "trường"
+          }
         },
         {
           "label": "動詞・名詞・清上",
-          "oc": { "bs": "*traŋʔ", "zz": "*taŋʔ" },
-          "mc": { "fanqie": "知丈切", "status": "知開三陽上", "tupa": "tryangq", "baxter": "trjangX" },
+          "oc": {
+            "ocm": "*traŋʔ",
+            "bs": "*traŋʔ",
+            "zz": "*taŋʔ"
+          },
+          "mc": {
+            "fanqie": "知丈切",
+            "status": "知開三陽上",
+            "tupa": "tryangq",
+            "baxter": "trjangX"
+          },
           "gloss": "生長、滋長、年長、君長",
           "dicts": [
-            { "work": "《廣韻》", "quote": "知丈切：大也，又君長、孟長。" }
+            {
+              "work": "《廣韻》",
+              "quote": "知丈切：大也，又君長、孟長。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・公孫丑上》", "text": "宋人有閔其苗之不長而揠之者。", "note": "生長義，讀知丈切（zhǎng）。" }
+            {
+              "source": "《孟子・公孫丑上》",
+              "text": "宋人有閔其苗之不長而揠之者。",
+              "note": "生長義，讀知丈切（zhǎng）。"
+            }
           ],
-          "dialects": { "mandarin": "zhǎng", "cantonese": "zoeng2", "wu": "tsã5", "minnan": "tióng / tiúⁿ", "hakka": "tsong3" },
-          "sinoxenic": { "goon": "ちょう chō", "kanon": "ちょう chō", "korean": "장 jang", "vietnamese": "trưởng" }
+          "dialects": {
+            "mandarin": "zhǎng",
+            "cantonese": "zoeng2",
+            "wu": "tsã5",
+            "minnan": "tióng / tiúⁿ",
+            "hakka": "tsong3"
+          },
+          "sinoxenic": {
+            "goon": "ちょう chō",
+            "kanon": "ちょう chō",
+            "korean": "장 jang",
+            "vietnamese": "trưởng"
+          }
         },
         {
           "label": "形容詞・濁去",
-          "oc": { "bs": "*[N]-traŋ-s", "zz": "*daŋs" },
-          "mc": { "fanqie": "直亮切", "status": "澄開三陽去", "tupa": "dryangh", "baxter": "drjangH" },
+          "oc": {
+            "ocm": "*draŋh",
+            "bs": "*[N]-traŋ-s",
+            "zz": "*daŋs"
+          },
+          "mc": {
+            "fanqie": "直亮切",
+            "status": "澄開三陽去",
+            "tupa": "dryangh",
+            "baxter": "drjangH"
+          },
           "gloss": "多餘、剩餘（身無長物）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直亮切：多也，又直良、知丈二切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直亮切：多也，又直良、知丈二切。"
+            }
           ],
           "corpus": [
-            { "source": "《世說新語・德行》", "text": "丈人不悉恭，恭作人無長物。", "note": "多餘之物，讀直亮切（zhàng）。" }
+            {
+              "source": "《世說新語・德行》",
+              "text": "丈人不悉恭，恭作人無長物。",
+              "note": "多餘之物，讀直亮切（zhàng）。"
+            }
           ],
-          "dialects": { "mandarin": "zhàng", "cantonese": "zoeng6", "wu": "zã6", "minnan": "tiōng", "hakka": "tsong5" },
-          "sinoxenic": { "goon": "じょう jō", "kanon": "ちょう chō", "korean": "장 jang", "vietnamese": "trướng" }
+          "dialects": {
+            "mandarin": "zhàng",
+            "cantonese": "zoeng6",
+            "wu": "zã6",
+            "minnan": "tiōng",
+            "hakka": "tsong5"
+          },
+          "sinoxenic": {
+            "goon": "じょう jō",
+            "kanon": "ちょう chō",
+            "korean": "장 jang",
+            "vietnamese": "trướng"
+          }
         }
       ]
     },
     {
       "id": "fen",
       "head": "分",
-      "chars": ["分"],
+      "chars": [
+        "分"
+      ],
       "featured": false,
       "type": "both",
       "subtype": "他動（清平）vs 名詞（濁去）",
@@ -648,40 +1497,102 @@
       "readings": [
         {
           "label": "他動・清平",
-          "oc": { "bs": "*pə[n]", "zz": "*pɯn" },
-          "mc": { "fanqie": "府文切", "status": "幫三C文平", "tupa": "pun", "baxter": "pjun" },
+          "oc": {
+            "ocm": "*pən",
+            "bs": "*pə[n]",
+            "zz": "*pɯn"
+          },
+          "mc": {
+            "fanqie": "府文切",
+            "status": "幫三C文平",
+            "tupa": "pun",
+            "baxter": "pjun"
+          },
           "gloss": "分割、區分、施與",
           "dicts": [
-            { "work": "《廣韻》", "quote": "府文切：賦也，施也，與也，《說文》別也。" },
-            { "work": "《說文》", "quote": "分，別也。从八从刀，刀以分別物也。甫文切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "府文切：賦也，施也，與也，《說文》別也。"
+            },
+            {
+              "work": "《說文》",
+              "quote": "分，別也。从八从刀，刀以分別物也。甫文切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・微子》", "text": "四體不勤，五穀不分。", "note": "分辨義，讀府文切（fēn）。" }
+            {
+              "source": "《論語・微子》",
+              "text": "四體不勤，五穀不分。",
+              "note": "分辨義，讀府文切（fēn）。"
+            }
           ],
-          "dialects": { "mandarin": "fēn", "cantonese": "fan1", "wu": "fəŋ1", "minnan": "pun1 / hun1", "hakka": "fun1 / pun1" },
-          "sinoxenic": { "goon": "ふん fun", "kanon": "ふん fun", "korean": "분 bun", "vietnamese": "phân" }
+          "dialects": {
+            "mandarin": "fēn",
+            "cantonese": "fan1",
+            "wu": "fəŋ1",
+            "minnan": "pun1 / hun1",
+            "hakka": "fun1 / pun1"
+          },
+          "sinoxenic": {
+            "goon": "ふん fun",
+            "kanon": "ふん fun",
+            "korean": "분 bun",
+            "vietnamese": "phân"
+          }
         },
         {
           "label": "名詞・濁去",
-          "oc": { "bs": "*[m]-pə[n]-s", "zz": "*bɯns" },
-          "mc": { "fanqie": "扶問切", "status": "並三C文去", "tupa": "bunh", "baxter": "bjunH" },
+          "oc": {
+            "ocm": "*bəns",
+            "bs": "*[m]-pə[n]-s",
+            "zz": "*bɯns"
+          },
+          "mc": {
+            "fanqie": "扶問切",
+            "status": "並三C文去",
+            "tupa": "bunh",
+            "baxter": "bjunH"
+          },
           "gloss": "名分、職分、分劑、成分",
           "dicts": [
-            { "work": "《廣韻》", "quote": "扶問切：分劑，又方文切。" },
-            { "work": "《經典釋文》", "quote": "《禮記》《莊子》「分」作名分義，皆音扶問反／符問反。" }
+            {
+              "work": "《廣韻》",
+              "quote": "扶問切：分劑，又方文切。"
+            },
+            {
+              "work": "《經典釋文》",
+              "quote": "《禮記》《莊子》「分」作名分義，皆音扶問反／符問反。"
+            }
           ],
           "corpus": [
-            { "source": "《禮記・禮運》", "text": "男有分，女有歸。", "note": "《釋文》「分，扶問反」，職分。" }
+            {
+              "source": "《禮記・禮運》",
+              "text": "男有分，女有歸。",
+              "note": "《釋文》「分，扶問反」，職分。"
+            }
           ],
-          "dialects": { "mandarin": "fèn", "cantonese": "fan6", "wu": "vəŋ6", "minnan": "hūn (hun6)", "hakka": "fun5" },
-          "sinoxenic": { "goon": "ぶん bun", "kanon": "ふん fun", "korean": "분 bun", "vietnamese": "phận" }
+          "dialects": {
+            "mandarin": "fèn",
+            "cantonese": "fan6",
+            "wu": "vəŋ6",
+            "minnan": "hūn (hun6)",
+            "hakka": "fun5"
+          },
+          "sinoxenic": {
+            "goon": "ぶん bun",
+            "kanon": "ふん fun",
+            "korean": "분 bun",
+            "vietnamese": "phận"
+          }
         }
       ]
     },
     {
       "id": "hao",
       "head": "好",
-      "chars": ["好"],
+      "chars": [
+        "好"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（形容詞）vs 去聲（意動・外向）",
@@ -690,39 +1601,98 @@
       "readings": [
         {
           "label": "形容詞・上聲",
-          "oc": { "bs": "*qʰˤuʔ", "zz": "*qʰuːʔ" },
-          "mc": { "fanqie": "呼皓切", "status": "曉開一豪上", "tupa": "hawq", "baxter": "xawX" },
+          "oc": {
+            "ocm": "*hûʔ",
+            "bs": "*qʰˤuʔ",
+            "zz": "*qʰuːʔ"
+          },
+          "mc": {
+            "fanqie": "呼皓切",
+            "status": "曉開一豪上",
+            "tupa": "hawq",
+            "baxter": "xawX"
+          },
           "gloss": "善也、美也、和好",
           "dicts": [
-            { "work": "《廣韻》", "quote": "呼皓切：善也，美也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "呼皓切：善也，美也。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・周南・關雎》", "text": "窈窕淑女，君子好逑。", "note": "美好義，讀呼皓切（hǎo）。" }
+            {
+              "source": "《詩・周南・關雎》",
+              "text": "窈窕淑女，君子好逑。",
+              "note": "美好義，讀呼皓切（hǎo）。"
+            }
           ],
-          "dialects": { "mandarin": "hǎo", "cantonese": "hou2", "wu": "hɔ5", "minnan": "hó (ho3)", "hakka": "hau3" },
-          "sinoxenic": { "goon": "こう kō", "kanon": "こう kō", "korean": "호 ho", "vietnamese": "hảo" }
+          "dialects": {
+            "mandarin": "hǎo",
+            "cantonese": "hou2",
+            "wu": "hɔ5",
+            "minnan": "hó (ho3)",
+            "hakka": "hau3"
+          },
+          "sinoxenic": {
+            "goon": "こう kō",
+            "kanon": "こう kō",
+            "korean": "호 ho",
+            "vietnamese": "hảo"
+          }
         },
         {
           "label": "他動（意動）・去聲",
-          "oc": { "bs": "*qʰˤuʔ-s", "zz": "*qʰuːs" },
-          "mc": { "fanqie": "呼到切", "status": "曉開一豪去", "tupa": "hawh", "baxter": "xawH" },
+          "oc": {
+            "ocm": "*hûh",
+            "bs": "*qʰˤuʔ-s",
+            "zz": "*qʰuːs"
+          },
+          "mc": {
+            "fanqie": "呼到切",
+            "status": "曉開一豪去",
+            "tupa": "hawh",
+            "baxter": "xawH"
+          },
           "gloss": "愛好、喜愛、好尚",
           "dicts": [
-            { "work": "《廣韻》", "quote": "呼到切：愛好。" },
-            { "work": "《羣經音辨》", "quote": "好，美也，呼皓切；愛也，呼報切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "呼到切：愛好。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "好，美也，呼皓切；愛也，呼報切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・雍也》", "text": "知之者不如好之者，好之者不如樂之者。", "note": "愛好義，讀呼到切（hào）。" }
+            {
+              "source": "《論語・雍也》",
+              "text": "知之者不如好之者，好之者不如樂之者。",
+              "note": "愛好義，讀呼到切（hào）。"
+            }
           ],
-          "dialects": { "mandarin": "hào", "cantonese": "hou3", "wu": "hɔ5", "minnan": "hòⁿ (hɔ̃5)", "hakka": "hau5" },
-          "sinoxenic": { "goon": "こう kō", "kanon": "こう kō", "korean": "호 ho", "vietnamese": "hiếu" }
+          "dialects": {
+            "mandarin": "hào",
+            "cantonese": "hou3",
+            "wu": "hɔ5",
+            "minnan": "hòⁿ (hɔ̃5)",
+            "hakka": "hau5"
+          },
+          "sinoxenic": {
+            "goon": "こう kō",
+            "kanon": "こう kō",
+            "korean": "호 ho",
+            "vietnamese": "hiếu"
+          }
         }
       ]
     },
     {
       "id": "e-wu",
       "head": "惡",
-      "chars": ["惡"],
+      "chars": [
+        "惡"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "入聲（形容詞）vs 去聲（意動・外向）",
@@ -731,39 +1701,98 @@
       "readings": [
         {
           "label": "形容詞・入聲",
-          "oc": { "bs": "*ʔˤak", "zz": "*qaːɡ" },
-          "mc": { "fanqie": "烏各切", "status": "影開一鐸入", "tupa": "qak", "baxter": "ʔak" },
+          "oc": {
+            "ocm": "*ʔâk",
+            "bs": "*ʔˤak",
+            "zz": "*qaːɡ"
+          },
+          "mc": {
+            "fanqie": "烏各切",
+            "status": "影開一鐸入",
+            "tupa": "qak",
+            "baxter": "ʔak"
+          },
           "gloss": "不善也、醜惡、罪惡",
           "dicts": [
-            { "work": "《廣韻》", "quote": "烏各切：不善也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "烏各切：不善也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・里仁》", "text": "恥惡衣惡食者，未足與議也。", "note": "粗劣不善，讀烏各切（è）。" }
+            {
+              "source": "《論語・里仁》",
+              "text": "恥惡衣惡食者，未足與議也。",
+              "note": "粗劣不善，讀烏各切（è）。"
+            }
           ],
-          "dialects": { "mandarin": "è", "cantonese": "ok3", "wu": "oʔ7", "minnan": "ok7", "hakka": "ok7" },
-          "sinoxenic": { "goon": "あく aku", "kanon": "あく aku", "korean": "악 ak", "vietnamese": "ác" }
+          "dialects": {
+            "mandarin": "è",
+            "cantonese": "ok3",
+            "wu": "oʔ7",
+            "minnan": "ok7",
+            "hakka": "ok7"
+          },
+          "sinoxenic": {
+            "goon": "あく aku",
+            "kanon": "あく aku",
+            "korean": "악 ak",
+            "vietnamese": "ác"
+          }
         },
         {
           "label": "他動（意動）・去聲",
-          "oc": { "bs": "*ʔˤak-s", "zz": "*qaːɡs" },
-          "mc": { "fanqie": "烏路切", "status": "影開一模去", "tupa": "qoh", "baxter": "ʔuH" },
+          "oc": {
+            "ocm": "*ʔâkh",
+            "bs": "*ʔˤak-s",
+            "zz": "*qaːɡs"
+          },
+          "mc": {
+            "fanqie": "烏路切",
+            "status": "影開一模去",
+            "tupa": "qoh",
+            "baxter": "ʔuH"
+          },
           "gloss": "憎惡、厭惡、羞恥",
           "dicts": [
-            { "work": "《廣韻》", "quote": "烏路切：憎也。" },
-            { "work": "《羣經音辨》", "quote": "惡，不善也，烏各切；憎也，烏路切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "烏路切：憎也。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "惡，不善也，烏各切；憎也，烏路切。"
+            }
           ],
           "corpus": [
-            { "source": "《大學》", "text": "如惡惡臭，如好好色。", "note": "前「惡」烏路切（憎惡），後「惡」烏各切（醜惡）；「好」亦同。" }
+            {
+              "source": "《大學》",
+              "text": "如惡惡臭，如好好色。",
+              "note": "前「惡」烏路切（憎惡），後「惡」烏各切（醜惡）；「好」亦同。"
+            }
           ],
-          "dialects": { "mandarin": "wù", "cantonese": "wu3", "wu": "u5", "minnan": "ò͘ (ɔ5)", "hakka": "vu5" },
-          "sinoxenic": { "goon": "う u", "kanon": "お o", "korean": "오 o", "vietnamese": "ố" }
+          "dialects": {
+            "mandarin": "wù",
+            "cantonese": "wu3",
+            "wu": "u5",
+            "minnan": "ò͘ (ɔ5)",
+            "hakka": "vu5"
+          },
+          "sinoxenic": {
+            "goon": "う u",
+            "kanon": "お o",
+            "korean": "오 o",
+            "vietnamese": "ố"
+          }
         }
       ]
     },
     {
       "id": "yu",
       "head": "語",
-      "chars": ["語"],
+      "chars": [
+        "語"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（言談）vs 去聲（外向・告訴）",
@@ -772,39 +1801,98 @@
       "readings": [
         {
           "label": "自動・名詞・上聲",
-          "oc": { "bs": "*ŋ(r)aʔ", "zz": "*ŋaʔ" },
-          "mc": { "fanqie": "魚巨切", "status": "疑開三魚上", "tupa": "ngyoq", "baxter": "ngjoX" },
+          "oc": {
+            "ocm": "*ŋaʔ",
+            "bs": "*ŋ(r)aʔ",
+            "zz": "*ŋaʔ"
+          },
+          "mc": {
+            "fanqie": "魚巨切",
+            "status": "疑開三魚上",
+            "tupa": "ngyoq",
+            "baxter": "ngjoX"
+          },
           "gloss": "言語、談論、論難",
           "dicts": [
-            { "work": "《廣韻》", "quote": "魚巨切：說也，言也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "魚巨切：說也，言也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・述而》", "text": "子不語怪、力、亂、神。", "note": "談論義，讀魚巨切（yǔ）。" }
+            {
+              "source": "《論語・述而》",
+              "text": "子不語怪、力、亂、神。",
+              "note": "談論義，讀魚巨切（yǔ）。"
+            }
           ],
-          "dialects": { "mandarin": "yǔ", "cantonese": "jyu5", "wu": "ȵy6", "minnan": "gú (gu3)", "hakka": "ngi1" },
-          "sinoxenic": { "goon": "ご go", "kanon": "ぎょ gyo", "korean": "어 eo", "vietnamese": "ngữ" }
+          "dialects": {
+            "mandarin": "yǔ",
+            "cantonese": "jyu5",
+            "wu": "ȵy6",
+            "minnan": "gú (gu3)",
+            "hakka": "ngi1"
+          },
+          "sinoxenic": {
+            "goon": "ご go",
+            "kanon": "ぎょ gyo",
+            "korean": "어 eo",
+            "vietnamese": "ngữ"
+          }
         },
         {
           "label": "他動（外向）・去聲",
-          "oc": { "bs": "*ŋ(r)aʔ-s", "zz": "*ŋas" },
-          "mc": { "fanqie": "牛倨切", "status": "疑開三魚去", "tupa": "ngyoh", "baxter": "ngjoH" },
+          "oc": {
+            "ocm": "*ŋah",
+            "bs": "*ŋ(r)aʔ-s",
+            "zz": "*ŋas"
+          },
+          "mc": {
+            "fanqie": "牛倨切",
+            "status": "疑開三魚去",
+            "tupa": "ngyoh",
+            "baxter": "ngjoH"
+          },
           "gloss": "告訴、告語（語某人以某事）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "牛倨切：告也。" },
-            { "work": "《羣經音辨》", "quote": "語，言也，魚巨切；告也，牛據切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "牛倨切：告也。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "語，言也，魚巨切；告也，牛據切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・陽貨》", "text": "居，吾語女。", "note": "《釋文》「語，魚據反」，我告訴你。" }
+            {
+              "source": "《論語・陽貨》",
+              "text": "居，吾語女。",
+              "note": "《釋文》「語，魚據反」，我告訴你。"
+            }
           ],
-          "dialects": { "mandarin": "yù", "cantonese": "jyu6", "wu": "ȵy6", "minnan": "gū (gu6)", "hakka": "ngi5" },
-          "sinoxenic": { "goon": "ご go", "kanon": "ぎょ gyo", "korean": "어 eo", "vietnamese": "ngứ" }
+          "dialects": {
+            "mandarin": "yù",
+            "cantonese": "jyu6",
+            "wu": "ȵy6",
+            "minnan": "gū (gu6)",
+            "hakka": "ngi5"
+          },
+          "sinoxenic": {
+            "goon": "ご go",
+            "kanon": "ぎょ gyo",
+            "korean": "어 eo",
+            "vietnamese": "ngứ"
+          }
         }
       ]
     },
     {
       "id": "yin",
       "head": "飲",
-      "chars": ["飲"],
+      "chars": [
+        "飲"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（自飲）vs 去聲（使動・給飲）",
@@ -813,39 +1901,99 @@
       "readings": [
         {
           "label": "自為動詞・上聲",
-          "oc": { "bs": "*q(r)[u]mʔ", "zz": "*qrɯmʔ" },
-          "mc": { "fanqie": "於錦切", "status": "影開三B侵上", "tupa": "qyimq", "baxter": "ʔimX" },
+          "oc": {
+            "ocm": "*ʔəmʔ",
+            "bs": "*q(r)[u]mʔ",
+            "zz": "*qrɯmʔ"
+          },
+          "mc": {
+            "fanqie": "於錦切",
+            "status": "影開三B侵上",
+            "tupa": "qyimq",
+            "baxter": "ʔimX"
+          },
           "gloss": "自飲、喝、飲料",
           "dicts": [
-            { "work": "《廣韻》", "quote": "於錦切：歠也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "於錦切：歠也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・雍也》", "text": "一簞食，一瓢飲。", "note": "飲用／飲料，讀於錦切（yǐn）。" }
+            {
+              "source": "《論語・雍也》",
+              "text": "一簞食，一瓢飲。",
+              "note": "飲用／飲料，讀於錦切（yǐn）。"
+            }
           ],
-          "dialects": { "mandarin": "yǐn", "cantonese": "jam2", "wu": "iŋ5", "minnan": "ím (im3)", "hakka": "im3" },
-          "sinoxenic": { "goon": "おん on", "kanon": "いん in", "korean": "음 eum", "vietnamese": "ẩm" }
+          "dialects": {
+            "mandarin": "yǐn",
+            "cantonese": "jam2",
+            "wu": "iŋ5",
+            "minnan": "ím (im3)",
+            "hakka": "im3"
+          },
+          "sinoxenic": {
+            "goon": "おん on",
+            "kanon": "いん in",
+            "korean": "음 eum",
+            "vietnamese": "ẩm"
+          }
         },
         {
           "label": "使動・去聲",
-          "oc": { "bs": "*q(r)[ə]mʔ-s", "zz": "*qrɯms" },
-          "mc": { "fanqie": "於禁切", "status": "影開三B侵去", "tupa": "qyimh", "baxter": "ʔimH" },
+          "oc": {
+            "ocm": "*ʔəms",
+            "bs": "*q(r)[ə]mʔ-s",
+            "zz": "*qrɯms"
+          },
+          "mc": {
+            "fanqie": "於禁切",
+            "status": "影開三B侵去",
+            "tupa": "qyimh",
+            "baxter": "ʔimH"
+          },
           "gloss": "給人或牲畜飲水（飲馬、飲之酒）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "於禁切：飲之也。" },
-            { "work": "《羣經音辨》", "quote": "飲，自歠也，於錦切；以飲飲之也，於禁切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "於禁切：飲之也。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "飲，自歠也，於錦切；以飲飲之也，於禁切。"
+            }
           ],
           "corpus": [
-            { "source": "《左傳・宣公十二年》", "text": "楚子北師次於郔，沈尹將中軍……飲馬於河。", "note": "《釋文》「飲，於鳩反（去聲）」，使馬飲水。" }
+            {
+              "source": "《左傳・宣公十二年》",
+              "text": "楚子北師次於郔，沈尹將中軍……飲馬於河。",
+              "note": "《釋文》「飲，於鳩反（去聲）」，使馬飲水。"
+            }
           ],
-          "dialects": { "mandarin": "yìn", "cantonese": "jam3", "wu": "iŋ5", "minnan": "ìm (im5)", "hakka": "im5" },
-          "sinoxenic": { "goon": "おん on", "kanon": "いん in", "korean": "음 eum", "vietnamese": "ấm" }
+          "dialects": {
+            "mandarin": "yìn",
+            "cantonese": "jam3",
+            "wu": "iŋ5",
+            "minnan": "ìm (im5)",
+            "hakka": "im5"
+          },
+          "sinoxenic": {
+            "goon": "おん on",
+            "kanon": "いん in",
+            "korean": "음 eum",
+            "vietnamese": "ấm"
+          }
         }
       ]
     },
     {
       "id": "shi-si",
       "head": "食",
-      "chars": ["食", "飼"],
+      "chars": [
+        "食",
+        "飼"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "入聲（自食）vs 去聲（使動・飯食）",
@@ -854,40 +2002,103 @@
       "readings": [
         {
           "label": "自為動詞・入聲",
-          "oc": { "bs": "*mə-lək", "zz": "*ɦljɯɡ" },
-          "mc": { "fanqie": "乘力切", "status": "船開三職入", "tupa": "zjyk", "baxter": "zyik" },
+          "oc": {
+            "ocm": "*m-lək",
+            "bs": "*mə-lək",
+            "zz": "*ɦljɯɡ"
+          },
+          "mc": {
+            "fanqie": "乘力切",
+            "status": "船開三職入",
+            "tupa": "zjyk",
+            "baxter": "zyik"
+          },
           "gloss": "吃、進食、日月蝕",
           "dicts": [
-            { "work": "《廣韻》", "quote": "乘力切：飲食。" }
+            {
+              "work": "《廣韻》",
+              "quote": "乘力切：飲食。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・衛靈公》", "text": "吾嘗終日不食，終夜不寢。", "note": "進食，讀乘力切（shí）。" }
+            {
+              "source": "《論語・衛靈公》",
+              "text": "吾嘗終日不食，終夜不寢。",
+              "note": "進食，讀乘力切（shí）。"
+            }
           ],
-          "dialects": { "mandarin": "shí", "cantonese": "sik6", "wu": "zəʔ8", "minnan": "si̍k / tsia̍h", "hakka": "sət8" },
-          "sinoxenic": { "goon": "じき jiki", "kanon": "しょく shoku", "korean": "식 sik", "vietnamese": "thực" }
+          "dialects": {
+            "mandarin": "shí",
+            "cantonese": "sik6",
+            "wu": "zəʔ8",
+            "minnan": "si̍k / tsia̍h",
+            "hakka": "sət8"
+          },
+          "sinoxenic": {
+            "goon": "じき jiki",
+            "kanon": "しょく shoku",
+            "korean": "식 sik",
+            "vietnamese": "thực"
+          }
         },
         {
           "label": "使動・名詞・去聲（後作「飼」）",
-          "oc": { "bs": "*s-m-lək-s", "zz": "*lɯɡs" },
-          "mc": { "fanqie": "祥吏切", "status": "邪開三之去", "tupa": "zsyh", "baxter": "ziH" },
+          "oc": {
+            "ocm": "*s-ləkh",
+            "bs": "*s-m-lək-s",
+            "zz": "*lɯɡs"
+          },
+          "mc": {
+            "fanqie": "祥吏切",
+            "status": "邪開三之去",
+            "tupa": "zsyh",
+            "baxter": "ziH"
+          },
           "gloss": "給人吃、飯食、糧食（簞食）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "祥吏切：飯也，又音蝕。" },
-            { "work": "《羣經音辨》", "quote": "食，茹也，乘力切；以食食之也，祥吏切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "祥吏切：飯也，又音蝕。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "食，茹也，乘力切；以食食之也，祥吏切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・雍也》", "text": "一簞食，一瓢飲。", "note": "《釋文》「食，音嗣」，飯食名詞。" },
-            { "source": "《孟子・滕文公上》", "text": "勞力者治於人；治於人者食人，治人者食於人。", "note": "「食人」音嗣（sì），供養他人。" }
+            {
+              "source": "《論語・雍也》",
+              "text": "一簞食，一瓢飲。",
+              "note": "《釋文》「食，音嗣」，飯食名詞。"
+            },
+            {
+              "source": "《孟子・滕文公上》",
+              "text": "勞力者治於人；治於人者食人，治人者食於人。",
+              "note": "「食人」音嗣（sì），供養他人。"
+            }
           ],
-          "dialects": { "mandarin": "sì", "cantonese": "zi6", "wu": "zɿ6", "minnan": "sū (su6)", "hakka": "sɿ5" },
-          "sinoxenic": { "goon": "じ ji", "kanon": "し shi", "korean": "사 sa", "vietnamese": "tự" }
+          "dialects": {
+            "mandarin": "sì",
+            "cantonese": "zi6",
+            "wu": "zɿ6",
+            "minnan": "sū (su6)",
+            "hakka": "sɿ5"
+          },
+          "sinoxenic": {
+            "goon": "じ ji",
+            "kanon": "し shi",
+            "korean": "사 sa",
+            "vietnamese": "tự"
+          }
         }
       ]
     },
     {
       "id": "qi",
       "head": "騎",
-      "chars": ["騎"],
+      "chars": [
+        "騎"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（動詞）vs 去聲（名詞化）",
@@ -896,38 +2107,94 @@
       "readings": [
         {
           "label": "動詞・平聲",
-          "oc": { "bs": "*C.g(r)aj", "zz": "*ɡral" },
-          "mc": { "fanqie": "渠羈切", "status": "羣開三B支平", "tupa": "gye", "baxter": "gje" },
+          "oc": {
+            "ocm": "*gai",
+            "bs": "*C.g(r)aj",
+            "zz": "*ɡral"
+          },
+          "mc": {
+            "fanqie": "渠羈切",
+            "status": "羣開三B支平",
+            "tupa": "gye",
+            "baxter": "gje"
+          },
           "gloss": "跨馬、騎乘",
           "dicts": [
-            { "work": "《廣韻》", "quote": "渠羈切：跨馬也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "渠羈切：跨馬也。"
+            }
           ],
           "corpus": [
-            { "source": "《禮記・曲禮上》", "text": "前有車騎，則載飛鴻。", "note": "動詞跨馬讀渠羈切（qí），此句「車騎」名詞讀去聲奇寄切。" }
+            {
+              "source": "《禮記・曲禮上》",
+              "text": "前有車騎，則載飛鴻。",
+              "note": "動詞跨馬讀渠羈切（qí），此句「車騎」名詞讀去聲奇寄切。"
+            }
           ],
-          "dialects": { "mandarin": "qí", "cantonese": "kei4 / ke4", "wu": "dʑi6", "minnan": "khiâ / kî", "hakka": "khi2" },
-          "sinoxenic": { "goon": "ぎ gi", "kanon": "き ki", "korean": "기 gi", "vietnamese": "kỵ" }
+          "dialects": {
+            "mandarin": "qí",
+            "cantonese": "kei4 / ke4",
+            "wu": "dʑi6",
+            "minnan": "khiâ / kî",
+            "hakka": "khi2"
+          },
+          "sinoxenic": {
+            "goon": "ぎ gi",
+            "kanon": "き ki",
+            "korean": "기 gi",
+            "vietnamese": "kỵ"
+          }
         },
         {
           "label": "名詞・去聲",
-          "oc": { "bs": "*[g](r)aj-s", "zz": "*ɡrals" },
-          "mc": { "fanqie": "奇寄切", "status": "羣開三B支去", "tupa": "gyeh", "baxter": "gjeH" },
+          "oc": {
+            "ocm": "*gaih",
+            "bs": "*[g](r)aj-s",
+            "zz": "*ɡrals"
+          },
+          "mc": {
+            "fanqie": "奇寄切",
+            "status": "羣開三B支去",
+            "tupa": "gyeh",
+            "baxter": "gjeH"
+          },
           "gloss": "騎兵、坐騎、車騎",
           "dicts": [
-            { "work": "《廣韻》", "quote": "奇寄切：騎乘，又渠羈切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "奇寄切：騎乘，又渠羈切。"
+            }
           ],
           "corpus": [
-            { "source": "《史記・項羽本紀》", "text": "項王乃上馬騎，麾下壯士騎從者八百餘人。", "note": "前者動詞平聲，後者名詞去聲（舊讀 jì，粵語 gei6）。" }
+            {
+              "source": "《史記・項羽本紀》",
+              "text": "項王乃上馬騎，麾下壯士騎從者八百餘人。",
+              "note": "前者動詞平聲，後者名詞去聲（舊讀 jì，粵語 gei6）。"
+            }
           ],
-          "dialects": { "mandarin": "jì (舊讀) / qí", "cantonese": "gei6", "wu": "dʑi6", "minnan": "kī (ki6)", "hakka": "khi5" },
-          "sinoxenic": { "goon": "ぎ gi", "kanon": "き ki", "korean": "기 gi", "vietnamese": "kỵ" }
+          "dialects": {
+            "mandarin": "jì (舊讀) / qí",
+            "cantonese": "gei6",
+            "wu": "dʑi6",
+            "minnan": "kī (ki6)",
+            "hakka": "khi5"
+          },
+          "sinoxenic": {
+            "goon": "ぎ gi",
+            "kanon": "き ki",
+            "korean": "기 gi",
+            "vietnamese": "kỵ"
+          }
         }
       ]
     },
     {
       "id": "cheng",
       "head": "乘",
-      "chars": ["乘"],
+      "chars": [
+        "乘"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（動詞）vs 去聲（名詞・量詞）",
@@ -936,38 +2203,94 @@
       "readings": [
         {
           "label": "動詞・平聲",
-          "oc": { "bs": "*Cə.ləŋ", "zz": "*ɦljɯŋ" },
-          "mc": { "fanqie": "食陵切", "status": "船開三蒸平", "tupa": "zjyng", "baxter": "zying" },
+          "oc": {
+            "ocm": "*m-ləŋ",
+            "bs": "*Cə.ləŋ",
+            "zz": "*ɦljɯŋ"
+          },
+          "mc": {
+            "fanqie": "食陵切",
+            "status": "船開三蒸平",
+            "tupa": "zjyng",
+            "baxter": "zying"
+          },
           "gloss": "駕乘、登也、憑藉、乘法",
           "dicts": [
-            { "work": "《廣韻》", "quote": "食陵切：駕也，勝也，登也，守也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "食陵切：駕也，勝也，登也，守也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・公冶長》", "text": "道不行，乘桴浮于海。", "note": "乘坐義，讀食陵切（chéng）。" }
+            {
+              "source": "《論語・公冶長》",
+              "text": "道不行，乘桴浮于海。",
+              "note": "乘坐義，讀食陵切（chéng）。"
+            }
           ],
-          "dialects": { "mandarin": "chéng", "cantonese": "sing4", "wu": "zəŋ6", "minnan": "sîng (siŋ2)", "hakka": "sən2" },
-          "sinoxenic": { "goon": "じょう jō", "kanon": "しょう shō", "korean": "승 seung", "vietnamese": "thừa" }
+          "dialects": {
+            "mandarin": "chéng",
+            "cantonese": "sing4",
+            "wu": "zəŋ6",
+            "minnan": "sîng (siŋ2)",
+            "hakka": "sən2"
+          },
+          "sinoxenic": {
+            "goon": "じょう jō",
+            "kanon": "しょう shō",
+            "korean": "승 seung",
+            "vietnamese": "thừa"
+          }
         },
         {
           "label": "名詞・量詞・去聲",
-          "oc": { "bs": "*Cə.ləŋ-s", "zz": "*ɦljɯŋs" },
-          "mc": { "fanqie": "實證切", "status": "船開三蒸去", "tupa": "zjyngh", "baxter": "zyingH" },
+          "oc": {
+            "ocm": "*m-ləŋh",
+            "bs": "*Cə.ləŋ-s",
+            "zz": "*ɦljɯŋs"
+          },
+          "mc": {
+            "fanqie": "實證切",
+            "status": "船開三蒸去",
+            "tupa": "zjyngh",
+            "baxter": "zyingH"
+          },
           "gloss": "兵車一輛（四馬）、史乘、佛家大乘",
           "dicts": [
-            { "work": "《廣韻》", "quote": "實證切：車乘也，又食陵切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "實證切：車乘也，又食陵切。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・學而》", "text": "道千乘之國，敬事而信。", "note": "《釋文》「乘，繩證反」，千輛兵車（shèng）。" }
+            {
+              "source": "《論語・學而》",
+              "text": "道千乘之國，敬事而信。",
+              "note": "《釋文》「乘，繩證反」，千輛兵車（shèng）。"
+            }
           ],
-          "dialects": { "mandarin": "shèng", "cantonese": "sing6", "wu": "zəŋ6", "minnan": "sīng (siŋ6)", "hakka": "sən5" },
-          "sinoxenic": { "goon": "じょう jō", "kanon": "しょう shō", "korean": "승 seung", "vietnamese": "thặng" }
+          "dialects": {
+            "mandarin": "shèng",
+            "cantonese": "sing6",
+            "wu": "zəŋ6",
+            "minnan": "sīng (siŋ6)",
+            "hakka": "sən5"
+          },
+          "sinoxenic": {
+            "goon": "じょう jō",
+            "kanon": "しょう shō",
+            "korean": "승 seung",
+            "vietnamese": "thặng"
+          }
         }
       ]
     },
     {
       "id": "chuan",
       "head": "傳",
-      "chars": ["傳"],
+      "chars": [
+        "傳"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（動詞）vs 去聲（名詞化）",
@@ -976,38 +2299,94 @@
       "readings": [
         {
           "label": "動詞・平聲",
-          "oc": { "bs": "*m-tron", "zz": "*don" },
-          "mc": { "fanqie": "直攣切", "status": "澄合三仙平", "tupa": "drwien", "baxter": "drjwen" },
+          "oc": {
+            "ocm": "*dron",
+            "bs": "*m-tron",
+            "zz": "*don"
+          },
+          "mc": {
+            "fanqie": "直攣切",
+            "status": "澄合三仙平",
+            "tupa": "drwien",
+            "baxter": "drjwen"
+          },
           "gloss": "轉授、傳遞、流傳",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直攣切：轉也，授也，續也，布也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直攣切：轉也，授也，續也，布也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・學而》", "text": "傳不習乎？", "note": "師所傳授，動詞平聲（chuán）。" }
+            {
+              "source": "《論語・學而》",
+              "text": "傳不習乎？",
+              "note": "師所傳授，動詞平聲（chuán）。"
+            }
           ],
-          "dialects": { "mandarin": "chuán", "cantonese": "cyun4", "wu": "zø6", "minnan": "thuân / tn̂g", "hakka": "tshon2" },
-          "sinoxenic": { "goon": "でん den", "kanon": "てん ten", "korean": "전 jeon", "vietnamese": "truyền" }
+          "dialects": {
+            "mandarin": "chuán",
+            "cantonese": "cyun4",
+            "wu": "zø6",
+            "minnan": "thuân / tn̂g",
+            "hakka": "tshon2"
+          },
+          "sinoxenic": {
+            "goon": "でん den",
+            "kanon": "てん ten",
+            "korean": "전 jeon",
+            "vietnamese": "truyền"
+          }
         },
         {
           "label": "名詞・去聲",
-          "oc": { "bs": "*N-tron-s", "zz": "*dons" },
-          "mc": { "fanqie": "直戀切", "status": "澄合三仙去", "tupa": "drwienh", "baxter": "drjwenH" },
+          "oc": {
+            "ocm": "*drons",
+            "bs": "*N-tron-s",
+            "zz": "*dons"
+          },
+          "mc": {
+            "fanqie": "直戀切",
+            "status": "澄合三仙去",
+            "tupa": "drwienh",
+            "baxter": "drjwenH"
+          },
           "gloss": "驛站車馬、傳記、經傳（左傳、列傳）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直戀切：訓也，又驛遞曰傳，又知戀、直攣二切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直戀切：訓也，又驛遞曰傳，又知戀、直攣二切。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・公孫丑上》", "text": "德之流行，速於置郵而傳命。", "note": "此處「傳命」平聲；《左傳》《春秋公羊傳》之「傳」讀去聲直戀切（zhuàn）。" }
+            {
+              "source": "《孟子・公孫丑上》",
+              "text": "德之流行，速於置郵而傳命。",
+              "note": "此處「傳命」平聲；《左傳》《春秋公羊傳》之「傳」讀去聲直戀切（zhuàn）。"
+            }
           ],
-          "dialects": { "mandarin": "zhuàn", "cantonese": "zyun6", "wu": "zø6", "minnan": "tuān (tuan6)", "hakka": "tshon5" },
-          "sinoxenic": { "goon": "でん den", "kanon": "てん ten", "korean": "전 jeon", "vietnamese": "truyện" }
+          "dialects": {
+            "mandarin": "zhuàn",
+            "cantonese": "zyun6",
+            "wu": "zø6",
+            "minnan": "tuān (tuan6)",
+            "hakka": "tshon5"
+          },
+          "sinoxenic": {
+            "goon": "でん den",
+            "kanon": "てん ten",
+            "korean": "전 jeon",
+            "vietnamese": "truyện"
+          }
         }
       ]
     },
     {
       "id": "shu-num",
       "head": "數",
-      "chars": ["數"],
+      "chars": [
+        "數"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（動詞）vs 去聲（名詞）vs 入聲（副詞）",
@@ -1016,52 +2395,135 @@
       "readings": [
         {
           "label": "動詞・上聲",
-          "oc": { "bs": "*s-roʔ", "zz": "*sroʔ" },
-          "mc": { "fanqie": "所矩切", "status": "生三虞上", "tupa": "sruoq", "baxter": "srjuX" },
+          "oc": {
+            "ocm": "*sroʔ",
+            "bs": "*s-roʔ",
+            "zz": "*sroʔ"
+          },
+          "mc": {
+            "fanqie": "所矩切",
+            "status": "生三虞上",
+            "tupa": "sruoq",
+            "baxter": "srjuX"
+          },
           "gloss": "計算、列舉、責數",
           "dicts": [
-            { "work": "《廣韻》", "quote": "所矩切：計也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "所矩切：計也。"
+            }
           ],
           "corpus": [
-            { "source": "《左傳・昭公二年》", "text": "數之以其罪。", "note": "列舉責數，讀所矩切（shǔ）。" }
+            {
+              "source": "《左傳・昭公二年》",
+              "text": "數之以其罪。",
+              "note": "列舉責數，讀所矩切（shǔ）。"
+            }
           ],
-          "dialects": { "mandarin": "shǔ", "cantonese": "sou2", "wu": "su5", "minnan": "sò͘ (sɔ5)", "hakka": "su3" },
-          "sinoxenic": { "goon": "しゅ shu", "kanon": "す su", "korean": "수 su", "vietnamese": "sổ" }
+          "dialects": {
+            "mandarin": "shǔ",
+            "cantonese": "sou2",
+            "wu": "su5",
+            "minnan": "sò͘ (sɔ5)",
+            "hakka": "su3"
+          },
+          "sinoxenic": {
+            "goon": "しゅ shu",
+            "kanon": "す su",
+            "korean": "수 su",
+            "vietnamese": "sổ"
+          }
         },
         {
           "label": "名詞・去聲",
-          "oc": { "bs": "*s-roʔ-s", "zz": "*sros" },
-          "mc": { "fanqie": "色句切", "status": "生三虞去", "tupa": "sruoh", "baxter": "srjuH" },
+          "oc": {
+            "ocm": "*sroh",
+            "bs": "*s-roʔ-s",
+            "zz": "*sros"
+          },
+          "mc": {
+            "fanqie": "色句切",
+            "status": "生三虞去",
+            "tupa": "sruoh",
+            "baxter": "srjuH"
+          },
           "gloss": "數目、度數、法術、氣數",
           "dicts": [
-            { "work": "《廣韻》", "quote": "色句切：算數。" }
+            {
+              "work": "《廣韻》",
+              "quote": "色句切：算數。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・告子上》", "text": "今夫弈之為數，小數也。", "note": "技藝・術數，名詞去聲（shù）。" }
+            {
+              "source": "《孟子・告子上》",
+              "text": "今夫弈之為數，小數也。",
+              "note": "技藝・術數，名詞去聲（shù）。"
+            }
           ],
-          "dialects": { "mandarin": "shù", "cantonese": "sou3", "wu": "su5", "minnan": "sò͘ (sɔ5)", "hakka": "su5" },
-          "sinoxenic": { "goon": "しゅ shu", "kanon": "すう sū", "korean": "수 su", "vietnamese": "số" }
+          "dialects": {
+            "mandarin": "shù",
+            "cantonese": "sou3",
+            "wu": "su5",
+            "minnan": "sò͘ (sɔ5)",
+            "hakka": "su5"
+          },
+          "sinoxenic": {
+            "goon": "しゅ shu",
+            "kanon": "すう sū",
+            "korean": "수 su",
+            "vietnamese": "số"
+          }
         },
         {
           "label": "副詞・形容詞・入聲",
-          "oc": { "bs": "*s-rok", "zz": "*sroːɡ" },
-          "mc": { "fanqie": "所角切", "status": "生開二江入", "tupa": "sroeuk", "baxter": "sraewk" },
+          "oc": {
+            "ocm": "*srôk",
+            "bs": "*s-rok",
+            "zz": "*sroːɡ"
+          },
+          "mc": {
+            "fanqie": "所角切",
+            "status": "生開二江入",
+            "tupa": "sroeuk",
+            "baxter": "sraewk"
+          },
           "gloss": "頻數、屢次、細密（數罟）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "所角切：頻數。" }
+            {
+              "work": "《廣韻》",
+              "quote": "所角切：頻數。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・梁惠王上》", "text": "數罟不入洿池，魚鼈不可勝食也。", "note": "細密之網，讀所角切（shuò，粵語 cuk1）。" }
+            {
+              "source": "《孟子・梁惠王上》",
+              "text": "數罟不入洿池，魚鼈不可勝食也。",
+              "note": "細密之網，讀所角切（shuò，粵語 cuk1）。"
+            }
           ],
-          "dialects": { "mandarin": "shuò", "cantonese": "cuk1 / sok3", "wu": "soʔ7", "minnan": "sok7", "hakka": "suk7" },
-          "sinoxenic": { "goon": "さく saku / そく soku", "kanon": "さく saku", "korean": "삭 sak / 촉 chok", "vietnamese": "sác / xúc" }
+          "dialects": {
+            "mandarin": "shuò",
+            "cantonese": "cuk1 / sok3",
+            "wu": "soʔ7",
+            "minnan": "sok7",
+            "hakka": "suk7"
+          },
+          "sinoxenic": {
+            "goon": "さく saku / そく soku",
+            "kanon": "さく saku",
+            "korean": "삭 sak / 촉 chok",
+            "vietnamese": "sác / xúc"
+          }
         }
       ]
     },
     {
       "id": "chu",
       "head": "處",
-      "chars": ["處"],
+      "chars": [
+        "處"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（動詞）vs 去聲（場所名詞）",
@@ -1070,38 +2532,94 @@
       "readings": [
         {
           "label": "動詞・上聲",
-          "oc": { "bs": "*t.qʰaʔ", "zz": "*kʰljaʔ" },
-          "mc": { "fanqie": "昌與切", "status": "昌三魚上", "tupa": "tjhyoq", "baxter": "tsyhoX" },
+          "oc": {
+            "ocm": "*k-hlaʔ",
+            "bs": "*t.qʰaʔ",
+            "zz": "*kʰljaʔ"
+          },
+          "mc": {
+            "fanqie": "昌與切",
+            "status": "昌三魚上",
+            "tupa": "tjhyoq",
+            "baxter": "tsyhoX"
+          },
           "gloss": "居住、停留、置身、處置",
           "dicts": [
-            { "work": "《廣韻》", "quote": "昌與切：居也，止也，制也，息也，留也，定也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "昌與切：居也，止也，制也，息也，留也，定也。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・里仁》", "text": "不仁者不可以久處約，不可以長處樂。", "note": "居處義，讀昌與切（chǔ）。" }
+            {
+              "source": "《論語・里仁》",
+              "text": "不仁者不可以久處約，不可以長處樂。",
+              "note": "居處義，讀昌與切（chǔ）。"
+            }
           ],
-          "dialects": { "mandarin": "chǔ", "cantonese": "cyu2", "wu": "tsʰɿ5", "minnan": "tshú (tsʰu3)", "hakka": "tshu3" },
-          "sinoxenic": { "goon": "しょ sho", "kanon": "しょ sho", "korean": "처 cheo", "vietnamese": "xử" }
+          "dialects": {
+            "mandarin": "chǔ",
+            "cantonese": "cyu2",
+            "wu": "tsʰɿ5",
+            "minnan": "tshú (tsʰu3)",
+            "hakka": "tshu3"
+          },
+          "sinoxenic": {
+            "goon": "しょ sho",
+            "kanon": "しょ sho",
+            "korean": "처 cheo",
+            "vietnamese": "xử"
+          }
         },
         {
           "label": "名詞・去聲",
-          "oc": { "bs": "*t.qʰaʔ-s", "zz": "*kʰljas" },
-          "mc": { "fanqie": "昌據切", "status": "昌三魚去", "tupa": "tjhyoh", "baxter": "tsyhoH" },
+          "oc": {
+            "ocm": "*k-hlah",
+            "bs": "*t.qʰaʔ-s",
+            "zz": "*kʰljas"
+          },
+          "mc": {
+            "fanqie": "昌據切",
+            "status": "昌三魚去",
+            "tupa": "tjhyoh",
+            "baxter": "tsyhoH"
+          },
           "gloss": "處所、地方、部司",
           "dicts": [
-            { "work": "《廣韻》", "quote": "昌據切：處所也，又昌與切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "昌據切：處所也，又昌與切。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・公孫丑上》", "text": "莫之與京……天下之民皆悅而願為之氓矣。", "note": "凡「何處」「處所」皆讀昌據切（chù）。" }
+            {
+              "source": "《孟子・公孫丑上》",
+              "text": "莫之與京……天下之民皆悅而願為之氓矣。",
+              "note": "凡「何處」「處所」皆讀昌據切（chù）。"
+            }
           ],
-          "dialects": { "mandarin": "chù", "cantonese": "cyu3 / syu3", "wu": "tsʰɿ5", "minnan": "tshù (tsʰu5)", "hakka": "tshu5" },
-          "sinoxenic": { "goon": "しょ sho", "kanon": "しょ sho", "korean": "처 cheo", "vietnamese": "xứ" }
+          "dialects": {
+            "mandarin": "chù",
+            "cantonese": "cyu3 / syu3",
+            "wu": "tsʰɿ5",
+            "minnan": "tshù (tsʰu5)",
+            "hakka": "tshu5"
+          },
+          "sinoxenic": {
+            "goon": "しょ sho",
+            "kanon": "しょ sho",
+            "korean": "처 cheo",
+            "vietnamese": "xứ"
+          }
         }
       ]
     },
     {
       "id": "wang",
       "head": "王",
-      "chars": ["王"],
+      "chars": [
+        "王"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（名詞）vs 去聲（名詞→動詞）",
@@ -1110,39 +2628,98 @@
       "readings": [
         {
           "label": "名詞・平聲",
-          "oc": { "bs": "*ɢʷaŋ", "zz": "*ɢʷaŋ" },
-          "mc": { "fanqie": "雨方切", "status": "云合三陽平", "tupa": "uang", "baxter": "hjwang" },
+          "oc": {
+            "ocm": "*waŋ",
+            "bs": "*ɢʷaŋ",
+            "zz": "*ɢʷaŋ"
+          },
+          "mc": {
+            "fanqie": "雨方切",
+            "status": "云合三陽平",
+            "tupa": "uang",
+            "baxter": "hjwang"
+          },
           "gloss": "君王、天子、王爵",
           "dicts": [
-            { "work": "《廣韻》", "quote": "雨方切：大也，君也，天下所歸往也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "雨方切：大也，君也，天下所歸往也。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・梁惠王上》", "text": "王何必曰利？", "note": "稱謂名詞，讀雨方切（wáng）。" }
+            {
+              "source": "《孟子・梁惠王上》",
+              "text": "王何必曰利？",
+              "note": "稱謂名詞，讀雨方切（wáng）。"
+            }
           ],
-          "dialects": { "mandarin": "wáng", "cantonese": "wong4", "wu": "ɦuɑ̃6", "minnan": "ông (ɔŋ2)", "hakka": "vong2" },
-          "sinoxenic": { "goon": "おう ō", "kanon": "おう ō", "korean": "왕 wang", "vietnamese": "vương" }
+          "dialects": {
+            "mandarin": "wáng",
+            "cantonese": "wong4",
+            "wu": "ɦuɑ̃6",
+            "minnan": "ông (ɔŋ2)",
+            "hakka": "vong2"
+          },
+          "sinoxenic": {
+            "goon": "おう ō",
+            "kanon": "おう ō",
+            "korean": "왕 wang",
+            "vietnamese": "vương"
+          }
         },
         {
           "label": "動詞・去聲",
-          "oc": { "bs": "*ɢʷaŋ-s", "zz": "*ɢʷaŋs" },
-          "mc": { "fanqie": "于放切", "status": "云合三陽去", "tupa": "uangh", "baxter": "hjwangH" },
+          "oc": {
+            "ocm": "*waŋh",
+            "bs": "*ɢʷaŋ-s",
+            "zz": "*ɢʷaŋs"
+          },
+          "mc": {
+            "fanqie": "于放切",
+            "status": "云合三陽去",
+            "tupa": "uangh",
+            "baxter": "hjwangH"
+          },
           "gloss": "稱王、以王道統治天下",
           "dicts": [
-            { "work": "《廣韻》", "quote": "于放切：霸王，又盛也，又雨方切。" },
-            { "work": "《羣經音辨》", "quote": "王，君也，雨方切；有天下也，于放切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "于放切：霸王，又盛也，又雨方切。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "王，君也，雨方切；有天下也，于放切。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・梁惠王上》", "text": "保民而王，莫之能禦也。", "note": "動詞「稱王於天下」，讀于放切（wàng，粵語 wong6，漢越 vượng）。" }
+            {
+              "source": "《孟子・梁惠王上》",
+              "text": "保民而王，莫之能禦也。",
+              "note": "動詞「稱王於天下」，讀于放切（wàng，粵語 wong6，漢越 vượng）。"
+            }
           ],
-          "dialects": { "mandarin": "wàng", "cantonese": "wong6", "wu": "ɦuɑ̃6", "minnan": "ōng (ɔŋ6)", "hakka": "vong5" },
-          "sinoxenic": { "goon": "おう ō", "kanon": "おう ō", "korean": "왕 wang", "vietnamese": "vượng" }
+          "dialects": {
+            "mandarin": "wàng",
+            "cantonese": "wong6",
+            "wu": "ɦuɑ̃6",
+            "minnan": "ōng (ɔŋ6)",
+            "hakka": "vong5"
+          },
+          "sinoxenic": {
+            "goon": "おう ō",
+            "kanon": "おう ō",
+            "korean": "왕 wang",
+            "vietnamese": "vượng"
+          }
         }
       ]
     },
     {
       "id": "zhi",
       "head": "治",
-      "chars": ["治"],
+      "chars": [
+        "治"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（動詞治理）vs 去聲（結果狀態・治世）",
@@ -1151,39 +2728,98 @@
       "readings": [
         {
           "label": "動詞・平聲",
-          "oc": { "bs": "*C.lrə", "zz": "*l'ɯ" },
-          "mc": { "fanqie": "直之切", "status": "澄開三之平", "tupa": "dry", "baxter": "dri" },
+          "oc": {
+            "ocm": "*drə",
+            "bs": "*C.lrə",
+            "zz": "*l'ɯ"
+          },
+          "mc": {
+            "fanqie": "直之切",
+            "status": "澄開三之平",
+            "tupa": "dry",
+            "baxter": "dri"
+          },
           "gloss": "理也、治理、修治、懲治",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直之切：水名，又理也，又直利切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直之切：水名，又理也，又直利切。"
+            }
           ],
           "corpus": [
-            { "source": "《大學》", "text": "欲治其國者，先齊其家。", "note": "動詞「治理」，《釋文》「治，直吏反，一音直之反」，平聲為本讀（chí，粵語 ci4）。" }
+            {
+              "source": "《大學》",
+              "text": "欲治其國者，先齊其家。",
+              "note": "動詞「治理」，《釋文》「治，直吏反，一音直之反」，平聲為本讀（chí，粵語 ci4）。"
+            }
           ],
-          "dialects": { "mandarin": "chí (古平聲) / zhì", "cantonese": "ci4", "wu": "zɿ6", "minnan": "tī (ti6)", "hakka": "tshɿ2" },
-          "sinoxenic": { "goon": "じ ji", "kanon": "ち chi", "korean": "치 chi", "vietnamese": "trị" }
+          "dialects": {
+            "mandarin": "chí (古平聲) / zhì",
+            "cantonese": "ci4",
+            "wu": "zɿ6",
+            "minnan": "tī (ti6)",
+            "hakka": "tshɿ2"
+          },
+          "sinoxenic": {
+            "goon": "じ ji",
+            "kanon": "ち chi",
+            "korean": "치 chi",
+            "vietnamese": "trị"
+          }
         },
         {
           "label": "形容詞・名詞・去聲",
-          "oc": { "bs": "*lrə-s", "zz": "*l'ɯs" },
-          "mc": { "fanqie": "直吏切", "status": "澄開三之去", "tupa": "dryh", "baxter": "driH" },
+          "oc": {
+            "ocm": "*drəh",
+            "bs": "*lrə-s",
+            "zz": "*l'ɯs"
+          },
+          "mc": {
+            "fanqie": "直吏切",
+            "status": "澄開三之去",
+            "tupa": "dryh",
+            "baxter": "driH"
+          },
           "gloss": "太平、大治（結果狀態）、官府治所",
           "dicts": [
-            { "work": "《廣韻》", "quote": "直利切（又直吏切）：理也（又治亂之治、治所）。" },
-            { "work": "《羣經音辨》", "quote": "治，理之也，直之切；致理也，直吏切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "直利切（又直吏切）：理也（又治亂之治、治所）。"
+            },
+            {
+              "work": "《羣經音辨》",
+              "quote": "治，理之也，直之切；致理也，直吏切。"
+            }
           ],
           "corpus": [
-            { "source": "《大學》", "text": "家齊而後國治，國治而後天下平。", "note": "「國治」為已治之結果狀態，讀去聲直吏切（zhì，粵語 zi6）。" }
+            {
+              "source": "《大學》",
+              "text": "家齊而後國治，國治而後天下平。",
+              "note": "「國治」為已治之結果狀態，讀去聲直吏切（zhì，粵語 zi6）。"
+            }
           ],
-          "dialects": { "mandarin": "zhì", "cantonese": "zi6", "wu": "zɿ6", "minnan": "tī (ti6)", "hakka": "tshɿ5" },
-          "sinoxenic": { "goon": "じ ji", "kanon": "ち chi", "korean": "치 chi", "vietnamese": "trị" }
+          "dialects": {
+            "mandarin": "zhì",
+            "cantonese": "zi6",
+            "wu": "zɿ6",
+            "minnan": "tī (ti6)",
+            "hakka": "tshɿ5"
+          },
+          "sinoxenic": {
+            "goon": "じ ji",
+            "kanon": "ち chi",
+            "korean": "치 chi",
+            "vietnamese": "trị"
+          }
         }
       ]
     },
     {
       "id": "yi",
       "head": "衣",
-      "chars": ["衣"],
+      "chars": [
+        "衣"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（名詞）vs 去聲（名詞→動詞）",
@@ -1192,38 +2828,94 @@
       "readings": [
         {
           "label": "名詞・平聲",
-          "oc": { "bs": "*ʔ(r)əj", "zz": "*qɯl" },
-          "mc": { "fanqie": "於希切", "status": "影開三微平", "tupa": "qyj", "baxter": "ʔjɨj" },
+          "oc": {
+            "ocm": "*ʔəi",
+            "bs": "*ʔ(r)əj",
+            "zz": "*qɯl"
+          },
+          "mc": {
+            "fanqie": "於希切",
+            "status": "影開三微平",
+            "tupa": "qyj",
+            "baxter": "ʔjɨj"
+          },
           "gloss": "上衣、衣服",
           "dicts": [
-            { "work": "《廣韻》", "quote": "於希切：上曰衣，下曰裳。" }
+            {
+              "work": "《廣韻》",
+              "quote": "於希切：上曰衣，下曰裳。"
+            }
           ],
           "corpus": [
-            { "source": "《論語・里仁》", "text": "恥惡衣惡食者。", "note": "名詞「衣服」，讀於希切（yī）。" }
+            {
+              "source": "《論語・里仁》",
+              "text": "恥惡衣惡食者。",
+              "note": "名詞「衣服」，讀於希切（yī）。"
+            }
           ],
-          "dialects": { "mandarin": "yī", "cantonese": "ji1", "wu": "i1", "minnan": "i1 / ui1", "hakka": "i1" },
-          "sinoxenic": { "goon": "え e", "kanon": "い i", "korean": "의 ui", "vietnamese": "y" }
+          "dialects": {
+            "mandarin": "yī",
+            "cantonese": "ji1",
+            "wu": "i1",
+            "minnan": "i1 / ui1",
+            "hakka": "i1"
+          },
+          "sinoxenic": {
+            "goon": "え e",
+            "kanon": "い i",
+            "korean": "의 ui",
+            "vietnamese": "y"
+          }
         },
         {
           "label": "動詞・去聲",
-          "oc": { "bs": "*ʔ(r)əj-s", "zz": "*qɯls" },
-          "mc": { "fanqie": "於既切", "status": "影開三微去", "tupa": "qyjh", "baxter": "ʔjɨjH" },
+          "oc": {
+            "ocm": "*ʔəih",
+            "bs": "*ʔ(r)əj-s",
+            "zz": "*qɯls"
+          },
+          "mc": {
+            "fanqie": "於既切",
+            "status": "影開三微去",
+            "tupa": "qyjh",
+            "baxter": "ʔjɨjH"
+          },
           "gloss": "穿衣、穿著、給人穿衣",
           "dicts": [
-            { "work": "《廣韻》", "quote": "於既切：著衣。" }
+            {
+              "work": "《廣韻》",
+              "quote": "於既切：著衣。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・滕文公上》", "text": "許子必織布而後衣乎？", "note": "動詞「穿衣」，《釋文》「衣，於既反」（yì）。" }
+            {
+              "source": "《孟子・滕文公上》",
+              "text": "許子必織布而後衣乎？",
+              "note": "動詞「穿衣」，《釋文》「衣，於既反」（yì）。"
+            }
           ],
-          "dialects": { "mandarin": "yì", "cantonese": "ji3", "wu": "i5", "minnan": "ì (i5)", "hakka": "i5" },
-          "sinoxenic": { "goon": "え e", "kanon": "い i", "korean": "의 ui", "vietnamese": "ý" }
+          "dialects": {
+            "mandarin": "yì",
+            "cantonese": "ji3",
+            "wu": "i5",
+            "minnan": "ì (i5)",
+            "hakka": "i5"
+          },
+          "sinoxenic": {
+            "goon": "え e",
+            "kanon": "い i",
+            "korean": "의 ui",
+            "vietnamese": "ý"
+          }
         }
       ]
     },
     {
       "id": "guan",
       "head": "冠",
-      "chars": ["冠"],
+      "chars": [
+        "冠"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "平聲（名詞）vs 去聲（名詞→動詞）",
@@ -1232,38 +2924,94 @@
       "readings": [
         {
           "label": "名詞・平聲",
-          "oc": { "bs": "*[k.ʔ]ˤor", "zz": "*kŋoːn" },
-          "mc": { "fanqie": "古丸切", "status": "見合一桓平", "tupa": "kwan", "baxter": "kwan" },
+          "oc": {
+            "ocm": "*kôn",
+            "bs": "*[k.ʔ]ˤor",
+            "zz": "*kŋoːn"
+          },
+          "mc": {
+            "fanqie": "古丸切",
+            "status": "見合一桓平",
+            "tupa": "kwan",
+            "baxter": "kwan"
+          },
           "gloss": "帽子、帽冕（衣冠、弱冠）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "古丸切：首服也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "古丸切：首服也。"
+            }
           ],
           "corpus": [
-            { "source": "《孟子・滕文公上》", "text": "許子冠乎？曰：冠。曰：奚冠？曰：冠素。", "note": "問答中作動詞皆讀去聲，衣冠名詞讀平聲古丸切（guān）。" }
+            {
+              "source": "《孟子・滕文公上》",
+              "text": "許子冠乎？曰：冠。曰：奚冠？曰：冠素。",
+              "note": "問答中作動詞皆讀去聲，衣冠名詞讀平聲古丸切（guān）。"
+            }
           ],
-          "dialects": { "mandarin": "guān", "cantonese": "gun1", "wu": "kuø1", "minnan": "kuan1", "hakka": "kuon1" },
-          "sinoxenic": { "goon": "かん kan", "kanon": "かん kan", "korean": "관 gwan", "vietnamese": "quan" }
+          "dialects": {
+            "mandarin": "guān",
+            "cantonese": "gun1",
+            "wu": "kuø1",
+            "minnan": "kuan1",
+            "hakka": "kuon1"
+          },
+          "sinoxenic": {
+            "goon": "かん kan",
+            "kanon": "かん kan",
+            "korean": "관 gwan",
+            "vietnamese": "quan"
+          }
         },
         {
           "label": "動詞・去聲",
-          "oc": { "bs": "*k.ʔˤor-s", "zz": "*kŋoːns" },
-          "mc": { "fanqie": "古玩切", "status": "見合一桓去", "tupa": "kwanh", "baxter": "kwanH" },
+          "oc": {
+            "ocm": "*kôns",
+            "bs": "*k.ʔˤor-s",
+            "zz": "*kŋoːns"
+          },
+          "mc": {
+            "fanqie": "古玩切",
+            "status": "見合一桓去",
+            "tupa": "kwanh",
+            "baxter": "kwanH"
+          },
           "gloss": "戴帽、行加冠禮、居首（冠軍）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "古玩切：冠禮，又冠軍。" }
+            {
+              "work": "《廣韻》",
+              "quote": "古玩切：冠禮，又冠軍。"
+            }
           ],
           "corpus": [
-            { "source": "《禮記・曲禮上》", "text": "二十曰弱，冠。", "note": "《釋文》「冠，古亂反」，行加冠之禮（guàn）。" }
+            {
+              "source": "《禮記・曲禮上》",
+              "text": "二十曰弱，冠。",
+              "note": "《釋文》「冠，古亂反」，行加冠之禮（guàn）。"
+            }
           ],
-          "dialects": { "mandarin": "guàn", "cantonese": "gun3", "wu": "kuø5", "minnan": "kuàn (kuan5)", "hakka": "kuon5" },
-          "sinoxenic": { "goon": "かん kan", "kanon": "かん kan", "korean": "관 gwan", "vietnamese": "quán" }
+          "dialects": {
+            "mandarin": "guàn",
+            "cantonese": "gun3",
+            "wu": "kuø5",
+            "minnan": "kuàn (kuan5)",
+            "hakka": "kuon5"
+          },
+          "sinoxenic": {
+            "goon": "かん kan",
+            "kanon": "かん kan",
+            "korean": "관 gwan",
+            "vietnamese": "quán"
+          }
         }
       ]
     },
     {
       "id": "yu-rain",
       "head": "雨",
-      "chars": ["雨"],
+      "chars": [
+        "雨"
+      ],
       "featured": false,
       "type": "tone",
       "subtype": "上聲（名詞）vs 去聲（名詞→動詞）",
@@ -1272,31 +3020,85 @@
       "readings": [
         {
           "label": "名詞・上聲",
-          "oc": { "bs": "*C.ɢʷ(r)aʔ", "zz": "*ɢʷaʔ" },
-          "mc": { "fanqie": "王矩切", "status": "云三虞上", "tupa": "uoq", "baxter": "hjuX" },
+          "oc": {
+            "ocm": "*waʔ",
+            "bs": "*C.ɢʷ(r)aʔ",
+            "zz": "*ɢʷaʔ"
+          },
+          "mc": {
+            "fanqie": "王矩切",
+            "status": "云三虞上",
+            "tupa": "uoq",
+            "baxter": "hjuX"
+          },
           "gloss": "雨水、降雨之水",
           "dicts": [
-            { "work": "《廣韻》", "quote": "王矩切：水從雲下也。" }
+            {
+              "work": "《廣韻》",
+              "quote": "王矩切：水從雲下也。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・鄭風・風雨》", "text": "風雨凄凄，雞鳴喈喈。", "note": "名詞「雨水」，讀王矩切（yǔ）。" }
+            {
+              "source": "《詩・鄭風・風雨》",
+              "text": "風雨凄凄，雞鳴喈喈。",
+              "note": "名詞「雨水」，讀王矩切（yǔ）。"
+            }
           ],
-          "dialects": { "mandarin": "yǔ", "cantonese": "jyu5", "wu": "ɦy6", "minnan": "ú (u3)", "hakka": "i3" },
-          "sinoxenic": { "goon": "う u", "kanon": "う u", "korean": "우 u", "vietnamese": "vũ" }
+          "dialects": {
+            "mandarin": "yǔ",
+            "cantonese": "jyu5",
+            "wu": "ɦy6",
+            "minnan": "ú (u3)",
+            "hakka": "i3"
+          },
+          "sinoxenic": {
+            "goon": "う u",
+            "kanon": "う u",
+            "korean": "우 u",
+            "vietnamese": "vũ"
+          }
         },
         {
           "label": "動詞・去聲",
-          "oc": { "bs": "*[ɢ]ʷ(r)aʔ-s", "zz": "*ɢʷas" },
-          "mc": { "fanqie": "王遇切", "status": "云三虞去", "tupa": "uoh", "baxter": "hjuH" },
+          "oc": {
+            "ocm": "*wah",
+            "bs": "*[ɢ]ʷ(r)aʔ-s",
+            "zz": "*ɢʷas"
+          },
+          "mc": {
+            "fanqie": "王遇切",
+            "status": "云三虞去",
+            "tupa": "uoh",
+            "baxter": "hjuH"
+          },
           "gloss": "下雨、天降（雨雪、雨金）",
           "dicts": [
-            { "work": "《廣韻》", "quote": "王遇切：自上而下曰雨，又王矩切。" }
+            {
+              "work": "《廣韻》",
+              "quote": "王遇切：自上而下曰雨，又王矩切。"
+            }
           ],
           "corpus": [
-            { "source": "《詩・小雅・采薇》", "text": "今我來思，雨雪霏霏。", "note": "《釋文》「雨，于付反」，降雪，動詞去聲（yù）。" }
+            {
+              "source": "《詩・小雅・采薇》",
+              "text": "今我來思，雨雪霏霏。",
+              "note": "《釋文》「雨，于付反」，降雪，動詞去聲（yù）。"
+            }
           ],
-          "dialects": { "mandarin": "yù", "cantonese": "jyu6", "wu": "ɦy6", "minnan": "ū (u6)", "hakka": "i5" },
-          "sinoxenic": { "goon": "う u", "kanon": "う u", "korean": "우 u", "vietnamese": "vú" }
+          "dialects": {
+            "mandarin": "yù",
+            "cantonese": "jyu6",
+            "wu": "ɦy6",
+            "minnan": "ū (u6)",
+            "hakka": "i5"
+          },
+          "sinoxenic": {
+            "goon": "う u",
+            "kanon": "う u",
+            "korean": "우 u",
+            "vietnamese": "vú"
+          }
         }
       ]
     }

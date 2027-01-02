@@ -2054,5 +2054,9 @@
   "podu.lang.vietnamese": "Vietnamese",
   "podu.evidence.dicts": "Rhyme books & glosses",
   "podu.evidence.corpus": "Classical corpus",
-  "podu.sourcesTitle": "Sources & references"
+  "podu.sourcesTitle": "Sources & references",
+  "podu.oc.ocm": "OCM",
+  "podu.mcSchemeLabel": "Middle Chinese transcription scheme",
+  "podu.mcScheme.tupa": "TUPA",
+  "podu.mcScheme.baxter": "Baxter"
 }

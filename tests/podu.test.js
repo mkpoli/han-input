@@ -18,6 +18,7 @@ describe('破讀字 (podu) reference dataset and helpers', () => {
       expect(entry.chars.length).toBeGreaterThan(0)
       expect(entry.readings.length).toBeGreaterThanOrEqual(2)
       for (const r of entry.readings) {
+        expect(r.oc.ocm.length).toBeGreaterThan(0)
         expect(r.oc.bs.length).toBeGreaterThan(0)
         expect(r.oc.zz.length).toBeGreaterThan(0)
         expect(r.mc.fanqie.length).toBeGreaterThan(0)
@@ -51,6 +52,8 @@ describe('破讀字 (podu) reference dataset and helpers', () => {
     expect(sum).toBe(PODU_ENTRIES.length)
 
     expect(filterPodu(PODU_ENTRIES, { query: '昨代切' }).map(e => e.id)).toEqual(['zai'])
+    expect(filterPodu(PODU_ENTRIES, { query: 'tsə̂h' }).map(e => e.id)).toEqual(['zai'])
+    expect(filterPodu(PODU_ENTRIES, { query: 'k-hlaʔ' }).map(e => e.id)).toEqual(['chu'])
     expect(filterPodu(PODU_ENTRIES, { query: '載輸爾載' }).map(e => e.id)).toEqual(['zai'])
     expect(filterPodu(PODU_ENTRIES, { query: 'thuộc' }).map(e => e.id)).toEqual(['shu'])
     expect(filterPodu(PODU_ENTRIES, { type: 'voicing' }).every(e => e.type === 'voicing')).toBe(true)

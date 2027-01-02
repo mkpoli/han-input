@@ -19,6 +19,8 @@
   /** @type {'all' | PoduType} */
   let selectedType = $state('all')
   let featuredOnly = $state(false)
+  /** @type {'tupa' | 'baxter'} */
+  let mcScheme = $state('tupa')
 
   /** Track expanded family IDs; default the featured chart sets open. */
   let openIds = $state(new Set(PODU_ENTRIES.filter(e => e.featured).map(e => e.id)))
@@ -127,6 +129,20 @@
           aria-expanded={allExpanded}
           onclick={toggleAll}
         >{allExpanded ? t('podu.collapseAll') : t('podu.expandAll')}</button>
+        <div class="ui-chip-row mc-scheme-toggle" role="group" aria-label={t('podu.mcSchemeLabel')}>
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={mcScheme === 'tupa'}
+            onclick={() => { mcScheme = 'tupa' }}
+          >{t('podu.mcScheme.tupa')}</button>
+          <button
+            type="button"
+            class="ui-chip"
+            aria-pressed={mcScheme === 'baxter'}
+            onclick={() => { mcScheme = 'baxter' }}
+          >{t('podu.mcScheme.baxter')}</button>
+        </div>
       </div>
     </div>
   </header>
@@ -155,6 +171,7 @@
               {#each entry.readings as r, idx}
                 {#if idx > 0}<span class="sep">／</span>{/if}
                 <span class="preview-item">
+                  <code class="preview-mc">{mcScheme === 'tupa' ? r.mc.tupa : r.mc.baxter}</code>
                   <span class="fanqie">{r.mc.fanqie}</span>
                   <span class="mandarin">{r.dialects.mandarin}</span>
                 </span>
@@ -220,13 +237,14 @@
                         <span class="role-tag">{r.label}</span>
                       </th>
                       <td class="cell-oc">
+                        <div class="tier-row"><span class="tier-k">{t('podu.oc.ocm')}</span> <code class="ipa">{r.oc.ocm}</code></div>
                         <div class="tier-row"><span class="tier-k">B-S</span> <code class="ipa">{r.oc.bs}</code></div>
                         <div class="tier-row"><span class="tier-k">鄭張</span> <code class="ipa">{r.oc.zz}</code></div>
                       </td>
                       <td class="cell-mc">
+                        <div class="mc-primary"><code class="ipa">{mcScheme === 'tupa' ? r.mc.tupa : r.mc.baxter}</code></div>
                         <div class="mc-fq">{r.mc.fanqie}</div>
                         <div class="mc-meta">{r.mc.status}</div>
-                        <div class="mc-ipa"><code class="ipa">{r.mc.baxter}</code> <span class="muted">({r.mc.tupa})</span></div>
                       </td>
                       <td class="cell-gloss">{r.gloss}</td>
                       <td class="cell-dialects">
@@ -535,6 +553,11 @@
     gap: 0.3rem;
   }
 
+  .preview-mc {
+    font-family: var(--ui-font-mono);
+    font-weight: 600;
+  }
+
   .fanqie {
     font-weight: 500;
   }
@@ -695,17 +718,18 @@
     font-size: 0.78rem;
   }
 
-  .mc-fq {
+  .mc-primary {
     font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mc-fq {
+    color: var(--ui-color-ink);
     white-space: nowrap;
   }
 
   .mc-meta {
     color: var(--ui-color-muted);
-    white-space: nowrap;
-  }
-
-  .mc-ipa {
     white-space: nowrap;
   }
 
