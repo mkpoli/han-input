@@ -1245,4 +1245,15 @@ describe('taboo-character reference dataset and helpers', () => {
     })
     expect(kept.rccReview).toEqual(rejected.rccReview)
   })
+
+  test('records Later Liang 彭城郡王 → 大彭郡王 as an inferred 城 avoidance under 朱誠', () => {
+    const src = DATA.sources.find(s => s.id === 'jiu-wudaishi')
+    expect(src?.work).toBe('舊五代史')
+    const entry = DATA.entries.find(e => e.id === 'five-dynasties-sub-cheng-dapeng')
+    expect(entry?.char).toBe('城')
+    expect(entry?.avoids).toBe('誠')
+    expect(entry?.evidence).toBe('inferred')
+    expect(entry?.wording).toBe('彭城郡王 → 大彭郡王')
+    expect(entry?.sourceId).toBe('jiu-wudaishi')
+  })
 })
