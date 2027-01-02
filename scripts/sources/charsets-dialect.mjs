@@ -3,7 +3,7 @@
 // varieties, and the kokuji and gukja lists for Japanese and Korean. Its broad tier (寬式), which
 // lends ordinary characters a dialect sense, stays out. A row described only by an IDS is a record.
 import { createHash } from 'node:crypto'
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { membersText } from '../charset-members.mjs'
 
@@ -20,6 +20,48 @@ const readAt = (/** @type {string[]} */ cities) => (/** @type {Row} */ row) =>
 /** @type {Record<string, string>} */
 const GROUP_ALIASES = { 吴: '吳', 晋: '晉', 赣: '贛', 粤: '粵', 闽: '閩' }
 const VALID_GROUPS = new Set(['官', '晉', '吳', '徽', '贛', '湘', '客', '粵', '閩', '平'])
+
+/** IDS sequences left unencoded in upstream sources (`fangyanzi.json`, `open-data/descriptions.tsv`)
+ * that have verified Unicode code points (URO `鿇` U+9FC7 and CJK Extension J, Unicode 17.0).
+ * @type {Record<string, string>} */
+export const ENCODED_BY_IDS = {
+  // Chinese dialect characters (全國漢語方言用字總表 strict tier)
+  '⿱十八': '𲓝', // U+324DD
+  '⿲㇇丨𰛅': '𲨱', // U+32A31
+  '⿰氵丈': '𲨶', // U+32A36
+  '⿰扌五': '𲡜', // U+3285C
+  '⿰亻爭': '鿇', // U+9FC7
+  '⿰弗用': '𲰵', // U+32C35
+  '⿰目因': '𲲡', // U+32CA1
+  '⿱𥫗卡': '𲵵', // U+32D75
+  '⿰米各': '𲷃', // U+32DC3
+  '⿰米鬼': '𲷓', // U+32DD3
+  '⿰缶𦐇': '𲸷', // U+32E37
+  '⿰禾然': '𲵓', // U+32D53
+  '⿰勿愛': '𲓖', // U+324D6
+  '⿰飠勞': '𳋤', // U+332E4
+  '⿰米戀': '𲷨', // U+32DE8
+  // Korean gukja (국자 음역자, Unicode 17.0 CJK Extension J)
+  '⿱小乙': '𲏈', // U+323C8
+  '⿱夫乙': '𲏋', // U+323CB
+  '⿱少乙': '𲏍', // U+323CD
+  '⿱介乙': '𲏎', // U+323CE
+  '⿱古乙': '𲏔', // U+323D4
+  '⿱未乙': '𲏕', // U+323D5
+  '⿱右乙': '𲏖', // U+323D6
+  '⿱叱乙': '𲏗', // U+323D7
+  '⿱句乙': '𲏙', // U+323D9
+  '⿱代乙': '𲏚', // U+323DA
+}
+
+/** Promote an unencoded row whose IDS has a verified Unicode code point.
+ * @param {Row} row
+ * @returns {Row} */
+function resolveEncoded(row) {
+  if (row.char || !row.ids) return row
+  const char = ENCODED_BY_IDS[row.ids]
+  return char ? { ...row, char } : row
+}
 
 /** @type {DialectSet[]} */
 export const DIALECT_SETS = [
@@ -189,9 +231,9 @@ function pageRows(rows) {
 export function writeDialectSets(catalogue, inputs, out, hans) {
   /** @type {Record<DialectSet['source'], Row[]>} */
   const rows = {
-    fangyanzi: [...fangyanziRows(inputs.fangyanzi), ...fangyanDacidianRows(inputs.fangyanDacidian)],
-    kokuji: openIdsRows(inputs.openIds, 'kokuji'),
-    gukja: openIdsRows(inputs.openIds, 'korean'),
+    fangyanzi: [...fangyanziRows(inputs.fangyanzi), ...fangyanDacidianRows(inputs.fangyanDacidian)].map(resolveEncoded),
+    kokuji: openIdsRows(inputs.openIds, 'kokuji').map(resolveEncoded),
+    gukja: openIdsRows(inputs.openIds, 'korean').map(resolveEncoded),
   }
   /** @type {any[]} */
   const added = []
@@ -202,14 +244,17 @@ export function writeDialectSets(catalogue, inputs, out, hans) {
     if (!members.length) throw new Error(`Empty dialect set ${set.id}`)
     writeFileSync(join(out, `${set.id}.txt`), membersText(members))
     let records
+    const idsFile = join(out, `${set.id}.ids.json`)
     if (described.length) {
       const file = `${set.id}.ids.json`
-      writeFileSync(join(out, file), JSON.stringify({
+      writeFileSync(idsFile, JSON.stringify({
         title: `${set.label} IDS descriptions`, complete: true,
         scope: 'Rows whose only glyph is an Ideographic Description Sequence; no Unicode scalar is assigned.',
         documents: [], records: described.map(source => ({ document: 'ids', source, kind: 'ids' })),
       }) + '\n')
       records = { file: `/charsets/${file}`, count: described.length, glyphs: 0 }
+    } else {
+      rmSync(idsFile, { force: true })
     }
     const source = DIALECT_SOURCES[set.source]
     const entry = {
