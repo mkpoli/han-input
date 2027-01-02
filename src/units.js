@@ -114,6 +114,28 @@ export const cellsOf = dataset => dataset.proposers.flatMap(({ parts }) => parts
 export const drawnSigns = dataset =>
   [...new Set(cellsOf(dataset).flatMap(({ ids, variant = '' }) => [ids ?? '', [...variant].length > 1 ? variant : '']).filter(Boolean))].sort()
 
+/**
+ * Count live Rare Character Compendium entries tagged `metrology` that are not already represented
+ * on `/units` (matching by encoded character, primary IDS, or alternate IDS).
+ * @param {UnitDataset} dataset
+ * @param {readonly { tags?: readonly string[], mappedChar?: string, ids?: string | null, allIds?: readonly string[] }[]} rccEntries
+ */
+export function countElsewhereMetrology(dataset, rccEntries) {
+  const known = new Set()
+  for (const cell of cellsOf(dataset)) {
+    if (cell.char) known.add(cell.char)
+    if (cell.ids) known.add(cell.ids)
+    if (cell.variant) known.add(cell.variant)
+  }
+  let count = 0
+  for (const entry of rccEntries) {
+    if (!entry.tags?.includes('metrology')) continue
+    const forms = [entry.mappedChar, entry.ids, ...(entry.allIds ?? [])].filter(Boolean)
+    if (!forms.some(form => known.has(form))) count += 1
+  }
+  return count
+}
+
 /** What names a list among the lists it is shown with. @param {Proposer} proposer @param {UnitList} part @returns {Label} */
 export const tagOf = (proposer, part) => part.mark ?? proposer.when
 
