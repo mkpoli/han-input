@@ -370,19 +370,20 @@ export function copySealCuts(cacheDir, dataDir) {
 
 /**
  * Copies the prebuilt table of variation sequences from the cache into `app/public/data/vs`, or
- * returns an error string when it is missing or was built from other descriptions than the installed
+ * returns an error string when it is missing or was built by another script or from other descriptions than the installed
  * ids-input has. `scripts/build_variation_sequences.py` builds it.
  * @param {string} cacheDir @param {string} dataDir @param {string} descriptions path of the installed descriptions
+ * @param {string} [script] path of the script that builds the table
  */
-export function copyVariationSequences(cacheDir, dataDir, descriptions) {
+export function copyVariationSequences(cacheDir, dataDir, descriptions, script = join(ROOT, 'scripts/build_variation_sequences.py')) {
   const src = join(cacheDir, 'variation-sequences')
   if (!existsSync(join(src, 'index.json.gz'))) return `table of variation sequences is missing from cache: ${src}`
   const files = existsSync(join(src, 'f')) ? readdirSync(join(src, 'f')).filter(name => name.endsWith('.gz')) : []
   if (!files.length) return `table of variation sequences has no blocks: ${join(src, 'f')}`
-  const stamp = join(src, 'descriptions.sha256')
+  const stamp = join(src, 'built-from.sha256')
   const built = existsSync(stamp) ? readFileSync(stamp, 'utf8').trim() : ''
-  if (built !== createHash('sha256').update(readFileSync(descriptions)).digest('hex'))
-    return 'table of variation sequences was built from another version of ids-input: run scripts/build_variation_sequences.py'
+  if (built !== createHash('sha256').update(readFileSync(descriptions)).update(readFileSync(script)).digest('hex'))
+    return 'table of variation sequences was built by another version of its script or of ids-input: run scripts/build_variation_sequences.py'
   const dest = join(dataDir, 'vs')
   mkdirSync(join(dest, 'f'), { recursive: true })
   for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {

@@ -349,8 +349,8 @@ def main() -> None:
         # Character, how many sequences, how many forms, and how many sequences each collection registers.
         "chars": [[chr(base), len(held), sum(1 for _, repeated in held if not repeated),
                    [sum(1 for kinds, _ in held if name in kinds) for name in collections_used]] for base, held in index.items()]})
-    # scripts/deploy.mjs compares it with the installed ids-input and stops at a table built from other descriptions.
-    (out / "descriptions.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes()).hexdigest() + "\n")
+    # scripts/deploy.mjs makes the same digest and stops at a table built from other descriptions or by another script.
+    (out / "built-from.sha256").write_text(hashlib.sha256(DESCRIPTIONS.read_bytes() + Path(__file__).read_bytes()).hexdigest() + "\n")
     print(json.dumps(counts, indent=2))
     print(json.dumps(fonts))
     size = sum(path.stat().st_size for path in out.rglob("*.gz"))
