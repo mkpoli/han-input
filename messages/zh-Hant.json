@@ -1715,7 +1715,7 @@
   "variation.relation.differ": "不同",
   "variation.relation.more": "較多",
   "variation.relation.fewer": "較少",
-  "variation.inBoth": "兩者皆有登錄",
+  "variation.inBoth": "僅兩者皆有登錄",
   "variation.compare": "字形比較",
   "variation.pick": "選取{name}比較",
   "variation.only": "僅{name}",

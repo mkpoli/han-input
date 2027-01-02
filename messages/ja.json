@@ -1715,7 +1715,7 @@
   "variation.relation.differ": "異なる",
   "variation.relation.more": "より多い",
   "variation.relation.fewer": "より少ない",
-  "variation.inBoth": "両方に登録",
+  "variation.inBoth": "両方に登録された字のみ",
   "variation.compare": "字形の比較",
   "variation.pick": "{name}を比較対象に選ぶ",
   "variation.only": "{name}のみ",
