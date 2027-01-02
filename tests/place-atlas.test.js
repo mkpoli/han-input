@@ -94,7 +94,9 @@ describe('geographic toponymic atlas (/atlas)', () => {
 
   test('loads and filters the attested Korean place-name kun-reading rows and Japanese rows', () => {
     expect(KOREA_KUN_ROWS).toHaveLength(45)
-    expect(JAPAN_ROWS.length).toBeGreaterThanOrEqual(4)
+    expect(JAPAN_ROWS.length).toBeGreaterThanOrEqual(5)
+    expect(JAPAN_MAPS.some(m => m.id === 'jp-yama')).toBe(true)
+    expect(JAPAN_ROWS.some(r => r.id === 'jp-yama' && r.chars.includes('山'))).toBe(true)
     for (const row of KOREA_KUN_ROWS) {
       expect(KR_KUN_CATEGORIES).toContain(row.category)
       expect(row.chars.length).toBeGreaterThan(0)
