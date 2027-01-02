@@ -163,7 +163,7 @@
         {#each index?.collections ?? [] as name, at (name)}<option value={String(at)}>{collectionName(name)}</option>{/each}
       </select>
       {#if compare}
-        <select class="ui-select" aria-label={t('variation.relation')} bind:value={relation}>
+        <select class="ui-select relation" aria-label={t('variation.relation')} bind:value={relation}>
           {#each RELATIONS as [id, sign] (id)}<option value={id} aria-label={t(`variation.relation.${id}`)}>{sign}</option>{/each}
         </select>
         <select class="ui-select" aria-label={t('variation.secondCollection')} value={second} onchange={event => setSide('second', event.currentTarget.value)}>
@@ -214,6 +214,7 @@
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
   .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
   .comparison{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
+  .tools .relation{min-inline-size:5.5rem}
   .found{margin-inline-start:auto}
   footer{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-md);margin-block-start:var(--ui-space-xl);font-size:var(--ui-text-xs)}
 </style>
