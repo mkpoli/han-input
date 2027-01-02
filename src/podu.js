@@ -1,6 +1,8 @@
 import poduData from '../data/podu.json' with { type: 'json' }
 
 /** @typedef {'voicing' | 'tone' | 'both'} PoduType */
+/** @typedef {'transitivity' | 'causative' | 'nominalization' | 'denominal' | 'putative'} PoduPolarity */
+/** @typedef {'guangyun' | 'jiyun' | 'qunjing' | 'shiwen' | 'shuowen' | 'other'} DictKind */
 
 /**
  * @typedef {{
@@ -33,6 +35,7 @@ import poduData from '../data/podu.json' with { type: 'json' }
  *   chars: string[],
  *   featured: boolean,
  *   type: PoduType,
+ *   polarity: PoduPolarity,
  *   subtype: string,
  *   summaryZh: string,
  *   summaryEn: string,
@@ -45,11 +48,28 @@ import poduData from '../data/podu.json' with { type: 'json' }
 /** @type {readonly PoduType[]} */
 export const PODU_TYPES = ['voicing', 'tone', 'both']
 
+/** @type {readonly PoduPolarity[]} */
+export const PODU_POLARITIES = ['transitivity', 'causative', 'nominalization', 'denominal', 'putative']
+
 /** @type {readonly PoduSource[]} */
 export const PODU_SOURCES = poduData.sources
 
 /** @type {readonly PoduEntry[]} */
 export const PODU_ENTRIES = /** @type {PoduEntry[]} */ (poduData.entries)
+
+/**
+ * Classify a dictionary citation title for visual source highlighting.
+ * @param {string} work
+ * @returns {DictKind}
+ */
+export function dictKindOf(work) {
+  if (work.includes('廣韻') || work.includes('广韵')) return 'guangyun'
+  if (work.includes('集韻') || work.includes('集韵')) return 'jiyun'
+  if (work.includes('羣經音辨') || work.includes('群經音辨')) return 'qunjing'
+  if (work.includes('釋文') || work.includes('释文')) return 'shiwen'
+  if (work.includes('說文') || work.includes('说文') || work.includes('段玉裁')) return 'shuowen'
+  return 'other'
+}
 
 /**
  * Count entries per morphological type.
@@ -67,16 +87,51 @@ export function typeCounts(entries) {
 }
 
 /**
- * Filter 破讀字 entries by morphological type, featured flag, and free-text query.
+ * Count entries per semantic polarity.
  * @param {readonly PoduEntry[]} entries
- * @param {{ type?: 'all' | PoduType, featuredOnly?: boolean, query?: string }} [options]
+ * @returns {Map<PoduPolarity, number>}
+ */
+export function polarityCounts(entries) {
+  /** @type {Map<PoduPolarity, number>} */
+  const counts = new Map()
+  for (const p of PODU_POLARITIES) counts.set(p, 0)
+  for (const entry of entries) {
+    counts.set(entry.polarity, (counts.get(entry.polarity) ?? 0) + 1)
+  }
+  return counts
+}
+
+/**
+ * Group entries by morphological type or semantic polarity, preserving canonical order.
+ * @param {readonly PoduEntry[]} entries
+ * @param {'type' | 'polarity'} mode
+ * @returns {{ key: string, entries: PoduEntry[] }[]}
+ */
+export function groupPodu(entries, mode) {
+  const keys = mode === 'polarity' ? PODU_POLARITIES : PODU_TYPES
+  /** @type {Map<string, PoduEntry[]>} */
+  const buckets = new Map(keys.map(k => [k, []]))
+  for (const entry of entries) {
+    const k = mode === 'polarity' ? entry.polarity : entry.type
+    buckets.get(k)?.push(entry)
+  }
+  return keys
+    .map(key => ({ key, entries: buckets.get(key) ?? [] }))
+    .filter(g => g.entries.length > 0)
+}
+
+/**
+ * Filter 破讀字 entries by morphological type, polarity, featured flag, and free-text query.
+ * @param {readonly PoduEntry[]} entries
+ * @param {{ type?: 'all' | PoduType, polarity?: 'all' | PoduPolarity, featuredOnly?: boolean, query?: string }} [options]
  * @returns {PoduEntry[]}
  */
 export function filterPodu(entries, options = {}) {
-  const { type = 'all', featuredOnly = false, query = '' } = options
+  const { type = 'all', polarity = 'all', featuredOnly = false, query = '' } = options
   const q = query.trim().toLowerCase()
   return entries.filter(entry => {
     if (type !== 'all' && entry.type !== type) return false
+    if (polarity !== 'all' && entry.polarity !== polarity) return false
     if (featuredOnly && !entry.featured) return false
     if (!q) return true
     if (entry.head.toLowerCase().includes(q)) return true

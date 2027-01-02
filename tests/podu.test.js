@@ -1,20 +1,26 @@
 import { describe, expect, test } from 'bun:test'
 import {
   PODU_ENTRIES,
+  PODU_POLARITIES,
   PODU_SOURCES,
   PODU_TYPES,
+  dictKindOf,
   filterPodu,
+  groupPodu,
+  polarityCounts,
   typeCounts,
 } from '../src/podu.js'
 
 describe('破讀字 (podu) reference dataset and helpers', () => {
-  test('every entry has valid morphological type, >=2 readings, OC/MC, dictionary and corpus provenance', () => {
-    expect(PODU_ENTRIES.length).toBeGreaterThanOrEqual(20)
-    expect(PODU_SOURCES.length).toBeGreaterThanOrEqual(10)
+  test('every entry has valid type, polarity, >=2 readings, OC/MC, dictionary and corpus provenance', () => {
+    expect(PODU_ENTRIES.length).toBeGreaterThanOrEqual(50)
+    expect(PODU_SOURCES.length).toBeGreaterThanOrEqual(12)
 
     const validTypes = new Set(PODU_TYPES)
+    const validPolarities = new Set(PODU_POLARITIES)
     for (const entry of PODU_ENTRIES) {
       expect(validTypes.has(entry.type)).toBe(true)
+      expect(validPolarities.has(entry.polarity)).toBe(true)
       expect(entry.chars.length).toBeGreaterThan(0)
       expect(entry.readings.length).toBeGreaterThanOrEqual(2)
       for (const r of entry.readings) {
@@ -46,16 +52,27 @@ describe('破讀字 (podu) reference dataset and helpers', () => {
     expect(zai?.readings.map(r => r.mc.fanqie)).toEqual(['作亥切', '作代切', '昨代切'])
   })
 
-  test('typeCounts sums to total entries and filterPodu searches across fanqie, OC, dialects, and corpus', () => {
-    const counts = typeCounts(PODU_ENTRIES)
-    const sum = [...counts.values()].reduce((a, b) => a + b, 0)
-    expect(sum).toBe(PODU_ENTRIES.length)
+  test('counts, grouping, dictionary classification, and filtering work cleanly', () => {
+    const tCounts = typeCounts(PODU_ENTRIES)
+    expect([...tCounts.values()].reduce((a, b) => a + b, 0)).toBe(PODU_ENTRIES.length)
+
+    const pCounts = polarityCounts(PODU_ENTRIES)
+    expect([...pCounts.values()].reduce((a, b) => a + b, 0)).toBe(PODU_ENTRIES.length)
+
+    expect(groupPodu(PODU_ENTRIES, 'type').length).toBe(3)
+    expect(groupPodu(PODU_ENTRIES, 'polarity').length).toBe(5)
+
+    expect(dictKindOf('《廣韻》')).toBe('guangyun')
+    expect(dictKindOf('《集韻》')).toBe('jiyun')
+    expect(dictKindOf('《羣經音辨》')).toBe('qunjing')
+    expect(dictKindOf('《經典釋文》')).toBe('shiwen')
+    expect(dictKindOf('段玉裁《說文注》')).toBe('shuowen')
 
     expect(filterPodu(PODU_ENTRIES, { query: '昨代切' }).map(e => e.id)).toEqual(['zai'])
     expect(filterPodu(PODU_ENTRIES, { query: 'tsə̂h' }).map(e => e.id)).toEqual(['zai'])
     expect(filterPodu(PODU_ENTRIES, { query: 'k-hlaʔ' }).map(e => e.id)).toEqual(['chu'])
     expect(filterPodu(PODU_ENTRIES, { query: '載輸爾載' }).map(e => e.id)).toEqual(['zai'])
     expect(filterPodu(PODU_ENTRIES, { query: 'thuộc' }).map(e => e.id)).toEqual(['shu'])
-    expect(filterPodu(PODU_ENTRIES, { type: 'voicing' }).every(e => e.type === 'voicing')).toBe(true)
+    expect(filterPodu(PODU_ENTRIES, { polarity: 'causative' }).every(e => e.polarity === 'causative')).toBe(true)
   })
 })
