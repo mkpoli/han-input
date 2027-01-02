@@ -138,6 +138,7 @@
   const Page = $derived(pageComponent(pageName))
   $effect(() => { const name = pageName; untrack(() => void loadPage(name)) })
   $effect(() => {
+    void route.method
     const { title, description } = showBouyeiForms
       ? {title:'series.forms',description:'series.formsNote'}
       : pageMetadata(pageName)
