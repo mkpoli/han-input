@@ -1908,5 +1908,13 @@
   "atlas.legend.jp-valley.yachi": "yachi (谷地 やち)",
   "atlas.legend.jp-valley.tani": "tani / dani (谷 たに)",
   "atlas.legend.jp-machi.machi": "machi (まち)",
-  "atlas.legend.jp-machi.cho": "chō (ちょう)"
+  "atlas.legend.jp-machi.cho": "chō (ちょう)",
+  "atlas.map.jp-yama.title": "Mountain Readings of 山 (yama / san·zan / sen·zen)",
+  "atlas.map.jp-yama.desc": "Ordinary kun reading yama and kan-on san/zan occur nationwide, while go-on sen/zen (about 70 mountains) clusters in San’in (Tottori, Shimane), northern Okayama, Sado, and Oki. Ancient kun mure (Nihon Shoki Saimei 4, 5th month, womure 乎武例, ‘small hill/mountain’) is no longer used as a live reading of 山 (though preserved in place names written 牟礼).",
+  "atlas.legend.jp-yama.yama": "yama (やま, kun)",
+  "atlas.legend.jp-yama.san": "san / zan (さん・ざん, kan-on)",
+  "atlas.legend.jp-yama.sen": "sen / zen (せん・ぜん, go-on)",
+  "atlas.japan.row.jp-yama.east": "Kun yama and kan-on san/zan (Fuji-san, Bandai-san); Sado preserves go-on sen",
+  "atlas.japan.row.jp-yama.west": "Kun yama and kan-on san/zan (Hiei-zan, Rokkō-san); San’in, northern Okayama, and Oki cluster go-on sen/zen (Daisen, Hiruzen)",
+  "atlas.japan.row.jp-yama.boundary": "About 70 go-on sen peaks nationwide (San’in, northern Okayama, Sado, Oki); ancient kun mure (Nihon Shoki Saimei 4, 5th month, womure 乎武例, linked to ancient Korean) is historical for 山 (surviving in place names written 牟礼)"
 }

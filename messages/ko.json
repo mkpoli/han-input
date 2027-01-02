@@ -1908,5 +1908,13 @@
   "atlas.legend.jp-valley.yachi": "谷地(야치)",
   "atlas.legend.jp-valley.tani": "谷(타니·다니)",
   "atlas.legend.jp-machi.machi": "まち(마치)",
-  "atlas.legend.jp-machi.cho": "ちょう(초)"
+  "atlas.legend.jp-machi.cho": "ちょう(초)",
+  "atlas.map.jp-yama.title": "산 이름「山」독음 분포: やま·さん/ざん·せん/ぜん",
+  "atlas.map.jp-yama.desc": "일반 훈독 やま와 한음 さん/ざん은 전국에 분포하며, 오음 せん/ぜん(전국 약 70개)은 산인(돗토리·시마네)·오카야마 북부·사도·오키에 집중됩니다. 고훈 むれ(『일본서기』 사이메이 4년 5월 乎武例 をむれ, 작은 산·언덕)는 현재 「山」의 지명 독음으로는 쓰이지 않습니다(지명 牟礼에 잔존).",
+  "atlas.legend.jp-yama.yama": "やま(훈독)",
+  "atlas.legend.jp-yama.san": "さん·ざん(한음)",
+  "atlas.legend.jp-yama.sen": "せん·ぜん(오음)",
+  "atlas.japan.row.jp-yama.east": "일반 훈독 やま 및 한음 さん/ざん(후지산 ふじさん·반다이산 ばんだいさん); 사도에 오음 せん 분포",
+  "atlas.japan.row.jp-yama.west": "훈독 やま 및 한음 さん/ざん(히에이잔 ひえいざん·롯코산 ろっこうさん) 병존; 산인·오카야마 북부·오키에 오음 せん/ぜん 집중",
+  "atlas.japan.row.jp-yama.boundary": "오음 せん은 전국 약 70개 산으로 돗토리·시마네·오카야마 북부·사도·오키에 편재; 고훈 むれ(『일본서기』 사이메이 4년 5월 乎武例 をむれ, 고대 한국어 계통)는 「山」의 현행 독음 미사용(지명 牟礼에 잔존)"
 }

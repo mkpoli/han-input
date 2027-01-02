@@ -1908,5 +1908,13 @@
   "atlas.legend.jp-valley.yachi": "谷地（やち）",
   "atlas.legend.jp-valley.tani": "谷（たに・だに）",
   "atlas.legend.jp-machi.machi": "まち",
-  "atlas.legend.jp-machi.cho": "ちょう"
+  "atlas.legend.jp-machi.cho": "ちょう",
+  "atlas.map.jp-yama.title": "山名读音分布：やま、さん／ざん与せん／ぜん",
+  "atlas.map.jp-yama.desc": "一般训读やま与汉音さん／ざん遍及全国，吴音せん／ぜん（全国约70座）集中分布于山阴（鸟取・岛根）、冈山北部、佐渡及隐岐。古训むれ（《日本书纪》齐明四年五月「乎武例をむれ」，小山・小丘之意）今不再作「山」字地名读音（遗存多作「牟礼」）。",
+  "atlas.legend.jp-yama.yama": "やま（训读）",
+  "atlas.legend.jp-yama.san": "さん・ざん（汉音）",
+  "atlas.legend.jp-yama.sen": "せん・ぜん（吴音）",
+  "atlas.japan.row.jp-yama.east": "一般训读やま与汉音さん／ざん（富士山ふじさん・磐梯山ばんだいさん）；佐渡残存吴音せん",
+  "atlas.japan.row.jp-yama.west": "训读やま与汉音さん／ざん（比叡山ひえいざん・六甲山ろっこうさん）并行；山阴・冈山北部・隐岐集中见吴音せん／ぜん",
+  "atlas.japan.row.jp-yama.boundary": "吴音せん全国约70座，集中于鸟取・岛根・冈山北部・佐渡・隐岐；古训むれ（《日本书纪》齐明四年五月「乎武例をむれ」，涉古代朝鲜语）今不再作「山」字读音（地名遗存多作「牟礼」）"
 }

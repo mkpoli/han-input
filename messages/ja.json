@@ -1908,5 +1908,13 @@
   "atlas.legend.jp-valley.yachi": "谷地（やち）",
   "atlas.legend.jp-valley.tani": "谷（たに・だに）",
   "atlas.legend.jp-machi.machi": "まち",
-  "atlas.legend.jp-machi.cho": "ちょう"
+  "atlas.legend.jp-machi.cho": "ちょう",
+  "atlas.map.jp-yama.title": "「山」の山名読み分布：やま・さん／ざん・せん／ぜん",
+  "atlas.map.jp-yama.desc": "一般訓「やま」と漢音「さん／ざん」は全国に分布し、呉音「せん／ぜん」（全国約70座）は山陰（鳥取・島根）・岡山北部・佐渡・隠岐に集中する。古訓「むれ」（『日本書紀』斉明四年五月「乎武例をむれ」、小山・小丘の意）は「山」の現行地名読みとしては用いられない（地名「牟礼」に遺存）。",
+  "atlas.legend.jp-yama.yama": "やま（訓読み）",
+  "atlas.legend.jp-yama.san": "さん・ざん（漢音）",
+  "atlas.legend.jp-yama.sen": "せん・ぜん（呉音）",
+  "atlas.japan.row.jp-yama.east": "一般訓やま・漢音さん／ざん（富士山ふじさん・磐梯山ばんだいさん）；佐渡に呉音せんが分布",
+  "atlas.japan.row.jp-yama.west": "訓やま・漢音さん／ざん（比叡山ひえいざん・六甲山ろっこうさん）に加え、山陰・岡山北部・隠岐に呉音せん／ぜんが集中",
+  "atlas.japan.row.jp-yama.boundary": "呉音せんは全国約70座で鳥取・島根・岡山北部・佐渡・隠岐に偏在；古訓むれ（『日本書紀』斉明四年五月「乎武例をむれ」、古代朝鮮語由来）は「山」の現行読みに不使用（地名「牟礼」に遺存）"
 }
