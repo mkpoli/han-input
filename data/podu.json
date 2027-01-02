@@ -72,10 +72,17 @@
     },
     {
       "id": "sun",
-      "title": "《漢語變調構詞研究》",
+      "title": "《漢語變調構詞研究》（增訂本）／《漢語變調構詞考辨》",
       "author": "孫玉文",
-      "year": "2007",
-      "note": "商務印書館，全面考辨先秦兩漢至唐宋變調構詞語料"
+      "year": "2000 / 2007 / 2015",
+      "note": "商務印書館（2015年《考辨》全2冊收錄千餘對配對詞），系統考辨原始詞與滋生詞之音變構詞性質與歷史層次"
+    },
+    {
+      "id": "onishi",
+      "title": "去聲構詞在上古漢語語法體系中的地位",
+      "author": "大西克也",
+      "year": "2025",
+      "note": "結合孫玉文（2015）討論上古漢語 *-s 去聲構詞在語法與詞彙體系中之歷史定位"
     },
     {
       "id": "jin",
@@ -3548,8 +3555,8 @@
       "type": "voicing",
       "polarity": "denominal",
       "subtype": "清去（脊背名詞）vs 濁去（背棄動詞）",
-      "summaryZh": "清幫母補妹切為名詞「脊背、背面」，濁並母蒲昧切為動詞「背棄、違背、背向」。粵語（bui3 vs bui6）、吳語（pᴇ5 vs bᴇ6）與漢越音（bối vs bội）仍清濁分明。",
-      "summaryEn": "Voiceless 補妹切 (*pə̂kh) 'the back (n.)' vs. voiced 蒲昧切 (*bə̂kh) 'turn the back on, betray (v.)', kept apart in Cantonese (bui3/bui6), Wu (pᴇ5/bᴇ6), and Vietnamese (bối/bội).",
+      "summaryZh": "清幫母補妹切為名詞「脊背、背面」，濁並母蒲昧切為動詞「背棄、違背、背向」。粵語（bui3 vs bui6）、吳語（pᴇ5 vs bᴇ6）與漢越音（bối vs bội）仍清濁分明；現代口語以平聲bēi表「用脊背駝物」，孫玉文（2015:76）考為後起變調構詞。",
+      "summaryEn": "Voiceless 補妹切 (*pə̂kh) 'the back (n.)' vs. voiced 蒲昧切 (*bə̂kh) 'turn the back on, betray (v.)', kept apart in Cantonese (bui3/bui6), Wu (pᴇ5/bᴇ6), and Vietnamese (bối/bội); modern colloquial bēi 'carry on the back' is analyzed by Sun Yuwen (2015:76) as a later tonal derivation.",
       "readings": [
         {
           "label": "名詞・清去",
