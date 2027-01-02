@@ -306,13 +306,6 @@
                     onclick={e => e.stopPropagation()}
                   >{entry.rcc}</a>
                 {/if}
-                {#if entry.rccReview}
-                  <span
-                    class="rcc-review"
-                    data-status={entry.rccReview.status}
-                    title={entry.rccReview.reason || t(`taboo.rccReview.${entry.rccReview.status}`)}
-                  >{t(`taboo.rccReview.${entry.rccReview.status}`)}</span>
-                {/if}
               </div>
             </td>
             <td class="ruler-cell">
@@ -789,40 +782,6 @@
   .rcc-chip:hover {
     background: var(--ui-color-accent);
     color: var(--ui-color-on-accent);
-  }
-  .rcc-review {
-    display: inline-block;
-    font-size: var(--ui-text-2xs);
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: var(--ui-radius-xs);
-    border: 1px solid var(--ui-color-border);
-    white-space: nowrap;
-    cursor: help;
-  }
-  .rcc-review[data-status='rejected'] {
-    background: color-mix(in srgb, #c62828 14%, transparent);
-    border-color: color-mix(in srgb, #c62828 45%, transparent);
-    color: #b71c1c;
-  }
-  .rcc-review[data-status='postponed'] {
-    background: color-mix(in srgb, #b45309 14%, transparent);
-    border-color: color-mix(in srgb, #b45309 45%, transparent);
-    color: #92400e;
-  }
-  .rcc-review[data-status='drawing-issue'] {
-    background: color-mix(in srgb, #6d28d9 14%, transparent);
-    border-color: color-mix(in srgb, #6d28d9 45%, transparent);
-    color: #5b21b6;
-  }
-  :global([data-theme='dark']) .rcc-review[data-status='rejected'] {
-    color: #fca5a5;
-  }
-  :global([data-theme='dark']) .rcc-review[data-status='postponed'] {
-    color: #fcd34d;
-  }
-  :global([data-theme='dark']) .rcc-review[data-status='drawing-issue'] {
-    color: #c4b5fd;
   }
 
   .ruler-cell {
