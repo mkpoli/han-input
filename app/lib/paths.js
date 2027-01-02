@@ -34,6 +34,7 @@ export const NAV_SECTIONS = [
       { path: 'rhymes', label: 'nav.rhymes' },
       { path: 'kr-rhymes', label: 'nav.krRhymes' },
       { path: 'shiwen', label: 'nav.shiwen' },
+      { path: 'podu', label: 'nav.podu' },
     ],
   },
   {

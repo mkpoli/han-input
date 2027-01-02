@@ -19,6 +19,7 @@ export const PAGE_FILES = {
   'kr-rhymes': () => import('../pages/KrRhymes.svelte'),
   dictionaries: () => import('../pages/Dictionaries.svelte'),
   shiwen: () => import('../pages/Shiwen.svelte'),
+  podu: () => import('../pages/Podu.svelte'),
   traditions: () => import('../pages/Traditions.svelte'),
   seal: () => import('../pages/SealTable.svelte'),
   taboo: () => import('../pages/Taboo.svelte'),
