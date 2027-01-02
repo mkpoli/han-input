@@ -4,11 +4,13 @@ import {
   JAPAN_MAPS,
   JAPAN_ROWS,
   KOREA_KUN_ROWS,
+  KOREA_KUN_TO_ON_ROWS,
   KOREA_MAPS,
   KR_KUN_CATEGORIES,
   PLACE_ATLAS_MAPS,
   countPinsByType,
   filterKrKunRows,
+  filterKrKunToOnRows,
   layoutAtlasPins,
   markerOffsets,
   projectAtlasPoint,
@@ -115,5 +117,20 @@ describe('geographic toponymic atlas (/atlas)', () => {
     const flora = filterKrKunRows(KOREA_KUN_ROWS, { category: 'flora' })
     expect(flora.every(r => r.category === 'flora')).toBe(true)
     expect(flora.length).toBeGreaterThan(0)
+  })
+
+  test('loads and filters the Korean kun-to-on shifted place-name list (#840)', () => {
+    expect(KOREA_KUN_TO_ON_ROWS).toHaveLength(13)
+    expect(KOREA_KUN_TO_ON_ROWS[0]?.name).toBe('大田')
+    expect(KOREA_KUN_TO_ON_ROWS[0]?.onReading).toBe('대전')
+    for (const row of KOREA_KUN_TO_ON_ROWS) {
+      expect(row.chars.length).toBeGreaterThan(0)
+      expect(row.onReading.length).toBeGreaterThan(0)
+      expect(row.kunReading.length).toBeGreaterThan(0)
+      expect(row.period.length).toBeGreaterThan(0)
+      expect(row.source.length).toBeGreaterThan(0)
+    }
+    expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '한밭').map(r => r.name)).toEqual(['大田'])
+    expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '늘읍실').map(r => r.name)).toEqual(['楡谷里'])
   })
 })
