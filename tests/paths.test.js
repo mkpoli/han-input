@@ -37,6 +37,8 @@ describe('navigation structure', () => {
     }
     expect(pageOf('/m/cangjie5')).toBe('m')
     expect(pageOf('/v/16')).toBe('v')
+    expect(pageOf('/variation/collections')).toBe('variation-collections')
+    expect(pageOf('/variation-collections')).toBe('notfound')
     expect(pageOf('/does-not-exist')).toBe('notfound')
     expect(isAppPath('/does-not-exist')).toBe(false)
   })

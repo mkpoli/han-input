@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { NAV } from '../app/lib/paths.js'
+import { NAV, SUBPAGES } from '../app/lib/paths.js'
 import { SEO_LOCALES, SITE, alternatesOf, applySeo, canonicalPath, localeOf, localizedUrl } from '../app/lib/seo.js'
 import { seoOf } from '../app/lib/seo-text.js'
 import en from '../messages/en.json' with { type: 'json' }
@@ -176,9 +176,9 @@ describe('crawler files', () => {
     const xml = read('public/sitemap.xml')
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
     const blocks = xml.split('<url>').slice(1)
-    const expected = NAV.flatMap(entry => SEO_LOCALES.map(locale => ({
-      path: entry.path ? `/${entry.path}` : '/',
-      loc: localizedUrl(entry.path ? `/${entry.path}` : '/', locale),
+    const expected = [...NAV.map(entry => entry.path), ...Object.keys(SUBPAGES)].flatMap(path => SEO_LOCALES.map(locale => ({
+      path: path ? `/${path}` : '/',
+      loc: localizedUrl(path ? `/${path}` : '/', locale),
     })))
     expect(blocks.length).toBe(expected.length)
     const locs = blocks.map(block => /<loc>(.*?)<\/loc>/.exec(block)?.[1])

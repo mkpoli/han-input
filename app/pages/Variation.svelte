@@ -5,7 +5,7 @@
   import VariationText from '../ui/VariationText.svelte'
   import { findPart, loadChars, loadVariationIndex } from '../lib/data.js'
   import { i18n, t } from '../lib/i18n.svelte.js'
-  import { route, setQuery } from '../lib/route.svelte.js'
+  import { follow, go, link, route, setQuery } from '../lib/route.svelte.js'
   import { KANGXI_RADICALS } from '../../src/radicals.js'
   import { filterRows, parseQuery, partQuery, queryText, withOwn } from '../../src/variation.js'
 
@@ -115,6 +115,7 @@
       <Wiki />
     </div>
     <p class="ui-page-intro">{t('variation.intro')}</p>
+    <a class="topic" href={link('variation', { method: 'collections' })} onclick={event => follow(event, () => go('variation', 'collections'))}>{t('variationTopic.link')}</a>
     {#if counts}
       <dl class="counts">
         <div><dt>{t('variation.count.sequences')}</dt><dd>{number(counts.sequences)}</dd></div>
@@ -201,6 +202,7 @@
 </div>
 
 <style>
+  .topic{inline-size:fit-content;font-size:var(--ui-text-sm)}
   .counts{display:flex;flex-wrap:wrap;gap:var(--ui-space-xs) var(--ui-space-lg);margin:var(--ui-space-md) 0 0}
   .counts div{display:flex;flex-direction:column-reverse}
   .counts dt{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}

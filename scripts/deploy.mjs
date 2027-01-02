@@ -392,7 +392,7 @@ export function copyVariationSequences(cacheDir, dataDir, descriptions, script =
     return 'table of variation sequences was built by another version of its script or of ids-input: run scripts/build_variation_sequences.py'
   const dest = join(dataDir, 'vs')
   mkdirSync(join(dest, 'f'), { recursive: true })
-  for (const name of ['index.json.gz', ...files.map(file => join('f', file))]) {
+  for (const name of ['index.json.gz', 'collections.json.gz', ...files.map(file => join('f', file))]) {
     const from = join(src, name), to = join(dest, name)
     rmSync(to, { force: true })
     try { linkSync(from, to) } catch { cpSync(from, to) }
