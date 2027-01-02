@@ -1953,6 +1953,6 @@
   "atlas.vietnam.src.unmarked": "미표기",
   "atlas.vietnam.src.frenchColonial": "프랑스령 시기 한문 자료",
   "atlas.vietnam.allPlaces": "전체 지명",
-  "atlas.vietnam.exception": "예외: 탄호아성의 良政 Lang Chánh(북위 20.2도)는 남부 독음 Chánh를 씁니다. 그림의 나머지 남부 표기 127곳(연인원 129건)은 모두 북위 17도 이남에 분포합니다.",
+  "atlas.vietnam.exception": "예외: 탄호아성의 良政 Lang Chánh(북위 20.2도)는 남부 독음 Chánh를 씁니다. 그림의 나머지 남부 표기 127곳(지도 전체에서 중복 포함 129건)은 모두 북위 17도 이남에 분포합니다.",
   "atlas.vietnam.sources": "한자 표기는 중국어 위키백과 각 현 문서(2026-12-01 덤프) 기준이며 괄호 안은 인용 고적입니다(사·방의 한자는 원전 미대조 다수). 좌표는 GeoNames(CC BY 4.0, 5,179곳), 남북 표기는 영어 Wiktionary, 국경은 Natural Earth를 사용했습니다. 「本」에서 산지 「마을」 뜻의 Bản은 제외했습니다."
 }
