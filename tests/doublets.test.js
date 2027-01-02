@@ -3,8 +3,10 @@ import {
   DOUBLET_COLUMNS,
   DOUBLET_SOURCES,
   DOUBLETS,
+  RYUKYUAN_DOUBLETS,
   columnCounts,
   filterDoublets,
+  filterRyukyuanDoublets,
   glossKey,
 } from '../src/doublets.js'
 
@@ -59,5 +61,29 @@ describe('Japanese kanji-word doublets dataset and helpers', () => {
     expect(glossKey('zh-Hant')).toBe('zhHant')
     expect(glossKey('zh-Hans')).toBe('zhHans')
     expect(glossKey('en')).toBe('en')
+  })
+
+  test('verifies dictionary-cited Ryukyuan cognate doublets and filter helper', () => {
+    expect(RYUKYUAN_DOUBLETS.length).toBe(20)
+    const seen = new Set()
+    for (const entry of RYUKYUAN_DOUBLETS) {
+      expect(seen.has(entry.word)).toBe(false)
+      seen.add(entry.word)
+      expect(entry.etymon.length).toBeGreaterThan(0)
+      expect(entry.native.kana.length).toBeGreaterThan(0)
+      expect(entry.native.phon.length).toBeGreaterThan(0)
+      expect(entry.native.page).toBeGreaterThan(90)
+      expect(entry.yamato.kana.length).toBeGreaterThan(0)
+      expect(entry.yamato.phon.length).toBeGreaterThan(0)
+      expect(entry.yamato.page).toBeGreaterThan(90)
+      expect(entry.native.kana).not.toBe(entry.yamato.kana)
+      for (const lang of ['en', 'ja', 'zhHant', 'zhHans', 'ko']) {
+        expect(entry.gloss[lang].trim().length).toBeGreaterThan(0)
+      }
+    }
+    expect(DOUBLET_SOURCES.some(s => s.id === 'ninjal-okinawago')).toBe(true)
+    expect(filterRyukyuanDoublets(RYUKYUAN_DOUBLETS, 'っちゅ').map(e => e.word)).toEqual(['人', '人優り'])
+    expect(filterRyukyuanDoublets(RYUKYUAN_DOUBLETS, 'namida').map(e => e.word)).toEqual(['涙'])
+    expect(filterRyukyuanDoublets(RYUKYUAN_DOUBLETS, '命').map(e => e.word)).toEqual(['命'])
   })
 })
