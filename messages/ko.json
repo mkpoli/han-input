@@ -1919,5 +1919,13 @@
   "atlas.legend.jp-yama.sen": "せん·ぜん(오음)",
   "atlas.japan.row.jp-yama.east": "일반 훈독 やま 및 한음 さん/ざん(후지산 ふじさん·반다이산 ばんだいさん); 사도에 오음 せん 분포",
   "atlas.japan.row.jp-yama.west": "훈독 やま 및 한음 さん/ざん(히에이잔 ひえいざん·롯코산 ろっこうさん) 병존; 산인·오카야마 북부·오키에 오음 せん/ぜん 집중",
-  "atlas.japan.row.jp-yama.boundary": "오음 せん은 전국 약 70개 산으로 돗토리·시마네·오카야마 북부·사도·오키에 편재; 고훈 むれ(『일본서기』 사이메이 4년 5월 乎武例 をむれ, 고대 한국어 계통)는 「山」의 현행 독음 미사용(지명 牟礼에 잔존)"
+  "atlas.japan.row.jp-yama.boundary": "오음 せん은 전국 약 70개 산으로 돗토리·시마네·오카야마 북부·사도·오키에 편재; 고훈 むれ(『일본서기』 사이메이 4년 5월 乎武例 をむれ, 고대 한국어 계통)는 「山」의 현행 독음 미사용(지명 牟礼에 잔존)",
+  "atlas.korea.k2oTitle": "훈독에서 음독으로 바뀐 지명 목록",
+  "atlas.korea.k2oDesc": "본래 고유어 훈독으로 불리다가 한자 음독으로 바뀐 한국 지명(대전 및 1911년 『조선지지자료』와 오만분의 일 지형도 대조 진천군 12개 지명).",
+  "atlas.korea.k2oSearchPlaceholder": "지명·한글·출전",
+  "atlas.korea.k2o.col.name": "지명",
+  "atlas.korea.k2o.col.on": "음독",
+  "atlas.korea.k2o.col.kun": "이전 훈독",
+  "atlas.korea.k2o.col.period": "변화 시기",
+  "atlas.korea.k2o.col.source": "출전"
 }

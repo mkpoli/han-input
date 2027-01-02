@@ -1919,5 +1919,13 @@
   "atlas.legend.jp-yama.sen": "せん・ぜん（吳音）",
   "atlas.japan.row.jp-yama.east": "一般訓讀やま與漢音さん／ざん（富士山ふじさん・磐梯山ばんだいさん）；佐渡殘存吳音せん",
   "atlas.japan.row.jp-yama.west": "訓讀やま與漢音さん／ざん（比叡山ひえいざん・六甲山ろっこうさん）並行；山陰・岡山北部・隱岐集中見吳音せん／ぜん",
-  "atlas.japan.row.jp-yama.boundary": "吳音せん全國約70座，集中於鳥取・島根・岡山北部・佐渡・隱岐；古訓むれ（《日本書紀》齊明四年五月「乎武例をむれ」，涉古代朝鮮語）今不再作「山」字讀音（地名遺存多作「牟礼」）"
+  "atlas.japan.row.jp-yama.boundary": "吳音せん全國約70座，集中於鳥取・島根・岡山北部・佐渡・隱岐；古訓むれ（《日本書紀》齊明四年五月「乎武例をむれ」，涉古代朝鮮語）今不再作「山」字讀音（地名遺存多作「牟礼」）",
+  "atlas.korea.k2oTitle": "訓讀地名向音讀地名轉變表",
+  "atlas.korea.k2oDesc": "收錄原為固有語訓讀、後改依漢字音讀稱呼的朝鮮半島地名（含大田及1911年《朝鮮地誌資料》與五萬分一地圖對照之鎮川郡12處地名）。",
+  "atlas.korea.k2oSearchPlaceholder": "地名／諺文／文獻",
+  "atlas.korea.k2o.col.name": "地名",
+  "atlas.korea.k2o.col.on": "音讀",
+  "atlas.korea.k2o.col.kun": "原訓讀",
+  "atlas.korea.k2o.col.period": "轉變時期",
+  "atlas.korea.k2o.col.source": "出處"
 }

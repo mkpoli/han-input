@@ -1919,5 +1919,13 @@
   "atlas.legend.jp-yama.sen": "sen / zen (せん・ぜん, go-on)",
   "atlas.japan.row.jp-yama.east": "Kun yama and kan-on san/zan (Fuji-san, Bandai-san); Sado preserves go-on sen",
   "atlas.japan.row.jp-yama.west": "Kun yama and kan-on san/zan (Hiei-zan, Rokkō-san); San’in, northern Okayama, and Oki cluster go-on sen/zen (Daisen, Hiruzen)",
-  "atlas.japan.row.jp-yama.boundary": "About 70 go-on sen peaks nationwide (San’in, northern Okayama, Sado, Oki); ancient kun mure (Nihon Shoki Saimei 4, 5th month, womure 乎武例, linked to ancient Korean) is historical for 山 (surviving in place names written 牟礼)"
+  "atlas.japan.row.jp-yama.boundary": "About 70 go-on sen peaks nationwide (San’in, northern Okayama, Sado, Oki); ancient kun mure (Nihon Shoki Saimei 4, 5th month, womure 乎武例, linked to ancient Korean) is historical for 山 (surviving in place names written 牟礼)",
+  "atlas.korea.k2oTitle": "Place Names Shifted from Kun to On Reading",
+  "atlas.korea.k2oDesc": "Korean place names originally written by native kun-reading and later attested in Sino-Korean on-reading (including Daejeon and twelve Jincheon County villages from the 1911 gazetteer and 1:50,000 topographic maps).",
+  "atlas.korea.k2oSearchPlaceholder": "Place name, Hangul, or source",
+  "atlas.korea.k2o.col.name": "Place Name",
+  "atlas.korea.k2o.col.on": "On-Reading",
+  "atlas.korea.k2o.col.kun": "Earlier Kun-Reading",
+  "atlas.korea.k2o.col.period": "Period of Shift",
+  "atlas.korea.k2o.col.source": "Source"
 }

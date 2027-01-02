@@ -1919,5 +1919,13 @@
   "atlas.legend.jp-yama.sen": "せん・ぜん（呉音）",
   "atlas.japan.row.jp-yama.east": "一般訓やま・漢音さん／ざん（富士山ふじさん・磐梯山ばんだいさん）；佐渡に呉音せんが分布",
   "atlas.japan.row.jp-yama.west": "訓やま・漢音さん／ざん（比叡山ひえいざん・六甲山ろっこうさん）に加え、山陰・岡山北部・隠岐に呉音せん／ぜんが集中",
-  "atlas.japan.row.jp-yama.boundary": "呉音せんは全国約70座で鳥取・島根・岡山北部・佐渡・隠岐に偏在；古訓むれ（『日本書紀』斉明四年五月「乎武例をむれ」、古代朝鮮語由来）は「山」の現行読みに不使用（地名「牟礼」に遺存）"
+  "atlas.japan.row.jp-yama.boundary": "呉音せんは全国約70座で鳥取・島根・岡山北部・佐渡・隠岐に偏在；古訓むれ（『日本書紀』斉明四年五月「乎武例をむれ」、古代朝鮮語由来）は「山」の現行読みに不使用（地名「牟礼」に遺存）",
+  "atlas.korea.k2oTitle": "訓読から音読へ移行した朝鮮地名一覧",
+  "atlas.korea.k2oDesc": "本来は固有語の訓読で呼ばれていたが後に漢字音読へ移行した地名（大田および1911年『朝鮮地誌資料』と五万分一地形図対照の鎮川郡12地名）。",
+  "atlas.korea.k2oSearchPlaceholder": "地名・ハングル・典拠",
+  "atlas.korea.k2o.col.name": "地名",
+  "atlas.korea.k2o.col.on": "音読",
+  "atlas.korea.k2o.col.kun": "旧訓読",
+  "atlas.korea.k2o.col.period": "移行時期",
+  "atlas.korea.k2o.col.source": "典拠"
 }

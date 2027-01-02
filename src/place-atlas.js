@@ -9,11 +9,13 @@ import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
 /** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, aggregate?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
 /** @typedef {{ id: string, geo: 'korea' | 'japan', chars: string[], legend: AtlasLegendItem[], pins: AtlasPin[] }} AtlasMapSpec */
 /** @typedef {{ id: string, category: string, hanzi: string, index?: number, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
+/** @typedef {{ id: string, name: string, chars: string[], onReading: string, kunReading: string, period: string, source: string }} KrKunToOnRow */
 /** @typedef {{ id: string, chars: string[], east: string, west: string, boundary: string, examples: string, source: string }} JpAtlasRow */
 
 export const ATLAS_TABS = /** @type {readonly AtlasTab[]} */ (atlasData.tabs)
 export const KOREA_MAPS = /** @type {readonly AtlasMapSpec[]} */ (atlasData.korea.maps)
 export const KOREA_KUN_ROWS = /** @type {readonly KrKunRow[]} */ (atlasData.korea.kunRows)
+export const KOREA_KUN_TO_ON_ROWS = /** @type {readonly KrKunToOnRow[]} */ (atlasData.korea.kunToOnRows)
 export const JAPAN_MAPS = /** @type {readonly AtlasMapSpec[]} */ (atlasData.japan.maps)
 export const JAPAN_ROWS = /** @type {readonly JpAtlasRow[]} */ (atlasData.japan.rows)
 export const PLACE_ATLAS_MAPS = mapData
@@ -159,4 +161,18 @@ export function filterKrKunRows(rows, { category = 'all', query = '' } = {}) {
     const hay = `${row.hanzi} ${row.ancient} ${row.goryeo} ${row.middle} ${row.modern1911} ${row.contemporary} ${row.evolution}`.toLowerCase()
     return hay.includes(q)
   })
+}
+
+/**
+ * Filter Korean place-name kun-to-on shift rows by search text.
+ * @param {readonly KrKunToOnRow[]} rows
+ * @param {string} [query]
+ * @returns {KrKunToOnRow[]}
+ */
+export function filterKrKunToOnRows(rows, query = '') {
+  const q = query.trim().toLowerCase()
+  if (!q) return [...rows]
+  return rows.filter(row =>
+    `${row.name} ${row.onReading} ${row.kunReading} ${row.period} ${row.source}`.toLowerCase().includes(q),
+  )
 }

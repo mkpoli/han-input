@@ -6,22 +6,29 @@
     JAPAN_MAPS,
     JAPAN_ROWS,
     KOREA_KUN_ROWS,
+    KOREA_KUN_TO_ON_ROWS,
     KOREA_MAPS,
     KR_KUN_CATEGORIES,
     filterKrKunRows,
+    filterKrKunToOnRows,
     resolveAtlasTab,
   } from '../../src/place-atlas.js'
   import { t } from '../lib/i18n.svelte.js'
   import { follow, go, link, open, route, setQuery } from '../lib/route.svelte.js'
+  import { choose } from '../lib/ui.svelte.js'
 
   /** @typedef {import('../../src/place-atlas.js').AtlasTab} AtlasTab */
 
   const activeTab = $derived(resolveAtlasTab(route.q))
   let krCategory = $state('all')
   let krFilter = $state('')
+  let k2oFilter = $state('')
 
   const filteredKrRows = $derived(
     filterKrKunRows(KOREA_KUN_ROWS, { category: krCategory, query: krFilter }),
+  )
+  const filteredK2oRows = $derived(
+    filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, k2oFilter),
   )
 
   /** @param {AtlasTab} tab */
@@ -166,6 +173,70 @@
                   </tr>
                 {:else}
                   <tr><td colspan="6" class="empty-msg">{t('atlas.empty')}</td></tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-section" aria-labelledby="kr-k2o-heading">
+          <div class="section-head">
+            <h2 id="kr-k2o-heading">{t('atlas.korea.k2oTitle')}</h2>
+            <span class="ui-count">{filteredK2oRows.length} / {KOREA_KUN_TO_ON_ROWS.length}</span>
+          </div>
+          <p class="section-desc">{t('atlas.korea.k2oDesc')}</p>
+
+          <div class="controls">
+            <input
+              type="search"
+              class="ui-input search-input"
+              bind:value={k2oFilter}
+              placeholder={t('atlas.korea.k2oSearchPlaceholder')}
+              aria-label={t('atlas.korea.k2oSearchPlaceholder')}
+            />
+          </div>
+
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="kr-k2o-heading"
+            class="table-wrapper"
+            style={`--l-on:${JSON.stringify(t('atlas.korea.k2o.col.on'))};--l-kun:${JSON.stringify(t('atlas.korea.k2o.col.kun'))};--l-period:${JSON.stringify(t('atlas.korea.k2o.col.period'))};--l-source:${JSON.stringify(t('atlas.korea.k2o.col.source'))}`}
+          >
+            <table class="k2o-table">
+              <caption class="sr-only">{t('atlas.korea.k2oTitle')}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t('atlas.korea.k2o.col.name')}</th>
+                  <th scope="col">{t('atlas.korea.k2o.col.on')}</th>
+                  <th scope="col">{t('atlas.korea.k2o.col.kun')}</th>
+                  <th scope="col">{t('atlas.korea.k2o.col.period')}</th>
+                  <th scope="col">{t('atlas.korea.k2o.col.source')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each filteredK2oRows as row (row.id)}
+                  <tr>
+                    <th scope="row" class="hanzi-cell">
+                      <div class="char-row">
+                        {#each row.chars as ch, ci (`${row.id}-${ci}`)}
+                          <button
+                            type="button"
+                            class="char-btn"
+                            class:active={route.c === ch}
+                            onclick={() => choose(ch)}
+                          >{ch}</button>
+                        {/each}
+                      </div>
+                    </th>
+                    <td class="cell-on" lang="ko">{row.onReading}</td>
+                    <td class="cell-kun" lang="ko">{row.kunReading}</td>
+                    <td class="cell-period">{row.period}</td>
+                    <td class="cell-source">{row.source}</td>
+                  </tr>
+                {:else}
+                  <tr><td colspan="5" class="empty-msg">{t('atlas.empty')}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -437,6 +508,9 @@
     flex-wrap: wrap;
     gap: 0.25rem;
   }
+  .k2o-table .char-row {
+    flex-wrap: nowrap;
+  }
   .char-btn {
     display: inline-grid;
     place-items: center;
@@ -492,6 +566,10 @@
     .cell-west::before { content: var(--l-west) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
     .cell-boundary::before { content: var(--l-boundary) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
     .cell-examples::before { content: var(--l-examples) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-on::before { content: var(--l-on) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-kun::before { content: var(--l-kun) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-period::before { content: var(--l-period) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
+    .cell-source::before { content: var(--l-source) ': '; font-weight: 600; color: var(--ui-color-ink-muted); }
   }
 
   .sources-box {
