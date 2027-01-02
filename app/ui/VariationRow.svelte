@@ -4,11 +4,11 @@
   import { copy } from '../lib/clip.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import { choose } from '../lib/ui.svelte.js'
-  import { FOLDING, SHORT_NAMES, WITNESS_NAMES, chartUrl, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
+  import { FOLDING, SHORT_NAMES, WITNESS_NAMES, chartUrl, bandsOf, comparedOutlines, foldForms, selectorNumber, withSelector } from '../../src/variation.js'
 
   /** @typedef {import('../../src/variation.js').Sequence} Sequence */
-  /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, onlyDifferent: boolean, compared?: number[] }} `compared` names collections counted even at none */
-  let { row, index, onlyDifferent, compared = [] } = $props()
+  /** @type {{ row: import('../../src/variation.js').IndexRow, index: import('../../src/variation.js').Index, view: import('../../src/variation.js').View, compared?: number[] }} `compared` names collections counted even at none */
+  let { row, index, view, compared = [] } = $props()
   const char = $derived(row[0])
   const uid = $props.id()
 
@@ -23,13 +23,14 @@
   })
 
   const entry = $derived(block?.chars[char])
-  const forms = $derived(!entry ? [] : onlyDifferent ? foldForms(entry.sequences) : entry.sequences.map(sequence => ({ sequence, others: /** @type {string[]} */ ([]) })))
+  const forms = $derived(!entry ? [] : view === 'different' ? foldForms(entry.sequences) : entry.sequences.map(sequence => ({ sequence, others: /** @type {string[]} */ ([]) })))
+  const bands = $derived(entry && view === 'collections' ? bandsOf(entry.sequences, index.collections) : [])
   const outline = (/** @type {number | null | undefined} */ at) => (at == null ? '' : block?.outlines[at] ?? '')
   const nameOf = (/** @type {string} */ code) => `VS${selectorNumber(code)}`
 
   /** The forms picked to compare, by selector; a third takes the place of the first. @type {string[]} */
   let picked = $state([])
-  $effect(() => { void onlyDifferent; picked = [] })
+  $effect(() => { void view; picked = [] })
   /** @type {HTMLElement | undefined} */
   let section = $state()
   function closePair() {
@@ -80,6 +81,48 @@
   </button>
 {/snippet}
 
+{#snippet plainCard(/** @type {number | null} */ path)}
+  <article class="form">
+    <header><b>{t('variation.plain')}</b>{@render copyButton(char, t('variation.plain'))}</header>
+    <button type="button" class="picture" disabled={path === null} aria-pressed={picked.includes(PLAIN)} aria-label={t('variation.pick', { name: t('variation.plain') })} onclick={() => pick(PLAIN)}>{#if path === null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(path))}{/if}</button>
+    <span class="origin">{path === null ? '' : 'GlyphWiki'}</span>
+  </article>
+{/snippet}
+
+{#snippet card(/** @type {Sequence} */ sequence, /** @type {string[]} */ others)}
+  {@const name = nameOf(sequence.vs)}
+  {@const group = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).slice(0, 1).map(number => hue(ground, number)))[0]}
+  <article class="form" class:grouped={group} style:--group={group}>
+    <header>
+      <b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>
+      {@render copyButton(withSelector(char, sequence.vs), name)}
+    </header>
+    {#if others.length}<span class="others">= {others.map(nameOf).join(' ')}</span>{/if}
+    <button type="button" class="picture" disabled={sequence.wiki == null && !sequence.font} aria-pressed={picked.includes(sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(sequence.vs)}>
+      {#if sequence.wiki == null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(sequence.wiki))}{/if}
+    </button>
+    <span class="origin">{#if sequence.glyph}<a href={`https://glyphwiki.org/wiki/${sequence.glyph}`} target="_blank" rel="noopener noreferrer">GlyphWiki</a>{/if}</span>
+    <div class="registered">
+      {#if sequence.font}
+        {@render picture(outline(sequence.font[1]))}
+        <span>{WITNESS_NAMES[sequence.font[0]]}</span>
+      {:else}
+        <span>{t('variation.chart')}</span>
+      {/if}
+    </div>
+    <ul class="in">
+      {#each sequence.in as [collection, id] (`${collection} ${id}`)}<li><a href={chartUrl(index.ivd, index.collections[collection], id)} target="_blank" rel="noopener noreferrer" title={t('variation.registered')}>{collectionName(index.collections[collection])}</a> <span class="ui-mono">{id}</span></li>{/each}
+    </ul>
+    <div class="marks">
+      {#each sequence.same?.font ?? [] as number (number)}<span class="mark same" style:--group={hue('font', number)}>{t('variation.same')}<b>{number}</b></span>{/each}
+      {#each sequence.same?.glyphwiki ?? [] as number (number)}<span class="mark wiki" style:--group={hue('glyphwiki', number)}>{t('variation.sameWiki')}<b>{number}</b></span>{/each}
+      {#each sequence.same?.description ?? [] as number (number)}<span class="mark weak">{t('variation.sameDescription')}<b>{number}</b></span>{/each}
+      {#if sequence.in.length > 1}<span class="mark">{t('variation.shared')}</span>{/if}
+      {#if sequence.plain}<span class="mark" title={sequence.plain.map(witness => WITNESS_NAMES[witness]).join(' · ')}>{t('variation.samePlain')}</span>{/if}
+    </div>
+  </article>
+{/snippet}
+
 <section class="char" bind:this={section} aria-labelledby={`${uid}-head`}>
   <h2 id={`${uid}-head`}>
     <button type="button" class="base ui-script" lang="und-Hani" onclick={() => choose(char)}>{char}</button>
@@ -111,46 +154,22 @@
   {/if}
 
   {#if entry}
-    <div class="forms">
-      <article class="form">
-        <header><b>{t('variation.plain')}</b>{@render copyButton(char, t('variation.plain'))}</header>
-        <button type="button" class="picture" disabled={entry.plain === null} aria-pressed={picked.includes(PLAIN)} aria-label={t('variation.pick', { name: t('variation.plain') })} onclick={() => pick(PLAIN)}>{#if entry.plain === null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(entry.plain))}{/if}</button>
-        <span class="origin">{entry.plain === null ? '' : 'GlyphWiki'}</span>
-      </article>
-      {#each forms as { sequence, others } (sequence.vs)}
-        {@const name = nameOf(sequence.vs)}
-        {@const group = FOLDING.flatMap(ground => (sequence.same?.[ground] ?? []).slice(0, 1).map(number => hue(ground, number)))[0]}
-        <article class="form" class:grouped={group} style:--group={group}>
-          <header>
-            <b>{name}</b><span class="ui-mono selector">{sequence.vs}</span>
-            {@render copyButton(withSelector(char, sequence.vs), name)}
-          </header>
-          {#if others.length}<span class="others">= {others.map(nameOf).join(' ')}</span>{/if}
-          <button type="button" class="picture" disabled={sequence.wiki == null && !sequence.font} aria-pressed={picked.includes(sequence.vs)} aria-label={t('variation.pick', { name })} onclick={() => pick(sequence.vs)}>
-            {#if sequence.wiki == null}<span class="missing">{t('variation.without')}</span>{:else}{@render picture(outline(sequence.wiki))}{/if}
-          </button>
-          <span class="origin">{#if sequence.glyph}<a href={`https://glyphwiki.org/wiki/${sequence.glyph}`} target="_blank" rel="noopener noreferrer">GlyphWiki</a>{/if}</span>
-          <div class="registered">
-            {#if sequence.font}
-              {@render picture(outline(sequence.font[1]))}
-              <span>{WITNESS_NAMES[sequence.font[0]]}</span>
-            {:else}
-              <span>{t('variation.chart')}</span>
-            {/if}
-          </div>
-          <ul class="in">
-            {#each sequence.in as [collection, id] (`${collection} ${id}`)}<li><a href={chartUrl(index.ivd, index.collections[collection], id)} target="_blank" rel="noopener noreferrer" title={t('variation.registered')}>{collectionName(index.collections[collection])}</a> <span class="ui-mono">{id}</span></li>{/each}
-          </ul>
-          <div class="marks">
-            {#each sequence.same?.font ?? [] as number (number)}<span class="mark same" style:--group={hue('font', number)}>{t('variation.same')}<b>{number}</b></span>{/each}
-            {#each sequence.same?.glyphwiki ?? [] as number (number)}<span class="mark wiki" style:--group={hue('glyphwiki', number)}>{t('variation.sameWiki')}<b>{number}</b></span>{/each}
-            {#each sequence.same?.description ?? [] as number (number)}<span class="mark weak">{t('variation.sameDescription')}<b>{number}</b></span>{/each}
-            {#if sequence.in.length > 1}<span class="mark">{t('variation.shared')}</span>{/if}
-            {#if sequence.plain}<span class="mark" title={sequence.plain.map(witness => WITNESS_NAMES[witness]).join(' · ')}>{t('variation.samePlain')}</span>{/if}
-          </div>
-        </article>
-      {/each}
-    </div>
+    {#if bands.length}
+      <div class="bands">
+        {@render plainCard(entry.plain)}
+        <div>
+          {#each bands as band (band.collections[0].name)}
+            <h3>{#each band.collections as { name, count } (name)}<span>{collectionName(name)} <b>{count}</b></span>{/each}</h3>
+            <div class="forms">{#each band.sequences as sequence (sequence.vs)}{@render card(sequence, [])}{/each}</div>
+          {/each}
+        </div>
+      </div>
+    {:else}
+      <div class="forms">
+        {@render plainCard(entry.plain)}
+        {#each forms as { sequence, others } (sequence.vs)}{@render card(sequence, others)}{/each}
+      </div>
+    {/if}
     {#if entry.own}
       <h3>{t('variation.ownFont', { font: index.fonts.map(({ name, version }) => `${name} ${version}`).join(' · ') })}</h3>
       <div class="forms">
@@ -191,6 +210,12 @@
   .form{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;min-inline-size:0;padding:var(--ui-space-xs) var(--ui-space-sm) var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface);font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
   .form.grouped{border-color:var(--group);box-shadow:inset 0 3px 0 var(--group)}
   h3{margin:var(--ui-space-md) 0 var(--ui-space-sm);font-size:var(--ui-text-sm);font-weight:600;color:var(--ui-color-ink-soft)}
+  .bands{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:start;gap:var(--gap) var(--ui-space-md)}
+  .bands h3{display:flex;flex-wrap:wrap;gap:0 var(--ui-space-md)}
+  .bands h3:first-child{margin-block-start:0}
+  .bands h3 span{white-space:nowrap}
+  .bands h3 b{margin-inline-start:2px;color:var(--ui-color-ink);font-variant-numeric:tabular-nums}
+  @media (max-width:720px){.bands{grid-template-columns:minmax(0,1fr)}.bands > .form{inline-size:7.5rem}}
   .form.own{border-style:dashed;border-color:var(--ui-color-border-strong)}
   .form.wait{min-block-size:17rem;background:var(--ui-color-surface-sunken);border-color:transparent}
   header{display:flex;align-items:center;gap:var(--ui-space-xs);min-block-size:28px}

@@ -31,7 +31,8 @@
   let radical = $state('0')
   let strokes = $state('0')
   let forms = $state('0')
-  let onlyDifferent = $state(false)
+  let view = $state(/** @type {import('../../src/variation.js').View} */ ('all'))
+  const VIEWS = /** @type {const} */ ([['all', 'variation.view.all'], ['different', 'variation.onlyDifferent'], ['collections', 'variation.view.collections']])
   /** The collections whose counts are compared, by their place in the index; none while `first` is -1. */
   let first = $state('-1')
   let second = $state('-1')
@@ -173,14 +174,16 @@
         <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={both} />{t('variation.inBoth')}</label>
       {/if}
     </div>
-    <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={onlyDifferent} />{t('variation.onlyDifferent')}</label>
+    <div class="ui-segmented views" role="radiogroup" aria-label={t('variation.view')}>
+      {#each VIEWS as [id, label] (id)}<label class="ui-segment"><input type="radio" name="variation-view" value={id} bind:group={view} /><span class="ui-segment-face">{t(label)}</span></label>{/each}
+    </div>
     <span class="ui-count found" role="status">{index && !waiting && !partFailed ? t('variation.found', { count: number(rows.length) }) : ''}</span>
   </div>
 
   {#if failed || partFailed}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else if index}
-    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {onlyDifferent} compared={compare ? [compare.a, compare.b] : []} />{/each}
+    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {view} compared={compare ? [compare.a, compare.b] : []} />{/each}
     {#if !rows.length && !waiting}<p class="ui-hint">{t('variation.none')}</p>{/if}
     <div bind:this={end}></div>
   {/if}
@@ -215,6 +218,7 @@
   .search{inline-size:min(18rem,100%)}
   .tools .ui-switch-row{inline-size:auto;flex-direction:row-reverse;gap:var(--ui-space-xs);white-space:nowrap}
   .tools .ui-select{inline-size:auto;max-inline-size:min(12rem,100%)}
+  .views{flex-wrap:wrap}
   .comparison{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs)}
   .tools .relation{min-inline-size:5.5rem;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
   .found{margin-inline-start:auto}
