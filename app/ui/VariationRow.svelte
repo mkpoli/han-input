@@ -202,7 +202,7 @@
   .bands h3:first-child{margin-block-start:0}
   .bands h3 span{white-space:nowrap}
   .bands h3 b{margin-inline-start:2px;color:var(--ui-color-ink);font-variant-numeric:tabular-nums}
-  @media (max-width:720px){.bands{grid-template-columns:minmax(0,1fr)}.bands > .form{inline-size:calc(50% - var(--gap) / 2)}}
+  @media (max-width:720px){.bands{grid-template-columns:minmax(0,1fr)}.bands > .form{inline-size:7.5rem}}
   .form.own{border-style:dashed;border-color:var(--ui-color-border-strong)}
   .form.wait{min-block-size:17rem;background:var(--ui-color-surface-sunken);border-color:transparent}
   header{display:flex;align-items:center;gap:var(--ui-space-xs);min-block-size:28px}
