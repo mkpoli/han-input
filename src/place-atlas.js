@@ -2,8 +2,9 @@
 // Geographic toponymic reading atlas data, projection helpers, and filtering for /atlas.
 import atlasData from '../data/place-atlas.json' with { type: 'json' }
 import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
+import vnAtlasData from '../data/place-atlas-vn.json' with { type: 'json' }
 
-/** @typedef {'korea' | 'japan'} AtlasTab */
+/** @typedef {'korea' | 'japan' | 'vietnam'} AtlasTab */
 /** @typedef {'circle' | 'diamond' | 'triangle' | 'square'} AtlasMarkerShape */
 /** @typedef {{ key: string, tone: string, shape: AtlasMarkerShape }} AtlasLegendItem */
 /** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, aggregate?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
@@ -11,6 +12,11 @@ import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
 /** @typedef {{ id: string, category: string, hanzi: string, index?: number, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
 /** @typedef {{ id: string, name: string, chars: string[], onReading: string, kunReading: string, period: string, source: string }} KrKunToOnRow */
 /** @typedef {{ id: string, chars: string[], east: string, west: string, boundary: string, examples: string, source: string }} JpAtlasRow */
+/** @typedef {{ han: string, vi: string, cite: string }} VnAtlasExample */
+/** @typedef {{ reading: string, side: string, sideSource: string, districtCount: number, communeCount: number, totalCount: number, examples: VnAtlasExample[] }} VnAtlasReading */
+/** @typedef {[number, number, number, number, string, string]} VnAtlasPoint */
+/** @typedef {{ char: string, readings: VnAtlasReading[], points: VnAtlasPoint[] }} VnAtlasChar */
+/** @typedef {{ width: number, height: number, land: { code: string, vn: boolean, d: string }[], characters: VnAtlasChar[] }} VnAtlasData */
 
 export const ATLAS_TABS = /** @type {readonly AtlasTab[]} */ (atlasData.tabs)
 export const KOREA_MAPS = /** @type {readonly AtlasMapSpec[]} */ (atlasData.korea.maps)
@@ -18,6 +24,7 @@ export const KOREA_KUN_ROWS = /** @type {readonly KrKunRow[]} */ (atlasData.kore
 export const KOREA_KUN_TO_ON_ROWS = /** @type {readonly KrKunToOnRow[]} */ (atlasData.korea.kunToOnRows)
 export const JAPAN_MAPS = /** @type {readonly AtlasMapSpec[]} */ (atlasData.japan.maps)
 export const JAPAN_ROWS = /** @type {readonly JpAtlasRow[]} */ (atlasData.japan.rows)
+export const VIETNAM_ATLAS = /** @type {VnAtlasData} */ (/** @type {unknown} */ (vnAtlasData))
 export const PLACE_ATLAS_MAPS = mapData
 
 export const KR_KUN_CATEGORIES = /** @type {const} */ (['terrain', 'quality', 'nature', 'flora', 'body', 'title'])
@@ -30,6 +37,7 @@ export const KR_KUN_CATEGORIES = /** @type {const} */ (['terrain', 'quality', 'n
 export function resolveAtlasTab(raw) {
   const clean = (raw ?? '').trim().toLowerCase()
   if (clean === 'japan' || clean === 'jp') return 'japan'
+  if (clean === 'vietnam' || clean === 'vn' || clean === 'vi') return 'vietnam'
   return 'korea'
 }
 

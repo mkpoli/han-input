@@ -8,6 +8,7 @@ import {
   KOREA_MAPS,
   KR_KUN_CATEGORIES,
   PLACE_ATLAS_MAPS,
+  VIETNAM_ATLAS,
   countPinsByType,
   filterKrKunRows,
   filterKrKunToOnRows,
@@ -25,11 +26,14 @@ describe('geographic toponymic atlas (/atlas)', () => {
   })
 
   test('resolves URL query tabs cleanly with korea as default', () => {
-    expect(ATLAS_TABS).toEqual(['korea', 'japan'])
+    expect(ATLAS_TABS).toEqual(['korea', 'japan', 'vietnam'])
     expect(resolveAtlasTab('')).toBe('korea')
     expect(resolveAtlasTab('korea')).toBe('korea')
     expect(resolveAtlasTab('japan')).toBe('japan')
     expect(resolveAtlasTab('JP')).toBe('japan')
+    expect(resolveAtlasTab('vietnam')).toBe('vietnam')
+    expect(resolveAtlasTab('vn')).toBe('vietnam')
+    expect(resolveAtlasTab('vi')).toBe('vietnam')
     expect(resolveAtlasTab('unknown')).toBe('korea')
   })
 
@@ -132,5 +136,30 @@ describe('geographic toponymic atlas (/atlas)', () => {
     }
     expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '한밭').map(r => r.name)).toEqual(['大田'])
     expect(filterKrKunToOnRows(KOREA_KUN_TO_ON_ROWS, '늘읍실').map(r => r.name)).toEqual(['楡谷里'])
+  })
+
+  test('loads the 10-character Vietnam Sino-Vietnamese place-name atlas (#843)', () => {
+    expect(VIETNAM_ATLAS.characters.map(c => c.char)).toEqual(['仁', '日', '本', '福', '義', '政', '盛', '泰', '合', '安'])
+    expect(VIETNAM_ATLAS.land.some(l => l.vn && l.d.length > 0)).toBe(true)
+    const an = VIETNAM_ATLAS.characters.find(c => c.char === '安')
+    expect(an?.points.some(pt => pt[4] === '咸安' && pt[5] === 'Hàm Yên')).toBe(true)
+    expect(an?.points.some(pt => pt[4] === '鹹安')).toBe(false)
+    for (const item of VIETNAM_ATLAS.characters) {
+      expect(item.readings).toHaveLength(2)
+      const total = item.readings.reduce((s, r) => s + r.totalCount, 0)
+      expect(item.points.length).toBe(total)
+      for (const r of item.readings) {
+        expect(r.districtCount + r.communeCount).toBe(r.totalCount)
+        expect(r.examples.length).toBeGreaterThan(0)
+      }
+      for (const [x, y, ri, isDist] of item.points) {
+        expect(x).toBeGreaterThanOrEqual(0)
+        expect(x).toBeLessThanOrEqual(VIETNAM_ATLAS.width)
+        expect(y).toBeGreaterThanOrEqual(0)
+        expect(y).toBeLessThanOrEqual(VIETNAM_ATLAS.height)
+        expect([0, 1]).toContain(ri)
+        expect([0, 1]).toContain(isDist)
+      }
+    }
   })
 })

@@ -1,6 +1,7 @@
 <script>
   import Wiki from '../ui/Wiki.svelte'
   import PlaceAtlasMap from '../ui/PlaceAtlasMap.svelte'
+  import VnPlaceAtlas from '../ui/VnPlaceAtlas.svelte'
   import {
     ATLAS_TABS,
     JAPAN_MAPS,
@@ -322,6 +323,19 @@
           <h2 id="jp-sources-head" class="ui-section-title">{t('atlas.sourcesHeading')}</h2>
           <p class="sources-text">{t('atlas.japan.sources')}</p>
         </section>
+      </div>
+    {/if}
+  </div>
+
+  <div
+    role="tabpanel"
+    id="atlas-panel-vietnam"
+    aria-labelledby="atlas-tab-vietnam"
+    hidden={activeTab !== 'vietnam'}
+  >
+    {#if activeTab === 'vietnam'}
+      <div class="panel-body">
+        <VnPlaceAtlas />
       </div>
     {/if}
   </div>
