@@ -69,19 +69,17 @@
       </div>
     </div>
 
-    <div class="ui-chip-row tab-row" role="tablist" aria-label={t('doublets.tabLabel')}>
+    <div class="ui-chip-row tab-row" role="group" aria-label={t('doublets.tabLabel')}>
       <button
         type="button"
-        role="tab"
         class="ui-chip"
-        aria-selected={tab === 'sino'}
+        aria-pressed={tab === 'sino'}
         onclick={() => selectTab('sino')}
       >{t('doublets.tab.sino')} <span class="ui-count">{DOUBLETS.length}</span></button>
       <button
         type="button"
-        role="tab"
         class="ui-chip"
-        aria-selected={tab === 'ryukyuan'}
+        aria-pressed={tab === 'ryukyuan'}
         onclick={() => selectTab('ryukyuan')}
       >{t('doublets.tab.ryukyuan')} <span class="ui-count">{RYUKYUAN_DOUBLETS.length}</span></button>
     </div>
@@ -251,7 +249,7 @@
               <div class="reading-item">
                 <span class="kana-pill" data-stratum="go" lang="ryu">{entry.yamato.kana}</span>
                 <span class="ryu-meta ui-mono">
-                  {entry.yamato.phon}{#if entry.yamato.register} ({entry.yamato.register}){/if} · p.{entry.yamato.page}
+                  {entry.yamato.phon}{#if entry.yamato.register} ({t('doublets.ryukyuan.literary')}){/if} · p.{entry.yamato.page}
                 </span>
               </div>
             </td>
@@ -603,11 +601,6 @@
   }
   .tab-row {
     margin-bottom: var(--ui-space-xs);
-  }
-  .tab-row .ui-chip[aria-selected='true'] {
-    background: var(--ui-color-accent-soft);
-    border-color: var(--ui-color-accent);
-    color: var(--ui-color-accent-ink);
   }
   .etymon-note {
     font-size: var(--ui-text-2xs);

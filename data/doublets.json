@@ -2496,7 +2496,7 @@
   "ryukyuan": [
     {
       "word": "人",
-      "etymon": "*pito（ひと）",
+      "etymon": "ひと",
       "native": {
         "kana": "っちゅ",
         "phon": "Qcu",
@@ -2518,7 +2518,7 @@
     },
     {
       "word": "一つ",
-      "etymon": "*pitotu（ひとつ）",
+      "etymon": "ひとつ",
       "native": {
         "kana": "てぃーち",
         "phon": "tiiCi",
@@ -2540,7 +2540,7 @@
     },
     {
       "word": "命",
-      "etymon": "*inoti（いのち）",
+      "etymon": "いのち",
       "native": {
         "kana": "ぬち",
         "phon": "nuci",
@@ -2562,7 +2562,7 @@
     },
     {
       "word": "涙",
-      "etymon": "*namida（なみだ）",
+      "etymon": "なみだ",
       "native": {
         "kana": "なだ",
         "phon": "nada",
@@ -2584,7 +2584,7 @@
     },
     {
       "word": "川",
-      "etymon": "*kapa（かは）",
+      "etymon": "かは",
       "native": {
         "kana": "かー",
         "phon": "kaa",
@@ -2606,7 +2606,7 @@
     },
     {
       "word": "煙",
-      "etymon": "*keburi / *kemuri（けぶり・けむり）",
+      "etymon": "けぶり・けむり",
       "native": {
         "kana": "きぶし",
         "phon": "kibusi",
@@ -2628,7 +2628,7 @@
     },
     {
       "word": "薄",
-      "etymon": "*susuki（すすき）",
+      "etymon": "すすき",
       "native": {
         "kana": "ぐしち",
         "phon": "gusici",
@@ -2650,7 +2650,7 @@
     },
     {
       "word": "蜘蛛",
-      "etymon": "*kobu（こぶ・くも）",
+      "etymon": "こぶ・くも",
       "native": {
         "kana": "くーばー",
         "phon": "kuubaa",
@@ -2672,7 +2672,7 @@
     },
     {
       "word": "猿",
-      "etymon": "*saru（さる）",
+      "etymon": "さる",
       "native": {
         "kana": "さーる",
         "phon": "saaru",
@@ -2694,7 +2694,7 @@
     },
     {
       "word": "伊集",
-      "etymon": "*izu（いじゅ）",
+      "etymon": "いじゅ",
       "native": {
         "kana": "んず",
         "phon": "?Nzu",
@@ -2716,7 +2716,7 @@
     },
     {
       "word": "如何",
-      "etymon": "*ika（いか）",
+      "etymon": "いか",
       "native": {
         "kana": "ちゃー",
         "phon": "caa",
@@ -2738,7 +2738,7 @@
     },
     {
       "word": "如何なる",
-      "etymon": "*ika-naru（いかなる）",
+      "etymon": "いかなる",
       "native": {
         "kana": "ちゃーる",
         "phon": "caaru",
@@ -2760,7 +2760,7 @@
     },
     {
       "word": "如何にしても",
-      "etymon": "*ika-ni-site-mo（いかにしても）",
+      "etymon": "いかにしても",
       "native": {
         "kana": "ちゃーしん",
         "phon": "caasiN",
@@ -2782,7 +2782,7 @@
     },
     {
       "word": "日々",
-      "etymon": "*pi-bi（ひび）",
+      "etymon": "ひび",
       "native": {
         "kana": "ふぃーびー",
         "phon": "hwiibii",
@@ -2804,7 +2804,7 @@
     },
     {
       "word": "塩屋",
-      "etymon": "*sipo-ya（しほや）",
+      "etymon": "しほや",
       "native": {
         "kana": "しゅーや",
         "phon": "sjuuja",
@@ -2826,7 +2826,7 @@
     },
     {
       "word": "脇腹",
-      "etymon": "*yowara（よわら）",
+      "etymon": "よわら",
       "native": {
         "kana": "よーら",
         "phon": "'joora",
@@ -2848,7 +2848,7 @@
     },
     {
       "word": "奪う",
-      "etymon": "*ubapu（うばふ）",
+      "etymon": "うばふ",
       "native": {
         "kana": "ぼーゆん",
         "phon": "boo=juN",
@@ -2870,7 +2870,7 @@
     },
     {
       "word": "人優り",
-      "etymon": "*pito-masari（ひとまさり）",
+      "etymon": "ひとまさり",
       "native": {
         "kana": "っちゅまさい",
         "phon": "Qcumasai",
@@ -2892,7 +2892,7 @@
     },
     {
       "word": "目の緒",
-      "etymon": "*me-no-wo（めのを）",
+      "etymon": "めのを",
       "native": {
         "kana": "みーぬうー",
         "phon": "miinuuu",
@@ -2910,28 +2910,6 @@
         "zhHant": "目之緒（用於「浮現眼前」成語）",
         "zhHans": "目之绪（用于「浮现眼前」成语）",
         "ko": "눈의 끈(눈앞에 아른거린다는 관용 표현)"
-      }
-    },
-    {
-      "word": "山当",
-      "etymon": "*yama-atari（やまあたり）",
-      "native": {
-        "kana": "やまたい",
-        "phon": "'jamatai",
-        "page": 277
-      },
-      "yamato": {
-        "kana": "やまあたい",
-        "phon": "'jama?atai",
-        "register": "文",
-        "page": 275
-      },
-      "gloss": {
-        "en": "Forestry official (Ryukyu Kingdom)",
-        "ja": "山当（琉球王国の営林役人）",
-        "zhHant": "山當（琉球王國林政官員）",
-        "zhHans": "山当（琉球王国林政官员）",
-        "ko": "야마아타이(류큐 왕국 임정 관리)"
       }
     }
   ]

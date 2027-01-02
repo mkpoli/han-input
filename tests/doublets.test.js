@@ -64,7 +64,7 @@ describe('Japanese kanji-word doublets dataset and helpers', () => {
   })
 
   test('verifies dictionary-cited Ryukyuan cognate doublets and filter helper', () => {
-    expect(RYUKYUAN_DOUBLETS.length).toBe(20)
+    expect(RYUKYUAN_DOUBLETS.length).toBe(19)
     const seen = new Set()
     for (const entry of RYUKYUAN_DOUBLETS) {
       expect(seen.has(entry.word)).toBe(false)
