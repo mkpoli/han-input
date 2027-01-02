@@ -6,7 +6,10 @@
   import { follow, go, link, route, setQuery } from '../lib/route.svelte.js'
   import { choose, ui } from '../lib/ui.svelte.js'
   import { canGoBackDetail } from '../lib/scroll.js'
-  import { searchHun } from '../lib/hun.js'
+  import { mergeKrHun, searchHun } from '../lib/hun.js'
+  import { Room, pageRoom } from '../lib/wiki.svelte.js'
+
+  const legacyHunRoom = new Room('page:/hun')
 
   onMount(() => {
     if (route.c && canGoBackDetail() && matchMedia('(max-width: 900px)').matches) ui.sheet = true
@@ -15,15 +18,20 @@
   let dialect = $state('')
   const query = $derived(route.q)
 
+  const entries = $derived(mergeKrHun([
+    ...legacyHunRoom.active.flatMap(row => row.data.kind === 'hun' ? [row.data] : []),
+    ...pageRoom().active.flatMap(row => row.data.kind === 'hun' ? [row.data] : []),
+  ]))
+
   const dialectCounts = $derived.by(() => {
     /** @type {Map<string, number>} */
     const map = new Map()
-    for (const row of krHunCatalogue) map.set(row.dialect, (map.get(row.dialect) ?? 0) + 1)
+    for (const row of entries) map.set(row.dialect, (map.get(row.dialect) ?? 0) + 1)
     return map
   })
 
   const filtered = $derived(
-    searchHun(krHunCatalogue, query, dialect).flatMap(group => group.rows),
+    searchHun(entries, query, dialect).flatMap(group => group.rows),
   )
 
   /** @param {MouseEvent} event @param {string} ch */
@@ -42,7 +50,7 @@
     <div class="title-row">
       <div class="title-main">
         <h1>{t('krHun.title')}</h1>
-        <span class="ui-count">{filtered.length} / {krHunCatalogue.length}</span>
+        <span class="ui-count">{filtered.length} / {entries.length}</span>
       </div>
       <div class="title-actions">
         <a class="ui-button" data-size="sm" href={link('atlas', {})} onclick={openAtlas}>{t('krHun.atlasLink')}</a>
@@ -58,7 +66,7 @@
           class="ui-chip"
           aria-pressed={dialect === ''}
           onclick={() => { dialect = '' }}
-        >{t('krHun.all')} <span class="ui-count">{krHunCatalogue.length}</span></button>
+        >{t('krHun.all')} <span class="ui-count">{entries.length}</span></button>
         {#each krHunDialects as d (d)}
           <button
             type="button"

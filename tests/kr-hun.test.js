@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { krHunCatalogue, krHunDialectKey, krHunDialects } from '../app/lib/kr-hun-catalogue.js'
 import { catalogue as hunCatalogue } from '../app/lib/hun-catalogue.js'
-import { draftLink, exportDrafts, indexHun, searchHun, validDraft } from '../app/lib/hun.js'
+import { draftLink, exportDrafts, indexHun, mergeKrHun, searchHun, validDraft } from '../app/lib/hun.js'
 import { sanitizeDraft } from '../worker/hun-drafts.js'
 
 const fixtureDoc = {
@@ -25,6 +25,8 @@ describe('Korean kun-reading page (/kr-hun, #839)', () => {
     expect(exportDrafts([sample], fixtureDoc)?.count).toBe(1)
     const indexed = indexHun(fixtureDoc, [], [sample])
     expect(indexed.readings.some(row => row.id === sample.id)).toBe(false)
+    const edited = { ...krHunCatalogue[0], reading: '고이' }
+    expect(mergeKrHun([edited]).find(row => row.id === edited.id)?.reading).toBe('고이')
   })
 
   test('searches Korean kun-readings by character, reading, and dialect', () => {

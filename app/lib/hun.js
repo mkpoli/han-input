@@ -33,6 +33,17 @@ export function loadHun() {
 
 export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan', 'original', 'position', 'gloss', 'example', 'source'])
 
+/** Overlay published Korean community edits onto the Korean kun-reading catalogue.
+ * @param {Reading[]} [shared]
+ * @returns {Reading[]} */
+export function mergeKrHun(shared = []) {
+  const byId = new Map(krHunCatalogue.map(row => [row.id, row]))
+  for (const row of shared) {
+    if (isKrHunId(row.id)) byId.set(row.id, attributedReading(row))
+  }
+  return [...byId.values()]
+}
+
 const catalogueById = new Map(catalogue.map(row => [row.id, row]))
 const allCatalogueById = new Map([...catalogue, ...krHunCatalogue].map(row => [row.id, row]))
 /** @type {WeakMap<Hun, Set<string>>} */
