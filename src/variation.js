@@ -131,6 +131,29 @@ export function foldForms(sequences) {
   })
 }
 
+/** @typedef {'all' | 'different' | 'collections'} View the sequences in one run, those of one form folded, or a band for each collection */
+
+/** Collections that stand in one band, as most sequences of the one are registered in the other too. */
+const TOGETHER = [['Hanyo-Denshi', 'Moji_Joho']]
+
+/**
+ * The sequences of a character in a band for each collection, in the order of the index. A sequence registered in two bands stands in both.
+ * @param {Sequence[]} sequences @param {string[]} collections
+ * @returns {{ collections: { name: string, count: number }[], sequences: Sequence[] }[]}
+ */
+export function bandsOf(sequences, collections) {
+  const grouped = collections.filter(name => !TOGETHER.some(names => names.indexOf(name) > 0))
+    .map(name => TOGETHER.find(names => names[0] === name) ?? [name])
+  return grouped.map(names => {
+    const places = names.map(name => collections.indexOf(name))
+    const held = sequences.filter(sequence => sequence.in.some(([at]) => places.includes(at)))
+    return {
+      collections: names.map((name, k) => ({ name, count: sequences.filter(sequence => sequence.in.some(([at]) => at === places[k])).length })),
+      sequences: held,
+    }
+  }).filter(band => band.sequences.length)
+}
+
 /**
  * The outlines two forms are laid over each other with: of one font where both have it, since two
  * fonts' drawings of one shape differ everywhere.

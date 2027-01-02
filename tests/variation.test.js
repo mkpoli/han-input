@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withOwn, withSelector } from '../src/variation.js'
+import { bandsOf, blockOf, chartUrl, comparedOutlines, filterRows, foldForms, parseQuery, partQuery, queryText, selectorNumber, withOwn, withSelector } from '../src/variation.js'
 
 test('names selectors and writes sequences', () => {
   expect([selectorNumber('FE00'), selectorNumber('E0100'), selectorNumber('E01EF')]).toEqual([1, 17, 256])
@@ -75,4 +75,14 @@ test('links the chart that shows the registered form', () => {
   expect(chartUrl('2026-08-03', 'MSARG', 'MA_1')).toBe('https://www.unicode.org/ivd/data/2026-08-03/IVD_Charts_MSARG.pdf')
   expect(chartUrl('2026-08-03', 'Standardized', 'U+F9A8')).toBe('https://www.unicode.org/charts/PDF/UF900.pdf')
   expect(chartUrl('2026-08-03', 'Standardized', 'U+2F804')).toBe('https://www.unicode.org/charts/PDF/U2F800.pdf')
+})
+
+test('puts the collections one above the other, Hanyo-Denshi and Moji_Joho in one band', () => {
+  const collections = ['Adobe-Japan1', 'Hanyo-Denshi', 'KRName', 'Moji_Joho']
+  /** @type {import('../src/variation.js').Sequence[]} */
+  const sequences = [{ vs: 'E0100', in: [[0, 'CID+1'], [3, 'MJ1']] }, { vs: 'E0101', in: [[0, 'CID+2']] }, { vs: 'E0102', in: [[1, 'JA1'], [3, 'MJ2']] }]
+  expect(bandsOf(sequences, collections).map(band => [band.collections.map(({ name, count }) => `${name} ${count}`), band.sequences.map(({ vs }) => vs)])).toEqual([
+    [['Adobe-Japan1 2'], ['E0100', 'E0101']],
+    [['Hanyo-Denshi 1', 'Moji_Joho 2'], ['E0100', 'E0102']],
+  ])
 })

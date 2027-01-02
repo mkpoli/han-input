@@ -31,7 +31,8 @@
   let radical = $state('0')
   let strokes = $state('0')
   let forms = $state('0')
-  let onlyDifferent = $state(false)
+  let view = $state(/** @type {import('../../src/variation.js').View} */ ('all'))
+  const VIEWS = /** @type {const} */ ([['all', 'variation.view.all'], ['different', 'variation.onlyDifferent'], ['collections', 'variation.view.collections']])
 
   const asked = $derived(parseQuery(route.q))
   const inPart = $derived(queryText(route.q) !== route.q)
@@ -136,14 +137,16 @@
       <option value="0">{t('variation.anyForms')}</option>
       {#each FORMS as count (count)}<option value={String(count)}>{t('variation.atLeast', { count })}</option>{/each}
     </select>
-    <label class="ui-switch-row"><input class="ui-switch" type="checkbox" role="switch" bind:checked={onlyDifferent} />{t('variation.onlyDifferent')}</label>
+    <div class="ui-chip-row" role="group" aria-label={t('variation.view')}>
+      {#each VIEWS as [id, label] (id)}<button type="button" class="ui-chip" aria-pressed={view === id} onclick={() => { view = id }}>{t(label)}</button>{/each}
+    </div>
     <span class="ui-count found" role="status">{index && !waiting && !partFailed ? t('variation.found', { count: number(rows.length) }) : ''}</span>
   </div>
 
   {#if failed || partFailed}
     <p class="ui-hint">{t('variation.unavailable')}</p>
   {:else if index}
-    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {onlyDifferent} />{/each}
+    {#each rows.slice(0, shown) as row (row[0])}<VariationRow {row} {index} {view} />{/each}
     {#if !rows.length && !waiting}<p class="ui-hint">{t('variation.none')}</p>{/if}
     <div bind:this={end}></div>
   {/if}
