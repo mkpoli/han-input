@@ -1,6 +1,7 @@
 import { dialectSource } from './dialects.svelte.js'
 import { hun } from './hun.svelte.js'
 import { catalogue } from './hun-catalogue.js'
+import { krHunById } from './kr-hun-catalogue.js'
 const dictionary = $derived(new Map(hun.data?.rows.map(row => ['moe-' + row.id, row])))
 /** The taboo table, fetched when the history of one of its entries is first shown. */
 let tabooEntries = $state.raw(/** @type {Map<string, import('../../src/taboo.js').TabooEntry> | null} */ (null))
@@ -67,7 +68,7 @@ export function importedRevision(id) {
   }
   if (!id.startsWith('hun-')) return
   const key = id.slice(4)
-  const reading = catalogue.find(row => row.id === key) ?? hun.data?.cited?.find(row => row.id === key)
+  const reading = catalogue.find(row => row.id === key) ?? krHunById.get(key) ?? hun.data?.cited?.find(row => row.id === key)
   if (reading) return { ...reading, kind:'hun' }
   const row = dictionary.get(key)
   if (row) return { kind:'hun', id:key, char:row.char, dialect:'臺灣台語', reading:row.reading,

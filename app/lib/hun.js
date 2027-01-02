@@ -1,5 +1,6 @@
 import { fold, isHan } from '../../src/fold.js'
 import { catalogue } from './hun-catalogue.js'
+import { isKrHunId, krHunCatalogue } from './kr-hun-catalogue.js'
 
 /** @typedef {{ char: string, reading: string, benzi: string[], gloss: string, id: string, url: string }} HunRow */
 /** @typedef {{ name: string, site: string, url: string, version: string, sha256: string, licence: string, licenceUrl: string, retrieved: string, note: string }} HunSource */
@@ -33,6 +34,7 @@ export function loadHun() {
 export const fields = /** @type {const} */ (['char', 'reading', 'dialect', 'loan', 'original', 'position', 'gloss', 'example', 'source'])
 
 const catalogueById = new Map(catalogue.map(row => [row.id, row]))
+const allCatalogueById = new Map([...catalogue, ...krHunCatalogue].map(row => [row.id, row]))
 /** @type {WeakMap<Hun, Set<string>>} */
 const dictionaryIds = new WeakMap()
 /** @type {WeakMap<Hun, Set<string>>} */
@@ -79,8 +81,9 @@ export function indexHun(data, drafts, shared = []) {
   const assigned = new Set()
   const published = new Map(catalogueById)
   for (const row of data.cited ?? []) published.set(row.id, row)
-  const community = new Map(shared.map(row => [row.id, row]))
-  for (const row of shared) published.set(row.id, attributedReading(row))
+  const visibleShared = shared.filter(row => !isKrHunId(row.id))
+  const community = new Map(visibleShared.map(row => [row.id, row]))
+  for (const row of visibleShared) published.set(row.id, attributedReading(row))
   /** @param {Reading} row @param {boolean} draft @returns {DisplayRow} */
   function display(row, draft) {
     const dictionary = row.reference ? references.get(row.reference) : undefined
@@ -158,7 +161,7 @@ export function draftOf(row) {
     if (value) draft[key] = value
   }
   // Derive links from published text, never from browser storage.
-  const published = catalogueById.get(row.id)
+  const published = allCatalogueById.get(row.id)
   return {
     ...draft,
     url: published?.source === draft.source ? published.url : undefined,
@@ -170,7 +173,7 @@ export function draftOf(row) {
  * still match. All external links come from the catalogue.
  * @param {Reading} row @returns {Reading} */
 export function attributedReading(row) {
-  const original = catalogueById.get(row.id)
+  const original = allCatalogueById.get(row.id)
   const next = draftOf(row)
   if (original?.proposed && original.char === next.char && original.dialect === next.dialect
     && original.reading === next.reading && original.original === next.original && original.loan === next.loan) {
@@ -217,7 +220,7 @@ export function sharedDraft(hash, data) {
 function portableDraft(row, data) {
   if (!validDraft(row) || !/^[\w-]{1,100}$/.test(row.id)
     || fields.some(key => (row[key]?.length ?? 0) > 300 || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(row[key] ?? ''))) return null
-  const original = catalogueById.get(row.id)
+  const original = allCatalogueById.get(row.id)
   let reference = original?.reference
   if (!original && !row.id.startsWith('local-') && !isCited(data, row.id)) {
     if (!row.id.startsWith('moe-')) return null
