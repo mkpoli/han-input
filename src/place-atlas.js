@@ -8,7 +8,7 @@ import mapData from '../data/place-atlas-maps.json' with { type: 'json' }
 /** @typedef {{ key: string, tone: string, shape: AtlasMarkerShape }} AtlasLegendItem */
 /** @typedef {{ id: string, lon: number, lat: number, inset?: boolean, aggregate?: boolean, types: string[], label: string, reading: string, note: string, chars: string[] }} AtlasPin */
 /** @typedef {{ id: string, geo: 'korea' | 'japan', chars: string[], legend: AtlasLegendItem[], pins: AtlasPin[] }} AtlasMapSpec */
-/** @typedef {{ id: string, category: string, hanzi: string, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
+/** @typedef {{ id: string, category: string, hanzi: string, index?: number, chars: string[], ancient: string, goryeo: string, middle: string, modern1911: string, contemporary: string, evolution: string }} KrKunRow */
 /** @typedef {{ id: string, chars: string[], east: string, west: string, boundary: string, examples: string, source: string }} JpAtlasRow */
 
 export const ATLAS_TABS = /** @type {readonly AtlasTab[]} */ (atlasData.tabs)

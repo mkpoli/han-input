@@ -153,6 +153,9 @@
                             onclick={() => open(ch)}
                           >{ch}</button>
                         {/each}
+                        {#if row.index !== undefined}
+                          <span class="sense-num">{row.index}</span>
+                        {/if}
                       </div>
                     </th>
                     <td class="cell-ancient">{row.ancient || '—'}{#if row.goryeo}<div class="sub-line">{row.goryeo}</div>{/if}</td>
@@ -413,6 +416,21 @@
     font-size: var(--ui-text-xs);
     color: var(--ui-color-ink-muted);
     margin-block-end: 0.25rem;
+  }
+  .sense-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.15rem;
+    block-size: 1.15rem;
+    padding-inline: 0.2rem;
+    border-radius: 999px;
+    background: var(--ui-color-surface-sunken);
+    color: var(--ui-color-ink-soft);
+    font-size: var(--ui-text-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    align-self: center;
   }
   .char-row {
     display: flex;

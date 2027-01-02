@@ -92,13 +92,20 @@ describe('geographic toponymic atlas (/atlas)', () => {
     }
   })
 
-  test('loads and filters the 30 attested Korean place-name kun-reading rows and Japanese rows', () => {
-    expect(KOREA_KUN_ROWS).toHaveLength(30)
+  test('loads and filters the attested Korean place-name kun-reading rows and Japanese rows', () => {
+    expect(KOREA_KUN_ROWS).toHaveLength(45)
     expect(JAPAN_ROWS.length).toBeGreaterThanOrEqual(4)
     for (const row of KOREA_KUN_ROWS) {
       expect(KR_KUN_CATEGORIES).toContain(row.category)
       expect(row.chars.length).toBeGreaterThan(0)
     }
+    // Same-character kun readings are split into numbered rows (山1, 山2, 谷1, 谷2, 洞1, 洞2, etc.)
+    const san = KOREA_KUN_ROWS.filter(r => r.chars.includes('山'))
+    expect(san.map(r => [r.hanzi, r.index])).toEqual([['山1', 1], ['山2', 2]])
+    const gok = KOREA_KUN_ROWS.filter(r => r.chars.includes('谷'))
+    expect(gok.map(r => [r.hanzi, r.index])).toEqual([['谷1', 1], ['谷2', 2]])
+    const dong = KOREA_KUN_ROWS.filter(r => r.chars.includes('洞'))
+    expect(dong.map(r => [r.hanzi, r.index])).toEqual([['洞1', 1], ['洞2', 2]])
     const valley = filterKrKunRows(KOREA_KUN_ROWS, { query: '골' })
     expect(valley.some(r => r.hanzi.includes('洞'))).toBe(true)
     const flora = filterKrKunRows(KOREA_KUN_ROWS, { category: 'flora' })
